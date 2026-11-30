@@ -28,3 +28,14 @@ The local browser contracts cover the Brook entrance, locked clue, saved hub res
 
 1. Verify Nova's first race and the Sunrise unlock through the actual quest hand-off. Check the regional Mooncap Trail and Shoreline Surge journeys against their progression records.
 2. Record any controls, result clarity, Cup or Just Games isolation problems before changing shared race behaviour. Keep independent slices in reviewable draft PRs.
+
+## Nova hand-off and returning saves
+
+- The main gate, course board, Rainbow Cup board and Crystal Cascade lock point to Nova's current quest step. Where appropriate they name her tent or Picnic Hill in Rainbow Meadow.
+- The tutorial returns near Nova and sets the corresponding Adventure checkpoint. Space remains the jump key through the finish. Talking to Nova after the tutorial unlocks Sunrise Sprint.
+- Nova's Sunrise Sprint invitation launches that course through the shared world launcher. Existing finishes, completed quests and the unlock flag all support returning saves.
+- The Wonderbook points to Petal Parade at Rainbow Run and Crystal Cascade at Crystal Cup Raceway.
+
+Before the local workspace disconnected, 97 focused unit checks passed. Four mobile-control checks and ten hub and return checks passed across the local Chromium runs, including the Picnic Hill tutorial hand-in and Crystal Cascade finish, ribbon and Brook return. The fresh Sunrise chain was rerunning after adjusting its setup to choose Petal Parade before the tutorial hand-in. Hosted CI must verify the recovered draft head.
+
+The browser starts with a new racing record at the Meadow checkpoint or a returning save with the picnic ready. Diagnostics place the player at existing approaches. Normal player input drives the interactions, races, exits and Continue. The provisional preview, physical tablet review and final qualification remain open. Skipper's Shoreline Surge hand-off remains in [#351](https://github.com/tametheboardgame/unicorn-valley/pull/351).

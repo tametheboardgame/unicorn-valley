@@ -1,7 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
+import { NOVA_FIRST_RACE_QUEST_ID, SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../src/content/r3Quests';
+import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
+import { PICNIC_READY_FLAG, PICNIC_SUNSHINE_FLAG } from '../../src/content/r4PicnicEvent';
 import { CRYSTAL_CASCADE_FINISHER_RIBBON_ITEM_ID } from '../../src/content/r5RaceContent';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
+import { MAPLE_CAKE_QUEST_ID } from '../../src/content/r6VillageContent';
+import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
 import { clickNamedObject, startScene, waitForNamedObject } from '../support/browserDiagnostics';
 import { CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
 import {
@@ -9,14 +13,21 @@ import {
   CRYSTAL_CUP_HUB_LOCATION_ID,
 } from '../../src/game/world/CrystalCupHubMap';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
-import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
-import { RAINBOW_MEADOW_LAYOUT } from '../../src/game/world/RainbowMeadowMap';
-import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
+import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
+import {
+  RAINBOW_MEADOW_LAYOUT,
+  RAINBOW_MEADOW_LOCATION_ID,
+} from '../../src/game/world/RainbowMeadowMap';
+import {
+  RAINBOW_RUN_HUB_LAYOUT,
+  RAINBOW_RUN_HUB_LOCATION_ID,
+} from '../../src/game/world/RainbowRunHubMap';
 
 const PLAYER_NAME = 'world-player-unicorn';
 
 interface DiagnosticObject {
   type: string;
+  text?: string | null;
   name: string;
   visible: boolean;
   x: number;
@@ -170,7 +181,7 @@ test('Crystal Cup Raceway explains a locked course and resumes at the saved hub'
     ({ name }) => name === 'crystal-cup-hub:feedback',
   );
   expect(feedback).toMatchObject({
-    text: 'Talk to Nova at Rainbow Run Race Hub, then finish her race and Sunrise Sprint.',
+    text: 'Talk to Nova by the tent at Rainbow Run Race Hub to start your first race.',
   });
 
   await page.reload();
@@ -254,4 +265,180 @@ test('an eligible Crystal Cup save can exit, finish and return from Crystal Casc
   expect(result.ribbon).toBe(1);
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForScene(page, hub);
+});
+
+const MEADOW = 'RainbowMeadowScene';
+const HUB = 'RainbowRunEntryScene';
+const TUTORIAL = 'NovaTutorialRaceScene';
+
+async function readSave(page: Page): Promise<SaveGame> {
+  return page.evaluate((key) => {
+    const raw = localStorage.getItem(key);
+    if (!raw) throw new Error('Adventure progress was not saved.');
+    return JSON.parse(raw);
+  }, SAVE_STORAGE_KEY);
+}
+
+async function enterHubFromMeadow(page: Page, picnicReady: boolean): Promise<void> {
+  const save = createDefaultSave();
+  save.profile.name = 'Meadow racer';
+  save.profile.currentLocationId = RAINBOW_MEADOW_LOCATION_ID;
+  if (picnicReady) {
+    save.world.flags[PICNIC_READY_FLAG] = true;
+    save.world.flags[PICNIC_SUNSHINE_FLAG] = true;
+    save.quests.byQuestId[MAPLE_CAKE_QUEST_ID] = {
+      status: 'completed',
+      currentStepId: null,
+      completedAt: save.lastSavedAt,
+    };
+  }
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, MEADOW, PLAYER_NAME);
+  const entrance = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.approach;
+  await positionPlayer(page, MEADOW, entrance.x, entrance.y);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, HUB, PLAYER_NAME);
+}
+
+async function interact(page: Page, scene: string, target: string): Promise<void> {
+  await expect
+    .poll(async () => {
+      return (await sceneObjects(page, scene)).find(
+        ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+      )?.text;
+    })
+    .toBe(target);
+  // The world guards against click-through immediately after a modal closes.
+  await page.waitForTimeout(200);
+  await page.keyboard.press('KeyE', { delay: 120 });
+}
+
+async function talkToNova(page: Page, scene: string, lines: number): Promise<void> {
+  await interact(page, scene, 'Nova');
+  await waitForNamedObject(page, scene, 'dialogue-production-panel');
+  for (let line = 0; line < lines; line += 1) {
+    await page.keyboard.press('KeyE', { delay: 120 });
+  }
+  await waitForNamedObject(page, scene, 'nova-race-decision-yes');
+}
+
+async function expectNovaGateClue(page: Page, text: string): Promise<void> {
+  const gate = RAINBOW_RUN_HUB_LAYOUT.raceGate.approach;
+  await positionPlayer(page, HUB, gate.x, gate.y);
+  await interact(page, HUB, 'Rainbow Run start');
+  await expect
+    .poll(async () =>
+      (await sceneObjects(page, HUB)).find(
+        ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
+      )?.text,
+    )
+    .toContain(text);
+}
+
+async function runToFinish(page: Page, scene: string, finishMarker: string): Promise<void> {
+  await page.waitForFunction((key) => {
+    const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+      .__UNICORN_VALLEY_DIAGNOSTICS__;
+    return api?.snapshot().scenes.find((scene) => scene.key === key)?.state?.raceStarted;
+  }, scene);
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForNamedObject(page, scene, finishMarker);
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+}
+
+test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rainbow Run', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await enterHubFromMeadow(page, false);
+  await expectNovaGateClue(page, 'Talk to Nova by the tent');
+  const { nova, raceGate, expandedRaceEntries } = RAINBOW_RUN_HUB_LAYOUT;
+
+  // Selecting Petal Parade first makes a stale course selection visible on Nova's next launch.
+  const petal = expandedRaceEntries.petalParade;
+  await positionPlayer(page, HUB, petal.x, petal.y);
+  await interact(page, HUB, 'Petal Parade');
+  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+  expect(await sceneObjects(page, 'RaceScene')).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ text: expect.stringContaining('Petal Parade') }),
+    ]),
+  );
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, HUB, PLAYER_NAME);
+
+  await positionPlayer(page, HUB, nova.x - 100, nova.y);
+  await talkToNova(page, HUB, 3);
+  await page.keyboard.press('Escape');
+  await positionPlayer(page, HUB, raceGate.approach.x, raceGate.approach.y);
+  await interact(page, HUB, 'Rainbow Run start');
+  await waitForNamedObject(page, TUTORIAL, 'race-assistance-control');
+  await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');
+  const tutorialSave = await readSave(page);
+  expect(tutorialSave.activities.racesById[NOVA_TUTORIAL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
+  expect(tutorialSave.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).not.toBe(true);
+  await page.keyboard.press('Space', { delay: 120 });
+  expect(await sceneObjects(page, TUTORIAL)).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ name: 'race-return-to-nova-touch-zone', visible: true }),
+    ]),
+  );
+
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, HUB, 'core-npc:nova:race-hub');
+  await talkToNova(page, HUB, 2);
+  const handInSave = await readSave(page);
+  expect(handInSave.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]?.status).toBe('completed');
+  expect(handInSave.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).toBe(true);
+  await page.keyboard.press('Enter', { delay: 120 });
+  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+  expect(await sceneObjects(page, 'RaceScene')).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ text: expect.stringContaining('Sunrise Sprint') }),
+    ]),
+  );
+  await runToFinish(page, 'RaceScene', 'race-finish-exit-zone');
+  const raceSave = await readSave(page);
+  const sunriseTime = raceSave.activities.racesById[SUNRISE_SPRINT_RACE_ID]?.bestTimeMs;
+  expect(sunriseTime).toBeGreaterThan(0);
+  expect(raceSave.activities.racesById[PETAL_PARADE_RACE_ID]).toBeUndefined();
+
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, HUB, PLAYER_NAME);
+  await page.reload();
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, HUB, PLAYER_NAME);
+  const continuedSave = await readSave(page);
+  expect(continuedSave.profile.currentLocationId).toBe(RAINBOW_RUN_HUB_LOCATION_ID);
+  expect(continuedSave.activities.racesById[SUNRISE_SPRINT_RACE_ID]?.bestTimeMs).toBe(sunriseTime);
+});
+
+test('a returning save hands in Nova’s race on Picnic Hill', async ({ page }) => {
+  await enterHubFromMeadow(page, true);
+  await expectNovaGateClue(page, 'Picnic Hill in Rainbow Meadow');
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, MEADOW, 'core-npc:nova:picnic');
+  const { x, y } = RAINBOW_MEADOW_LAYOUT.picnicHill.nova;
+  await positionPlayer(page, MEADOW, x + 100, y - 70);
+  await talkToNova(page, MEADOW, 3);
+  await page.keyboard.press('Enter', { delay: 120 });
+  await waitForNamedObject(page, TUTORIAL, 'race-assistance-control');
+  await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');
+  await clickNamedObject(page, TUTORIAL, 'race-return-to-nova-touch-zone');
+  await waitForNamedObject(page, MEADOW, 'core-npc:nova:picnic');
+  expect((await readSave(page)).profile.currentLocationId).toBe(RAINBOW_MEADOW_LOCATION_ID);
+  await talkToNova(page, MEADOW, 2);
+  expect((await readSave(page)).world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).toBe(true);
 });

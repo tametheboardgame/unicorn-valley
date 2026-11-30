@@ -49,7 +49,17 @@ import {
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
-import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
+import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
+import {
+  RAINBOW_MEADOW_LAYOUT,
+  RAINBOW_MEADOW_LOCATION_ID,
+  setRainbowMeadowPlayerSpawn,
+} from '../world/RainbowMeadowMap';
+import {
+  RAINBOW_RUN_HUB_LAYOUT,
+  RAINBOW_RUN_HUB_LOCATION_ID,
+  setRainbowRunHubPlayerSpawn,
+} from '../world/RainbowRunHubMap';
 
 const COURSE = NOVA_TUTORIAL_RAINBOW_RUN_COURSE;
 const PLAYER_TEXTURE_KEY = 'player-unicorn-nova-first-run';
@@ -213,7 +223,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     this.inputController.update();
 
     if (this.inputController.justPressed('BACK')) {
-      this.exitToMeadow();
+      this.exitRace();
       return;
     }
 
@@ -752,8 +762,9 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createExitButton(): void {
+    const returnLabel = this.isNovaAtPicnic() ? 'Picnic Hill' : 'Race Hub';
     const button = this.add
-      .text(22, 22, '← Race Hub', {
+      .text(22, 22, `← ${returnLabel}`, {
         color: '#5c4668',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '18px',
@@ -764,7 +775,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .setScrollFactor(0)
       .setDepth(112);
-    button.on('pointerdown', () => this.exitToMeadow());
+    button.on('pointerdown', () => this.exitRace());
   }
 
   private showRaceStatus(message: string): void {
@@ -901,16 +912,32 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     });
 
     continueButton.on('pointerdown', () => {
-      this.exitToMeadow();
+      this.exitRace();
     });
   }
 
   public exitRace(): void {
-    this.exitToMeadow();
+    const saveService = getBrowserSaveService();
+    if (this.isNovaAtPicnic()) {
+      const { x, y } = RAINBOW_MEADOW_LAYOUT.picnicHill.nova;
+      setRainbowMeadowPlayerSpawn({ x: x + 100, y: y - 70 });
+      saveLocationCheckpoint(saveService, RAINBOW_MEADOW_LOCATION_ID);
+      this.scene.start('RainbowMeadowScene');
+      return;
+    }
+
+    if (this.runState.movement.finished) {
+      const { x, y } = RAINBOW_RUN_HUB_LAYOUT.nova;
+      setRainbowRunHubPlayerSpawn({ x: x - 130, y: y + 35 });
+    }
+    saveLocationCheckpoint(saveService, RAINBOW_RUN_HUB_LOCATION_ID);
+    this.scene.start('RainbowRunEntryScene');
   }
 
-  private exitToMeadow(): void {
-    saveLocationCheckpoint(getBrowserSaveService(), RAINBOW_RUN_HUB_LOCATION_ID);
-    this.scene.start('RainbowRunEntryScene');
+  private isNovaAtPicnic(): boolean {
+    return (
+      new CoreNpcPresenceService(getBrowserSaveService()).resolve(NOVA_CHARACTER_ID)?.area ===
+      'picnic-hill'
+    );
   }
 }
