@@ -71,6 +71,14 @@ The main world, Just Games and Story House are **independent concurrent developm
 - The ENG-WP2.5 authoritative Merge Gate also checks that the live PR head includes the current `main` commit, not only that its tests were green on a particular head. After another stream lands, refresh to `main` and rerun full CI. Provisional draft previews remain independent. Repository-admin strict protected checks or a merge queue are still required to stop merge-time races and direct-push bypass. Never drop tests or other stream's changes to settle conflicts.
 
 
+## Existing-game completion gate (30 November 2026)
+
+Follow [UV-D031](DECISIONS.md#uv-d031---finish-the-existing-game-before-expansion) across World, Just Games and Story House. Use the playable content integrated through C23B as the scope baseline. Repair, connect and polish existing content. Suspend new areas, books and standalone mini-games, including expansion work already on a draft branch. Bounded modes may complete an existing mini-game when the audit identifies a distinct learning or replay need.
+
+Every quest presented to the player must have a discoverable start, a completable route and a clear outcome. Anything presented as locked in the current game must have an attainable unlock. Closed boundaries for future areas are permitted when they read as future routes without advertising a current task or reward.
+
+The [existing-game progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) feeds the existing integrated qualification and tablet replay. Expansion can resume after David explicitly accepts the current game's completion and authorises the next expansion.
+
 ## Mini-game platform contract
 
 This rule applies across **all** roadmaps and work packages, not only the independent Mini-Game roadmap.

@@ -242,7 +242,7 @@ jobs:
     name: Tier 2 - targeted browser smoke
     needs: [plan, tier0]
     if: needs.plan.outputs.run_tier2 == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
@@ -270,7 +270,7 @@ jobs:
     name: Current whole-game smoke
     needs: [plan, tier0]
     if: needs.plan.outputs.run_tier3 == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
@@ -379,7 +379,7 @@ jobs:
     name: Tier 3 - full Chromium (${{ matrix.shard }}/6)
     needs: [plan, tier0, tier1, tier3-execution-plan]
     if: needs.plan.outputs.run_tier3 == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -430,7 +430,7 @@ jobs:
     name: Tier 4 - cross-browser compatibility
     needs: [plan, tier0, tier1]
     if: needs.plan.outputs.run_tier4 == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
