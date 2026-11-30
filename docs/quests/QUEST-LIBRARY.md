@@ -442,10 +442,10 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 ### Coral and the Shells With Stories
 
 - `quest:coral-shells-with-stories` · Quest · Starlight Beach
-- **Start.** Talk to Coral at Shell Cove, investigate the shell story circle, then return.
+- **Start.** Talk to Coral at Shell Cove, collect the three shells, arrange them in the circle and return.
 - **Outcome.** Earn the Shell Story Card and unlock the Beachcombing activity in Adventure.
 - **Leads to** [Coral Beachcombing in Adventure](#unlock-coral-beachcombing) · [Lumi, Coral and the Light That Found the Sea](#quest-lumi-coral-light-found-sea)
-- **Evidence.** Source mapped. In-game route verification is open.
+- **Evidence.** Local Chromium replayed the quest from a fresh save and verified the three shells, Shell Story Card and unlock after reload on [draft #353](https://github.com/tametheboardgame/unicorn-valley/pull/353).
 - **Source** [StarlightBeachContentWorldManager.ts](../../src/game/story/StarlightBeachContentWorldManager.ts) · [RepeatableActivityEntryWorldManager.ts](../../src/game/activities/RepeatableActivityEntryWorldManager.ts)
 
 **Engine steps in order**
@@ -464,11 +464,11 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 ### Coral Beachcombing in Adventure
 
 - `unlock:coral-beachcombing` · Playable unlock · Starlight Beach
-- **Start.** Use the beachcombing entry at Shell Cove after Coral’s quest.
+- **Start.** Use the Beachcombing notebook on the sand south-east of Shell Cove after Coral’s quest.
 - **Outcome.** Offers the existing beachcombing loop in the world. Just Games has independent sandbox access.
 - **Prerequisites**
   - [Coral and the Shells With Stories](#quest-coral-shells-with-stories). Complete the story and earn the beachcombing-ready flag.
-- **Evidence.** Source mapped. In-game route verification is open.
+- **Evidence.** Local Chromium verified the notebook appears on hand-in, launches Beachcombing and remains available on return on [draft #353](https://github.com/tametheboardgame/unicorn-valley/pull/353).
 - **Source** [StarlightBeachContentWorldManager.ts](../../src/game/story/StarlightBeachContentWorldManager.ts) · [RepeatableActivityEntryWorldManager.ts](../../src/game/activities/RepeatableActivityEntryWorldManager.ts)
 
 <a name="quest-skipper-follow-the-wind"></a>

@@ -253,8 +253,11 @@ export const questRoutes: readonly QuestRoute[] = [
   {
     id: 'quest:coral-shells-with-stories',
     areas: ['Starlight Beach'],
-    start: 'Talk to Coral at Shell Cove, investigate the shell story circle, then return.',
+    start:
+      'Talk to Coral at Shell Cove, collect the three shells, arrange them in the circle and return.',
     outcome: 'Earn the Shell Story Card and unlock the Beachcombing activity in Adventure.',
+    evidence:
+      'Local Chromium replayed the quest from a fresh save and verified the three shells, Shell Story Card and unlock after reload on [draft #353](https://github.com/tametheboardgame/unicorn-valley/pull/353).',
     sources: [beach, 'src/game/activities/RepeatableActivityEntryWorldManager.ts'],
   },
   {
@@ -262,9 +265,12 @@ export const questRoutes: readonly QuestRoute[] = [
     title: 'Coral Beachcombing in Adventure',
     kind: 'unlock',
     areas: ['Starlight Beach'],
-    start: 'Use the beachcombing entry at Shell Cove after Coral’s quest.',
+    start:
+      'Use the Beachcombing notebook on the sand south-east of Shell Cove after Coral’s quest.',
     outcome:
       'Offers the existing beachcombing loop in the world. Just Games has independent sandbox access.',
+    evidence:
+      'Local Chromium verified the notebook appears on hand-in, launches Beachcombing and remains available on return on [draft #353](https://github.com/tametheboardgame/unicorn-valley/pull/353).',
     sources: [beach, 'src/game/activities/RepeatableActivityEntryWorldManager.ts'],
     requires: [
       {
