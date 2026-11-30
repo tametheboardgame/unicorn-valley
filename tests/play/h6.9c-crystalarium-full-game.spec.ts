@@ -957,13 +957,12 @@ test.describe('C23C.3 accessible viewport and visual-audit evidence', () => {
   }, testInfo) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 390, height: 844 });
-    await enterResonanceGarden(page, false, true, {
-      ...createCrystalariumFullState(),
-      completed: 8,
-      potion: 0,
-    });
+    const seed = readCrystalariumPotion({ ...createCrystalariumFullState(), completed: 8 });
+    if (!seed) throw new Error('C23C.3 portrait seed migration failed');
+    await enterResonanceGarden(page, false, true, { ...seed, potion: 0 });
     const portrait = page.locator('[data-crystalarium-portrait="true"]');
     await expect(portrait).toBeVisible();
+    await expect(portrait.locator('.crystalarium-portrait-potion')).toContainText('0 / 100');
     await expect(portrait.locator('[data-crystalarium-cell]')).toHaveCount(42);
     const shelfBounds = await portrait.locator('.crystalarium-portrait-shelf').boundingBox();
     if (!shelfBounds) throw new Error('C23C.3 Storage Chest is missing');
