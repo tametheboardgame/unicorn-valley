@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { SHORELINE_SURGE_RACE_ID } from '../../src/content/r65RaceExpansion';
 import {
   BEACH_RACE_ROUTE_READY_FLAG,
+  DUNE_WIND_MARKER_DISCOVERY_ID,
   SKIPPER_FOLLOW_THE_WIND_QUEST_ID,
 } from '../../src/content/r65StarlightBeach';
 import { getDiagnosticSnapshot, waitForNamedObject } from '../support/browserDiagnostics';
@@ -138,11 +139,21 @@ test('Skipper directs the player to the unlocked Shoreline Surge race in Star Du
           (await observeBeach()).find(
             ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
           )?.text ?? '',
+        { timeout: 12_000 },
       )
       .toMatch(expected);
   };
 
-  const interact = async (x: number, y: number, label: string) => {
+  const holdKeyUntil = async (key: string, confirmed: () => Promise<void>) => {
+    await page.keyboard.down(key);
+    try {
+      await confirmed();
+    } finally {
+      await page.keyboard.up(key);
+    }
+  };
+
+  const interact = async (x: number, y: number, label: string, confirmed: () => Promise<void>) => {
     await movePlayer(page, beach, x, y);
     await expect
       .poll(
@@ -152,7 +163,7 @@ test('Skipper directs the player to the unlocked Shoreline Surge race in Star Du
           )?.text,
       )
       .toBe(label);
-    await page.keyboard.press('KeyE');
+    await holdKeyUntil('KeyE', confirmed);
   };
 
   await movePlayer(page, beach, 2850, 720);
@@ -164,15 +175,29 @@ test('Skipper directs the player to the unlocked Shoreline Surge race in Star Du
     )
     .toBe(true);
 
-  await interact(2400, 940, 'Talk to Skipper');
-  await interact(2760, 920, 'Listen');
-  await interact(3110, 1610, 'Feel');
-  await expectGuidance(/route sketch in Star Dunes/);
-  await interact(2400, 940, 'Talk to Skipper');
-  await expectGuidance(/Shoreline Surge is ready.*Star Dunes/);
-
-  await interact(2580, 820, 'Inspect');
-  await expectGuidance(/For Shoreline Surge.*east.*Star Dunes/);
+  await interact(2400, 940, 'Talk to Skipper', () =>
+    expectGuidance(/Help me test a shoreline route/),
+  );
+  await interact(2760, 920, 'Listen', async () => {
+    await expect
+      .poll(() =>
+        page.evaluate(
+          (id) =>
+            JSON.parse(
+              localStorage.getItem('unicorn-valley.save') ?? '{}',
+            ).collections?.discoveryIds.includes(id),
+          DUNE_WIND_MARKER_DISCOVERY_ID,
+        ),
+      )
+      .toBe(true);
+  });
+  await interact(3110, 1610, 'Feel', () => expectGuidance(/route sketch in Star Dunes/));
+  await interact(2400, 940, 'Talk to Skipper', () =>
+    expectGuidance(/Shoreline Surge is ready.*Star Dunes/),
+  );
+  await interact(2580, 820, 'Inspect', () =>
+    expectGuidance(/For Shoreline Surge.*east.*Star Dunes/),
+  );
 
   await page.reload();
   await waitForScene(page, beach);
@@ -188,9 +213,7 @@ test('Skipper directs the player to the unlocked Shoreline Surge race in Star Du
     )
     .toEqual(['completed', true]);
 
-  await interact(2850, 720, 'Race');
-  await waitForScene(page, 'RaceScene');
+  await interact(2850, 720, 'Race', () => waitForScene(page, 'RaceScene'));
   await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${SHORELINE_SURGE_RACE_ID}`);
-  await page.keyboard.press('Escape');
-  await waitForScene(page, beach);
+  await holdKeyUntil('Escape', () => waitForScene(page, beach));
 });
