@@ -1,5 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
-import { waitForNamedObject } from '../support/browserDiagnostics';
+import { SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
+import { clickNamedObject, startScene, waitForNamedObject } from '../support/browserDiagnostics';
+import { CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
+import {
+  CRYSTAL_CUP_HUB_LAYOUT,
+  CRYSTAL_CUP_HUB_LOCATION_ID,
+} from '../../src/game/world/CrystalCupHubMap';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { RAINBOW_MEADOW_LAYOUT } from '../../src/game/world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
 
@@ -131,4 +139,81 @@ test('H4.4A race exits return to the Race Hub rather than Rainbow Meadow', async
   });
   expect(snapshot?.activeScenes).toContain('RainbowRunEntryScene');
   expect(snapshot?.activeScenes).not.toContain('RainbowMeadowScene');
+});
+
+test('Crystal Cup Raceway explains a locked course and resumes at the saved hub', async ({
+  page,
+}) => {
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  const save = createDefaultSave();
+  save.profile.name = 'Hub tester';
+  await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), {
+    key: SAVE_STORAGE_KEY,
+    value: save,
+  });
+  await startScene(page, 'CrystalBrookScene');
+  await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
+  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.position;
+  await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
+  const hub = 'CrystalCupEntryScene';
+  await waitForScene(page, hub);
+  await waitForNamedObject(page, hub, PLAYER_NAME);
+  const start = CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach;
+  await positionPlayer(page, hub, start.x, start.y);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:feedback');
+  const feedback = (await sceneObjects(page, hub)).find(
+    ({ name }) => name === 'crystal-cup-hub:feedback',
+  );
+  expect(feedback).toMatchObject({
+    text: 'Talk to Nova at Rainbow Run Race Hub, then finish her race and Sunrise Sprint.',
+  });
+
+  await page.reload();
+  await waitForScene(page, 'TitleScene');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForScene(page, hub);
+  await waitForNamedObject(page, hub, PLAYER_NAME);
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForScene(page, 'CrystalBrookScene');
+  await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
+  const player = (await sceneObjects(page, 'CrystalBrookScene')).find(
+    ({ name }) => name === PLAYER_NAME,
+  );
+  expect(player?.x).toBeCloseTo(CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach.x, 0);
+  expect(player?.y).toBeCloseTo(CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach.y, 0);
+});
+
+test('an eligible Crystal Cup save launches Crystal Cascade and exits back to the hub', async ({
+  page,
+}) => {
+  const save = createDefaultSave();
+  save.profile.name = 'Returning racer';
+  save.profile.currentLocationId = CRYSTAL_CUP_HUB_LOCATION_ID;
+  save.activities.racesById[SUNRISE_SPRINT_RACE_ID] = { bestTimeMs: 15_420, ribbonIds: [] };
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  const hub = 'CrystalCupEntryScene';
+  await waitForScene(page, hub);
+  await waitForNamedObject(page, hub, PLAYER_NAME);
+  const start = CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach;
+  await positionPlayer(page, hub, start.x, start.y);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForScene(page, 'RaceScene');
+  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+  expect(await sceneObjects(page, 'RaceScene')).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ text: expect.stringContaining('Crystal Cascade') }),
+    ]),
+  );
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForScene(page, hub);
 });

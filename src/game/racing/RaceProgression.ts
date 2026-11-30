@@ -24,7 +24,7 @@ export function getCrystalCascadeUnlockState(save: SaveGame): CrystalCascadeUnlo
     return {
       unlocked: true,
       reason: 'unlocked',
-      clue: 'Crystal Cascade is ready!',
+      clue: 'Crystal Cascade is ready at Crystal Cup Raceway, north of Crystal Brook.',
     };
   }
 
@@ -32,13 +32,13 @@ export function getCrystalCascadeUnlockState(save: SaveGame): CrystalCascadeUnlo
     return {
       unlocked: false,
       reason: 'finish-sunrise-sprint',
-      clue: 'Finish Sunrise Sprint in Rainbow Meadow first.',
+      clue: 'Finish Sunrise Sprint at Rainbow Run Race Hub first.',
     };
   }
 
   return {
     unlocked: false,
     reason: 'finish-nova-story',
-    clue: 'Race with Nova first, then finish Sunrise Sprint.',
+    clue: 'Talk to Nova at Rainbow Run Race Hub, then finish her race and Sunrise Sprint.',
   };
 }

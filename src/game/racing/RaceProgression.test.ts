@@ -12,7 +12,7 @@ describe('R5-WP5.9D Crystal Cascade progression', () => {
     expect(state).toEqual({
       unlocked: false,
       reason: 'finish-nova-story',
-      clue: 'Race with Nova first, then finish Sunrise Sprint.',
+      clue: 'Talk to Nova at Rainbow Run Race Hub, then finish her race and Sunrise Sprint.',
     });
   });
 
@@ -23,6 +23,7 @@ describe('R5-WP5.9D Crystal Cascade progression', () => {
     expect(getCrystalCascadeUnlockState(save)).toMatchObject({
       unlocked: false,
       reason: 'finish-sunrise-sprint',
+      clue: 'Finish Sunrise Sprint at Rainbow Run Race Hub first.',
     });
   });
 

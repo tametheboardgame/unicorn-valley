@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { ensureSceneRegistered } from '../scenes/SceneManifest';
 import { ensureStarlightBeachScene } from '../scenes/StarlightBeachSceneRegistration';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import {
@@ -80,7 +81,11 @@ export class ContinueRestoreManager {
         title.starting = true;
         title.statusText?.setText('Opening your saved place…');
       }
-      void this.ensureBeachRegistered().then(() => {
+      const registration =
+        destination.sceneKey === 'CrystalCupEntryScene'
+          ? ensureSceneRegistered(this.game, destination.sceneKey)
+          : this.ensureBeachRegistered();
+      void registration.then(() => {
         if (!scene.scene.isActive()) {
           return;
         }

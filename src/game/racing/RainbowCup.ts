@@ -61,8 +61,8 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
 
   if (raceId === SUNRISE_SPRINT_RACE_ID) {
     return save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] === true
-      ? { unlocked: true, clue: 'Ready in Rainbow Meadow.' }
-      : { unlocked: false, clue: 'Race with Nova first.' };
+      ? { unlocked: true, clue: 'Ready at the main starting gate here at Rainbow Run.' }
+      : { unlocked: false, clue: 'Talk to Nova at the tent and finish her first race.' };
   }
 
   if (raceId === CRYSTAL_CASCADE_RACE_ID) {
@@ -71,7 +71,7 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
   }
 
   if (raceId === PETAL_PARADE_RACE_ID) {
-    return { unlocked: true, clue: 'Ready beside the Rainbow Meadow race hub.' };
+    return { unlocked: true, clue: 'Ready at the Petal Parade sign here at Rainbow Run.' };
   }
 
   if (raceId === MOONCAP_TRAIL_RACE_ID) {

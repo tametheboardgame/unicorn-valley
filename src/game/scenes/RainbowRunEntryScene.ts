@@ -213,7 +213,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
           type: 'callback',
           activate: () =>
             this.showFeedback(
-              'Sunrise Sprint is pinned up first, with space for more Rainbow Run courses later. 🏁',
+              'Talk to Nova by the tent. Start Sunrise Sprint at the main gate, try Petal Parade by its sign, or visit the Rainbow Cup board for all five races.',
             ),
         },
       },
