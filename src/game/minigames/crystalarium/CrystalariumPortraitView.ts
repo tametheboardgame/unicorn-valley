@@ -95,7 +95,7 @@ function allowArrowScroll(region: HTMLElement, step: number): void {
 }
 
 /**
- * Portrait-only native presentation of the *existing* Crystalarium controller.
+ * Native presentation of the existing Crystalarium controller for narrow viewports.
  * The 1280×720 canvas stays authoritative for the world/desktop and browser
  * diagnostics; no rule, save or mini-game-session code is duplicated here.
  * This follows the existing title/portrait-native-controls presentation pattern
@@ -854,7 +854,6 @@ export class CrystalariumPortraitView {
     const status = makeElement('p', 'crystalarium-portrait-status', view.message);
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
-    status.setAttribute('role', 'status');
     // The three existing gameplay surfaces stay mounted, but only one is
     // exposed in the non-modal drawer. Saves and controller actions are shared.
     const backdrop = makeElement('div', 'crystalarium-portrait-menu-backdrop');
