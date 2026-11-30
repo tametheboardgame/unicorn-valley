@@ -347,7 +347,7 @@ export const R6_SUPPORTING_RESIDENTS = [
     talk: {
       lines: [
         'A kite is just a flag that decided to go exploring.',
-        'I am testing a sand track with exactly the right amount of wobble.',
+        'Want to help test a sand track? Look for my route sketch in Star Dunes.',
         'If the wind changes, the whole game changes. That is the fun bit.',
       ],
     },

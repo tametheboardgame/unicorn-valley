@@ -1,4 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { SHORELINE_SURGE_RACE_ID } from '../../src/content/r65RaceExpansion';
+import {
+  BEACH_RACE_ROUTE_READY_FLAG,
+  SKIPPER_FOLLOW_THE_WIND_QUEST_ID,
+} from '../../src/content/r65StarlightBeach';
+import { getDiagnosticSnapshot, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -111,4 +117,80 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
   });
   expect(activeScenes).toContain('WhisperingWoodsScene');
   expect(activeScenes).not.toContain('StarlightBeachScene');
+});
+
+test('Skipper directs the player to the unlocked Shoreline Surge race in Star Dunes', async ({
+  page,
+}) => {
+  const beach = 'StarlightBeachScene';
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForScene(page, beach);
+  await waitForNamedObject(page, beach, 'r6.5-wp12-race-entry:shoreline-surge');
+
+  const observeBeach = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === beach)?.objects ?? [];
+
+  const expectGuidance = async (expected: RegExp) => {
+    await expect
+      .poll(
+        async () =>
+          (await observeBeach()).find(
+            ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
+          )?.text ?? '',
+      )
+      .toMatch(expected);
+  };
+
+  const interact = async (x: number, y: number, label: string) => {
+    await movePlayer(page, beach, x, y);
+    await expect
+      .poll(
+        async () =>
+          (await observeBeach()).find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+      )
+      .toBe(label);
+    await page.keyboard.press('KeyE');
+  };
+
+  await movePlayer(page, beach, 2850, 720);
+  await expect
+    .poll(async () =>
+      (await observeBeach()).some(
+        ({ text, visible }) => visible && text?.includes('Help Skipper finish Follow the Wind'),
+      ),
+    )
+    .toBe(true);
+
+  await interact(2400, 940, 'Talk to Skipper');
+  await interact(2760, 920, 'Listen');
+  await interact(3110, 1610, 'Feel');
+  await expectGuidance(/route sketch in Star Dunes/);
+  await interact(2400, 940, 'Talk to Skipper');
+  await expectGuidance(/Shoreline Surge is ready.*Star Dunes/);
+
+  await interact(2580, 820, 'Inspect');
+  await expectGuidance(/For Shoreline Surge.*east.*Star Dunes/);
+
+  await page.reload();
+  await waitForScene(page, beach);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        ({ quest, flag }) => {
+          const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+          return [save.quests?.byQuestId[quest]?.status, save.world?.flags[flag]];
+        },
+        { quest: SKIPPER_FOLLOW_THE_WIND_QUEST_ID, flag: BEACH_RACE_ROUTE_READY_FLAG },
+      ),
+    )
+    .toEqual(['completed', true]);
+
+  await interact(2850, 720, 'Race');
+  await waitForScene(page, 'RaceScene');
+  await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${SHORELINE_SURGE_RACE_ID}`);
+  await page.keyboard.press('Escape');
+  await waitForScene(page, beach);
 });
