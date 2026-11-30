@@ -1,4 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
+import {
+  HOLLOW_LOG_PEEK_DISCOVERY_ID,
+  LITTLE_MOSS_TAIL_DISCOVERY_ID,
+  TINY_TRACKS_ACTIVE_FLAG,
+  TINY_TRACKS_COMPLETE_FLAG,
+  TINY_TRACKS_DISCOVERY_ID,
+  TINY_TRACKS_QUEST_ID,
+} from '../../src/content/r6WhisperingWoodsDepthContent';
+import {
+  getDiagnosticSnapshot,
+  openDiagnostics,
+  setArcadeSpritePosition,
+  waitForNamedObject,
+  waitForScene,
+} from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -111,4 +126,91 @@ test('Firefly Grove is a real movable micro-location with authored story landmar
   expect(grove.objects.some(({ name }) => name === 'firefly-grove:friendly-tree')).toBe(true);
   expect(grove.objects.some(({ name }) => name === 'firefly-grove:lantern-plant')).toBe(true);
   expect(grove.objects.some(({ name }) => name === 'firefly-grove:exit')).toBe(true);
+});
+
+test('Tiny Tracks leads through the hollow log to the saved Little Moss-tail discovery', async ({
+  page,
+}) => {
+  const woods = 'WhisperingWoodsScene';
+  await openDiagnostics(page, '/?scene=woods&diagnostics=1');
+  await waitForScene(page, woods);
+  await waitForNamedObject(page, woods, 'woods-depth:tiny-tracks');
+
+  const observeWoods = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === woods)?.objects ?? [];
+  const interact = async (x: number, y: number, label: string) => {
+    await setArcadeSpritePosition(page, woods, 'world-player-unicorn', x, y);
+    await expect
+      .poll(async () =>
+        (await observeWoods()).some(
+          ({ name, text, visible }) =>
+            name === 'exploration-interaction-prompt-label' && text === label && visible,
+        ),
+      )
+      .toBe(true);
+    await page.keyboard.press('KeyE');
+  };
+  const expectMessage = async (message: string) => {
+    await expect
+      .poll(async () =>
+        (await observeWoods()).some(({ text, visible }) => visible && text?.includes(message)),
+      )
+      .toBe(true);
+  };
+  const readJourney = () =>
+    page.evaluate(
+      ({ quest, active, complete, discoveries }) => {
+        const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+        const found = save.collections?.discoveryIds ?? [];
+        return {
+          status: save.quests?.byQuestId[quest]?.status ?? 'not-started',
+          active: save.world?.flags[active] === true,
+          complete: save.world?.flags[complete] === true,
+          clues: discoveries.map((id) => found.includes(id)),
+        };
+      },
+      {
+        quest: TINY_TRACKS_QUEST_ID,
+        active: TINY_TRACKS_ACTIVE_FLAG,
+        complete: TINY_TRACKS_COMPLETE_FLAG,
+        discoveries: [
+          TINY_TRACKS_DISCOVERY_ID,
+          HOLLOW_LOG_PEEK_DISCOVERY_ID,
+          LITTLE_MOSS_TAIL_DISCOVERY_ID,
+        ],
+      },
+    );
+
+  await interact(1030, 820, 'Inspect');
+  await expectMessage('vanish under a hollow log');
+  await expect
+    .poll(readJourney)
+    .toEqual({ status: 'active', active: true, complete: false, clues: [true, false, false] });
+
+  await interact(1740, 720, 'Wait and watch');
+  await expectMessage('peek in the hollow log first');
+  expect(await readJourney()).toEqual({
+    status: 'active',
+    active: true,
+    complete: false,
+    clues: [true, false, false],
+  });
+
+  await interact(1460, 760, 'Peek inside');
+  await expectMessage('rustling ferns farther east');
+  await interact(1740, 720, 'Wait and watch');
+  await expect
+    .poll(readJourney)
+    .toEqual({ status: 'completed', active: false, complete: true, clues: [true, true, true] });
+
+  await page.reload();
+  await waitForScene(page, woods);
+  await interact(1740, 720, 'Wait and watch');
+  await expectMessage('shy moss-tail neighbour');
+  expect(await readJourney()).toEqual({
+    status: 'completed',
+    active: false,
+    complete: true,
+    clues: [true, true, true],
+  });
 });
