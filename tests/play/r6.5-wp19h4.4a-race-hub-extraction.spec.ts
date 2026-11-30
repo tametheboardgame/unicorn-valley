@@ -335,10 +335,11 @@ async function expectNovaGateClue(page: Page, text: string): Promise<void> {
   await positionPlayer(page, HUB, gate.x, gate.y);
   await interact(page, HUB, 'Rainbow Run start');
   await expect
-    .poll(async () =>
-      (await sceneObjects(page, HUB)).find(
-        ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
-      )?.text,
+    .poll(
+      async () =>
+        (await sceneObjects(page, HUB)).find(
+          ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
+        )?.text,
     )
     .toContain(text);
 }
