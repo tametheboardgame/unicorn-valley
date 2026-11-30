@@ -364,7 +364,7 @@ H2 rebuilt Moonflower Cottage as a finished home and customisation space, includ
 
 ### R6.5-WP19H3 - Sunbeam Village Final Polish
 
-State: **H3.1-H3.11.7 accepted / H3.11.8 Sunbeam exterior requirements gathering active / H3.11.9-H3.11.10 planned / H3.12 wider presence-coherence planned / Candyland deferred to a late H1+ package before WP19I**.
+State: **H3.1-H3.11.7 accepted / H3.11.8 Sunbeam exterior requirements gathering active / H3.11.9-H3.11.10 planned / H3.12 wider presence-coherence planned / Candyland deferred under UV-D031**.
 
 Path: `docs/work-packages/R6.5-WP19H3-SUNBEAM-VILLAGE.md`
 
