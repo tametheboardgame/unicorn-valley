@@ -888,22 +888,28 @@ test.describe('C23C.2 narrow landscape and spoken-control recovery', () => {
   for (const viewport of [
     { width: 640, height: 360 },
     { width: 568, height: 320 },
+    { width: 640, height: 900 },
   ]) {
-    test(`keeps a 48px real board row visible on ${viewport.width}x${viewport.height} landscape`, async ({
+    test(`keeps the board and all Storage slots usable at ${viewport.width}x${viewport.height}`, async ({
       page,
     }, testInfo) => {
       await page.setViewportSize(viewport);
-      await enterResonanceGarden(page, false, true, {
+      const seed = readCrystalariumPotion({
         ...createCrystalariumFullState(),
         completed: 8,
       });
+      if (!seed) throw new Error('Native Storage seed did not validate');
+      const shelfContents = seed.shelf.map((piece, index) =>
+        index === 11 ? { family: 'low' as const, tier: 1 as const } : piece,
+      );
+      await enterResonanceGarden(page, false, true, { ...seed, shelf: shelfContents });
       const portrait = page.locator('[data-crystalarium-portrait="true"]');
       await expect(portrait).toBeVisible();
       await expect(page.locator('[data-crystalarium-live="true"]')).toBeHidden();
       await expect(portrait.locator('[data-crystalarium-cell]')).toHaveCount(42);
       const first = await portrait.locator('[data-crystalarium-cell="0"]').boundingBox();
       const shelf = await portrait.locator('.crystalarium-portrait-shelf').boundingBox();
-      if (!first || !shelf) throw new Error('Missing landscape board or shelf');
+      if (!first || !shelf) throw new Error('Missing native board or shelf');
       expect(first.width).toBeGreaterThanOrEqual(48);
       expect(first.height).toBeGreaterThanOrEqual(48);
       expect(first.y + first.height).toBeLessThan(shelf.y);
@@ -912,9 +918,35 @@ test.describe('C23C.2 narrow landscape and spoken-control recovery', () => {
         await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
       ).toBeLessThanOrEqual(1);
       await page.screenshot({
-        path: testInfo.outputPath('c23c-landscape-' + viewport.width + '.png'),
+        path: testInfo.outputPath(`c23c-native-${viewport.width}x${viewport.height}.png`),
         fullPage: true,
       });
+      const chest = portrait.locator('[data-crystalarium-action="storage-toggle"]');
+      await chest.tap();
+      const chamber = portrait.getByRole('dialog', { name: 'Storage Chamber' });
+      const slots = chamber.locator('.crystalarium-portrait-shelf-slots button');
+      await expect(slots).toHaveCount(12);
+      const unreachableSlots = await slots.evaluateAll((buttons) =>
+        buttons.flatMap((button, index) => {
+          const bounds = button.getBoundingClientRect();
+          const centre = document.elementFromPoint(
+            bounds.left + bounds.width / 2,
+            bounds.top + bounds.height / 2,
+          );
+          const usable = bounds.width >= 48 && bounds.height >= 48 && button.contains(centre);
+          return usable ? [] : [index + 1];
+        }),
+      );
+      expect(unreachableSlots).toEqual([]);
+      await slots.last().tap();
+      const saved = await page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+        SANDBOX_KEY,
+      );
+      expect(saved.shelf[11]).toBeNull();
+      expect(saved.cells[2]).toEqual({ family: 'low', tier: 1 });
+      await chest.tap();
+      await expect(chamber).toBeHidden();
       await portrait.locator('[data-crystalarium-action="exit"]').click();
       await waitForScene(page, 'JustGamesScene');
     });

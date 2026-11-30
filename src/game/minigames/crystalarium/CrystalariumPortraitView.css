@@ -849,8 +849,12 @@
 @media (max-width: 700px) {
   .crystalarium-portrait-shelf.is-open {
     z-index: 20;
-    max-height: min(78dvh, 450px);
-    overflow: hidden;
+    max-height: min(
+      450px,
+      calc(100dvh - max(9px, env(safe-area-inset-top)) - max(9px, env(safe-area-inset-bottom)))
+    );
+    overflow: hidden auto;
+    overscroll-behavior: contain;
     padding: 12px;
     border-color: #f1d99b;
     box-shadow: 0 0 0 100vmax rgb(4 14 34 / 75%);
@@ -858,6 +862,8 @@
 
   .crystalarium-portrait-shelf-slots {
     display: grid;
+    width: min(100%, 400px);
+    justify-self: center;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
   }
@@ -1005,5 +1011,8 @@
   }
   .crystalarium-portrait-guide {
     order: 4;
+  }
+  .crystalarium-portrait-shelf-slots {
+    width: min(100%, 245px);
   }
 }
