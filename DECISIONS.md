@@ -325,3 +325,12 @@ Status: Accepted, 2026-10-15.
 The user explicitly closed ENG-WP3.3 as an evaluated decision: retain original static-six Chromium, do not merge the eight-way experiment or continue with ten/twelve shards without evidence of worthwhile end-to-end gain. Existing observability, test lifecycle/contract integrity and complete independent coverage must remain. A full green eight-way canary completed in 14m20s versus an unpaired six-manifest 14m48s, with higher Chromium runner occupancy, insufficient for activation.
 
 **Hard preventative caveat:** monthly engineering review, recorded quarterly review (first 15 January 2027), and an immediate early assessment when 374 discovered test identities, 3/5 full clean runs at 25+ minutes, 3/10 full qualification runs requiring retry, a reproducible deterministic gate blocker, or 3/5 clean Tier 4 jobs at 15+ minutes. See `AGENTS.md`, `TESTING.md` and [CI-health review issue #320](https://github.com/tametheboardgame/unicorn-valley/issues/320). The thresholds trigger review and root-cause action, not an automatic performance optimisation, test relaxation or preview blockage.
+
+
+## UV-D031 - Finish the existing game before expansion
+
+Accepted 30 November 2026 by David. The completion baseline is the playable content on `main` at `1d8398035ec6a960a30e2b17d7ebbc2cd95fd49e`. Focus all product streams on making that game coherent, reliable and enjoyable. Reuse existing characters, quests, clues, activities and rewards to connect dangling story hooks. Preserve free exploration and optional activities.
+
+Every lock on existing content needs a real, discoverable unlock and a persistent outcome. A closed future-area gate or sign may remain or be added to the current world when it clearly communicates a future route. Future destinations and any quest promising access to them remain deferred. Candyland and the western Glade gate are existing examples to audit for clarity.
+
+Pause unshipped expansion, including Candyland, Crystal Checkers, the next ten Story House titles, new Pond Leap modes or courses, and racing expansion. Keep existing books, games, races, worlds and interiors in the completion scope. Existing Crystalarium responsive and long-play remediation can proceed through its established gates. The [progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) supplies the repair backlog before integrated qualification and the existing tablet replay. Resuming expansion requires David's explicit acceptance of the current game and authorisation of the next expansion.

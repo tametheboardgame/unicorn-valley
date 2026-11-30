@@ -1,5 +1,11 @@
 # Operating Roadmap
 
+## Finish the existing game before expansion
+
+David's 30 November 2026 direction governs the roadmaps below. Finish the playable game through the C23B baseline, including quest and unlock continuity, area polish, existing race and mini-game journeys, the current Story House library and touch/save reliability. Expansion proposals remain on hold, including new Pond Leap modes, the next ten books, Crystal Checkers, racing expansion and Candyland. Future gates can stay or be added as clearly closed boundaries.
+
+Start with the [existing-game progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) and continue the existing Crystalarium C23C/C24 polish through its acceptance gates. Fix verified gaps through bounded packages, then perform WP19I integrated qualification, WP18H tablet replay and WP17 readiness review. David's explicit acceptance of the current game is required before any future expansion can be authorised. [Decision UV-D031](DECISIONS.md#uv-d031---finish-the-existing-game-before-expansion).
+
 ## 2026-09-08 approved remediation plan
 
 WP19B was human-approved and merged as `c2d98ae` on 9 September 2026; its merge-SHA-bound production smoke passed in Actions `34356744951`. WP19C was subsequently human-approved, merged through PR #163 and released to production. WP19D is complete, human-approved, merged and released; later WP19 remediation has progressed through the completed audio programme. David’s mild observation that some places appear to have two path layers is explicitly owned by the post-H0 area-by-area final polish programme rather than a generic final graphics pass.
@@ -241,7 +247,7 @@ Each title uses its own manuscript/rights, character-anchor, illustration-batch,
 
 ### R6.5-WP19H1+ - Open-Ended Area-by-Area Final Polish Programme
 
-State: **active; H1 = Moonflower Glade complete, H2 = Moonflower Cottage complete, H3 = Sunbeam Village active; H3.11.5 Rosehip, H3.11.6 Bluebell and H3.11.7 Sunpetal are human-approved. H3.11.8 is now the active exterior detail/finishing pass and begins with David-led requirements gathering. Candyland is deferred to a dedicated late H1+ theme-park package after the other area passes and before WP19I.**
+State: **active; H1 = Moonflower Glade complete, H2 = Moonflower Cottage complete, H3 = Sunbeam Village active; H3.11.5 Rosehip, H3.11.6 Bluebell and H3.11.7 Sunpetal are human-approved. H3.11.8 is now the active exterior detail/finishing pass and begins with David-led requirements gathering. Candyland is deferred under UV-D031 until the existing game is complete and a separate expansion is authorised.**
 
 The earlier fixed `H1-H13` area inventory is superseded by this section. There is **no predetermined upper H number**. The programme continues for as many independently useful area, subarea or interior passes as David chooses before integrated qualification. Interiors may receive their own H number when they warrant an independent review rather than being forced into a parent-area package.
 
@@ -259,7 +265,7 @@ Operating rules for H1+:
 - **H numbers are assigned sequentially only when David chooses the next review area.** Do not pre-assign future H numbers to locations.
 - **R6.5-WP19H1 - Moonflower Glade is complete and human-approved.**
 - **R6.5-WP19H2 - Moonflower Cottage & Home Customisation is complete, fully qualified and deployed to production.**
-- **Current package: R6.5-WP19H3 - Sunbeam Village Final Polish.** H3.1-H3.10 and H3.11.1-H3.11.7, including the inserted R1-R4 remediation/engineering work, have reached their documented acceptance points. **H3.11.8 - Sunbeam Village exterior detail and finishing pass** is active and starts with a fresh David-led requirements-gathering pass before assistant analysis, planning or implementation. H3.11.9 interior population/local life, H3.11.10 final local cohesion and H3.12 wider presence coherence remain next. Candyland is no longer part of H3.11 and is reserved as a dedicated late H1+ multi-block theme-park package immediately before WP19I.
+- **Current package: R6.5-WP19H3 - Sunbeam Village Final Polish.** H3.1-H3.10 and H3.11.1-H3.11.7, including the inserted R1-R4 remediation/engineering work, have reached their documented acceptance points. **H3.11.8 - Sunbeam Village exterior detail and finishing pass** is active and starts with a fresh David-led requirements-gathering pass before assistant analysis, planning or implementation. H3.11.9 interior population/local life, H3.11.10 final local cohesion and H3.12 wider presence coherence remain next. The current Candyland boundary is included in the gate-clarity review. The destination is deferred under UV-D031.
 - Future H numbers remain deliberately unassigned until David selects each next review area.
 - There is **no H13 cap**. Continue H numbering until David decides the playable world, meaningful subareas and relevant interiors have received the required final passes.
 - An area is a review lens, not an excuse to duplicate shared code. Any broadly applicable improvement discovered during an H package should be made at the correct shared owner and then validated against affected areas.
@@ -412,19 +418,15 @@ The concrete first-pass findings include the 1,220 × 690 semi-transparent recta
 
 **Numbering contract:** the final consolidation, responsive regression, hardening, documentation and integrated H3 qualification slice remains deliberately unnumbered. It receives the next unused H3 number only after David explicitly confirms that substantive Sunbeam Village work is complete.
 
-### Deferred final H1+ package - Candyland Theme Park Expansion
+### Future expansion - Candyland Theme Park
 
-State: **deferred until every other selected area-polish package is complete; mandatory before WP19I**.
-
-Candyland is intentionally no longer part of Sunbeam H3.11.8. It is expected to be a substantial, multi-block theme-park build rather than a small southern-content treatment. Its final sequential H-number will be assigned only when the preceding area passes are complete, preserving the open-ended H1+ numbering contract.
-
-The future Candyland programme must include a proper in-world quest/progression path that unlocks park access. Until that package begins, preserve the approved Sunbeam `OPENING SOON` gate and do not expose the finished park by default.
+Candyland remains a proposed multi-block theme park under UV-D031. Its existing Sunbeam gate is a closed future boundary. A future Candyland package will own the playable destination and its in-world unlock quest after David accepts the existing game and authorises expansion.
 
 ### R6.5-WP19I - Integrated Qualification
 
 State: **approved, but blocked until David has completed and accepted the full open-ended H1+ area-polish programme**.
 
-WP19I remains the whole-game technical qualification package. It must run only after the audio work, H0/H0.5 architecture and title gates, every normal H-number area final-pass package David chooses, and the final deferred Candyland Theme Park Expansion package have been accepted, so qualification measures the actual intended R6.5 release candidate rather than a pre-polish build.
+WP19I remains the whole-game technical qualification package. It must run only after the audio work, H0/H0.5 architecture and title gates, every normal H-number area final-pass package David chooses, and the current-game quest and unlock remediation have been accepted, so qualification measures the finished existing-game release candidate. Candyland and other proposed expansions are outside this dependency chain.
 
 ### Known open defect outside WP18K
 
@@ -440,7 +442,7 @@ Run another substantially unguided daughter playthrough on the Galaxy Tab S8 aft
 
 ### Dependency chain
 
-`WP17 evidence -> WP18A-G complete -> WP18I/J approved -> WP19A accepted -> WP18K complete -> WP19B complete -> WP19C complete -> WP19D complete -> WP19E -> WP19F -> WP19G -> WP19H complete -> WP19H0 A-K complete -> WP19H0.5 complete -> WP19H1+ sequential user-selected area final passes -> final Candyland Theme Park Expansion H-package -> WP19I qualification -> WP18H human replay -> WP17 explicit readiness decision -> R7`
+`WP17 evidence -> WP18A-G complete -> WP18I/J approved -> WP19A accepted -> WP18K complete -> WP19B complete -> WP19C complete -> WP19D complete -> WP19E -> WP19F -> WP19G -> WP19H complete -> WP19H0 A-K complete -> WP19H0.5 complete -> WP19H1+ sequential user-selected area final passes -> existing-game quest and unlock remediation -> WP19I qualification -> WP18H human replay -> WP17 explicit readiness decision -> R7`
 
 ## R6.6 - Optional Android Packaging
 

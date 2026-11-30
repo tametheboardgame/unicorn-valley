@@ -3,11 +3,11 @@
   "template_initialised": true,
   "project_id": "unicorn-valley",
   "display_name": "Unicorn Valley",
-  "phase": "R6.5 - C23B Crystalarium tablet portrait merged; C23C mobile, zoom and accessibility in progress",
-  "current_work_package": null,
-  "current_work_package_path": null,
+  "phase": "R6.5 - Existing-game completion and progression audit, C23B integrated",
+  "current_work_package": "R6.5-WP19-PROGRESSION-AUDIT",
+  "current_work_package_path": "docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md",
   "status": "in_progress",
-  "autonomy_state": "amber",
+  "autonomy_state": "green",
   "agent_state": "active",
   "branch": "main",
   "latest_commit": "1d8398035ec6a960a30e2b17d7ebbc2cd95fd49e",
@@ -21,6 +21,6 @@
   "night_shift_state": "not_configured",
   "chat_disposition": "keep",
   "delivery_mode": "pr_required",
-  "last_activity_at": "2026-11-04",
-  "updated_at": "2026-11-04"
+  "last_activity_at": "2026-11-30",
+  "updated_at": "2026-11-30"
 }

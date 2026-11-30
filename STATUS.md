@@ -1,6 +1,12 @@
 # Project Status
 
-Last updated: 2026-11-04
+Last updated: 2026-11-30
+
+## Current direction: finish the existing game
+
+- [UV-D031](DECISIONS.md#uv-d031---finish-the-existing-game-before-expansion) pauses expansion across the World, Just Games and Story House. The [progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) starts with the fresh Adventure route, existing quests and gate evidence. Finish through integrated qualification and an unguided tablet replay.
+- C23C [draft PR #346](https://github.com/tametheboardgame/unicorn-valley/pull/346) remains the active product polish. Its [latest exact-head CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/41803237474) cancelled the selected browser job and failed Merge Gate. The isolated engineering [trial #348](https://github.com/tametheboardgame/unicorn-valley/pull/348) passed ordinary CI, while its [dedicated selected-suite proof](https://github.com/tametheboardgame/unicorn-valley/actions/runs/41803470949) was cancelled. C23C's existing phone/zoom/accessibility scope and C24 tablet/long-play checks remain eligible.
+- Pause Story House expansion [#329](https://github.com/tametheboardgame/unicorn-valley/pull/329) and Pond Leap expansion [#289](https://github.com/tametheboardgame/unicorn-valley/pull/289). Preserve both drafts as future work. Candyland is removed from the dependency chain for WP19I, WP18H and WP17.
 
 ## Current integrated main: Crystalarium C23B accepted and merged
 
@@ -8,7 +14,7 @@ Last updated: 2026-11-04
 - **C23A touch and order-card polish** merged earlier through [PR #343](https://github.com/tametheboardgame/unicorn-valley/pull/343) at `7fa784e1785680aec9371bbc6eefb3913e9ffdbb` after fully green [CI #41340029772](https://github.com/tametheboardgame/unicorn-valley/actions/runs/41340029772). C23B added the board-first **portrait tablet** arrangement, full-width tools and horizontally swipeable multiple orders while preserving the accepted core and native phone view.
 - **Active World stage:** C23C phone, keyboard, zoom and accessibility polish under [issue #345](https://github.com/tametheboardgame/unicorn-valley/issues/345) and [draft PR #346](https://github.com/tametheboardgame/unicorn-valley/pull/346), isolated from the integration branch. Its staged Cloudflare *preview* and selected CI are independent of `main`. Child-first visual **Gate G** has **not** been released. C24 extended 50-order play and full child testing follow C23 acceptance, not before.
 - **CI health:** the Chromium static-six and protected tests remain mandatory. A possible selected-browser Tier 2 25-minute envelope pressure with the growing Crystalarium suite is tracked in [issue #347](https://github.com/tametheboardgame/unicorn-valley/issues/347), linked to the standing [CI review #320](https://github.com/tametheboardgame/unicorn-valley/issues/320). No skipped/regression checks, changed global shards, or relaxed timeouts are authorised by this observation.
-- **Stream boundaries and document responsibilities:** World C23C, Just Games and Story House retain their own branches and state. This checkpoint changes root documentation only; `AGENTS.md` and `TESTING.md` were reviewed and their existing protections remain sufficient. `PROJECT_STATE.json` records the verified integrated baseline, not a speculative feature PR commit. Production publication remains separately gated.
+- The product branches retain their independent stream state. `PROJECT_STATE.json` records the verified integrated baseline. Production publication remains separately gated.
 
 ## Previous integration checkpoint: Crystalarium C17–C21 pilot
 
@@ -17,7 +23,7 @@ Last updated: 2026-11-04
 
 - [World PR #337](https://github.com/tametheboardgame/unicorn-valley/pull/337) is **merged** into `main` at the verified integration SHA `d45acf0c76f819da70a554e10cbba9aadab7265f` (1 November 2026). The original short Grotto entrance melody remains separate. The illustrated **full Crystalarium merging game** is now in the production branch: 42 sockets, 50 staged Resonance Orders, direct merge/ready-card Offer, 12-slot Storage, Growth Potion and Brook Spring, Brook Wash one-drop refunds, and independent Just Games/world saves.
 - Authoritative [CI #41301379005](https://github.com/tametheboardgame/unicorn-valley/actions/runs/41301379005) **passed on the exact PR head `f6f2dfc` after a bounded retry**. Verified Tier 0, full unit, build/performance, whole-game smoke, all six Chromium shards, seven compatibility profiles and exact-head Merge Gate green; the initially failing unrelated R5 weather-key edge test succeeded on retry. **This is verified GitHub integration evidence, not independent verification that Cloudflare production deployment has completed.**
-- The owner approved releasing this **playable pilot** so his daughter can try it on a tablet before remaining polish. This is *not* completion or human tablet-UX acceptance of **C22** contextual spotlight/tutorial, **C23** responsive tablet/mobile and accessibility polish, or **C24** extended campaign/playtest hardening. These remain the next World tasks under the existing [C17–C24 staged roadmap](docs/work-packages/R6.5-WP19H6.9C17-C24-CRYSTALARIUM-ILLUSTRATED-REDESIGN-ROADMAP.md), beginning at C22 in a new independent World work-package branch.
+- At this pilot checkpoint, the next World tasks were the C22 tutorial, C23 responsive and accessibility polish, and C24 extended playtesting under the [C17–C24 staged roadmap](docs/work-packages/R6.5-WP19H6.9C17-C24-CRYSTALARIUM-ILLUSTRATED-REDESIGN-ROADMAP.md). C22 and C23A/B have since integrated.
 - Child pilot review should exercise Just Games → Crystalarium → Resonance Patterns, tap/drag matching crystals, Growth Potion/refill, Storage, offer-ready cards, Save/Continue, orientation and legibility. Record touch/layout issues under C23 without rewriting the accepted desktop UI. Cloudflare Pages is configured to deploy `main` automatically to [unicorn-valley.pages.dev](https://unicorn-valley.pages.dev/), but the live deployment SHA has not been independently verified in this checkpoint.
 - **Parallel safety:** No unrelated Story House, Mini Games or shared test architecture changes are included in this docs-only integration checkpoint; historic World and engineering checkpoints remain below.
 
