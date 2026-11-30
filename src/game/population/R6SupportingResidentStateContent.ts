@@ -1,14 +1,14 @@
 import {
+  MAPLE_CAKE_READY_FLAG,
+  TANSY_MAP_HUNT_ACTIVE_FLAG,
+  TANSY_MAP_RESTORED_FLAG,
+} from '../../content/r6VillageContent';
+import {
   BEACH_RACE_ROUTE_READY_FLAG,
   CORAL_SHELL_STORIES_ACTIVE_FLAG,
   CORAL_SHELL_STORIES_COMPLETE_FLAG,
   SKIPPER_WIND_STORY_ACTIVE_FLAG,
 } from '../../content/r65StarlightBeach';
-import {
-  MAPLE_CAKE_READY_FLAG,
-  TANSY_MAP_HUNT_ACTIVE_FLAG,
-  TANSY_MAP_RESTORED_FLAG,
-} from '../../content/r6VillageContent';
 import type {
   ResidentStoryAnchorDefinition,
   ResidentTalkVariant,
@@ -122,9 +122,9 @@ const BASE_RESIDENT_TALK_VARIANTS: Partial<
         worldFlags: [{ id: BEACH_RACE_ROUTE_READY_FLAG, value: true }],
       },
       lines: [
-        'The shoreline route board is up! It is still an idea, not a proper race yet, but the wind line is brilliant.',
+        'Shoreline Surge is ready! You can start at the shell marker on the east side of Star Dunes.',
         'The dune marker and Moonlit Point make a very wiggly pair. Exactly what I hoped for.',
-        'I am leaving the flags where they are so the Rainbow Run crew can see the route later.',
+        'I’m leaving the flags up so you can race again whenever you like.',
       ],
     },
     {
@@ -136,7 +136,7 @@ const BASE_RESIDENT_TALK_VARIANTS: Partial<
       lines: [
         'Start with the striped marker high in Star Dunes. It whistles when the breeze is right.',
         'If the dune marker points seaward, keep following the wind all the way to Moonlit Point.',
-        'This is route-testing, not racing. Looking around is part of the job.',
+        'Find both wind clues, then bring them back to my route sketch in Star Dunes.',
       ],
     },
   ],
