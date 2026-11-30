@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
+import { CRYSTAL_CASCADE_FINISHER_RIBBON_ITEM_ID } from '../../src/content/r5RaceContent';
+import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
 import { clickNamedObject, startScene, waitForNamedObject } from '../support/browserDiagnostics';
 import { CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
 import {
@@ -24,6 +26,7 @@ interface DiagnosticObject {
 interface DiagnosticScene {
   key: string;
   objects: DiagnosticObject[];
+  state?: { raceStarted: boolean };
 }
 
 interface DiagnosticSnapshot {
@@ -185,9 +188,10 @@ test('Crystal Cup Raceway explains a locked course and resumes at the saved hub'
   expect(player?.y).toBeCloseTo(CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach.y, 0);
 });
 
-test('an eligible Crystal Cup save launches Crystal Cascade and exits back to the hub', async ({
+test('an eligible Crystal Cup save can exit, finish and return from Crystal Cascade', async ({
   page,
 }) => {
+  test.setTimeout(75_000);
   const save = createDefaultSave();
   save.profile.name = 'Returning racer';
   save.profile.currentLocationId = CRYSTAL_CUP_HUB_LOCATION_ID;
@@ -214,6 +218,40 @@ test('an eligible Crystal Cup save launches Crystal Cascade and exits back to th
       expect.objectContaining({ text: expect.stringContaining('Crystal Cascade') }),
     ]),
   );
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForScene(page, hub);
+  await waitForNamedObject(page, hub, PLAYER_NAME);
+  await positionPlayer(page, hub, start.x, start.y);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForScene(page, 'RaceScene');
+  await page.waitForFunction(() => {
+    const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+      .__UNICORN_VALLEY_DIAGNOSTICS__;
+    return api?.snapshot().scenes.find(({ key }) => key === 'RaceScene')?.state?.raceStarted;
+  });
+
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  const result = await page.evaluate(
+    ({ key, raceId, ribbonId }) => {
+      const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+      return {
+        finish: saved.activities?.racesById[raceId]?.bestTimeMs,
+        ribbon: saved.inventory?.itemQuantities[ribbonId],
+      };
+    },
+    {
+      key: SAVE_STORAGE_KEY,
+      raceId: CRYSTAL_CASCADE_RACE_ID,
+      ribbonId: CRYSTAL_CASCADE_FINISHER_RIBBON_ITEM_ID,
+    },
+  );
+  expect(result.finish).toBeGreaterThan(0);
+  expect(result.ribbon).toBe(1);
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForScene(page, hub);
 });

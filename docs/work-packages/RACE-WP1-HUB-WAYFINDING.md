@@ -24,6 +24,7 @@ On 30 November 2026 David paused Crystalarium and authorised work on the existin
 
 ## Follow-up
 
-1. Verify the completed Crystal Cascade race's result, rewards and return to Crystal Cup. The first browser contract covers a returning eligible save, launch, voluntary exit and the Crystal Brook return.
-2. Verify Nova's first race and the Sunrise unlock through the actual quest hand-off. Check the regional Mooncap Trail and Shoreline Surge journeys against their progression records.
-3. Record any controls, result clarity, Cup or Just Games isolation problems before changing shared race behaviour. Keep independent slices in reviewable draft PRs.
+The local browser contracts cover the Brook entrance, locked clue, saved hub resume and Brook return. With a previously eligible save, they launch Crystal Cascade through the gate, exit and re-enter, finish the course with keyboard input, record the time and finisher ribbon, and return to the hub.
+
+1. Verify Nova's first race and the Sunrise unlock through the actual quest hand-off. Check the regional Mooncap Trail and Shoreline Surge journeys against their progression records.
+2. Record any controls, result clarity, Cup or Just Games isolation problems before changing shared race behaviour. Keep independent slices in reviewable draft PRs.
