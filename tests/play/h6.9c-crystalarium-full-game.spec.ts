@@ -1911,12 +1911,20 @@ test('C19 Storage offers twelve safe slots with one-tap return and accessible cl
   expect(restored.shelf[0]).toBeNull();
   expect(restored.cells[0]).toEqual({ family: 'low', tier: 0 });
 
-  await dialog.getByRole('button', { name: 'Close Storage' }).click();
+  const closeStorage = dialog.getByRole('button', { name: 'Close Storage' });
+  const closeBounds = await closeStorage.boundingBox();
+  const slotsBounds = await dialog
+    .getByRole('group', { name: 'Four by three crystal storage' })
+    .boundingBox();
+  if (!closeBounds || !slotsBounds)
+    throw new Error('Missing Storage controls after returning a crystal');
+  expect(closeBounds.y + closeBounds.height).toBeLessThanOrEqual(slotsBounds.y);
+  await closeStorage.click();
   await expect(dialog).toHaveCount(0);
   await expect(live.locator('[data-crystalarium-cell]')).toHaveCount(42);
   await live.locator('[data-crystalarium-action="storage"]').click();
   await expect(dialog).toContainText('0 / 12 slots used');
-  await dialog.getByRole('button', { name: 'Close Storage' }).click();
+  await closeStorage.click();
   await expect(dialog).toHaveCount(0);
 });
 
