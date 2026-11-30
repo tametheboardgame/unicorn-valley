@@ -1,9 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 const PLAYER_NAME = 'world-player-unicorn';
 
 interface DiagnosticObject {
   name: string;
+  text: string | null;
   x: number;
   y: number;
   visible: boolean;
@@ -141,4 +142,30 @@ test('Moonflower Glade and Sunbeam Village gateways cross automatically without 
   expect(position.y).toBeCloseTo(900, 0);
   await page.waitForTimeout(450);
   expect((await snapshot(page)).activeScenes).toContain('MoonflowerGladeScene');
+});
+
+test('the Old Garden Gate tells the player that its path is closed for now', async ({ page }) => {
+  await seedIntroducedPip(page);
+  await page.goto('/?scene=glade&diagnostics=1');
+  await waitForScene(page, 'MoonflowerGladeScene');
+
+  await setPlayerPosition(page, 'MoonflowerGladeScene', 315, 900);
+  await expect
+    .poll(async () => {
+      const glade = (await snapshot(page)).scenes.find(({ key }) => key === 'MoonflowerGladeScene');
+      return glade?.objects.find(
+        ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+      )?.text;
+    })
+    .toBe('Check gate');
+
+  await page.keyboard.press('KeyE');
+  await expect
+    .poll(async () => {
+      const glade = (await snapshot(page)).scenes.find(({ key }) => key === 'MoonflowerGladeScene');
+      return glade?.objects.find(
+        ({ name, visible }) => name === 'world-feedback-reaction-text' && visible,
+      )?.text;
+    })
+    .toContain("This path is closed for now. There's more to explore in the Glade.");
 });
