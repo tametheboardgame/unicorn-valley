@@ -7,7 +7,7 @@ depends_on: []
 parallel_safe: true
 human_gate: none
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Existing Adventure and Just Games racing baseline, hub access, progression and touch controls
 ---
 
