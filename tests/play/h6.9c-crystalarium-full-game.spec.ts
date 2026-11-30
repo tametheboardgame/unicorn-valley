@@ -805,6 +805,246 @@ test.describe('H6.9C narrow portrait touch acceptance', () => {
   });
 });
 
+test.describe('C23C.1 narrow portrait zoom and keyboard parity', () => {
+  test.use({ hasTouch: false });
+
+  for (const viewport of [
+    { width: 640, height: 900 },
+    { width: 390, height: 844 },
+    { width: 320, height: 700 },
+  ]) {
+    test(`uses the keyboard-accessible native board at ${viewport.width}x${viewport.height} without touch`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await enterResonanceGarden(page, false, true, {
+        ...createCrystalariumFullState(),
+        completed: 8,
+      });
+      const portrait = page.locator('[data-crystalarium-portrait="true"]');
+      await expect(portrait).toBeVisible();
+      await expect(page.locator('[data-crystalarium-live="true"]')).toBeHidden();
+      await expect(portrait.locator('[data-crystalarium-cell]')).toHaveCount(42);
+      const board = portrait.getByRole('region', { name: /Crystal board\. Use arrow keys/i });
+      await expect(board).toHaveAttribute('tabindex', '0');
+      await expect(board).toHaveAttribute('aria-describedby', 'crystalarium-board-horizontal-help');
+      const cell = portrait.locator('[data-crystalarium-cell="0"]');
+      const bounds = await cell.boundingBox();
+      expect(bounds?.width).toBeGreaterThanOrEqual(48);
+      expect(bounds?.height).toBeGreaterThanOrEqual(48);
+      const boardOverflows = await board.evaluate((node) => node.scrollWidth > node.clientWidth);
+      await board.focus();
+      await page.keyboard.press('ArrowRight');
+      if (boardOverflows) {
+        await expect.poll(() => board.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0);
+        await page.keyboard.press('ArrowLeft');
+        await expect.poll(() => board.evaluate((node) => node.scrollLeft)).toBe(0);
+      } else {
+        expect(await board.evaluate((node) => node.scrollLeft)).toBe(0);
+      }
+      await portrait.locator('[data-crystalarium-menu="pattern"]').click();
+      const rail = portrait.getByRole('region', { name: /Other active Resonance Orders/i });
+      await expect(rail).toHaveAttribute('tabindex', '0');
+      await rail.focus();
+      const railBefore = await rail.evaluate((node) => node.scrollLeft);
+      const railOverflows = await rail.evaluate((node) => node.scrollWidth > node.clientWidth);
+      await page.keyboard.press('ArrowRight');
+      if (railOverflows) {
+        await expect
+          .poll(() => rail.evaluate((node) => node.scrollLeft))
+          .toBeGreaterThan(railBefore);
+      } else {
+        expect(await rail.evaluate((node) => node.scrollLeft)).toBe(railBefore);
+      }
+      await page.keyboard.press('Escape');
+      await expect(portrait.locator('.crystalarium-portrait-menu-panel')).toBeHidden();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+      await portrait.locator('[data-crystalarium-action="exit"]').click();
+      await waitForScene(page, 'JustGamesScene');
+    });
+  }
+
+  test('keyboard-zoom portrait rotation retains one canonical Crystalarium save', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 640, height: 900 });
+    await enterResonanceGarden(page, false, true);
+    const portrait = page.locator('[data-crystalarium-portrait="true"]');
+    await expect(portrait).toBeVisible();
+    await portrait.locator('[data-crystalarium-cell="0"]').click();
+    const before = await page.evaluate((key) => localStorage.getItem(key), SANDBOX_KEY);
+    await page.setViewportSize({ width: 900, height: 640 });
+    await expect(page.locator('[data-crystalarium-live="true"]')).toBeVisible();
+    await page.setViewportSize({ width: 640, height: 900 });
+    await expect(portrait).toBeVisible();
+    expect(await page.evaluate((key) => localStorage.getItem(key), SANDBOX_KEY)).toBe(before);
+  });
+});
+
+test.describe('C23C.2 narrow landscape and spoken-control recovery', () => {
+  test.use({ hasTouch: true });
+
+  for (const viewport of [
+    { width: 640, height: 360 },
+    { width: 568, height: 320 },
+    { width: 640, height: 900 },
+  ]) {
+    test(`keeps the board and all Storage slots usable at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }, testInfo) => {
+      await page.setViewportSize(viewport);
+      const seed = readCrystalariumPotion({
+        ...createCrystalariumFullState(),
+        completed: 8,
+      });
+      if (!seed) throw new Error('Native Storage seed did not validate');
+      const shelfContents = seed.shelf.map((piece, index) =>
+        index === 11 ? { family: 'low' as const, tier: 1 as const } : piece,
+      );
+      await enterResonanceGarden(page, false, true, { ...seed, shelf: shelfContents });
+      const portrait = page.locator('[data-crystalarium-portrait="true"]');
+      await expect(portrait).toBeVisible();
+      await expect(page.locator('[data-crystalarium-live="true"]')).toBeHidden();
+      await expect(portrait.locator('[data-crystalarium-cell]')).toHaveCount(42);
+      const first = await portrait.locator('[data-crystalarium-cell="0"]').boundingBox();
+      const shelf = await portrait.locator('.crystalarium-portrait-shelf').boundingBox();
+      if (!first || !shelf) throw new Error('Missing native board or shelf');
+      expect(first.width).toBeGreaterThanOrEqual(48);
+      expect(first.height).toBeGreaterThanOrEqual(48);
+      expect(first.y + first.height).toBeLessThan(shelf.y);
+      await expect(portrait.locator('[data-crystalarium-action="exit"]')).toBeEnabled();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      ).toBeLessThanOrEqual(1);
+      await page.screenshot({
+        path: testInfo.outputPath(`c23c-native-${viewport.width}x${viewport.height}.png`),
+        fullPage: true,
+      });
+      const chest = portrait.locator('[data-crystalarium-action="storage-toggle"]');
+      await chest.tap();
+      const chamber = portrait.getByRole('dialog', { name: 'Storage Chamber' });
+      const slots = chamber.locator('.crystalarium-portrait-shelf-slots button');
+      await expect(slots).toHaveCount(12);
+      const unreachableSlots = await slots.evaluateAll((buttons) =>
+        buttons.flatMap((button, index) => {
+          const bounds = button.getBoundingClientRect();
+          const centre = document.elementFromPoint(
+            bounds.left + bounds.width / 2,
+            bounds.top + bounds.height / 2,
+          );
+          const usable = bounds.width >= 48 && bounds.height >= 48 && button.contains(centre);
+          return usable ? [] : [index + 1];
+        }),
+      );
+      expect(unreachableSlots).toEqual([]);
+      await slots.last().tap();
+      const saved = await page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+        SANDBOX_KEY,
+      );
+      expect(saved.shelf[11]).toBeNull();
+      expect(saved.cells[2]).toEqual({ family: 'low', tier: 1 });
+      await chest.tap();
+      await expect(chamber).toBeHidden();
+      await portrait.locator('[data-crystalarium-action="exit"]').click();
+      await waitForScene(page, 'JustGamesScene');
+    });
+  }
+
+  test('Storage Escape returns focus to the real chest and readiness is spoken', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await enterResonanceGarden(page, false, true, {
+      ...createCrystalariumFullState(),
+      completed: 8,
+    });
+    const portrait = page.locator('[data-crystalarium-portrait="true"]');
+    const chest = portrait.locator('[data-crystalarium-action="storage-toggle"]');
+    await chest.click();
+    await expect(portrait.getByRole('dialog', { name: 'Storage Chamber' })).toBeVisible();
+    await expect(portrait.locator('.crystalarium-portrait-shelf-slots button')).toHaveCount(12);
+    await page.keyboard.press('Escape');
+    await expect(portrait.getByRole('region', { name: 'Storage Chest' })).toBeVisible();
+    await expect(chest).toBeFocused();
+    await portrait.locator('[data-crystalarium-menu="pattern"]').click();
+    const rail = portrait.getByRole('region', { name: /Other active Resonance Orders/i });
+    await expect(rail).toBeVisible();
+    await expect(rail.locator('button').first()).toHaveAttribute(
+      'aria-label',
+      /Resonance Order: .* (ready to offer|in progress)/i,
+    );
+    await expect(portrait.getByRole('status')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(portrait.locator('.crystalarium-portrait-menu-panel')).toBeHidden();
+  });
+});
+
+test.describe('C23C.3 accessible viewport and visual-audit evidence', () => {
+  test.use({ hasTouch: true });
+
+  test('preserves refill, safe-area bounds, contrast and saves across phone, landscape and tablet', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const seed = readCrystalariumPotion({ ...createCrystalariumFullState(), completed: 8 });
+    if (!seed) throw new Error('C23C.3 portrait seed migration failed');
+    await enterResonanceGarden(page, false, true, { ...seed, potion: 0 });
+    const portrait = page.locator('[data-crystalarium-portrait="true"]');
+    await expect(portrait).toBeVisible();
+    await expect(portrait.locator('.crystalarium-portrait-potion')).toContainText('0 / 100');
+    await expect(portrait.locator('[data-crystalarium-cell]')).toHaveCount(42);
+    const shelfBounds = await portrait.locator('.crystalarium-portrait-shelf').boundingBox();
+    if (!shelfBounds) throw new Error('C23C.3 Storage Chest is missing');
+    expect(shelfBounds.x).toBeGreaterThanOrEqual(0);
+    expect(shelfBounds.x + shelfBounds.width).toBeLessThanOrEqual(391);
+    expect(shelfBounds.y + shelfBounds.height).toBeLessThanOrEqual(845);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+    ).toBeLessThanOrEqual(1);
+    await page.screenshot({
+      path: testInfo.outputPath('c23c-gate-g-390-portrait.png'),
+      fullPage: true,
+    });
+
+    await portrait.locator('[data-crystalarium-action="potion-refill"]').click();
+    await expect(portrait.locator('.crystalarium-portrait-potion')).toContainText('25 / 100');
+    const saved = await page.evaluate((key) => localStorage.getItem(key), SANDBOX_KEY);
+    await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'active' });
+    expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(
+      true,
+    );
+    expect(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)).toBe(true);
+    await expect(portrait.getByRole('status')).toBeVisible();
+    await page.screenshot({
+      path: testInfo.outputPath('c23c-gate-g-390-high-contrast.png'),
+      fullPage: true,
+    });
+
+    await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'none' });
+    await page.setViewportSize({ width: 640, height: 360 });
+    await expect(portrait).toBeVisible();
+    await expect(portrait.locator('[data-crystalarium-cell]')).toHaveCount(42);
+    await page.screenshot({
+      path: testInfo.outputPath('c23c-gate-g-640-landscape.png'),
+      fullPage: true,
+    });
+    await page.setViewportSize({ width: 768, height: 1024 });
+    const illustrated = page.locator('[data-crystalarium-live="true"]');
+    await expect(illustrated).toBeVisible();
+    await expect(illustrated.locator('[data-crystalarium-cell]')).toHaveCount(42);
+    await page.screenshot({
+      path: testInfo.outputPath('c23c-gate-g-768-tablet.png'),
+      fullPage: true,
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(portrait).toBeVisible();
+    expect(await page.evaluate((key) => localStorage.getItem(key), SANDBOX_KEY)).toBe(saved);
+  });
+});
+
 test.describe('H6.9C10 final-chapter 320px experience', () => {
   test.use({ viewport: { width: 320, height: 700 }, hasTouch: true });
 
@@ -1703,12 +1943,20 @@ test('C19 Storage offers twelve safe slots with one-tap return and accessible cl
   expect(restored.shelf[0]).toBeNull();
   expect(restored.cells[0]).toEqual({ family: 'low', tier: 0 });
 
-  await dialog.getByRole('button', { name: 'Close Storage' }).click();
+  const closeStorage = dialog.getByRole('button', { name: 'Close Storage' });
+  const closeBounds = await closeStorage.boundingBox();
+  const slotsBounds = await dialog
+    .getByRole('group', { name: 'Four by three crystal storage' })
+    .boundingBox();
+  if (!closeBounds || !slotsBounds)
+    throw new Error('Missing Storage controls after returning a crystal');
+  expect(closeBounds.y + closeBounds.height).toBeLessThanOrEqual(slotsBounds.y);
+  await closeStorage.click();
   await expect(dialog).toHaveCount(0);
   await expect(live.locator('[data-crystalarium-cell]')).toHaveCount(42);
   await live.locator('[data-crystalarium-action="storage"]').click();
   await expect(dialog).toContainText('0 / 12 slots used');
-  await dialog.getByRole('button', { name: 'Close Storage' }).click();
+  await closeStorage.click();
   await expect(dialog).toHaveCount(0);
 });
 

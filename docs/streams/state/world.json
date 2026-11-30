@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "R6.5-WP19H6.9C23",
-  "workPackagePath": "docs/work-packages/R6.5-WP19H6.9C17-C24-CRYSTALARIUM-ILLUSTRATED-REDESIGN-ROADMAP.md",
-  "branch": "agent/world-c23b-crystalarium-tablet-portrait",
-  "prNumber": 344,
-  "baseMainSha": "7fa784e1785680aec9371bbc6eefb3913e9ffdbb",
-  "updatedOn": "2026-11-03",
-  "note": "C23A PR #343 merged on main as 7fa784e1785680aec9371bbc6eefb3913e9ffdbb (full CI #41340029772 passed). C23B draft PR #344 at db3cf595fb35515bde3d4030ae23737de17e70c5 provides board-first illustrated tablet portrait with original wells beside board, tools below, full-width horizontally swiped orders and guide space; phone portrait and landscape unchanged, save/gameplay unmodified. On 3 Nov owner accepted SHA-bound Cloudflare preview 2f60b041 ('this is all good - carry on'). Draft browser run 41464307927 was cancelled externally with 78 tests passed, including all five new C23B geometry/rotation/tutorial cases, and no reported test failure; never treat cancelled run as final pass. Tier 0 and build passed on that exact draft head. Code, testing and stream documentation reviewed for final CI; PR #344 needs exact-head full qualification and separate merge decision. Remaining C23 320px/zoom/a11y and C24 child long-play unapproved. Root summaries must be reconciled in separate integration checkpoint."
+  "status": "unclaimed",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
+  "updatedOn": "2026-11-30",
+  "note": "C23C merged through PR #346 at d835e86fea29c377e4ea72656320a4de805ffbfc after protected CI #46439712951 passed on 12388ce. David approved the merge and live release on 30 November 2026. C24 extended play and release hardening, tracked in issue #355, are the next Crystalarium work."
 }
