@@ -224,10 +224,17 @@ export const questRoutes: readonly QuestRoute[] = [
   {
     id: 'quest:fern-fireflies-know-the-way',
     areas: ['Whispering Woods', 'Firefly Grove'],
-    start: 'Talk to Fern, then follow the fireflies beyond Lantern Clearing.',
+    start:
+      'Choose Listen with Fern at the patient fireflies, then follow the lights east into Firefly Grove.',
     outcome:
       'Opens the Grove early in the story. Find the friendly tree and the Grove’s lantern plant to leave a permanent light trail.',
-    sources: ['src/game/story/WoodsDepthStoryService.ts'],
+    evidence:
+      'Local Chromium verified the locked Grove, visible directions, the ordered tree and plant steps, one lantern reward and the permanent light trail after reload on [draft #352](https://github.com/tametheboardgame/unicorn-valley/pull/352).',
+    sources: [
+      'src/game/story/WoodsDepthStoryService.ts',
+      'src/game/world/WoodsDepthWorldManager.ts',
+      'src/game/scenes/FireflyGroveScene.ts',
+    ],
   },
   {
     id: 'quest:woods-tiny-tracks',
