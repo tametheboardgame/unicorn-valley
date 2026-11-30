@@ -6,8 +6,8 @@ import {
   WOODS_LIGHT_TRAIL_FLAG,
 } from '../../content/r6WhisperingWoodsDepthContent';
 import {
-  getBrowserAtmosphericTimeService,
   type AtmosphericTimeState,
+  getBrowserAtmosphericTimeService,
 } from '../atmosphere/AtmosphericTimeService';
 import { getBrowserMagicalWeatherService } from '../atmosphere/MagicalWeatherService';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
@@ -312,9 +312,8 @@ export class WoodsDepthWorldManager {
 
   private activateLightTrail(state: WoodsDepthState): void {
     if (this.story.followFernLightTrail()) {
-      this.showFeedback(
-        state,
-        'The patient fireflies line up from Lantern Clearing towards the hidden Grove. They stop beside a very old tree-shaped silhouette. 🌟',
+      getWorldFeedbackPresenter(state.scene).showGuidance(
+        'The fireflies lead east to Firefly Grove. Go inside and touch the bark of the old tree. 🌟',
       );
       state.scene.cameras.main.flash(80, 242, 247, 170, false);
       return;
