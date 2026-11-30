@@ -5,6 +5,7 @@ This is the operator-level validation contract. `docs/08-DEVELOPMENT.md`, `docs/
 ## Environment
 
 - Node.js 22 is the CI reference runtime.
+- Hosted browser execution jobs and deployment smoke use Ubuntu 24.04, which supports the pinned Playwright browsers. CI run [46393462615](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46393462615) showed that the rolling Ubuntu 26.04 runner could not install Chromium with Playwright 1.55.
 - npm is the package manager.
 - Use `npm ci` for clean automated runs.
 
