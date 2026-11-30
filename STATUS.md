@@ -14,7 +14,8 @@ Last updated: 2026-11-30
 
 - [Runner repair and progression checkpoint #341](https://github.com/tametheboardgame/unicorn-valley/pull/341) merged at `e8b8383dc874f06314d52060ae48e43c1a8a47f8` on 30 November 2026. Its [exact-head CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46405751888) passed all six Chromium shards, cross-browser compatibility, whole-game smoke, static, unit and build checks, and the Merge Gate.
 - The live game loaded the JavaScript bundle matching the merged build, showed all 17 titles in the Story House catalogue and returned to the menu. A fresh browser save opened Moonflower Glade, survived reload and returned to the Glade through Continue. Cloudflare's deployment SHA remains unverified.
-- The current package is the [existing-game progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md). The Old Garden Gate, quest library, Shoreline Surge, Woods quests and Coral Beachcombing drafts have been refreshed to the runner repair. Crystalarium C23C was refreshed on its own branch for browser qualification and a verified tablet preview.
+- The current package is the [existing-game progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md). The Old Garden Gate, quest library, Shoreline Surge, Woods quests and Coral Beachcombing drafts have been refreshed to the runner repair.
+- The [Crystalarium C23C preview](https://135bb54b.unicorn-valley.pages.dev/) is bound to `dd11ab08404485c356b170be6d93e8eecf848a28`. Just Games opened the playable board and the first tutorial action consumed one potion drop. The [browser run](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46415024368) and tablet acceptance are tracked separately.
 
 ## Accepted gameplay baseline: Crystalarium C23B
 
