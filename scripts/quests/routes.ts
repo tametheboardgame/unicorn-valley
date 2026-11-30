@@ -188,6 +188,8 @@ export const questRoutes: readonly QuestRoute[] = [
   },
   {
     id: 'quest:echo-crystal-song',
+    evidence:
+      'Chromium verified the sealed door, Echo conversation, melody, notes, chime reward and reload on a fresh quest state. The test positions the player at interactions.',
     areas: ['Crystal Brook', 'Crystal Grotto'],
     start:
       'Talk to Echo to reveal the chamber clue, then play the short opening melody at the door.',
@@ -200,6 +202,8 @@ export const questRoutes: readonly QuestRoute[] = [
   },
   {
     id: 'unlock:crystal-grotto',
+    evidence:
+      'Chromium verified that completing the world opening melody opens the arch and that the door flag survives reload.',
     title: 'Crystal Grotto door',
     kind: 'unlock',
     areas: ['Crystal Brook', 'Crystal Grotto'],
@@ -276,6 +280,8 @@ export const questRoutes: readonly QuestRoute[] = [
   },
   {
     id: 'quest:lumi-coral-light-found-sea',
+    evidence:
+      'Existing Chromium coverage passed the Beach-to-Woods follow-up and lasting Cove change from a prepared prerequisite save.',
     areas: ['Starlight Beach', 'Whispering Woods'],
     start: 'Inspect the unusual shell glimmer at Moonlit Point.',
     outcome:

@@ -359,7 +359,7 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 - **Start.** Talk to Echo to reveal the chamber clue, then play the short opening melody at the door.
 - **Outcome.** The opening melody gets you inside. Play the Low, Bright and Bell notes in order to finish Echo’s song and light the Grotto.
 - **Leads to** [Crystal Grotto door](#unlock-crystal-grotto)
-- **Evidence.** Source mapped. In-game route verification is open.
+- **Evidence.** Chromium verified the sealed door, Echo conversation, melody, notes, chime reward and reload on a fresh quest state. The test positions the player at interactions.
 - **Source** [CrystalGrottoStoryService.ts](../../src/game/story/CrystalGrottoStoryService.ts) · [CrystalariumWorldOutcome.ts](../../src/game/minigames/crystalarium/CrystalariumWorldOutcome.ts)
 
 **Engine steps in order**
@@ -384,7 +384,7 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 - **Outcome.** Finish the short Crystalarium opening melody to open the Grotto. Earlier compatible adventure saves can retain access through legacy evidence.
 - **Prerequisites**
   - [Echo and the Crystal Song](#quest-echo-crystal-song). Reach the opening-melody step. The remaining notes are inside.
-- **Evidence.** Source mapped. In-game route verification is open.
+- **Evidence.** Chromium verified that completing the world opening melody opens the arch and that the door flag survives reload.
 - **Source** [CrystalBrookDepthWorldManager.ts](../../src/game/world/CrystalBrookDepthWorldManager.ts) · [CrystalariumGrottoGate.ts](../../src/game/minigames/crystalarium/CrystalariumGrottoGate.ts)
 
 <a name="quest-fern-fireflies-know-the-way"></a>
@@ -502,7 +502,7 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 - **Prerequisites**
   - [Coral and the Shells With Stories](#quest-coral-shells-with-stories). Complete Coral’s shell story.
   - [Lumi and the Starwell](#story-lumi-and-the-starwell). Reveal the Starwell and introduce yourself to Lumi.
-- **Evidence.** Source mapped. In-game route verification is open.
+- **Evidence.** Existing Chromium coverage passed the Beach-to-Woods follow-up and lasting Cove change from a prepared prerequisite save.
 - **Source** [CrossRegionFollowUpStoryService.ts](../../src/game/story/CrossRegionFollowUpStoryService.ts)
 
 **Engine steps in order**
