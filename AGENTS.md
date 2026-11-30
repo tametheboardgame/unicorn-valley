@@ -73,7 +73,7 @@ The main world, Just Games and Story House are **independent concurrent developm
 
 ## Existing-game completion gate (30 November 2026)
 
-Follow [UV-D031](DECISIONS.md#uv-d031---finish-the-existing-game-before-expansion) across World, Just Games and Story House. Use the playable content integrated through C23B as the scope baseline. Repair, connect and polish existing content. Suspend new areas, books, mini-games, modes and feature expansion, including expansion work already on a draft branch.
+Follow [UV-D031](DECISIONS.md#uv-d031---finish-the-existing-game-before-expansion) across World, Just Games and Story House. Use the playable content integrated through C23B as the scope baseline. Repair, connect and polish existing content. Suspend new areas, books and standalone mini-games, including expansion work already on a draft branch. Bounded modes may complete an existing mini-game when the audit identifies a distinct learning or replay need.
 
 Every quest presented to the player must have a discoverable start, a completable route and a clear outcome. Anything presented as locked in the current game must have an attainable unlock. Closed boundaries for future areas are permitted when they read as future routes without advertising a current task or reward.
 
