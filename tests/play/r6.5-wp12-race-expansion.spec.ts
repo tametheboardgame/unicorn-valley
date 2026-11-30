@@ -1,4 +1,18 @@
 import { expect, test, type Page } from '@playwright/test';
+import { SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
+import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
+import {
+  RAINBOW_CUP_COMPLETE_FLAG,
+  RAINBOW_CUP_PENNANT_ITEM_ID,
+} from '../../src/content/r65RaceExpansion';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import { RAINBOW_MEADOW_LOCATION_ID } from '../../src/game/world/RainbowMeadowMap';
+import {
+  RAINBOW_RUN_HUB_LAYOUT,
+  RAINBOW_RUN_HUB_LOCATION_ID,
+} from '../../src/game/world/RainbowRunHubMap';
+import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
 const PETAL_PARADE_RACE_ID = 'race-course:rainbow-meadow-petal-parade';
 const MOONCAP_TRAIL_RACE_ID = 'race-course:whispering-woods-mooncap-trail';
@@ -14,6 +28,7 @@ interface DiagnosticObject {
 interface DiagnosticScene {
   key: string;
   objects: DiagnosticObject[];
+  state?: { raceStarted?: boolean };
 }
 
 interface DiagnosticSnapshot {
@@ -189,4 +204,96 @@ test('WP12 Mooncap Trail visibly exposes its Root Hop shortcut route', async ({ 
   const race = await sceneSnapshot(page, 'RaceScene');
   expect(race.objects.some(({ text }) => text?.includes('ROOT HOP'))).toBe(true);
   expect(race.objects.some(({ text }) => text?.includes('Jump into the glowing route'))).toBe(true);
+});
+
+test('the Rainbow Cup board reopens after Sunrise Sprint and records the final finish', async ({
+  page,
+}) => {
+  test.setTimeout(75_000);
+  const hub = 'RainbowRunEntryScene';
+  const board = 'r6.5-wp12-rainbow-cup-overlay';
+  const save = createDefaultSave();
+  save.profile.name = 'Cup racer';
+  save.profile.currentLocationId = RAINBOW_RUN_HUB_LOCATION_ID;
+  for (const raceId of [
+    SUNRISE_SPRINT_RACE_ID,
+    PETAL_PARADE_RACE_ID,
+    MOONCAP_TRAIL_RACE_ID,
+    SHORELINE_SURGE_RACE_ID,
+  ]) {
+    save.activities.racesById[raceId] = { bestTimeMs: 18_000, ribbonIds: [] };
+  }
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await waitForDiagnostics(page);
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:rainbow-cup');
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  const { x, y } = RAINBOW_RUN_HUB_LAYOUT.cupBoard.approach;
+  await movePlayer(page, hub, x, y);
+  await expect
+    .poll(async () => {
+      return (await sceneSnapshot(page, hub)).objects.find(
+        (object) => object.name === 'exploration-tablet-hint' && object.visible,
+      )?.text;
+    })
+    .toBe('Rainbow Cup');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, hub, board);
+  const before = await sceneSnapshot(page, hub);
+  expect(before.objects.some(({ text }) => text === '4 of 5 finished. Every finish counts.')).toBe(
+    true,
+  );
+
+  await clickNamedObject(page, hub, `rainbow-cup-race:${SUNRISE_SPRINT_RACE_ID}`);
+  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, hub, board);
+
+  await clickNamedObject(page, hub, `rainbow-cup-race:${CRYSTAL_CASCADE_RACE_ID}`);
+  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+  await page.waitForFunction(() => {
+    const api = (
+      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    return api?.snapshot().scenes.find(({ key }) => key === 'RaceScene')?.state?.raceStarted;
+  });
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  const race = await sceneSnapshot(page, 'RaceScene');
+  expect(race.objects.find(({ name }) => name === 'race-finish-rewards')?.text).toContain(
+    'Rainbow Cup Pennant earned for your Cottage',
+  );
+  await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  await waitForNamedObject(page, hub, board);
+  const after = await sceneSnapshot(page, hub);
+  const crystalStatus = after.objects.find(
+    ({ name }) => name === `rainbow-cup-status:${CRYSTAL_CASCADE_RACE_ID}`,
+  );
+  expect(crystalStatus?.text).toContain('Best');
+  expect(after.objects.some(({ text }) => text?.includes('Rainbow Cup Complete!'))).toBe(true);
+
+  await clickNamedObject(page, hub, 'rainbow-cup-close');
+  await expect
+    .poll(async () => (await sceneSnapshot(page, hub)).objects.some(({ name }) => name === board))
+    .toBe(false);
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, 'RainbowMeadowScene', 'world-player-unicorn');
+  await page.reload();
+  const continuedSave = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+    SAVE_STORAGE_KEY,
+  );
+  expect(continuedSave.profile.currentLocationId).toBe(RAINBOW_MEADOW_LOCATION_ID);
+  expect(continuedSave.world.flags[RAINBOW_CUP_COMPLETE_FLAG]).toBe(true);
+  expect(continuedSave.inventory.itemQuantities[RAINBOW_CUP_PENNANT_ITEM_ID]).toBe(1);
 });

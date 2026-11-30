@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { itemRegistry } from '../../content/registries';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
@@ -35,12 +36,7 @@ import {
   type RaceSpeedStreak,
   updateRaceSpeedStreaks,
 } from '../racing/RacePresentation';
-import {
-  RAINBOW_RUN_FINISHER_RIBBON_ID,
-  RAINBOW_RUN_PODIUM_ROSETTE_ID,
-  applyRaceResultToSave,
-  type RaceRewardSummary,
-} from '../racing/RaceResults';
+import { applyRaceResultToSave, type RaceRewardSummary } from '../racing/RaceResults';
 import {
   createRaceRunState,
   stepRaceRun,
@@ -998,11 +994,9 @@ export class RaceScene extends Phaser.Scene {
             ...(reward.podiumBonusSparkles > 0
               ? [`🏆 +${reward.podiumBonusSparkles} Rainbow Sparkles for a podium finish`]
               : []),
-            ...(reward.newRibbonIds.includes(RAINBOW_RUN_FINISHER_RIBBON_ID)
-              ? ['🎀 New Finisher Ribbon • available to decorate your cottage']
-              : []),
-            ...(reward.newRibbonIds.includes(RAINBOW_RUN_PODIUM_ROSETTE_ID)
-              ? ['🏅 New Podium Rosette • available to decorate your cottage']
+            ...reward.newRewardItemIds.map((itemId) => `New: ${itemRegistry.get(itemId).name}`),
+            ...(reward.rainbowCupRewardItemId
+              ? ['🏆 Rainbow Cup Pennant earned for your Cottage!']
               : []),
           ]
         : ['Your race record has been saved.'];
@@ -1063,7 +1057,8 @@ export class RaceScene extends Phaser.Scene {
         wordWrap: { width: 740 },
       })
       .setOrigin(0.5)
-      .setAlpha(0);
+      .setAlpha(0)
+      .setName('race-finish-rewards');
     const sparkles = this.add
       .text(
         GAME_WIDTH / 2,

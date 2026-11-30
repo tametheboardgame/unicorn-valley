@@ -15,6 +15,7 @@ export function createRainbowCupOverlay(
 ): Phaser.GameObjects.Container {
   const events = getRainbowCupEventStates(save);
   const complete = isRainbowCupComplete(save);
+  const finishCount = events.filter((event) => event.completed).length;
   const children: Phaser.GameObjects.GameObject[] = [];
 
   children.push(
@@ -36,7 +37,7 @@ export function createRainbowCupOverlay(
         122,
         complete
           ? 'You finished every regular course. Every finish counted.'
-          : 'Finish all five courses. You never have to win for your finish to count.',
+          : `${finishCount} of ${events.length} finished. Every finish counts.`,
         {
           color: '#755e7d',
           fontFamily: 'system-ui, sans-serif',
@@ -64,26 +65,31 @@ export function createRainbowCupOverlay(
         fontSize: '16px',
         fontStyle: 'bold',
         lineSpacing: 4,
+        wordWrap: { width: 670 },
       })
-      .setOrigin(0, 0.5);
+      .setOrigin(0, 0.5)
+      .setName(`rainbow-cup-status:${event.courseId}`);
     children.push(row, text);
 
     if (!event.unlocked) {
       return;
     }
+    const buttonX = GAME_WIDTH / 2 + 277;
     const button = scene.add
-      .text(GAME_WIDTH / 2 + 315, y, event.completed ? 'Race again' : 'Race', {
+      .rectangle(buttonX, y, 156, 50, 0xffefb7, 1)
+      .setStrokeStyle(2, 0xb58bc0, 1)
+      .setInteractive({ useHandCursor: true })
+      .setName(`rainbow-cup-race:${event.courseId}`);
+    const buttonLabel = scene.add
+      .text(buttonX, y, event.completed ? 'Race again' : 'Race', {
         color: '#5c4668',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '16px',
         fontStyle: 'bold',
-        backgroundColor: '#ffefb7',
-        padding: { x: 12, y: 8 },
       })
-      .setOrigin(1, 0.5)
-      .setInteractive({ useHandCursor: true });
+      .setOrigin(0.5);
     button.on('pointerdown', () => onRaceSelected(event.courseId));
-    children.push(button);
+    children.push(button, buttonLabel);
   });
 
   if (complete) {
@@ -100,22 +106,25 @@ export function createRainbowCupOverlay(
   }
 
   const close = scene.add
+    .rectangle(GAME_WIDTH / 2, 645, 148, 50, 0xeee1f7, 1)
+    .setStrokeStyle(2, 0xb58bc0, 1)
+    .setInteractive({ useHandCursor: true })
+    .setName('rainbow-cup-close');
+  const closeLabel = scene.add
     .text(GAME_WIDTH / 2, 645, 'Close', {
       color: '#5c4668',
       fontFamily: 'system-ui, sans-serif',
       fontSize: '18px',
       fontStyle: 'bold',
-      backgroundColor: '#eee1f7',
-      padding: { x: 22, y: 9 },
     })
-    .setOrigin(0.5)
-    .setInteractive({ useHandCursor: true });
-  children.push(close);
+    .setOrigin(0.5);
+  children.push(close, closeLabel);
 
   const container = scene.add
     .container(0, 0, children)
     .setName('r6.5-wp12-rainbow-cup-overlay')
-    .setScrollFactor(0)
+    // Phaser hit-tests each interactive child against its own scroll factor.
+    .setScrollFactor(0, 0, true)
     .setDepth(20_500);
   close.on('pointerdown', () => {
     container.destroy(true);

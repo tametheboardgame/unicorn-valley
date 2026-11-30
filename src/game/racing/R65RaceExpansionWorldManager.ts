@@ -2,7 +2,6 @@ import Phaser from 'phaser';
 import {
   MOONCAP_TRAIL_RACE_ID,
   PETAL_PARADE_RACE_ID,
-  RAINBOW_CUP_COMPLETE_FLAG,
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
@@ -28,13 +27,8 @@ import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
 import { getActiveRaceCourse } from './RaceCourse';
 import { launchRainbowRunRace } from './RaceMiniGameAdapter';
 import type { RaceReturnSceneKey } from './RaceReturnContext';
-import {
-  createR65RacePresentation,
-  getR65RaceThemeIcon,
-  isR65ExpandedRace,
-} from './R65RacePresentation';
+import { createR65RacePresentation, isR65ExpandedRace } from './R65RacePresentation';
 import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
-import type { RaceRunState } from './RaceRun';
 
 type WorldSceneKey = RaceReturnSceneKey;
 type RaceLaunchMode = 'direct' | 'cup';
@@ -72,10 +66,6 @@ interface WorldSceneState {
 interface RaceLaunchContext {
   mode: RaceLaunchMode;
   originSceneKey: WorldSceneKey;
-}
-
-interface RaceSceneRuntime extends Phaser.Scene {
-  runState: RaceRunState;
 }
 
 const WORLD_SCENE_KEYS: readonly WorldSceneKey[] = [
@@ -167,7 +157,6 @@ export class R65RaceExpansionWorldManager {
   private launchContext: RaceLaunchContext | null = null;
   private raceWasActive = false;
   private raceTheme: Phaser.GameObjects.Container | null = null;
-  private raceFinishNote: Phaser.GameObjects.Text | null = null;
   private cupOverlay: Phaser.GameObjects.Container | null = null;
   private cupOverlayScene: Phaser.Scene | null = null;
   private reopenCupSceneKey: WorldSceneKey | null = null;
@@ -420,14 +409,12 @@ export class R65RaceExpansionWorldManager {
   private updateRacePresentationAndReturn(): void {
     const raceScene = this.game.scene.getScene('RaceScene');
     const course = getActiveRaceCourse();
-    const newRaceActive = raceScene?.scene.isActive() && isR65ExpandedRace(course.id);
-
-    if (newRaceActive && raceScene) {
-      this.raceWasActive = true;
-      this.ensureRacePresentation(raceScene, course.id);
-      const runtime = raceScene as RaceSceneRuntime;
-      if (runtime.runState?.movement.finished && !this.raceFinishNote?.active) {
-        this.createFinishNote(raceScene, course.id, course.name);
+    if (raceScene?.scene.isActive()) {
+      this.raceWasActive = this.launchContext !== null;
+      if (isR65ExpandedRace(course.id)) {
+        this.ensureRacePresentation(raceScene, course.id);
+      } else {
+        this.clearRacePresentation();
       }
       return;
     }
@@ -463,36 +450,9 @@ export class R65RaceExpansionWorldManager {
     this.raceTheme = createR65RacePresentation(scene, courseId);
   }
 
-  private createFinishNote(scene: Phaser.Scene, courseId: string, courseName: string): void {
-    const save = this.saveService.load() ?? this.saveService.createNewGame();
-    const cupComplete = save.world.flags[RAINBOW_CUP_COMPLETE_FLAG] === true;
-    this.raceFinishNote = scene.add
-      .text(
-        GAME_WIDTH / 2,
-        135,
-        cupComplete
-          ? '🏆 Rainbow Cup complete • your Pennant is waiting in the Cottage!'
-          : `${getR65RaceThemeIcon(courseId)} ${courseName} result saved • every finish counts`,
-        {
-          color: '#564b67',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '17px',
-          fontStyle: 'bold',
-          backgroundColor: '#fff9e8ee',
-          padding: { x: 12, y: 7 },
-        },
-      )
-      .setName('r6.5-wp12-race-finish-note')
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(230);
-  }
-
   private clearRacePresentation(): void {
     this.raceTheme?.destroy(true);
     this.raceTheme = null;
-    this.raceFinishNote?.destroy();
-    this.raceFinishNote = null;
   }
 
   private showFeedback(state: WorldSceneState, message: string): void {

@@ -50,10 +50,6 @@ export function isR65ExpandedRace(courseId: string): boolean {
   return courseId in THEMES;
 }
 
-export function getR65RaceThemeIcon(courseId: string): string {
-  return THEMES[courseId]?.icon ?? '🏁';
-}
-
 export function createR65RacePresentation(
   scene: Phaser.Scene,
   courseId: string,

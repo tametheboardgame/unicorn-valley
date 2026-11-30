@@ -1,4 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
+import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
+import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
+import { REGULAR_RACE_COURSE_IDS } from '../../src/game/racing/RaceCourse';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -151,3 +155,60 @@ test('H6.9C Crystalarium full-game pattern persists in Just Games without advent
   ).toBe(1);
   expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
 });
+
+for (const raceId of [CRYSTAL_CASCADE_RACE_ID, PETAL_PARADE_RACE_ID]) {
+  test(`Just Games finish for ${raceId} preserves the Adventure save`, async ({ page }) => {
+    test.setTimeout(75_000);
+    const save = createDefaultSave();
+    save.profile.name = 'Returning Adventure racer';
+    for (const finishedId of REGULAR_RACE_COURSE_IDS.filter((id) => id !== raceId)) {
+      save.activities.racesById[finishedId] = { bestTimeMs: 99_000, ribbonIds: [] };
+    }
+    await page.addInitScript(
+      ({ key, value }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+      },
+      { key: SAVE_KEY, value: save },
+    );
+    await openDiagnostics(page);
+    await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    const adventureStorage = () =>
+      page.evaluate((key) => {
+        return Object.fromEntries(
+          Object.keys(localStorage)
+            .filter((candidate) => candidate === key || candidate.startsWith(`${key}.`))
+            .map((candidate) => [candidate, localStorage.getItem(candidate)]),
+        );
+      }, SAVE_KEY);
+    const before = await adventureStorage();
+    expect(before[SAVE_KEY]).toBeTruthy();
+
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
+    await waitForNamedObject(page, 'JustGamesScene', `just-games-variant:${raceId}`);
+    await clickNamedObject(page, 'JustGamesScene', `just-games-variant:${raceId}`);
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+    await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+    await page.keyboard.down('ArrowRight');
+    try {
+      await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+    const race = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === 'RaceScene');
+    expect(race?.objects.find(({ name }) => name === 'race-finish-rewards')?.text).toContain(
+      'Practice only',
+    );
+    expect(race?.objects.some(({ text }) => /result saved|Pennant earned/i.test(text ?? ''))).toBe(
+      false,
+    );
+    await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+    await waitForScene(page, 'JustGamesScene');
+    expect(await adventureStorage()).toEqual(before);
+
+    await page.keyboard.press('Escape', { delay: 120 });
+    await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+    expect(await adventureStorage()).toEqual(before);
+  });
+}
