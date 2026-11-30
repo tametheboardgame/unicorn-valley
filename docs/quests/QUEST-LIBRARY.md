@@ -416,7 +416,7 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 - `quest:woods-tiny-tracks` · Quest · Whispering Woods
 - **Start.** Notice the tiny tracks and investigate the hollow log.
 - **Outcome.** Spot the little moss tail and complete the woodland encounter.
-- **Evidence.** Source mapped. In-game route verification is open.
+- **Evidence.** Local Chromium verified visible directions, an early visit to the ferns, all three discoveries and completion after reload on [draft #352](https://github.com/tametheboardgame/unicorn-valley/pull/352).
 - **Source** [WoodsDepthStoryService.ts](../../src/game/story/WoodsDepthStoryService.ts) · [WoodsDepthWorldManager.ts](../../src/game/world/WoodsDepthWorldManager.ts)
 
 **Engine steps in order**
@@ -478,7 +478,7 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 - **Start.** Talk to Skipper and follow the trail from the dune marker to Moonlit Point.
 - **Outcome.** Return to Skipper to receive the route card and unlock Shoreline Surge.
 - **Leads to** [Shoreline Surge](#unlock-shoreline-surge)
-- **Evidence.** Source mapped. In-game route verification is open.
+- **Evidence.** Local Chromium verified both clues, the hand-in and the saved race unlock on [draft #351](https://github.com/tametheboardgame/unicorn-valley/pull/351).
 - **Source** [StarlightBeachContentWorldManager.ts](../../src/game/story/StarlightBeachContentWorldManager.ts)
 
 **Engine steps in order**
@@ -570,7 +570,7 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 - **Prerequisites**
   - [Skipper and Follow the Wind](#quest-skipper-follow-the-wind). Earn the beach race route flag.
 - **Leads to** [Rainbow Cup](#unlock-rainbow-cup)
-- **Evidence.** Source mapped. In-game route verification is open.
+- **Evidence.** Local Chromium verified the locked hint, entry after Skipper’s quest and return to the beach on [draft #351](https://github.com/tametheboardgame/unicorn-valley/pull/351). A Cup-qualifying finish remains open.
 - **Source** [RainbowCup.ts](../../src/game/racing/RainbowCup.ts) · [R65RaceExpansionWorldManager.ts](../../src/game/racing/R65RaceExpansionWorldManager.ts)
 
 <a name="unlock-rainbow-cup"></a>

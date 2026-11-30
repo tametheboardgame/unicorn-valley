@@ -234,6 +234,8 @@ export const questRoutes: readonly QuestRoute[] = [
     areas: ['Whispering Woods'],
     start: 'Notice the tiny tracks and investigate the hollow log.',
     outcome: 'Spot the little moss tail and complete the woodland encounter.',
+    evidence:
+      'Local Chromium verified visible directions, an early visit to the ferns, all three discoveries and completion after reload on [draft #352](https://github.com/tametheboardgame/unicorn-valley/pull/352).',
     sources: [
       'src/game/story/WoodsDepthStoryService.ts',
       'src/game/world/WoodsDepthWorldManager.ts',
@@ -276,6 +278,8 @@ export const questRoutes: readonly QuestRoute[] = [
     areas: ['Starlight Beach'],
     start: 'Talk to Skipper and follow the trail from the dune marker to Moonlit Point.',
     outcome: 'Return to Skipper to receive the route card and unlock Shoreline Surge.',
+    evidence:
+      'Local Chromium verified both clues, the hand-in and the saved race unlock on [draft #351](https://github.com/tametheboardgame/unicorn-valley/pull/351).',
     sources: [beach],
   },
   {
@@ -343,6 +347,8 @@ export const questRoutes: readonly QuestRoute[] = [
     areas: ['Starlight Beach'],
     start: 'Use the shoreline race entry after Skipper’s route is ready.',
     outcome: 'Finish to register a Rainbow Cup result.',
+    evidence:
+      'Local Chromium verified the locked hint, entry after Skipper’s quest and return to the beach on [draft #351](https://github.com/tametheboardgame/unicorn-valley/pull/351). A Cup-qualifying finish remains open.',
     sources: [cup, 'src/game/racing/R65RaceExpansionWorldManager.ts'],
     requires: [
       { id: 'quest:skipper-follow-the-wind', condition: 'Earn the beach race route flag.' },
