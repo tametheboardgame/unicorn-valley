@@ -4,7 +4,7 @@
 
 David's 30 November 2026 direction governs the roadmaps below. Finish the playable game through the C23B baseline, including quest and unlock continuity, area polish, existing race and mini-game journeys, the current Story House library and touch/save reliability. Expansion proposals remain on hold, including the next ten books, Crystal Checkers, new racing courses and Candyland. Existing mini-games may gain bounded modes that address a specific teaching or replay gap. Future gates can stay or be added as clearly closed boundaries.
 
-Start with the [existing-game progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) and [quest and unlock library](https://github.com/tametheboardgame/unicorn-valley/pull/350). Audit the title and launch experience in parallel. Finish the outstanding playable areas, beginning with Whispering Woods and Starlight Beach, then review the existing races and hubs as one programme. Finish with refinement of the current non-racing mini-games. Crystalarium C23C/C24 may continue through its own gates. Close through WP19I integrated qualification, WP18H tablet replay and WP17 readiness review. David's explicit acceptance of the current game is required before any future expansion can be authorised. [Decision UV-D031](DECISIONS.md#uv-d031---finish-the-existing-game-before-expansion).
+Continue the [existing-game progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md), the [quest and unlock library](https://github.com/tametheboardgame/unicorn-valley/pull/350) and the title and launch review. Finish Crystalarium C23C/C24 through their existing gates, then give the consolidated racing programme priority. Keep outstanding area polish, including Whispering Woods and Starlight Beach, and refinement of current non-racing mini-games in scope. Close through WP19I integrated qualification, WP18H tablet replay and WP17 readiness review. David's explicit acceptance of the current game is required before any future expansion can be authorised. [Decision UV-D031](DECISIONS.md#uv-d031---finish-the-existing-game-before-expansion).
 
 ## 2026-09-08 approved remediation plan
 
@@ -48,20 +48,18 @@ Initial platform sequence: **MG-WP0 platform foundation -> MG-WP1 existing-game 
 
 **Canonical detailed roadmap:** [H6.9C11–C16 second-playtest staged specification](docs/work-packages/R6.5-WP19H6.9C11-C16-CRYSTALARIUM-SECOND-PLAYTEST-ROADMAP.md). Related [Crystal Brook H6 roadmap](docs/work-packages/R6.5-WP19H6-CRYSTAL-BROOK.md) and [H6.9C active work package](docs/work-packages/R6.5-WP19H6.9C-CRYSTALARIUM-FULL-GAME.md). MINIGAMES-ROADMAP.md deliberately remains untouched because Pond Leap PR #289 has independent changes there.
 
-## Consolidated Racing Programme — gated after exploration-area reviews
+## Consolidated Racing Programme
 
-**Decision approved 16 October 2026; global navigation recorded 22 October 2026.** Finish, review and accept the remaining exploration areas before expanding any race hub or the shared race system. Existing functional entry, return and unlock behaviour must be maintained and repaired only if regressed in an area review. In particular, **R6.5-WP19H5 Rainbow Run final area/race-hub pass and H6.6 Crystal Cup hub maturity are deferred**, not the next slice of their regions. **H6.7 Crystal Brook environment, residents and interaction remediation follows H6.5A.**
+The 16 October decision combined Rainbow Run H5, Crystal Cup H6.6 and MG-WP11 into one programme. The 30 November direction makes racing the next major gameplay priority after Crystalarium. Start inventory and baseline checks during close-out. Verify each affected approach, unlock and return before changing it, and carry outstanding area polish forward to WP19I.
 
-After all exploration areas are accepted, open one staged racing programme with joint World/Just Games coordination:
-
-- **RACE-WP0 — inventory and baseline:** inspect all existing race hubs, courses, race IDs, tutorial, progression, persistence and entry/return topology; record current tests and outstanding risks.
+- **RACE-WP0 — inventory and baseline:** [map current hubs, courses, progression, return routes and test evidence](docs/work-packages/RACE-WP0-INVENTORY-AND-BASELINE.md).
 - **RACE-WP1 — race hubs:** mature Rainbow Run, Crystal Cup and any other established hub under one coherent spatial, signage, accessibility and NPC presentation contract.
 - **RACE-WP2 — courses and controls:** review all five regular races and tutorial experience together, including gameplay balance, controls and consistent world-to-race transitions.
 - **RACE-WP3 — progression and outcomes:** assess championships, rewards, records, repeatability, accessibility and narrative progression without duplicating the race engine.
 - **RACE-WP4 — MG-WP11 coordination:** improve the existing registered Rainbow Run Racing mini-game in its canonical implementation and verify the Just Games launch/session/sandbox/return contract.
 - **RACE-WP5 — integrated acceptance:** check race hub → course → hub → world loops, all required tests, cross-browser responsiveness, player visuals, human approval and final close-out.
 
-These headings define **future planning boundaries**, not permission to begin work while area reviews are unfinished. See `docs/work-packages/R6.5-WP19H6-CRYSTAL-BROOK.md` under *Dedicated racing programme, after area reviews*.
+RACE-WP1 onwards follows Crystalarium close-out and the RACE-WP0 handoff. The programme covers the existing circuits and Nova tutorial under UV-D031. The [Crystal Brook H6 record](docs/work-packages/R6.5-WP19H6-CRYSTAL-BROOK.md#dedicated-racing-programme) retains the Crystal Cup scope.
 
 ## Completed releases
 
