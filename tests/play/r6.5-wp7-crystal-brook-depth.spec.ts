@@ -1,5 +1,8 @@
 import { expect, type Page, test } from '@playwright/test';
 import {
+  CRYSTAL_GROTTO_BELL_NOTE_DISCOVERY_ID,
+  CRYSTAL_GROTTO_BRIGHT_NOTE_DISCOVERY_ID,
+  CRYSTAL_GROTTO_LOW_NOTE_DISCOVERY_ID,
   CRYSTAL_GROTTO_OPEN_FLAG,
   ECHO_CRYSTAL_CHIME_ITEM_ID,
   ECHO_CRYSTAL_SONG_QUEST_ID,
@@ -7,6 +10,7 @@ import {
 import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
 import {
   clickNamedObject,
+  isNamedObjectVisible,
   setArcadeSpritePosition,
   waitForNamedObject,
   waitForScene,
@@ -15,6 +19,7 @@ import {
 interface DiagnosticObject {
   name: string;
   text: string | null;
+  visible: boolean;
   x: number;
   y: number;
 }
@@ -127,6 +132,14 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   const grotto = 'CrystalGrottoScene';
   const { x: doorX, y: archY } = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
   const doorY = archY - 65;
+  const holdKeyUntil = async (key: string, confirmed: () => Promise<void>) => {
+    await page.keyboard.down(key);
+    try {
+      await confirmed();
+    } finally {
+      await page.keyboard.up(key);
+    }
+  };
 
   await waitForDiagnostics(page);
   await startScene(page, brook);
@@ -146,26 +159,30 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
     ({ name }) => name === 'supporting-resident:resident:echo',
   );
   if (!echo) throw new Error('Echo’s resident is missing.');
-  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', echo.x - 65, echo.y);
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', echo.x - 35, echo.y);
   await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, brook)).objects.find(
-          ({ name }) => name === 'exploration-interaction-prompt-label',
-        )?.text,
-    )
-    .toBe('Talk');
-  await page.keyboard.press('KeyE');
-  await waitForNamedObject(page, brook, 'dialogue-production-panel');
-  await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, brook)).objects.find(
-          ({ name }) => name === 'dialogue-production-speaker-name',
-        )?.text,
-    )
-    .toBe('Echo');
-  await page.keyboard.press('Escape');
+    .poll(async () => {
+      const { objects } = await sceneSnapshot(page, brook);
+      return ['exploration-interaction-prompt-label', 'exploration-tablet-hint'].map(
+        (target) => objects.find(({ name, visible }) => name === target && visible)?.text,
+      );
+    })
+    .toEqual(['Talk', 'Echo']);
+  await holdKeyUntil('KeyE', async () => {
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, brook)).objects.find(
+            ({ name, visible }) => name === 'dialogue-production-speaker-name' && visible,
+          )?.text,
+      )
+      .toBe('Echo');
+  });
+  await holdKeyUntil('Escape', async () => {
+    await expect
+      .poll(() => isNamedObjectVisible(page, brook, 'dialogue-production-panel'))
+      .toBe(false);
+  });
 
   await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
   await expect
@@ -176,8 +193,7 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
         )?.text,
     )
     .toBe('Play opening melody');
-  await page.keyboard.press('KeyE');
-  await waitForScene(page, opening);
+  await holdKeyUntil('KeyE', () => waitForScene(page, opening));
   await waitForNamedObject(page, opening, 'crystalarium-cell:0');
   for (const index of [0, 5, 2, 4, 1, 6]) {
     await clickNamedObject(page, opening, `crystalarium-cell:${index}`);
@@ -195,8 +211,7 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
         )?.text,
     )
     .toBe('Go inside');
-  await page.keyboard.press('KeyE');
-  await waitForScene(page, grotto);
+  await holdKeyUntil('KeyE', () => waitForScene(page, grotto));
   const getStoryState = () =>
     page.evaluate(
       ({ flagId, questId, itemId }) => {
@@ -215,11 +230,11 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
     );
   await expect.poll(getStoryState).toEqual({ open: true, progress: 'active', chimes: 0 });
 
-  for (const [x, y] of [
-    [315, 365],
-    [650, 245],
-    [955, 390],
-  ]) {
+  for (const [x, y, discovery] of [
+    [315, 365, CRYSTAL_GROTTO_LOW_NOTE_DISCOVERY_ID],
+    [650, 245, CRYSTAL_GROTTO_BRIGHT_NOTE_DISCOVERY_ID],
+    [955, 390, CRYSTAL_GROTTO_BELL_NOTE_DISCOVERY_ID],
+  ] as const) {
     await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', x, y);
     await expect
       .poll(
@@ -229,7 +244,19 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
           )?.text,
       )
       .toBe('Tap gently');
-    await page.keyboard.press('KeyE');
+    await holdKeyUntil('KeyE', async () => {
+      await expect
+        .poll(() =>
+          page.evaluate(
+            (id) =>
+              JSON.parse(
+                localStorage.getItem('unicorn-valley.save') ?? '{}',
+              ).collections?.discoveryIds.includes(id),
+            discovery,
+          ),
+        )
+        .toBe(true);
+    });
   }
   await expect.poll(getStoryState).toEqual({ open: true, progress: 'completed', chimes: 1 });
 
