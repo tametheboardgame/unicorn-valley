@@ -14,6 +14,7 @@ import {
 import type { SecretDiscoveryDefinition } from '../../content/r4Secrets';
 import { SecretDiscoveryService } from '../discovery/SecretDiscoveryService';
 import { InventoryService } from '../inventory/InventoryService';
+import { isJustGamesOpen } from '../minigames/MiniGameSession';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -55,7 +56,9 @@ export class PebbleCollectionWorldManager {
   }
 
   private update(): void {
-    this.migrateLegacyCuriousPieces();
+    if (!isJustGamesOpen(this.game.scene)) {
+      this.migrateLegacyCuriousPieces();
+    }
     const scene = this.findActiveScene();
     if (!scene) {
       this.clearState();

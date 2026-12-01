@@ -37,4 +37,10 @@ The browser regression holds Enter from before the finish, then sends a fresh pr
 
 The new regression and ten existing Chromium racing checks passed locally. The existing checks cover pointer controls on the result panel, the fifth Cup finish and saved pennant, Mooncap Trail's return, and three practice finishes with and without an Adventure save. The 113 focused unit checks, type checking, formatting, changed-file lint, architecture, project-state validation, build, startup budget and static smoke also passed.
 
+## Adventure checkpoint isolation in Just Games
+
+A checkpoint that arrived while Just Games was open could be copied into the primary Adventure save during practice. The browser trace found both the race's appearance read and recurring world background loads that could repair storage. Practice racing now uses the existing save decoder without writes. The three traced background systems suspend their Adventure work while the Just Games catalogue is active or paused beneath a game. Normal Adventure reads still repair storage as before.
+
+The browser regression now opens Just Games before adding a checkpoint, plays and replays Petal Parade, then returns to the catalogue. The primary slot stays empty and the existing checkpoint stays byte-for-byte identical. Unit checks exercise read-only checkpoint, older-save and backup recovery followed by normal repair. All 905 unit checks passed, along with TypeScript, formatting, lint, architecture and project-state validation.
+
 Preserve the five existing courses, Nova's tutorial, save shape and progression rules. Physical tablet and preview acceptance remain open, followed by protected qualification and separate approval for merge and deployment.

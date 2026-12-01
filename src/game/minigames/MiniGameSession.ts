@@ -1,3 +1,4 @@
+import type Phaser from 'phaser';
 import { isSceneKey, type SceneKey } from '../scenes/SceneKeys';
 import {
   getMiniGameDefinition,
@@ -39,6 +40,11 @@ export interface MiniGameSessionRequest {
   variantId?: string;
   returnTarget: MiniGameReturnTarget;
   worldContext?: MiniGameWorldContext;
+}
+
+export function isJustGamesOpen(scenes: Phaser.Scenes.SceneManager): boolean {
+  // The catalogue is paused beneath a game and resumes when that game exits.
+  return scenes.isActive('JustGamesScene') || scenes.isPaused('JustGamesScene');
 }
 
 export function createMiniGameSession(request: MiniGameSessionRequest): MiniGameSession {

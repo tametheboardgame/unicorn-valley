@@ -5,6 +5,7 @@ import { getWorldConversationPresenter } from '../dialogue/WorldConversationPres
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
+import { isJustGamesOpen } from '../minigames/MiniGameSession';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -151,7 +152,7 @@ export class AmbientPopulationWorldManager {
   }
 
   private update(): void {
-    if (!this.throttle.shouldRun(this.game.loop.time)) {
+    if (isJustGamesOpen(this.game.scene) || !this.throttle.shouldRun(this.game.loop.time)) {
       return;
     }
 

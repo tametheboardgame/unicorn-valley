@@ -3,6 +3,7 @@ import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
 import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
 import { REGULAR_RACE_COURSE_IDS } from '../../src/game/racing/RaceCourse';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_SCHEMA_CHECKPOINT_STORAGE_KEY_PREFIX } from '../../src/game/save/SaveRepository';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -229,10 +230,21 @@ test('Just Games race results accept a quick key tap and keep the retry in pract
 }) => {
   test.setTimeout(120_000);
   await openJustGames(page);
+  // An Adventure checkpoint can arrive from another tab while Just Games is open.
+  const checkpoint = createDefaultSave();
+  checkpoint.profile.name = 'Returning Adventure racer';
+  const checkpointKey = `${SAVE_SCHEMA_CHECKPOINT_STORAGE_KEY_PREFIX}${checkpoint.schemaVersion}`;
+  const checkpointValue = JSON.stringify(checkpoint);
+  await page.evaluate(
+    ([key, value]) => localStorage.setItem(key, value),
+    [checkpointKey, checkpointValue],
+  );
+
   await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
   await clickNamedObject(page, 'JustGamesScene', `just-games-variant:${PETAL_PARADE_RACE_ID}`);
   await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
   await waitForNamedObject(page, 'RaceScene', 'race-run-touch-zone');
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
 
   const raceSnapshot = async () =>
     (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === 'RaceScene');
@@ -278,4 +290,7 @@ test('Just Games race results accept a quick key tap and keep the retry in pract
   await tapBetweenFrames('m', 'KeyM', 77);
   await waitForScene(page, 'JustGamesScene');
   expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+  expect(await page.evaluate((key) => localStorage.getItem(key), checkpointKey)).toBe(
+    checkpointValue,
+  );
 });

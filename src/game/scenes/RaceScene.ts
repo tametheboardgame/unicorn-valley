@@ -134,12 +134,10 @@ export class RaceScene extends Phaser.Scene {
     this.createCourse();
 
     const saveService = getBrowserSaveService();
-    const loadedSave = saveService.load();
-    const appearance = this.isSandboxSession()
-      ? loadedSave
-        ? parseUnicornAppearance(loadedSave.profile.appearance)
-        : DEFAULT_UNICORN_APPEARANCE
-      : parseUnicornAppearance((loadedSave ?? saveService.createNewGame()).profile.appearance);
+    const { save } = saveService.loadWithResult({ repairStorage: !this.isSandboxSession() });
+    const appearance = save
+      ? parseUnicornAppearance(save.profile.appearance)
+      : DEFAULT_UNICORN_APPEARANCE;
     createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
 
     this.playerShadow = this.add
