@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
+import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../src/content/r5WhisperingWoods';
 import {
+  MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID,
   RAINBOW_CUP_COMPLETE_FLAG,
   RAINBOW_CUP_PENNANT_ITEM_ID,
 } from '../../src/content/r65RaceExpansion';
@@ -12,6 +14,7 @@ import {
   RAINBOW_RUN_HUB_LAYOUT,
   RAINBOW_RUN_HUB_LOCATION_ID,
 } from '../../src/game/world/RainbowRunHubMap';
+import { WHISPERING_WOODS_LOCATION_ID } from '../../src/game/world/WhisperingWoodsMap';
 import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
 const PETAL_PARADE_RACE_ID = 'race-course:rainbow-meadow-petal-parade';
@@ -250,25 +253,19 @@ test('the Rainbow Cup board reopens after Sunrise Sprint and records the final f
     true,
   );
 
-  await clickNamedObject(page, hub, `rainbow-cup-race:${SUNRISE_SPRINT_RACE_ID}`);
+  // The last unlocked event wraps back to Sunrise Sprint.
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter', { delay: 120 });
   await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+  const sunrise = await sceneSnapshot(page, 'RaceScene');
+  expect(sunrise.objects.some(({ text }) => text?.includes('Sunrise Sprint'))).toBe(true);
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, hub, board);
 
   await clickNamedObject(page, hub, `rainbow-cup-race:${CRYSTAL_CASCADE_RACE_ID}`);
   await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
-  await page.waitForFunction(() => {
-    const api = (
-      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-    ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    return api?.snapshot().scenes.find(({ key }) => key === 'RaceScene')?.state?.raceStarted;
-  });
-  await page.keyboard.down('ArrowRight');
-  try {
-    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
-  } finally {
-    await page.keyboard.up('ArrowRight');
-  }
+  await runRegularRaceToFinish(page);
   const race = await sceneSnapshot(page, 'RaceScene');
   expect(race.objects.find(({ name }) => name === 'race-finish-rewards')?.text).toContain(
     'Rainbow Cup Pennant earned for your Cottage',
@@ -282,10 +279,14 @@ test('the Rainbow Cup board reopens after Sunrise Sprint and records the final f
   expect(crystalStatus?.text).toContain('Best');
   expect(after.objects.some(({ text }) => text?.includes('Rainbow Cup Complete!'))).toBe(true);
 
-  await clickNamedObject(page, hub, 'rainbow-cup-close');
+  await page.keyboard.press('Escape', { delay: 120 });
   await expect
     .poll(async () => (await sceneSnapshot(page, hub)).objects.some(({ name }) => name === board))
     .toBe(false);
+  // The board consumes Escape, leaving the unicorn in the hub until the next press.
+  expect(
+    (await sceneSnapshot(page, hub)).objects.some(({ name }) => name === 'world-player-unicorn'),
+  ).toBe(true);
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, 'RainbowMeadowScene', 'world-player-unicorn');
   await page.reload();
@@ -296,4 +297,49 @@ test('the Rainbow Cup board reopens after Sunrise Sprint and records the final f
   expect(continuedSave.profile.currentLocationId).toBe(RAINBOW_MEADOW_LOCATION_ID);
   expect(continuedSave.world.flags[RAINBOW_CUP_COMPLETE_FLAG]).toBe(true);
   expect(continuedSave.inventory.itemQuantities[RAINBOW_CUP_PENNANT_ITEM_ID]).toBe(1);
+});
+
+async function runRegularRaceToFinish(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const api = (
+      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    return api?.snapshot().scenes.find(({ key }) => key === 'RaceScene')?.state?.raceStarted;
+  });
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+}
+
+test('Mooncap Trail records a finish and returns to Whispering Woods', async ({ page }) => {
+  test.setTimeout(75_000);
+  const woods = 'WhisperingWoodsScene';
+  await page.goto('/?scene=woods&diagnostics=1');
+  await waitForNamedObject(page, woods, 'world-player-unicorn');
+  await waitForNamedObject(page, woods, 'r6.5-wp12-race-entry:mooncap-trail');
+  await movePlayer(page, woods, 1500, 650);
+  await expect
+    .poll(async () => {
+      return (await sceneSnapshot(page, woods)).objects.find(
+        ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+      )?.text;
+    })
+    .toBe('Mooncap Trail');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${MOONCAP_TRAIL_RACE_ID}`);
+  await runRegularRaceToFinish(page);
+  await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  await waitForNamedObject(page, woods, 'world-player-unicorn');
+
+  const saved = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+    SAVE_STORAGE_KEY,
+  );
+  expect(saved.profile.currentLocationId).toBe(WHISPERING_WOODS_LOCATION_ID);
+  expect(saved.collections.discoveryIds).toContain(WHISPERING_WOODS_REGION_DISCOVERY_ID);
+  expect(saved.activities.racesById[MOONCAP_TRAIL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
+  expect(saved.inventory.itemQuantities[MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID]).toBe(1);
 });

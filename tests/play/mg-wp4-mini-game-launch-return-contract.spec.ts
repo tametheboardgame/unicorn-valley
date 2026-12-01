@@ -156,20 +156,27 @@ test('H6.9C Crystalarium full-game pattern persists in Just Games without advent
   expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
 });
 
-for (const raceId of [CRYSTAL_CASCADE_RACE_ID, PETAL_PARADE_RACE_ID]) {
-  test(`Just Games finish for ${raceId} preserves the Adventure save`, async ({ page }) => {
+for (const { raceId, withAdventureSave } of [
+  { raceId: CRYSTAL_CASCADE_RACE_ID, withAdventureSave: true },
+  { raceId: PETAL_PARADE_RACE_ID, withAdventureSave: true },
+  { raceId: PETAL_PARADE_RACE_ID, withAdventureSave: false },
+]) {
+  const saveState = withAdventureSave ? 'with Adventure progress' : 'with empty storage';
+  test(`Just Games finish for ${raceId} ${saveState}`, async ({ page }) => {
     test.setTimeout(75_000);
-    const save = createDefaultSave();
-    save.profile.name = 'Returning Adventure racer';
-    for (const finishedId of REGULAR_RACE_COURSE_IDS.filter((id) => id !== raceId)) {
-      save.activities.racesById[finishedId] = { bestTimeMs: 99_000, ribbonIds: [] };
+    if (withAdventureSave) {
+      const save = createDefaultSave();
+      save.profile.name = 'Returning Adventure racer';
+      for (const finishedId of REGULAR_RACE_COURSE_IDS.filter((id) => id !== raceId)) {
+        save.activities.racesById[finishedId] = { bestTimeMs: 99_000, ribbonIds: [] };
+      }
+      await page.addInitScript(
+        ({ key, value }) => {
+          if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+        },
+        { key: SAVE_KEY, value: save },
+      );
     }
-    await page.addInitScript(
-      ({ key, value }) => {
-        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
-      },
-      { key: SAVE_KEY, value: save },
-    );
     await openDiagnostics(page);
     await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
     const adventureStorage = () =>
@@ -181,7 +188,7 @@ for (const raceId of [CRYSTAL_CASCADE_RACE_ID, PETAL_PARADE_RACE_ID]) {
         );
       }, SAVE_KEY);
     const before = await adventureStorage();
-    expect(before[SAVE_KEY]).toBeTruthy();
+    expect(Boolean(before[SAVE_KEY])).toBe(withAdventureSave);
 
     await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
     await waitForNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
@@ -208,7 +215,11 @@ for (const raceId of [CRYSTAL_CASCADE_RACE_ID, PETAL_PARADE_RACE_ID]) {
     expect(await adventureStorage()).toEqual(before);
 
     await page.keyboard.press('Escape', { delay: 120 });
-    await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+    await waitForNamedObject(
+      page,
+      'TitleScene',
+      withAdventureSave ? 'title-menu-continue' : 'title-menu-just-games',
+    );
     expect(await adventureStorage()).toEqual(before);
   });
 }

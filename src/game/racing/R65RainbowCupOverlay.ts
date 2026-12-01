@@ -17,6 +17,24 @@ export function createRainbowCupOverlay(
   const complete = isRainbowCupComplete(save);
   const finishCount = events.filter((event) => event.completed).length;
   const children: Phaser.GameObjects.GameObject[] = [];
+  const hitTargets: Phaser.GameObjects.Zone[] = [];
+  const addHitTarget = (
+    name: string,
+    x: number,
+    y: number,
+    width: number,
+    activate: () => void,
+  ): void => {
+    const target = scene.add
+      .zone(x, y, width, 50)
+      .setName(name)
+      .setScrollFactor(0)
+      .setDepth(20_501)
+      .setInteractive({ useHandCursor: true });
+    target.on('pointerdown', activate);
+    hitTargets.push(target);
+  };
+  const raceButtons: { courseId: string; button: Phaser.GameObjects.Rectangle }[] = [];
 
   children.push(
     scene.add.rectangle(GAME_WIDTH / 2 + 10, GAME_HEIGHT / 2 + 10, 900, 650, 0x3e3650, 0.38),
@@ -77,9 +95,7 @@ export function createRainbowCupOverlay(
     const buttonX = GAME_WIDTH / 2 + 277;
     const button = scene.add
       .rectangle(buttonX, y, 156, 50, 0xffefb7, 1)
-      .setStrokeStyle(2, 0xb58bc0, 1)
-      .setInteractive({ useHandCursor: true })
-      .setName(`rainbow-cup-race:${event.courseId}`);
+      .setStrokeStyle(2, 0xb58bc0, 1);
     const buttonLabel = scene.add
       .text(buttonX, y, event.completed ? 'Race again' : 'Race', {
         color: '#5c4668',
@@ -88,7 +104,10 @@ export function createRainbowCupOverlay(
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
-    button.on('pointerdown', () => onRaceSelected(event.courseId));
+    addHitTarget(`rainbow-cup-race:${event.courseId}`, buttonX, y, 156, () =>
+      onRaceSelected(event.courseId),
+    );
+    raceButtons.push({ courseId: event.courseId, button });
     children.push(button, buttonLabel);
   });
 
@@ -107,9 +126,7 @@ export function createRainbowCupOverlay(
 
   const close = scene.add
     .rectangle(GAME_WIDTH / 2, 645, 148, 50, 0xeee1f7, 1)
-    .setStrokeStyle(2, 0xb58bc0, 1)
-    .setInteractive({ useHandCursor: true })
-    .setName('rainbow-cup-close');
+    .setStrokeStyle(2, 0xb58bc0, 1);
   const closeLabel = scene.add
     .text(GAME_WIDTH / 2, 645, 'Close', {
       color: '#5c4668',
@@ -118,17 +135,59 @@ export function createRainbowCupOverlay(
       fontStyle: 'bold',
     })
     .setOrigin(0.5);
-  children.push(close, closeLabel);
+  const keyboardHint = scene.add
+    .text(GAME_WIDTH / 2, 608, '↑ / ↓ Choose a race    Enter Start    Esc Close', {
+      color: '#755e7d',
+      fontFamily: 'system-ui, sans-serif',
+      fontSize: '15px',
+    })
+    .setOrigin(0.5);
+  children.push(close, closeLabel, keyboardHint);
 
   const container = scene.add
     .container(0, 0, children)
     .setName('r6.5-wp12-rainbow-cup-overlay')
-    // Phaser hit-tests each interactive child against its own scroll factor.
-    .setScrollFactor(0, 0, true)
+    .setScrollFactor(0)
     .setDepth(20_500);
-  close.on('pointerdown', () => {
+  const closeBoard = (): void => {
     container.destroy(true);
     onClosed();
+  };
+  let selected = 0;
+  const highlightSelection = (): void => {
+    raceButtons.forEach(({ button }, index) => {
+      const focused = index === selected;
+      button.setStrokeStyle(focused ? 4 : 2, focused ? 0x6f427c : 0xb58bc0, 1);
+    });
+  };
+  const onKeyDown = (event: KeyboardEvent): void => {
+    if (!['ArrowUp', 'ArrowDown', 'Enter', 'Escape'].includes(event.code)) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (event.repeat) return;
+
+    if (event.code === 'Escape') {
+      closeBoard();
+      return;
+    }
+    if (event.code === 'Enter') {
+      const race = raceButtons[selected];
+      if (race) onRaceSelected(race.courseId);
+      return;
+    }
+    const direction = event.code === 'ArrowDown' ? 1 : -1;
+    if (raceButtons.length === 0) return;
+    selected = (selected + direction + raceButtons.length) % raceButtons.length;
+    highlightSelection();
+  };
+
+  highlightSelection();
+  addHitTarget('rainbow-cup-close', GAME_WIDTH / 2, 645, 148, closeBoard);
+  globalThis.addEventListener?.('keydown', onKeyDown, true);
+  container.once('destroy', () => {
+    globalThis.removeEventListener?.('keydown', onKeyDown, true);
+    for (const target of hitTargets) target.destroy();
   });
   return container;
 }

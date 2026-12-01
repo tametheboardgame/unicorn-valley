@@ -16,13 +16,17 @@ test_impact_scope: Rainbow Cup return, earned race rewards and Adventure save is
 This draft uses the [racing inventory in #356](https://github.com/tametheboardgame/unicorn-valley/pull/356). It targets `main` independently of [hub wayfinding #358](https://github.com/tametheboardgame/unicorn-valley/pull/358).
 
 - The Rainbow Cup board reopens after any of its five courses. The original return logic only noticed the three courses with the expansion presentation.
-- The board counts finishes and uses explicit touch targets for Race, Race again and Close. The hit targets stay aligned when the hub camera scrolls.
+- The board counts finishes. Screen-fixed hit targets keep Race, Race again and Close clickable while the hub camera scrolls. Keyboard players can choose an available event with the arrow keys, start with Enter and close with Escape. Escape closes just the board before a second press can leave the hub.
 - The shared result panel shows the specific ribbon or rosette and newly earned Cup pennant. Practice results show practice feedback. Duplicate world overlays that claimed a result was saved during practice have been removed.
 - Session destinations govern race return. Crystal Cascade no longer queues an old Brook redirect after racing from another entry. Its presentation and shortcut remain in place.
 
 ## Evidence and release
 
-- Local build, performance budget, architecture and project-state checks passed before the final Cup hit-target adjustment. 195 focused unit checks passed.
-- Two local Chromium practice runs completed Crystal Cascade and Petal Parade through the normal Just Games catalogue from a save one finish short of the pennant. All Adventure storage keys remained byte-for-byte identical, and both results gave practice feedback.
-- Three existing regional entry, course presentation and Mooncap shortcut checks passed. The new Cup journey covers Sunrise Sprint exit, Crystal Cascade as the fifth finish, board return, the normal Meadow exit and the persisted pennant. The workspace disconnected during the rerun after adjusting the board's camera-relative hit targets. Hosted CI must verify that journey.
-- Preserve the five existing courses, Nova tutorial, save shape and progression rules. Physical tablet and preview acceptance remain open, followed by protected qualification and separate approval for merge and deployment.
+The 1 December local checks covered these existing routes.
+
+- Rainbow Cup opened by the board, launched Sunrise Sprint by keyboard and reopened after leaving the course. The pointer launched Crystal Cascade as the fifth finish. The result named the pennant, the board reopened with the saved best time, and the pennant persisted after returning to Rainbow Meadow and reloading.
+- Three Just Games finishes covered Crystal Cascade and Petal Parade with existing Adventure progress and Petal Parade with empty storage. Existing Adventure storage remained byte-for-byte identical. Empty storage stayed empty. The results identified plain practice and returned to Just Games.
+- A fresh Woods visit discovered Whispering Woods, entered Mooncap Trail from its regional marker, saved a finish and ribbon, and returned to the Woods.
+- 195 focused unit checks, TypeScript, lint, formatting, architecture, project-state checks, build, static smoke and the performance budget passed. The previous hosted run was cancelled and its Cloudflare preview failed. Check the follow-up draft head and preview separately.
+
+Preserve the five existing courses, Nova's tutorial, save shape and progression rules. Physical tablet and preview acceptance remain open, followed by protected qualification and separate approval for merge and deployment.
