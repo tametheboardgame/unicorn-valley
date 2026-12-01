@@ -54,21 +54,33 @@ async function startRace(page: Page, sceneKey = STANDARD_RACE_SCENE): Promise<vo
     diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__?.startScene(raceSceneKey);
   }, sceneKey);
   await waitForScene(page, sceneKey);
-  await expect(page.locator('[data-race-mobile-controls="true"]')).toBeVisible();
+  const controls = page.locator('[data-race-mobile-controls="true"]');
+  await expect(controls).toHaveJSProperty('hidden', false);
+  await expect(controls).toBeVisible();
 }
 
 async function expectControlsBelowCanvas(page: Page): Promise<void> {
-  const playArea = page.locator('#game-container');
-  const playAreaBox = await playArea.boundingBox();
-  const controlsBox = await page.locator('[data-race-mobile-controls="true"]').boundingBox();
-  const overflow = await playArea.evaluate((element) => getComputedStyle(element).overflow);
+  await expect(page.locator('#game-shell')).toHaveClass(/\brace-mobile-controls-active\b/);
+  const layout = await page.locator('#game-container').evaluate((playArea) => {
+    const controls = document.querySelector('[data-race-mobile-controls="true"]');
+    if (!controls) throw new Error('Race controls are missing from the game shell.');
 
-  expect(playAreaBox).not.toBeNull();
-  expect(controlsBox).not.toBeNull();
-  expect(overflow).toBe('hidden');
-  expect(controlsBox?.y ?? 0).toBeGreaterThanOrEqual(
-    (playAreaBox?.y ?? 0) + (playAreaBox?.height ?? 0) - 2,
-  );
+    // Read both bounds in one browser task, after the deck has activated its layout.
+    const playAreaBox = playArea.getBoundingClientRect();
+    const controlsBox = controls.getBoundingClientRect();
+    return {
+      playAreaHeight: playAreaBox.height,
+      controlsHeight: controlsBox.height,
+      controlsTop: controlsBox.top,
+      playAreaBottom: playAreaBox.bottom,
+      overflow: getComputedStyle(playArea).overflow,
+    };
+  });
+
+  expect(layout.playAreaHeight).toBeGreaterThan(0);
+  expect(layout.controlsHeight).toBeGreaterThan(0);
+  expect(layout.overflow).toBe('hidden');
+  expect(layout.controlsTop).toBeGreaterThanOrEqual(layout.playAreaBottom - 2);
 }
 
 async function expectLandscapeControlsAroundClearTrack(page: Page): Promise<void> {

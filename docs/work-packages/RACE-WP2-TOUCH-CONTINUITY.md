@@ -31,3 +31,9 @@ Playwright exercises the full replay, the opened countdown, fresh RUN and JUMP i
 - Both regressions pass with the fix. The two racing browser specs passed all seven Chromium tests, including Nova's first run, the finish panel and hybrid touch input.
 - All 95 targeted unit tests passed. Type checking, formatting, the architecture and project-state validators, the production build, the startup performance budget and static smoke passed. The changed-file lint check reported seven existing CSS warnings and no errors.
 - Next gate is hands-on tablet acceptance of the replay and rotation paths, followed by final test-impact review and protected qualification.
+
+## Browser layout verification
+
+The [targeted browser run for #359](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46592104538/job/142452513609) recorded the full-height play area before the touch deck activated and the deck position afterwards. Its failure screenshot shows the deck below Nova's tutorial track once the layout is active.
+
+The browser check now waits for the active touch layout and reads both bounds in a single browser task. It still checks that both surfaces have visible height, that the play area clips overflow and that the deck starts below it. The six Chromium touch checks passed, covering Nova, both orientations, retry, pause and hybrid touch. Formatting, changed-file lint, TypeScript and project-state validation also passed.
