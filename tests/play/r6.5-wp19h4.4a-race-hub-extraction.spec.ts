@@ -6,8 +6,11 @@ import { CRYSTAL_CASCADE_FINISHER_RIBBON_ITEM_ID } from '../../src/content/r5Rac
 import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
 import { MAPLE_CAKE_QUEST_ID } from '../../src/content/r6VillageContent';
 import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
-import { clickNamedObject, startScene, waitForNamedObject } from '../support/browserDiagnostics';
-import { CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
+import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
+import {
+  CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD,
+  CRYSTAL_BROOK_LOCATION_ID,
+} from '../../src/game/world/CrystalBrookMap';
 import {
   CRYSTAL_CUP_HUB_LAYOUT,
   CRYSTAL_CUP_HUB_LOCATION_ID,
@@ -158,23 +161,40 @@ test('H4.4A race exits return to the Race Hub rather than Rainbow Meadow', async
 test('Crystal Cup Raceway explains a locked course and resumes at the saved hub', async ({
   page,
 }) => {
-  await page.goto('/?diagnostics=1');
-  await waitForScene(page, 'TitleScene');
   const save = createDefaultSave();
   save.profile.name = 'Hub tester';
-  await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), {
-    key: SAVE_STORAGE_KEY,
-    value: save,
-  });
-  await startScene(page, 'CrystalBrookScene');
+  save.profile.currentLocationId = CRYSTAL_BROOK_LOCATION_ID;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
   await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
-  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.position;
+  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
   await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
   const hub = 'CrystalCupEntryScene';
-  await waitForScene(page, hub);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await page.waitForFunction(
+      () => {
+        const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+          .__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api?.snapshot().activeScenes.includes('CrystalCupEntryScene');
+      },
+      undefined,
+      { timeout: 8_000 },
+    );
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
   await waitForNamedObject(page, hub, PLAYER_NAME);
   const start = CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach;
   await positionPlayer(page, hub, start.x, start.y);
+  await expectInteractionAction(page, hub, 'Check unlock');
   await page.keyboard.press('KeyE', { delay: 120 });
   await waitForNamedObject(page, hub, 'crystal-cup-hub:feedback');
   const feedback = (await sceneObjects(page, hub)).find(
@@ -330,9 +350,20 @@ async function talkToNova(page: Page, scene: string, lines: number): Promise<voi
   await waitForNamedObject(page, scene, 'nova-race-decision-yes');
 }
 
+async function expectInteractionAction(page: Page, scene: string, label: string): Promise<void> {
+  await expect
+    .poll(async () => {
+      return (await sceneObjects(page, scene)).find(
+        ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+      )?.text;
+    })
+    .toBe(label);
+}
+
 async function expectNovaGateClue(page: Page, text: string): Promise<void> {
   const gate = RAINBOW_RUN_HUB_LAYOUT.raceGate.approach;
   await positionPlayer(page, HUB, gate.x, gate.y);
+  await expectInteractionAction(page, HUB, 'Check unlock');
   await interact(page, HUB, 'Rainbow Run start');
   await expect
     .poll(
@@ -383,6 +414,7 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   await talkToNova(page, HUB, 3);
   await page.keyboard.press('Escape');
   await positionPlayer(page, HUB, raceGate.approach.x, raceGate.approach.y);
+  await expectInteractionAction(page, HUB, 'Start race');
   await interact(page, HUB, 'Rainbow Run start');
   await waitForNamedObject(page, TUTORIAL, 'race-assistance-control');
   await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');

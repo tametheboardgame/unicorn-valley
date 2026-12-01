@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { NOVA_FIRST_RACE_QUEST_ID } from '../../content/r3Quests';
+import { gameEventBus } from '../events/GameEventBus';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -16,6 +17,7 @@ import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
 import { getNovaRaceClue, isSunriseSprintUnlocked } from '../racing/RaceProgression';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
+import type { SaveGame } from '../save/saveSchema';
 import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
 import { startNovaConversation } from '../story/WorldStoryConversations';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
@@ -33,6 +35,7 @@ import {
   resetRainbowRunHubPlayerSpawn,
 } from '../world/RainbowRunHubMap';
 import { worldDepthForY } from '../world/WorldDepth';
+import { bindSceneLifecycle } from './SceneLifecycleScope';
 
 const COLLISION_TEXTURE_KEY = 'rainbow-run-hub-collision-pixel';
 const PLAYER_TEXTURE_KEY = 'player-unicorn-rainbow-run-hub';
@@ -102,9 +105,19 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     ) {
       this.touchMovementPad = new TouchMovementPad(this, this.pointerInput);
     }
-    getSceneInteractionRegistry(this).replaceOwnerTargets(
-      'rainbow-run-hub',
-      this.createInteractions(),
+    const interactions = getSceneInteractionRegistry(this);
+    interactions.replaceOwnerTargets('rainbow-run-hub', this.createInteractions());
+    const publishGate = (progress: SaveGame): void => {
+      interactions.replaceOwnerTargets('rainbow-run-hub-gate', [
+        this.createRaceGateInteraction(progress),
+      ]);
+    };
+    publishGate(save);
+    bindSceneLifecycle(this.events).own(
+      gameEventBus.on('SAVE_COMPLETED', () => {
+        const progress = saveService.load();
+        if (progress) publishGate(progress);
+      }),
     );
 
     this.cameras.main.setBackgroundColor('#a7df90');
@@ -212,17 +225,23 @@ export class RainbowRunEntryScene extends Phaser.Scene {
           activate: () => this.showCourseBoard(),
         },
       },
-      {
-        id: 'interaction:race-hub-start',
-        label: 'Rainbow Run start',
-        actionLabel: 'Start race',
-        actionKind: 'enter',
-        position: RAINBOW_RUN_HUB_LAYOUT.raceGate.approach,
-        interactionRadius: 175,
-        priority: 30,
-        result: { type: 'callback', activate: () => this.startRace() },
-      },
     ] satisfies readonly InteractionTarget[];
+  }
+
+  private createRaceGateInteraction(save: SaveGame): InteractionTarget {
+    const canRace =
+      isSunriseSprintUnlocked(save) ||
+      getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]) === 'ready-to-race';
+    return {
+      id: 'interaction:race-hub-start',
+      label: 'Rainbow Run start',
+      actionLabel: canRace ? 'Start race' : 'Check unlock',
+      actionKind: canRace ? 'start' : 'inspect',
+      position: RAINBOW_RUN_HUB_LAYOUT.raceGate.approach,
+      interactionRadius: 175,
+      priority: 30,
+      result: { type: 'callback', activate: () => this.startRace() },
+    };
   }
 
   private startRace(): void {
