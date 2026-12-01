@@ -7,6 +7,7 @@ import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
+import type { UnicornProductionPose } from '../player/UnicornProductionArt';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import {
   createRaceAssistanceControl,
@@ -49,6 +50,7 @@ import {
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
+import { ensureNovaRaceTexture, NOVA_RACE_TINT } from '../visual/NovaPresentation';
 import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
 import {
   RAINBOW_MEADOW_LAYOUT,
@@ -67,12 +69,16 @@ const COURSE_START_X = 220;
 const COURSE_GROUND_Y = 570;
 const COURSE_WORLD_WIDTH = COURSE.length + 560;
 const FINISH_X = COURSE_START_X + COURSE.length;
+const RACER_DISPLAY_WIDTH = 138;
+const RACER_DISPLAY_HEIGHT = 112;
+const RACER_ORIGIN_Y = 0.82;
+const NOVA_NAME_OFFSET_Y = RACER_DISPLAY_HEIGHT * RACER_ORIGIN_Y + 4;
 
 const TUTORIAL_RACERS = [
   {
     id: 'racer:nova',
     name: 'Nova',
-    tint: 0xf09ad1,
+    tint: NOVA_RACE_TINT,
     laneOffset: 34,
     baseSpeedMultiplier: 0.96,
     paceVariance: 0.018,
@@ -142,22 +148,21 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setDepth(24);
     this.player = this.add
       .sprite(COURSE_START_X, COURSE_GROUND_Y, PLAYER_TEXTURE_KEY)
-      .setDisplaySize(138, 112)
-      .setOrigin(0.5, 0.82)
+      .setDisplaySize(RACER_DISPLAY_WIDTH, RACER_DISPLAY_HEIGHT)
+      .setOrigin(0.5, RACER_ORIGIN_Y)
       .setDepth(30);
     this.nova = this.add
       .sprite(
         COURSE_START_X - 20,
         COURSE_GROUND_Y + TUTORIAL_RACERS[0].laneOffset,
-        PLAYER_TEXTURE_KEY,
+        ensureNovaRaceTexture(this),
       )
-      .setDisplaySize(116, 94)
-      .setOrigin(0.5, 0.82)
-      .setTint(TUTORIAL_RACERS[0].tint)
-      .setAlpha(0.94)
+      .setName('nova-modern-racer')
+      .setDisplaySize(RACER_DISPLAY_WIDTH, RACER_DISPLAY_HEIGHT)
+      .setOrigin(0.5, RACER_ORIGIN_Y)
       .setDepth(27);
     this.novaLabel = this.add
-      .text(this.nova.x, this.nova.y - 78, 'Nova', {
+      .text(this.nova.x, this.nova.y - NOVA_NAME_OFFSET_Y, 'Nova', {
         color: '#5c4668',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '14px',
@@ -165,6 +170,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
         backgroundColor: '#fff8e8dd',
         padding: { x: 6, y: 3 },
       })
+      .setName('nova-race-name')
       .setOrigin(0.5, 1)
       .setDepth(35);
 
@@ -443,22 +449,31 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       return;
     }
 
-    const x = COURSE_START_X + racer.run.movement.progress;
-    const y = COURSE_GROUND_Y + TUTORIAL_RACERS[0].laneOffset + racer.run.movement.jumpOffset;
+    const movement = racer.run.movement;
+    const x = COURSE_START_X + movement.progress;
+    const y = COURSE_GROUND_Y + TUTORIAL_RACERS[0].laneOffset + movement.jumpOffset;
     this.nova.setPosition(x, y);
-    this.novaLabel.setPosition(x, y - 78);
+    this.novaLabel.setPosition(x, y - NOVA_NAME_OFFSET_Y);
 
-    if (racer.run.stumbleRemaining > 0) {
-      this.nova.setAngle(Math.sin(time * 0.085) * 9);
-      this.nova.setDisplaySize(112, 90);
-    } else if (racer.run.movement.grounded) {
+    let pose: UnicornProductionPose = 'idle';
+    let angle = 0;
+    if (this.raceStarted && !movement.finished) {
       const stride = Math.sin(time * 0.026 + 0.8);
-      this.nova.setAngle(stride * 2.4 - 0.6);
-      this.nova.setDisplaySize(118 + Math.abs(stride) * 3, 92 - stride * 2.5);
-    } else {
-      this.nova.setAngle(Phaser.Math.Clamp(racer.run.movement.verticalVelocity * 0.016, -10, 9));
-      this.nova.setDisplaySize(118, 92);
+      pose = movement.grounded && stride < 0 ? 'gallop-b' : 'gallop-a';
+      if (racer.run.stumbleRemaining > 0) {
+        angle = Math.sin(time * 0.085) * 9;
+      } else if (movement.grounded) {
+        angle = stride * 2.4 - 0.6;
+      } else {
+        angle = Phaser.Math.Clamp(movement.verticalVelocity * 0.016, -10, 9);
+      }
     }
+
+    const texture = ensureNovaRaceTexture(this, pose);
+    if (this.nova.texture.key !== texture) {
+      this.nova.setTexture(texture);
+    }
+    this.nova.setAngle(angle);
   }
 
   private handleRaceEvents(events: readonly RaceRunEvent[]): void {

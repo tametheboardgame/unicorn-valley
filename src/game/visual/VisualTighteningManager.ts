@@ -12,7 +12,6 @@ function markDetail<T extends Phaser.GameObjects.GameObject>(object: T): T {
 }
 
 function applyCanonicalNovaToRace(scene: Phaser.Scene): void {
-  ensureNovaPresentationTexture(scene, 'gallop-a');
   const nova = scene.children.list.find(
     (object) =>
       object instanceof Phaser.GameObjects.Sprite && object.tintTopLeft === NOVA_RACE_TINT,

@@ -46,3 +46,9 @@ The browser starts with a new racing record at the Meadow checkpoint or a return
 - All seven hub Chromium checks passed on the follow-up. The Brook journey starts through Continue and walks through the physical entrance with movement input. The two Nova journeys cover fresh racing progress and a returning picnic save. The eligible Crystal Cup case records the Crystal Cascade finish, awards its ribbon and returns to the hub.
 - [Draft CI on the previous head](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46536296116) passed the fresh Sunrise chain, the returning Picnic Hill hand-in and the remaining hub contracts. The [previous preview](https://6c152f49.unicorn-valley.pages.dev) was verified against that head. The latest draft needs its own hosted checks and tablet acceptance.
 - The separate [Skipper route draft](https://github.com/tametheboardgame/unicorn-valley/pull/351) passed its focused Chromium replay from clue collection and quest hand-in through reload, Shoreline Surge entry and return to Starlight Beach.
+
+## Nova's first-race visual feedback
+
+The tablet playtest showed Nova much smaller than the player near the finish. The tutorial had been replacing a tinted placeholder with Nova's padded world texture while retaining the placeholder's smaller dimensions. The tutorial now draws Nova's existing colours and markings in the same texture layout as the player, uses the corresponding idle and gallop poses, and positions her name relative to the sprite.
+
+The browser scale check failed on the previous draft and passed with the fix. Three other Chromium cases passed, covering the portrait tutorial controls, the fresh-save Sunrise Sprint unlock and the returning-save Picnic Hill hand-in. A near-finish capture also confirmed the new scale in motion. All 97 focused unit checks passed. Tablet visual acceptance is open.
