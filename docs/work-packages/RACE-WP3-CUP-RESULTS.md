@@ -27,6 +27,14 @@ The 1 December local checks covered these existing routes.
 - Rainbow Cup opened by the board, launched Sunrise Sprint by keyboard and reopened after leaving the course. The pointer launched Crystal Cascade as the fifth finish. The result named the pennant, the board reopened with the saved best time, and the pennant persisted after returning to Rainbow Meadow and reloading.
 - Three Just Games finishes covered Crystal Cascade and Petal Parade with existing Adventure progress and Petal Parade with empty storage. Existing Adventure storage remained byte-for-byte identical. Empty storage stayed empty. The results identified plain practice and returned to Just Games.
 - A fresh Woods visit discovered Whispering Woods, entered Mooncap Trail from its regional marker, saved a finish and ribbon, and returned to the Woods.
-- 195 focused unit checks, TypeScript, lint, formatting, architecture, project-state checks, build, static smoke and the performance budget passed. The previous hosted run was cancelled and its Cloudflare preview failed. Check the follow-up draft head and preview separately.
+- 195 focused unit checks, TypeScript, lint, formatting, architecture, project-state checks, build, static smoke and the performance budget passed. The [follow-up draft CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46565725744) passed for `c54fff51`.
+
+## Keyboard retry and return
+
+On `c54fff51`, an Enter press released before the next frame was ignored by the results panel. The panel now handles fresh key-down events for Enter and R to retry, and M to return. It ignores key repeat and removes those handlers when the race shuts down. The existing pointer targets and Escape behaviour stay available.
+
+The browser regression holds Enter from before the finish, then sends a fresh press and release between frames. It checks that Petal Parade restarts in practice, finishes the replay, returns to Just Games with a quick M tap and leaves Adventure storage empty.
+
+The new regression and ten existing Chromium racing checks passed locally. The existing checks cover pointer controls on the result panel, the fifth Cup finish and saved pennant, Mooncap Trail's return, and three practice finishes with and without an Adventure save. The 113 focused unit checks, type checking, formatting, changed-file lint, architecture, project-state validation, build, startup budget and static smoke also passed.
 
 Preserve the five existing courses, Nova's tutorial, save shape and progression rules. Physical tablet and preview acceptance remain open, followed by protected qualification and separate approval for merge and deployment.

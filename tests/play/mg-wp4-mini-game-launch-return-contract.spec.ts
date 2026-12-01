@@ -223,3 +223,59 @@ for (const { raceId, withAdventureSave } of [
     expect(await adventureStorage()).toEqual(before);
   });
 }
+
+test('Just Games race results accept a quick key tap and keep the retry in practice', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await openJustGames(page);
+  await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
+  await clickNamedObject(page, 'JustGamesScene', `just-games-variant:${PETAL_PARADE_RACE_ID}`);
+  await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+  await waitForNamedObject(page, 'RaceScene', 'race-run-touch-zone');
+
+  const raceSnapshot = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === 'RaceScene');
+  const tapBetweenFrames = (key: string, code: string, keyCode: number) =>
+    page.evaluate(
+      (init) => {
+        for (const type of ['keydown', 'keyup']) {
+          const event = new KeyboardEvent(type, { ...init, bubbles: true, cancelable: true });
+          Object.defineProperty(event, 'keyCode', { value: init.keyCode });
+          globalThis.dispatchEvent(event);
+        }
+      },
+      { key, code, keyCode },
+    );
+
+  await page.keyboard.down('ArrowRight');
+  await page.keyboard.down('Enter');
+  try {
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-restart-zone');
+    await page.keyboard.down('Enter');
+    expect((await raceSnapshot())?.state.raceFinished).toBe(true);
+    expect(
+      (await raceSnapshot())?.objects.find(({ name }) => name === 'race-finish-rewards')?.text,
+    ).toContain('Practice only');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+    await page.keyboard.up('Enter');
+  }
+
+  await tapBetweenFrames('Enter', 'Enter', 13);
+  await expect.poll(async () => (await raceSnapshot())?.state.raceStarted).toBe(false);
+  await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${PETAL_PARADE_RACE_ID}`);
+  await waitForNamedObject(page, 'RaceScene', 'race-run-touch-zone');
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  expect(
+    (await raceSnapshot())?.objects.find(({ name }) => name === 'race-finish-rewards')?.text,
+  ).toContain('Practice only');
+  await tapBetweenFrames('m', 'KeyM', 77);
+  await waitForScene(page, 'JustGamesScene');
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+});
