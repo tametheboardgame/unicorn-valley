@@ -1,43 +1,51 @@
 import Phaser from 'phaser';
+import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../content/r5WhisperingWoods';
 import {
   MOONCAP_TRAIL_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
-import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../content/r5WhisperingWoods';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
-import { ensureSceneRegistered } from '../scenes/SceneManifest';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
+import { ensureSceneRegistered } from '../scenes/SceneManifest';
 import {
   CRYSTAL_CUP_HUB_LAYOUT,
   CRYSTAL_CUP_HUB_LOCATION_ID,
   setCrystalCupHubPlayerSpawn,
 } from '../world/CrystalCupHubMap';
-import { RAINBOW_RUN_HUB_LAYOUT, RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 import {
-  setStarlightBeachPlayerSpawn,
+  RAINBOW_RUN_CLUBHOUSE,
+  RAINBOW_RUN_CLUBHOUSE_DATA,
+  RAINBOW_RUN_HUB_LAYOUT,
+  RAINBOW_RUN_HUB_LOCATION_ID,
+  setRainbowRunHubPlayerSpawn,
+} from '../world/RainbowRunHubMap';
+import {
   STARLIGHT_BEACH_LOCATION_ID,
+  setStarlightBeachPlayerSpawn,
 } from '../world/StarlightBeachMap';
 import {
   setWhisperingWoodsPlayerSpawn,
   WHISPERING_WOODS_LOCATION_ID,
 } from '../world/WhisperingWoodsMap';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
+import { worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
-import { isMeadowCupQualified, type RaceHubCup } from './RaceHubCups';
+import { createR65RacePresentation, isR65ExpandedRace } from './R65RacePresentation';
+import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
 import { getActiveRaceCourse } from './RaceCourse';
 import { createRaceCourseGate } from './RaceCourseGateArt';
+import { isMeadowCupQualified, type RaceHubCup } from './RaceHubCups';
+import { createRacePlate } from './RaceInterface';
 import { launchRainbowRunRace } from './RaceMiniGameAdapter';
 import type { RaceReturnSceneKey } from './RaceReturnContext';
-import { createR65RacePresentation, isR65ExpandedRace } from './R65RacePresentation';
 import { RIDER_TRAILS, type RiderTrailKey } from './RiderTrialRun';
-import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
 
 type WorldSceneKey = RaceReturnSceneKey;
 type RaceLaunchMode = 'direct' | 'cup';
@@ -59,6 +67,7 @@ interface RaceEntryDefinition {
   cup?: RaceHubCup;
   gateAccent?: number;
   riderTrail?: RiderTrailKey;
+  clubhouse?: boolean;
 }
 
 interface RaceEntryRuntime {
@@ -69,6 +78,7 @@ interface RaceEntryRuntime {
 
 interface WorldSceneState {
   scene: Phaser.Scene;
+  clubhouse: boolean;
   entries: RaceEntryRuntime[];
   feedback: Phaser.GameObjects.Text;
   feedbackTimer: Phaser.Time.TimerEvent | null;
@@ -105,8 +115,8 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     label: 'Rainbow Cup',
     actionLabel: 'View events',
     icon: '🏆',
-    position: RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.rainbowCup,
-    radius: 170,
+    position: RAINBOW_RUN_HUB_LAYOUT.cupBoard.approach,
+    radius: 144,
     cup: 'league',
   },
   {
@@ -115,8 +125,9 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     label: 'Rainbow Meadow Cup',
     actionLabel: 'View Cup',
     icon: '🏅',
-    position: { x: 660, y: 1050 },
-    radius: 155,
+    position: RAINBOW_RUN_CLUBHOUSE.records,
+    radius: 126,
+    clubhouse: true,
     cup: 'meadow',
   },
   {
@@ -135,10 +146,10 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     label: RIDER_TRAILS.meadow.title,
     actionLabel: 'Ride trail',
     icon: '✦',
-    position: { x: 1660, y: 1155 },
+    position: RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.meadowTrial,
     radius: 145,
     riderTrail: 'meadow',
-    gateAccent: 0xedd396,
+    gateAccent: 0x9bd6c1,
   },
   {
     id: 'crystal-rider-trial',
@@ -271,14 +282,17 @@ export class R65RaceExpansionWorldManager {
   }
 
   private ensureWorldState(scene: Phaser.Scene, sceneKey: WorldSceneKey): WorldSceneState {
+    const clubhouse =
+      sceneKey === 'RainbowRunEntryScene' && scene.data.get(RAINBOW_RUN_CLUBHOUSE_DATA) === true;
     const existing = this.worldStates.get(sceneKey);
-    if (existing?.scene === scene && existing.feedback.active) {
+    if (existing?.scene === scene && existing.clubhouse === clubhouse && existing.feedback.active) {
       return existing;
     }
     this.destroyWorldState(sceneKey);
 
     const state: WorldSceneState = {
       scene,
+      clubhouse,
       entries: [],
       feedback: scene.add
         .text(GAME_WIDTH / 2, 128, '', {
@@ -301,7 +315,10 @@ export class R65RaceExpansionWorldManager {
 
     const preview = new URLSearchParams(globalThis.location.search).get('racingPreview') === '1';
     for (const definition of ENTRIES.filter(
-      (entry) => entry.sceneKey === sceneKey && (!entry.riderTrail || preview),
+      (entry) =>
+        entry.sceneKey === sceneKey &&
+        Boolean(entry.clubhouse) === clubhouse &&
+        (!entry.riderTrail || preview),
     )) {
       state.entries.push(this.createEntry(state, definition));
     }
@@ -311,6 +328,31 @@ export class R65RaceExpansionWorldManager {
   }
 
   private createEntry(state: WorldSceneState, definition: RaceEntryDefinition): RaceEntryRuntime {
+    const { x, y } = definition.position;
+    if (definition.cup && definition.sceneKey === 'RainbowRunEntryScene') {
+      const offset = definition.clubhouse ? 40 : 107;
+      const container = createRacePlate(state.scene, x, y - offset, 222, 80, 'plum')
+        .setName(`r6.5-wp12-race-entry:${definition.id}`)
+        .setDepth(worldDepthForY(y - offset + 40));
+      container.add([
+        state.scene.add
+          .text(0, -14, definition.label, {
+            fontFamily: 'system-ui, sans-serif',
+            color: '#fff7e8',
+            fontSize: '19px',
+            fontStyle: 'bold',
+          })
+          .setOrigin(0.5),
+        state.scene.add
+          .text(0, 15, definition.clubhouse ? 'Race records and points' : 'All five courses', {
+            fontFamily: 'system-ui, sans-serif',
+            color: '#f9d899',
+            fontSize: '15px',
+          })
+          .setOrigin(0.5),
+      ]);
+      return { definition, container, clue: null };
+    }
     const plate = state.scene.add
       .circle(0, 0, definition.cup ? 46 : 38, definition.cup ? 0xffd76e : 0xffefb6, 0.88)
       .setStrokeStyle(5, definition.cup ? 0xb57cb4 : 0xffffff, 0.95);
@@ -345,7 +387,6 @@ export class R65RaceExpansionWorldManager {
           .setOrigin(0.5)
           .setVisible(false)
       : null;
-    const { x, y } = definition.position;
     const isGate = definition.gateAccent !== undefined;
     const container = isGate
       ? createRaceCourseGate(state.scene, x, y, definition.label, definition.gateAccent ?? 0xffe6a6)
@@ -356,17 +397,21 @@ export class R65RaceExpansionWorldManager {
       name.destroy();
     }
     if (clue) container.add(clue);
-    container.setName(`r6.5-wp12-race-entry:${definition.id}`).setDepth(16);
+    container
+      .setName(`r6.5-wp12-race-entry:${definition.id}`)
+      .setDepth(definition.sceneKey === 'RainbowRunEntryScene' ? worldDepthForY(y) : 16);
 
-    state.scene.tweens.add({
-      targets: plate,
-      alpha: { from: 0.56, to: 1 },
-      scale: { from: 0.94, to: 1.08 },
-      duration: 980,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.InOut',
-    });
+    if (!isGate) {
+      state.scene.tweens.add({
+        targets: plate,
+        alpha: { from: 0.56, to: 1 },
+        scale: { from: 0.94, to: 1.08 },
+        duration: 980,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.InOut',
+      });
+    }
     return { definition, container, clue };
   }
 
@@ -418,6 +463,7 @@ export class R65RaceExpansionWorldManager {
             state.scene.scene.start('RiderTrialPreviewScene', {
               trail: definition.riderTrail,
               returnScene: definition.sceneKey,
+              returnPoint: definition.position,
             });
           }
         })
@@ -463,6 +509,16 @@ export class R65RaceExpansionWorldManager {
     this.reopenCup = null;
 
     if (originSceneKey === 'RainbowRunEntryScene') {
+      const { cupBoard, expandedRaceEntries, raceGate } = RAINBOW_RUN_HUB_LAYOUT;
+      if (cup !== 'meadow') {
+        const point =
+          mode === 'cup'
+            ? cupBoard.approach
+            : courseId === PETAL_PARADE_RACE_ID
+              ? expandedRaceEntries.petalParade
+              : raceGate.approach;
+        setRainbowRunHubPlayerSpawn({ x: point.x, y: point.y + (mode === 'direct' ? 70 : 0) });
+      }
       saveLocationCheckpoint(this.saveService, RAINBOW_RUN_HUB_LOCATION_ID);
     } else if (originSceneKey === 'CrystalCupEntryScene') {
       const { mooncap, shoreline } = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates;
@@ -486,6 +542,7 @@ export class R65RaceExpansionWorldManager {
     void launchRainbowRunRace(scene, {
       courseId,
       returnScene: originSceneKey,
+      returnPayload: cup === 'meadow' ? { clubhouse: true } : undefined,
       worldContext: {
         locationId: originSceneKey,
         interactionId:

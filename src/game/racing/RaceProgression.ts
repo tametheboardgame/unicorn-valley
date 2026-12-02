@@ -30,13 +30,13 @@ export function getNovaRaceClue(save: SaveGame): string {
   const location =
     resolveNovaPresence(save, null).area === 'picnic-hill'
       ? 'on Picnic Hill in Rainbow Meadow'
-      : 'by the tent at Rainbow Run Race Hub';
+      : 'left of the clubhouse at Rainbow Run Race Hub';
   const phase = getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]);
   if (phase === 'result-ready') {
     return `Tell Nova how your first race went. Find her ${location}.`;
   }
   if (phase === 'ready-to-race') {
-    return 'Finish your first race from the main gate at Rainbow Run Race Hub.';
+    return 'Finish your first race at Nova’s purple gate at Rainbow Run Race Hub.';
   }
   return `Talk to Nova ${location} to start your first race.`;
 }

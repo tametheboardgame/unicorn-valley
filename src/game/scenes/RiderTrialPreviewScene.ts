@@ -4,12 +4,16 @@ import { createRacePlate } from '../racing/RaceInterface';
 import {
   createRiderTrialRun,
   RIDER_TRAILS,
-  stepRiderTrialRun,
   type RiderLane,
   type RiderObstacle,
+  type RiderTrail,
   type RiderTrailKey,
+  stepRiderTrialRun,
 } from '../racing/RiderTrialRun';
 import { createUiText } from '../ui/UiPrimitives';
+import { setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
+import type { MapPoint } from '../world/MapTraversal';
+import { setRainbowRunHubPlayerSpawn } from '../world/RainbowRunHubMap';
 
 const HORIZON = 235;
 const LOOKAHEAD = 640;
@@ -22,6 +26,7 @@ const COLOURS = {
 interface RiderTrialPreviewEntry {
   trail?: RiderTrailKey;
   returnScene?: 'RainbowRunEntryScene' | 'CrystalCupEntryScene';
+  returnPoint?: MapPoint;
 }
 
 function project(distance: number, lane: number): { x: number; y: number; scale: number } {
@@ -37,6 +42,7 @@ function project(distance: number, lane: number): { x: number; y: number; scale:
 export class RiderTrialPreviewScene extends Phaser.Scene {
   private trailKey: RiderTrailKey = 'meadow';
   private returnScene: RiderTrialPreviewEntry['returnScene'];
+  private returnPoint: RiderTrialPreviewEntry['returnPoint'];
   private run = createRiderTrialRun();
   private lane: RiderLane = 0;
   private cameraLane = 0;
@@ -44,6 +50,9 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   private duck = false;
   private track: Phaser.GameObjects.Graphics | null = null;
   private progress: Phaser.GameObjects.Text | null = null;
+  private score: Phaser.GameObjects.Text | null = null;
+  private finishSign: Phaser.GameObjects.Text | null = null;
+  private duckCue: Phaser.GameObjects.Text | null = null;
   private hint: Phaser.GameObjects.Text | null = null;
   private notice: Phaser.GameObjects.Container | null = null;
 
@@ -53,6 +62,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
 
   public create(entry: RiderTrialPreviewEntry = {}): void {
     this.returnScene = entry.returnScene;
+    this.returnPoint = entry.returnPoint;
     this.trailKey =
       (entry.trail ?? new URLSearchParams(globalThis.location.search).get('trail')) === 'crystal'
         ? 'crystal'
@@ -63,6 +73,16 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     this.add.ellipse(245, HORIZON + 4, 760, 240, colours.far, 0.81);
     this.add.ellipse(1080, HORIZON + 8, 810, 257, colours.far, 0.9);
     this.track = this.add.graphics();
+    this.finishSign = createUiText(this, CENTRE, HORIZON, 'FINISH', {
+      fontStyle: 'bold',
+      fontSize: '30px',
+      color: '#fff8ed',
+      stroke: '#35223f',
+      strokeThickness: 7,
+    })
+      .setOrigin(0.5)
+      .setName('rider-finish-gate')
+      .setVisible(false);
     const title = createRacePlate(this, CENTRE, 50, 570, 64, 'plum');
     title.add(
       createUiText(this, 0, 0, RIDER_TRAILS[this.trailKey].title, {
@@ -71,7 +91,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
         fontStyle: 'bold',
       }).setOrigin(0.5),
     );
-    this.progress = createUiText(this, 1140, 50, '', {
+    this.progress = createUiText(this, 1150, 73, '', {
       fontSize: '18px',
       color: '#fff8ed',
       fontStyle: 'bold',
@@ -80,6 +100,26 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     })
       .setOrigin(0.5)
       .setName('rider-progress');
+    this.score = createUiText(this, 1150, 41, '', {
+      color: '#fff0a3',
+      fontSize: '22px',
+      fontStyle: 'bold',
+      stroke: '#35223f',
+      strokeThickness: 6,
+    })
+      .setOrigin(0.5)
+      .setName('rider-sparkles');
+    this.duckCue = createUiText(this, CENTRE, 661, '↓ Ducking', {
+      color: '#fff8ed',
+      fontStyle: 'bold',
+      fontSize: '19px',
+      stroke: '#35223f',
+      strokeThickness: 6,
+    })
+      .setOrigin(0.5)
+      .setDepth(3)
+      .setName('rider-ducking')
+      .setVisible(false);
     this.hint = createUiText(this, CENTRE, 115, '', {
       fontSize: '18px',
       color: '#fff8ed',
@@ -141,7 +181,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     this.run = createRiderTrialRun();
     this.showNotice(
       'Ride the trail',
-      'Your unicorn runs for you. Steer, jump or duck around obstacles.',
+      'Your unicorn runs for you. Collect glowing gold sparkles. Steer around markers, jump logs and duck under arches.',
       'Start trail',
     );
   }
@@ -184,6 +224,11 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     this.duck = false;
   }
   private leave(): void {
+    if (this.returnPoint) {
+      const position = { x: this.returnPoint.x, y: this.returnPoint.y + 76 };
+      if (this.returnScene === 'RainbowRunEntryScene') setRainbowRunHubPlayerSpawn(position);
+      if (this.returnScene === 'CrystalCupEntryScene') setCrystalCupHubPlayerSpawn(position);
+    }
     this.scene.start(this.returnScene ?? 'TitleScene');
   }
 
@@ -203,20 +248,20 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   }
 
   private showNotice(title: string, description: string, action: string): void {
-    const panel = createRacePlate(this, CENTRE, 300, 600, 240, 'plum')
+    const panel = createRacePlate(this, CENTRE, 300, 630, 266, 'plum')
       .setDepth(12)
       .setName(title === 'Trail cleared!' ? 'rider-clear' : 'rider-notice');
     panel.add([
-      createUiText(this, 0, -63, title, {
+      createUiText(this, 0, -81, title, {
         color: '#fff8ed',
         fontSize: '36px',
         fontStyle: 'bold',
       }).setOrigin(0.5),
-      createUiText(this, 0, -7, description, {
+      createUiText(this, 0, -11, description, {
         color: '#f1e1fa',
         fontSize: '20px',
         align: 'center',
-        wordWrap: { width: 495 },
+        wordWrap: { width: 530 },
       }).setOrigin(0.5),
       this.addControl(0, 65, action, () => this.start(), undefined, 'rider-start'),
     ]);
@@ -238,12 +283,19 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
               : 'Steer to a clear lane around the marker.';
         this.showNotice('Try the trail again', advice, 'Try again');
       } else if (this.run.outcome === 'clear') {
-        this.showNotice('Trail cleared!', 'You reached the end without a bump.', 'Ride again');
+        const perfect = this.run.collected.length === trail.sparkles.length;
+        this.showNotice(
+          'Trail cleared!',
+          `${this.run.collected.length} of ${trail.sparkles.length} sparkles collected. ${perfect ? 'Perfect trail!' : 'Ride again to try for them all.'}`,
+          'Ride again',
+        );
       }
     }
     this.jump = false;
     this.cameraLane = Phaser.Math.Linear(this.cameraLane, this.lane, Math.min(1, delta / 90));
     this.progress?.setText(`${Math.floor((this.run.distance / trail.distance) * 100)}% complete`);
+    this.score?.setText(`✦ ${this.run.collected.length} / ${trail.sparkles.length}`);
+    this.duckCue?.setVisible(this.run.outcome === 'riding' && this.duck);
     const ahead = trail.obstacles.find((obstacle) => obstacle.distance > this.run.distance);
     this.hint?.setText(
       this.run.outcome !== 'riding'
@@ -254,12 +306,12 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
             ? 'Low arch ahead · Duck'
             : ahead
               ? 'Marker ahead · Steer'
-              : 'Clear path to the finish',
+              : 'Ride through the chequered finish',
     );
-    this.drawTrack(trail.obstacles);
+    this.drawTrack(trail);
   }
 
-  private drawTrack(obstacles: readonly RiderObstacle[]): void {
+  private drawTrack(trail: RiderTrail): void {
     const track = this.track;
     if (!track) return;
     const colours = COLOURS[this.trailKey];
@@ -287,23 +339,99 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       }
     }
 
-    for (let index = obstacles.length - 1; index >= 0; index -= 1) {
-      const obstacle = obstacles[index];
+    this.drawFinish(track, trail.distance - this.run.distance);
+    for (const sparkle of trail.sparkles) {
+      const depth = sparkle.distance - this.run.distance;
+      if (depth <= 0 || depth >= LOOKAHEAD) continue;
+      const { x, y, scale } = project(depth, sparkle.lane);
+      const rise = y - 61 * scale;
+      track.fillStyle(0xffe695, 0.35).fillCircle(x, rise, 38 * scale);
+      track.fillStyle(0x663e39, 0.94).fillCircle(x, rise, 23 * scale);
+      track.fillStyle(0xffde74, 1).fillCircle(x, rise, 20 * scale);
+      track
+        .fillStyle(0xfffbda, 1)
+        .fillTriangle(x - 14 * scale, rise, x, rise - 32 * scale, x + 14 * scale, rise);
+      track.fillTriangle(x - 14 * scale, rise, x, rise + 32 * scale, x + 14 * scale, rise);
+    }
+    for (let index = trail.obstacles.length - 1; index >= 0; index -= 1) {
+      const obstacle = trail.obstacles[index];
       const depth = obstacle.distance - this.run.distance;
       if (depth >= 0 && depth < LOOKAHEAD) this.drawObstacle(track, obstacle, depth);
     }
+    this.drawUnicorn(track);
+  }
 
+  private drawUnicorn(track: Phaser.GameObjects.Graphics): void {
     const jumpArc = Math.sin((Math.PI * this.run.jumpRemaining) / 0.9);
     const frontX = CENTRE + this.cameraLane * 150;
-    const frontY = ROAD_BOTTOM + (this.duck ? 24 : 0) - 90 * jumpArc;
-    track.fillStyle(0xf0afd7, 1).fillEllipse(frontX, frontY + 37, 183, 128);
-    track.fillStyle(0x8262b5, 1).fillEllipse(frontX + 24, frontY + 50, 115, 90);
-    track.fillStyle(0xf0afd7, 1);
-    track.fillTriangle(frontX - 54, frontY + 1, frontX - 48, frontY - 51, frontX - 22, frontY + 9);
-    track.fillTriangle(frontX + 54, frontY + 1, frontX + 48, frontY - 51, frontX + 22, frontY + 9);
+    const frontY = GAME_HEIGHT - 39 + (this.duck ? 43 : 0) - 88 * jumpArc;
+    for (const side of [-1, 1]) {
+      track
+        .fillStyle(0x64365f, 1)
+        .fillTriangle(
+          frontX + side * 70,
+          frontY + 23,
+          frontX + side * 66,
+          frontY - 60,
+          frontX + side * 22,
+          frontY + 10,
+        );
+      track
+        .fillStyle(0xeaa9cf, 1)
+        .fillTriangle(
+          frontX + side * 61,
+          frontY + 12,
+          frontX + side * 61,
+          frontY - 46,
+          frontX + side * 30,
+          frontY + 10,
+        );
+      track
+        .fillStyle(0xf9c7d4, 1)
+        .fillTriangle(
+          frontX + side * 54,
+          frontY + 5,
+          frontX + side * 57,
+          frontY - 31,
+          frontX + side * 36,
+          frontY + 8,
+        );
+    }
     track
-      .fillStyle(0xffe39a, 1)
-      .fillTriangle(frontX - 14, frontY, frontX, frontY - 76, frontX + 14, frontY);
+      .fillStyle(0x69465c, 1)
+      .fillTriangle(frontX - 19, frontY + 8, frontX, frontY - 88, frontX + 19, frontY + 8);
+    track
+      .fillStyle(0xffdd89, 1)
+      .fillTriangle(frontX - 14, frontY + 5, frontX, frontY - 75, frontX + 13, frontY + 5);
+    track.lineStyle(4, 0xc98854, 0.8).lineBetween(frontX - 7, frontY - 28, frontX + 7, frontY - 39);
+    track.lineBetween(frontX - 10, frontY - 8, frontX + 10, frontY - 20);
+    track.fillStyle(0x64365f, 1).fillEllipse(frontX, frontY + 44, 183, 128);
+    track.fillStyle(0xf0afd7, 1).fillEllipse(frontX, frontY + 45, 171, 116);
+    track.fillStyle(0x654395, 1).fillEllipse(frontX + 14, frontY + 50, 102, 121);
+    track.fillStyle(0xa987d0, 1).fillEllipse(frontX + 21, frontY + 49, 66, 101);
+  }
+
+  private drawFinish(track: Phaser.GameObjects.Graphics, depth: number): void {
+    this.finishSign?.setVisible(depth < LOOKAHEAD && depth >= 0);
+    if (depth >= LOOKAHEAD || depth < 0) return;
+    const { x, y, scale } = project(depth, 0);
+    const half = 329 * scale;
+    const top = y - 196 * scale;
+    const tile = (half * 2) / 12;
+    for (const side of [-1, 1]) {
+      track
+        .lineStyle(19 * scale, 0x39253f, 1)
+        .lineBetween(x + side * half, y, x + side * half, top);
+      track.lineStyle(9 * scale, 0xffdf91, 1).lineBetween(x + side * half, y, x + side * half, top);
+    }
+    for (let column = 0; column < 12; column += 1) {
+      for (let row = 0; row < 2; row += 1) {
+        track.fillStyle((row + column) % 2 ? 0x402846 : 0xfff4db, 1);
+        track.fillRect(x - half + column * tile, top + row * 18 * scale, tile + 1, 19 * scale);
+        track.fillRect(x - half + column * tile, y + row * 9 * scale, tile + 1, 10 * scale);
+      }
+    }
+    this.finishSign?.setPosition(x, top - 23 * scale).setScale(Math.max(0.35, scale));
   }
 
   private drawObstacle(
@@ -314,11 +442,32 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     const { x, y, scale } = project(depth, obstacle.lane === 'all' ? 0 : obstacle.lane);
     if (obstacle.action === 'dodge') {
       track
-        .fillStyle(0xa270c6, 1)
-        .fillTriangle(x - 44 * scale, y, x, y - 102 * scale, x + 44 * scale, y);
+        .fillStyle(0x4c3455, 1)
+        .fillRoundedRect(x - 47 * scale, y - 16 * scale, 94 * scale, 16 * scale, 5 * scale);
       track
-        .fillStyle(0xf8cdf9, 1)
-        .fillTriangle(x - 18 * scale, y - 13 * scale, x, y - 102 * scale, x + 20 * scale, y);
+        .fillStyle(0x50344f, 1)
+        .fillTriangle(
+          x - 43 * scale,
+          y - 10 * scale,
+          x,
+          y - 105 * scale,
+          x + 43 * scale,
+          y - 10 * scale,
+        );
+      track
+        .fillStyle(0xe78b7b, 1)
+        .fillTriangle(
+          x - 33 * scale,
+          y - 18 * scale,
+          x,
+          y - 89 * scale,
+          x + 33 * scale,
+          y - 18 * scale,
+        );
+      track
+        .lineStyle(8 * scale, 0xffd6b3, 1)
+        .lineBetween(x - 15 * scale, y - 53 * scale, x + 15 * scale, y - 53 * scale)
+        .lineBetween(x - 24 * scale, y - 33 * scale, x + 24 * scale, y - 33 * scale);
     } else if (obstacle.action === 'jump') {
       const width = 590 * scale;
       track

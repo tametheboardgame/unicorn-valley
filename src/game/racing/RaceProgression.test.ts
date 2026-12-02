@@ -19,7 +19,7 @@ describe('R5-WP5.9D Crystal Cascade progression', () => {
     expect(state).toEqual({
       unlocked: false,
       reason: 'finish-nova-story',
-      clue: 'Talk to Nova by the tent at Rainbow Run Race Hub to start your first race.',
+      clue: 'Talk to Nova left of the clubhouse at Rainbow Run Race Hub to start your first race.',
     });
   });
 
@@ -78,7 +78,7 @@ describe('Nova and Sunrise Sprint wayfinding', () => {
       completedAt: null,
     };
     expect(getNovaRaceClue(save)).toBe(
-      'Finish your first race from the main gate at Rainbow Run Race Hub.',
+      'Finish your first race at Nova’s purple gate at Rainbow Run Race Hub.',
     );
     save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID].currentStepId = getQuestStepId(
       NOVA_FIRST_RACE_QUEST_ID,

@@ -5,10 +5,14 @@ import { DEFAULT_PLAYER_SPEED } from '../player/PlayerMovement';
 import { COTTAGE_INTERIOR_MAP } from '../world/CottageInteriorMap';
 import { CRYSTAL_BROOK_MAP } from '../world/CrystalBrookMap';
 import type { MapPoint, TraversalMapDefinition } from '../world/MapTraversal';
-import { MOONFLOWER_GLADE_MAP } from '../world/MoonflowerGladeMap';
 import { CRYSTAL_GROTTO_MAP, FIREFLY_GROVE_MAP } from '../world/MicroLocationTraversalMaps';
+import { MOONFLOWER_GLADE_MAP } from '../world/MoonflowerGladeMap';
 import { RAINBOW_MEADOW_MAP } from '../world/RainbowMeadowMap';
-import { RAINBOW_RUN_HUB_MAP } from '../world/RainbowRunHubMap';
+import {
+  RAINBOW_RUN_CLUBHOUSE_DATA,
+  RAINBOW_RUN_CLUBHOUSE_MAP,
+  RAINBOW_RUN_HUB_MAP,
+} from '../world/RainbowRunHubMap';
 import { STARLIGHT_BEACH_MAP } from '../world/StarlightBeachMap';
 import { SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
 import {
@@ -19,9 +23,9 @@ import {
 import { WHISPERING_WOODS_MAP } from '../world/WhisperingWoodsMap';
 import { parsePlayerFacing, resolveClickNavigationFacing } from './ClickNavigationFacing';
 import { findClickNavigationPath } from './ClickNavigationPath';
+import { CLICK_NAVIGATION_SUPPORTED_SCENES } from './ClickNavigationSceneClassification';
 import { isExplorationMovementBlocked } from './ExplorationMovementBlocker';
 import { hasHeldExplorationMovementInput } from './KeyboardInputAdapter';
-import { CLICK_NAVIGATION_SUPPORTED_SCENES } from './ClickNavigationSceneClassification';
 
 type NavigationMode = 'ground' | 'interaction';
 
@@ -93,6 +97,9 @@ const NAVIGATION_MAPS: Readonly<Record<string, TraversalMapDefinition>> = {
 };
 
 function navigationMapForScene(scene: Phaser.Scene): TraversalMapDefinition | undefined {
+  if (scene.scene.key === 'RainbowRunEntryScene' && scene.data.get(RAINBOW_RUN_CLUBHOUSE_DATA)) {
+    return RAINBOW_RUN_CLUBHOUSE_MAP;
+  }
   if (scene.scene.key === 'VillageInteriorScene') {
     const interiorId = scene.data.get(VILLAGE_INTERIOR_SCENE_DATA_KEY);
     return isVillageInteriorId(interiorId) ? getVillageInteriorMap(interiorId) : undefined;

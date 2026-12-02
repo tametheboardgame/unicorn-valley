@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { NOVA_FIRST_RACE_QUEST_ID, SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../src/content/r3Quests';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import { PICNIC_READY_FLAG, PICNIC_SUNSHINE_FLAG } from '../../src/content/r4PicnicEvent';
@@ -6,7 +6,8 @@ import { CRYSTAL_CASCADE_FINISHER_RIBBON_ITEM_ID } from '../../src/content/r5Rac
 import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
 import { MAPLE_CAKE_QUEST_ID } from '../../src/content/r6VillageContent';
 import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
-import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
 import {
   CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD,
   CRYSTAL_BROOK_LOCATION_ID,
@@ -15,16 +16,16 @@ import {
   CRYSTAL_CUP_HUB_LAYOUT,
   CRYSTAL_CUP_HUB_LOCATION_ID,
 } from '../../src/game/world/CrystalCupHubMap';
-import { createDefaultSave } from '../../src/game/save/createDefaultSave';
-import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
 import {
   RAINBOW_MEADOW_LAYOUT,
   RAINBOW_MEADOW_LOCATION_ID,
 } from '../../src/game/world/RainbowMeadowMap';
 import {
+  RAINBOW_RUN_CLUBHOUSE,
   RAINBOW_RUN_HUB_LAYOUT,
   RAINBOW_RUN_HUB_LOCATION_ID,
 } from '../../src/game/world/RainbowRunHubMap';
+import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
 const PLAYER_NAME = 'world-player-unicorn';
 
@@ -87,7 +88,9 @@ async function positionPlayer(page: Page, sceneKey: string, x: number, y: number
   );
 }
 
-test('H4.4A moves all Rainbow Run infrastructure into a standalone hub', async ({ page }) => {
+test('Rainbow Run has its clubhouse, promenade and individually signed race entrances', async ({
+  page,
+}) => {
   await page.goto('/?scene=race-hub&diagnostics=1');
   await waitForScene(page, 'RainbowRunEntryScene');
 
@@ -105,10 +108,9 @@ test('H4.4A moves all Rainbow Run infrastructure into a standalone hub', async (
   const objects = await sceneObjects(page, 'RainbowRunEntryScene');
   for (const name of [
     'rainbow-run-hub:ground',
-    'rainbow-run-hub:tent',
-    'rainbow-run-hub:ribbon-board',
-    'rainbow-run-hub:cup-board',
-    'rainbow-run-hub:course-poster',
+    'rainbow-run-hub:clubhouse',
+    'rainbow-run-hub:promenade',
+    'rainbow-run-hub:nova-gate',
     'rainbow-run-hub:race-gate',
     'core-npc:nova:race-hub',
     'r6.5-wp12-race-entry:petal-parade',
@@ -138,6 +140,55 @@ test('H4.4A walks through the Meadow/Hub gateway in both directions', async ({ p
   const player = meadow.find(({ name }) => name === PLAYER_NAME);
   expect(player?.x).toBeCloseTo(gate.approach.x, 0);
   expect(player?.y).toBeCloseTo(gate.approach.y, 0);
+});
+
+test('the Rainbow Run clubhouse is walkable, has racer conversations and reopens after a Cup race', async ({
+  page,
+}) => {
+  await page.goto('/?scene=race-hub&diagnostics=1');
+  await waitForNamedObject(page, HUB, PLAYER_NAME);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await expect
+      .poll(
+        async () =>
+          (await sceneObjects(page, HUB)).find(({ name }) => name === PLAYER_NAME)?.y ?? 1048,
+      )
+      .toBeLessThan(1033);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await interact(page, HUB, 'Rainbow Run Clubhouse');
+  await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:interior');
+  await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:breeze');
+  await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:clover');
+  const clover = RAINBOW_RUN_CLUBHOUSE.racers[0];
+  await positionPlayer(page, HUB, clover.x, clover.y + 60);
+  await interact(page, HUB, 'Clover');
+  await waitForNamedObject(page, HUB, 'dialogue-production-panel');
+  await clickNamedObject(page, HUB, 'dialogue-production-choice-2');
+  await expect
+    .poll(async () =>
+      (await sceneObjects(page, HUB)).some(({ text }) => text?.includes('keep a steady pace')),
+    )
+    .toBe(true);
+  await page.keyboard.press('KeyE', { delay: 120 });
+
+  const board = RAINBOW_RUN_CLUBHOUSE.records;
+  await positionPlayer(page, HUB, board.x, board.y + 30);
+  await interact(page, HUB, 'Rainbow Meadow Cup');
+  await waitForNamedObject(page, HUB, 'r6.5-wp12-rainbow-cup-overlay');
+  await page.keyboard.press('ArrowDown', { delay: 120 });
+  await page.keyboard.press('Enter', { delay: 120 });
+  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:interior');
+  await waitForNamedObject(page, HUB, 'r6.5-wp12-rainbow-cup-overlay');
+  await page.keyboard.press('Escape', { delay: 120 });
+  const exit = RAINBOW_RUN_CLUBHOUSE.entrance;
+  await positionPlayer(page, HUB, exit.x, exit.y);
+  await interact(page, HUB, 'Race plaza');
+  await waitForNamedObject(page, HUB, 'rainbow-run-hub:promenade');
 });
 
 test('H4.4A race exits return to the Race Hub rather than Rainbow Meadow', async ({ page }) => {
@@ -201,7 +252,7 @@ test('Crystal Cup Raceway explains a locked course and resumes at the saved hub'
     ({ name }) => name === 'crystal-cup-hub:feedback',
   );
   expect(feedback).toMatchObject({
-    text: 'Talk to Nova by the tent at Rainbow Run Race Hub to start your first race.',
+    text: 'Talk to Nova left of the clubhouse at Rainbow Run Race Hub to start your first race.',
   });
 
   await page.reload();
@@ -361,10 +412,10 @@ async function expectInteractionAction(page: Page, scene: string, label: string)
 }
 
 async function expectNovaGateClue(page: Page, text: string): Promise<void> {
-  const gate = RAINBOW_RUN_HUB_LAYOUT.raceGate.approach;
+  const gate = RAINBOW_RUN_HUB_LAYOUT.tutorialGate.approach;
   await positionPlayer(page, HUB, gate.x, gate.y);
   await expectInteractionAction(page, HUB, 'Check unlock');
-  await interact(page, HUB, 'Rainbow Run start');
+  await interact(page, HUB, 'Nova’s First Run');
   await expect
     .poll(
       async () =>
@@ -394,8 +445,8 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
 }) => {
   test.setTimeout(90_000);
   await enterHubFromMeadow(page, false);
-  await expectNovaGateClue(page, 'Talk to Nova by the tent');
-  const { nova, raceGate, expandedRaceEntries } = RAINBOW_RUN_HUB_LAYOUT;
+  await expectNovaGateClue(page, 'Talk to Nova left of the clubhouse');
+  const { nova, tutorialGate, expandedRaceEntries } = RAINBOW_RUN_HUB_LAYOUT;
 
   // Selecting Petal Parade first makes a stale course selection visible on Nova's next launch.
   const petal = expandedRaceEntries.petalParade;
@@ -413,9 +464,9 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   await positionPlayer(page, HUB, nova.x - 100, nova.y);
   await talkToNova(page, HUB, 3);
   await page.keyboard.press('Escape');
-  await positionPlayer(page, HUB, raceGate.approach.x, raceGate.approach.y);
+  await positionPlayer(page, HUB, tutorialGate.approach.x, tutorialGate.approach.y);
   await expectInteractionAction(page, HUB, 'Start race');
-  await interact(page, HUB, 'Rainbow Run start');
+  await interact(page, HUB, 'Nova’s First Run');
   await waitForNamedObject(page, TUTORIAL, 'race-assistance-control');
   await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');
   const tutorialSave = await readSave(page);

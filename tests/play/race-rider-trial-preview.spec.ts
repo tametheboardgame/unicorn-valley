@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -16,6 +17,11 @@ async function progress(page: Page): Promise<number> {
   );
 }
 
+async function visibleRiderObject(page: Page, name: string): Promise<boolean> {
+  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  return scene?.objects.some((object) => object.name === name && object.visible) ?? false;
+}
+
 test('forward trail halts on a hit, then clears with real steering, jump and duck inputs', async ({
   page,
 }) => {
@@ -25,6 +31,7 @@ test('forward trail halts on a hit, then clears with real steering, jump and duc
   await page.keyboard.press('Enter', { delay: 60 });
   await expect.poll(() => progress(page), { timeout: 25_000 }).toBe(27);
   await waitForNamedObject(page, RIDER, 'rider-notice');
+  expect(await visibleRiderObject(page, 'rider-sparkles')).toBe(true);
 
   await page.keyboard.press('Enter', { delay: 60 });
   await clickNamedObject(page, RIDER, 'rider-right');
@@ -35,12 +42,16 @@ test('forward trail halts on a hit, then clears with real steering, jump and duc
   await expect.poll(() => progress(page), { timeout: 22_000 }).toBeGreaterThanOrEqual(58);
   await page.keyboard.down('ArrowDown');
   try {
+    await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
     await expect.poll(() => progress(page), { timeout: 22_000 }).toBeGreaterThanOrEqual(71);
   } finally {
     await page.keyboard.up('ArrowDown');
   }
   await waitForNamedObject(page, RIDER, 'rider-clear');
   expect(await progress(page)).toBe(100);
+  expect(await visibleRiderObject(page, 'rider-finish-gate')).toBe(true);
+  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  expect(scene?.objects.find(({ name }) => name === 'rider-sparkles')?.text).toBe('✦ 2 / 4');
 });
 
 test('the crystal prototype has its own course and returns to the title', async ({ page }) => {
@@ -62,4 +73,21 @@ test('a preview trail gate opens from its hub and returns there', async ({ page 
   await waitForNamedObject(page, RIDER, 'rider-notice');
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, hub, 'world-player-unicorn');
+});
+
+test('Meadow’s northern rider gate returns to the same part of the promenade', async ({ page }) => {
+  await page.goto('/?scene=race-hub&racingPreview=1&diagnostics=1');
+  const hub = 'RainbowRunEntryScene';
+  const { x, y } = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.meadowTrial;
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:meadow-rider-trial');
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  await setArcadeSpritePosition(page, hub, 'world-player-unicorn', x, y);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, RIDER, 'rider-notice');
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === hub);
+  const player = scene?.objects.find(({ name }) => name === 'world-player-unicorn');
+  expect(player?.x).toBeCloseTo(x, 0);
+  expect(player?.y).toBeGreaterThan(y);
 });

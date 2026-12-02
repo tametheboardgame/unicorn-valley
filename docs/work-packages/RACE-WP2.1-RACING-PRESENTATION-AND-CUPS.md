@@ -15,16 +15,21 @@ test_impact_scope: Shared race controls, race scenery, hub Cup progression and t
 
 The 2 December playtest direction applies to all existing races. This review branch composes hub wayfinding #358 at `071cd92`, touch continuity #360 at `4970c62` and Cup results #359 at `4c1a254`. The prerequisite drafts remain available independently. This combined branch is for testing the new designs together. Reconcile the dependencies and obtain approval before selecting an integration route.
 
+David approved the controls, racer name tags and presentation from Nova’s First Run in the first #361 preview on 2 December. That acceptance covers the race interface shown there. The Rainbow Run rebuild and the updated rider trial remain in draft for playtest.
+
 ## Existing races and hubs
 
 - The tutorial and all five regular courses share rounded controls, HUD, countdown, name tags and result cards. Touch buttons retain the large targets in portrait and landscape. Regular courses have distinct skies, ground palettes and landmarks. The existing course IDs, timing, terrain collision and tutorial quest remain in use.
-- Petal Parade has a distinct arch at Rainbow Run. Crystal Cup Raceway has separate entrances for Crystal Cascade, Mooncap Trail and Shoreline Surge. Their existing discovery and quest rules apply and the regional entrances remain available.
+- Rainbow Run is a circular promenade around a walk-in clubhouse and outdoor five-course Rainbow Cup board. The northern arc has individual arches for Nova’s First Run, Sunrise Sprint, Petal Parade and the opt-in Meadow Ribbon Trail. The south path returns to Rainbow Meadow. Nova stays beside the clubhouse when her existing quest puts her at the hub.
+- The clubhouse has its own traversable map and the Rainbow Meadow Cup board. Clover and Breeze offer racing tips, describe their strengths and report their current Cup points once a round has been recorded. A race launched from this board returns to the room and reopens it. Continue still restores the Rainbow Run plaza.
+- Crystal Cup Raceway has separate entrances for Crystal Cascade, Mooncap Trail and Shoreline Surge. Their existing discovery and quest rules apply and the regional entrances remain available.
 - Rainbow Meadow Cup groups Sunrise Sprint and Petal Parade. Crystal Cup groups Crystal Cascade, Mooncap Trail and Shoreline Surge. Finishing both Meadow races grants access to the Crystal Cup board. Returning saves qualify from their existing race records. The independent Crystal Cascade entrance retains its Adventure unlock and the existing five-course Rainbow Cup still awards its pennant.
 - Nova, Clover and Breeze make up the regular field. The board reports 5/3/2/1 points across each Cup. Only the latest result for a course launched from that Cup contributes. The points shown are for the current visit and reset on reload. Adventure race records and rewards keep their existing persistence.
 
 ## Rider trial prototype
 
-- Meadow Ribbon Trail and Crystal Lantern Trail test a forward view. The unicorn advances automatically. Steer into three lanes, jump over logs and hold Duck under arches. A collision ends the attempt and leads directly to retry.
+- Meadow Ribbon Trail and Crystal Lantern Trail test a forward view. A larger foreground head, a visible drop and a Ducking cue show the riding stance. The chequered gantry and finish line mark the end. The unicorn advances automatically. Steer into three lanes, jump over logs and hold Duck under arches. A collision ends the attempt and leads directly to retry.
+- Collect gold sparkles by passing through their lane. Meadow has four and Crystal has five. The HUD shows the count during the run and the result highlights a perfect collection. Missing sparkles is optional. A retry starts the score again and scores stay within the trial.
 - Both hubs expose their trial gate in the opt-in review view with `racingPreview=1`. Either route can also be opened directly with `?scene=rider-trial` or `?scene=rider-trial&trail=crystal`. The trials have no race records or rewards. Adoption into the standard game and Just Games follows review of the prototype.
 
 ## Follow-up

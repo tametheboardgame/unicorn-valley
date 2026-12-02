@@ -8,10 +8,16 @@ export interface RiderObstacle {
   action: RiderObstacleAction;
 }
 
+export interface RiderSparkle {
+  distance: number;
+  lane: RiderLane;
+}
+
 export interface RiderTrail {
   title: string;
   distance: number;
   obstacles: readonly RiderObstacle[];
+  sparkles: readonly RiderSparkle[];
 }
 
 export const RIDER_TRAILS = {
@@ -24,6 +30,12 @@ export const RIDER_TRAILS = {
       { distance: 1040, lane: 'all', action: 'duck' },
       { distance: 1300, lane: -1, action: 'dodge' },
     ],
+    sparkles: [
+      { distance: 210, lane: 0 },
+      { distance: 510, lane: 1 },
+      { distance: 910, lane: -1 },
+      { distance: 1420, lane: 1 },
+    ],
   },
   crystal: {
     title: 'Crystal Lantern Trail',
@@ -35,6 +47,13 @@ export const RIDER_TRAILS = {
       { distance: 1190, lane: 1, action: 'dodge' },
       { distance: 1550, lane: 'all', action: 'duck' },
     ],
+    sparkles: [
+      { distance: 200, lane: 0 },
+      { distance: 490, lane: -1 },
+      { distance: 805, lane: 1 },
+      { distance: 1310, lane: -1 },
+      { distance: 1720, lane: 0 },
+    ],
   },
 } as const satisfies Record<string, RiderTrail>;
 
@@ -45,10 +64,11 @@ export interface RiderTrialState {
   distance: number;
   jumpRemaining: number;
   hit: RiderObstacle | null;
+  collected: readonly number[];
 }
 
 export function createRiderTrialRun(outcome: 'ready' | 'riding' = 'ready'): RiderTrialState {
-  return { outcome, distance: 0, jumpRemaining: 0, hit: null };
+  return { outcome, distance: 0, jumpRemaining: 0, hit: null, collected: [] };
 }
 
 export function stepRiderTrialRun(
@@ -76,8 +96,21 @@ export function stepRiderTrialRun(
         (obstacle.action === 'jump' && jumpRemaining <= 0.08) ||
         (obstacle.action === 'duck' && (!duck || jumpRemaining > 0))),
   );
-  if (hit) return { outcome: 'hit', distance: hit.distance, jumpRemaining, hit };
-  if (distance >= trail.distance)
-    return { outcome: 'clear', distance: trail.distance, jumpRemaining, hit: null };
-  return { outcome: 'riding', distance, jumpRemaining, hit: null };
+  const reached = hit?.distance ?? Math.min(distance, trail.distance);
+  const pickups = trail.sparkles.filter(
+    (sparkle) =>
+      sparkle.distance > state.distance &&
+      sparkle.distance <= reached &&
+      sparkle.distance !== hit?.distance &&
+      sparkle.lane === lane,
+  );
+  return {
+    outcome: hit ? 'hit' : reached === trail.distance ? 'clear' : 'riding',
+    distance: reached,
+    jumpRemaining,
+    hit: hit ?? null,
+    collected: pickups.length
+      ? [...state.collected, ...pickups.map((sparkle) => sparkle.distance)]
+      : state.collected,
+  };
 }
