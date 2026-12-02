@@ -8,6 +8,7 @@ import {
 } from '../support/browserDiagnostics';
 
 const RIDER = 'RiderTrialPreviewScene';
+const MEADOW_HUB = 'RainbowRunEntryScene';
 
 async function progress(page: Page): Promise<number> {
   const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
@@ -20,6 +21,38 @@ async function progress(page: Page): Promise<number> {
 async function visibleRiderObject(page: Page, name: string): Promise<boolean> {
   const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
   return scene?.objects.some((object) => object.name === name && object.visible) ?? false;
+}
+
+function reachProgress(page: Page, percent: number): Promise<void> {
+  return expect
+    .poll(() => progress(page), { timeout: 22_000, intervals: [25, 50, 75] })
+    .toBeGreaterThanOrEqual(percent);
+}
+
+async function launchMeadowTrial(page: Page): Promise<void> {
+  await page.goto('/?scene=race-hub&racingPreview=1&diagnostics=1');
+  const { x, y } = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.meadowTrial;
+  await waitForNamedObject(page, MEADOW_HUB, 'r6.5-wp12-race-entry:meadow-rider-trial');
+  await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
+  await setArcadeSpritePosition(page, MEADOW_HUB, 'world-player-unicorn', x, y);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, RIDER, 'rider-notice');
+}
+
+async function expectResultActions(page: Page, primaryAction: 'return' | 'retry'): Promise<void> {
+  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  const returnButton = scene?.objects.find(({ name }) => name === 'rider-result-return');
+  const retryButton = scene?.objects.find(({ name }) => name === 'rider-result-retry');
+  const [primary, secondary] =
+    primaryAction === 'return' ? [returnButton, retryButton] : [retryButton, returnButton];
+  expect(primary?.x).toBe(0);
+  expect(secondary?.x).toBe(0);
+  expect(primary?.y).toBeLessThan(secondary?.y ?? 0);
+  expect(primary?.displayWidth).toBeGreaterThan(secondary?.displayWidth ?? 0);
+  expect(primary?.interactive).toBe(true);
+  expect(secondary?.interactive).toBe(true);
+  expect(scene?.objects.some(({ text }) => text === 'Back to Race Hub')).toBe(true);
+  expect(scene?.objects.some(({ text }) => text === 'Race again')).toBe(true);
 }
 
 for (const trail of ['meadow', 'crystal']) {
@@ -51,8 +84,7 @@ test('forward trail halts on a hit, then clears with real steering, jump and duc
   page,
 }) => {
   test.setTimeout(100_000);
-  await page.goto('/?scene=rider-trial&diagnostics=1');
-  await waitForNamedObject(page, RIDER, 'rider-notice');
+  await launchMeadowTrial(page);
   await page.keyboard.press('Enter', { delay: 60 });
   await expect.poll(() => progress(page), { timeout: 25_000 }).toBe(27);
   await waitForNamedObject(page, RIDER, 'rider-notice');
@@ -60,15 +92,13 @@ test('forward trail halts on a hit, then clears with real steering, jump and duc
 
   await page.keyboard.press('Enter', { delay: 60 });
   await clickNamedObject(page, RIDER, 'rider-right');
-  await expect
-    .poll(() => progress(page), { timeout: 32_000, intervals: [25, 50, 90] })
-    .toBeGreaterThanOrEqual(42);
+  await reachProgress(page, 42);
   await page.keyboard.press('Space', { delay: 60 });
-  await expect.poll(() => progress(page), { timeout: 22_000 }).toBeGreaterThanOrEqual(58);
+  await reachProgress(page, 58);
   await page.keyboard.down('ArrowDown');
   try {
     await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
-    await expect.poll(() => progress(page), { timeout: 22_000 }).toBeGreaterThanOrEqual(71);
+    await reachProgress(page, 71);
   } finally {
     await page.keyboard.up('ArrowDown');
   }
@@ -77,6 +107,9 @@ test('forward trail halts on a hit, then clears with real steering, jump and duc
   expect(await visibleRiderObject(page, 'rider-finish-gate')).toBe(true);
   const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
   expect(scene?.objects.find(({ name }) => name === 'rider-sparkles')?.text).toBe('✦ 2 / 4');
+  await expectResultActions(page, 'retry');
+  await page.keyboard.press('Enter', { delay: 60 });
+  await expect.poll(() => progress(page)).toBeLessThan(27);
 });
 
 test('the crystal prototype has its own course and returns to the title', async ({ page }) => {
@@ -100,18 +133,36 @@ test('a preview trail gate opens from its hub and returns there', async ({ page 
   await waitForNamedObject(page, hub, 'world-player-unicorn');
 });
 
-test('Meadow’s northern rider gate returns to the same part of the promenade', async ({ page }) => {
-  await page.goto('/?scene=race-hub&racingPreview=1&diagnostics=1');
-  const hub = 'RainbowRunEntryScene';
+test('a perfect Meadow trail makes returning to its hub gate the primary action', async ({
+  page,
+}) => {
+  await launchMeadowTrial(page);
+  await page.keyboard.press('Enter', { delay: 60 });
+  await reachProgress(page, 14);
+  await page.keyboard.press('ArrowRight');
+  await reachProgress(page, 33);
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await reachProgress(page, 42);
+  await page.keyboard.press('Space', { delay: 60 });
+  await reachProgress(page, 59);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.down('ArrowDown');
+  try {
+    await reachProgress(page, 71);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
+  await waitForNamedObject(page, RIDER, 'rider-clear');
+  const race = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  expect(race?.objects.find(({ name }) => name === 'rider-sparkles')?.text).toBe('✦ 4 / 4');
+  await expectResultActions(page, 'return');
+
+  await page.keyboard.press('Enter', { delay: 60 });
   const { x, y } = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.meadowTrial;
-  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:meadow-rider-trial');
-  await waitForNamedObject(page, hub, 'world-player-unicorn');
-  await setArcadeSpritePosition(page, hub, 'world-player-unicorn', x, y);
-  await page.keyboard.press('KeyE', { delay: 120 });
-  await waitForNamedObject(page, RIDER, 'rider-notice');
-  await page.keyboard.press('Escape', { delay: 120 });
-  await waitForNamedObject(page, hub, 'world-player-unicorn');
-  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === hub);
+  await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
+  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === MEADOW_HUB);
   const player = scene?.objects.find(({ name }) => name === 'world-player-unicorn');
   expect(player?.x).toBeCloseTo(x, 0);
   expect(player?.y).toBeGreaterThan(y);

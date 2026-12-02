@@ -22,6 +22,7 @@ export const RACE_JUMP_PLATE = 'r6-wp6.18h:canvas-jump-shadow';
 export const RACE_JUMP_LABEL = 'r6-wp6.18h:canvas-jump-label';
 export const RACE_JUMP_HINT = 'r6-wp6.18h:canvas-jump-hint';
 export const RACE_PROGRESS_WIDTH = 360;
+export const RACE_RACER_DISPLAY = { width: 138, height: 112, originY: 0.82 } as const;
 const HUD_DEPTH = 100;
 
 export function createRacePlate(

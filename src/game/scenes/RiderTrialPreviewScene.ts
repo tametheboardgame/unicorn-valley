@@ -10,6 +10,7 @@ import {
   type RiderTrailKey,
   stepRiderTrialRun,
 } from '../racing/RiderTrialRun';
+import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { createUiText } from '../ui/UiPrimitives';
 import { setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
 import type { MapPoint } from '../world/MapTraversal';
@@ -21,6 +22,19 @@ const CENTRE = GAME_WIDTH / 2;
 const ROAD_BOTTOM = GAME_HEIGHT + 30;
 const ROAD_EDGE_LANE = 1.5;
 const LANE_CHANGE_MS = 140;
+interface RiderButtonStyle {
+  width: number;
+  height: number;
+  tone: 'gold' | 'purple';
+}
+
+const RIDER_CONTROL_STYLE: RiderButtonStyle = { width: 154, height: 64, tone: 'gold' };
+const PRIMARY_RESULT_STYLE: RiderButtonStyle = { width: 248, height: 58, tone: 'gold' };
+const SECONDARY_RESULT_STYLE: RiderButtonStyle = {
+  width: 200,
+  height: UI_DESIGN_TOKENS.control.minimumTouchTargetPx,
+  tone: 'purple',
+};
 const COLOURS = {
   meadow: { sky: 0x9de1e9, far: 0x7fbea6, verge: 0x85bf85, road: 0xc8a873, post: 0x78d6c7 },
   crystal: { sky: 0x536394, far: 0x6b87ad, verge: 0x47597e, road: 0x819bb9, post: 0xbcecff },
@@ -172,7 +186,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     keyboard?.on('keydown-SPACE', this.jumpKey, this);
     keyboard?.on('keydown-DOWN', this.duckKey, this);
     keyboard?.on('keyup-DOWN', this.releaseDuck, this);
-    keyboard?.on('keydown-ENTER', this.start, this);
+    keyboard?.on('keydown-ENTER', this.acceptNotice, this);
     keyboard?.on('keydown-ESC', this.leave, this);
     keyboard?.addCapture(['LEFT', 'RIGHT', 'DOWN', 'SPACE']);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -181,7 +195,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       keyboard?.off('keydown-SPACE', this.jumpKey, this);
       keyboard?.off('keydown-DOWN', this.duckKey, this);
       keyboard?.off('keyup-DOWN', this.releaseDuck, this);
-      keyboard?.off('keydown-ENTER', this.start, this);
+      keyboard?.off('keydown-ENTER', this.acceptNotice, this);
       keyboard?.off('keydown-ESC', this.leave, this);
     });
     this.run = createRiderTrialRun();
@@ -199,10 +213,18 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     press: () => void,
     release: (() => void) | undefined,
     name: string,
+    style = RIDER_CONTROL_STYLE,
   ): Phaser.GameObjects.Container {
-    const button = createRacePlate(this, x, y, 154, 64, 'gold', 26).setName(name).setDepth(2);
+    const { width, height, tone } = style;
+    const button = createRacePlate(this, x, y, width, height, tone, Math.min(26, height / 2))
+      .setName(name)
+      .setDepth(2);
     button.add(
-      createUiText(this, 0, 0, title, { fontStyle: 'bold', fontSize: '21px' }).setOrigin(0.5),
+      createUiText(this, 0, 0, title, {
+        color: tone === 'purple' ? '#fff8ed' : '#35223f',
+        fontStyle: 'bold',
+        fontSize: tone === 'purple' ? '18px' : '21px',
+      }).setOrigin(0.5),
     );
     button.setInteractive({ useHandCursor: true });
     button.on('pointerdown', press);
@@ -242,8 +264,21 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     this.lane = Phaser.Math.Clamp(this.lane + direction, -1, 1) as RiderLane;
   }
 
-  private start(event?: KeyboardEvent): void {
-    if (event?.repeat || this.run.outcome === 'riding') return;
+  private acceptNotice(event: KeyboardEvent): void {
+    if (event.repeat) return;
+    if (this.isPerfectFinish()) this.leave();
+    else this.start();
+  }
+
+  private isPerfectFinish(): boolean {
+    return (
+      this.run.outcome === 'clear' &&
+      this.run.collected.length === RIDER_TRAILS[this.trailKey].sparkles.length
+    );
+  }
+
+  private start(): void {
+    if (this.run.outcome === 'riding') return;
     this.notice?.destroy();
     this.notice = null;
     this.lane = 0;
@@ -253,10 +288,12 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     this.run = createRiderTrialRun('riding');
   }
 
-  private showNotice(title: string, description: string, action: string): void {
-    const panel = createRacePlate(this, CENTRE, 300, 630, 266, 'plum')
+  private showNotice(title: string, description: string, retryLabel: string): void {
+    const finished = this.run.outcome === 'clear';
+    const returnFirst = this.isPerfectFinish();
+    const panel = createRacePlate(this, CENTRE, 300, 630, finished ? 282 : 266, 'plum')
       .setDepth(12)
-      .setName(title === 'Trail cleared!' ? 'rider-clear' : 'rider-notice');
+      .setName(finished ? 'rider-clear' : 'rider-notice');
     panel.add([
       createUiText(this, 0, -81, title, {
         color: '#fff8ed',
@@ -269,8 +306,33 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
         align: 'center',
         wordWrap: { width: 530 },
       }).setOrigin(0.5),
-      this.addControl(0, 65, action, () => this.start(), undefined, 'rider-start'),
     ]);
+    if (finished) {
+      const actions = [
+        { label: retryLabel, press: () => this.start(), name: 'rider-result-retry' },
+        {
+          label: this.returnScene ? 'Back to Race Hub' : 'Back to Home',
+          press: () => this.leave(),
+          name: 'rider-result-return',
+        },
+      ];
+      if (returnFirst) actions.reverse();
+      for (const [index, { label, press, name }] of actions.entries()) {
+        panel.add(
+          this.addControl(
+            0,
+            index === 0 ? 53 : 108,
+            label,
+            press,
+            undefined,
+            name,
+            index === 0 ? PRIMARY_RESULT_STYLE : SECONDARY_RESULT_STYLE,
+          ),
+        );
+      }
+    } else {
+      panel.add(this.addControl(0, 65, retryLabel, () => this.start(), undefined, 'rider-start'));
+    }
     this.notice = panel;
   }
 
@@ -289,11 +351,10 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
               : 'Steer to a clear lane around the marker.';
         this.showNotice('Try the trail again', advice, 'Try again');
       } else if (this.run.outcome === 'clear') {
-        const perfect = this.run.collected.length === trail.sparkles.length;
         this.showNotice(
           'Trail cleared!',
-          `${this.run.collected.length} of ${trail.sparkles.length} sparkles collected. ${perfect ? 'Perfect trail!' : 'Ride again to try for them all.'}`,
-          'Ride again',
+          `${this.run.collected.length} of ${trail.sparkles.length} sparkles collected. ${this.isPerfectFinish() ? 'Perfect trail!' : 'Race again to try for them all.'}`,
+          'Race again',
         );
       }
     }

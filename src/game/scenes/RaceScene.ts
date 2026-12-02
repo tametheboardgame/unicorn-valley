@@ -12,6 +12,7 @@ import {
   type RaceAssistanceControl,
 } from '../racing/RaceAssistanceControl';
 import {
+  NOVA_RACER_ID,
   RAINBOW_RUN_NPC_RACERS,
   createRaceCompetitionState,
   formatRacePlace,
@@ -51,6 +52,7 @@ import {
   createRacePlate,
   positionRaceNameTag,
   RACE_PROGRESS_WIDTH,
+  RACE_RACER_DISPLAY,
 } from '../racing/RaceInterface';
 import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
 import { getRaceScenery } from '../racing/RaceScenery';
@@ -69,6 +71,7 @@ import {
   peekRaceReturnScene,
   raceReturnLabel,
 } from '../racing/RaceReturnContext';
+import { ensureNovaRaceTexture } from '../visual/NovaPresentation';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
 const PLAYER_TEXTURE_KEY = 'player-unicorn-race';
@@ -156,8 +159,9 @@ export class RaceScene extends Phaser.Scene {
       .setDepth(24);
     this.player = this.add
       .sprite(COURSE_START_X, COURSE_GROUND_Y, PLAYER_TEXTURE_KEY)
-      .setDisplaySize(138, 112)
-      .setOrigin(0.5, 0.82)
+      .setName('race-player-unicorn')
+      .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
+      .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
       .setDepth(30);
     this.createNpcRacers();
 
@@ -405,25 +409,31 @@ export class RaceScene extends Phaser.Scene {
   private createNpcRacers(): void {
     for (let index = 0; index < RAINBOW_RUN_NPC_RACERS.length; index += 1) {
       const definition = RAINBOW_RUN_NPC_RACERS[index];
+      const isNova = definition.id === NOVA_RACER_ID;
       const sprite = this.add
         .sprite(
           COURSE_START_X - 18 - index * 15,
           COURSE_GROUND_Y + definition.laneOffset,
-          PLAYER_TEXTURE_KEY,
+          isNova ? ensureNovaRaceTexture(this) : PLAYER_TEXTURE_KEY,
         )
-        .setDisplaySize(116, 94)
-        .setOrigin(0.5, 0.82)
-        .setTint(definition.tint)
-        .setAlpha(0.92)
+        .setDisplaySize(
+          isNova ? RACE_RACER_DISPLAY.width : 116,
+          isNova ? RACE_RACER_DISPLAY.height : 94,
+        )
+        .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
         .setDepth(26 + index);
+      if (isNova) sprite.setName('nova-modern-racer');
+      else sprite.setTint(definition.tint).setAlpha(0.92);
+
       const tag = createRaceNameTag(
         this,
         sprite.x,
-        sprite.y - 78,
+        sprite.y - sprite.displayHeight * sprite.originY - 4,
         definition.name,
         definition.tint,
         35 + index,
       );
+      if (isNova) tag.label.setName('nova-race-name');
 
       this.npcRacerVisuals.set(definition.id, {
         sprite,
@@ -444,24 +454,42 @@ export class RaceScene extends Phaser.Scene {
       const movement = racer.run.movement;
       const x = COURSE_START_X + movement.progress;
       const y = COURSE_GROUND_Y + visual.laneOffset + movement.jumpOffset;
-      visual.sprite.setPosition(x, y);
+      const stride = Math.sin(time * 0.026 + index * 0.8);
+      let angle: number;
+      let width: number;
+      let height: number;
+      if (racer.run.stumbleRemaining > 0) {
+        angle = Math.sin(time * 0.085 + index) * 9;
+        width = 112;
+        height = 90;
+      } else if (movement.grounded) {
+        angle = stride * 2.4 - 0.6;
+        width = 118 + Math.abs(stride) * 3;
+        height = 92 - stride * 2.5;
+      } else {
+        angle = Phaser.Math.Clamp(movement.verticalVelocity * 0.016, -10, 9);
+        width = 118;
+        height = 92;
+      }
+
+      if (racer.id === NOVA_RACER_ID) {
+        const pose =
+          !this.raceStarted || movement.finished
+            ? 'idle'
+            : movement.grounded && stride < 0
+              ? 'gallop-b'
+              : 'gallop-a';
+        const texture = ensureNovaRaceTexture(this, pose);
+        if (visual.sprite.texture.key !== texture) visual.sprite.setTexture(texture);
+      } else {
+        visual.sprite.setDisplaySize(width, height);
+      }
+      visual.sprite.setPosition(x, y).setAngle(angle);
       positionRaceNameTag(
         visual.tag,
         x,
         y - visual.sprite.displayHeight * visual.sprite.originY - 4,
       );
-
-      if (racer.run.stumbleRemaining > 0) {
-        visual.sprite.setAngle(Math.sin(time * 0.085 + index) * 9);
-        visual.sprite.setDisplaySize(112, 90);
-      } else if (movement.grounded) {
-        const stride = Math.sin(time * 0.026 + index * 0.8);
-        visual.sprite.setAngle(stride * 2.4 - 0.6);
-        visual.sprite.setDisplaySize(118 + Math.abs(stride) * 3, 92 - stride * 2.5);
-      } else {
-        visual.sprite.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.016, -10, 9));
-        visual.sprite.setDisplaySize(118, 92);
-      }
     }
   }
 

@@ -7,6 +7,7 @@ import {
   RAINBOW_CUP_COMPLETE_FLAG,
   RAINBOW_CUP_PENNANT_ITEM_ID,
 } from '../../src/content/r65RaceExpansion';
+import { REGULAR_RACE_COURSES } from '../../src/game/racing/RaceCourse';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { RAINBOW_MEADOW_LOCATION_ID } from '../../src/game/world/RainbowMeadowMap';
@@ -26,6 +27,9 @@ interface DiagnosticObject {
   text: string | null;
   interactive: boolean;
   visible: boolean;
+  displayWidth: number;
+  displayHeight: number;
+  textureKey: string | null;
 }
 
 interface DiagnosticScene {
@@ -93,7 +97,7 @@ async function movePlayer(page: Page, sceneKey: string, x: number, y: number): P
   );
 }
 
-async function startRace(page: Page, courseId: string): Promise<void> {
+async function startRace(page: Page, courseId: string, courseName?: string): Promise<void> {
   await page.evaluate((id) => {
     const diagnostics = (
       window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
@@ -110,13 +114,22 @@ async function startRace(page: Page, courseId: string): Promise<void> {
     ).__UNICORN_VALLEY_DIAGNOSTICS__;
     return diagnostics?.snapshot().activeScenes.includes('RaceScene') ?? false;
   });
-  await page.waitForFunction((id) => {
-    const diagnostics = (
-      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-    ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    const race = diagnostics?.snapshot().scenes.find(({ key }) => key === 'RaceScene');
-    return race?.objects.some(({ name }) => name === `r6.5-wp12-race-theme:${id}`) ?? false;
-  }, courseId);
+  await page.waitForFunction(
+    ({ id, name }) => {
+      const diagnostics = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const race = diagnostics?.snapshot().scenes.find(({ key }) => key === 'RaceScene');
+      return (
+        race?.objects.some((object) =>
+          name
+            ? object.text === `Rainbow Run • ${name}`
+            : object.name === `r6.5-wp12-race-theme:${id}`,
+        ) ?? false
+      );
+    },
+    { id: courseId, name: courseName },
+  );
 }
 
 async function sceneSnapshot(page: Page, sceneKey: string): Promise<DiagnosticScene> {
@@ -207,6 +220,38 @@ test('WP12 Mooncap Trail visibly exposes its Root Hop shortcut route', async ({ 
   const race = await sceneSnapshot(page, 'RaceScene');
   expect(race.objects.some(({ text }) => text?.includes('ROOT HOP'))).toBe(true);
   expect(race.objects.some(({ text }) => text?.includes('Jump into the glowing route'))).toBe(true);
+});
+
+test('Nova uses her full-size racing sprite in all five regular races', async ({ page }) => {
+  await waitForDiagnostics(page);
+
+  for (const { id, name } of REGULAR_RACE_COURSES) {
+    await startRace(page, id, name);
+    await waitForNamedObject(page, 'RaceScene', 'nova-modern-racer');
+    const getRacers = async () => {
+      const { objects } = await sceneSnapshot(page, 'RaceScene');
+      return {
+        nova: objects.find(({ name }) => name === 'nova-modern-racer'),
+        player: objects.find(({ name }) => name === 'race-player-unicorn'),
+        label: objects.find(({ name }) => name === 'nova-race-name'),
+      };
+    };
+    const idle = await getRacers();
+    expect(idle.nova?.textureKey, name).toBe('nova-modern:race:idle');
+    expect(idle.label?.text, name).toBe('Nova');
+    await expect
+      .poll(async () => (await getRacers()).nova?.textureKey, { message: name })
+      .toMatch(/^nova-modern:race:gallop-/);
+    const { nova, player } = await getRacers();
+    expect(nova?.displayWidth, name).toBe(idle.nova?.displayWidth);
+    expect(nova?.displayHeight, name).toBe(idle.nova?.displayHeight);
+    const widthRatio = (nova?.displayWidth ?? 0) / (player?.displayWidth ?? 0);
+    const heightRatio = (nova?.displayHeight ?? 0) / (player?.displayHeight ?? 0);
+    for (const ratio of [widthRatio, heightRatio]) {
+      expect(ratio, name).toBeGreaterThanOrEqual(0.95);
+      expect(ratio, name).toBeLessThanOrEqual(1.06);
+    }
+  }
 });
 
 test('the Rainbow Cup board reopens after Sunrise Sprint and records the final finish', async ({

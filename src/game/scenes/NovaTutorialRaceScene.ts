@@ -17,6 +17,7 @@ import {
   createRaceCompetitionState,
   formatRacePlace,
   getRaceStandings,
+  NOVA_RACER_ID,
   stepRaceCompetition,
   type NpcRacerDefinition,
   type RaceCompetitionState,
@@ -55,6 +56,7 @@ import {
   createRacePlate,
   positionRaceNameTag,
   RACE_PROGRESS_WIDTH,
+  RACE_RACER_DISPLAY,
 } from '../racing/RaceInterface';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
@@ -78,14 +80,11 @@ const COURSE_START_X = 220;
 const COURSE_GROUND_Y = 570;
 const COURSE_WORLD_WIDTH = COURSE.length + 560;
 const FINISH_X = COURSE_START_X + COURSE.length;
-const RACER_DISPLAY_WIDTH = 138;
-const RACER_DISPLAY_HEIGHT = 112;
-const RACER_ORIGIN_Y = 0.82;
-const NOVA_NAME_OFFSET_Y = RACER_DISPLAY_HEIGHT * RACER_ORIGIN_Y + 4;
+const NOVA_NAME_OFFSET_Y = RACE_RACER_DISPLAY.height * RACE_RACER_DISPLAY.originY + 4;
 
 const TUTORIAL_RACERS = [
   {
-    id: 'racer:nova',
+    id: NOVA_RACER_ID,
     name: 'Nova',
     tint: NOVA_RACE_TINT,
     laneOffset: 34,
@@ -157,8 +156,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setDepth(24);
     this.player = this.add
       .sprite(COURSE_START_X, COURSE_GROUND_Y, PLAYER_TEXTURE_KEY)
-      .setDisplaySize(RACER_DISPLAY_WIDTH, RACER_DISPLAY_HEIGHT)
-      .setOrigin(0.5, RACER_ORIGIN_Y)
+      .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
+      .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
       .setDepth(30);
     this.nova = this.add
       .sprite(
@@ -167,8 +166,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
         ensureNovaRaceTexture(this),
       )
       .setName('nova-modern-racer')
-      .setDisplaySize(RACER_DISPLAY_WIDTH, RACER_DISPLAY_HEIGHT)
-      .setOrigin(0.5, RACER_ORIGIN_Y)
+      .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
+      .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
       .setDepth(27);
     this.novaTag = createRaceNameTag(
       this,
