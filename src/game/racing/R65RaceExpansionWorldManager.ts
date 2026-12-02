@@ -35,7 +35,7 @@ import {
   WHISPERING_WOODS_LOCATION_ID,
 } from '../world/WhisperingWoodsMap';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
-import { worldDepthForY } from '../world/WorldDepth';
+import { WORLD_SORTABLE_DEPTH_FLOOR, worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
 import { createR65RacePresentation, isR65ExpandedRace } from './R65RacePresentation';
 import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
@@ -331,9 +331,13 @@ export class R65RaceExpansionWorldManager {
     const { x, y } = definition.position;
     if (definition.cup && definition.sceneKey === 'RainbowRunEntryScene') {
       const offset = definition.clubhouse ? 40 : 107;
+      // Treat the clubhouse board as part of the backdrop so the player can walk in front of it.
+      const depth = definition.clubhouse
+        ? WORLD_SORTABLE_DEPTH_FLOOR - 1
+        : worldDepthForY(y - offset + 40);
       const container = createRacePlate(state.scene, x, y - offset, 222, 80, 'plum')
         .setName(`r6.5-wp12-race-entry:${definition.id}`)
-        .setDepth(worldDepthForY(y - offset + 40));
+        .setDepth(depth);
       container.add([
         state.scene.add
           .text(0, -14, definition.label, {

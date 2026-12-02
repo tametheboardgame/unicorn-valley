@@ -36,6 +36,7 @@ interface DiagnosticObject {
   visible: boolean;
   x: number;
   y: number;
+  depth: number;
 }
 
 interface DiagnosticScene {
@@ -175,7 +176,21 @@ test('the Rainbow Run clubhouse is walkable, has racer conversations and reopens
   await page.keyboard.press('KeyE', { delay: 120 });
 
   const board = RAINBOW_RUN_CLUBHOUSE.records;
-  await positionPlayer(page, HUB, board.x, board.y + 30);
+  const boardName = 'r6.5-wp12-race-entry:meadow-cup';
+  await waitForNamedObject(page, HUB, boardName);
+  await positionPlayer(page, HUB, board.x, board.y + 65);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await expect
+      .poll(async () => (await sceneObjects(page, HUB)).find(({ name }) => name === PLAYER_NAME)?.y)
+      .toBeLessThan(board.y - 25);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  const objectsAtBoard = await sceneObjects(page, HUB);
+  const unicorn = objectsAtBoard.find(({ name }) => name === PLAYER_NAME);
+  const sign = objectsAtBoard.find(({ name }) => name === boardName);
+  expect(unicorn?.depth).toBeGreaterThan(sign?.depth ?? Number.POSITIVE_INFINITY);
   await interact(page, HUB, 'Rainbow Meadow Cup');
   await waitForNamedObject(page, HUB, 'r6.5-wp12-rainbow-cup-overlay');
   await page.keyboard.press('ArrowDown', { delay: 120 });

@@ -170,6 +170,5 @@ export function createRainbowRunClubhouseArt(scene: Phaser.Scene): void {
     });
   }
   sign(scene, 640, 148, 268, 'Racer Clubhouse').setDepth(5);
-  sign(scene, 640, 311, 174, 'Race records').setDepth(5);
   sign(scene, 640, 635, 167, '‹ Race plaza').setDepth(5);
 }
