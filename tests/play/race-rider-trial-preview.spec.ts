@@ -1,0 +1,65 @@
+import { expect, test, type Page } from '@playwright/test';
+import {
+  clickNamedObject,
+  getDiagnosticSnapshot,
+  setArcadeSpritePosition,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
+
+const RIDER = 'RiderTrialPreviewScene';
+
+async function progress(page: Page): Promise<number> {
+  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  return Number.parseInt(
+    scene?.objects.find(({ name }) => name === 'rider-progress')?.text ?? '0',
+    10,
+  );
+}
+
+test('forward trail halts on a hit, then clears with real steering, jump and duck inputs', async ({
+  page,
+}) => {
+  test.setTimeout(100_000);
+  await page.goto('/?scene=rider-trial&diagnostics=1');
+  await waitForNamedObject(page, RIDER, 'rider-notice');
+  await page.keyboard.press('Enter', { delay: 60 });
+  await expect.poll(() => progress(page), { timeout: 25_000 }).toBe(27);
+  await waitForNamedObject(page, RIDER, 'rider-notice');
+
+  await page.keyboard.press('Enter', { delay: 60 });
+  await clickNamedObject(page, RIDER, 'rider-right');
+  await expect
+    .poll(() => progress(page), { timeout: 32_000, intervals: [25, 50, 90] })
+    .toBeGreaterThanOrEqual(42);
+  await page.keyboard.press('Space', { delay: 60 });
+  await expect.poll(() => progress(page), { timeout: 22_000 }).toBeGreaterThanOrEqual(58);
+  await page.keyboard.down('ArrowDown');
+  try {
+    await expect.poll(() => progress(page), { timeout: 22_000 }).toBeGreaterThanOrEqual(71);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
+  await waitForNamedObject(page, RIDER, 'rider-clear');
+  expect(await progress(page)).toBe(100);
+});
+
+test('the crystal prototype has its own course and returns to the title', async ({ page }) => {
+  await page.goto('/?scene=rider-trial&trail=crystal&diagnostics=1');
+  await waitForNamedObject(page, RIDER, 'rider-notice');
+  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  expect(scene?.objects.some(({ text }) => text === 'Crystal Lantern Trail')).toBe(true);
+  await page.keyboard.press('Escape', { delay: 60 });
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+});
+
+test('a preview trail gate opens from its hub and returns there', async ({ page }) => {
+  await page.goto('/?scene=crystal-cup&racingPreview=1&diagnostics=1');
+  const hub = 'CrystalCupEntryScene';
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-rider-trial');
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  await setArcadeSpritePosition(page, hub, 'world-player-unicorn', 1300, 755);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, RIDER, 'rider-notice');
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+});

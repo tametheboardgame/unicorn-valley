@@ -1,7 +1,12 @@
 import Phaser from 'phaser';
 import '../../raceMobileControls.css';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
-import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import {
+  RACE_JUMP_HINT,
+  RACE_JUMP_LABEL,
+  RACE_JUMP_PLATE,
+  RACE_JUMP_TARGET,
+} from '../racing/RaceInterface';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import type { NovaTutorialRaceScene } from '../scenes/NovaTutorialRaceScene';
 import type { RaceScene } from '../scenes/RaceScene';
@@ -10,9 +15,6 @@ import { browserHasRaceTouchCapability } from './RaceTouchCapability';
 
 const RACE_SCENE_KEYS = new Set(['RaceScene', 'NovaTutorialRaceScene']);
 const SYNC_INTERVAL_MS = 80;
-const JUMP_X = GAME_WIDTH - 128;
-const JUMP_Y = GAME_HEIGHT - 102;
-const CONTROL_PREFIX = 'r6-wp6.18h';
 const RUN_TOUCH_ZONE_NAME = 'race-run-touch-zone';
 
 interface VisibilityGameObject extends Phaser.GameObjects.GameObject {
@@ -47,49 +49,6 @@ function findNestedByName(
     }
   }
   return null;
-}
-
-function near(value: number, expected: number): boolean {
-  return Math.abs(value - expected) <= 2;
-}
-
-function nameRaceCanvasControls(scene: Phaser.Scene): void {
-  const namedJumpTarget = scene.children.getByName(`${CONTROL_PREFIX}:canvas-jump-target`);
-  if (!namedJumpTarget) {
-    const jumpTarget = scene.children.list.find(
-      (object) =>
-        object instanceof Phaser.GameObjects.Arc &&
-        near(object.x, JUMP_X) &&
-        near(object.y, JUMP_Y) &&
-        object.input?.enabled === true,
-    );
-    jumpTarget?.setName(`${CONTROL_PREFIX}:canvas-jump-target`);
-  }
-
-  const namedShadow = scene.children.getByName(`${CONTROL_PREFIX}:canvas-jump-shadow`);
-  if (!namedShadow) {
-    const shadow = scene.children.list.find(
-      (object) =>
-        object instanceof Phaser.GameObjects.Arc &&
-        near(object.x, JUMP_X + 5) &&
-        near(object.y, JUMP_Y + 7) &&
-        !object.input,
-    );
-    shadow?.setName(`${CONTROL_PREFIX}:canvas-jump-shadow`);
-  }
-
-  for (const [text, name] of [
-    ['JUMP', `${CONTROL_PREFIX}:canvas-jump-label`],
-    ['tap / SPACE', `${CONTROL_PREFIX}:canvas-jump-hint`],
-  ] as const) {
-    if (scene.children.getByName(name)) {
-      continue;
-    }
-    const target = scene.children.list.find(
-      (object) => object instanceof Phaser.GameObjects.Text && object.text === text,
-    );
-    target?.setName(name);
-  }
 }
 
 export class RaceMobileControlsManager {
@@ -249,7 +208,6 @@ export class RaceMobileControlsManager {
       return;
     }
 
-    nameRaceCanvasControls(scene);
     this.setCanvasControlsEnabled(scene, !active);
     if (active) {
       this.syncHelpLabel(scene);
@@ -284,15 +242,16 @@ export class RaceMobileControlsManager {
 
   private setCanvasControlsEnabled(scene: Phaser.Scene, enabled: boolean): void {
     for (const name of [
-      `${CONTROL_PREFIX}:canvas-jump-target`,
-      `${CONTROL_PREFIX}:canvas-jump-shadow`,
-      `${CONTROL_PREFIX}:canvas-jump-label`,
-      `${CONTROL_PREFIX}:canvas-jump-hint`,
+      RACE_JUMP_TARGET,
+      RACE_JUMP_PLATE,
+      RACE_JUMP_LABEL,
+      RACE_JUMP_HINT,
       'race-run-button',
       'race-run-label',
       'race-run-hint',
       RUN_TOUCH_ZONE_NAME,
       'race-assistance-control',
+      'race-canvas-back',
     ]) {
       const object = scene.children.getByName(name);
       if (object && canSetVisible(object)) {
@@ -301,9 +260,10 @@ export class RaceMobileControlsManager {
     }
 
     for (const object of [
-      scene.children.getByName(`${CONTROL_PREFIX}:canvas-jump-target`),
+      scene.children.getByName(RACE_JUMP_TARGET),
       scene.children.getByName(RUN_TOUCH_ZONE_NAME),
       findNestedByName(scene.children.list, 'race-assistance-toggle'),
+      scene.children.getByName('race-canvas-back'),
     ]) {
       if (object && hasInput(object) && object.input) {
         object.input.enabled = enabled;
@@ -322,8 +282,7 @@ export class RaceMobileControlsManager {
   }
 
   private jumpTarget(scene: Phaser.Scene): Phaser.GameObjects.GameObject | null {
-    nameRaceCanvasControls(scene);
-    return scene.children.getByName(`${CONTROL_PREFIX}:canvas-jump-target`);
+    return scene.children.getByName(RACE_JUMP_TARGET);
   }
 
   private pressRun(): void {

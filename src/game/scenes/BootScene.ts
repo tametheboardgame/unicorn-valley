@@ -23,6 +23,7 @@ import { getR5RegionGatewayManager } from '../world/R5RegionGatewayManager';
 import { getR65StarlightBeachGatewayManager } from '../world/R65StarlightBeachGatewayManager';
 import { getWorldOcclusionManager } from '../world/WorldOcclusionManager';
 import { getWorldTraversalPolishManager } from '../world/WorldTraversalPolishManager';
+import { ensureSceneRegistered } from './SceneManifest';
 import { ensureStarlightBeachScene } from './StarlightBeachSceneRegistration';
 
 const DIAGNOSTIC_SCENES: Record<string, string> = {
@@ -36,6 +37,7 @@ const DIAGNOSTIC_SCENES: Record<string, string> = {
   meadow: 'RainbowMeadowScene',
   'race-hub': 'RainbowRunEntryScene',
   brook: 'CrystalBrookScene',
+  'crystal-cup': 'CrystalCupEntryScene',
   woods: 'WhisperingWoodsScene',
   beach: 'StarlightBeachScene',
   inventory: 'InventoryScene',
@@ -45,6 +47,7 @@ const DIAGNOSTIC_SCENES: Record<string, string> = {
   'nova-race': 'NovaTutorialRaceScene',
   'pip-egg-hatch': 'PipEggHatchScene',
   race: 'RaceScene',
+  'rider-trial': 'RiderTrialPreviewScene',
 };
 
 export class BootScene extends Phaser.Scene {
@@ -86,6 +89,17 @@ export class BootScene extends Phaser.Scene {
     const targetScene = (requestedScene && DIAGNOSTIC_SCENES[requestedScene]) || 'TitleScene';
     if (targetScene === 'StarlightBeachScene') {
       void this.startBeachAfterRegistration();
+      return;
+    }
+
+    if (targetScene === 'RiderTrialPreviewScene' || targetScene === 'CrystalCupEntryScene') {
+      void ensureSceneRegistered(this.sys.game, targetScene)
+        .then(() => {
+          if (this.scene.isActive()) this.startTargetScene(targetScene);
+        })
+        .catch(() => {
+          if (this.scene.isActive()) this.startTargetScene('TitleScene');
+        });
       return;
     }
 

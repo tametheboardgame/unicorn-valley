@@ -1,0 +1,97 @@
+import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
+import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import {
+  MOONCAP_TRAIL_RACE_ID,
+  PETAL_PARADE_RACE_ID,
+  SHORELINE_SURGE_RACE_ID,
+} from '../../content/r65RaceExpansion';
+
+interface RaceScenery {
+  sky: number;
+  haze: number;
+  light: number;
+  distant: number;
+  near: number;
+  verge: number;
+  track: number;
+  rim: number;
+  accent: number;
+  landmark: 'canopy' | 'blossom' | 'crystal' | 'pine' | 'dune';
+}
+
+const MEADOW: RaceScenery = {
+  sky: 0x9bdff2,
+  haze: 0xc8f2ff,
+  light: 0xfff2ae,
+  distant: 0x83c6b0,
+  near: 0x8fd48d,
+  verge: 0x68af68,
+  track: 0xd8bd82,
+  rim: 0xfff0b7,
+  accent: 0xf3a4c2,
+  landmark: 'canopy',
+};
+const COURSES: Readonly<Record<string, RaceScenery>> = {
+  [SUNRISE_SPRINT_RACE_ID]: {
+    ...MEADOW,
+    sky: 0xacdaf3,
+    haze: 0xffd2ad,
+    light: 0xffcb79,
+    distant: 0xabacc4,
+    near: 0x96c791,
+    rim: 0xffdbac,
+    accent: 0xffc982,
+  },
+  [PETAL_PARADE_RACE_ID]: {
+    ...MEADOW,
+    sky: 0xc1e6f6,
+    haze: 0xffe4f0,
+    distant: 0xa9bca8,
+    near: 0xb8d49e,
+    verge: 0x87b47e,
+    track: 0xe2bcad,
+    rim: 0xffe1d1,
+    accent: 0xf59fc9,
+    landmark: 'blossom',
+  },
+  [CRYSTAL_CASCADE_RACE_ID]: {
+    sky: 0x5e78b5,
+    haze: 0x9fe4ff,
+    light: 0xd1eaff,
+    distant: 0x5e6e9c,
+    near: 0x748eb5,
+    verge: 0x526780,
+    track: 0x8799b7,
+    rim: 0xccecff,
+    accent: 0xbceaff,
+    landmark: 'crystal',
+  },
+  [MOONCAP_TRAIL_RACE_ID]: {
+    sky: 0x526f84,
+    haze: 0x87b9b6,
+    light: 0xe8e9c9,
+    distant: 0x507779,
+    near: 0x6c8c70,
+    verge: 0x4c7259,
+    track: 0x9b856c,
+    rim: 0xd4b994,
+    accent: 0xc9ade9,
+    landmark: 'pine',
+  },
+  [SHORELINE_SURGE_RACE_ID]: {
+    sky: 0x8fdcf0,
+    haze: 0xf7f8ea,
+    light: 0xffe5ab,
+    distant: 0x78b9bc,
+    near: 0xe8d7ac,
+    verge: 0xd3bb8f,
+    track: 0xe8cba0,
+    rim: 0xffedc7,
+    accent: 0xace7df,
+    landmark: 'dune',
+  },
+};
+
+export function getRaceScenery(courseId: string): RaceScenery {
+  return COURSES[courseId] ?? MEADOW;
+}

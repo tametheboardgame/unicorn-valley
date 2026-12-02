@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { createRacePlate } from './RaceInterface';
 import { resolveRaceRunning, updateRaceKeyboardArmed } from './RaceManualControl';
 import type { RaceRunState } from './RaceRun';
 
@@ -11,7 +12,7 @@ interface RaceSceneRuntime extends Phaser.Scene {
 }
 
 interface RaceControlState {
-  runBackground: Phaser.GameObjects.Rectangle;
+  runBackground: Phaser.GameObjects.Container;
   runLabel: Phaser.GameObjects.Text;
   runHint: Phaser.GameObjects.Text;
   runZone: Phaser.GameObjects.Zone;
@@ -99,17 +100,15 @@ export class RacePlayerControlManager {
     const enterKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER) ?? null;
     const eKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.E) ?? null;
 
-    const x = 142;
-    const y = GAME_HEIGHT - 102;
-    const runBackground = scene.add
-      .rectangle(x, y, 228, 94, 0xffefb7, 0.98)
+    const x = 116;
+    const y = GAME_HEIGHT - 92;
+    const runBackground = createRacePlate(scene, x, y, 166, 105, 'purple', 34)
       .setName('race-run-button')
-      .setStrokeStyle(5, 0xd49acb, 1)
       .setScrollFactor(0)
       .setDepth(110);
     const runLabel = scene.add
-      .text(x, y - 9, 'RUN →', {
-        color: '#60486d',
+      .text(x, y - 9, 'Run  →', {
+        color: '#fff8ed',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '26px',
         fontStyle: 'bold',
@@ -119,8 +118,8 @@ export class RacePlayerControlManager {
       .setScrollFactor(0)
       .setDepth(111);
     const runHint = scene.add
-      .text(x, y + 25, 'hold button / → / D', {
-        color: '#7b6782',
+      .text(x, y + 25, 'Hold or → / D', {
+        color: '#f0d9ff',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '13px',
       })
@@ -129,7 +128,7 @@ export class RacePlayerControlManager {
       .setScrollFactor(0)
       .setDepth(111);
     const runZone = scene.add
-      .zone(x, y, 244, 108)
+      .zone(x, y, 170, 108)
       .setName('race-run-touch-zone')
       .setScrollFactor(0)
       .setDepth(112)

@@ -273,6 +273,11 @@ test('the Rainbow Cup board reopens after Sunrise Sprint and records the final f
   await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
   await waitForNamedObject(page, hub, board);
   const after = await sceneSnapshot(page, hub);
+  expect(after.objects.some(({ text }) => text === '1 of 5 races scored this visit')).toBe(true);
+  const points = after.objects
+    .filter(({ name }) => name.startsWith('rainbow-cup-score:'))
+    .map(({ text }) => Number.parseInt(text ?? '', 10));
+  expect(points).toEqual([5, 3, 2, 1]);
   const crystalStatus = after.objects.find(
     ({ name }) => name === `rainbow-cup-status:${CRYSTAL_CASCADE_RACE_ID}`,
   );
@@ -342,4 +347,56 @@ test('Mooncap Trail records a finish and returns to Whispering Woods', async ({ 
   expect(saved.collections.discoveryIds).toContain(WHISPERING_WOODS_REGION_DISCOVERY_ID);
   expect(saved.activities.racesById[MOONCAP_TRAIL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
   expect(saved.inventory.itemQuantities[MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID]).toBe(1);
+});
+
+test('Crystal Cup shows its own gates and opens once both Meadow races are finished', async ({
+  page,
+}) => {
+  test.setTimeout(75_000);
+  const hub = 'CrystalCupEntryScene';
+  const board = 'r6.5-wp12-rainbow-cup-overlay';
+  await page.goto('/?scene=crystal-cup&diagnostics=1');
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-mooncap');
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-shoreline');
+  await movePlayer(page, hub, 900, 555);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expect
+    .poll(async () =>
+      (await sceneSnapshot(page, hub)).objects.some(
+        ({ text, visible }) => visible && text?.includes('Finish Sunrise Sprint and Petal Parade'),
+      ),
+    )
+    .toBe(true);
+  expect((await sceneSnapshot(page, hub)).objects.some(({ name }) => name === board)).toBe(false);
+
+  const save = createDefaultSave();
+  save.profile.name = 'Meadow qualifier';
+  for (const id of [SUNRISE_SPRINT_RACE_ID, PETAL_PARADE_RACE_ID]) {
+    save.activities.racesById[id] = { bestTimeMs: 24_000, ribbonIds: [] };
+  }
+  await page.evaluate(
+    ({ key, checkpoint, value }) => {
+      localStorage.setItem(key, JSON.stringify(value));
+      localStorage.setItem(checkpoint, JSON.stringify(value));
+    },
+    {
+      key: SAVE_STORAGE_KEY,
+      checkpoint: `${SAVE_STORAGE_KEY}.schema.${save.schemaVersion}`,
+      value: save,
+    },
+  );
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, hub, board);
+  const events = (await sceneSnapshot(page, hub)).objects
+    .map(({ name }) => name)
+    .filter((name) => name.startsWith('rainbow-cup-status:'));
+  expect(events).toEqual(
+    [CRYSTAL_CASCADE_RACE_ID, MOONCAP_TRAIL_RACE_ID, SHORELINE_SURGE_RACE_ID].map(
+      (id) => `rainbow-cup-status:${id}`,
+    ),
+  );
+  await clickNamedObject(page, hub, `rainbow-cup-race:${CRYSTAL_CASCADE_RACE_ID}`);
+  await waitForNamedObject(page, 'RaceScene', 'race-hud-card');
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, hub, board);
 });

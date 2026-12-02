@@ -43,6 +43,17 @@ import {
   type RaceRunEvent,
   type RaceRunState,
 } from '../racing/RaceRun';
+import {
+  addRaceBackControl,
+  addRaceJumpControl,
+  createRaceHud,
+  createRaceNameTag,
+  createRacePlate,
+  positionRaceNameTag,
+  RACE_PROGRESS_WIDTH,
+} from '../racing/RaceInterface';
+import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
+import { getRaceScenery } from '../racing/RaceScenery';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
@@ -69,7 +80,7 @@ const FINISH_X = COURSE_START_X + COURSE.length;
 
 interface NpcRacerVisual {
   sprite: Phaser.GameObjects.Sprite;
-  label: Phaser.GameObjects.Text;
+  tag: ReturnType<typeof createRaceNameTag>;
   laneOffset: number;
 }
 
@@ -274,6 +285,7 @@ export class RaceScene extends Phaser.Scene {
       this.playerFinishPlace =
         this.getCurrentStandings().find((standing) => standing.isPlayer)?.place ?? 1;
       this.raceRewardSummary = this.saveRaceResult();
+      this.recordCupFinish();
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
       playRaceFinishBurst(this);
       this.audio.playSfx('race-finish');
@@ -329,9 +341,7 @@ export class RaceScene extends Phaser.Scene {
   }
 
   private createCountdownOverlay(): void {
-    const panel = this.add
-      .rectangle(0, 0, 270, 188, 0x5f4772, 0.88)
-      .setStrokeStyle(5, 0xffefb7, 0.95);
+    const panel = createRacePlate(this, 0, 0, 294, 195, 'plum', 32);
     const ready = this.add
       .text(0, -52, 'READY?', {
         color: '#fff5cf',
@@ -406,21 +416,18 @@ export class RaceScene extends Phaser.Scene {
         .setTint(definition.tint)
         .setAlpha(0.92)
         .setDepth(26 + index);
-      const label = this.add
-        .text(sprite.x, sprite.y - 78, definition.name, {
-          color: '#5c4668',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '14px',
-          fontStyle: 'bold',
-          backgroundColor: '#fff8e8dd',
-          padding: { x: 6, y: 3 },
-        })
-        .setOrigin(0.5, 1)
-        .setDepth(35 + index);
+      const tag = createRaceNameTag(
+        this,
+        sprite.x,
+        sprite.y - 78,
+        definition.name,
+        definition.tint,
+        35 + index,
+      );
 
       this.npcRacerVisuals.set(definition.id, {
         sprite,
-        label,
+        tag,
         laneOffset: definition.laneOffset,
       });
     }
@@ -438,7 +445,11 @@ export class RaceScene extends Phaser.Scene {
       const x = COURSE_START_X + movement.progress;
       const y = COURSE_GROUND_Y + visual.laneOffset + movement.jumpOffset;
       visual.sprite.setPosition(x, y);
-      visual.label.setPosition(x, y - 78);
+      positionRaceNameTag(
+        visual.tag,
+        x,
+        y - visual.sprite.displayHeight * visual.sprite.originY - 4,
+      );
 
       if (racer.run.stumbleRemaining > 0) {
         visual.sprite.setAngle(Math.sin(time * 0.085 + index) * 9);
@@ -478,13 +489,28 @@ export class RaceScene extends Phaser.Scene {
   }
 
   private createCourse(): void {
-    createLayeredRaceBackdrop(this, COURSE_WORLD_WIDTH, COURSE_GROUND_Y);
+    const scenery = getRaceScenery(COURSE.id);
+    createLayeredRaceBackdrop(this, COURSE_WORLD_WIDTH, COURSE_GROUND_Y, COURSE.id);
 
     this.add
-      .rectangle(COURSE_WORLD_WIDTH / 2, COURSE_GROUND_Y + 70, COURSE_WORLD_WIDTH, 196, 0x68af68, 1)
+      .rectangle(
+        COURSE_WORLD_WIDTH / 2,
+        COURSE_GROUND_Y + 70,
+        COURSE_WORLD_WIDTH,
+        196,
+        scenery.verge,
+        1,
+      )
       .setDepth(3);
     this.add
-      .rectangle(COURSE_WORLD_WIDTH / 2, COURSE_GROUND_Y + 20, COURSE_WORLD_WIDTH, 78, 0xd8bd82, 1)
+      .rectangle(
+        COURSE_WORLD_WIDTH / 2,
+        COURSE_GROUND_Y + 20,
+        COURSE_WORLD_WIDTH,
+        78,
+        scenery.track,
+        1,
+      )
       .setDepth(4);
     this.add
       .rectangle(
@@ -492,7 +518,7 @@ export class RaceScene extends Phaser.Scene {
         COURSE_GROUND_Y + 4,
         COURSE_WORLD_WIDTH,
         10,
-        0xfff0b7,
+        scenery.rim,
         0.96,
       )
       .setDepth(5);
@@ -753,151 +779,61 @@ export class RaceScene extends Phaser.Scene {
   }
 
   private createHud(): void {
-    this.add
-      .rectangle(GAME_WIDTH / 2, 50, 930, 84, 0xfff8e8, 0.95)
-      .setStrokeStyle(4, 0xb996c6, 0.95)
-      .setScrollFactor(0)
-      .setDepth(100);
-
-    this.add
-      .text(GAME_WIDTH / 2, 23, `Rainbow Run • ${COURSE.name}`, {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '21px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(101);
-
-    this.positionText = this.add
-      .text(GAME_WIDTH / 2 - 350, 64, `1st / ${RAINBOW_RUN_NPC_RACERS.length + 1}`, {
-        color: '#60486d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        backgroundColor: '#f7e8ffee',
-        padding: { x: 9, y: 4 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(102);
-
-    this.add
-      .rectangle(GAME_WIDTH / 2 - 205, 64, 330, 14, 0xdccce6, 0.95)
-      .setOrigin(0, 0.5)
-      .setScrollFactor(0)
-      .setDepth(101);
-    this.progressFill = this.add
-      .rectangle(GAME_WIDTH / 2 - 205, 64, 1, 10, 0xc77cc8, 1)
-      .setOrigin(0, 0.5)
-      .setScrollFactor(0)
-      .setDepth(102);
-
-    this.timeText = this.add
-      .text(GAME_WIDTH / 2 + 190, 64, '0.0s', {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(102);
-
-    this.collectableText = this.add
-      .text(GAME_WIDTH / 2 + 315, 64, `✦ 0/${COURSE.collectables.length}`, {
-        color: '#6b4f78',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(102);
-
-    this.statusText = this.add
-      .text(GAME_WIDTH / 2, 106, '', {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff8e8f2',
-        padding: { x: 12, y: 6 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(104)
-      .setVisible(false);
+    const hud = createRaceHud(
+      this,
+      `Rainbow Run • ${COURSE.name}`,
+      RAINBOW_RUN_NPC_RACERS.length + 1,
+      COURSE.collectables.length,
+    );
+    this.progressFill = hud.progress;
+    this.positionText = hud.position;
+    this.timeText = hud.time;
+    this.collectableText = hud.sparkles;
+    this.statusText = hud.status;
   }
 
   private createJumpButton(): void {
-    const x = GAME_WIDTH - 128;
-    const y = GAME_HEIGHT - 102;
-    this.add
-      .circle(x + 5, y + 7, 73, 0x4c3e59, 0.2)
-      .setScrollFactor(0)
-      .setDepth(109);
-    const button = this.add
-      .circle(x, y, 70, 0xfff2c6, 0.97)
-      .setName('race-jump-control')
-      .setStrokeStyle(6, 0xc887c4, 1)
-      .setInteractive({ useHandCursor: true })
-      .setScrollFactor(0)
-      .setDepth(110);
-
-    this.add
-      .text(x, y - 5, 'JUMP', {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '24px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(111);
-    this.add
-      .text(x, y + 29, 'tap / SPACE', {
-        color: '#7b6782',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '13px',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(111);
-
-    button.on('pointerdown', () => {
-      button.setScale(0.94);
-      this.pointerInput?.setButton('RACE_JUMP', true);
-    });
-    button.on('pointerup', () => {
-      button.setScale(1);
-      this.pointerInput?.setButton('RACE_JUMP', false);
-    });
-    button.on('pointerout', () => {
-      button.setScale(1);
-      this.pointerInput?.setButton('RACE_JUMP', false);
-    });
+    addRaceJumpControl(this, (pressed) => this.pointerInput?.setButton('RACE_JUMP', pressed));
   }
 
   private createExitButton(): void {
-    const destination = this.returnDestinationLabel();
-    const button = this.add
-      .text(22, 22, `← ${destination}`, {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff8e8ee',
-        padding: { x: 13, y: 8 },
-      })
-      .setInteractive({ useHandCursor: true })
-      .setScrollFactor(0)
-      .setDepth(112);
-    button.on('pointerdown', () => this.exitRace());
+    addRaceBackControl(this, this.returnDestinationLabel(), () => this.exitRace());
   }
 
-  private getCurrentStandings(): RaceStanding[] {
+  private recordCupFinish(): void {
+    const context = this.miniGameSession?.worldContext?.questContext;
+    if (this.miniGameSession?.source !== 'world') return;
+    const series =
+      context === 'cup'
+        ? 'league'
+        : context === 'cup:meadow'
+          ? 'meadow'
+          : context === 'cup:crystal'
+            ? 'crystal'
+            : null;
+    if (!series) return;
+
+    // Resolve the remaining computer finishes without making the player wait on the results panel.
+    let finalCompetition = this.competitionState;
+    for (
+      let step = 0;
+      step < 3600 && finalCompetition.npcRacers.some((racer) => !racer.run.movement.finished);
+      step += 1
+    ) {
+      finalCompetition = stepRaceCompetition(
+        finalCompetition,
+        RAINBOW_RUN_NPC_RACERS,
+        COURSE,
+        1 / 60,
+      );
+    }
+    getRainbowCupPoints(this.sys.game, series).record(
+      COURSE.id,
+      this.getCurrentStandings(finalCompetition),
+    );
+  }
+
+  private getCurrentStandings(competition = this.competitionState): RaceStanding[] {
     return getRaceStandings(
       {
         id: 'player',
@@ -907,7 +843,7 @@ export class RaceScene extends Phaser.Scene {
         finishTimeSeconds: this.runState.movement.finished ? this.finishTimeMs / 1000 : null,
         isPlayer: true,
       },
-      this.competitionState,
+      competition,
       RAINBOW_RUN_NPC_RACERS,
     );
   }
@@ -933,7 +869,7 @@ export class RaceScene extends Phaser.Scene {
   private updateHud(): void {
     const movement = this.runState.movement;
     const ratio = Phaser.Math.Clamp(movement.progress / COURSE.length, 0, 1);
-    this.progressFill?.setDisplaySize(Math.max(1, 330 * ratio), 10);
+    this.progressFill?.setDisplaySize(Math.max(1, RACE_PROGRESS_WIDTH * ratio), 8);
     const shownMs = movement.finished ? this.finishTimeMs : this.elapsedMs;
     this.timeText?.setText(`${(shownMs / 1000).toFixed(1)}s`);
     this.collectableText?.setText(
@@ -999,20 +935,16 @@ export class RaceScene extends Phaser.Scene {
           ]
         : ['Your race record has been saved.'];
 
-    const shadow = this.add.rectangle(
-      GAME_WIDTH / 2 + 10,
-      GAME_HEIGHT / 2 + 12,
-      838,
-      548,
-      0x493958,
-      0.38,
+    const panel = createRacePlate(this, GAME_WIDTH / 2, GAME_HEIGHT / 2, 820, 530, 'pearl', 32);
+    const ribbon = createRacePlate(
+      this,
+      GAME_WIDTH / 2,
+      GAME_HEIGHT / 2 - 218,
+      510,
+      62,
+      'purple',
+      28,
     );
-    const panel = this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, 820, 530, 0xfff8e8, 0.985)
-      .setStrokeStyle(6, 0xb689b8, 1);
-    const ribbon = this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 218, 510, 62, 0x76558a, 1)
-      .setStrokeStyle(4, 0xffeab3, 0.9);
     const title = this.add
       .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 218, `You finished ${formatRacePlace(place)}! 🌈`, {
         color: '#fff6d5',
@@ -1084,10 +1016,15 @@ export class RaceScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setAlpha(0);
 
-    const restart = this.add
-      .rectangle(GAME_WIDTH / 2 - 145, GAME_HEIGHT / 2 + 195, 230, 70, 0xffefb7, 1)
-      .setStrokeStyle(4, 0xd49acb, 1)
-      .setAlpha(0);
+    const restart = createRacePlate(
+      this,
+      GAME_WIDTH / 2 - 145,
+      GAME_HEIGHT / 2 + 195,
+      230,
+      70,
+      'gold',
+      26,
+    ).setAlpha(0);
     const restartText = this.add
       .text(GAME_WIDTH / 2 - 145, GAME_HEIGHT / 2 + 195, 'Race again', {
         color: '#60486d',
@@ -1098,10 +1035,15 @@ export class RaceScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setAlpha(0);
 
-    const exit = this.add
-      .rectangle(GAME_WIDTH / 2 + 145, GAME_HEIGHT / 2 + 195, 230, 70, 0xf1e2fb, 1)
-      .setStrokeStyle(4, 0xb895c8, 1)
-      .setAlpha(0);
+    const exit = createRacePlate(
+      this,
+      GAME_WIDTH / 2 + 145,
+      GAME_HEIGHT / 2 + 195,
+      230,
+      70,
+      'pearl',
+      26,
+    ).setAlpha(0);
     const destination = this.returnDestinationLabel();
     const exitText = this.add
       .text(GAME_WIDTH / 2 + 145, GAME_HEIGHT / 2 + 195, `Back to ${destination}`, {
@@ -1115,7 +1057,6 @@ export class RaceScene extends Phaser.Scene {
 
     this.finishPanel = this.add
       .container(0, 0, [
-        shadow,
         panel,
         ribbon,
         title,

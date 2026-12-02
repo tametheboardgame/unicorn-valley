@@ -81,6 +81,13 @@ export const SCENE_MANIFEST = [
   ),
   startup('NovaTutorialRaceScene', 'race'),
   startup('RaceScene', 'race'),
+  runtime(
+    'RiderTrialPreviewScene',
+    'diagnostic',
+    'on-demand',
+    'feature',
+    async () => (await import('./RiderTrialPreviewScene')).RiderTrialPreviewScene,
+  ),
   startup('PipEggHatchScene', 'story'),
   startup('DoorwayStubScene', 'utility'),
   startup('DialogueTestScene', 'diagnostic'),

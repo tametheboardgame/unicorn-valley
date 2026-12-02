@@ -47,6 +47,15 @@ import {
   type RaceRunEvent,
   type RaceRunState,
 } from '../racing/RaceRun';
+import {
+  addRaceBackControl,
+  addRaceJumpControl,
+  createRaceHud,
+  createRaceNameTag,
+  createRacePlate,
+  positionRaceNameTag,
+  RACE_PROGRESS_WIDTH,
+} from '../racing/RaceInterface';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
@@ -97,7 +106,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   private player: Phaser.GameObjects.Sprite | null = null;
   private playerShadow: Phaser.GameObjects.Ellipse | null = null;
   private nova: Phaser.GameObjects.Sprite | null = null;
-  private novaLabel: Phaser.GameObjects.Text | null = null;
+  private novaTag: ReturnType<typeof createRaceNameTag> | null = null;
   private runState: RaceRunState = createRaceRunState();
   private competitionState: RaceCompetitionState = createRaceCompetitionState(TUTORIAL_RACERS);
   private elapsedMs = 0;
@@ -161,18 +170,15 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setDisplaySize(RACER_DISPLAY_WIDTH, RACER_DISPLAY_HEIGHT)
       .setOrigin(0.5, RACER_ORIGIN_Y)
       .setDepth(27);
-    this.novaLabel = this.add
-      .text(this.nova.x, this.nova.y - NOVA_NAME_OFFSET_Y, 'Nova', {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '14px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff8e8dd',
-        padding: { x: 6, y: 3 },
-      })
-      .setName('nova-race-name')
-      .setOrigin(0.5, 1)
-      .setDepth(35);
+    this.novaTag = createRaceNameTag(
+      this,
+      this.nova.x,
+      this.nova.y - NOVA_NAME_OFFSET_Y,
+      'Nova',
+      NOVA_RACE_TINT,
+      35,
+    );
+    this.novaTag.label.setName('nova-race-name');
 
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
@@ -209,7 +215,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       this.player = null;
       this.playerShadow = null;
       this.nova = null;
-      this.novaLabel = null;
+      this.novaTag = null;
       this.progressFill = null;
       this.positionText = null;
       this.statusText = null;
@@ -342,9 +348,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createCountdownOverlay(): void {
-    const panel = this.add
-      .rectangle(0, 0, 300, 196, 0x5f4772, 0.9)
-      .setStrokeStyle(5, 0xffefb7, 0.95);
+    const panel = createRacePlate(this, 0, 0, 294, 195, 'plum', 32);
     const ready = this.add
       .text(0, -57, "NOVA'S FIRST RUN", {
         color: '#fff5cf',
@@ -440,7 +444,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private updateNovaPresentation(time: number): void {
-    if (!this.nova || !this.novaLabel) {
+    if (!this.nova || !this.novaTag) {
       return;
     }
 
@@ -453,7 +457,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     const x = COURSE_START_X + movement.progress;
     const y = COURSE_GROUND_Y + TUTORIAL_RACERS[0].laneOffset + movement.jumpOffset;
     this.nova.setPosition(x, y);
-    this.novaLabel.setPosition(x, y - NOVA_NAME_OFFSET_Y);
+    positionRaceNameTag(this.novaTag, x, y - NOVA_NAME_OFFSET_Y);
 
     let pose: UnicornProductionPose = 'idle';
     let angle = 0;
@@ -497,7 +501,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createCourse(): void {
-    createLayeredRaceBackdrop(this, COURSE_WORLD_WIDTH, COURSE_GROUND_Y);
+    createLayeredRaceBackdrop(this, COURSE_WORLD_WIDTH, COURSE_GROUND_Y, COURSE.id);
 
     this.add
       .rectangle(COURSE_WORLD_WIDTH / 2, COURSE_GROUND_Y + 68, COURSE_WORLD_WIDTH, 190, 0x68af68, 1)
@@ -665,64 +669,15 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createHud(): void {
-    this.add
-      .rectangle(GAME_WIDTH / 2, 50, 900, 84, 0xfff8e8, 0.95)
-      .setStrokeStyle(4, 0xb996c6, 0.95)
-      .setScrollFactor(0)
-      .setDepth(100);
-    this.add
-      .text(GAME_WIDTH / 2, 23, `Rainbow Run • ${COURSE.name}`, {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '21px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(101);
-
-    this.positionText = this.add
-      .text(GAME_WIDTH / 2 - 330, 64, '1st / 2', {
-        color: '#60486d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        backgroundColor: '#f7e8ffee',
-        padding: { x: 9, y: 4 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(102);
-
-    this.add
-      .rectangle(GAME_WIDTH / 2 - 190, 64, 430, 14, 0xdccce6, 0.95)
-      .setOrigin(0, 0.5)
-      .setScrollFactor(0)
-      .setDepth(101);
-    this.progressFill = this.add
-      .rectangle(GAME_WIDTH / 2 - 190, 64, 1, 10, 0xc77cc8, 1)
-      .setOrigin(0, 0.5)
-      .setScrollFactor(0)
-      .setDepth(102);
-
-    this.statusText = this.add
-      .text(GAME_WIDTH / 2, 108, '', {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff8e8f2',
-        padding: { x: 12, y: 6 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(104)
-      .setVisible(false);
+    const hud = createRaceHud(this, `Rainbow Run • ${COURSE.name}`, 2);
+    this.progressFill = hud.progress;
+    this.positionText = hud.position;
+    this.statusText = hud.status;
   }
 
   private updateHud(): void {
     const ratio = Phaser.Math.Clamp(this.runState.movement.progress / COURSE.length, 0, 1);
-    this.progressFill?.setDisplaySize(Math.max(1, 430 * ratio), 10);
+    this.progressFill?.setDisplaySize(Math.max(1, RACE_PROGRESS_WIDTH * ratio), 8);
     const playerStanding = this.getCurrentStandings().find((standing) => standing.isPlayer);
     if (playerStanding) {
       this.positionText?.setText(`${formatRacePlace(playerStanding.place)} / 2`);
@@ -730,67 +685,13 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createJumpButton(): void {
-    const x = GAME_WIDTH - 128;
-    const y = GAME_HEIGHT - 102;
-    this.add
-      .circle(x + 5, y + 7, 73, 0x4c3e59, 0.2)
-      .setScrollFactor(0)
-      .setDepth(109);
-    const button = this.add
-      .circle(x, y, 70, 0xfff2c6, 0.97)
-      .setStrokeStyle(6, 0xc887c4, 1)
-      .setInteractive({ useHandCursor: true })
-      .setScrollFactor(0)
-      .setDepth(110);
-    this.add
-      .text(x, y - 4, 'JUMP', {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '23px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(111);
-    this.add
-      .text(x, y + 28, 'tap / SPACE', {
-        color: '#7b6782',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '13px',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(111);
-
-    button.on('pointerdown', () => {
-      button.setScale(0.94);
-      this.pointerInput?.setButton('RACE_JUMP', true);
-    });
-    button.on('pointerup', () => {
-      button.setScale(1);
-      this.pointerInput?.setButton('RACE_JUMP', false);
-    });
-    button.on('pointerout', () => {
-      button.setScale(1);
-      this.pointerInput?.setButton('RACE_JUMP', false);
-    });
+    addRaceJumpControl(this, (pressed) => this.pointerInput?.setButton('RACE_JUMP', pressed));
   }
 
   private createExitButton(): void {
-    const returnLabel = this.isNovaAtPicnic() ? 'Picnic Hill' : 'Race Hub';
-    const button = this.add
-      .text(22, 22, `← ${returnLabel}`, {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff8e8ee',
-        padding: { x: 13, y: 8 },
-      })
-      .setInteractive({ useHandCursor: true })
-      .setScrollFactor(0)
-      .setDepth(112);
-    button.on('pointerdown', () => this.exitRace());
+    addRaceBackControl(this, this.isNovaAtPicnic() ? 'Picnic Hill' : 'Race Hub', () =>
+      this.exitRace(),
+    );
   }
 
   private showRaceStatus(message: string): void {
@@ -817,17 +718,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       ? 'You crossed the line first. Nova definitely noticed.'
       : 'You finished the course. Nova is waiting to hear how it felt.';
 
-    const shadow = this.add.rectangle(
-      GAME_WIDTH / 2 + 10,
-      GAME_HEIGHT / 2 + 12,
-      808,
-      488,
-      0x493958,
-      0.38,
-    );
-    const panel = this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, 790, 470, 0xfff8e8, 0.985)
-      .setStrokeStyle(6, 0xb689b8, 1);
+    const panel = createRacePlate(this, GAME_WIDTH / 2, GAME_HEIGHT / 2, 790, 470, 'pearl', 32);
     const title = this.add
       .text(
         GAME_WIDTH / 2,
@@ -875,10 +766,15 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       )
       .setOrigin(0.5)
       .setAlpha(0);
-    const continueButton = this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 142, 300, 76, 0xffefb7, 1)
-      .setStrokeStyle(4, 0xd49acb, 1)
-      .setAlpha(0);
+    const continueButton = createRacePlate(
+      this,
+      GAME_WIDTH / 2,
+      GAME_HEIGHT / 2 + 142,
+      300,
+      76,
+      'gold',
+      28,
+    ).setAlpha(0);
     const continueText = this.add
       .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 142, 'Back to Nova', {
         color: '#60486d',
@@ -890,16 +786,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setAlpha(0);
 
     this.finishPanel = this.add
-      .container(0, 0, [
-        shadow,
-        panel,
-        title,
-        result,
-        ribbon,
-        rewardText,
-        continueButton,
-        continueText,
-      ])
+      .container(0, 0, [panel, title, result, ribbon, rewardText, continueButton, continueText])
       .setScrollFactor(0)
       .setDepth(150)
       .setAlpha(0)
