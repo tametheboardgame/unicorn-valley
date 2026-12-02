@@ -19,6 +19,8 @@ const HORIZON = 235;
 const LOOKAHEAD = 640;
 const CENTRE = GAME_WIDTH / 2;
 const ROAD_BOTTOM = GAME_HEIGHT + 30;
+const ROAD_EDGE_LANE = 1.5;
+const LANE_CHANGE_MS = 140;
 const COLOURS = {
   meadow: { sky: 0x9de1e9, far: 0x7fbea6, verge: 0x85bf85, road: 0xc8a873, post: 0x78d6c7 },
   crystal: { sky: 0x536394, far: 0x6b87ad, verge: 0x47597e, road: 0x819bb9, post: 0xbcecff },
@@ -32,8 +34,9 @@ interface RiderTrialPreviewEntry {
 function project(distance: number, lane: number): { x: number; y: number; scale: number } {
   const proximity = Phaser.Math.Clamp(1 - distance / LOOKAHEAD, 0, 1);
   const perspective = proximity ** 2;
+  const roadHalfWidth = Phaser.Math.Linear(39, 415, perspective);
   return {
-    x: CENTRE + lane * Phaser.Math.Linear(12, 222, perspective),
+    x: CENTRE + (lane / ROAD_EDGE_LANE) * roadHalfWidth,
     y: Phaser.Math.Linear(HORIZON, ROAD_BOTTOM, perspective),
     scale: Phaser.Math.Linear(0.1, 1, perspective),
   };
@@ -45,10 +48,11 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   private returnPoint: RiderTrialPreviewEntry['returnPoint'];
   private run = createRiderTrialRun();
   private lane: RiderLane = 0;
-  private cameraLane = 0;
+  private visualLane = 0;
   private jump = false;
   private duck = false;
   private track: Phaser.GameObjects.Graphics | null = null;
+  private unicorn: Phaser.GameObjects.Graphics | null = null;
   private progress: Phaser.GameObjects.Text | null = null;
   private score: Phaser.GameObjects.Text | null = null;
   private finishSign: Phaser.GameObjects.Text | null = null;
@@ -73,6 +77,8 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     this.add.ellipse(245, HORIZON + 4, 760, 240, colours.far, 0.81);
     this.add.ellipse(1080, HORIZON + 8, 810, 257, colours.far, 0.9);
     this.track = this.add.graphics();
+    this.unicorn = this.add.graphics().setName('rider-unicorn');
+    this.drawUnicorn(this.unicorn);
     this.finishSign = createUiText(this, CENTRE, HORIZON, 'FINISH', {
       fontStyle: 'bold',
       fontSize: '30px',
@@ -127,10 +133,10 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       stroke: '#3b234e',
       strokeThickness: 5,
     }).setOrigin(0.5);
-    this.addControl(112, 625, '‹ Left', () => this.steer(-1), undefined, 'rider-left');
-    this.addControl(289, 625, 'Right ›', () => this.steer(1), undefined, 'rider-right');
+    this.addControl(88, 625, '‹ Left', () => this.steer(-1), undefined, 'rider-left');
+    this.addControl(253, 625, 'Right ›', () => this.steer(1), undefined, 'rider-right');
     this.addControl(
-      990,
+      GAME_WIDTH - 253,
       625,
       '↑ Jump',
       () => {
@@ -140,7 +146,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       'rider-jump',
     );
     this.addControl(
-      1168,
+      GAME_WIDTH - 88,
       625,
       '↓ Duck',
       () => {
@@ -241,7 +247,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     this.notice?.destroy();
     this.notice = null;
     this.lane = 0;
-    this.cameraLane = 0;
+    this.visualLane = 0;
     this.jump = false;
     this.duck = false;
     this.run = createRiderTrialRun('riding');
@@ -292,7 +298,13 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       }
     }
     this.jump = false;
-    this.cameraLane = Phaser.Math.Linear(this.cameraLane, this.lane, Math.min(1, delta / 90));
+    const laneStep = delta / LANE_CHANGE_MS;
+    this.visualLane += Phaser.Math.Clamp(this.lane - this.visualLane, -laneStep, laneStep);
+    const jumpArc = Math.sin((Math.PI * this.run.jumpRemaining) / 0.9);
+    this.unicorn?.setPosition(
+      project(0, this.visualLane).x,
+      GAME_HEIGHT - 39 + (this.duck ? 43 : 0) - 88 * jumpArc,
+    );
     this.progress?.setText(`${Math.floor((this.run.distance / trail.distance) * 100)}% complete`);
     this.score?.setText(`✦ ${this.run.collected.length} / ${trail.sparkles.length}`);
     this.duckCue?.setVisible(this.run.outcome === 'riding' && this.duck);
@@ -317,9 +329,13 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     const colours = COLOURS[this.trailKey];
     track.clear();
     track.fillStyle(colours.verge, 1).fillRect(0, HORIZON, GAME_WIDTH, GAME_HEIGHT - HORIZON);
+    const nearLeft = project(0, -ROAD_EDGE_LANE);
+    const nearRight = project(0, ROAD_EDGE_LANE);
+    const farLeft = project(LOOKAHEAD, -ROAD_EDGE_LANE);
+    const farRight = project(LOOKAHEAD, ROAD_EDGE_LANE);
     track.fillStyle(colours.road, 1);
-    track.fillTriangle(601, HORIZON, 679, HORIZON, 1055, ROAD_BOTTOM);
-    track.fillTriangle(601, HORIZON, 1055, ROAD_BOTTOM, 225, ROAD_BOTTOM);
+    track.fillTriangle(farLeft.x, farLeft.y, farRight.x, farRight.y, nearRight.x, nearRight.y);
+    track.fillTriangle(farLeft.x, farLeft.y, nearRight.x, nearRight.y, nearLeft.x, nearLeft.y);
 
     for (
       let distance = LOOKAHEAD - ((this.run.distance + LOOKAHEAD) % 72);
@@ -358,64 +374,29 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       const depth = obstacle.distance - this.run.distance;
       if (depth >= 0 && depth < LOOKAHEAD) this.drawObstacle(track, obstacle, depth);
     }
-    this.drawUnicorn(track);
   }
 
-  private drawUnicorn(track: Phaser.GameObjects.Graphics): void {
-    const jumpArc = Math.sin((Math.PI * this.run.jumpRemaining) / 0.9);
-    const frontX = CENTRE + this.cameraLane * 150;
-    const frontY = GAME_HEIGHT - 39 + (this.duck ? 43 : 0) - 88 * jumpArc;
+  private drawUnicorn(unicorn: Phaser.GameObjects.Graphics): void {
     for (const side of [-1, 1]) {
-      track
-        .fillStyle(0x64365f, 1)
-        .fillTriangle(
-          frontX + side * 70,
-          frontY + 23,
-          frontX + side * 66,
-          frontY - 60,
-          frontX + side * 22,
-          frontY + 10,
-        );
-      track
-        .fillStyle(0xeaa9cf, 1)
-        .fillTriangle(
-          frontX + side * 61,
-          frontY + 12,
-          frontX + side * 61,
-          frontY - 46,
-          frontX + side * 30,
-          frontY + 10,
-        );
-      track
-        .fillStyle(0xf9c7d4, 1)
-        .fillTriangle(
-          frontX + side * 54,
-          frontY + 5,
-          frontX + side * 57,
-          frontY - 31,
-          frontX + side * 36,
-          frontY + 8,
-        );
+      unicorn.fillStyle(0x64365f, 1).fillTriangle(side * 70, 23, side * 66, -60, side * 22, 10);
+      unicorn.fillStyle(0xeaa9cf, 1).fillTriangle(side * 61, 12, side * 61, -46, side * 30, 10);
+      unicorn.fillStyle(0xf9c7d4, 1).fillTriangle(side * 54, 5, side * 57, -31, side * 36, 8);
     }
-    track
-      .fillStyle(0x69465c, 1)
-      .fillTriangle(frontX - 19, frontY + 8, frontX, frontY - 88, frontX + 19, frontY + 8);
-    track
-      .fillStyle(0xffdd89, 1)
-      .fillTriangle(frontX - 14, frontY + 5, frontX, frontY - 75, frontX + 13, frontY + 5);
-    track.lineStyle(4, 0xc98854, 0.8).lineBetween(frontX - 7, frontY - 28, frontX + 7, frontY - 39);
-    track.lineBetween(frontX - 10, frontY - 8, frontX + 10, frontY - 20);
-    track.fillStyle(0x64365f, 1).fillEllipse(frontX, frontY + 44, 183, 128);
-    track.fillStyle(0xf0afd7, 1).fillEllipse(frontX, frontY + 45, 171, 116);
-    track.fillStyle(0x654395, 1).fillEllipse(frontX + 14, frontY + 50, 102, 121);
-    track.fillStyle(0xa987d0, 1).fillEllipse(frontX + 21, frontY + 49, 66, 101);
+    unicorn.fillStyle(0x69465c, 1).fillTriangle(-19, 8, 0, -88, 19, 8);
+    unicorn.fillStyle(0xffdd89, 1).fillTriangle(-14, 5, 0, -75, 13, 5);
+    unicorn.lineStyle(4, 0xc98854, 0.8).lineBetween(-7, -28, 7, -39);
+    unicorn.lineBetween(-10, -8, 10, -20);
+    unicorn.fillStyle(0x64365f, 1).fillEllipse(0, 44, 183, 128);
+    unicorn.fillStyle(0xf0afd7, 1).fillEllipse(0, 45, 171, 116);
+    unicorn.fillStyle(0x654395, 1).fillEllipse(14, 50, 102, 121);
+    unicorn.fillStyle(0xa987d0, 1).fillEllipse(21, 49, 66, 101);
   }
 
   private drawFinish(track: Phaser.GameObjects.Graphics, depth: number): void {
     this.finishSign?.setVisible(depth < LOOKAHEAD && depth >= 0);
     if (depth >= LOOKAHEAD || depth < 0) return;
     const { x, y, scale } = project(depth, 0);
-    const half = 329 * scale;
+    const half = project(depth, 1.45).x - x;
     const top = y - 196 * scale;
     const tile = (half * 2) / 12;
     for (const side of [-1, 1]) {
@@ -469,7 +450,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
         .lineBetween(x - 15 * scale, y - 53 * scale, x + 15 * scale, y - 53 * scale)
         .lineBetween(x - 24 * scale, y - 33 * scale, x + 24 * scale, y - 33 * scale);
     } else if (obstacle.action === 'jump') {
-      const width = 590 * scale;
+      const width = 2 * (project(depth, 1.35).x - x);
       track
         .fillStyle(0x885140, 1)
         .fillRoundedRect(x - width / 2, y - 42 * scale, width, 44 * scale, 13 * scale);
@@ -482,7 +463,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
           y - 30 * scale,
         );
     } else {
-      const half = 302 * scale;
+      const half = project(depth, 1.4).x - x;
       track.lineStyle(14 * scale, 0x563c82, 1).lineBetween(x - half, y, x - half, y - 138 * scale);
       track.lineBetween(x + half, y, x + half, y - 138 * scale);
       track

@@ -29,6 +29,7 @@ David approved the controls, racer name tags and presentation from Nova’s Firs
 ## Rider trial prototype
 
 - Meadow Ribbon Trail and Crystal Lantern Trail test a forward view. A larger foreground head, a visible drop and a Ducking cue show the riding stance. The chequered gantry and finish line mark the end. The unicorn advances automatically. Steer into three lanes, jump over logs and hold Duck under arches. A collision ends the attempt and leads directly to retry.
+- The unicorn moves to the centre of each marked lane in both trails. Lane dividers, sparkles and obstacles share the road’s perspective, so the visible route agrees with the steering and collision rules. The lower controls sit farther out to keep the horn visible in the outer lanes.
 - Collect gold sparkles by passing through their lane. Meadow has four and Crystal has five. The HUD shows the count during the run and the result highlights a perfect collection. Missing sparkles is optional. A retry starts the score again and scores stay within the trial.
 - Both hubs expose their trial gate in the opt-in review view with `racingPreview=1`. Either route can also be opened directly with `?scene=rider-trial` or `?scene=rider-trial&trail=crystal`. The trials have no race records or rewards. Adoption into the standard game and Just Games follows review of the prototype.
 

@@ -22,6 +22,31 @@ async function visibleRiderObject(page: Page, name: string): Promise<boolean> {
   return scene?.objects.some((object) => object.name === name && object.visible) ?? false;
 }
 
+for (const trail of ['meadow', 'crystal']) {
+  test(`${trail} rider reaches the centre of each marked lane`, async ({ page }) => {
+    await page.goto(`/?scene=rider-trial&trail=${trail}&diagnostics=1`);
+    await waitForNamedObject(page, RIDER, 'rider-notice');
+    await page.keyboard.press('Enter');
+
+    const riderX = async () => {
+      const { scenes } = await getDiagnosticSnapshot(page);
+      return scenes
+        .find(({ key }) => key === RIDER)
+        ?.objects.find(({ name }) => name === 'rider-unicorn')?.x;
+    };
+    const expectLane = (x: number) =>
+      expect.poll(riderX, { intervals: [25, 50, 75] }).toBeCloseTo(x, 0);
+    // The three lanes divide the 830 px road at its foreground edge.
+    await expectLane(640);
+    await page.keyboard.press('ArrowLeft');
+    await expectLane(363.33);
+    await clickNamedObject(page, RIDER, 'rider-right');
+    await expectLane(640);
+    await clickNamedObject(page, RIDER, 'rider-right');
+    await expectLane(916.67);
+  });
+}
+
 test('forward trail halts on a hit, then clears with real steering, jump and duck inputs', async ({
   page,
 }) => {
