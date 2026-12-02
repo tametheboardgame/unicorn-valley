@@ -504,7 +504,13 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   const handInSave = await readSave(page);
   expect(handInSave.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]?.status).toBe('completed');
   expect(handInSave.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).toBe(true);
-  await page.keyboard.press('Enter', { delay: 120 });
+  expect(await sceneObjects(page, HUB)).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ name: 'nova-race-decision', x: 640, y: 360 }),
+      expect.objectContaining({ text: 'Start Sunrise Sprint?', visible: true }),
+    ]),
+  );
+  await clickNamedObject(page, HUB, 'nova-race-decision-yes');
   await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
   expect(await sceneObjects(page, 'RaceScene')).toEqual(
     expect.arrayContaining([
@@ -553,4 +559,10 @@ test('a returning save hands in Nova’s race on Picnic Hill', async ({ page }) 
   expect((await readSave(page)).profile.currentLocationId).toBe(RAINBOW_MEADOW_LOCATION_ID);
   await talkToNova(page, MEADOW, 2);
   expect((await readSave(page)).world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).toBe(true);
+  await clickNamedObject(page, MEADOW, 'nova-race-decision-no');
+  await expect
+    .poll(async () =>
+      (await sceneObjects(page, MEADOW)).some(({ name }) => name === 'nova-race-decision'),
+    )
+    .toBe(false);
 });

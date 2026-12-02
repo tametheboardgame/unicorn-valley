@@ -291,16 +291,23 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   private showNotice(title: string, description: string, retryLabel: string): void {
     const finished = this.run.outcome === 'clear';
     const returnFirst = this.isPerfectFinish();
-    const panel = createRacePlate(this, CENTRE, 300, 630, finished ? 282 : 266, 'plum')
+    const panel = createRacePlate(
+      this,
+      CENTRE,
+      finished ? 315 : 300,
+      630,
+      finished ? 330 : 266,
+      'plum',
+    )
       .setDepth(12)
       .setName(finished ? 'rider-clear' : 'rider-notice');
     panel.add([
-      createUiText(this, 0, -81, title, {
+      createUiText(this, 0, finished ? -94 : -81, title, {
         color: '#fff8ed',
         fontSize: '36px',
         fontStyle: 'bold',
       }).setOrigin(0.5),
-      createUiText(this, 0, -11, description, {
+      createUiText(this, 0, finished ? -28 : -11, description, {
         color: '#f1e1fa',
         fontSize: '20px',
         align: 'center',
@@ -317,11 +324,16 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
         },
       ];
       if (returnFirst) actions.reverse();
+      const primaryY = 38;
+      const secondaryY =
+        primaryY +
+        (PRIMARY_RESULT_STYLE.height + SECONDARY_RESULT_STYLE.height) / 2 +
+        UI_DESIGN_TOKENS.spacing.lgPx;
       for (const [index, { label, press, name }] of actions.entries()) {
         panel.add(
           this.addControl(
             0,
-            index === 0 ? 53 : 108,
+            index === 0 ? primaryY : secondaryY,
             label,
             press,
             undefined,

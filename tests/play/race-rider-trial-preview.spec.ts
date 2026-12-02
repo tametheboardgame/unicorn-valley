@@ -47,7 +47,11 @@ async function expectResultActions(page: Page, primaryAction: 'return' | 'retry'
     primaryAction === 'return' ? [returnButton, retryButton] : [retryButton, returnButton];
   expect(primary?.x).toBe(0);
   expect(secondary?.x).toBe(0);
-  expect(primary?.y).toBeLessThan(secondary?.y ?? 0);
+  const actionGap =
+    (secondary?.y ?? 0) -
+    (secondary?.displayHeight ?? 0) / 2 -
+    ((primary?.y ?? 0) + (primary?.displayHeight ?? 0) / 2);
+  expect(actionGap).toBeGreaterThanOrEqual(16);
   expect(primary?.displayWidth).toBeGreaterThan(secondary?.displayWidth ?? 0);
   expect(primary?.interactive).toBe(true);
   expect(secondary?.interactive).toBe(true);
