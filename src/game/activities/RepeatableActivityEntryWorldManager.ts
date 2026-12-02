@@ -3,10 +3,11 @@ import {
   BEACHCOMBING_READY_FLAG,
   CORAL_SHELL_STORIES_QUEST_ID,
 } from '../../content/r65StarlightBeach';
+import { gameEventBus } from '../events/GameEventBus';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
-import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
+import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { UI_FONT } from '../ui/uiTheme';
 import { worldDepthForY } from '../world/WorldDepth';
@@ -23,8 +24,15 @@ export class RepeatableActivityEntryWorldManager {
   private runtime: SceneRuntime | null = null;
 
   public constructor(private readonly game: Phaser.Game) {
+    const unsubscribe = gameEventBus.on('QUEST_COMPLETED', ({ questId }) => {
+      const beach = this.runtime?.scene;
+      if (questId === CORAL_SHELL_STORIES_QUEST_ID && beach?.scene.isActive()) {
+        this.buildRuntime(beach);
+      }
+    });
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
     this.game.events.once(Phaser.Core.Events.DESTROY, () => {
+      unsubscribe();
       this.game.events.off(Phaser.Core.Events.POST_STEP, this.update, this);
       this.destroyRuntime();
     });
