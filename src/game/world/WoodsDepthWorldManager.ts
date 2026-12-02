@@ -6,8 +6,8 @@ import {
   WOODS_LIGHT_TRAIL_FLAG,
 } from '../../content/r6WhisperingWoodsDepthContent';
 import {
-  getBrowserAtmosphericTimeService,
   type AtmosphericTimeState,
+  getBrowserAtmosphericTimeService,
 } from '../atmosphere/AtmosphericTimeService';
 import { getBrowserMagicalWeatherService } from '../atmosphere/MagicalWeatherService';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
@@ -15,6 +15,7 @@ import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegi
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { WoodsDepthStoryService } from '../story/WoodsDepthStoryService';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { worldDepthForY } from './WorldDepth';
 
 interface Point {
@@ -311,9 +312,8 @@ export class WoodsDepthWorldManager {
 
   private activateLightTrail(state: WoodsDepthState): void {
     if (this.story.followFernLightTrail()) {
-      this.showFeedback(
-        state,
-        'The patient fireflies line up from Lantern Clearing towards the hidden Grove. They stop beside a very old tree-shaped silhouette. 🌟',
+      getWorldFeedbackPresenter(state.scene).showGuidance(
+        'The fireflies lead east to Firefly Grove. Go inside and touch the bark of the old tree. 🌟',
       );
       state.scene.cameras.main.flash(80, 242, 247, 170, false);
       return;
@@ -328,9 +328,8 @@ export class WoodsDepthWorldManager {
 
   private activateTinyTracks(state: WoodsDepthState): void {
     if (this.story.beginTinyTracks()) {
-      this.showFeedback(
-        state,
-        'Tiny three-toed tracks cross the moss and vanish under a hollow log. Whatever made them is much smaller than a unicorn. 🐾',
+      getWorldFeedbackPresenter(state.scene).showGuidance(
+        'Tiny three-toed tracks vanish under a hollow log. Follow the tracks east and peek inside. 🐾',
       );
       return;
     }
@@ -344,9 +343,8 @@ export class WoodsDepthWorldManager {
 
   private activateHollowLog(state: WoodsDepthState): void {
     if (this.story.inspectHollowLog()) {
-      this.showFeedback(
-        state,
-        'Two bright eyes blink once inside the log. A tiny rustle darts towards the patch of ferns farther along the path. 🪵👀',
+      getWorldFeedbackPresenter(state.scene).showGuidance(
+        'Two bright eyes blink inside the log. Look for the rustling ferns farther east along the path. 🪵👀',
       );
       return;
     }
@@ -367,11 +365,15 @@ export class WoodsDepthWorldManager {
       state.scene.cameras.main.flash(70, 210, 243, 184, false);
       return;
     }
-    this.showFeedback(
-      state,
-      this.story.isTinyTracksComplete()
-        ? 'The ferns give one tiny rustle. Your shy moss-tail neighbour is still somewhere nearby.'
-        : 'The ferns move a little, but there is not enough of a clue to know what to watch for yet.',
+    if (this.story.isTinyTracksComplete()) {
+      this.showFeedback(
+        state,
+        'The ferns give one tiny rustle. Your shy moss-tail neighbour is still somewhere nearby.',
+      );
+      return;
+    }
+    getWorldFeedbackPresenter(state.scene).showGuidance(
+      'The ferns move a little. Look for the tiny mossy tracks and peek in the hollow log first.',
     );
   }
 
