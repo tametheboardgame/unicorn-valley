@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { NOVA_FIRST_RACE_QUEST_ID } from '../../content/r3Quests';
+import { gameEventBus } from '../events/GameEventBus';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -12,12 +13,14 @@ import { PlayerEntity } from '../player/PlayerEntity';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
-import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
+import { getNovaRaceClue, isSunriseSprintUnlocked } from '../racing/RaceProgression';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
+import type { SaveGame } from '../save/saveSchema';
 import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
 import { startNovaConversation } from '../story/WorldStoryConversations';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { createNovaPresentationSprite } from '../visual/NovaPresentation';
 import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
 import {
@@ -32,6 +35,7 @@ import {
   resetRainbowRunHubPlayerSpawn,
 } from '../world/RainbowRunHubMap';
 import { worldDepthForY } from '../world/WorldDepth';
+import { bindSceneLifecycle } from './SceneLifecycleScope';
 
 const COLLISION_TEXTURE_KEY = 'rainbow-run-hub-collision-pixel';
 const PLAYER_TEXTURE_KEY = 'player-unicorn-rainbow-run-hub';
@@ -62,8 +66,6 @@ export class RainbowRunEntryScene extends Phaser.Scene {
   private touchMovementPad: TouchMovementPad | null = null;
   private player: PlayerEntity | null = null;
   private collisionGroup: Phaser.Physics.Arcade.StaticGroup | null = null;
-  private feedbackText: Phaser.GameObjects.Text | null = null;
-  private feedbackTimer: Phaser.Time.TimerEvent | null = null;
 
   public constructor() {
     super('RainbowRunEntryScene');
@@ -103,9 +105,19 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     ) {
       this.touchMovementPad = new TouchMovementPad(this, this.pointerInput);
     }
-    getSceneInteractionRegistry(this).replaceOwnerTargets(
-      'rainbow-run-hub',
-      this.createInteractions(),
+    const interactions = getSceneInteractionRegistry(this);
+    interactions.replaceOwnerTargets('rainbow-run-hub', this.createInteractions());
+    const publishGate = (progress: SaveGame): void => {
+      interactions.replaceOwnerTargets('rainbow-run-hub-gate', [
+        this.createRaceGateInteraction(progress),
+      ]);
+    };
+    publishGate(save);
+    bindSceneLifecycle(this.events).own(
+      gameEventBus.on('SAVE_COMPLETED', () => {
+        const progress = saveService.load();
+        if (progress) publishGate(progress);
+      }),
     );
 
     this.cameras.main.setBackgroundColor('#a7df90');
@@ -113,11 +125,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     this.cameras.main.startFollow(this.player.sprite, true, 0.11, 0.11);
     this.cameras.main.setDeadzone(260, 150);
 
-    this.createHud();
-
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.feedbackTimer?.destroy();
-      this.feedbackTimer = null;
       this.touchMovementPad?.destroy();
       this.touchMovementPad = null;
       this.inputController?.destroy();
@@ -199,7 +207,10 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         position: RAINBOW_RUN_HUB_LAYOUT.ribbonBoard.approach,
         interactionRadius: 150,
         priority: 20,
-        result: { type: 'callback', activate: () => this.showFeedback(raceRecordMessage()) },
+        result: {
+          type: 'callback',
+          activate: () => getWorldFeedbackPresenter(this).showGuidance(raceRecordMessage()),
+        },
       },
       {
         id: 'interaction:race-hub-poster',
@@ -211,35 +222,34 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         priority: 20,
         result: {
           type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              'Sunrise Sprint is pinned up first, with space for more Rainbow Run courses later. 🏁',
-            ),
+          activate: () => this.showCourseBoard(),
         },
-      },
-      {
-        id: 'interaction:race-hub-start',
-        label: 'Rainbow Run start',
-        actionLabel: 'Start race',
-        actionKind: 'enter',
-        position: RAINBOW_RUN_HUB_LAYOUT.raceGate.approach,
-        interactionRadius: 175,
-        priority: 30,
-        result: { type: 'callback', activate: () => this.startRace() },
       },
     ] satisfies readonly InteractionTarget[];
   }
 
+  private createRaceGateInteraction(save: SaveGame): InteractionTarget {
+    const canRace =
+      isSunriseSprintUnlocked(save) ||
+      getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]) === 'ready-to-race';
+    return {
+      id: 'interaction:race-hub-start',
+      label: 'Rainbow Run start',
+      actionLabel: canRace ? 'Start race' : 'Check unlock',
+      actionKind: canRace ? 'start' : 'inspect',
+      position: RAINBOW_RUN_HUB_LAYOUT.raceGate.approach,
+      interactionRadius: 175,
+      priority: 30,
+      result: { type: 'callback', activate: () => this.startRace() },
+    };
+  }
+
   private startRace(): void {
-    const progress = getBrowserQuestEngine().getProgress(NOVA_FIRST_RACE_QUEST_ID);
-    const phase = getNovaFirstRacePhase(progress);
+    const saveService = getBrowserSaveService();
+    const save = saveService.load() ?? saveService.createNewGame();
+    const phase = getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]);
 
-    if (phase === 'ready-to-race') {
-      this.scene.start('NovaTutorialRaceScene');
-      return;
-    }
-
-    if (phase === 'complete') {
+    if (isSunriseSprintUnlocked(save)) {
       void launchRainbowRunRace(this, {
         courseId: SUNRISE_SPRINT_RACE_ID,
         returnScene: 'RainbowRunEntryScene',
@@ -251,10 +261,22 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       return;
     }
 
-    this.showFeedback(
-      phase === 'result-ready'
-        ? 'Nova is waiting by the tent to hear how your first run went.'
-        : 'Talk to Nova before heading onto the course.',
+    if (phase === 'ready-to-race') {
+      this.scene.start('NovaTutorialRaceScene');
+      return;
+    }
+
+    getWorldFeedbackPresenter(this).showGuidance(getNovaRaceClue(save));
+  }
+
+  private showCourseBoard(): void {
+    const saveService = getBrowserSaveService();
+    const save = saveService.load() ?? saveService.createNewGame();
+    const sunrise = isSunriseSprintUnlocked(save)
+      ? 'Start Sunrise Sprint at the main gate.'
+      : getNovaRaceClue(save);
+    getWorldFeedbackPresenter(this).showGuidance(
+      `${sunrise} Try Petal Parade at its sign, or see all five races at the Rainbow Cup board.`,
     );
   }
 
@@ -509,45 +531,5 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     graphics.fillRect(0, 0, 2, 2);
     graphics.generateTexture(COLLISION_TEXTURE_KEY, 2, 2);
     graphics.destroy();
-  }
-
-  private createHud(): void {
-    this.add
-      .text(640, 24, 'Rainbow Run Race Hub', {
-        color: '#5f4756',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '27px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff7dff2',
-        padding: { x: 18, y: 9 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(115);
-
-    this.feedbackText = this.add
-      .text(640, 120, '', {
-        color: '#5b455f',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '20px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 760 },
-        backgroundColor: '#fff9e8ee',
-        padding: { x: 18, y: 12 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(122)
-      .setVisible(false);
-  }
-
-  private showFeedback(message: string): void {
-    this.feedbackTimer?.destroy();
-    this.feedbackText?.setText(message).setVisible(true);
-    this.feedbackTimer = this.time.delayedCall(3200, () => {
-      this.feedbackText?.setVisible(false);
-      this.feedbackTimer = null;
-    });
   }
 }

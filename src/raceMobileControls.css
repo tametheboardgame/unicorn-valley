@@ -398,6 +398,23 @@
     0 7px 15px rgb(36 26 61 / 16%);
 }
 
+/* A run paused in landscape stays paused when the controls move below the canvas. */
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-copy,
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-run,
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-jump {
+  display: none;
+}
+
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-control-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-resume {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
 .race-mobile-controls.is-landscape-tablet.is-paused {
   background: rgb(36 26 61 / 32%);
   backdrop-filter: blur(2px);

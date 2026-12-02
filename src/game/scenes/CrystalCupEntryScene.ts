@@ -153,8 +153,19 @@ export class CrystalCupEntryScene extends Phaser.Scene {
         position: CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach,
         interactionRadius: 180,
         priority: 30,
-        enabled: () => this.getRaceUnlock().unlocked,
+        visible: () => this.getRaceUnlock().unlocked,
         result: { type: 'callback', activate: () => this.startRace() },
+      },
+      {
+        id: 'interaction:crystal-cup-hub-clue',
+        label: 'Crystal Cascade',
+        actionLabel: 'Check unlock',
+        actionKind: 'inspect',
+        position: CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach,
+        interactionRadius: 180,
+        priority: 30,
+        visible: () => !this.getRaceUnlock().unlocked,
+        result: { type: 'callback', activate: () => this.showFeedback(this.getRaceUnlock().clue) },
       },
     ] satisfies readonly InteractionTarget[];
   }
@@ -249,7 +260,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
       .setDepth(115);
 
     this.feedbackText = this.add
-      .text(900, 118, '', {
+      .text(640, 118, '', {
         color: '#45636c',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '18px',
@@ -262,6 +273,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
       .setOrigin(0.5, 0)
       .setScrollFactor(0)
       .setDepth(120)
+      .setName('crystal-cup-hub:feedback')
       .setVisible(false);
   }
 

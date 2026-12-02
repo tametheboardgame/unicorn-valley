@@ -1,7 +1,9 @@
-import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../content/r3Quests';
+import { NOVA_FIRST_RACE_QUEST_ID, SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../content/r3Quests';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import type { SaveGame } from '../save/saveSchema';
+import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
+import { resolveNovaPresence } from '../world/CoreNpcPresenceService';
 
 export type CrystalCascadeUnlockReason = 'unlocked' | 'finish-sunrise-sprint' | 'finish-nova-story';
 
@@ -16,6 +18,29 @@ function hasFinishedRace(save: SaveGame, raceId: string): boolean {
   return record?.bestTimeMs !== null && record?.bestTimeMs !== undefined;
 }
 
+export function isSunriseSprintUnlocked(save: SaveGame): boolean {
+  return (
+    save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] === true ||
+    save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]?.status === 'completed' ||
+    hasFinishedRace(save, SUNRISE_SPRINT_RACE_ID)
+  );
+}
+
+export function getNovaRaceClue(save: SaveGame): string {
+  const location =
+    resolveNovaPresence(save, null).area === 'picnic-hill'
+      ? 'on Picnic Hill in Rainbow Meadow'
+      : 'by the tent at Rainbow Run Race Hub';
+  const phase = getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]);
+  if (phase === 'result-ready') {
+    return `Tell Nova how your first race went. Find her ${location}.`;
+  }
+  if (phase === 'ready-to-race') {
+    return 'Finish your first race from the main gate at Rainbow Run Race Hub.';
+  }
+  return `Talk to Nova ${location} to start your first race.`;
+}
+
 export function getCrystalCascadeUnlockState(save: SaveGame): CrystalCascadeUnlockState {
   if (
     hasFinishedRace(save, CRYSTAL_CASCADE_RACE_ID) ||
@@ -24,21 +49,21 @@ export function getCrystalCascadeUnlockState(save: SaveGame): CrystalCascadeUnlo
     return {
       unlocked: true,
       reason: 'unlocked',
-      clue: 'Crystal Cascade is ready!',
+      clue: 'Crystal Cascade is ready at Crystal Cup Raceway, north of Crystal Brook.',
     };
   }
 
-  if (save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] === true) {
+  if (isSunriseSprintUnlocked(save)) {
     return {
       unlocked: false,
       reason: 'finish-sunrise-sprint',
-      clue: 'Finish Sunrise Sprint in Rainbow Meadow first.',
+      clue: 'Finish Sunrise Sprint at Rainbow Run Race Hub first.',
     };
   }
 
   return {
     unlocked: false,
     reason: 'finish-nova-story',
-    clue: 'Race with Nova first, then finish Sunrise Sprint.',
+    clue: getNovaRaceClue(save),
   };
 }

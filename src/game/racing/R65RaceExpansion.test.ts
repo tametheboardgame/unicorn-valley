@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
+import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../content/r3Quests';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import {
   MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID,
@@ -148,9 +149,13 @@ describe('R6.5-WP12 race expansion', () => {
   });
 
   it('shows useful Cup readiness and lock clues from existing progression state', () => {
-    const events = getRainbowCupEventStates(createDefaultSave());
+    const save = createDefaultSave();
+    const events = getRainbowCupEventStates(save);
     expect(events).toHaveLength(5);
-    expect(events.find(({ courseId }) => courseId === PETAL_PARADE_RACE_ID)?.unlocked).toBe(true);
+    expect(events.find(({ courseId }) => courseId === PETAL_PARADE_RACE_ID)).toMatchObject({
+      unlocked: true,
+      clue: 'Ready at the Petal Parade sign here at Rainbow Run.',
+    });
     expect(events.find(({ courseId }) => courseId === SUNRISE_SPRINT_RACE_ID)?.clue).toContain(
       'Nova',
     );
@@ -163,5 +168,12 @@ describe('R6.5-WP12 race expansion', () => {
     expect(events.find(({ courseId }) => courseId === SHORELINE_SURGE_RACE_ID)?.clue).toContain(
       'Skipper',
     );
+    save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
+    expect(
+      getRainbowCupEventStates(save).find(({ courseId }) => courseId === SUNRISE_SPRINT_RACE_ID),
+    ).toMatchObject({
+      unlocked: true,
+      clue: 'Ready at the main starting gate here at Rainbow Run.',
+    });
   });
 });

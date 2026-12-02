@@ -1,12 +1,5 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { getBrowserSaveService } from '../save/browserSaveService';
-import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import {
-  RAINBOW_RUN_HUB_LAYOUT,
-  RAINBOW_RUN_HUB_LOCATION_ID,
-  setRainbowRunHubPlayerSpawn,
-} from '../world/RainbowRunHubMap';
 import { resolveRaceRunning, updateRaceKeyboardArmed } from './RaceManualControl';
 import type { RaceRunState } from './RaceRun';
 
@@ -14,6 +7,7 @@ const MANUAL_CONTROL_SCENES = new Set(['NovaTutorialRaceScene', 'RaceScene']);
 
 interface RaceSceneRuntime extends Phaser.Scene {
   runState: RaceRunState;
+  exitRace(): void;
 }
 
 interface RaceControlState {
@@ -24,7 +18,6 @@ interface RaceControlState {
   rightKey: Phaser.Input.Keyboard.Key | null;
   dKey: Phaser.Input.Keyboard.Key | null;
   enterKey: Phaser.Input.Keyboard.Key | null;
-  spaceKey: Phaser.Input.Keyboard.Key | null;
   eKey: Phaser.Input.Keyboard.Key | null;
   keyboardArmed: boolean;
   touchRunning: boolean;
@@ -81,21 +74,16 @@ export class RacePlayerControlManager {
         }
       }
 
-      if (scene.scene.key === 'NovaTutorialRaceScene' && runtime.runState.movement.finished) {
-        const continueDown =
-          (state.enterKey?.isDown ?? false) ||
-          (state.spaceKey?.isDown ?? false) ||
-          (state.eKey?.isDown ?? false);
-        if (continueDown && !state.continueWasDown) {
-          this.returnToNova(scene);
-        }
-        state.continueWasDown = continueDown;
-      } else {
-        state.continueWasDown =
-          (state.enterKey?.isDown ?? false) ||
-          (state.spaceKey?.isDown ?? false) ||
-          (state.eKey?.isDown ?? false);
+      const continueDown = (state.enterKey?.isDown ?? false) || (state.eKey?.isDown ?? false);
+      if (
+        scene.scene.key === 'NovaTutorialRaceScene' &&
+        runtime.runState.movement.finished &&
+        continueDown &&
+        !state.continueWasDown
+      ) {
+        runtime.exitRace();
       }
+      state.continueWasDown = continueDown;
     }
   }
 
@@ -109,7 +97,6 @@ export class RacePlayerControlManager {
     const rightKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.RIGHT, true) ?? null;
     const dKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.D) ?? null;
     const enterKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER) ?? null;
-    const spaceKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE, true) ?? null;
     const eKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.E) ?? null;
 
     const x = 142;
@@ -156,7 +143,6 @@ export class RacePlayerControlManager {
       rightKey,
       dKey,
       enterKey,
-      spaceKey,
       eKey,
       keyboardArmed: !(rightKey?.isDown || dKey?.isDown),
       touchRunning: false,
@@ -195,19 +181,10 @@ export class RacePlayerControlManager {
 
     zone.on('pointerdown', () => {
       zone.disableInteractive();
-      this.returnToNova(scene);
+      asRaceScene(scene).exitRace();
     });
 
     return zone;
-  }
-
-  private returnToNova(scene: Phaser.Scene): void {
-    setRainbowRunHubPlayerSpawn({
-      x: RAINBOW_RUN_HUB_LAYOUT.nova.x - 185,
-      y: RAINBOW_RUN_HUB_LAYOUT.nova.y + 35,
-    });
-    saveLocationCheckpoint(getBrowserSaveService(), RAINBOW_RUN_HUB_LOCATION_ID);
-    scene.scene.start('RainbowRunEntryScene');
   }
 }
 

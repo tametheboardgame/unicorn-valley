@@ -217,13 +217,13 @@ const RACE_DEFINITIONS: readonly RaceDefinition[] = [
     id: CRYSTAL_CASCADE_RACE_ID,
     name: 'Crystal Cascade',
     icon: '💎',
-    hint: 'A crystal course opens after the earlier Rainbow Run story and race progress.',
+    hint: 'Finish Sunrise Sprint to open Crystal Cascade at Crystal Cup Raceway.',
   },
   {
     id: PETAL_PARADE_RACE_ID,
     name: 'Petal Parade',
     icon: '🌸',
-    hint: 'The Meadow has a flower-marked Rainbow Cup course.',
+    hint: 'Look for the Petal Parade sign at Rainbow Run Race Hub.',
   },
   {
     id: MOONCAP_TRAIL_RACE_ID,

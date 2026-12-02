@@ -339,19 +339,22 @@ export class RaceMobileControlsManager {
     this.runHeld = true;
     this.runHeldTarget = target;
     this.runButton.classList.add('is-active');
+    target.once(Phaser.GameObjects.Events.DESTROY, this.releaseRun);
     void getVerticalSliceAudio().unlock();
     target.emit('pointerdown');
   }
 
-  private releaseRun(): void {
-    if (!this.runHeld && !this.runHeldTarget) {
+  private readonly releaseRun = (): void => {
+    const target = this.runHeldTarget;
+    if (!target) {
       return;
     }
     this.runHeld = false;
-    this.runButton.classList.remove('is-active');
-    this.runHeldTarget?.emit('pointerup');
     this.runHeldTarget = null;
-  }
+    this.runButton.classList.remove('is-active');
+    target.off(Phaser.GameObjects.Events.DESTROY, this.releaseRun);
+    target.emit('pointerup');
+  };
 
   private pressJump(): void {
     if (this.jumpHeld || this.pausedRaceScene) {
@@ -366,19 +369,22 @@ export class RaceMobileControlsManager {
     this.jumpHeld = true;
     this.jumpHeldTarget = target;
     this.jumpButton.classList.add('is-active');
+    target.once(Phaser.GameObjects.Events.DESTROY, this.releaseJump);
     void getVerticalSliceAudio().unlock();
     target.emit('pointerdown');
   }
 
-  private releaseJump(): void {
-    if (!this.jumpHeld && !this.jumpHeldTarget) {
+  private readonly releaseJump = (): void => {
+    const target = this.jumpHeldTarget;
+    if (!target) {
       return;
     }
     this.jumpHeld = false;
-    this.jumpButton.classList.remove('is-active');
-    this.jumpHeldTarget?.emit('pointerup');
     this.jumpHeldTarget = null;
-  }
+    this.jumpButton.classList.remove('is-active');
+    target.off(Phaser.GameObjects.Events.DESTROY, this.releaseJump);
+    target.emit('pointerup');
+  };
 
   private toggleHelp(): void {
     const scene = this.currentRaceScene();

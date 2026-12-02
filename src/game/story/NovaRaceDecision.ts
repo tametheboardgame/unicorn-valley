@@ -1,8 +1,10 @@
 import Phaser from 'phaser';
+import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { NOVA_FIRST_RACE_QUEST_ID } from '../../content/r3Quests';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
+import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
 import { resolveRaceEntryPrompt } from '../racing/RacePlaytestRecoveryManager';
 import { getNovaFirstRacePhase } from './NovaFirstRaceStory';
 
@@ -130,6 +132,13 @@ export function openNovaRaceDecision(scene: Phaser.Scene): boolean {
   const accept = (): void => {
     if (closed) return;
     cleanup();
+    if (phase === 'complete') {
+      void launchRainbowRunRace(scene, {
+        courseId: SUNRISE_SPRINT_RACE_ID,
+        returnScene: 'RainbowRunEntryScene',
+      });
+      return;
+    }
     scene.scene.start(copy.targetScene, copy.payload);
   };
 
