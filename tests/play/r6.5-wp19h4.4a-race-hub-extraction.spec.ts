@@ -350,7 +350,7 @@ async function readSave(page: Page): Promise<SaveGame> {
   }, SAVE_STORAGE_KEY);
 }
 
-async function enterHubFromMeadow(page: Page, picnicReady: boolean): Promise<void> {
+async function continueInMeadow(page: Page, picnicReady: boolean): Promise<void> {
   const save = createDefaultSave();
   save.profile.name = 'Meadow racer';
   save.profile.currentLocationId = RAINBOW_MEADOW_LOCATION_ID;
@@ -373,6 +373,10 @@ async function enterHubFromMeadow(page: Page, picnicReady: boolean): Promise<voi
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
   await waitForNamedObject(page, MEADOW, PLAYER_NAME);
+}
+
+async function enterHubFromMeadow(page: Page, picnicReady: boolean): Promise<void> {
+  await continueInMeadow(page, picnicReady);
   const entrance = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.approach;
   await positionPlayer(page, MEADOW, entrance.x, entrance.y);
   await page.keyboard.press('KeyE', { delay: 120 });
@@ -509,10 +513,19 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   expect(continuedSave.activities.racesById[SUNRISE_SPRINT_RACE_ID]?.bestTimeMs).toBe(sunriseTime);
 });
 
-test('a returning save hands in Nova’s race on Picnic Hill', async ({ page }) => {
+test('Nova’s gate points returning players to Picnic Hill and the route leads back to Meadow', async ({
+  page,
+}) => {
   await enterHubFromMeadow(page, true);
   await expectNovaGateClue(page, 'Picnic Hill in Rainbow Meadow');
   await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, MEADOW, 'core-npc:nova:picnic');
+});
+
+test('a returning save hands in Nova’s race on Picnic Hill', async ({ page }) => {
+  // The full, real-time tutorial and the two picnic conversations share this journey budget.
+  test.setTimeout(60_000);
+  await continueInMeadow(page, true);
   await waitForNamedObject(page, MEADOW, 'core-npc:nova:picnic');
   const { x, y } = RAINBOW_MEADOW_LAYOUT.picnicHill.nova;
   await positionPlayer(page, MEADOW, x + 100, y - 70);

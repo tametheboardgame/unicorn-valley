@@ -37,3 +37,8 @@ David approved the controls, racer name tags and presentation from Nova’s Firs
 - Agree whether seasonal or permanent Cup ranks belong in the Adventure save, then add an explicit persistence contract and promote the overall five-course scoreboard into a league after the Crystal Cup. Points in the current preview are per session.
 - Prototype one graded slope and one mud segment on a side-on course using the existing deterministic movement model. Compare jump take-off and landing from slopes, reaction time at the crest, traction and NPC fairness before applying terrain physics to every course. The first racing preview focuses on presentation and leaves the established movement tuning in place.
 - Check tablet controls, visual legibility, both hubs and Cup access before final qualification. Integration and production remain subject to explicit approval.
+
+## Save-route verification
+
+- [Draft CI on the plaza preview](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46848713369) passed the fresh Adventure journey through both races, the return to Rainbow Run and Continue. The trace for the returning-save smoke test reached the second conversation with Nova after the race and exceeded its 45-second budget while finishing the hand-in.
+- Cover the returning-save journey with two browser contracts. One follows the gate clue from Rainbow Run to Picnic Hill. The other uses Continue from a Meadow save with the picnic ready, drives the tutorial to its finish, returns to Picnic Hill and verifies Nova’s hand-in unlock. A local trace after the split still reached the second conversation at the 45-second cap. Allow 60 seconds for that real-time race and hand-in contract. The clue test and individual interaction assertions use their existing limits.
