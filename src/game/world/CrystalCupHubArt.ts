@@ -118,7 +118,7 @@ export function createCrystalRacewayPlaza(scene: Phaser.Scene): void {
   house.fillStyle(BLUE).fillTriangle(-152, -107, 0, -149, -74, -55);
   house.fillStyle(0xccecf7).fillTriangle(0, -149, 154, -107, 73, -55);
   house.fillStyle(FRAME).fillRoundedRect(-214, -54, 428, 14, 7);
-  nameplate(scene, x, y - 83, 'Crystal Cup Clubhouse', depth + 1);
+  nameplate(scene, x, y - 64, 'Crystal Cup Clubhouse', depth + 1);
 
   const exit = CRYSTAL_CUP_HUB_LAYOUT.brookExit.approach;
   nameplate(scene, exit.x, exit.y + 48, 'Crystal Brook', worldDepthForY(exit.y));

@@ -17,7 +17,7 @@ export const CRYSTAL_CUP_HUB_LAYOUT = {
   },
   racers: [
     { x: 635, y: 640 },
-    { x: 1165, y: 630 },
+    { x: 1140, y: 630 },
   ],
   raceGate: {
     position: { x: 900, y: 120 },
