@@ -42,19 +42,22 @@ export function getRainbowCupPoints(
   series: RaceHubCup,
 ): {
   stageCount: number;
+  scoredCourseIds: readonly string[];
   complete: boolean;
   standings: readonly CupStanding[];
 } {
   const { courseIds } = RACE_HUB_CUPS[series];
-  const stages = courseIds
-    .map((courseId) => readStage(save, series, courseId))
-    .filter((stage) => stage !== null);
+  const stages = courseIds.flatMap((courseId) => {
+    const scores = readStage(save, series, courseId);
+    return scores ? [{ courseId, scores }] : [];
+  });
   const ranked = CUP_RACERS.map(({ name }, index) => ({
     name,
-    points: stages.reduce((total, stage) => total + stage[index], 0),
+    points: stages.reduce((total, { scores }) => total + scores[index], 0),
   })).sort((a, b) => b.points - a.points);
   return {
     stageCount: stages.length,
+    scoredCourseIds: stages.map(({ courseId }) => courseId),
     complete: stages.length === courseIds.length,
     standings: ranked.map((racer) => ({
       ...racer,

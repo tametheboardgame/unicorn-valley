@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import {
@@ -56,6 +57,46 @@ export function raceRacerDepth(laneOffset: number): number {
   return 30 + laneOffset / 10;
 }
 
+export function createRaceBoostZone(
+  scene: Phaser.Scene,
+  startX: number,
+  endX: number,
+  groundY: number,
+): void {
+  const width = endX - startX;
+  const centre = startX + width / 2;
+  const trackY = groundY + 18;
+  const pad = scene.add.graphics().setDepth(6);
+  drawUiPanelShadow(pad, centre, trackY, width, 62, 18, { offsetX: 0, offsetY: 4, alpha: 0.23 });
+  drawUiPanel(pad, centre, trackY, width, 62, {
+    fill: 0xffdf85,
+    stroke: 0xfff0c6,
+    alpha: 0.84,
+    lineWidth: 3,
+    radius: 18,
+  });
+  pad.fillStyle(0xfff5ca, 0.35).fillRoundedRect(startX + 5, trackY - 26, width - 10, 22, 11);
+  for (let x = startX + 38; x < endX - 18; x += 68) {
+    createUiText(scene, x, trackY, '➜', {
+      color: '#875389',
+      fontSize: '27px',
+      fontStyle: 'bold',
+    })
+      .setOrigin(0.5)
+      .setDepth(7);
+  }
+  const sign = createRacePlate(scene, centre, groundY - 76, 103, 36, 'gold', 17)
+    .setName('race-boost-sign')
+    .setDepth(12);
+  sign.add(
+    createUiText(scene, 0, 0, '✦  Boost', {
+      color: '#493053',
+      fontSize: '17px',
+      fontStyle: 'bold',
+    }).setOrigin(0.5),
+  );
+}
+
 export function createRaceJumpMarker(scene: Phaser.Scene, x: number, y: number): void {
   const sign = createRacePlate(scene, x, y, 94, 34, 'plum', 16)
     .setName('race-obstacle-jump-marker')
@@ -103,6 +144,46 @@ export function positionRaceNameTag(
   tag.label.setPosition(x, y);
 }
 
+export function createRaceSparkleCounter(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  total: number,
+  name: string,
+  depth = 0,
+): (collected: number) => void {
+  const plate = createRacePlate(scene, x, y, 105, 30, 'gold', 15)
+    .setName(`${name}-plate`)
+    .setScrollFactor(0)
+    .setDepth(depth);
+  const formatCount = (collected: number) => `✦ ${collected} / ${total}`;
+  const text = createUiText(scene, 0, 0, formatCount(0), {
+    color: '#493053',
+    fontSize: '17px',
+    fontStyle: 'bold',
+  })
+    .setOrigin(0.5)
+    .setName(name);
+  plate.add(text);
+  let previous = 0;
+  return (collected) => {
+    if (collected === previous) return;
+    text.setText(formatCount(collected));
+    scene.tweens.killTweensOf(plate);
+    plate.setScale(1);
+    if (collected > previous && !isReducedMotionEnabled()) {
+      scene.tweens.add({
+        targets: plate,
+        scale: 1.09,
+        duration: 140,
+        yoyo: true,
+        ease: 'Sine.InOut',
+      });
+    }
+    previous = collected;
+  };
+}
+
 export function createRaceHud(
   scene: Phaser.Scene,
   title: string,
@@ -136,16 +217,44 @@ export function createRaceHud(
     .setOrigin(0, 0.5)
     .setScrollFactor(0)
     .setDepth(HUD_DEPTH + 2);
-  const time = collectables === undefined ? null : stats(centre + 235, 73, '0.0s', '17px');
-  const sparkles =
+  const time = stats(centre + 235, 73, '0.0s', '17px');
+  const setSparkles =
     collectables === undefined
       ? null
-      : stats(centre + 327, 73, `✦ 0/${collectables}`, '17px', '#ffe5a6');
-  const status = stats(centre, 118, '', '17px', '#39284a')
-    .setBackgroundColor('#fff8eef4')
-    .setPadding(12, 5)
+      : createRaceSparkleCounter(
+          scene,
+          centre + 327,
+          73,
+          collectables,
+          'race-hud-sparkles',
+          HUD_DEPTH + 1,
+        );
+  const status = createRacePlate(scene, centre, 133, 550, 52, 'pearl', 22)
+    .setName('race-hud-guidance')
+    .setScrollFactor(0)
+    .setDepth(HUD_DEPTH + 1)
     .setVisible(false);
-  return { progress, position, time, sparkles, status };
+  const statusText = createUiText(scene, 0, 0, '', {
+    color: '#39284a',
+    fontSize: '17px',
+    fontStyle: 'bold',
+    align: 'center',
+    wordWrap: { width: 500 },
+  }).setOrigin(0.5);
+  status.add(statusText);
+  return {
+    progress,
+    position,
+    time,
+    setSparkles,
+    showStatus: (message: string): void => {
+      statusText.setText(message);
+      status.setVisible(true);
+    },
+    hideStatus: (): void => {
+      status.setVisible(false);
+    },
+  };
 }
 
 export function addRaceJumpControl(scene: Phaser.Scene, onPress: (pressed: boolean) => void): void {

@@ -17,6 +17,7 @@ const CENTRE = GAME_WIDTH / 2;
 const PLAYER_TEXTURE = 'race-cup-victory-player';
 const MEDALS = [0xffdb80, 0xe2e0ff, 0xf4ba8e];
 const MODAL_DEPTH = 20_700;
+const CEREMONY_DURATION_MS = 5800;
 
 export function showRaceCupVictories(
   scene: Phaser.Scene,
@@ -118,27 +119,37 @@ export function showRaceCupVictories(
   });
   root.add(medallists);
 
-  const button = createRacePlate(scene, CENTRE, 644, 240, 62, 'gold');
+  const button = createRacePlate(scene, CENTRE, 632, 272, 60, 'gold');
+  const buttonLabel = remaining.length > 0 ? 'Next trophy' : 'Back to Race Hub';
   button.add(
-    createUiText(scene, 0, 0, 'Continue', {
+    createUiText(scene, 0, 0, buttonLabel, {
       color: '#4d2f54',
       fontSize: '24px',
       fontStyle: 'bold',
     }).setOrigin(0.5),
   );
   root.add(button);
+  if (remaining.length === 0) {
+    root.add(
+      createUiText(scene, CENTRE, 683, 'Returning to the race gate…', {
+        color: '#f0dafb',
+        fontSize: '16px',
+      }).setOrigin(0.5),
+    );
+  }
   const blocker = scene.add
     .zone(CENTRE, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT)
     .setScrollFactor(0)
     .setDepth(MODAL_DEPTH + 1)
     .setInteractive();
   const action = scene.add
-    .zone(CENTRE, 644, 240, 62)
+    .zone(CENTRE, 632, 272, 60)
     .setName('race-cup-victory-continue')
     .setScrollFactor(0)
     .setDepth(MODAL_DEPTH + 2);
 
   const close = (): void => {
+    if (!root.active) return;
     root.destroy(true);
     showRaceCupVictories(scene, save, remaining, onComplete);
   };
@@ -188,11 +199,13 @@ export function showRaceCupVictories(
   const ready = scene.time.delayedCall(reducedMotion ? 0 : 1080, () => {
     action.setInteractive({ useHandCursor: true }).once('pointerdown', close);
   });
+  const automaticReturn = scene.time.delayedCall(CEREMONY_DURATION_MS, close);
   getVerticalSliceAudio().playSfx('quest-complete');
   globalThis.addEventListener('keydown', onKeyDown, true);
   root.once('destroy', () => {
     globalThis.removeEventListener('keydown', onKeyDown, true);
     ready.remove();
+    automaticReturn.remove();
     scene.tweens.killTweensOf([trophy, sparkles, button, ...medallists]);
     action.destroy();
     blocker.destroy();

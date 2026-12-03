@@ -100,7 +100,9 @@ export function createRainbowCupOverlay(
     const event = regular.find(({ courseId }) => courseId === id);
     return event ? [{ ...event, bestScore: null }] : [];
   });
-  const { stageCount, complete, standings } = getRainbowCupPoints(save, series);
+  const isLeague = series === 'league';
+  const standingsName = isLeague ? 'League' : 'Cup';
+  const { stageCount, scoredCourseIds, complete, standings } = getRainbowCupPoints(save, series);
   const won = complete && standings.some(({ name, rank }) => name === 'You' && rank === 1);
   const children: Phaser.GameObjects.GameObject[] = [];
   const hitTargets: Phaser.GameObjects.Zone[] = [];
@@ -140,7 +142,9 @@ export function createRainbowCupOverlay(
           ? won
             ? `You won the ${title} trophy!`
             : 'All results are in. You can race again to improve your score.'
-          : `${stageCount} of ${events.length} events scored. Your best result counts.`,
+          : isLeague
+            ? 'Five races across the valley. Start here to score League points.'
+            : `${stageCount} of ${events.length} events scored. Your best result counts.`,
         {
           color: '#755e7d',
           fontFamily: 'system-ui, sans-serif',
@@ -154,7 +158,7 @@ export function createRainbowCupOverlay(
   children.push(createRacePlate(scene, 998, 350, 300, 355, 'plum', 28));
   children.push(
     scene.add
-      .text(998, 209, complete ? 'Cup podium' : 'Cup standings', {
+      .text(998, 209, complete ? `${standingsName} podium` : `${standingsName} standings`, {
         fontFamily: 'system-ui, sans-serif',
         color: '#fff8ed',
         fontSize: '25px',
@@ -167,11 +171,16 @@ export function createRainbowCupOverlay(
   } else {
     children.push(
       scene.add
-        .text(998, 244, `${stageCount} of ${events.length} events scored`, {
-          fontFamily: 'system-ui, sans-serif',
-          color: '#e9d0f5',
-          fontSize: '15px',
-        })
+        .text(
+          998,
+          244,
+          `${stageCount} of ${events.length} ${isLeague ? 'races' : 'events'} scored`,
+          {
+            fontFamily: 'system-ui, sans-serif',
+            color: '#e9d0f5',
+            fontSize: '15px',
+          },
+        )
         .setOrigin(0.5),
     );
   }
@@ -211,7 +220,7 @@ export function createRainbowCupOverlay(
   if (!complete) {
     children.push(
       scene.add
-        .text(998, 496, 'Best result counts per event', {
+        .text(998, 496, isLeague ? 'Best League finish counts' : 'Best result counts per event', {
           fontFamily: 'system-ui, sans-serif',
           color: '#e9d0f5',
           fontSize: '13px',
@@ -222,21 +231,25 @@ export function createRainbowCupOverlay(
 
   events.forEach((event, index) => {
     const y = 185 + index * 78;
-    const row = scene.add.container(468, y, [
-      createRacePlate(scene, 0, 0, 680, 64, event.completed ? 'gold' : 'pearl', 22),
-    ]);
+    const scored = isLeague ? scoredCourseIds.includes(event.courseId) : event.completed;
+    const row = createRacePlate(scene, 468, y, 680, 64, scored ? 'gold' : 'pearl', 22);
     const trail =
       event.courseId === RIDER_CUP_EVENT_IDS.meadow ||
       event.courseId === RIDER_CUP_EVENT_IDS.crystal;
-    const status = event.completed
-      ? event.bestScore === null
-        ? `✓ ${formatBestTime(event.bestTimeMs)}`
-        : `✓ Best ${event.bestScore} / ${RIDER_TRAILS[series === 'crystal' ? 'crystal' : 'meadow'].sparkles.length} sparkles`
-      : event.unlocked
-        ? trail
-          ? 'Ready • Each sparkle is worth 1 point'
-          : 'Ready to race'
-        : `🔒 ${event.clue}`;
+    const status =
+      isLeague && !scored && event.completed
+        ? `${formatBestTime(event.bestTimeMs)} • No League result yet`
+        : event.completed
+          ? event.bestScore === null
+            ? `✓ ${formatBestTime(event.bestTimeMs)}`
+            : `✓ Best ${event.bestScore} / ${RIDER_TRAILS[series === 'crystal' ? 'crystal' : 'meadow'].sparkles.length} sparkles`
+          : event.unlocked
+            ? trail
+              ? 'Ready • Each sparkle is worth 1 point'
+              : isLeague
+                ? 'Ready to score'
+                : 'Ready to race'
+            : `🔒 ${event.clue}`;
     const text = scene.add
       .text(149, y, `${event.icon}  ${event.name}\n${status}`, {
         color: event.unlocked ? '#5d4c68' : '#8a808e',
@@ -259,12 +272,17 @@ export function createRainbowCupOverlay(
     focus.lineStyle(3, 0x6f427c, 1).strokeRoundedRect(-78, -23.5, 156, 47, 21);
     button.add(focus);
     const buttonLabel = scene.add
-      .text(buttonX, y, event.completed ? 'Race again' : trail ? 'Ride trail' : 'Race', {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '16px',
-        fontStyle: 'bold',
-      })
+      .text(
+        buttonX,
+        y,
+        scored ? 'Race again' : isLeague ? 'Race for points' : trail ? 'Ride trail' : 'Race',
+        {
+          color: '#5c4668',
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '16px',
+          fontStyle: 'bold',
+        },
+      )
       .setOrigin(0.5);
     addHitTarget(`rainbow-cup-race:${event.courseId}`, buttonX, y, 156, () =>
       onRaceSelected(event.courseId),
@@ -273,10 +291,10 @@ export function createRainbowCupOverlay(
     children.push(button, buttonLabel);
   });
 
-  if (series === 'league' && isRainbowCupComplete(save)) {
+  if (isLeague && isRainbowCupComplete(save)) {
     children.push(
       scene.add
-        .text(GAME_WIDTH / 2, 586, '🎏 Rainbow Cup Pennant added to your Cottage decorations', {
+        .text(GAME_WIDTH / 2, 586, '🎏 Valley race pennant earned for your Cottage', {
           color: '#765368',
           fontFamily: 'system-ui, sans-serif',
           fontSize: '16px',
@@ -299,7 +317,7 @@ export function createRainbowCupOverlay(
     .text(
       GAME_WIDTH / 2,
       608,
-      `↑ / ↓ Choose an event    Enter Start    Esc Close${otherCup ? '    C Switch Cup' : ''}`,
+      `↑ / ↓ Choose an event    Enter Start    Esc Close${otherCup ? '    C Switch board' : ''}`,
       {
         color: '#755e7d',
         fontFamily: 'system-ui, sans-serif',

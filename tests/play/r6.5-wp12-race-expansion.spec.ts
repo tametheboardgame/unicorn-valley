@@ -208,7 +208,10 @@ test('WP12 new courses reuse shared RaceScene controls and receive distinct them
     await startRace(page, courseId);
     const race = await sceneSnapshot(page, 'RaceScene');
     expect(race.objects.some(({ name }) => name === `r6.5-wp12-race-theme:${courseId}`)).toBe(true);
-    expect(race.objects.some(({ text }) => text?.includes(courseName))).toBe(true);
+    expect(race.objects.some(({ text }) => text === `Rainbow Run â€¢ ${courseName}`)).toBe(true);
+    expect(race.objects.some(({ text }) => text?.includes('Meadow petals, breezes'))).toBe(false);
+    expect(race.objects.some(({ name }) => name === 'race-boost-sign')).toBe(true);
+    expect(race.objects.some(({ name }) => name === 'race-hud-sparkles-plate')).toBe(true);
     expect(race.objects.some(({ name }) => name === 'race-assistance-control')).toBe(true);
     expect(
       race.objects.some(
@@ -227,6 +230,8 @@ test('WP12 Mooncap Trail visibly exposes its Root Hop shortcut route', async ({ 
 });
 
 test('Nova uses her full-size racing sprite in all five regular races', async ({ page }) => {
+  // All five real countdowns must complete on slow renderers before checking the gallop frames.
+  test.setTimeout(90_000);
   await waitForDiagnostics(page);
 
   for (const { id, name } of REGULAR_RACE_COURSES) {
@@ -243,6 +248,7 @@ test('Nova uses her full-size racing sprite in all five regular races', async ({
     const idle = await getRacers();
     expect(idle.nova?.textureKey, name).toBe('nova-modern:race:idle');
     expect(idle.label?.text, name).toBe('Nova');
+    await waitForRegularRaceStart(page);
     await expect
       .poll(async () => (await getRacers()).nova?.textureKey, { message: name })
       .toMatch(/^nova-modern:race:gallop-/);
@@ -287,6 +293,7 @@ test('the last Rainbow League race plays the ceremony and returns to the courseâ
     save.activities.racesById[raceId] = { bestTimeMs: 18_000, ribbonIds: [] };
     save = recordCupRace(save, 'league', raceId, standings).save;
   }
+  save.activities.racesById[CRYSTAL_CASCADE_RACE_ID] = { bestTimeMs: 18_000, ribbonIds: [] };
   await page.addInitScript(
     ({ key, value }) => {
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
@@ -318,10 +325,18 @@ test('the last Rainbow League race plays the ceremony and returns to the courseâ
   await expect
     .poll(async () =>
       (await sceneSnapshot(page, hub)).objects.some(
-        ({ text }) => text === '4 of 5 events scored. Your best result counts.',
+        ({ text }) => text === 'Five races across the valley. Start here to score League points.',
       ),
     )
     .toBe(true);
+
+  const leagueBoard = await sceneSnapshot(page, hub);
+  expect(leagueBoard.objects.some(({ text }) => text === 'League standings')).toBe(true);
+  expect(leagueBoard.objects.some(({ text }) => text === '4 of 5 races scored')).toBe(true);
+  expect(
+    leagueBoard.objects.find(({ name }) => name === `rainbow-cup-status:${CRYSTAL_CASCADE_RACE_ID}`)
+      ?.text,
+  ).toContain('Best 18.0s â€¢ No League result yet');
 
   // The last unlocked event wraps back to Sunrise Sprint.
   await page.keyboard.press('ArrowUp');
@@ -349,13 +364,11 @@ test('the last Rainbow League race plays the ceremony and returns to the courseâ
         )?.interactive,
     )
     .toBe(true);
-  await page.keyboard.press('Enter', { delay: 120 });
-  await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
-  const race = await sceneSnapshot(page, 'RaceScene');
-  expect(race.objects.find(({ name }) => name === 'race-finish-rewards')?.text).toContain(
-    'Rainbow Cup Pennant earned for your Cottage',
-  );
-  await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  expect(
+    (await sceneSnapshot(page, 'RaceScene')).objects.some(
+      ({ text }) => text === 'Returning to the race gateâ€¦',
+    ),
+  ).toBe(true);
   const crystalHub = 'CrystalCupEntryScene';
   await waitForNamedObject(page, crystalHub, 'world-player-unicorn');
   const cascadeReturn = (await sceneSnapshot(page, crystalHub)).objects.find(
@@ -376,7 +389,7 @@ test('the last Rainbow League race plays the ceremony and returns to the courseâ
     ({ name }) => name === `rainbow-cup-status:${CRYSTAL_CASCADE_RACE_ID}`,
   );
   expect(crystalStatus?.text).toContain('Best');
-  expect(after.objects.some(({ text }) => text?.includes('Rainbow Cup Pennant added'))).toBe(true);
+  expect(after.objects.some(({ text }) => text?.includes('Valley race pennant earned'))).toBe(true);
 
   await page.keyboard.press('Escape', { delay: 120 });
   await expect
@@ -399,16 +412,20 @@ test('the last Rainbow League race plays the ceremony and returns to the courseâ
   expect(continuedSave.inventory.itemQuantities[RAINBOW_LEAGUE_TROPHY_ITEM_ID]).toBe(1);
 });
 
-async function runRegularRaceToFinish(
-  page: Page,
-  finishMarker = 'race-finish-exit-zone',
-): Promise<void> {
+async function waitForRegularRaceStart(page: Page): Promise<void> {
   await page.waitForFunction(() => {
     const api = (
       window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
     ).__UNICORN_VALLEY_DIAGNOSTICS__;
     return api?.snapshot().scenes.find(({ key }) => key === 'RaceScene')?.state?.raceStarted;
   });
+}
+
+async function runRegularRaceToFinish(
+  page: Page,
+  finishMarker = 'race-finish-exit-zone',
+): Promise<void> {
+  await waitForRegularRaceStart(page);
   await page.keyboard.down('ArrowRight');
   try {
     await waitForNamedObject(page, 'RaceScene', finishMarker);

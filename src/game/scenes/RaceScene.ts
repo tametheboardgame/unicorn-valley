@@ -45,6 +45,7 @@ import { getRaceCupSeries, RACE_HUB_CUPS, type RaceHubCup } from '../racing/Race
 import {
   addRaceBackControl,
   addRaceJumpControl,
+  createRaceBoostZone,
   createRaceHud,
   createRaceJumpMarker,
   createRaceNameTag,
@@ -66,6 +67,7 @@ import { applyRaceResultToSave, type RaceRewardSummary } from '../racing/RaceRes
 import {
   clearRaceReturnScene,
   consumeRaceReturnScene,
+  getRaceHubReturnScene,
   isRaceReturnSceneKey,
   peekRaceReturnScene,
   raceReturnLabel,
@@ -120,11 +122,7 @@ export class RaceScene extends Phaser.Scene {
   private difficulty = STANDARD_RACE_DIFFICULTY;
   private speedBurstRemainingMs = 0;
   private speedStreaks: RaceSpeedStreak[] = [];
-  private progressFill: Phaser.GameObjects.Rectangle | null = null;
-  private positionText: Phaser.GameObjects.Text | null = null;
-  private timeText: Phaser.GameObjects.Text | null = null;
-  private collectableText: Phaser.GameObjects.Text | null = null;
-  private statusText: Phaser.GameObjects.Text | null = null;
+  private hud: ReturnType<typeof createRaceHud> | null = null;
   private finishOrderText: Phaser.GameObjects.Text | null = null;
   private statusTimer: Phaser.Time.TimerEvent | null = null;
   private finishPanel: Phaser.GameObjects.Container | null = null;
@@ -220,11 +218,7 @@ export class RaceScene extends Phaser.Scene {
       this.player = null;
       this.playerShadow = null;
       this.raceRewardSummary = null;
-      this.progressFill = null;
-      this.positionText = null;
-      this.timeText = null;
-      this.collectableText = null;
-      this.statusText = null;
+      this.hud = null;
       this.finishOrderText = null;
       this.finishPanel = null;
       this.countdownContainer = null;
@@ -312,7 +306,12 @@ export class RaceScene extends Phaser.Scene {
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
       this.audio.playSfx('race-finish');
       if (result?.wins.length) {
-        showRaceCupVictories(this, result.save, result.wins, () => this.showFinishPanel());
+        showRaceCupVictories(
+          this,
+          result.save,
+          result.wins,
+          () => void this.returnFromCupVictory(),
+        );
       } else {
         playRaceFinishBurst(this);
         this.cameras.main.flash(300, 255, 245, 173, false);
@@ -533,9 +532,6 @@ export class RaceScene extends Phaser.Scene {
         this.collectableSprites.delete(event.collectable.id);
         this.audio.playSfx('collect');
         this.cameras.main.flash(90, 255, 247, 190, false);
-        this.showRaceStatus(
-          `Race sparkle! ${this.runState.collectedIds.length} / ${COURSE.collectables.length} ✦`,
-        );
       }
     }
   }
@@ -707,44 +703,12 @@ export class RaceScene extends Phaser.Scene {
   }
 
   private createBoostZone(boost: RaceBoostZoneDefinition): void {
-    const startX = COURSE_START_X + boost.startProgress;
-    const endX = COURSE_START_X + boost.endProgress;
-    const width = endX - startX;
-    const centreX = startX + width / 2;
-
-    this.add.rectangle(centreX, COURSE_GROUND_Y + 18, width + 12, 70, 0xf5b6dd, 0.34).setDepth(5);
-    this.add
-      .rectangle(centreX, COURSE_GROUND_Y + 18, width, 62, 0xffe684, 0.78)
-      .setStrokeStyle(4, 0xc777b7, 0.84)
-      .setDepth(6);
-
-    for (let x = startX + 38; x < endX - 18; x += 68) {
-      this.add
-        .text(x, COURSE_GROUND_Y + 18, '➜', {
-          color: '#a9539e',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '30px',
-          fontStyle: 'bold',
-          stroke: '#fff1c5',
-          strokeThickness: 2,
-        })
-        .setOrigin(0.5)
-        .setDepth(7);
-    }
-
-    this.add
-      .text(centreX, COURSE_GROUND_Y - 76, 'BOOST ✨', {
-        color: '#5b4268',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff3bdf2',
-        padding: { x: 11, y: 6 },
-        stroke: '#ffffff',
-        strokeThickness: 1,
-      })
-      .setOrigin(0.5)
-      .setDepth(12);
+    createRaceBoostZone(
+      this,
+      COURSE_START_X + boost.startProgress,
+      COURSE_START_X + boost.endProgress,
+      COURSE_GROUND_Y,
+    );
   }
 
   private createObstacle(obstacle: RaceObstacleDefinition): void {
@@ -819,17 +783,12 @@ export class RaceScene extends Phaser.Scene {
   }
 
   private createHud(): void {
-    const hud = createRaceHud(
+    this.hud = createRaceHud(
       this,
       `Rainbow Run • ${COURSE.name}`,
       RAINBOW_RUN_NPC_RACERS.length + 1,
       COURSE.collectables.length,
     );
-    this.progressFill = hud.progress;
-    this.positionText = hud.position;
-    this.timeText = hud.time;
-    this.collectableText = hud.sparkles;
-    this.statusText = hud.status;
   }
 
   private createJumpButton(): void {
@@ -916,17 +875,15 @@ export class RaceScene extends Phaser.Scene {
   private updateHud(): void {
     const movement = this.runState.movement;
     const ratio = Phaser.Math.Clamp(movement.progress / COURSE.length, 0, 1);
-    this.progressFill?.setDisplaySize(Math.max(1, RACE_PROGRESS_WIDTH * ratio), 8);
+    this.hud?.progress.setDisplaySize(Math.max(1, RACE_PROGRESS_WIDTH * ratio), 8);
     const shownMs = movement.finished ? this.finishTimeMs : this.elapsedMs;
-    this.timeText?.setText(`${(shownMs / 1000).toFixed(1)}s`);
-    this.collectableText?.setText(
-      `✦ ${this.runState.collectedIds.length}/${COURSE.collectables.length}`,
-    );
+    this.hud?.time.setText(`${(shownMs / 1000).toFixed(1)}s`);
+    this.hud?.setSparkles?.(this.runState.collectedIds.length);
 
     const standings = this.getCurrentStandings();
     const playerStanding = standings.find((standing) => standing.isPlayer);
     if (playerStanding) {
-      this.positionText?.setText(`${formatRacePlace(playerStanding.place)} / ${standings.length}`);
+      this.hud?.position.setText(`${formatRacePlace(playerStanding.place)} / ${standings.length}`);
     }
 
     if (this.finishOrderText) {
@@ -941,9 +898,9 @@ export class RaceScene extends Phaser.Scene {
 
   private showRaceStatus(message: string): void {
     this.statusTimer?.destroy();
-    this.statusText?.setText(message).setVisible(true);
+    this.hud?.showStatus(message);
     this.statusTimer = this.time.delayedCall(1500, () => {
-      this.statusText?.setVisible(false);
+      this.hud?.hideStatus();
       this.statusTimer = null;
     });
   }
@@ -1177,6 +1134,25 @@ export class RaceScene extends Phaser.Scene {
     }
 
     return raceReturnLabel(peekRaceReturnScene(this.sys.game));
+  }
+
+  private async returnFromCupVictory(): Promise<void> {
+    const session = this.miniGameSession;
+    const returnScene = getRaceHubReturnScene(COURSE.id, 'RainbowRunEntryScene');
+    if (session && session.returnTarget.sceneKey !== returnScene) {
+      try {
+        const { ensureSceneRegistered } = await import('./SceneManifest');
+        await ensureSceneRegistered(this.game, returnScene);
+        if (!this.scene.isActive()) return;
+        this.miniGameSession = {
+          ...session,
+          returnTarget: { sceneKey: returnScene, mode: 'start', payload: {} },
+        };
+      } catch {
+        // Keep the original return available if the race hub could not load.
+      }
+    }
+    if (this.scene.isActive()) this.exitRace();
   }
 
   public exitRace(): void {

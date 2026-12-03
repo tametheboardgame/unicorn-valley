@@ -33,6 +33,7 @@ import { EARLY_RACE_DIFFICULTY, resolveRacePlayerTuning } from '../racing/RaceDi
 import {
   addRaceBackControl,
   addRaceJumpControl,
+  createRaceBoostZone,
   createRaceHud,
   createRaceJumpMarker,
   createRaceNameTag,
@@ -119,9 +120,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   private countdownText: Phaser.GameObjects.Text | null = null;
   private speedBurstRemainingMs = 0;
   private speedStreaks: RaceSpeedStreak[] = [];
-  private progressFill: Phaser.GameObjects.Rectangle | null = null;
-  private positionText: Phaser.GameObjects.Text | null = null;
-  private statusText: Phaser.GameObjects.Text | null = null;
+  private hud: ReturnType<typeof createRaceHud> | null = null;
   private statusTimer: Phaser.Time.TimerEvent | null = null;
   private finishPanel: Phaser.GameObjects.Container | null = null;
   private readonly collectableSprites = new Map<string, Phaser.GameObjects.Container>();
@@ -217,9 +216,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       this.playerShadow = null;
       this.nova = null;
       this.novaTag = null;
-      this.progressFill = null;
-      this.positionText = null;
-      this.statusText = null;
+      this.hud = null;
       this.finishPanel = null;
       this.countdownContainer = null;
       this.countdownText = null;
@@ -498,7 +495,6 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
         this.collectableSprites.get(event.collectable.id)?.destroy(true);
         this.collectableSprites.delete(event.collectable.id);
         this.audio.playSfx('collect');
-        this.showRaceStatus('Race sparkle! Nice find. ✦');
       }
     }
   }
@@ -613,37 +609,12 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createBoostZone(boost: RaceBoostZoneDefinition): void {
-    const startX = COURSE_START_X + boost.startProgress;
-    const endX = COURSE_START_X + boost.endProgress;
-    const width = endX - startX;
-    const centreX = startX + width / 2;
-    this.add.rectangle(centreX, COURSE_GROUND_Y + 18, width + 10, 68, 0xf5b6dd, 0.32).setDepth(5);
-    this.add
-      .rectangle(centreX, COURSE_GROUND_Y + 18, width, 62, 0xffe684, 0.76)
-      .setStrokeStyle(4, 0xc777b7, 0.82)
-      .setDepth(6);
-    for (let x = startX + 38; x < endX - 18; x += 68) {
-      this.add
-        .text(x, COURSE_GROUND_Y + 18, '➜', {
-          color: '#a9539e',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '28px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5)
-        .setDepth(7);
-    }
-    this.add
-      .text(centreX, COURSE_GROUND_Y - 74, 'BOOST ✨', {
-        color: '#5b4268',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff3bdf2',
-        padding: { x: 10, y: 5 },
-      })
-      .setOrigin(0.5)
-      .setDepth(12);
+    createRaceBoostZone(
+      this,
+      COURSE_START_X + boost.startProgress,
+      COURSE_START_X + boost.endProgress,
+      COURSE_GROUND_Y,
+    );
   }
 
   private createObstacle(obstacle: RaceObstacleDefinition): void {
@@ -662,18 +633,17 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createHud(): void {
-    const hud = createRaceHud(this, `Rainbow Run • ${COURSE.name}`, 2);
-    this.progressFill = hud.progress;
-    this.positionText = hud.position;
-    this.statusText = hud.status;
+    this.hud = createRaceHud(this, `Rainbow Run • ${COURSE.name}`, 2, COURSE.collectables.length);
   }
 
   private updateHud(): void {
     const ratio = Phaser.Math.Clamp(this.runState.movement.progress / COURSE.length, 0, 1);
-    this.progressFill?.setDisplaySize(Math.max(1, RACE_PROGRESS_WIDTH * ratio), 8);
+    this.hud?.progress.setDisplaySize(Math.max(1, RACE_PROGRESS_WIDTH * ratio), 8);
+    this.hud?.time.setText(`${(this.elapsedMs / 1000).toFixed(1)}s`);
+    this.hud?.setSparkles?.(this.runState.collectedIds.length);
     const playerStanding = this.getCurrentStandings().find((standing) => standing.isPlayer);
     if (playerStanding) {
-      this.positionText?.setText(`${formatRacePlace(playerStanding.place)} / 2`);
+      this.hud?.position.setText(`${formatRacePlace(playerStanding.place)} / 2`);
     }
   }
 
@@ -689,9 +659,9 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
 
   private showRaceStatus(message: string): void {
     this.statusTimer?.destroy();
-    this.statusText?.setText(message).setVisible(true);
+    this.hud?.showStatus(message);
     this.statusTimer = this.time.delayedCall(1900, () => {
-      this.statusText?.setVisible(false);
+      this.hud?.hideStatus();
       this.statusTimer = null;
     });
   }

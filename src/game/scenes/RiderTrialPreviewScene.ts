@@ -2,8 +2,8 @@ import Phaser from 'phaser';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { showRaceCupVictories } from '../racing/RaceCupVictory';
-import { RACE_HUB_CUPS, RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
-import { createRacePlate } from '../racing/RaceInterface';
+import { RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
+import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import { getRainbowCupPoints, recordCupTrail } from '../racing/RainbowCupPoints';
 import {
@@ -69,7 +69,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   private track: Phaser.GameObjects.Graphics | null = null;
   private unicorn: Phaser.GameObjects.Graphics | null = null;
   private progress: Phaser.GameObjects.Text | null = null;
-  private score: Phaser.GameObjects.Text | null = null;
+  private setSparkles: ((collected: number) => void) | null = null;
   private finishSign: Phaser.GameObjects.Text | null = null;
   private duckCue: Phaser.GameObjects.Text | null = null;
   private hint: Phaser.GameObjects.Text | null = null;
@@ -121,15 +121,13 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     })
       .setOrigin(0.5)
       .setName('rider-progress');
-    this.score = createUiText(this, 1150, 41, '', {
-      color: '#fff0a3',
-      fontSize: '22px',
-      fontStyle: 'bold',
-      stroke: '#35223f',
-      strokeThickness: 6,
-    })
-      .setOrigin(0.5)
-      .setName('rider-sparkles');
+    this.setSparkles = createRaceSparkleCounter(
+      this,
+      1150,
+      41,
+      RIDER_TRAILS[this.trailKey].sparkles.length,
+      'rider-sparkles',
+    );
     this.duckCue = createUiText(this, CENTRE, 661, '↓ Ducking', {
       color: '#fff8ed',
       fontStyle: 'bold',
@@ -268,21 +266,30 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     else this.start();
   }
 
-  private saveCupScore(): string {
-    if (!this.returnScene) return '';
+  private saveCupScore(): ReturnType<typeof recordCupTrail> | null {
+    if (!this.returnScene) return null;
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
     const result = recordCupTrail(save, this.trailKey, this.run.collected.length);
     if (result.save !== save) saveService.save(result.save);
-    const cup = RACE_HUB_CUPS[this.trailKey];
-    if (result.trophyItemId) {
-      showRaceCupVictories(this, result.save, [this.trailKey], () => {});
-      return `\n🏆 You won the ${cup.title}!`;
+    return result;
+  }
+
+  private showTrailFinish(trail: RiderTrail): void {
+    const result = this.saveCupScore();
+    if (result?.trophyItemId) {
+      showRaceCupVictories(this, result.save, [this.trailKey], () => this.leave());
+      return;
     }
-    if (getRainbowCupPoints(result.save, this.trailKey).complete) {
-      return '\nSee the podium at the Cup board.';
-    }
-    return '';
+    const cupMessage =
+      result && getRainbowCupPoints(result.save, this.trailKey).complete
+        ? '\nSee the podium at the Cup board.'
+        : '';
+    this.showNotice(
+      'Trail cleared!',
+      `${this.run.collected.length} of ${trail.sparkles.length} sparkles collected. ${this.isPerfectFinish() ? 'Perfect trail!' : 'Race again to try for them all.'}${cupMessage}`,
+      'Race again',
+    );
   }
 
   private isPerfectFinish(): boolean {
@@ -380,12 +387,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
               : 'Steer to a clear lane around the marker.';
         this.showNotice('Try the trail again', advice, 'Try again');
       } else if (this.run.outcome === 'clear') {
-        const cupMessage = this.saveCupScore();
-        this.showNotice(
-          'Trail cleared!',
-          `${this.run.collected.length} of ${trail.sparkles.length} sparkles collected. ${this.isPerfectFinish() ? 'Perfect trail!' : 'Race again to try for them all.'}${cupMessage}`,
-          'Race again',
-        );
+        this.showTrailFinish(trail);
       }
     }
     this.jump = false;
@@ -397,7 +399,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       GAME_HEIGHT - 39 + (this.duck ? 43 : 0) - 88 * jumpArc,
     );
     this.progress?.setText(`${Math.floor((this.run.distance / trail.distance) * 100)}% complete`);
-    this.score?.setText(`✦ ${this.run.collected.length} / ${trail.sparkles.length}`);
+    this.setSparkles?.(this.run.collected.length);
     this.duckCue?.setVisible(this.run.outcome === 'riding' && this.duck);
     const ahead = trail.obstacles.find((obstacle) => obstacle.distance > this.run.distance);
     this.hint?.setText(
