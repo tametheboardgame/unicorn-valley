@@ -13,7 +13,7 @@ test_impact_scope: Shared race controls, race scenery, hub Cup progression, ride
 
 # Race presentation, hub Cups and rider trials
 
-The 2 December playtest direction applies to all existing races. This review branch composes hub wayfinding #358 at `071cd92`, touch continuity #360 at `4970c62` and Cup results #359 at `4c1a254`. David selected the combined implementation in PR #361 for integration. The three prerequisite drafts supply the history for this release and require no separate merge for the same changes.
+The 2 December playtest direction applies to all existing races. This review branch composes hub wayfinding #358 at `071cd92`, touch continuity #360 at `4970c62` and Cup results #359 at `4c1a254`. David selected the combined implementation in PR #361 for integration. The three superseded drafts preserve their branch history. PR #361 owns their combined changes and is the sole merge route.
 
 David accepted the racing presentation and approved merging the combined build and its automatic Cloudflare production deployment on 3 December 2026, conditional on full qualification. This acceptance covers the current two Cups, their courses, trails, controls and return routes. Crystal Cup Raceway’s visual redesign is the next separate World preview.
 
@@ -44,7 +44,7 @@ David accepted the racing presentation and approved merging the combined build a
 ## Release qualification
 
 - The gameplay candidate `78650315` passed 916 local unit tests, full static validation and the startup performance budget. Browser regressions cover Nova’s hand-in, both hubs and their entry and return routes, standings and podiums, touch cancellation and rotation, practice save isolation, storage recovery and the Crystal shortcut guard. The local whole-game smoke included one Nova hand-in timeout that passed on isolated rerun. The hosted candidate also passed the clubhouse trail launch and outdoor gate return, and its phone Duck target measured 48 by 48 CSS pixels.
-- The cumulative code, documentation and affected test contracts were reviewed. The PR description records the complete impact assessment. Full repository qualification and the immutable preview smoke must run on the final candidate. Record the qualified and production SHAs after integration.
+- The cumulative code, documentation and affected test contracts were reviewed. The PR description records the complete impact assessment. Full repository qualification and the immutable preview smoke must run on the final candidate. Record the qualified and production SHAs after integration. The open integration checkpoint #354 owns the World stream record and must reconcile it against main before landing.
 
 ## Crystal Cup Raceway follow-up
 
