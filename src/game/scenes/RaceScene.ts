@@ -1,10 +1,17 @@
 import Phaser from 'phaser';
+import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { itemRegistry } from '../../content/registries';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
+import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
+import {
+  type MiniGameSession,
+  miniGameSceneData,
+  readMiniGameSession,
+} from '../minigames/MiniGameSession';
 import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import {
@@ -12,38 +19,28 @@ import {
   type RaceAssistanceControl,
 } from '../racing/RaceAssistanceControl';
 import {
-  NOVA_RACER_ID,
-  RAINBOW_RUN_NPC_RACERS,
   createRaceCompetitionState,
   formatRacePlace,
   getRaceStandings,
-  stepRaceCompetition,
+  NOVA_RACER_ID,
+  RAINBOW_RUN_NPC_RACERS,
   type RaceCompetitionState,
   type RaceStanding,
+  stepRaceCompetition,
 } from '../racing/RaceCompetition';
 import {
   PRACTICE_RAINBOW_RUN_COURSE,
-  selectRaceCourse,
   type RaceBoostZoneDefinition,
   type RaceCollectableDefinition,
   type RaceObstacleDefinition,
+  selectRaceCourse,
 } from '../racing/RaceCourse';
-import { STANDARD_RACE_DIFFICULTY, resolveRacePlayerTuning } from '../racing/RaceDifficulty';
 import {
-  createLayeredRaceBackdrop,
-  createRaceSpeedStreaks,
-  playRaceFinishBurst,
-  resolveRaceCountdown,
-  type RaceSpeedStreak,
-  updateRaceSpeedStreaks,
-} from '../racing/RacePresentation';
-import { applyRaceResultToSave, type RaceRewardSummary } from '../racing/RaceResults';
-import {
-  createRaceRunState,
-  stepRaceRun,
-  type RaceRunEvent,
-  type RaceRunState,
-} from '../racing/RaceRun';
+  MEADOW_RACE_DIFFICULTY,
+  resolveRacePlayerTuning,
+  STANDARD_RACE_DIFFICULTY,
+} from '../racing/RaceDifficulty';
+import { getRaceCupSeries, RACE_HUB_CUPS } from '../racing/RaceHubCups';
 import {
   addRaceBackControl,
   addRaceJumpControl,
@@ -54,16 +51,15 @@ import {
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
 } from '../racing/RaceInterface';
-import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
-import { getRaceScenery } from '../racing/RaceScenery';
-import { getBrowserSaveService } from '../save/browserSaveService';
-import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import {
-  miniGameSceneData,
-  readMiniGameSession,
-  type MiniGameSession,
-} from '../minigames/MiniGameSession';
+  createLayeredRaceBackdrop,
+  createRaceSpeedStreaks,
+  playRaceFinishBurst,
+  type RaceSpeedStreak,
+  resolveRaceCountdown,
+  updateRaceSpeedStreaks,
+} from '../racing/RacePresentation';
+import { applyRaceResultToSave, type RaceRewardSummary } from '../racing/RaceResults';
 import {
   clearRaceReturnScene,
   consumeRaceReturnScene,
@@ -71,6 +67,16 @@ import {
   peekRaceReturnScene,
   raceReturnLabel,
 } from '../racing/RaceReturnContext';
+import {
+  createRaceRunState,
+  type RaceRunEvent,
+  type RaceRunState,
+  stepRaceRun,
+} from '../racing/RaceRun';
+import { getRaceScenery } from '../racing/RaceScenery';
+import { recordCupRace } from '../racing/RainbowCupPoints';
+import { getBrowserSaveService } from '../save/browserSaveService';
+import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { ensureNovaRaceTexture } from '../visual/NovaPresentation';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
@@ -106,6 +112,7 @@ export class RaceScene extends Phaser.Scene {
   private countdownCueIndex = -1;
   private countdownContainer: Phaser.GameObjects.Container | null = null;
   private countdownText: Phaser.GameObjects.Text | null = null;
+  private difficulty = STANDARD_RACE_DIFFICULTY;
   private speedBurstRemainingMs = 0;
   private speedStreaks: RaceSpeedStreak[] = [];
   private progressFill: Phaser.GameObjects.Rectangle | null = null;
@@ -130,6 +137,11 @@ export class RaceScene extends Phaser.Scene {
       selectRaceCourse(this.miniGameSession.variantId);
     }
 
+    this.difficulty =
+      this.miniGameSession?.source === 'world' &&
+      RACE_HUB_CUPS.meadow.courseIds.some((id) => id === COURSE.id)
+        ? MEADOW_RACE_DIFFICULTY
+        : STANDARD_RACE_DIFFICULTY;
     this.runState = createRaceRunState();
     this.competitionState = createRaceCompetitionState();
     this.elapsedMs = 0;
@@ -137,6 +149,7 @@ export class RaceScene extends Phaser.Scene {
     this.playerFinishPlace = 0;
     this.raceRewardSummary = null;
     this.raceStarted = false;
+    this.data.set(RACE_MUSIC_ACTIVE, false);
     this.countdownElapsedMs = 0;
     this.countdownCueIndex = -1;
     this.speedBurstRemainingMs = 0;
@@ -185,7 +198,7 @@ export class RaceScene extends Phaser.Scene {
       (_mode, description) => this.showRaceStatus(description),
     );
 
-    this.audio.enterScene(this.scene.key);
+    this.audio.enterScene(this.scene.key, false);
     this.input.once('pointerdown', () => void this.audio.unlock());
     this.input.keyboard?.once('keydown', () => void this.audio.unlock());
     this.input.keyboard?.on('keydown-ESC', this.exitRace, this);
@@ -240,7 +253,7 @@ export class RaceScene extends Phaser.Scene {
     const wasGrounded = this.runState.movement.grounded;
     const jumpRequested = this.inputController.justPressed('RACE_JUMP');
     const tuning = resolveRacePlayerTuning(
-      STANDARD_RACE_DIFFICULTY,
+      this.difficulty,
       this.assistanceControl?.getMode() ?? 'standard',
     );
     const result = stepRaceRun(
@@ -285,11 +298,11 @@ export class RaceScene extends Phaser.Scene {
 
     const justFinished = !wasFinished && movement.finished;
     if (justFinished) {
+      this.data.set(RACE_MUSIC_ACTIVE, false);
       this.finishTimeMs = this.elapsedMs;
       this.playerFinishPlace =
         this.getCurrentStandings().find((standing) => standing.isPlayer)?.place ?? 1;
       this.raceRewardSummary = this.saveRaceResult();
-      this.recordCupFinish();
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
       playRaceFinishBurst(this);
       this.audio.playSfx('race-finish');
@@ -321,6 +334,7 @@ export class RaceScene extends Phaser.Scene {
 
       if (countdown.readyToRace) {
         this.raceStarted = true;
+        this.data.set(RACE_MUSIC_ACTIVE, true);
         this.audio.playSfx('race-go');
         this.cameras.main.flash(110, 255, 248, 198, false);
         this.time.delayedCall(430, () => {
@@ -828,19 +842,7 @@ export class RaceScene extends Phaser.Scene {
     addRaceBackControl(this, this.returnDestinationLabel(), () => this.exitRace());
   }
 
-  private recordCupFinish(): void {
-    const context = this.miniGameSession?.worldContext?.questContext;
-    if (this.miniGameSession?.source !== 'world') return;
-    const series =
-      context === 'cup'
-        ? 'league'
-        : context === 'cup:meadow'
-          ? 'meadow'
-          : context === 'cup:crystal'
-            ? 'crystal'
-            : null;
-    if (!series) return;
-
+  private getFinalCupStandings(): RaceStanding[] {
     // Resolve the remaining computer finishes without making the player wait on the results panel.
     let finalCompetition = this.competitionState;
     for (
@@ -855,10 +857,7 @@ export class RaceScene extends Phaser.Scene {
         1 / 60,
       );
     }
-    getRainbowCupPoints(this.sys.game, series).record(
-      COURSE.id,
-      this.getCurrentStandings(finalCompetition),
-    );
+    return this.getCurrentStandings(finalCompetition);
   }
 
   private getCurrentStandings(competition = this.competitionState): RaceStanding[] {
@@ -890,8 +889,22 @@ export class RaceScene extends Phaser.Scene {
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
     const result = applyRaceResultToSave(save, input);
-    saveService.save(result.save);
-    return result.summary;
+    let updatedSave = result.save;
+    const newRewardItemIds = [...result.summary.newRewardItemIds];
+    const series =
+      this.miniGameSession?.source === 'world'
+        ? getRaceCupSeries(COURSE.id, this.miniGameSession.worldContext?.questContext)
+        : [];
+    if (series.length > 0) {
+      const standings = this.getFinalCupStandings();
+      for (const cup of series) {
+        const cupResult = recordCupRace(updatedSave, cup, COURSE.id, standings);
+        updatedSave = cupResult.save;
+        if (cupResult.trophyItemId) newRewardItemIds.push(cupResult.trophyItemId);
+      }
+    }
+    saveService.save(updatedSave);
+    return { ...result.summary, newRewardItemIds };
   }
 
   private updateHud(): void {

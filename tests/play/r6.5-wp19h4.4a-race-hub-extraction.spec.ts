@@ -52,6 +52,7 @@ interface DiagnosticSnapshot {
 
 interface DiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  selectRaceCourse(courseId: string): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
 
@@ -486,18 +487,18 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   await expectNovaGateClue(page, 'Talk to Nova left of the clubhouse');
   const { nova, tutorialGate, expandedRaceEntries } = RAINBOW_RUN_HUB_LAYOUT;
 
-  // Selecting Petal Parade first makes a stale course selection visible on Nova's next launch.
   const petal = expandedRaceEntries.petalParade;
   await positionPlayer(page, HUB, petal.x, petal.y);
+  await expectInteractionAction(page, HUB, 'Check unlock');
   await interact(page, HUB, 'Petal Parade');
-  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
-  expect(await sceneObjects(page, 'RaceScene')).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({ text: expect.stringContaining('Petal Parade') }),
-    ]),
-  );
-  await page.keyboard.press('Escape', { delay: 120 });
-  await waitForNamedObject(page, HUB, PLAYER_NAME);
+  await expect
+    .poll(
+      async () =>
+        (await sceneObjects(page, HUB)).find(
+          ({ name, visible }) => name === 'r6.5-wp12-race-feedback' && visible,
+        )?.text,
+    )
+    .toContain('Talk to Nova');
 
   await positionPlayer(page, HUB, nova.x - 100, nova.y);
   await talkToNova(page, HUB, 3);
@@ -523,6 +524,12 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   const handInSave = await readSave(page);
   expect(handInSave.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]?.status).toBe('completed');
   expect(handInSave.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).toBe(true);
+  // Simulate a previously selected course to verify that Nova's prompt picks Sunrise Sprint.
+  await page.evaluate((courseId) => {
+    const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+      .__UNICORN_VALLEY_DIAGNOSTICS__;
+    api?.selectRaceCourse(courseId);
+  }, PETAL_PARADE_RACE_ID);
   expect(await sceneObjects(page, HUB)).toEqual(
     expect.arrayContaining([
       expect.objectContaining({ name: 'nova-race-decision', x: 640, y: 360 }),

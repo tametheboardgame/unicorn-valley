@@ -1,13 +1,54 @@
 import type Phaser from 'phaser';
+import { NOVA_FIRST_RACE_QUEST_ID } from '../../content/r3Quests';
+import { NOVA_TUTORIAL_RACE_ID } from '../../content/r3RaceIds';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { SaveGame } from '../save/saveSchema';
-import { getRainbowCupEventStates, isRainbowCupComplete } from './RainbowCup';
-import { getRainbowCupPoints } from './RainbowCupPoints';
-import { RACE_HUB_CUPS, type RaceHubCup } from './RaceHubCups';
+import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
+import { RACE_HUB_CUPS, type RaceHubCup, RIDER_CUP_EVENT_IDS } from './RaceHubCups';
 import { createRacePlate } from './RaceInterface';
+import { getNovaRaceClue, isSunriseSprintUnlocked } from './RaceProgression';
+import {
+  getRainbowCupEventStates,
+  isRainbowCupComplete,
+  type RainbowCupEventState,
+} from './RainbowCup';
+import { type CupStanding, getCupTrailBestScore, getRainbowCupPoints } from './RainbowCupPoints';
+import { RIDER_TRAILS } from './RiderTrialRun';
 
 function formatBestTime(bestTimeMs: number | null): string {
   return bestTimeMs === null ? 'Not finished yet' : `Best ${(bestTimeMs / 1000).toFixed(1)}s`;
+}
+
+function createCupPodium(
+  scene: Phaser.Scene,
+  standings: readonly CupStanding[],
+): Phaser.GameObjects.GameObject[] {
+  const medallists = standings.filter(({ rank }) => rank <= 3);
+  const positions = [2, 1, 3];
+  const threeRanks =
+    medallists.length === 3 && medallists[2].rank === 3 && medallists[1].rank === 2;
+  const columns = threeRanks ? positions.map((rank) => medallists[rank - 1]) : medallists;
+  const stepWidth = Math.floor(244 / columns.length);
+  return columns.map(({ name, rank }, index) => {
+    const x = 998 + (index - (columns.length - 1) / 2) * stepWidth;
+    const height = [58, 44, 34][rank - 1];
+    const colour = [0xffdc87, 0xdad9f5, 0xf3b38d][rank - 1];
+    const top = 348 - height;
+    const label = { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold' };
+    return scene.add
+      .container(x, top, [
+        scene.add
+          .rectangle(0, height / 2, stepWidth - 5, height, colour)
+          .setStrokeStyle(2, 0x78598e),
+        scene.add
+          .text(0, height / 2, String(rank), { ...label, color: '#493053', fontSize: '21px' })
+          .setOrigin(0.5),
+        scene.add
+          .text(0, -13, name, { ...label, color: '#fff8ed', fontSize: '15px' })
+          .setOrigin(0.5),
+      ])
+      .setName(`rainbow-cup-podium:${name}`);
+  });
 }
 
 export function createRainbowCupOverlay(
@@ -19,14 +60,48 @@ export function createRainbowCupOverlay(
   otherCup?: { label: string; open: () => void },
 ): Phaser.GameObjects.Container {
   const { title, courseIds } = RACE_HUB_CUPS[series];
-  const events = getRainbowCupEventStates(save).filter(({ courseId }) =>
-    courseIds.some((id) => id === courseId),
-  );
-  const complete =
-    series === 'league' ? isRainbowCupComplete(save) : events.every(({ completed }) => completed);
-  const finishCount = events.filter((event) => event.completed).length;
-  const cupPoints = getRainbowCupPoints(scene.game, series);
-  const scoredCount = cupPoints.stageCount(courseIds);
+  const regular = getRainbowCupEventStates(save);
+  const events = courseIds.flatMap<RainbowCupEventState & { bestScore: number | null }>((id) => {
+    if (id === NOVA_TUTORIAL_RACE_ID) {
+      const run = save.activities.racesById[id];
+      const done = (run?.bestTimeMs ?? 0) > 0;
+      return [
+        {
+          courseId: id,
+          name: 'Nova’s First Run',
+          icon: '🌈',
+          completed: done,
+          bestTimeMs: run?.bestTimeMs ?? null,
+          bestScore: null,
+          unlocked:
+            !done &&
+            getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]) ===
+              'ready-to-race',
+          clue: getNovaRaceClue(save),
+        },
+      ];
+    }
+    if (id === RIDER_CUP_EVENT_IDS.meadow || id === RIDER_CUP_EVENT_IDS.crystal) {
+      const trail = id === RIDER_CUP_EVENT_IDS.meadow ? 'meadow' : 'crystal';
+      const bestScore = getCupTrailBestScore(save, trail);
+      return [
+        {
+          courseId: id,
+          name: RIDER_TRAILS[trail].title,
+          icon: '✦',
+          completed: bestScore !== null,
+          bestTimeMs: null,
+          bestScore,
+          unlocked: trail === 'crystal' || isSunriseSprintUnlocked(save),
+          clue: getNovaRaceClue(save),
+        },
+      ];
+    }
+    const event = regular.find(({ courseId }) => courseId === id);
+    return event ? [{ ...event, bestScore: null }] : [];
+  });
+  const { stageCount, complete, standings } = getRainbowCupPoints(save, series);
+  const won = complete && standings.some(({ name, rank }) => name === 'You' && rank === 1);
   const children: Phaser.GameObjects.GameObject[] = [];
   const hitTargets: Phaser.GameObjects.Zone[] = [];
   const addHitTarget = (
@@ -62,8 +137,10 @@ export function createRainbowCupOverlay(
         GAME_WIDTH / 2,
         122,
         complete
-          ? 'You finished every course in this Cup. Every finish counted.'
-          : `${finishCount} of ${events.length} finished. Every finish counts.`,
+          ? won
+            ? `You won the ${title} trophy!`
+            : 'All results are in. You can race again to improve your score.'
+          : `${stageCount} of ${events.length} events scored. Your best result counts.`,
         {
           color: '#755e7d',
           fontFamily: 'system-ui, sans-serif',
@@ -77,24 +154,38 @@ export function createRainbowCupOverlay(
   children.push(createRacePlate(scene, 998, 350, 300, 355, 'plum', 28));
   children.push(
     scene.add
-      .text(998, 209, 'Cup standings', {
+      .text(998, 209, complete ? 'Cup podium' : 'Cup standings', {
         color: '#fff8ed',
         fontSize: '25px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5),
-    scene.add
-      .text(998, 244, `${scoredCount} of ${events.length} races scored this visit`, {
-        color: '#e9d0f5',
-        fontSize: '15px',
-      })
-      .setOrigin(0.5),
   );
-  cupPoints.standings(courseIds).forEach(({ name, points, rank }, index) => {
-    const y = 285 + index * 47;
-    const rankLabel = scoredCount ? `${rank}.` : '–';
+  if (complete) {
+    children.push(...createCupPodium(scene, standings));
+  } else {
     children.push(
-      createRacePlate(scene, 998, y, 252, 36, name === 'You' ? 'purple' : 'plum', 16),
+      scene.add
+        .text(998, 244, `${stageCount} of ${events.length} events scored`, {
+          color: '#e9d0f5',
+          fontSize: '15px',
+        })
+        .setOrigin(0.5),
+    );
+  }
+  standings.forEach(({ name, points, rank }, index) => {
+    const y = complete ? 383 + index * 35 : 285 + index * 47;
+    const rankLabel = stageCount ? `${rank}.` : '–';
+    children.push(
+      createRacePlate(
+        scene,
+        998,
+        y,
+        252,
+        complete ? 30 : 36,
+        name === 'You' ? 'purple' : 'plum',
+        16,
+      ),
       scene.add
         .text(891, y, `${rankLabel}  ${name}`, {
           color: '#fff8ed',
@@ -113,24 +204,33 @@ export function createRainbowCupOverlay(
         .setOrigin(1, 0.5),
     );
   });
-  children.push(
-    scene.add
-      .text(998, 496, 'Latest Cup finish counts per course', {
-        color: '#e9d0f5',
-        fontSize: '13px',
-      })
-      .setOrigin(0.5),
-  );
+  if (!complete) {
+    children.push(
+      scene.add
+        .text(998, 496, 'Best result counts per event', {
+          color: '#e9d0f5',
+          fontSize: '13px',
+        })
+        .setOrigin(0.5),
+    );
+  }
 
   events.forEach((event, index) => {
     const y = 185 + index * 78;
     const row = scene.add.container(468, y, [
       createRacePlate(scene, 0, 0, 680, 64, event.completed ? 'gold' : 'pearl', 22),
     ]);
+    const trail =
+      event.courseId === RIDER_CUP_EVENT_IDS.meadow ||
+      event.courseId === RIDER_CUP_EVENT_IDS.crystal;
     const status = event.completed
-      ? `✓ ${formatBestTime(event.bestTimeMs)}`
+      ? event.bestScore === null
+        ? `✓ ${formatBestTime(event.bestTimeMs)}`
+        : `✓ Best ${event.bestScore} / ${RIDER_TRAILS[series === 'crystal' ? 'crystal' : 'meadow'].sparkles.length} sparkles`
       : event.unlocked
-        ? `Ready • ${formatBestTime(event.bestTimeMs)}`
+        ? trail
+          ? 'Ready • Each sparkle is worth 1 point'
+          : 'Ready to race'
         : `🔒 ${event.clue}`;
     const text = scene.add
       .text(149, y, `${event.icon}  ${event.name}\n${status}`, {
@@ -153,7 +253,7 @@ export function createRainbowCupOverlay(
       .rectangle(buttonX, y, 156, 50, 0xffefb7, 1)
       .setStrokeStyle(2, 0xb58bc0, 1);
     const buttonLabel = scene.add
-      .text(buttonX, y, event.completed ? 'Race again' : 'Race', {
+      .text(buttonX, y, event.completed ? 'Race again' : trail ? 'Ride trail' : 'Race', {
         color: '#5c4668',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '16px',
@@ -167,7 +267,7 @@ export function createRainbowCupOverlay(
     children.push(button, buttonLabel);
   });
 
-  if (complete && series === 'league') {
+  if (series === 'league' && isRainbowCupComplete(save)) {
     children.push(
       scene.add
         .text(GAME_WIDTH / 2, 586, '🎏 Rainbow Cup Pennant added to your Cottage decorations', {
@@ -195,7 +295,7 @@ export function createRainbowCupOverlay(
     .text(
       GAME_WIDTH / 2,
       608,
-      `↑ / ↓ Choose a race    Enter Start    Esc Close${otherCup ? '    C Switch Cup' : ''}`,
+      `↑ / ↓ Choose an event    Enter Start    Esc Close${otherCup ? '    C Switch Cup' : ''}`,
       {
         color: '#755e7d',
         fontFamily: 'system-ui, sans-serif',

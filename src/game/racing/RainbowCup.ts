@@ -16,6 +16,7 @@ import { REGULAR_RACE_COURSE_IDS } from './RaceCourse';
 import {
   getCrystalCascadeUnlockState,
   getNovaRaceClue,
+  getPetalParadeUnlockState,
   isSunriseSprintUnlocked,
 } from './RaceProgression';
 
@@ -74,7 +75,7 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
   }
 
   if (raceId === PETAL_PARADE_RACE_ID) {
-    return { unlocked: true, clue: 'Ready at the Petal Parade sign here at Rainbow Run.' };
+    return getPetalParadeUnlockState(save);
   }
 
   if (raceId === MOONCAP_TRAIL_RACE_ID) {

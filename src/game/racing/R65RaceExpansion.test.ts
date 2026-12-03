@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../content/r3Quests';
+import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import {
   MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID,
@@ -14,7 +14,6 @@ import {
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import { createDefaultSave } from '../save/createDefaultSave';
-import { getRainbowCupEventStates } from './RainbowCup';
 import {
   MOONCAP_TRAIL_RACE_COURSE,
   PETAL_PARADE_RACE_COURSE,
@@ -23,11 +22,12 @@ import {
   validateRaceCourse,
 } from './RaceCourse';
 import {
+  applyRaceResultToSave,
   MOONCAP_TRAIL_FINISHER_RIBBON_ID,
   MOONCAP_TRAIL_PODIUM_ROSETTE_ID,
-  applyRaceResultToSave,
 } from './RaceResults';
 import { getRaceShortcut } from './RaceShortcut';
+import { getRainbowCupEventStates } from './RainbowCup';
 
 describe('R6.5-WP12 race expansion', () => {
   it('exposes exactly five regular courses while keeping Nova tutorial-only', () => {
@@ -153,8 +153,8 @@ describe('R6.5-WP12 race expansion', () => {
     const events = getRainbowCupEventStates(save);
     expect(events).toHaveLength(5);
     expect(events.find(({ courseId }) => courseId === PETAL_PARADE_RACE_ID)).toMatchObject({
-      unlocked: true,
-      clue: 'Ready at the Petal Parade sign here at Rainbow Run.',
+      unlocked: false,
+      clue: expect.stringContaining('Talk to Nova'),
     });
     expect(events.find(({ courseId }) => courseId === SUNRISE_SPRINT_RACE_ID)?.clue).toContain(
       'Nova',
@@ -169,6 +169,10 @@ describe('R6.5-WP12 race expansion', () => {
       'Skipper',
     );
     save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
+    expect(
+      getRainbowCupEventStates(save).find(({ courseId }) => courseId === PETAL_PARADE_RACE_ID)
+        ?.unlocked,
+    ).toBe(true);
     expect(
       getRainbowCupEventStates(save).find(({ courseId }) => courseId === SUNRISE_SPRINT_RACE_ID),
     ).toMatchObject({

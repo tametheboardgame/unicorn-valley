@@ -1,6 +1,7 @@
 import { NOVA_FIRST_RACE_QUEST_ID, SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../content/r3Quests';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import { PETAL_PARADE_RACE_ID } from '../../content/r65RaceExpansion';
 import type { SaveGame } from '../save/saveSchema';
 import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
 import { resolveNovaPresence } from '../world/CoreNpcPresenceService';
@@ -39,6 +40,12 @@ export function getNovaRaceClue(save: SaveGame): string {
     return 'Finish your first race at Nova’s purple gate at Rainbow Run Race Hub.';
   }
   return `Talk to Nova ${location} to start your first race.`;
+}
+
+export function getPetalParadeUnlockState(save: SaveGame): { unlocked: boolean; clue: string } {
+  return isSunriseSprintUnlocked(save) || hasFinishedRace(save, PETAL_PARADE_RACE_ID)
+    ? { unlocked: true, clue: 'Ready at the Petal Parade sign here at Rainbow Run.' }
+    : { unlocked: false, clue: getNovaRaceClue(save) };
 }
 
 export function getCrystalCascadeUnlockState(save: SaveGame): CrystalCascadeUnlockState {

@@ -1,58 +1,145 @@
-import type Phaser from 'phaser';
+import type { ItemId } from '../../content/contentTypes';
+import { NOVA_TUTORIAL_RACE_ID } from '../../content/r3RaceIds';
+import type { SaveGame } from '../save/saveSchema';
 import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
-import { REGULAR_RACE_COURSE_IDS } from './RaceCourse';
-import type { RaceHubCup } from './RaceHubCups';
+import { RACE_HUB_CUPS, type RaceHubCup, RIDER_CUP_EVENT_IDS } from './RaceHubCups';
+import { hasFinishedRegularRace } from './RainbowCup';
+import { RIDER_TRAILS, type RiderTrailKey } from './RiderTrialRun';
 
 const POINTS_BY_PLACE = [5, 3, 2, 1] as const;
 const CUP_RACERS = [{ id: 'player', name: 'You' }, ...RAINBOW_RUN_NPC_RACERS];
+const TUTORIAL_POINTS = [5, 3, 0, 0] as const;
+const TRAIL_RIVAL_POINTS = {
+  meadow: [2, 1, 1],
+  crystal: [4, 3, 2],
+} as const;
 
-export class RainbowCupPoints {
-  private readonly stages = new Map<string, readonly RaceStanding[]>();
-
-  public stageCount(courseIds: readonly string[]): number {
-    return courseIds.filter((id) => this.stages.has(id)).length;
-  }
-
-  public record(courseId: string, order: readonly RaceStanding[]): void {
-    if (
-      !REGULAR_RACE_COURSE_IDS.some((id) => id === courseId) ||
-      order.length !== CUP_RACERS.length ||
-      !CUP_RACERS.every((racer) => order.some(({ id }) => id === racer.id))
-    ) {
-      return;
-    }
-    this.stages.set(courseId, order);
-  }
-
-  public standings(
-    courseIds: readonly string[],
-  ): readonly { name: string; points: number; rank: number }[] {
-    const ranked = CUP_RACERS.map(({ id, name }) => {
-      let points = 0;
-      for (const courseId of courseIds) {
-        const finish = this.stages.get(courseId)?.find((racer) => racer.id === id);
-        if (finish) points += POINTS_BY_PLACE[finish.place - 1] ?? 0;
-      }
-      return { name, points };
-    }).sort((a, b) => b.points - a.points);
-    return ranked.map((racer) => ({
-      ...racer,
-      rank: ranked.findIndex(({ points }) => points === racer.points) + 1,
-    }));
-  }
+function scoreKey(series: RaceHubCup, courseId: string, racerId: string): string {
+  return `activity:cup:${series}/${courseId}/${racerId}`;
 }
 
-const byGame = new WeakMap<Phaser.Game, Map<RaceHubCup, RainbowCupPoints>>();
-
-export function getRainbowCupPoints(game: Phaser.Game, series: RaceHubCup): RainbowCupPoints {
-  let scores = byGame.get(game);
-  if (!scores) {
-    scores = new Map();
-    byGame.set(game, scores);
+function readStage(save: SaveGame, series: RaceHubCup, courseId: string): readonly number[] | null {
+  const scores = CUP_RACERS.map(
+    ({ id }) => save.activities.miniGameRecords[scoreKey(series, courseId, id)],
+  );
+  if (scores.every((score) => typeof score === 'number' && Number.isInteger(score) && score >= 0)) {
+    return scores;
   }
-  const existing = scores.get(series);
-  if (existing) return existing;
-  const cup = new RainbowCupPoints();
-  scores.set(series, cup);
-  return cup;
+  if (courseId === NOVA_TUTORIAL_RACE_ID && hasFinishedRegularRace(save, courseId)) {
+    return TUTORIAL_POINTS;
+  }
+  return null;
+}
+
+export interface CupStanding {
+  name: string;
+  points: number;
+  rank: number;
+}
+
+export function getRainbowCupPoints(
+  save: SaveGame,
+  series: RaceHubCup,
+): {
+  stageCount: number;
+  complete: boolean;
+  standings: readonly CupStanding[];
+} {
+  const { courseIds } = RACE_HUB_CUPS[series];
+  const stages = courseIds
+    .map((courseId) => readStage(save, series, courseId))
+    .filter((stage) => stage !== null);
+  const ranked = CUP_RACERS.map(({ name }, index) => ({
+    name,
+    points: stages.reduce((total, stage) => total + stage[index], 0),
+  })).sort((a, b) => b.points - a.points);
+  return {
+    stageCount: stages.length,
+    complete: stages.length === courseIds.length,
+    standings: ranked.map((racer) => ({
+      ...racer,
+      rank: ranked.findIndex(({ points }) => points === racer.points) + 1,
+    })),
+  };
+}
+
+export function getCupTrailBestScore(save: SaveGame, trail: RiderTrailKey): number | null {
+  return readStage(save, trail, RIDER_CUP_EVENT_IDS[trail])?.[0] ?? null;
+}
+
+interface CupStageResult {
+  save: SaveGame;
+  trophyItemId: ItemId | null;
+}
+
+function recordStage(
+  save: SaveGame,
+  series: RaceHubCup,
+  courseId: string,
+  points: readonly number[],
+): CupStageResult {
+  const cup = RACE_HUB_CUPS[series];
+  if (!cup.courseIds.some((id) => id === courseId)) return { save, trophyItemId: null };
+
+  const previous = readStage(save, series, courseId);
+  if (previous === null || previous[0] < points[0]) {
+    const miniGameRecords = { ...save.activities.miniGameRecords };
+    CUP_RACERS.forEach(({ id }, index) => {
+      miniGameRecords[scoreKey(series, courseId, id)] = points[index];
+    });
+    save = { ...save, activities: { ...save.activities, miniGameRecords } };
+  }
+
+  const scores = getRainbowCupPoints(save, series);
+  const won =
+    scores.complete && scores.standings.some(({ name, rank }) => name === 'You' && rank === 1);
+  if (!won || (save.inventory.itemQuantities[cup.trophyItemId] ?? 0) > 0) {
+    return { save, trophyItemId: null };
+  }
+  return {
+    save: {
+      ...save,
+      inventory: {
+        ...save.inventory,
+        itemQuantities: { ...save.inventory.itemQuantities, [cup.trophyItemId]: 1 },
+      },
+    },
+    trophyItemId: cup.trophyItemId,
+  };
+}
+
+export function recordCupRace(
+  save: SaveGame,
+  series: RaceHubCup,
+  courseId: string,
+  order: readonly RaceStanding[],
+): CupStageResult {
+  const finishes = CUP_RACERS.map(({ id }) => order.find((racer) => racer.id === id));
+  if (finishes.some((finish) => !finish || !POINTS_BY_PLACE[finish.place - 1])) {
+    return { save, trophyItemId: null };
+  }
+  return recordStage(
+    save,
+    series,
+    courseId,
+    finishes.map((finish) => POINTS_BY_PLACE[(finish?.place ?? 0) - 1]),
+  );
+}
+
+export function recordCupTrail(
+  save: SaveGame,
+  trail: RiderTrailKey,
+  collected: number,
+): CupStageResult {
+  if (
+    !Number.isInteger(collected) ||
+    collected < 0 ||
+    collected > RIDER_TRAILS[trail].sparkles.length
+  ) {
+    return { save, trophyItemId: null };
+  }
+  return recordStage(save, trail, RIDER_CUP_EVENT_IDS[trail], [
+    collected,
+    ...TRAIL_RIVAL_POINTS[trail],
+  ]);
 }

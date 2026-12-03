@@ -12,6 +12,9 @@ export const SHORELINE_SURGE_FINISHER_RIBBON_ITEM_ID =
   'item:shoreline-surge-finisher-ribbon' as const;
 export const SHORELINE_SURGE_PODIUM_ROSETTE_ITEM_ID =
   'item:shoreline-surge-podium-rosette' as const;
+export const MEADOW_CUP_TROPHY_ITEM_ID = 'item:meadow-cup-trophy' as const;
+export const CRYSTAL_CUP_TROPHY_ITEM_ID = 'item:crystal-cup-trophy' as const;
+export const RAINBOW_LEAGUE_TROPHY_ITEM_ID = 'item:rainbow-league-trophy' as const;
 export const RAINBOW_CUP_PENNANT_ITEM_ID = 'item:rainbow-cup-pennant' as const;
 
 export const PETAL_PARADE_RIBBONS_DISCOVERY_ID = 'discovery:petal-parade-ribbons' as const;
@@ -21,6 +24,27 @@ export const RAINBOW_CUP_DISCOVERY_ID = 'discovery:rainbow-cup-complete' as cons
 export const RAINBOW_CUP_COMPLETE_FLAG = 'flag:rainbow-cup-complete' as const;
 
 export const R65_RACE_EXPANSION_ITEMS = [
+  {
+    id: MEADOW_CUP_TROPHY_ITEM_ID,
+    name: 'Rainbow Meadow Cup Trophy',
+    description: 'A golden trophy for finishing first overall in the Rainbow Meadow Cup.',
+    category: 'collectable',
+    icon: '🏆',
+  },
+  {
+    id: CRYSTAL_CUP_TROPHY_ITEM_ID,
+    name: 'Crystal Cup Trophy',
+    description: 'A shining trophy for finishing first overall in the Crystal Cup.',
+    category: 'collectable',
+    icon: '🏆',
+  },
+  {
+    id: RAINBOW_LEAGUE_TROPHY_ITEM_ID,
+    name: 'Rainbow League Trophy',
+    description: 'A rainbow trophy for finishing first overall in the Rainbow League.',
+    category: 'collectable',
+    icon: '🏆',
+  },
   {
     id: PETAL_PARADE_FINISHER_RIBBON_ITEM_ID,
     name: 'Petal Parade Finisher Ribbon',

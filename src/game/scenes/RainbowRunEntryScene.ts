@@ -15,7 +15,6 @@ import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMov
 import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { RAINBOW_RUN_NPC_RACERS } from '../racing/RaceCompetition';
-import { RACE_HUB_CUPS } from '../racing/RaceHubCups';
 import { createRaceNameTag } from '../racing/RaceInterface';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
 import { getNovaRaceClue, isSunriseSprintUnlocked } from '../racing/RaceProgression';
@@ -360,11 +359,14 @@ export class RainbowRunEntryScene extends Phaser.Scene {
   }
 
   private talkToRacer(person: (typeof HUB_RACERS)[number]): void {
-    const points = getRainbowCupPoints(this.game, 'meadow');
-    const courses = RACE_HUB_CUPS.meadow.courseIds;
-    const rank = points.standings(courses).find(({ name }) => name === person.racer.name);
+    const saveService = getBrowserSaveService();
+    const scorecard = getRainbowCupPoints(
+      saveService.load() ?? saveService.createNewGame(),
+      'meadow',
+    );
+    const rank = scorecard.standings.find(({ name }) => name === person.racer.name);
     const current =
-      rank && points.stageCount(courses) > 0
+      rank && scorecard.stageCount > 0
         ? `I have ${rank.points} points in this Meadow Cup, in place ${rank.rank}.`
         : person.strength;
     getWorldConversationPresenter().startChoice(

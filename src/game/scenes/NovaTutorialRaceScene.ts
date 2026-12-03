@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { gameEventBus } from '../events/GameEventBus';
@@ -18,10 +19,10 @@ import {
   formatRacePlace,
   getRaceStandings,
   NOVA_RACER_ID,
-  stepRaceCompetition,
   type NpcRacerDefinition,
   type RaceCompetitionState,
   type RaceStanding,
+  stepRaceCompetition,
 } from '../racing/RaceCompetition';
 import {
   NOVA_TUTORIAL_RAINBOW_RUN_COURSE,
@@ -29,25 +30,6 @@ import {
   type RaceObstacleDefinition,
 } from '../racing/RaceCourse';
 import { EARLY_RACE_DIFFICULTY, resolveRacePlayerTuning } from '../racing/RaceDifficulty';
-import {
-  createLayeredRaceBackdrop,
-  createRaceSpeedStreaks,
-  playRaceFinishBurst,
-  resolveRaceCountdown,
-  type RaceSpeedStreak,
-  updateRaceSpeedStreaks,
-} from '../racing/RacePresentation';
-import {
-  RAINBOW_RUN_FINISHER_RIBBON_ID,
-  applyRaceResultToSave,
-  type RaceRewardSummary,
-} from '../racing/RaceResults';
-import {
-  createRaceRunState,
-  stepRaceRun,
-  type RaceRunEvent,
-  type RaceRunState,
-} from '../racing/RaceRun';
 import {
   addRaceBackControl,
   addRaceJumpControl,
@@ -58,6 +40,25 @@ import {
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
 } from '../racing/RaceInterface';
+import {
+  createLayeredRaceBackdrop,
+  createRaceSpeedStreaks,
+  playRaceFinishBurst,
+  type RaceSpeedStreak,
+  resolveRaceCountdown,
+  updateRaceSpeedStreaks,
+} from '../racing/RacePresentation';
+import {
+  applyRaceResultToSave,
+  RAINBOW_RUN_FINISHER_RIBBON_ID,
+  type RaceRewardSummary,
+} from '../racing/RaceResults';
+import {
+  createRaceRunState,
+  type RaceRunEvent,
+  type RaceRunState,
+  stepRaceRun,
+} from '../racing/RaceRun';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
@@ -138,6 +139,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     this.playerFinishPlace = 0;
     this.rewardSummary = null;
     this.raceStarted = false;
+    this.data.set(RACE_MUSIC_ACTIVE, false);
     this.countdownElapsedMs = 0;
     this.countdownCueIndex = -1;
     this.speedBurstRemainingMs = 0;
@@ -199,7 +201,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       (_mode, description) => this.showRaceStatus(description),
     );
 
-    this.audio.enterScene(this.scene.key);
+    this.audio.enterScene(this.scene.key, false);
     this.input.once('pointerdown', () => void this.audio.unlock());
     this.input.keyboard?.once('keydown', () => void this.audio.unlock());
 
@@ -287,6 +289,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
 
     const justFinished = !wasFinished && this.runState.movement.finished;
     if (justFinished) {
+      this.data.set(RACE_MUSIC_ACTIVE, false);
       this.finishTimeMs = this.elapsedMs;
       this.playerFinishPlace =
         this.getCurrentStandings().find((standing) => standing.isPlayer)?.place ?? 1;
@@ -322,6 +325,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
 
       if (countdown.readyToRace) {
         this.raceStarted = true;
+        this.data.set(RACE_MUSIC_ACTIVE, true);
         this.audio.playSfx('race-go');
         this.cameras.main.flash(110, 255, 248, 198, false);
         this.showRaceStatus('Stay with Nova, jump when you want, and reach the finish!');
