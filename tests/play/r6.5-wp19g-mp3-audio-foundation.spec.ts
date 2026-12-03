@@ -95,7 +95,9 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
     let settings = await sceneSnapshot(page, 'SettingsScene');
     expect(findObject(settings, 'settings-section-sound').text).toBe('Sound');
     expect(findObject(settings, 'settings-section-music').text).toBe('Music');
-    expect(findObject(settings, 'settings-section-sound-effects').text).toBe('Sound effects');
+    expect(findObject(settings, 'settings-section-ambience-and-effects').text).toBe(
+      'Ambience and effects',
+    );
     expect(findObject(settings, 'settings-row-music-label').text).toContain('Scene music');
     expect(findObject(settings, 'settings-row-master-volume').displayHeight).toBeGreaterThan(
       findObject(settings, 'settings-row-muted').displayHeight,
