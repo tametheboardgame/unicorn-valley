@@ -120,7 +120,7 @@ export function createRainbowCupOverlay(
     target.on('pointerdown', activate);
     hitTargets.push(target);
   };
-  const raceButtons: { courseId: string; button: Phaser.GameObjects.Rectangle }[] = [];
+  const raceButtons: { courseId: string; focus: Phaser.GameObjects.Graphics }[] = [];
 
   children.push(
     createRacePlate(scene, GAME_WIDTH / 2, GAME_HEIGHT / 2, 1110, 635, 'pearl', 34),
@@ -155,6 +155,7 @@ export function createRainbowCupOverlay(
   children.push(
     scene.add
       .text(998, 209, complete ? 'Cup podium' : 'Cup standings', {
+        fontFamily: 'system-ui, sans-serif',
         color: '#fff8ed',
         fontSize: '25px',
         fontStyle: 'bold',
@@ -167,6 +168,7 @@ export function createRainbowCupOverlay(
     children.push(
       scene.add
         .text(998, 244, `${stageCount} of ${events.length} events scored`, {
+          fontFamily: 'system-ui, sans-serif',
           color: '#e9d0f5',
           fontSize: '15px',
         })
@@ -189,6 +191,7 @@ export function createRainbowCupOverlay(
       scene.add
         .text(891, y, `${rankLabel}  ${name}`, {
           color: '#fff8ed',
+          fontFamily: 'system-ui, sans-serif',
           fontSize: '18px',
           fontStyle: 'bold',
         })
@@ -197,6 +200,7 @@ export function createRainbowCupOverlay(
       scene.add
         .text(1105, y, `${points} pts`, {
           color: '#ffe5a6',
+          fontFamily: 'system-ui, sans-serif',
           fontSize: '18px',
           fontStyle: 'bold',
         })
@@ -208,6 +212,7 @@ export function createRainbowCupOverlay(
     children.push(
       scene.add
         .text(998, 496, 'Best result counts per event', {
+          fontFamily: 'system-ui, sans-serif',
           color: '#e9d0f5',
           fontSize: '13px',
         })
@@ -249,9 +254,10 @@ export function createRainbowCupOverlay(
       return;
     }
     const buttonX = 716;
-    const button = scene.add
-      .rectangle(buttonX, y, 156, 50, 0xffefb7, 1)
-      .setStrokeStyle(2, 0xb58bc0, 1);
+    const button = createRacePlate(scene, buttonX, y, 156, 47, 'gold', 21);
+    const focus = scene.add.graphics();
+    focus.lineStyle(3, 0x6f427c, 1).strokeRoundedRect(-78, -23.5, 156, 47, 21);
+    button.add(focus);
     const buttonLabel = scene.add
       .text(buttonX, y, event.completed ? 'Race again' : trail ? 'Ride trail' : 'Race', {
         color: '#5c4668',
@@ -263,7 +269,7 @@ export function createRainbowCupOverlay(
     addHitTarget(`rainbow-cup-race:${event.courseId}`, buttonX, y, 156, () =>
       onRaceSelected(event.courseId),
     );
-    raceButtons.push({ courseId: event.courseId, button });
+    raceButtons.push({ courseId: event.courseId, focus });
     children.push(button, buttonLabel);
   });
 
@@ -280,12 +286,10 @@ export function createRainbowCupOverlay(
     );
   }
 
-  const close = scene.add
-    .rectangle(GAME_WIDTH / 2, 645, 148, 50, 0xeee1f7, 1)
-    .setStrokeStyle(2, 0xb58bc0, 1);
+  const close = createRacePlate(scene, GAME_WIDTH / 2, 645, 148, 50, 'purple', 22);
   const closeLabel = scene.add
     .text(GAME_WIDTH / 2, 645, 'Close', {
-      color: '#5c4668',
+      color: '#fff8ed',
       fontFamily: 'system-ui, sans-serif',
       fontSize: '18px',
       fontStyle: 'bold',
@@ -331,9 +335,8 @@ export function createRainbowCupOverlay(
   };
   let selected = 0;
   const highlightSelection = (): void => {
-    raceButtons.forEach(({ button }, index) => {
-      const focused = index === selected;
-      button.setStrokeStyle(focused ? 4 : 2, focused ? 0x6f427c : 0xb58bc0, 1);
+    raceButtons.forEach(({ focus }, index) => {
+      focus.setVisible(index === selected);
     });
   };
   const onKeyDown = (event: KeyboardEvent): void => {

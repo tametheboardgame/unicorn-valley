@@ -114,6 +114,7 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
     'rainbow-run-hub:nova-gate',
     'rainbow-run-hub:race-gate',
     'core-npc:nova:race-hub',
+    'rainbow-run-plaza:nova-name',
     'rainbow-run-plaza:clover',
     'rainbow-run-plaza:breeze',
     'r6.5-wp12-race-entry:petal-parade',
@@ -163,9 +164,17 @@ test('H4.4A walks through the Meadow/Hub gateway in both directions', async ({ p
   expect(player?.y).toBeCloseTo(gate.approach.y, 0);
 });
 
-test('the Rainbow Run clubhouse is walkable, has racer conversations and reopens after a Cup race', async ({
+test('the Rainbow Run clubhouse has racers and a Cup display, and a Cup race exits by its gate', async ({
   page,
 }) => {
+  const save = createDefaultSave();
+  save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
   await page.goto('/?scene=race-hub&diagnostics=1');
   await waitForNamedObject(page, HUB, PLAYER_NAME);
   await page.keyboard.down('ArrowUp');
@@ -182,6 +191,7 @@ test('the Rainbow Run clubhouse is walkable, has racer conversations and reopens
   await interact(page, HUB, 'Rainbow Run Clubhouse');
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:interior');
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:breeze');
+  await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:trophy');
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:clover');
   const clover = RAINBOW_RUN_CLUBHOUSE.racers[0];
   await positionPlayer(page, HUB, clover.x, clover.y + 60);
@@ -213,17 +223,21 @@ test('the Rainbow Run clubhouse is walkable, has racer conversations and reopens
   expect(unicorn?.depth).toBeGreaterThan(sign?.depth ?? Number.POSITIVE_INFINITY);
   await interact(page, HUB, 'Rainbow Meadow Cup');
   await waitForNamedObject(page, HUB, 'r6.5-wp12-rainbow-cup-overlay');
-  await page.keyboard.press('ArrowDown', { delay: 120 });
-  await page.keyboard.press('Enter', { delay: 120 });
+  await clickNamedObject(page, HUB, `rainbow-cup-race:${PETAL_PARADE_RACE_ID}`);
   await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+  await waitForNamedObject(page, 'RaceScene', 'race-obstacle-jump-marker');
+  const race = await sceneObjects(page, 'RaceScene');
+  const depth = (name: string) => race.find((object) => object.name === name)?.depth ?? -1;
+  expect(depth('nova-modern-racer')).toBeLessThan(depth('race-player-unicorn'));
+  expect(depth('race-racer:racer:clover')).toBeGreaterThan(depth('race-player-unicorn'));
+  expect(depth('race-racer:racer:breeze')).toBeGreaterThan(depth('race-racer:racer:clover'));
   await page.keyboard.press('Escape', { delay: 120 });
-  await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:interior');
-  await waitForNamedObject(page, HUB, 'r6.5-wp12-rainbow-cup-overlay');
-  await page.keyboard.press('Escape', { delay: 120 });
-  const exit = RAINBOW_RUN_CLUBHOUSE.entrance;
-  await positionPlayer(page, HUB, exit.x, exit.y);
-  await interact(page, HUB, 'Race plaza');
   await waitForNamedObject(page, HUB, 'rainbow-run-hub:promenade');
+  await waitForNamedObject(page, HUB, PLAYER_NAME);
+  const { x, y } = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.petalParade;
+  const player = (await sceneObjects(page, HUB)).find(({ name }) => name === PLAYER_NAME);
+  expect(player?.x).toBeCloseTo(x, 0);
+  expect(player?.y).toBeCloseTo(y + 76, 0);
 });
 
 test('H4.4A race exits return to the Race Hub rather than Rainbow Meadow', async ({ page }) => {
@@ -282,9 +296,9 @@ test('Crystal Cup Raceway explains a locked course and resumes at the saved hub'
   await positionPlayer(page, hub, start.x, start.y);
   await expectInteractionAction(page, hub, 'Check unlock');
   await page.keyboard.press('KeyE', { delay: 120 });
-  await waitForNamedObject(page, hub, 'crystal-cup-hub:feedback');
+  await waitForNamedObject(page, hub, 'world-feedback-guidance-text');
   const feedback = (await sceneObjects(page, hub)).find(
-    ({ name }) => name === 'crystal-cup-hub:feedback',
+    ({ name }) => name === 'world-feedback-guidance-text',
   );
   expect(feedback).toMatchObject({
     text: 'Talk to Nova left of the clubhouse at Rainbow Run Race Hub to start your first race.',
@@ -495,7 +509,7 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
     .poll(
       async () =>
         (await sceneObjects(page, HUB)).find(
-          ({ name, visible }) => name === 'r6.5-wp12-race-feedback' && visible,
+          ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
         )?.text,
     )
     .toContain('Talk to Nova');
@@ -520,6 +534,10 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
 
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, HUB, 'core-npc:nova:race-hub');
+  const returned = (await sceneObjects(page, HUB)).find(({ name }) => name === PLAYER_NAME);
+  expect(returned?.x).toBeCloseTo(tutorialGate.approach.x, 0);
+  expect(returned?.y).toBeCloseTo(tutorialGate.approach.y + 76, 0);
+  await positionPlayer(page, HUB, nova.x - 100, nova.y);
   await talkToNova(page, HUB, 2);
   const handInSave = await readSave(page);
   expect(handInSave.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]?.status).toBe('completed');

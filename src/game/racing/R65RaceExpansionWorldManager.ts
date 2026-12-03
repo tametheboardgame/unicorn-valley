@@ -7,7 +7,6 @@ import {
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
-import { GAME_WIDTH } from '../config/gameConstants';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
@@ -15,17 +14,12 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
 import { ensureSceneRegistered } from '../scenes/SceneManifest';
-import {
-  CRYSTAL_CUP_HUB_LAYOUT,
-  CRYSTAL_CUP_HUB_LOCATION_ID,
-  setCrystalCupHubPlayerSpawn,
-} from '../world/CrystalCupHubMap';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { CRYSTAL_CUP_HUB_LAYOUT } from '../world/CrystalCupHubMap';
 import {
   RAINBOW_RUN_CLUBHOUSE,
   RAINBOW_RUN_CLUBHOUSE_DATA,
   RAINBOW_RUN_HUB_LAYOUT,
-  RAINBOW_RUN_HUB_LOCATION_ID,
-  setRainbowRunHubPlayerSpawn,
 } from '../world/RainbowRunHubMap';
 import {
   STARLIGHT_BEACH_LOCATION_ID,
@@ -55,7 +49,7 @@ import {
   getPetalParadeUnlockState,
   isSunriseSprintUnlocked,
 } from './RaceProgression';
-import type { RaceReturnSceneKey } from './RaceReturnContext';
+import { getRaceHubReturnScene, type RaceReturnSceneKey } from './RaceReturnContext';
 import { RIDER_TRAILS, type RiderTrailKey } from './RiderTrialRun';
 
 type WorldSceneKey = RaceReturnSceneKey;
@@ -84,7 +78,6 @@ interface RaceEntryDefinition {
 interface RaceEntryRuntime {
   definition: RaceEntryDefinition;
   container: Phaser.GameObjects.Container;
-  clue: Phaser.GameObjects.Text | null;
   unlocked?: boolean;
 }
 
@@ -92,14 +85,6 @@ interface WorldSceneState {
   scene: Phaser.Scene;
   clubhouse: boolean;
   entries: RaceEntryRuntime[];
-  feedback: Phaser.GameObjects.Text;
-  feedbackTimer: Phaser.Time.TimerEvent | null;
-}
-
-interface RaceLaunchContext {
-  mode: RaceLaunchMode;
-  originSceneKey: WorldSceneKey;
-  cup?: RaceHubCup;
 }
 
 const WORLD_SCENE_KEYS: readonly WorldSceneKey[] = [
@@ -159,7 +144,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     label: RIDER_TRAILS.crystal.title,
     actionLabel: 'Ride trail',
     icon: '✦',
-    position: { x: 1300, y: 755 },
+    position: CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.lantern,
     radius: 145,
     riderTrail: 'crystal',
     gateAccent: 0xbde7fa,
@@ -222,10 +207,6 @@ function findPlayer(scene: Phaser.Scene): Phaser.GameObjects.Sprite | null {
   );
 }
 
-function distance(left: Point, right: Point): number {
-  return Phaser.Math.Distance.Between(left.x, left.y, right.x, right.y);
-}
-
 function courseUnlock(save: SaveGame, courseId: string): { unlocked: boolean; clue: string } {
   if (courseId === PETAL_PARADE_RACE_ID) {
     return getPetalParadeUnlockState(save);
@@ -260,12 +241,9 @@ function entryUnlock(
 export class R65RaceExpansionWorldManager {
   private readonly saveService = getBrowserSaveService();
   private readonly worldStates = new Map<string, WorldSceneState>();
-  private launchContext: RaceLaunchContext | null = null;
-  private raceWasActive = false;
   private raceTheme: Phaser.GameObjects.Container | null = null;
   private cupOverlay: Phaser.GameObjects.Container | null = null;
   private cupOverlayScene: Phaser.Scene | null = null;
-  private reopenCup: { sceneKey: WorldSceneKey; cup: RaceHubCup } | null = null;
 
   public constructor(private readonly game: Phaser.Game) {
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
@@ -276,7 +254,7 @@ export class R65RaceExpansionWorldManager {
   }
 
   private update(): void {
-    this.updateRacePresentationAndReturn();
+    this.updateRacePresentation();
 
     for (const sceneKey of WORLD_SCENE_KEYS) {
       const scene = this.game.scene.getScene(sceneKey);
@@ -286,23 +264,17 @@ export class R65RaceExpansionWorldManager {
       }
       this.updateWorldState(this.ensureWorldState(scene, sceneKey), sceneKey);
     }
-
-    if (!this.reopenCup) {
-      return;
-    }
-    const { sceneKey: returnSceneKey, cup } = this.reopenCup;
-    const returnScene = this.game.scene.getScene(returnSceneKey);
-    if (returnScene?.scene.isActive()) {
-      this.reopenCup = null;
-      this.openCupOverlay(returnScene, returnSceneKey, cup);
-    }
   }
 
   private ensureWorldState(scene: Phaser.Scene, sceneKey: WorldSceneKey): WorldSceneState {
     const clubhouse =
       sceneKey === 'RainbowRunEntryScene' && scene.data.get(RAINBOW_RUN_CLUBHOUSE_DATA) === true;
     const existing = this.worldStates.get(sceneKey);
-    if (existing?.scene === scene && existing.clubhouse === clubhouse && existing.feedback.active) {
+    if (
+      existing?.scene === scene &&
+      existing.clubhouse === clubhouse &&
+      existing.entries.every(({ container }) => container.active)
+    ) {
       return existing;
     }
     this.destroyWorldState(sceneKey);
@@ -311,23 +283,6 @@ export class R65RaceExpansionWorldManager {
       scene,
       clubhouse,
       entries: [],
-      feedback: scene.add
-        .text(GAME_WIDTH / 2, 128, '', {
-          color: '#514b65',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-          align: 'center',
-          backgroundColor: '#fff8eaf2',
-          padding: { x: 16, y: 9 },
-          wordWrap: { width: 720 },
-        })
-        .setName('r6.5-wp12-race-feedback')
-        .setOrigin(0.5)
-        .setScrollFactor(0)
-        .setDepth(20_200)
-        .setVisible(false),
-      feedbackTimer: null,
     };
 
     const preview = new URLSearchParams(globalThis.location.search).get('racingPreview') === '1';
@@ -346,7 +301,7 @@ export class R65RaceExpansionWorldManager {
   private createEntry(state: WorldSceneState, definition: RaceEntryDefinition): RaceEntryRuntime {
     const { x, y } = definition.position;
     if (definition.cup && definition.clubhouse) {
-      const container = createRacePlate(state.scene, x, y - 40, 222, 80, 'plum')
+      const container = createRacePlate(state.scene, x, y - 32, 222, 80, 'plum')
         .setName(`r6.5-wp12-race-entry:${definition.id}`)
         .setDepth(WORLD_SORTABLE_DEPTH_FLOOR - 1);
       container.add([
@@ -366,7 +321,7 @@ export class R65RaceExpansionWorldManager {
           })
           .setOrigin(0.5),
       ]);
-      return { definition, container, clue: null };
+      return { definition, container };
     }
     const plate = state.scene.add
       .circle(0, 0, definition.cup ? 46 : 38, definition.cup ? 0xffd76e : 0xffefb6, 0.88)
@@ -387,22 +342,6 @@ export class R65RaceExpansionWorldManager {
         padding: { x: 9, y: 5 },
       })
       .setOrigin(0.5);
-    const clue =
-      definition.courseId || definition.riderTrail === 'meadow'
-        ? state.scene.add
-            .text(0, 61, '', {
-              color: '#594c67',
-              fontFamily: 'system-ui, sans-serif',
-              fontSize: '15px',
-              fontStyle: 'bold',
-              align: 'center',
-              backgroundColor: '#fff9e8f0',
-              padding: { x: 9, y: 5 },
-              wordWrap: { width: 310 },
-            })
-            .setOrigin(0.5)
-            .setVisible(false)
-        : null;
     const isGate = definition.gateAccent !== undefined;
     const container = isGate
       ? createRaceCourseGate(state.scene, x, y, definition.label, definition.gateAccent ?? 0xffe6a6)
@@ -412,7 +351,6 @@ export class R65RaceExpansionWorldManager {
       icon.destroy();
       name.destroy();
     }
-    if (clue) container.add(clue);
     container
       .setName(`r6.5-wp12-race-entry:${definition.id}`)
       .setDepth(definition.sceneKey === 'RainbowRunEntryScene' ? worldDepthForY(y) : 16);
@@ -428,7 +366,7 @@ export class R65RaceExpansionWorldManager {
         ease: 'Sine.InOut',
       });
     }
-    return { definition, container, clue };
+    return { definition, container };
   }
 
   private publishTargets(state: WorldSceneState, sceneKey: WorldSceneKey): void {
@@ -458,16 +396,11 @@ export class R65RaceExpansionWorldManager {
 
     let changed = false;
     for (const runtime of state.entries) {
-      const { definition, clue } = runtime;
+      const { definition } = runtime;
       const unlock = entryUnlock(save, definition);
       if (runtime.unlocked !== unlock.unlocked) {
         runtime.unlocked = unlock.unlocked;
         changed = true;
-      }
-      if (clue) {
-        clue.setText(`🔒 ${unlock.clue}`);
-        const inRange = distance(player, definition.position) <= definition.radius + 105;
-        clue.setVisible(!unlock.unlocked && inRange);
       }
     }
     if (changed) this.publishTargets(state, sceneKey);
@@ -477,22 +410,16 @@ export class R65RaceExpansionWorldManager {
     const save = this.saveService.load() ?? this.saveService.createNewGame();
     const unlock = entryUnlock(save, definition);
     if (!unlock.unlocked) {
-      this.showFeedback(state, `🔒 ${unlock.clue}`);
+      getWorldFeedbackPresenter(state.scene).showGuidance(unlock.clue);
       return;
     }
     if (definition.riderTrail) {
-      this.startRiderTrail(
-        state.scene,
-        definition.sceneKey,
-        definition.riderTrail,
-        definition.position,
-      );
+      this.startRiderTrail(state.scene, definition.sceneKey, definition.riderTrail);
       return;
     }
     if (definition.cup) {
       if (definition.cup === 'crystal' && !isMeadowCupQualified(save)) {
-        this.showFeedback(
-          state,
+        getWorldFeedbackPresenter(state.scene).showGuidance(
           'Finish Sunrise Sprint and Petal Parade in the Rainbow Meadow Cup first.',
         );
         return;
@@ -510,8 +437,6 @@ export class R65RaceExpansionWorldManager {
     scene: Phaser.Scene,
     originSceneKey: WorldSceneKey,
     trail: RiderTrailKey,
-    returnPoint?: Point,
-    cup?: RaceHubCup,
   ): void {
     if (originSceneKey !== 'RainbowRunEntryScene' && originSceneKey !== 'CrystalCupEntryScene')
       return;
@@ -522,18 +447,11 @@ export class R65RaceExpansionWorldManager {
         scene.scene.start('RiderTrialPreviewScene', {
           trail,
           returnScene: originSceneKey,
-          returnPoint,
-          returnToCup: cup
-            ? () => {
-                this.reopenCup = { sceneKey: originSceneKey, cup };
-              }
-            : undefined,
         });
       })
       .catch(() => {
-        const state = this.worldStates.get(originSceneKey);
-        if (state && scene.scene.isActive())
-          this.showFeedback(state, 'This trail could not open. Try again.');
+        if (scene.scene.isActive())
+          getWorldFeedbackPresenter(scene).showGuidance('This trail could not open. Try again.');
       });
   }
 
@@ -550,7 +468,7 @@ export class R65RaceExpansionWorldManager {
     }
     if (courseId === RIDER_CUP_EVENT_IDS.meadow || courseId === RIDER_CUP_EVENT_IDS.crystal) {
       const trail = courseId === RIDER_CUP_EVENT_IDS.meadow ? 'meadow' : 'crystal';
-      this.startRiderTrail(scene, originSceneKey, trail, undefined, cup);
+      this.startRiderTrail(scene, originSceneKey, trail);
       return;
     }
     this.startRace(scene, courseId, 'cup', originSceneKey, cup);
@@ -564,47 +482,29 @@ export class R65RaceExpansionWorldManager {
     cup?: RaceHubCup,
   ): void {
     this.closeCupOverlay();
-    this.launchContext = { mode, originSceneKey, ...(cup && { cup }) };
-    this.reopenCup = null;
-
-    const returnToClubhouse = originSceneKey === 'RainbowRunEntryScene' && mode === 'cup';
-    if (originSceneKey === 'RainbowRunEntryScene') {
-      if (!returnToClubhouse) {
-        const { expandedRaceEntries, raceGate } = RAINBOW_RUN_HUB_LAYOUT;
-        const point =
-          courseId === PETAL_PARADE_RACE_ID ? expandedRaceEntries.petalParade : raceGate.approach;
-        setRainbowRunHubPlayerSpawn({ x: point.x, y: point.y + 70 });
-      }
-      saveLocationCheckpoint(this.saveService, RAINBOW_RUN_HUB_LOCATION_ID);
-    } else if (originSceneKey === 'CrystalCupEntryScene') {
-      const { mooncap, shoreline } = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates;
-      const gate =
-        courseId === MOONCAP_TRAIL_RACE_ID
-          ? mooncap
-          : courseId === SHORELINE_SURGE_RACE_ID
-            ? shoreline
-            : CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach;
-      setCrystalCupHubPlayerSpawn({ x: gate.x, y: gate.y + 95 });
-      saveLocationCheckpoint(this.saveService, CRYSTAL_CUP_HUB_LOCATION_ID);
-    } else if (originSceneKey === 'WhisperingWoodsScene') {
+    const returnScene =
+      mode === 'cup' ? getRaceHubReturnScene(courseId, originSceneKey) : originSceneKey;
+    if (originSceneKey === 'WhisperingWoodsScene') {
       setWhisperingWoodsPlayerSpawn({ x: 1500, y: 720 });
       setWorldArrivalFacing('WhisperingWoodsScene', 'left');
       saveLocationCheckpoint(this.saveService, WHISPERING_WOODS_LOCATION_ID);
-    } else {
+    } else if (originSceneKey === 'StarlightBeachScene') {
       setStarlightBeachPlayerSpawn({ x: 2740, y: 900 });
       setWorldArrivalFacing('StarlightBeachScene', 'left');
       saveLocationCheckpoint(this.saveService, STARLIGHT_BEACH_LOCATION_ID);
     }
     void launchRainbowRunRace(scene, {
       courseId,
-      returnScene: originSceneKey,
-      returnPayload: returnToClubhouse ? { clubhouse: true } : undefined,
+      returnScene,
       worldContext: {
         locationId: originSceneKey,
         interactionId:
           mode === 'cup' ? 'interaction:race-entry:rainbow-cup' : 'interaction:race-entry',
         questContext: cup && cup !== 'league' ? `cup:${cup}` : mode,
       },
+    }).catch(() => {
+      if (scene.scene.isActive())
+        getWorldFeedbackPresenter(scene).showGuidance('This race could not open. Try again.');
     });
   }
 
@@ -654,11 +554,10 @@ export class R65RaceExpansionWorldManager {
     this.cupOverlay = null;
   }
 
-  private updateRacePresentationAndReturn(): void {
+  private updateRacePresentation(): void {
     const raceScene = this.game.scene.getScene('RaceScene');
     const course = getActiveRaceCourse();
     if (raceScene?.scene.isActive()) {
-      this.raceWasActive = this.launchContext !== null;
       if (isR65ExpandedRace(course.id)) {
         this.ensureRacePresentation(raceScene, course.id);
       } else {
@@ -668,25 +567,6 @@ export class R65RaceExpansionWorldManager {
     }
 
     this.clearRacePresentation();
-    if (!this.raceWasActive) {
-      return;
-    }
-
-    const context = this.launchContext;
-    if (!context) {
-      this.raceWasActive = false;
-      return;
-    }
-    const originScene = this.game.scene.getScene(context.originSceneKey);
-    if (!originScene?.scene.isActive()) {
-      return;
-    }
-
-    this.raceWasActive = false;
-    this.launchContext = null;
-    if (context.cup) {
-      this.reopenCup = { sceneKey: context.originSceneKey, cup: context.cup };
-    }
   }
 
   private ensureRacePresentation(scene: Phaser.Scene, courseId: string): void {
@@ -703,28 +583,15 @@ export class R65RaceExpansionWorldManager {
     this.raceTheme = null;
   }
 
-  private showFeedback(state: WorldSceneState, message: string): void {
-    state.feedbackTimer?.destroy();
-    state.feedback.setText(message).setVisible(true);
-    state.feedbackTimer = state.scene.time.delayedCall(3200, () => {
-      if (state.feedback.active) {
-        state.feedback.setVisible(false);
-      }
-      state.feedbackTimer = null;
-    });
-  }
-
   private destroyWorldState(sceneKey: string): void {
     const state = this.worldStates.get(sceneKey);
     if (!state) {
       return;
     }
-    state.feedbackTimer?.destroy();
     getSceneInteractionRegistry(state.scene).clearOwner(`r65-races:${sceneKey}`);
     for (const entry of state.entries) {
       entry.container.destroy(true);
     }
-    state.feedback.destroy();
     this.worldStates.delete(sceneKey);
     if (this.cupOverlayScene === state.scene) {
       this.closeCupOverlay();
@@ -737,8 +604,6 @@ export class R65RaceExpansionWorldManager {
     }
     this.closeCupOverlay();
     this.clearRacePresentation();
-    this.launchContext = null;
-    this.reopenCup = null;
   }
 }
 

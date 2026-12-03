@@ -16,6 +16,10 @@ export async function launchRainbowRunRace(
   scene: Phaser.Scene,
   request: RainbowRunRaceLaunchRequest,
 ): Promise<MiniGameLaunchResult> {
+  if (scene.scene.key !== request.returnScene) {
+    const { ensureSceneRegistered } = await import('../scenes/SceneManifest');
+    await ensureSceneRegistered(scene.game, request.returnScene);
+  }
   selectRaceCourse(request.courseId);
   setRaceReturnScene(scene.game, request.returnScene);
 
@@ -26,7 +30,7 @@ export async function launchRainbowRunRace(
     returnTarget: {
       sceneKey: request.returnScene,
       mode: 'start',
-      payload: request.returnPayload,
+      payload: request.returnPayload ?? {},
     },
     ...(request.worldContext === undefined ? {} : { worldContext: request.worldContext }),
   });

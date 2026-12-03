@@ -34,11 +34,13 @@ import {
   addRaceBackControl,
   addRaceJumpControl,
   createRaceHud,
+  createRaceJumpMarker,
   createRaceNameTag,
   createRacePlate,
   positionRaceNameTag,
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
+  raceRacerDepth,
 } from '../racing/RaceInterface';
 import {
   createLayeredRaceBackdrop,
@@ -53,6 +55,7 @@ import {
   RAINBOW_RUN_FINISHER_RIBBON_ID,
   type RaceRewardSummary,
 } from '../racing/RaceResults';
+import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import {
   createRaceRunState,
   type RaceRunEvent,
@@ -69,11 +72,7 @@ import {
   RAINBOW_MEADOW_LOCATION_ID,
   setRainbowMeadowPlayerSpawn,
 } from '../world/RainbowMeadowMap';
-import {
-  RAINBOW_RUN_HUB_LAYOUT,
-  RAINBOW_RUN_HUB_LOCATION_ID,
-  setRainbowRunHubPlayerSpawn,
-} from '../world/RainbowRunHubMap';
+import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
 const COURSE = NOVA_TUTORIAL_RAINBOW_RUN_COURSE;
 const PLAYER_TEXTURE_KEY = 'player-unicorn-nova-first-run';
@@ -158,9 +157,10 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setDepth(24);
     this.player = this.add
       .sprite(COURSE_START_X, COURSE_GROUND_Y, PLAYER_TEXTURE_KEY)
+      .setName('race-player-unicorn')
       .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
       .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
-      .setDepth(30);
+      .setDepth(raceRacerDepth(0));
     this.nova = this.add
       .sprite(
         COURSE_START_X - 20,
@@ -170,7 +170,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setName('nova-modern-racer')
       .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
       .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
-      .setDepth(27);
+      .setDepth(raceRacerDepth(TUTORIAL_RACERS[0].laneOffset));
     this.novaTag = createRaceNameTag(
       this,
       this.nova.x,
@@ -658,17 +658,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .rectangle(x, COURSE_GROUND_Y - 66, obstacle.width, 18, 0xe7a5c8, 1)
       .setStrokeStyle(4, 0xb977a6, 1)
       .setDepth(17);
-    this.add
-      .text(x, COURSE_GROUND_Y - 124, '↑ JUMP', {
-        color: '#ffffff',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        backgroundColor: '#5f4772f2',
-        padding: { x: 9, y: 5 },
-      })
-      .setOrigin(0.5)
-      .setDepth(18);
+    createRaceJumpMarker(this, x, COURSE_GROUND_Y - 124);
   }
 
   private createHud(): void {
@@ -779,12 +769,17 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       28,
     ).setAlpha(0);
     const continueText = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 142, 'Back to Nova', {
-        color: '#60486d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '22px',
-        fontStyle: 'bold',
-      })
+      .text(
+        GAME_WIDTH / 2,
+        GAME_HEIGHT / 2 + 142,
+        this.isNovaAtPicnic() ? 'Back to Picnic Hill' : 'Back to Race Hub',
+        {
+          color: '#60486d',
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '22px',
+          fontStyle: 'bold',
+        },
+      )
       .setOrigin(0.5)
       .setAlpha(0);
 
@@ -831,12 +826,9 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       return;
     }
 
-    if (this.runState.movement.finished) {
-      const { x, y } = RAINBOW_RUN_HUB_LAYOUT.nova;
-      setRainbowRunHubPlayerSpawn({ x: x - 130, y: y + 35 });
-    }
+    setRaceGateReturnSpawn(COURSE.id, 'RainbowRunEntryScene');
     saveLocationCheckpoint(saveService, RAINBOW_RUN_HUB_LOCATION_ID);
-    this.scene.start('RainbowRunEntryScene');
+    this.scene.start('RainbowRunEntryScene', {});
   }
 
   private isNovaAtPicnic(): boolean {

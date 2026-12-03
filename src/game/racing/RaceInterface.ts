@@ -52,6 +52,23 @@ export function createRacePlate(
   return scene.add.container(x, y, [graphics]).setSize(width, height);
 }
 
+export function raceRacerDepth(laneOffset: number): number {
+  return 30 + laneOffset / 10;
+}
+
+export function createRaceJumpMarker(scene: Phaser.Scene, x: number, y: number): void {
+  const sign = createRacePlate(scene, x, y, 94, 34, 'plum', 16)
+    .setName('race-obstacle-jump-marker')
+    .setDepth(19);
+  sign.add(
+    createUiText(scene, 0, 0, '↑  Jump', {
+      color: UI_DESIGN_TOKENS.colour.creamText,
+      fontSize: '16px',
+      fontStyle: 'bold',
+    }).setOrigin(0.5),
+  );
+}
+
 export function createRaceNameTag(
   scene: Phaser.Scene,
   x: number,

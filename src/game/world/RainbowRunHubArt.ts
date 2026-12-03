@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { createRaceCourseGate } from '../racing/RaceCourseGateArt';
 import { createRacePlate } from '../racing/RaceInterface';
+import { createRainbowTrophy } from '../racing/RainbowTrophyArt';
 import { createUiText } from '../ui/UiPrimitives';
 import { RAINBOW_RUN_HUB_LAYOUT as layout } from './RainbowRunHubMap';
 import { worldDepthForY } from './WorldDepth';
@@ -164,9 +165,6 @@ export function createRainbowRunClubhouseArt(scene: Phaser.Scene): void {
   art.lineStyle(4, 0xffdb9e, 0.91).strokeRoundedRect(469, 344, 342, 278, 34);
   art.fillStyle(0x986479, 1).fillRoundedRect(525, 260, 230, 56, 14);
   art.fillStyle(0xe9b698, 1).fillRoundedRect(530, 260, 220, 37, 11);
-  art.fillStyle(0xf3bd65, 1).fillRoundedRect(610, 217, 60, 52, 17);
-  art.fillStyle(0xfce6a2, 1).fillEllipse(640, 218, 57, 16);
-  art.fillStyle(0xf3bd65, 1).fillRoundedRect(630, 259, 20, 18, 5);
   for (const x of [340, 940]) {
     art.fillStyle(0xcd937f, 1).fillEllipse(x, 380, 242, 98);
     art.lineStyle(3, 0xf7e2ac, 1).strokeEllipse(x, 380, 225, 82);
@@ -178,6 +176,7 @@ export function createRainbowRunClubhouseArt(scene: Phaser.Scene): void {
       art.fillTriangle(pin - 6, 151, pin + 6, 151, pin, 177);
     });
   }
-  sign(scene, 640, 148, 268, 'Racer Clubhouse').setDepth(5);
+  createRainbowTrophy(scene, 640, 222, 0.8).setName('rainbow-run-clubhouse:trophy').setDepth(4);
+  sign(scene, 640, 143, 268, 'Racer Clubhouse').setDepth(5);
   sign(scene, 640, 635, 167, '‹ Race plaza').setDepth(5);
 }

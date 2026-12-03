@@ -35,21 +35,24 @@ import {
   type RaceObstacleDefinition,
   selectRaceCourse,
 } from '../racing/RaceCourse';
+import { showRaceCupVictories } from '../racing/RaceCupVictory';
 import {
   MEADOW_RACE_DIFFICULTY,
   resolveRacePlayerTuning,
   STANDARD_RACE_DIFFICULTY,
 } from '../racing/RaceDifficulty';
-import { getRaceCupSeries, RACE_HUB_CUPS } from '../racing/RaceHubCups';
+import { getRaceCupSeries, RACE_HUB_CUPS, type RaceHubCup } from '../racing/RaceHubCups';
 import {
   addRaceBackControl,
   addRaceJumpControl,
   createRaceHud,
+  createRaceJumpMarker,
   createRaceNameTag,
   createRacePlate,
   positionRaceNameTag,
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
+  raceRacerDepth,
 } from '../racing/RaceInterface';
 import {
   createLayeredRaceBackdrop,
@@ -66,6 +69,7 @@ import {
   isRaceReturnSceneKey,
   peekRaceReturnScene,
   raceReturnLabel,
+  setRaceGateReturnSpawn,
 } from '../racing/RaceReturnContext';
 import {
   createRaceRunState,
@@ -77,6 +81,7 @@ import { getRaceScenery } from '../racing/RaceScenery';
 import { recordCupRace } from '../racing/RainbowCupPoints';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
+import type { SaveGame } from '../save/saveSchema';
 import { ensureNovaRaceTexture } from '../visual/NovaPresentation';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
@@ -175,7 +180,7 @@ export class RaceScene extends Phaser.Scene {
       .setName('race-player-unicorn')
       .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
       .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
-      .setDepth(30);
+      .setDepth(raceRacerDepth(0));
     this.createNpcRacers();
 
     this.pointerInput = new PointerTouchInputAdapter();
@@ -302,13 +307,18 @@ export class RaceScene extends Phaser.Scene {
       this.finishTimeMs = this.elapsedMs;
       this.playerFinishPlace =
         this.getCurrentStandings().find((standing) => standing.isPlayer)?.place ?? 1;
-      this.raceRewardSummary = this.saveRaceResult();
+      const result = this.saveRaceResult();
+      this.raceRewardSummary = result?.summary ?? null;
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
-      playRaceFinishBurst(this);
       this.audio.playSfx('race-finish');
-      this.cameras.main.flash(300, 255, 245, 173, false);
-      this.cameras.main.shake(170, 0.004);
-      this.time.delayedCall(260, () => this.showFinishPanel());
+      if (result?.wins.length) {
+        showRaceCupVictories(this, result.save, result.wins, () => this.showFinishPanel());
+      } else {
+        playRaceFinishBurst(this);
+        this.cameras.main.flash(300, 255, 245, 173, false);
+        this.cameras.main.shake(170, 0.004);
+        this.time.delayedCall(260, () => this.showFinishPanel());
+      }
     }
 
     this.updateHud();
@@ -435,9 +445,9 @@ export class RaceScene extends Phaser.Scene {
           isNova ? RACE_RACER_DISPLAY.height : 94,
         )
         .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
-        .setDepth(26 + index);
-      if (isNova) sprite.setName('nova-modern-racer');
-      else sprite.setTint(definition.tint).setAlpha(0.92);
+        .setDepth(raceRacerDepth(definition.laneOffset))
+        .setName(isNova ? 'nova-modern-racer' : `race-racer:${definition.id}`);
+      if (!isNova) sprite.setTint(definition.tint);
 
       const tag = createRaceNameTag(
         this,
@@ -776,19 +786,7 @@ export class RaceScene extends Phaser.Scene {
       }
     }
 
-    this.add
-      .text(x, COURSE_GROUND_Y - 128, '↑ JUMP', {
-        color: '#ffffff',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#5f4772f2',
-        padding: { x: 10, y: 5 },
-        stroke: '#5f4772',
-        strokeThickness: 1,
-      })
-      .setOrigin(0.5)
-      .setDepth(19);
+    createRaceJumpMarker(this, x, COURSE_GROUND_Y - 128);
   }
 
   private createRaceCollectable(collectable: RaceCollectableDefinition): void {
@@ -875,7 +873,11 @@ export class RaceScene extends Phaser.Scene {
     );
   }
 
-  private saveRaceResult(): RaceRewardSummary | null {
+  private saveRaceResult(): {
+    save: SaveGame;
+    summary: RaceRewardSummary;
+    wins: RaceHubCup[];
+  } | null {
     if (this.isSandboxSession()) {
       return null;
     }
@@ -891,6 +893,7 @@ export class RaceScene extends Phaser.Scene {
     const result = applyRaceResultToSave(save, input);
     let updatedSave = result.save;
     const newRewardItemIds = [...result.summary.newRewardItemIds];
+    const wins: RaceHubCup[] = [];
     const series =
       this.miniGameSession?.source === 'world'
         ? getRaceCupSeries(COURSE.id, this.miniGameSession.worldContext?.questContext)
@@ -900,11 +903,14 @@ export class RaceScene extends Phaser.Scene {
       for (const cup of series) {
         const cupResult = recordCupRace(updatedSave, cup, COURSE.id, standings);
         updatedSave = cupResult.save;
-        if (cupResult.trophyItemId) newRewardItemIds.push(cupResult.trophyItemId);
+        if (cupResult.trophyItemId) {
+          newRewardItemIds.push(cupResult.trophyItemId);
+          wins.push(cup);
+        }
       }
     }
-    saveService.save(updatedSave);
-    return { ...result.summary, newRewardItemIds };
+    const saved = saveService.save(updatedSave);
+    return { save: saved, summary: { ...result.summary, newRewardItemIds }, wins };
   }
 
   private updateHud(): void {
@@ -1180,6 +1186,9 @@ export class RaceScene extends Phaser.Scene {
     this.exiting = true;
 
     if (this.miniGameSession) {
+      if (this.miniGameSession.source === 'world') {
+        setRaceGateReturnSpawn(COURSE.id, this.miniGameSession.returnTarget.sceneKey);
+      }
       if (
         !this.isSandboxSession() &&
         this.miniGameSession.returnTarget.sceneKey === 'RainbowRunEntryScene'
@@ -1192,9 +1201,10 @@ export class RaceScene extends Phaser.Scene {
     }
 
     const returnScene = consumeRaceReturnScene(this.sys.game, 'RainbowRunEntryScene');
+    setRaceGateReturnSpawn(COURSE.id, returnScene);
     if (returnScene === 'RainbowRunEntryScene') {
       saveLocationCheckpoint(getBrowserSaveService(), RAINBOW_RUN_HUB_LOCATION_ID);
     }
-    this.scene.start(returnScene);
+    this.scene.start(returnScene, {});
   }
 }

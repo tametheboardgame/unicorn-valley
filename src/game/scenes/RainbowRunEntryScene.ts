@@ -42,7 +42,6 @@ import {
   RAINBOW_RUN_HUB_LOCATION_ID,
   RAINBOW_RUN_HUB_MAP,
   resetRainbowRunHubPlayerSpawn,
-  setRainbowRunHubPlayerSpawn,
 } from '../world/RainbowRunHubMap';
 import { worldDepthForY } from '../world/WorldDepth';
 import { bindSceneLifecycle } from './SceneLifecycleScope';
@@ -276,8 +275,6 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     const phase = getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]);
 
     if (!tutorial && isSunriseSprintUnlocked(save)) {
-      const { x, y } = RAINBOW_RUN_HUB_LAYOUT.raceGate.approach;
-      setRainbowRunHubPlayerSpawn({ x, y: y + 76 });
       void launchRainbowRunRace(this, {
         courseId: SUNRISE_SPRINT_RACE_ID,
         returnScene: 'RainbowRunEntryScene',
@@ -403,9 +400,21 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     ) {
       return;
     }
-    createNovaPresentationSprite(this, 'core-npc:nova:race-hub')
-      .setPosition(RAINBOW_RUN_HUB_LAYOUT.nova.x, RAINBOW_RUN_HUB_LAYOUT.nova.y + 4)
-      .setDepth(worldDepthForY(RAINBOW_RUN_HUB_LAYOUT.nova.y + 56, 0.32));
+    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.nova;
+    const depth = worldDepthForY(y + 56, 0.32);
+    const nova = createNovaPresentationSprite(this, 'core-npc:nova:race-hub')
+      .setPosition(x, y + 4)
+      .setDepth(depth);
+    const tag = createRaceNameTag(
+      this,
+      x,
+      nova.y - nova.displayHeight * nova.originY + 3,
+      'Nova',
+      RAINBOW_RUN_NPC_RACERS[0].tint,
+      depth + 1,
+    );
+    tag.label.setName('rainbow-run-plaza:nova-name');
+    tag.plate.setName('rainbow-run-plaza:nova-tag');
   }
 
   private createCollisionMap(map: TraversalMapDefinition): Phaser.Physics.Arcade.StaticGroup {

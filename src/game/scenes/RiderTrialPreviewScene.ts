@@ -1,8 +1,10 @@
 import Phaser from 'phaser';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { RACE_HUB_CUPS } from '../racing/RaceHubCups';
+import { showRaceCupVictories } from '../racing/RaceCupVictory';
+import { RACE_HUB_CUPS, RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
 import { createRacePlate } from '../racing/RaceInterface';
+import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import { getRainbowCupPoints, recordCupTrail } from '../racing/RainbowCupPoints';
 import {
   createRiderTrialRun,
@@ -16,9 +18,6 @@ import {
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { createUiText } from '../ui/UiPrimitives';
-import { setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
-import type { MapPoint } from '../world/MapTraversal';
-import { setRainbowRunHubPlayerSpawn } from '../world/RainbowRunHubMap';
 
 const HORIZON = 235;
 const LOOKAHEAD = 640;
@@ -46,8 +45,6 @@ const COLOURS = {
 interface RiderTrialPreviewEntry {
   trail?: RiderTrailKey;
   returnScene?: 'RainbowRunEntryScene' | 'CrystalCupEntryScene';
-  returnPoint?: MapPoint;
-  returnToCup?: () => void;
 }
 
 function project(distance: number, lane: number): { x: number; y: number; scale: number } {
@@ -64,8 +61,6 @@ function project(distance: number, lane: number): { x: number; y: number; scale:
 export class RiderTrialPreviewScene extends Phaser.Scene {
   private trailKey: RiderTrailKey = 'meadow';
   private returnScene: RiderTrialPreviewEntry['returnScene'];
-  private returnPoint: RiderTrialPreviewEntry['returnPoint'];
-  private returnToCup: RiderTrialPreviewEntry['returnToCup'];
   private run = createRiderTrialRun();
   private lane: RiderLane = 0;
   private visualLane = 0;
@@ -87,8 +82,6 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   public create(entry: RiderTrialPreviewEntry = {}): void {
     this.data.set(RACE_MUSIC_ACTIVE, false);
     this.returnScene = entry.returnScene;
-    this.returnPoint = entry.returnPoint;
-    this.returnToCup = entry.returnToCup;
     this.trailKey =
       (entry.trail ?? new URLSearchParams(globalThis.location.search).get('trail')) === 'crystal'
         ? 'crystal'
@@ -260,18 +253,9 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     this.duck = false;
   }
   private leave(): void {
-    if (this.returnPoint) {
-      const position = { x: this.returnPoint.x, y: this.returnPoint.y + 76 };
-      if (this.returnScene === 'RainbowRunEntryScene') setRainbowRunHubPlayerSpawn(position);
-      if (this.returnScene === 'CrystalCupEntryScene') setCrystalCupHubPlayerSpawn(position);
-    }
-    this.returnToCup?.();
-    this.scene.start(
-      this.returnScene ?? 'TitleScene',
-      this.returnToCup && this.returnScene === 'RainbowRunEntryScene'
-        ? { clubhouse: true }
-        : undefined,
-    );
+    if (this.returnScene)
+      setRaceGateReturnSpawn(RIDER_CUP_EVENT_IDS[this.trailKey], this.returnScene);
+    this.scene.start(this.returnScene ?? 'TitleScene', {});
   }
 
   private steer(direction: -1 | 1): void {
@@ -291,7 +275,10 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     const result = recordCupTrail(save, this.trailKey, this.run.collected.length);
     if (result.save !== save) saveService.save(result.save);
     const cup = RACE_HUB_CUPS[this.trailKey];
-    if (result.trophyItemId) return `\n🏆 You won the ${cup.title}!`;
+    if (result.trophyItemId) {
+      showRaceCupVictories(this, result.save, [this.trailKey], () => {});
+      return `\n🏆 You won the ${cup.title}!`;
+    }
     if (getRainbowCupPoints(result.save, this.trailKey).complete) {
       return '\nSee the podium at the Cup board.';
     }
@@ -347,11 +334,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       const actions = [
         { label: retryLabel, press: () => this.start(), name: 'rider-result-retry' },
         {
-          label: this.returnToCup
-            ? 'Back to Cup'
-            : this.returnScene
-              ? 'Back to Race Hub'
-              : 'Back to Home',
+          label: this.returnScene ? 'Back to Race Hub' : 'Back to Home',
           press: () => this.leave(),
           name: 'rider-result-return',
         },

@@ -85,13 +85,13 @@ test('Meadow Ribbon Trail points a new player to Nova before offering a ride', a
   await waitForNamedObject(page, MEADOW_HUB, 'r6.5-wp12-race-entry:meadow-rider-trial');
   await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
   await setArcadeSpritePosition(page, MEADOW_HUB, 'world-player-unicorn', x, y);
+  await page.keyboard.press('KeyE', { delay: 120 });
   await expect
     .poll(async () => {
       const hub = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === MEADOW_HUB);
       return hub?.objects.some(({ text, visible }) => visible && text?.includes('Talk to Nova'));
     })
     .toBe(true);
-  await page.keyboard.press('KeyE', { delay: 120 });
   const snapshot = await getDiagnosticSnapshot(page);
   expect(snapshot.activeScenes).toContain(MEADOW_HUB);
   expect(snapshot.activeScenes).not.toContain(RIDER);
@@ -210,8 +210,19 @@ test('a perfect Meadow trail awards the Cup and returns to its hub gate', async 
   } finally {
     await page.keyboard.up('ArrowDown');
   }
+  await waitForNamedObject(page, RIDER, 'race-cup-victory');
+  await waitForNamedObject(page, RIDER, 'race-cup-victory-trophy');
+  await waitForNamedObject(page, RIDER, 'race-cup-victory-medallist:You');
+  await expect
+    .poll(async () => {
+      const race = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+      return race?.objects.find(({ name }) => name === 'race-cup-victory-continue')?.interactive;
+    })
+    .toBe(true);
+  await clickNamedObject(page, RIDER, 'race-cup-victory-continue');
   await waitForNamedObject(page, RIDER, 'rider-clear');
   const race = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  expect(race?.objects.some(({ name }) => name === 'race-cup-victory')).toBe(false);
   expect(race?.objects.find(({ name }) => name === 'rider-sparkles')?.text).toBe('✦ 4 / 4');
   await expectResultActions(page, 'return');
 
