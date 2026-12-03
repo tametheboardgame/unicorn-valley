@@ -56,12 +56,8 @@ const SETTINGS_SECTIONS: readonly SettingsSectionDefinition[] = [
     kinds: ['music', 'music-track', 'music-volume'],
   },
   {
-    title: 'Ambience',
-    kinds: ['ambience', 'ambience-volume'],
-  },
-  {
-    title: 'Sound effects',
-    kinds: ['sfx', 'sfx-volume'],
+    title: 'Ambience and effects',
+    kinds: ['ambience', 'ambience-volume', 'sfx', 'sfx-volume'],
   },
   {
     title: 'Accessibility',
