@@ -445,7 +445,7 @@ export class R65RaceExpansionWorldManager {
       gameId: MINI_GAME_IDS.rainbowRunRacing,
       source: 'world',
       variantId: RIDER_CUP_EVENT_IDS[trail],
-      returnTarget: { sceneKey: originSceneKey, mode: 'start' },
+      returnTarget: { sceneKey: originSceneKey, mode: 'start', payload: {} },
       worldContext: { locationId: originSceneKey, interactionId: 'interaction:race-entry:trail' },
     }).catch(() => {
       if (scene.scene.isActive())

@@ -66,17 +66,48 @@ async function continueAdventure(page: Page): Promise<void> {
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
 }
 
-async function launchMeadowTrial(page: Page, save = createDefaultSave()): Promise<void> {
+async function openMeadowCup(page: Page): Promise<void> {
+  const activateAt = async ({ x, y }: { x: number; y: number }, label: string) => {
+    await setArcadeSpritePosition(page, MEADOW_HUB, 'world-player-unicorn', x, y);
+    await expect
+      .poll(async () => {
+        const { scenes } = await getDiagnosticSnapshot(page);
+        return scenes
+          .find(({ key }) => key === MEADOW_HUB)
+          ?.objects.find(({ name, visible }) => name === 'exploration-tablet-hint' && visible)
+          ?.text;
+      })
+      .toBe(label);
+    await page.keyboard.press('KeyE', { delay: 120 });
+  };
+  await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
+  await activateAt(RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach, 'Rainbow Run Clubhouse');
+  await waitForNamedObject(page, MEADOW_HUB, 'rainbow-run-clubhouse:interior');
+  const { x, y } = RAINBOW_RUN_CLUBHOUSE.records;
+  await activateAt({ x, y: y + 30 }, 'Rainbow Meadow Cup');
+  await waitForNamedObject(page, MEADOW_HUB, 'r6.5-wp12-rainbow-cup-overlay');
+}
+
+async function launchMeadowTrial(
+  page: Page,
+  save = createDefaultSave(),
+  entry: 'gate' | 'board' = 'gate',
+): Promise<void> {
   save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
   save.profile.currentLocationId = RAINBOW_RUN_HUB_LOCATION_ID;
   await seedAdventure(page, save);
   await page.goto('/?diagnostics=1');
   await continueAdventure(page);
-  const { x, y } = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.meadowTrial;
-  await waitForNamedObject(page, MEADOW_HUB, 'r6.5-wp12-race-entry:meadow-rider-trial');
-  await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
-  await setArcadeSpritePosition(page, MEADOW_HUB, 'world-player-unicorn', x, y);
-  await page.keyboard.press('KeyE', { delay: 120 });
+  if (entry === 'board') {
+    await openMeadowCup(page);
+    await clickNamedObject(page, MEADOW_HUB, `rainbow-cup-race:${RIDER_CUP_EVENT_IDS.meadow}`);
+  } else {
+    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.meadowTrial;
+    await waitForNamedObject(page, MEADOW_HUB, 'r6.5-wp12-race-entry:meadow-rider-trial');
+    await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
+    await setArcadeSpritePosition(page, MEADOW_HUB, 'world-player-unicorn', x, y);
+    await page.keyboard.press('KeyE', { delay: 120 });
+  }
   await waitForNamedObject(page, RIDER, 'rider-notice');
 }
 
@@ -247,7 +278,7 @@ test('an ordinary perfect trail still offers the hub as the main result action',
   await expectResultActions(page, 'return');
 });
 
-test('a Meadow Cup win plays the ceremony and returns automatically to the trail gate', async ({
+test('a Meadow trail Cup win from the clubhouse board returns automatically to the outdoor gate', async ({
   page,
 }) => {
   test.setTimeout(60_000);
@@ -266,7 +297,7 @@ test('a Meadow Cup win plays the ceremony and returns automatically to the trail
   );
   save = recordCupRace(save, 'meadow', SUNRISE_SPRINT_RACE_ID, order).save;
   save = recordCupRace(save, 'meadow', PETAL_PARADE_RACE_ID, order).save;
-  await launchMeadowTrial(page, save);
+  await launchMeadowTrial(page, save, 'board');
   await ridePerfectMeadowTrail(page);
   await waitForNamedObject(page, RIDER, 'race-cup-victory');
   await waitForNamedObject(page, RIDER, 'race-cup-victory-trophy');
@@ -283,10 +314,11 @@ test('a Meadow Cup win plays the ceremony and returns automatically to the trail
 
   const { x, y } = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.meadowTrial;
   await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
+  await waitForNamedObject(page, MEADOW_HUB, 'r6.5-wp12-race-entry:meadow-rider-trial');
   const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === MEADOW_HUB);
   const player = scene?.objects.find(({ name }) => name === 'world-player-unicorn');
   expect(player?.x).toBeCloseTo(x, 0);
-  expect(player?.y).toBeGreaterThan(y);
+  expect(player?.y).toBeCloseTo(y + 76, 0);
 
   const saved = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
@@ -296,20 +328,7 @@ test('a Meadow Cup win plays the ceremony and returns automatically to the trail
   expect(getCupTrailBestScore(saved, 'meadow')).toBe(4);
   await page.reload();
   await continueAdventure(page);
-  await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
-  const entrance = RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach;
-  await setArcadeSpritePosition(page, MEADOW_HUB, 'world-player-unicorn', entrance.x, entrance.y);
-  await page.keyboard.press('KeyE', { delay: 120 });
-  await waitForNamedObject(page, MEADOW_HUB, 'rainbow-run-clubhouse:interior');
-  const records = RAINBOW_RUN_CLUBHOUSE.records;
-  await setArcadeSpritePosition(
-    page,
-    MEADOW_HUB,
-    'world-player-unicorn',
-    records.x,
-    records.y + 30,
-  );
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await openMeadowCup(page);
   await waitForNamedObject(page, MEADOW_HUB, 'rainbow-cup-podium:You');
   const hub = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === MEADOW_HUB);
   expect(hub?.objects.find(({ name }) => name === 'rainbow-cup-points:You')?.text).toBe('1.  You');
