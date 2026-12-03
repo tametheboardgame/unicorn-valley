@@ -1,24 +1,23 @@
 import Phaser from 'phaser';
-import { ensureSceneRegistered } from './SceneManifest';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
-import { resolveContinueDestination } from '../save/ContinueLocation';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { resolveContinueDestination } from '../save/ContinueLocation';
 import { AudioSettingsPanel } from '../ui/AudioSettingsPanel';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { createUiActionHitTarget, drawUiPanel, drawUiPanelShadow } from '../ui/UiPrimitives';
-import { UI_COLOURS, UI_FONT, setButtonEnabled } from '../ui/uiTheme';
+import { setButtonEnabled, UI_COLOURS, UI_FONT } from '../ui/uiTheme';
 import { resetMoonflowerGladePlayerSpawn } from '../world/MoonflowerGladeMap';
+import { ensureSceneRegistered } from './SceneManifest';
 
-const BUILD_LABEL = 'v0.1.0 • R6-WP6.11';
-const MENU_X = 955;
-const MENU_WIDTH = 430;
+const MENU_X = 1000;
+const MENU_WIDTH = 410;
 const MENU_BUTTON_WIDTH = 342;
 const MENU_BUTTON_HEIGHT = 58;
-const MENU_BUTTON_GAP = 14;
+const MENU_BUTTON_GAP = 11;
 const MENU_BUTTON_STEP = MENU_BUTTON_HEIGHT + MENU_BUTTON_GAP;
 const MENU_PANEL_BASE_HEIGHT = 270;
 const MENU_PANEL_DEPTH = 13;
@@ -83,7 +82,6 @@ export class TitleScene extends Phaser.Scene {
     this.continueStatus = continueDestination.status;
 
     this.cameras.main.setBackgroundColor('#49376f');
-    this.createBuildInfo();
     this.createMenu();
     this.settingsPanel = new AudioSettingsPanel(this, false);
 
@@ -124,21 +122,6 @@ export class TitleScene extends Phaser.Scene {
     }
   }
 
-  private createBuildInfo(): void {
-    this.add
-      .text(24, GAME_HEIGHT - 18, BUILD_LABEL, {
-        color: '#f4eef8',
-        fontFamily: UI_FONT,
-        fontSize: '11px',
-        backgroundColor: '#30254566',
-        padding: { x: 7, y: 3 },
-      })
-      .setName('title-build-info')
-      .setOrigin(0, 1)
-      .setAlpha(0.82)
-      .setDepth(20);
-  }
-
   private createMenu(): void {
     const actionCount = this.getMenuActionCount();
     const panelHeight = MENU_PANEL_BASE_HEIGHT + (actionCount - 1) * MENU_BUTTON_STEP;
@@ -164,12 +147,10 @@ export class TitleScene extends Phaser.Scene {
       stroke: UI_COLOURS.ribbonStrong,
       lineWidth: UI_DESIGN_TOKENS.border.strongPx,
       radius: UI_DESIGN_TOKENS.radius.panelPx,
-      alpha: 0.97,
+      alpha: 0.96,
     });
-    panel.fillStyle(UI_COLOURS.parchment, 0.42);
-    panel.fillRoundedRect(MENU_X - MENU_WIDTH / 2 + 12, panelTop + 12, MENU_WIDTH - 24, 88, 22);
-    panel.fillStyle(UI_COLOURS.white, 0.2);
-    panel.fillRoundedRect(MENU_X - MENU_WIDTH / 2 + 22, panelTop + 20, MENU_WIDTH - 44, 11, 6);
+    panel.lineStyle(2, UI_COLOURS.ribbon, 0.75);
+    panel.lineBetween(MENU_X - 136, panelTop + 104, MENU_X + 136, panelTop + 104);
 
     const heading =
       this.storageUnavailable || this.unsupportedSaveVersion
@@ -181,7 +162,7 @@ export class TitleScene extends Phaser.Scene {
       .text(MENU_X, panelTop + 39, heading, {
         color: UI_COLOURS.ink,
         fontFamily: UI_FONT,
-        fontSize: this.hasCreatedUnicorn ? '28px' : '25px',
+        fontSize: this.hasCreatedUnicorn ? '30px' : '25px',
         fontStyle: 'bold',
         align: 'center',
       })
@@ -194,8 +175,8 @@ export class TitleScene extends Phaser.Scene {
       : this.unsupportedSaveVersion
         ? 'Your save was made by a newer version.'
         : this.hasCreatedUnicorn
-          ? 'Your valley is ready when you are.'
-          : 'Make a unicorn and begin your adventure.';
+          ? 'Pick up where you left off.'
+          : 'Create your own unicorn to begin.';
     this.add
       .text(MENU_X, panelTop + 79, menuSubtitle, {
         color: UI_COLOURS.softInk,
@@ -275,7 +256,7 @@ export class TitleScene extends Phaser.Scene {
       nextY += MENU_BUTTON_STEP;
     }
 
-    this.createMenuButton(nextY, 'Settings', 'settings', UI_COLOURS.mint, () => {
+    this.createMenuButton(nextY, 'Settings', 'settings', UI_COLOURS.lavender, () => {
       void this.settingsPanel?.openSettings();
     });
 

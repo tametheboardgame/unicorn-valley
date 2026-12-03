@@ -75,9 +75,9 @@ export class ExplorationChrome {
       return;
     }
 
-    const titleX = 1044;
+    const titleX = 1007;
     const titleY = 52;
-    const titleWidth = 370;
+    const titleWidth = 324;
     const titleHeight = 62;
     const titleShadow = createFixedGraphics(scene, 'exploration-location-title-shadow', 123);
     drawPanelShadow(titleShadow, titleX, titleY, titleWidth, titleHeight, 28, 5, 6, 0.18);
@@ -99,7 +99,7 @@ export class ExplorationChrome {
       .setScrollFactor(0)
       .setDepth(124);
     const locationIcon = createFixedGraphics(scene, 'exploration-location-icon', 126);
-    drawConceptIcon(locationIcon, 'location', titleX - 140, titleY, 0.9, CONCEPT_UI.purpleDeep);
+    drawConceptIcon(locationIcon, 'location', titleX - 126, titleY, 0.82, CONCEPT_UI.purpleDeep);
     this.titleText = scene.add
       .text(titleX + 22, titleY, locationTitle, {
         color: '#4b2b66',
@@ -107,7 +107,7 @@ export class ExplorationChrome {
         fontSize: '19px',
         fontStyle: 'bold',
         align: 'center',
-        wordWrap: { width: 270 },
+        wordWrap: { width: 234 },
       })
       .setName('exploration-location-title')
       .setOrigin(0.5)

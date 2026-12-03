@@ -1,9 +1,10 @@
-import Phaser from 'phaser';
+import type Phaser from 'phaser';
 import type { SupportingResidentDefinition } from '../population/AmbientPopulationTypes';
 import {
   createSupportingResidentRoleSprite,
   createSupportingResidentSprite,
 } from '../population/SupportingResidentArt';
+import { createResidentNameTag } from '../ui/CharacterNameTag';
 import { worldDepthForY } from '../world/WorldDepth';
 
 export type VillageInteriorRoleAccessory = 'chef-hat' | 'apron' | 'satchel' | 'monocle';
@@ -52,6 +53,8 @@ export function createVillageInteriorResidentPresentation(
     }
     objects.push(...createRoleAccessory(scene, accessory));
   }
+
+  objects.push(createResidentNameTag(scene, resident.name, -size.height / 2 - 6));
 
   const container = scene.add
     .container(options.x, options.y, objects)

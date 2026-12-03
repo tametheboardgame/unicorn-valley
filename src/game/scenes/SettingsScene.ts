@@ -1,15 +1,16 @@
 import Phaser from 'phaser';
 import {
-  getBrowserAccessibilitySettingsStore,
   type AccessibilitySettings,
+  getBrowserAccessibilitySettingsStore,
 } from '../accessibility/AccessibilitySettings';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
 import { getBrowserMagicalWeatherService } from '../atmosphere/MagicalWeatherService';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { closeExplorationModal } from '../interaction/InteractionModalState';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { describeGameSetting, type GameSettingKind } from '../settings/GameSettingsModel';
-import { closeExplorationModal } from '../interaction/InteractionModalState';
+import { TouchSettingsPanel, usesTouchSettings } from '../ui/TouchSettingsPanel';
 import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
 
 interface SettingsSceneData {
@@ -52,7 +53,11 @@ const SETTINGS_SECTIONS: readonly SettingsSectionDefinition[] = [
   },
   {
     title: 'Music',
-    kinds: ['music', 'music-track', 'music-volume', 'ambience', 'ambience-volume'],
+    kinds: ['music', 'music-track', 'music-volume'],
+  },
+  {
+    title: 'Ambience',
+    kinds: ['ambience', 'ambience-volume'],
   },
   {
     title: 'Sound effects',
@@ -134,6 +139,8 @@ export class SettingsScene extends Phaser.Scene {
   private unsubscribeAccessibility: (() => void) | null = null;
   private unsubscribeAtmosphericTime: (() => void) | null = null;
   private unsubscribeWeather: (() => void) | null = null;
+  private unsubscribeAudio: (() => void) | null = null;
+  private touchSettings: TouchSettingsPanel<SettingsRowKind> | null = null;
 
   public constructor() {
     super('SettingsScene');
@@ -163,6 +170,14 @@ export class SettingsScene extends Phaser.Scene {
     this.createScrollbar();
     this.createViewportGuards();
     this.createFixedChrome();
+    this.touchSettings = new TouchSettingsPanel({
+      sections: SETTINGS_SECTIONS,
+      describe: (kind) => this.getRowPresentation(kind),
+      readAudio: () => this.audio.getSettings(),
+      updateAudio: (patch) => this.audio.updateSettings(patch),
+      activate: (kind) => void this.toggleSetting(kind),
+      close: () => this.closeSettings(),
+    });
 
     this.input.keyboard?.on('keydown-UP', this.selectPrevious, this);
     this.input.keyboard?.on('keydown-DOWN', this.selectNext, this);
@@ -179,11 +194,16 @@ export class SettingsScene extends Phaser.Scene {
     this.unsubscribeAccessibility = this.accessibility.subscribe(() => this.refresh());
     this.unsubscribeAtmosphericTime = this.atmosphericTime.subscribe(() => this.refresh());
     this.unsubscribeWeather = this.magicalWeather.subscribe(() => this.refresh());
+    this.unsubscribeAudio = this.audio.subscribeSettings(() => this.refresh());
 
     this.setScrollOffset(0);
     this.refresh();
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.unsubscribeAudio?.();
+      this.unsubscribeAudio = null;
+      this.touchSettings?.destroy();
+      this.touchSettings = null;
       this.input.keyboard?.off('keydown-UP', this.selectPrevious, this);
       this.input.keyboard?.off('keydown-DOWN', this.selectNext, this);
       this.input.keyboard?.off('keydown-ENTER', this.activateSelected, this);
@@ -333,16 +353,16 @@ export class SettingsScene extends Phaser.Scene {
     const presentation = this.getRowPresentation(row.kind);
     const selected = this.rows[this.selectedIndex] === row;
     const fill = row.hovered
-      ? UI_COLOURS.cream
+      ? UI_COLOURS.parchment
       : presentation.enabled
-        ? UI_COLOURS.mint
+        ? UI_COLOURS.cream
         : UI_COLOURS.lavender;
     const stroke = selected
       ? UI_COLOURS.goldStrong
       : presentation.enabled
-        ? UI_COLOURS.mintStrong
+        ? UI_COLOURS.ribbon
         : UI_COLOURS.lavenderStrong;
-    const lineWidth = selected ? 5 : 3;
+    const lineWidth = selected ? 4 : 2;
 
     row.surface.clear();
     row.surface.fillStyle(UI_COLOURS.shadow, 0.11);
@@ -363,7 +383,7 @@ export class SettingsScene extends Phaser.Scene {
       row.height,
       ROW_RADIUS,
     );
-    row.surface.fillStyle(UI_COLOURS.white, 0.18);
+    row.surface.fillStyle(UI_COLOURS.white, 0.34);
     row.surface.fillRoundedRect(-ROW_WIDTH / 2 + 6, -row.height / 2 + 6, ROW_WIDTH - 12, 18, 14);
   }
 
@@ -461,7 +481,7 @@ export class SettingsScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(FIXED_CHROME_DEPTH + 5);
     this.add
-      .text(GAME_WIDTH / 2, 91, 'Make the valley comfortable for you.', {
+      .text(GAME_WIDTH / 2, 91, 'Sound, accessibility and the valley', {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
         fontSize: '17px',
@@ -567,6 +587,7 @@ export class SettingsScene extends Phaser.Scene {
   }
 
   private refresh(): void {
+    this.touchSettings?.refresh();
     this.maxScroll = Math.max(
       0,
       this.contentHeight -
@@ -588,6 +609,7 @@ export class SettingsScene extends Phaser.Scene {
   }
 
   private moveSelection(delta: -1 | 1): void {
+    if (usesTouchSettings()) return;
     const total = this.rows.length + 1;
     let next = this.selectedIndex;
     do {
@@ -717,6 +739,7 @@ export class SettingsScene extends Phaser.Scene {
   }
 
   private activateSelected(): void {
+    if (usesTouchSettings()) return;
     if (this.selectedIndex === this.rows.length) {
       this.closeSettings();
       return;

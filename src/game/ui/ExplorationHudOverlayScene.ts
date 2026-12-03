@@ -1,17 +1,17 @@
 import Phaser from 'phaser';
 import {
-  CONCEPT_UI,
-  createFixedGraphics,
-  drawConceptIcon,
-  drawPanelShadow,
-  drawRoundedPanel,
-  type ConceptIcon,
-} from './ConceptUi';
-import {
   EXPLORATION_MODAL_SCENE_KEYS,
   isInteractionActivationSuppressed,
   isInteractionModalActive,
 } from '../interaction/InteractionModalState';
+import {
+  CONCEPT_UI,
+  type ConceptIcon,
+  createFixedGraphics,
+  drawConceptIcon,
+  drawPanelShadow,
+  drawRoundedPanel,
+} from './ConceptUi';
 import { supportsExplorationShell } from './ExplorationShellConfig';
 import { UI_FONT } from './uiTheme';
 
@@ -121,7 +121,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
 
   private createNavigation(): void {
     const navShadow = createFixedGraphics(this, 'exploration-hud-overlay-nav-shadow', 10);
-    drawPanelShadow(navShadow, 278, 52, 524, 80, 28, 7, 8, 0.2);
+    drawPanelShadow(navShadow, 278, 52, 524, 80, 24, 4, 5, 0.16);
     const navSurface = createFixedGraphics(this, 'exploration-hud-overlay-nav-surface', 11);
     drawRoundedPanel(
       navSurface,
@@ -129,7 +129,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       52,
       524,
       80,
-      28,
+      24,
       CONCEPT_UI.cream,
       CONCEPT_UI.lavenderLine,
       4,
@@ -265,9 +265,9 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
   }
 
   private createLocation(): void {
-    const x = 1044;
+    const x = 1007;
     const y = 52;
-    const width = 370;
+    const width = 324;
     const height = 62;
     const shadow = createFixedGraphics(this, 'exploration-hud-overlay-location-shadow', 10);
     drawPanelShadow(shadow, x, y, width, height, 28, 5, 6, 0.18);
@@ -288,7 +288,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       .setName('exploration-hud-overlay-location-panel')
       .setDepth(13);
     const icon = createFixedGraphics(this, 'exploration-hud-overlay-location-icon', 14);
-    drawConceptIcon(icon, 'location', x - 140, y, 0.9, CONCEPT_UI.purpleDeep);
+    drawConceptIcon(icon, 'location', x - 126, y, 0.82, CONCEPT_UI.purpleDeep);
     this.locationLabel = this.add
       .text(x + 22, y, '', {
         color: '#4b2b66',
@@ -296,7 +296,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
         fontSize: '19px',
         fontStyle: 'bold',
         align: 'center',
-        wordWrap: { width: 270 },
+        wordWrap: { width: 234 },
       })
       .setName('exploration-hud-overlay-location-label')
       .setOrigin(0.5)

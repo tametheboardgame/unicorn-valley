@@ -3,14 +3,8 @@ import type Phaser from 'phaser';
 import { MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { CanvasDomOverlayBridge, type CanvasDomOverlayPlacement } from './CanvasDomOverlayBridge';
+import { SETTINGS_VOLUMES, usesTouchSettings } from './TouchSettingsPanel';
 import { UI_DESIGN_TOKENS } from './UiDesignSystem';
-
-const VOLUMES = [
-  ['master', 'masterVolume', 'All sound'],
-  ['music', 'musicVolume', 'Music volume'],
-  ['ambience', 'ambienceVolume', 'Ambience volume'],
-  ['sfx', 'sfxVolume', 'Effects volume'],
-] as const;
 
 const CONTROL_X = 640 - 245;
 const CONTROL_WIDTH = 490;
@@ -44,7 +38,8 @@ export function getSettingsAudioControlsManager(game: Phaser.Game): void {
   if (INSTALLED.has(game)) return;
   INSTALLED.add(game);
 
-  const host = document.getElementById('game-container')!;
+  const host = document.getElementById('game-container');
+  if (!host) return;
   applyDesignTokens(host);
   const audio = getVerticalSliceAudio();
   const bridge = new CanvasDomOverlayBridge(game, host);
@@ -59,7 +54,7 @@ export function getSettingsAudioControlsManager(game: Phaser.Game): void {
     visible: boolean,
     containInViewport = false,
   ): CanvasDomOverlayPlacement | null => {
-    if (!target || !visible) return null;
+    if (!target || !visible || usesTouchSettings()) return null;
     return {
       x: CONTROL_X,
       y: target.y + 1,
@@ -76,13 +71,13 @@ export function getSettingsAudioControlsManager(game: Phaser.Game): void {
     };
   };
 
-  for (const [kind, key, label] of VOLUMES) {
+  for (const [kind, key, label] of SETTINGS_VOLUMES) {
     const input = document.createElement('input');
     input.type = 'range';
     input.min = '0';
     input.max = '1';
     input.step = '.01';
-    input.ariaLabel = label;
+    input.ariaLabel = kind === 'master' ? 'All sound' : label;
     input.className = 'settings-audio-control settings-audio-slider';
     input.oninput = () => audio.updateSettings({ [key]: +input.value });
 

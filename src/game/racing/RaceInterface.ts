@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
+import { createGlossPlate as createRacePlate } from '../ui/UiGlossPlate';
 import {
   createUiActionHitTarget,
   createUiText,
@@ -9,14 +10,11 @@ import {
   drawUiPanelShadow,
 } from '../ui/UiPrimitives';
 
-const PALETTES = {
-  purple: { fill: 0x64388a, edge: 0xe2beff, light: 0xd39df6 },
-  gold: { fill: 0xffd47e, edge: 0xfff0c6, light: 0xfffbdd },
-  pearl: { fill: 0xfff8ee, edge: 0xe7c9f1, light: 0xffffff },
-  plum: { fill: 0x3b234e, edge: 0xd8b4ee, light: 0xc396e0 },
-} as const;
-
-type RaceTone = keyof typeof PALETTES;
+export {
+  createCharacterNameTag as createRaceNameTag,
+  positionCharacterNameTag as positionRaceNameTag,
+} from '../ui/CharacterNameTag';
+export { createRacePlate };
 
 export const RACE_JUMP_TARGET = 'r6-wp6.18h:canvas-jump-target';
 export const RACE_JUMP_PLATE = 'r6-wp6.18h:canvas-jump-shadow';
@@ -26,33 +24,6 @@ export const RACE_CUP_VICTORY_ACTIVE = 'race-cup-victory-active';
 export const RACE_PROGRESS_WIDTH = 360;
 export const RACE_RACER_DISPLAY = { width: 138, height: 112, originY: 0.82 } as const;
 const HUD_DEPTH = 100;
-
-export function createRacePlate(
-  scene: Phaser.Scene,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  tone: RaceTone,
-  radius = Math.min(30, height / 2),
-): Phaser.GameObjects.Container {
-  const { fill, edge, light } = PALETTES[tone];
-  const graphics = scene.add.graphics();
-  drawUiPanelShadow(graphics, 0, 0, width, height, radius, {
-    offsetX: 0,
-    offsetY: 5,
-    alpha: 0.3,
-  });
-  drawUiPanel(graphics, 0, 0, width, height, { fill, stroke: edge, lineWidth: 2, radius });
-  graphics.fillStyle(light, 0.21);
-  graphics.fillRoundedRect(-width / 2 + 5, -height / 2 + 5, width - 10, height / 2 - 4, {
-    tl: radius - 5,
-    tr: radius - 5,
-    bl: 5,
-    br: 5,
-  });
-  return scene.add.container(x, y, [graphics]).setSize(width, height);
-}
 
 export function raceRacerDepth(laneOffset: number): number {
   return 30 + laneOffset / 10;
@@ -109,40 +80,6 @@ export function createRaceJumpMarker(scene: Phaser.Scene, x: number, y: number):
       fontStyle: 'bold',
     }).setOrigin(0.5),
   );
-}
-
-export function createRaceNameTag(
-  scene: Phaser.Scene,
-  x: number,
-  y: number,
-  name: string,
-  accent: number,
-  depth: number,
-): { label: Phaser.GameObjects.Text; plate: Phaser.GameObjects.Container } {
-  const label = createUiText(scene, x, y, name, {
-    color: UI_DESIGN_TOKENS.colour.creamText,
-    fontSize: '15px',
-    fontStyle: 'bold',
-  })
-    .setOrigin(0.5, 1)
-    .setDepth(depth);
-  const width = Math.max(label.width + 38, 58);
-  const plate = createRacePlate(scene, x, y - 10, width, 26, 'plum', 13).setDepth(depth - 0.1);
-  const accentMark = scene.add.graphics();
-  accentMark.fillStyle(accent, 1);
-  accentMark.fillCircle(-width / 2 + 12, 0, 3.5);
-  accentMark.fillTriangle(-4, 12, 4, 12, 0, 17);
-  plate.add(accentMark);
-  return { label, plate };
-}
-
-export function positionRaceNameTag(
-  tag: ReturnType<typeof createRaceNameTag>,
-  x: number,
-  y: number,
-): void {
-  tag.plate.setPosition(x, y - 10);
-  tag.label.setPosition(x, y);
 }
 
 export function createRaceSparkleCounter(

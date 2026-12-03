@@ -127,3 +127,133 @@
     forced-color-adjust: auto;
   }
 }
+
+.touch-settings[hidden],
+.touch-settings [hidden] {
+  display: none;
+}
+
+.touch-settings {
+  position: absolute;
+  z-index: 1030;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  background: #faf3ff;
+  color: #432950;
+}
+
+.touch-settings header {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) max(78px, calc(env(safe-area-inset-right) + 72px))
+    10px max(16px, env(safe-area-inset-left));
+  border-bottom: 2px solid #dec5ec;
+  background: #fffaf1;
+}
+
+.touch-settings h1,
+.touch-settings h2 {
+  margin: 0;
+}
+
+.touch-settings h1 {
+  font-size: clamp(24px, 4.5vw, 34px);
+}
+
+.touch-settings h2 {
+  padding-inline: 4px;
+  color: #644477;
+  font-size: 1.1rem;
+}
+
+.touch-settings-content {
+  width: min(100%, 960px);
+  margin-inline: auto;
+  padding: 16px max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.touch-settings-content section {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #dec5ec;
+  border-radius: 18px;
+  background: #f1e5f8;
+}
+
+.touch-settings button,
+.touch-settings label {
+  min-height: 48px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 2px solid #dac0e8;
+  border-radius: 12px;
+  background: #fffaf1;
+  color: inherit;
+  font:
+    700 1rem system-ui,
+    sans-serif;
+  text-align: start;
+}
+
+.touch-settings button:focus-visible,
+.touch-settings input:focus-visible,
+.touch-settings select:focus-visible {
+  outline: 3px solid #8758a1;
+  outline-offset: 2px;
+}
+
+.touch-settings .touch-settings-done {
+  min-width: 84px;
+  border-color: #c89b43;
+  background: #ffdf93;
+  text-align: center;
+}
+
+.touch-settings .touch-setting-enabled {
+  border-color: #a775c4;
+  background: #fbf3ff;
+}
+
+.touch-settings label {
+  display: grid;
+  padding-bottom: 2px;
+}
+
+.touch-settings label input,
+.touch-settings label select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  accent-color: #8154a6;
+}
+
+.touch-settings label select {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+@media (min-width: 640px) {
+  .touch-settings-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

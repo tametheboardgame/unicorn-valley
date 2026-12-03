@@ -8,7 +8,8 @@
   display: none;
 }
 
-@media (pointer: coarse) and (max-width: 900px) {
+@media (pointer: coarse) and (max-width: 900px),
+  (pointer: coarse) and (max-width: 1199px) and (orientation: portrait) {
   .title-portrait-controls {
     position: fixed;
     z-index: 950;
@@ -24,7 +25,7 @@
     background-color: #4b356f;
     background-image:
       linear-gradient(180deg, rgb(74 48 91 / 5%) 0%, rgb(41 28 55 / 15%) 100%),
-      url("/assets/title/wp19f-title-landscape.webp");
+      url("/assets/title/moonflower-twilight-landscape.webp");
     background-position: center center;
     background-size: cover;
     color: #4f3a5d;
@@ -49,7 +50,7 @@
     --sparkle-size: 17px;
 
     position: absolute;
-    top: -8vh;
+    top: var(--sparkle-rest-y);
     left: var(--sparkle-x);
     color: rgb(255 250 218 / 78%);
     font-family: Georgia, serif;
@@ -57,7 +58,7 @@
     line-height: 1;
     text-shadow: 0 0 8px rgb(255 243 184 / 70%);
     opacity: 0;
-    animation: title-portrait-sparkle-fall var(--sparkle-duration) linear infinite;
+    animation: title-portrait-sparkle-drift var(--sparkle-duration) ease-in-out infinite;
     animation-delay: var(--sparkle-delay);
   }
 
@@ -66,7 +67,8 @@
     z-index: 2;
     display: flex;
     box-sizing: border-box;
-    width: 100%;
+    width: min(100%, 1200px);
+    margin-inline: auto;
     min-height: calc(100dvh - 20px);
     align-items: center;
     justify-content: space-between;
@@ -85,7 +87,7 @@
   .title-portrait-card {
     position: relative;
     box-sizing: border-box;
-    width: min(45vw, 400px);
+    width: min(47vw, 410px);
     flex: 0 0 auto;
     padding: 14px;
     border: 3px solid rgb(185 125 204 / 94%);
@@ -130,7 +132,8 @@
 
   .title-portrait-actions {
     display: grid;
-    gap: 7px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .title-portrait-button {
@@ -160,6 +163,7 @@
   }
 
   .title-portrait-button.title-portrait-primary {
+    grid-column: 1 / -1;
     border-color: #d6b35f;
     background: linear-gradient(180deg, rgb(255 255 255 / 34%), rgb(255 255 255 / 5%)), #ffe6a6;
   }
@@ -175,6 +179,7 @@
   }
 
   .title-portrait-button.title-portrait-warning {
+    grid-column: 1 / -1;
     border-color: #e99ab7;
     background: linear-gradient(180deg, rgb(255 255 255 / 34%), rgb(255 255 255 / 5%)), #ffdbe8;
   }
@@ -226,13 +231,13 @@
   }
 }
 
-@media (pointer: coarse) and (max-width: 900px) and (orientation: portrait) {
+@media (pointer: coarse) and (max-width: 1199px) and (orientation: portrait) {
   .title-portrait-controls {
     padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
       max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     background-image:
       linear-gradient(180deg, rgb(74 48 91 / 5%) 0%, rgb(41 28 55 / 15%) 100%),
-      url("/assets/title/wp19f-title-portrait.webp");
+      url("/assets/title/moonflower-twilight-portrait.webp");
     background-position: center 48%;
   }
 
@@ -245,7 +250,7 @@
 
   .title-portrait-logo {
     width: min(88vw, 520px);
-    margin-top: clamp(4px, 1.8vh, 18px);
+    margin-top: clamp(32px, 6vh, 65px);
   }
 
   .title-portrait-card {
@@ -277,7 +282,7 @@
     min-height: 58px;
     padding: 10px 16px;
     border-radius: 18px;
-    font-size: clamp(17px, 4.8vw, 21px);
+    font-size: clamp(16px, 4.1vw, 20px);
     box-shadow:
       0 5px 0 rgb(75 54 88 / 15%),
       0 8px 15px rgb(47 29 67 / 12%),
@@ -306,24 +311,29 @@
   }
 }
 
-@keyframes title-portrait-sparkle-fall {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -6vh, 0) rotate(0deg) scale(0.78);
-  }
-
-  14% {
-    opacity: 0.68;
-  }
-
-  78% {
-    opacity: 0.42;
-  }
-
+@keyframes title-portrait-sparkle-drift {
+  0%,
   100% {
-    opacity: 0;
-    transform: translate3d(14px, 116vh, 0) rotate(145deg) scale(1.08);
+    opacity: 0.1;
+    transform: translate3d(0, 14px, 0) scale(0.72);
   }
+
+  45% {
+    opacity: 0.86;
+  }
+
+  65% {
+    transform: translate3d(20px, -36px, 0) scale(1.04);
+  }
+}
+
+.title-portrait-controls[data-reduced-motion] .title-portrait-logo,
+.title-portrait-controls[data-reduced-motion] .title-portrait-sparkle {
+  animation: none;
+}
+
+.title-portrait-controls[data-reduced-motion] .title-portrait-sparkle {
+  opacity: 0.42;
 }
 
 @media (prefers-reduced-motion: reduce) {

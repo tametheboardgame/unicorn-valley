@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 const SAVE_KEY = 'unicorn-valley.save';
 
@@ -221,6 +221,46 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
   test.describe('touch portrait', () => {
     test.use({ viewport: { width: 768, height: 1024 }, hasTouch: true });
 
+    test('the shared mute and tablet settings stay in sync across Continue and reload', async ({
+      page,
+    }) => {
+      await seedReturningSave(page);
+      await openTitle(page);
+      const mute = page.getByRole('button', { name: 'Mute game audio' });
+      await expect(mute).toHaveAttribute('aria-pressed', 'false');
+      await mute.tap();
+      await expect(mute).toHaveAttribute('aria-pressed', 'true');
+
+      await page.locator('[data-title-action="title-menu-settings"]').tap();
+      const settings = page.getByRole('dialog', { name: 'Settings' });
+      const sound = settings.getByRole('button', { name: 'All sound: Off' });
+      await expect(sound).toBeVisible();
+      await expect(settings.getByRole('slider', { name: 'All sound level' })).toBeVisible();
+      await sound.tap();
+      await expect(mute).toHaveAttribute('aria-pressed', 'false');
+      await settings.getByRole('button', { name: 'Reduced motion: Off' }).tap();
+      await settings.getByRole('button', { name: 'Done' }).tap();
+      await expect(page.locator('.title-portrait-controls')).toHaveAttribute(
+        'data-reduced-motion',
+        '',
+      );
+
+      await page.locator('[data-title-action="title-menu-continue"]').tap();
+      await expect
+        .poll(async () =>
+          (await snapshot(page)).scenes
+            .find(({ key }) => key === 'MoonflowerGladeScene')
+            ?.objects.some(
+              ({ name, text, effectiveVisible }) =>
+                name === 'unicorn-name-tag-label' && text === 'Starlight' && effectiveVisible,
+            ),
+        )
+        .toBe(true);
+      await mute.tap();
+      await page.reload();
+      await expect(mute).toHaveAttribute('aria-pressed', 'true');
+    });
+
     test('tablet portrait keeps the scenic art, real logo and intrinsic action card inside safe bounds', async ({
       page,
     }) => {
@@ -274,7 +314,7 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
       const backgroundImage = await controls.evaluate(
         (element) => getComputedStyle(element).backgroundImage,
       );
-      expect(backgroundImage).toContain('/assets/title/wp19f-title-landscape.webp');
+      expect(backgroundImage).toContain('/assets/title/moonflower-twilight-landscape.webp');
 
       const card = controls.locator('.title-portrait-card');
       const cardBounds = await card.boundingBox();
