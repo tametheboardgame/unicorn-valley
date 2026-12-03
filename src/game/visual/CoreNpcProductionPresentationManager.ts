@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { MARIGOLD_CHARACTER_ID } from '../../content/r4PicnicEvent';
 import { isPipIntroduced, PIP_POSITION } from '../intro/PipIntro';
+import { isJustGamesOpen } from '../minigames/MiniGameSession';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { SUPPORTING_RESIDENT_ART_LAYOUT } from '../population/SupportingResidentArt';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -74,7 +75,7 @@ export class CoreNpcProductionPresentationManager {
   }
 
   private update(): void {
-    if (this.presenceRefresh.shouldRun(Date.now())) {
+    if (!isJustGamesOpen(this.game.scene) && this.presenceRefresh.shouldRun(Date.now())) {
       this.refreshPresenceAuthority();
     }
     this.refreshPipWorld();

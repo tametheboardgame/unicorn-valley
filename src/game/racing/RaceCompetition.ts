@@ -39,9 +39,11 @@ export interface RaceStanding extends RaceParticipantSnapshot {
   place: number;
 }
 
+export const NOVA_RACER_ID = 'racer:nova';
+
 export const RAINBOW_RUN_NPC_RACERS = [
   {
-    id: 'racer:nova',
+    id: NOVA_RACER_ID,
     name: 'Nova',
     tint: 0xf09ad1,
     laneOffset: -34,

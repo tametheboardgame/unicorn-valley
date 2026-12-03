@@ -1,7 +1,13 @@
 import Phaser from 'phaser';
 import '../../raceMobileControls.css';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
-import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import {
+  RACE_CUP_VICTORY_ACTIVE,
+  RACE_JUMP_HINT,
+  RACE_JUMP_LABEL,
+  RACE_JUMP_PLATE,
+  RACE_JUMP_TARGET,
+} from '../racing/RaceInterface';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import type { NovaTutorialRaceScene } from '../scenes/NovaTutorialRaceScene';
 import type { RaceScene } from '../scenes/RaceScene';
@@ -10,9 +16,6 @@ import { browserHasRaceTouchCapability } from './RaceTouchCapability';
 
 const RACE_SCENE_KEYS = new Set(['RaceScene', 'NovaTutorialRaceScene']);
 const SYNC_INTERVAL_MS = 80;
-const JUMP_X = GAME_WIDTH - 128;
-const JUMP_Y = GAME_HEIGHT - 102;
-const CONTROL_PREFIX = 'r6-wp6.18h';
 const RUN_TOUCH_ZONE_NAME = 'race-run-touch-zone';
 
 interface VisibilityGameObject extends Phaser.GameObjects.GameObject {
@@ -47,49 +50,6 @@ function findNestedByName(
     }
   }
   return null;
-}
-
-function near(value: number, expected: number): boolean {
-  return Math.abs(value - expected) <= 2;
-}
-
-function nameRaceCanvasControls(scene: Phaser.Scene): void {
-  const namedJumpTarget = scene.children.getByName(`${CONTROL_PREFIX}:canvas-jump-target`);
-  if (!namedJumpTarget) {
-    const jumpTarget = scene.children.list.find(
-      (object) =>
-        object instanceof Phaser.GameObjects.Arc &&
-        near(object.x, JUMP_X) &&
-        near(object.y, JUMP_Y) &&
-        object.input?.enabled === true,
-    );
-    jumpTarget?.setName(`${CONTROL_PREFIX}:canvas-jump-target`);
-  }
-
-  const namedShadow = scene.children.getByName(`${CONTROL_PREFIX}:canvas-jump-shadow`);
-  if (!namedShadow) {
-    const shadow = scene.children.list.find(
-      (object) =>
-        object instanceof Phaser.GameObjects.Arc &&
-        near(object.x, JUMP_X + 5) &&
-        near(object.y, JUMP_Y + 7) &&
-        !object.input,
-    );
-    shadow?.setName(`${CONTROL_PREFIX}:canvas-jump-shadow`);
-  }
-
-  for (const [text, name] of [
-    ['JUMP', `${CONTROL_PREFIX}:canvas-jump-label`],
-    ['tap / SPACE', `${CONTROL_PREFIX}:canvas-jump-hint`],
-  ] as const) {
-    if (scene.children.getByName(name)) {
-      continue;
-    }
-    const target = scene.children.list.find(
-      (object) => object instanceof Phaser.GameObjects.Text && object.text === text,
-    );
-    target?.setName(name);
-  }
 }
 
 export class RaceMobileControlsManager {
@@ -235,7 +195,8 @@ export class RaceMobileControlsManager {
 
   private sync(): void {
     const scene = this.activeRaceScene() ?? this.pausedRaceScene;
-    const active = Boolean(scene && browserHasRaceTouchCapability());
+    const inCeremony = scene?.data.get(RACE_CUP_VICTORY_ACTIVE) === true;
+    const active = Boolean(scene && !inCeremony && browserHasRaceTouchCapability());
     const tabletMode = active && browserUsesLandscapeTabletPresentation();
 
     this.root.hidden = !active;
@@ -249,8 +210,7 @@ export class RaceMobileControlsManager {
       return;
     }
 
-    nameRaceCanvasControls(scene);
-    this.setCanvasControlsEnabled(scene, !active);
+    this.setCanvasControlsEnabled(scene, !active && !inCeremony);
     if (active) {
       this.syncHelpLabel(scene);
     } else {
@@ -279,20 +239,22 @@ export class RaceMobileControlsManager {
   }
 
   private currentRaceScene(): Phaser.Scene | null {
-    return this.activeRaceScene() ?? this.pausedRaceScene;
+    const scene = this.activeRaceScene() ?? this.pausedRaceScene;
+    return scene?.data.get(RACE_CUP_VICTORY_ACTIVE) === true ? null : scene;
   }
 
   private setCanvasControlsEnabled(scene: Phaser.Scene, enabled: boolean): void {
     for (const name of [
-      `${CONTROL_PREFIX}:canvas-jump-target`,
-      `${CONTROL_PREFIX}:canvas-jump-shadow`,
-      `${CONTROL_PREFIX}:canvas-jump-label`,
-      `${CONTROL_PREFIX}:canvas-jump-hint`,
+      RACE_JUMP_TARGET,
+      RACE_JUMP_PLATE,
+      RACE_JUMP_LABEL,
+      RACE_JUMP_HINT,
       'race-run-button',
       'race-run-label',
       'race-run-hint',
       RUN_TOUCH_ZONE_NAME,
       'race-assistance-control',
+      'race-canvas-back',
     ]) {
       const object = scene.children.getByName(name);
       if (object && canSetVisible(object)) {
@@ -301,9 +263,10 @@ export class RaceMobileControlsManager {
     }
 
     for (const object of [
-      scene.children.getByName(`${CONTROL_PREFIX}:canvas-jump-target`),
+      scene.children.getByName(RACE_JUMP_TARGET),
       scene.children.getByName(RUN_TOUCH_ZONE_NAME),
       findNestedByName(scene.children.list, 'race-assistance-toggle'),
+      scene.children.getByName('race-canvas-back'),
     ]) {
       if (object && hasInput(object) && object.input) {
         object.input.enabled = enabled;
@@ -322,15 +285,14 @@ export class RaceMobileControlsManager {
   }
 
   private jumpTarget(scene: Phaser.Scene): Phaser.GameObjects.GameObject | null {
-    nameRaceCanvasControls(scene);
-    return scene.children.getByName(`${CONTROL_PREFIX}:canvas-jump-target`);
+    return scene.children.getByName(RACE_JUMP_TARGET);
   }
 
   private pressRun(): void {
     if (this.runHeld || this.pausedRaceScene) {
       return;
     }
-    const scene = this.activeRaceScene();
+    const scene = this.currentRaceScene();
     const target = scene ? this.runTarget(scene) : null;
     if (!target) {
       return;
@@ -339,25 +301,28 @@ export class RaceMobileControlsManager {
     this.runHeld = true;
     this.runHeldTarget = target;
     this.runButton.classList.add('is-active');
+    target.once(Phaser.GameObjects.Events.DESTROY, this.releaseRun);
     void getVerticalSliceAudio().unlock();
     target.emit('pointerdown');
   }
 
-  private releaseRun(): void {
-    if (!this.runHeld && !this.runHeldTarget) {
+  private readonly releaseRun = (): void => {
+    const target = this.runHeldTarget;
+    if (!target) {
       return;
     }
     this.runHeld = false;
-    this.runButton.classList.remove('is-active');
-    this.runHeldTarget?.emit('pointerup');
     this.runHeldTarget = null;
-  }
+    this.runButton.classList.remove('is-active');
+    target.off(Phaser.GameObjects.Events.DESTROY, this.releaseRun);
+    target.emit('pointerup');
+  };
 
   private pressJump(): void {
     if (this.jumpHeld || this.pausedRaceScene) {
       return;
     }
-    const scene = this.activeRaceScene();
+    const scene = this.currentRaceScene();
     const target = scene ? this.jumpTarget(scene) : null;
     if (!target) {
       return;
@@ -366,19 +331,22 @@ export class RaceMobileControlsManager {
     this.jumpHeld = true;
     this.jumpHeldTarget = target;
     this.jumpButton.classList.add('is-active');
+    target.once(Phaser.GameObjects.Events.DESTROY, this.releaseJump);
     void getVerticalSliceAudio().unlock();
     target.emit('pointerdown');
   }
 
-  private releaseJump(): void {
-    if (!this.jumpHeld && !this.jumpHeldTarget) {
+  private readonly releaseJump = (): void => {
+    const target = this.jumpHeldTarget;
+    if (!target) {
       return;
     }
     this.jumpHeld = false;
-    this.jumpButton.classList.remove('is-active');
-    this.jumpHeldTarget?.emit('pointerup');
     this.jumpHeldTarget = null;
-  }
+    this.jumpButton.classList.remove('is-active');
+    target.off(Phaser.GameObjects.Events.DESTROY, this.releaseJump);
+    target.emit('pointerup');
+  };
 
   private toggleHelp(): void {
     const scene = this.currentRaceScene();
@@ -395,8 +363,8 @@ export class RaceMobileControlsManager {
   }
 
   private pauseRace(): void {
-    const scene = this.activeRaceScene();
-    if (!scene || !browserUsesLandscapeTabletPresentation()) {
+    const scene = this.currentRaceScene();
+    if (!scene || this.pausedRaceScene || !browserUsesLandscapeTabletPresentation()) {
       return;
     }
     this.releaseHeldControls();

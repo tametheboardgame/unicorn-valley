@@ -1,5 +1,6 @@
 import { COTTAGE_INTERIOR_LOCATION_ID } from '../world/CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID } from '../world/CrystalBrookMap';
+import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from '../world/SunbeamVillageMap';
@@ -87,6 +88,15 @@ const DESTINATIONS = new Map<string, ContinueDestination>([
       sceneKey: 'CrystalBrookScene',
       status: 'Your unicorn is waiting beside Crystal Brook.',
       lazyScene: false,
+    },
+  ],
+  [
+    CRYSTAL_CUP_HUB_LOCATION_ID,
+    {
+      locationId: CRYSTAL_CUP_HUB_LOCATION_ID,
+      sceneKey: 'CrystalCupEntryScene',
+      status: 'Your unicorn is waiting at Crystal Cup Raceway.',
+      lazyScene: true,
     },
   ],
   [

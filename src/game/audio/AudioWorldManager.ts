@@ -1,5 +1,9 @@
 import type Phaser from 'phaser';
-import { resolveInteractionSfxCue, resolveMusicContext } from '../../content/audioBindings';
+import {
+  RACE_MUSIC_ACTIVE,
+  resolveInteractionSfxCue,
+  resolveMusicContext,
+} from '../../content/audioBindings';
 import { gameEventBus } from '../events/GameEventBus';
 import { getVerticalSliceAudio, type VerticalSliceSfx } from './VerticalSliceAudio';
 
@@ -45,6 +49,7 @@ class AudioWorldManager {
 
   private update(): void {
     let musicSceneKey: string | undefined;
+    let raceActive = true;
     for (const scene of this.game.scene.getScenes(true)) {
       if (!scene) continue;
       if (!this.attachedScenes.has(scene)) {
@@ -52,11 +57,13 @@ class AudioWorldManager {
         scene.events.once('shutdown', () => this.attachedScenes.delete(scene));
         this.attachedScenes.add(scene);
       }
-      if (resolveMusicContext(scene.scene.key)) {
+      const context = resolveMusicContext(scene.scene.key);
+      if (context) {
         musicSceneKey = scene.scene.key;
+        raceActive = context !== 'race' || scene.data.get(RACE_MUSIC_ACTIVE) === true;
       }
     }
-    if (musicSceneKey) this.audio.enterScene(musicSceneKey);
+    if (musicSceneKey) this.audio.enterScene(musicSceneKey, raceActive);
   }
 
   private onGameObjectDown(

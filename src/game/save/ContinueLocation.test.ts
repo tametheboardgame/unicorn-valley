@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COTTAGE_INTERIOR_LOCATION_ID } from '../world/CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID } from '../world/CrystalBrookMap';
+import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
@@ -20,6 +21,7 @@ describe('continue-location contract', () => {
     [RAINBOW_MEADOW_LOCATION_ID, 'RainbowMeadowScene'],
     [RAINBOW_RUN_HUB_LOCATION_ID, 'RainbowRunEntryScene'],
     [CRYSTAL_BROOK_LOCATION_ID, 'CrystalBrookScene'],
+    [CRYSTAL_CUP_HUB_LOCATION_ID, 'CrystalCupEntryScene'],
     [WHISPERING_WOODS_LOCATION_ID, 'WhisperingWoodsScene'],
     [STARLIGHT_BEACH_LOCATION_ID, 'StarlightBeachScene'],
   ])('restores %s into %s', (locationId, sceneKey) => {
@@ -37,6 +39,7 @@ describe('continue-location contract', () => {
         RAINBOW_MEADOW_LOCATION_ID,
         RAINBOW_RUN_HUB_LOCATION_ID,
         CRYSTAL_BROOK_LOCATION_ID,
+        CRYSTAL_CUP_HUB_LOCATION_ID,
         WHISPERING_WOODS_LOCATION_ID,
         STARLIGHT_BEACH_LOCATION_ID,
       ]),
@@ -49,10 +52,10 @@ describe('continue-location contract', () => {
     );
   });
 
-  it('marks only Starlight Beach as lazy-loaded', () => {
+  it('keeps Starlight Beach and Crystal Cup Raceway lazy-loaded', () => {
     for (const locationId of CONTINUE_LOCATION_IDS) {
       expect(resolveContinueDestination(locationId).lazyScene).toBe(
-        locationId === STARLIGHT_BEACH_LOCATION_ID,
+        locationId === STARLIGHT_BEACH_LOCATION_ID || locationId === CRYSTAL_CUP_HUB_LOCATION_ID,
       );
     }
   });

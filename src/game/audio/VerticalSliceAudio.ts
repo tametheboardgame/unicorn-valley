@@ -1,11 +1,11 @@
 import {
-  MUSIC_BINDINGS,
   getAudioAsset,
+  MUSIC_BINDINGS,
+  type MusicContextId,
   resolveMusicContext,
   resolveSfxAsset,
-  type MusicContextId,
 } from '../../content/audioBindings';
-import { MUSIC_CATALOGUE, type AudioCatalogueEntry } from '../../generated/audioCatalogue';
+import { type AudioCatalogueEntry, MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
 import {
   type AudioSettings,
   type AudioSettingsStore,
@@ -77,6 +77,7 @@ export class VerticalSliceAudio {
   private proceduralMusicTimer: number | null = null;
   private ambienceTimer: number | null = null;
   private currentSceneKey: string | null = null;
+  private raceActive = true;
   private musicElement: HTMLAudioElement | null = null;
   private musicTrackId: string | null = null;
 
@@ -110,9 +111,10 @@ export class VerticalSliceAudio {
     return this.setSettings({ ...this.settings, ...patch });
   }
 
-  public enterScene(sceneKey: string): void {
-    if (this.currentSceneKey === sceneKey) return;
+  public enterScene(sceneKey: string, raceActive = true): void {
+    if (this.currentSceneKey === sceneKey && this.raceActive === raceActive) return;
     this.currentSceneKey = sceneKey;
+    this.raceActive = raceActive;
     this.restartSceneLoops();
   }
 
@@ -152,7 +154,7 @@ export class VerticalSliceAudio {
 
   private restartSceneLoops(): void {
     this.stopProceduralLoops();
-    const context = resolveMusicContext(this.currentSceneKey ?? '');
+    const context = resolveMusicContext(this.currentSceneKey ?? '', this.raceActive);
     if (!context || this.settings.muted) {
       this.stopMusic();
       return;

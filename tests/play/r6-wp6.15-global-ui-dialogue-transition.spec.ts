@@ -1,10 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
 
 const PLAYER_NAME = 'world-player-unicorn';
 const PIP_APPROACH = { x: 1110, y: 825 } as const;
 const WILLOW_APPROACH = { x: 620, y: 1345 } as const;
 const MARIGOLD_APPROACH = { x: 1700, y: 1240 } as const;
-const NOVA_RACE_HUB_APPROACH = { x: 430, y: 800 } as const;
 const RETIRED_CONVERSATION_SCENES = [
   'WillowStoryScene',
   'MarigoldPicnicScene',
@@ -368,7 +368,7 @@ test('Willow, Marigold and Nova conversations activate from their current shared
   const cases = [
     ['SunbeamVillageScene', 'Willow', WILLOW_APPROACH],
     ['SunbeamVillageScene', 'Marigold', MARIGOLD_APPROACH],
-    ['RainbowRunEntryScene', 'Nova', NOVA_RACE_HUB_APPROACH],
+    ['RainbowRunEntryScene', 'Nova', RAINBOW_RUN_HUB_LAYOUT.nova],
   ] as const;
 
   for (const [sceneKey, speaker, position] of cases) {

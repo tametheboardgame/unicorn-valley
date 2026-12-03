@@ -147,6 +147,8 @@ function getScene(snapshot: BrowserDiagnosticSnapshot, sceneKey: string): Diagno
 }
 
 function getPlayer(scene: DiagnosticSceneSnapshot): DiagnosticObjectSnapshot | null {
+  const racer = scene.objects.find(({ name }) => name === 'race-player-unicorn');
+  if (racer) return racer;
   const candidates = scene.objects.filter((object) =>
     object.textureKey?.startsWith('player-unicorn-'),
   );

@@ -1,4 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
+import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
+import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
+import { REGULAR_RACE_COURSE_IDS } from '../../src/game/racing/RaceCourse';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_SCHEMA_CHECKPOINT_STORAGE_KEY_PREFIX } from '../../src/game/save/SaveRepository';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -150,4 +155,142 @@ test('H6.9C Crystalarium full-game pattern persists in Just Games without advent
     ),
   ).toBe(1);
   expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+});
+
+for (const { raceId, withAdventureSave } of [
+  { raceId: CRYSTAL_CASCADE_RACE_ID, withAdventureSave: true },
+  { raceId: PETAL_PARADE_RACE_ID, withAdventureSave: true },
+  { raceId: PETAL_PARADE_RACE_ID, withAdventureSave: false },
+]) {
+  const saveState = withAdventureSave ? 'with Adventure progress' : 'with empty storage';
+  test(`Just Games finish for ${raceId} ${saveState}`, async ({ page }) => {
+    test.setTimeout(75_000);
+    if (withAdventureSave) {
+      const save = createDefaultSave();
+      save.profile.name = 'Returning Adventure racer';
+      for (const finishedId of REGULAR_RACE_COURSE_IDS.filter((id) => id !== raceId)) {
+        save.activities.racesById[finishedId] = { bestTimeMs: 99_000, ribbonIds: [] };
+      }
+      await page.addInitScript(
+        ({ key, value }) => {
+          if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+        },
+        { key: SAVE_KEY, value: save },
+      );
+    }
+    await openDiagnostics(page);
+    await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    const adventureStorage = () =>
+      page.evaluate((key) => {
+        return Object.fromEntries(
+          Object.keys(localStorage)
+            .filter((candidate) => candidate === key || candidate.startsWith(`${key}.`))
+            .map((candidate) => [candidate, localStorage.getItem(candidate)]),
+        );
+      }, SAVE_KEY);
+    const before = await adventureStorage();
+    expect(Boolean(before[SAVE_KEY])).toBe(withAdventureSave);
+
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
+    await waitForNamedObject(page, 'JustGamesScene', `just-games-variant:${raceId}`);
+    await clickNamedObject(page, 'JustGamesScene', `just-games-variant:${raceId}`);
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+    await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+    await page.keyboard.down('ArrowRight');
+    try {
+      await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+    const race = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === 'RaceScene');
+    expect(race?.objects.find(({ name }) => name === 'race-finish-rewards')?.text).toContain(
+      'Practice only',
+    );
+    expect(race?.objects.some(({ text }) => /result saved|Pennant earned/i.test(text ?? ''))).toBe(
+      false,
+    );
+    await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+    await waitForScene(page, 'JustGamesScene');
+    expect(await adventureStorage()).toEqual(before);
+
+    await page.keyboard.press('Escape', { delay: 120 });
+    await waitForNamedObject(
+      page,
+      'TitleScene',
+      withAdventureSave ? 'title-menu-continue' : 'title-menu-just-games',
+    );
+    expect(await adventureStorage()).toEqual(before);
+  });
+}
+
+test('Just Games race results accept a quick key tap and keep the retry in practice', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await openJustGames(page);
+  // An Adventure checkpoint can arrive from another tab while Just Games is open.
+  const checkpoint = createDefaultSave();
+  checkpoint.profile.name = 'Returning Adventure racer';
+  const checkpointKey = `${SAVE_SCHEMA_CHECKPOINT_STORAGE_KEY_PREFIX}${checkpoint.schemaVersion}`;
+  const checkpointValue = JSON.stringify(checkpoint);
+  await page.evaluate(
+    ([key, value]) => localStorage.setItem(key, value),
+    [checkpointKey, checkpointValue],
+  );
+
+  await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
+  await clickNamedObject(page, 'JustGamesScene', `just-games-variant:${PETAL_PARADE_RACE_ID}`);
+  await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+  await waitForNamedObject(page, 'RaceScene', 'race-run-touch-zone');
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+
+  const raceSnapshot = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === 'RaceScene');
+  const tapBetweenFrames = (key: string, code: string, keyCode: number) =>
+    page.evaluate(
+      (init) => {
+        for (const type of ['keydown', 'keyup']) {
+          const event = new KeyboardEvent(type, { ...init, bubbles: true, cancelable: true });
+          Object.defineProperty(event, 'keyCode', { value: init.keyCode });
+          globalThis.dispatchEvent(event);
+        }
+      },
+      { key, code, keyCode },
+    );
+
+  await page.keyboard.down('ArrowRight');
+  await page.keyboard.down('Enter');
+  try {
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-restart-zone');
+    await page.keyboard.down('Enter');
+    expect((await raceSnapshot())?.state.raceFinished).toBe(true);
+    expect(
+      (await raceSnapshot())?.objects.find(({ name }) => name === 'race-finish-rewards')?.text,
+    ).toContain('Practice only');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+    await page.keyboard.up('Enter');
+  }
+
+  await tapBetweenFrames('Enter', 'Enter', 13);
+  await expect.poll(async () => (await raceSnapshot())?.state.raceStarted).toBe(false);
+  await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${PETAL_PARADE_RACE_ID}`);
+  await waitForNamedObject(page, 'RaceScene', 'race-run-touch-zone');
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  expect(
+    (await raceSnapshot())?.objects.find(({ name }) => name === 'race-finish-rewards')?.text,
+  ).toContain('Practice only');
+  await tapBetweenFrames('m', 'KeyM', 77);
+  await waitForScene(page, 'JustGamesScene');
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+  expect(await page.evaluate((key) => localStorage.getItem(key), checkpointKey)).toBe(
+    checkpointValue,
+  );
 });

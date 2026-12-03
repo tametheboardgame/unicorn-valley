@@ -1,12 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { getBrowserSaveService } from '../save/browserSaveService';
-import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import {
-  RAINBOW_RUN_HUB_LAYOUT,
-  RAINBOW_RUN_HUB_LOCATION_ID,
-  setRainbowRunHubPlayerSpawn,
-} from '../world/RainbowRunHubMap';
+import { createRacePlate } from './RaceInterface';
 import { resolveRaceRunning, updateRaceKeyboardArmed } from './RaceManualControl';
 import type { RaceRunState } from './RaceRun';
 
@@ -14,17 +8,17 @@ const MANUAL_CONTROL_SCENES = new Set(['NovaTutorialRaceScene', 'RaceScene']);
 
 interface RaceSceneRuntime extends Phaser.Scene {
   runState: RaceRunState;
+  exitRace(): void;
 }
 
 interface RaceControlState {
-  runBackground: Phaser.GameObjects.Rectangle;
+  runBackground: Phaser.GameObjects.Container;
   runLabel: Phaser.GameObjects.Text;
   runHint: Phaser.GameObjects.Text;
   runZone: Phaser.GameObjects.Zone;
   rightKey: Phaser.Input.Keyboard.Key | null;
   dKey: Phaser.Input.Keyboard.Key | null;
   enterKey: Phaser.Input.Keyboard.Key | null;
-  spaceKey: Phaser.Input.Keyboard.Key | null;
   eKey: Phaser.Input.Keyboard.Key | null;
   keyboardArmed: boolean;
   touchRunning: boolean;
@@ -81,21 +75,16 @@ export class RacePlayerControlManager {
         }
       }
 
-      if (scene.scene.key === 'NovaTutorialRaceScene' && runtime.runState.movement.finished) {
-        const continueDown =
-          (state.enterKey?.isDown ?? false) ||
-          (state.spaceKey?.isDown ?? false) ||
-          (state.eKey?.isDown ?? false);
-        if (continueDown && !state.continueWasDown) {
-          this.returnToNova(scene);
-        }
-        state.continueWasDown = continueDown;
-      } else {
-        state.continueWasDown =
-          (state.enterKey?.isDown ?? false) ||
-          (state.spaceKey?.isDown ?? false) ||
-          (state.eKey?.isDown ?? false);
+      const continueDown = (state.enterKey?.isDown ?? false) || (state.eKey?.isDown ?? false);
+      if (
+        scene.scene.key === 'NovaTutorialRaceScene' &&
+        runtime.runState.movement.finished &&
+        continueDown &&
+        !state.continueWasDown
+      ) {
+        runtime.exitRace();
       }
+      state.continueWasDown = continueDown;
     }
   }
 
@@ -109,20 +98,17 @@ export class RacePlayerControlManager {
     const rightKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.RIGHT, true) ?? null;
     const dKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.D) ?? null;
     const enterKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER) ?? null;
-    const spaceKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE, true) ?? null;
     const eKey = keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.E) ?? null;
 
-    const x = 142;
-    const y = GAME_HEIGHT - 102;
-    const runBackground = scene.add
-      .rectangle(x, y, 228, 94, 0xffefb7, 0.98)
+    const x = 116;
+    const y = GAME_HEIGHT - 92;
+    const runBackground = createRacePlate(scene, x, y, 166, 105, 'purple', 34)
       .setName('race-run-button')
-      .setStrokeStyle(5, 0xd49acb, 1)
       .setScrollFactor(0)
       .setDepth(110);
     const runLabel = scene.add
-      .text(x, y - 9, 'RUN →', {
-        color: '#60486d',
+      .text(x, y - 9, 'Run  →', {
+        color: '#fff8ed',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '26px',
         fontStyle: 'bold',
@@ -132,8 +118,8 @@ export class RacePlayerControlManager {
       .setScrollFactor(0)
       .setDepth(111);
     const runHint = scene.add
-      .text(x, y + 25, 'hold button / → / D', {
-        color: '#7b6782',
+      .text(x, y + 25, 'Hold or → / D', {
+        color: '#f0d9ff',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '13px',
       })
@@ -142,7 +128,7 @@ export class RacePlayerControlManager {
       .setScrollFactor(0)
       .setDepth(111);
     const runZone = scene.add
-      .zone(x, y, 244, 108)
+      .zone(x, y, 170, 108)
       .setName('race-run-touch-zone')
       .setScrollFactor(0)
       .setDepth(112)
@@ -156,7 +142,6 @@ export class RacePlayerControlManager {
       rightKey,
       dKey,
       enterKey,
-      spaceKey,
       eKey,
       keyboardArmed: !(rightKey?.isDown || dKey?.isDown),
       touchRunning: false,
@@ -195,19 +180,10 @@ export class RacePlayerControlManager {
 
     zone.on('pointerdown', () => {
       zone.disableInteractive();
-      this.returnToNova(scene);
+      asRaceScene(scene).exitRace();
     });
 
     return zone;
-  }
-
-  private returnToNova(scene: Phaser.Scene): void {
-    setRainbowRunHubPlayerSpawn({
-      x: RAINBOW_RUN_HUB_LAYOUT.nova.x - 185,
-      y: RAINBOW_RUN_HUB_LAYOUT.nova.y + 35,
-    });
-    saveLocationCheckpoint(getBrowserSaveService(), RAINBOW_RUN_HUB_LOCATION_ID);
-    scene.scene.start('RainbowRunEntryScene');
   }
 }
 

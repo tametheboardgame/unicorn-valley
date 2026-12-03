@@ -1,9 +1,9 @@
+import { PICNIC_READY_FLAG } from '../../content/r4PicnicEvent';
 import {
   BREEZE_WINDMILL_ACTIVE_FLAG,
   BREEZE_WINDMILL_COMPLETE_FLAG,
   MEADOW_FLOWER_CIRCLE_REVEALED_FLAG,
 } from '../../content/r6MeadowRunContent';
-import { PICNIC_READY_FLAG } from '../../content/r4PicnicEvent';
 import { RAINBOW_MEADOW_LAYOUT } from '../world/RainbowMeadowMap';
 import type {
   ResidentPlacementDefinition,
@@ -95,7 +95,7 @@ export const R6_MEADOW_RESIDENT_TALK_VARIANTS: Partial<
       lines: [
         'Breeze says you found a route with no finish line. That sounds like my kind of race.',
         'I tried following the curve you spotted from the windmill. I got distracted by three excellent flowers.',
-        'When the Rainbow Cup gets going, I am absolutely claiming the wobbliest route.',
+        'When the Rainbow Meadow Cup gets going, I am absolutely claiming the wobbliest route.',
       ],
     },
   ],

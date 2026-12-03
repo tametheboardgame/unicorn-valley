@@ -19,6 +19,11 @@
 }
 
 .race-mobile-controls {
+  --race-ink: #38264a;
+  --race-cream: #fff8ed;
+  --race-plum: #3b234e;
+  --race-purple-edge: #e2beff;
+  --race-gold-edge: #fff0c6;
   z-index: 1020;
   display: flex;
   width: 100%;
@@ -27,9 +32,9 @@
   gap: 8px;
   padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
     max(12px, env(safe-area-inset-left));
-  border-top: 4px solid #9d72ad;
-  background: rgb(255 251 239 / 98%);
-  color: #4f3a5d;
+  border-top: 2px solid #d8b4ee;
+  background: linear-gradient(150deg, #4b2b61, #2c1a3d 72%);
+  color: var(--race-cream);
   box-shadow: 0 -7px 22px rgb(36 26 61 / 24%);
   touch-action: manipulation;
   user-select: none;
@@ -42,7 +47,7 @@
 
 .race-mobile-copy h2 {
   margin: 0;
-  color: #5c4568;
+  color: var(--race-cream);
   font:
     900 clamp(18px, 5vw, 24px) "Trebuchet MS",
     "Segoe UI",
@@ -53,7 +58,7 @@
 
 .race-mobile-copy p {
   margin: 3px 0 0;
-  color: #6c5a73;
+  color: #efd9fd;
   font:
     700 clamp(13px, 3.6vw, 16px) "Trebuchet MS",
     "Segoe UI",
@@ -64,17 +69,17 @@
 
 .race-mobile-control-grid {
   display: grid;
-  gap: 9px;
+  gap: 11px;
 }
 
 .race-mobile-button {
   min-width: 0;
   min-height: 64px;
   padding: 10px 12px;
-  border: 4px solid rgb(255 255 255 / 68%);
-  border-radius: 20px;
+  border: 2px solid #e7c9f1;
+  border-radius: 28px;
   background: linear-gradient(180deg, #fbf5ff 0%, #eadcf3 100%);
-  color: #4f3a5d;
+  color: var(--race-ink);
   font:
     900 clamp(16px, 4.5vw, 21px) "Trebuchet MS",
     "Segoe UI",
@@ -82,9 +87,9 @@
     sans-serif;
   line-height: 1.08;
   box-shadow:
-    0 5px 0 rgb(99 64 112 / 26%),
-    0 8px 18px rgb(54 36 71 / 18%),
-    inset 0 2px 0 rgb(255 255 255 / 82%);
+    0 5px 0 rgb(26 12 39 / 41%),
+    0 8px 18px rgb(26 12 39 / 28%),
+    inset 0 2px 0 rgb(255 255 255 / 50%);
   text-shadow: 0 1px 0 rgb(255 255 255 / 68%);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -107,21 +112,21 @@
 .race-mobile-run,
 .race-mobile-jump {
   min-height: 96px;
-  border-width: 5px;
+  border-width: 3px;
   touch-action: none;
   -webkit-touch-callout: none;
 }
 
 .race-mobile-run {
-  border-color: rgb(255 255 255 / 72%);
-  background: linear-gradient(180deg, #b884e4 0%, #8a55b9 52%, #73429f 100%);
+  border-color: var(--race-purple-edge);
+  background: linear-gradient(180deg, #9a66c4 0%, #693c90 53%, #532b77 100%);
   color: #fffaff;
   text-shadow: 0 2px 1px rgb(65 35 83 / 55%);
 }
 
 .race-mobile-jump {
-  border-color: rgb(255 255 255 / 76%);
-  background: linear-gradient(180deg, #fff0a8 0%, #ffd65e 54%, #eab637 100%);
+  border-color: var(--race-gold-edge);
+  background: linear-gradient(180deg, #fff2c0 0%, #ffd47e 56%, #e7aa49 100%);
   color: #573b62;
   text-shadow: 0 1px 0 rgb(255 255 255 / 74%);
 }
@@ -303,7 +308,7 @@
   height: clamp(122px, 13.2vw, 150px);
   min-height: 0;
   padding: 12px;
-  border-width: 5px;
+  border-width: 3px;
   border-radius: 999px;
   box-shadow:
     0 7px 0 rgb(68 43 80 / 28%),
@@ -358,7 +363,7 @@
   padding: 8px 16px;
   border: 2px solid rgb(255 255 255 / 78%);
   border-radius: 999px;
-  background: linear-gradient(180deg, rgb(255 253 244 / 96%), rgb(239 224 244 / 93%));
+  background: rgb(59 35 78 / 94%);
   box-shadow:
     0 5px 16px rgb(36 26 61 / 16%),
     inset 0 1px 0 rgb(255 255 255 / 90%);
@@ -371,7 +376,7 @@
 
 .race-mobile-controls.is-landscape-tablet .race-mobile-copy p {
   margin: 0;
-  color: #5b4567;
+  color: var(--race-cream);
   font-size: clamp(13px, 1.55vw, 16px);
 }
 
@@ -390,12 +395,29 @@
   padding: 8px 12px;
   border: 3px solid rgb(255 255 255 / 76%);
   border-radius: 999px;
-  background: linear-gradient(180deg, rgb(255 253 244 / 97%), rgb(235 220 241 / 95%));
-  color: #584163;
+  background: var(--race-plum);
+  color: var(--race-cream);
   font-size: 16px;
   box-shadow:
     0 4px 0 rgb(80 53 90 / 18%),
     0 7px 15px rgb(36 26 61 / 16%);
+}
+
+/* A run paused in landscape stays paused when the controls move below the canvas. */
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-copy,
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-run,
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-jump {
+  display: none;
+}
+
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-control-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.race-mobile-controls.is-paused:not(.is-landscape-tablet) .race-mobile-resume {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 1;
 }
 
 .race-mobile-controls.is-landscape-tablet.is-paused {
@@ -433,4 +455,44 @@
 
 .race-mobile-controls.is-landscape-tablet.is-paused .race-mobile-leave {
   top: 60%;
+}
+
+#game-shell.rider-trail-controls-active {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: stretch;
+}
+
+#game-shell.rider-trail-controls-active #game-container {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+@media (orientation: portrait) {
+  #game-shell.rider-trail-controls-active {
+    grid-template-rows: min(56.25vw, calc(100dvh - 145px)) auto;
+    align-content: start;
+  }
+}
+
+.race-mobile-controls.rider-trail-controls {
+  flex: none;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+
+.rider-trail-controls .race-mobile-button {
+  min-width: 48px;
+  min-height: 48px;
+  font-size: clamp(14px, 3vw, 19px);
+}
+
+.rider-trail-controls .rider-trail-primary {
+  border-color: var(--race-gold-edge);
+  background: linear-gradient(180deg, #fff2c0 0%, #ffd47e 56%, #e7aa49 100%);
+}
+
+.rider-trail-controls .rider-trail-hold {
+  touch-action: none;
 }

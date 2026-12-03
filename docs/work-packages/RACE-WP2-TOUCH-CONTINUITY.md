@@ -1,0 +1,41 @@
+---
+id: RACE-WP2
+title: Touch controls after race replay and rotation
+status: in_progress
+autonomy: green
+depends_on: []
+parallel_safe: true
+human_gate: race-controls-tablet-and-release
+mini_game_platform_impact: changed - rainbow-run-racing
+test_impact_stage: reviewed
+test_impact_scope: Touch input lifecycle across race replay and pause/resume after viewport rotation
+---
+
+# RACE-WP2 - Touch controls after race replay and rotation
+
+The [combined racing release in PR #361](RACE-WP2.1-RACING-PRESENTATION-AND-CUPS.md) carries this implementation and its final review. The original draft remains a record of its independently tested scope.
+
+The [racing inventory in #356](https://github.com/tametheboardgame/unicorn-valley/pull/356) covers the existing five courses and Nova's tutorial. This draft starts from main and owns the shared race touch deck and its mobile browser checks. Its files are disjoint from [hub wayfinding #358](https://github.com/tametheboardgame/unicorn-valley/pull/358) and [Cup outcomes #359](https://github.com/tametheboardgame/unicorn-valley/pull/359).
+
+## Scope
+
+- Give the next run fresh RUN and JUMP controls when a player chooses Race again with a finger held on the previous run.
+- Keep Resume available when a player pauses in landscape and rotates into portrait. Resume continues the same race with a released RUN control.
+- Retain the existing touch layout, keyboard support, race physics, courses, progression, mini-game session and save contracts.
+
+## Acceptance
+
+Playwright exercises the full replay, the opened countdown, fresh RUN and JUMP input, and landscape pause through portrait Resume. The existing portrait, landscape, tutorial and hybrid checks continue to exercise the established layouts and simultaneous inputs. Physical tablet, final protected checks, merge and production deployment retain their existing gates.
+
+## Checkpoint on 1 December 2026
+
+- Reproduced both regressions on main at `d835e86f`: RUN stayed active after the replay countdown appeared, and Resume was hidden after rotating a paused race to portrait.
+- Both regressions pass with the fix. The two racing browser specs passed all seven Chromium tests, including Nova's first run, the finish panel and hybrid touch input.
+- All 95 targeted unit tests passed. Type checking, formatting, the architecture and project-state validators, the production build, the startup performance budget and static smoke passed. The changed-file lint check reported seven existing CSS warnings and no errors.
+- Next gate is hands-on tablet acceptance of the replay and rotation paths, followed by final test-impact review and protected qualification.
+
+## Browser layout verification
+
+The [targeted browser run for #359](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46592104538/job/142452513609) recorded the full-height play area before the touch deck activated and the deck position afterwards. Its failure screenshot shows the deck below Nova's tutorial track once the layout is active.
+
+The browser check now waits for the active touch layout and reads both bounds in a single browser task. It still checks that both surfaces have visible height, that the play area clips overflow and that the deck starts below it. The six Chromium touch checks passed, covering Nova, both orientations, retry, pause and hybrid touch. Formatting, changed-file lint, TypeScript and project-state validation also passed.
