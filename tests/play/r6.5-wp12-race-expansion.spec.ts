@@ -432,6 +432,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
     { key: SAVE_STORAGE_KEY, value: save },
   );
   await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-mooncap');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-shoreline');
