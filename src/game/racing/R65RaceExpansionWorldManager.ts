@@ -16,7 +16,11 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
-import { CRYSTAL_CUP_HUB_LAYOUT } from '../world/CrystalCupHubMap';
+import {
+  CRYSTAL_CUP_CLUBHOUSE,
+  CRYSTAL_CUP_CLUBHOUSE_DATA,
+  CRYSTAL_CUP_HUB_LAYOUT,
+} from '../world/CrystalCupHubMap';
 import {
   RAINBOW_RUN_CLUBHOUSE,
   RAINBOW_RUN_CLUBHOUSE_DATA,
@@ -120,8 +124,9 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     label: 'Crystal Cup',
     actionLabel: 'View Cup',
     icon: '🏆',
-    position: { x: 900, y: 555 },
-    radius: 140,
+    position: CRYSTAL_CUP_CLUBHOUSE.records,
+    radius: 126,
+    clubhouse: true,
     cup: 'crystal',
   },
   {
@@ -265,7 +270,9 @@ export class R65RaceExpansionWorldManager {
 
   private ensureWorldState(scene: Phaser.Scene, sceneKey: WorldSceneKey): WorldSceneState {
     const clubhouse =
-      sceneKey === 'RainbowRunEntryScene' && scene.data.get(RAINBOW_RUN_CLUBHOUSE_DATA) === true;
+      (sceneKey === 'RainbowRunEntryScene' &&
+        scene.data.get(RAINBOW_RUN_CLUBHOUSE_DATA) === true) ||
+      (sceneKey === 'CrystalCupEntryScene' && scene.data.get(CRYSTAL_CUP_CLUBHOUSE_DATA) === true);
     const existing = this.worldStates.get(sceneKey);
     if (
       existing?.scene === scene &&

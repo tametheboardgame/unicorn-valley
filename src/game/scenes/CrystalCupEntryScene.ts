@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -9,8 +10,11 @@ import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
-import { parseUnicornAppearance } from '../player/UnicornAppearance';
+import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
+import { RAINBOW_RUN_NPC_RACERS } from '../racing/RaceCompetition';
+import { createRaceCourseGate } from '../racing/RaceCourseGateArt';
+import { createRaceNameTag } from '../racing/RaceInterface';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
 import { getCrystalCascadeUnlockState } from '../racing/RaceProgression';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -22,6 +26,13 @@ import {
   setCrystalBrookPlayerSpawn,
 } from '../world/CrystalBrookMap';
 import {
+  createCrystalRacewayClubhouse,
+  createCrystalRacewayPlaza,
+} from '../world/CrystalCupHubArt';
+import {
+  CRYSTAL_CUP_CLUBHOUSE,
+  CRYSTAL_CUP_CLUBHOUSE_DATA,
+  CRYSTAL_CUP_CLUBHOUSE_MAP,
   CRYSTAL_CUP_HUB_LAYOUT,
   CRYSTAL_CUP_HUB_LOCATION_ID,
   CRYSTAL_CUP_HUB_MAP,
@@ -31,7 +42,28 @@ import { worldDepthForY } from '../world/WorldDepth';
 
 const PLAYER_TEXTURE_KEY = 'player-unicorn-crystal-cup-hub';
 
+interface RacewayEntry {
+  clubhouse?: boolean;
+  fromClubhouse?: boolean;
+}
+
+const RACEWAY_RIVALS = [
+  {
+    racer: RAINBOW_RUN_NPC_RACERS[1],
+    body: 'mint',
+    mane: 'gold',
+    line: 'I’ve been practising on these shiny paths. See if you can keep up!',
+  },
+  {
+    racer: RAINBOW_RUN_NPC_RACERS[2],
+    body: 'sky',
+    mane: 'plum',
+    line: 'I’m quick on the straights. You might catch me at the next jump!',
+  },
+] as const;
+
 export class CrystalCupEntryScene extends Phaser.Scene {
+  private inClubhouse = false;
   private inputController: InputController | null = null;
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
@@ -41,8 +73,19 @@ export class CrystalCupEntryScene extends Phaser.Scene {
     super('CrystalCupEntryScene');
   }
 
-  public create(): void {
-    this.createEnvironment();
+  public create(entry: RacewayEntry = {}): void {
+    this.inClubhouse = entry.clubhouse === true;
+    this.data.set(CRYSTAL_CUP_CLUBHOUSE_DATA, this.inClubhouse);
+    const map = this.inClubhouse ? CRYSTAL_CUP_CLUBHOUSE_MAP : CRYSTAL_CUP_HUB_MAP;
+    if (this.inClubhouse) {
+      createCrystalRacewayClubhouse(this);
+    } else {
+      createCrystalRacewayPlaza(this);
+      const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach;
+      createRaceCourseGate(this, x, y, 'Crystal Cascade', 0x91cfed)
+        .setDepth(worldDepthForY(y))
+        .setName('crystal-cup-hub:cascade-gate');
+    }
 
     const saveService = getBrowserSaveService();
     const save = saveLocationCheckpoint(saveService, CRYSTAL_CUP_HUB_LOCATION_ID);
@@ -50,17 +93,28 @@ export class CrystalCupEntryScene extends Phaser.Scene {
     createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
 
     this.physics.world.setBounds(
-      CRYSTAL_CUP_HUB_MAP.margin,
-      CRYSTAL_CUP_HUB_MAP.margin,
-      CRYSTAL_CUP_HUB_MAP.width - CRYSTAL_CUP_HUB_MAP.margin * 2,
-      CRYSTAL_CUP_HUB_MAP.height - CRYSTAL_CUP_HUB_MAP.margin * 2,
+      map.margin,
+      map.margin,
+      map.width - map.margin * 2,
+      map.height - map.margin * 2,
     );
 
-    const spawn = { ...CRYSTAL_CUP_HUB_MAP.playerSpawn };
-    resetCrystalCupHubPlayerSpawn();
+    const spawn = entry.fromClubhouse
+      ? CRYSTAL_CUP_HUB_LAYOUT.clubhouse.returnPoint
+      : { ...map.playerSpawn };
+    if (!this.inClubhouse) resetCrystalCupHubPlayerSpawn();
     this.player = new PlayerEntity(this, spawn.x, spawn.y, PLAYER_TEXTURE_KEY);
     this.player.sprite.setDisplaySize(112, 92);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
+    const obstacles = map.colliders.map(({ id, x, y, width, height }) =>
+      this.physics.add
+        .staticImage(x, y, '__WHITE')
+        .setName(id)
+        .setDisplaySize(width, height)
+        .setVisible(false)
+        .refreshBody(),
+    );
+    this.physics.add.collider(this.player.sprite, obstacles);
 
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
@@ -75,11 +129,11 @@ export class CrystalCupEntryScene extends Phaser.Scene {
 
     getSceneInteractionRegistry(this).replaceOwnerTargets(
       'crystal-cup-hub',
-      this.createInteractions(),
+      this.inClubhouse ? this.createClubhouseInteractions() : this.createInteractions(),
     );
 
     this.cameras.main.setBackgroundColor('#9edfe6');
-    this.cameras.main.setBounds(0, 0, CRYSTAL_CUP_HUB_MAP.width, CRYSTAL_CUP_HUB_MAP.height);
+    this.cameras.main.setBounds(0, 0, map.width, map.height);
     this.cameras.main.startFollow(this.player.sprite, true, 0.11, 0.11);
     this.cameras.main.setDeadzone(260, 150);
 
@@ -120,18 +174,33 @@ export class CrystalCupEntryScene extends Phaser.Scene {
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
 
     const exit = CRYSTAL_CUP_HUB_LAYOUT.brookExit.position;
-    if (Math.abs(this.player.sprite.x - exit.x) <= 110 && this.player.sprite.y >= exit.y - 40) {
+    if (
+      !this.inClubhouse &&
+      Math.abs(this.player.sprite.x - exit.x) <= 110 &&
+      this.player.sprite.y >= exit.y - 40
+    ) {
       this.exitToBrook();
       return;
     }
 
     if (this.inputController.justPressed('BACK')) {
-      this.exitToBrook();
+      if (this.inClubhouse) this.leaveClubhouse();
+      else this.exitToBrook();
     }
   }
 
   private createInteractions(): readonly InteractionTarget[] {
     return [
+      {
+        id: 'interaction:crystal-cup-clubhouse',
+        label: 'Crystal Cup Clubhouse',
+        actionLabel: 'Enter Clubhouse',
+        actionKind: 'enter',
+        position: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach,
+        interactionRadius: 122,
+        priority: 25,
+        result: { type: 'callback', activate: () => this.scene.restart({ clubhouse: true }) },
+      },
       {
         id: 'interaction:crystal-cup-hub-exit',
         label: 'Crystal Brook',
@@ -167,7 +236,69 @@ export class CrystalCupEntryScene extends Phaser.Scene {
           activate: () => getWorldFeedbackPresenter(this).showGuidance(this.getRaceUnlock().clue),
         },
       },
+      ...this.createRacerInteractions(),
     ] satisfies readonly InteractionTarget[];
+  }
+
+  private createClubhouseInteractions(): readonly InteractionTarget[] {
+    return [
+      {
+        id: 'interaction:crystal-cup-clubhouse-exit',
+        label: 'Raceway plaza',
+        actionLabel: 'Leave Clubhouse',
+        actionKind: 'enter',
+        position: CRYSTAL_CUP_CLUBHOUSE.exit,
+        interactionRadius: 80,
+        priority: 25,
+        result: { type: 'callback', activate: () => this.leaveClubhouse() },
+      },
+      ...this.createRacerInteractions(),
+    ];
+  }
+
+  private createRacerInteractions(): InteractionTarget[] {
+    const positions = this.inClubhouse
+      ? CRYSTAL_CUP_CLUBHOUSE.racers
+      : CRYSTAL_CUP_HUB_LAYOUT.racers;
+    return RACEWAY_RIVALS.map(({ racer, body, mane, line }, index) => {
+      const position = positions[index];
+      const texture = `crystal-raceway-racer:${racer.id}`;
+      if (!this.textures.exists(texture)) {
+        createUnicornAppearanceTexture(this, texture, {
+          ...DEFAULT_UNICORN_APPEARANCE,
+          bodyColour: body,
+          maneColour: mane,
+          tailColour: mane,
+          accessory: 'ribbon',
+        });
+      }
+      const depth = worldDepthForY(position.y);
+      this.add
+        .sprite(position.x, position.y, texture)
+        .setDisplaySize(121, 99)
+        .setFlipX(index === 1)
+        .setDepth(depth)
+        .setName(`crystal-cup-hub:racer:${racer.id}`);
+      createRaceNameTag(this, position.x, position.y - 51, racer.name, racer.tint, depth + 1);
+      return {
+        id: `interaction:crystal-cup-racer:${racer.id}`,
+        label: racer.name,
+        actionLabel: 'Talk',
+        actionKind: 'talk',
+        position,
+        interactionRadius: 115,
+        priority: 24,
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldConversationPresenter().startShort(this, racer.id, racer.name, line),
+        },
+      };
+    });
+  }
+
+  private leaveClubhouse(): void {
+    this.scene.restart({ fromClubhouse: true });
   }
 
   private getRaceUnlock(): { unlocked: boolean; clue: string } {
@@ -197,106 +328,5 @@ export class CrystalCupEntryScene extends Phaser.Scene {
     setCrystalBrookPlayerSpawn(CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach);
     saveLocationCheckpoint(getBrowserSaveService(), CRYSTAL_BROOK_LOCATION_ID);
     this.scene.start('CrystalBrookScene');
-  }
-
-  private createEnvironment(): void {
-    this.add
-      .rectangle(
-        CRYSTAL_CUP_HUB_MAP.width / 2,
-        CRYSTAL_CUP_HUB_MAP.height / 2,
-        CRYSTAL_CUP_HUB_MAP.width,
-        CRYSTAL_CUP_HUB_MAP.height,
-        0x9edfe6,
-        1,
-      )
-      .setName('crystal-cup-hub:ground')
-      .setDepth(0);
-
-    this.add
-      .ellipse(900, 540, 1460, 760, 0xcdf3f2, 0.44)
-      .setName('crystal-cup-hub:ice-field')
-      .setDepth(1);
-
-    const path = this.add.graphics().setName('crystal-cup-hub:path').setDepth(2);
-    const [first, ...rest] = CRYSTAL_CUP_HUB_LAYOUT.pathPoints;
-    const drawLayer = (width: number, colour: number, alpha: number): void => {
-      path.lineStyle(width, colour, alpha);
-      path.beginPath();
-      path.moveTo(first.x, first.y);
-      for (const point of rest) {
-        path.lineTo(point.x, point.y);
-      }
-      path.strokePath();
-    };
-    drawLayer(138, 0x84cfd8, 0.78);
-    drawLayer(98, 0xe4fbff, 0.92);
-
-    this.createBrookExit();
-    this.createRaceGate();
-
-    for (const [x, y, scale, colour] of [
-      [510, 320, 1.25, 0xa8edf1],
-      [1310, 360, 1.1, 0xc8bff0],
-      [430, 760, 0.88, 0xb9edf0],
-      [1370, 780, 0.96, 0xa8dfe9],
-    ] as const) {
-      this.add
-        .triangle(x, y, 0, 72 * scale, 28 * scale, 0, 56 * scale, 72 * scale, colour, 0.88)
-        .setStrokeStyle(4, 0xf2ffff, 0.76)
-        .setDepth(worldDepthForY(y, 0.32));
-    }
-
-    this.add
-      .text(900, 38, 'The Crystal Cup Raceway', {
-        color: '#365965',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '28px',
-        fontStyle: 'bold',
-        backgroundColor: '#f1ffffe8',
-        padding: { x: 18, y: 9 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(115);
-  }
-
-  private createBrookExit(): void {
-    const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.brookExit.position;
-    this.add
-      .text(x, y - 72, '↓  CRYSTAL BROOK', {
-        color: '#3f6168',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '19px',
-        fontStyle: 'bold',
-        backgroundColor: '#eaffffdd',
-        padding: { x: 12, y: 7 },
-      })
-      .setOrigin(0.5)
-      .setDepth(8);
-  }
-
-  private createRaceGate(): void {
-    const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.raceGate.position;
-    this.add
-      .rectangle(x - 105, y + 66, 24, 190, 0x6ca9b3, 0.96)
-      .setStrokeStyle(4, 0xe8ffff, 0.78)
-      .setDepth(8);
-    this.add
-      .rectangle(x + 105, y + 66, 24, 190, 0x6ca9b3, 0.96)
-      .setStrokeStyle(4, 0xe8ffff, 0.78)
-      .setDepth(8);
-    this.add
-      .rectangle(x, y - 24, 250, 56, 0xe8fbff, 0.96)
-      .setStrokeStyle(5, 0x839cc3, 0.92)
-      .setDepth(9);
-    this.add
-      .text(x, y - 24, 'CRYSTAL CASCADE', {
-        color: '#365965',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '20px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(10);
   }
 }

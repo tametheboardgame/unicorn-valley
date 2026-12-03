@@ -16,6 +16,7 @@ import { recordCupRace, recordCupTrail } from '../../src/game/racing/RainbowCupP
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import {
+  CRYSTAL_CUP_CLUBHOUSE,
   CRYSTAL_CUP_HUB_LAYOUT,
   CRYSTAL_CUP_HUB_LOCATION_ID,
 } from '../../src/game/world/CrystalCupHubMap';
@@ -422,6 +423,37 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   test.setTimeout(75_000);
   const hub = 'CrystalCupEntryScene';
   const board = 'r6.5-wp12-rainbow-cup-overlay';
+  const enterClubhouse = async () => {
+    const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach;
+    await movePlayer(page, hub, x, y);
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, hub)).objects.find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe('Crystal Cup Clubhouse');
+    await page.keyboard.press('KeyE', { delay: 120 });
+    await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+    await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:trophy');
+    expect(
+      (await sceneSnapshot(page, hub)).objects.some(
+        ({ name }) => name === 'crystal-cup-hub:cascade-gate',
+      ),
+    ).toBe(false);
+    const { x: boardX, y: boardY } = CRYSTAL_CUP_CLUBHOUSE.records;
+    await movePlayer(page, hub, boardX, boardY + 25);
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, hub)).objects.find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe('Crystal Cup');
+    await page.keyboard.press('KeyE', { delay: 120 });
+  };
   const save = createDefaultSave();
   save.profile.name = 'Meadow qualifier';
   save.profile.currentLocationId = CRYSTAL_CUP_HUB_LOCATION_ID;
@@ -434,6 +466,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   await page.goto('/?diagnostics=1');
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, hub, 'exploration-location-title');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-mooncap');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-shoreline');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-rider-trial');
@@ -456,8 +489,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
     )
     .toBe(true);
   expect((await sceneSnapshot(page, hub)).objects.some(({ name }) => name === board)).toBe(false);
-  await movePlayer(page, hub, 900, 555);
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await enterClubhouse();
   await expect
     .poll(async () =>
       (await sceneSnapshot(page, hub)).objects.some(
@@ -498,18 +530,25 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   await waitForNamedObject(page, 'RiderTrialScene', 'rider-notice');
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, hub, 'world-player-unicorn');
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:cascade-gate');
   const lanternReturn = (await sceneSnapshot(page, hub)).objects.find(
     ({ name }) => name === 'world-player-unicorn',
   );
   expect(lanternReturn?.x).toBeCloseTo(CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.lantern.x, 0);
   expect(lanternReturn?.y).toBeCloseTo(CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.lantern.y + 76, 0);
-  await movePlayer(page, hub, 900, 555);
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await enterClubhouse();
   await waitForNamedObject(page, hub, board);
   await clickNamedObject(page, hub, `rainbow-cup-race:${CRYSTAL_CASCADE_RACE_ID}`);
   await waitForNamedObject(page, 'RaceScene', 'race-hud-card');
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, hub, 'world-player-unicorn');
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:cascade-gate');
+  const cascadeReturn = (await sceneSnapshot(page, hub)).objects.find(
+    ({ name }) => name === 'world-player-unicorn',
+  );
+  const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach;
+  expect(cascadeReturn?.x).toBeCloseTo(x, 0);
+  expect(cascadeReturn?.y).toBeCloseTo(y, 0);
 });
 
 test('the Crystal Cup shortcut cannot change a pre-race Adventure checkpoint', async ({ page }) => {

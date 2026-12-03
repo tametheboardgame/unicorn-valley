@@ -1,0 +1,30 @@
+---
+id: RACE-WP1.1
+title: Crystal Cup Raceway hub polish
+status: in_progress
+autonomy: amber
+depends_on: [RACE-WP2.1]
+parallel_safe: false
+human_gate: crystal-raceway-hub-preview
+mini_game_platform_impact: changed - rainbow-run-racing
+test_impact_stage: provisional
+test_impact_scope: Crystal Cup Raceway arrival, clubhouse, course wayfinding, save and return routes
+---
+
+# Crystal Cup Raceway hub polish
+
+The racing baseline merged in [PR #361](https://github.com/tametheboardgame/unicorn-valley/pull/361) at `df94ad4075cb1802a6324d6bf636bc6f7ab395ed` after the exact-head [qualification run](https://github.com/tametheboardgame/unicorn-valley/actions/runs/47127821781), including all six Chromium shards and the Merge Gate. The [production build](https://unicorn-valley.pages.dev) served the qualified game's assets and passed the deployed startup, save, reload and Continue smoke test. The independent integration checkpoint #354 owns the root and World status reconciliation.
+
+Give the existing Crystal Cup Raceway a distinct Crystal Brook plaza with four clearly signed gate approaches, a walk-in clubhouse and its Cup board and trophy. Use the accepted Rainbow Run clubhouse as the functional reference for entry, exit, leaderboard access and trophy placement. Keep visual review on its own draft PR.
+
+- Keep the Brook arrival and exit route legible. Use the existing Raceway scene and save location for the outdoor hub, with the clubhouse as an interior state. Continue restores the hub and course exits return to the outdoor event gate.
+- Use the shared exploration header and portrait controls in the Raceway and its clubhouse.
+- Use the existing four event IDs, score records, unlocks and return contracts. Crystal Cascade, Mooncap Trail, Shoreline Surge and Crystal Lantern Trail remain playable through their established routes. Use the shared gate, name tag, Cup board, trophy and world interaction code.
+- Keep the clubhouse frontage and gates visually distinct through the Crystal Brook palette and crystal shapes. Keep the door and windows clear under the roof. Place the board and trophy so the player remains visible as they approach.
+- Reuse the existing race rivals and interaction patterns. Keep the short dialogue friendly and make the Cup board easy to find from the entrance.
+
+## Verification
+
+- Follow Continue from Crystal Brook, enter the Raceway, enter the clubhouse, open the Cup board, launch a regular race and a rider trail, and confirm both return to their outdoor gates.
+- Check a fresh save and a qualified save for correct clues, Cup availability and continued saved progress. Check the Brook round trip, clubhouse exit and Continue from an interior visit.
+- Check touch and keyboard on desktop, landscape tablet and phone. Check that the three established Crystal Raceway browser specs still cover its scene, gate unlocks and save paths.
