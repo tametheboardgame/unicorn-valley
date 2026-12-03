@@ -1,4 +1,4 @@
-import type Phaser from 'phaser';
+import Phaser from 'phaser';
 import { createRaceCourseGate } from '../racing/RaceCourseGateArt';
 import { createRacePlate } from '../racing/RaceInterface';
 import { createUiText } from '../ui/UiPrimitives';
@@ -6,6 +6,14 @@ import { RAINBOW_RUN_HUB_LAYOUT as layout } from './RainbowRunHubMap';
 import { worldDepthForY } from './WorldDepth';
 
 const RIBBONS = [0xe890ac, 0xeab875, 0xf3d789, 0x9dcd8e, 0x83c6ca, 0xb49ad0];
+
+function roofDome(x: number, eaveY: number, halfWidth: number, rise: number) {
+  const segments = 32;
+  return Array.from({ length: segments + 1 }, (_, segment) => {
+    const angle = (Math.PI * segment) / segments;
+    return new Phaser.Math.Vector2(x - Math.cos(angle) * halfWidth, eaveY - Math.sin(angle) * rise);
+  });
+}
 
 function sign(scene: Phaser.Scene, x: number, y: number, width: number, title: string) {
   const plate = createRacePlate(scene, x, y, width, 44, 'plum');
@@ -46,22 +54,23 @@ function drawPavilion(scene: Phaser.Scene): void {
   art.fillStyle(0x795577, 1).fillRoundedRect(x - 52, y + 6, 104, 127, 39);
   art.fillStyle(0xaa7198, 1).fillRoundedRect(x - 43, y + 12, 86, 119, 33);
   art.fillStyle(0xf6cd8b, 1).fillCircle(x + 23, y + 83, 6);
-  art.fillStyle(0x5d4168, 1).fillEllipse(x, y - 65, 530, 233);
-  art.fillStyle(0x865d94, 1).fillEllipse(x, y - 79, 510, 209);
-  art.fillStyle(0xb879a3, 1).fillEllipse(x - 17, y - 103, 447, 158);
-  art.fillStyle(0xe3a5b2, 0.55).fillEllipse(x - 55, y - 131, 307, 73);
+  const eaveY = y - 35;
+  art.fillStyle(0x5d4168, 1).fillPoints(roofDome(x, eaveY, 265, 148), true);
+  art.fillStyle(0x865d94, 1).fillPoints(roofDome(x, eaveY, 254, 138), true);
+  art.fillStyle(0xb879a3, 1).fillEllipse(x - 14, y - 103, 338, 114);
+  art.fillStyle(0xe3a5b2, 0.55).fillEllipse(x - 48, y - 130, 234, 60);
   art.lineStyle(3, 0x705278, 0.55);
   for (const offset of [-170, -94, 0, 94, 170]) {
-    art.lineBetween(x + offset * 0.54, y - 161, x + offset, y + 8);
+    art.lineBetween(x + offset * 0.54, y - 154, x + offset, eaveY);
   }
-  art.fillStyle(0x5d4168, 1).fillRoundedRect(x - 263, y - 7, 526, 31, 15);
+  art.fillStyle(0x5d4168, 1).fillRoundedRect(x - 265, eaveY - 3, 530, 29, 13);
   for (let i = 0; i < 11; i += 1) {
     const flag = x - 210 + i * 42;
     art
       .fillStyle(RIBBONS[i % RIBBONS.length], 1)
-      .fillTriangle(flag - 13, y - 4, flag + 13, y - 4, flag, y + 21);
+      .fillTriangle(flag - 13, eaveY + 1, flag + 13, eaveY + 1, flag, eaveY + 21);
   }
-  sign(scene, x, y - 44, 264, 'Rainbow Run Clubhouse').setDepth(art.depth + 1);
+  sign(scene, x, y - 74, 264, 'Rainbow Run Clubhouse').setDepth(art.depth + 1);
 }
 
 export function createRainbowRunHubArt(scene: Phaser.Scene): void {
