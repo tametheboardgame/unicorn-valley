@@ -6,12 +6,18 @@ import {
   PETAL_PARADE_RACE_ID,
 } from '../../src/content/r65RaceExpansion';
 import { RAINBOW_RUN_NPC_RACERS } from '../../src/game/racing/RaceCompetition';
+import { RIDER_CUP_EVENT_IDS } from '../../src/game/racing/RaceHubCups';
 import { getCupTrailBestScore, recordCupRace } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import {
+  CRYSTAL_CUP_HUB_LAYOUT,
+  CRYSTAL_CUP_HUB_LOCATION_ID,
+} from '../../src/game/world/CrystalCupHubMap';
+import {
   RAINBOW_RUN_CLUBHOUSE,
   RAINBOW_RUN_HUB_LAYOUT,
+  RAINBOW_RUN_HUB_LOCATION_ID,
 } from '../../src/game/world/RainbowRunHubMap';
 import {
   clickNamedObject,
@@ -20,7 +26,7 @@ import {
   waitForNamedObject,
 } from '../support/browserDiagnostics';
 
-const RIDER = 'RiderTrialPreviewScene';
+const RIDER = 'RiderTrialScene';
 const MEADOW_HUB = 'RainbowRunEntryScene';
 
 async function progress(page: Page): Promise<number> {
@@ -42,15 +48,30 @@ function reachProgress(page: Page, percent: number): Promise<void> {
     .toBeGreaterThanOrEqual(percent);
 }
 
-async function launchMeadowTrial(page: Page, save = createDefaultSave()): Promise<void> {
-  save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
+async function seedAdventure(
+  page: Page,
+  save: ReturnType<typeof createDefaultSave>,
+): Promise<void> {
+  save.profile.name = 'Trail rider';
   await page.addInitScript(
     ({ key, value }) => {
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
     },
     { key: SAVE_STORAGE_KEY, value: save },
   );
-  await page.goto('/?scene=race-hub&racingPreview=1&diagnostics=1');
+}
+
+async function continueAdventure(page: Page): Promise<void> {
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+}
+
+async function launchMeadowTrial(page: Page, save = createDefaultSave()): Promise<void> {
+  save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
+  save.profile.currentLocationId = RAINBOW_RUN_HUB_LOCATION_ID;
+  await seedAdventure(page, save);
+  await page.goto('/?diagnostics=1');
+  await continueAdventure(page);
   const { x, y } = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.meadowTrial;
   await waitForNamedObject(page, MEADOW_HUB, 'r6.5-wp12-race-entry:meadow-rider-trial');
   await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
@@ -80,7 +101,11 @@ async function expectResultActions(page: Page, primaryAction: 'return' | 'retry'
 }
 
 test('Meadow Ribbon Trail points a new player to Nova before offering a ride', async ({ page }) => {
-  await page.goto('/?scene=race-hub&racingPreview=1&diagnostics=1');
+  const save = createDefaultSave();
+  save.profile.currentLocationId = RAINBOW_RUN_HUB_LOCATION_ID;
+  await seedAdventure(page, save);
+  await page.goto('/?diagnostics=1');
+  await continueAdventure(page);
   const { x, y } = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.meadowTrial;
   await waitForNamedObject(page, MEADOW_HUB, 'r6.5-wp12-race-entry:meadow-rider-trial');
   await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
@@ -154,7 +179,9 @@ test('forward trail halts on a hit, then clears with real steering, jump and duc
   await expect.poll(() => progress(page)).toBeLessThan(27);
 });
 
-test('the crystal prototype has its own course and returns to the title', async ({ page }) => {
+test('the diagnostic trail has its own Crystal course and returns to the title', async ({
+  page,
+}) => {
   await page.goto('/?scene=rider-trial&trail=crystal&diagnostics=1');
   await waitForNamedObject(page, RIDER, 'rider-notice');
   const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
@@ -163,16 +190,32 @@ test('the crystal prototype has its own course and returns to the title', async 
   await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
 });
 
-test('a preview trail gate opens from its hub and returns there', async ({ page }) => {
-  await page.goto('/?scene=crystal-cup&racingPreview=1&diagnostics=1');
+test('the Crystal trail gate opens for a qualified Adventure and returns to its gate', async ({
+  page,
+}) => {
   const hub = 'CrystalCupEntryScene';
+  const save = createDefaultSave();
+  save.profile.currentLocationId = CRYSTAL_CUP_HUB_LOCATION_ID;
+  for (const id of [SUNRISE_SPRINT_RACE_ID, PETAL_PARADE_RACE_ID]) {
+    save.activities.racesById[id] = { bestTimeMs: 20_000, ribbonIds: [] };
+  }
+  await seedAdventure(page, save);
+  await page.goto('/?diagnostics=1');
+  await continueAdventure(page);
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-rider-trial');
   await waitForNamedObject(page, hub, 'world-player-unicorn');
-  await setArcadeSpritePosition(page, hub, 'world-player-unicorn', 1300, 755);
+  const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.lantern;
+  await setArcadeSpritePosition(page, hub, 'world-player-unicorn', x, y);
   await page.keyboard.press('KeyE', { delay: 120 });
   await waitForNamedObject(page, RIDER, 'rider-notice');
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, hub, 'world-player-unicorn');
+  const snapshot = await getDiagnosticSnapshot(page);
+  const player = snapshot.scenes
+    .find(({ key }) => key === hub)
+    ?.objects.find(({ name }) => name === 'world-player-unicorn');
+  expect(player?.x).toBeCloseTo(x, 0);
+  expect(player?.y).toBeCloseTo(y + 76, 0);
 });
 
 async function ridePerfectMeadowTrail(page: Page): Promise<void> {
@@ -252,6 +295,7 @@ test('a Meadow Cup win plays the ceremony and returns automatically to the trail
   expect(saved.inventory.itemQuantities[MEADOW_CUP_TROPHY_ITEM_ID]).toBe(1);
   expect(getCupTrailBestScore(saved, 'meadow')).toBe(4);
   await page.reload();
+  await continueAdventure(page);
   await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
   const entrance = RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach;
   await setArcadeSpritePosition(page, MEADOW_HUB, 'world-player-unicorn', entrance.x, entrance.y);
@@ -270,4 +314,91 @@ test('a Meadow Cup win plays the ceremony and returns automatically to the trail
   const hub = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === MEADOW_HUB);
   expect(hub?.objects.find(({ name }) => name === 'rainbow-cup-points:You')?.text).toBe('1.  You');
   expect(hub?.objects.find(({ name }) => name === 'rainbow-cup-score:You')?.text).toBe('19 pts');
+});
+
+test('a trail score survives a failed write and can be saved without racing again', async ({
+  page,
+}) => {
+  const pageErrors: Error[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error));
+  await page.addInitScript((saveKey) => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith(saveKey) && sessionStorage.getItem('deny-trail-save') === 'true') {
+        throw new DOMException('Simulated storage quota exceeded', 'QuotaExceededError');
+      }
+      write.call(this, key, value);
+    };
+  }, SAVE_STORAGE_KEY);
+  await launchMeadowTrial(page);
+  await page.evaluate(() => sessionStorage.setItem('deny-trail-save', 'true'));
+  await ridePerfectMeadowTrail(page);
+  await waitForNamedObject(page, RIDER, 'rider-save-error');
+  await waitForNamedObject(page, RIDER, 'rider-save-retry');
+  expect(await visibleRiderObject(page, 'rider-clear')).toBe(false);
+  expect(await progress(page)).toBe(100);
+
+  const readScore = async () => {
+    const stored = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+    return getCupTrailBestScore(JSON.parse(stored ?? '{}'), 'meadow');
+  };
+  expect(await readScore()).toBeNull();
+  await page.evaluate(() => sessionStorage.removeItem('deny-trail-save'));
+  await page.keyboard.press('Enter');
+  await waitForNamedObject(page, RIDER, 'rider-clear');
+  expect(await readScore()).toBe(4);
+  expect(pageErrors).toEqual([]);
+});
+
+test('Just Games runs the Meadow trail and returns to the catalogue without writing a Cup score', async ({
+  page,
+}) => {
+  await seedAdventure(page, createDefaultSave());
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  const readSave = () => page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+  const initialSave = await readSave();
+  await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  const catalogue = 'JustGamesScene';
+  await waitForNamedObject(page, catalogue, `just-games-variant:${RIDER_CUP_EVENT_IDS.meadow}`);
+  await clickNamedObject(page, catalogue, `just-games-variant:${RIDER_CUP_EVENT_IDS.meadow}`);
+  await clickNamedObject(page, catalogue, 'just-games-play');
+  await waitForNamedObject(page, RIDER, 'rider-notice');
+  await ridePerfectMeadowTrail(page);
+  await waitForNamedObject(page, RIDER, 'rider-clear');
+  await page.keyboard.press('Enter');
+  await waitForNamedObject(page, catalogue, 'just-games-play');
+  expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(catalogue);
+  expect(await readSave()).toBe(initialSave);
+});
+
+test.describe('phone trail controls', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('start, steer and hold Duck with native touch targets', async ({ page }) => {
+    await page.goto('/?scene=rider-trial&diagnostics=1');
+    const control = (name: string) => page.locator(`[data-rider-action="${name}"]`);
+    await control('rider-start').tap();
+    for (const name of ['left', 'right', 'jump', 'duck']) {
+      const button = control(`rider-${name}`);
+      await expect(button).toBeVisible();
+      const bounds = await button.boundingBox();
+      expect(bounds?.width).toBeGreaterThanOrEqual(48);
+      expect(bounds?.height).toBeGreaterThanOrEqual(48);
+    }
+    await control('rider-right').tap();
+    const duck = await control('rider-duck').boundingBox();
+    expect(duck).not.toBeNull();
+    if (!duck) throw new Error('Duck control has no touch target');
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: duck.x + duck.width / 2, y: duck.y + duck.height / 2 }],
+    });
+    await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(false);
+    await control('rider-home').tap();
+    await expect(page.getByRole('region', { name: 'Trail controls' })).toHaveCount(0);
+  });
 });

@@ -5,15 +5,17 @@ import {
   MEADOW_CUP_TROPHY_ITEM_ID,
   MOONCAP_TRAIL_RACE_ID,
   PETAL_PARADE_RACE_ID,
+  RIDER_TRAIL_EVENTS,
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import type { SaveGame } from '../save/saveSchema';
 import { hasFinishedRegularRace } from './RainbowCup';
+import { getNovaRaceClue, isSunriseSprintUnlocked } from './RaceProgression';
 import type { RiderTrailKey } from './RiderTrialRun';
 
 export const RIDER_CUP_EVENT_IDS = {
-  meadow: 'rider-trial:meadow',
-  crystal: 'rider-trial:crystal',
+  meadow: RIDER_TRAIL_EVENTS.meadow.id,
+  crystal: RIDER_TRAIL_EVENTS.crystal.id,
 } as const satisfies Record<RiderTrailKey, string>;
 
 export const RACE_HUB_CUPS = {
@@ -50,4 +52,17 @@ export function isMeadowCupQualified(save: SaveGame): boolean {
   return [SUNRISE_SPRINT_RACE_ID, PETAL_PARADE_RACE_ID].every((id) =>
     hasFinishedRegularRace(save, id),
   );
+}
+
+export function getRiderTrailUnlockState(
+  save: SaveGame,
+  trail: RiderTrailKey,
+): { unlocked: boolean; clue: string } {
+  if (trail === 'meadow') {
+    return { unlocked: isSunriseSprintUnlocked(save), clue: getNovaRaceClue(save) };
+  }
+  return {
+    unlocked: isMeadowCupQualified(save),
+    clue: 'Finish Sunrise Sprint and Petal Parade in the Rainbow Meadow Cup first.',
+  };
 }

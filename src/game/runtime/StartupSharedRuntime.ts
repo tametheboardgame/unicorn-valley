@@ -36,7 +36,7 @@ export const SCENE_KEYS = [
   'CrystalCupEntryScene',
   'NovaTutorialRaceScene',
   'RaceScene',
-  'RiderTrialPreviewScene',
+  'RiderTrialScene',
   'PipEggHatchScene',
   'DoorwayStubScene',
   'DialogueTestScene',

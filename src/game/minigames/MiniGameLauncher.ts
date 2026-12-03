@@ -62,21 +62,29 @@ export async function launchMiniGame(
     ...(request.worldContext === undefined ? {} : { worldContext: request.worldContext }),
   });
 
+  const variant = definition.variants.find(({ id }) => id === session.variantId);
+  const sceneKey = variant?.sceneKey ?? definition.sceneKey;
   const pending = pendingFor(scene.game);
-  if (pending.has(request.gameId) || scene.game.scene.isActive(definition.sceneKey)) {
+  const active = (key: SceneKey): boolean =>
+    scene.game.scene.isActive(key) || scene.game.scene.isPaused(key);
+  if (
+    pending.has(request.gameId) ||
+    active(definition.sceneKey) ||
+    definition.variants.some(({ sceneKey: key }) => key !== undefined && active(key))
+  ) {
     return { status: 'already-active', session };
   }
 
   pending.add(request.gameId);
   try {
     const { ensureSceneRegistered } = await import('../scenes/SceneManifest');
-    await ensureSceneRegistered(scene.game, definition.sceneKey);
+    await ensureSceneRegistered(scene.game, sceneKey);
     if (!scene.scene.isActive()) {
       return { status: 'caller-inactive', session };
     }
 
-    scene.scene.launch(definition.sceneKey, miniGameSceneData(session, request.sceneData));
-    scene.scene.bringToTop(definition.sceneKey);
+    scene.scene.launch(sceneKey, miniGameSceneData(session, request.sceneData));
+    scene.scene.bringToTop(sceneKey);
     if (session.returnTarget.mode === 'start') {
       scene.scene.stop();
     } else {

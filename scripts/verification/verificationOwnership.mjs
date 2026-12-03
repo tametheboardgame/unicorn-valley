@@ -65,6 +65,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/mg-wp4-mini-game-launch-return-contract.spec.ts',
     'tests/play/r6.5-wp14-repeatable-activities.spec.ts',
     'tests/play/r6.5-wp12-race-expansion.spec.ts',
+    'tests/play/race-rider-trial-preview.spec.ts',
   ],
   'activities-economy': [
     'tests/play/r6.5-wp14-repeatable-activities.spec.ts',
@@ -184,7 +185,8 @@ export const OWNERSHIP_MAP = Object.freeze([
       'src/game/scenes/RaceScene.ts',
       'src/game/scenes/NovaTutorialRaceScene.ts',
       'src/game/scenes/RainbowRunEntryScene.ts',
-      'src/game/scenes/RiderTrialPreviewScene.ts',
+      'src/game/scenes/RiderTrialScene.ts',
+      'src/game/ui/RiderTrailTouchControls.ts',
       'src/game/world/RainbowRunHub*.ts',
     ],
     unitGroups: ['racing'],

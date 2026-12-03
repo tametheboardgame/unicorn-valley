@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import '../../raceMobileControls.css';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import {
+  RACE_CUP_VICTORY_ACTIVE,
   RACE_JUMP_HINT,
   RACE_JUMP_LABEL,
   RACE_JUMP_PLATE,
@@ -194,7 +195,8 @@ export class RaceMobileControlsManager {
 
   private sync(): void {
     const scene = this.activeRaceScene() ?? this.pausedRaceScene;
-    const active = Boolean(scene && browserHasRaceTouchCapability());
+    const inCeremony = scene?.data.get(RACE_CUP_VICTORY_ACTIVE) === true;
+    const active = Boolean(scene && !inCeremony && browserHasRaceTouchCapability());
     const tabletMode = active && browserUsesLandscapeTabletPresentation();
 
     this.root.hidden = !active;
@@ -208,7 +210,7 @@ export class RaceMobileControlsManager {
       return;
     }
 
-    this.setCanvasControlsEnabled(scene, !active);
+    this.setCanvasControlsEnabled(scene, !active && !inCeremony);
     if (active) {
       this.syncHelpLabel(scene);
     } else {
@@ -237,7 +239,8 @@ export class RaceMobileControlsManager {
   }
 
   private currentRaceScene(): Phaser.Scene | null {
-    return this.activeRaceScene() ?? this.pausedRaceScene;
+    const scene = this.activeRaceScene() ?? this.pausedRaceScene;
+    return scene?.data.get(RACE_CUP_VICTORY_ACTIVE) === true ? null : scene;
   }
 
   private setCanvasControlsEnabled(scene: Phaser.Scene, enabled: boolean): void {
@@ -289,7 +292,7 @@ export class RaceMobileControlsManager {
     if (this.runHeld || this.pausedRaceScene) {
       return;
     }
-    const scene = this.activeRaceScene();
+    const scene = this.currentRaceScene();
     const target = scene ? this.runTarget(scene) : null;
     if (!target) {
       return;
@@ -319,7 +322,7 @@ export class RaceMobileControlsManager {
     if (this.jumpHeld || this.pausedRaceScene) {
       return;
     }
-    const scene = this.activeRaceScene();
+    const scene = this.currentRaceScene();
     const target = scene ? this.jumpTarget(scene) : null;
     if (!target) {
       return;
@@ -360,8 +363,8 @@ export class RaceMobileControlsManager {
   }
 
   private pauseRace(): void {
-    const scene = this.activeRaceScene();
-    if (!scene || !browserUsesLandscapeTabletPresentation()) {
+    const scene = this.currentRaceScene();
+    if (!scene || this.pausedRaceScene || !browserUsesLandscapeTabletPresentation()) {
       return;
     }
     this.releaseHeldControls();

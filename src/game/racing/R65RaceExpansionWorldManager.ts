@@ -10,10 +10,11 @@ import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
+import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
+import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
-import { ensureSceneRegistered } from '../scenes/SceneManifest';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { CRYSTAL_CUP_HUB_LAYOUT } from '../world/CrystalCupHubMap';
 import {
@@ -36,14 +37,15 @@ import { createR65RacePresentation, isR65ExpandedRace } from './R65RacePresentat
 import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
 import { getActiveRaceCourse } from './RaceCourse';
 import { createRaceCourseGate } from './RaceCourseGateArt';
-import { isMeadowCupQualified, type RaceHubCup, RIDER_CUP_EVENT_IDS } from './RaceHubCups';
+import {
+  getRiderTrailUnlockState,
+  isMeadowCupQualified,
+  type RaceHubCup,
+  RIDER_CUP_EVENT_IDS,
+} from './RaceHubCups';
 import { createRacePlate } from './RaceInterface';
 import { launchRainbowRunRace } from './RaceMiniGameAdapter';
-import {
-  getNovaRaceClue,
-  getPetalParadeUnlockState,
-  isSunriseSprintUnlocked,
-} from './RaceProgression';
+import { getPetalParadeUnlockState } from './RaceProgression';
 import { getRaceHubReturnScene, type RaceReturnSceneKey } from './RaceReturnContext';
 import { RIDER_TRAILS, type RiderTrailKey } from './RiderTrialRun';
 
@@ -225,8 +227,8 @@ function entryUnlock(
   save: SaveGame,
   definition: RaceEntryDefinition,
 ): { unlocked: boolean; clue: string } {
-  if (definition.riderTrail === 'meadow' && !isSunriseSprintUnlocked(save)) {
-    return { unlocked: false, clue: getNovaRaceClue(save) };
+  if (definition.riderTrail) {
+    return getRiderTrailUnlockState(save, definition.riderTrail);
   }
   return definition.courseId
     ? courseUnlock(save, definition.courseId)
@@ -280,12 +282,8 @@ export class R65RaceExpansionWorldManager {
       entries: [],
     };
 
-    const preview = new URLSearchParams(globalThis.location.search).get('racingPreview') === '1';
     for (const definition of ENTRIES.filter(
-      (entry) =>
-        entry.sceneKey === sceneKey &&
-        Boolean(entry.clubhouse) === clubhouse &&
-        (!entry.riderTrail || preview),
+      (entry) => entry.sceneKey === sceneKey && Boolean(entry.clubhouse) === clubhouse,
     )) {
       state.entries.push(this.createEntry(state, definition));
     }
@@ -375,7 +373,8 @@ export class R65RaceExpansionWorldManager {
         interactionRadius: definition.radius,
         priority: 25,
         visible: () => container.active,
-        enabled: unlocked || sceneKey === 'RainbowRunEntryScene',
+        enabled:
+          unlocked || definition.riderTrail !== undefined || sceneKey === 'RainbowRunEntryScene',
         result: { type: 'callback', activate: () => this.tryActivateEntry(state, definition) },
       }),
     );
@@ -402,14 +401,14 @@ export class R65RaceExpansionWorldManager {
   }
 
   private tryActivateEntry(state: WorldSceneState, definition: RaceEntryDefinition): void {
+    if (definition.riderTrail) {
+      this.startRiderTrail(state.scene, definition.sceneKey, definition.riderTrail);
+      return;
+    }
     const save = this.saveService.load() ?? this.saveService.createNewGame();
     const unlock = entryUnlock(save, definition);
     if (!unlock.unlocked) {
       getWorldFeedbackPresenter(state.scene).showGuidance(unlock.clue);
-      return;
-    }
-    if (definition.riderTrail) {
-      this.startRiderTrail(state.scene, definition.sceneKey, definition.riderTrail);
       return;
     }
     if (definition.cup) {
@@ -435,19 +434,23 @@ export class R65RaceExpansionWorldManager {
   ): void {
     if (originSceneKey !== 'RainbowRunEntryScene' && originSceneKey !== 'CrystalCupEntryScene')
       return;
-    void ensureSceneRegistered(this.game, 'RiderTrialPreviewScene')
-      .then(() => {
-        if (!scene.scene.isActive()) return;
-        this.closeCupOverlay();
-        scene.scene.start('RiderTrialPreviewScene', {
-          trail,
-          returnScene: originSceneKey,
-        });
-      })
-      .catch(() => {
-        if (scene.scene.isActive())
-          getWorldFeedbackPresenter(scene).showGuidance('This trail could not open. Try again.');
-      });
+    const save = this.saveService.load() ?? this.saveService.createNewGame();
+    const unlock = getRiderTrailUnlockState(save, trail);
+    if (!unlock.unlocked) {
+      getWorldFeedbackPresenter(scene).showGuidance(unlock.clue);
+      return;
+    }
+    this.closeCupOverlay();
+    void launchMiniGame(scene, {
+      gameId: MINI_GAME_IDS.rainbowRunRacing,
+      source: 'world',
+      variantId: RIDER_CUP_EVENT_IDS[trail],
+      returnTarget: { sceneKey: originSceneKey, mode: 'start' },
+      worldContext: { locationId: originSceneKey, interactionId: 'interaction:race-entry:trail' },
+    }).catch(() => {
+      if (scene.scene.isActive())
+        getWorldFeedbackPresenter(scene).showGuidance('This trail could not open. Try again.');
+    });
   }
 
   private startCupEvent(

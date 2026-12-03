@@ -4,9 +4,14 @@ import { NOVA_TUTORIAL_RACE_ID } from '../../content/r3RaceIds';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { SaveGame } from '../save/saveSchema';
 import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
-import { RACE_HUB_CUPS, type RaceHubCup, RIDER_CUP_EVENT_IDS } from './RaceHubCups';
+import {
+  getRiderTrailUnlockState,
+  RACE_HUB_CUPS,
+  type RaceHubCup,
+  RIDER_CUP_EVENT_IDS,
+} from './RaceHubCups';
 import { createRacePlate } from './RaceInterface';
-import { getNovaRaceClue, isSunriseSprintUnlocked } from './RaceProgression';
+import { getNovaRaceClue } from './RaceProgression';
 import { getRainbowCupEventStates, type RainbowCupEventState } from './RainbowCup';
 import { type CupStanding, getCupTrailBestScore, getRainbowCupPoints } from './RainbowCupPoints';
 import { RIDER_TRAILS } from './RiderTrialRun';
@@ -87,8 +92,7 @@ export function createRainbowCupOverlay(
           completed: bestScore !== null,
           bestTimeMs: null,
           bestScore,
-          unlocked: trail === 'crystal' || isSunriseSprintUnlocked(save),
-          clue: getNovaRaceClue(save),
+          ...getRiderTrailUnlockState(save, trail),
         },
       ];
     }

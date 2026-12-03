@@ -37,7 +37,6 @@ const DIAGNOSTIC_SCENES: Record<string, string> = {
   meadow: 'RainbowMeadowScene',
   'race-hub': 'RainbowRunEntryScene',
   brook: 'CrystalBrookScene',
-  'crystal-cup': 'CrystalCupEntryScene',
   woods: 'WhisperingWoodsScene',
   beach: 'StarlightBeachScene',
   inventory: 'InventoryScene',
@@ -47,7 +46,6 @@ const DIAGNOSTIC_SCENES: Record<string, string> = {
   'nova-race': 'NovaTutorialRaceScene',
   'pip-egg-hatch': 'PipEggHatchScene',
   race: 'RaceScene',
-  'rider-trial': 'RiderTrialPreviewScene',
 };
 
 export class BootScene extends Phaser.Scene {
@@ -85,14 +83,18 @@ export class BootScene extends Phaser.Scene {
       startBootDeferredManagers(this.sys.game);
     });
 
-    const requestedScene = new URLSearchParams(globalThis.location.search).get('scene');
-    const targetScene = (requestedScene && DIAGNOSTIC_SCENES[requestedScene]) || 'TitleScene';
+    const query = new URLSearchParams(globalThis.location.search);
+    const requestedScene = query.get('scene');
+    const targetScene =
+      requestedScene === 'rider-trial' && query.get('diagnostics') === '1'
+        ? 'RiderTrialScene'
+        : (requestedScene && DIAGNOSTIC_SCENES[requestedScene]) || 'TitleScene';
     if (targetScene === 'StarlightBeachScene') {
       void this.startBeachAfterRegistration();
       return;
     }
 
-    if (targetScene === 'RiderTrialPreviewScene' || targetScene === 'CrystalCupEntryScene') {
+    if (targetScene === 'RiderTrialScene') {
       void ensureSceneRegistered(this.sys.game, targetScene)
         .then(() => {
           if (this.scene.isActive()) this.startTargetScene(targetScene);

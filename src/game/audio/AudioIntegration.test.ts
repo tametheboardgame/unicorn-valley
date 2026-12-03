@@ -26,7 +26,7 @@ describe('WP19H audio integration bindings', () => {
   });
 
   it('uses race music only during an active run', () => {
-    for (const scene of ['RaceScene', 'NovaTutorialRaceScene', 'RiderTrialPreviewScene']) {
+    for (const scene of ['RaceScene', 'NovaTutorialRaceScene', 'RiderTrialScene']) {
       expect(resolveMusicContext(scene, false)).toBeNull();
       expect(resolveMusicContext(scene, true)).toBe('race');
     }

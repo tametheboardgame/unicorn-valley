@@ -97,7 +97,7 @@ export const SCENE_MUSIC_CONTEXT: Readonly<Record<string, MusicContextId>> = {
   CrystalCupEntryScene: 'brook-grotto',
   RaceScene: 'race',
   NovaTutorialRaceScene: 'race',
-  RiderTrialPreviewScene: 'race',
+  RiderTrialScene: 'race',
 };
 
 export function resolveMusicContext(sceneKey: string, raceActive = true): MusicContextId | null {

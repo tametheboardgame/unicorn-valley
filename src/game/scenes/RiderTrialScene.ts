@@ -1,6 +1,9 @@
 import Phaser from 'phaser';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
+import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
+import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import { RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
 import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
@@ -16,8 +19,13 @@ import {
   stepRiderTrialRun,
 } from '../racing/RiderTrialRun';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import type { SaveWriteStatus } from '../save/SaveService';
+import { browserHasRaceTouchCapability } from '../ui/RaceTouchCapability';
+import { type RiderTrailAction, RiderTrailTouchControls } from '../ui/RiderTrailTouchControls';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { createUiText } from '../ui/UiPrimitives';
+import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
+import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
 const HORIZON = 235;
 const LOOKAHEAD = 640;
@@ -42,11 +50,6 @@ const COLOURS = {
   meadow: { sky: 0x9de1e9, far: 0x7fbea6, verge: 0x85bf85, road: 0xc8a873, post: 0x78d6c7 },
   crystal: { sky: 0x536394, far: 0x6b87ad, verge: 0x47597e, road: 0x819bb9, post: 0xbcecff },
 } as const;
-interface RiderTrialPreviewEntry {
-  trail?: RiderTrailKey;
-  returnScene?: 'RainbowRunEntryScene' | 'CrystalCupEntryScene';
-}
-
 function project(distance: number, lane: number): { x: number; y: number; scale: number } {
   const proximity = Phaser.Math.Clamp(1 - distance / LOOKAHEAD, 0, 1);
   const perspective = proximity ** 2;
@@ -58,9 +61,11 @@ function project(distance: number, lane: number): { x: number; y: number; scale:
   };
 }
 
-export class RiderTrialPreviewScene extends Phaser.Scene {
+export class RiderTrialScene extends Phaser.Scene {
   private trailKey: RiderTrailKey = 'meadow';
-  private returnScene: RiderTrialPreviewEntry['returnScene'];
+  private session: MiniGameSession | null = null;
+  private touchControls: RiderTrailTouchControls | null = null;
+  private noticeAction: (() => void) | null = null;
   private run = createRiderTrialRun();
   private lane: RiderLane = 0;
   private visualLane = 0;
@@ -74,18 +79,40 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   private duckCue: Phaser.GameObjects.Text | null = null;
   private hint: Phaser.GameObjects.Text | null = null;
   private notice: Phaser.GameObjects.Container | null = null;
+  private readonly ridingActions: readonly RiderTrailAction[] = [
+    { name: 'rider-left', label: '‹ Left', press: () => this.steer(-1) },
+    { name: 'rider-right', label: 'Right ›', press: () => this.steer(1) },
+    {
+      name: 'rider-jump',
+      label: '↑ Jump',
+      press: () => {
+        this.jump = true;
+      },
+    },
+    {
+      name: 'rider-duck',
+      label: '↓ Duck',
+      press: () => this.duckKey(),
+      release: () => this.releaseDuck(),
+    },
+  ];
 
   public constructor() {
-    super('RiderTrialPreviewScene');
+    super('RiderTrialScene');
   }
 
-  public create(entry: RiderTrialPreviewEntry = {}): void {
+  public create(entry: unknown): void {
     this.data.set(RACE_MUSIC_ACTIVE, false);
-    this.returnScene = entry.returnScene;
-    this.trailKey =
-      (entry.trail ?? new URLSearchParams(globalThis.location.search).get('trail')) === 'crystal'
-        ? 'crystal'
-        : 'meadow';
+    const session = readMiniGameSession(entry);
+    this.session = session?.gameId === MINI_GAME_IDS.rainbowRunRacing ? session : null;
+    this.trailKey = (
+      this.session
+        ? this.session.variantId === RIDER_CUP_EVENT_IDS.crystal
+        : new URLSearchParams(globalThis.location.search).get('trail') === 'crystal'
+    )
+      ? 'crystal'
+      : 'meadow';
+    this.touchControls = browserHasRaceTouchCapability() ? new RiderTrailTouchControls() : null;
     const colours = COLOURS[this.trailKey];
     this.cameras.main.setBackgroundColor(colours.sky);
     this.add.circle(944, 119, 52, 0xffe7b2, 0.92);
@@ -146,38 +173,20 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       stroke: '#3b234e',
       strokeThickness: 5,
     }).setOrigin(0.5);
-    this.addControl(88, 625, '‹ Left', () => this.steer(-1), undefined, 'rider-left');
-    this.addControl(253, 625, 'Right ›', () => this.steer(1), undefined, 'rider-right');
-    this.addControl(
-      GAME_WIDTH - 253,
-      625,
-      '↑ Jump',
-      () => {
-        this.jump = true;
-      },
-      undefined,
-      'rider-jump',
-    );
-    this.addControl(
-      GAME_WIDTH - 88,
-      625,
-      '↓ Duck',
-      () => {
-        this.duck = true;
-      },
-      () => {
-        this.duck = false;
-      },
-      'rider-duck',
-    );
-    this.addControl(
-      108,
-      50,
-      this.returnScene ? '‹ Race hub' : '‹ Home',
-      () => this.leave(),
-      undefined,
-      'rider-home',
-    );
+    if (!this.touchControls) {
+      [88, 253, GAME_WIDTH - 253, GAME_WIDTH - 88].forEach((x, index) => {
+        this.addControl(x, 625, this.ridingActions[index]);
+      });
+      this.addControl(
+        110,
+        50,
+        { ...this.returnAction, name: 'rider-home' },
+        {
+          ...RIDER_CONTROL_STYLE,
+          width: 200,
+        },
+      );
+    }
 
     const keyboard = this.input.keyboard;
     keyboard?.on('keydown-LEFT', this.left, this);
@@ -189,6 +198,10 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     keyboard?.on('keydown-ESC', this.leave, this);
     keyboard?.addCapture(['LEFT', 'RIGHT', 'DOWN', 'SPACE']);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.touchControls?.destroy();
+      this.touchControls = null;
+      this.notice = null;
+      this.noticeAction = null;
       keyboard?.off('keydown-LEFT', this.left, this);
       keyboard?.off('keydown-RIGHT', this.right, this);
       keyboard?.off('keydown-SPACE', this.jumpKey, this);
@@ -201,17 +214,14 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     this.showNotice(
       'Ride the trail',
       'Your unicorn runs for you. Collect glowing gold sparkles. Steer around markers, jump logs and duck under arches.',
-      'Start trail',
+      [{ name: 'rider-start', label: 'Start trail', press: () => this.start() }, this.returnAction],
     );
   }
 
   private addControl(
     x: number,
     y: number,
-    title: string,
-    press: () => void,
-    release: (() => void) | undefined,
-    name: string,
+    { name, label, press, release }: RiderTrailAction,
     style = RIDER_CONTROL_STYLE,
   ): Phaser.GameObjects.Container {
     const { width, height, tone } = style;
@@ -219,7 +229,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       .setName(name)
       .setDepth(2);
     button.add(
-      createUiText(this, 0, 0, title, {
+      createUiText(this, 0, 0, label, {
         color: tone === 'purple' ? '#fff8ed' : '#35223f',
         fontStyle: 'bold',
         fontSize: tone === 'purple' ? '18px' : '21px',
@@ -250,10 +260,38 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   private releaseDuck(): void {
     this.duck = false;
   }
+
+  private get returnAction(): RiderTrailAction {
+    const label =
+      this.session?.source === 'world'
+        ? 'Back to Race Hub'
+        : this.session?.source === 'just-games'
+          ? 'Back to Just Games'
+          : 'Back to Home';
+    return { name: 'rider-result-return', label, press: () => this.leave() };
+  }
+
   private leave(): void {
-    if (this.returnScene)
-      setRaceGateReturnSpawn(RIDER_CUP_EVENT_IDS[this.trailKey], this.returnScene);
-    this.scene.start(this.returnScene ?? 'TitleScene', {});
+    if (!this.session) {
+      this.scene.start('TitleScene');
+      return;
+    }
+    if (this.session.source === 'world') {
+      if (this.notice?.name === 'rider-save-error') {
+        const checkpoint = getBrowserSaveService().loadWithResult({ repairStorage: false });
+        const hubLocation =
+          this.trailKey === 'crystal' ? CRYSTAL_CUP_HUB_LOCATION_ID : RAINBOW_RUN_HUB_LOCATION_ID;
+        if (checkpoint.save?.profile.currentLocationId !== hubLocation) {
+          this.scene.start('TitleScene');
+          return;
+        }
+      }
+      setRaceGateReturnSpawn(
+        RIDER_CUP_EVENT_IDS[this.trailKey],
+        this.session.returnTarget.sceneKey,
+      );
+    }
+    returnFromMiniGame(this, this.session);
   }
 
   private steer(direction: -1 | 1): void {
@@ -261,23 +299,50 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   }
 
   private acceptNotice(event: KeyboardEvent): void {
-    if (event.repeat) return;
-    if (this.isPerfectFinish()) this.leave();
-    else this.start();
+    if (!event.repeat) this.noticeAction?.();
   }
 
-  private saveCupScore(): ReturnType<typeof recordCupTrail> | null {
-    if (!this.returnScene) return null;
-    const saveService = getBrowserSaveService();
-    const save = saveService.load() ?? saveService.createNewGame();
-    const result = recordCupTrail(save, this.trailKey, this.run.collected.length);
-    if (result.save !== save) saveService.save(result.save);
-    return result;
+  private showSaveFailure(trail: RiderTrail, status: Exclude<SaveWriteStatus, 'saved'>): void {
+    const actions: RiderTrailAction[] = [
+      { name: 'rider-save-retry', label: 'Retry save', press: () => this.showTrailFinish(trail) },
+      { ...this.returnAction, label: 'Leave without saving' },
+    ];
+    const message =
+      status === 'blocked-newer-version'
+        ? 'Open the newer version of Unicorn Valley to use that save.'
+        : 'You can retry saving or leave this result.';
+    this.showNotice(
+      'Couldn’t save your score',
+      `${this.run.collected.length} of ${trail.sparkles.length} sparkles collected. ${message}`,
+      actions,
+      'rider-save-error',
+    );
   }
 
   private showTrailFinish(trail: RiderTrail): void {
-    const result = this.saveCupScore();
+    let result: ReturnType<typeof recordCupTrail> | null = null;
+    if (this.session?.sideEffectPolicy === 'world') {
+      const service = getBrowserSaveService();
+      const previous = service.loadWithResult({ repairStorage: false });
+      if (previous.status === 'blocked-newer-version' || previous.status === 'storage-failed') {
+        this.showSaveFailure(trail, previous.status);
+        return;
+      }
+      const save = previous.save ?? service.createNewGame();
+      result = recordCupTrail(save, this.trailKey, this.run.collected.length);
+      if (result.save !== save) {
+        const write = service.saveWithResult(result.save);
+        if (write.status !== 'saved') {
+          this.showSaveFailure(trail, write.status);
+          return;
+        }
+      }
+    }
     if (result?.trophyItemId) {
+      this.notice?.destroy();
+      this.notice = null;
+      this.noticeAction = null;
+      this.touchControls?.show([]);
       showRaceCupVictory(this, result.save, this.trailKey, () => this.leave());
       return;
     }
@@ -285,10 +350,13 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
       result && getRainbowCupPoints(result.save, this.trailKey).complete
         ? '\nSee the podium at the Cup board.'
         : '';
+    const retry = { name: 'rider-result-retry', label: 'Race again', press: () => this.start() };
+    const back = this.returnAction;
     this.showNotice(
       'Trail cleared!',
       `${this.run.collected.length} of ${trail.sparkles.length} sparkles collected. ${this.isPerfectFinish() ? 'Perfect trail!' : 'Race again to try for them all.'}${cupMessage}`,
-      'Race again',
+      this.isPerfectFinish() ? [back, retry] : [retry, back],
+      'rider-clear',
     );
   }
 
@@ -303,70 +371,69 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
     if (this.run.outcome === 'riding') return;
     this.notice?.destroy();
     this.notice = null;
+    this.noticeAction = null;
     this.lane = 0;
     this.visualLane = 0;
     this.jump = false;
     this.duck = false;
     this.run = createRiderTrialRun('riding');
+    this.touchControls?.show([...this.ridingActions, { ...this.returnAction, name: 'rider-home' }]);
     this.data.set(RACE_MUSIC_ACTIVE, true);
   }
 
-  private showNotice(title: string, description: string, retryLabel: string): void {
-    const finished = this.run.outcome === 'clear';
-    const returnFirst = this.isPerfectFinish();
+  private showNotice(
+    title: string,
+    description: string,
+    actions: readonly RiderTrailAction[],
+    name = 'rider-notice',
+  ): void {
+    this.notice?.destroy();
+    this.noticeAction = actions[0].press;
+    const stacked = actions.length > 1 && this.run.outcome === 'clear';
+    const touch = this.touchControls;
     const panel = createRacePlate(
       this,
       CENTRE,
-      finished ? 315 : 300,
+      stacked ? 315 : 300,
       630,
-      finished ? 330 : 266,
+      touch ? 200 : stacked ? 330 : 266,
       'plum',
     )
       .setDepth(12)
-      .setName(finished ? 'rider-clear' : 'rider-notice');
+      .setName(name);
     panel.add([
-      createUiText(this, 0, finished ? -94 : -81, title, {
+      createUiText(this, 0, touch ? -45 : stacked ? -94 : -81, title, {
         color: '#fff8ed',
         fontSize: '36px',
         fontStyle: 'bold',
       }).setOrigin(0.5),
-      createUiText(this, 0, finished ? -28 : -11, description, {
+      createUiText(this, 0, touch ? 23 : stacked ? -28 : -11, description, {
         color: '#f1e1fa',
         fontSize: '20px',
         align: 'center',
         wordWrap: { width: 530 },
       }).setOrigin(0.5),
     ]);
-    if (finished) {
-      const actions = [
-        { label: retryLabel, press: () => this.start(), name: 'rider-result-retry' },
-        {
-          label: this.returnScene ? 'Back to Race Hub' : 'Back to Home',
-          press: () => this.leave(),
-          name: 'rider-result-return',
-        },
-      ];
-      if (returnFirst) actions.reverse();
+    if (touch) {
+      touch.show(actions);
+    } else if (stacked) {
       const primaryY = 38;
       const secondaryY =
         primaryY +
         (PRIMARY_RESULT_STYLE.height + SECONDARY_RESULT_STYLE.height) / 2 +
         UI_DESIGN_TOKENS.spacing.lgPx;
-      for (const [index, { label, press, name }] of actions.entries()) {
+      for (const [index, action] of actions.entries()) {
         panel.add(
           this.addControl(
             0,
             index === 0 ? primaryY : secondaryY,
-            label,
-            press,
-            undefined,
-            name,
+            action,
             index === 0 ? PRIMARY_RESULT_STYLE : SECONDARY_RESULT_STYLE,
           ),
         );
       }
     } else {
-      panel.add(this.addControl(0, 65, retryLabel, () => this.start(), undefined, 'rider-start'));
+      panel.add(this.addControl(0, 65, actions[0]));
     }
     this.notice = panel;
   }
@@ -385,7 +452,10 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
             : need === 'duck'
               ? 'Hold Duck under the arch.'
               : 'Steer to a clear lane around the marker.';
-        this.showNotice('Try the trail again', advice, 'Try again');
+        this.showNotice('Try the trail again', advice, [
+          { name: 'rider-start', label: 'Try again', press: () => this.start() },
+          this.returnAction,
+        ]);
       } else if (this.run.outcome === 'clear') {
         this.showTrailFinish(trail);
       }

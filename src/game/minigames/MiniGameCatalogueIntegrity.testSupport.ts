@@ -50,6 +50,13 @@ export function getMiniGameCatalogueIssues(
     const variantIds = new Set<string>();
     let visibleVariantCount = 0;
     for (const variant of definition.variants) {
+      if (variant.sceneKey !== undefined && !isSceneKey(variant.sceneKey)) {
+        issues.push({
+          code: 'invalid-scene-key',
+          gameId: definition.id,
+          message: `Unknown SceneKey for variant ${variant.id}: ${variant.sceneKey}`,
+        });
+      }
       if (variant.id.trim().length === 0 || variant.title.trim().length === 0) {
         issues.push({
           code: 'invalid-variant',

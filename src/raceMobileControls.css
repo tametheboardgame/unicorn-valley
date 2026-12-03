@@ -456,3 +456,43 @@
 .race-mobile-controls.is-landscape-tablet.is-paused .race-mobile-leave {
   top: 60%;
 }
+
+#game-shell.rider-trail-controls-active {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: stretch;
+}
+
+#game-shell.rider-trail-controls-active #game-container {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+@media (orientation: portrait) {
+  #game-shell.rider-trail-controls-active {
+    grid-template-rows: min(56.25vw, calc(100dvh - 145px)) auto;
+    align-content: start;
+  }
+}
+
+.race-mobile-controls.rider-trail-controls {
+  flex: none;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+
+.rider-trail-controls .race-mobile-button {
+  min-width: 48px;
+  min-height: 48px;
+  font-size: clamp(14px, 3vw, 19px);
+}
+
+.rider-trail-controls .rider-trail-primary {
+  border-color: var(--race-gold-edge);
+  background: linear-gradient(180deg, #fff2c0 0%, #ffd47e 56%, #e7aa49 100%);
+}
+
+.rider-trail-controls .rider-trail-hold {
+  touch-action: none;
+}

@@ -9,7 +9,12 @@ import { createUiText } from '../ui/UiPrimitives';
 import { ensureNovaRaceTexture } from '../visual/NovaPresentation';
 import { RAINBOW_RUN_NPC_RACERS } from './RaceCompetition';
 import { RACE_HUB_CUPS, type RaceHubCup } from './RaceHubCups';
-import { createRaceNameTag, createRacePlate, RACE_RACER_DISPLAY } from './RaceInterface';
+import {
+  createRaceNameTag,
+  createRacePlate,
+  RACE_CUP_VICTORY_ACTIVE,
+  RACE_RACER_DISPLAY,
+} from './RaceInterface';
 import { getRainbowCupPoints } from './RainbowCupPoints';
 import { createRainbowTrophy } from './RainbowTrophyArt';
 
@@ -68,6 +73,7 @@ export function showRaceCupVictory(
     .setName('race-cup-victory')
     .setScrollFactor(0)
     .setDepth(MODAL_DEPTH);
+  scene.data.set(RACE_CUP_VICTORY_ACTIVE, true);
 
   createUnicornAppearanceTexture(
     scene,
@@ -195,6 +201,7 @@ export function showRaceCupVictory(
   getVerticalSliceAudio().playSfx('quest-complete');
   globalThis.addEventListener('keydown', onKeyDown, true);
   root.once('destroy', () => {
+    scene.data.remove(RACE_CUP_VICTORY_ACTIVE);
     globalThis.removeEventListener('keydown', onKeyDown, true);
     ready.remove();
     automaticReturn.remove();

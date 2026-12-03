@@ -1,3 +1,5 @@
+import { RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
+
 export type RiderLane = -1 | 0 | 1;
 export type RiderObstacleAction = 'jump' | 'duck' | 'dodge';
 export type RiderTrialOutcome = 'ready' | 'riding' | 'hit' | 'clear';
@@ -22,7 +24,7 @@ export interface RiderTrail {
 
 export const RIDER_TRAILS = {
   meadow: {
-    title: 'Meadow Ribbon Trail',
+    title: RIDER_TRAIL_EVENTS.meadow.title,
     distance: 1550,
     obstacles: [
       { distance: 430, lane: 0, action: 'dodge' },
@@ -38,7 +40,7 @@ export const RIDER_TRAILS = {
     ],
   },
   crystal: {
-    title: 'Crystal Lantern Trail',
+    title: RIDER_TRAIL_EVENTS.crystal.title,
     distance: 1870,
     obstacles: [
       { distance: 400, lane: 0, action: 'dodge' },

@@ -4,6 +4,11 @@ export const PETAL_PARADE_RACE_ID = 'race-course:rainbow-meadow-petal-parade' as
 export const MOONCAP_TRAIL_RACE_ID = 'race-course:whispering-woods-mooncap-trail' as const;
 export const SHORELINE_SURGE_RACE_ID = 'race-course:starlight-beach-shoreline-surge' as const;
 
+export const RIDER_TRAIL_EVENTS = {
+  meadow: { id: 'rider-trial:meadow', title: 'Meadow Ribbon Trail' },
+  crystal: { id: 'rider-trial:crystal', title: 'Crystal Lantern Trail' },
+} as const;
+
 export const PETAL_PARADE_FINISHER_RIBBON_ITEM_ID = 'item:petal-parade-finisher-ribbon' as const;
 export const PETAL_PARADE_PODIUM_ROSETTE_ITEM_ID = 'item:petal-parade-podium-rosette' as const;
 export const MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID = 'item:mooncap-trail-finisher-ribbon' as const;
