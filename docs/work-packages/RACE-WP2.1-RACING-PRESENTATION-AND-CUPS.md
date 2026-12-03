@@ -44,6 +44,7 @@ David accepted the racing presentation and approved merging the combined build a
 ## Release qualification
 
 - The gameplay candidate `78650315` passed 916 local unit tests, full static validation and the startup performance budget. Browser regressions cover Nova’s hand-in, both hubs and their entry and return routes, standings and podiums, touch cancellation and rotation, practice save isolation, storage recovery and the Crystal shortcut guard. The local whole-game smoke included one Nova hand-in timeout that passed on isolated rerun. The hosted candidate also passed the clubhouse trail launch and outdoor gate return, and its phone Duck target measured 48 by 48 CSS pixels.
+- Full Chromium identified a stale tablet race test selector. The test selected the frontmost racer sharing the player texture. It now identifies the player by scene name, observes the jump and confirms Run stays held.
 - The cumulative code, documentation and affected test contracts were reviewed. The PR description records the complete impact assessment. Full repository qualification and the immutable preview smoke must run on the final candidate. Record the qualified and production SHAs after integration. The open integration checkpoint #354 owns the World stream record and must reconcile it against main before landing.
 
 ## Crystal Cup Raceway follow-up
