@@ -7,11 +7,13 @@ depends_on: []
 parallel_safe: true
 human_gate: race-results-preview-and-release
 mini_game_platform_impact: changed - rainbow-run-racing
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Rainbow Cup return, earned race rewards and Adventure save isolation in Just Games
 ---
 
 # RACE-WP3 - Rainbow Cup return and race results
+
+The [combined racing release in PR #361](RACE-WP2.1-RACING-PRESENTATION-AND-CUPS.md) carries this implementation and its final review. The original draft remains a record of its independently tested scope.
 
 This draft uses the [racing inventory in #356](https://github.com/tametheboardgame/unicorn-valley/pull/356). It targets `main` independently of [hub wayfinding #358](https://github.com/tametheboardgame/unicorn-valley/pull/358).
 

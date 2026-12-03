@@ -7,11 +7,13 @@ depends_on: [RACE-WP0]
 parallel_safe: true
 human_gate: hub-preview-and-release
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Existing hub entry, unlock clues, saved hub restoration and return routes
 ---
 
 # RACE-WP1 - Race hub routes and unlock clues
+
+The [combined racing release in PR #361](RACE-WP2.1-RACING-PRESENTATION-AND-CUPS.md) carries this implementation and its final review. The original draft remains a record of its independently tested scope.
 
 On 30 November 2026 David paused Crystalarium and authorised work on the existing racing hubs and systems. The [racing roadmap and inventory](https://github.com/tametheboardgame/unicorn-valley/pull/356) cover the two hubs, five regular courses and Nova's tutorial.
 

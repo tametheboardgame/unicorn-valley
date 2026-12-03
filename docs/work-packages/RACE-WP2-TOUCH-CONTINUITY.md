@@ -7,11 +7,13 @@ depends_on: []
 parallel_safe: true
 human_gate: race-controls-tablet-and-release
 mini_game_platform_impact: changed - rainbow-run-racing
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Touch input lifecycle across race replay and pause/resume after viewport rotation
 ---
 
 # RACE-WP2 - Touch controls after race replay and rotation
+
+The [combined racing release in PR #361](RACE-WP2.1-RACING-PRESENTATION-AND-CUPS.md) carries this implementation and its final review. The original draft remains a record of its independently tested scope.
 
 The [racing inventory in #356](https://github.com/tametheboardgame/unicorn-valley/pull/356) covers the existing five courses and Nova's tutorial. This draft starts from main and owns the shared race touch deck and its mobile browser checks. Its files are disjoint from [hub wayfinding #358](https://github.com/tametheboardgame/unicorn-valley/pull/358) and [Cup outcomes #359](https://github.com/tametheboardgame/unicorn-valley/pull/359).
 

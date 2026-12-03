@@ -7,15 +7,15 @@ depends_on: [RACE-WP1, RACE-WP2, RACE-WP3]
 parallel_safe: false
 human_gate: racing-visual-and-series-acceptance
 mini_game_platform_impact: changed - rainbow-run-racing
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Shared race controls, race scenery, hub Cup progression, rider trials and save recovery
 ---
 
 # Race presentation, hub Cups and rider trials
 
-The 2 December playtest direction applies to all existing races. This review branch composes hub wayfinding #358 at `071cd92`, touch continuity #360 at `4970c62` and Cup results #359 at `4c1a254`. The prerequisite drafts remain available independently. This combined branch is for testing the new designs together. Reconcile the dependencies and obtain approval before selecting an integration route.
+The 2 December playtest direction applies to all existing races. This review branch composes hub wayfinding #358 at `071cd92`, touch continuity #360 at `4970c62` and Cup results #359 at `4c1a254`. David selected the combined implementation in PR #361 for integration. The three prerequisite drafts supply the history for this release and require no separate merge for the same changes.
 
-David approved the controls, racer name tags and presentation from Nova’s First Run in the first #361 preview on 2 December. That acceptance covers the race interface shown there. The Rainbow Run rebuild and the updated rider trial remain in draft for playtest.
+David accepted the racing presentation and approved merging the combined build and its automatic Cloudflare production deployment on 3 December 2026, conditional on full qualification. This acceptance covers the current two Cups, their courses, trails, controls and return routes. Crystal Cup Raceway’s visual redesign is the next separate World preview.
 
 ## Existing races and hubs
 
@@ -40,6 +40,16 @@ David approved the controls, racer name tags and presentation from Nova’s Firs
 - Both trail gates are present in normal Adventure. Meadow Ribbon Trail shares Sunrise Sprint’s Nova unlock. Crystal Lantern Trail shares the Crystal board’s requirement to finish Sunrise Sprint and Petal Parade. Gates and Cup boards use the shared racing launcher, record Cup scores and return to the corresponding gate. Both trails are selectable in Just Games as practice variants and return to the catalogue without touching Adventure storage.
 - Phones and tablets use native buttons with at least 48 CSS pixels in each direction. Duck stays held until release or cancellation. Race controls are disabled during the Cup ceremony, which returns automatically to the gate.
 - A browser storage failure keeps the finished sparkle count on screen and offers Retry save or Leave without saving. The Cup trophy and podium appear after the score is saved. Crystal Cup Raceway opens through the world or Continue. The old direct boot shortcut cannot set the Adventure checkpoint. The trail diagnostic URL requires `diagnostics=1` and has no Adventure side effects.
+
+## Release qualification
+
+- The gameplay candidate `78650315` passed 916 local unit tests, full static validation and the startup performance budget. Browser regressions cover Nova’s hand-in, both hubs and their entry and return routes, standings and podiums, touch cancellation and rotation, practice save isolation, storage recovery and the Crystal shortcut guard. The local whole-game smoke included one Nova hand-in timeout that passed on isolated rerun. The hosted candidate also passed the clubhouse trail launch and outdoor gate return, and its phone Duck target measured 48 by 48 CSS pixels.
+- The cumulative code, documentation and affected test contracts were reviewed. The PR description records the complete impact assessment. Full repository qualification and the immutable preview smoke must run on the final candidate. Record the qualified and production SHAs after integration.
+
+## Crystal Cup Raceway follow-up
+
+- Give the existing hub a Crystal Brook identity with a clear arrival path, distinct course arches, a clubhouse and its Cup board and trophy. Reuse the existing race gate, interaction feedback, Cup scoring and input contracts. Keep the existing gates, course identifiers, unlock rules, Adventure checkpoint and return positions playable throughout the redesign.
+- Start from the verified merge of this racing release. The proposed new regional courses and four-Cup finale remain separately scoped.
 
 ## Four-Cup progression proposal
 
