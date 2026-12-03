@@ -19,17 +19,12 @@ const MEDALS = [0xffdb80, 0xe2e0ff, 0xf4ba8e];
 const MODAL_DEPTH = 20_700;
 const CEREMONY_DURATION_MS = 5800;
 
-export function showRaceCupVictories(
+export function showRaceCupVictory(
   scene: Phaser.Scene,
   save: SaveGame,
-  series: readonly RaceHubCup[],
+  cup: RaceHubCup,
   onComplete: () => void,
 ): void {
-  const [cup, ...remaining] = series;
-  if (!cup) {
-    onComplete();
-    return;
-  }
   const reducedMotion = isReducedMotionEnabled();
   const { title } = RACE_HUB_CUPS[cup];
   const medalPositions = getRainbowCupPoints(save, cup)
@@ -120,23 +115,20 @@ export function showRaceCupVictories(
   root.add(medallists);
 
   const button = createRacePlate(scene, CENTRE, 632, 272, 60, 'gold');
-  const buttonLabel = remaining.length > 0 ? 'Next trophy' : 'Back to Race Hub';
   button.add(
-    createUiText(scene, 0, 0, buttonLabel, {
+    createUiText(scene, 0, 0, 'Back to Race Hub', {
       color: '#4d2f54',
       fontSize: '24px',
       fontStyle: 'bold',
     }).setOrigin(0.5),
   );
   root.add(button);
-  if (remaining.length === 0) {
-    root.add(
-      createUiText(scene, CENTRE, 683, 'Returning to the race gate…', {
-        color: '#f0dafb',
-        fontSize: '16px',
-      }).setOrigin(0.5),
-    );
-  }
+  root.add(
+    createUiText(scene, CENTRE, 683, 'Returning to the race gate…', {
+      color: '#f0dafb',
+      fontSize: '16px',
+    }).setOrigin(0.5),
+  );
   const blocker = scene.add
     .zone(CENTRE, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT)
     .setScrollFactor(0)
@@ -151,7 +143,7 @@ export function showRaceCupVictories(
   const close = (): void => {
     if (!root.active) return;
     root.destroy(true);
-    showRaceCupVictories(scene, save, remaining, onComplete);
+    onComplete();
   };
   const onKeyDown = (event: KeyboardEvent): void => {
     if (

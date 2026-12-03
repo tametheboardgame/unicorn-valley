@@ -1,8 +1,9 @@
 import { expect, type Page, test } from '@playwright/test';
-import { SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
+import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
 import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../src/content/r5WhisperingWoods';
 import {
+  MEADOW_CUP_TROPHY_ITEM_ID,
   MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID,
   RAINBOW_CUP_COMPLETE_FLAG,
   RAINBOW_CUP_PENNANT_ITEM_ID,
@@ -11,11 +12,10 @@ import {
 import { RAINBOW_RUN_NPC_RACERS } from '../../src/game/racing/RaceCompetition';
 import { REGULAR_RACE_COURSES } from '../../src/game/racing/RaceCourse';
 import { RIDER_CUP_EVENT_IDS } from '../../src/game/racing/RaceHubCups';
-import { recordCupRace } from '../../src/game/racing/RainbowCupPoints';
+import { recordCupRace, recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { CRYSTAL_CUP_HUB_LAYOUT } from '../../src/game/world/CrystalCupHubMap';
-import { RAINBOW_MEADOW_LOCATION_ID } from '../../src/game/world/RainbowMeadowMap';
 import {
   RAINBOW_RUN_CLUBHOUSE,
   RAINBOW_RUN_HUB_LAYOUT,
@@ -264,7 +264,7 @@ test('Nova uses her full-size racing sprite in all five regular races', async ({
   }
 });
 
-test('the last Rainbow League race plays the ceremony and returns to the courseâ€™s own gate', async ({
+test('the Meadow board only shows its Cup and the win returns to the event gate', async ({
   page,
 }) => {
   test.setTimeout(75_000);
@@ -272,28 +272,26 @@ test('the last Rainbow League race plays the ceremony and returns to the courseâ
   const board = 'r6.5-wp12-rainbow-cup-overlay';
   let save = createDefaultSave();
   save.profile.name = 'Cup racer';
+  save.profile.currentLocationId = RAINBOW_RUN_HUB_LOCATION_ID;
   const standings = [{ id: 'player', name: 'You' }, ...RAINBOW_RUN_NPC_RACERS].map(
     ({ id, name }, index) => ({
       id,
       name,
       place: index + 1,
-      isPlayer: id === 'player',
+      isPlayer: index === 0,
       finished: true,
       finishTimeSeconds: 21 + index,
       progress: 3600,
     }),
   );
-  save.profile.currentLocationId = RAINBOW_RUN_HUB_LOCATION_ID;
-  for (const raceId of [
-    SUNRISE_SPRINT_RACE_ID,
-    PETAL_PARADE_RACE_ID,
-    MOONCAP_TRAIL_RACE_ID,
-    SHORELINE_SURGE_RACE_ID,
-  ]) {
+  for (const raceId of [NOVA_TUTORIAL_RACE_ID, ...REGULAR_RACE_COURSES.map(({ id }) => id)]) {
     save.activities.racesById[raceId] = { bestTimeMs: 18_000, ribbonIds: [] };
-    save = recordCupRace(save, 'league', raceId, standings).save;
   }
-  save.activities.racesById[CRYSTAL_CASCADE_RACE_ID] = { bestTimeMs: 18_000, ribbonIds: [] };
+  save.inventory.itemQuantities[RAINBOW_LEAGUE_TROPHY_ITEM_ID] = 1;
+  save.activities.miniGameRecords[`activity:cup:league/${PETAL_PARADE_RACE_ID}/player`] = 5;
+  save = recordCupRace(save, 'meadow', SUNRISE_SPRINT_RACE_ID, standings).save;
+  save = recordCupTrail(save, 'meadow', 4).save;
+
   await page.addInitScript(
     ({ key, value }) => {
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
@@ -303,12 +301,12 @@ test('the last Rainbow League race plays the ceremony and returns to the courseâ
   await waitForDiagnostics(page);
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
-  await waitForNamedObject(page, hub, 'world-player-unicorn');
   const hubHint = async () =>
     (await sceneSnapshot(page, hub)).objects.find(
       ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
     )?.text;
-  const openLeague = async (): Promise<void> => {
+  const openCup = async (): Promise<void> => {
+    await waitForNamedObject(page, hub, 'world-player-unicorn');
     const entrance = RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach;
     await movePlayer(page, hub, entrance.x, entrance.y);
     await expect.poll(hubHint).toBe('Rainbow Run Clubhouse');
@@ -318,98 +316,38 @@ test('the last Rainbow League race plays the ceremony and returns to the courseâ
     await movePlayer(page, hub, x, y + 30);
     await expect.poll(hubHint).toBe('Rainbow Meadow Cup');
     await page.keyboard.press('KeyE', { delay: 120 });
-    await waitForNamedObject(page, hub, 'rainbow-cup-switch');
-    await clickNamedObject(page, hub, 'rainbow-cup-switch');
+    await waitForNamedObject(page, hub, board);
   };
-  await openLeague();
-  await expect
-    .poll(async () =>
-      (await sceneSnapshot(page, hub)).objects.some(
-        ({ text }) => text === 'Five races across the valley. Start here to score League points.',
-      ),
-    )
-    .toBe(true);
-
-  const leagueBoard = await sceneSnapshot(page, hub);
-  expect(leagueBoard.objects.some(({ text }) => text === 'League standings')).toBe(true);
-  expect(leagueBoard.objects.some(({ text }) => text === '4 of 5 races scored')).toBe(true);
+  await openCup();
+  const before = await sceneSnapshot(page, hub);
+  expect(before.objects.some(({ text }) => text === '3 of 4 events scored')).toBe(true);
+  expect(before.objects.some(({ name }) => name === 'rainbow-cup-switch')).toBe(false);
+  expect(before.objects.some(({ text }) => text?.includes('League'))).toBe(false);
   expect(
-    leagueBoard.objects.find(({ name }) => name === `rainbow-cup-status:${CRYSTAL_CASCADE_RACE_ID}`)
-      ?.text,
-  ).toContain('Best 18.0s â€¢ No League result yet');
+    before.objects.find(({ name }) => name === `rainbow-cup-status:${PETAL_PARADE_RACE_ID}`)?.text,
+  ).toContain('Best 18.0s â€¢ No Cup result yet');
 
-  // The last unlocked event wraps back to Sunrise Sprint.
-  await page.keyboard.press('ArrowUp');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Enter', { delay: 120 });
-  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
-  const sunrise = await sceneSnapshot(page, 'RaceScene');
-  expect(sunrise.objects.some(({ text }) => text?.includes('Sunrise Sprint'))).toBe(true);
-  await page.keyboard.press('Escape', { delay: 120 });
-  await waitForNamedObject(page, hub, 'world-player-unicorn');
-  const sunriseReturn = (await sceneSnapshot(page, hub)).objects.find(
-    ({ name }) => name === 'world-player-unicorn',
-  );
-  expect(sunriseReturn?.x).toBeCloseTo(RAINBOW_RUN_HUB_LAYOUT.raceGate.approach.x, 0);
-  await openLeague();
-  await clickNamedObject(page, hub, `rainbow-cup-race:${CRYSTAL_CASCADE_RACE_ID}`);
-  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+  await clickNamedObject(page, hub, `rainbow-cup-race:${PETAL_PARADE_RACE_ID}`);
   await runRegularRaceToFinish(page, 'race-cup-victory');
   await waitForNamedObject(page, 'RaceScene', 'race-cup-victory-medallist:You');
-  await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, 'RaceScene')).objects.find(
-          ({ name }) => name === 'race-cup-victory-continue',
-        )?.interactive,
-    )
-    .toBe(true);
-  expect(
-    (await sceneSnapshot(page, 'RaceScene')).objects.some(
-      ({ text }) => text === 'Returning to the race gateâ€¦',
-    ),
-  ).toBe(true);
-  const crystalHub = 'CrystalCupEntryScene';
-  await waitForNamedObject(page, crystalHub, 'world-player-unicorn');
-  const cascadeReturn = (await sceneSnapshot(page, crystalHub)).objects.find(
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  const player = (await sceneSnapshot(page, hub)).objects.find(
     ({ name }) => name === 'world-player-unicorn',
   );
-  expect(cascadeReturn?.x).toBeCloseTo(CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach.x, 0);
-  expect(cascadeReturn?.y).toBeCloseTo(CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach.y, 0);
-  await page.goto('/?scene=race-hub&diagnostics=1');
-  await waitForNamedObject(page, hub, 'world-player-unicorn');
-  await openLeague();
-  const after = await sceneSnapshot(page, hub);
-  expect(after.objects.some(({ name }) => name === 'rainbow-cup-podium:You')).toBe(true);
-  const points = after.objects
-    .filter(({ name }) => name.startsWith('rainbow-cup-score:'))
-    .map(({ text }) => Number.parseInt(text ?? '', 10));
-  expect(points.reduce((sum, points) => sum + points, 0)).toBe(55);
-  const crystalStatus = after.objects.find(
-    ({ name }) => name === `rainbow-cup-status:${CRYSTAL_CASCADE_RACE_ID}`,
-  );
-  expect(crystalStatus?.text).toContain('Best');
-  expect(after.objects.some(({ text }) => text?.includes('Valley race pennant earned'))).toBe(true);
+  const gate = RAINBOW_RUN_HUB_LAYOUT.expandedRaceEntries.petalParade;
+  expect(player?.x).toBeCloseTo(gate.x, 0);
+  expect(player?.y).toBeCloseTo(gate.y + 76, 0);
+  await openCup();
+  await waitForNamedObject(page, hub, 'rainbow-cup-podium:You');
 
-  await page.keyboard.press('Escape', { delay: 120 });
-  await expect
-    .poll(async () => (await sceneSnapshot(page, hub)).objects.some(({ name }) => name === board))
-    .toBe(false);
-  // Close the board, then leave the clubhouse and the plaza separately.
-  await waitForNamedObject(page, hub, 'rainbow-run-clubhouse:interior');
-  await page.keyboard.press('Escape', { delay: 120 });
-  await waitForNamedObject(page, hub, 'rainbow-run-hub:promenade');
-  await page.keyboard.press('Escape', { delay: 120 });
-  await waitForNamedObject(page, 'RainbowMeadowScene', 'world-player-unicorn');
-  await page.reload();
-  const continuedSave = await page.evaluate(
+  const saved = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
     SAVE_STORAGE_KEY,
   );
-  expect(continuedSave.profile.currentLocationId).toBe(RAINBOW_MEADOW_LOCATION_ID);
-  expect(continuedSave.world.flags[RAINBOW_CUP_COMPLETE_FLAG]).toBe(true);
-  expect(continuedSave.inventory.itemQuantities[RAINBOW_CUP_PENNANT_ITEM_ID]).toBe(1);
-  expect(continuedSave.inventory.itemQuantities[RAINBOW_LEAGUE_TROPHY_ITEM_ID]).toBe(1);
+  expect(saved.inventory.itemQuantities[MEADOW_CUP_TROPHY_ITEM_ID]).toBe(1);
+  expect(saved.inventory.itemQuantities[RAINBOW_LEAGUE_TROPHY_ITEM_ID]).toBe(1);
+  expect(saved.world.flags[RAINBOW_CUP_COMPLETE_FLAG]).toBe(true);
+  expect(saved.inventory.itemQuantities[RAINBOW_CUP_PENNANT_ITEM_ID]).toBe(1);
 });
 
 async function waitForRegularRaceStart(page: Page): Promise<void> {

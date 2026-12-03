@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { showRaceCupVictories } from '../racing/RaceCupVictory';
+import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import { RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
 import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
@@ -278,7 +278,7 @@ export class RiderTrialPreviewScene extends Phaser.Scene {
   private showTrailFinish(trail: RiderTrail): void {
     const result = this.saveCupScore();
     if (result?.trophyItemId) {
-      showRaceCupVictories(this, result.save, [this.trailKey], () => this.leave());
+      showRaceCupVictory(this, result.save, this.trailKey, () => this.leave());
       return;
     }
     const cupMessage =

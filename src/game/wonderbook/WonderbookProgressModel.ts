@@ -1,10 +1,17 @@
 import type { DiscoveryDefinition } from '../../content/contentTypes';
-import {
-  BAKERY_OUTCOMES,
-  BEACHCOMBING_OUTCOMES,
-  CORAL_BEACHCOMBING_ACTIVITY_ID,
-  MAPLE_BAKING_ACTIVITY_ID,
-} from '../../content/r65RepeatableActivities';
+import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
+import { R5_CRYSTAL_BROOK_DISCOVERIES } from '../../content/r5CrystalBrook';
+import { R5_CRYSTAL_BROOK_STORY_DISCOVERIES } from '../../content/r5CrystalBrookStory';
+import { R5_FIREFLY_LANTERN_DISCOVERIES } from '../../content/r5FireflyLantern';
+import { R5_LUMI_DISCOVERIES } from '../../content/r5LumiWoodsStory';
+import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import { R5_WHISPERING_WOODS_DISCOVERIES } from '../../content/r5WhisperingWoods';
+import { R6_CRYSTAL_BROOK_DEPTH_DISCOVERIES } from '../../content/r6CrystalBrookDepthContent';
+import { R6_GLADE_HOME_DISCOVERIES } from '../../content/r6GladeHomeContent';
+import { R6_MEADOW_RUN_DISCOVERIES } from '../../content/r6MeadowRunContent';
+import { R6_VILLAGE_DISCOVERIES } from '../../content/r6VillageContent';
+import { R6_WHISPERING_WOODS_DEPTH_DISCOVERIES } from '../../content/r6WhisperingWoodsDepthContent';
+import { R65_CROSS_REGION_FOLLOW_UP_DISCOVERIES } from '../../content/r65CrossRegionFollowUp';
 import {
   MOONCAP_TRAIL_RACE_ID,
   MOONCAP_TRAIL_RIBBONS_DISCOVERY_ID,
@@ -13,20 +20,13 @@ import {
   SHORELINE_SURGE_RACE_ID,
   SHORELINE_SURGE_RIBBONS_DISCOVERY_ID,
 } from '../../content/r65RaceExpansion';
-import { R65_CROSS_REGION_FOLLOW_UP_DISCOVERIES } from '../../content/r65CrossRegionFollowUp';
+import {
+  BAKERY_OUTCOMES,
+  BEACHCOMBING_OUTCOMES,
+  CORAL_BEACHCOMBING_ACTIVITY_ID,
+  MAPLE_BAKING_ACTIVITY_ID,
+} from '../../content/r65RepeatableActivities';
 import { R65_STARLIGHT_BEACH_DISCOVERIES } from '../../content/r65StarlightBeach';
-import { R5_CRYSTAL_BROOK_DISCOVERIES } from '../../content/r5CrystalBrook';
-import { R5_CRYSTAL_BROOK_STORY_DISCOVERIES } from '../../content/r5CrystalBrookStory';
-import { R5_FIREFLY_LANTERN_DISCOVERIES } from '../../content/r5FireflyLantern';
-import { R5_LUMI_DISCOVERIES } from '../../content/r5LumiWoodsStory';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
-import { R5_WHISPERING_WOODS_DISCOVERIES } from '../../content/r5WhisperingWoods';
-import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { R6_CRYSTAL_BROOK_DEPTH_DISCOVERIES } from '../../content/r6CrystalBrookDepthContent';
-import { R6_GLADE_HOME_DISCOVERIES } from '../../content/r6GladeHomeContent';
-import { R6_MEADOW_RUN_DISCOVERIES } from '../../content/r6MeadowRunContent';
-import { R6_VILLAGE_DISCOVERIES } from '../../content/r6VillageContent';
-import { R6_WHISPERING_WOODS_DEPTH_DISCOVERIES } from '../../content/r6WhisperingWoodsDepthContent';
 import {
   FIREFLY_LANTERN_ACTIVITY_ID,
   FIREFLY_LANTERN_ENDLESS_ACTIVITY_ID,
@@ -327,7 +327,7 @@ export function buildWonderbookGoalEntries(
       target: races.length,
       complete: finishedRaces >= races.length,
       progressText: `${finishedRaces} of ${races.length} regular courses finished`,
-      hint: 'Race when you want a burst of speed. Every finish counts towards the Rainbow Cup.',
+      hint: 'Finish the five original races to earn the Valley Racing Pennant.',
     },
     {
       id: 'goal:curiosity-cabinet',

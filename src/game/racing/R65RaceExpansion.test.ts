@@ -104,7 +104,7 @@ describe('R6.5-WP12 race expansion', () => {
     );
   });
 
-  it('completes the Rainbow Cup from five finishes even when every finish is last place', () => {
+  it('awards the Valley Racing Pennant after five finishes, even when every finish is last place', () => {
     let save = createDefaultSave();
     const ids = [
       SUNRISE_SPRINT_RACE_ID,

@@ -41,7 +41,7 @@ export const R65_RACE_EXPANSION_ITEMS = [
   {
     id: RAINBOW_LEAGUE_TROPHY_ITEM_ID,
     name: 'Rainbow League Trophy',
-    description: 'A rainbow trophy for finishing first overall in the Rainbow League.',
+    description: 'A keepsake from the original Rainbow League.',
     category: 'collectable',
     icon: '🏆',
   },
@@ -95,9 +95,9 @@ export const R65_RACE_EXPANSION_ITEMS = [
   },
   {
     id: RAINBOW_CUP_PENNANT_ITEM_ID,
-    name: 'Rainbow Cup Pennant',
+    name: 'Valley Racing Pennant',
     description:
-      'A five-colour pennant celebrating a finish on every regular valley course. It is about joining in, not winning every race.',
+      'A five-colour Cottage decoration awarded for finishing the valley’s five original races.',
     category: 'decoration',
     icon: '🏆',
     discoveryId: RAINBOW_CUP_DISCOVERY_ID,
@@ -110,7 +110,7 @@ export const R65_RACE_EXPANSION_DISCOVERIES = [
     name: 'Petal Parade Ribbons',
     description: 'Flower-bright race ribbons earned on the Meadow’s playful petal course.',
     icon: '🌸',
-    undiscoveredHint: 'The Rainbow Cup board has a new flower-marked course space.',
+    undiscoveredHint: 'Look for the pink Petal Parade gate at Rainbow Run.',
   },
   {
     id: MOONCAP_TRAIL_RIBBONS_DISCOVERY_ID,
@@ -129,11 +129,10 @@ export const R65_RACE_EXPANSION_DISCOVERIES = [
   },
   {
     id: RAINBOW_CUP_DISCOVERY_ID,
-    name: 'Rainbow Cup',
+    name: 'Valley Racing Pennant',
     description:
-      'You finished all five regular valley race courses. Every finish counted, whatever place you came.',
+      'You finished the valley’s five original races and earned a pennant for your Cottage.',
     icon: '🏆',
-    undiscoveredHint:
-      'The Rainbow Cup celebrates completing every regular course, not winning every one.',
+    undiscoveredHint: 'Finish the five original valley races to earn this pennant.',
   },
 ] as const satisfies readonly DiscoveryDefinition[];

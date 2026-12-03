@@ -7,11 +7,7 @@ import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
 import { RACE_HUB_CUPS, type RaceHubCup, RIDER_CUP_EVENT_IDS } from './RaceHubCups';
 import { createRacePlate } from './RaceInterface';
 import { getNovaRaceClue, isSunriseSprintUnlocked } from './RaceProgression';
-import {
-  getRainbowCupEventStates,
-  isRainbowCupComplete,
-  type RainbowCupEventState,
-} from './RainbowCup';
+import { getRainbowCupEventStates, type RainbowCupEventState } from './RainbowCup';
 import { type CupStanding, getCupTrailBestScore, getRainbowCupPoints } from './RainbowCupPoints';
 import { RIDER_TRAILS } from './RiderTrialRun';
 
@@ -56,8 +52,7 @@ export function createRainbowCupOverlay(
   save: SaveGame,
   onRaceSelected: (courseId: string) => void,
   onClosed: () => void,
-  series: RaceHubCup = 'league',
-  otherCup?: { label: string; open: () => void },
+  series: RaceHubCup,
 ): Phaser.GameObjects.Container {
   const { title, courseIds } = RACE_HUB_CUPS[series];
   const regular = getRainbowCupEventStates(save);
@@ -100,8 +95,6 @@ export function createRainbowCupOverlay(
     const event = regular.find(({ courseId }) => courseId === id);
     return event ? [{ ...event, bestScore: null }] : [];
   });
-  const isLeague = series === 'league';
-  const standingsName = isLeague ? 'League' : 'Cup';
   const { stageCount, scoredCourseIds, complete, standings } = getRainbowCupPoints(save, series);
   const won = complete && standings.some(({ name, rank }) => name === 'You' && rank === 1);
   const children: Phaser.GameObjects.GameObject[] = [];
@@ -142,9 +135,7 @@ export function createRainbowCupOverlay(
           ? won
             ? `You won the ${title} trophy!`
             : 'All results are in. You can race again to improve your score.'
-          : isLeague
-            ? 'Five races across the valley. Start here to score League points.'
-            : `${stageCount} of ${events.length} events scored. Your best result counts.`,
+          : `${stageCount} of ${events.length} events scored. Your best result counts.`,
         {
           color: '#755e7d',
           fontFamily: 'system-ui, sans-serif',
@@ -158,7 +149,7 @@ export function createRainbowCupOverlay(
   children.push(createRacePlate(scene, 998, 350, 300, 355, 'plum', 28));
   children.push(
     scene.add
-      .text(998, 209, complete ? `${standingsName} podium` : `${standingsName} standings`, {
+      .text(998, 209, complete ? 'Cup podium' : 'Cup standings', {
         fontFamily: 'system-ui, sans-serif',
         color: '#fff8ed',
         fontSize: '25px',
@@ -171,16 +162,11 @@ export function createRainbowCupOverlay(
   } else {
     children.push(
       scene.add
-        .text(
-          998,
-          244,
-          `${stageCount} of ${events.length} ${isLeague ? 'races' : 'events'} scored`,
-          {
-            fontFamily: 'system-ui, sans-serif',
-            color: '#e9d0f5',
-            fontSize: '15px',
-          },
-        )
+        .text(998, 244, `${stageCount} of ${events.length} events scored`, {
+          fontFamily: 'system-ui, sans-serif',
+          color: '#e9d0f5',
+          fontSize: '15px',
+        })
         .setOrigin(0.5),
     );
   }
@@ -220,7 +206,7 @@ export function createRainbowCupOverlay(
   if (!complete) {
     children.push(
       scene.add
-        .text(998, 496, isLeague ? 'Best League finish counts' : 'Best result counts per event', {
+        .text(998, 496, 'Best result counts per event', {
           fontFamily: 'system-ui, sans-serif',
           color: '#e9d0f5',
           fontSize: '13px',
@@ -231,14 +217,14 @@ export function createRainbowCupOverlay(
 
   events.forEach((event, index) => {
     const y = 185 + index * 78;
-    const scored = isLeague ? scoredCourseIds.includes(event.courseId) : event.completed;
+    const scored = scoredCourseIds.includes(event.courseId);
     const row = createRacePlate(scene, 468, y, 680, 64, scored ? 'gold' : 'pearl', 22);
     const trail =
       event.courseId === RIDER_CUP_EVENT_IDS.meadow ||
       event.courseId === RIDER_CUP_EVENT_IDS.crystal;
     const status =
-      isLeague && !scored && event.completed
-        ? `${formatBestTime(event.bestTimeMs)} • No League result yet`
+      !scored && event.completed
+        ? `${formatBestTime(event.bestTimeMs)} • No Cup result yet`
         : event.completed
           ? event.bestScore === null
             ? `✓ ${formatBestTime(event.bestTimeMs)}`
@@ -246,9 +232,7 @@ export function createRainbowCupOverlay(
           : event.unlocked
             ? trail
               ? 'Ready • Each sparkle is worth 1 point'
-              : isLeague
-                ? 'Ready to score'
-                : 'Ready to race'
+              : 'Ready to race'
             : `🔒 ${event.clue}`;
     const text = scene.add
       .text(149, y, `${event.icon}  ${event.name}\n${status}`, {
@@ -272,17 +256,12 @@ export function createRainbowCupOverlay(
     focus.lineStyle(3, 0x6f427c, 1).strokeRoundedRect(-78, -23.5, 156, 47, 21);
     button.add(focus);
     const buttonLabel = scene.add
-      .text(
-        buttonX,
-        y,
-        scored ? 'Race again' : isLeague ? 'Race for points' : trail ? 'Ride trail' : 'Race',
-        {
-          color: '#5c4668',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '16px',
-          fontStyle: 'bold',
-        },
-      )
+      .text(buttonX, y, scored ? 'Race again' : trail ? 'Ride trail' : 'Race', {
+        color: '#5c4668',
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '16px',
+        fontStyle: 'bold',
+      })
       .setOrigin(0.5);
     addHitTarget(`rainbow-cup-race:${event.courseId}`, buttonX, y, 156, () =>
       onRaceSelected(event.courseId),
@@ -290,19 +269,6 @@ export function createRainbowCupOverlay(
     raceButtons.push({ courseId: event.courseId, focus });
     children.push(button, buttonLabel);
   });
-
-  if (isLeague && isRainbowCupComplete(save)) {
-    children.push(
-      scene.add
-        .text(GAME_WIDTH / 2, 586, '🎏 Valley race pennant earned for your Cottage', {
-          color: '#765368',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '16px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5),
-    );
-  }
 
   const close = createRacePlate(scene, GAME_WIDTH / 2, 645, 148, 50, 'purple', 22);
   const closeLabel = scene.add
@@ -314,33 +280,13 @@ export function createRainbowCupOverlay(
     })
     .setOrigin(0.5);
   const keyboardHint = scene.add
-    .text(
-      GAME_WIDTH / 2,
-      608,
-      `↑ / ↓ Choose an event    Enter Start    Esc Close${otherCup ? '    C Switch board' : ''}`,
-      {
-        color: '#755e7d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '15px',
-      },
-    )
+    .text(GAME_WIDTH / 2, 608, '↑ / ↓ Choose an event    Enter Start    Esc Close', {
+      color: '#755e7d',
+      fontFamily: 'system-ui, sans-serif',
+      fontSize: '15px',
+    })
     .setOrigin(0.5);
   children.push(close, closeLabel, keyboardHint);
-
-  if (otherCup) {
-    children.push(
-      createRacePlate(scene, 255, 645, 248, 50, 'purple', 22),
-      scene.add
-        .text(255, 645, otherCup.label, {
-          color: '#fff8ed',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5),
-    );
-    addHitTarget('rainbow-cup-switch', 255, 645, 248, otherCup.open);
-  }
 
   const container = scene.add
     .container(0, 0, children)
@@ -358,17 +304,12 @@ export function createRainbowCupOverlay(
     });
   };
   const onKeyDown = (event: KeyboardEvent): void => {
-    const switchCup = event.code === 'KeyC' && otherCup;
-    if (!switchCup && !['ArrowUp', 'ArrowDown', 'Enter', 'Escape'].includes(event.code)) return;
+    if (!['ArrowUp', 'ArrowDown', 'Enter', 'Escape'].includes(event.code)) return;
 
     event.preventDefault();
     event.stopImmediatePropagation();
     if (event.repeat) return;
 
-    if (switchCup) {
-      switchCup.open();
-      return;
-    }
     if (event.code === 'Escape') {
       closeBoard();
       return;

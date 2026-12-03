@@ -36,12 +36,7 @@ import { createR65RacePresentation, isR65ExpandedRace } from './R65RacePresentat
 import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
 import { getActiveRaceCourse } from './RaceCourse';
 import { createRaceCourseGate } from './RaceCourseGateArt';
-import {
-  isMeadowCupQualified,
-  RACE_HUB_CUPS,
-  type RaceHubCup,
-  RIDER_CUP_EVENT_IDS,
-} from './RaceHubCups';
+import { isMeadowCupQualified, type RaceHubCup, RIDER_CUP_EVENT_IDS } from './RaceHubCups';
 import { createRacePlate } from './RaceInterface';
 import { launchRainbowRunRace } from './RaceMiniGameAdapter';
 import {
@@ -458,7 +453,6 @@ export class R65RaceExpansionWorldManager {
   private startCupEvent(
     scene: Phaser.Scene,
     originSceneKey: WorldSceneKey,
-    cup: RaceHubCup,
     courseId: string,
   ): void {
     if (courseId === NOVA_TUTORIAL_RACE_ID) {
@@ -471,7 +465,7 @@ export class R65RaceExpansionWorldManager {
       this.startRiderTrail(scene, originSceneKey, trail);
       return;
     }
-    this.startRace(scene, courseId, 'cup', originSceneKey, cup);
+    this.startRace(scene, courseId, 'cup', originSceneKey);
   }
 
   private startRace(
@@ -479,7 +473,6 @@ export class R65RaceExpansionWorldManager {
     courseId: string,
     mode: RaceLaunchMode,
     originSceneKey: WorldSceneKey,
-    cup?: RaceHubCup,
   ): void {
     this.closeCupOverlay();
     const returnScene =
@@ -500,7 +493,7 @@ export class R65RaceExpansionWorldManager {
         locationId: originSceneKey,
         interactionId:
           mode === 'cup' ? 'interaction:race-entry:rainbow-cup' : 'interaction:race-entry',
-        questContext: cup && cup !== 'league' ? `cup:${cup}` : mode,
+        questContext: mode,
       },
     }).catch(() => {
       if (scene.scene.isActive())
@@ -520,11 +513,10 @@ export class R65RaceExpansionWorldManager {
     const save = this.saveService.load() ?? this.saveService.createNewGame();
     setInteractionModalActive(scene, true);
     this.cupOverlayScene = scene;
-    const otherClubhouseCup = cup === 'meadow' ? 'league' : 'meadow';
     this.cupOverlay = createRainbowCupOverlay(
       scene,
       save,
-      (courseId) => this.startCupEvent(scene, originSceneKey, cup, courseId),
+      (courseId) => this.startCupEvent(scene, originSceneKey, courseId),
       () => {
         this.cupOverlay = null;
         if (this.cupOverlayScene) {
@@ -533,15 +525,6 @@ export class R65RaceExpansionWorldManager {
         this.cupOverlayScene = null;
       },
       cup,
-      originSceneKey === 'RainbowRunEntryScene'
-        ? {
-            label: RACE_HUB_CUPS[otherClubhouseCup].title,
-            open: () => {
-              this.closeCupOverlay();
-              this.openCupOverlay(scene, originSceneKey, otherClubhouseCup);
-            },
-          }
-        : undefined,
     );
   }
 

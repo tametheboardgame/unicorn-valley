@@ -5,11 +5,9 @@ import {
   MEADOW_CUP_TROPHY_ITEM_ID,
   MOONCAP_TRAIL_RACE_ID,
   PETAL_PARADE_RACE_ID,
-  RAINBOW_LEAGUE_TROPHY_ITEM_ID,
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import type { SaveGame } from '../save/saveSchema';
-import { REGULAR_RACE_COURSE_IDS } from './RaceCourse';
 import { hasFinishedRegularRace } from './RainbowCup';
 import type { RiderTrailKey } from './RiderTrialRun';
 
@@ -39,22 +37,12 @@ export const RACE_HUB_CUPS = {
       RIDER_CUP_EVENT_IDS.crystal,
     ],
   },
-  league: {
-    title: 'Rainbow League',
-    trophyItemId: RAINBOW_LEAGUE_TROPHY_ITEM_ID,
-    courseIds: REGULAR_RACE_COURSE_IDS,
-  },
 } as const;
 export type RaceHubCup = keyof typeof RACE_HUB_CUPS;
 
-export function getRaceCupSeries(raceId: string, context?: string): readonly RaceHubCup[] {
-  if (RACE_HUB_CUPS.meadow.courseIds.some((id) => id === raceId)) {
-    return context === 'cup' ? ['league', 'meadow'] : ['meadow'];
-  }
-  if (RACE_HUB_CUPS.crystal.courseIds.some((id) => id === raceId)) {
-    return context === 'cup' ? ['league', 'crystal'] : ['crystal'];
-  }
-  return [];
+export function getRaceCupForCourse(courseId: string): RaceHubCup | null {
+  const cups = Object.keys(RACE_HUB_CUPS) as RaceHubCup[];
+  return cups.find((cup) => RACE_HUB_CUPS[cup].courseIds.some((id) => id === courseId)) ?? null;
 }
 
 export function isMeadowCupQualified(save: SaveGame): boolean {

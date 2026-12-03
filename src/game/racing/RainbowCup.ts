@@ -92,7 +92,7 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
       : { unlocked: false, clue: 'Help Skipper finish Follow the Wind at Starlight Beach.' };
   }
 
-  return { unlocked: false, clue: 'This course is not part of the Rainbow Cup.' };
+  return { unlocked: false, clue: 'This course is unavailable.' };
 }
 
 export function getRainbowCupEventStates(save: SaveGame): readonly RainbowCupEventState[] {

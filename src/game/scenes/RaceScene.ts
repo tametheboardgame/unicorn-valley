@@ -35,13 +35,13 @@ import {
   type RaceObstacleDefinition,
   selectRaceCourse,
 } from '../racing/RaceCourse';
-import { showRaceCupVictories } from '../racing/RaceCupVictory';
+import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import {
   MEADOW_RACE_DIFFICULTY,
   resolveRacePlayerTuning,
   STANDARD_RACE_DIFFICULTY,
 } from '../racing/RaceDifficulty';
-import { getRaceCupSeries, RACE_HUB_CUPS, type RaceHubCup } from '../racing/RaceHubCups';
+import { getRaceCupForCourse, RACE_HUB_CUPS, type RaceHubCup } from '../racing/RaceHubCups';
 import {
   addRaceBackControl,
   addRaceJumpControl,
@@ -305,11 +305,11 @@ export class RaceScene extends Phaser.Scene {
       this.raceRewardSummary = result?.summary ?? null;
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
       this.audio.playSfx('race-finish');
-      if (result?.wins.length) {
-        showRaceCupVictories(
+      if (result?.wonCup) {
+        showRaceCupVictory(
           this,
           result.save,
-          result.wins,
+          result.wonCup,
           () => void this.returnFromCupVictory(),
         );
       } else {
@@ -835,7 +835,7 @@ export class RaceScene extends Phaser.Scene {
   private saveRaceResult(): {
     save: SaveGame;
     summary: RaceRewardSummary;
-    wins: RaceHubCup[];
+    wonCup: RaceHubCup | null;
   } | null {
     if (this.isSandboxSession()) {
       return null;
@@ -850,26 +850,19 @@ export class RaceScene extends Phaser.Scene {
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
     const result = applyRaceResultToSave(save, input);
-    let updatedSave = result.save;
-    const newRewardItemIds = [...result.summary.newRewardItemIds];
-    const wins: RaceHubCup[] = [];
-    const series =
-      this.miniGameSession?.source === 'world'
-        ? getRaceCupSeries(COURSE.id, this.miniGameSession.worldContext?.questContext)
-        : [];
-    if (series.length > 0) {
-      const standings = this.getFinalCupStandings();
-      for (const cup of series) {
-        const cupResult = recordCupRace(updatedSave, cup, COURSE.id, standings);
-        updatedSave = cupResult.save;
-        if (cupResult.trophyItemId) {
-          newRewardItemIds.push(cupResult.trophyItemId);
-          wins.push(cup);
-        }
-      }
-    }
-    const saved = saveService.save(updatedSave);
-    return { save: saved, summary: { ...result.summary, newRewardItemIds }, wins };
+    const cup = this.miniGameSession?.source === 'world' ? getRaceCupForCourse(COURSE.id) : null;
+    const scored = cup
+      ? recordCupRace(result.save, cup, COURSE.id, this.getFinalCupStandings())
+      : null;
+    const saved = saveService.save(scored?.save ?? result.save);
+    const trophy = scored?.trophyItemId;
+    return {
+      save: saved,
+      summary: trophy
+        ? { ...result.summary, newRewardItemIds: [...result.summary.newRewardItemIds, trophy] }
+        : result.summary,
+      wonCup: trophy ? cup : null,
+    };
   }
 
   private updateHud(): void {
@@ -934,7 +927,7 @@ export class RaceScene extends Phaser.Scene {
               : []),
             ...reward.newRewardItemIds.map((itemId) => `New: ${itemRegistry.get(itemId).name}`),
             ...(reward.rainbowCupRewardItemId
-              ? ['🏆 Rainbow Cup Pennant earned for your Cottage!']
+              ? ['🏆 Valley Racing Pennant earned for your Cottage!']
               : []),
           ]
         : ['Your race record has been saved.'];

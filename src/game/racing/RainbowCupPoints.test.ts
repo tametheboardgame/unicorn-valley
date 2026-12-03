@@ -3,7 +3,7 @@ import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3R
 import { MEADOW_CUP_TROPHY_ITEM_ID, PETAL_PARADE_RACE_ID } from '../../content/r65RaceExpansion';
 import { createDefaultSave } from '../save/createDefaultSave';
 import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
-import { getRaceCupSeries, isMeadowCupQualified, RACE_HUB_CUPS } from './RaceHubCups';
+import { getRaceCupForCourse, isMeadowCupQualified, RACE_HUB_CUPS } from './RaceHubCups';
 import {
   getCupTrailBestScore,
   getRainbowCupPoints,
@@ -85,8 +85,7 @@ describe('Hub Cup standings', () => {
   it('shares first place on equal points and keeps two separate four-event Cups', () => {
     expect(RACE_HUB_CUPS.meadow.courseIds).toHaveLength(4);
     expect(RACE_HUB_CUPS.crystal.courseIds).toHaveLength(4);
-    expect(getRaceCupSeries(SUNRISE_SPRINT_RACE_ID)).toEqual(['meadow']);
-    expect(getRaceCupSeries(SUNRISE_SPRINT_RACE_ID, 'cup')).toEqual(['league', 'meadow']);
+    expect(getRaceCupForCourse(SUNRISE_SPRINT_RACE_ID)).toBe('meadow');
 
     let save = createDefaultSave();
     save.activities.racesById[NOVA_TUTORIAL_RACE_ID] = { bestTimeMs: 21_000, ribbonIds: [] };
