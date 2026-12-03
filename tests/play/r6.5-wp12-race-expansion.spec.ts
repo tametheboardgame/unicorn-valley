@@ -12,6 +12,7 @@ import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { RAINBOW_MEADOW_LOCATION_ID } from '../../src/game/world/RainbowMeadowMap';
 import {
+  RAINBOW_RUN_CLUBHOUSE,
   RAINBOW_RUN_HUB_LAYOUT,
   RAINBOW_RUN_HUB_LOCATION_ID,
 } from '../../src/game/world/RainbowRunHubMap';
@@ -154,14 +155,10 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
       window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
     ).__UNICORN_VALLEY_DIAGNOSTICS__;
     const hub = diagnostics?.snapshot().scenes.find(({ key }) => key === 'RainbowRunEntryScene');
-    return (
-      hub?.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade') &&
-      hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:rainbow-cup')
-    );
+    return hub?.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade');
   });
   const hub = await sceneSnapshot(page, 'RainbowRunEntryScene');
   expect(hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade')).toBe(true);
-  expect(hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:rainbow-cup')).toBe(true);
 
   await startScene(page, 'WhisperingWoodsScene');
   await page.waitForFunction(() => {
@@ -280,23 +277,29 @@ test('the Rainbow Cup board reopens after Sunrise Sprint and records the final f
   await waitForDiagnostics(page);
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
-  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:rainbow-cup');
   await waitForNamedObject(page, hub, 'world-player-unicorn');
-  const { x, y } = RAINBOW_RUN_HUB_LAYOUT.cupBoard.approach;
-  await movePlayer(page, hub, x, y);
-  await expect
-    .poll(async () => {
-      return (await sceneSnapshot(page, hub)).objects.find(
-        (object) => object.name === 'exploration-tablet-hint' && object.visible,
-      )?.text;
-    })
-    .toBe('Rainbow Cup');
+  const hubHint = async () =>
+    (await sceneSnapshot(page, hub)).objects.find(
+      ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+    )?.text;
+  const entrance = RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach;
+  await movePlayer(page, hub, entrance.x, entrance.y);
+  await expect.poll(hubHint).toBe('Rainbow Run Clubhouse');
   await page.keyboard.press('KeyE', { delay: 120 });
-  await waitForNamedObject(page, hub, board);
-  const before = await sceneSnapshot(page, hub);
-  expect(before.objects.some(({ text }) => text === '4 of 5 finished. Every finish counts.')).toBe(
-    true,
-  );
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:meadow-cup');
+  const { x, y } = RAINBOW_RUN_CLUBHOUSE.records;
+  await movePlayer(page, hub, x, y + 30);
+  await expect.poll(hubHint).toBe('Rainbow Meadow Cup');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, hub, 'rainbow-cup-switch');
+  await clickNamedObject(page, hub, 'rainbow-cup-switch');
+  await expect
+    .poll(async () =>
+      (await sceneSnapshot(page, hub)).objects.some(
+        ({ text }) => text === '4 of 5 finished. Every finish counts.',
+      ),
+    )
+    .toBe(true);
 
   // The last unlocked event wraps back to Sunrise Sprint.
   await page.keyboard.press('ArrowUp');
@@ -307,6 +310,7 @@ test('the Rainbow Cup board reopens after Sunrise Sprint and records the final f
   expect(sunrise.objects.some(({ text }) => text?.includes('Sunrise Sprint'))).toBe(true);
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, hub, board);
+  await waitForNamedObject(page, hub, 'rainbow-run-clubhouse:interior');
 
   await clickNamedObject(page, hub, `rainbow-cup-race:${CRYSTAL_CASCADE_RACE_ID}`);
   await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
@@ -317,6 +321,7 @@ test('the Rainbow Cup board reopens after Sunrise Sprint and records the final f
   );
   await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
   await waitForNamedObject(page, hub, board);
+  await waitForNamedObject(page, hub, 'rainbow-run-clubhouse:interior');
   const after = await sceneSnapshot(page, hub);
   expect(after.objects.some(({ text }) => text === '1 of 5 races scored this visit')).toBe(true);
   const points = after.objects
@@ -333,10 +338,10 @@ test('the Rainbow Cup board reopens after Sunrise Sprint and records the final f
   await expect
     .poll(async () => (await sceneSnapshot(page, hub)).objects.some(({ name }) => name === board))
     .toBe(false);
-  // The board consumes Escape, leaving the unicorn in the hub until the next press.
-  expect(
-    (await sceneSnapshot(page, hub)).objects.some(({ name }) => name === 'world-player-unicorn'),
-  ).toBe(true);
+  // Close the board, then leave the clubhouse and the plaza separately.
+  await waitForNamedObject(page, hub, 'rainbow-run-clubhouse:interior');
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, hub, 'rainbow-run-hub:promenade');
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, 'RainbowMeadowScene', 'world-player-unicorn');
   await page.reload();

@@ -18,10 +18,10 @@ export const RAINBOW_RUN_HUB_LAYOUT = {
     approach: { x: 1100, y: 960 },
     returnPoint: { x: 1100, y: 1050 },
   },
-  cupBoard: {
-    position: { x: 1495, y: 840 },
-    approach: { x: 1495, y: 947 },
-  },
+  racers: [
+    { x: 715, y: 780 },
+    { x: 1495, y: 815 },
+  ],
   tutorialGate: {
     position: { x: 525, y: 659 },
     approach: { x: 525, y: 660 },
@@ -76,13 +76,6 @@ const gates = [
 ];
 const colliders: CollisionRectangle[] = [
   { id: 'collision:race-hub-clubhouse', x: 1100, y: 780, width: 470, height: 240 },
-  {
-    id: 'collision:race-hub-cup-board',
-    x: L.cupBoard.position.x,
-    y: L.cupBoard.position.y,
-    width: 190,
-    height: 74,
-  },
   ...gates.flatMap(({ x, y }, index) =>
     [-1, 1].map((side) => ({
       id: `collision:race-hub-gate-${index}-${side}`,

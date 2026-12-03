@@ -32,7 +32,7 @@ describe('Rainbow Run Race Hub map', () => {
     const points = [
       hub.clubhouse.approach,
       hub.clubhouse.returnPoint,
-      hub.cupBoard.approach,
+      ...hub.racers,
       hub.tutorialGate.approach,
       hub.raceGate.approach,
       hub.expandedRaceEntries.petalParade,

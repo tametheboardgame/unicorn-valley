@@ -56,21 +56,25 @@ interface HubEntry {
   fromClubhouse?: boolean;
 }
 
-const CLUBHOUSE_RACERS = [
+const HUB_RACERS = [
   {
     racer: RAINBOW_RUN_NPC_RACERS[1],
-    position: RAINBOW_RUN_CLUBHOUSE.racers[0],
+    clubhousePosition: RAINBOW_RUN_CLUBHOUSE.racers[0],
+    plazaPosition: RAINBOW_RUN_HUB_LAYOUT.racers[0],
     body: 'mint',
     mane: 'gold',
+    boast: 'My lucky clover says I’ll come first. Fancy proving it wrong?',
     tip: 'I like a steady pace. At Sunrise Sprint, jump a little before you reach a log.',
     strength:
       'I keep a steady pace around the course. Breeze starts faster, but I try to make every jump count.',
   },
   {
     racer: RAINBOW_RUN_NPC_RACERS[2],
-    position: RAINBOW_RUN_CLUBHOUSE.racers[1],
+    clubhousePosition: RAINBOW_RUN_CLUBHOUSE.racers[1],
+    plazaPosition: RAINBOW_RUN_HUB_LAYOUT.racers[1],
     body: 'sky',
     mane: 'plum',
+    boast: 'You’ll never catch me! Well, unless you’ve been practising your jumps.',
     tip: 'Try both Meadow races. Every finish gets you closer to the Crystal Cup.',
     strength: 'I set a quick pace on the straight. Logs are tricky when I’m going that fast!',
   },
@@ -246,6 +250,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         priority: 20,
         result: { type: 'callback', activate: () => this.scene.restart({ clubhouse: true }) },
       },
+      ...HUB_RACERS.map((racer) => this.createRacerInteraction(racer)),
     ] satisfies readonly InteractionTarget[];
   }
 
@@ -309,39 +314,52 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         priority: 20,
         result: { type: 'callback', activate: () => this.leaveClubhouse() },
       },
-      ...CLUBHOUSE_RACERS.map((person): InteractionTarget => {
-        const { racer, position } = person;
-        const texture = `clubhouse-${racer.name.toLowerCase()}`;
-        createUnicornAppearanceTexture(this, texture, {
-          ...DEFAULT_UNICORN_APPEARANCE,
-          bodyColour: person.body,
-          maneColour: person.mane,
-          tailColour: person.mane,
-          accessory: 'ribbon',
-        });
-        const depth = worldDepthForY(position.y);
-        this.add
-          .sprite(position.x, position.y, texture)
-          .setDisplaySize(121, 99)
-          .setFlipX(racer.name === 'Breeze')
-          .setDepth(depth)
-          .setName(`rainbow-run-clubhouse:${racer.name.toLowerCase()}`);
-        createRaceNameTag(this, position.x, position.y - 51, racer.name, racer.tint, depth + 1);
-        return {
-          id: `interaction:race-hub-clubhouse:${racer.id}`,
-          label: racer.name,
-          actionLabel: 'Talk',
-          actionKind: 'talk',
-          position,
-          interactionRadius: 127,
-          priority: 25,
-          result: { type: 'callback', activate: () => this.talkToRacer(person) },
-        };
-      }),
+      ...HUB_RACERS.map((racer) => this.createRacerInteraction(racer)),
     ];
   }
 
-  private talkToRacer(person: (typeof CLUBHOUSE_RACERS)[number]): void {
+  private createRacerInteraction(person: (typeof HUB_RACERS)[number]): InteractionTarget {
+    const { racer, body, mane, clubhousePosition, plazaPosition } = person;
+    const area = this.inClubhouse ? 'clubhouse' : 'plaza';
+    const position = this.inClubhouse ? clubhousePosition : plazaPosition;
+    const name = racer.name.toLowerCase();
+    const texture = `rainbow-run-racer:${name}`;
+    if (!this.textures.exists(texture)) {
+      createUnicornAppearanceTexture(this, texture, {
+        ...DEFAULT_UNICORN_APPEARANCE,
+        bodyColour: body,
+        maneColour: mane,
+        tailColour: mane,
+        accessory: 'ribbon',
+      });
+    }
+    const depth = worldDepthForY(position.y);
+    this.add
+      .sprite(position.x, position.y, texture)
+      .setDisplaySize(121, 99)
+      .setFlipX(racer.name === 'Breeze')
+      .setDepth(depth)
+      .setName(`rainbow-run-${area}:${name}`);
+    createRaceNameTag(this, position.x, position.y - 51, racer.name, racer.tint, depth + 1);
+    return {
+      id: `interaction:race-hub-${area}:${racer.id}`,
+      label: racer.name,
+      actionLabel: 'Talk',
+      actionKind: 'talk',
+      position,
+      interactionRadius: 127,
+      priority: 25,
+      result: {
+        type: 'callback',
+        activate: () => {
+          if (this.inClubhouse) this.talkToRacer(person);
+          else getWorldConversationPresenter().startShort(this, racer.id, racer.name, person.boast);
+        },
+      },
+    };
+  }
+
+  private talkToRacer(person: (typeof HUB_RACERS)[number]): void {
     const points = getRainbowCupPoints(this.game, 'meadow');
     const courses = RACE_HUB_CUPS.meadow.courseIds;
     const rank = points.standings(courses).find(({ name }) => name === person.racer.name);

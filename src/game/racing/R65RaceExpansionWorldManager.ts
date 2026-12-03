@@ -41,7 +41,7 @@ import { createR65RacePresentation, isR65ExpandedRace } from './R65RacePresentat
 import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
 import { getActiveRaceCourse } from './RaceCourse';
 import { createRaceCourseGate } from './RaceCourseGateArt';
-import { isMeadowCupQualified, type RaceHubCup } from './RaceHubCups';
+import { isMeadowCupQualified, RACE_HUB_CUPS, type RaceHubCup } from './RaceHubCups';
 import { createRacePlate } from './RaceInterface';
 import { launchRainbowRunRace } from './RaceMiniGameAdapter';
 import type { RaceReturnSceneKey } from './RaceReturnContext';
@@ -108,16 +108,6 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     radius: 165,
     courseId: PETAL_PARADE_RACE_ID,
     gateAccent: 0xf59fc9,
-  },
-  {
-    id: 'rainbow-cup',
-    sceneKey: 'RainbowRunEntryScene',
-    label: 'Rainbow Cup',
-    actionLabel: 'View events',
-    icon: '🏆',
-    position: RAINBOW_RUN_HUB_LAYOUT.cupBoard.approach,
-    radius: 144,
-    cup: 'league',
   },
   {
     id: 'meadow-cup',
@@ -329,15 +319,10 @@ export class R65RaceExpansionWorldManager {
 
   private createEntry(state: WorldSceneState, definition: RaceEntryDefinition): RaceEntryRuntime {
     const { x, y } = definition.position;
-    if (definition.cup && definition.sceneKey === 'RainbowRunEntryScene') {
-      const offset = definition.clubhouse ? 40 : 107;
-      // Treat the clubhouse board as part of the backdrop so the player can walk in front of it.
-      const depth = definition.clubhouse
-        ? WORLD_SORTABLE_DEPTH_FLOOR - 1
-        : worldDepthForY(y - offset + 40);
-      const container = createRacePlate(state.scene, x, y - offset, 222, 80, 'plum')
+    if (definition.cup && definition.clubhouse) {
+      const container = createRacePlate(state.scene, x, y - 40, 222, 80, 'plum')
         .setName(`r6.5-wp12-race-entry:${definition.id}`)
-        .setDepth(depth);
+        .setDepth(WORLD_SORTABLE_DEPTH_FLOOR - 1);
       container.add([
         state.scene.add
           .text(0, -14, definition.label, {
@@ -348,7 +333,7 @@ export class R65RaceExpansionWorldManager {
           })
           .setOrigin(0.5),
         state.scene.add
-          .text(0, 15, definition.clubhouse ? 'Race records and points' : 'All five courses', {
+          .text(0, 15, 'Race records and points', {
             fontFamily: 'system-ui, sans-serif',
             color: '#f9d899',
             fontSize: '15px',
@@ -512,16 +497,13 @@ export class R65RaceExpansionWorldManager {
     this.launchContext = { mode, originSceneKey, ...(cup && { cup }) };
     this.reopenCup = null;
 
+    const returnToClubhouse = originSceneKey === 'RainbowRunEntryScene' && mode === 'cup';
     if (originSceneKey === 'RainbowRunEntryScene') {
-      const { cupBoard, expandedRaceEntries, raceGate } = RAINBOW_RUN_HUB_LAYOUT;
-      if (cup !== 'meadow') {
+      if (!returnToClubhouse) {
+        const { expandedRaceEntries, raceGate } = RAINBOW_RUN_HUB_LAYOUT;
         const point =
-          mode === 'cup'
-            ? cupBoard.approach
-            : courseId === PETAL_PARADE_RACE_ID
-              ? expandedRaceEntries.petalParade
-              : raceGate.approach;
-        setRainbowRunHubPlayerSpawn({ x: point.x, y: point.y + (mode === 'direct' ? 70 : 0) });
+          courseId === PETAL_PARADE_RACE_ID ? expandedRaceEntries.petalParade : raceGate.approach;
+        setRainbowRunHubPlayerSpawn({ x: point.x, y: point.y + 70 });
       }
       saveLocationCheckpoint(this.saveService, RAINBOW_RUN_HUB_LOCATION_ID);
     } else if (originSceneKey === 'CrystalCupEntryScene') {
@@ -546,7 +528,7 @@ export class R65RaceExpansionWorldManager {
     void launchRainbowRunRace(scene, {
       courseId,
       returnScene: originSceneKey,
-      returnPayload: cup === 'meadow' ? { clubhouse: true } : undefined,
+      returnPayload: returnToClubhouse ? { clubhouse: true } : undefined,
       worldContext: {
         locationId: originSceneKey,
         interactionId:
@@ -568,6 +550,7 @@ export class R65RaceExpansionWorldManager {
     const save = this.saveService.load() ?? this.saveService.createNewGame();
     setInteractionModalActive(scene, true);
     this.cupOverlayScene = scene;
+    const otherClubhouseCup = cup === 'meadow' ? 'league' : 'meadow';
     this.cupOverlay = createRainbowCupOverlay(
       scene,
       save,
@@ -580,6 +563,15 @@ export class R65RaceExpansionWorldManager {
         this.cupOverlayScene = null;
       },
       cup,
+      originSceneKey === 'RainbowRunEntryScene'
+        ? {
+            label: RACE_HUB_CUPS[otherClubhouseCup].title,
+            open: () => {
+              this.closeCupOverlay();
+              this.openCupOverlay(scene, originSceneKey, otherClubhouseCup);
+            },
+          }
+        : undefined,
     );
   }
 

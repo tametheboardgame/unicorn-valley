@@ -16,6 +16,7 @@ export function createRainbowCupOverlay(
   onRaceSelected: (courseId: string) => void,
   onClosed: () => void,
   series: RaceHubCup = 'league',
+  otherCup?: { label: string; open: () => void },
 ): Phaser.GameObjects.Container {
   const { title, courseIds } = RACE_HUB_CUPS[series];
   const events = getRainbowCupEventStates(save).filter(({ courseId }) =>
@@ -191,13 +192,33 @@ export function createRainbowCupOverlay(
     })
     .setOrigin(0.5);
   const keyboardHint = scene.add
-    .text(GAME_WIDTH / 2, 608, '↑ / ↓ Choose a race    Enter Start    Esc Close', {
-      color: '#755e7d',
-      fontFamily: 'system-ui, sans-serif',
-      fontSize: '15px',
-    })
+    .text(
+      GAME_WIDTH / 2,
+      608,
+      `↑ / ↓ Choose a race    Enter Start    Esc Close${otherCup ? '    C Switch Cup' : ''}`,
+      {
+        color: '#755e7d',
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '15px',
+      },
+    )
     .setOrigin(0.5);
   children.push(close, closeLabel, keyboardHint);
+
+  if (otherCup) {
+    children.push(
+      createRacePlate(scene, 255, 645, 248, 50, 'purple', 22),
+      scene.add
+        .text(255, 645, otherCup.label, {
+          color: '#fff8ed',
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '18px',
+          fontStyle: 'bold',
+        })
+        .setOrigin(0.5),
+    );
+    addHitTarget('rainbow-cup-switch', 255, 645, 248, otherCup.open);
+  }
 
   const container = scene.add
     .container(0, 0, children)
@@ -216,12 +237,17 @@ export function createRainbowCupOverlay(
     });
   };
   const onKeyDown = (event: KeyboardEvent): void => {
-    if (!['ArrowUp', 'ArrowDown', 'Enter', 'Escape'].includes(event.code)) return;
+    const switchCup = event.code === 'KeyC' && otherCup;
+    if (!switchCup && !['ArrowUp', 'ArrowDown', 'Enter', 'Escape'].includes(event.code)) return;
 
     event.preventDefault();
     event.stopImmediatePropagation();
     if (event.repeat) return;
 
+    if (switchCup) {
+      switchCup.open();
+      return;
+    }
     if (event.code === 'Escape') {
       closeBoard();
       return;

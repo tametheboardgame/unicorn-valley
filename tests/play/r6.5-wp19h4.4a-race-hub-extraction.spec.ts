@@ -101,8 +101,7 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
     const hub = api?.snapshot().scenes.find(({ key }) => key === 'RainbowRunEntryScene');
     return (
       hub?.objects.some(({ name }) => name === 'rainbow-run-hub:race-gate') &&
-      hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade') &&
-      hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:rainbow-cup')
+      hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade')
     );
   });
 
@@ -114,10 +113,30 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
     'rainbow-run-hub:nova-gate',
     'rainbow-run-hub:race-gate',
     'core-npc:nova:race-hub',
+    'rainbow-run-plaza:clover',
+    'rainbow-run-plaza:breeze',
     'r6.5-wp12-race-entry:petal-parade',
-    'r6.5-wp12-race-entry:rainbow-cup',
   ]) {
     expect(objects.some((object) => object.name === name && object.visible)).toBe(true);
+  }
+  expect(objects.some(({ name }) => name === 'r6.5-wp12-race-entry:rainbow-cup')).toBe(false);
+
+  for (const [index, person] of [
+    { name: 'Clover', line: 'My lucky clover' },
+    { name: 'Breeze', line: 'You’ll never catch me!' },
+  ].entries()) {
+    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.racers[index];
+    await positionPlayer(page, HUB, x, y + 52);
+    await interact(page, HUB, person.name);
+    await expect
+      .poll(
+        async () =>
+          (await sceneObjects(page, HUB)).find(
+            ({ name, visible }) => name === 'dialogue-production-body' && visible,
+          )?.text,
+      )
+      .toContain(person.line);
+    await page.keyboard.press('Escape', { delay: 120 });
   }
 });
 
