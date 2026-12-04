@@ -1,19 +1,21 @@
 import Phaser from 'phaser';
-import { isExplorationGallopHeld, explorationSpeedMultiplier } from '../input/ExplorationGallop';
+import { explorationSpeedMultiplier, isExplorationGallopHeld } from '../input/ExplorationGallop';
 import { isExplorationMovementBlocked } from '../input/ExplorationMovementBlocker';
+import { getBrowserSaveService } from '../save/browserSaveService';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { consumeWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
-import {
-  getUnicornProductionTextureKey,
-  selectUnicornProductionPose,
-  type UnicornProductionPose,
-} from './UnicornProductionArt';
 import {
   frameRateAdjustedMovementResponse,
   type PlayerFacing,
   type PlayerMotionState,
   type PlayerMovementCommand,
 } from './PlayerMovement';
+import {
+  getUnicornProductionTextureKey,
+  selectUnicornProductionPose,
+  type UnicornProductionPose,
+} from './UnicornProductionArt';
 
 const MOVEMENT_DETAIL_NAME = 'world-movement-detail';
 const PLAYER_ENTITIES = new WeakMap<Phaser.Physics.Arcade.Sprite, PlayerEntity>();
@@ -45,6 +47,8 @@ export class PlayerEntity {
     body.setSize(68, 44, true);
 
     this.setFacing(consumeWorldArrivalFacing(scene.scene.key) ?? 'down');
+    const name = getBrowserSaveService().load()?.profile.name;
+    if (name) followUnicornNameTag(this.sprite, name, 0xffdb84);
   }
 
   public applyMovement(command: PlayerMovementCommand): void {

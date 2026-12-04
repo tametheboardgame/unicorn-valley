@@ -2,27 +2,18 @@ import Phaser from 'phaser';
 import { PICNIC_READY_FLAG } from '../../content/r4PicnicEvent';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
-import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { isJustGamesOpen } from '../minigames/MiniGameSession';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { isMarigoldPicnicReady } from '../story/MarigoldPicnicStory';
 import { CrystalGrottoStoryService } from '../story/CrystalGrottoStoryService';
-import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
+import { isMarigoldPicnicReady } from '../story/MarigoldPicnicStory';
+import { createResidentNameTag } from '../ui/CharacterNameTag';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { worldDepthForY } from '../world/WorldDepth';
-import {
-  chooseTalkLine,
-  conditionMatches,
-  movementDurationMs,
-  nextRouteCursor,
-  resolveResidentLocation,
-  resolveResidentTalkLines,
-  type ResidentRouteCursor,
-  type ResolvedResidentLocation,
-} from './AmbientResidentRoutine';
+import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
 import type {
   AmbientPopulationContext,
   ResidentTalkDefinition,
@@ -30,6 +21,17 @@ import type {
   SupportingResidentDefinition,
   SupportingResidentId,
 } from './AmbientPopulationTypes';
+import {
+  chooseTalkLine,
+  conditionMatches,
+  movementDurationMs,
+  nextRouteCursor,
+  type ResidentRouteCursor,
+  type ResolvedResidentLocation,
+  resolveResidentLocation,
+  resolveResidentTalkLines,
+} from './AmbientResidentRoutine';
+import { resolveEchoCrystalSongLine } from './R6CrystalBrookPopulationContent';
 import {
   R6_AMBIENT_RESIDENT_PLACEMENTS,
   R6_SMALL_WORLD_INTERACTIONS,
@@ -45,7 +47,6 @@ import {
   resolveSupportingResidentDisplaySize,
 } from './SupportingResidentArt';
 import { getVillageInteriorOccupancyService } from './VillageInteriorOccupancy';
-import { resolveEchoCrystalSongLine } from './R6CrystalBrookPopulationContent';
 
 const UPDATE_INTERVAL_MS = 90;
 const ROUTE_TIMEOUT_GRACE_MS = 1400;
@@ -292,7 +293,10 @@ export class AmbientPopulationWorldManager {
     const displaySize = resolveSupportingResidentDisplaySize(presentationScale);
     sprite.setDisplaySize(displaySize.width, displaySize.height);
     const container = state.scene.add
-      .container(start.x, start.y, [sprite])
+      .container(start.x, start.y, [
+        sprite,
+        createResidentNameTag(state.scene, resident.name, -displaySize.height / 2 - 3),
+      ])
       .setName(`supporting-resident:${resident.id}`)
       .setDepth(worldDepthForY(start.y + 52 * presentationScale, 0.36));
 

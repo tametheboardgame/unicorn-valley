@@ -5,6 +5,7 @@ import {
   resolveMusicContext,
 } from '../../content/audioBindings';
 import { gameEventBus } from '../events/GameEventBus';
+import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { getVerticalSliceAudio, type VerticalSliceSfx } from './VerticalSliceAudio';
 
 const EVENT_CUES = [
@@ -23,6 +24,27 @@ class AudioWorldManager {
   private lastCueAt = 0;
 
   public constructor(private readonly game: Phaser.Game) {
+    const button = document.querySelector<HTMLButtonElement>('.global-mute-button');
+    if (button) {
+      preventPhaserPointerInput(button);
+      button.addEventListener('click', () => {
+        const muted = this.audio.getSettings().muted;
+        this.audio.updateSettings({ muted: !muted });
+        if (muted) void this.audio.unlock();
+      });
+      button.hidden = false;
+    }
+    const unsubscribe = this.audio.subscribeSettings(({ muted }) => {
+      this.game.sound.mute = muted;
+      if (button) {
+        button.setAttribute('aria-pressed', String(muted));
+        button.title = muted ? 'Unmute game audio' : 'Mute game audio';
+      }
+    });
+    game.events.once('destroy', () => {
+      unsubscribe();
+      button?.remove();
+    });
     for (const [event, cue] of EVENT_CUES) {
       gameEventBus.on(event, () => this.play(cue));
     }

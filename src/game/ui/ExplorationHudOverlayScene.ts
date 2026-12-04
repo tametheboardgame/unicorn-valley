@@ -1,18 +1,12 @@
 import Phaser from 'phaser';
 import {
-  CONCEPT_UI,
-  createFixedGraphics,
-  drawConceptIcon,
-  drawPanelShadow,
-  drawRoundedPanel,
-  type ConceptIcon,
-} from './ConceptUi';
-import {
   EXPLORATION_MODAL_SCENE_KEYS,
   isInteractionActivationSuppressed,
   isInteractionModalActive,
 } from '../interaction/InteractionModalState';
+import { CONCEPT_UI, type ConceptIcon, createFixedGraphics, drawConceptIcon } from './ConceptUi';
 import { supportsExplorationShell } from './ExplorationShellConfig';
+import { drawEnamel, ENAMEL_INK } from './UiEnamel';
 import { UI_FONT } from './uiTheme';
 
 const SCENE_KEY = 'ExplorationHudOverlayScene';
@@ -120,25 +114,13 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
   }
 
   private createNavigation(): void {
-    const navShadow = createFixedGraphics(this, 'exploration-hud-overlay-nav-shadow', 10);
-    drawPanelShadow(navShadow, 278, 52, 524, 80, 28, 7, 8, 0.2);
     const navSurface = createFixedGraphics(this, 'exploration-hud-overlay-nav-surface', 11);
-    drawRoundedPanel(
-      navSurface,
-      278,
-      52,
-      524,
-      80,
-      28,
-      CONCEPT_UI.cream,
-      CONCEPT_UI.lavenderLine,
-      4,
-    );
+    drawEnamel(navSurface, 278, 52, 524, 80, 'panel', 24);
     navSurface.lineStyle(2, CONCEPT_UI.lavenderLine, 0.34);
     for (const dividerX of [150, 270, 390]) {
       navSurface.lineBetween(dividerX, 23, dividerX, 81);
     }
-    this.hudObjects.push(navShadow, navSurface);
+    this.hudObjects.push(navSurface);
 
     this.createButton(83, 52, 118, 72, 'Map', 'map', 16, 'map', 'exploration-shell-map-button');
     this.createButton(210, 52, 118, 72, 'Bag', 'bag', 16, 'bag', 'exploration-shell-bag-button');
@@ -193,11 +175,11 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       x,
       y - 14,
       icon === 'settings' ? 0.76 : 0.9,
-      CONCEPT_UI.purpleDeep,
+      CONCEPT_UI.goldLight,
     );
     const label = this.add
       .text(x, y + 22, text, {
-        color: '#4b2b66',
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: `${fontSize}px`,
         fontStyle: 'bold',
@@ -208,11 +190,11 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
 
     button.on('pointerover', () => {
       hover.setFillStyle(CONCEPT_UI.purpleLight, 0.17);
-      label.setColor('#642d8a');
+      label.setColor('#ffe4ba');
     });
     button.on('pointerout', () => {
       hover.setFillStyle(CONCEPT_UI.purpleLight, 0);
-      label.setColor('#4b2b66');
+      label.setColor(ENAMEL_INK);
     });
     button.on('pointerdown', () => {
       hover.setFillStyle(CONCEPT_UI.goldLight, 0.28);
@@ -231,29 +213,17 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
     const y = 52;
     const width = 210;
     const height = 62;
-    const shadow = createFixedGraphics(this, 'exploration-hud-overlay-shimmer-shadow', 10);
-    drawPanelShadow(shadow, x, y, width, height, 28, 5, 6, 0.18);
     const surface = createFixedGraphics(this, 'exploration-hud-overlay-shimmer-surface', 11);
-    drawRoundedPanel(
-      surface,
-      x,
-      y,
-      width,
-      height,
-      28,
-      CONCEPT_UI.cream,
-      CONCEPT_UI.lavenderLine,
-      4,
-    );
+    drawEnamel(surface, x, y, width, height, 'plum', 28);
     const icon = createFixedGraphics(this, 'exploration-hud-overlay-shimmer-icon', 14);
-    drawConceptIcon(icon, 'shimmer', x - 72, y, 0.82, CONCEPT_UI.goldStrong);
+    drawConceptIcon(icon, 'shimmer', x - 72, y, 0.82, CONCEPT_UI.goldLight);
     const panel = this.add
       .rectangle(x, y, width, height, CONCEPT_UI.white, 0.001)
       .setName('exploration-hud-overlay-shimmer-panel')
       .setDepth(13);
     this.shimmerLabel = this.add
       .text(x + 12, y, '', {
-        color: '#4b2b66',
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '18px',
         fontStyle: 'bold',
@@ -261,47 +231,35 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       .setName('exploration-hud-overlay-shimmer-label')
       .setOrigin(0.5)
       .setDepth(15);
-    this.hudObjects.push(shadow, surface, icon, panel, this.shimmerLabel);
+    this.hudObjects.push(surface, icon, panel, this.shimmerLabel);
   }
 
   private createLocation(): void {
-    const x = 1044;
+    const x = 1007;
     const y = 52;
-    const width = 370;
+    const width = 324;
     const height = 62;
-    const shadow = createFixedGraphics(this, 'exploration-hud-overlay-location-shadow', 10);
-    drawPanelShadow(shadow, x, y, width, height, 28, 5, 6, 0.18);
     const surface = createFixedGraphics(this, 'exploration-hud-overlay-location-surface', 11);
-    drawRoundedPanel(
-      surface,
-      x,
-      y,
-      width,
-      height,
-      28,
-      CONCEPT_UI.cream,
-      CONCEPT_UI.lavenderLine,
-      4,
-    );
+    drawEnamel(surface, x, y, width, height, 'plum', 28);
     const panel = this.add
       .rectangle(x, y, width, height, CONCEPT_UI.white, 0.001)
       .setName('exploration-hud-overlay-location-panel')
       .setDepth(13);
     const icon = createFixedGraphics(this, 'exploration-hud-overlay-location-icon', 14);
-    drawConceptIcon(icon, 'location', x - 140, y, 0.9, CONCEPT_UI.purpleDeep);
+    drawConceptIcon(icon, 'location', x - 126, y, 0.82, CONCEPT_UI.purpleLight);
     this.locationLabel = this.add
       .text(x + 22, y, '', {
-        color: '#4b2b66',
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '19px',
         fontStyle: 'bold',
         align: 'center',
-        wordWrap: { width: 270 },
+        wordWrap: { width: 234 },
       })
       .setName('exploration-hud-overlay-location-label')
       .setOrigin(0.5)
       .setDepth(15);
-    this.hudObjects.push(shadow, surface, panel, icon, this.locationLabel);
+    this.hudObjects.push(surface, panel, icon, this.locationLabel);
   }
 
   private sync(): void {

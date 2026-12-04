@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import './style.css';
 import './portraitConceptControls.css';
 import './titlePortraitControls.css';
+import './uiEnamel.css';
 import { getContinueRestoreManager } from './game/application/ContinueRestoreManager';
 import { gameConfig } from './game/config/gameConfig';
 import {

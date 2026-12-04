@@ -200,7 +200,7 @@ for (const { raceId, withAdventureSave } of [
     await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
     await page.keyboard.down('ArrowRight');
     try {
-      await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+      await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone', { polling: 250 });
     } finally {
       await page.keyboard.up('ArrowRight');
     }
@@ -263,7 +263,7 @@ test('Just Games race results accept a quick key tap and keep the retry in pract
   await page.keyboard.down('ArrowRight');
   await page.keyboard.down('Enter');
   try {
-    await waitForNamedObject(page, 'RaceScene', 'race-finish-restart-zone');
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-restart-zone', { polling: 250 });
     await page.keyboard.down('Enter');
     expect((await raceSnapshot())?.state.raceFinished).toBe(true);
     expect(
@@ -280,7 +280,7 @@ test('Just Games race results accept a quick key tap and keep the retry in pract
   await waitForNamedObject(page, 'RaceScene', 'race-run-touch-zone');
   await page.keyboard.down('ArrowRight');
   try {
-    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone', { polling: 250 });
   } finally {
     await page.keyboard.up('ArrowRight');
   }
