@@ -106,15 +106,20 @@ export class SaveService {
     return result.save;
   }
 
-  public loadWithResult(): SaveReadResult {
+  /** Set repairStorage to false when reading a save outside an Adventure session. */
+  public loadWithResult({
+    repairStorage = true,
+  }: {
+    repairStorage?: boolean;
+  } = {}): SaveReadResult {
     try {
-      return this.loadFromRepository();
+      return this.loadFromRepository(repairStorage);
     } catch {
       return { status: 'storage-failed', save: null };
     }
   }
 
-  private loadFromRepository(): SaveReadResult {
+  private loadFromRepository(repairStorage: boolean): SaveReadResult {
     if (this.hasFutureSchemaCheckpoint()) {
       return { status: 'blocked-newer-version', save: null };
     }
@@ -128,18 +133,18 @@ export class SaveService {
     const checkpoint = this.readCurrentCheckpoint();
 
     if (checkpoint) {
-      this.tryWritePrimary(checkpoint.decoded.serialisedCurrent);
+      if (repairStorage) this.tryWritePrimary(checkpoint.decoded.serialisedCurrent);
       return { status: 'loaded', save: checkpoint.decoded.save };
     }
 
     if (primary) {
-      if (primary.decoded.sourceVersion < CURRENT_SAVE_SCHEMA_VERSION) {
+      if (repairStorage && primary.decoded.sourceVersion < CURRENT_SAVE_SCHEMA_VERSION) {
         this.persistMigrationBestEffort(primary.serialised, primary.decoded);
       }
       return { status: 'loaded', save: primary.decoded.save };
     }
 
-    const recovered = this.recoverFromBackup();
+    const recovered = this.recoverFromBackup(repairStorage);
     return recovered ? { status: 'loaded', save: recovered } : { status: 'empty', save: null };
   }
 
@@ -323,7 +328,7 @@ export class SaveService {
     this.tryWritePrimary(decoded.serialisedCurrent);
   }
 
-  private recoverFromBackup(): SaveGame | null {
+  private recoverFromBackup(repairStorage: boolean): SaveGame | null {
     const serialisedBackup = this.repository.readBackup?.() ?? null;
     const backup = this.decodeStored(serialisedBackup);
     if (!backup) {
@@ -331,6 +336,7 @@ export class SaveService {
     }
 
     if (
+      repairStorage &&
       this.tryWriteCheckpoint(backup.decoded.serialisedCurrent) &&
       !this.hasFutureSchemaCheckpoint()
     ) {

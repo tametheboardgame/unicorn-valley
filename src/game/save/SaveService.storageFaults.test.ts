@@ -71,6 +71,40 @@ describe('SaveService storage fault boundary', () => {
     expect(JSON.parse(repository.backup).profile.name).toBe('Berry');
   });
 
+  it.each(['checkpoint', 'older primary', 'backup'] as const)(
+    'can read a %s without repairing storage until Adventure resumes',
+    (source) => {
+      const repository = new FaultRepository();
+      const service = new SaveService(repository);
+      const save = service.createNewGame();
+      save.profile.name = 'Berry';
+      const stored = JSON.stringify(save);
+
+      if (source === 'checkpoint') {
+        repository.checkpoints.set(CURRENT_SAVE_SCHEMA_VERSION, stored);
+      } else if (source === 'older primary') {
+        repository.primary = JSON.stringify({
+          ...save,
+          schemaVersion: CURRENT_SAVE_SCHEMA_VERSION - 1,
+        });
+      } else {
+        repository.primary = '{corrupt';
+        repository.backup = stored;
+      }
+
+      const before = [repository.primary, repository.backup, [...repository.checkpoints]];
+      expect(service.loadWithResult({ repairStorage: false })).toMatchObject({
+        status: 'loaded',
+        save: { schemaVersion: CURRENT_SAVE_SCHEMA_VERSION, profile: { name: 'Berry' } },
+      });
+      expect([repository.primary, repository.backup, [...repository.checkpoints]]).toEqual(before);
+
+      expect(service.loadWithResult().status).toBe('loaded');
+      expect(repository.primary).toBe(repository.checkpoints.get(CURRENT_SAVE_SCHEMA_VERSION));
+      expect(repository.primary).not.toBe(before[0]);
+    },
+  );
+
   it('blocks a valid future checkpoint even when a lower current save exists', () => {
     const repository = new FaultRepository();
     const service = new SaveService(repository);

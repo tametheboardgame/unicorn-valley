@@ -1,4 +1,5 @@
-import Phaser from 'phaser';
+import type Phaser from 'phaser';
+import { createRacePlate } from './RaceInterface';
 import {
   getBrowserRaceSettingsStore,
   getRaceAssistanceOption,
@@ -19,14 +20,12 @@ export function createRaceAssistanceControl(
   const store = getBrowserRaceSettingsStore();
   let mode = store.load().assistanceMode;
 
-  const background = scene.add
-    .rectangle(0, 0, 250, 58, 0xfff8e8, 0.96)
+  const background = createRacePlate(scene, 0, 0, 232, 58, 'pearl', 25)
     .setName('race-assistance-toggle')
-    .setStrokeStyle(3, 0xb996c6, 0.95)
     .setInteractive({ useHandCursor: true });
   const modeText = scene.add
     .text(0, -9, '', {
-      color: '#5c4668',
+      color: '#38264a',
       fontFamily: 'system-ui, sans-serif',
       fontSize: '16px',
       fontStyle: 'bold',
@@ -34,7 +33,7 @@ export function createRaceAssistanceControl(
     .setName('race-assistance-toggle-label')
     .setOrigin(0.5);
   const hintText = scene.add
-    .text(0, 14, 'tap to change', {
+    .text(0, 14, 'Tap to change', {
       color: '#7b6782',
       fontFamily: 'system-ui, sans-serif',
       fontSize: '12px',

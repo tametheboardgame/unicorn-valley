@@ -1,4 +1,15 @@
 import type Phaser from 'phaser';
+import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
+import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import {
+  MOONCAP_TRAIL_RACE_ID,
+  PETAL_PARADE_RACE_ID,
+  SHORELINE_SURGE_RACE_ID,
+} from '../../content/r65RaceExpansion';
+import { CRYSTAL_CUP_HUB_LAYOUT, setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
+import type { MapPoint } from '../world/MapTraversal';
+import { RAINBOW_RUN_HUB_LAYOUT, setRainbowRunHubPlayerSpawn } from '../world/RainbowRunHubMap';
+import { RIDER_CUP_EVENT_IDS } from './RaceHubCups';
 
 export const RACE_RETURN_SCENE_REGISTRY_KEY = 'race-return-scene';
 
@@ -61,4 +72,58 @@ export function raceReturnLabel(sceneKey: RaceReturnSceneKey): string {
     return 'Crystal Cup Raceway';
   }
   return 'Race Hub';
+}
+
+const meadow = RAINBOW_RUN_HUB_LAYOUT;
+const crystal = CRYSTAL_CUP_HUB_LAYOUT;
+
+type RaceHubSceneKey = 'RainbowRunEntryScene' | 'CrystalCupEntryScene';
+
+const HUB_GATES: Partial<
+  Record<string, { scene: RaceHubSceneKey; point: MapPoint; offset?: number }>
+> = {
+  [NOVA_TUTORIAL_RACE_ID]: { scene: 'RainbowRunEntryScene', point: meadow.tutorialGate.approach },
+  [SUNRISE_SPRINT_RACE_ID]: { scene: 'RainbowRunEntryScene', point: meadow.raceGate.approach },
+  [PETAL_PARADE_RACE_ID]: {
+    scene: 'RainbowRunEntryScene',
+    point: meadow.expandedRaceEntries.petalParade,
+  },
+  [RIDER_CUP_EVENT_IDS.meadow]: {
+    scene: 'RainbowRunEntryScene',
+    point: meadow.expandedRaceEntries.meadowTrial,
+  },
+  [CRYSTAL_CASCADE_RACE_ID]: {
+    scene: 'CrystalCupEntryScene',
+    point: crystal.raceGate.approach,
+    offset: 0,
+  },
+  [MOONCAP_TRAIL_RACE_ID]: {
+    scene: 'CrystalCupEntryScene',
+    point: crystal.regionalRaceGates.mooncap,
+    offset: 95,
+  },
+  [SHORELINE_SURGE_RACE_ID]: {
+    scene: 'CrystalCupEntryScene',
+    point: crystal.regionalRaceGates.shoreline,
+    offset: 95,
+  },
+  [RIDER_CUP_EVENT_IDS.crystal]: {
+    scene: 'CrystalCupEntryScene',
+    point: crystal.regionalRaceGates.lantern,
+  },
+};
+
+export function getRaceHubReturnScene(
+  courseId: string,
+  fallback: RaceReturnSceneKey,
+): RaceReturnSceneKey {
+  return HUB_GATES[courseId]?.scene ?? fallback;
+}
+
+export function setRaceGateReturnSpawn(courseId: string, destination: string): void {
+  const gate = HUB_GATES[courseId];
+  if (!gate || gate.scene !== destination) return;
+  const position = { x: gate.point.x, y: gate.point.y + (gate.offset ?? 76) };
+  if (destination === 'RainbowRunEntryScene') setRainbowRunHubPlayerSpawn(position);
+  else setCrystalCupHubPlayerSpawn(position);
 }

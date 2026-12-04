@@ -13,6 +13,11 @@ export const CRYSTAL_CUP_HUB_LAYOUT = {
     position: { x: 900, y: 120 },
     approach: { x: 900, y: 310 },
   },
+  regionalRaceGates: {
+    lantern: { x: 1300, y: 755 },
+    mooncap: { x: 555, y: 460 },
+    shoreline: { x: 1245, y: 460 },
+  },
   pathPoints: [
     { x: 900, y: 1030 },
     { x: 900, y: 840 },

@@ -8,13 +8,14 @@ import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
-import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
 import { getCrystalCascadeUnlockState } from '../racing/RaceProgression';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
   CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD,
   CRYSTAL_BROOK_LOCATION_ID,
@@ -35,8 +36,6 @@ export class CrystalCupEntryScene extends Phaser.Scene {
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
   private player: PlayerEntity | null = null;
-  private feedbackText: Phaser.GameObjects.Text | null = null;
-  private feedbackTimer: Phaser.Time.TimerEvent | null = null;
 
   public constructor() {
     super('CrystalCupEntryScene');
@@ -85,8 +84,6 @@ export class CrystalCupEntryScene extends Phaser.Scene {
     this.cameras.main.setDeadzone(260, 150);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.feedbackTimer?.destroy();
-      this.feedbackTimer = null;
       this.touchMovementPad?.destroy();
       this.touchMovementPad = null;
       this.inputController?.destroy();
@@ -153,8 +150,22 @@ export class CrystalCupEntryScene extends Phaser.Scene {
         position: CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach,
         interactionRadius: 180,
         priority: 30,
-        enabled: () => this.getRaceUnlock().unlocked,
+        visible: () => this.getRaceUnlock().unlocked,
         result: { type: 'callback', activate: () => this.startRace() },
+      },
+      {
+        id: 'interaction:crystal-cup-hub-clue',
+        label: 'Crystal Cascade',
+        actionLabel: 'Check unlock',
+        actionKind: 'inspect',
+        position: CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach,
+        interactionRadius: 180,
+        priority: 30,
+        visible: () => !this.getRaceUnlock().unlocked,
+        result: {
+          type: 'callback',
+          activate: () => getWorldFeedbackPresenter(this).showGuidance(this.getRaceUnlock().clue),
+        },
       },
     ] satisfies readonly InteractionTarget[];
   }
@@ -168,7 +179,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
   private startRace(): void {
     const unlock = this.getRaceUnlock();
     if (!unlock.unlocked) {
-      this.showFeedback(`🔒 ${unlock.clue}`);
+      getWorldFeedbackPresenter(this).showGuidance(unlock.clue);
       return;
     }
 
@@ -247,22 +258,6 @@ export class CrystalCupEntryScene extends Phaser.Scene {
       .setOrigin(0.5, 0)
       .setScrollFactor(0)
       .setDepth(115);
-
-    this.feedbackText = this.add
-      .text(900, 118, '', {
-        color: '#45636c',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 720 },
-        backgroundColor: '#f3ffffec',
-        padding: { x: 14, y: 10 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(120)
-      .setVisible(false);
   }
 
   private createBrookExit(): void {
@@ -303,14 +298,5 @@ export class CrystalCupEntryScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setDepth(10);
-  }
-
-  private showFeedback(message: string): void {
-    this.feedbackTimer?.destroy();
-    this.feedbackText?.setText(message).setVisible(true);
-    this.feedbackTimer = this.time.delayedCall(3000, () => {
-      this.feedbackText?.setVisible(false);
-      this.feedbackTimer = null;
-    });
   }
 }

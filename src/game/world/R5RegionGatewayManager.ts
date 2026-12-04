@@ -3,7 +3,7 @@ import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import type { PlayerFacing } from '../player/PlayerMovement';
-import { getActiveRaceCourse, resetActiveRaceCourse } from '../racing/RaceCourse';
+import { getActiveRaceCourse } from '../racing/RaceCourse';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
 import { getCrystalCascadeUnlockState } from '../racing/RaceProgression';
 import type { RaceRunState } from '../racing/RaceRun';
@@ -67,7 +67,6 @@ interface RaceSceneRuntime extends Phaser.Scene {
 interface CrystalRacePresentationState {
   scene: Phaser.Scene;
   container: Phaser.GameObjects.Container;
-  finishNote: Phaser.GameObjects.Text | null;
   shortcutNoteShown: boolean;
 }
 
@@ -96,7 +95,6 @@ const BROOK_ENTRANCE = requireEntrance(
 const BROOK_WOODS_GATE_POSITION = CRYSTAL_BROOK_WOODS_THRESHOLD.position;
 const BROOK_WOODS_RETURN_POSITION = CRYSTAL_BROOK_WOODS_THRESHOLD.approach;
 const CRYSTAL_CASCADE_GATE_POSITION = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.position;
-const CRYSTAL_CASCADE_RETURN_POSITION = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
 const WOODS_ENTRANCE = WHISPERING_WOODS_MAP.entrances[0];
 const RACE_COURSE_START_X = 260;
 const RACE_GROUND_Y = 575;
@@ -180,7 +178,6 @@ function asRaceScene(scene: Phaser.Scene): RaceSceneRuntime {
 export class R5RegionGatewayManager {
   private readonly states = new Map<string, GatewayState>();
   private crystalRacePresentation: CrystalRacePresentationState | null = null;
-  private crystalRaceWasActive = false;
 
   public constructor(private readonly game: Phaser.Game) {
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
@@ -425,7 +422,6 @@ export class R5RegionGatewayManager {
       raceScene?.scene.isActive() && getActiveRaceCourse().id === CRYSTAL_CASCADE_RACE_ID;
 
     if (crystalRaceActive && raceScene) {
-      this.crystalRaceWasActive = true;
       const presentation = this.ensureCrystalRacePresentation(raceScene);
       const runtime = asRaceScene(raceScene);
       const shortcut = getRaceShortcut(CRYSTAL_CASCADE_RACE_ID);
@@ -437,58 +433,10 @@ export class R5RegionGatewayManager {
         presentation.shortcutNoteShown = true;
         this.showShortcutFeedback(raceScene);
       }
-      if (runtime.runState?.movement.finished && !presentation.finishNote) {
-        presentation.finishNote = raceScene.add
-          .text(
-            GAME_WIDTH / 2,
-            104,
-            '💎 Crystal Cascade result saved • this course has its own ribbons 🎀',
-            {
-              color: '#31515c',
-              fontFamily: 'system-ui, sans-serif',
-              fontSize: '17px',
-              fontStyle: 'bold',
-              backgroundColor: '#ecffffee',
-              padding: { x: 12, y: 7 },
-            },
-          )
-          .setOrigin(0.5)
-          .setScrollFactor(0)
-          .setDepth(220);
-      }
       return;
     }
 
     this.clearCrystalRacePresentation();
-    if (!this.crystalRaceWasActive) {
-      return;
-    }
-
-    const crystalCupHubScene = this.game.scene.getScene('CrystalCupEntryScene');
-    if (crystalCupHubScene?.scene.isActive()) {
-      this.crystalRaceWasActive = false;
-      resetActiveRaceCourse();
-      return;
-    }
-
-    const crystalBrookScene = this.game.scene.getScene('CrystalBrookScene');
-    if (crystalBrookScene?.scene.isActive()) {
-      this.crystalRaceWasActive = false;
-      resetActiveRaceCourse();
-      return;
-    }
-
-    const meadowScene = this.game.scene.getScene('RainbowMeadowScene');
-    if (!meadowScene?.scene.isActive()) {
-      return;
-    }
-
-    this.crystalRaceWasActive = false;
-    setCrystalBrookPlayerSpawn(CRYSTAL_CASCADE_RETURN_POSITION);
-    setWorldArrivalFacing('CrystalBrookScene', 'left');
-    saveLocationCheckpoint(getBrowserSaveService(), CRYSTAL_BROOK_LOCATION_ID);
-    resetActiveRaceCourse();
-    meadowScene.scene.start('CrystalBrookScene');
   }
 
   private ensureCrystalRacePresentation(scene: Phaser.Scene): CrystalRacePresentationState {
@@ -645,7 +593,6 @@ export class R5RegionGatewayManager {
     this.crystalRacePresentation = {
       scene,
       container,
-      finishNote: null,
       shortcutNoteShown: false,
     };
     return this.crystalRacePresentation;
@@ -672,9 +619,8 @@ export class R5RegionGatewayManager {
     if (!this.crystalRacePresentation) {
       return;
     }
-    const { scene, container, finishNote } = this.crystalRacePresentation;
+    const { scene, container } = this.crystalRacePresentation;
     scene.tweens.killTweensOf(container.getAll());
-    finishNote?.destroy();
     container.destroy(true);
     this.crystalRacePresentation = null;
   }

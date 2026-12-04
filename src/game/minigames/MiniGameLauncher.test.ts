@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { describe, expect, it, vi } from 'vitest';
+import { RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
 import { MINI_GAME_IDS } from './MiniGameCatalogue';
 import { launchMiniGame, returnFromMiniGame } from './MiniGameLauncher';
 import { createMiniGameSession } from './MiniGameSession';
@@ -123,6 +124,34 @@ describe('MiniGameLauncher', () => {
     expect(result.status).toBe('already-active');
     expect(harness.launch).not.toHaveBeenCalled();
     expect(harness.pause).not.toHaveBeenCalled();
+  });
+
+  it('routes the trail variant through the shared launcher and blocks duplicate racing sessions', async () => {
+    const request = {
+      gameId: MINI_GAME_IDS.rainbowRunRacing,
+      source: 'just-games',
+      variantId: RIDER_TRAIL_EVENTS.crystal.id,
+    } as const;
+    const trail = createScene({
+      callerKey: 'JustGamesScene',
+      registeredGameKey: 'RiderTrialScene',
+    });
+    await expect(launchMiniGame(trail.scene, request)).resolves.toMatchObject({
+      status: 'launched',
+      session: { sideEffectPolicy: 'sandbox' },
+    });
+    expect(trail.launch).toHaveBeenCalledWith('RiderTrialScene', expect.anything());
+    expect(trail.pause).toHaveBeenCalledOnce();
+
+    const racing = createScene({
+      callerKey: 'JustGamesScene',
+      registeredGameKey: 'RaceScene',
+      gameAlreadyActive: true,
+    });
+    await expect(launchMiniGame(racing.scene, request)).resolves.toMatchObject({
+      status: 'already-active',
+    });
+    expect(racing.launch).not.toHaveBeenCalled();
   });
 
   it('resumes a paused world caller on return', () => {

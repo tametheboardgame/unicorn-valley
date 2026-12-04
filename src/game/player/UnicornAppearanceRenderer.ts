@@ -1040,11 +1040,21 @@ export function drawUnicornAppearance(
   }
 }
 
+export const UNICORN_APPEARANCE_TEXTURE_LAYOUT = {
+  textureWidth: 244,
+  textureHeight: 202,
+  drawX: 118,
+  drawY: 108,
+  drawScale: 1,
+} as const;
+
 export function createUnicornAppearanceTexture(
   scene: Phaser.Scene,
   textureKey: string,
   appearance: UnicornAppearance,
 ): string {
+  const { textureWidth, textureHeight, drawX, drawY, drawScale } =
+    UNICORN_APPEARANCE_TEXTURE_LAYOUT;
   for (const pose of UNICORN_PRODUCTION_POSES) {
     const frameKey = getUnicornProductionTextureKey(textureKey, pose);
     if (scene.textures.exists(frameKey)) {
@@ -1052,8 +1062,8 @@ export function createUnicornAppearanceTexture(
     }
 
     const graphics = scene.add.graphics();
-    drawUnicornAppearance(graphics, 118, 108, appearance, 1, pose);
-    graphics.generateTexture(frameKey, 244, 202);
+    drawUnicornAppearance(graphics, drawX, drawY, appearance, drawScale, pose);
+    graphics.generateTexture(frameKey, textureWidth, textureHeight);
     graphics.destroy();
   }
 

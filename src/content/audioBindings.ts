@@ -13,6 +13,7 @@ export const MUSIC_CONTEXT_IDS = [
 ] as const;
 
 export type MusicContextId = (typeof MUSIC_CONTEXT_IDS)[number];
+export const RACE_MUSIC_ACTIVE = 'race-music-active';
 
 export interface MusicContextBinding {
   themeTrackId: string | null;
@@ -92,13 +93,16 @@ export const SCENE_MUSIC_CONTEXT: Readonly<Record<string, MusicContextId>> = {
   FireflyGroveScene: 'woods-nook-grove',
   FireflyLanternScene: 'woods-nook-grove',
   StarlightBeachScene: 'beach',
-  RainbowRunEntryScene: 'race',
+  RainbowRunEntryScene: 'meadow',
+  CrystalCupEntryScene: 'brook-grotto',
   RaceScene: 'race',
   NovaTutorialRaceScene: 'race',
+  RiderTrialScene: 'race',
 };
 
-export function resolveMusicContext(sceneKey: string): MusicContextId | null {
-  return SCENE_MUSIC_CONTEXT[sceneKey] ?? null;
+export function resolveMusicContext(sceneKey: string, raceActive = true): MusicContextId | null {
+  const context = SCENE_MUSIC_CONTEXT[sceneKey] ?? null;
+  return context === 'race' && !raceActive ? null : context;
 }
 
 export function resolveInteractionSfxCue(interactionId: string): VerticalSliceSfx | null {

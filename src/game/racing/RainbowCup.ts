@@ -1,5 +1,4 @@
 import type { ItemId } from '../../content/contentTypes';
-import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../content/r3Quests';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../content/r5WhisperingWoods';
@@ -14,7 +13,12 @@ import {
 import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import type { SaveGame } from '../save/saveSchema';
 import { REGULAR_RACE_COURSE_IDS } from './RaceCourse';
-import { getCrystalCascadeUnlockState } from './RaceProgression';
+import {
+  getCrystalCascadeUnlockState,
+  getNovaRaceClue,
+  getPetalParadeUnlockState,
+  isSunriseSprintUnlocked,
+} from './RaceProgression';
 
 export interface RainbowCupEventState {
   courseId: string;
@@ -60,9 +64,9 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
   }
 
   if (raceId === SUNRISE_SPRINT_RACE_ID) {
-    return save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] === true
-      ? { unlocked: true, clue: 'Ready in Rainbow Meadow.' }
-      : { unlocked: false, clue: 'Race with Nova first.' };
+    return isSunriseSprintUnlocked(save)
+      ? { unlocked: true, clue: 'Ready at the main starting gate here at Rainbow Run.' }
+      : { unlocked: false, clue: getNovaRaceClue(save) };
   }
 
   if (raceId === CRYSTAL_CASCADE_RACE_ID) {
@@ -71,7 +75,7 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
   }
 
   if (raceId === PETAL_PARADE_RACE_ID) {
-    return { unlocked: true, clue: 'Ready beside the Rainbow Meadow race hub.' };
+    return getPetalParadeUnlockState(save);
   }
 
   if (raceId === MOONCAP_TRAIL_RACE_ID) {
@@ -88,7 +92,7 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
       : { unlocked: false, clue: 'Help Skipper finish Follow the Wind at Starlight Beach.' };
   }
 
-  return { unlocked: false, clue: 'This course is not part of the Rainbow Cup.' };
+  return { unlocked: false, clue: 'This course is unavailable.' };
 }
 
 export function getRainbowCupEventStates(save: SaveGame): readonly RainbowCupEventState[] {

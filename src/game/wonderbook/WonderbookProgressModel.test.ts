@@ -70,6 +70,7 @@ describe('WonderbookProgressModel', () => {
     const shoreline = races.find(({ id }) => id === SHORELINE_SURGE_RACE_ID);
 
     expect(races).toHaveLength(5);
+    expect(petal?.hint).toContain('Rainbow Run Race Hub');
     expect(petal).toMatchObject({ finished: true, ribbonCount: 1 });
     expect(shoreline).toMatchObject({ finished: true, ribbonCount: 1 });
     expect(races.filter(({ finished }) => finished)).toHaveLength(2);

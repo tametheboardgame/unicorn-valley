@@ -15,15 +15,6 @@ interface RaceSceneRuntime extends Phaser.Scene {
   exitRace(): void;
 }
 
-interface FinishState {
-  installed: boolean;
-  restartZone: Phaser.GameObjects.Zone | null;
-  exitZone: Phaser.GameObjects.Zone | null;
-  enterKey: Phaser.Input.Keyboard.Key | null;
-  rKey: Phaser.Input.Keyboard.Key | null;
-  mKey: Phaser.Input.Keyboard.Key | null;
-}
-
 export interface RaceEntryPromptCopy {
   title: string;
   detail: string;
@@ -72,18 +63,14 @@ function asRaceScene(scene: Phaser.Scene): RaceSceneRuntime {
   return scene as unknown as RaceSceneRuntime;
 }
 
-function justDown(key: Phaser.Input.Keyboard.Key | null): boolean {
-  return key ? Phaser.Input.Keyboard.JustDown(key) : false;
-}
-
 /**
- * Fallback interaction zones for the race finish panel.
+ * Input for the race finish panel, including screen-fixed touch zones.
  *
  * Rainbow Run entry/quest ownership moved to RainbowRunEntryScene in H4.4A. This manager no
  * longer watches Rainbow Meadow or creates race-entry presentation there.
  */
 export class RacePlaytestRecoveryManager {
-  private readonly finishStates = new WeakMap<Phaser.Scene, FinishState>();
+  private readonly finishScenes = new WeakSet<Phaser.Scene>();
 
   public constructor(private readonly game: Phaser.Game) {
     this.game.events.on(Phaser.Core.Events.PRE_STEP, this.update, this);
@@ -99,75 +86,55 @@ export class RacePlaytestRecoveryManager {
 
   private updateRaceFinish(scene: Phaser.Scene): void {
     const runtime = asRaceScene(scene);
-    if (!runtime.runState?.movement.finished || !runtime.finishPanel) {
+    if (
+      !runtime.runState?.movement.finished ||
+      !runtime.finishPanel ||
+      this.finishScenes.has(scene)
+    ) {
       return;
     }
 
-    const state = this.ensureFinishState(scene);
-    if (!state.installed) {
-      this.installFinishZones(scene, state);
-    }
-
-    if (justDown(state.enterKey) || justDown(state.rKey)) {
-      this.restartRace(scene);
-    } else if (justDown(state.mKey)) {
-      this.exitRace(scene);
-    }
+    this.installFinishControls(runtime);
   }
 
-  private ensureFinishState(scene: Phaser.Scene): FinishState {
-    const existing = this.finishStates.get(scene);
-    if (existing) {
-      return existing;
-    }
-
+  private installFinishControls(scene: RaceSceneRuntime): void {
+    this.finishScenes.add(scene);
     const keyboard = scene.input.keyboard;
-    const state: FinishState = {
-      installed: false,
-      restartZone: null,
-      exitZone: null,
-      enterKey: keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER) ?? null,
-      rKey: keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.R) ?? null,
-      mKey: keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.M) ?? null,
+    const restart = (): void => scene.restartRace();
+    const exit = (): void => scene.exitRace();
+    const restartFromKeyboard = (event: KeyboardEvent): void => {
+      if (!event.repeat) restart();
     };
-    this.finishStates.set(scene, state);
+    const exitFromKeyboard = (event: KeyboardEvent): void => {
+      if (!event.repeat) exit();
+    };
+    keyboard?.on('keydown-ENTER', restartFromKeyboard);
+    keyboard?.on('keydown-R', restartFromKeyboard);
+    keyboard?.on('keydown-M', exitFromKeyboard);
 
-    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      state.restartZone?.destroy();
-      state.exitZone?.destroy();
-      this.finishStates.delete(scene);
-    });
-
-    return state;
-  }
-
-  private installFinishZones(scene: Phaser.Scene, state: FinishState): void {
-    state.installed = true;
     const y = GAME_HEIGHT / 2 + 190;
-
-    state.restartZone = scene.add
+    const restartZone = scene.add
       .zone(GAME_WIDTH / 2 - 145, y, 250, 88)
       .setName(RACE_FINISH_RESTART_ZONE_NAME)
       .setScrollFactor(0)
       .setDepth(260)
       .setInteractive({ useHandCursor: true });
-    state.exitZone = scene.add
+    const exitZone = scene.add
       .zone(GAME_WIDTH / 2 + 145, y, 250, 88)
       .setName(RACE_FINISH_EXIT_ZONE_NAME)
       .setScrollFactor(0)
       .setDepth(260)
       .setInteractive({ useHandCursor: true });
 
-    state.restartZone.on('pointerdown', () => this.restartRace(scene));
-    state.exitZone.on('pointerdown', () => this.exitRace(scene));
-  }
+    restartZone.on('pointerdown', restart);
+    exitZone.on('pointerdown', exit);
 
-  private restartRace(scene: Phaser.Scene): void {
-    asRaceScene(scene).restartRace();
-  }
-
-  private exitRace(scene: Phaser.Scene): void {
-    asRaceScene(scene).exitRace();
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      keyboard?.off('keydown-ENTER', restartFromKeyboard);
+      keyboard?.off('keydown-R', restartFromKeyboard);
+      keyboard?.off('keydown-M', exitFromKeyboard);
+      this.finishScenes.delete(scene);
+    });
   }
 }
 

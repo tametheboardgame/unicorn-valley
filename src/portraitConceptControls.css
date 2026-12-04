@@ -73,13 +73,13 @@
 
   .mobile-exploration-nav-button {
     min-width: 0;
-    min-height: 70px;
+    min-height: 58px;
     display: grid;
     place-items: center;
     align-content: center;
     gap: 2px;
     padding: 5px 3px 6px;
-    border: 3px solid #a477b9;
+    border: 2px solid #bc92d0;
     border-radius: 17px;
     background: linear-gradient(180deg, #fffdf7 0%, #f3e4f5 100%);
     color: #4b2b66;
