@@ -32,11 +32,18 @@ export function drawEnamel(
   const upper = y - height / 2;
   graphics.fillStyle(0x160e24, 0.34).fillRoundedRect(left, upper + 5, width, height, radius);
   graphics.fillStyle(bottom).fillRoundedRect(left, upper, width, height, radius);
+  // Match the base at both ends so the gradient bands blend into the rounded edge.
+  graphics.fillStyle(top).fillRoundedRect(left, upper, width, height / 2, {
+    tl: radius,
+    tr: radius,
+    bl: 0,
+    br: 0,
+  });
   const slices = tone === 'panel' ? 56 : 28;
   const band = height / slices;
   for (let i = 0; i < slices; i += 1) {
-    const corner = Math.max(0, radius - Math.min(i * band, height - (i + 1) * band));
-    const inset = radius - Math.sqrt(Math.max(0, radius * radius - corner * corner)) + 1;
+    const corner = Math.max(0, radius - Math.min(i, slices - 1 - i) * band);
+    const inset = radius - Math.sqrt(radius * radius - corner * corner) + 1;
     const colour = blend(top, bottom, i / (slices - 1));
     graphics.fillStyle(colour).fillRect(left + inset, upper + i * band, width - 2 * inset, band);
   }
