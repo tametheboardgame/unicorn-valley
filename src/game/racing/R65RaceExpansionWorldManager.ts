@@ -381,7 +381,10 @@ export class R65RaceExpansionWorldManager {
         priority: 25,
         visible: () => container.active,
         enabled:
-          unlocked || definition.riderTrail !== undefined || sceneKey === 'RainbowRunEntryScene',
+          unlocked ||
+          definition.riderTrail !== undefined ||
+          definition.courseId === GROTTO_GLOW_SPRINT_RACE_ID ||
+          sceneKey === 'RainbowRunEntryScene',
         result: { type: 'callback', activate: () => this.tryActivateEntry(state, definition) },
       }),
     );

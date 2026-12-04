@@ -523,6 +523,29 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-mooncap');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-grotto-glow');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-rider-trial');
+  const grotto = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.grotto;
+  await movePlayer(page, hub, grotto.x, grotto.y);
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, hub)).objects.find(
+          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+        )?.text,
+    )
+    .toBe('Grotto Glow Sprint');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expect
+    .poll(async () =>
+      (await sceneSnapshot(page, hub)).objects.some(
+        ({ name, text, visible }) =>
+          name === 'world-feedback-guidance-text' &&
+          visible &&
+          text?.includes('Finish Sunrise Sprint and Petal Parade'),
+      ),
+    )
+    .toBe(true);
+  await waitForScene(page, hub);
+
   const lantern = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.lantern;
   await movePlayer(page, hub, lantern.x, lantern.y);
   await expect
@@ -618,7 +641,6 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   const grottoReturn = (await sceneSnapshot(page, hub)).objects.find(
     ({ name }) => name === 'world-player-unicorn',
   );
-  const grotto = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.grotto;
   expect(grottoReturn?.x).toBeCloseTo(grotto.x, 0);
   expect(grottoReturn?.y).toBeCloseTo(grotto.y + 95, 0);
 });
