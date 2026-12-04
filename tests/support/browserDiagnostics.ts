@@ -124,6 +124,7 @@ export async function waitForNamedObject(
   page: Page,
   sceneKey: string,
   objectName: string,
+  options?: { polling?: number },
 ): Promise<void> {
   await page.waitForFunction(
     ({ key, name }) => {
@@ -132,6 +133,7 @@ export async function waitForNamedObject(
       return scene?.objects.some((object) => object.name === name && object.visible) ?? false;
     },
     { key: sceneKey, name: objectName },
+    options,
   );
 }
 
