@@ -14,6 +14,10 @@ import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
 import { createSupportingResidentSprite } from '../population/SupportingResidentArt';
+import {
+  crystalRacewayPlaytest,
+  crystalRacewayPlaytestUnlock,
+} from '../racing/CrystalRacewayPlaytest';
 import { RAINBOW_RUN_NPC_RACERS } from '../racing/RaceCompetition';
 import { createRaceCourseGate } from '../racing/RaceCourseGateArt';
 import { createRaceNameTag } from '../racing/RaceInterface';
@@ -294,6 +298,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
   }
 
   private getRaceUnlock(): { unlocked: boolean; clue: string } {
+    if (crystalRacewayPlaytest) return crystalRacewayPlaytestUnlock;
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
     return getCrystalCascadeUnlockState(save);

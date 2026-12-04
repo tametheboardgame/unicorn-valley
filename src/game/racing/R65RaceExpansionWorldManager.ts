@@ -37,6 +37,7 @@ import {
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WORLD_SORTABLE_DEPTH_FLOOR, worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
+import { crystalRacewayPlaytest, crystalRacewayPlaytestUnlock } from './CrystalRacewayPlaytest';
 import { createR65RacePresentation, isR65ExpandedRace } from './R65RacePresentation';
 import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
 import { getActiveRaceCourse } from './RaceCourse';
@@ -232,6 +233,9 @@ function entryUnlock(
   save: SaveGame,
   definition: RaceEntryDefinition,
 ): { unlocked: boolean; clue: string } {
+  if (crystalRacewayPlaytest && definition.sceneKey === 'CrystalCupEntryScene') {
+    return crystalRacewayPlaytestUnlock;
+  }
   if (definition.riderTrail) {
     return getRiderTrailUnlockState(save, definition.riderTrail);
   }
@@ -419,7 +423,7 @@ export class R65RaceExpansionWorldManager {
       return;
     }
     if (definition.cup) {
-      if (definition.cup === 'crystal' && !isMeadowCupQualified(save)) {
+      if (definition.cup === 'crystal' && !crystalRacewayPlaytest && !isMeadowCupQualified(save)) {
         getWorldFeedbackPresenter(state.scene).showGuidance(
           'Finish Sunrise Sprint and Petal Parade in the Rainbow Meadow Cup first.',
         );
@@ -442,7 +446,10 @@ export class R65RaceExpansionWorldManager {
     if (originSceneKey !== 'RainbowRunEntryScene' && originSceneKey !== 'CrystalCupEntryScene')
       return;
     const save = this.saveService.load() ?? this.saveService.createNewGame();
-    const unlock = getRiderTrailUnlockState(save, trail);
+    const unlock =
+      crystalRacewayPlaytest && trail === 'crystal' && originSceneKey === 'CrystalCupEntryScene'
+        ? crystalRacewayPlaytestUnlock
+        : getRiderTrailUnlockState(save, trail);
     if (!unlock.unlocked) {
       getWorldFeedbackPresenter(scene).showGuidance(unlock.clue);
       return;

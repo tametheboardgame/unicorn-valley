@@ -4,6 +4,7 @@ import { NOVA_TUTORIAL_RACE_ID } from '../../content/r3RaceIds';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { SaveGame } from '../save/saveSchema';
 import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
+import { crystalRacewayPlaytest, crystalRacewayPlaytestUnlock } from './CrystalRacewayPlaytest';
 import {
   getRiderTrailUnlockState,
   RACE_HUB_CUPS,
@@ -61,6 +62,7 @@ export function createRainbowCupOverlay(
 ): Phaser.GameObjects.Container {
   const { title, courseIds } = RACE_HUB_CUPS[series];
   const regular = getRainbowCupEventStates(save);
+  const trailPlaytest = crystalRacewayPlaytest && series === 'crystal';
   const events = courseIds.flatMap<RainbowCupEventState & { bestScore: number | null }>((id) => {
     if (id === NOVA_TUTORIAL_RACE_ID) {
       const run = save.activities.racesById[id];
@@ -92,12 +94,14 @@ export function createRainbowCupOverlay(
           completed: bestScore !== null,
           bestTimeMs: null,
           bestScore,
-          ...getRiderTrailUnlockState(save, trail),
+          ...(trailPlaytest ? crystalRacewayPlaytestUnlock : getRiderTrailUnlockState(save, trail)),
         },
       ];
     }
     const event = regular.find(({ courseId }) => courseId === id);
-    return event ? [{ ...event, bestScore: null }] : [];
+    return event
+      ? [{ ...event, ...(trailPlaytest ? crystalRacewayPlaytestUnlock : {}), bestScore: null }]
+      : [];
   });
   const { stageCount, scoredCourseIds, complete, standings } = getRainbowCupPoints(save, series);
   const won = complete && standings.some(({ name, rank }) => name === 'You' && rank === 1);
