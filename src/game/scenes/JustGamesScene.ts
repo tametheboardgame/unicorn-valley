@@ -117,8 +117,7 @@ export class JustGamesScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-SPACE', this.playFromKeyboard, this);
     this.input.keyboard?.on('keydown-ESC', this.handleEscape, this);
     this.events.on(Phaser.Scenes.Events.RESUME, this.handleResume, this);
-    const hideCompact = () => this.compactCatalogue?.setActive(false);
-    this.events.on(Phaser.Scenes.Events.PAUSE, hideCompact);
+    this.events.on(Phaser.Scenes.Events.PAUSE, this.handlePause, this);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.keyboard?.off('keydown-UP', this.selectPreviousGame, this);
@@ -129,7 +128,7 @@ export class JustGamesScene extends Phaser.Scene {
       this.input.keyboard?.off('keydown-SPACE', this.playFromKeyboard, this);
       this.input.keyboard?.off('keydown-ESC', this.handleEscape, this);
       this.events.off(Phaser.Scenes.Events.RESUME, this.handleResume, this);
-      this.events.off(Phaser.Scenes.Events.PAUSE, hideCompact);
+      this.events.off(Phaser.Scenes.Events.PAUSE, this.handlePause, this);
       this.compactCatalogue?.destroy();
       this.compactCatalogue = null;
       this.detailLayer?.destroy(true);
@@ -693,11 +692,17 @@ export class JustGamesScene extends Phaser.Scene {
     }
   }
 
+  private handlePause(): void {
+    this.sys.setVisible(false);
+    this.compactCatalogue?.setActive(false);
+  }
+
   private handleResume(): void {
     // DOM KeyboardEvent.timeStamp uses the same monotonic clock as performance.now().
     // Do not let the ESC that dismissed the mini-game also dismiss this menu.
     this.lastResumedAtMs = performance.now();
     this.launching = false;
+    this.sys.setVisible(true);
     this.compactCatalogue?.setActive(true);
     this.renderSelection();
   }

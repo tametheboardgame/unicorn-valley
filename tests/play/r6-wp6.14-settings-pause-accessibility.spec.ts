@@ -229,8 +229,8 @@ test('exploration can pause into the full settings screen and return with persis
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
   current = await snapshot(page);
-  let scrolledSettings = current.scenes.find((scene) => scene.key === 'SettingsScene');
-  const reducedMotion = scrolledSettings?.objects.find(
+  let accessibility = current.scenes.find((scene) => scene.key === 'SettingsScene');
+  const reducedMotion = accessibility?.objects.find(
     (object) => object.name === 'settings-row-reduced-motion',
   );
   expect(reducedMotion?.visible).toBe(true);
@@ -239,8 +239,8 @@ test('exploration can pause into the full settings screen and return with persis
 
   await page.keyboard.press('ArrowDown');
   current = await snapshot(page);
-  scrolledSettings = current.scenes.find((scene) => scene.key === 'SettingsScene');
-  const highVisibility = scrolledSettings?.objects.find(
+  accessibility = current.scenes.find((scene) => scene.key === 'SettingsScene');
+  const highVisibility = accessibility?.objects.find(
     (object) => object.name === 'settings-row-high-visibility',
   );
   expect(highVisibility?.visible).toBe(true);
@@ -282,13 +282,10 @@ test('exploration can pause into the full settings screen and return with persis
   );
   await waitForScene(page, 'SettingsScene');
 
-  // Music is visible at the top on reopen; prove that persistence before
-  // scrolling to the separately persisted accessibility row.
+  await tapObject(page, 'SettingsScene', 'settings-tab-music');
   current = await snapshot(page);
   expect(sceneText(current, 'SettingsScene')).toContain('Music: Chosen track');
-  for (let index = 0; index < 10; index += 1) {
-    await page.keyboard.press('ArrowDown');
-  }
+  await tapObject(page, 'SettingsScene', 'settings-tab-accessibility');
   current = await snapshot(page);
   expect(sceneText(current, 'SettingsScene')).toContain('High visibility: On');
 });
