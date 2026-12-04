@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { getBrowserAccessibilitySettingsStore } from '../accessibility/AccessibilitySettings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 
 const TITLE_SCENE_KEY = 'TitleScene';
@@ -121,6 +122,7 @@ export class TitlePortraitControlsManager {
   public constructor(private readonly game: Phaser.Game) {
     this.root = document.createElement('section');
     this.root.className = 'title-portrait-controls';
+    preventPhaserPointerInput(this.root);
     this.root.dataset.titlePortraitControls = 'true';
     this.root.setAttribute('aria-label', 'Unicorn Valley menu');
     this.root.hidden = true;

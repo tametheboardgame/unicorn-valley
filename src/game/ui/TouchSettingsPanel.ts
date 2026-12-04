@@ -1,5 +1,6 @@
 import { MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
 import type { AudioSettings } from '../audio/AudioSettings';
+import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 
 const TOUCH_SETTINGS_QUERY =
   '(pointer: coarse) and (orientation: portrait) and (max-width: 1199px), (pointer: coarse) and (max-height: 480px)';
@@ -35,6 +36,7 @@ export class TouchSettingsPanel<Kind extends string> {
 
   public constructor(private readonly options: TouchSettingsOptions<Kind>) {
     this.root.className = 'touch-settings';
+    preventPhaserPointerInput(this.root);
     this.root.setAttribute('role', 'dialog');
     this.root.setAttribute('aria-labelledby', 'touch-settings-title');
     const header = document.createElement('header');

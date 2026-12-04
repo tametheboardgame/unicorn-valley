@@ -5,6 +5,7 @@ import {
   resolveMusicContext,
 } from '../../content/audioBindings';
 import { gameEventBus } from '../events/GameEventBus';
+import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { getVerticalSliceAudio, type VerticalSliceSfx } from './VerticalSliceAudio';
 
 const EVENT_CUES = [
@@ -23,27 +24,26 @@ class AudioWorldManager {
   private lastCueAt = 0;
 
   public constructor(private readonly game: Phaser.Game) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'global-mute-button';
-    button.setAttribute('aria-label', 'Mute game audio');
-    // These fixed paths are shared by the on and muted icon states.
-    button.innerHTML =
-      '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="sound-off" d="m15 9 6 6m0-6-6 6"/></svg>';
-    button.addEventListener('click', () => {
-      const muted = this.audio.getSettings().muted;
-      this.audio.updateSettings({ muted: !muted });
-      if (muted) void this.audio.unlock();
-    });
-    (document.getElementById('game-shell') ?? document.body).append(button);
+    const button = document.querySelector<HTMLButtonElement>('.global-mute-button');
+    if (button) {
+      preventPhaserPointerInput(button);
+      button.addEventListener('click', () => {
+        const muted = this.audio.getSettings().muted;
+        this.audio.updateSettings({ muted: !muted });
+        if (muted) void this.audio.unlock();
+      });
+      button.hidden = false;
+    }
     const unsubscribe = this.audio.subscribeSettings(({ muted }) => {
       this.game.sound.mute = muted;
-      button.setAttribute('aria-pressed', String(muted));
-      button.title = muted ? 'Unmute game audio' : 'Mute game audio';
+      if (button) {
+        button.setAttribute('aria-pressed', String(muted));
+        button.title = muted ? 'Unmute game audio' : 'Mute game audio';
+      }
     });
     game.events.once('destroy', () => {
       unsubscribe();
-      button.remove();
+      button?.remove();
     });
     for (const [event, cue] of EVENT_CUES) {
       gameEventBus.on(event, () => this.play(cue));

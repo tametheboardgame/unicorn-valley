@@ -1835,6 +1835,10 @@ canvas {
   touch-action: manipulation;
 }
 
+.global-mute-button[hidden] {
+  display: none;
+}
+
 .global-mute-button:hover {
   background: #553672;
 }

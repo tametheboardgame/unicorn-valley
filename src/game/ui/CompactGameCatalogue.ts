@@ -1,3 +1,4 @@
+import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import type { MiniGameDefinition, MiniGameVariantDefinition } from '../minigames/MiniGameCatalogue';
 
 interface CatalogueView {
@@ -26,6 +27,7 @@ export class CompactGameCatalogue {
 
   public constructor(private readonly actions: Actions) {
     this.root.className = 'compact-game-catalogue';
+    preventPhaserPointerInput(this.root);
     this.root.setAttribute('aria-label', 'Just Games');
     this.navigation.type = 'button';
     this.navigation.onclick = () => {
