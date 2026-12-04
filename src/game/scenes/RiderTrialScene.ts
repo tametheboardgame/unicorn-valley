@@ -377,7 +377,11 @@ export class RiderTrialScene extends Phaser.Scene {
     this.jump = false;
     this.duck = false;
     this.run = createRiderTrialRun('riding');
-    this.touchControls?.show([...this.ridingActions, { ...this.returnAction, name: 'rider-home' }]);
+    const [left, right, jump, duck] = this.ridingActions;
+    this.touchControls?.showRiding([left, right], [duck, jump], {
+      ...this.returnAction,
+      name: 'rider-home',
+    });
     this.data.set(RACE_MUSIC_ACTIVE, true);
   }
 

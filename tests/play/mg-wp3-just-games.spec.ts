@@ -42,6 +42,7 @@ const CATALOGUE_IDS = [
   'wobbly-cake',
   'firefly-lantern',
   'pond-leap',
+  'crystalarium',
   'coral-beachcombing',
 ] as const;
 
@@ -60,6 +61,25 @@ test.describe('MG-WP3 Just Games catalogue', () => {
 
     for (const id of CATALOGUE_IDS) {
       await waitForNamedObject(page, 'JustGamesScene', `just-games-card:${id}`);
+    }
+
+    const snapshot = await getDiagnosticSnapshot(page);
+    const cards =
+      snapshot.scenes
+        .find(({ key }) => key === 'JustGamesScene')
+        ?.objects.filter(({ name, visible }) => visible && name.startsWith('just-games-card:')) ??
+      [];
+    expect(cards).toHaveLength(CATALOGUE_IDS.length);
+    for (const card of cards) {
+      expect(card.y - card.displayHeight / 2).toBeGreaterThan(150);
+      expect(card.y + card.displayHeight / 2).toBeLessThan(668);
+      expect(card.x + card.displayWidth / 2).toBeLessThan(610);
+      for (const other of cards.filter(({ name }) => name !== card.name)) {
+        const separated =
+          Math.abs(card.x - other.x) >= (card.displayWidth + other.displayWidth) / 2 ||
+          Math.abs(card.y - other.y) >= (card.displayHeight + other.displayHeight) / 2;
+        expect(separated, card.name + ' and ' + other.name).toBe(true);
+      }
     }
 
     const storedSave = await page.evaluate((key) => window.localStorage.getItem(key), SAVE_KEY);
@@ -103,6 +123,20 @@ test.describe('MG-WP3 Just Games catalogue', () => {
     expect(variants).toHaveLength(5);
     expect(new Set(variants.map((variant) => `${variant.x}:${variant.y}`)).size).toBe(5);
 
+    const controls = snapshot.scenes.find(({ key }) => key === 'JustGamesScene')?.objects ?? [];
+    const next = controls.find(({ name }) => name === 'just-games-variants-next');
+    const play = controls.find(({ name }) => name === 'just-games-play');
+    expect(next).toBeDefined();
+    expect(play).toBeDefined();
+    if (next && play) {
+      for (const variant of variants) {
+        expect(variant.y - variant.displayHeight / 2).toBeGreaterThan(
+          next.y + next.displayHeight / 2,
+        );
+        expect(variant.y + variant.displayHeight / 2).toBeLessThan(play.y - play.displayHeight / 2);
+      }
+    }
+
     const rows = new Map<number, number>();
     for (const variant of variants) {
       rows.set(variant.y, (rows.get(variant.y) ?? 0) + 1);
@@ -118,5 +152,31 @@ test.describe('MG-WP3 Just Games catalogue', () => {
 
     await page.keyboard.press('Escape');
     await waitForScene(page, 'TitleScene');
+  });
+});
+
+test.describe('compact Just Games catalogue', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('opens a game in its own view and offers a clear way back to the catalogue', async ({
+    page,
+  }) => {
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
+    await page.locator('[data-title-action="title-menu-just-games"]').tap();
+    const menu = page.getByRole('region', { name: 'Just Games' });
+    const race = menu.getByRole('button', { name: 'Rainbow Run Racing' });
+    await expect(menu.getByRole('button', { name: 'Coral Beachcombing' })).toBeVisible();
+    await race.tap();
+    await expect(menu.getByRole('heading', { name: 'Rainbow Run Racing' })).toBeVisible();
+    await expect(race).toBeHidden();
+    const trail = menu.getByRole('button', { name: 'Crystal Lantern Trail' });
+    await trail.tap();
+    await expect(trail).toHaveAttribute('aria-pressed', 'true');
+    const play = menu.getByRole('button', { name: 'Play', exact: true });
+    await expect(play).toBeInViewport();
+    expect((await play.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(48);
+    await menu.getByRole('button', { name: '← Games' }).tap();
+    await expect(race).toBeVisible();
   });
 });

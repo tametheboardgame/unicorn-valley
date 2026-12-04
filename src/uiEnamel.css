@@ -1,0 +1,190 @@
+:root {
+  --enamel-panel:
+    radial-gradient(ellipse at 45% 0%, #8d639849, transparent 53%),
+    linear-gradient(160deg, #53396b, #3f2b52 52%, #2d1d40);
+  --enamel-plum: linear-gradient(180deg, #755588, #5c3e77 47%, #402958);
+  --enamel-gold: linear-gradient(180deg, #ffedb0, #f4cf83 55%, #d9ab66);
+  --enamel-ink: #fff6e4;
+  --enamel-soft-ink: #e9d8ef;
+  --enamel-edge: #b38cca;
+  --enamel-inset: inset 0 1px 0 #fff3f680, inset 0 0 0 3px #ddbae624;
+  --enamel-depth: 0 5px 0 #1c102a59, 0 10px 25px #1c102a48;
+}
+
+.title-portrait-controls .title-portrait-card,
+.mobile-exploration-concept-dock {
+  border-color: var(--enamel-edge);
+  background: var(--enamel-panel);
+  box-shadow: var(--enamel-inset), var(--enamel-depth);
+  color: var(--enamel-ink);
+}
+
+.title-portrait-controls .title-portrait-heading {
+  color: var(--enamel-ink);
+  text-shadow: 0 2px 3px #21152e80;
+}
+
+.title-portrait-controls .title-portrait-subtitle,
+.title-portrait-controls .title-portrait-status {
+  color: var(--enamel-soft-ink);
+}
+
+.title-portrait-controls .title-portrait-status {
+  background: #26183474;
+  border-color: #bfa0d46e;
+}
+
+.title-portrait-controls .title-portrait-button,
+.mobile-exploration-concept-dock .mobile-exploration-nav-button,
+.mobile-exploration-concept-dock .mobile-exploration-pill {
+  border-color: var(--enamel-edge);
+  background: var(--enamel-plum);
+  box-shadow: var(--enamel-inset), var(--enamel-depth);
+  color: var(--enamel-ink);
+}
+
+.title-portrait-controls .title-portrait-button.title-portrait-primary,
+.title-portrait-controls .title-portrait-button.title-portrait-warning {
+  background: var(--enamel-gold);
+  border-color: #ffe2a4;
+  color: #31223c;
+}
+
+.touch-settings nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px 10px;
+}
+
+.touch-settings nav button {
+  min-height: 48px;
+  text-align: center;
+}
+
+.touch-settings nav button[aria-pressed="true"] {
+  border-color: #ffe4a8;
+  background: var(--enamel-gold);
+  color: #31223c;
+}
+
+.touch-settings-status {
+  margin: 0 auto 12px;
+  color: var(--enamel-soft-ink);
+}
+
+.touch-settings select option {
+  background: #432b58;
+  color: var(--enamel-ink);
+}
+
+@media (max-height: 480px) and (min-width: 580px) {
+  .touch-settings-content section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .touch-settings-content section[hidden] {
+    display: none;
+  }
+}
+
+.mobile-exploration-concept-dock .mobile-exploration-nav-button.is-active {
+  background: var(--enamel-gold);
+  border-color: #ffe4a8;
+  color: #31223c;
+}
+
+.compact-game-catalogue {
+  display: none;
+}
+
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 1199px),
+  (pointer: coarse) and (max-height: 480px) {
+  .compact-game-catalogue:not([hidden]) {
+    position: absolute;
+    z-index: 1030;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--enamel-panel);
+    color: var(--enamel-ink);
+  }
+
+  .compact-game-catalogue header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: max(12px, env(safe-area-inset-top)) max(70px, calc(env(safe-area-inset-right) + 64px))
+      10px max(12px, env(safe-area-inset-left));
+    border-bottom: 1px solid var(--enamel-edge);
+  }
+
+  .compact-game-catalogue h1 {
+    margin: 0;
+    font-size: clamp(20px, 4vw, 30px);
+    line-height: 1.12;
+  }
+
+  .compact-game-content {
+    width: min(100%, 760px);
+    padding: 16px max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+    margin-inline: auto;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .compact-game-content p {
+    margin: 0 0 16px;
+    color: var(--enamel-soft-ink);
+  }
+
+  .compact-game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .compact-game-catalogue button {
+    min-width: 0;
+    min-height: 50px;
+    padding: 7px 11px;
+    border: 2px solid var(--enamel-edge);
+    border-radius: 14px;
+    background: var(--enamel-plum);
+    box-shadow: var(--enamel-inset);
+    color: inherit;
+    font:
+      700 1rem system-ui,
+      sans-serif;
+  }
+
+  .compact-game-catalogue header button {
+    flex: 0 0 auto;
+  }
+
+  .compact-game-catalogue button:focus-visible {
+    outline: 3px solid #ffe4a8;
+    outline-offset: 2px;
+  }
+
+  .compact-game-catalogue button[aria-pressed="true"] {
+    border-color: #ffe4a8;
+    color: #ffe6ae;
+  }
+
+  .compact-game-catalogue .compact-game-play {
+    width: 100%;
+    margin: 14px 0 9px;
+    border-color: #ffe4a8;
+    background: var(--enamel-gold);
+    color: #31223c;
+  }
+}
+
+@media (pointer: coarse) and (max-height: 480px) and (min-width: 650px) {
+  .compact-game-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

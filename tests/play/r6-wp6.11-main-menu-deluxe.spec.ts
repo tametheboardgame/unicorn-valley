@@ -109,13 +109,25 @@ function visibleTitleText(snapshot: DiagnosticSnapshot): string[] {
   );
 }
 
-function titleActionSpan(snapshot: DiagnosticSnapshot, names: readonly string[]): number {
+function expectCompactTitleActions(
+  snapshot: DiagnosticSnapshot,
+  names: readonly string[],
+  maxSpan: number,
+): void {
   const title = snapshot.scenes.find((scene) => scene.key === 'TitleScene');
-  const actionYs = names.map(
-    (name) => title?.objects.find((object) => object.name === name)?.y ?? Number.NaN,
-  );
-  expect(actionYs.every(Number.isFinite)).toBe(true);
-  return Math.max(...actionYs) - Math.min(...actionYs);
+  const actions = names.map((name) => {
+    const action = title?.objects.find((object) => object.name === name);
+    if (!action) throw new Error(`Missing title action ${name}`);
+    expect(action.visible && action.interactive, name).toBe(true);
+    return action;
+  });
+  for (let index = 1; index < actions.length; index += 1) {
+    const previous = actions[index - 1];
+    const next = actions[index];
+    const gap = next.y - previous.y - (previous.displayHeight + next.displayHeight) / 2;
+    expect(gap, `Space between ${previous.name} and ${next.name}`).toBeGreaterThanOrEqual(8);
+  }
+  expect(actions[actions.length - 1].y - actions[0].y).toBeLessThan(maxSpan);
 }
 
 test('new players get a compact front door without irrelevant returning-player actions', async ({
@@ -132,10 +144,14 @@ test('new players get a compact front door without irrelevant returning-player a
   expect(visibleText).toContain('Settings');
   expect(visibleText).not.toContain('Continue');
   expect(visibleText).not.toContain('My Unicorn');
-  expect(
-    titleActionSpan(snapshot, ['title-menu-new-game', 'title-menu-settings']),
-  ).toBeGreaterThanOrEqual(210);
-  expect(titleActionSpan(snapshot, ['title-menu-new-game', 'title-menu-settings'])).toBeLessThan(
+  expectCompactTitleActions(
+    snapshot,
+    [
+      'title-menu-new-game',
+      'title-menu-story-house',
+      'title-menu-just-games',
+      'title-menu-settings',
+    ],
     230,
   );
 
@@ -163,22 +179,18 @@ test('returning players get the expanded card, one-tap Continue and protected Ne
   expect(visibleText).toContain('Just Games');
   expect(visibleText).toContain('My Unicorn');
   expect(visibleText).toContain('Settings');
-  expect(
-    titleActionSpan(snapshot, [
+  expectCompactTitleActions(
+    snapshot,
+    [
       'title-menu-continue',
       'title-menu-new-game',
+      'title-menu-story-house',
+      'title-menu-just-games',
       'title-menu-my-unicorn',
       'title-menu-settings',
-    ]),
-  ).toBeGreaterThanOrEqual(350);
-  expect(
-    titleActionSpan(snapshot, [
-      'title-menu-continue',
-      'title-menu-new-game',
-      'title-menu-my-unicorn',
-      'title-menu-settings',
-    ]),
-  ).toBeLessThan(370);
+    ],
+    370,
+  );
 
   await tapTitleText(page, 'Continue');
   await waitForScene(page, 'CottageInteriorScene');
@@ -231,15 +243,28 @@ test.describe('phone portrait title controls', () => {
     await expect(logo).toHaveAttribute('src', /unicorn-valley-logo\.webp$/);
 
     const newGame = page.locator('[data-title-action="title-menu-new-game"]');
+    const storyHouse = page.locator('[data-title-action="title-menu-story-house"]');
     const justGames = page.locator('[data-title-action="title-menu-just-games"]');
     const settings = page.locator('[data-title-action="title-menu-settings"]');
-    for (const target of [newGame, justGames, settings]) {
+    for (const target of [newGame, storyHouse, justGames, settings]) {
       await expect(target).toBeVisible();
-      const bounds = await target.boundingBox();
-      expect(bounds).not.toBeNull();
-      expect(bounds?.height ?? 0).toBeGreaterThanOrEqual(58);
-      expect(bounds?.width ?? 0).toBeGreaterThanOrEqual(240);
     }
+    const [primary, story, games, preferences] = await Promise.all([
+      newGame.boundingBox(),
+      storyHouse.boundingBox(),
+      justGames.boundingBox(),
+      settings.boundingBox(),
+    ]);
+    if (!primary || !story || !games || !preferences) throw new Error('Missing portrait action');
+    for (const { height } of [primary, story, games, preferences]) {
+      expect(height).toBeGreaterThanOrEqual(58);
+    }
+    expect(primary.width).toBeGreaterThanOrEqual(240);
+    expect(preferences.width).toBeCloseTo(primary.width, 0);
+    expect(story.y).toBeCloseTo(games.y, 0);
+    expect(story.width).toBeCloseTo(games.width, 0);
+    expect(games.x - (story.x + story.width)).toBeGreaterThanOrEqual(8);
+    expect(games.x + games.width - story.x).toBeCloseTo(primary.width, 0);
 
     const controls = await portraitControls.boundingBox();
     expect(controls).not.toBeNull();

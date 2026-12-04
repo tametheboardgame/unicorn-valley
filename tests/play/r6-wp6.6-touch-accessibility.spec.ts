@@ -169,26 +169,6 @@ async function logicalTapNamedObject(
   await logicalTap(page, object.x, object.y);
 }
 
-async function scrollUntilNamedObjectVisible(
-  page: Page,
-  sceneKey: string,
-  objectName: string,
-): Promise<void> {
-  await page.mouse.move(640, 360);
-  for (let attempt = 0; attempt < 8; attempt += 1) {
-    const snapshot = await getSnapshot(page);
-    const object = getScene(snapshot, sceneKey).objects.find(
-      (candidate) => candidate.name === objectName && candidate.visible && candidate.interactive,
-    );
-    if (object) {
-      return;
-    }
-    await page.mouse.wheel(0, 280);
-    await page.waitForTimeout(100);
-  }
-  throw new Error(`Could not scroll ${objectName} into view in ${sceneKey}.`);
-}
-
 async function waitForForwardControl(page: Page, running: boolean): Promise<void> {
   await page.waitForFunction((expectedRunning) => {
     const diagnosticWindow = window as typeof window & {
@@ -442,9 +422,8 @@ test('target-tablet accessibility settings persist and Reduced Motion freezes am
   });
   await waitForScene(page, 'SettingsScene');
 
-  await scrollUntilNamedObjectVisible(page, 'SettingsScene', 'settings-row-reduced-motion');
+  await logicalTapNamedObject(page, 'SettingsScene', 'settings-tab-accessibility');
   await logicalTapNamedObject(page, 'SettingsScene', 'settings-row-reduced-motion');
-  await scrollUntilNamedObjectVisible(page, 'SettingsScene', 'settings-row-high-visibility');
   await logicalTapNamedObject(page, 'SettingsScene', 'settings-row-high-visibility');
   await page.waitForTimeout(300);
 
