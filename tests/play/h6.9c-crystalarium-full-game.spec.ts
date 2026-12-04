@@ -3270,10 +3270,16 @@ test('C20 Brook Wash refunds 1 Growth Potion drop only on confirmed saved remova
   await enterResonanceGarden(page, false, true, { ...seed, potion: 23 });
   const live = page.locator('[data-crystalarium-live="true"]');
   const count = live.locator('.crystalarium-live-potion-count');
+  const crystal = live.locator('[data-crystalarium-cell="0"]');
+  const wash = live.locator('[data-crystalarium-action="wash"]');
   await expect(count).toHaveText('23 / 100');
-  await live.locator('[data-crystalarium-cell="0"]').click();
-  await live.locator('[data-crystalarium-action="wash"]').click();
+  await expect(wash).toHaveText('Brook Wash');
+  await crystal.click();
+  await wash.click();
   // The first tap arms the confirmation; neither the crystal nor potion has changed.
+  await expect(wash).toHaveText('Confirm wash');
+  await expect(wash).toHaveAccessibleName('Confirm wash');
+  await expect(live.getByRole('status')).toContainText('Choose Confirm wash');
   await expect(count).toHaveText('23 / 100');
   const before = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
@@ -3281,7 +3287,14 @@ test('C20 Brook Wash refunds 1 Growth Potion drop only on confirmed saved remova
   );
   expect(before.cells[0]).not.toBeNull();
   expect(before.washes).toBe(0);
-  await live.locator('[data-crystalarium-action="wash"]').click();
+  await crystal.click();
+  await expect(wash).toHaveText('Brook Wash');
+  await expect(count).toHaveText('23 / 100');
+  await crystal.click();
+  await wash.click();
+  await expect(wash).toHaveText('Confirm wash');
+  await wash.click();
+  await expect(wash).toHaveText('Brook Wash');
   await expect(count).toHaveText('24 / 100');
   const after = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
@@ -3293,7 +3306,7 @@ test('C20 Brook Wash refunds 1 Growth Potion drop only on confirmed saved remova
   expect(after.washes).toBe(1);
   await expect(live).toContainText('returned 1 Growth Potion drop');
   // Repeating the action without a selected crystal cannot credit another drop.
-  await live.locator('[data-crystalarium-action="wash"]').click();
+  await wash.click();
   await expect(count).toHaveText('24 / 100');
   const noDuplicate = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),

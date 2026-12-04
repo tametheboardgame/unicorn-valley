@@ -574,7 +574,7 @@ export class CrystalariumIllustratedView {
     const entries: readonly [string, string, string, () => void][] = [
       ['harmony', 'Harmony', 'harmony', this.actions.harmony],
       ['polish', 'Polish', 'polish', this.actions.polish],
-      ['wash', 'Brook Wash', 'brook-wash', this.actions.wash],
+      ['wash', view.washArmed ? 'Confirm wash' : 'Brook Wash', 'brook-wash', this.actions.wash],
       [
         'fresh',
         view.resetArmed ? 'Confirm new board' : 'Fresh Board',
