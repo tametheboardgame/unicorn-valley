@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { CRYSTAL_CUP_CLUBHOUSE, CRYSTAL_CUP_CLUBHOUSE_MAP } from './CrystalCupClubhouseMap';
 import {
-  CRYSTAL_CUP_CLUBHOUSE,
-  CRYSTAL_CUP_CLUBHOUSE_MAP,
   CRYSTAL_CUP_HUB_LAYOUT,
   CRYSTAL_CUP_HUB_MAP,
+  CRYSTAL_CUP_RECORDS_POSITION,
 } from './CrystalCupHubMap';
 import { findUnreachableTargets, isPointBlocked } from './MapTraversal';
 
@@ -35,10 +35,10 @@ describe('Crystal Cup Raceway layout', () => {
   });
 
   it('leaves space to reach the indoor Cup board and exit', () => {
-    const { records, exit } = CRYSTAL_CUP_CLUBHOUSE;
+    const { exit } = CRYSTAL_CUP_CLUBHOUSE;
     expect(
       findUnreachableTargets(CRYSTAL_CUP_CLUBHOUSE_MAP, [
-        { id: 'cup-board', position: records },
+        { id: 'cup-board', position: CRYSTAL_CUP_RECORDS_POSITION },
         { id: 'exit', position: exit },
       ]),
     ).toEqual([]);

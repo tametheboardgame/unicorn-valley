@@ -17,9 +17,9 @@ import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
-  CRYSTAL_CUP_CLUBHOUSE,
   CRYSTAL_CUP_CLUBHOUSE_DATA,
   CRYSTAL_CUP_HUB_LAYOUT,
+  CRYSTAL_CUP_RECORDS_POSITION,
 } from '../world/CrystalCupHubMap';
 import {
   RAINBOW_RUN_CLUBHOUSE,
@@ -124,7 +124,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     label: 'Crystal Cup',
     actionLabel: 'View Cup',
     icon: '🏆',
-    position: CRYSTAL_CUP_CLUBHOUSE.records,
+    position: CRYSTAL_CUP_RECORDS_POSITION,
     radius: 126,
     clubhouse: true,
     cup: 'crystal',

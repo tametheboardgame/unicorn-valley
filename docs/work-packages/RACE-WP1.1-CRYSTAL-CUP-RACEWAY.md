@@ -21,7 +21,7 @@ Give the existing Crystal Cup Raceway a distinct Crystal Brook plaza with four c
 - Use the shared exploration header and portrait controls in the Raceway and its clubhouse.
 - Use the existing four event IDs, score records, unlocks and return contracts. Crystal Cascade, Mooncap Trail, Shoreline Surge and Crystal Lantern Trail remain playable through their established routes. Use the shared gate, name tag, Cup board, trophy and world interaction code.
 - Keep the clubhouse frontage and gates visually distinct through the Crystal Brook palette and crystal shapes. Keep the door and windows clear under the roof. Place the board and trophy so the player remains visible as they approach.
-- Reuse the existing race rivals and interaction patterns. Keep the short dialogue friendly and make the Cup board easy to find from the entrance.
+- Reuse the existing race rivals and interaction patterns. Clover stays in the plaza and Breeze stays in the clubhouse. Their conversations use their canonical resident portraits. Keep the short dialogue friendly and make the Cup board easy to find from the entrance.
 
 ## Verification
 

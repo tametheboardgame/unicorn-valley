@@ -15,10 +15,11 @@ import { RIDER_CUP_EVENT_IDS } from '../../src/game/racing/RaceHubCups';
 import { recordCupRace, recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import { CRYSTAL_CUP_CLUBHOUSE } from '../../src/game/world/CrystalCupClubhouseMap';
 import {
-  CRYSTAL_CUP_CLUBHOUSE,
   CRYSTAL_CUP_HUB_LAYOUT,
   CRYSTAL_CUP_HUB_LOCATION_ID,
+  CRYSTAL_CUP_RECORDS_POSITION,
 } from '../../src/game/world/CrystalCupHubMap';
 import {
   RAINBOW_RUN_CLUBHOUSE,
@@ -417,6 +418,58 @@ test('Mooncap Trail records a finish and returns to Whispering Woods', async ({ 
   expect(saved.inventory.itemQuantities[MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID]).toBe(1);
 });
 
+test('Crystal Raceway gives each rival one spot and shows their portrait when they talk', async ({
+  page,
+}) => {
+  const hub = 'CrystalCupEntryScene';
+  const rivalNames = async () =>
+    (await sceneSnapshot(page, hub)).objects
+      .filter(({ name, visible }) => visible && name.startsWith('crystal-cup-hub:racer:'))
+      .map(({ name }) => name);
+  const talkTo = async (name: 'Clover' | 'Breeze', position: { x: number; y: number }) => {
+    await movePlayer(page, hub, position.x, position.y);
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, hub)).objects.find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe(name);
+    await page.keyboard.press('KeyE', { delay: 120 });
+    const id = name.toLowerCase();
+    await waitForNamedObject(page, hub, `dialogue-production-portrait-resident:${id}`);
+    const objects = (await sceneSnapshot(page, hub)).objects;
+    const portrait = objects.find(
+      ({ name }) => name === `dialogue-production-portrait-resident:${id}`,
+    );
+    const rival = objects.find(({ name }) => name === `crystal-cup-hub:racer:racer:${id}`);
+    expect(portrait?.textureKey).toBe(`supporting-resident:resident:${id}:idle`);
+    expect(portrait?.textureKey).toBe(rival?.textureKey);
+    expect(
+      objects.find(({ name }) => name === 'dialogue-production-portrait-fallback')?.visible,
+    ).toBe(false);
+    await page.keyboard.press('Enter', { delay: 120 });
+  };
+
+  await waitForDiagnostics(page);
+  await startScene(page, hub);
+  await expect.poll(rivalNames).toEqual(['crystal-cup-hub:racer:racer:clover']);
+  await talkTo('Clover', CRYSTAL_CUP_HUB_LAYOUT.clover);
+
+  const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach;
+  await movePlayer(page, hub, x, y);
+  await waitForNamedObject(page, hub, 'exploration-interaction-prompt');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+  await expect.poll(rivalNames).toEqual(['crystal-cup-hub:racer:racer:breeze']);
+  await talkTo('Breeze', CRYSTAL_CUP_CLUBHOUSE.breeze);
+
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+  await expect.poll(rivalNames).toEqual(['crystal-cup-hub:racer:racer:clover']);
+});
+
 test('Crystal Cup shows its own gates and opens once both Meadow races are finished', async ({
   page,
 }) => {
@@ -442,7 +495,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
         ({ name }) => name === 'crystal-cup-hub:cascade-gate',
       ),
     ).toBe(false);
-    const { x: boardX, y: boardY } = CRYSTAL_CUP_CLUBHOUSE.records;
+    const { x: boardX, y: boardY } = CRYSTAL_CUP_RECORDS_POSITION;
     await movePlayer(page, hub, boardX, boardY + 25);
     await expect
       .poll(
