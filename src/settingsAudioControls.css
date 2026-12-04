@@ -141,8 +141,8 @@
   flex-direction: column;
   align-items: stretch;
   overflow: hidden;
-  background: #faf3ff;
-  color: #432950;
+  background: var(--enamel-panel);
+  color: var(--enamel-ink);
 }
 
 .touch-settings header {
@@ -153,23 +153,13 @@
   gap: 12px;
   padding: max(10px, env(safe-area-inset-top)) max(78px, calc(env(safe-area-inset-right) + 72px))
     10px max(16px, env(safe-area-inset-left));
-  border-bottom: 2px solid #dec5ec;
-  background: #fffaf1;
-}
-
-.touch-settings h1,
-.touch-settings h2 {
-  margin: 0;
+  border-bottom: 2px solid #bf9bd17f;
+  background: var(--enamel-panel);
 }
 
 .touch-settings h1 {
+  margin: 0;
   font-size: clamp(24px, 4.5vw, 34px);
-}
-
-.touch-settings h2 {
-  padding-inline: 4px;
-  color: #644477;
-  font-size: 1.1rem;
 }
 
 .touch-settings-content {
@@ -177,9 +167,7 @@
   margin-inline: auto;
   padding: 16px max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
     max(14px, env(safe-area-inset-left));
-  display: grid;
-  align-content: start;
-  gap: 14px;
+  display: block;
   overflow: auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
@@ -191,9 +179,9 @@
   gap: 8px;
   min-width: 0;
   padding: 12px;
-  border: 1px solid #dec5ec;
+  border: 1px solid #bb9acc6e;
   border-radius: 18px;
-  background: #f1e5f8;
+  background: #2f1e4270;
 }
 
 .touch-settings button,
@@ -201,9 +189,10 @@
   min-height: 48px;
   min-width: 0;
   padding: 8px 12px;
-  border: 2px solid #dac0e8;
+  border: 2px solid var(--enamel-edge);
   border-radius: 12px;
-  background: #fffaf1;
+  background: var(--enamel-plum);
+  box-shadow: var(--enamel-inset);
   color: inherit;
   font:
     700 1rem system-ui,
@@ -214,20 +203,20 @@
 .touch-settings button:focus-visible,
 .touch-settings input:focus-visible,
 .touch-settings select:focus-visible {
-  outline: 3px solid #8758a1;
+  outline: 3px solid #ffe4a8;
   outline-offset: 2px;
 }
 
 .touch-settings .touch-settings-done {
   min-width: 84px;
-  border-color: #c89b43;
-  background: #ffdf93;
+  border-color: #ffe4a8;
+  background: var(--enamel-gold);
+  color: #31223c;
   text-align: center;
 }
 
 .touch-settings .touch-setting-enabled {
-  border-color: #a775c4;
-  background: #fbf3ff;
+  border-color: #e7c3ff;
 }
 
 .touch-settings label {
@@ -250,10 +239,4 @@
   background: transparent;
   color: inherit;
   font: inherit;
-}
-
-@media (min-width: 640px) {
-  .touch-settings-content {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

@@ -22,11 +22,15 @@ interface TouchSettingsOptions<Kind extends string> {
   readAudio: () => AudioSettings;
   updateAudio: (patch: Partial<AudioSettings>) => void;
   activate: (kind: Kind) => void;
+  selectSection: (index: number) => void;
   close: () => void;
 }
 
 export class TouchSettingsPanel<Kind extends string> {
   private readonly root = document.createElement('section');
+  private readonly tabs: HTMLButtonElement[] = [];
+  private readonly pages: HTMLElement[] = [];
+  private readonly status = document.createElement('p');
   private readonly refreshControls: Array<(audio: AudioSettings) => void> = [];
 
   public constructor(private readonly options: TouchSettingsOptions<Kind>) {
@@ -46,19 +50,40 @@ export class TouchSettingsPanel<Kind extends string> {
 
     const content = document.createElement('div');
     content.className = 'touch-settings-content';
-    for (const section of options.sections) {
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', 'Settings sections');
+    options.sections.forEach((section, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = section.title;
+      button.addEventListener('click', () => options.selectSection(index));
+      nav.append(button);
+      this.tabs.push(button);
       const group = document.createElement('section');
-      const heading = document.createElement('h2');
-      heading.textContent = section.title;
-      group.append(heading);
       for (const kind of section.kinds) group.append(this.createControl(kind));
+      this.pages.push(group);
       content.append(group);
-    }
-    this.root.append(header, content);
+    });
+    this.status.className = 'touch-settings-status';
+    this.status.setAttribute('role', 'status');
+    this.status.hidden = true;
+    this.root.append(header, nav, content, this.status);
     (document.getElementById('game-shell') ?? document.body).append(this.root);
     touchSettingsMedia?.addEventListener('change', this.updateVisibility);
     this.updateVisibility();
     this.refresh();
+  }
+
+  public setSection(active: number): void {
+    for (const [index, tab] of this.tabs.entries()) {
+      tab.setAttribute('aria-pressed', String(index === active));
+      this.pages[index].hidden = index !== active;
+    }
+  }
+
+  public setStatus(message: string): void {
+    this.status.textContent = message;
+    this.status.hidden = !message;
   }
 
   public refresh(): void {

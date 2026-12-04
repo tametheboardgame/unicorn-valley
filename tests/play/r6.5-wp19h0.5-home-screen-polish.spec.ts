@@ -238,6 +238,8 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
       await expect(settings.getByRole('slider', { name: 'All sound level' })).toBeVisible();
       await sound.tap();
       await expect(mute).toHaveAttribute('aria-pressed', 'false');
+      await settings.getByRole('button', { name: 'Accessibility', exact: true }).tap();
+      await expect(sound).toBeHidden();
       await settings.getByRole('button', { name: 'Reduced motion: Off' }).tap();
       await settings.getByRole('button', { name: 'Done' }).tap();
       await expect(page.locator('.title-portrait-controls')).toHaveAttribute(

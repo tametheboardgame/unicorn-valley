@@ -153,6 +153,19 @@ export async function clickNamedObject(
   sceneKey: string,
   objectName: string,
 ): Promise<void> {
+  const overlayAttribute =
+    sceneKey === 'JustGamesScene'
+      ? 'data-just-games-action'
+      : sceneKey === 'TitleScene'
+        ? 'data-title-action'
+        : null;
+  if (overlayAttribute) {
+    const overlay = page.locator(`[${overlayAttribute}=${JSON.stringify(objectName)}]`);
+    if (await overlay.isVisible()) {
+      await overlay.click();
+      return;
+    }
+  }
   const snapshot = await getDiagnosticSnapshot(page);
   const object = snapshot.scenes
     .find((scene) => scene.key === sceneKey)

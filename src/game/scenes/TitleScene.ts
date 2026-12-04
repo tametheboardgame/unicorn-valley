@@ -8,8 +8,9 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { resolveContinueDestination } from '../save/ContinueLocation';
 import { AudioSettingsPanel } from '../ui/AudioSettingsPanel';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
-import { createUiActionHitTarget, drawUiPanel, drawUiPanelShadow } from '../ui/UiPrimitives';
-import { setButtonEnabled, UI_COLOURS, UI_FONT } from '../ui/uiTheme';
+import { drawEnamel, ENAMEL_INK, ENAMEL_SOFT_INK } from '../ui/UiEnamel';
+import { createUiActionHitTarget } from '../ui/UiPrimitives';
+import { setButtonEnabled, UI_FONT } from '../ui/uiTheme';
 import { resetMoonflowerGladePlayerSpawn } from '../world/MoonflowerGladeMap';
 import { ensureSceneRegistered } from './SceneManifest';
 
@@ -29,8 +30,7 @@ interface MenuButton {
   button: Phaser.GameObjects.Rectangle;
   surface: Phaser.GameObjects.Graphics;
   label: Phaser.GameObjects.Text;
-  fill: number;
-  currentFill: number;
+  primary: boolean;
   y: number;
   enabled: boolean;
   activate: () => void;
@@ -129,29 +129,18 @@ export class TitleScene extends Phaser.Scene {
     const panelTop = panelY - panelHeight / 2;
 
     const panel = this.add.graphics().setName('title-menu-panel').setDepth(MENU_PANEL_DEPTH);
-    drawUiPanelShadow(
+    drawEnamel(
       panel,
       MENU_X,
       panelY,
       MENU_WIDTH,
       panelHeight,
+      'panel',
       UI_DESIGN_TOKENS.radius.panelPx,
-      {
-        alpha: 0.24,
-        offsetX: 8,
-        offsetY: 10,
-      },
     );
-    drawUiPanel(panel, MENU_X, panelY, MENU_WIDTH, panelHeight, {
-      fill: UI_COLOURS.cream,
-      stroke: UI_COLOURS.ribbonStrong,
-      lineWidth: UI_DESIGN_TOKENS.border.strongPx,
-      radius: UI_DESIGN_TOKENS.radius.panelPx,
-      alpha: 0.96,
-    });
-    panel.lineStyle(2, UI_COLOURS.ribbon, 0.75);
-    panel.lineBetween(MENU_X - 136, panelTop + 104, MENU_X + 136, panelTop + 104);
-
+    panel
+      .lineStyle(1, 0xc29cdf, 0.62)
+      .lineBetween(MENU_X - 136, panelTop + 104, MENU_X + 136, panelTop + 104);
     const heading =
       this.storageUnavailable || this.unsupportedSaveVersion
         ? 'Welcome'
@@ -160,7 +149,7 @@ export class TitleScene extends Phaser.Scene {
           : 'Welcome to Unicorn Valley';
     this.add
       .text(MENU_X, panelTop + 39, heading, {
-        color: UI_COLOURS.ink,
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: this.hasCreatedUnicorn ? '30px' : '25px',
         fontStyle: 'bold',
@@ -179,7 +168,7 @@ export class TitleScene extends Phaser.Scene {
           : 'Create your own unicorn to begin.';
     this.add
       .text(MENU_X, panelTop + 79, menuSubtitle, {
-        color: UI_COLOURS.softInk,
+        color: ENAMEL_SOFT_INK,
         fontFamily: UI_FONT,
         fontSize: '16px',
         align: 'center',
@@ -191,39 +180,32 @@ export class TitleScene extends Phaser.Scene {
 
     let nextY = panelTop + 150;
     if (this.storageUnavailable) {
-      const retry = this.createMenuButton(nextY, 'Try Again', 'retry-save', UI_COLOURS.gold, () =>
+      const retry = this.createMenuButton(nextY, 'Try Again', 'retry-save', true, () =>
         this.retryStorageAccess(),
       );
       this.primaryButton = retry.button;
       nextY += MENU_BUTTON_STEP;
     } else if (this.unsupportedSaveVersion) {
-      const refresh = this.createMenuButton(
-        nextY,
-        'Refresh to Continue',
-        'refresh',
-        UI_COLOURS.gold,
-        () => this.refreshForNewerSave(),
+      const refresh = this.createMenuButton(nextY, 'Refresh to Continue', 'refresh', true, () =>
+        this.refreshForNewerSave(),
       );
       this.primaryButton = refresh.button;
       nextY += MENU_BUTTON_STEP;
     } else if (this.hasCreatedUnicorn) {
-      const continueButton = this.createMenuButton(
-        nextY,
-        'Continue',
-        'continue',
-        UI_COLOURS.gold,
-        () => this.continueGame(),
+      const continueButton = this.createMenuButton(nextY, 'Continue', 'continue', true, () =>
+        this.continueGame(),
       );
       this.primaryButton = continueButton.button;
       nextY += MENU_BUTTON_STEP;
     }
 
-    if (!this.unsupportedSaveVersion && !this.storageUnavailable) {
+    const canPlayAdventure = !this.unsupportedSaveVersion && !this.storageUnavailable;
+    if (canPlayAdventure) {
       const newGame = this.createMenuButton(
         nextY,
         'New Game',
         'new-game',
-        this.hasCreatedUnicorn ? UI_COLOURS.lavender : UI_COLOURS.gold,
+        !this.hasCreatedUnicorn,
         () => this.handleNewGame(),
       );
       this.newGameMenuButton = newGame;
@@ -232,50 +214,32 @@ export class TitleScene extends Phaser.Scene {
       }
       nextY += MENU_BUTTON_STEP;
 
-      this.createMenuButton(nextY, 'Story House', 'story-house', UI_COLOURS.lavender, () => {
+      this.createMenuButton(nextY, 'Story House', 'story-house', false, () => {
         this.openStoryHouse();
-      });
-      nextY += MENU_BUTTON_STEP;
-
-      this.createMenuButton(nextY, 'Just Games', 'just-games', UI_COLOURS.mint, () => {
-        this.openJustGames();
-      });
-      nextY += MENU_BUTTON_STEP;
-
-      if (this.hasCreatedUnicorn) {
-        this.createMenuButton(nextY, 'My Unicorn', 'my-unicorn', UI_COLOURS.blush, () => {
-          this.audio.playSfx('ui');
-          this.scene.start('UnicornCreatorScene');
-        });
-        nextY += MENU_BUTTON_STEP;
-      }
-    } else {
-      this.createMenuButton(nextY, 'Just Games', 'just-games', UI_COLOURS.mint, () => {
-        this.openJustGames();
       });
       nextY += MENU_BUTTON_STEP;
     }
 
-    this.createMenuButton(nextY, 'Settings', 'settings', UI_COLOURS.lavender, () => {
+    this.createMenuButton(nextY, 'Just Games', 'just-games', false, () => this.openJustGames());
+    nextY += MENU_BUTTON_STEP;
+
+    if (canPlayAdventure && this.hasCreatedUnicorn) {
+      this.createMenuButton(nextY, 'My Unicorn', 'my-unicorn', false, () => {
+        this.audio.playSfx('ui');
+        this.scene.start('UnicornCreatorScene');
+      });
+      nextY += MENU_BUTTON_STEP;
+    }
+
+    this.createMenuButton(nextY, 'Settings', 'settings', false, () => {
       void this.settingsPanel?.openSettings();
     });
 
     const status = this.defaultStatus();
     const statusY = panelTop + 222 + (actionCount - 1) * MENU_BUTTON_STEP;
-    const statusSurface = this.add
-      .graphics()
-      .setName('title-menu-status-surface')
-      .setDepth(MENU_SURFACE_DEPTH);
-    drawUiPanel(statusSurface, MENU_X, statusY, 356, 50, {
-      fill: UI_COLOURS.parchment,
-      stroke: UI_COLOURS.ribbon,
-      lineWidth: 2,
-      radius: UI_DESIGN_TOKENS.radius.controlPx,
-      alpha: 0.74,
-    });
     this.statusText = this.add
       .text(MENU_X, statusY, status, {
-        color: UI_COLOURS.softInk,
+        color: ENAMEL_SOFT_INK,
         fontFamily: UI_FONT,
         fontSize: '14px',
         align: 'center',
@@ -314,7 +278,7 @@ export class TitleScene extends Phaser.Scene {
     y: number,
     text: string,
     name: string,
-    fill: number,
+    primary: boolean,
     onActivate: () => void,
   ): MenuButton {
     const surface = this.add.graphics().setDepth(MENU_SURFACE_DEPTH);
@@ -328,7 +292,7 @@ export class TitleScene extends Phaser.Scene {
     ).setDepth(MENU_HIT_DEPTH);
     const label = this.add
       .text(MENU_X, y, text, {
-        color: UI_COLOURS.ink,
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '21px',
         fontStyle: 'bold',
@@ -342,8 +306,7 @@ export class TitleScene extends Phaser.Scene {
       button,
       surface,
       label,
-      fill,
-      currentFill: fill,
+      primary,
       y,
       enabled: true,
       activate: onActivate,
@@ -373,34 +336,18 @@ export class TitleScene extends Phaser.Scene {
   private renderMenuButton(menuButton: MenuButton): void {
     const selected = this.menuButtons[this.selectedMenuIndex] === menuButton;
     const surface = menuButton.surface.clear();
-    drawUiPanelShadow(
+    const gold = menuButton.primary || (this.resetArmed && menuButton === this.newGameMenuButton);
+    drawEnamel(
       surface,
       MENU_X,
       menuButton.y,
       MENU_BUTTON_WIDTH,
       MENU_BUTTON_HEIGHT,
+      gold ? 'gold' : 'plum',
       UI_DESIGN_TOKENS.radius.controlPx,
-      {
-        alpha: selected ? 0.23 : 0.15,
-        offsetX: selected ? 6 : 5,
-        offsetY: selected ? 7 : 5,
-      },
+      selected,
     );
-    drawUiPanel(surface, MENU_X, menuButton.y, MENU_BUTTON_WIDTH, MENU_BUTTON_HEIGHT, {
-      fill: menuButton.currentFill,
-      stroke: selected ? UI_COLOURS.focus : UI_COLOURS.lavenderStrong,
-      lineWidth: selected ? 5 : 3,
-      radius: UI_DESIGN_TOKENS.radius.controlPx,
-      alpha: 0.99,
-    });
-    surface.fillStyle(UI_COLOURS.white, selected ? 0.28 : 0.2);
-    surface.fillRoundedRect(
-      MENU_X - MENU_BUTTON_WIDTH / 2 + 9,
-      menuButton.y - MENU_BUTTON_HEIGHT / 2 + 7,
-      MENU_BUTTON_WIDTH - 18,
-      11,
-      6,
-    );
+    menuButton.label.setColor(gold ? '#35243c' : ENAMEL_INK);
     surface.setAlpha(menuButton.enabled ? 1 : 0.48);
   }
 
@@ -454,12 +401,6 @@ export class TitleScene extends Phaser.Scene {
     }
   }
 
-  private setMenuButtonFill(menuButton: MenuButton | null, fill: number): void {
-    if (!menuButton) return;
-    menuButton.currentFill = fill;
-    this.renderMenuButton(menuButton);
-  }
-
   private handleNewGame(): void {
     if (this.starting || this.unsupportedSaveVersion) {
       return;
@@ -482,7 +423,7 @@ export class TitleScene extends Phaser.Scene {
     if (!this.resetArmed) {
       this.resetArmed = true;
       menuButton.label.setText('Tap again to start over');
-      this.setMenuButtonFill(menuButton, UI_COLOURS.blush);
+      this.renderMenuButton(menuButton);
       this.statusText?.setText('This replaces your current adventure. Tap again to be sure.');
       this.time.delayedCall(4000, () => {
         if (!this.resetArmed || this.starting) {
@@ -490,7 +431,7 @@ export class TitleScene extends Phaser.Scene {
         }
         this.resetArmed = false;
         menuButton.label.setText('New Game');
-        this.setMenuButtonFill(menuButton, menuButton.fill);
+        this.renderMenuButton(menuButton);
         this.statusText?.setText(this.continueStatus);
       });
       return;
@@ -507,10 +448,6 @@ export class TitleScene extends Phaser.Scene {
       this.starting = false;
       this.resetArmed = false;
       this.newGameMenuButton?.label.setText('New Game');
-      this.setMenuButtonFill(
-        this.newGameMenuButton,
-        this.newGameMenuButton?.fill ?? UI_COLOURS.gold,
-      );
       this.statusText?.setText(
         this.hasCreatedUnicorn
           ? 'The new adventure could not be saved. Your current adventure is still safe.'

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { GAME_WIDTH } from '../config/gameConstants';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import {
   getJustGamesDefinitions,
@@ -7,27 +7,26 @@ import {
   type MiniGameGroup,
   type MiniGameVariantDefinition,
 } from '../minigames/MiniGameCatalogue';
-import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
-import { createUiActionHitTarget, drawUiPanel, drawUiPanelShadow } from '../ui/UiPrimitives';
-import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
+import { CompactGameCatalogue } from '../ui/CompactGameCatalogue';
+import { drawEnamel, ENAMEL_INK, ENAMEL_SOFT_INK } from '../ui/UiEnamel';
+import { createUiActionHitTarget } from '../ui/UiPrimitives';
+import { UI_FONT } from '../ui/uiTheme';
 
-const LIST_X = 335;
-const DETAIL_X = 930;
-const DETAIL_WIDTH = 520;
+const LIST_X = 330;
+const DETAIL_X = 935;
 const PANEL_Y = 390;
 const PANEL_HEIGHT = 548;
-const CARD_LEFT = 88;
-const CARD_TOP = 145;
-const CARD_WIDTH = 494;
-const CARD_HEIGHT = 60;
-const CARD_GAP = 9;
+const CARD_WIDTH = 240;
+const CARD_HEIGHT = 92;
+const CARD_COLUMNS = 2;
+const GAME_PAGE_SIZE = 8;
 const VARIANT_PAGE_SIZE = 6;
 const VARIANT_COLUMNS = 2;
-const VARIANT_BUTTON_WIDTH = 196;
-const VARIANT_BUTTON_HEIGHT = 48;
+const VARIANT_BUTTON_WIDTH = 207;
+const VARIANT_BUTTON_HEIGHT = 58;
 const VARIANT_COLUMN_GAP = 14;
-const VARIANT_ROW_GAP = 10;
-const VARIANT_GRID_Y = 402;
+const VARIANT_ROW_GAP = 13;
+const VARIANT_GRID_Y = 377;
 
 interface CatalogueCard {
   definition: MiniGameDefinition;
@@ -73,11 +72,13 @@ export class JustGamesScene extends Phaser.Scene {
   private hoveredGameIndex: number | null = null;
   private selectedVariantIndex = 0;
   private variantPageIndex = 0;
+  private catalogueLayer: Phaser.GameObjects.Container | null = null;
   private cards: CatalogueCard[] = [];
   private variantButtons: VariantButton[] = [];
   private detailLayer: Phaser.GameObjects.Container | null = null;
   private statusText: Phaser.GameObjects.Text | null = null;
   private launching = false;
+  private compactCatalogue: CompactGameCatalogue | null = null;
   // Phaser can deliver the same ESC keydown to the catalogue just resumed by
   // the departing mini-game. A resumed menu must only accept a *new* keypress.
   private lastResumedAtMs = -1;
@@ -97,31 +98,43 @@ export class JustGamesScene extends Phaser.Scene {
     this.launching = false;
     this.lastResumedAtMs = -1;
 
-    this.cameras.main.setBackgroundColor('#5a4578');
+    this.cameras.main.setBackgroundColor('#251932');
     this.createBackdrop();
     this.createCatalogue();
+    this.compactCatalogue = new CompactGameCatalogue({
+      game: (index) => this.selectGame(index),
+      variant: (index) => this.selectVariant(index),
+      play: () => void this.playSelectedGame(),
+      home: () => this.returnToTitle(),
+    });
     this.renderSelection();
 
     this.input.keyboard?.on('keydown-UP', this.selectPreviousGame, this);
     this.input.keyboard?.on('keydown-DOWN', this.selectNextGame, this);
     this.input.keyboard?.on('keydown-LEFT', this.selectPreviousVariant, this);
     this.input.keyboard?.on('keydown-RIGHT', this.selectNextVariant, this);
-    this.input.keyboard?.on('keydown-ENTER', this.playSelectedGame, this);
-    this.input.keyboard?.on('keydown-SPACE', this.playSelectedGame, this);
-    this.input.keyboard?.on('keydown-ESC', this.returnToTitle, this);
+    this.input.keyboard?.on('keydown-ENTER', this.playFromKeyboard, this);
+    this.input.keyboard?.on('keydown-SPACE', this.playFromKeyboard, this);
+    this.input.keyboard?.on('keydown-ESC', this.handleEscape, this);
     this.events.on(Phaser.Scenes.Events.RESUME, this.handleResume, this);
+    const hideCompact = () => this.compactCatalogue?.setActive(false);
+    this.events.on(Phaser.Scenes.Events.PAUSE, hideCompact);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.keyboard?.off('keydown-UP', this.selectPreviousGame, this);
       this.input.keyboard?.off('keydown-DOWN', this.selectNextGame, this);
       this.input.keyboard?.off('keydown-LEFT', this.selectPreviousVariant, this);
       this.input.keyboard?.off('keydown-RIGHT', this.selectNextVariant, this);
-      this.input.keyboard?.off('keydown-ENTER', this.playSelectedGame, this);
-      this.input.keyboard?.off('keydown-SPACE', this.playSelectedGame, this);
-      this.input.keyboard?.off('keydown-ESC', this.returnToTitle, this);
+      this.input.keyboard?.off('keydown-ENTER', this.playFromKeyboard, this);
+      this.input.keyboard?.off('keydown-SPACE', this.playFromKeyboard, this);
+      this.input.keyboard?.off('keydown-ESC', this.handleEscape, this);
       this.events.off(Phaser.Scenes.Events.RESUME, this.handleResume, this);
+      this.events.off(Phaser.Scenes.Events.PAUSE, hideCompact);
+      this.compactCatalogue?.destroy();
+      this.compactCatalogue = null;
       this.detailLayer?.destroy(true);
       this.detailLayer = null;
+      this.catalogueLayer = null;
       this.cards = [];
       this.variantButtons = [];
       this.statusText = null;
@@ -129,24 +142,18 @@ export class JustGamesScene extends Phaser.Scene {
   }
 
   private createBackdrop(): void {
-    this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x5a4578, 1);
-
-    const shell = this.add.graphics().setDepth(1);
-    drawUiPanelShadow(shell, GAME_WIDTH / 2, PANEL_Y, 1200, PANEL_HEIGHT, 32, {
-      alpha: 0.25,
-      offsetX: 9,
-      offsetY: 10,
-    });
-    drawUiPanel(shell, GAME_WIDTH / 2, PANEL_Y, 1200, PANEL_HEIGHT, {
-      fill: UI_COLOURS.cream,
-      stroke: UI_COLOURS.ribbonStrong,
-      lineWidth: 5,
-      radius: 32,
-      alpha: 0.99,
-    });
+    drawEnamel(
+      this.add.graphics().setName('just-games-frame'),
+      LIST_X,
+      PANEL_Y,
+      548,
+      PANEL_HEIGHT,
+      'panel',
+      30,
+    );
 
     this.add
-      .text(GAME_WIDTH / 2, 55, '✨ Just Games ✨', {
+      .text(GAME_WIDTH / 2, 55, 'Just Games', {
         color: '#fff7d6',
         fontFamily: UI_FONT,
         fontSize: '36px',
@@ -158,18 +165,13 @@ export class JustGamesScene extends Phaser.Scene {
       .setDepth(5);
 
     this.add
-      .text(
-        GAME_WIDTH / 2,
-        96,
-        'Pick a game and play. Practice here does not change your adventure.',
-        {
-          color: '#f8eefa',
-          fontFamily: UI_FONT,
-          fontSize: '17px',
-          fontStyle: 'bold',
-          align: 'center',
-        },
-      )
+      .text(GAME_WIDTH / 2, 96, 'Practise freely. Your Adventure progress is safe here.', {
+        color: '#f8eefa',
+        fontFamily: UI_FONT,
+        fontSize: '17px',
+        fontStyle: 'bold',
+        align: 'center',
+      })
       .setOrigin(0.5)
       .setDepth(5);
 
@@ -178,8 +180,8 @@ export class JustGamesScene extends Phaser.Scene {
 
   private createCatalogue(): void {
     const heading = this.add
-      .text(LIST_X, 129, 'Choose a game', {
-        color: UI_COLOURS.ink,
+      .text(LIST_X, 153, 'Choose a game', {
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '21px',
         fontStyle: 'bold',
@@ -188,65 +190,107 @@ export class JustGamesScene extends Phaser.Scene {
       .setDepth(5);
     heading.setName('just-games-list-heading');
 
-    this.definitions.forEach((definition, index) => {
-      const y = CARD_TOP + index * (CARD_HEIGHT + CARD_GAP) + CARD_HEIGHT / 2;
-      const surface = this.add.graphics().setDepth(3);
+    this.renderCataloguePage();
+  }
+
+  private renderCataloguePage(): void {
+    this.catalogueLayer?.destroy(true);
+    this.catalogueLayer = this.add.container(0, 0).setDepth(3);
+    this.cards = [];
+    const start = Math.floor(this.selectedGameIndex / GAME_PAGE_SIZE) * GAME_PAGE_SIZE;
+    const games = this.definitions.slice(start, start + GAME_PAGE_SIZE);
+    games.forEach((definition, slot) => {
+      const index = start + slot;
+      const x = LIST_X + (slot % CARD_COLUMNS === 0 ? -128 : 128);
+      const y = 222 + Math.floor(slot / CARD_COLUMNS) * 108;
+      const surface = this.add.graphics();
       const hitTarget = createUiActionHitTarget(
         this,
-        LIST_X,
+        x,
         y,
         CARD_WIDTH,
         CARD_HEIGHT,
         `just-games-card:${definition.id}`,
-      ).setDepth(6);
+      );
       const icon = this.add
-        .text(CARD_LEFT + 34, y, GROUP_ICONS[definition.group], {
+        .text(x - 87, y - 7, GROUP_ICONS[definition.group], {
           fontFamily: UI_FONT,
           fontSize: '26px',
         })
-        .setOrigin(0.5)
-        .setDepth(5);
+        .setOrigin(0.5);
       const title = this.add
-        .text(CARD_LEFT + 72, y - 10, definition.title, {
-          color: UI_COLOURS.ink,
+        .text(x - 62, y - 10, definition.title, {
+          color: ENAMEL_INK,
           fontFamily: UI_FONT,
-          fontSize: '18px',
+          fontSize: '17px',
           fontStyle: 'bold',
+          wordWrap: { width: CARD_WIDTH - 70 },
         })
-        .setOrigin(0, 0.5)
-        .setDepth(5);
+        .setOrigin(0, 0.5);
       const group = this.add
-        .text(CARD_LEFT + 72, y + 13, GROUP_LABELS[definition.group], {
-          color: UI_COLOURS.softInk,
+        .text(x - 62, y + 24, GROUP_LABELS[definition.group], {
+          color: ENAMEL_SOFT_INK,
           fontFamily: UI_FONT,
           fontSize: '12px',
           fontStyle: 'bold',
         })
-        .setOrigin(0, 0.5)
-        .setDepth(5);
-
+        .setOrigin(0, 0.5);
       const card: CatalogueCard = { definition, surface, hitTarget, icon, title, group };
-      const select = () => this.selectGame(index);
       hitTarget.on('pointerover', () => {
         if (this.launching) return;
         this.hoveredGameIndex = index;
         this.renderCatalogueCards();
       });
       hitTarget.on('pointerout', () => {
-        if (this.hoveredGameIndex !== index) return;
         this.hoveredGameIndex = null;
         this.renderCatalogueCards();
       });
-      hitTarget.on('pointerdown', select);
-      title.setInteractive({ useHandCursor: true }).on('pointerdown', select);
-      icon.setInteractive({ useHandCursor: true }).on('pointerdown', select);
+      hitTarget.on('pointerdown', () => this.selectGame(index));
+      this.catalogueLayer?.add([surface, hitTarget, icon, title, group]);
       this.cards.push(card);
     });
+
+    if (this.definitions.length > GAME_PAGE_SIZE) {
+      const page = start / GAME_PAGE_SIZE;
+      const pages = Math.ceil(this.definitions.length / GAME_PAGE_SIZE);
+      const turn = (direction: number) =>
+        this.selectGame(((page + direction + pages) % pages) * GAME_PAGE_SIZE);
+      this.createButton(
+        LIST_X - 123,
+        619,
+        112,
+        '‹ Previous',
+        'just-games-catalogue-prev',
+        () => turn(-1),
+        this.catalogueLayer,
+      );
+      this.createButton(
+        LIST_X + 123,
+        619,
+        112,
+        'Next ›',
+        'just-games-catalogue-next',
+        () => turn(1),
+        this.catalogueLayer,
+      );
+      this.catalogueLayer.add(
+        this.add
+          .text(LIST_X, 619, `${page + 1} / ${pages}`, {
+            color: ENAMEL_SOFT_INK,
+            fontFamily: UI_FONT,
+            fontSize: '16px',
+          })
+          .setOrigin(0.5),
+      );
+    }
   }
 
   private selectGame(index: number): void {
     if (this.launching || index === this.selectedGameIndex) return;
+    const changesPage =
+      Math.floor(index / GAME_PAGE_SIZE) !== Math.floor(this.selectedGameIndex / GAME_PAGE_SIZE);
     this.selectedGameIndex = index;
+    if (changesPage) this.renderCataloguePage();
     this.selectedVariantIndex = 0;
     this.variantPageIndex = 0;
     this.renderSelection();
@@ -258,38 +302,22 @@ export class JustGamesScene extends Phaser.Scene {
   }
 
   private renderCatalogueCards(): void {
-    for (const [index, card] of this.cards.entries()) {
-      const selected = index === this.selectedGameIndex;
-      const hovered = !selected && index === this.hoveredGameIndex;
-      card.surface.clear();
-      drawUiPanelShadow(
-        card.surface,
-        LIST_X,
-        CARD_TOP + index * (CARD_HEIGHT + CARD_GAP) + CARD_HEIGHT / 2,
+    const selectedId = this.currentDefinition()?.id;
+    const hoveredId =
+      this.hoveredGameIndex === null ? undefined : this.definitions[this.hoveredGameIndex]?.id;
+    for (const card of this.cards) {
+      const selected = card.definition.id === selectedId;
+      drawEnamel(
+        card.surface.clear(),
+        card.hitTarget.x,
+        card.hitTarget.y,
         CARD_WIDTH,
         CARD_HEIGHT,
-        UI_DESIGN_TOKENS.radius.controlPx,
-        { alpha: selected ? 0.2 : hovered ? 0.15 : 0.1, offsetX: 4, offsetY: 5 },
+        'plum',
+        20,
+        selected || card.definition.id === hoveredId,
       );
-      drawUiPanel(
-        card.surface,
-        LIST_X,
-        CARD_TOP + index * (CARD_HEIGHT + CARD_GAP) + CARD_HEIGHT / 2,
-        CARD_WIDTH,
-        CARD_HEIGHT,
-        {
-          fill: selected ? UI_COLOURS.gold : hovered ? UI_COLOURS.lavender : UI_COLOURS.parchment,
-          stroke: selected
-            ? UI_COLOURS.focus
-            : hovered
-              ? UI_COLOURS.lavenderStrong
-              : UI_COLOURS.ribbon,
-          lineWidth: selected ? 4 : hovered ? 3 : 2,
-          radius: UI_DESIGN_TOKENS.radius.controlPx,
-          alpha: 0.98,
-        },
-      );
-      card.title.setColor(selected ? '#4b315f' : UI_COLOURS.ink);
+      card.group.setColor(selected ? '#ffe3a8' : ENAMEL_SOFT_INK);
     }
   }
 
@@ -303,30 +331,19 @@ export class JustGamesScene extends Phaser.Scene {
       return;
     }
 
-    const panel = this.add.graphics();
-    drawUiPanelShadow(panel, DETAIL_X, 390, DETAIL_WIDTH, 520, 26, {
-      alpha: 0.16,
-      offsetX: 6,
-      offsetY: 7,
-    });
-    drawUiPanel(panel, DETAIL_X, 390, DETAIL_WIDTH, 520, {
-      fill: UI_COLOURS.parchment,
-      stroke: UI_COLOURS.lavenderStrong,
-      lineWidth: 3,
-      radius: 26,
-      alpha: 0.97,
-    });
+    const panel = this.add.graphics().setName('just-games-detail-surface');
+    drawEnamel(panel, DETAIL_X, PANEL_Y, 548, PANEL_HEIGHT, 'panel', 30);
     this.detailLayer.add(panel);
 
     const icon = this.add
-      .text(DETAIL_X, 185, GROUP_ICONS[definition.group], {
+      .text(DETAIL_X, 172, GROUP_ICONS[definition.group], {
         fontFamily: UI_FONT,
-        fontSize: '54px',
+        fontSize: '38px',
       })
       .setOrigin(0.5);
     const title = this.add
-      .text(DETAIL_X, 244, definition.title, {
-        color: UI_COLOURS.ink,
+      .text(DETAIL_X, 216, definition.title, {
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '28px',
         fontStyle: 'bold',
@@ -335,13 +352,13 @@ export class JustGamesScene extends Phaser.Scene {
       .setName('just-games-selected-title')
       .setOrigin(0.5);
     const description = this.add
-      .text(DETAIL_X, 302, definition.description, {
-        color: UI_COLOURS.softInk,
+      .text(DETAIL_X, 264, definition.description, {
+        color: ENAMEL_SOFT_INK,
         fontFamily: UI_FONT,
         fontSize: '17px',
         fontStyle: 'bold',
         align: 'center',
-        wordWrap: { width: 420 },
+        wordWrap: { width: 448 },
       })
       .setOrigin(0.5);
     this.detailLayer.add([icon, title, description]);
@@ -355,11 +372,11 @@ export class JustGamesScene extends Phaser.Scene {
     if (variants.length > 0) {
       const labelText =
         variants.length > 1
-          ? `Choose how to play${pageCount > 1 ? ` • ${this.variantPageIndex + 1}/${pageCount}` : ''}`
+          ? `Choose a mode${pageCount > 1 ? ` • ${this.variantPageIndex + 1}/${pageCount}` : ''}`
           : 'Game mode';
       const label = this.add
-        .text(DETAIL_X, 360, labelText, {
-          color: UI_COLOURS.ink,
+        .text(DETAIL_X, 310, labelText, {
+          color: ENAMEL_INK,
           fontFamily: UI_FONT,
           fontSize: '15px',
           fontStyle: 'bold',
@@ -368,10 +385,10 @@ export class JustGamesScene extends Phaser.Scene {
       this.detailLayer.add(label);
 
       if (pageCount > 1) {
-        this.createVariantPageButton(DETAIL_X - 205, 360, '‹', 'just-games-variants-prev', () =>
+        this.createVariantPageButton(DETAIL_X - 205, 310, '‹', 'just-games-variants-prev', () =>
           this.changeVariantPage(-1),
         );
-        this.createVariantPageButton(DETAIL_X + 205, 360, '›', 'just-games-variants-next', () =>
+        this.createVariantPageButton(DETAIL_X + 205, 310, '›', 'just-games-variants-next', () =>
           this.changeVariantPage(1),
         );
       }
@@ -391,7 +408,7 @@ export class JustGamesScene extends Phaser.Scene {
       });
     }
 
-    const playY = variants.length > 0 ? 574 : 485;
+    const playY = 588;
     this.createButton(
       DETAIL_X,
       playY,
@@ -406,38 +423,34 @@ export class JustGamesScene extends Phaser.Scene {
     const hint = this.add
       .text(
         DETAIL_X,
-        variants.length > 0 ? 614 : 540,
+        635,
         variants.length > 1
           ? '↑ ↓ choose game   •   ← → choose mode   •   Enter play'
           : '↑ ↓ choose game   •   Enter play',
         {
-          color: UI_COLOURS.softInk,
+          color: ENAMEL_SOFT_INK,
           fontFamily: UI_FONT,
           fontSize: '13px',
           fontStyle: 'bold',
           align: 'center',
-          wordWrap: { width: 420 },
+          wordWrap: { width: 448 },
         },
       )
       .setOrigin(0.5);
     this.detailLayer.add(hint);
 
     this.statusText = this.add
-      .text(
-        DETAIL_X,
-        variants.length > 0 ? 640 : 590,
-        this.launching ? `Opening ${definition.title}…` : 'Ready to play.',
-        {
-          color: '#6c5676',
-          fontFamily: UI_FONT,
-          fontSize: '14px',
-          fontStyle: 'bold',
-          align: 'center',
-          wordWrap: { width: 420 },
-        },
-      )
+      .text(DETAIL_X, 547, this.launching ? `Opening ${definition.title}…` : '', {
+        color: '#ffe3a8',
+        fontFamily: UI_FONT,
+        fontSize: '14px',
+        fontStyle: 'bold',
+        align: 'center',
+        wordWrap: { width: 448 },
+      })
       .setOrigin(0.5);
     this.detailLayer.add(this.statusText);
+    this.refreshCompactCatalogue();
   }
 
   private createVariantButton(
@@ -453,12 +466,12 @@ export class JustGamesScene extends Phaser.Scene {
       x,
       y,
       width,
-      52,
+      VARIANT_BUTTON_HEIGHT,
       `just-games-variant:${definition.id}`,
     );
     const label = this.add
       .text(x, y, definition.title, {
-        color: UI_COLOURS.ink,
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '14px',
         fontStyle: 'bold',
@@ -478,11 +491,7 @@ export class JustGamesScene extends Phaser.Scene {
       hitTarget,
       label,
     };
-    const select = () => {
-      if (this.launching) return;
-      this.selectedVariantIndex = index;
-      this.renderVariantButtons();
-    };
+    const select = () => this.selectVariant(index);
     hitTarget.on('pointerdown', select);
     label.on('pointerdown', select);
     this.variantButtons.push(button);
@@ -510,17 +519,11 @@ export class JustGamesScene extends Phaser.Scene {
     onPress: () => void,
   ): void {
     const surface = this.add.graphics();
-    drawUiPanel(surface, x, y, 44, 36, {
-      fill: UI_COLOURS.cream,
-      stroke: UI_COLOURS.lavenderStrong,
-      lineWidth: 2,
-      radius: 14,
-      alpha: 1,
-    });
-    const hitTarget = createUiActionHitTarget(this, x, y, 44, 36, name);
+    drawEnamel(surface, x, y, 60, 52, 'plum', 14);
+    const hitTarget = createUiActionHitTarget(this, x, y, 60, 52, name);
     const label = this.add
       .text(x, y - 1, labelText, {
-        color: UI_COLOURS.ink,
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '24px',
         fontStyle: 'bold',
@@ -550,13 +553,8 @@ export class JustGamesScene extends Phaser.Scene {
     width: number,
   ): void {
     button.surface.clear();
-    drawUiPanel(button.surface, x, y, width, 52, {
-      fill: selected ? UI_COLOURS.mint : UI_COLOURS.cream,
-      stroke: selected ? UI_COLOURS.focus : UI_COLOURS.lavenderStrong,
-      lineWidth: selected ? 4 : 2,
-      radius: UI_DESIGN_TOKENS.radius.controlPx,
-      alpha: 1,
-    });
+    drawEnamel(button.surface, x, y, width, VARIANT_BUTTON_HEIGHT, 'plum', 16, selected);
+    button.label.setColor(selected ? '#ffe3a8' : ENAMEL_INK);
   }
 
   private createButton(
@@ -570,22 +568,12 @@ export class JustGamesScene extends Phaser.Scene {
     enabled = true,
   ): void {
     const surface = this.add.graphics();
-    drawUiPanelShadow(surface, x, y, width, 54, UI_DESIGN_TOKENS.radius.controlPx, {
-      alpha: 0.16,
-      offsetX: 4,
-      offsetY: 5,
-    });
-    drawUiPanel(surface, x, y, width, 54, {
-      fill: enabled ? UI_COLOURS.mint : UI_COLOURS.parchmentStrong,
-      stroke: enabled ? UI_COLOURS.mintStrong : UI_COLOURS.ribbon,
-      lineWidth: 3,
-      radius: UI_DESIGN_TOKENS.radius.controlPx,
-      alpha: enabled ? 1 : 0.6,
-    });
-    const hitTarget = createUiActionHitTarget(this, x, y, width, 54, name);
+    const primary = name === 'just-games-play';
+    drawEnamel(surface, x, y, width, 60, primary ? 'gold' : 'plum', 17);
+    const hitTarget = createUiActionHitTarget(this, x, y, width, 60, name);
     const label = this.add
       .text(x, y, labelText, {
-        color: UI_COLOURS.ink,
+        color: primary ? '#35243c' : ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '17px',
         fontStyle: 'bold',
@@ -620,12 +608,10 @@ export class JustGamesScene extends Phaser.Scene {
 
   private moveGameSelection(direction: number): void {
     if (this.launching || this.definitions.length === 0) return;
-    this.selectedGameIndex =
-      (this.selectedGameIndex + direction + this.definitions.length) % this.definitions.length;
     this.hoveredGameIndex = null;
-    this.selectedVariantIndex = 0;
-    this.variantPageIndex = 0;
-    this.renderSelection();
+    this.selectGame(
+      (this.selectedGameIndex + direction + this.definitions.length) % this.definitions.length,
+    );
   }
 
   private selectPreviousVariant(): void {
@@ -637,18 +623,40 @@ export class JustGamesScene extends Phaser.Scene {
   }
 
   private moveVariantSelection(direction: number): void {
-    if (this.launching) return;
     const variants = this.visibleVariants(this.currentDefinition());
     if (variants.length < 2) return;
-    this.selectedVariantIndex =
-      (this.selectedVariantIndex + direction + variants.length) % variants.length;
-    const nextPage = Math.floor(this.selectedVariantIndex / VARIANT_PAGE_SIZE);
+    this.selectVariant((this.selectedVariantIndex + direction + variants.length) % variants.length);
+  }
+
+  private selectVariant(index: number): void {
+    if (this.launching) return;
+    this.selectedVariantIndex = index;
+    const nextPage = Math.floor(index / VARIANT_PAGE_SIZE);
     if (nextPage !== this.variantPageIndex) {
       this.variantPageIndex = nextPage;
       this.renderDetails();
-      return;
+    } else {
+      this.renderVariantButtons();
+      this.refreshCompactCatalogue();
     }
-    this.renderVariantButtons();
+  }
+
+  private refreshCompactCatalogue(): void {
+    const game = this.currentDefinition();
+    if (!game) return;
+    const variants = this.visibleVariants(game);
+    this.compactCatalogue?.render({
+      games: this.definitions,
+      game,
+      variants,
+      variant: variants[this.selectedVariantIndex],
+      status: this.statusText?.text ?? '',
+      busy: this.launching,
+    });
+  }
+
+  private playFromKeyboard(): void {
+    if (!document.activeElement?.closest('.compact-game-catalogue')) void this.playSelectedGame();
   }
 
   private async playSelectedGame(): Promise<void> {
@@ -675,11 +683,13 @@ export class JustGamesScene extends Phaser.Scene {
             ? 'That game is already open.'
             : 'The game could not open just now.',
         );
+        this.refreshCompactCatalogue();
       }
     } catch {
       this.launching = false;
       this.renderDetails();
       this.statusText?.setText('The game could not open just now. Try again.');
+      this.refreshCompactCatalogue();
     }
   }
 
@@ -688,15 +698,17 @@ export class JustGamesScene extends Phaser.Scene {
     // Do not let the ESC that dismissed the mini-game also dismiss this menu.
     this.lastResumedAtMs = performance.now();
     this.launching = false;
+    this.compactCatalogue?.setActive(true);
     this.renderSelection();
-    this.statusText?.setText('Welcome back. Pick another game or play again.');
   }
 
-  private returnToTitle(event?: KeyboardEvent): void {
-    // The keyboard plugin can dispatch the departing mini-game's ESC to a
-    // newly resumed menu. Only a later, fresh ESC may return to Title.
+  private handleEscape(event: KeyboardEvent): void {
+    if (event.timeStamp <= this.lastResumedAtMs || this.compactCatalogue?.goBack()) return;
+    this.returnToTitle();
+  }
+
+  private returnToTitle(): void {
     if (this.launching || !this.scene.isActive()) return;
-    if (event && event.timeStamp <= this.lastResumedAtMs) return;
     this.scene.start('TitleScene');
   }
 }

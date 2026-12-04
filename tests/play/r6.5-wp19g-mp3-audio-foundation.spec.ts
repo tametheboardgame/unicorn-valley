@@ -95,9 +95,7 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
     let settings = await sceneSnapshot(page, 'SettingsScene');
     expect(findObject(settings, 'settings-section-sound').text).toBe('Sound');
     expect(findObject(settings, 'settings-section-music').text).toBe('Music');
-    expect(findObject(settings, 'settings-section-ambience-and-effects').text).toBe(
-      'Ambience and effects',
-    );
+    expect(findObject(settings, 'settings-section-effects').text).toBe('Ambience & Effects');
     expect(findObject(settings, 'settings-row-music-label').text).toContain('Scene music');
     expect(findObject(settings, 'settings-row-master-volume').displayHeight).toBeGreaterThan(
       findObject(settings, 'settings-row-muted').displayHeight,
@@ -124,6 +122,7 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
       )
       .toBe(0.7);
 
+    await clickNamedObject(page, 'SettingsScene', 'settings-tab-music');
     settings = await sceneSnapshot(page, 'SettingsScene');
     const mode = findObject(settings, 'settings-row-music');
     await clickNamedObject(page, 'SettingsScene', 'settings-row-music');
@@ -142,24 +141,16 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
     expect(trackRow.displayHeight).toBeGreaterThan(mode.displayHeight);
     expect(findObject(settings, 'settings-row-music-track-label').text).toBe('Chosen track');
 
-    // The native picker is deliberately hidden while its canvas row is clipped.
-    // Scroll until the expanded row is fully usable instead of assuming one
-    // fixed post-toggle viewport position.
-    await page.mouse.move(640, 360);
-    for (let attempt = 0; attempt < 6 && !(await trackPicker.isVisible()); attempt += 1) {
-      await page.mouse.wheel(0, 120);
-      await page.waitForTimeout(80);
-    }
     await expect(trackPicker).toBeVisible();
     expect((await trackPicker.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    const musicVolume = page.locator('input[aria-label="Music volume"]');
+    await expect(musicVolume).toBeVisible();
+    await expect(master).toBeHidden();
 
-    await page.mouse.wheel(0, 550);
-    await page.waitForTimeout(150);
-    await expect(page.locator('input[aria-label="Music volume"]')).toBeVisible();
+    await clickNamedObject(page, 'SettingsScene', 'settings-tab-effects');
+    await expect(trackPicker).toBeHidden();
+    await expect(musicVolume).toBeHidden();
     await expect(page.locator('input[aria-label="Ambience volume"]')).toBeVisible();
-
-    await page.mouse.wheel(0, 500);
-    await page.waitForTimeout(150);
     await expect(page.locator('input[aria-label="Effects volume"]')).toBeVisible();
     expect(errors).toEqual([]);
   });
