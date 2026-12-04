@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
+import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { itemRegistry } from '../../content/registries';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -14,6 +15,10 @@ import {
 } from '../minigames/MiniGameSession';
 import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
+import {
+  createR65RacePresentation,
+  showCrystalCascadeShortcutFeedback,
+} from '../racing/R65RacePresentation';
 import {
   createRaceAssistanceControl,
   type RaceAssistanceControl,
@@ -200,6 +205,7 @@ export class RaceScene extends Phaser.Scene {
       165,
       (_mode, description) => this.showRaceStatus(description),
     );
+    createR65RacePresentation(this, COURSE);
 
     this.audio.enterScene(this.scene.key, false);
     this.input.once('pointerdown', () => void this.audio.unlock());
@@ -532,6 +538,8 @@ export class RaceScene extends Phaser.Scene {
         this.collectableSprites.delete(event.collectable.id);
         this.audio.playSfx('collect');
         this.cameras.main.flash(90, 255, 247, 190, false);
+      } else if (event.type === 'shortcut-taken' && COURSE.id === CRYSTAL_CASCADE_RACE_ID) {
+        showCrystalCascadeShortcutFeedback(this);
       }
     }
   }
@@ -732,6 +740,32 @@ export class RaceScene extends Phaser.Scene {
         .circle(x + obstacle.width / 2 - 7, COURSE_GROUND_Y - 20, 19, 0xa97855, 1)
         .setStrokeStyle(4, 0x684534, 1)
         .setDepth(17);
+    } else if (obstacle.kind === 'crystal-hurdle') {
+      const crystals = this.add.graphics().setDepth(17);
+      for (const [offset, height, colour] of [
+        [-0.32, 0.67, 0x96e9df],
+        [0.3, 0.8, 0xc1a9f6],
+        [0, 1, 0xa2dcf5],
+      ]) {
+        const halfWidth = obstacle.width * 0.21;
+        const tip = obstacle.clearanceHeight * height;
+        const centre = x + obstacle.width * offset;
+        const base = COURSE_GROUND_Y;
+        const shoulder = base - tip * 0.64;
+        crystals
+          .beginPath()
+          .moveTo(centre - halfWidth, base)
+          .lineTo(centre - halfWidth, shoulder)
+          .lineTo(centre, base - tip)
+          .lineTo(centre + halfWidth, shoulder)
+          .lineTo(centre + halfWidth, base)
+          .closePath()
+          .fillStyle(colour)
+          .fillPath()
+          .lineStyle(3, 0x50416f)
+          .strokePath();
+        crystals.lineStyle(2, 0xf6eeff, 0.65).lineBetween(centre, base - tip + 5, centre, base - 5);
+      }
     } else {
       this.add.rectangle(x - 45, COURSE_GROUND_Y - 38, 18, 82, 0x4c6844, 1).setDepth(15);
       this.add.rectangle(x + 45, COURSE_GROUND_Y - 38, 18, 82, 0x4c6844, 1).setDepth(15);
@@ -750,7 +784,8 @@ export class RaceScene extends Phaser.Scene {
       }
     }
 
-    createRaceJumpMarker(this, x, COURSE_GROUND_Y - 128);
+    const markerX = obstacle.kind === 'crystal-hurdle' ? x - 80 : x;
+    createRaceJumpMarker(this, markerX, COURSE_GROUND_Y - 128);
   }
 
   private createRaceCollectable(collectable: RaceCollectableDefinition): void {
@@ -1048,8 +1083,11 @@ export class RaceScene extends Phaser.Scene {
         fontFamily: 'system-ui, sans-serif',
         fontSize: '20px',
         fontStyle: 'bold',
+        align: 'center',
+        wordWrap: { width: 198 },
       })
       .setOrigin(0.5)
+      .setName('race-finish-exit-label')
       .setAlpha(0);
 
     this.finishPanel = this.add

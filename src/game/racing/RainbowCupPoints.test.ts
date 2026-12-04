@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { MEADOW_CUP_TROPHY_ITEM_ID, PETAL_PARADE_RACE_ID } from '../../content/r65RaceExpansion';
+import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import {
+  CRYSTAL_CUP_TROPHY_ITEM_ID,
+  MEADOW_CUP_TROPHY_ITEM_ID,
+  MOONCAP_TRAIL_RACE_ID,
+  PETAL_PARADE_RACE_ID,
+  SHORELINE_SURGE_RACE_ID,
+} from '../../content/r65RaceExpansion';
 import { createDefaultSave } from '../save/createDefaultSave';
 import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
 import { getRaceCupForCourse, isMeadowCupQualified, RACE_HUB_CUPS } from './RaceHubCups';
@@ -29,6 +36,23 @@ function finishOrder(playerPlace: number): RaceStanding[] {
 }
 
 describe('Hub Cup standings', () => {
+  it('awards the Crystal Cup for Grotto Glow Sprint and ignores a Shoreline Surge result', () => {
+    let save = createDefaultSave();
+    save.activities.racesById[SHORELINE_SURGE_RACE_ID] = { bestTimeMs: 15_000, ribbonIds: [] };
+    expect(getRaceCupForCourse(SHORELINE_SURGE_RACE_ID)).toBeNull();
+    expect(getRaceCupForCourse(GROTTO_GLOW_SPRINT_RACE_ID)).toBe('crystal');
+    for (const id of [CRYSTAL_CASCADE_RACE_ID, MOONCAP_TRAIL_RACE_ID]) {
+      save = recordCupRace(save, 'crystal', id, finishOrder(1)).save;
+    }
+    const trail = recordCupTrail(save, 'crystal', 5);
+    expect(getRainbowCupPoints(trail.save, 'crystal')).toMatchObject({
+      stageCount: 3,
+      complete: false,
+    });
+    const result = recordCupRace(trail.save, 'crystal', GROTTO_GLOW_SPRINT_RACE_ID, finishOrder(1));
+    expect(result.trophyItemId).toBe(CRYSTAL_CUP_TROPHY_ITEM_ID);
+    expect(result.save.activities.racesById[SHORELINE_SURGE_RACE_ID].bestTimeMs).toBe(15_000);
+  });
   it('awards first overall after the fourth event without requiring four first places', () => {
     let save = createDefaultSave();
     save.activities.racesById[NOVA_TUTORIAL_RACE_ID] = { bestTimeMs: 21_000, ribbonIds: [] };

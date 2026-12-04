@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../content/r3Quests';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import {
+  GROTTO_GLOW_SPRINT_FINISHER_ITEM_ID,
+  GROTTO_GLOW_SPRINT_PODIUM_ITEM_ID,
   MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID,
   MOONCAP_TRAIL_PODIUM_ROSETTE_ITEM_ID,
   MOONCAP_TRAIL_RACE_ID,
@@ -14,13 +16,7 @@ import {
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import { createDefaultSave } from '../save/createDefaultSave';
-import {
-  MOONCAP_TRAIL_RACE_COURSE,
-  PETAL_PARADE_RACE_COURSE,
-  REGULAR_RACE_COURSES,
-  SHORELINE_SURGE_RACE_COURSE,
-  validateRaceCourse,
-} from './RaceCourse';
+import { REGULAR_RACE_COURSES, validateRaceCourse } from './RaceCourse';
 import {
   applyRaceResultToSave,
   MOONCAP_TRAIL_FINISHER_RIBBON_ID,
@@ -30,23 +26,19 @@ import { getRaceShortcut } from './RaceShortcut';
 import { getRainbowCupEventStates } from './RainbowCup';
 
 describe('R6.5-WP12 race expansion', () => {
-  it('exposes exactly five regular courses while keeping Nova tutorial-only', () => {
+  it('exposes the six regular courses while keeping Nova tutorial-only', () => {
     expect(REGULAR_RACE_COURSES.map(({ id }) => id)).toEqual([
       SUNRISE_SPRINT_RACE_ID,
       CRYSTAL_CASCADE_RACE_ID,
       PETAL_PARADE_RACE_ID,
       MOONCAP_TRAIL_RACE_ID,
       SHORELINE_SURGE_RACE_ID,
+      GROTTO_GLOW_SPRINT_RACE_ID,
     ]);
-    expect(REGULAR_RACE_COURSES).toHaveLength(5);
   });
 
-  it('defines three valid new courses with different rhythms', () => {
-    const courses = [
-      PETAL_PARADE_RACE_COURSE,
-      MOONCAP_TRAIL_RACE_COURSE,
-      SHORELINE_SURGE_RACE_COURSE,
-    ];
+  it('defines valid regular courses with different rhythms', () => {
+    const courses = REGULAR_RACE_COURSES;
     for (const course of courses) {
       expect(validateRaceCourse(course)).toEqual([]);
     }
@@ -64,7 +56,7 @@ describe('R6.5-WP12 race expansion', () => {
         ]),
       }),
     );
-    expect(new Set(signatures).size).toBe(3);
+    expect(new Set(signatures).size).toBe(courses.length);
   });
 
   it('gives Mooncap Trail a working shared-architecture shortcut', () => {
@@ -151,7 +143,11 @@ describe('R6.5-WP12 race expansion', () => {
   it('shows useful Cup readiness and lock clues from existing progression state', () => {
     const save = createDefaultSave();
     const events = getRainbowCupEventStates(save);
-    expect(events).toHaveLength(5);
+    expect(events).toHaveLength(6);
+    expect(events.find(({ courseId }) => courseId === GROTTO_GLOW_SPRINT_RACE_ID)).toMatchObject({
+      unlocked: false,
+      clue: expect.stringContaining('Finish Sunrise Sprint and Petal Parade'),
+    });
     expect(events.find(({ courseId }) => courseId === PETAL_PARADE_RACE_ID)).toMatchObject({
       unlocked: false,
       clue: expect.stringContaining('Talk to Nova'),
@@ -179,5 +175,19 @@ describe('R6.5-WP12 race expansion', () => {
       unlocked: true,
       clue: 'Ready at the main starting gate here at Rainbow Run.',
     });
+  });
+
+  it('records a Grotto Glow Sprint best time and awards its own keepsakes', () => {
+    const { save, summary } = applyRaceResultToSave(createDefaultSave(), {
+      raceId: GROTTO_GLOW_SPRINT_RACE_ID,
+      finishTimeMs: 12_400,
+      place: 2,
+      participantCount: 4,
+    });
+    expect(save.activities.racesById[GROTTO_GLOW_SPRINT_RACE_ID].bestTimeMs).toBe(12_400);
+    expect(summary.newRewardItemIds).toEqual([
+      GROTTO_GLOW_SPRINT_FINISHER_ITEM_ID,
+      GROTTO_GLOW_SPRINT_PODIUM_ITEM_ID,
+    ]);
   });
 });

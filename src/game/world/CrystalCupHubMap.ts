@@ -24,7 +24,7 @@ export const CRYSTAL_CUP_HUB_LAYOUT = {
   regionalRaceGates: {
     lantern: { x: 1300, y: 755 },
     mooncap: { x: 555, y: 460 },
-    shoreline: { x: 1245, y: 460 },
+    grotto: { x: 1245, y: 460 },
   },
 } as const;
 
