@@ -1,6 +1,6 @@
 import type { ItemId } from '../../content/contentTypes';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../content/r5WhisperingWoods';
 import {
   MOONCAP_TRAIL_RACE_ID,
@@ -12,7 +12,7 @@ import {
 } from '../../content/r65RaceExpansion';
 import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import type { SaveGame } from '../save/saveSchema';
-import { REGULAR_RACE_COURSE_IDS } from './RaceCourse';
+import { getCrystalCupUnlockState } from './RaceHubCups';
 import {
   getCrystalCascadeUnlockState,
   getNovaRaceClue,
@@ -37,13 +37,18 @@ export interface RainbowCupCompletionResult {
   rewardItemId: ItemId | null;
 }
 
-const EVENT_METADATA = [
+const VALLEY_RACING_PENNANT_EVENTS = [
   { courseId: SUNRISE_SPRINT_RACE_ID, name: 'Sunrise Sprint', icon: '🌅' },
   { courseId: PETAL_PARADE_RACE_ID, name: 'Petal Parade', icon: '🌸' },
   { courseId: CRYSTAL_CASCADE_RACE_ID, name: 'Crystal Cascade', icon: '💎' },
   { courseId: MOONCAP_TRAIL_RACE_ID, name: 'Mooncap Trail', icon: '🍄' },
   { courseId: SHORELINE_SURGE_RACE_ID, name: 'Shoreline Surge', icon: '🐚' },
 ] as const;
+
+const EVENT_METADATA = [
+  ...VALLEY_RACING_PENNANT_EVENTS,
+  { courseId: GROTTO_GLOW_SPRINT_RACE_ID, name: 'Grotto Glow Sprint', icon: '✦' },
+];
 
 function raceBestTime(save: SaveGame, raceId: string): number | null {
   const value = save.activities.racesById[raceId]?.bestTimeMs;
@@ -55,10 +60,15 @@ export function hasFinishedRegularRace(save: SaveGame, raceId: string): boolean 
 }
 
 export function isRainbowCupComplete(save: SaveGame): boolean {
-  return REGULAR_RACE_COURSE_IDS.every((raceId) => hasFinishedRegularRace(save, raceId));
+  return VALLEY_RACING_PENNANT_EVENTS.every(({ courseId }) =>
+    hasFinishedRegularRace(save, courseId),
+  );
 }
 
 function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean; clue: string } {
+  if (raceId === GROTTO_GLOW_SPRINT_RACE_ID) {
+    return getCrystalCupUnlockState(save);
+  }
   if (hasFinishedRegularRace(save, raceId)) {
     return { unlocked: true, clue: 'Finished — race again any time.' };
   }

@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
+import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../src/content/r5RaceIds';
 import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../src/content/r5WhisperingWoods';
 import {
   MEADOW_CUP_TROPHY_ITEM_ID,
@@ -234,7 +234,7 @@ test('WP12 Mooncap Trail visibly exposes its Root Hop shortcut route', async ({ 
   expect(race.objects.some(({ text }) => text?.includes('Jump into the glowing route'))).toBe(true);
 });
 
-test('Nova uses her full-size racing sprite in all five regular races', async ({ page }) => {
+test('Nova uses her full-size racing sprite in every regular race', async ({ page }) => {
   // All five real countdowns must complete on slow renderers before checking the gallop frames.
   test.setTimeout(90_000);
   await waitForDiagnostics(page);
@@ -521,7 +521,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
   await waitForNamedObject(page, hub, 'exploration-location-title');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-mooncap');
-  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-shoreline');
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-grotto-glow');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-rider-trial');
   const lantern = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.lantern;
   await movePlayer(page, hub, lantern.x, lantern.y);
@@ -575,7 +575,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
     [
       CRYSTAL_CASCADE_RACE_ID,
       MOONCAP_TRAIL_RACE_ID,
-      SHORELINE_SURGE_RACE_ID,
+      GROTTO_GLOW_SPRINT_RACE_ID,
       RIDER_CUP_EVENT_IDS.crystal,
     ].map((id) => `rainbow-cup-status:${id}`),
   );
@@ -602,6 +602,25 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach;
   expect(cascadeReturn?.x).toBeCloseTo(x, 0);
   expect(cascadeReturn?.y).toBeCloseTo(y, 0);
+
+  await enterClubhouse();
+  await waitForNamedObject(page, hub, board);
+  await clickNamedObject(page, hub, `rainbow-cup-race:${GROTTO_GLOW_SPRINT_RACE_ID}`);
+  await waitForNamedObject(page, 'RaceScene', 'race-hud-card');
+  await runRegularRaceToFinish(page);
+  const results = (await sceneSnapshot(page, 'RaceScene')).objects;
+  const exitLabel = results.find(({ name }) => name === 'race-finish-exit-label');
+  expect(exitLabel?.text).toBe('Back to Crystal Cup Raceway');
+  expect(exitLabel?.displayWidth).toBeLessThanOrEqual(198);
+  expect(exitLabel?.displayHeight).toBeLessThan(70);
+  await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  const grottoReturn = (await sceneSnapshot(page, hub)).objects.find(
+    ({ name }) => name === 'world-player-unicorn',
+  );
+  const grotto = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.grotto;
+  expect(grottoReturn?.x).toBeCloseTo(grotto.x, 0);
+  expect(grottoReturn?.y).toBeCloseTo(grotto.y + 95, 0);
 });
 
 test('the Crystal Cup shortcut cannot change a pre-race Adventure checkpoint', async ({ page }) => {

@@ -1,3 +1,4 @@
+import { GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import { RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
 import type { SceneKey } from '../scenes/SceneManifest';
 
@@ -84,6 +85,7 @@ export const MINI_GAME_CATALOGUE = [
         justGamesVisible: true,
         sceneKey: 'RiderTrialScene' as const,
       })),
+      { id: GROTTO_GLOW_SPRINT_RACE_ID, title: 'Grotto Glow Sprint', justGamesVisible: true },
     ],
     justGames: { visible: true, availability: 'always' },
     world: { placement: 'placed' },

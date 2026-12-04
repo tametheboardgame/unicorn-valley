@@ -1,11 +1,7 @@
 import type Phaser from 'phaser';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
-import {
-  MOONCAP_TRAIL_RACE_ID,
-  PETAL_PARADE_RACE_ID,
-  SHORELINE_SURGE_RACE_ID,
-} from '../../content/r65RaceExpansion';
+import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import { MOONCAP_TRAIL_RACE_ID, PETAL_PARADE_RACE_ID } from '../../content/r65RaceExpansion';
 import { CRYSTAL_CUP_HUB_LAYOUT, setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
 import type { MapPoint } from '../world/MapTraversal';
 import { RAINBOW_RUN_HUB_LAYOUT, setRainbowRunHubPlayerSpawn } from '../world/RainbowRunHubMap';
@@ -102,9 +98,9 @@ const HUB_GATES: Partial<
     point: crystal.regionalRaceGates.mooncap,
     offset: 95,
   },
-  [SHORELINE_SURGE_RACE_ID]: {
+  [GROTTO_GLOW_SPRINT_RACE_ID]: {
     scene: 'CrystalCupEntryScene',
-    point: crystal.regionalRaceGates.shoreline,
+    point: crystal.regionalRaceGates.grotto,
     offset: 95,
   },
   [RIDER_CUP_EVENT_IDS.crystal]: {

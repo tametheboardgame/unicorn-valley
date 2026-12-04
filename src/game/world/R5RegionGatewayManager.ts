@@ -1,13 +1,9 @@
 import Phaser from 'phaser';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
-import { GAME_WIDTH } from '../config/gameConstants';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import type { PlayerFacing } from '../player/PlayerMovement';
-import { getActiveRaceCourse } from '../racing/RaceCourse';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
 import { getCrystalCascadeUnlockState } from '../racing/RaceProgression';
-import type { RaceRunState } from '../racing/RaceRun';
-import { getRaceShortcut } from '../racing/RaceShortcut';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { ensureSceneRegistered } from '../scenes/SceneManifest';
@@ -60,16 +56,6 @@ interface GatewayState {
   insideWalkThrough: boolean;
 }
 
-interface RaceSceneRuntime extends Phaser.Scene {
-  runState: RaceRunState;
-}
-
-interface CrystalRacePresentationState {
-  scene: Phaser.Scene;
-  container: Phaser.GameObjects.Container;
-  shortcutNoteShown: boolean;
-}
-
 function requireEntrance<T extends { id: string }>(
   entrances: readonly T[],
   id: string,
@@ -96,8 +82,6 @@ const BROOK_WOODS_GATE_POSITION = CRYSTAL_BROOK_WOODS_THRESHOLD.position;
 const BROOK_WOODS_RETURN_POSITION = CRYSTAL_BROOK_WOODS_THRESHOLD.approach;
 const CRYSTAL_CASCADE_GATE_POSITION = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.position;
 const WOODS_ENTRANCE = WHISPERING_WOODS_MAP.entrances[0];
-const RACE_COURSE_START_X = 260;
-const RACE_GROUND_Y = 575;
 
 const R5_REGION_GATEWAYS: readonly RegionGatewayDefinition[] = [
   {
@@ -171,21 +155,14 @@ function findPlayer(scene: Phaser.Scene): Phaser.GameObjects.Sprite | null {
   return player instanceof Phaser.GameObjects.Sprite ? player : null;
 }
 
-function asRaceScene(scene: Phaser.Scene): RaceSceneRuntime {
-  return scene as unknown as RaceSceneRuntime;
-}
-
 export class R5RegionGatewayManager {
   private readonly states = new Map<string, GatewayState>();
-  private crystalRacePresentation: CrystalRacePresentationState | null = null;
 
   public constructor(private readonly game: Phaser.Game) {
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
   }
 
   private update(): void {
-    this.updateCrystalCascadeRace();
-
     for (const definition of R5_REGION_GATEWAYS) {
       const scene = this.game.scene.getScene(definition.sceneKey);
       if (!scene?.scene.isActive()) {
@@ -414,215 +391,6 @@ export class R5RegionGatewayManager {
       .setOrigin(0.5)
       .setDepth(80);
     scene.time.delayedCall(2600, () => note.destroy());
-  }
-
-  private updateCrystalCascadeRace(): void {
-    const raceScene = this.game.scene.getScene('RaceScene');
-    const crystalRaceActive =
-      raceScene?.scene.isActive() && getActiveRaceCourse().id === CRYSTAL_CASCADE_RACE_ID;
-
-    if (crystalRaceActive && raceScene) {
-      const presentation = this.ensureCrystalRacePresentation(raceScene);
-      const runtime = asRaceScene(raceScene);
-      const shortcut = getRaceShortcut(CRYSTAL_CASCADE_RACE_ID);
-      if (
-        shortcut &&
-        !presentation.shortcutNoteShown &&
-        runtime.runState?.usedShortcutIds.includes(shortcut.id)
-      ) {
-        presentation.shortcutNoteShown = true;
-        this.showShortcutFeedback(raceScene);
-      }
-      return;
-    }
-
-    this.clearCrystalRacePresentation();
-  }
-
-  private ensureCrystalRacePresentation(scene: Phaser.Scene): CrystalRacePresentationState {
-    if (
-      this.crystalRacePresentation?.scene === scene &&
-      this.crystalRacePresentation.container.active
-    ) {
-      return this.crystalRacePresentation;
-    }
-    this.clearCrystalRacePresentation();
-
-    const course = getActiveRaceCourse();
-    const worldWidth = course.length + 760;
-    const scenery: Phaser.GameObjects.GameObject[] = [];
-
-    const deepWater = scene.add.rectangle(worldWidth / 2, 650, worldWidth, 150, 0x3f9fb3, 0.86);
-    const current = scene.add.rectangle(worldWidth / 2, 590, worldWidth, 76, 0x8be5e7, 0.74);
-    const foam = scene.add.rectangle(worldWidth / 2, 552, worldWidth, 8, 0xe9ffff, 0.78);
-    scenery.push(deepWater, current, foam);
-
-    for (let x = 390, index = 0; x < worldWidth - 120; x += 260, index += 1) {
-      const arrow = scene.add
-        .text(x, 590 + (index % 2) * 14, index % 3 === 0 ? '◇  ➜' : '≈  ➜', {
-          color: index % 3 === 0 ? '#f2d8ff' : '#e8ffff',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '23px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5)
-        .setAlpha(0.72);
-      scenery.push(arrow);
-    }
-
-    for (const [index, x] of [480, 980, 1510, 2050, 3190, 3680].entries()) {
-      const crystal = scene.add
-        .text(x, index % 2 === 0 ? 490 : 675, index % 3 === 0 ? '💎' : '✦', {
-          color: '#e8ffff',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: index % 3 === 0 ? '38px' : '29px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5);
-      scenery.push(crystal);
-      scene.tweens.add({
-        targets: crystal,
-        alpha: { from: 0.42, to: 1 },
-        y: crystal.y - 8,
-        duration: 900 + index * 95,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.InOut',
-      });
-    }
-
-    for (const obstacle of course.obstacles) {
-      const x = RACE_COURSE_START_X + obstacle.progress;
-      if (obstacle.kind === 'log') {
-        scenery.push(
-          scene.add
-            .ellipse(x, RACE_GROUND_Y - 38, obstacle.width + 18, 30, 0x765641, 1)
-            .setStrokeStyle(4, 0xa47a58, 1),
-        );
-      } else {
-        for (const offset of [-38, -12, 14, 40]) {
-          scenery.push(
-            scene.add
-              .rectangle(
-                x + offset,
-                RACE_GROUND_Y - 54,
-                9,
-                obstacle.clearanceHeight + 22,
-                0x4c956f,
-                1,
-              )
-              .setAngle(offset / 8),
-          );
-        }
-      }
-    }
-
-    const shortcut = getRaceShortcut(course.id);
-    if (shortcut) {
-      const entryX = RACE_COURSE_START_X + shortcut.entryStartProgress;
-      const exitX = RACE_COURSE_START_X + shortcut.entryEndProgress + shortcut.progressSkip;
-      const prismLane = scene.add
-        .rectangle((entryX + exitX) / 2, 500, exitX - entryX, 56, 0xcbb2ff, 0.62)
-        .setStrokeStyle(5, 0xf5e9ff, 0.85)
-        .setAngle(-2);
-      const prismLabel = scene.add
-        .text(entryX + 90, 440, 'PRISM CURRENT ↗\nJump into the glowing stream!', {
-          color: '#4f4771',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '16px',
-          fontStyle: 'bold',
-          align: 'center',
-          backgroundColor: '#f5ecfff0',
-          padding: { x: 10, y: 6 },
-        })
-        .setOrigin(0.5);
-      scenery.push(prismLane, prismLabel);
-      for (let x = entryX + 45; x < exitX - 20; x += 92) {
-        scenery.push(
-          scene.add
-            .text(x, 500, '✦ ➜', {
-              color: '#fff5ff',
-              fontFamily: 'system-ui, sans-serif',
-              fontSize: '20px',
-              fontStyle: 'bold',
-            })
-            .setOrigin(0.5),
-        );
-      }
-    }
-
-    const startX = RACE_COURSE_START_X - 70;
-    const finishX = RACE_COURSE_START_X + course.length;
-    for (const [x, title] of [
-      [startX, 'CASCADE START'],
-      [finishX, 'CRYSTAL FINISH'],
-    ] as const) {
-      scenery.push(
-        scene.add.rectangle(x - 68, 446, 22, 210, 0x467f8a, 1),
-        scene.add.rectangle(x + 68, 446, 22, 210, 0x467f8a, 1),
-        scene.add.rectangle(x, 350, 178, 42, 0xbceff0, 1).setStrokeStyle(5, 0x7b83c9, 1),
-        scene.add
-          .text(x, 350, title, {
-            color: '#38545c',
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '17px',
-            fontStyle: 'bold',
-          })
-          .setOrigin(0.5),
-      );
-    }
-
-    const label = scene.add
-      .text(GAME_WIDTH - 22, 92, '💎 Crystal Brook • Crystal Cascade', {
-        color: '#31515c',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#e9ffffe8',
-        padding: { x: 11, y: 6 },
-      })
-      .setOrigin(1, 0)
-      .setScrollFactor(0);
-    scenery.push(label);
-
-    const container = scene.add
-      .container(0, 0, scenery)
-      .setName('crystal-cascade-course-presentation')
-      .setDepth(7);
-    label.setDepth(1);
-    this.crystalRacePresentation = {
-      scene,
-      container,
-      shortcutNoteShown: false,
-    };
-    return this.crystalRacePresentation;
-  }
-
-  private showShortcutFeedback(scene: Phaser.Scene): void {
-    const note = scene.add
-      .text(GAME_WIDTH / 2, 142, '✦ Prism Current! The shortcut carried you ahead! ✦', {
-        color: '#54436f',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        backgroundColor: '#f2e9fff2',
-        padding: { x: 13, y: 7 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(221);
-    scene.cameras.main.flash(170, 227, 208, 255, false);
-    scene.time.delayedCall(1800, () => note.destroy());
-  }
-
-  private clearCrystalRacePresentation(): void {
-    if (!this.crystalRacePresentation) {
-      return;
-    }
-    const { scene, container } = this.crystalRacePresentation;
-    scene.tweens.killTweensOf(container.getAll());
-    container.destroy(true);
-    this.crystalRacePresentation = null;
   }
 
   private clearState(id: string): void {
