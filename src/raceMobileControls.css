@@ -459,6 +459,7 @@
 
 #game-shell.rider-trail-controls-active {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
   place-items: stretch;
 }
@@ -469,8 +470,17 @@
   min-height: 0;
 }
 
+#game-shell:has(> .rider-trail-controls.is-riding) #game-container {
+  place-items: center;
+}
+
+#game-shell:has(> .rider-trail-controls.is-riding) #game-container canvas {
+  align-self: center;
+  margin: 0 auto !important;
+}
+
 @media (orientation: portrait) {
-  #game-shell.rider-trail-controls-active {
+  #game-shell.rider-trail-controls-active:not(:has(> .rider-trail-controls.is-riding)) {
     grid-template-rows: min(56.25vw, calc(100dvh - 145px)) auto;
     align-content: start;
   }
@@ -493,6 +503,42 @@
   background: linear-gradient(180deg, #fff2c0 0%, #ffd47e 56%, #e7aa49 100%);
 }
 
-.rider-trail-controls .rider-trail-hold {
+.race-mobile-controls.rider-trail-controls.is-riding {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: visible;
+  background: linear-gradient(180deg, #463056, #2b1e3b);
+}
+
+.rider-trail-pad {
+  display: grid;
+  width: min(48%, 192px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 10px);
+}
+
+.rider-trail-pad .race-mobile-button {
+  min-height: clamp(60px, 10dvh, 88px);
+  padding: 6px 3px;
+  border-radius: clamp(16px, 3vw, 24px);
+  font-size: clamp(14px, 2.3vw, 21px);
+  white-space: nowrap;
   touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.rider-trail-hold-label {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.7em;
+  font-weight: 700;
+}
+
+.rider-trail-controls .rider-trail-back {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  padding: 6px 14px;
+  border-radius: 18px;
 }

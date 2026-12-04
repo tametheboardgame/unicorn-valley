@@ -391,32 +391,73 @@ test('Just Games runs the Meadow trail and returns to the catalogue without writ
   expect(await readSave()).toBe(initialSave);
 });
 
-test.describe('phone trail controls', () => {
-  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+test.describe('forward trail touch controls', () => {
+  test.use({ hasTouch: true });
 
-  test('start, steer and hold Duck with native touch targets', async ({ page }) => {
+  for (const viewport of [
+    { width: 1024, height: 768 },
+    { width: 820, height: 1180 },
+    { width: 390, height: 844 },
+    { width: 568, height: 320 },
+  ]) {
+    test(`keeps the two thumb groups at the bottom corners at ${viewport.width} × ${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/?scene=rider-trial&diagnostics=1');
+      await page.locator('[data-rider-action="rider-start"]').tap();
+      const bounds = async (action: string) => {
+        const box = await page.locator(`[data-rider-action="rider-${action}"]`).boundingBox();
+        if (!box) throw new Error(`Missing visible trail control for ${action}`);
+        return box;
+      };
+      const [left, right, jump, duck, back] = await Promise.all(
+        ['left', 'right', 'jump', 'duck', 'home'].map(bounds),
+      );
+      for (const target of [left, right, jump, duck]) {
+        expect(target.width).toBeGreaterThanOrEqual(56);
+        expect(target.height).toBeGreaterThanOrEqual(60);
+        expect(viewport.height - target.y - target.height).toBeLessThanOrEqual(32);
+      }
+      expect(left.x).toBeLessThanOrEqual(24);
+      expect(right.x + right.width).toBeLessThan(viewport.width / 2);
+      expect(duck.x).toBeGreaterThan(viewport.width / 2);
+      expect(viewport.width - jump.x - jump.width).toBeLessThanOrEqual(24);
+      expect(back.y + back.height).toBeLessThan(left.y);
+    });
+  }
+
+  test('steers on touch-down while the other thumb holds Duck', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto('/?scene=rider-trial&diagnostics=1');
     const control = (name: string) => page.locator(`[data-rider-action="${name}"]`);
     await control('rider-start').tap();
-    for (const name of ['left', 'right', 'jump', 'duck']) {
-      const button = control(`rider-${name}`);
-      await expect(button).toBeVisible();
-      const bounds = await button.boundingBox();
-      expect(bounds?.width).toBeGreaterThanOrEqual(48);
-      expect(bounds?.height).toBeGreaterThanOrEqual(48);
-    }
-    await control('rider-right').tap();
-    const duck = await control('rider-duck').boundingBox();
-    expect(duck).not.toBeNull();
-    if (!duck) throw new Error('Duck control has no touch target');
+    const touchPoint = async (name: string, id: number) => {
+      const box = await control(name).boundingBox();
+      if (!box) throw new Error(`Missing visible trail control ${name}`);
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2, id };
+    };
+    const duck = await touchPoint('rider-duck', 1);
+    const right = await touchPoint('rider-right', 2);
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Input.dispatchTouchEvent', {
       type: 'touchStart',
-      touchPoints: [{ x: duck.x + duck.width / 2, y: duck.y + duck.height / 2 }],
+      touchPoints: [duck],
     });
     await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [duck, right] });
+    const riderX = async () => {
+      const { scenes } = await getDiagnosticSnapshot(page);
+      return scenes
+        .find(({ key }) => key === RIDER)
+        ?.objects.find(({ name }) => name === 'rider-unicorn')?.x;
+    };
+    await expect.poll(riderX).toBeCloseTo(916.67, 0);
+    expect(await visibleRiderObject(page, 'rider-ducking')).toBe(true);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
     await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(false);
+    await control('rider-left').tap();
+    await expect.poll(riderX).toBeCloseTo(640, 0);
     await control('rider-home').tap();
     await expect(page.getByRole('region', { name: 'Trail controls' })).toHaveCount(0);
   });

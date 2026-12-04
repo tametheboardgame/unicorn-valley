@@ -39,3 +39,11 @@ Playwright exercises the full replay, the opened countdown, fresh RUN and JUMP i
 The [targeted browser run for #359](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46592104538/job/142452513609) recorded the full-height play area before the touch deck activated and the deck position afterwards. Its failure screenshot shows the deck below Nova's tutorial track once the layout is active.
 
 The browser check now waits for the active touch layout and reads both bounds in a single browser task. It still checks that both surfaces have visible height, that the play area clips overflow and that the deck starts below it. The six Chromium touch checks passed, covering Nova, both orientations, retry, pause and hybrid touch. Formatting, changed-file lint, TypeScript and project-state validation also passed.
+
+## Meadow Ribbon Trail tablet playtest, 4 December 2026
+
+A tablet playtest found that riding was difficult with thumbs resting at the bottom corners. On the live build at 1024 × 768, the left arrow began 209 CSS pixels from the edge and all four riding buttons were 48 pixels high. At 820 × 1180 the row sat halfway down the display.
+
+- Put Left and Right at the bottom left and Duck and Jump at the bottom right, with Jump nearest the corner. Move Back to the top left. The four riding targets are at least 60 CSS pixels tall and the course view sits above them.
+- Steer and jump as soon as the thumb touches. Duck stays held until that touch ends or is cancelled, including while the other thumb steers. The same controls apply to both rider trails and to Adventure and Just Games.
+- Browser coverage checks both tablet orientations, portrait and short landscape phones, simultaneous steering and Duck, cancellation and return. Hands-on tablet acceptance is the next gate.
