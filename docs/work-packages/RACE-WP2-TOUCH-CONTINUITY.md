@@ -8,7 +8,7 @@ parallel_safe: true
 human_gate: race-controls-tablet-and-release
 mini_game_platform_impact: changed - rainbow-run-racing
 test_impact_stage: reviewed
-test_impact_scope: Touch input lifecycle across race replay and pause/resume after viewport rotation
+test_impact_scope: Touch lifecycle across race replay and rotation, plus the shared rider trail touch layout
 ---
 
 # RACE-WP2 - Touch controls after race replay and rotation
@@ -46,4 +46,10 @@ A tablet playtest found that riding was difficult with thumbs resting at the bot
 
 - Put Left and Right at the bottom left and Duck and Jump at the bottom right, with Jump nearest the corner. Move Back to the top left. The four riding targets are at least 60 CSS pixels tall and the course view sits above them.
 - Steer and jump as soon as the thumb touches. Duck stays held until that touch ends or is cancelled, including while the other thumb steers. The same controls apply to both rider trails and to Adventure and Just Games.
-- Browser coverage checks both tablet orientations, portrait and short landscape phones, simultaneous steering and Duck, cancellation and return. Hands-on tablet acceptance is the next gate.
+- All 15 trail browser checks passed on the approved preview source. Coverage includes both tablet orientations, portrait and short landscape phones, simultaneous steering and Duck, cancellation and return. A touch-only run on the hosted preview collected all four Meadow sparkles and returned to the title.
+
+### Shared controls for future trails
+
+All forward-riding trail races run through `RiderTrialScene` and use `RiderTrailTouchControls` on touch devices, from both Adventure and Just Games. Add new routes as course data to the shared rider scene and use its control layout. Check both tablet orientations and simultaneous steering and Duck as part of accepting each new trail.
+
+David approved the control preview and authorised merge and production deployment after qualification on 4 December 2026. The physical tablet playtest follows deployment. PR #364 carries the release evidence for this follow-up. The World integration checkpoint #354 owns the stream and global state reconciliation.
