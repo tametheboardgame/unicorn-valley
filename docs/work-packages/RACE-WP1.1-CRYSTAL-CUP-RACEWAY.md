@@ -1,7 +1,7 @@
 ---
 id: RACE-WP1.1
 title: Crystal Cup Raceway hub polish
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [RACE-WP2.1]
 parallel_safe: false
@@ -36,4 +36,7 @@ Give the existing Crystal Cup Raceway a distinct Crystal Brook plaza with four c
 
 - On 5 December 2026 David accepted the visual direction subject to removing Crystal Cascade’s duplicate signage and title, and requested the final release review. Full qualification and production approval are separate steps.
 - Review normal qualification and archived Shoreline records, Adventure and practice save boundaries, the course results and trophy award, and returns from the race, trail and clubhouse. The unlocked playtest is maintained on a separate branch.
-- Update the World stream record and release evidence in integration checkpoint #354 after any merge. The remaining regional Cups and Valley Grand Final are future work.
+- David authorised merge and production deployment on 5 December 2026. [PR #362](https://github.com/tametheboardgame/unicorn-valley/pull/362) merged at `bb9369c8fc6591b07d5b49895af70c55cc191be3` after [CI #47507330767](https://github.com/tametheboardgame/unicorn-valley/actions/runs/47507330767) passed on exact head `fedd4dacbe9571948b5602327f9ef334dd27b793`.
+- The [live site](https://unicorn-valley.pages.dev/) served the assets from the [verified deployment](https://a12269d4.unicorn-valley.pages.dev). Fresh Adventure startup, save, reload and Continue passed. The Raceway showed the normal unlock clues and Crystal Cascade displayed a single title and pair of arches.
+- An isolated qualified save entered Grotto Glow Sprint from the clubhouse board, finished, saved a time and Cup points, returned to the Grotto gate and retained the result after reload and Continue.
+- Integration checkpoint #354 records the World hand-off. The remaining regional Cups and Valley Grand Final are future work.

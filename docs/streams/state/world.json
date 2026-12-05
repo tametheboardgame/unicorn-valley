@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "R6.5-WP19H6.9C23",
-  "workPackagePath": "docs/work-packages/R6.5-WP19H6.9C17-C24-CRYSTALARIUM-ILLUSTRATED-REDESIGN-ROADMAP.md",
-  "branch": "agent/world-c23c-crystalarium-zoom-accessibility",
-  "prNumber": 346,
-  "baseMainSha": "e8b8383dc874f06314d52060ae48e43c1a8a47f8",
-  "updatedOn": "2026-11-30",
-  "note": "C23B merged in PR #344 at 1d8398035ec6a960a30e2b17d7ebbc2cd95fd49e after full CI #41647612081 attempt 2. David accepted the C23C tablet preview at dd11ab08404485c356b170be6d93e8eecf848a28 on 30 November 2026 for Gate G. CI #46419876303 passed for d0db671, which is superseded by the narrow Storage clipping correction. PR #346 requires fresh qualification. C24 extended play and release hardening follow C23C integration."
+  "status": "unclaimed",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
+  "updatedOn": "2026-12-05",
+  "note": "Crystal Cup Raceway merged through PR #362 at bb9369c8fc6591b07d5b49895af70c55cc191be3 after protected CI #47507330767 passed on fedd4dac. David approved production deployment on 5 December 2026 and the live build was verified. C23C is integrated through PR #346. C24 extended play and release hardening, tracked in issue #355, are the next Crystalarium work."
 }

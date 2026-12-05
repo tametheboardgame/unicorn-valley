@@ -3,14 +3,14 @@
   "template_initialised": true,
   "project_id": "unicorn-valley",
   "display_name": "Unicorn Valley",
-  "phase": "R6.5 - Existing-game completion and progression audit, C23B integrated",
+  "phase": "R6.5 - Existing-game progression audit, Crystal Cup Raceway and C23C integrated, C24 next",
   "current_work_package": "R6.5-WP19-PROGRESSION-AUDIT",
   "current_work_package_path": "docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md",
   "status": "in_progress",
   "autonomy_state": "green",
   "agent_state": "active",
   "branch": "main",
-  "latest_commit": "1d8398035ec6a960a30e2b17d7ebbc2cd95fd49e",
+  "latest_commit": "bb9369c8fc6591b07d5b49895af70c55cc191be3",
   "ci_state": "passing",
   "technical_validation_state": "passing",
   "human_acceptance_state": "pending",
@@ -21,6 +21,6 @@
   "night_shift_state": "not_configured",
   "chat_disposition": "keep",
   "delivery_mode": "pr_required",
-  "last_activity_at": "2026-11-30",
-  "updated_at": "2026-11-30"
+  "last_activity_at": "2026-12-05",
+  "updated_at": "2026-12-05"
 }
