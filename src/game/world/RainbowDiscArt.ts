@@ -84,9 +84,8 @@ export function resolveRainbowDiscHornCatchPoint(
         : appearance.hornStyle === 'crystal' || appearance.hornStyle === 'moon'
           ? -85
           : -88;
-  const [textureX, textureY] = getPaintedUnicornArt(sprite.scene)?.getPaintedUnicornHornAnchor(
-    sprite.texture,
-  ) ?? [
+  const painter = sprite.scene ? getPaintedUnicornArt(sprite.scene) : undefined;
+  const [textureX, textureY] = painter?.getPaintedUnicornHornAnchor(sprite.texture) ?? [
     SUPPORTING_RESIDENT_ART_LAYOUT.drawX + 78 * SUPPORTING_RESIDENT_ART_LAYOUT.drawScale,
     SUPPORTING_RESIDENT_ART_LAYOUT.drawY +
       (tipOffset + 10) * SUPPORTING_RESIDENT_ART_LAYOUT.drawScale,
