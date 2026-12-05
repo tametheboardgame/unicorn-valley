@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { getPaintedUnicornArt, preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
   ACCESSORIES,
   BODY_COLOURS,
@@ -42,6 +43,7 @@ const RANDOM_NAMES = [
   'Rosie',
   'Skydrop',
 ];
+const PAINTED_PREVIEW_KEY = 'painted-creator-preview';
 const NAME_INPUT_X = 325;
 const NAME_INPUT_Y = 140;
 const NAME_INPUT_WIDTH = 300;
@@ -51,6 +53,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
   private save: SaveGame | null = null;
   private draft = new CreatorDraft(DEFAULT_UNICORN_APPEARANCE, false);
   private preview: Phaser.GameObjects.Graphics | null = null;
+  private paintedPreview: Phaser.GameObjects.Image | null = null;
   private nameInput: HTMLInputElement | null = null;
   private statusText: Phaser.GameObjects.Text | null = null;
   private profileLabel: Phaser.GameObjects.Text | null = null;
@@ -62,6 +65,10 @@ export class UnicornCreatorScene extends Phaser.Scene {
 
   public constructor() {
     super('UnicornCreatorScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(): void {
@@ -206,7 +213,17 @@ export class UnicornCreatorScene extends Phaser.Scene {
     this.createSectionPill(724, 326, 140, 'HAIR & TAIL');
     this.createSectionPill(742, 532, 176, 'MAGIC DETAILS');
 
-    this.preview = this.add.graphics().setDepth(6);
+    const art = getPaintedUnicornArt(this);
+    if (art) {
+      art.paintUnicornTexture(this, PAINTED_PREVIEW_KEY, this.draft.appearance, 'idle', 2);
+      this.paintedPreview = this.add
+        .image(325, 375, PAINTED_PREVIEW_KEY)
+        .setDisplaySize(450, 372)
+        .setName('painted-unicorn-preview')
+        .setDepth(6);
+    } else {
+      this.preview = this.add.graphics().setDepth(6);
+    }
     this.createNameInput(unicornName);
     this.createRenameButton();
 
@@ -295,6 +312,8 @@ export class UnicornCreatorScene extends Phaser.Scene {
       this.nameInput = null;
       this.input.keyboard?.enableGlobalCapture();
       this.preview = null;
+      this.paintedPreview = null;
+      if (this.textures.exists(PAINTED_PREVIEW_KEY)) this.textures.remove(PAINTED_PREVIEW_KEY);
       this.statusText = null;
       this.valueLabels.clear();
       this.swatchOutlines.clear();
@@ -694,21 +713,25 @@ export class UnicornCreatorScene extends Phaser.Scene {
   }
 
   private redraw(): void {
-    if (!this.preview) {
-      return;
+    if (this.paintedPreview) {
+      getPaintedUnicornArt(this)?.paintUnicornTexture(
+        this,
+        PAINTED_PREVIEW_KEY,
+        this.draft.appearance,
+        'idle',
+        2,
+      );
+    } else if (this.preview) {
+      this.preview.clear();
+      this.preview.setPosition(0, 0).setScale(1);
+      drawUnicornAppearance(this.preview, 0, 0, this.draft.appearance, 1);
+      fitUnicornArtwork(
+        this.preview,
+        unicornAppearanceBounds(),
+        { x: 108, y: 205, width: 434, height: 344 },
+        2.05,
+      );
     }
-
-    this.preview.clear();
-    this.preview.setPosition(0, 0).setScale(1);
-    drawUnicornAppearance(this.preview, 0, 0, this.draft.appearance, 1);
-    // Fit the complete drawn silhouette, including long tails, horns, accessories
-    // and strokes, inside the space between the name row and action buttons.
-    fitUnicornArtwork(
-      this.preview,
-      unicornAppearanceBounds(),
-      { x: 108, y: 205, width: 434, height: 344 },
-      2.05,
-    );
 
     for (const [key, outlines] of this.swatchOutlines) {
       const currentValue = this.draft.appearance[key as keyof UnicornAppearance];
