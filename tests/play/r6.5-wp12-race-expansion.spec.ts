@@ -251,12 +251,12 @@ test('Nova uses her full-size racing sprite in every regular race', async ({ pag
       };
     };
     const idle = await getRacers();
-    expect(idle.nova?.textureKey, name).toBe('nova-modern:race:idle');
+    expect(idle.nova?.textureKey, name).toBe('painted-racer:nova');
     expect(idle.label?.text, name).toBe('Nova');
     await waitForRegularRaceStart(page);
     await expect
       .poll(async () => (await getRacers()).nova?.textureKey, { message: name })
-      .toMatch(/^nova-modern:race:gallop-/);
+      .toMatch(/^painted-racer:nova--gallop-[ab]$/);
     const { nova, player } = await getRacers();
     expect(nova?.displayWidth, name).toBe(idle.nova?.displayWidth);
     expect(nova?.displayHeight, name).toBe(idle.nova?.displayHeight);
@@ -418,15 +418,18 @@ test('Mooncap Trail records a finish and returns to Whispering Woods', async ({ 
   expect(saved.inventory.itemQuantities[MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID]).toBe(1);
 });
 
-test('Crystal Raceway gives each rival one spot and shows their portrait when they talk', async ({
+test('Crystal Raceway gives each host one spot and shows their portrait when they talk', async ({
   page,
 }) => {
   const hub = 'CrystalCupEntryScene';
-  const rivalNames = async () =>
-    (await sceneSnapshot(page, hub)).objects
-      .filter(({ name, visible }) => visible && name.startsWith('crystal-cup-hub:racer:'))
+  const hostNames = async () => {
+    const { objects } = await sceneSnapshot(page, hub);
+    expect(objects.some(({ name }) => /:(clover|breeze)$/.test(name))).toBe(false);
+    return objects
+      .filter(({ name, visible }) => visible && name.startsWith('crystal-cup-hub:host:'))
       .map(({ name }) => name);
-  const talkTo = async (name: 'Clover' | 'Breeze', position: { x: number; y: number }) => {
+  };
+  const talkTo = async (name: 'Facet' | 'Glint', position: { x: number; y: number }) => {
     await movePlayer(page, hub, position.x, position.y);
     await expect
       .poll(
@@ -443,9 +446,13 @@ test('Crystal Raceway gives each rival one spot and shows their portrait when th
     const portrait = objects.find(
       ({ name }) => name === `dialogue-production-portrait-resident:${id}`,
     );
-    const rival = objects.find(({ name }) => name === `crystal-cup-hub:racer:racer:${id}`);
-    expect(portrait?.textureKey).toBe(`supporting-resident:resident:${id}:idle`);
-    expect(portrait?.textureKey).toBe(rival?.textureKey);
+    const host = objects.find(({ name }) => name === `crystal-cup-hub:host:resident:${id}`);
+    expect(host?.textureKey).toBe(`supporting-resident:resident:${id}:idle`);
+    expect(host?.displayHeight).toBeCloseTo(
+      objects.find(({ name }) => name === 'world-player-unicorn')?.displayHeight ?? 0,
+      0,
+    );
+    expect(portrait?.textureKey).toBe(`dialogue-head:${host?.textureKey}`);
     expect(
       objects.find(({ name }) => name === 'dialogue-production-portrait-fallback')?.visible,
     ).toBe(false);
@@ -454,20 +461,20 @@ test('Crystal Raceway gives each rival one spot and shows their portrait when th
 
   await waitForDiagnostics(page);
   await startScene(page, hub);
-  await expect.poll(rivalNames).toEqual(['crystal-cup-hub:racer:racer:clover']);
-  await talkTo('Clover', CRYSTAL_CUP_HUB_LAYOUT.clover);
+  await expect.poll(hostNames).toEqual(['crystal-cup-hub:host:resident:facet']);
+  await talkTo('Facet', CRYSTAL_CUP_HUB_LAYOUT.host);
 
   const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach;
   await movePlayer(page, hub, x, y);
   await waitForNamedObject(page, hub, 'exploration-interaction-prompt');
   await page.keyboard.press('KeyE', { delay: 120 });
   await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
-  await expect.poll(rivalNames).toEqual(['crystal-cup-hub:racer:racer:breeze']);
-  await talkTo('Breeze', CRYSTAL_CUP_CLUBHOUSE.breeze);
+  await expect.poll(hostNames).toEqual(['crystal-cup-hub:host:resident:glint']);
+  await talkTo('Glint', CRYSTAL_CUP_CLUBHOUSE.host);
 
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
-  await expect.poll(rivalNames).toEqual(['crystal-cup-hub:racer:racer:clover']);
+  await expect.poll(hostNames).toEqual(['crystal-cup-hub:host:resident:facet']);
 });
 
 test('Crystal Cup shows its own gates and opens once both Meadow races are finished', async ({

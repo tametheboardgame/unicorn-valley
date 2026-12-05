@@ -14,11 +14,17 @@ describe('explorationSpeedMultiplier', () => {
     clearExplorationSnackBoost();
   });
 
-  it('uses the locked 1.6x multiplier in outdoor exploration regions', () => {
+  it('uses the locked 1.6x multiplier in outdoor exploration regions and race hubs', () => {
     expect(explorationSpeedMultiplier('RainbowMeadowScene', true)).toBe(
       EXPLORATION_GALLOP_MULTIPLIER,
     );
     expect(explorationSpeedMultiplier('StarlightBeachScene', true)).toBe(
+      EXPLORATION_GALLOP_MULTIPLIER,
+    );
+    expect(explorationSpeedMultiplier('RainbowRunEntryScene', true)).toBe(
+      EXPLORATION_GALLOP_MULTIPLIER,
+    );
+    expect(explorationSpeedMultiplier('CrystalCupEntryScene', true)).toBe(
       EXPLORATION_GALLOP_MULTIPLIER,
     );
     expect(EXPLORATION_GALLOP_MULTIPLIER).toBe(1.6);
@@ -43,6 +49,7 @@ describe('explorationSpeedMultiplier', () => {
       EXPLORATION_GALLOP_MULTIPLIER,
     );
     expect(explorationSpeedMultiplier('CottageInteriorScene', false, now)).toBe(1);
+    expect(explorationSpeedMultiplier('RainbowRunEntryScene', false, now)).toBe(1);
     expect(explorationSpeedMultiplier('MoonflowerGladeScene', false, expiresAt)).toBe(1);
   });
 });

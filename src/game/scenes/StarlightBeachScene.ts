@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { STARLIGHT_BEACH_REGION_DISCOVERY_ID } from '../../content/r65StarlightBeach';
 import type { DiscoveryId } from '../../content/contentTypes';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
@@ -38,6 +39,10 @@ export class StarlightBeachScene extends Phaser.Scene {
     super('StarlightBeachScene');
   }
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   public create(): void {
     this.createEnvironment();
     this.ensureCollisionTexture();
@@ -63,7 +68,7 @@ export class StarlightBeachScene extends Phaser.Scene {
 
     const blockers = this.createCollisionMap();
     this.player = new PlayerEntity(this, map.playerSpawn.x, map.playerSpawn.y, PLAYER_TEXTURE_KEY);
-    this.player.sprite.setDisplaySize(112, 92);
+    this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, blockers);
 
     this.pointerInput = new PointerTouchInputAdapter();

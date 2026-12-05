@@ -8,11 +8,14 @@ import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
 } from '../world/CrystalBrookMap';
 import { RAINBOW_MEADOW_MAP } from '../world/RainbowMeadowMap';
+import { R6_RACE_HUB_RESIDENTS } from './R6RaceHubResidents';
 import {
   R6_AMBIENT_RESIDENT_PLACEMENTS,
   R6_SMALL_WORLD_INTERACTIONS,
   R6_SUPPORTING_RESIDENTS,
 } from './R6SupportingResidentContent';
+import { R6_AMBIENT_RESIDENT_STORY_ANCHORS } from './R6SupportingResidentStateContent';
+import { VILLAGE_INTERIOR_RESIDENT_ASSIGNMENTS } from './VillageInteriorOccupancy';
 
 function requirePlacement(residentId: string, sceneKey: string) {
   const placement = R6_AMBIENT_RESIDENT_PLACEMENTS.find(
@@ -167,6 +170,21 @@ describe('R6.5 H3.10 playground life', () => {
 });
 
 describe('R6.5 H4.10 Rainbow Meadow resident life', () => {
+  it('assigns each race hub host to one spot, outside the Meadow and Village routines', () => {
+    const hosts = Object.values(R6_RACE_HUB_RESIDENTS).flatMap((hub) => Object.values(hub));
+    const hostIds = hosts.map(({ id }) => id);
+    expect(new Set(hostIds).size).toBe(4);
+    const otherPlacements = [
+      ...R6_AMBIENT_RESIDENT_PLACEMENTS,
+      ...R6_AMBIENT_RESIDENT_STORY_ANCHORS,
+      ...VILLAGE_INTERIOR_RESIDENT_ASSIGNMENTS,
+    ];
+    for (const id of hostIds) {
+      expect(R6_SUPPORTING_RESIDENTS.filter((resident) => resident.id === id)).toHaveLength(1);
+      expect(otherPlacements.some(({ residentId }) => residentId === id)).toBe(false);
+    }
+  });
+
   it('keeps the named Meadow routines in purposeful, collision-clear pockets', () => {
     for (const residentId of [
       'resident:clover',

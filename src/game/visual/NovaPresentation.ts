@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import type { UnicornAppearance } from '../player/UnicornAppearance';
 import {
   drawUnicornAppearance,
@@ -105,6 +106,14 @@ function ensureNovaTexture(
   if (scene.textures.exists(key)) {
     return key;
   }
+
+  if (
+    getPaintedUnicornArt(scene)?.ensurePaintedUnicornPose(scene, key, NOVA_APPEARANCE, pose, {
+      ...layout,
+      palette: NOVA_PALETTE,
+    })
+  )
+    return key;
 
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   drawUnicornAppearance(
