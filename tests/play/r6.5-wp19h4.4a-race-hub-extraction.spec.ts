@@ -25,7 +25,11 @@ import {
   RAINBOW_RUN_HUB_LAYOUT,
   RAINBOW_RUN_HUB_LOCATION_ID,
 } from '../../src/game/world/RainbowRunHubMap';
-import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
+import {
+  clickNamedObject,
+  waitForNamedObject,
+  waitForReadySceneSnapshot,
+} from '../support/browserDiagnostics';
 
 const PLAYER_NAME = 'world-player-unicorn';
 
@@ -342,13 +346,14 @@ test('an eligible Crystal Cup save can exit, finish and return from Crystal Casc
   const start = CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach;
   await positionPlayer(page, hub, start.x, start.y);
   await page.keyboard.press('KeyE', { delay: 120 });
-  await waitForScene(page, 'RaceScene');
-  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
-  expect(await sceneObjects(page, 'RaceScene')).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({ text: expect.stringContaining('Crystal Cascade') }),
-    ]),
-  );
+  const race = await waitForReadySceneSnapshot(page, 'RaceScene', 'race-assistance-control');
+  const labels = race.objects.filter(({ visible }) => visible).map(({ text }) => text);
+  expect(labels.filter((text) => text?.includes('Crystal Cascade'))).toEqual([
+    'Rainbow Run • Crystal Cascade',
+  ]);
+  expect(labels.filter((text) => text?.endsWith('START'))).toEqual(['START']);
+  expect(labels.filter((text) => text?.match(/FINISH!?$/))).toEqual(['FINISH!']);
+  expect(labels.some((text) => text?.includes('PRISM CURRENT'))).toBe(true);
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForScene(page, hub);
   await waitForNamedObject(page, hub, PLAYER_NAME);

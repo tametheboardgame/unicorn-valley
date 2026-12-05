@@ -50,7 +50,7 @@ David accepted the racing presentation and approved merging the combined build a
 ## Crystal Cup Raceway follow-up
 
 - Give the existing hub a Crystal Brook identity with a clear arrival path, distinct course arches, a clubhouse and its Cup board and trophy. Reuse the existing race gate, interaction feedback, Cup scoring and input contracts. Keep the existing gates, course identifiers, unlock rules, Adventure checkpoint and return positions playable throughout the redesign.
-- Start from the verified merge of this racing release. The proposed new regional courses and four-Cup finale remain separately scoped.
+- The [Crystal Cup Raceway follow-up](RACE-WP1.1-CRYSTAL-CUP-RACEWAY.md) brings Grotto Glow Sprint into the Crystal Cup. The remaining regional courses and four-Cup finale retain their separate scope.
 
 ## Four-Cup progression proposal
 

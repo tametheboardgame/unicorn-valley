@@ -7,8 +7,8 @@ depends_on: [RACE-WP2.1]
 parallel_safe: false
 human_gate: crystal-raceway-hub-preview
 mini_game_platform_impact: changed - rainbow-run-racing
-test_impact_stage: provisional
-test_impact_scope: Crystal Cup Raceway arrival, clubhouse, course wayfinding, save and return routes
+test_impact_stage: reviewed
+test_impact_scope: Crystal Cup Raceway arrival, clubhouse, course wayfinding and presentation, scoring, saves, touch input and return routes
 ---
 
 # Crystal Cup Raceway hub polish
@@ -21,6 +21,8 @@ Give the existing Crystal Cup Raceway a distinct Crystal Brook plaza with four c
 - Use the shared exploration header and portrait controls in the Raceway and its clubhouse.
 - Score Crystal Cascade, Mooncap Trail, Grotto Glow Sprint and Crystal Lantern Trail. The Grotto adds a side-on race with crystal hurdles, glowstream boosts and its own ribbons. Shoreline Surge stays at Starlight Beach and in Just Games, with its existing race records. Use the shared gate, Cup board, trophy and return code.
 - Show the saved coat and mane colours in both riding trails. Keep longer race return labels inside their results buttons.
+- Crystal Cascade uses the shared start and finish arches and the race HUD title. Its water scenery and Prism Current shortcut use the course presentation layer.
+- A failed regular race save keeps the finish time and return controls available and explains that the result could not be saved. Award Cup trophies and show the ceremony after a successful write.
 - Keep the clubhouse frontage and gates visually distinct through the Crystal Brook palette and crystal shapes. Keep the door and windows clear under the roof. Place the board and trophy so the player remains visible as they approach.
 - Reuse the existing race rivals and interaction patterns. Clover stays in the plaza and Breeze stays in the clubhouse. Their conversations use their canonical resident portraits. Keep the short dialogue friendly and make the Cup board easy to find from the entrance.
 
@@ -29,3 +31,9 @@ Give the existing Crystal Cup Raceway a distinct Crystal Brook plaza with four c
 - Follow Continue from Crystal Brook, enter the Raceway, enter the clubhouse, open the Cup board, launch a regular race and a rider trail, and confirm both return to their outdoor gates.
 - Check a fresh save and a qualified save for correct clues, Cup availability and continued saved progress. Check the Brook round trip, clubhouse exit and Continue from an interior visit.
 - Check touch and keyboard on desktop, landscape tablet and phone. Check that the three established Crystal Raceway browser specs still cover its scene, gate unlocks and save paths.
+
+## Release review
+
+- On 5 December 2026 David accepted the visual direction subject to removing Crystal Cascade’s duplicate signage and title, and requested the final release review. Full qualification and production approval are separate steps.
+- Review normal qualification and archived Shoreline records, Adventure and practice save boundaries, the course results and trophy award, and returns from the race, trail and clubhouse. The unlocked playtest is maintained on a separate branch.
+- Update the World stream record and release evidence in integration checkpoint #354 after any merge. The remaining regional Cups and Valley Grand Final are future work.
