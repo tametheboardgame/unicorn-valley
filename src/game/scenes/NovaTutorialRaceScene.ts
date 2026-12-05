@@ -7,7 +7,7 @@ import { gameEventBus } from '../events/GameEventBus';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
-import { parseUnicornAppearance } from '../player/UnicornAppearance';
+import { normaliseUnicornName, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import type { UnicornProductionPose } from '../player/UnicornProductionArt';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
@@ -68,6 +68,7 @@ import {
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { ensureNovaRaceTexture, NOVA_RACE_TINT } from '../visual/NovaPresentation';
 import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
 import {
@@ -166,6 +167,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
       .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
       .setDepth(raceRacerDepth(0));
+    followUnicornNameTag(this.player, normaliseUnicornName(save.profile.name ?? ''), 0xffdb84);
     this.nova = this.add
       .sprite(
         COURSE_START_X - 20,

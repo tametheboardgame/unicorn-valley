@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 export interface DiagnosticObjectSnapshot {
   name: string;
   text?: string | null;
+  textureKey?: string | null;
   visible: boolean;
   interactive: boolean;
   x: number;

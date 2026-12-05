@@ -6,6 +6,7 @@ import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { consumeWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
 import { getPaintedUnicornArt } from './PaintedUnicornRuntime';
+import { normaliseUnicornName } from './UnicornAppearance';
 import {
   frameRateAdjustedMovementResponse,
   type PlayerFacing,
@@ -52,8 +53,8 @@ export class PlayerEntity {
     body.setSize(PLAYER_BODY_WIDTH, PLAYER_BODY_HEIGHT, true);
 
     this.setFacing(consumeWorldArrivalFacing(scene.scene.key) ?? 'down');
-    const name = getBrowserSaveService().load()?.profile.name;
-    if (name) followUnicornNameTag(this.sprite, name, 0xffdb84);
+    const name = normaliseUnicornName(getBrowserSaveService().load()?.profile.name ?? '');
+    followUnicornNameTag(this.sprite, name, 0xffdb84);
   }
 
   public setDisplaySize(width: number, height: number, presentationScale = 1): void {

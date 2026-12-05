@@ -7,7 +7,11 @@ import {
   colourValue,
   type UnicornAppearance,
 } from './UnicornAppearance';
-import { PAINTED_PROFILE_ATLAS_KEY, PAINTED_UNICORN_ATLAS_KEY } from './PaintedUnicornRuntime';
+import {
+  PAINTED_PROFILE_ATLAS_KEY,
+  PAINTED_TRAIL_BODY_KEY,
+  PAINTED_UNICORN_ATLAS_KEY,
+} from './PaintedUnicornRuntime';
 import atlas from './PaintedUnicornAtlas.json';
 import type { UnicornAppearancePalette, UnicornComponent } from './UnicornAppearanceRenderer';
 import {
@@ -29,6 +33,8 @@ interface PaintedDetails {
 
 const WIDTH = 244;
 const HEIGHT = 202;
+const TRAIL_HOOF_Y = 194;
+export const PAINTED_TRAIL_HOOF_ORIGIN = TRAIL_HOOF_Y / HEIGHT;
 const PROFILE_DETAILS = { glasses: [2, 2, 194, 69], crown: [200, 2, 128, 72] } as const;
 const LENS_CENTRES = {
   idle: [164.6, 65.1],
@@ -134,6 +140,7 @@ function createTintedPart(
   layer: 'body' | 'hair',
   colour: number,
   eyeColour?: number,
+  bounds = rect(part),
 ): HTMLCanvasElement {
   let cache = atlasTints.get(source);
   if (!cache) {
@@ -144,7 +151,7 @@ function createTintedPart(
   const cached = cache.tinted.get(key);
   if (cached) return cached;
 
-  const [x, y, width, height] = rect(part);
+  const [x, y, width, height] = bounds;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -263,16 +270,31 @@ function paint(
   ctx.imageSmoothingQuality = 'high';
 
   if (view === 'rear') {
-    const body = createTintedPart(source, 'rear', 'body', coat);
-    const hair = createTintedPart(source, mane.part, 'hair', maneColour);
-    part(horn, 112 - hornWidth * 0.25, 66 - hornHeight, hornWidth, hornHeight);
-    ctx.drawImage(body, 61, 30, 122, 159);
-    if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
-      paintNeckband(ctx, accessory, 102, 135, 39);
+    const fullBody = getAtlasSource(scene, PAINTED_TRAIL_BODY_KEY);
+    if (!fullBody) {
+      ctx.restore();
+      return null;
     }
-    ctx.drawImage(hair, 127 - mane.width * 0.87, 61, mane.width * 1.12, mane.height * 1.18);
-    if (accessory === 'flower' || accessory === 'bow') part(accessory, 119, 63, 26, 21);
-    if (accessory === 'crown') part('crown', 103, 53, 36, 21);
+    const body = createTintedPart(fullBody, 'rear', 'body', coat, undefined, [
+      0,
+      0,
+      fullBody.width,
+      fullBody.height,
+    ]);
+    const hair = createTintedPart(source, mane.part, 'hair', maneColour);
+    const tail = TAILS[appearance.tailStyle];
+    const tailArt = createTintedPart(source, tail.part, 'hair', tailColour);
+    const rearHornHeight = hornHeight * 0.72;
+    part(horn, 116 - hornWidth * 0.27, 42 - rearHornHeight, hornWidth * 0.72, rearHornHeight);
+    ctx.drawImage(body, 75, 20, 94, TRAIL_HOOF_Y - 20);
+    paintMark(ctx, appearance.marking, appearance.markingColour, [145, 123]);
+    ctx.drawImage(tailArt, 122 - tail.width * 0.4, 111, tail.width * 0.66, tail.height * 0.79);
+    if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
+      paintNeckband(ctx, accessory, 107, 78, 29);
+    }
+    ctx.drawImage(hair, 128 - mane.width * 0.58, 41, mane.width * 0.72, mane.height * 0.77);
+    if (accessory === 'flower' || accessory === 'bow') part(accessory, 122, 43, 19, 16);
+    if (accessory === 'crown') part('crown', 106, 35, 31, 17);
     ctx.restore();
     return null;
   }

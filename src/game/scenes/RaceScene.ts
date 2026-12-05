@@ -15,7 +15,11 @@ import {
 } from '../minigames/MiniGameSession';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
-import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
+import {
+  DEFAULT_UNICORN_APPEARANCE,
+  normaliseUnicornName,
+  parseUnicornAppearance,
+} from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getUnicornProductionTextureKey } from '../player/UnicornProductionArt';
 import {
@@ -94,6 +98,7 @@ import {
 } from '../racing/RaceRun';
 import { getRaceScenery } from '../racing/RaceScenery';
 import { recordCupRace } from '../racing/RainbowCupPoints';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveWriteStatus } from '../save/SaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
@@ -205,6 +210,7 @@ export class RaceScene extends Phaser.Scene {
       .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
       .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
       .setDepth(raceRacerDepth(0));
+    followUnicornNameTag(this.player, normaliseUnicornName(save?.profile.name ?? ''), 0xffdb84);
     this.createNpcRacers();
 
     this.pointerInput = new PointerTouchInputAdapter();
