@@ -251,7 +251,8 @@ function paint(
   }
   if (accessory === 'glasses') {
     const profile = getAtlasSource(scene, PAINTED_PROFILE_ATLAS_KEY);
-    const [lensX, lensY] = LENS_CENTRES[view];
+    const [lensX, eyeCentreY] = LENS_CENTRES[view];
+    const lensY = eyeCentreY - 2;
     if (profile) {
       const frame = PROFILE_DETAILS.glasses;
       const height = 16;
@@ -270,11 +271,35 @@ function paint(
   if (accessory === 'crown') {
     const profile = getAtlasSource(scene, PAINTED_PROFILE_ATLAS_KEY);
     if (profile) {
-      ctx.drawImage(profile, ...PROFILE_DETAILS.crown, eye[0] - 28, eye[1] - 30, 32, 18);
+      paintProfileCrown(ctx, profile, eye[0] - 28, eye[1] - 28, 32, 18);
     } else {
       part('crown', eye[0] - 28, eye[1] - 30, ...ACCESSORY_SIZE.crown);
     }
   }
+  ctx.restore();
+}
+
+function paintProfileCrown(
+  ctx: CanvasRenderingContext2D,
+  source: HTMLImageElement | HTMLCanvasElement,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): void {
+  const [sx, sy, sw, sh] = PROFILE_DETAILS.crown;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(width / sw, height / sh);
+  // Follow the visible rim so the far side of the ring can disappear into the mane.
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(sw, 0);
+  ctx.lineTo(sw, 63);
+  ctx.bezierCurveTo(104, 54, 50, 54, 0, 64);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(source, sx, sy, sw, sh, 0, 0, sw, sh);
   ctx.restore();
 }
 
@@ -394,6 +419,8 @@ export function createPaintedComponent(
         colourValue(HAIR_COLOURS, hairColour),
       );
       ctx.drawImage(tintedHair, dx, dy, dw, dh);
+    } else if (profile && id === 'crown') {
+      paintProfileCrown(ctx, profile, dx, dy, dw, dh);
     } else {
       ctx.drawImage(profile ?? source, x, y, w, h, dx, dy, dw, dh);
     }
