@@ -51,6 +51,8 @@ const SIDE = {
 
 // Frame tile sizes are in source pixels. Their transforms are stable across appearances.
 const BODY_SCALE = 0.485;
+export const PAINTED_UNICORN_IDLE_HOOF_ORIGIN = (SIDE.idle.y + atlas.idle[3] * BODY_SCALE) / HEIGHT;
+
 const MANES = {
   soft: { part: 'waves', width: 70, height: 87 },
   fluffy: { part: 'puff', width: 68, height: 73 },

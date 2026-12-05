@@ -55,7 +55,7 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
     this.physics.world.setBounds(bounds.x, bounds.y, bounds.width, bounds.height);
     const spawn = options.playerSpawn ?? { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 150 };
     this.player = new PlayerEntity(this, spawn.x, spawn.y, options.playerTextureKey);
-    this.player.sprite.setDisplaySize(104, 86).setCollideWorldBounds(true);
+    this.player.setDisplaySize(104, 86);
     if (options.colliders?.length) {
       const blockers = this.physics.add.staticGroup();
       const key = 'micro-location-collision-pixel';

@@ -62,7 +62,7 @@ export class FireflyGroveScene extends Phaser.Scene {
       FIREFLY_GROVE_MAP.playerSpawn.y,
       PLAYER_TEXTURE_KEY,
     );
-    this.player.sprite.setDisplaySize(104, 86).setCollideWorldBounds(true);
+    this.player.setDisplaySize(104, 86);
     this.collisionGroup = this.createCollisionMap();
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
 

@@ -73,7 +73,7 @@ export class MoonflowerGladeScene extends Phaser.Scene {
       map.playerSpawn.y,
       SAVED_PLAYER_TEXTURE_KEY,
     );
-    this.player.sprite.setDisplaySize(112, 92);
+    this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
 
     // Movement remains scene-owned. Explicit interactions are owned by the shared world

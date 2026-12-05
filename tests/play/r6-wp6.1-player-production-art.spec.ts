@@ -6,6 +6,10 @@ interface DiagnosticObject {
   y: number;
   displayWidth: number;
   displayHeight: number;
+  bodyX: number;
+  bodyY: number;
+  bodyWidth: number;
+  bodyHeight: number;
   visible: boolean;
   active: boolean;
   textureKey: string | null;
@@ -73,8 +77,11 @@ test.describe('R6-WP6.1 player production art', () => {
     const before = await playerSnapshot(page);
     expect(before.visible).toBe(true);
     expect(before.active).toBe(true);
-    expect(before.displayWidth).toBeGreaterThan(90);
-    expect(before.displayHeight).toBeGreaterThan(70);
+    expect(before.displayHeight).toBeCloseTo(109, 0);
+    expect(before.bodyWidth).toBeCloseTo((68 * 112) / 244, 1);
+    expect(before.bodyHeight).toBeCloseTo((44 * 92) / 202, 1);
+    expect(before.bodyX + before.bodyWidth / 2).toBeCloseTo(before.x, 1);
+    expect(before.bodyY + before.bodyHeight / 2).toBeCloseTo(before.y, 1);
 
     await page.keyboard.down('d');
     try {
@@ -84,6 +91,7 @@ test.describe('R6-WP6.1 player production art', () => {
     }
     const after = await playerSnapshot(page);
     expect(after.x - before.x).toBeGreaterThan(60);
+    expect(after.displayHeight).toBeCloseTo(before.displayHeight);
   });
 
   test('the player gallops only while holding Shift and returns to walking on release', async ({

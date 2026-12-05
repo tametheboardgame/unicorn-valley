@@ -5,6 +5,7 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { consumeWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
+import { getPaintedUnicornArt } from './PaintedUnicornRuntime';
 import {
   frameRateAdjustedMovementResponse,
   type PlayerFacing,
@@ -18,6 +19,10 @@ import {
 } from './UnicornProductionArt';
 
 const MOVEMENT_DETAIL_NAME = 'world-movement-detail';
+const PLAYER_BODY_WIDTH = 68;
+const PLAYER_BODY_HEIGHT = 44;
+// A 92 px exploration frame needs this lift to match the residents' 109 px frames.
+const PAINTED_EXPLORATION_SCALE = 1.18;
 const PLAYER_ENTITIES = new WeakMap<Phaser.Physics.Arcade.Sprite, PlayerEntity>();
 
 export class PlayerEntity {
@@ -44,11 +49,35 @@ export class PlayerEntity {
     this.sprite.setData('production-art-pose', 'idle');
 
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
-    body.setSize(68, 44, true);
+    body.setSize(PLAYER_BODY_WIDTH, PLAYER_BODY_HEIGHT, true);
 
     this.setFacing(consumeWorldArrivalFacing(scene.scene.key) ?? 'down');
     const name = getBrowserSaveService().load()?.profile.name;
     if (name) followUnicornNameTag(this.sprite, name, 0xffdb84);
+  }
+
+  public setDisplaySize(width: number, height: number): void {
+    const painter = getPaintedUnicornArt(this.scene);
+    if (!painter?.isPaintedUnicornTexture(this.sprite.texture)) {
+      this.sprite.setDisplaySize(width, height);
+      return;
+    }
+
+    const scale = PAINTED_EXPLORATION_SCALE;
+    const hoofOffset = painter.PAINTED_UNICORN_IDLE_HOOF_ORIGIN - 0.5;
+    this.sprite
+      .setDisplaySize(width * scale, height * scale)
+      .setOrigin(0.5, 0.5 + hoofOffset * (1 - 1 / scale));
+
+    // Keep the collision footprint and its centre independent of the art size and origin.
+    const body = this.sprite.body as Phaser.Physics.Arcade.Body;
+    const bodyWidth = PLAYER_BODY_WIDTH / scale;
+    const bodyHeight = PLAYER_BODY_HEIGHT / scale;
+    body.setSize(bodyWidth, bodyHeight, false);
+    body.setOffset(
+      this.sprite.displayOriginX - bodyWidth / 2,
+      this.sprite.displayOriginY - bodyHeight / 2,
+    );
   }
 
   public applyMovement(command: PlayerMovementCommand): void {

@@ -122,7 +122,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       : { ...map.playerSpawn };
     if (!this.inClubhouse) resetRainbowRunHubPlayerSpawn();
     this.player = new PlayerEntity(this, spawn.x, spawn.y, PLAYER_TEXTURE_KEY);
-    this.player.sprite.setDisplaySize(112, 92);
+    this.player.setDisplaySize(112, 92);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
 

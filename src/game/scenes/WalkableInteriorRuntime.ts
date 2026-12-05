@@ -60,7 +60,7 @@ export class WalkableInteriorRuntime {
       this.options.playerTextureKey,
     );
     const size = this.options.playerDisplaySize ?? { width: 112, height: 92 };
-    this.player.sprite.setDisplaySize(size.width, size.height);
+    this.player.setDisplaySize(size.width, size.height);
     this.scene.physics.add.collider(this.player.sprite, this.collisionGroup);
     this.updatePlayerDepth();
 

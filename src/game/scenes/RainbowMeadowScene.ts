@@ -201,7 +201,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
       map.playerSpawn.y,
       SAVED_PLAYER_TEXTURE_KEY,
     );
-    this.player.sprite.setDisplaySize(112, 92);
+    this.player.setDisplaySize(112, 92);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
 
