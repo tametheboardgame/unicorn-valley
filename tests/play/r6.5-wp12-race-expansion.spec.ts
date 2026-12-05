@@ -444,8 +444,8 @@ test('Crystal Raceway gives each rival one spot and shows their portrait when th
       ({ name }) => name === `dialogue-production-portrait-resident:${id}`,
     );
     const rival = objects.find(({ name }) => name === `crystal-cup-hub:racer:racer:${id}`);
-    expect(portrait?.textureKey).toBe(`supporting-resident:resident:${id}:idle`);
-    expect(portrait?.textureKey).toBe(rival?.textureKey);
+    expect(rival?.textureKey).toBe(`supporting-resident:resident:${id}:idle`);
+    expect(portrait?.textureKey).toBe(`dialogue-head:${rival?.textureKey}`);
     expect(
       objects.find(({ name }) => name === 'dialogue-production-portrait-fallback')?.visible,
     ).toBe(false);

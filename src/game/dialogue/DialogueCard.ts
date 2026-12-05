@@ -10,6 +10,7 @@ import type { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { drawUiPanel, drawUiPanelShadow } from '../ui/UiPrimitives';
 import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
+import { fitDialoguePortrait } from './DialoguePortraitArt';
 
 type CoreNpcId = 'nova' | 'willow' | 'pip' | 'pebble' | 'lumi' | 'marigold';
 type DialogueLayout = 'compact' | 'expanded';
@@ -526,16 +527,11 @@ export class DialogueCard {
             .setScrollFactor(0)
             .setDepth(129);
         } else if (villageResidentArt.isVillageCoreResidentId(coreNpcId)) {
-          const artLayout = villageResidentArt.VILLAGE_CORE_RESIDENT_ART_LAYOUT;
           this.portraitSprite = villageResidentArt
             .createVillageCoreResidentSprite(
               this.panel.scene,
               coreNpcId,
               `dialogue-production-portrait-${coreNpcId}`,
-            )
-            .setOrigin(
-              artLayout.drawX / artLayout.textureWidth,
-              artLayout.drawY / artLayout.textureHeight,
             )
             .setScrollFactor(0)
             .setDepth(129);
@@ -558,34 +554,11 @@ export class DialogueCard {
     if (!this.portraitSprite) {
       return;
     }
-    const layoutSpec = this.layout === 'compact' ? COMPACT_LAYOUT : EXPANDED_LAYOUT;
-    const resolvedId = coreNpcId ?? resolveCoreNpcId(this.portraitSpeakerId ?? '');
-    const isPip = resolvedId === 'pip';
-    const usesSharedResidentRenderer =
-      resolvedId === 'nova' ||
-      resolvedId === 'willow' ||
-      resolvedId === 'marigold' ||
-      resolvedId === 'pebble';
-    const compact = this.layout === 'compact';
-    this.portraitSprite.setPosition(layoutSpec.portrait.x, layoutSpec.portrait.y);
-
-    if (usesSharedResidentRenderer) {
-      const maxWidth = layoutSpec.portrait.frameSize * 0.92;
-      const maxHeight = layoutSpec.portrait.frameSize * 0.82;
-      const scale = Math.min(
-        maxWidth / this.portraitSprite.width,
-        maxHeight / this.portraitSprite.height,
-      );
-      this.portraitSprite.setDisplaySize(
-        this.portraitSprite.width * scale,
-        this.portraitSprite.height * scale,
-      );
-      return;
-    }
-
-    this.portraitSprite.setDisplaySize(
-      compact ? (isPip ? 100 : 112) : isPip ? 132 : 150,
-      compact ? (isPip ? 80 : 90) : isPip ? 106 : 120,
+    const id = coreNpcId ?? resolveCoreNpcId(this.portraitSpeakerId ?? '');
+    fitDialoguePortrait(
+      this.portraitSprite,
+      this.portrait,
+      id === 'pip' ? 'pip' : id === 'lumi' ? 'core' : 'resident',
     );
   }
 

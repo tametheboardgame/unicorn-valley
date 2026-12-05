@@ -8,6 +8,7 @@ interface DiagnosticObject {
   displayHeight: number;
   visible: boolean;
   active: boolean;
+  textureKey: string | null;
 }
 
 interface DiagnosticSnapshot {
@@ -85,21 +86,36 @@ test.describe('R6-WP6.1 player production art', () => {
     expect(after.x - before.x).toBeGreaterThan(60);
   });
 
-  test('gallop keeps the same production unicorn within sane display bounds', async ({ page }) => {
+  test('the player gallops only while holding Shift and returns to walking on release', async ({
+    page,
+  }) => {
     await page.goto('/?scene=glade&diagnostics=1');
     await waitForScene(page, 'MoonflowerGladeScene');
     await page.waitForTimeout(450);
 
-    await page.keyboard.down('Shift');
+    const before = await playerSnapshot(page);
     await page.keyboard.down('d');
-    await page.waitForTimeout(800);
-    const during = await playerSnapshot(page);
-    await page.keyboard.up('d');
-    await page.keyboard.up('Shift');
+    try {
+      await waitForPlayerTravel(page, before.x, 60);
+      expect((await playerSnapshot(page)).textureKey).toMatch(/--walk-[ab]$/);
 
-    expect(during.displayWidth).toBeGreaterThan(90);
-    expect(during.displayWidth).toBeLessThan(150);
-    expect(during.displayHeight).toBeGreaterThan(70);
-    expect(during.displayHeight).toBeLessThan(125);
+      await page.keyboard.down('Shift');
+      await expect
+        .poll(async () => (await playerSnapshot(page)).textureKey)
+        .toMatch(/--gallop-[ab]$/);
+      const during = await playerSnapshot(page);
+      expect(during.displayWidth).toBeGreaterThan(90);
+      expect(during.displayWidth).toBeLessThan(150);
+      expect(during.displayHeight).toBeGreaterThan(70);
+      expect(during.displayHeight).toBeLessThan(125);
+
+      await page.keyboard.up('Shift');
+      await expect
+        .poll(async () => (await playerSnapshot(page)).textureKey)
+        .toMatch(/--walk-[ab]$/);
+    } finally {
+      await page.keyboard.up('d');
+      await page.keyboard.up('Shift');
+    }
   });
 });

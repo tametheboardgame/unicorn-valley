@@ -568,6 +568,24 @@ export function isPaintedUnicornTexture(texture: Phaser.Textures.Texture): boole
   return paintedHornAnchors.has(texture);
 }
 
+export function getPaintedUnicornHeadBounds(
+  texture: Phaser.Textures.Texture,
+): { x: number; y: number; size: number } | null {
+  const horn = paintedHornAnchors.get(texture);
+  if (!horn) return null;
+
+  const { width, height } = texture.getSourceImage();
+  const scale = Math.min(width / WIDTH, height / HEIGHT);
+  const top = (height - HEIGHT * scale) / 2;
+  // Bring short-horned faces higher in the frame while leaving room for tall horns.
+  const cropTop = Math.min(16, Math.max(-4, (horn[1] - top) / scale - 17));
+  return {
+    x: (width - WIDTH * scale) / 2 + 102 * scale,
+    y: top + cropTop * scale,
+    size: 104 * scale,
+  };
+}
+
 export function getPaintedUnicornHornAnchor(texture: Phaser.Textures.Texture): Point | null {
   return paintedHornAnchors.get(texture) ?? null;
 }
