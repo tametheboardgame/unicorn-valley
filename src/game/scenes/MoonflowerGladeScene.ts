@@ -24,7 +24,7 @@ import { MOONFLOWER_GLADE_MAP } from '../world/MoonflowerGladeMap';
 import { worldDepthForY } from '../world/WorldDepth';
 
 const COLLISION_TEXTURE_KEY = 'glade-collision-pixel';
-const SAVED_PLAYER_TEXTURE_KEY = 'glade-painted-player';
+const SAVED_PLAYER_TEXTURE_KEY = 'player-unicorn-saved';
 const FIRST_SPARKLE_INTERACTION_RADIUS = 132;
 
 export class MoonflowerGladeScene extends Phaser.Scene {
