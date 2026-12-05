@@ -4,6 +4,13 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
+import {
+  BODY_COLOURS,
+  colourValue,
+  DEFAULT_UNICORN_APPEARANCE,
+  HAIR_COLOURS,
+  parseUnicornAppearance,
+} from '../player/UnicornAppearance';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import { RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
 import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
@@ -544,19 +551,25 @@ export class RiderTrialScene extends Phaser.Scene {
   }
 
   private drawUnicorn(unicorn: Phaser.GameObjects.Graphics): void {
+    const { save } = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    const appearance = save
+      ? parseUnicornAppearance(save.profile.appearance)
+      : DEFAULT_UNICORN_APPEARANCE;
+    const coat = colourValue(BODY_COLOURS, appearance.bodyColour);
+    const mane = colourValue(HAIR_COLOURS, appearance.maneColour);
     for (const side of [-1, 1]) {
       unicorn.fillStyle(0x64365f, 1).fillTriangle(side * 70, 23, side * 66, -60, side * 22, 10);
-      unicorn.fillStyle(0xeaa9cf, 1).fillTriangle(side * 61, 12, side * 61, -46, side * 30, 10);
-      unicorn.fillStyle(0xf9c7d4, 1).fillTriangle(side * 54, 5, side * 57, -31, side * 36, 8);
+      unicorn.fillStyle(coat, 1).fillTriangle(side * 61, 12, side * 61, -46, side * 30, 10);
+      unicorn.fillStyle(0x77426f, 0.26).fillTriangle(side * 54, 5, side * 57, -31, side * 36, 8);
     }
     unicorn.fillStyle(0x69465c, 1).fillTriangle(-19, 8, 0, -88, 19, 8);
     unicorn.fillStyle(0xffdd89, 1).fillTriangle(-14, 5, 0, -75, 13, 5);
     unicorn.lineStyle(4, 0xc98854, 0.8).lineBetween(-7, -28, 7, -39);
     unicorn.lineBetween(-10, -8, 10, -20);
     unicorn.fillStyle(0x64365f, 1).fillEllipse(0, 44, 183, 128);
-    unicorn.fillStyle(0xf0afd7, 1).fillEllipse(0, 45, 171, 116);
-    unicorn.fillStyle(0x654395, 1).fillEllipse(14, 50, 102, 121);
-    unicorn.fillStyle(0xa987d0, 1).fillEllipse(21, 49, 66, 101);
+    unicorn.fillStyle(coat, 1).fillEllipse(0, 45, 171, 116);
+    unicorn.fillStyle(mane, 1).fillEllipse(14, 50, 102, 121);
+    unicorn.fillStyle(0xfff4ff, 0.2).fillEllipse(21, 49, 66, 101);
   }
 
   private drawFinish(track: Phaser.GameObjects.Graphics, depth: number): void {

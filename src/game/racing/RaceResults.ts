@@ -1,11 +1,14 @@
 import type { DiscoveryId, ItemId } from '../../content/contentTypes';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import {
   CRYSTAL_CASCADE_FINISHER_RIBBON_ITEM_ID,
   CRYSTAL_CASCADE_PODIUM_ROSETTE_ITEM_ID,
   CRYSTAL_CASCADE_RIBBONS_DISCOVERY_ID,
 } from '../../content/r5RaceContent';
 import {
+  GROTTO_GLOW_SPRINT_FINISHER_ITEM_ID,
+  GROTTO_GLOW_SPRINT_PODIUM_ITEM_ID,
+  GROTTO_GLOW_SPRINT_RIBBONS_DISCOVERY_ID,
   MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID,
   MOONCAP_TRAIL_PODIUM_ROSETTE_ITEM_ID,
   MOONCAP_TRAIL_RACE_ID,
@@ -89,6 +92,14 @@ const SHORELINE_SURGE_REWARD_PROFILE: RaceRewardProfile = {
   discoveryId: SHORELINE_SURGE_RIBBONS_DISCOVERY_ID,
 };
 
+const GROTTO_GLOW_SPRINT_REWARD_PROFILE: RaceRewardProfile = {
+  finisherRibbonId: 'ribbon:grotto-glow-sprint-finisher',
+  finisherItemId: GROTTO_GLOW_SPRINT_FINISHER_ITEM_ID,
+  podiumRibbonId: 'ribbon:grotto-glow-sprint-podium',
+  podiumItemId: GROTTO_GLOW_SPRINT_PODIUM_ITEM_ID,
+  discoveryId: GROTTO_GLOW_SPRINT_RIBBONS_DISCOVERY_ID,
+};
+
 export interface RaceResultInput {
   raceId: string;
   finishTimeMs: number;
@@ -124,6 +135,8 @@ function rewardProfileForRace(raceId: string): RaceRewardProfile {
       return MOONCAP_TRAIL_REWARD_PROFILE;
     case SHORELINE_SURGE_RACE_ID:
       return SHORELINE_SURGE_REWARD_PROFILE;
+    case GROTTO_GLOW_SPRINT_RACE_ID:
+      return GROTTO_GLOW_SPRINT_REWARD_PROFILE;
     default:
       return RAINBOW_RUN_REWARD_PROFILE;
   }

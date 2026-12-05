@@ -24,13 +24,18 @@ export function createRaceCourseGate(
   arch.beginPath();
   arch.arc(0, -135, 88, Math.PI, 2 * Math.PI, false);
   arch.strokePath();
-  const sign = createRacePlate(scene, 0, -157, 176, 38, 'plum', 18);
-  sign.add(
-    createUiText(scene, 0, 0, name, {
-      color: '#fff8ed',
-      fontStyle: 'bold',
-      fontSize: '17px',
-    }).setOrigin(0.5),
-  );
+  const fontSize = 17;
+  const label = createUiText(scene, 0, 0, name, {
+    color: '#fff8ed',
+    fontStyle: 'bold',
+    fontSize: `${fontSize}px`,
+  }).setOrigin(0.5);
+  const signWidth = Math.min(196, Math.max(176, label.width + 20));
+  const availableWidth = signWidth - 20;
+  if (label.width > availableWidth) {
+    label.setFontSize(Math.floor((fontSize * availableWidth) / label.width));
+  }
+  const sign = createRacePlate(scene, 0, -157, signWidth, 38, 'plum', 18);
+  sign.add(label);
   return scene.add.container(x, y, [arch, sign]);
 }

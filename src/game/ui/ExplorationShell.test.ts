@@ -16,6 +16,7 @@ describe('exploration shell coverage', () => {
         'SunbeamVillageScene',
         'RainbowMeadowScene',
         'RainbowRunEntryScene',
+        'CrystalCupEntryScene',
         'WindmillLookoutScene',
         'CrystalBrookScene',
         'CrystalGrottoScene',

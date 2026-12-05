@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
+import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../src/content/r5RaceIds';
 import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../src/content/r5WhisperingWoods';
 import {
   MEADOW_CUP_TROPHY_ITEM_ID,
@@ -15,9 +15,11 @@ import { RIDER_CUP_EVENT_IDS } from '../../src/game/racing/RaceHubCups';
 import { recordCupRace, recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import { CRYSTAL_CUP_CLUBHOUSE } from '../../src/game/world/CrystalCupClubhouseMap';
 import {
   CRYSTAL_CUP_HUB_LAYOUT,
   CRYSTAL_CUP_HUB_LOCATION_ID,
+  CRYSTAL_CUP_RECORDS_POSITION,
 } from '../../src/game/world/CrystalCupHubMap';
 import {
   RAINBOW_RUN_CLUBHOUSE,
@@ -232,7 +234,7 @@ test('WP12 Mooncap Trail visibly exposes its Root Hop shortcut route', async ({ 
   expect(race.objects.some(({ text }) => text?.includes('Jump into the glowing route'))).toBe(true);
 });
 
-test('Nova uses her full-size racing sprite in all five regular races', async ({ page }) => {
+test('Nova uses her full-size racing sprite in every regular race', async ({ page }) => {
   // All five real countdowns must complete on slow renderers before checking the gallop frames.
   test.setTimeout(90_000);
   await waitForDiagnostics(page);
@@ -416,27 +418,145 @@ test('Mooncap Trail records a finish and returns to Whispering Woods', async ({ 
   expect(saved.inventory.itemQuantities[MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID]).toBe(1);
 });
 
+test('Crystal Raceway gives each rival one spot and shows their portrait when they talk', async ({
+  page,
+}) => {
+  const hub = 'CrystalCupEntryScene';
+  const rivalNames = async () =>
+    (await sceneSnapshot(page, hub)).objects
+      .filter(({ name, visible }) => visible && name.startsWith('crystal-cup-hub:racer:'))
+      .map(({ name }) => name);
+  const talkTo = async (name: 'Clover' | 'Breeze', position: { x: number; y: number }) => {
+    await movePlayer(page, hub, position.x, position.y);
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, hub)).objects.find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe(name);
+    await page.keyboard.press('KeyE', { delay: 120 });
+    const id = name.toLowerCase();
+    await waitForNamedObject(page, hub, `dialogue-production-portrait-resident:${id}`);
+    const objects = (await sceneSnapshot(page, hub)).objects;
+    const portrait = objects.find(
+      ({ name }) => name === `dialogue-production-portrait-resident:${id}`,
+    );
+    const rival = objects.find(({ name }) => name === `crystal-cup-hub:racer:racer:${id}`);
+    expect(portrait?.textureKey).toBe(`supporting-resident:resident:${id}:idle`);
+    expect(portrait?.textureKey).toBe(rival?.textureKey);
+    expect(
+      objects.find(({ name }) => name === 'dialogue-production-portrait-fallback')?.visible,
+    ).toBe(false);
+    await page.keyboard.press('Enter', { delay: 120 });
+  };
+
+  await waitForDiagnostics(page);
+  await startScene(page, hub);
+  await expect.poll(rivalNames).toEqual(['crystal-cup-hub:racer:racer:clover']);
+  await talkTo('Clover', CRYSTAL_CUP_HUB_LAYOUT.clover);
+
+  const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach;
+  await movePlayer(page, hub, x, y);
+  await waitForNamedObject(page, hub, 'exploration-interaction-prompt');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+  await expect.poll(rivalNames).toEqual(['crystal-cup-hub:racer:racer:breeze']);
+  await talkTo('Breeze', CRYSTAL_CUP_CLUBHOUSE.breeze);
+
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+  await expect.poll(rivalNames).toEqual(['crystal-cup-hub:racer:racer:clover']);
+});
+
 test('Crystal Cup shows its own gates and opens once both Meadow races are finished', async ({
   page,
 }) => {
   test.setTimeout(75_000);
   const hub = 'CrystalCupEntryScene';
   const board = 'r6.5-wp12-rainbow-cup-overlay';
+  const enterClubhouse = async () => {
+    const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach;
+    await movePlayer(page, hub, x, y);
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, hub)).objects.find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe('Crystal Cup Clubhouse');
+    await page.keyboard.press('KeyE', { delay: 120 });
+    await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+    await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:trophy');
+    expect(
+      (await sceneSnapshot(page, hub)).objects.some(
+        ({ name }) => name === 'crystal-cup-hub:cascade-gate',
+      ),
+    ).toBe(false);
+    const { x: boardX, y: boardY } = CRYSTAL_CUP_RECORDS_POSITION;
+    await movePlayer(page, hub, boardX, boardY + 25);
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, hub)).objects.find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe('Crystal Cup');
+    await page.keyboard.press('KeyE', { delay: 120 });
+  };
   const save = createDefaultSave();
   save.profile.name = 'Meadow qualifier';
   save.profile.currentLocationId = CRYSTAL_CUP_HUB_LOCATION_ID;
   await page.addInitScript(
     ({ key, value }) => {
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (storageKey, data) {
+        if (
+          this === localStorage &&
+          storageKey.startsWith(key) &&
+          sessionStorage.getItem('deny-race-result-save') === 'true'
+        ) {
+          throw new DOMException('Simulated storage quota exceeded', 'QuotaExceededError');
+        }
+        write.call(this, storageKey, data);
+      };
     },
     { key: SAVE_STORAGE_KEY, value: save },
   );
   await page.goto('/?diagnostics=1');
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, hub, 'exploration-location-title');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-mooncap');
-  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-shoreline');
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-grotto-glow');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-rider-trial');
+  const grotto = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.grotto;
+  await movePlayer(page, hub, grotto.x, grotto.y);
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, hub)).objects.find(
+          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+        )?.text,
+    )
+    .toBe('Grotto Glow Sprint');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expect
+    .poll(async () =>
+      (await sceneSnapshot(page, hub)).objects.some(
+        ({ name, text, visible }) =>
+          name === 'world-feedback-guidance-text' &&
+          visible &&
+          text?.includes('Finish Sunrise Sprint and Petal Parade'),
+      ),
+    )
+    .toBe(true);
+  await waitForScene(page, hub);
+
   const lantern = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.lantern;
   await movePlayer(page, hub, lantern.x, lantern.y);
   await expect
@@ -456,8 +576,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
     )
     .toBe(true);
   expect((await sceneSnapshot(page, hub)).objects.some(({ name }) => name === board)).toBe(false);
-  await movePlayer(page, hub, 900, 555);
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await enterClubhouse();
   await expect
     .poll(async () =>
       (await sceneSnapshot(page, hub)).objects.some(
@@ -490,7 +609,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
     [
       CRYSTAL_CASCADE_RACE_ID,
       MOONCAP_TRAIL_RACE_ID,
-      SHORELINE_SURGE_RACE_ID,
+      GROTTO_GLOW_SPRINT_RACE_ID,
       RIDER_CUP_EVENT_IDS.crystal,
     ].map((id) => `rainbow-cup-status:${id}`),
   );
@@ -498,18 +617,53 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   await waitForNamedObject(page, 'RiderTrialScene', 'rider-notice');
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, hub, 'world-player-unicorn');
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:cascade-gate');
   const lanternReturn = (await sceneSnapshot(page, hub)).objects.find(
     ({ name }) => name === 'world-player-unicorn',
   );
   expect(lanternReturn?.x).toBeCloseTo(CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.lantern.x, 0);
   expect(lanternReturn?.y).toBeCloseTo(CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.lantern.y + 76, 0);
-  await movePlayer(page, hub, 900, 555);
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await enterClubhouse();
   await waitForNamedObject(page, hub, board);
   await clickNamedObject(page, hub, `rainbow-cup-race:${CRYSTAL_CASCADE_RACE_ID}`);
   await waitForNamedObject(page, 'RaceScene', 'race-hud-card');
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, hub, 'world-player-unicorn');
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:cascade-gate');
+  const cascadeReturn = (await sceneSnapshot(page, hub)).objects.find(
+    ({ name }) => name === 'world-player-unicorn',
+  );
+  const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.raceGate.approach;
+  expect(cascadeReturn?.x).toBeCloseTo(x, 0);
+  expect(cascadeReturn?.y).toBeCloseTo(y, 0);
+
+  await enterClubhouse();
+  await waitForNamedObject(page, hub, board);
+  await clickNamedObject(page, hub, `rainbow-cup-race:${GROTTO_GLOW_SPRINT_RACE_ID}`);
+  await waitForNamedObject(page, 'RaceScene', 'race-hud-card');
+  await page.evaluate(() => sessionStorage.setItem('deny-race-result-save', 'true'));
+  await runRegularRaceToFinish(page);
+  const results = (await sceneSnapshot(page, 'RaceScene')).objects;
+  expect(results.find(({ name }) => name === 'race-finish-rewards')?.text).toContain(
+    'Couldn’t save this race result',
+  );
+  const savedRace = await page.evaluate(
+    ({ key, raceId }) =>
+      JSON.parse(localStorage.getItem(key) ?? '{}').activities?.racesById[raceId],
+    { key: SAVE_STORAGE_KEY, raceId: GROTTO_GLOW_SPRINT_RACE_ID },
+  );
+  expect(savedRace).toBeUndefined();
+  const exitLabel = results.find(({ name }) => name === 'race-finish-exit-label');
+  expect(exitLabel?.text).toBe('Back to Crystal Cup Raceway');
+  expect(exitLabel?.displayWidth).toBeLessThanOrEqual(198);
+  expect(exitLabel?.displayHeight).toBeLessThan(70);
+  await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  const grottoReturn = (await sceneSnapshot(page, hub)).objects.find(
+    ({ name }) => name === 'world-player-unicorn',
+  );
+  expect(grottoReturn?.x).toBeCloseTo(grotto.x, 0);
+  expect(grottoReturn?.y).toBeCloseTo(grotto.y + 95, 0);
 });
 
 test('the Crystal Cup shortcut cannot change a pre-race Adventure checkpoint', async ({ page }) => {

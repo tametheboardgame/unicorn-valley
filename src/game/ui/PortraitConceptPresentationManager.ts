@@ -10,6 +10,7 @@ const LOCATION_TITLES: Readonly<Record<string, string>> = {
   HollowTreeNookScene: 'Hollow Tree Nook',
   SunbeamVillageScene: 'Sunbeam Village',
   RainbowMeadowScene: 'Rainbow Meadow',
+  CrystalCupEntryScene: 'Crystal Cup Raceway',
   WindmillLookoutScene: 'Windmill Lookout',
   CrystalBrookScene: 'Crystal Brook',
   CrystalGrottoScene: 'Crystal Grotto',
