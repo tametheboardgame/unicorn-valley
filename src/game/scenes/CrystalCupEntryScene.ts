@@ -13,9 +13,9 @@ import { PlayerEntity } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
-import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
+import { chooseTalkLine } from '../population/AmbientResidentRoutine';
+import { R6_RACE_HUB_RESIDENTS } from '../population/R6RaceHubResidents';
 import { createSupportingResidentSprite } from '../population/SupportingResidentArt';
-import { RAINBOW_RUN_NPC_RACERS } from '../racing/RaceCompetition';
 import { createRaceCourseGate } from '../racing/RaceCourseGateArt';
 import { createRaceNameTag } from '../racing/RaceInterface';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
@@ -49,23 +49,22 @@ interface RacewayEntry {
   fromClubhouse?: boolean;
 }
 
-const RACEWAY_RIVALS = {
+const RACEWAY_HOSTS = {
   plaza: {
-    racer: RAINBOW_RUN_NPC_RACERS[1],
-    residentId: 'resident:clover',
-    position: CRYSTAL_CUP_HUB_LAYOUT.clover,
-    line: 'I’ve been practising on these shiny paths. See if you can keep up!',
+    resident: R6_RACE_HUB_RESIDENTS.crystal.plaza,
+    position: CRYSTAL_CUP_HUB_LAYOUT.host,
+    tint: 0xc5a9f1,
   },
   clubhouse: {
-    racer: RAINBOW_RUN_NPC_RACERS[2],
-    residentId: 'resident:breeze',
-    position: CRYSTAL_CUP_CLUBHOUSE.breeze,
-    line: 'I’m quick on the straights. You might catch me at the next jump!',
+    resident: R6_RACE_HUB_RESIDENTS.crystal.clubhouse,
+    position: CRYSTAL_CUP_CLUBHOUSE.host,
+    tint: 0xa5dded,
   },
 } as const;
 
 export class CrystalCupEntryScene extends Phaser.Scene {
   private inClubhouse = false;
+  private hostTalkCount = 0;
   private inputController: InputController | null = null;
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
@@ -81,6 +80,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
 
   public create(entry: RacewayEntry = {}): void {
     this.inClubhouse = entry.clubhouse === true;
+    this.hostTalkCount = 0;
     this.data.set(CRYSTAL_CUP_CLUBHOUSE_DATA, this.inClubhouse);
     const map = this.inClubhouse ? CRYSTAL_CUP_CLUBHOUSE_MAP : CRYSTAL_CUP_HUB_MAP;
     if (this.inClubhouse) {
@@ -242,7 +242,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
           activate: () => getWorldFeedbackPresenter(this).showGuidance(this.getRaceUnlock().clue),
         },
       },
-      ...this.createRacerInteractions(),
+      this.createHostInteraction(),
     ] satisfies readonly InteractionTarget[];
   }
 
@@ -258,40 +258,41 @@ export class CrystalCupEntryScene extends Phaser.Scene {
         priority: 25,
         result: { type: 'callback', activate: () => this.leaveClubhouse() },
       },
-      ...this.createRacerInteractions(),
+      this.createHostInteraction(),
     ];
   }
 
-  private createRacerInteractions(): InteractionTarget[] {
-    const { racer, residentId, position, line } = this.inClubhouse
-      ? RACEWAY_RIVALS.clubhouse
-      : RACEWAY_RIVALS.plaza;
-    const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === residentId);
-    if (!resident) return [];
+  private createHostInteraction(): InteractionTarget {
+    const { resident, position, tint } = this.inClubhouse
+      ? RACEWAY_HOSTS.clubhouse
+      : RACEWAY_HOSTS.plaza;
 
     const depth = worldDepthForY(position.y);
     createSupportingResidentSprite(this, resident)
       .setPosition(position.x, position.y)
       .setFlipX(this.inClubhouse)
       .setDepth(depth)
-      .setName(`crystal-cup-hub:racer:${racer.id}`);
-    createRaceNameTag(this, position.x, position.y - 72, resident.name, racer.tint, depth + 1);
-    return [
-      {
-        id: `interaction:crystal-cup-racer:${racer.id}`,
-        label: resident.name,
-        actionLabel: 'Talk',
-        actionKind: 'talk',
-        position,
-        interactionRadius: 115,
-        priority: 24,
-        result: {
-          type: 'callback',
-          activate: () =>
-            getWorldConversationPresenter().startShort(this, resident.id, resident.name, line),
-        },
+      .setName(`crystal-cup-hub:host:${resident.id}`);
+    createRaceNameTag(this, position.x, position.y - 72, resident.name, tint, depth + 1);
+    return {
+      id: `interaction:crystal-cup-host:${resident.id}`,
+      label: resident.name,
+      actionLabel: 'Talk',
+      actionKind: 'talk',
+      position,
+      interactionRadius: 115,
+      priority: 24,
+      result: {
+        type: 'callback',
+        activate: () =>
+          getWorldConversationPresenter().startShort(
+            this,
+            resident.id,
+            resident.name,
+            chooseTalkLine(resident.talk.lines, this.hostTalkCount++),
+          ),
       },
-    ];
+    };
   }
 
   private leaveClubhouse(): void {

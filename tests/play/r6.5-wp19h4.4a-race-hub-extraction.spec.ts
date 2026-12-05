@@ -141,30 +141,30 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
     'rainbow-run-hub:race-gate',
     'core-npc:nova:race-hub',
     'rainbow-run-plaza:nova-name',
-    'rainbow-run-plaza:clover',
+    'rainbow-run-plaza:sunny',
     'r6.5-wp12-race-entry:petal-parade',
   ]) {
     expect(objects.some((object) => object.name === name && object.visible)).toBe(true);
   }
   expect(objects.some(({ name }) => name === 'r6.5-wp12-race-entry:rainbow-cup')).toBe(false);
-  expect(objects.some(({ name }) => name.endsWith(':breeze'))).toBe(false);
+  expect(objects.some(({ name }) => /:(clover|breeze|daisy)$/.test(name))).toBe(false);
   expect(plaza.camera.worldHeight).toBeGreaterThan(village.camera.worldHeight);
-  for (const name of [PLAYER_NAME, 'core-npc:nova:race-hub', 'rainbow-run-plaza:clover']) {
+  for (const name of [PLAYER_NAME, 'core-npc:nova:race-hub', 'rainbow-run-plaza:sunny']) {
     expect(displayedHeight(plaza, name), name).toBeCloseTo(residentHeight, 0);
   }
   const hubPlayer = objects.find(({ name }) => name === PLAYER_NAME);
   expect(hubPlayer?.bodyWidth).toBeCloseTo(villagePlayer?.bodyWidth ?? 0);
   expect(hubPlayer?.bodyHeight).toBeCloseTo(villagePlayer?.bodyHeight ?? 0);
 
-  const { x, y } = RAINBOW_RUN_HUB_LAYOUT.clover;
+  const { x, y } = RAINBOW_RUN_HUB_LAYOUT.host;
   await positionPlayer(page, HUB, x, y + 52);
-  await interact(page, HUB, 'Clover');
-  await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:clover');
+  await interact(page, HUB, 'Sunny');
+  await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:sunny');
   const portrait = (await sceneObjects(page, HUB)).find(
-    ({ name }) => name === 'dialogue-production-portrait-resident:clover',
+    ({ name }) => name === 'dialogue-production-portrait-resident:sunny',
   );
-  const clover = objects.find(({ name }) => name === 'rainbow-run-plaza:clover');
-  expect(portrait?.textureKey).toBe(`dialogue-head:${clover?.textureKey}`);
+  const sunny = objects.find(({ name }) => name === 'rainbow-run-plaza:sunny');
+  expect(portrait?.textureKey).toBe(`dialogue-head:${sunny?.textureKey}`);
   await page.keyboard.press('Enter', { delay: 120 });
   await expect
     .poll(async () =>
@@ -176,6 +176,8 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
 test('H4.4A walks through the Meadow/Hub gateway in both directions', async ({ page }) => {
   await page.goto('/?scene=meadow&diagnostics=1');
   await waitForScene(page, 'RainbowMeadowScene');
+  await waitForNamedObject(page, 'RainbowMeadowScene', 'supporting-resident:resident:clover');
+  await waitForNamedObject(page, 'RainbowMeadowScene', 'supporting-resident:resident:breeze');
 
   // Walk through the authored north boundary. This is independent of the nearby
   // explicit Enter Race Hub prompt and is preserved by the H4.7 replacement owner.
@@ -195,7 +197,7 @@ test('H4.4A walks through the Meadow/Hub gateway in both directions', async ({ p
   expect(player?.y).toBeCloseTo(gate.approach.y, 0);
 });
 
-test('the Rainbow Run clubhouse has Breeze and a Cup display, and a Cup race exits by its gate', async ({
+test('the Rainbow Run clubhouse has Daisy and a Cup display, and a Cup race exits by its gate', async ({
   page,
 }) => {
   const save = createDefaultSave();
@@ -221,23 +223,23 @@ test('the Rainbow Run clubhouse has Breeze and a Cup display, and a Cup race exi
   }
   await interact(page, HUB, 'Rainbow Run Clubhouse');
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:interior');
-  await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:breeze');
+  await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:daisy');
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:trophy');
   const clubhouse = await readScene(page, HUB);
-  expect(clubhouse.objects.some(({ name }) => name.endsWith(':clover'))).toBe(false);
-  expect(displayedHeight(clubhouse, 'rainbow-run-clubhouse:breeze')).toBeCloseTo(
+  expect(clubhouse.objects.some(({ name }) => /:(clover|breeze|sunny)$/.test(name))).toBe(false);
+  expect(displayedHeight(clubhouse, 'rainbow-run-clubhouse:daisy')).toBeCloseTo(
     displayedHeight(clubhouse, PLAYER_NAME),
     0,
   );
-  const breeze = RAINBOW_RUN_CLUBHOUSE.breeze;
-  await positionPlayer(page, HUB, breeze.x, breeze.y + 60);
-  await interact(page, HUB, 'Breeze');
-  await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:breeze');
+  const daisy = RAINBOW_RUN_CLUBHOUSE.host;
+  await positionPlayer(page, HUB, daisy.x, daisy.y + 60);
+  await interact(page, HUB, 'Daisy');
+  await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:daisy');
   await clickNamedObject(page, HUB, 'dialogue-production-choice-2');
   await expect
     .poll(async () =>
       (await sceneObjects(page, HUB)).some(({ text }) =>
-        text?.includes('quick pace on the straight'),
+        text?.includes('once you finish your first event'),
       ),
     )
     .toBe(true);

@@ -90,7 +90,14 @@ const MARKS = {
 } as const;
 
 const paintedHornAnchors = new WeakMap<Phaser.Textures.Texture, Point | null>();
-const tinted = new WeakMap<HTMLImageElement | HTMLCanvasElement, Map<string, HTMLCanvasElement>>();
+const frameAppearances = new WeakMap<Phaser.Textures.Texture, string>();
+
+interface AtlasTintCache {
+  pixels: Map<Part, ImageData>;
+  tinted: Map<string, HTMLCanvasElement>;
+}
+
+const atlasTints = new WeakMap<HTMLImageElement | HTMLCanvasElement, AtlasTintCache>();
 
 function rect(part: Part): [number, number, number, number] {
   const [x, y, w, h] = atlas[part];
@@ -128,13 +135,13 @@ function createTintedPart(
   colour: number,
   eyeColour?: number,
 ): HTMLCanvasElement {
-  let cache = tinted.get(source);
+  let cache = atlasTints.get(source);
   if (!cache) {
-    cache = new Map();
-    tinted.set(source, cache);
+    cache = { pixels: new Map(), tinted: new Map() };
+    atlasTints.set(source, cache);
   }
-  const key = `${part}:${colour}:${eyeColour ?? ''}`;
-  const cached = cache.get(key);
+  const key = `${part}:${layer}:${colour}:${eyeColour ?? ''}`;
+  const cached = cache.tinted.get(key);
   if (cached) return cached;
 
   const [x, y, width, height] = rect(part);
@@ -143,8 +150,15 @@ function createTintedPart(
   canvas.height = height;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return canvas;
-  ctx.drawImage(source, x, y, width, height, 0, 0, width, height);
-  const image = ctx.getImageData(0, 0, width, height);
+  let sourcePixels = cache.pixels.get(part);
+  if (!sourcePixels) {
+    ctx.drawImage(source, x, y, width, height, 0, 0, width, height);
+    sourcePixels = ctx.getImageData(0, 0, width, height);
+    cache.pixels.set(part, sourcePixels);
+  }
+  // Recolour a copy so each atlas part needs only one canvas read.
+  const image = ctx.createImageData(width, height);
+  image.data.set(sourcePixels.data);
   const pixels = image.data;
   const colourChannels = rgb(colour);
   const irisChannels = eyeColour === undefined ? null : rgb(eyeColour);
@@ -189,11 +203,11 @@ function createTintedPart(
     }
   }
   ctx.putImageData(image, 0, 0);
-  cache.set(key, canvas);
+  cache.tinted.set(key, canvas);
   // Randomise and repeated edits should never keep every possible combination in memory.
-  if (cache.size > 90) {
-    const oldest = cache.keys().next();
-    if (!oldest.done) cache.delete(oldest.value);
+  if (cache.tinted.size > 90) {
+    const oldest = cache.tinted.keys().next();
+    if (!oldest.done) cache.tinted.delete(oldest.value);
   }
   return canvas;
 }
@@ -564,6 +578,7 @@ function refreshPaintedTexture(
   const anchor = paint(scene, texture.getContext(), appearance, view, scale, details);
   texture.refresh();
   paintedHornAnchors.set(texture, anchor);
+  frameAppearances.delete(texture);
 }
 
 export function isPaintedUnicornTexture(texture: Phaser.Textures.Texture): boolean {
@@ -620,13 +635,21 @@ export function createPaintedUnicornFrames(
   appearance: UnicornAppearance,
   palette?: UnicornAppearancePalette,
 ): void {
+  const signature = JSON.stringify([appearance, palette]);
   for (const pose of UNICORN_PRODUCTION_POSES) {
     const frame = getUnicornProductionTextureKey(key, pose);
-    if (scene.textures.exists(frame)) scene.textures.remove(frame);
-    ensurePaintedUnicornPose(scene, frame, appearance, pose, {
-      textureWidth: WIDTH,
-      textureHeight: HEIGHT,
-      palette,
-    });
+    if (scene.textures.exists(frame)) {
+      if (frameAppearances.get(scene.textures.get(frame)) === signature) continue;
+      scene.textures.remove(frame);
+    }
+    if (
+      ensurePaintedUnicornPose(scene, frame, appearance, pose, {
+        textureWidth: WIDTH,
+        textureHeight: HEIGHT,
+        palette,
+      })
+    ) {
+      frameAppearances.set(scene.textures.get(frame), signature);
+    }
   }
 }

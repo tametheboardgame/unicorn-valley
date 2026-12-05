@@ -18,7 +18,7 @@ export const RAINBOW_RUN_HUB_LAYOUT = {
     approach: { x: 1100, y: 960 },
     returnPoint: { x: 1100, y: 1050 },
   },
-  clover: { x: 715, y: 780 },
+  host: { x: 715, y: 780 },
   tutorialGate: {
     position: { x: 525, y: 659 },
     approach: { x: 525, y: 660 },
@@ -37,7 +37,7 @@ const L = RAINBOW_RUN_HUB_LAYOUT;
 export const RAINBOW_RUN_CLUBHOUSE = {
   entrance: { x: 640, y: 622 },
   playerSpawn: { x: 640, y: 520 },
-  breeze: { x: 940, y: 370 },
+  host: { x: 940, y: 370 },
   records: { x: 640, y: 350 },
 } as const;
 
