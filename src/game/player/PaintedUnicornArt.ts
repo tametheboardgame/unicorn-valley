@@ -57,6 +57,8 @@ const TAILS = {
   puff: { part: 'puff', width: 68, height: 58 },
   plume: { part: 'sweep', width: 81, height: 64 },
 } as const;
+const HAIR_LIFT: Partial<Record<SidePose, number>> = { 'gallop-a': -11, 'gallop-b': -6, jump: -5 };
+const TAIL_HOOF_CLEARANCE = 6;
 const MANE_SETBACK = { soft: 6, fluffy: 5, swept: 6, braid: 10, crest: 5, cascade: 9 };
 const ACCESSORY_SIZE = {
   flower: [24, 19],
@@ -80,6 +82,26 @@ const tinted = new WeakMap<HTMLImageElement | HTMLCanvasElement, Map<string, HTM
 function rect(part: Part): [number, number, number, number] {
   const [x, y, w, h] = atlas[part];
   return [x, y, w, h];
+}
+
+function paintedTailLayout(style: UnicornAppearance['tailStyle'], pose: SidePose) {
+  const tail = TAILS[style];
+  const {
+    y: bodyY,
+    tail: [rootX, rootY],
+  } = SIDE[pose];
+  const lift = HAIR_LIFT[pose] ?? 0;
+  const width = Math.min(tail.width, rootX + 5);
+  const y = rootY + lift - 12;
+  // Each body tile is trimmed to its silhouette. Its bottom is the lowest hoof.
+  const hoofY = bodyY + atlas[pose][3] * BODY_SCALE;
+  return {
+    part: tail.part,
+    x: rootX - width * 0.91,
+    y,
+    width,
+    height: Math.min(tail.height - lift * 0.5, hoofY - y - TAIL_HOOF_CLEARANCE),
+  };
 }
 
 function rgb(colour: number): [number, number, number] {
@@ -194,7 +216,6 @@ function paint(
   const maneColour = colourValue(HAIR_COLOURS, appearance.maneColour);
   const tailColour = colourValue(HAIR_COLOURS, appearance.tailColour);
   const mane = MANES[appearance.maneStyle];
-  const tail = TAILS[appearance.tailStyle];
   const horn = appearance.hornStyle;
   const accessory = appearance.accessory;
   const hornHeight = HORN_HEIGHT[horn];
@@ -227,23 +248,16 @@ function paint(
 
   const body = createTintedPart(source, view, 'body', coat, iris);
   const maneArt = createTintedPart(source, mane.part, 'hair', maneColour);
+  const tail = paintedTailLayout(appearance.tailStyle, view);
   const tailArt = createTintedPart(source, tail.part, 'hair', tailColour);
-  const { x, y, eye, tail: root, flank } = SIDE[view];
-  const lift = view === 'gallop-a' ? -11 : view === 'gallop-b' ? -6 : view === 'jump' ? -5 : 0;
-  const tailWidth = Math.min(tail.width, root[0] + 5);
-  ctx.drawImage(
-    tailArt,
-    root[0] - tailWidth * 0.91,
-    root[1] + lift - 12,
-    tailWidth,
-    tail.height - lift * 0.5,
-  );
+  const { x, y, eye, flank } = SIDE[view];
+  ctx.drawImage(tailArt, tail.x, tail.y, tail.width, tail.height);
   ctx.drawImage(body, x, y, body.width * BODY_SCALE, body.height * BODY_SCALE);
   // The horn grows from the brow in front of the far ear. The forelock covers its base.
   const hornRoot = eye[0] - (horn === 'short' ? 13 : 9);
   part(horn, hornRoot - hornWidth * 0.25, eye[1] - 13 - hornHeight, hornWidth, hornHeight);
   const maneX = eye[0] - 3 - mane.width * 0.9 - MANE_SETBACK[appearance.maneStyle];
-  const maneY = eye[1] - 22 + lift * 0.2;
+  const maneY = eye[1] - 22 + (HAIR_LIFT[view] ?? 0) * 0.2;
   const markingSpot: Point = appearance.marking === 'heart' ? [flank[0], flank[1] + 3] : flank;
   paintMark(ctx, appearance.marking, markingSpot);
   if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
@@ -394,7 +408,7 @@ export function createPaintedComponent(
       component === 'maneStyle'
         ? MANES[id as UnicornAppearance['maneStyle']]
         : component === 'tailStyle'
-          ? TAILS[id as UnicornAppearance['tailStyle']]
+          ? paintedTailLayout(id as UnicornAppearance['tailStyle'], 'idle')
           : null;
     const part = hair?.part ?? (id as Part);
     const profile =
