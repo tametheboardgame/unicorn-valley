@@ -346,6 +346,10 @@
       900 38px / 1 "Trebuchet MS",
       sans-serif;
   }
+  .creator-portrait-component-art img {
+    width: 44px;
+    height: 44px;
+  }
   .creator-portrait-style-card[aria-pressed="true"] {
     border: 4px solid #d19a21;
     background: #ffedb1;

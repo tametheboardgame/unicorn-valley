@@ -8,6 +8,7 @@ import {
 } from './UnicornAppearance';
 import { PAINTED_UNICORN_ATLAS_KEY } from './PaintedUnicornLoader';
 import atlas from './PaintedUnicornAtlas.json';
+import type { UnicornComponent } from './UnicornAppearanceRenderer';
 import { getUnicornProductionTextureKey, UNICORN_PRODUCTION_POSES } from './UnicornProductionArt';
 
 type Part = keyof typeof atlas;
@@ -20,12 +21,12 @@ const HEIGHT = 202;
 
 // Placement on the output canvas, shared by all looks.
 const SIDE = {
-  idle: { x: 75, y: 35, eye: [167, 66], tail: [88, 100], flank: [98, 115] },
-  'walk-a': { x: 66, y: 35, eye: [171, 66], tail: [95, 98], flank: [108, 115] },
-  'walk-b': { x: 62, y: 35, eye: [168, 66], tail: [94, 99], flank: [106, 116] },
-  'gallop-a': { x: 32, y: 43, eye: [163, 72], tail: [69, 103], flank: [82, 113] },
-  'gallop-b': { x: 71, y: 39, eye: [167, 68], tail: [82, 92], flank: [97, 107] },
-  jump: { x: 75, y: 33, eye: [163, 64], tail: [86, 95], flank: [105, 112] },
+  idle: { x: 75, y: 35, eye: [167, 66], tail: [88, 100], flank: [99, 100] },
+  'walk-a': { x: 66, y: 35, eye: [171, 66], tail: [95, 98], flank: [109, 101] },
+  'walk-b': { x: 62, y: 35, eye: [168, 66], tail: [94, 99], flank: [107, 101] },
+  'gallop-a': { x: 32, y: 43, eye: [163, 72], tail: [69, 103], flank: [84, 101] },
+  'gallop-b': { x: 71, y: 39, eye: [167, 68], tail: [82, 92], flank: [98, 96] },
+  jump: { x: 75, y: 33, eye: [163, 64], tail: [86, 95], flank: [105, 98] },
 } satisfies Record<SidePose, { x: number; y: number; eye: Point; tail: Point; flank: Point }>;
 
 // Frame tile sizes are in source pixels. Their transforms are stable across appearances.
@@ -45,6 +46,14 @@ const TAILS = {
   braid: { part: 'braid', width: 63, height: 87 },
   puff: { part: 'puff', width: 68, height: 58 },
   plume: { part: 'sweep', width: 81, height: 64 },
+} as const;
+const MANE_SETBACK = { soft: 6, fluffy: 5, swept: 6, braid: 10, crest: 5, cascade: 9 };
+const ACCESSORY_SIZE = {
+  flower: [24, 19],
+  bow: [24, 19],
+  bell: [15, 19],
+  crown: [34, 20],
+  ribbon: [20, 24],
 } as const;
 const HORN_HEIGHT = { classic: 43, star: 46, spiral: 40, short: 22, crystal: 44, moon: 42 };
 const MARKS = {
@@ -168,8 +177,8 @@ function paint(
   view: View,
   scale: number,
 ): void {
-  const source = scene.textures.get(PAINTED_UNICORN_ATLAS_KEY).getSourceImage();
-  if (!(source instanceof HTMLImageElement || source instanceof HTMLCanvasElement)) return;
+  const source = getAtlasSource(scene);
+  if (!source) return;
   const coat = colourValue(BODY_COLOURS, appearance.bodyColour);
   const iris = colourValue(EYE_COLOURS, appearance.eyeColour);
   const maneColour = colourValue(HAIR_COLOURS, appearance.maneColour);
@@ -181,9 +190,9 @@ function paint(
   const hornHeight = HORN_HEIGHT[horn];
   const hornWidth = (rect(horn)[2] * hornHeight) / rect(horn)[3];
 
-  function part(key: Part, x: number, y: number, w: number, h: number): void {
-    ctx.drawImage(source as HTMLCanvasElement, ...rect(key), x, y, w, h);
-  }
+  const part = (key: Part, x: number, y: number, w: number, h: number): void => {
+    ctx.drawImage(source, ...rect(key), x, y, w, h);
+  };
 
   ctx.save();
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -194,14 +203,14 @@ function paint(
   if (view === 'rear') {
     const body = createTintedPart(source, 'rear', 'body', coat);
     const hair = createTintedPart(source, mane.part, 'hair', maneColour);
-    part(horn, 110 - hornWidth * 0.35, 66 - hornHeight, hornWidth, hornHeight);
+    part(horn, 112 - hornWidth * 0.25, 66 - hornHeight, hornWidth, hornHeight);
     ctx.drawImage(body, 61, 30, 122, 159);
+    if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
+      paintNeckband(ctx, accessory, 102, 135, 39);
+    }
     ctx.drawImage(hair, 127 - mane.width * 0.87, 61, mane.width * 1.12, mane.height * 1.18);
     if (accessory === 'flower' || accessory === 'bow') part(accessory, 119, 63, 26, 21);
-    if (accessory === 'crown') part('crown', 105, 55, 36, 21);
-    if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
-      paintNeckwear(ctx, part, accessory, 110, 129, true);
-    }
+    if (accessory === 'crown') part('crown', 103, 53, 36, 21);
     ctx.restore();
     return;
   }
@@ -219,42 +228,166 @@ function paint(
     tailWidth,
     tail.height - lift * 0.5,
   );
-  part(horn, eye[0] - hornWidth * 0.49, eye[1] - 11 - hornHeight, hornWidth, hornHeight);
   ctx.drawImage(body, x, y, body.width * BODY_SCALE, body.height * BODY_SCALE);
-  const maneX = eye[0] - 3 - mane.width * 0.9;
+  // The horn grows from the brow in front of the far ear. The forelock covers its base.
+  const hornRoot = eye[0] - (horn === 'short' ? 13 : 9);
+  part(horn, hornRoot - hornWidth * 0.25, eye[1] - 13 - hornHeight, hornWidth, hornHeight);
+  const maneX = eye[0] - 3 - mane.width * 0.9 - MANE_SETBACK[appearance.maneStyle];
   const maneY = eye[1] - 22 + lift * 0.2;
   paintMark(ctx, appearance.marking, flank);
   ctx.drawImage(maneArt, maneX, maneY, mane.width, mane.height);
 
   if (accessory === 'flower' || accessory === 'bow')
-    part(accessory, eye[0] - 32, eye[1] - 15, 24, 19);
-  if (accessory === 'crown') part('crown', eye[0] - 26, eye[1] - 33, 34, 20);
-  if (accessory === 'glasses') part('glasses', eye[0] - 11, eye[1] - 8, 31, 14);
-  if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
-    paintNeckwear(ctx, part, accessory, eye[0] - 8, eye[1] + 22, false);
+    part(accessory, eye[0] - 36, eye[1] - 15, ...ACCESSORY_SIZE[accessory]);
+  if (accessory === 'crown') part('crown', eye[0] - 35, eye[1] - 36, ...ACCESSORY_SIZE.crown);
+  if (accessory === 'glasses') {
+    const [sx, sy, sw, sh] = rect('glasses');
+    // The near lens and temple are the parts visible from a side-on camera.
+    ctx.drawImage(source, sx, sy, sw * 0.57, sh, eye[0] - 17, eye[1] - 11, 24, 13);
   }
+  if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
+    paintNeckwear(ctx, part, accessory, eye[0] - 28, eye[1] + 15);
+  }
+  ctx.restore();
+}
+
+type Neckwear = 'bell' | 'scarf' | 'ribbon';
+
+function getAtlasSource(scene: Phaser.Scene): HTMLImageElement | HTMLCanvasElement | null {
+  const source = scene.textures.get(PAINTED_UNICORN_ATLAS_KEY).getSourceImage();
+  return source instanceof HTMLImageElement || source instanceof HTMLCanvasElement ? source : null;
+}
+
+function paintNeckband(
+  ctx: CanvasRenderingContext2D,
+  accessory: Neckwear,
+  x: number,
+  y: number,
+  width: number,
+): void {
+  const thickness = accessory === 'scarf' ? 8 : 3;
+  const fabric = ctx.createLinearGradient(x, y, x, y + 13);
+  const colours = accessory === 'bell' ? ['#e3ae65', '#855632'] : ['#ace1ec', '#386880'];
+  fabric.addColorStop(0, colours[0]);
+  fabric.addColorStop(1, colours[1]);
+  ctx.save();
+  ctx.strokeStyle = fabric;
+  ctx.lineWidth = thickness;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.quadraticCurveTo(x + width * 0.52, y + 11, x + width, y + 5);
+  ctx.stroke();
   ctx.restore();
 }
 
 function paintNeckwear(
   ctx: CanvasRenderingContext2D,
   part: (key: Part, x: number, y: number, w: number, h: number) => void,
-  accessory: 'bell' | 'scarf' | 'ribbon',
+  accessory: Neckwear,
   x: number,
   y: number,
-  rear: boolean,
 ): void {
+  paintNeckband(ctx, accessory, x, y, 18);
   if (accessory === 'scarf') {
-    const fabric = ctx.createLinearGradient(x, y - 2, x, y + 10);
-    fabric.addColorStop(0, '#a9e0e6');
-    fabric.addColorStop(0.52, '#5a9eae');
-    fabric.addColorStop(1, '#366b87');
-    ctx.fillStyle = fabric;
-    ctx.beginPath();
-    ctx.roundRect(x - 9, y - 2, rear ? 44 : 28, 9, 4);
-    ctx.fill();
+    part('ribbon', x + 4, y + 5, 20, 23);
+  } else {
+    const [width, height] = ACCESSORY_SIZE[accessory];
+    part(accessory, x + 5, y + 3, width, height);
   }
-  part(accessory === 'bell' ? 'bell' : 'ribbon', x, y, accessory === 'scarf' ? 28 : 21, 25);
+}
+
+const COMPONENT_CANVAS_SIZE = 112;
+
+export function createPaintedComponent(
+  scene: Phaser.Scene,
+  component: UnicornComponent,
+  id: string,
+  hairColour: string,
+): HTMLCanvasElement | null {
+  const source = getAtlasSource(scene);
+  if (!source) return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = COMPONENT_CANVAS_SIZE;
+  canvas.height = COMPONENT_CANVAS_SIZE;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.imageSmoothingQuality = 'high';
+  const centre = COMPONENT_CANVAS_SIZE / 2;
+  if (id === 'none') {
+    ctx.fillStyle = '#8b7698';
+    ctx.fillRect(centre - 17, centre - 2, 34, 4);
+  } else if (component === 'marking') {
+    ctx.translate(centre, centre);
+    ctx.scale(4, 4);
+    paintMark(ctx, id as UnicornAppearance['marking'], [0, 0]);
+  } else if (component === 'accessory' && id === 'scarf') {
+    ctx.translate(19, 19);
+    ctx.scale(3, 3);
+    paintNeckwear(
+      ctx,
+      (key, x, y, w, h) => {
+        ctx.drawImage(source, ...rect(key), x, y, w, h);
+      },
+      'scarf',
+      2,
+      2,
+    );
+  } else {
+    const hair =
+      component === 'maneStyle'
+        ? MANES[id as UnicornAppearance['maneStyle']]
+        : component === 'tailStyle'
+          ? TAILS[id as UnicornAppearance['tailStyle']]
+          : null;
+    const part = hair?.part ?? (id as Part);
+    const [x, y, w, h] = rect(part);
+    const fitted =
+      component === 'hornStyle' ? HORN_HEIGHT[id as UnicornAppearance['hornStyle']] * 2 : 90;
+    const width = hair?.width ?? w;
+    const height = hair?.height ?? h;
+    const scale = fitted / Math.max(width, height);
+    const dw = width * scale;
+    const dh = height * scale;
+    const dx = centre - dw / 2;
+    const dy = centre - dh / 2;
+    if (hair) {
+      const tintedHair = createTintedPart(
+        source,
+        part,
+        'hair',
+        colourValue(HAIR_COLOURS, hairColour),
+      );
+      ctx.drawImage(tintedHair, dx, dy, dw, dh);
+    } else {
+      ctx.drawImage(source, x, y, w, h, dx, dy, dw, dh);
+    }
+  }
+  return canvas;
+}
+
+export function addPaintedComponent(
+  scene: Phaser.Scene,
+  component: UnicornComponent,
+  appearance: UnicornAppearance,
+  x: number,
+  y: number,
+): Phaser.GameObjects.Image | null {
+  const id = appearance[component];
+  const artwork = createPaintedComponent(
+    scene,
+    component,
+    id,
+    component === 'tailStyle' ? appearance.tailColour : appearance.maneColour,
+  );
+  if (!artwork) return null;
+  const key = `painted-creator-choice:${component}:${id}`;
+  if (!scene.textures.addCanvas(key, artwork)) return null;
+  const accessory = component === 'accessory';
+  const size = accessory ? 48 : 58;
+  const image = scene.add.image(x, y - (accessory ? 13 : 12), key).setDisplaySize(size, size);
+  image.once('destroy', () => scene.textures.remove(key));
+  return image;
 }
 
 export function paintUnicornTexture(

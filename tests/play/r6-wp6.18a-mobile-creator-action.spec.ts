@@ -135,6 +135,7 @@ test('portrait creator uses large grouped controls without changing creator save
   await expect(page.locator('[data-creator-section-panel="mane"]')).toBeVisible();
 
   const nextMane = page.getByRole('button', { name: 'Fluffy' });
+  await expect(nextMane.locator('.creator-portrait-component-art img')).toBeVisible();
   const nextManeBox = await nextMane.boundingBox();
   expect(nextManeBox?.width ?? 0).toBeGreaterThanOrEqual(54);
   expect(nextManeBox?.height ?? 0).toBeGreaterThanOrEqual(54);

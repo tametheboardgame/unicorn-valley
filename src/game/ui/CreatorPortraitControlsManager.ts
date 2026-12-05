@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import '../../creatorPortraitControls.css';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
   ACCESSORIES,
   BODY_COLOURS,
@@ -44,7 +45,8 @@ interface DomColourChoice {
 
 interface DomCycleRow {
   definition: CycleDefinition;
-  choices: { id: string; button: HTMLButtonElement }[];
+  choices: { id: string; button: HTMLButtonElement; art: HTMLElement }[];
+  artSignature?: string;
 }
 
 const COMPONENT_SYMBOLS: Readonly<Record<CycleKey, Record<string, string>>> = {
@@ -276,7 +278,7 @@ export class CreatorPortraitControlsManager {
       button.append(art, text);
       button.addEventListener('click', () => this.selectChoice(definition.key, choice.id));
       controls.append(button);
-      return { id: choice.id, button };
+      return { id: choice.id, button, art };
     });
     row.append(label, controls);
     panel.append(row);
@@ -320,7 +322,9 @@ export class CreatorPortraitControlsManager {
       button.disabled = false;
     }
 
-    for (const { definition, choices } of this.cycleRows) {
+    for (const row of this.cycleRows) {
+      const { definition, choices } = row;
+      if (definition.section === this.activeSection) this.refreshArtwork(scene, row);
       for (const choice of choices) {
         const selected =
           (
@@ -343,6 +347,27 @@ export class CreatorPortraitControlsManager {
     }
   }
 
+  private refreshArtwork(scene: Phaser.Scene, row: DomCycleRow): void {
+    const painter = getPaintedUnicornArt(scene);
+    const owner = scene as Phaser.Scene & { creatorValue?: (key: ColourKey) => string };
+    const colourKey = row.definition.key === 'tailStyle' ? 'tailColour' : 'maneColour';
+    const colour = owner.creatorValue?.(colourKey) ?? 'plum';
+    const signature = painter ? colour : 'fallback';
+    if (row.artSignature === signature) return;
+    row.artSignature = signature;
+    for (const { id, art } of row.choices) {
+      const canvas = painter?.createPaintedComponent(scene, row.definition.key, id, colour);
+      if (canvas) {
+        const image = document.createElement('img');
+        image.alt = '';
+        image.src = canvas.toDataURL();
+        art.replaceChildren(image);
+      } else {
+        art.textContent = COMPONENT_SYMBOLS[row.definition.key][id] ?? '✦';
+      }
+    }
+  }
+
   private choiceSelected(scene: Phaser.Scene, key: ColourKey, value: string): boolean {
     const owner = scene as Phaser.Scene & {
       creatorChoiceSelected?: (key: ColourKey, value: string) => boolean;
@@ -360,6 +385,7 @@ export class CreatorPortraitControlsManager {
     for (const [key, panel] of this.sectionPanels) {
       panel.hidden = key !== section;
     }
+    this.sync();
   }
 
   private selectChoice(key: keyof UnicornAppearance, value: string): void {

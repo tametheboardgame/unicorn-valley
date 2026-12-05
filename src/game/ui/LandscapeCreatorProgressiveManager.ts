@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import '../../creatorPortraitControls.css';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
   ACCESSORIES,
   BODY_COLOURS,
@@ -16,9 +17,10 @@ import {
   drawUnicornComponent,
   fitUnicornArtwork,
   unicornComponentBounds,
+  type UnicornComponent,
 } from '../player/UnicornAppearanceRenderer';
 import { CREATOR_CATEGORIES, type CreatorCategoryId } from './CreatorProgressiveModel';
-import { UI_COLOURS, UI_FONT, applyButtonHover } from './uiTheme';
+import { UI_COLOURS, UI_FONT } from './uiTheme';
 
 interface CreatorOwner extends Phaser.Scene {
   creatorValue(key: keyof UnicornAppearance): string;
@@ -188,6 +190,9 @@ export class LandscapeCreatorProgressiveManager {
     const columns = count > 6 ? 4 : 3;
     const width = columns === 4 ? 126 : 166;
     const gap = columns === 4 ? 137 : 181;
+    const component = group.key as UnicornComponent;
+    const painter = getPaintedUnicornArt(this.scene);
+    const base = this.currentAppearance();
     group.choices.forEach((choice, index) => {
       const x = (columns === 4 ? 715 : 750) + (index % columns) * gap;
       const y = 354 + Math.floor(index / columns) * 104;
@@ -198,43 +203,11 @@ export class LandscapeCreatorProgressiveManager {
         .setStrokeStyle(selected ? 5 : 2, selected ? UI_COLOURS.goldStrong : 0xcbb8cd, 1)
         .setInteractive({ useHandCursor: true })
         .setDepth(32);
-      const art = this.scene.add
-        .graphics()
-        .setName(`creator-card-art-${String(group.key)}-${choice.id}`)
-        .setDepth(33);
-      const base = this.currentAppearance();
-      const variant = { ...base, [group.key]: choice.id } as UnicornAppearance;
-      drawUnicornComponent(
-        art,
-        group.key as Exclude<
-          typeof group.key,
-          'bodyColour' | 'eyeColour' | 'maneColour' | 'tailColour'
-        >,
-        0,
-        0,
-        variant,
-        1,
-      );
-      // Reserve the lower 25px as a label band. Catalogue bounds include strokes
-      // and decorations, so each style is fitted by what it actually draws rather
-      // than by its asymmetric full-unicorn attachment coordinate.
-      const isAccessory = group.key === 'accessory';
-      fitUnicornArtwork(
-        art,
-        unicornComponentBounds(
-          group.key as Exclude<
-            typeof group.key,
-            'bodyColour' | 'eyeColour' | 'maneColour' | 'tailColour'
-          >,
-          variant,
-        ),
-        {
-          x: x - width / 2 + (isAccessory ? 13 : 9),
-          y: y - 48 + (isAccessory ? 11 : 7),
-          width: width - (isAccessory ? 26 : 18),
-          height: isAccessory ? 48 : 58,
-        },
-      );
+      const variant = { ...base, [component]: choice.id };
+      const art =
+        painter?.addPaintedComponent(this.scene, component, variant, x, y) ??
+        this.drawFallbackComponent(component, variant, x, y, width);
+      art.setName(`creator-card-art-${component}-${choice.id}`).setDepth(33);
       const label = this.scene.add
         .text(x, y + 34, `${selected ? '✓ ' : ''}${choice.label}`, {
           color: UI_COLOURS.ink,
@@ -251,6 +224,25 @@ export class LandscapeCreatorProgressiveManager {
     });
     if (group.colours)
       this.renderSwatches(group.colours.key, group.colours.title, group.colours.choices, 548);
+  }
+
+  private drawFallbackComponent(
+    component: UnicornComponent,
+    appearance: UnicornAppearance,
+    x: number,
+    y: number,
+    width: number,
+  ): Phaser.GameObjects.Graphics {
+    const graphics = this.scene.add.graphics();
+    drawUnicornComponent(graphics, component, 0, 0, appearance, 1);
+    const accessory = component === 'accessory';
+    fitUnicornArtwork(graphics, unicornComponentBounds(component, appearance), {
+      x: x - width / 2 + (accessory ? 13 : 9),
+      y: y - 48 + (accessory ? 11 : 7),
+      width: width - (accessory ? 26 : 18),
+      height: accessory ? 48 : 58,
+    });
+    return graphics;
   }
 
   private currentAppearance(): UnicornAppearance {
