@@ -214,40 +214,6 @@ function createCrystalCascadePresentation(
     }
   }
 
-  const startX = COURSE_START_X - 70;
-  const finishX = COURSE_START_X + course.length;
-  for (const [x, title] of [
-    [startX, 'CASCADE START'],
-    [finishX, 'CRYSTAL FINISH'],
-  ] as const) {
-    scenery.push(
-      scene.add.rectangle(x - 68, 446, 22, 210, 0x467f8a, 1),
-      scene.add.rectangle(x + 68, 446, 22, 210, 0x467f8a, 1),
-      scene.add.rectangle(x, 350, 178, 42, 0xbceff0, 1).setStrokeStyle(5, 0x7b83c9, 1),
-      scene.add
-        .text(x, 350, title, {
-          color: '#38545c',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '17px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5),
-    );
-  }
-
-  const label = scene.add
-    .text(GAME_WIDTH - 22, 92, '💎 Crystal Brook • Crystal Cascade', {
-      color: '#31515c',
-      fontFamily: 'system-ui, sans-serif',
-      fontSize: '17px',
-      fontStyle: 'bold',
-      backgroundColor: '#e9ffffe8',
-      padding: { x: 11, y: 6 },
-    })
-    .setOrigin(1, 0)
-    .setScrollFactor(0);
-  scenery.push(label.setDepth(1));
-
   return scene.add
     .container(0, 0, scenery)
     .setName('crystal-cascade-course-presentation')

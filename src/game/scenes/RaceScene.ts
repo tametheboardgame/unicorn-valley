@@ -87,6 +87,7 @@ import {
 import { getRaceScenery } from '../racing/RaceScenery';
 import { recordCupRace } from '../racing/RainbowCupPoints';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import type { SaveWriteStatus } from '../save/SaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
 import { ensureNovaRaceTexture } from '../visual/NovaPresentation';
@@ -98,6 +99,10 @@ const COURSE_START_X = 260;
 const COURSE_GROUND_Y = 575;
 const COURSE_WORLD_WIDTH = COURSE.length + 760;
 const FINISH_X = COURSE_START_X + COURSE.length;
+const RACE_SAVE_FAILURE_MESSAGES = {
+  'blocked-newer-version': 'Open the newer version of Unicorn Valley to use that save.',
+  'storage-failed': 'Couldn’t save this race result. Your finish time is shown above.',
+} satisfies Record<Exclude<SaveWriteStatus, 'saved'>, string>;
 
 interface NpcRacerVisual {
   sprite: Phaser.GameObjects.Sprite;
@@ -119,6 +124,7 @@ export class RaceScene extends Phaser.Scene {
   private finishTimeMs = 0;
   private playerFinishPlace = 0;
   private raceRewardSummary: RaceRewardSummary | null = null;
+  private raceSaveFailure: Exclude<SaveWriteStatus, 'saved'> | null = null;
   private raceStarted = false;
   private countdownElapsedMs = 0;
   private countdownCueIndex = -1;
@@ -155,6 +161,7 @@ export class RaceScene extends Phaser.Scene {
     this.elapsedMs = 0;
     this.finishTimeMs = 0;
     this.playerFinishPlace = 0;
+    this.raceSaveFailure = null;
     this.raceRewardSummary = null;
     this.raceStarted = false;
     this.data.set(RACE_MUSIC_ACTIVE, false);
@@ -883,16 +890,25 @@ export class RaceScene extends Phaser.Scene {
       participantCount: RAINBOW_RUN_NPC_RACERS.length + 1,
     };
     const saveService = getBrowserSaveService();
-    const save = saveService.load() ?? saveService.createNewGame();
+    const previous = saveService.loadWithResult({ repairStorage: false });
+    if (previous.status === 'blocked-newer-version' || previous.status === 'storage-failed') {
+      this.raceSaveFailure = previous.status;
+      return null;
+    }
+    const save = previous.save ?? saveService.createNewGame();
     const result = applyRaceResultToSave(save, input);
     const cup = this.miniGameSession?.source === 'world' ? getRaceCupForCourse(COURSE.id) : null;
     const scored = cup
       ? recordCupRace(result.save, cup, COURSE.id, this.getFinalCupStandings())
       : null;
-    const saved = saveService.save(scored?.save ?? result.save);
+    const write = saveService.saveWithResult(scored?.save ?? result.save);
+    if (write.status !== 'saved') {
+      this.raceSaveFailure = write.status;
+      return null;
+    }
     const trophy = scored?.trophyItemId;
     return {
-      save: saved,
+      save: write.save,
       summary: trophy
         ? { ...result.summary, newRewardItemIds: [...result.summary.newRewardItemIds, trophy] }
         : result.summary,
@@ -954,18 +970,20 @@ export class RaceScene extends Phaser.Scene {
         : '';
     const rewardLines = sandbox
       ? ['Practice only • adventure race progress unchanged.']
-      : reward
-        ? [
-            `✨ +${reward.participationSparkles} Rainbow Sparkles for finishing`,
-            ...(reward.podiumBonusSparkles > 0
-              ? [`🏆 +${reward.podiumBonusSparkles} Rainbow Sparkles for a podium finish`]
-              : []),
-            ...reward.newRewardItemIds.map((itemId) => `New: ${itemRegistry.get(itemId).name}`),
-            ...(reward.rainbowCupRewardItemId
-              ? ['🏆 Valley Racing Pennant earned for your Cottage!']
-              : []),
-          ]
-        : ['Your race record has been saved.'];
+      : this.raceSaveFailure
+        ? [RACE_SAVE_FAILURE_MESSAGES[this.raceSaveFailure]]
+        : reward
+          ? [
+              `✨ +${reward.participationSparkles} Rainbow Sparkles for finishing`,
+              ...(reward.podiumBonusSparkles > 0
+                ? [`🏆 +${reward.podiumBonusSparkles} Rainbow Sparkles for a podium finish`]
+                : []),
+              ...reward.newRewardItemIds.map((itemId) => `New: ${itemRegistry.get(itemId).name}`),
+              ...(reward.rainbowCupRewardItemId
+                ? ['🏆 Valley Racing Pennant earned for your Cottage!']
+                : []),
+            ]
+          : ['Your race record has been saved.'];
 
     const panel = createRacePlate(this, GAME_WIDTH / 2, GAME_HEIGHT / 2, 820, 530, 'pearl', 32);
     const ribbon = createRacePlate(
@@ -1155,6 +1173,9 @@ export class RaceScene extends Phaser.Scene {
   }
 
   private returnDestinationLabel(): string {
+    if (this.raceSaveFailure === 'blocked-newer-version') {
+      return 'Home';
+    }
     if (this.miniGameSession?.source === 'just-games') {
       return 'Games';
     }
@@ -1191,6 +1212,12 @@ export class RaceScene extends Phaser.Scene {
       return;
     }
     this.exiting = true;
+
+    if (this.raceSaveFailure === 'blocked-newer-version') {
+      clearRaceReturnScene(this.sys.game);
+      this.scene.start('TitleScene');
+      return;
+    }
 
     if (this.miniGameSession) {
       if (this.miniGameSession.source === 'world') {

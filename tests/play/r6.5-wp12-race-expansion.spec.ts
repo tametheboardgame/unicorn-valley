@@ -513,6 +513,17 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   await page.addInitScript(
     ({ key, value }) => {
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (storageKey, data) {
+        if (
+          this === localStorage &&
+          storageKey.startsWith(key) &&
+          sessionStorage.getItem('deny-race-result-save') === 'true'
+        ) {
+          throw new DOMException('Simulated storage quota exceeded', 'QuotaExceededError');
+        }
+        write.call(this, storageKey, data);
+      };
     },
     { key: SAVE_STORAGE_KEY, value: save },
   );
@@ -630,8 +641,18 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   await waitForNamedObject(page, hub, board);
   await clickNamedObject(page, hub, `rainbow-cup-race:${GROTTO_GLOW_SPRINT_RACE_ID}`);
   await waitForNamedObject(page, 'RaceScene', 'race-hud-card');
+  await page.evaluate(() => sessionStorage.setItem('deny-race-result-save', 'true'));
   await runRegularRaceToFinish(page);
   const results = (await sceneSnapshot(page, 'RaceScene')).objects;
+  expect(results.find(({ name }) => name === 'race-finish-rewards')?.text).toContain(
+    'Couldn’t save this race result',
+  );
+  const savedRace = await page.evaluate(
+    ({ key, raceId }) =>
+      JSON.parse(localStorage.getItem(key) ?? '{}').activities?.racesById[raceId],
+    { key: SAVE_STORAGE_KEY, raceId: GROTTO_GLOW_SPRINT_RACE_ID },
+  );
+  expect(savedRace).toBeUndefined();
   const exitLabel = results.find(({ name }) => name === 'race-finish-exit-label');
   expect(exitLabel?.text).toBe('Back to Crystal Cup Raceway');
   expect(exitLabel?.displayWidth).toBeLessThanOrEqual(198);
