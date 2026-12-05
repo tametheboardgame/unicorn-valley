@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { InputController } from '../input/InputController';
@@ -72,6 +73,10 @@ export class CrystalCupEntryScene extends Phaser.Scene {
 
   public constructor() {
     super('CrystalCupEntryScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(entry: RacewayEntry = {}): void {

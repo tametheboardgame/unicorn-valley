@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { getPaintedUnicornArt, preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import {
   DEFAULT_UNICORN_APPEARANCE,
   DEFAULT_UNICORN_NAME,

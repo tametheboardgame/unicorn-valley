@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import '../../creatorPortraitControls.css';
-import { getPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import {
   ACCESSORIES,
   BODY_COLOURS,

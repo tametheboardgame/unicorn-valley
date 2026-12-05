@@ -1,3 +1,4 @@
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
@@ -37,6 +38,10 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
   private feedback: Phaser.GameObjects.Text | null = null;
   private feedbackTimer: Phaser.Time.TimerEvent | null = null;
   private feedbackDurationMs = 4000;
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
 
   protected initialiseMicroLocation(options: MicroLocationRuntimeOptions): void {
     const saveService = getBrowserSaveService();

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
   GLOWFERN_ARCH_DISCOVERY_ID,
   MOONCAP_GROVE_DISCOVERY_ID,
@@ -38,6 +39,10 @@ export class WhisperingWoodsScene extends Phaser.Scene {
 
   public constructor() {
     super('WhisperingWoodsScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(): void {

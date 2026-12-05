@@ -7,16 +7,25 @@ import {
   colourValue,
   type UnicornAppearance,
 } from './UnicornAppearance';
-import { PAINTED_PROFILE_ATLAS_KEY, PAINTED_UNICORN_ATLAS_KEY } from './PaintedUnicornLoader';
+import { PAINTED_PROFILE_ATLAS_KEY, PAINTED_UNICORN_ATLAS_KEY } from './PaintedUnicornRuntime';
 import atlas from './PaintedUnicornAtlas.json';
-import type { UnicornComponent } from './UnicornAppearanceRenderer';
-import { getUnicornProductionTextureKey, UNICORN_PRODUCTION_POSES } from './UnicornProductionArt';
+import type { UnicornAppearancePalette, UnicornComponent } from './UnicornAppearanceRenderer';
+import {
+  getUnicornProductionTextureKey,
+  type UnicornProductionPose,
+  UNICORN_PRODUCTION_POSES,
+} from './UnicornProductionArt';
 
 type Part = keyof typeof atlas;
 type SidePose = 'idle' | 'walk-a' | 'walk-b' | 'gallop-a' | 'gallop-b' | 'jump';
 type View = SidePose | 'rear';
 type ProfileDetail = 'glasses' | 'crown';
 type Point = readonly [number, number];
+type PaintedRole = 'baker' | 'monocle';
+interface PaintedDetails {
+  palette?: UnicornAppearancePalette;
+  role?: PaintedRole;
+}
 
 const WIDTH = 244;
 const HEIGHT = 202;
@@ -78,6 +87,7 @@ const MARKS = {
     'M-4 -7 L-2 -2 L3 -1 L-2 1 L-4 6 L-6 1 L-11 -1 L-6 -2 Z M6 -2 L7 1 L10 2 L7 3 L6 6 L5 3 L2 2 L5 1 Z',
 } as const;
 
+const paintedHornAnchors = new WeakMap<Phaser.Textures.Texture, Point | null>();
 const tinted = new WeakMap<HTMLImageElement | HTMLCanvasElement, Map<string, HTMLCanvasElement>>();
 
 function rect(part: Part): [number, number, number, number] {
@@ -210,13 +220,14 @@ function paint(
   appearance: UnicornAppearance,
   view: View,
   scale: number,
-): void {
+  { palette, role }: PaintedDetails,
+): Point | null {
   const source = getAtlasSource(scene);
-  if (!source) return;
-  const coat = colourValue(BODY_COLOURS, appearance.bodyColour);
-  const iris = colourValue(EYE_COLOURS, appearance.eyeColour);
-  const maneColour = colourValue(HAIR_COLOURS, appearance.maneColour);
-  const tailColour = colourValue(HAIR_COLOURS, appearance.tailColour);
+  if (!source) return null;
+  const coat = palette?.body ?? colourValue(BODY_COLOURS, appearance.bodyColour);
+  const iris = palette?.eye ?? colourValue(EYE_COLOURS, appearance.eyeColour);
+  const maneColour = palette?.mane ?? colourValue(HAIR_COLOURS, appearance.maneColour);
+  const tailColour = palette?.tail ?? colourValue(HAIR_COLOURS, appearance.tailColour);
   const mane = MANES[appearance.maneStyle];
   const horn = appearance.hornStyle;
   const accessory = appearance.accessory;
@@ -227,8 +238,10 @@ function paint(
     ctx.drawImage(source, ...rect(key), x, y, w, h);
   };
 
+  const left = (ctx.canvas.width - WIDTH * scale) / 2;
+  const top = (ctx.canvas.height - HEIGHT * scale) / 2;
   ctx.save();
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.setTransform(scale, 0, 0, scale, left, top);
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
@@ -245,7 +258,7 @@ function paint(
     if (accessory === 'flower' || accessory === 'bow') part(accessory, 119, 63, 26, 21);
     if (accessory === 'crown') part('crown', 103, 53, 36, 21);
     ctx.restore();
-    return;
+    return null;
   }
 
   const body = createTintedPart(source, view, 'body', coat, iris);
@@ -257,15 +270,18 @@ function paint(
   ctx.drawImage(body, x, y, body.width * BODY_SCALE, body.height * BODY_SCALE);
   // The horn grows from the brow in front of the far ear. The forelock covers its base.
   const hornRoot = eye[0] - (horn === 'short' ? 13 : 9);
-  part(horn, hornRoot - hornWidth * 0.25, eye[1] - 13 - hornHeight, hornWidth, hornHeight);
+  const hornX = hornRoot - hornWidth * 0.25;
+  const hornY = eye[1] - 13 - hornHeight;
+  part(horn, hornX, hornY, hornWidth, hornHeight);
   const maneX = eye[0] - 3 - mane.width * 0.9 - MANE_SETBACK[appearance.maneStyle];
   const maneY = eye[1] - 22 + (HAIR_LIFT[view] ?? 0) * 0.2;
   const markingSpot: Point = appearance.marking === 'heart' ? [flank[0], flank[1] + 3] : flank;
   paintMark(ctx, appearance.marking, appearance.markingColour, markingSpot);
+  if (role === 'baker') paintApron(ctx, eye[0] - 32, eye[1] + 33);
   if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
     paintNeckwear(ctx, part, accessory, eye[0] - 28, eye[1] + 15);
   }
-  if (accessory === 'glasses') {
+  if (accessory === 'glasses' && role !== 'monocle') {
     const profile = getAtlasSource(scene, PAINTED_PROFILE_ATLAS_KEY);
     const [lensX, eyeCentreY] = LENS_CENTRES[view];
     const lensY = eyeCentreY - 2;
@@ -281,6 +297,8 @@ function paint(
     }
   }
   ctx.drawImage(maneArt, maneX, maneY, mane.width, mane.height);
+  if (role === 'monocle') paintMonocle(ctx, ...LENS_CENTRES[view]);
+  if (role === 'baker') paintChefHat(ctx, eye[0] - 24, eye[1] - 22);
 
   if (accessory === 'flower' || accessory === 'bow')
     part(accessory, eye[0] - 36, eye[1] - 15, ...ACCESSORY_SIZE[accessory]);
@@ -292,6 +310,62 @@ function paint(
       part('crown', eye[0] - 28, eye[1] - 30, ...ACCESSORY_SIZE.crown);
     }
   }
+  ctx.restore();
+  // Leave room for the ring to sit around the upper part of the horn.
+  return [left + (hornX + hornWidth * 0.68) * scale, top + (hornY + hornHeight * 0.22) * scale];
+}
+
+function paintApron(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const linen = ctx.createLinearGradient(0, -11, 12, 27);
+  linen.addColorStop(0, '#fffaf0');
+  linen.addColorStop(1, '#dbc5aa');
+  ctx.fillStyle = linen;
+  ctx.strokeStyle = '#a88270';
+  ctx.lineWidth = 1.2;
+  const shape = new Path2D(
+    'M6 -10 Q15 -8 19 -16 L21 -3 Q22 9 14 25 Q4 28 -6 21 L-3 5 Q2 2 6 -10 Z',
+  );
+  ctx.fill(shape);
+  ctx.stroke(shape);
+  ctx.fillStyle = '#c88994';
+  ctx.beginPath();
+  ctx.roundRect(3, 10, 10, 7, 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function paintChefHat(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const linen = ctx.createLinearGradient(0, -23, 4, 3);
+  linen.addColorStop(0, '#fffcf4');
+  linen.addColorStop(1, '#e0ccbd');
+  ctx.fillStyle = linen;
+  ctx.strokeStyle = '#ad9188';
+  ctx.lineWidth = 1;
+  const hat = new Path2D(
+    'M-11 -3 L-12 -10 C-21 -14 -16 -23 -10 -21 C-7 -28 1 -28 5 -22 C13 -23 17 -15 12 -10 L10 0 Q1 -2 -11 -3 Z',
+  );
+  ctx.fill(hat);
+  ctx.stroke(hat);
+  ctx.stroke(new Path2D('M-11 -7 Q0 -7 11 -4'));
+  ctx.restore();
+}
+
+function paintMonocle(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = '#896028';
+  ctx.lineWidth = 1.1;
+  ctx.stroke(new Path2D('M5 3 Q12 13 3 26'));
+  ctx.beginPath();
+  ctx.ellipse(0.8, 0, 6.5, 7, -0.1, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = '#f6d787';
+  ctx.lineWidth = 0.7;
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -473,20 +547,66 @@ export function paintUnicornTexture(
 ): void {
   const existing = scene.textures.exists(key) ? scene.textures.get(key) : null;
   const texture = existing ?? scene.textures.createCanvas(key, WIDTH * scale, HEIGHT * scale);
-  const context = (texture as Phaser.Textures.CanvasTexture | null)?.getContext();
-  if (!context) return;
-  paint(scene, context, appearance, view, scale);
-  (texture as Phaser.Textures.CanvasTexture).refresh();
+  const canvas = texture as Phaser.Textures.CanvasTexture | null;
+  if (canvas) refreshPaintedTexture(scene, canvas, appearance, view, scale, {});
+}
+
+function refreshPaintedTexture(
+  scene: Phaser.Scene,
+  texture: Phaser.Textures.CanvasTexture,
+  appearance: UnicornAppearance,
+  view: View,
+  scale: number,
+  details: PaintedDetails,
+): void {
+  const anchor = paint(scene, texture.getContext(), appearance, view, scale, details);
+  texture.refresh();
+  paintedHornAnchors.set(texture, anchor);
+}
+
+export function isPaintedUnicornTexture(texture: Phaser.Textures.Texture): boolean {
+  return paintedHornAnchors.has(texture);
+}
+
+export function getPaintedUnicornHornAnchor(texture: Phaser.Textures.Texture): Point | null {
+  return paintedHornAnchors.get(texture) ?? null;
+}
+
+export function ensurePaintedUnicornPose(
+  scene: Phaser.Scene,
+  key: string,
+  appearance: UnicornAppearance,
+  pose: UnicornProductionPose,
+  details: PaintedDetails & { textureWidth: number; textureHeight: number },
+): boolean {
+  if (scene.textures.exists(key)) return isPaintedUnicornTexture(scene.textures.get(key));
+  const { textureWidth, textureHeight } = details;
+  const texture = scene.textures.createCanvas(key, textureWidth, textureHeight);
+  if (!texture) return false;
+  refreshPaintedTexture(
+    scene,
+    texture,
+    appearance,
+    pose === 'celebrate' ? 'jump' : pose,
+    Math.min(textureWidth / WIDTH, textureHeight / HEIGHT),
+    details,
+  );
+  return true;
 }
 
 export function createPaintedUnicornFrames(
   scene: Phaser.Scene,
   key: string,
   appearance: UnicornAppearance,
+  palette?: UnicornAppearancePalette,
 ): void {
   for (const pose of UNICORN_PRODUCTION_POSES) {
     const frame = getUnicornProductionTextureKey(key, pose);
     if (scene.textures.exists(frame)) scene.textures.remove(frame);
-    paintUnicornTexture(scene, frame, appearance, pose === 'celebrate' ? 'jump' : pose);
+    ensurePaintedUnicornPose(scene, frame, appearance, pose, {
+      textureWidth: WIDTH,
+      textureHeight: HEIGHT,
+      palette,
+    });
   }
 }

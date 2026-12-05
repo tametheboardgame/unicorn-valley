@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -127,6 +128,10 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
 
   public constructor() {
     super('NovaTutorialRaceScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(): void {

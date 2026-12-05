@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { LUMA_COMPANION_HATCHED_FLAG } from '../home/CottageStoryFlags';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
@@ -88,6 +89,10 @@ export class CottageInteriorScene extends Phaser.Scene {
 
   public constructor() {
     super('CottageInteriorScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(data: CottageInteriorSceneData = {}): void {

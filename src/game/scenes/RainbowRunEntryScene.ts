@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { NOVA_FIRST_RACE_QUEST_ID } from '../../content/r3Quests';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -12,7 +13,8 @@ import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
-import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
+import { parseUnicornAppearance } from '../player/UnicornAppearance';
+import { ensurePaintedRacerFrames } from '../racing/PaintedRaceRacers';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { RAINBOW_RUN_NPC_RACERS } from '../racing/RaceCompetition';
 import { createRaceNameTag } from '../racing/RaceInterface';
@@ -59,8 +61,6 @@ const HUB_RACERS = [
     racer: RAINBOW_RUN_NPC_RACERS[1],
     clubhousePosition: RAINBOW_RUN_CLUBHOUSE.racers[0],
     plazaPosition: RAINBOW_RUN_HUB_LAYOUT.racers[0],
-    body: 'mint',
-    mane: 'gold',
     boast: 'My lucky clover says I’ll come first. Fancy proving it wrong?',
     tip: 'I like a steady pace. At Sunrise Sprint, jump a little before you reach a log.',
     strength:
@@ -70,8 +70,6 @@ const HUB_RACERS = [
     racer: RAINBOW_RUN_NPC_RACERS[2],
     clubhousePosition: RAINBOW_RUN_CLUBHOUSE.racers[1],
     plazaPosition: RAINBOW_RUN_HUB_LAYOUT.racers[1],
-    body: 'sky',
-    mane: 'plum',
     boast: 'You’ll never catch me! Well, unless you’ve been practising your jumps.',
     tip: 'Try both Meadow races. Every finish gets you closer to the Crystal Cup.',
     strength: 'I set a quick pace on the straight. Logs are tricky when I’m going that fast!',
@@ -88,6 +86,10 @@ export class RainbowRunEntryScene extends Phaser.Scene {
 
   public constructor() {
     super('RainbowRunEntryScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(entry: HubEntry = {}): void {
@@ -315,20 +317,11 @@ export class RainbowRunEntryScene extends Phaser.Scene {
   }
 
   private createRacerInteraction(person: (typeof HUB_RACERS)[number]): InteractionTarget {
-    const { racer, body, mane, clubhousePosition, plazaPosition } = person;
+    const { racer, clubhousePosition, plazaPosition } = person;
     const area = this.inClubhouse ? 'clubhouse' : 'plaza';
     const position = this.inClubhouse ? clubhousePosition : plazaPosition;
     const name = racer.name.toLowerCase();
-    const texture = `rainbow-run-racer:${name}`;
-    if (!this.textures.exists(texture)) {
-      createUnicornAppearanceTexture(this, texture, {
-        ...DEFAULT_UNICORN_APPEARANCE,
-        bodyColour: body,
-        maneColour: mane,
-        tailColour: mane,
-        accessory: 'ribbon',
-      });
-    }
+    const texture = ensurePaintedRacerFrames(this, racer.id);
     const depth = worldDepthForY(position.y);
     this.add
       .sprite(position.x, position.y, texture)

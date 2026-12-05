@@ -25,7 +25,8 @@ import {
   type RiderTrailKey,
   stepRiderTrialRun,
 } from '../racing/RiderTrialRun';
-import { getPaintedUnicornArt, preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveWriteStatus } from '../save/SaveService';
 import { browserHasRaceTouchCapability } from '../ui/RaceTouchCapability';

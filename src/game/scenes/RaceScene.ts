@@ -13,7 +13,8 @@ import {
   miniGameSceneData,
   readMiniGameSession,
 } from '../minigames/MiniGameSession';
-import { getPaintedUnicornArt, preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getUnicornProductionTextureKey } from '../player/UnicornProductionArt';
@@ -189,9 +190,7 @@ export class RaceScene extends Phaser.Scene {
       ? parseUnicornAppearance(save.profile.appearance)
       : DEFAULT_UNICORN_APPEARANCE;
     this.paintedRacers = Boolean(getPaintedUnicornArt(this));
-    const createFrames =
-      getPaintedUnicornArt(this)?.createPaintedUnicornFrames ?? createUnicornAppearanceTexture;
-    createFrames(this, PLAYER_TEXTURE_KEY, appearance);
+    createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
 
     this.playerShadow = this.add
       .ellipse(COURSE_START_X, COURSE_GROUND_Y + 20, 104, 24, 0x4d5d46, 0.22)

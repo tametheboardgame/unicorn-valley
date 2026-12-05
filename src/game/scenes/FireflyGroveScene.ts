@@ -1,3 +1,4 @@
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
@@ -37,6 +38,10 @@ export class FireflyGroveScene extends Phaser.Scene {
 
   public constructor() {
     super('FireflyGroveScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(): void {

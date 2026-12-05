@@ -11,7 +11,7 @@ import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
-import { getPaintedUnicornArt, preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
@@ -56,9 +56,7 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     this.hasFirstDiscovery = this.discoveryService.hasDiscovery(FIRST_DISCOVERY_ID);
 
     const appearance = parseUnicornAppearance(save.profile.appearance);
-    const createFrames =
-      getPaintedUnicornArt(this)?.createPaintedUnicornFrames ?? createUnicornAppearanceTexture;
-    createFrames(this, SAVED_PLAYER_TEXTURE_KEY, appearance);
+    createUnicornAppearanceTexture(this, SAVED_PLAYER_TEXTURE_KEY, appearance);
 
     const map = MOONFLOWER_GLADE_MAP;
     this.physics.world.setBounds(

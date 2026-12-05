@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import type { UnicornAppearance } from '../player/UnicornAppearance';
 import type { UnicornProductionPose } from '../player/UnicornProductionArt';
 import {
@@ -59,6 +60,14 @@ export function ensureResidentAppearanceTexture(
   if (scene.textures.exists(key)) {
     return key;
   }
+
+  if (
+    getPaintedUnicornArt(scene)?.ensurePaintedUnicornPose(scene, key, appearance, pose, {
+      ...SUPPORTING_RESIDENT_ART_LAYOUT,
+      palette,
+    })
+  )
+    return key;
 
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   drawUnicornAppearance(
@@ -153,6 +162,14 @@ export function ensureSupportingResidentRoleTexture(
   if (scene.textures.exists(key)) {
     return key;
   }
+
+  if (
+    getPaintedUnicornArt(scene)?.ensurePaintedUnicornPose(scene, key, resident.appearance, pose, {
+      ...SUPPORTING_RESIDENT_ART_LAYOUT,
+      role,
+    })
+  )
+    return key;
 
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   drawUnicornAppearance(

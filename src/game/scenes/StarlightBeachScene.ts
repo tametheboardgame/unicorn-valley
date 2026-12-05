@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { STARLIGHT_BEACH_REGION_DISCOVERY_ID } from '../../content/r65StarlightBeach';
 import type { DiscoveryId } from '../../content/contentTypes';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
@@ -36,6 +37,10 @@ export class StarlightBeachScene extends Phaser.Scene {
 
   public constructor() {
     super('StarlightBeachScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(): void {

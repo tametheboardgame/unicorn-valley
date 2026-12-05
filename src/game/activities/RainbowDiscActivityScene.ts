@@ -1,3 +1,4 @@
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
@@ -148,6 +149,10 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
 
   public constructor() {
     super('RainbowDiscActivityScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(data: RainbowDiscActivitySceneData = {}): void {

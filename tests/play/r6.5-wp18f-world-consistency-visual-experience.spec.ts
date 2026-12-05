@@ -5,6 +5,7 @@ import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBroo
 
 interface DiagnosticObject {
   name: string;
+  paintedUnicorn: boolean;
   visible: boolean;
   active: boolean;
 }
@@ -75,6 +76,19 @@ async function sceneObjectNames(page: Page, sceneKey: string): Promise<string[]>
   }, sceneKey);
 }
 
+async function isPaintedUnicorn(page: Page, sceneKey: string, name: string): Promise<boolean> {
+  return page.evaluate(
+    ({ sceneKey, name }) => {
+      const scenes = (window as DiagnosticWindow).__UNICORN_VALLEY_DIAGNOSTICS__?.snapshot().scenes;
+      const object = scenes
+        ?.find(({ key }) => key === sceneKey)
+        ?.objects.find((candidate) => candidate.name === name);
+      return object?.paintedUnicorn === true;
+    },
+    { sceneKey, name },
+  );
+}
+
 async function expectObjects(
   page: Page,
   sceneKey: string,
@@ -106,10 +120,11 @@ test.describe('R6.5-WP18F visual evidence', () => {
     await page.goto('/?scene=meadow&diagnostics=1');
     await waitForDiagnostics(page);
     await waitForScene(page, 'RainbowMeadowScene');
-    await expectObjects(page, 'RainbowMeadowScene', [
-      'world-player-unicorn',
+    await expectObjects(page, 'RainbowMeadowScene', ['world-player-unicorn']);
+    expect(await isPaintedUnicorn(page, 'RainbowMeadowScene', 'world-player-unicorn')).toBe(true);
+    expect(await sceneObjectNames(page, 'RainbowMeadowScene')).not.toContain(
       'world-player-mane-coverage',
-    ]);
+    );
     expect(await sceneObjectNames(page, 'RainbowMeadowScene')).not.toContain('core-npc:nova:world');
 
     // Nova's canonical pre-picnic home moved to the standalone Rainbow Run hub.
@@ -120,6 +135,9 @@ test.describe('R6.5-WP18F visual evidence', () => {
       'world-player-unicorn',
       'core-npc:nova:race-hub',
     ]);
+    expect(await isPaintedUnicorn(page, 'RainbowRunEntryScene', 'core-npc:nova:race-hub')).toBe(
+      true,
+    );
     await movePlayer(
       page,
       'RainbowRunEntryScene',

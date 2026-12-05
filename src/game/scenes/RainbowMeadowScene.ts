@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import type { DiscoveryId } from '../../content/contentTypes';
 import { MARIGOLD_CHARACTER_ID } from '../../content/r4PicnicEvent';
 import { GAME_WIDTH } from '../config/gameConstants';
@@ -162,6 +163,10 @@ export class RainbowMeadowScene extends Phaser.Scene {
 
   public constructor() {
     super('RainbowMeadowScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(): void {

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
   BROOK_CRYSTAL_DISCOVERY_ID,
   CRYSTAL_BROOK_REGION_DISCOVERY_ID,
@@ -184,6 +185,10 @@ export class CrystalBrookScene extends Phaser.Scene {
 
   public constructor() {
     super('CrystalBrookScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(): void {

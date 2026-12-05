@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { getPaintedUnicornArt } from './PaintedUnicornRuntime';
 import {
   BODY_COLOURS,
   EYE_COLOURS,
@@ -1059,6 +1060,12 @@ export function createUnicornAppearanceTexture(
   textureKey: string,
   appearance: UnicornAppearance,
 ): string {
+  const painted = getPaintedUnicornArt(scene);
+  if (painted) {
+    painted.createPaintedUnicornFrames(scene, textureKey, appearance);
+    return textureKey;
+  }
+
   const { textureWidth, textureHeight, drawX, drawY, drawScale } =
     UNICORN_APPEARANCE_TEXTURE_LAYOUT;
   for (const pose of UNICORN_PRODUCTION_POSES) {
