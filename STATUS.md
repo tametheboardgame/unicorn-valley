@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-11-30
+Last updated: 2026-12-05
 
 ## Current direction: finish the existing game
 
@@ -12,6 +12,8 @@ Last updated: 2026-11-30
 
 ## Current integrated main
 
+- [Crystal Cup Raceway PR #362](https://github.com/tametheboardgame/unicorn-valley/pull/362) merged at `bb9369c8fc6591b07d5b49895af70c55cc191be3` on 5 December 2026 with approval for the merge and deployment. [CI #47507330767](https://github.com/tametheboardgame/unicorn-valley/actions/runs/47507330767) passed on `fedd4dac`, including all six Chromium shards, browser compatibility, whole-game smoke and the Merge Gate.
+- The [live game](https://unicorn-valley.pages.dev/) served the same assets as the [Crystal Raceway deployment](https://a12269d4.unicorn-valley.pages.dev). Production confirmed startup, save and Continue, and the normal Raceway unlock clues. The [Raceway work package](docs/work-packages/RACE-WP1.1-CRYSTAL-CUP-RACEWAY.md) records the release.
 - [Crystalarium C23C PR #346](https://github.com/tametheboardgame/unicorn-valley/pull/346) merged at `d835e86fea29c377e4ea72656320a4de805ffbfc` on 30 November 2026 with owner approval for the merge and live release. [CI #46439712951](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46439712951) passed on PR head `12388ce`, including all six Chromium shards, cross-browser compatibility and the Merge Gate.
 - The [live game](https://unicorn-valley.pages.dev/) served the same entry, Crystalarium scene and scene stylesheet as the qualified build. The production browser completed First Hum, counted all twelve Storage slots and confirmed that the completed order survived leaving and reloading. The approved changes cover phone and zoom layouts, keyboard and spoken feedback, and access to all twelve Storage slots on narrow screens.
 - [Runner repair and progression checkpoint #341](https://github.com/tametheboardgame/unicorn-valley/pull/341) merged at `e8b8383dc874f06314d52060ae48e43c1a8a47f8` on 30 November 2026. Its [exact-head CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46405751888) passed all six Chromium shards, cross-browser compatibility, whole-game smoke, static, unit and build checks, and the Merge Gate.

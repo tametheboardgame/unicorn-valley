@@ -1,16 +1,17 @@
 import Phaser from 'phaser';
+import type { SecretDiscoveryDefinition } from '../../content/r4Secrets';
 import {
   BROOK_ECHO_TRAIL_REVEALED_FLAG,
   BROOK_SONG_RESTORED_FLAG,
-  RIPPLE_CHARACTER_ID,
   R5_CRYSTAL_BROOK_STORY_SECRETS,
+  RIPPLE_CHARACTER_ID,
 } from '../../content/r5CrystalBrookStory';
-import type { SecretDiscoveryDefinition } from '../../content/r4Secrets';
 import { SecretDiscoveryService } from '../discovery/SecretDiscoveryService';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { createResidentAppearanceSprite } from '../population/SupportingResidentArt';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { createResidentNameTag } from '../ui/CharacterNameTag';
 import { CRYSTAL_BROOK_MAP } from '../world/CrystalBrookMap';
 import { worldDepthForY } from '../world/WorldDepth';
 import { startRippleConversation } from './WorldStoryConversations';
@@ -102,7 +103,12 @@ export class CrystalBrookStoryWorldManager {
     const shadow = state.scene.add.ellipse(0, 19, 125, 24, 0x486f65, 0.28);
     const shimmer = state.scene.add.ellipse(12, -20, 77, 62, 0xb5f8e9, 0.08);
     state.ripple = state.scene.add
-      .container(position.x, position.y, [shadow, shimmer, ripple])
+      .container(position.x, position.y, [
+        shadow,
+        shimmer,
+        ripple,
+        createResidentNameTag(state.scene, 'Ripple', -ripple.displayHeight / 2 - 3, 0x91dde6),
+      ])
       .setName(PRESENTATION_NAME)
       .setDepth(worldDepthForY(position.y, 0.46));
 

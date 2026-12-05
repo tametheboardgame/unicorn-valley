@@ -3,25 +3,13 @@ import type Phaser from 'phaser';
 import { MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { CanvasDomOverlayBridge, type CanvasDomOverlayPlacement } from './CanvasDomOverlayBridge';
+import { SETTINGS_VOLUMES, usesTouchSettings } from './TouchSettingsPanel';
 import { UI_DESIGN_TOKENS } from './UiDesignSystem';
-
-const VOLUMES = [
-  ['master', 'masterVolume', 'All sound'],
-  ['music', 'musicVolume', 'Music volume'],
-  ['ambience', 'ambienceVolume', 'Ambience volume'],
-  ['sfx', 'sfxVolume', 'Effects volume'],
-] as const;
 
 const CONTROL_X = 640 - 245;
 const CONTROL_WIDTH = 490;
 const CONTROL_HEIGHT = UI_DESIGN_TOKENS.control.nativeHeightPx;
 const CONTROL_MIN_CSS_WIDTH = 260;
-const SETTINGS_VIEWPORT = {
-  left: CONTROL_X,
-  top: 145,
-  right: CONTROL_X + CONTROL_WIDTH,
-  bottom: 565,
-} as const;
 const INSTALLED = new WeakSet<Phaser.Game>();
 
 function applyDesignTokens(host: HTMLElement): void {
@@ -44,7 +32,8 @@ export function getSettingsAudioControlsManager(game: Phaser.Game): void {
   if (INSTALLED.has(game)) return;
   INSTALLED.add(game);
 
-  const host = document.getElementById('game-container')!;
+  const host = document.getElementById('game-container');
+  if (!host) return;
   applyDesignTokens(host);
   const audio = getVerticalSliceAudio();
   const bridge = new CanvasDomOverlayBridge(game, host);
@@ -57,32 +46,25 @@ export function getSettingsAudioControlsManager(game: Phaser.Game): void {
   const placement = (
     target: Phaser.GameObjects.Rectangle | null,
     visible: boolean,
-    containInViewport = false,
   ): CanvasDomOverlayPlacement | null => {
-    if (!target || !visible) return null;
+    if (!target || !visible || usesTouchSettings()) return null;
     return {
       x: CONTROL_X,
-      y: target.y + 1,
+      y: target.y - 2,
       width: CONTROL_WIDTH,
       height: CONTROL_HEIGHT,
       minCssWidth: CONTROL_MIN_CSS_WIDTH,
       minCssHeight: CONTROL_HEIGHT,
-      ...(containInViewport
-        ? {
-            visibilityBounds: SETTINGS_VIEWPORT,
-            visibilityMode: 'contain' as const,
-          }
-        : {}),
     };
   };
 
-  for (const [kind, key, label] of VOLUMES) {
+  for (const [kind, key, label] of SETTINGS_VOLUMES) {
     const input = document.createElement('input');
     input.type = 'range';
     input.min = '0';
     input.max = '1';
     input.step = '.01';
-    input.ariaLabel = label;
+    input.ariaLabel = kind === 'master' ? 'All sound' : label;
     input.className = 'settings-audio-control settings-audio-slider';
     input.oninput = () => audio.updateSettings({ [key]: +input.value });
 
@@ -107,6 +89,6 @@ export function getSettingsAudioControlsManager(game: Phaser.Game): void {
     const target = row('music-track');
     const settings = audio.getSettings();
     select.value = settings.selectedMusicTrackId ?? MUSIC_CATALOGUE[0]?.id ?? '';
-    return placement(target, Boolean(!settings.musicEnabled && target?.visible), true);
+    return placement(target, Boolean(!settings.musicEnabled && target?.visible));
   });
 }

@@ -1,6 +1,7 @@
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import {
+  GROTTO_GLOW_SPRINT_RACE_COURSE,
   MOONCAP_TRAIL_RACE_COURSE,
   PETAL_PARADE_RACE_COURSE,
   SHORELINE_SURGE_RACE_COURSE,
@@ -9,7 +10,7 @@ import { RACE_COURSE_LENGTH } from './RaceMovement';
 
 export { MOONCAP_TRAIL_RACE_COURSE, PETAL_PARADE_RACE_COURSE, SHORELINE_SURGE_RACE_COURSE };
 
-export type RaceObstacleKind = 'log' | 'flower-hurdle';
+export type RaceObstacleKind = 'log' | 'flower-hurdle' | 'crystal-hurdle';
 
 export interface RaceObstacleDefinition {
   id: string;
@@ -326,6 +327,7 @@ export const REGULAR_RACE_COURSES = [
   PETAL_PARADE_RACE_COURSE,
   MOONCAP_TRAIL_RACE_COURSE,
   SHORELINE_SURGE_RACE_COURSE,
+  GROTTO_GLOW_SPRINT_RACE_COURSE,
 ] as const satisfies readonly RaceCourseDefinition[];
 
 export const REGULAR_RACE_COURSE_IDS = REGULAR_RACE_COURSES.map(({ id }) => id);

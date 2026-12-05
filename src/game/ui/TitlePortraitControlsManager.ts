@@ -2,17 +2,19 @@ import Phaser from 'phaser';
 import { getBrowserAccessibilitySettingsStore } from '../accessibility/AccessibilitySettings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 
 const TITLE_SCENE_KEY = 'TitleScene';
 const SYNC_INTERVAL_MS = 100;
-const TOUCH_OVERLAY_MEDIA_QUERY = '(pointer: coarse) and (max-width: 900px)';
-const PORTRAIT_MEDIA_QUERY = `${TOUCH_OVERLAY_MEDIA_QUERY} and (orientation: portrait)`;
+const PORTRAIT_MEDIA_QUERY =
+  '(pointer: coarse) and (max-width: 1199px) and (orientation: portrait)';
+const TOUCH_OVERLAY_MEDIA_QUERY = `(pointer: coarse) and (max-width: 900px), ${PORTRAIT_MEDIA_QUERY}`;
 const TITLE_ARTWORK_NAME = 'title-generated-artwork';
 const TITLE_ARTWORK_LANDSCAPE_KEY = 'title-generated-landscape';
 const TITLE_ARTWORK_PORTRAIT_KEY = 'title-generated-portrait';
-const TITLE_ARTWORK_LANDSCAPE_URL = '/assets/title/wp19f-title-landscape.webp';
-const TITLE_ARTWORK_PORTRAIT_URL = '/assets/title/wp19f-title-portrait.webp';
+const TITLE_ARTWORK_LANDSCAPE_URL = '/assets/title/moonflower-twilight-landscape.webp';
+const TITLE_ARTWORK_PORTRAIT_URL = '/assets/title/moonflower-twilight-portrait.webp';
 const TITLE_LOGO_NAME = 'title-generated-logo';
 const TITLE_LOGO_KEY = 'title-generated-logo';
 const TITLE_LOGO_URL = '/assets/title/unicorn-valley-logo.webp';
@@ -58,7 +60,6 @@ const MAIN_ACTIONS: readonly ActionDefinition[] = [
   {
     objectName: 'title-menu-settings',
     labelName: 'title-menu-settings-label',
-    className: 'title-portrait-mint',
   },
 ];
 
@@ -121,6 +122,7 @@ export class TitlePortraitControlsManager {
   public constructor(private readonly game: Phaser.Game) {
     this.root = document.createElement('section');
     this.root.className = 'title-portrait-controls';
+    preventPhaserPointerInput(this.root);
     this.root.dataset.titlePortraitControls = 'true';
     this.root.setAttribute('aria-label', 'Unicorn Valley menu');
     this.root.hidden = true;
@@ -128,7 +130,7 @@ export class TitlePortraitControlsManager {
     const sparkles = document.createElement('div');
     sparkles.className = 'title-portrait-sparkles';
     sparkles.setAttribute('aria-hidden', 'true');
-    for (let index = 0; index < 12; index += 1) {
+    for (let index = 0; index < 24; index += 1) {
       const sparkle = document.createElement('span');
       sparkle.className = 'title-portrait-sparkle';
       sparkle.textContent = index % 3 === 0 ? '✦' : '✧';
@@ -209,6 +211,7 @@ export class TitlePortraitControlsManager {
     this.syncSparkles(scene, touchOverlay);
     this.syncLogo(scene, touchOverlay);
     this.root.hidden = !touchOverlay;
+    this.root.toggleAttribute('data-reduced-motion', this.accessibility.load().reducedMotion);
 
     const heading = scene.children.getByName('title-menu-heading');
     if (heading instanceof Phaser.GameObjects.Text) {
@@ -263,6 +266,9 @@ export class TitlePortraitControlsManager {
     }
 
     this.requestedArtwork.add(target.key);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
+      this.requestedArtwork.delete(target.key),
+    );
     scene.load.image(target.key, target.url);
     scene.load.start();
   }
@@ -291,7 +297,8 @@ export class TitlePortraitControlsManager {
       const reducedMotion = this.accessibility.load().reducedMotion;
       for (const child of existing.list) {
         for (const tween of scene.tweens.getTweensOf(child)) {
-          tween.timeScale = reducedMotion ? 0 : 1;
+          if (reducedMotion) tween.pause();
+          else if (tween.isPaused()) tween.resume();
         }
       }
       return;
@@ -312,6 +319,12 @@ export class TitlePortraitControlsManager {
       [760, 506],
       [432, 548],
       [214, 470],
+      [321, 590],
+      [504, 670],
+      [633, 561],
+      [571, 413],
+      [106, 643],
+      [1160, 620],
     ] as const;
     const container = scene.add.container(0, 0).setName(TITLE_SPARKLE_NAME).setDepth(9);
     const reducedMotion = this.accessibility.load().reducedMotion;
@@ -329,19 +342,20 @@ export class TitlePortraitControlsManager {
         .setAlpha(0.42 + (index % 3) * 0.12);
       container.add(sparkle);
 
-      if (!reducedMotion) {
-        scene.tweens.add({
-          targets: sparkle,
-          y: y + 22 + (index % 4) * 7,
-          alpha: 0.14,
-          angle: index % 2 === 0 ? 24 : -20,
-          duration: 2600 + (index % 5) * 520,
-          delay: index * 170,
-          yoyo: true,
-          repeat: -1,
-          ease: 'Sine.InOut',
-        });
-      }
+      scene.tweens.add({
+        targets: sparkle,
+        x: x + (index % 2 === 0 ? 18 : -14),
+        y: y - 31 - (index % 4) * 8,
+        alpha: 0.09,
+        scale: 0.66,
+        angle: index % 2 === 0 ? 24 : -20,
+        duration: 2600 + (index % 5) * 520,
+        delay: index * 170,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.InOut',
+        paused: reducedMotion,
+      });
     });
   }
 

@@ -1,8 +1,9 @@
 import Phaser from 'phaser';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
+import { createResidentNameTag } from '../ui/CharacterNameTag';
 import { worldDepthForY } from '../world/WorldDepth';
-import { createSupportingResidentSprite } from './SupportingResidentArt';
 import { R6_SUPPORTING_RESIDENTS } from './R6SupportingResidentContent';
+import { createSupportingResidentSprite } from './SupportingResidentArt';
 
 const FERN_OBJECT_NAME = 'supporting-resident:resident:fern';
 const FERN_RESIDENT_ID = 'resident:fern';
@@ -33,16 +34,7 @@ export class WhisperingWoodsFernBridgeManager {
     }
 
     const sprite = createSupportingResidentSprite(scene, fern);
-    const label = scene.add
-      .text(0, -76, 'Fern', {
-        color: '#efffe8',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#294838d8',
-        padding: { x: 8, y: 4 },
-      })
-      .setOrigin(0.5);
+    const label = createResidentNameTag(scene, fern.name, -sprite.displayHeight / 2 - 3, 0xa7da8e);
     const resident = scene.add
       .container(2550, 850, [sprite, label])
       .setName(FERN_OBJECT_NAME)

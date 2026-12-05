@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 interface DiagnosticObject {
   name: string;
@@ -68,10 +68,10 @@ async function expectLiveCanvasMenu(page: Page): Promise<void> {
 
 async function expectLandscapeArtworkSelection(page: Page): Promise<void> {
   await expect(
-    page.locator('link[rel="preload"][href$="/assets/title/wp19f-title-landscape.webp"]'),
+    page.locator('link[rel="preload"][href$="/assets/title/moonflower-twilight-landscape.webp"]'),
   ).toHaveCount(1);
   await expect(
-    page.locator('link[rel="preload"][href$="/assets/title/wp19f-title-portrait.webp"]'),
+    page.locator('link[rel="preload"][href$="/assets/title/moonflower-twilight-portrait.webp"]'),
   ).toHaveCount(0);
 }
 
@@ -123,10 +123,10 @@ test.describe('R6.5-WP19F phone portrait generated title visual evidence', () =>
     await waitForGeneratedArtwork(page);
 
     await expect(
-      page.locator('link[rel="preload"][href$="/assets/title/wp19f-title-portrait.webp"]'),
+      page.locator('link[rel="preload"][href$="/assets/title/moonflower-twilight-portrait.webp"]'),
     ).toHaveCount(1);
     await expect(
-      page.locator('link[rel="preload"][href$="/assets/title/wp19f-title-landscape.webp"]'),
+      page.locator('link[rel="preload"][href$="/assets/title/moonflower-twilight-landscape.webp"]'),
     ).toHaveCount(0);
 
     const controls = page.locator('[data-title-portrait-controls="true"]');

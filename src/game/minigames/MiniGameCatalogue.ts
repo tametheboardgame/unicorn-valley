@@ -1,3 +1,5 @@
+import { GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import { RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
 import type { SceneKey } from '../scenes/SceneManifest';
 
 export const MINI_GAME_IDS = {
@@ -21,6 +23,7 @@ export interface MiniGameVariantDefinition {
   id: string;
   title: string;
   justGamesVisible: boolean;
+  sceneKey?: SceneKey;
 }
 
 export interface MiniGameDefinition {
@@ -48,7 +51,7 @@ export const MINI_GAME_CATALOGUE = [
     id: MINI_GAME_IDS.rainbowRunRacing,
     sceneKey: 'RaceScene',
     title: 'Rainbow Run Racing',
-    description: 'Choose a valley course and race for the finish.',
+    description: 'Race the valley courses or collect sparkles on the riding trails.',
     group: 'race',
     order: 10,
     variants: [
@@ -77,6 +80,12 @@ export const MINI_GAME_CATALOGUE = [
         title: 'Shoreline Surge',
         justGamesVisible: true,
       },
+      ...Object.values(RIDER_TRAIL_EVENTS).map((trail) => ({
+        ...trail,
+        justGamesVisible: true,
+        sceneKey: 'RiderTrialScene' as const,
+      })),
+      { id: GROTTO_GLOW_SPRINT_RACE_ID, title: 'Grotto Glow Sprint', justGamesVisible: true },
     ],
     justGames: { visible: true, availability: 'always' },
     world: { placement: 'placed' },

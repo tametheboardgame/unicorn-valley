@@ -1,3 +1,4 @@
+import { GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import {
   MOONCAP_TRAIL_RACE_ID,
   PETAL_PARADE_RACE_ID,
@@ -15,6 +16,63 @@ function collectable(
 ): RaceCollectableDefinition {
   return { id, label, progress, heightAboveGround, pickupRadius };
 }
+
+export const GROTTO_GLOW_SPRINT_RACE_COURSE = {
+  id: GROTTO_GLOW_SPRINT_RACE_ID,
+  name: 'Grotto Glow Sprint',
+  length: RACE_COURSE_LENGTH,
+  obstacles: [
+    {
+      id: 'obstacle:grotto-entry',
+      kind: 'crystal-hurdle',
+      label: 'Quartz hurdle',
+      progress: 830,
+      width: 90,
+      clearanceHeight: 66,
+    },
+    {
+      id: 'obstacle:grotto-echo',
+      kind: 'crystal-hurdle',
+      label: 'Amethyst hurdle',
+      progress: 1850,
+      width: 104,
+      clearanceHeight: 75,
+    },
+    {
+      id: 'obstacle:grotto-crown',
+      kind: 'crystal-hurdle',
+      label: 'Crystal crown',
+      progress: 2940,
+      width: 110,
+      clearanceHeight: 80,
+    },
+  ],
+  boostZones: [
+    {
+      id: 'boost:grotto-quartz',
+      label: 'Quartz glow',
+      startProgress: 1170,
+      endProgress: 1460,
+      speedMultiplier: 1.29,
+    },
+    {
+      id: 'boost:grotto-river',
+      label: 'Glowstream',
+      startProgress: 2220,
+      endProgress: 2560,
+      speedMultiplier: 1.34,
+    },
+  ],
+  collectables: [
+    collectable('collectable:grotto-one', 'Grotto sparkle', 460, 42, 60),
+    collectable('collectable:grotto-two', 'Grotto sparkle', 850, 122, 64),
+    collectable('collectable:grotto-three', 'Grotto sparkle', 1330, 40, 60),
+    collectable('collectable:grotto-four', 'Grotto sparkle', 1870, 132, 64),
+    collectable('collectable:grotto-five', 'Grotto sparkle', 2400, 40, 62),
+    collectable('collectable:grotto-six', 'Grotto sparkle', 2960, 135, 64),
+    collectable('collectable:grotto-seven', 'Grotto sparkle', 3480, 43, 60),
+  ],
+} as const satisfies RaceCourseDefinition;
 
 export const PETAL_PARADE_RACE_COURSE = {
   id: PETAL_PARADE_RACE_ID,

@@ -1,16 +1,18 @@
 import Phaser from 'phaser';
 import { MARIGOLD_CHARACTER_ID } from '../../content/r4PicnicEvent';
 import { isPipIntroduced, PIP_POSITION } from '../intro/PipIntro';
+import { isJustGamesOpen } from '../minigames/MiniGameSession';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { SUPPORTING_RESIDENT_ART_LAYOUT } from '../population/SupportingResidentArt';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { RAINBOW_MEADOW_LAYOUT } from '../world/RainbowMeadowMap';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import {
   CoreNpcPresenceService,
-  NOVA_CHARACTER_ID,
   type MarigoldPresenceArea,
+  NOVA_CHARACTER_ID,
   type NovaPresenceArea,
 } from '../world/CoreNpcPresenceService';
+import { RAINBOW_MEADOW_LAYOUT } from '../world/RainbowMeadowMap';
 import { SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
 import { worldDepthForY } from '../world/WorldDepth';
 import { addCoreNpcIdleTween, createCoreNpcSprite } from './CoreNpcProductionArt';
@@ -74,7 +76,7 @@ export class CoreNpcProductionPresentationManager {
   }
 
   private update(): void {
-    if (this.presenceRefresh.shouldRun(Date.now())) {
+    if (!isJustGamesOpen(this.game.scene) && this.presenceRefresh.shouldRun(Date.now())) {
       this.refreshPresenceAuthority();
     }
     this.refreshPipWorld();
@@ -137,7 +139,7 @@ export class CoreNpcProductionPresentationManager {
       return;
     }
 
-    createVillageCoreResidentSprite(scene, id, objectName)
+    const sprite = createVillageCoreResidentSprite(scene, id, objectName)
       .setPosition(marker.position.x, marker.position.y + yOffset)
       .setDepth(
         worldDepthForY(
@@ -145,6 +147,7 @@ export class CoreNpcProductionPresentationManager {
           0.32,
         ),
       );
+    followUnicornNameTag(sprite, id[0].toUpperCase() + id.slice(1));
     // Static village core residents deliberately share the exact art geometry used by moving
     // supporting residents. They remain fixed in place and receive no idle bob/tween.
   }
@@ -164,7 +167,7 @@ export class CoreNpcProductionPresentationManager {
       return;
     }
 
-    createVillageCoreResidentSprite(scene, 'marigold', 'core-npc:marigold:picnic')
+    const marigold = createVillageCoreResidentSprite(scene, 'marigold', 'core-npc:marigold:picnic')
       .setPosition(
         RAINBOW_MEADOW_LAYOUT.picnicHill.marigold.x,
         RAINBOW_MEADOW_LAYOUT.picnicHill.marigold.y,
@@ -176,6 +179,7 @@ export class CoreNpcProductionPresentationManager {
           0.32,
         ),
       );
+    followUnicornNameTag(marigold, 'Marigold', 0xffd381);
   }
 
   private refreshNovaWorld(): void {
@@ -211,6 +215,7 @@ export class CoreNpcProductionPresentationManager {
         RAINBOW_MEADOW_LAYOUT.picnicHill.nova.y + 4,
       )
       .setDepth(worldDepthForY(RAINBOW_MEADOW_LAYOUT.picnicHill.nova.y + 56, 0.32));
+    followUnicornNameTag(nova, 'Nova', 0xf1a7d3);
     addCoreNpcIdleTween(scene, nova, 'nova', 5);
   }
 
@@ -242,6 +247,7 @@ export class CoreNpcProductionPresentationManager {
     )
       .setDisplaySize(108, 90)
       .setDepth(worldDepthForY(LUMI_WORLD_POSITION.y + 50, 0.34));
+    followUnicornNameTag(lumi, 'Lumi', 0x99c8f1);
     addCoreNpcIdleTween(scene, lumi, 'lumi', 4);
   }
 }

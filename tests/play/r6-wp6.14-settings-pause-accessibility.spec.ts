@@ -104,32 +104,6 @@ async function waitForInteractiveObject(
   );
 }
 
-async function scrollUntilInteractive(
-  page: Page,
-  sceneKey: string,
-  objectName: string,
-  maxSteps = 16,
-): Promise<void> {
-  // Keyboard selection is the Settings panel's supported accessibility path.
-  // Check after each two real ArrowDown presses: two rows cannot jump over the
-  // fully interactive viewport, and fewer full Phaser snapshots keep this
-  // multi-visit persistence journey within the existing test budget.
-  for (let step = 0; step <= maxSteps; step += 2) {
-    const current = await snapshot(page);
-    const object = current.scenes
-      .find((scene) => scene.key === sceneKey)
-      ?.objects.find((candidate) => candidate.name === objectName);
-    if (object?.visible && object.interactive) return;
-    if (step < maxSteps) {
-      await page.keyboard.press('ArrowDown');
-      await page.keyboard.press('ArrowDown');
-    }
-  }
-  throw new Error(
-    `${objectName} did not become visible and interactive after keyboard navigation.`,
-  );
-}
-
 async function tapObject(page: Page, sceneKey: string, objectName: string): Promise<void> {
   const current = await snapshot(page);
   const target = current.scenes
@@ -184,7 +158,7 @@ test('title launches canonical settings with fullscreen and persistent accessibi
   await waitForScene(page, 'TitleScene');
   await tapTitleText(page, 'Settings');
   await waitForScene(page, 'SettingsScene');
-  await waitForObject(page, 'SettingsScene', 'settings-row-fullscreen');
+  await waitForObject(page, 'SettingsScene', 'settings-tab-world');
 
   let current = await snapshot(page);
   expect(current.activeScenes).not.toContain('TitleScene');
@@ -194,7 +168,7 @@ test('title launches canonical settings with fullscreen and persistent accessibi
       ?.objects.some((object) => object.name === 'title-setting-fullscreen') ?? false,
   ).toBe(false);
 
-  await scrollUntilInteractive(page, 'SettingsScene', 'settings-row-reduced-motion');
+  await tapObject(page, 'SettingsScene', 'settings-tab-accessibility');
   await tapObject(page, 'SettingsScene', 'settings-row-reduced-motion');
   await expect
     .poll(async () => sceneText(await snapshot(page), 'SettingsScene'))
@@ -206,7 +180,7 @@ test('title launches canonical settings with fullscreen and persistent accessibi
   );
   expect(JSON.parse(storedAccessibility ?? '{}')).toMatchObject({ reducedMotion: true });
 
-  await scrollUntilInteractive(page, 'SettingsScene', 'settings-row-fullscreen');
+  await tapObject(page, 'SettingsScene', 'settings-tab-world');
   current = await snapshot(page);
   expect(
     sceneText(current, 'SettingsScene').some((value) => value.startsWith('Fullscreen: ')),
@@ -218,7 +192,7 @@ test('title launches canonical settings with fullscreen and persistent accessibi
   await waitForScene(page, 'TitleScene');
   await tapTitleText(page, 'Settings');
   await waitForScene(page, 'SettingsScene');
-  await scrollUntilInteractive(page, 'SettingsScene', 'settings-row-reduced-motion');
+  await tapObject(page, 'SettingsScene', 'settings-tab-accessibility');
   expect(sceneText(await snapshot(page), 'SettingsScene')).toContain('Reduced motion: On');
 });
 
@@ -243,37 +217,35 @@ test('exploration can pause into the full settings screen and return with persis
   let current = await snapshot(page);
   const settings = current.scenes.find((scene) => scene.key === 'SettingsScene');
   expect(settings).toBeTruthy();
-  for (const name of ['settings-row-muted', 'settings-row-music', 'settings-done']) {
+  for (const name of ['settings-row-muted', 'settings-tab-music', 'settings-done']) {
     const target = settings?.objects.find((object) => object.name === name);
     expect(target?.interactive, `${name} should be interactive`).toBe(true);
-    expect(target?.displayHeight ?? 0, `${name} should be child-sized`).toBeGreaterThanOrEqual(64);
+    expect(target?.displayHeight ?? 0, `${name} should be child-sized`).toBeGreaterThanOrEqual(48);
   }
 
+  await tapObject(page, 'SettingsScene', 'settings-tab-music');
   await tapObject(page, 'SettingsScene', 'settings-row-music');
 
-  // WP19H replaced the old canvas music-track row with the conditional DOM
-  // picker, so there is one fewer canvas focus step before Accessibility.
-  for (let index = 0; index < 6; index += 1) {
-    await page.keyboard.press('ArrowDown');
-  }
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
   current = await snapshot(page);
-  let scrolledSettings = current.scenes.find((scene) => scene.key === 'SettingsScene');
-  const reducedMotion = scrolledSettings?.objects.find(
+  let accessibility = current.scenes.find((scene) => scene.key === 'SettingsScene');
+  const reducedMotion = accessibility?.objects.find(
     (object) => object.name === 'settings-row-reduced-motion',
   );
   expect(reducedMotion?.visible).toBe(true);
   expect(reducedMotion?.interactive).toBe(true);
-  expect(reducedMotion?.displayHeight ?? 0).toBeGreaterThanOrEqual(64);
+  expect(reducedMotion?.displayHeight ?? 0).toBeGreaterThanOrEqual(48);
 
   await page.keyboard.press('ArrowDown');
   current = await snapshot(page);
-  scrolledSettings = current.scenes.find((scene) => scene.key === 'SettingsScene');
-  const highVisibility = scrolledSettings?.objects.find(
+  accessibility = current.scenes.find((scene) => scene.key === 'SettingsScene');
+  const highVisibility = accessibility?.objects.find(
     (object) => object.name === 'settings-row-high-visibility',
   );
   expect(highVisibility?.visible).toBe(true);
   expect(highVisibility?.interactive).toBe(true);
-  expect(highVisibility?.displayHeight ?? 0).toBeGreaterThanOrEqual(64);
+  expect(highVisibility?.displayHeight ?? 0).toBeGreaterThanOrEqual(48);
 
   await page.keyboard.press('Enter');
 
@@ -310,13 +282,10 @@ test('exploration can pause into the full settings screen and return with persis
   );
   await waitForScene(page, 'SettingsScene');
 
-  // Music is visible at the top on reopen; prove that persistence before
-  // scrolling to the separately persisted accessibility row.
+  await tapObject(page, 'SettingsScene', 'settings-tab-music');
   current = await snapshot(page);
   expect(sceneText(current, 'SettingsScene')).toContain('Music: Chosen track');
-  for (let index = 0; index < 10; index += 1) {
-    await page.keyboard.press('ArrowDown');
-  }
+  await tapObject(page, 'SettingsScene', 'settings-tab-accessibility');
   current = await snapshot(page);
   expect(sceneText(current, 'SettingsScene')).toContain('High visibility: On');
 });

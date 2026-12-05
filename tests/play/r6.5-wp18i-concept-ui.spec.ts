@@ -347,8 +347,8 @@ test.describe('R6.5-WP18I concept-grade tablet HUD', () => {
       'settings-panel',
       'settings-done-surface',
       'settings-row-surface-muted',
-      'settings-viewport-top-guard',
-      'settings-viewport-bottom-guard',
+      'settings-tab-sound',
+      'settings-tab-world',
     ]) {
       expect(objectByName(settings, name).visible, name).toBe(true);
     }

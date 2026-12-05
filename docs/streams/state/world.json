@@ -7,6 +7,6 @@
   "branch": null,
   "prNumber": null,
   "baseMainSha": null,
-  "updatedOn": "2026-11-30",
-  "note": "C23C merged through PR #346 at d835e86fea29c377e4ea72656320a4de805ffbfc after protected CI #46439712951 passed on 12388ce. David approved the merge and live release on 30 November 2026. C24 extended play and release hardening, tracked in issue #355, are the next Crystalarium work."
+  "updatedOn": "2026-12-05",
+  "note": "Crystal Cup Raceway merged through PR #362 at bb9369c8fc6591b07d5b49895af70c55cc191be3 after protected CI #47507330767 passed on fedd4dac. David approved production deployment on 5 December 2026 and the live build was verified. C23C is integrated through PR #346. C24 extended play and release hardening, tracked in issue #355, are the next Crystalarium work."
 }

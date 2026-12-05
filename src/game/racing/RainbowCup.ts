@@ -1,7 +1,6 @@
 import type { ItemId } from '../../content/contentTypes';
-import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../content/r3Quests';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../content/r5WhisperingWoods';
 import {
   MOONCAP_TRAIL_RACE_ID,
@@ -13,8 +12,13 @@ import {
 } from '../../content/r65RaceExpansion';
 import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import type { SaveGame } from '../save/saveSchema';
-import { REGULAR_RACE_COURSE_IDS } from './RaceCourse';
-import { getCrystalCascadeUnlockState } from './RaceProgression';
+import { getCrystalCupUnlockState } from './RaceHubCups';
+import {
+  getCrystalCascadeUnlockState,
+  getNovaRaceClue,
+  getPetalParadeUnlockState,
+  isSunriseSprintUnlocked,
+} from './RaceProgression';
 
 export interface RainbowCupEventState {
   courseId: string;
@@ -33,13 +37,18 @@ export interface RainbowCupCompletionResult {
   rewardItemId: ItemId | null;
 }
 
-const EVENT_METADATA = [
+const VALLEY_RACING_PENNANT_EVENTS = [
   { courseId: SUNRISE_SPRINT_RACE_ID, name: 'Sunrise Sprint', icon: '🌅' },
   { courseId: PETAL_PARADE_RACE_ID, name: 'Petal Parade', icon: '🌸' },
   { courseId: CRYSTAL_CASCADE_RACE_ID, name: 'Crystal Cascade', icon: '💎' },
   { courseId: MOONCAP_TRAIL_RACE_ID, name: 'Mooncap Trail', icon: '🍄' },
   { courseId: SHORELINE_SURGE_RACE_ID, name: 'Shoreline Surge', icon: '🐚' },
 ] as const;
+
+const EVENT_METADATA = [
+  ...VALLEY_RACING_PENNANT_EVENTS,
+  { courseId: GROTTO_GLOW_SPRINT_RACE_ID, name: 'Grotto Glow Sprint', icon: '✦' },
+];
 
 function raceBestTime(save: SaveGame, raceId: string): number | null {
   const value = save.activities.racesById[raceId]?.bestTimeMs;
@@ -51,18 +60,23 @@ export function hasFinishedRegularRace(save: SaveGame, raceId: string): boolean 
 }
 
 export function isRainbowCupComplete(save: SaveGame): boolean {
-  return REGULAR_RACE_COURSE_IDS.every((raceId) => hasFinishedRegularRace(save, raceId));
+  return VALLEY_RACING_PENNANT_EVENTS.every(({ courseId }) =>
+    hasFinishedRegularRace(save, courseId),
+  );
 }
 
 function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean; clue: string } {
+  if (raceId === GROTTO_GLOW_SPRINT_RACE_ID) {
+    return getCrystalCupUnlockState(save);
+  }
   if (hasFinishedRegularRace(save, raceId)) {
     return { unlocked: true, clue: 'Finished — race again any time.' };
   }
 
   if (raceId === SUNRISE_SPRINT_RACE_ID) {
-    return save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] === true
-      ? { unlocked: true, clue: 'Ready in Rainbow Meadow.' }
-      : { unlocked: false, clue: 'Race with Nova first.' };
+    return isSunriseSprintUnlocked(save)
+      ? { unlocked: true, clue: 'Ready at the main starting gate here at Rainbow Run.' }
+      : { unlocked: false, clue: getNovaRaceClue(save) };
   }
 
   if (raceId === CRYSTAL_CASCADE_RACE_ID) {
@@ -71,7 +85,7 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
   }
 
   if (raceId === PETAL_PARADE_RACE_ID) {
-    return { unlocked: true, clue: 'Ready beside the Rainbow Meadow race hub.' };
+    return getPetalParadeUnlockState(save);
   }
 
   if (raceId === MOONCAP_TRAIL_RACE_ID) {
@@ -88,7 +102,7 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
       : { unlocked: false, clue: 'Help Skipper finish Follow the Wind at Starlight Beach.' };
   }
 
-  return { unlocked: false, clue: 'This course is not part of the Rainbow Cup.' };
+  return { unlocked: false, clue: 'This course is unavailable.' };
 }
 
 export function getRainbowCupEventStates(save: SaveGame): readonly RainbowCupEventState[] {

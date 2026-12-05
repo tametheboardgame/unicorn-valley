@@ -85,4 +85,28 @@ describe('VerticalSliceAudio visibility continuity', () => {
     expect(track.playCount).toBe(2);
     expect(track.currentTime).toBe(41.25);
   });
+
+  it('mutes the running track and keeps the existing channel preferences on unmute', () => {
+    vi.stubGlobal('Audio', FakeAudioElement);
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    const changes: boolean[] = [];
+    const unsubscribe = audio.subscribeSettings(({ muted }) => {
+      changes.push(muted);
+    });
+    audio.enterScene('TitleScene');
+    const track = FakeAudioElement.instances[0];
+    expect(track?.paused).toBe(false);
+
+    audio.updateSettings({ masterVolume: 0.36, sfxEnabled: false, muted: true });
+    expect(track?.paused).toBe(true);
+    audio.updateSettings({ muted: false });
+    expect(audio.getSettings()).toMatchObject({
+      muted: false,
+      masterVolume: 0.36,
+      sfxEnabled: false,
+    });
+    expect(FakeAudioElement.instances[1]?.paused).toBe(false);
+    expect(changes).toEqual([false, true, false]);
+    unsubscribe();
+  });
 });
