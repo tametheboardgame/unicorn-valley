@@ -178,7 +178,7 @@ export async function clickNamedObject(
     throw new Error(`Interactive ${sceneKey}/${objectName} is not visible.`);
   }
 
-  const canvas = page.locator('canvas');
+  const canvas = page.locator('#game-container canvas');
   const bounds = await canvas.boundingBox();
   if (!bounds) {
     throw new Error('Game canvas has no browser bounds.');
@@ -210,7 +210,7 @@ export async function dragNamedObjectTo(
     throw new Error(`Interactive ${sceneKey}/${objectName} is not visible for dragging.`);
   }
 
-  const canvas = page.locator('canvas');
+  const canvas = page.locator('#game-container canvas');
   const bounds = await canvas.boundingBox();
   if (!bounds) {
     throw new Error('Game canvas has no browser bounds.');

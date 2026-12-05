@@ -85,7 +85,7 @@ async function expectControlsBelowCanvas(page: Page): Promise<void> {
 }
 
 async function expectLandscapeControlsAroundClearTrack(page: Page): Promise<void> {
-  const canvasBox = await page.locator('canvas').boundingBox();
+  const canvasBox = await page.locator('#game-container canvas').boundingBox();
   const controlsBox = await page.locator('[data-race-mobile-controls="true"]').boundingBox();
   const runBox = await page.locator('[data-race-action="run"]').boundingBox();
   const jumpBox = await page.locator('[data-race-action="jump"]').boundingBox();
