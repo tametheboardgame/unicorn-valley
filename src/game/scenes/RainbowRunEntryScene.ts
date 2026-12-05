@@ -14,8 +14,9 @@ import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegi
 import { PlayerEntity } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
-import { ensurePaintedRacerFrames } from '../racing/PaintedRaceRacers';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
+import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
+import { createSupportingResidentSprite } from '../population/SupportingResidentArt';
 import { RAINBOW_RUN_NPC_RACERS } from '../racing/RaceCompetition';
 import { createRaceNameTag } from '../racing/RaceInterface';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
@@ -50,31 +51,36 @@ import { bindSceneLifecycle } from './SceneLifecycleScope';
 
 const COLLISION_TEXTURE_KEY = 'rainbow-run-hub-collision-pixel';
 const PLAYER_TEXTURE_KEY = 'player-unicorn-rainbow-run-hub';
+// The wider plaza view keeps the four gates in frame. Draw the cast at world scale.
+const PLAZA_ZOOM = 0.8;
+const PLAZA_CHARACTER_SCALE = 1 / PLAZA_ZOOM;
 
 interface HubEntry {
   clubhouse?: boolean;
   fromClubhouse?: boolean;
 }
 
-const HUB_RACERS = [
-  {
+const HUB_RACERS = {
+  plaza: {
     racer: RAINBOW_RUN_NPC_RACERS[1],
-    clubhousePosition: RAINBOW_RUN_CLUBHOUSE.racers[0],
-    plazaPosition: RAINBOW_RUN_HUB_LAYOUT.racers[0],
+    residentId: 'resident:clover',
+    position: RAINBOW_RUN_HUB_LAYOUT.clover,
     boast: 'My lucky clover says I’ll come first. Fancy proving it wrong?',
     tip: 'I like a steady pace. At Sunrise Sprint, jump a little before you reach a log.',
     strength:
       'I keep a steady pace around the course. Breeze starts faster, but I try to make every jump count.',
   },
-  {
+  clubhouse: {
     racer: RAINBOW_RUN_NPC_RACERS[2],
-    clubhousePosition: RAINBOW_RUN_CLUBHOUSE.racers[1],
-    plazaPosition: RAINBOW_RUN_HUB_LAYOUT.racers[1],
+    residentId: 'resident:breeze',
+    position: RAINBOW_RUN_CLUBHOUSE.breeze,
     boast: 'You’ll never catch me! Well, unless you’ve been practising your jumps.',
     tip: 'Try both Meadow races. Every finish gets you closer to the Crystal Cup.',
     strength: 'I set a quick pace on the straight. Logs are tricky when I’m going that fast!',
   },
-] as const;
+} as const;
+
+type HubRacerArea = keyof typeof HUB_RACERS;
 
 export class RainbowRunEntryScene extends Phaser.Scene {
   private inClubhouse = false;
@@ -122,7 +128,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       : { ...map.playerSpawn };
     if (!this.inClubhouse) resetRainbowRunHubPlayerSpawn();
     this.player = new PlayerEntity(this, spawn.x, spawn.y, PLAYER_TEXTURE_KEY);
-    this.player.setDisplaySize(112, 92);
+    this.player.setDisplaySize(112, 92, this.inClubhouse ? 1 : PLAZA_CHARACTER_SCALE);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
 
@@ -157,7 +163,9 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       );
     }
 
-    this.cameras.main.setBounds(0, 0, map.width, map.height).setZoom(this.inClubhouse ? 1 : 0.8);
+    this.cameras.main
+      .setBounds(0, 0, map.width, map.height)
+      .setZoom(this.inClubhouse ? 1 : PLAZA_ZOOM);
     if (!this.inClubhouse) {
       this.cameras.main.startFollow(this.player.sprite, true, 0.12, 0.12, 0, 275);
       this.cameras.main.setDeadzone(190, 105);
@@ -250,7 +258,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         priority: 20,
         result: { type: 'callback', activate: () => this.scene.restart({ clubhouse: true }) },
       },
-      ...HUB_RACERS.map((racer) => this.createRacerInteraction(racer)),
+      ...this.createRacerInteractions('plaza'),
     ] satisfies readonly InteractionTarget[];
   }
 
@@ -312,43 +320,43 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         priority: 20,
         result: { type: 'callback', activate: () => this.leaveClubhouse() },
       },
-      ...HUB_RACERS.map((racer) => this.createRacerInteraction(racer)),
+      ...this.createRacerInteractions('clubhouse'),
     ];
   }
 
-  private createRacerInteraction(person: (typeof HUB_RACERS)[number]): InteractionTarget {
-    const { racer, clubhousePosition, plazaPosition } = person;
-    const area = this.inClubhouse ? 'clubhouse' : 'plaza';
-    const position = this.inClubhouse ? clubhousePosition : plazaPosition;
-    const name = racer.name.toLowerCase();
-    const texture = ensurePaintedRacerFrames(this, racer.id);
+  private createRacerInteractions(area: HubRacerArea): InteractionTarget[] {
+    const person = HUB_RACERS[area];
+    const { racer, residentId, position } = person;
+    const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === residentId);
+    if (!resident) return [];
+
     const depth = worldDepthForY(position.y);
-    this.add
-      .sprite(position.x, position.y, texture)
-      .setDisplaySize(121, 99)
-      .setFlipX(racer.name === 'Breeze')
+    const sprite = createSupportingResidentSprite(this, resident)
+      .setPosition(position.x, position.y)
+      .setFlipX(area === 'clubhouse')
       .setDepth(depth)
-      .setName(`rainbow-run-${area}:${name}`);
-    createRaceNameTag(this, position.x, position.y - 51, racer.name, racer.tint, depth + 1);
-    return {
-      id: `interaction:race-hub-${area}:${racer.id}`,
-      label: racer.name,
-      actionLabel: 'Talk',
-      actionKind: 'talk',
-      position,
-      interactionRadius: 127,
-      priority: 25,
-      result: {
-        type: 'callback',
-        activate: () => {
-          if (this.inClubhouse) this.talkToRacer(person);
-          else getWorldConversationPresenter().startShort(this, racer.id, racer.name, person.boast);
-        },
+      .setName(`rainbow-run-${area}:${resident.name.toLowerCase()}`);
+    this.presentRacerAtWorldScale(
+      sprite,
+      racer.name,
+      racer.tint,
+      area === 'plaza' ? PLAZA_CHARACTER_SCALE : 1,
+    );
+    return [
+      {
+        id: `interaction:race-hub-${area}:${racer.id}`,
+        label: resident.name,
+        actionLabel: 'Talk',
+        actionKind: 'talk',
+        position,
+        interactionRadius: 127,
+        priority: 25,
+        result: { type: 'callback', activate: () => this.talkToRacer(person) },
       },
-    };
+    ];
   }
 
-  private talkToRacer(person: (typeof HUB_RACERS)[number]): void {
+  private talkToRacer(person: (typeof HUB_RACERS)[HubRacerArea]): void {
     const saveService = getBrowserSaveService();
     const scorecard = getRainbowCupPoints(
       saveService.load() ?? saveService.createNewGame(),
@@ -361,9 +369,9 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         : person.strength;
     getWorldConversationPresenter().startChoice(
       this,
-      person.racer.id,
+      person.residentId,
       person.racer.name,
-      'Ready to race? What would you like to know?',
+      person.boast,
       [
         { id: 'trail-tip', label: 'Racing tip', followUpMessage: person.tip },
         { id: 'racer-stats', label: 'Racer stats', followUpMessage: current },
@@ -398,16 +406,34 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     const nova = createNovaPresentationSprite(this, 'core-npc:nova:race-hub')
       .setPosition(x, y + 4)
       .setDepth(depth);
-    const tag = createRaceNameTag(
-      this,
-      x,
-      nova.y - nova.displayHeight * nova.originY + 3,
+    const tag = this.presentRacerAtWorldScale(
+      nova,
       'Nova',
       RAINBOW_RUN_NPC_RACERS[0].tint,
-      depth + 1,
+      PLAZA_CHARACTER_SCALE,
     );
     tag.label.setName('rainbow-run-plaza:nova-name');
     tag.plate.setName('rainbow-run-plaza:nova-tag');
+  }
+
+  private presentRacerAtWorldScale(
+    sprite: Phaser.GameObjects.Sprite,
+    name: string,
+    tint: number,
+    scale: number,
+  ): ReturnType<typeof createRaceNameTag> {
+    sprite.setScale(sprite.scaleX * scale, sprite.scaleY * scale);
+    const tag = createRaceNameTag(
+      this,
+      sprite.x,
+      sprite.y - sprite.displayHeight * sprite.originY,
+      name,
+      tint,
+      sprite.depth + 1,
+    );
+    tag.label.setScale(scale);
+    tag.plate.setScale(scale);
+    return tag;
   }
 
   private createCollisionMap(map: TraversalMapDefinition): Phaser.Physics.Arcade.StaticGroup {

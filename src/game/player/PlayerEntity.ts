@@ -56,15 +56,11 @@ export class PlayerEntity {
     if (name) followUnicornNameTag(this.sprite, name, 0xffdb84);
   }
 
-  public setDisplaySize(width: number, height: number): void {
+  public setDisplaySize(width: number, height: number, presentationScale = 1): void {
     const painter = getPaintedUnicornArt(this.scene);
-    if (!painter?.isPaintedUnicornTexture(this.sprite.texture)) {
-      this.sprite.setDisplaySize(width, height);
-      return;
-    }
-
-    const scale = PAINTED_EXPLORATION_SCALE;
-    const hoofOffset = painter.PAINTED_UNICORN_IDLE_HOOF_ORIGIN - 0.5;
+    const painted = painter?.isPaintedUnicornTexture(this.sprite.texture) ?? false;
+    const scale = presentationScale * (painted ? PAINTED_EXPLORATION_SCALE : 1);
+    const hoofOffset = painted && painter ? painter.PAINTED_UNICORN_IDLE_HOOF_ORIGIN - 0.5 : 0;
     this.sprite
       .setDisplaySize(width * scale, height * scale)
       .setOrigin(0.5, 0.5 + hoofOffset * (1 - 1 / scale));

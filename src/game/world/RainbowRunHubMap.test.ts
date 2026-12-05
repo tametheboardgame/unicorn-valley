@@ -32,7 +32,7 @@ describe('Rainbow Run Race Hub map', () => {
     const points = [
       hub.clubhouse.approach,
       hub.clubhouse.returnPoint,
-      ...hub.racers,
+      hub.clover,
       hub.tutorialGate.approach,
       hub.raceGate.approach,
       hub.expandedRaceEntries.petalParade,
@@ -51,7 +51,7 @@ describe('Rainbow Run Race Hub map', () => {
       RAINBOW_RUN_CLUBHOUSE.entrance,
       RAINBOW_RUN_CLUBHOUSE.playerSpawn,
       RAINBOW_RUN_CLUBHOUSE.records,
-      ...RAINBOW_RUN_CLUBHOUSE.racers,
+      RAINBOW_RUN_CLUBHOUSE.breeze,
     ]) {
       expect(
         RAINBOW_RUN_CLUBHOUSE_MAP.colliders.some((collider) => collides(point, collider)),
