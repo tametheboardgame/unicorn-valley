@@ -9,6 +9,7 @@ interface DiagnosticObject {
   name: string;
   visible: boolean;
   interactive: boolean;
+  textureKey: string | null;
 }
 
 interface DiagnosticSceneState {
@@ -177,6 +178,28 @@ async function setRunHeld(page: Page, sceneKey: string, held: boolean): Promise<
   await waitForRunState(page, sceneKey, held);
 }
 
+async function waitForPlayerRaceFrame(
+  page: Page,
+  sceneKey: string,
+  textureKey: string,
+): Promise<void> {
+  await page.waitForFunction(
+    ({ sceneKey, textureKey }) => {
+      const diagnosticWindow = window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+      };
+      const scene = diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__
+        ?.snapshot()
+        .scenes.find(({ key }) => key === sceneKey);
+      return (
+        scene?.objects.find(({ name }) => name === 'race-player-unicorn')?.textureKey === textureKey
+      );
+    },
+    { sceneKey, textureKey },
+    { timeout: 8_000 },
+  );
+}
+
 async function performRealJump(page: Page, sceneKey: string): Promise<void> {
   const jump = page.locator('[data-race-action="jump"]');
   await page.waitForFunction((activeSceneKey) => {
@@ -244,6 +267,8 @@ test.describe('portrait mobile race controls', () => {
     await expect.poll(() => help.textContent()).not.toBe(helpBefore);
 
     await setRunHeld(page, STANDARD_RACE_SCENE, true);
+    await waitForPlayerRaceFrame(page, STANDARD_RACE_SCENE, 'player-unicorn-race--gallop-a');
+    await waitForPlayerRaceFrame(page, STANDARD_RACE_SCENE, 'player-unicorn-race--gallop-b');
     await performRealJump(page, STANDARD_RACE_SCENE);
     await waitForRunState(page, STANDARD_RACE_SCENE, true);
     await setRunHeld(page, STANDARD_RACE_SCENE, false);
@@ -265,10 +290,16 @@ test.describe('portrait mobile race controls', () => {
     expect(runBox?.height ?? 0).toBeGreaterThanOrEqual(140);
     expect(jumpBox?.height ?? 0).toBeGreaterThanOrEqual(140);
 
+    const playerTexture = 'player-unicorn-nova-first-run';
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, playerTexture);
     await setRunHeld(page, TUTORIAL_RACE_SCENE, true);
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, `${playerTexture}--gallop-a`);
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, `${playerTexture}--gallop-b`);
     await performRealJump(page, TUTORIAL_RACE_SCENE);
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, `${playerTexture}--celebrate`);
     await waitForRunState(page, TUTORIAL_RACE_SCENE, true);
     await setRunHeld(page, TUTORIAL_RACE_SCENE, false);
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, playerTexture);
 
     await page.locator('[data-race-action="leave"]').tap();
     await waitForScene(page, 'RainbowRunEntryScene');

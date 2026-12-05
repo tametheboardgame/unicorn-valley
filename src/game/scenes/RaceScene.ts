@@ -18,7 +18,11 @@ import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getUnicornProductionTextureKey } from '../player/UnicornProductionArt';
-import { ensurePaintedRacerFrames, paintedRacerKey } from '../racing/PaintedRaceRacers';
+import {
+  applyPaintedRacePlayerPose,
+  ensurePaintedRacerFrames,
+  paintedRacerKey,
+} from '../racing/PaintedRaceRacers';
 import {
   createR65RacePresentation,
   showCrystalCascadeShortcutFeedback,
@@ -431,36 +435,27 @@ export class RaceScene extends Phaser.Scene {
     }
 
     const movement = this.runState.movement;
-    const stride = Math.sin(time * 0.03);
-    if (this.paintedRacers) {
-      const texture = getUnicornProductionTextureKey(
+    if (
+      !applyPaintedRacePlayerPose(
+        this.player,
         PLAYER_TEXTURE_KEY,
-        !movement.grounded
-          ? 'celebrate'
-          : !this.raceStarted ||
-              movement.finished ||
-              this.runState.stumbleRemaining > 0 ||
-              this.runState.forwardControlMultiplier === 0
-            ? 'idle'
-            : Math.floor(this.elapsedMs / 104) % 2 === 0
-              ? 'gallop-a'
-              : 'gallop-b',
-      );
-      if (this.player.texture.key !== texture) this.player.setTexture(texture);
-      const lean = movement.grounded
-        ? 0
-        : Phaser.Math.Clamp(movement.verticalVelocity * 0.014, -8, 8);
-      this.player.setAngle(lean);
-    } else if (this.runState.stumbleRemaining > 0) {
-      this.player.setAngle(Math.sin(time * 0.09) * 10);
-      this.player.setDisplaySize(134, 108);
-    } else if (movement.grounded) {
-      const speedLean = this.speedBurstRemainingMs > 0 ? -3.2 : -0.8;
-      this.player.setAngle(stride * 2.8 + speedLean);
-      this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
-    } else {
-      this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
-      this.player.setDisplaySize(142, 108);
+        this.runState,
+        this.raceStarted,
+        this.elapsedMs,
+      )
+    ) {
+      if (this.runState.stumbleRemaining > 0) {
+        this.player.setAngle(Math.sin(time * 0.09) * 10);
+        this.player.setDisplaySize(134, 108);
+      } else if (movement.grounded) {
+        const stride = Math.sin(time * 0.03);
+        const speedLean = this.speedBurstRemainingMs > 0 ? -3.2 : -0.8;
+        this.player.setAngle(stride * 2.8 + speedLean);
+        this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
+      } else {
+        this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
+        this.player.setDisplaySize(142, 108);
+      }
     }
 
     if (this.playerShadow) {

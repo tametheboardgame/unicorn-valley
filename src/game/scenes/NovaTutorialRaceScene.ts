@@ -11,6 +11,7 @@ import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import type { UnicornProductionPose } from '../player/UnicornProductionArt';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
+import { applyPaintedRacePlayerPose } from '../racing/PaintedRaceRacers';
 import {
   createRaceAssistanceControl,
   type RaceAssistanceControl,
@@ -428,16 +429,26 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     }
 
     const movement = this.runState.movement;
-    const stride = Math.sin(time * 0.03);
-    if (this.runState.stumbleRemaining > 0) {
-      this.player.setAngle(Math.sin(time * 0.09) * 10);
-      this.player.setDisplaySize(134, 108);
-    } else if (movement.grounded) {
-      this.player.setAngle(stride * 2.8 - (this.speedBurstRemainingMs > 0 ? 3 : 0.7));
-      this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
-    } else {
-      this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
-      this.player.setDisplaySize(142, 108);
+    if (
+      !applyPaintedRacePlayerPose(
+        this.player,
+        PLAYER_TEXTURE_KEY,
+        this.runState,
+        this.raceStarted,
+        this.elapsedMs,
+      )
+    ) {
+      if (this.runState.stumbleRemaining > 0) {
+        this.player.setAngle(Math.sin(time * 0.09) * 10);
+        this.player.setDisplaySize(134, 108);
+      } else if (movement.grounded) {
+        const stride = Math.sin(time * 0.03);
+        this.player.setAngle(stride * 2.8 - (this.speedBurstRemainingMs > 0 ? 3 : 0.7));
+        this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
+      } else {
+        this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
+        this.player.setDisplaySize(142, 108);
+      }
     }
 
     if (this.playerShadow) {
