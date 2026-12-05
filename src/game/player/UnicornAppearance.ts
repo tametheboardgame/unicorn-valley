@@ -65,6 +65,17 @@ export const MARKINGS = [
   { id: 'sparkles', label: 'Sparkles' },
 ] as const;
 
+export const MARKING_COLOURS = [
+  { id: 'classic', label: 'Classic', value: 0xfff3bd },
+  { id: 'rose', label: 'Rose', value: 0xe46895 },
+  { id: 'plum', label: 'Plum', value: 0x9054b0 },
+  { id: 'aqua', label: 'Aqua', value: 0x53c1c2 },
+  { id: 'gold', label: 'Gold', value: 0xf1bd51 },
+  { id: 'mint', label: 'Mint', value: 0x86d5a5 },
+  { id: 'sky', label: 'Sky', value: 0x72b8eb },
+  { id: 'pearl', label: 'Pearl', value: 0xf4edff },
+] as const;
+
 export const ACCESSORIES = [
   { id: 'none', label: 'No Accessory' },
   { id: 'flower', label: 'Flower Clip' },
@@ -83,6 +94,7 @@ export type ManeStyleId = (typeof MANE_STYLES)[number]['id'];
 export type TailStyleId = (typeof TAIL_STYLES)[number]['id'];
 export type HornStyleId = (typeof HORN_STYLES)[number]['id'];
 export type MarkingId = (typeof MARKINGS)[number]['id'];
+export type MarkingColourId = (typeof MARKING_COLOURS)[number]['id'];
 export type AccessoryId = (typeof ACCESSORIES)[number]['id'];
 
 export interface UnicornAppearance {
@@ -94,6 +106,7 @@ export interface UnicornAppearance {
   tailColour: HairColourId;
   hornStyle: HornStyleId;
   marking: MarkingId;
+  markingColour?: MarkingColourId;
   accessory: AccessoryId;
 }
 
@@ -106,10 +119,11 @@ export const UNICORN_COSMETIC_REGISTRY = {
   tailColour: HAIR_COLOURS,
   hornStyle: HORN_STYLES,
   marking: MARKINGS,
+  markingColour: MARKING_COLOURS,
   accessory: ACCESSORIES,
 } as const satisfies Record<keyof UnicornAppearance, readonly { id: string; label: string }[]>;
 
-export const DEFAULT_UNICORN_APPEARANCE: UnicornAppearance = {
+export const DEFAULT_UNICORN_APPEARANCE: Required<UnicornAppearance> = {
   bodyColour: 'cream',
   eyeColour: 'violet',
   maneStyle: 'soft',
@@ -118,6 +132,7 @@ export const DEFAULT_UNICORN_APPEARANCE: UnicornAppearance = {
   tailColour: 'plum',
   hornStyle: 'classic',
   marking: 'star',
+  markingColour: 'classic',
   accessory: 'flower',
 };
 
@@ -133,7 +148,7 @@ function validId<T extends readonly { id: string }[]>(
 
 export function parseUnicornAppearance(
   values: Readonly<Record<string, string>>,
-): UnicornAppearance {
+): Required<UnicornAppearance> {
   return {
     bodyColour: validId(BODY_COLOURS, values.bodyColour, DEFAULT_UNICORN_APPEARANCE.bodyColour),
     eyeColour: validId(EYE_COLOURS, values.eyeColour, DEFAULT_UNICORN_APPEARANCE.eyeColour),
@@ -143,12 +158,20 @@ export function parseUnicornAppearance(
     tailColour: validId(HAIR_COLOURS, values.tailColour, DEFAULT_UNICORN_APPEARANCE.tailColour),
     hornStyle: validId(HORN_STYLES, values.hornStyle, DEFAULT_UNICORN_APPEARANCE.hornStyle),
     marking: validId(MARKINGS, values.marking, DEFAULT_UNICORN_APPEARANCE.marking),
+    markingColour: validId(
+      MARKING_COLOURS,
+      values.markingColour,
+      DEFAULT_UNICORN_APPEARANCE.markingColour,
+    ),
     accessory: validId(ACCESSORIES, values.accessory, DEFAULT_UNICORN_APPEARANCE.accessory),
   };
 }
 
 export function serialiseUnicornAppearance(appearance: UnicornAppearance): Record<string, string> {
-  return { ...appearance };
+  return {
+    ...appearance,
+    markingColour: appearance.markingColour ?? DEFAULT_UNICORN_APPEARANCE.markingColour,
+  };
 }
 
 export function normaliseUnicornName(value: string): string {
@@ -161,7 +184,9 @@ function randomChoice<T>(values: readonly T[], random: () => number): T {
   return values[Math.max(0, index)];
 }
 
-export function randomiseUnicornAppearance(random: () => number = Math.random): UnicornAppearance {
+export function randomiseUnicornAppearance(
+  random: () => number = Math.random,
+): Required<UnicornAppearance> {
   return {
     bodyColour: randomChoice(BODY_COLOURS, random).id,
     eyeColour: randomChoice(EYE_COLOURS, random).id,
@@ -171,6 +196,7 @@ export function randomiseUnicornAppearance(random: () => number = Math.random): 
     tailColour: randomChoice(HAIR_COLOURS, random).id,
     hornStyle: randomChoice(HORN_STYLES, random).id,
     marking: randomChoice(MARKINGS, random).id,
+    markingColour: randomChoice(MARKING_COLOURS, random).id,
     accessory: randomChoice(ACCESSORIES, random).id,
   };
 }
@@ -195,6 +221,9 @@ export function validateUnicornCosmeticRegistry(): string[] {
   return issues;
 }
 
-export function colourValue(choices: readonly { id: string; value: number }[], id: string): number {
+export function colourValue(
+  choices: readonly { id: string; value: number }[],
+  id: string | undefined,
+): number {
   return choices.find((choice) => choice.id === id)?.value ?? choices[0].value;
 }

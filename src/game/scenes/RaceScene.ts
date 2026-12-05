@@ -13,8 +13,11 @@ import {
   miniGameSceneData,
   readMiniGameSession,
 } from '../minigames/MiniGameSession';
+import { getPaintedUnicornArt, preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { DEFAULT_UNICORN_APPEARANCE, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
+import { getUnicornProductionTextureKey } from '../player/UnicornProductionArt';
+import { ensurePaintedRacerFrames, paintedRacerKey } from '../racing/PaintedRaceRacers';
 import {
   createR65RacePresentation,
   showCrystalCascadeShortcutFeedback,
@@ -140,9 +143,14 @@ export class RaceScene extends Phaser.Scene {
   private readonly collectableSprites = new Map<string, Phaser.GameObjects.Container>();
   private readonly npcRacerVisuals = new Map<string, NpcRacerVisual>();
   private exiting = false;
+  private paintedRacers = false;
 
   public constructor() {
     super('RaceScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(data: unknown = {}): void {
@@ -180,7 +188,10 @@ export class RaceScene extends Phaser.Scene {
     const appearance = save
       ? parseUnicornAppearance(save.profile.appearance)
       : DEFAULT_UNICORN_APPEARANCE;
-    createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
+    this.paintedRacers = Boolean(getPaintedUnicornArt(this));
+    const createFrames =
+      getPaintedUnicornArt(this)?.createPaintedUnicornFrames ?? createUnicornAppearanceTexture;
+    createFrames(this, PLAYER_TEXTURE_KEY, appearance);
 
     this.playerShadow = this.add
       .ellipse(COURSE_START_X, COURSE_GROUND_Y + 20, 104, 24, 0x4d5d46, 0.22)
@@ -422,7 +433,26 @@ export class RaceScene extends Phaser.Scene {
 
     const movement = this.runState.movement;
     const stride = Math.sin(time * 0.03);
-    if (this.runState.stumbleRemaining > 0) {
+    if (this.paintedRacers) {
+      const texture = getUnicornProductionTextureKey(
+        PLAYER_TEXTURE_KEY,
+        !movement.grounded
+          ? 'celebrate'
+          : !this.raceStarted ||
+              movement.finished ||
+              this.runState.stumbleRemaining > 0 ||
+              this.runState.forwardControlMultiplier === 0
+            ? 'idle'
+            : Math.floor(this.elapsedMs / 104) % 2 === 0
+              ? 'gallop-a'
+              : 'gallop-b',
+      );
+      if (this.player.texture.key !== texture) this.player.setTexture(texture);
+      const lean = movement.grounded
+        ? 0
+        : Phaser.Math.Clamp(movement.verticalVelocity * 0.014, -8, 8);
+      this.player.setAngle(lean);
+    } else if (this.runState.stumbleRemaining > 0) {
       this.player.setAngle(Math.sin(time * 0.09) * 10);
       this.player.setDisplaySize(134, 108);
     } else if (movement.grounded) {
@@ -446,12 +476,13 @@ export class RaceScene extends Phaser.Scene {
     for (let index = 0; index < RAINBOW_RUN_NPC_RACERS.length; index += 1) {
       const definition = RAINBOW_RUN_NPC_RACERS[index];
       const isNova = definition.id === NOVA_RACER_ID;
+      const key = this.paintedRacers
+        ? ensurePaintedRacerFrames(this, definition.id)
+        : isNova
+          ? ensureNovaRaceTexture(this)
+          : PLAYER_TEXTURE_KEY;
       const sprite = this.add
-        .sprite(
-          COURSE_START_X - 18 - index * 15,
-          COURSE_GROUND_Y + definition.laneOffset,
-          isNova ? ensureNovaRaceTexture(this) : PLAYER_TEXTURE_KEY,
-        )
+        .sprite(COURSE_START_X - 18 - index * 15, COURSE_GROUND_Y + definition.laneOffset, key)
         .setDisplaySize(
           isNova ? RACE_RACER_DISPLAY.width : 116,
           isNova ? RACE_RACER_DISPLAY.height : 94,
@@ -459,7 +490,7 @@ export class RaceScene extends Phaser.Scene {
         .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
         .setDepth(raceRacerDepth(definition.laneOffset))
         .setName(isNova ? 'nova-modern-racer' : `race-racer:${definition.id}`);
-      if (!isNova) sprite.setTint(definition.tint);
+      if (!this.paintedRacers && !isNova) sprite.setTint(definition.tint);
 
       const tag = createRaceNameTag(
         this,
@@ -508,7 +539,20 @@ export class RaceScene extends Phaser.Scene {
         height = 92;
       }
 
-      if (racer.id === NOVA_RACER_ID) {
+      if (this.paintedRacers) {
+        const texture = getUnicornProductionTextureKey(
+          paintedRacerKey(racer.id),
+          !this.raceStarted || movement.finished || racer.run.stumbleRemaining > 0
+            ? 'idle'
+            : !movement.grounded
+              ? 'celebrate'
+              : stride < 0
+                ? 'gallop-b'
+                : 'gallop-a',
+        );
+        if (visual.sprite.texture.key !== texture) visual.sprite.setTexture(texture);
+        if (movement.grounded) angle = 0;
+      } else if (racer.id === NOVA_RACER_ID) {
         const pose =
           !this.raceStarted || movement.finished
             ? 'idle'

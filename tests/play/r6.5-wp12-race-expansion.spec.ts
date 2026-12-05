@@ -251,12 +251,12 @@ test('Nova uses her full-size racing sprite in every regular race', async ({ pag
       };
     };
     const idle = await getRacers();
-    expect(idle.nova?.textureKey, name).toBe('nova-modern:race:idle');
+    expect(idle.nova?.textureKey, name).toBe('painted-racer:nova');
     expect(idle.label?.text, name).toBe('Nova');
     await waitForRegularRaceStart(page);
     await expect
       .poll(async () => (await getRacers()).nova?.textureKey, { message: name })
-      .toMatch(/^nova-modern:race:gallop-/);
+      .toMatch(/^painted-racer:nova--gallop-[ab]$/);
     const { nova, player } = await getRacers();
     expect(nova?.displayWidth, name).toBe(idle.nova?.displayWidth);
     expect(nova?.displayHeight, name).toBe(idle.nova?.displayHeight);

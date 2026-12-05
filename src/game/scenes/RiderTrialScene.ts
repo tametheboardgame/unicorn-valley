@@ -25,6 +25,7 @@ import {
   type RiderTrailKey,
   stepRiderTrialRun,
 } from '../racing/RiderTrialRun';
+import { getPaintedUnicornArt, preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveWriteStatus } from '../save/SaveService';
 import { browserHasRaceTouchCapability } from '../ui/RaceTouchCapability';
@@ -79,7 +80,7 @@ export class RiderTrialScene extends Phaser.Scene {
   private jump = false;
   private duck = false;
   private track: Phaser.GameObjects.Graphics | null = null;
-  private unicorn: Phaser.GameObjects.Graphics | null = null;
+  private unicorn: Phaser.GameObjects.Graphics | Phaser.GameObjects.Image | null = null;
   private progress: Phaser.GameObjects.Text | null = null;
   private setSparkles: ((collected: number) => void) | null = null;
   private finishSign: Phaser.GameObjects.Text | null = null;
@@ -108,6 +109,10 @@ export class RiderTrialScene extends Phaser.Scene {
     super('RiderTrialScene');
   }
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   public create(entry: unknown): void {
     this.data.set(RACE_MUSIC_ACTIVE, false);
     const session = readMiniGameSession(entry);
@@ -126,8 +131,8 @@ export class RiderTrialScene extends Phaser.Scene {
     this.add.ellipse(245, HORIZON + 4, 760, 240, colours.far, 0.81);
     this.add.ellipse(1080, HORIZON + 8, 810, 257, colours.far, 0.9);
     this.track = this.add.graphics();
-    this.unicorn = this.add.graphics().setName('rider-unicorn');
-    this.drawUnicorn(this.unicorn);
+    this.unicorn = this.createRider();
+    this.unicorn.setName('rider-unicorn');
     this.finishSign = createUiText(this, CENTRE, HORIZON, 'FINISH', {
       fontStyle: 'bold',
       fontSize: '30px',
@@ -550,11 +555,21 @@ export class RiderTrialScene extends Phaser.Scene {
     }
   }
 
-  private drawUnicorn(unicorn: Phaser.GameObjects.Graphics): void {
+  private createRider(): Phaser.GameObjects.Image | Phaser.GameObjects.Graphics {
     const { save } = getBrowserSaveService().loadWithResult({ repairStorage: false });
     const appearance = save
       ? parseUnicornAppearance(save.profile.appearance)
       : DEFAULT_UNICORN_APPEARANCE;
+    const art = getPaintedUnicornArt(this);
+    if (art) {
+      const key = 'painted-trail-player';
+      art.paintUnicornTexture(this, key, appearance, 'rear', 2);
+      return this.add
+        .image(CENTRE, GAME_HEIGHT - 39, key)
+        .setOrigin(0.5, 0.53)
+        .setScale(0.65);
+    }
+    const unicorn = this.add.graphics();
     const coat = colourValue(BODY_COLOURS, appearance.bodyColour);
     const mane = colourValue(HAIR_COLOURS, appearance.maneColour);
     for (const side of [-1, 1]) {
@@ -570,6 +585,7 @@ export class RiderTrialScene extends Phaser.Scene {
     unicorn.fillStyle(coat, 1).fillEllipse(0, 45, 171, 116);
     unicorn.fillStyle(mane, 1).fillEllipse(14, 50, 102, 121);
     unicorn.fillStyle(0xfff4ff, 0.2).fillEllipse(21, 49, 66, 101);
+    return unicorn;
   }
 
   private drawFinish(track: Phaser.GameObjects.Graphics, depth: number): void {

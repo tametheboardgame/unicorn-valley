@@ -10,6 +10,7 @@ interface DiagnosticObject {
   boundsY: number;
   boundsWidth: number;
   boundsHeight: number;
+  textureKey: string | null;
 }
 
 interface DiagnosticScene {
@@ -161,6 +162,7 @@ async function expectCardArtworkContained(
     expect(art, `${component}:${id} artwork exists`).toBeDefined();
     expect(card, `${component}:${id} card exists`).toBeDefined();
     if (!art || !card) continue;
+    expect(art.textureKey).toBe(`painted-creator-choice:${component}:${id}`);
     const cardLeft = card.x - card.boundsWidth / 2;
     const cardTop = card.y - card.boundsHeight / 2;
     expect(art.boundsX, `${component}:${id} left`).toBeGreaterThanOrEqual(cardLeft + 7);
