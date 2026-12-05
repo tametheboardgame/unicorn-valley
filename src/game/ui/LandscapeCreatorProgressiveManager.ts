@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import '../../creatorPortraitControls.css';
-import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
   ACCESSORIES,
@@ -10,6 +9,7 @@ import {
   HORN_STYLES,
   MANE_STYLES,
   MARKINGS,
+  MARKING_COLOURS,
   TAIL_STYLES,
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
@@ -20,12 +20,14 @@ import {
   type UnicornComponent,
 } from '../player/UnicornAppearanceRenderer';
 import { CREATOR_CATEGORIES, type CreatorCategoryId } from './CreatorProgressiveModel';
+import { drawEnamel, ENAMEL_INK } from './UiEnamel';
+import { createUiActionHitTarget } from './UiPrimitives';
 import { UI_COLOURS, UI_FONT } from './uiTheme';
 
 interface CreatorOwner extends Phaser.Scene {
   creatorValue(key: keyof UnicornAppearance): string;
   creatorSelect(key: keyof UnicornAppearance, value: string): void;
-  creatorProgressiveRefresh?: () => void;
+  creatorAppearance(): UnicornAppearance;
 }
 
 type Choice = { id: string; label: string; value?: number };
@@ -58,46 +60,32 @@ const CONFIG: Record<CreatorCategoryId, CategoryConfig[]> = {
     },
   ],
   horn: [{ key: 'hornStyle', title: 'Choose a horn', choices: HORN_STYLES }],
-  markings: [{ key: 'marking', title: 'Choose a marking', choices: MARKINGS }],
+  markings: [
+    {
+      key: 'marking',
+      title: 'Choose a marking',
+      choices: MARKINGS,
+      colours: { key: 'markingColour', title: 'Marking colour', choices: MARKING_COLOURS },
+    },
+  ],
   accessories: [{ key: 'accessory', title: 'Choose an accessory', choices: ACCESSORIES }],
 };
 
 export class LandscapeCreatorProgressiveManager {
-  private readonly categoryButtons = new Map<CreatorCategoryId, Phaser.GameObjects.Rectangle>();
+  private readonly categoryButtons = new Map<
+    CreatorCategoryId,
+    { surface: Phaser.GameObjects.Graphics; label: Phaser.GameObjects.Text }
+  >();
   private readonly content: Phaser.GameObjects.GameObject[] = [];
   private active: CreatorCategoryId = 'colours';
 
-  public constructor(
-    private readonly scene: Phaser.Scene,
-    private readonly editMode: boolean,
-  ) {
-    this.hideLegacyControls();
+  public constructor(private readonly scene: CreatorOwner) {
     this.createCategoryNavigation();
-    this.ensureBackAction();
-    this.showCategory('colours');
-    (this.scene as CreatorOwner).creatorProgressiveRefresh = () => this.showCategory(this.active);
-    this.scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      (this.scene as CreatorOwner).creatorProgressiveRefresh = undefined;
-      this.destroy();
-    });
+    this.refresh();
   }
 
-  private hideLegacyControls(): void {
-    for (const candidate of this.scene.children.list) {
-      if (!candidate.name.startsWith('creator-')) continue;
-      if (
-        ['creator-heading', 'creator-profile-label'].includes(candidate.name) ||
-        candidate.name.startsWith('creator-action-surprise') ||
-        candidate.name.startsWith('creator-action-default') ||
-        candidate.name.startsWith('creator-action-confirm-new') ||
-        candidate.name.startsWith('creator-action-save-changes') ||
-        candidate.name.startsWith('creator-action-cancel')
-      )
-        continue;
-      if ('setVisible' in candidate && typeof candidate.setVisible === 'function')
-        candidate.setVisible(false);
-      if ('input' in candidate && candidate.input) candidate.input.enabled = false;
-    }
+  public refresh(): void {
+    this.showCategory(this.active);
   }
 
   private createCategoryNavigation(): void {
@@ -106,53 +94,29 @@ export class LandscapeCreatorProgressiveManager {
       // group centred on x=940 rather than centring its first two columns.
       const x = 752 + (index % 3) * 188;
       const y = 168 + Math.floor(index / 3) * 55;
-      const button = this.scene.add
-        .rectangle(x, y, 172, 50, UI_COLOURS.lavender, 1)
-        .setName(`creator-category-${definition.id}`)
-        .setStrokeStyle(3, UI_COLOURS.lavenderStrong, 0.9)
-        .setInteractive({ useHandCursor: true })
-        .setDepth(30);
-      this.scene.add
-        .text(x, y, `${definition.icon}  ${definition.label}`, {
-          color: UI_COLOURS.ink,
+      const button = createUiActionHitTarget(
+        this.scene,
+        x,
+        y,
+        172,
+        50,
+        `creator-category-${definition.id}`,
+      ).setDepth(30);
+      const surface = this.scene.add.graphics({ x, y }).setDepth(29);
+      const label = this.scene.add
+        .text(x, y, definition.label, {
+          color: ENAMEL_INK,
           fontFamily: UI_FONT,
           fontSize: '16px',
           fontStyle: 'bold',
         })
         .setOrigin(0.5)
         .setDepth(31);
-      button.on('pointerover', () => {
-        if (this.active !== definition.id) button.setFillStyle(UI_COLOURS.gold, 1);
-      });
+      button.on('pointerover', () => this.applyCategoryStyles(definition.id));
       button.on('pointerout', () => this.applyCategoryStyles());
       button.on('pointerdown', () => this.showCategory(definition.id));
-      this.categoryButtons.set(definition.id, button);
+      this.categoryButtons.set(definition.id, { surface, label });
     });
-  }
-
-  private ensureBackAction(): void {
-    const existing = this.scene.children.getByName('creator-action-cancel');
-    if (this.editMode && existing && 'setVisible' in existing) {
-      (existing as Phaser.GameObjects.Rectangle).setVisible(true);
-      if ('input' in existing && existing.input) existing.input.enabled = true;
-      return;
-    }
-    const back = this.scene.add
-      .rectangle(785, 612, 210, 56, UI_COLOURS.lavender, 1)
-      .setName('creator-action-back')
-      .setStrokeStyle(3, UI_COLOURS.lavenderStrong, 1)
-      .setInteractive({ useHandCursor: true })
-      .setDepth(30);
-    this.scene.add
-      .text(785, 612, '←  Back', {
-        color: UI_COLOURS.ink,
-        fontFamily: UI_FONT,
-        fontSize: '19px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(31);
-    back.on('pointerdown', () => this.scene.scene.start('TitleScene'));
   }
 
   private showCategory(category: CreatorCategoryId): void {
@@ -165,15 +129,12 @@ export class LandscapeCreatorProgressiveManager {
     else this.renderStyleGroup(configs[0]);
   }
 
-  private applyCategoryStyles(): void {
-    for (const [id, button] of this.categoryButtons) {
-      button
-        .setFillStyle(id === this.active ? UI_COLOURS.gold : UI_COLOURS.lavender, 1)
-        .setStrokeStyle(
-          3,
-          id === this.active ? UI_COLOURS.goldStrong : UI_COLOURS.lavenderStrong,
-          1,
-        );
+  private applyCategoryStyles(hovered?: CreatorCategoryId): void {
+    for (const [id, { surface, label }] of this.categoryButtons) {
+      const selected = id === this.active;
+      surface.clear();
+      drawEnamel(surface, 0, 0, 172, 50, selected ? 'gold' : 'plum', 15, id === hovered);
+      label.setColor(selected ? UI_COLOURS.ink : ENAMEL_INK);
     }
   }
 
@@ -192,17 +153,28 @@ export class LandscapeCreatorProgressiveManager {
     const gap = columns === 4 ? 137 : 181;
     const component = group.key as UnicornComponent;
     const painter = getPaintedUnicornArt(this.scene);
-    const base = this.currentAppearance();
+    const base = this.scene.creatorAppearance();
     group.choices.forEach((choice, index) => {
       const x = (columns === 4 ? 715 : 750) + (index % columns) * gap;
       const y = 354 + Math.floor(index / columns) * 104;
-      const selected = (this.scene as CreatorOwner).creatorValue(group.key) === choice.id;
-      const card = this.scene.add
-        .rectangle(x, y, width, 96, selected ? 0xfff2c1 : UI_COLOURS.cream, 1)
-        .setName(`creator-card-${String(group.key)}-${choice.id}`)
-        .setStrokeStyle(selected ? 5 : 2, selected ? UI_COLOURS.goldStrong : 0xcbb8cd, 1)
-        .setInteractive({ useHandCursor: true })
-        .setDepth(32);
+      const selected = this.scene.creatorValue(group.key) === choice.id;
+      const surface = this.scene.add.graphics().setDepth(32);
+      drawEnamel(surface, x, y, width, 96, selected ? 'gold' : 'pearl', 18, selected);
+      if (component === 'marking' && painter && choice.id !== 'none') {
+        surface
+          .fillStyle(
+            BODY_COLOURS.find(({ id }) => id === base.bodyColour)?.value ?? UI_COLOURS.cream,
+          )
+          .fillRoundedRect(x - 29, y - 34, 58, 44, 14);
+      }
+      const card = createUiActionHitTarget(
+        this.scene,
+        x,
+        y,
+        width,
+        96,
+        `creator-card-${group.key}-${choice.id}`,
+      ).setDepth(32);
       const variant = { ...base, [component]: choice.id };
       const art =
         painter?.addPaintedComponent(this.scene, component, variant, x, y) ??
@@ -216,14 +188,16 @@ export class LandscapeCreatorProgressiveManager {
           fontStyle: 'bold',
         })
         .setOrigin(0.5)
+        .setName(`creator-card-label-${group.key}-${choice.id}`)
         .setDepth(34);
       card.on('pointerdown', () => {
-        (this.scene as CreatorOwner).creatorSelect(group.key, choice.id);
+        this.scene.creatorSelect(group.key, choice.id);
       });
-      this.content.push(card, art, label);
+      this.content.push(surface, card, art, label);
     });
-    if (group.colours)
+    if (group.colours && (component !== 'marking' || base.marking !== 'none')) {
       this.renderSwatches(group.colours.key, group.colours.title, group.colours.choices, 548);
+    }
   }
 
   private drawFallbackComponent(
@@ -245,52 +219,44 @@ export class LandscapeCreatorProgressiveManager {
     return graphics;
   }
 
-  private currentAppearance(): UnicornAppearance {
-    return Object.fromEntries(
-      [
-        'bodyColour',
-        'eyeColour',
-        'maneStyle',
-        'maneColour',
-        'tailStyle',
-        'tailColour',
-        'hornStyle',
-        'marking',
-        'accessory',
-      ].map((key) => [
-        key,
-        (this.scene as CreatorOwner).creatorValue(key as keyof UnicornAppearance),
-      ]),
-    ) as unknown as UnicornAppearance;
-  }
-
   private renderSwatches(
     key: keyof UnicornAppearance,
     title: string,
     choices: readonly Choice[],
     y: number,
   ): void {
-    this.addText(660, y, title, '20px');
+    this.addText(660, y, title, '17px');
     choices.forEach((choice, index) => {
-      const x = 815 + index * 52;
-      const selected = (this.scene as CreatorOwner).creatorValue(key) === choice.id;
+      const x = 837 + index * 51;
+      const selected = this.scene.creatorValue(key) === choice.id;
       const swatch = this.scene.add
         .circle(x, y, 24, choice.value ?? 0x9b65b5, 1)
         .setName(`creator-card-${String(key)}-${choice.id}`)
-        .setStrokeStyle(selected ? 6 : 3, selected ? UI_COLOURS.goldStrong : 0xffffff, 1)
+        .setStrokeStyle(selected ? 6 : 3, selected ? 0xffdc8b : 0xe4cfee, 1)
         .setInteractive({ useHandCursor: true })
         .setDepth(33);
       swatch.on('pointerdown', () => {
-        (this.scene as CreatorOwner).creatorSelect(key, choice.id);
+        this.scene.creatorSelect(key, choice.id);
       });
       this.content.push(swatch);
+      if (selected) {
+        const check = this.scene.add.graphics().setDepth(34);
+        check.fillStyle(0xffe4a8).fillCircle(x + 17, y + 17, 9);
+        check.lineStyle(2, 0x432b58).beginPath();
+        check
+          .moveTo(x + 13, y + 17)
+          .lineTo(x + 16, y + 20)
+          .lineTo(x + 21, y + 14)
+          .strokePath();
+        this.content.push(check);
+      }
     });
   }
 
   private addText(x: number, y: number, value: string, size: string): void {
     const text = this.scene.add
       .text(x, y, value, {
-        color: UI_COLOURS.ink,
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: size,
         fontStyle: 'bold',
@@ -299,43 +265,4 @@ export class LandscapeCreatorProgressiveManager {
       .setDepth(34);
     this.content.push(text);
   }
-
-  private destroy(): void {
-    for (const object of this.content) object.destroy();
-    this.content.length = 0;
-    for (const button of this.categoryButtons.values()) button.destroy();
-    this.categoryButtons.clear();
-  }
-}
-
-export class LandscapeCreatorProgressiveWorldManager {
-  private readonly refreshThrottle = new RefreshThrottle(80);
-  private readonly appliedScenes = new WeakSet<Phaser.Scene>();
-  public constructor(private readonly game: Phaser.Game) {
-    this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
-    this.game.events.once(Phaser.Core.Events.DESTROY, () =>
-      this.game.events.off(Phaser.Core.Events.POST_STEP, this.update, this),
-    );
-  }
-  private update = (): void => {
-    if (!this.refreshThrottle.shouldRun(this.game.loop.time)) return;
-    const scene = this.game.scene
-      .getScenes(true)
-      .find((candidate) => candidate.scene.key === 'UnicornCreatorScene');
-    if (!scene || this.appliedScenes.has(scene)) return;
-    this.appliedScenes.add(scene);
-    new LandscapeCreatorProgressiveManager(
-      scene,
-      Boolean((scene as Phaser.Scene & { editMode?: boolean }).editMode),
-    );
-    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.appliedScenes.delete(scene));
-  };
-}
-
-let manager: LandscapeCreatorProgressiveWorldManager | null = null;
-export function getLandscapeCreatorProgressiveWorldManager(
-  game: Phaser.Game,
-): LandscapeCreatorProgressiveWorldManager {
-  manager ??= new LandscapeCreatorProgressiveWorldManager(game);
-  return manager;
 }

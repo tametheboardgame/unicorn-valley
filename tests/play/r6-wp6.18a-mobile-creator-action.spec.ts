@@ -97,14 +97,12 @@ test('portrait creator uses large grouped controls without changing creator save
   await page.goto('/?scene=creator&diagnostics=1', { waitUntil: 'commit' });
   await waitForScene(page, 'UnicornCreatorScene');
 
-  const canvasBox = await page.locator('canvas').first().boundingBox();
-  expect(canvasBox).not.toBeNull();
-
   const root = page.locator('[data-creator-portrait-controls="true"]');
   await expect(root).toBeVisible();
-  const rootBox = await root.boundingBox();
-  expect(rootBox).not.toBeNull();
-  expect(rootBox?.y ?? 0).toBeGreaterThanOrEqual((canvasBox?.height ?? 0) - 2);
+  const portrait = root.getByRole('img', { name: 'Live preview of your unicorn' });
+  await expect(portrait).toBeVisible();
+  const previewBox = await portrait.boundingBox();
+  expect(previewBox?.height ?? 0).toBeGreaterThanOrEqual(112);
 
   const name = page.locator('.creator-portrait-name-input');
   await expect(name).toBeVisible();
@@ -141,6 +139,17 @@ test('portrait creator uses large grouped controls without changing creator save
   expect(nextManeBox?.height ?? 0).toBeGreaterThanOrEqual(54);
   await nextMane.click();
 
+  await root.getByRole('button', { name: 'Markings', exact: true }).click();
+  await root.getByRole('button', { name: 'Heart', exact: true }).click();
+  const rose = root.getByRole('button', { name: 'Marking colour: Rose' });
+  await rose.click();
+  await expect(rose).toHaveAttribute('aria-pressed', 'true');
+  expect(await portrait.boundingBox()).toEqual(previewBox);
+  await root.getByRole('button', { name: 'No Marking' }).click();
+  await expect(rose).toBeHidden();
+  await root.getByRole('button', { name: 'Heart', exact: true }).click();
+  await expect(rose).toHaveAttribute('aria-pressed', 'true');
+
   const save = page.locator('[data-creator-action="creator-action-confirm-new"]');
   await expect(save).toBeVisible();
   const saveBox = await save.boundingBox();
@@ -160,6 +169,8 @@ test('portrait creator uses large grouped controls without changing creator save
   expect(stored.profile.name).toBe('Rosie Spark');
   expect(stored.profile.appearance.bodyColour).toBe('peach');
   expect(stored.profile.appearance.maneStyle).toBe('fluffy');
+  expect(stored.profile.appearance.marking).toBe('heart');
+  expect(stored.profile.appearance.markingColour).toBe('rose');
 });
 
 test('portrait exploration presents Talk to Pip as a large explicit action button', async ({

@@ -3,6 +3,7 @@ import type Phaser from 'phaser';
 const SURFACES = {
   panel: [0x59416c, 0x30213f, 0xad83bf],
   plum: [0x775592, 0x39254f, 0xbb9bd9],
+  pearl: [0xfcf4ff, 0xe2ccea, 0xeacdf4],
   gold: [0xffefa9, 0xd8a861, 0xffe9ae],
 } as const;
 

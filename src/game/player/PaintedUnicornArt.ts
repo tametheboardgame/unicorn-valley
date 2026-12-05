@@ -3,6 +3,7 @@ import {
   BODY_COLOURS,
   EYE_COLOURS,
   HAIR_COLOURS,
+  MARKING_COLOURS,
   colourValue,
   type UnicornAppearance,
 } from './UnicornAppearance';
@@ -188,12 +189,13 @@ function createTintedPart(
 function paintMark(
   ctx: CanvasRenderingContext2D,
   marking: UnicornAppearance['marking'],
+  colour: string | undefined,
   point: Point,
 ): void {
   if (marking === 'none') return;
   ctx.save();
   ctx.translate(...point);
-  ctx.fillStyle = '#fff3bd';
+  ctx.fillStyle = `#${colourValue(MARKING_COLOURS, colour).toString(16).padStart(6, '0')}`;
   ctx.strokeStyle = '#91676d';
   ctx.lineWidth = 0.65;
   const shape = new Path2D(MARKS[marking]);
@@ -259,7 +261,7 @@ function paint(
   const maneX = eye[0] - 3 - mane.width * 0.9 - MANE_SETBACK[appearance.maneStyle];
   const maneY = eye[1] - 22 + (HAIR_LIFT[view] ?? 0) * 0.2;
   const markingSpot: Point = appearance.marking === 'heart' ? [flank[0], flank[1] + 3] : flank;
-  paintMark(ctx, appearance.marking, markingSpot);
+  paintMark(ctx, appearance.marking, appearance.markingColour, markingSpot);
   if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
     paintNeckwear(ctx, part, accessory, eye[0] - 28, eye[1] + 15);
   }
@@ -373,7 +375,7 @@ export function createPaintedComponent(
   scene: Phaser.Scene,
   component: UnicornComponent,
   id: string,
-  hairColour: string,
+  colour: string | undefined,
 ): HTMLCanvasElement | null {
   const source = getAtlasSource(scene);
   if (!source) return null;
@@ -390,7 +392,7 @@ export function createPaintedComponent(
   } else if (component === 'marking') {
     ctx.translate(centre, centre);
     ctx.scale(4, 4);
-    paintMark(ctx, id as UnicornAppearance['marking'], [0, 0]);
+    paintMark(ctx, id as UnicornAppearance['marking'], colour, [0, 0]);
   } else if (component === 'accessory' && id === 'scarf') {
     ctx.translate(19, 19);
     ctx.scale(3, 3);
@@ -426,12 +428,7 @@ export function createPaintedComponent(
     const dx = centre - dw / 2;
     const dy = centre - dh / 2;
     if (hair) {
-      const tintedHair = createTintedPart(
-        source,
-        part,
-        'hair',
-        colourValue(HAIR_COLOURS, hairColour),
-      );
+      const tintedHair = createTintedPart(source, part, 'hair', colourValue(HAIR_COLOURS, colour));
       ctx.drawImage(tintedHair, dx, dy, dw, dh);
     } else if (profile && id === 'crown') {
       paintProfileCrown(ctx, profile, dx, dy, dw, dh);
@@ -450,12 +447,13 @@ export function addPaintedComponent(
   y: number,
 ): Phaser.GameObjects.Image | null {
   const id = appearance[component];
-  const artwork = createPaintedComponent(
-    scene,
-    component,
-    id,
-    component === 'tailStyle' ? appearance.tailColour : appearance.maneColour,
-  );
+  const colours = {
+    marking: appearance.markingColour,
+    maneStyle: appearance.maneColour,
+    tailStyle: appearance.tailColour,
+  };
+  const colour = component === 'hornStyle' || component === 'accessory' ? '' : colours[component];
+  const artwork = createPaintedComponent(scene, component, id, colour);
   if (!artwork) return null;
   const key = `painted-creator-choice:${component}:${id}`;
   if (!scene.textures.addCanvas(key, artwork)) return null;

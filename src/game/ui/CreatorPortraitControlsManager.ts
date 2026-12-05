@@ -11,6 +11,8 @@ import {
   HORN_STYLES,
   MANE_STYLES,
   MARKINGS,
+  MARKING_COLOURS,
+  colourValue,
   TAIL_STYLES,
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
@@ -19,7 +21,7 @@ import { CREATOR_CATEGORIES, type CreatorCategoryId } from './CreatorProgressive
 const CREATOR_SCENE_KEY = 'UnicornCreatorScene';
 const SYNC_INTERVAL_MS = 100;
 
-type ColourKey = 'bodyColour' | 'eyeColour' | 'maneColour' | 'tailColour';
+type ColourKey = 'bodyColour' | 'eyeColour' | 'maneColour' | 'tailColour' | 'markingColour';
 type CycleKey = 'maneStyle' | 'tailStyle' | 'hornStyle' | 'marking' | 'accessory';
 type SectionKey = CreatorCategoryId;
 
@@ -35,6 +37,7 @@ interface CycleDefinition {
   label: string;
   section: SectionKey;
   choices: readonly { id: string; label: string }[];
+  colourKey?: ColourKey;
 }
 
 interface DomColourChoice {
@@ -77,13 +80,32 @@ const COLOUR_DEFINITIONS: readonly ColourDefinition[] = [
   { key: 'eyeColour', label: 'Eyes', section: 'colours', choices: EYE_COLOURS },
   { key: 'maneColour', label: 'Mane colour', section: 'mane', choices: HAIR_COLOURS },
   { key: 'tailColour', label: 'Tail colour', section: 'tail', choices: HAIR_COLOURS },
+  { key: 'markingColour', label: 'Marking colour', section: 'markings', choices: MARKING_COLOURS },
 ];
 
 const CYCLE_DEFINITIONS: readonly CycleDefinition[] = [
-  { key: 'maneStyle', label: 'Choose a mane', section: 'mane', choices: MANE_STYLES },
-  { key: 'tailStyle', label: 'Choose a tail', section: 'tail', choices: TAIL_STYLES },
+  {
+    key: 'maneStyle',
+    label: 'Choose a mane',
+    section: 'mane',
+    choices: MANE_STYLES,
+    colourKey: 'maneColour',
+  },
+  {
+    key: 'tailStyle',
+    label: 'Choose a tail',
+    section: 'tail',
+    choices: TAIL_STYLES,
+    colourKey: 'tailColour',
+  },
   { key: 'hornStyle', label: 'Choose a horn', section: 'horn', choices: HORN_STYLES },
-  { key: 'marking', label: 'Choose a marking', section: 'markings', choices: MARKINGS },
+  {
+    key: 'marking',
+    label: 'Choose a marking',
+    section: 'markings',
+    choices: MARKINGS,
+    colourKey: 'markingColour',
+  },
   { key: 'accessory', label: 'Choose an accessory', section: 'accessories', choices: ACCESSORIES },
 ];
 
@@ -96,6 +118,7 @@ const ACTION_DEFINITIONS = [
   ['creator-action-restore-saved', 'creator-action-restore-saved-label', false],
   ['creator-action-default', 'creator-action-default-label', false],
   ['creator-action-cancel', 'creator-action-cancel-label', false],
+  ['creator-action-back', 'creator-action-back-label', false],
   ['creator-action-save-changes', 'creator-action-save-changes-label', true],
   ['creator-action-confirm-new', 'creator-action-confirm-new-label', true],
 ] as const;
@@ -119,11 +142,16 @@ export class CreatorPortraitControlsManager {
   private readonly syncThrottle = new RefreshThrottle(SYNC_INTERVAL_MS);
   private readonly root: HTMLElement;
   private readonly heading: HTMLElement;
+  private readonly portrait: HTMLCanvasElement;
+  private readonly scroller: HTMLElement;
+  private previewSource: HTMLCanvasElement | null = null;
+  private previewRevision = -1;
   private readonly status: HTMLElement;
   private readonly nameInput: HTMLInputElement;
   private readonly sectionButtons = new Map<SectionKey, HTMLButtonElement>();
   private readonly sectionPanels = new Map<SectionKey, HTMLElement>();
   private readonly colourChoices: DomColourChoice[] = [];
+  private markingPalette?: HTMLFieldSetElement;
   private readonly cycleRows: DomCycleRow[] = [];
   private readonly actions: DomAction[] = [];
   private activeSection: SectionKey = 'colours';
@@ -140,11 +168,14 @@ export class CreatorPortraitControlsManager {
     this.heading.textContent = 'Make Your Unicorn';
     this.root.append(this.heading);
 
-    const previewHint = document.createElement('p');
-    previewHint.className = 'creator-portrait-preview-hint';
-    previewHint.textContent = 'Your unicorn updates in the picture above as you choose.';
-    this.root.append(previewHint);
+    this.portrait = document.createElement('canvas');
+    this.portrait.className = 'creator-portrait-preview';
+    this.portrait.setAttribute('role', 'img');
+    this.portrait.setAttribute('aria-label', 'Live preview of your unicorn');
+    this.root.append(this.portrait);
 
+    this.scroller = document.createElement('div');
+    this.scroller.className = 'creator-portrait-scroll';
     const nameGroup = document.createElement('label');
     nameGroup.className = 'creator-portrait-name-group';
     const nameLabel = document.createElement('span');
@@ -157,7 +188,6 @@ export class CreatorPortraitControlsManager {
     this.nameInput.setAttribute('aria-label', 'Your unicorn name');
     this.nameInput.addEventListener('input', () => this.copyNameToScene());
     nameGroup.append(nameLabel, this.nameInput);
-    this.root.append(nameGroup);
 
     const sectionTabs = document.createElement('div');
     sectionTabs.className = 'creator-portrait-tabs';
@@ -181,15 +211,17 @@ export class CreatorPortraitControlsManager {
       panel.dataset.creatorSectionPanel = key;
       panel.setAttribute('aria-label', SECTION_LABELS[key]);
       this.sectionPanels.set(key, panel);
-      this.root.append(panel);
+      if (key === 'colours') panel.append(nameGroup);
+      this.scroller.append(panel);
     }
 
-    for (const definition of COLOUR_DEFINITIONS) {
-      this.createColourRow(definition);
-    }
     for (const definition of CYCLE_DEFINITIONS) {
       this.createCycleRow(definition);
     }
+    for (const definition of COLOUR_DEFINITIONS) {
+      this.createColourRow(definition);
+    }
+    this.root.append(this.scroller);
 
     this.status = document.createElement('p');
     this.status.className = 'creator-portrait-status';
@@ -222,6 +254,7 @@ export class CreatorPortraitControlsManager {
 
     const row = document.createElement('fieldset');
     row.className = 'creator-portrait-colour-row';
+    if (definition.key === 'markingColour') this.markingPalette = row;
     const legend = document.createElement('legend');
     legend.textContent = definition.label;
     row.append(legend);
@@ -300,6 +333,10 @@ export class CreatorPortraitControlsManager {
     }
 
     this.root.hidden = false;
+    this.refreshPreview(scene);
+    if (this.markingPalette) {
+      this.markingPalette.hidden = this.choiceSelected(scene, 'marking', 'none');
+    }
 
     const heading = scene.children.getByName('creator-heading');
     if (heading instanceof Phaser.GameObjects.Text) {
@@ -307,7 +344,8 @@ export class CreatorPortraitControlsManager {
     }
     const status = scene.children.getByName('creator-status');
     if (status instanceof Phaser.GameObjects.Text) {
-      this.status.textContent = status.text;
+      if (this.status.textContent !== status.text) this.status.textContent = status.text;
+      this.status.hidden = !status.text;
     }
 
     const sceneNameInput = this.sceneNameInput();
@@ -347,15 +385,41 @@ export class CreatorPortraitControlsManager {
     }
   }
 
+  private refreshPreview(scene: Phaser.Scene): void {
+    const owner = scene as Phaser.Scene & {
+      creatorPortraitPreview?: () => { source: HTMLCanvasElement; revision: number } | null;
+    };
+    const frame = owner.creatorPortraitPreview?.();
+    this.root.classList.toggle('has-painted-preview', Boolean(frame));
+    this.portrait.hidden = !frame;
+    if (
+      !frame ||
+      (frame.source === this.previewSource && frame.revision === this.previewRevision)
+    ) {
+      return;
+    }
+
+    const { source, revision } = frame;
+    this.previewSource = source;
+    this.previewRevision = revision;
+    this.portrait.width = source.width;
+    this.portrait.height = source.height;
+    this.portrait.getContext('2d')?.drawImage(source, 0, 0);
+  }
+
   private refreshArtwork(scene: Phaser.Scene, row: DomCycleRow): void {
     const painter = getPaintedUnicornArt(scene);
     const owner = scene as Phaser.Scene & { creatorValue?: (key: ColourKey) => string };
-    const colourKey = row.definition.key === 'tailStyle' ? 'tailColour' : 'maneColour';
-    const colour = owner.creatorValue?.(colourKey) ?? 'plum';
-    const signature = painter ? colour : 'fallback';
+    const { colourKey } = row.definition;
+    const colour = colourKey ? owner.creatorValue?.(colourKey) : undefined;
+    const coat = row.definition.key === 'marking' ? owner.creatorValue?.('bodyColour') : undefined;
+    const signature = `${Boolean(painter)}:${colour ?? ''}:${coat ?? ''}`;
     if (row.artSignature === signature) return;
     row.artSignature = signature;
     for (const { id, art } of row.choices) {
+      if (coat && id !== 'none') {
+        art.style.backgroundColor = colourCss(colourValue(BODY_COLOURS, coat));
+      }
       const canvas = painter?.createPaintedComponent(scene, row.definition.key, id, colour);
       if (canvas) {
         const image = document.createElement('img');
@@ -364,19 +428,29 @@ export class CreatorPortraitControlsManager {
         art.replaceChildren(image);
       } else {
         art.textContent = COMPONENT_SYMBOLS[row.definition.key][id] ?? '✦';
+        if (colourKey === 'markingColour' && id !== 'none' && colour !== 'classic') {
+          art.style.color = colourCss(colourValue(MARKING_COLOURS, colour));
+        } else {
+          art.style.removeProperty('color');
+        }
       }
     }
   }
 
-  private choiceSelected(scene: Phaser.Scene, key: ColourKey, value: string): boolean {
+  private choiceSelected(
+    scene: Phaser.Scene,
+    key: keyof UnicornAppearance,
+    value: string,
+  ): boolean {
     const owner = scene as Phaser.Scene & {
-      creatorChoiceSelected?: (key: ColourKey, value: string) => boolean;
+      creatorChoiceSelected?: (key: keyof UnicornAppearance, value: string) => boolean;
     };
     return owner.creatorChoiceSelected?.(key, value) ?? false;
   }
 
   private showSection(section: SectionKey): void {
     this.activeSection = section;
+    this.scroller.scrollTop = 0;
     for (const [key, button] of this.sectionButtons) {
       const selected = key === section;
       button.setAttribute('aria-pressed', String(selected));
