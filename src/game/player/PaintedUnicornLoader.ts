@@ -1,11 +1,15 @@
 import Phaser from 'phaser';
 
 export const PAINTED_UNICORN_ATLAS_KEY = 'painted-unicorn-playtest';
+export const PAINTED_PROFILE_ATLAS_KEY = 'painted-unicorn-profile';
 let renderer: typeof import('./PaintedUnicornArt') | undefined;
 
 export function preloadPaintedUnicornArt(scene: Phaser.Scene): void {
   if (!scene.textures.exists(PAINTED_UNICORN_ATLAS_KEY)) {
     scene.load.image(PAINTED_UNICORN_ATLAS_KEY, '/assets/unicorn/painted-playtest.webp');
+  }
+  if (!scene.textures.exists(PAINTED_PROFILE_ATLAS_KEY)) {
+    scene.load.image(PAINTED_PROFILE_ATLAS_KEY, '/assets/unicorn/painted-profile-details.webp');
   }
   if (renderer) return;
 

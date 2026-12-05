@@ -6,7 +6,7 @@ import {
   colourValue,
   type UnicornAppearance,
 } from './UnicornAppearance';
-import { PAINTED_UNICORN_ATLAS_KEY } from './PaintedUnicornLoader';
+import { PAINTED_PROFILE_ATLAS_KEY, PAINTED_UNICORN_ATLAS_KEY } from './PaintedUnicornLoader';
 import atlas from './PaintedUnicornAtlas.json';
 import type { UnicornComponent } from './UnicornAppearanceRenderer';
 import { getUnicornProductionTextureKey, UNICORN_PRODUCTION_POSES } from './UnicornProductionArt';
@@ -14,10 +14,20 @@ import { getUnicornProductionTextureKey, UNICORN_PRODUCTION_POSES } from './Unic
 type Part = keyof typeof atlas;
 type SidePose = 'idle' | 'walk-a' | 'walk-b' | 'gallop-a' | 'gallop-b' | 'jump';
 type View = SidePose | 'rear';
+type ProfileDetail = 'glasses' | 'crown';
 type Point = readonly [number, number];
 
 const WIDTH = 244;
 const HEIGHT = 202;
+const PROFILE_DETAILS = { glasses: [2, 2, 194, 69], crown: [200, 2, 128, 72] } as const;
+const LENS_CENTRES = {
+  idle: [164.6, 65.1],
+  'walk-a': [171.1, 65.2],
+  'walk-b': [167.5, 65.3],
+  'gallop-a': [159.1, 71.4],
+  'gallop-b': [159.2, 68.6],
+  jump: [163.9, 61.8],
+} satisfies Record<SidePose, Point>;
 
 // Placement on the output canvas, shared by all looks.
 const SIDE = {
@@ -234,27 +244,48 @@ function paint(
   part(horn, hornRoot - hornWidth * 0.25, eye[1] - 13 - hornHeight, hornWidth, hornHeight);
   const maneX = eye[0] - 3 - mane.width * 0.9 - MANE_SETBACK[appearance.maneStyle];
   const maneY = eye[1] - 22 + lift * 0.2;
-  paintMark(ctx, appearance.marking, flank);
+  const markingSpot: Point = appearance.marking === 'heart' ? [flank[0], flank[1] + 3] : flank;
+  paintMark(ctx, appearance.marking, markingSpot);
+  if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
+    paintNeckwear(ctx, part, accessory, eye[0] - 28, eye[1] + 15);
+  }
+  if (accessory === 'glasses') {
+    const profile = getAtlasSource(scene, PAINTED_PROFILE_ATLAS_KEY);
+    const [lensX, lensY] = LENS_CENTRES[view];
+    if (profile) {
+      const frame = PROFILE_DETAILS.glasses;
+      const height = 16;
+      const width = (height * frame[2]) / frame[3];
+      // The open star sits over the iris while the arm disappears beneath the mane.
+      ctx.drawImage(profile, ...frame, lensX - width * 0.82, lensY - height * 0.51, width, height);
+    } else {
+      const [sx, sy, sw, sh] = rect('glasses');
+      ctx.drawImage(source, sx, sy, sw * 0.57, sh, lensX - 16, lensY - 7, 24, 13);
+    }
+  }
   ctx.drawImage(maneArt, maneX, maneY, mane.width, mane.height);
 
   if (accessory === 'flower' || accessory === 'bow')
     part(accessory, eye[0] - 36, eye[1] - 15, ...ACCESSORY_SIZE[accessory]);
-  if (accessory === 'crown') part('crown', eye[0] - 35, eye[1] - 36, ...ACCESSORY_SIZE.crown);
-  if (accessory === 'glasses') {
-    const [sx, sy, sw, sh] = rect('glasses');
-    // The near lens and temple are the parts visible from a side-on camera.
-    ctx.drawImage(source, sx, sy, sw * 0.57, sh, eye[0] - 17, eye[1] - 11, 24, 13);
-  }
-  if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
-    paintNeckwear(ctx, part, accessory, eye[0] - 28, eye[1] + 15);
+  if (accessory === 'crown') {
+    const profile = getAtlasSource(scene, PAINTED_PROFILE_ATLAS_KEY);
+    if (profile) {
+      ctx.drawImage(profile, ...PROFILE_DETAILS.crown, eye[0] - 28, eye[1] - 30, 32, 18);
+    } else {
+      part('crown', eye[0] - 28, eye[1] - 30, ...ACCESSORY_SIZE.crown);
+    }
   }
   ctx.restore();
 }
 
 type Neckwear = 'bell' | 'scarf' | 'ribbon';
 
-function getAtlasSource(scene: Phaser.Scene): HTMLImageElement | HTMLCanvasElement | null {
-  const source = scene.textures.get(PAINTED_UNICORN_ATLAS_KEY).getSourceImage();
+function getAtlasSource(
+  scene: Phaser.Scene,
+  key = PAINTED_UNICORN_ATLAS_KEY,
+): HTMLImageElement | HTMLCanvasElement | null {
+  if (!scene.textures.exists(key)) return null;
+  const source = scene.textures.get(key).getSourceImage();
   return source instanceof HTMLImageElement || source instanceof HTMLCanvasElement ? source : null;
 }
 
@@ -341,7 +372,11 @@ export function createPaintedComponent(
           ? TAILS[id as UnicornAppearance['tailStyle']]
           : null;
     const part = hair?.part ?? (id as Part);
-    const [x, y, w, h] = rect(part);
+    const profile =
+      component === 'accessory' && (id === 'glasses' || id === 'crown')
+        ? getAtlasSource(scene, PAINTED_PROFILE_ATLAS_KEY)
+        : null;
+    const [x, y, w, h] = profile ? PROFILE_DETAILS[id as ProfileDetail] : rect(part);
     const fitted =
       component === 'hornStyle' ? HORN_HEIGHT[id as UnicornAppearance['hornStyle']] * 2 : 90;
     const width = hair?.width ?? w;
@@ -360,7 +395,7 @@ export function createPaintedComponent(
       );
       ctx.drawImage(tintedHair, dx, dy, dw, dh);
     } else {
-      ctx.drawImage(source, x, y, w, h, dx, dy, dw, dh);
+      ctx.drawImage(profile ?? source, x, y, w, h, dx, dy, dw, dh);
     }
   }
   return canvas;
