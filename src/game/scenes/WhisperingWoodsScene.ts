@@ -196,7 +196,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     }
     door.fillStyle(0x9c866a).fillRoundedRect(-89, -14, 178, 18, 7);
 
-    const sign = createRacePlate(this, x, y - 163, 250, 37, 'plum', 17).setDepth(door.depth + 1);
+    const sign = createRacePlate(this, x, y - 76, 250, 37, 'plum', 17).setDepth(door.depth + 1);
     sign.add(
       this.add
         .text(0, 0, WOODS_CUP_HUB_TITLE, {

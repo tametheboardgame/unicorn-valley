@@ -50,7 +50,7 @@ export function createWoodsCupHubArt(scene: Phaser.Scene): void {
     .setDepth(3)
     .setName('woods-cup-hub:trophy');
 
-  const exitPlate = createRacePlate(scene, exit.x, exit.y + 9, 222, 39, 'plum', 16)
+  const exitPlate = createRacePlate(scene, exit.x, exit.y - 41, 222, 39, 'plum', 16)
     .setName('woods-cup-hub:exit')
     .setDepth(3);
   exitPlate.add(
