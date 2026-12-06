@@ -11,7 +11,11 @@ import {
   STARLIGHT_BEACH_MAP,
 } from './StarlightBeachMap';
 import { setWorldArrivalFacing } from './WorldArrivalState';
-import { setWhisperingWoodsPlayerSpawn, WHISPERING_WOODS_LOCATION_ID } from './WhisperingWoodsMap';
+import {
+  setWhisperingWoodsPlayerSpawn,
+  WHISPERING_WOODS_LOCATION_ID,
+  WHISPERING_WOODS_MAP,
+} from './WhisperingWoodsMap';
 import { WORLD_PLAYER_NAME } from './WorldTraversalPolishManager';
 
 interface BeachGatewayDefinition {
@@ -149,16 +153,31 @@ export class R65StarlightBeachGatewayManager {
       })
       .setOrigin(0.5);
     const prompt = scene.add
-      .text(0, 158, `Walk through to ${definition.label} →`, {
-        color: '#5a5767',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '16px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff9eef0',
-        padding: { x: 9, y: 5 },
-      })
+      .text(
+        0,
+        158,
+        definition.destinationFacing === 'left'
+          ? `← Walk through to ${definition.label}`
+          : `Walk through to ${definition.label} →`,
+        {
+          color: '#5a5767',
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '16px',
+          fontStyle: 'bold',
+          backgroundColor: '#fff9eef0',
+          padding: { x: 9, y: 5 },
+        },
+      )
+      .setName(`${definition.id}:prompt`)
       .setOrigin(0.5)
       .setVisible(false);
+    const worldWidth =
+      definition.sceneKey === 'StarlightBeachScene'
+        ? STARLIGHT_BEACH_MAP.width
+        : WHISPERING_WOODS_MAP.width;
+    const inset = prompt.width / 2 + 16;
+    prompt.x =
+      Phaser.Math.Clamp(definition.position.x, inset, worldWidth - inset) - definition.position.x;
     const container = scene.add
       .container(definition.position.x, definition.position.y, [
         glow,

@@ -9,6 +9,7 @@ import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { InventoryService } from '../inventory/InventoryService';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
@@ -16,7 +17,13 @@ import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRende
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import { STARLIGHT_BEACH_LOCATION_ID, STARLIGHT_BEACH_MAP } from '../world/StarlightBeachMap';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { createBeachTransportArt } from '../world/BeachTransportArt';
+import {
+  BEACH_TRANSPORT,
+  STARLIGHT_BEACH_LOCATION_ID,
+  STARLIGHT_BEACH_MAP,
+} from '../world/StarlightBeachMap';
 import { worldDepthForY } from '../world/WorldDepth';
 
 const COLLISION_TEXTURE_KEY = 'starlight-beach-collision-pixel';
@@ -83,6 +90,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     }
 
     this.createDiscoveryMarkers();
+    this.createTransportTargets();
     this.createHud();
     this.cameras.main.setBackgroundColor('#9ed9e5');
     this.cameras.main.setBounds(0, 0, map.width, map.height);
@@ -146,6 +154,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.createStarDunes();
     this.createMoonlitPoint();
     this.createBeachPath();
+    createBeachTransportArt(this);
     this.createLandmarkLabels();
     this.createAmbientSparkles();
   }
@@ -248,6 +257,43 @@ export class StarlightBeachScene extends Phaser.Scene {
     path.lineTo(2830, 1320);
     path.lineTo(3220, 1500);
     path.strokePath();
+  }
+
+  private createTransportTargets(): void {
+    getSceneInteractionRegistry(this).replaceOwnerTargets('beach-transport', [
+      {
+        id: 'interaction:starlight-station-notice',
+        label: 'Station noticeboard',
+        actionLabel: 'Read',
+        actionKind: 'inspect',
+        position: BEACH_TRANSPORT.station.position,
+        interactionRadius: 112,
+        priority: 24,
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldFeedbackPresenter(this).showGuidance(
+              'Trains beyond Starlight Beach will run in a future update.',
+            ),
+        },
+      },
+      {
+        id: 'interaction:starlight-pier-chart',
+        label: 'Island chart',
+        actionLabel: 'Read',
+        actionKind: 'inspect',
+        position: BEACH_TRANSPORT.pier.position,
+        interactionRadius: 110,
+        priority: 24,
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldFeedbackPresenter(this).showGuidance(
+              'The islands are beyond the bay. Ferries will sail in a future update.',
+            ),
+        },
+      },
+    ]);
   }
 
   private createLandmarkLabels(): void {
@@ -437,6 +483,7 @@ export class StarlightBeachScene extends Phaser.Scene {
   }
 
   private shutdown(): void {
+    getSceneInteractionRegistry(this).clearOwner('beach-transport');
     this.audio.leaveScene(BEACH_AUDIO_SCENE_KEY);
     this.feedbackTimer?.destroy();
     this.touchMovementPad?.destroy();

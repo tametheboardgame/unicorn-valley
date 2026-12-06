@@ -9,7 +9,7 @@ import {
   isPointBlocked,
   isPointInsideWalkableBounds,
 } from './MapTraversal';
-import { STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
+import { BEACH_TRANSPORT, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
 
 describe('Starlight Beach map', () => {
   it('keeps the spawn, entrance, landmarks and discovery spots safely reachable', () => {
@@ -35,6 +35,19 @@ describe('Starlight Beach map', () => {
       false,
     );
     expect(findUnreachableTargets(STARLIGHT_BEACH_MAP, targets, 40, 42)).toEqual([]);
+  });
+
+  it('leaves a connected pier deck between protected water and a safe end rail', () => {
+    const targets = Object.values(BEACH_TRANSPORT).map(({ label, position }) => ({
+      id: label,
+      position,
+    }));
+    const colliders = STARLIGHT_BEACH_MAP.colliders;
+    expect(findUnreachableTargets(STARLIGHT_BEACH_MAP, targets, 40, 42)).toEqual([]);
+    expect(isPointBlocked({ x: 1180, y: 2090 }, colliders, 42)).toBe(false);
+    expect(isPointBlocked({ x: 970, y: 2090 }, colliders, 42)).toBe(true);
+    expect(isPointBlocked({ x: 1420, y: 2090 }, colliders, 42)).toBe(true);
+    expect(isPointBlocked({ x: 1180, y: 2190 }, colliders, 42)).toBe(true);
   });
 
   it('contains the four distinct Beach subareas required by WP9', () => {

@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { BEACH_TRANSPORT } from '../../src/game/world/StarlightBeachMap';
+import { getDiagnosticSnapshot, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -100,6 +102,19 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
   await movePlayer(page, 'WhisperingWoodsScene', 3180, 1690);
   await waitForScene(page, 'StarlightBeachScene');
 
+  await movePlayer(page, 'StarlightBeachScene', 300, 1140);
+  const promptName = 'gateway:starlight-beach-whispering-woods:prompt';
+  await waitForNamedObject(page, 'StarlightBeachScene', promptName);
+  await expect
+    .poll(async () => {
+      const beach = (await getDiagnosticSnapshot(page)).scenes.find(
+        ({ key }) => key === 'StarlightBeachScene',
+      );
+      const prompt = beach?.objects.find(({ name, visible }) => name === promptName && visible);
+      return prompt?.boundsX;
+    })
+    .toBeGreaterThanOrEqual(12);
+
   await movePlayer(page, 'StarlightBeachScene', 120, 1140);
   await waitForScene(page, 'WhisperingWoodsScene');
 
@@ -111,4 +126,52 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
   });
   expect(activeScenes).toContain('WhisperingWoodsScene');
   expect(activeScenes).not.toContain('StarlightBeachScene');
+});
+
+test('Starlight Beach has an explorable pier and station with clearly closed travel', async ({
+  page,
+}) => {
+  const beach = 'StarlightBeachScene';
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+
+  const objects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === beach)?.objects ?? [];
+  const focus = async (label: string) => {
+    await expect
+      .poll(
+        async () =>
+          (await objects()).find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe(label);
+    await page.keyboard.press('KeyE', { delay: 120 });
+  };
+  const guidance = async () =>
+    (await objects()).find(
+      ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
+    )?.text;
+
+  const { station, pier } = BEACH_TRANSPORT;
+  await waitForNamedObject(page, beach, `beach-landmark:${station.label}`);
+  await movePlayer(page, beach, station.position.x, station.position.y);
+  await focus('Station noticeboard');
+  await expect
+    .poll(guidance)
+    .toContain('Trains beyond Starlight Beach will run in a future update.');
+
+  await movePlayer(page, beach, pier.position.x, 1930);
+  await page.keyboard.down('ArrowDown');
+  try {
+    await expect
+      .poll(async () => (await objects()).find(({ name }) => name === 'world-player-unicorn')?.y)
+      .toBeGreaterThanOrEqual(2034);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
+  await focus('Island chart');
+  await expect.poll(guidance).toContain('Ferries will sail in a future update.');
+  expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(beach);
 });

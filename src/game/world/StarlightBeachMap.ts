@@ -40,6 +40,11 @@ export interface BeachDiscoverySpot {
   itemId?: ItemId;
 }
 
+export const BEACH_TRANSPORT = {
+  station: { position: { x: 1580, y: 663 }, label: 'Starlight Station' },
+  pier: { position: { x: 1180, y: 2060 }, label: 'Starlight Pier' },
+} as const;
+
 const DEFAULT_PLAYER_SPAWN = { x: 350, y: 1140 } as const;
 const playerSpawn: MapPoint = { ...DEFAULT_PLAYER_SPAWN };
 
@@ -161,8 +166,13 @@ export const STARLIGHT_BEACH_MAP = {
     { id: 'collision:moonlit-rock-west', x: 3010, y: 1390, width: 120, height: 70 },
     { id: 'collision:moonlit-rock-middle', x: 3260, y: 1450, width: 140, height: 80 },
     { id: 'collision:moonlit-rock-east', x: 3360, y: 1600, width: 105, height: 65 },
-    // Keep deep water impassable while leaving the pale shoreline shallows readable and usable.
-    { id: 'collision:deep-water', x: 1800, y: 2160, width: 3420, height: 280 },
+    { id: 'collision:beach-station-wall', x: 1580, y: 590, width: 380, height: 80 },
+    // The break in the water boundary follows the deck, with rails on both sides and at its end.
+    { id: 'collision:deep-water-west', x: 580, y: 2160, width: 980, height: 280 },
+    { id: 'collision:deep-water-east', x: 2400, y: 2160, width: 2220, height: 280 },
+    { id: 'collision:pier-west-rail', x: 1070, y: 2005, width: 18, height: 354 },
+    { id: 'collision:pier-east-rail', x: 1290, y: 2005, width: 18, height: 354 },
+    { id: 'collision:pier-end-rail', x: 1180, y: 2170, width: 226, height: 28 },
   ] satisfies readonly CollisionRectangle[],
 } as const;
 
