@@ -14,6 +14,7 @@ import type { SupportingResidentDefinition } from '../population/AmbientPopulati
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { preemptTransientFeedbackForDialogue } from '../ui/TransientFeedbackCoordinator';
 import { DialogueCard } from './DialogueCard';
+import { fitDialoguePortrait } from './DialoguePortraitArt';
 import { DialogueSession } from './DialogueSession';
 import { applyDialogueEffects } from './applyDialogueEffects';
 
@@ -239,11 +240,7 @@ export class WorldConversationPresenter {
       .then(
         ([
           { R6_SUPPORTING_RESIDENTS },
-          {
-            createSupportingResidentRoleSprite,
-            createSupportingResidentSprite,
-            SUPPORTING_RESIDENT_ART_LAYOUT,
-          },
+          { createSupportingResidentRoleSprite, createSupportingResidentSprite },
         ]) => {
           if (
             this.active !== active ||
@@ -289,23 +286,10 @@ export class WorldConversationPresenter {
                 : createSupportingResidentSprite(active.scene, resident)
           )
             .setName(`dialogue-production-portrait-${resident.id}`)
-            // Supporting-resident textures deliberately include generous transparent tail/head
-            // safety margins for world animation. Centre the portrait on the authored unicorn draw
-            // anchor rather than the texture rectangle, so Juniper and every other silhouette sit
-            // visually in the frame without per-character magic offsets.
-            .setOrigin(
-              SUPPORTING_RESIDENT_ART_LAYOUT.drawX / SUPPORTING_RESIDENT_ART_LAYOUT.textureWidth,
-              SUPPORTING_RESIDENT_ART_LAYOUT.drawY / SUPPORTING_RESIDENT_ART_LAYOUT.textureHeight,
-            )
             .setScrollFactor(0)
             .setDepth(130);
-          const maxWidth = frame.displayWidth * 0.92;
-          const maxHeight = frame.displayHeight * 0.82;
-          const scale = Math.min(maxWidth / sprite.width, maxHeight / sprite.height);
-          sprite
-            .setPosition(frame.x, frame.y)
-            .setDisplaySize(sprite.width * scale, sprite.height * scale)
-            .setVisible(true);
+          fitDialoguePortrait(sprite, frame, 'resident');
+          sprite.setVisible(true);
           active.supportingPortrait = sprite;
         },
       )

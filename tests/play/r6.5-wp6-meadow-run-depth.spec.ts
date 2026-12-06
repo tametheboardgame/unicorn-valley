@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { startScene } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -17,7 +18,6 @@ interface DiagnosticSnapshot {
 
 interface BrowserDiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
-  startScene(sceneKey: string, data?: object): void;
 }
 
 async function waitForDiagnostics(page: Page): Promise<void> {
@@ -28,20 +28,6 @@ async function waitForDiagnostics(page: Page): Promise<void> {
         .__UNICORN_VALLEY_DIAGNOSTICS__,
     ),
   );
-}
-
-async function startScene(page: Page, sceneKey: string): Promise<void> {
-  await page.waitForFunction((key) => {
-    const diagnostics = (
-      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-    ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    try {
-      diagnostics?.startScene(key);
-      return diagnostics?.snapshot().activeScenes.includes(key) ?? false;
-    } catch {
-      return false;
-    }
-  }, sceneKey);
 }
 
 async function sceneSnapshot(page: Page, sceneKey: string): Promise<DiagnosticScene> {

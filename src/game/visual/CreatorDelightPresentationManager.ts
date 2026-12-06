@@ -27,18 +27,6 @@ const MOTES: readonly MoteSpec[] = [
   { x: 608, y: 664, glyph: '✦', alpha: 0.38, size: 14, duration: 1850 },
 ];
 
-function isFeedbackControl(name: string): boolean {
-  return (
-    name.startsWith('creator-bodyColour-') ||
-    name.startsWith('creator-eyeColour-') ||
-    name.startsWith('creator-maneColour-') ||
-    name.startsWith('creator-tailColour-') ||
-    name.endsWith('-previous') ||
-    name.endsWith('-next') ||
-    name.startsWith('creator-action-')
-  );
-}
-
 function feedbackSound(name: string): VerticalSliceSfx {
   if (name === 'creator-action-surprise') {
     return 'discovery';
@@ -147,37 +135,37 @@ export class CreatorDelightPresentationManager {
     reducedMotion: boolean,
   ): void {
     const audio = getVerticalSliceAudio();
-    for (const object of scene.children.list) {
-      const name = object.name;
-      if (!name || !isFeedbackControl(name)) {
-        continue;
-      }
+    const play = (sound: VerticalSliceSfx) => {
+      audio.playSfx(sound);
+      if (reducedMotion || !previewHalo.active || !scene.scene.isActive()) return;
 
-      object.on('pointerdown', () => {
-        audio.playSfx(feedbackSound(name));
-        if (reducedMotion || !previewHalo.active || !scene.scene.isActive()) {
-          return;
-        }
-
-        scene.tweens.killTweensOf(previewHalo);
-        previewHalo.setScale(1).setAlpha(0.12);
-        scene.tweens.add({
-          targets: previewHalo,
-          scale: 1.045,
-          alpha: 0.2,
-          duration: 115,
-          yoyo: true,
-          ease: 'Quad.Out',
-          onComplete: () => {
-            if (!previewHalo.active || !scene.scene.isActive()) {
-              return;
-            }
-            previewHalo.setScale(1).setAlpha(0.055);
-            this.startHaloAmbience(scene, previewHalo);
-          },
-        });
+      scene.tweens.killTweensOf(previewHalo);
+      previewHalo.setScale(1).setAlpha(0.12);
+      scene.tweens.add({
+        targets: previewHalo,
+        scale: 1.045,
+        alpha: 0.2,
+        duration: 115,
+        yoyo: true,
+        ease: 'Quad.Out',
+        onComplete: () => {
+          if (!previewHalo.active || !scene.scene.isActive()) return;
+          previewHalo.setScale(1).setAlpha(0.055);
+          this.startHaloAmbience(scene, previewHalo);
+        },
       });
+    };
+
+    for (const object of scene.children.list) {
+      if (object.name.startsWith('creator-action-') && object.input?.enabled) {
+        object.on('pointerdown', () => play(feedbackSound(object.name)));
+      }
     }
+    const onChoice = () => play('ui');
+    scene.events.on('creator-choice-selected', onChoice);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      scene.events.off('creator-choice-selected', onChoice);
+    });
   }
 
   private startHaloAmbience(scene: Phaser.Scene, previewHalo: Phaser.GameObjects.Ellipse): void {

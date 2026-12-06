@@ -221,6 +221,63 @@ test('the diagnostic trail has its own Crystal course and returns to the title',
   await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
 });
 
+for (const trail of ['meadow', 'crystal']) {
+  test(`the ${trail} rider gallops in close view and fills the frame during a jump`, async ({
+    page,
+  }) => {
+    await seedAdventure(page, createDefaultSave());
+    await page.goto(`/?scene=rider-trial&trail=${trail}&diagnostics=1`);
+    await waitForNamedObject(page, RIDER, 'rider-notice');
+    const snapshot = async () => {
+      const { height, scenes } = await getDiagnosticSnapshot(page);
+      const objects = scenes.find(({ key }) => key === RIDER)?.objects;
+      const rider = objects?.find(({ name }) => name === 'rider-unicorn');
+      const body = objects?.find(({ name }) => name === 'rider-body');
+      const mane = objects?.find(({ name }) => name === 'rider-mane');
+      const tag = objects?.find(({ name }) => name === 'rider-name-tag');
+      if (!rider || !body || !mane || !tag) throw new Error('Missing trail rider presentation');
+      return { height, rider, body, mane, tag, objects };
+    };
+    const ground = await snapshot();
+    expect(ground.body.textureKey).toBe('painted-trail-player');
+    expect((ground.body.boundsY ?? 0) + (ground.body.boundsHeight ?? 0)).toBeGreaterThan(
+      ground.height,
+    );
+    expect(ground.objects?.find(({ name }) => name === 'unicorn-name-tag-label')?.text).toBe(
+      'Trail rider',
+    );
+
+    await page.keyboard.press('Enter');
+    await expect
+      .poll(
+        async () => {
+          const run = await snapshot();
+          return (
+            Math.abs(run.rider.y - ground.rider.y) > 4 &&
+            Math.abs((run.mane.boundsWidth ?? 0) - (ground.mane.boundsWidth ?? 0)) > 3
+          );
+        },
+        { intervals: [25, 50] },
+      )
+      .toBe(true);
+    await page.keyboard.press('Space');
+    await expect
+      .poll(
+        async () => {
+          const air = await snapshot();
+          return {
+            nearPeak: air.rider.y < ground.rider.y - 83,
+            torsoReachesBottom:
+              (air.body.boundsY ?? 0) + (air.body.boundsHeight ?? 0) > air.height + 15,
+            tagFollows: air.tag.y < ground.tag.y - 77,
+          };
+        },
+        { intervals: [25, 50] },
+      )
+      .toEqual({ nearPeak: true, torsoReachesBottom: true, tagFollows: true });
+  });
+}
+
 test('the Crystal trail gate opens for a qualified Adventure and returns to its gate', async ({
   page,
 }) => {

@@ -54,6 +54,10 @@ export class CreatorDraft {
     return { ...this.current };
   }
 
+  public value<Key extends CreatorAppearanceKey>(key: Key): UnicornAppearance[Key] {
+    return this.current[key];
+  }
+
   public set<Key extends CreatorAppearanceKey>(key: Key, value: UnicornAppearance[Key]): void {
     this.current = { ...this.current, [key]: value };
   }

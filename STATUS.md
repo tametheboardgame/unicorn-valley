@@ -1,16 +1,15 @@
 # Project Status
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Current direction: finish the existing game
 
-- [UV-D031](DECISIONS.md#uv-d031---finish-the-existing-game-before-expansion) pauses expansion across the World, Just Games and Story House. The [progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) starts with the fresh Adventure route, existing quests and gate evidence. Finish through integrated qualification and an unguided tablet replay.
-- The [quest and unlock library draft #350](https://github.com/tametheboardgame/unicorn-valley/pull/350) maps all 23 registry definitions and 13 additional routes, with source links and evidence recorded per route. The menu and Woods/Beach baseline checks can proceed while progression work continues. Existing area, racing and release acceptance gates apply.
-- [Skipper’s Shoreline Surge hand-off #351](https://github.com/tametheboardgame/unicorn-valley/pull/351) is a locally verified World draft covering the existing race unlock and return to the beach. The [racing roadmap PR #356](https://github.com/tametheboardgame/unicorn-valley/pull/356) sets out the consolidated race and hub review after Crystalarium close-out.
-- Crystalarium C23C has merged and the live site is serving the qualified build. [C24 extended play and release hardening](https://github.com/tametheboardgame/unicorn-valley/issues/355) are next for Crystalarium.
-- Pause Story House expansion [#329](https://github.com/tametheboardgame/unicorn-valley/pull/329) and Pond Leap expansion [#289](https://github.com/tametheboardgame/unicorn-valley/pull/289). Preserve both drafts as future work. Candyland is removed from the dependency chain for WP19I, WP18H and WP17.
+- David approved the [completion roadmap](ROADMAP.md#finish-the-existing-game-before-expansion) on 6 December under [UV-D032](DECISIONS.md#uv-d032---complete-the-valley-and-its-four-cups). The first racing deliverable is the Whispering Woods Cup and Crystal roster change. The Beach area and its pier and station precede the Beach Cup, followed by the Valley Grand Final.
+- Continue the [progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) and refresh the [quest library draft #350](https://github.com/tametheboardgame/unicorn-valley/pull/350) and route repairs against current main. Crystalarium C24 remains tracked in [#355](https://github.com/tametheboardgame/unicorn-valley/issues/355). Story House expansion [#329](https://github.com/tametheboardgame/unicorn-valley/pull/329) and Pond Leap expansion [#289](https://github.com/tametheboardgame/unicorn-valley/pull/289) remain deferred. WP19I, WP18H and WP17 remain the current-game exit gates.
 
 ## Current integrated main
+
+- The painted creator and cast [PR #366](https://github.com/tametheboardgame/unicorn-valley/pull/366) merged at `f7b482923bc37be27401d898ce3fa70d3c1a6a49` on 6 December. The [exact-head CI run](https://github.com/tametheboardgame/unicorn-valley/actions/runs/47644043799) passed all six Chromium shards, compatibility, build, whole-game smoke and the Merge Gate. The live game served the matching bundle and painted atlases, opened the painted creator and restored a named player through Continue.
 
 - [Crystal Cup Raceway PR #362](https://github.com/tametheboardgame/unicorn-valley/pull/362) merged at `bb9369c8fc6591b07d5b49895af70c55cc191be3` on 5 December 2026 with approval for the merge and deployment. [CI #47507330767](https://github.com/tametheboardgame/unicorn-valley/actions/runs/47507330767) passed on `fedd4dac`, including all six Chromium shards, browser compatibility, whole-game smoke and the Merge Gate.
 - The [live game](https://unicorn-valley.pages.dev/) served the same assets as the [Crystal Raceway deployment](https://a12269d4.unicorn-valley.pages.dev). Production confirmed startup, save and Continue, and the normal Raceway unlock clues. The [Raceway work package](docs/work-packages/RACE-WP1.1-CRYSTAL-CUP-RACEWAY.md) records the release.

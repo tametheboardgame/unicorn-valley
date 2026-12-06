@@ -16,7 +16,7 @@ export const CRYSTAL_CUP_HUB_LAYOUT = {
     approach: { x: 900, y: 705 },
     returnPoint: { x: 900, y: 760 },
   },
-  clover: { x: 635, y: 640 },
+  host: { x: 635, y: 640 },
   raceGate: {
     position: { x: 900, y: 120 },
     approach: { x: 900, y: 310 },

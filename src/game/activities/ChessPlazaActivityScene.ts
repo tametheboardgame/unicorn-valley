@@ -1,3 +1,4 @@
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -162,6 +163,10 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
 
   public constructor() {
     super('ChessPlazaActivityScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(data: ChessPlazaSceneData = {}): void {

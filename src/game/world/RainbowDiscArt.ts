@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import type { UnicornAppearance } from '../player/UnicornAppearance';
 import { SUPPORTING_RESIDENT_ART_LAYOUT } from '../population/SupportingResidentArt';
 
@@ -83,11 +84,12 @@ export function resolveRainbowDiscHornCatchPoint(
         : appearance.hornStyle === 'crystal' || appearance.hornStyle === 'moon'
           ? -85
           : -88;
-  const textureX =
-    SUPPORTING_RESIDENT_ART_LAYOUT.drawX + 78 * SUPPORTING_RESIDENT_ART_LAYOUT.drawScale;
-  const textureY =
+  const painter = sprite.scene ? getPaintedUnicornArt(sprite.scene) : undefined;
+  const [textureX, textureY] = painter?.getPaintedUnicornHornAnchor(sprite.texture) ?? [
+    SUPPORTING_RESIDENT_ART_LAYOUT.drawX + 78 * SUPPORTING_RESIDENT_ART_LAYOUT.drawScale,
     SUPPORTING_RESIDENT_ART_LAYOUT.drawY +
-    (tipOffset + 10) * SUPPORTING_RESIDENT_ART_LAYOUT.drawScale;
+      (tipOffset + 10) * SUPPORTING_RESIDENT_ART_LAYOUT.drawScale,
+  ];
   const originTextureX = SUPPORTING_RESIDENT_ART_LAYOUT.textureWidth * sprite.originX;
   const originTextureY = SUPPORTING_RESIDENT_ART_LAYOUT.textureHeight * sprite.originY;
   const localX =

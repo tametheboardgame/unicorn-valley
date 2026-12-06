@@ -54,12 +54,14 @@ David accepted the racing presentation and approved merging the combined build a
 
 ## Four-Cup progression proposal
 
+David approved the programme on 6 December 2026. Follow the [operating roadmap](../../ROADMAP.md#finish-the-existing-game-before-expansion) for delivery order and acceptance.
+
 - Rainbow Meadow Cup stays at Rainbow Run with Nova’s First Run, Sunrise Sprint, Petal Parade and Meadow Ribbon Trail.
-- Crystal Cup stays at Crystal Cup Raceway with Crystal Cascade and Crystal Lantern Trail. Add a course shaped around the Crystal Grotto approach and another along Crystal Brook’s bridges.
+- Crystal Cup stays at Crystal Cup Raceway with Crystal Cascade, the released Grotto Glow Sprint and Crystal Lantern Trail. The Crystal Brook bridges course takes Mooncap Trail’s place.
 - Whispering Woods gets its own Cup at Mooncap Grove with Mooncap Trail, two routes through the woods and a lantern trail.
 - Starlight Beach gets its own Cup near Skipper’s existing course, with Shoreline Surge and routes themed around Star Dunes, Tide Pools and Moonlit Point.
 - Each Cup has four distinct events. Use the current race and rider systems. Move the saved Mooncap and Shoreline results with their events when they move to the new Cups. Preserve previously earned trophies as keepsakes.
-- Completion of all four Cups unlocks a single finale. Completing every event counts regardless of finishing place. Winning a regional Cup still earns its trophy. The proposed Valley Grand Final brings the four regions together in one longer race.
+- Completion of all four Cups unlocks a single finale. Completing every event counts regardless of finishing place. Winning a regional Cup still earns its trophy. The Valley Grand Final brings the four regions together in one longer race. Record completion at any place and award the final trophy for a win.
 
 ## Follow-up
 

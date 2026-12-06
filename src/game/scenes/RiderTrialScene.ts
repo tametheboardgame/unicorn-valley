@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
@@ -9,7 +10,9 @@ import {
   colourValue,
   DEFAULT_UNICORN_APPEARANCE,
   HAIR_COLOURS,
+  normaliseUnicornName,
   parseUnicornAppearance,
+  type UnicornAppearance,
 } from '../player/UnicornAppearance';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import { RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
@@ -25,8 +28,11 @@ import {
   type RiderTrailKey,
   stepRiderTrialRun,
 } from '../racing/RiderTrialRun';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveWriteStatus } from '../save/SaveService';
+import { createResidentNameTag } from '../ui/CharacterNameTag';
 import { browserHasRaceTouchCapability } from '../ui/RaceTouchCapability';
 import { type RiderTrailAction, RiderTrailTouchControls } from '../ui/RiderTrailTouchControls';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
@@ -40,6 +46,11 @@ const CENTRE = GAME_WIDTH / 2;
 const ROAD_BOTTOM = GAME_HEIGHT + 30;
 const ROAD_EDGE_LANE = 1.5;
 const LANE_CHANGE_MS = 140;
+const RIDER_Y = GAME_HEIGHT - 39;
+const RIDER_HEAD_OFFSET = 118;
+const PAINTED_RIDER_SCALE = 0.65;
+const PAINTED_RIDER_RESOLUTION = 2;
+const GALLOP_STRIDE_DISTANCE = 68;
 interface RiderButtonStyle {
   width: number;
   height: number;
@@ -79,7 +90,10 @@ export class RiderTrialScene extends Phaser.Scene {
   private jump = false;
   private duck = false;
   private track: Phaser.GameObjects.Graphics | null = null;
-  private unicorn: Phaser.GameObjects.Graphics | null = null;
+  private unicorn: Phaser.GameObjects.Container | null = null;
+  private riderMane: Phaser.GameObjects.Image | null = null;
+  private riderNameTag: Phaser.GameObjects.Container | null = null;
+  private reduceMotion = false;
   private progress: Phaser.GameObjects.Text | null = null;
   private setSparkles: ((collected: number) => void) | null = null;
   private finishSign: Phaser.GameObjects.Text | null = null;
@@ -108,6 +122,10 @@ export class RiderTrialScene extends Phaser.Scene {
     super('RiderTrialScene');
   }
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   public create(entry: unknown): void {
     this.data.set(RACE_MUSIC_ACTIVE, false);
     const session = readMiniGameSession(entry);
@@ -126,8 +144,22 @@ export class RiderTrialScene extends Phaser.Scene {
     this.add.ellipse(245, HORIZON + 4, 760, 240, colours.far, 0.81);
     this.add.ellipse(1080, HORIZON + 8, 810, 257, colours.far, 0.9);
     this.track = this.add.graphics();
-    this.unicorn = this.add.graphics().setName('rider-unicorn');
-    this.drawUnicorn(this.unicorn);
+    const { save } = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    const appearance = save
+      ? parseUnicornAppearance(save.profile.appearance)
+      : DEFAULT_UNICORN_APPEARANCE;
+    this.reduceMotion = isReducedMotionEnabled();
+    this.riderMane = null;
+    this.unicorn = this.createRider(appearance);
+    this.unicorn.setName('rider-unicorn');
+    this.riderNameTag = createResidentNameTag(
+      this,
+      normaliseUnicornName(save?.profile.name ?? ''),
+      0,
+      0xffdb84,
+    )
+      .setName('rider-name-tag')
+      .setDepth(2);
     this.finishSign = createUiText(this, CENTRE, HORIZON, 'FINISH', {
       fontStyle: 'bold',
       fontSize: '30px',
@@ -474,11 +506,7 @@ export class RiderTrialScene extends Phaser.Scene {
     this.jump = false;
     const laneStep = delta / LANE_CHANGE_MS;
     this.visualLane += Phaser.Math.Clamp(this.lane - this.visualLane, -laneStep, laneStep);
-    const jumpArc = Math.sin((Math.PI * this.run.jumpRemaining) / 0.9);
-    this.unicorn?.setPosition(
-      project(0, this.visualLane).x,
-      GAME_HEIGHT - 39 + (this.duck ? 43 : 0) - 88 * jumpArc,
-    );
+    this.updateRiderPresentation();
     this.progress?.setText(`${Math.floor((this.run.distance / trail.distance) * 100)}% complete`);
     this.setSparkles?.(this.run.collected.length);
     this.duckCue?.setVisible(this.run.outcome === 'riding' && this.duck);
@@ -550,26 +578,75 @@ export class RiderTrialScene extends Phaser.Scene {
     }
   }
 
-  private drawUnicorn(unicorn: Phaser.GameObjects.Graphics): void {
-    const { save } = getBrowserSaveService().loadWithResult({ repairStorage: false });
-    const appearance = save
-      ? parseUnicornAppearance(save.profile.appearance)
-      : DEFAULT_UNICORN_APPEARANCE;
+  private updateRiderPresentation(): void {
+    const unicorn = this.unicorn;
+    if (!unicorn) return;
+    const jumpArc = Math.sin((Math.PI * this.run.jumpRemaining) / 0.9);
+    const { x } = project(0, this.visualLane);
+    const ducking = this.duck && this.run.jumpRemaining === 0;
+    const animate = !this.reduceMotion && this.run.outcome === 'riding';
+    const stride = (this.run.distance * Math.PI * 2) / GALLOP_STRIDE_DISTANCE;
+    const strideWeight = animate ? (1 - jumpArc) ** 2 * (ducking ? 0.45 : 1) : 0;
+    const reach = Math.sin(stride);
+    // The neck stretches forward on the downbeat and gathers on the rebound.
+    const bob = (5 * reach + 2.5 * Math.sin(2 * stride - 0.6)) * strideWeight;
+    const lean = animate ? (this.lane - this.visualLane) * 0.055 : 0;
+    const tilt = lean + 0.022 * Math.sin(stride - 0.8) * strideWeight;
+    const y = RIDER_Y + (ducking ? 43 : 0) - 88 * jumpArc + bob;
+    const stretch = (ducking ? 0.94 : 1) - 0.026 * reach * strideWeight;
+    unicorn.setPosition(x, y).setScale(1, stretch).setRotation(tilt);
+    // Pin the mane at the poll so the loose hair follows a fraction of a stride later.
+    this.riderMane?.setRotation(0.075 * Math.sin(stride - 1.3) * strideWeight + lean * 0.7);
+    const headHeight = RIDER_HEAD_OFFSET * stretch;
+    const headX = x + headHeight * Math.sin(tilt);
+    const headY = y - headHeight * Math.cos(tilt);
+    this.riderNameTag?.setPosition(headX, headY);
+    this.duckCue?.setPosition(headX, headY - 39);
+  }
+
+  private createRider(appearance: UnicornAppearance): Phaser.GameObjects.Container {
+    const rider = this.add.container(CENTRE, RIDER_Y);
+    const art = getPaintedUnicornArt(this);
+    if (art) {
+      const key = 'painted-trail-player';
+      const maneKey = 'painted-trail-mane';
+      art.paintUnicornTexture(this, key, appearance, 'rear', PAINTED_RIDER_RESOLUTION);
+      art.paintUnicornTexture(this, maneKey, appearance, 'rear-mane', PAINTED_RIDER_RESOLUTION);
+      const body = this.add
+        .image(0, 0, key)
+        .setName('rider-body')
+        .setOrigin(0.5, art.PAINTED_TRAIL_BODY_ORIGIN)
+        .setScale(PAINTED_RIDER_SCALE);
+      this.riderMane = this.add
+        .image(
+          0,
+          art.PAINTED_TRAIL_MANE_OFFSET * PAINTED_RIDER_RESOLUTION * PAINTED_RIDER_SCALE,
+          maneKey,
+        )
+        .setName('rider-mane')
+        .setOrigin(0.5, art.PAINTED_TRAIL_MANE_ORIGIN)
+        .setScale(PAINTED_RIDER_SCALE);
+      return rider.add([body, this.riderMane]);
+    }
+    const unicorn = this.add.graphics();
     const coat = colourValue(BODY_COLOURS, appearance.bodyColour);
     const mane = colourValue(HAIR_COLOURS, appearance.maneColour);
     for (const side of [-1, 1]) {
-      unicorn.fillStyle(0x64365f, 1).fillTriangle(side * 70, 23, side * 66, -60, side * 22, 10);
-      unicorn.fillStyle(coat, 1).fillTriangle(side * 61, 12, side * 61, -46, side * 30, 10);
+      unicorn.fillStyle(0x64365f).fillTriangle(side * 70, 23, side * 66, -60, side * 22, 10);
+      unicorn.fillStyle(coat).fillTriangle(side * 61, 12, side * 61, -46, side * 30, 10);
       unicorn.fillStyle(0x77426f, 0.26).fillTriangle(side * 54, 5, side * 57, -31, side * 36, 8);
     }
-    unicorn.fillStyle(0x69465c, 1).fillTriangle(-19, 8, 0, -88, 19, 8);
-    unicorn.fillStyle(0xffdd89, 1).fillTriangle(-14, 5, 0, -75, 13, 5);
+    unicorn.fillStyle(0x69465c).fillTriangle(-19, 8, 0, -88, 19, 8);
+    unicorn.fillStyle(0xffdd89).fillTriangle(-14, 5, 0, -75, 13, 5);
     unicorn.lineStyle(4, 0xc98854, 0.8).lineBetween(-7, -28, 7, -39);
     unicorn.lineBetween(-10, -8, 10, -20);
-    unicorn.fillStyle(0x64365f, 1).fillEllipse(0, 44, 183, 128);
-    unicorn.fillStyle(coat, 1).fillEllipse(0, 45, 171, 116);
-    unicorn.fillStyle(mane, 1).fillEllipse(14, 50, 102, 121);
+    unicorn.fillStyle(0x64365f).fillRoundedRect(-91, 42, 182, 123, 34);
+    unicorn.fillStyle(coat).fillRoundedRect(-85, 42, 170, 123, 32);
+    unicorn.fillStyle(0x64365f).fillEllipse(0, 44, 183, 128);
+    unicorn.fillStyle(coat).fillEllipse(0, 45, 171, 116);
+    unicorn.fillStyle(mane).fillEllipse(14, 50, 102, 121);
     unicorn.fillStyle(0xfff4ff, 0.2).fillEllipse(21, 49, 66, 101);
+    return rider.add(unicorn);
   }
 
   private drawFinish(track: Phaser.GameObjects.Graphics, depth: number): void {
