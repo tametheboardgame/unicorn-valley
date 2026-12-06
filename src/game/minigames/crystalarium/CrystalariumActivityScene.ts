@@ -4,22 +4,22 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../../config/gameConstants';
 import { getBrowserQuestEngine } from '../../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../../save/browserSaveService';
 import { returnFromMiniGame } from '../MiniGameLauncher';
-import { readMiniGameSession, type MiniGameSession } from '../MiniGameSession';
-import { completeCrystalariumOpening } from './CrystalariumWorldOutcome';
+import { type MiniGameSession, readMiniGameSession } from '../MiniGameSession';
 import { CrystalariumFullMode } from './CrystalariumFullMode';
 import { isFullCrystalariumSession } from './CrystalariumFullPersistence';
 import {
+  CRYSTAL_NOTE_PRESENTATION,
   CRYSTALARIUM_FULL_VARIANT_ID,
   CRYSTALARIUM_OPENING_VARIANT_ID,
-  CRYSTAL_NOTE_PRESENTATION,
+  type CrystalFamily,
+  createOpeningMelodyState,
   OPENING_BOARD_COLUMNS,
   OPENING_BOARD_ROWS,
   OPENING_MELODY,
-  createOpeningMelodyState,
-  playOpeningMerge,
-  type CrystalFamily,
   type OpeningMelodyState,
+  playOpeningMerge,
 } from './CrystalariumOpeningRules';
+import { completeCrystalariumOpening } from './CrystalariumWorldOutcome';
 
 const CELL_SIZE = 94;
 const GAP = 15;
@@ -213,7 +213,7 @@ export class CrystalariumActivityScene extends Phaser.Scene {
       gain.gain.exponentialRampToValueAtTime(peakGain, context.currentTime + 0.035);
       gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.42);
       oscillator.connect(gain);
-      gain.connect(context.destination);
+      gain.connect(audio.masterMuteNode);
       oscillator.start();
       oscillator.stop(context.currentTime + 0.44);
       oscillator.onended = () => {

@@ -293,16 +293,20 @@ test('invalid cosmetic IDs fall back safely and never block My Unicorn or Contin
 
   await tapTitleText(page, 'My Unicorn');
   await waitForScene(page, 'UnicornCreatorScene');
-  const creator = (await getSnapshot(page)).scenes.find(
-    (scene) => scene.key === 'UnicornCreatorScene',
-  );
   expect(creatorText(await getSnapshot(page))).toContain('Redesign Starlight');
-  expect(creator?.objects.find((object) => object.name === 'creator-maneStyle-value')?.text).toBe(
-    'Soft Waves',
-  );
-  expect(creator?.objects.find((object) => object.name === 'creator-accessory-value')?.text).toBe(
-    'Flower Clip',
-  );
+  const selectedDefaults = [
+    ['mane', 'maneStyle-soft', 'Soft Waves'],
+    ['accessories', 'accessory-flower', 'Flower Clip'],
+  ] as const;
+  for (const [tab, id, label] of selectedDefaults) {
+    await tapObject(page, 'UnicornCreatorScene', `creator-category-${tab}`);
+    const creator = (await getSnapshot(page)).scenes.find(
+      (scene) => scene.key === 'UnicornCreatorScene',
+    );
+    expect(
+      creator?.objects.find((object) => object.name === `creator-card-label-${id}`)?.text,
+    ).toBe(`✓ ${label}`);
+  }
 
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-cancel');
   await waitForScene(page, 'TitleScene');

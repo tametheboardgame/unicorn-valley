@@ -7,13 +7,13 @@ export const NOVA_FIRST_RACE_WON_FLAG = 'flag:nova-first-race-won' as const;
 
 export type NovaFirstRacePhase = 'invitation' | 'ready-to-race' | 'result-ready' | 'complete';
 
-export function getNovaFirstRacePhase(progress: QuestProgress): NovaFirstRacePhase {
-  if (progress.status === 'completed') {
-    return 'complete';
+export function getNovaFirstRacePhase(progress: QuestProgress | undefined): NovaFirstRacePhase {
+  if (!progress || progress.status === 'not-started') {
+    return 'invitation';
   }
 
-  if (progress.status === 'not-started') {
-    return 'invitation';
+  if (progress.status === 'completed') {
+    return 'complete';
   }
 
   if (progress.currentStepId === getQuestStepId(NOVA_FIRST_RACE_QUEST_ID, 1)) {

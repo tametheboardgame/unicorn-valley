@@ -1,6 +1,6 @@
 import type { RaceAssistanceMode } from './RaceSettings';
 
-export type RaceDifficultyProfileId = 'early' | 'standard';
+export type RaceDifficultyProfileId = 'early' | 'meadow' | 'standard';
 
 export interface RaceDifficultyProfile {
   id: RaceDifficultyProfileId;
@@ -20,6 +20,14 @@ export const EARLY_RACE_DIFFICULTY: RaceDifficultyProfile = {
   id: 'early',
   label: 'First Run',
   baseForwardSpeedMultiplier: 0.98,
+  obstacleClearanceAllowance: 10,
+  obstacleWidthMultiplier: 0.9,
+};
+
+export const MEADOW_RACE_DIFFICULTY: RaceDifficultyProfile = {
+  id: 'meadow',
+  label: 'Meadow Run',
+  baseForwardSpeedMultiplier: 1.035,
   obstacleClearanceAllowance: 10,
   obstacleWidthMultiplier: 0.9,
 };

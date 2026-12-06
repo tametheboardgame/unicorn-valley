@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
 import { REGULAR_RACE_COURSE_IDS } from '../racing/RaceCourse';
 import type { SceneKey } from '../scenes/SceneKeys';
 import {
@@ -103,13 +104,20 @@ describe('MiniGameCatalogue', () => {
     ]);
   });
 
-  it('keeps racing catalogue variants aligned with the canonical regular race courses', () => {
+  it('exposes the regular race courses and both trail variants under Rainbow Run Racing', () => {
     const racing = MINI_GAME_CATALOGUE.find(
       (definition) => definition.id === MINI_GAME_IDS.rainbowRunRacing,
     );
-    expect([...(racing?.variants.map((variant) => variant.id) ?? [])].sort()).toEqual(
-      [...REGULAR_RACE_COURSE_IDS].sort(),
+    expect(racing?.variants.map(({ id }) => id).sort()).toEqual(
+      [...REGULAR_RACE_COURSE_IDS, ...Object.values(RIDER_TRAIL_EVENTS).map(({ id }) => id)].sort(),
     );
+    for (const trail of Object.values(RIDER_TRAIL_EVENTS)) {
+      expect(racing?.variants.find(({ id }) => id === trail.id)).toMatchObject({
+        ...trail,
+        justGamesVisible: true,
+        sceneKey: 'RiderTrialScene',
+      });
+    }
   });
 
   it("does not treat Nova's story tutorial as a separate racing catalogue variant", () => {

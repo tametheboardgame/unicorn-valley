@@ -166,14 +166,9 @@ test('Skipper directs the player to the unlocked Shoreline Surge race in Star Du
     await holdKeyUntil('KeyE', confirmed);
   };
 
-  await movePlayer(page, beach, 2850, 720);
-  await expect
-    .poll(async () =>
-      (await observeBeach()).some(
-        ({ text, visible }) => visible && text?.includes('Help Skipper finish Follow the Wind'),
-      ),
-    )
-    .toBe(true);
+  await interact(2850, 720, 'Check unlock', () =>
+    expectGuidance(/Help Skipper finish Follow the Wind/),
+  );
 
   await interact(2400, 940, 'Talk to Skipper', () =>
     expectGuidance(/Help me test a shoreline route/),

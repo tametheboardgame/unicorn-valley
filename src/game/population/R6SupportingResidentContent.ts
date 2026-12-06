@@ -20,6 +20,7 @@ import type {
 } from './AmbientPopulationTypes';
 import { R6_CRYSTAL_BROOK_RESIDENT_PLACEMENTS } from './R6CrystalBrookPopulationContent';
 import { R6_MEADOW_RESIDENT_PLACEMENTS } from './R6MeadowPopulationContent';
+import { R6_RACE_HUB_RESIDENTS } from './R6RaceHubResidents';
 
 export const R6_SUPPORTING_RESIDENTS = [
   {
@@ -468,6 +469,8 @@ export const R6_SUPPORTING_RESIDENTS = [
       ],
     },
   },
+  ...Object.values(R6_RACE_HUB_RESIDENTS.rainbow),
+  ...Object.values(R6_RACE_HUB_RESIDENTS.crystal),
 ] as const satisfies readonly SupportingResidentDefinition[];
 
 // WP2 deliberately placed only enough residents to prove the reusable life patterns.

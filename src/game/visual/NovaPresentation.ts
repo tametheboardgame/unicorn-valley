@@ -1,7 +1,9 @@
 import type Phaser from 'phaser';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import type { UnicornAppearance } from '../player/UnicornAppearance';
 import {
   drawUnicornAppearance,
+  UNICORN_APPEARANCE_TEXTURE_LAYOUT,
   type UnicornAppearancePalette,
 } from '../player/UnicornAppearanceRenderer';
 import type { UnicornProductionPose } from '../player/UnicornProductionArt';
@@ -69,32 +71,62 @@ export function ensureNovaPresentationTexture(
   scene: Phaser.Scene,
   pose: UnicornProductionPose = 'idle',
 ): string {
-  const key = getNovaPresentationTextureKey(pose);
+  return ensureNovaTexture(
+    scene,
+    getNovaPresentationTextureKey(pose),
+    pose,
+    SUPPORTING_RESIDENT_ART_LAYOUT,
+  );
+}
+
+export function ensureNovaRaceTexture(
+  scene: Phaser.Scene,
+  pose: UnicornProductionPose = 'idle',
+): string {
+  return ensureNovaTexture(
+    scene,
+    `${NOVA_PRESENTATION_TEXTURE_PREFIX}:race:${pose}`,
+    pose,
+    UNICORN_APPEARANCE_TEXTURE_LAYOUT,
+  );
+}
+
+function ensureNovaTexture(
+  scene: Phaser.Scene,
+  key: string,
+  pose: UnicornProductionPose,
+  layout: {
+    drawX: number;
+    drawY: number;
+    drawScale: number;
+    textureWidth: number;
+    textureHeight: number;
+  },
+): string {
   if (scene.textures.exists(key)) {
     return key;
   }
 
+  if (
+    getPaintedUnicornArt(scene)?.ensurePaintedUnicornPose(scene, key, NOVA_APPEARANCE, pose, {
+      ...layout,
+      palette: NOVA_PALETTE,
+    })
+  )
+    return key;
+
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   drawUnicornAppearance(
     graphics,
-    SUPPORTING_RESIDENT_ART_LAYOUT.drawX,
-    SUPPORTING_RESIDENT_ART_LAYOUT.drawY,
+    layout.drawX,
+    layout.drawY,
     NOVA_APPEARANCE,
-    SUPPORTING_RESIDENT_ART_LAYOUT.drawScale,
+    layout.drawScale,
     pose,
     NOVA_PALETTE,
   );
-  drawNovaRacingAccents(
-    graphics,
-    SUPPORTING_RESIDENT_ART_LAYOUT.drawX,
-    SUPPORTING_RESIDENT_ART_LAYOUT.drawY,
-    SUPPORTING_RESIDENT_ART_LAYOUT.drawScale,
-  );
-  graphics.generateTexture(
-    key,
-    SUPPORTING_RESIDENT_ART_LAYOUT.textureWidth,
-    SUPPORTING_RESIDENT_ART_LAYOUT.textureHeight,
-  );
+  drawNovaRacingAccents(graphics, layout.drawX, layout.drawY, layout.drawScale);
+  graphics.generateTexture(key, layout.textureWidth, layout.textureHeight);
   graphics.destroy();
   return key;
 }

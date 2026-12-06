@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
   BROOK_CRYSTAL_DISCOVERY_ID,
   CRYSTAL_BROOK_REGION_DISCOVERY_ID,
@@ -186,6 +187,10 @@ export class CrystalBrookScene extends Phaser.Scene {
     super('CrystalBrookScene');
   }
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   public create(): void {
     this.createEnvironment();
     this.ensureCollisionTexture();
@@ -212,7 +217,7 @@ export class CrystalBrookScene extends Phaser.Scene {
     );
     this.collisionGroup = this.createCollisionMap();
     this.player = new PlayerEntity(this, map.playerSpawn.x, map.playerSpawn.y, PLAYER_TEXTURE_KEY);
-    this.player.sprite.setDisplaySize(112, 92);
+    this.player.setDisplaySize(112, 92);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
 

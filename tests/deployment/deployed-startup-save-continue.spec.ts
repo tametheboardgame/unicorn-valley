@@ -83,7 +83,7 @@ test('immutable deployment starts, saves, reloads and Continues in isolated stor
     profile?: { name?: string };
   };
   expect(parsed.schemaVersion).toBeGreaterThanOrEqual(1);
-  expect(parsed.profile?.name).toBeTruthy();
+  expect(parsed.profile?.name).toBe('Actions Smoke');
 
   await page.reload();
   await waitForScene(page, 'TitleScene');
@@ -109,13 +109,14 @@ test('immutable deployment starts, saves, reloads and Continues in isolated stor
         __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): DiagnosticSnapshot };
       }
     ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    const active = diagnostics?.snapshot().activeScenes ?? [];
-    return active.length > 0 && !active.includes('TitleScene');
+    const state = diagnostics?.snapshot();
+    return state?.scenes.some(
+      ({ key, objects }) =>
+        ['MoonflowerGladeScene', 'CottageInteriorScene'].includes(key) &&
+        state.activeScenes.includes(key) &&
+        objects.some(({ name, visible }) => name === 'world-player-unicorn' && visible),
+    );
   });
-  const resumedScenes = (await snapshot(page)).activeScenes;
-  expect(
-    resumedScenes.some((scene) => ['MoonflowerGladeScene', 'CottageInteriorScene'].includes(scene)),
-  ).toBe(true);
 
   await page.screenshot({
     path: testInfo.outputPath('deployment-continue.png'),

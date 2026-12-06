@@ -1,12 +1,13 @@
 import type Phaser from 'phaser';
-import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { characterRegistry, dialogueRegistry } from '../../content/registries';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { DialogueCard } from '../dialogue/DialogueCard';
 import { DialogueSession } from '../dialogue/DialogueSession';
 import type { InputController } from '../input/InputController';
 import type { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import type { SaveService } from '../save/SaveService';
+import { createResidentNameTag } from '../ui/CharacterNameTag';
 import type { CoreNpcId } from '../visual/CoreNpcProductionArt';
 import { resolveCottageSemanticAnchor } from '../world/CottageSemanticAnchors';
 import { worldDepthForY } from '../world/WorldDepth';
@@ -162,17 +163,9 @@ export class CottageFriendVisitManager {
 
     const glow = this.scene.add.circle(x, y, 72, 0xffe8a3, 0.18).setDepth(visitorDepth - 1);
     const fallbackVisitor = coreNpcId ? [] : this.renderFallbackVisitor(visit, x, y, visitorDepth);
-    const label = this.scene.add
-      .text(x, y + 78, `${character.name} is visiting`, {
-        color: '#654f63',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff7e6dd',
-        padding: { x: 9, y: 5 },
-      })
-      .setOrigin(0.5)
-      .setDepth(visitorDepth + 0.5);
+    const label = createResidentNameTag(this.scene, character.name, y - 49)
+      .setX(x)
+      .setDepth(visitorDepth + 0.01);
 
     this.visitorObjects = [glow, ...fallbackVisitor, label];
     if (coreNpcId) {
@@ -198,23 +191,28 @@ export class CottageFriendVisitManager {
     generation: number,
     visitorDepth: number,
   ): Promise<void> {
-    const [{ addCoreNpcIdleTween, createCoreNpcSprite }, novaPresentation] = await Promise.all([
+    const [{ addCoreNpcIdleTween, createCoreNpcSprite }, village] = await Promise.all([
       import('../visual/CoreNpcProductionArt'),
-      import('../visual/NovaPresentation'),
+      import('../visual/VillageCoreResidentArt'),
     ]);
     if (generation !== this.visitorGeneration || !this.visit) {
       return;
     }
 
-    const sprite =
-      coreNpcId === 'nova'
-        ? novaPresentation
-            .createNovaPresentationSprite(this.scene, 'cottage-friend-visit:nova')
-            .setPosition(x, y + 7)
-            .setDepth(visitorDepth)
-        : createCoreNpcSprite(this.scene, coreNpcId, x, y + 7, 'world')
-            .setDisplaySize(coreNpcId === 'pip' ? 96 : 112, coreNpcId === 'pip' ? 78 : 92)
-            .setDepth(visitorDepth);
+    const sprite = village.isVillageCoreResidentId(coreNpcId)
+      ? village
+          .createVillageCoreResidentSprite(
+            this.scene,
+            coreNpcId,
+            `cottage-friend-visit:${coreNpcId}`,
+          )
+          .setPosition(x, y + 7)
+      : createCoreNpcSprite(this.scene, coreNpcId, x, y + 7, 'world');
+    sprite.setDepth(visitorDepth);
+    if (coreNpcId === 'nova') sprite.setName('cottage-friend-visit:nova');
+    if (coreNpcId !== 'nova') {
+      sprite.setDisplaySize(coreNpcId === 'pip' ? 96 : 112, coreNpcId === 'pip' ? 78 : 92);
+    }
     if (!isReducedMotionEnabled()) {
       addCoreNpcIdleTween(this.scene, sprite, coreNpcId, 4);
     }

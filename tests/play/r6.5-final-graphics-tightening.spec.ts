@@ -5,7 +5,11 @@ interface DiagnosticObject {
   name: string;
   x: number;
   y: number;
+  textureKey: string | null;
   displayWidth: number;
+  displayHeight: number;
+  boundsY: number;
+  boundsHeight: number;
   depth: number;
   alpha: number;
   visible: boolean;
@@ -226,15 +230,25 @@ test('Crystal Brook owns one continuous filled water system without legacy repla
   expect(eastRock?.depth ?? 999).toBeLessThan(canopy?.depth ?? 0);
 });
 
-test('Nova tutorial race uses the unified modern Nova presentation', async ({ page }) => {
+test('Nova tutorial race keeps Nova at player scale with her label attached', async ({ page }) => {
   await page.goto('/?diagnostics=1');
   await waitForDiagnostics(page);
   await startScene(page, 'NovaTutorialRaceScene');
   await waitForObject(page, 'NovaTutorialRaceScene', 'nova-modern-racer');
 
   const objects = await getSceneObjects(page, 'NovaTutorialRaceScene');
-  expect(objects.some((object) => object.name === 'nova-modern-racer' && object.visible)).toBe(
-    true,
+  const player = objects.find((object) => object.textureKey === 'player-unicorn-nova-first-run');
+  const nova = objects.find((object) => object.name === 'nova-modern-racer');
+  const label = objects.find((object) => object.name === 'nova-race-name');
+  expect(player?.visible).toBe(true);
+  expect(nova?.visible).toBe(true);
+  expect(nova?.displayWidth ?? 0).toBeGreaterThanOrEqual((player?.displayWidth ?? 0) * 0.95);
+  expect(nova?.displayHeight ?? 0).toBeGreaterThanOrEqual((player?.displayHeight ?? 0) * 0.95);
+  expect(nova?.textureKey).toBe('nova-modern:race:idle');
+  expect(nova?.x).toBe(label?.x);
+  expect((nova?.boundsY ?? 0) - ((label?.boundsY ?? 0) + (label?.boundsHeight ?? 0))).toBeCloseTo(
+    4,
+    0,
   );
   expect(objects.some((object) => object.name === 'nova-canonical-racer' && object.visible)).toBe(
     false,

@@ -3,6 +3,7 @@ import {
   type FramePerformanceSnapshot,
   summariseFrameDurations,
 } from '../performance/FramePerformance';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { getPlayerEntityFacing } from '../player/PlayerEntity';
 import { selectRaceCourse } from '../racing/RaceCourse';
 import { SCENE_MANIFEST } from '../scenes/SceneManifest';
@@ -16,6 +17,7 @@ export interface DiagnosticObjectSnapshot {
   name: string;
   text: string | null;
   textureKey: string | null;
+  paintedUnicorn: boolean;
   x: number;
   y: number;
   displayWidth: number;
@@ -236,6 +238,10 @@ function snapshotObject(
     name: gameObject.name,
     text: typeof object.text === 'string' ? object.text : null,
     textureKey: typeof object.texture?.key === 'string' ? object.texture.key : null,
+    paintedUnicorn:
+      (gameObject instanceof Phaser.GameObjects.Sprite ||
+        gameObject instanceof Phaser.GameObjects.Image) &&
+      Boolean(getPaintedUnicornArt(gameObject.scene)?.isPaintedUnicornTexture(gameObject.texture)),
     x: finite(object.x),
     y: finite(object.y),
     displayWidth: Math.max(0, finite(object.displayWidth)),

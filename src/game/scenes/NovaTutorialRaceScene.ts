@@ -1,13 +1,17 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { gameEventBus } from '../events/GameEventBus';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
-import { parseUnicornAppearance } from '../player/UnicornAppearance';
+import { normaliseUnicornName, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
+import type { UnicornProductionPose } from '../player/UnicornProductionArt';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
+import { applyPaintedRacePlayerPose } from '../racing/PaintedRaceRacers';
 import {
   createRaceAssistanceControl,
   type RaceAssistanceControl,
@@ -16,10 +20,11 @@ import {
   createRaceCompetitionState,
   formatRacePlace,
   getRaceStandings,
-  stepRaceCompetition,
+  NOVA_RACER_ID,
   type NpcRacerDefinition,
   type RaceCompetitionState,
   type RaceStanding,
+  stepRaceCompetition,
 } from '../racing/RaceCompetition';
 import {
   NOVA_TUTORIAL_RAINBOW_RUN_COURSE,
@@ -28,27 +33,49 @@ import {
 } from '../racing/RaceCourse';
 import { EARLY_RACE_DIFFICULTY, resolveRacePlayerTuning } from '../racing/RaceDifficulty';
 import {
+  addRaceBackControl,
+  addRaceJumpControl,
+  createRaceBoostZone,
+  createRaceHud,
+  createRaceJumpMarker,
+  createRaceNameTag,
+  createRacePlate,
+  positionRaceNameTag,
+  RACE_PROGRESS_WIDTH,
+  RACE_RACER_DISPLAY,
+  raceRacerDepth,
+} from '../racing/RaceInterface';
+import {
   createLayeredRaceBackdrop,
   createRaceSpeedStreaks,
   playRaceFinishBurst,
-  resolveRaceCountdown,
   type RaceSpeedStreak,
+  resolveRaceCountdown,
   updateRaceSpeedStreaks,
 } from '../racing/RacePresentation';
 import {
-  RAINBOW_RUN_FINISHER_RIBBON_ID,
   applyRaceResultToSave,
+  RAINBOW_RUN_FINISHER_RIBBON_ID,
   type RaceRewardSummary,
 } from '../racing/RaceResults';
+import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import {
   createRaceRunState,
-  stepRaceRun,
   type RaceRunEvent,
   type RaceRunState,
+  stepRaceRun,
 } from '../racing/RaceRun';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
+import { ensureNovaRaceTexture, NOVA_RACE_TINT } from '../visual/NovaPresentation';
+import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
+import {
+  RAINBOW_MEADOW_LAYOUT,
+  RAINBOW_MEADOW_LOCATION_ID,
+  setRainbowMeadowPlayerSpawn,
+} from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
 const COURSE = NOVA_TUTORIAL_RAINBOW_RUN_COURSE;
@@ -57,12 +84,13 @@ const COURSE_START_X = 220;
 const COURSE_GROUND_Y = 570;
 const COURSE_WORLD_WIDTH = COURSE.length + 560;
 const FINISH_X = COURSE_START_X + COURSE.length;
+const NOVA_NAME_OFFSET_Y = RACE_RACER_DISPLAY.height * RACE_RACER_DISPLAY.originY + 4;
 
 const TUTORIAL_RACERS = [
   {
-    id: 'racer:nova',
+    id: NOVA_RACER_ID,
     name: 'Nova',
-    tint: 0xf09ad1,
+    tint: NOVA_RACE_TINT,
     laneOffset: 34,
     baseSpeedMultiplier: 0.96,
     paceVariance: 0.018,
@@ -81,7 +109,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   private player: Phaser.GameObjects.Sprite | null = null;
   private playerShadow: Phaser.GameObjects.Ellipse | null = null;
   private nova: Phaser.GameObjects.Sprite | null = null;
-  private novaLabel: Phaser.GameObjects.Text | null = null;
+  private novaTag: ReturnType<typeof createRaceNameTag> | null = null;
   private runState: RaceRunState = createRaceRunState();
   private competitionState: RaceCompetitionState = createRaceCompetitionState(TUTORIAL_RACERS);
   private elapsedMs = 0;
@@ -95,15 +123,17 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   private countdownText: Phaser.GameObjects.Text | null = null;
   private speedBurstRemainingMs = 0;
   private speedStreaks: RaceSpeedStreak[] = [];
-  private progressFill: Phaser.GameObjects.Rectangle | null = null;
-  private positionText: Phaser.GameObjects.Text | null = null;
-  private statusText: Phaser.GameObjects.Text | null = null;
+  private hud: ReturnType<typeof createRaceHud> | null = null;
   private statusTimer: Phaser.Time.TimerEvent | null = null;
   private finishPanel: Phaser.GameObjects.Container | null = null;
   private readonly collectableSprites = new Map<string, Phaser.GameObjects.Container>();
 
   public constructor() {
     super('NovaTutorialRaceScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(): void {
@@ -114,6 +144,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     this.playerFinishPlace = 0;
     this.rewardSummary = null;
     this.raceStarted = false;
+    this.data.set(RACE_MUSIC_ACTIVE, false);
     this.countdownElapsedMs = 0;
     this.countdownCueIndex = -1;
     this.speedBurstRemainingMs = 0;
@@ -132,31 +163,30 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setDepth(24);
     this.player = this.add
       .sprite(COURSE_START_X, COURSE_GROUND_Y, PLAYER_TEXTURE_KEY)
-      .setDisplaySize(138, 112)
-      .setOrigin(0.5, 0.82)
-      .setDepth(30);
+      .setName('race-player-unicorn')
+      .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
+      .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
+      .setDepth(raceRacerDepth(0));
+    followUnicornNameTag(this.player, normaliseUnicornName(save.profile.name ?? ''), 0xffdb84);
     this.nova = this.add
       .sprite(
         COURSE_START_X - 20,
         COURSE_GROUND_Y + TUTORIAL_RACERS[0].laneOffset,
-        PLAYER_TEXTURE_KEY,
+        ensureNovaRaceTexture(this),
       )
-      .setDisplaySize(116, 94)
-      .setOrigin(0.5, 0.82)
-      .setTint(TUTORIAL_RACERS[0].tint)
-      .setAlpha(0.94)
-      .setDepth(27);
-    this.novaLabel = this.add
-      .text(this.nova.x, this.nova.y - 78, 'Nova', {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '14px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff8e8dd',
-        padding: { x: 6, y: 3 },
-      })
-      .setOrigin(0.5, 1)
-      .setDepth(35);
+      .setName('nova-modern-racer')
+      .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
+      .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
+      .setDepth(raceRacerDepth(TUTORIAL_RACERS[0].laneOffset));
+    this.novaTag = createRaceNameTag(
+      this,
+      this.nova.x,
+      this.nova.y - NOVA_NAME_OFFSET_Y,
+      'Nova',
+      NOVA_RACE_TINT,
+      35,
+    );
+    this.novaTag.label.setName('nova-race-name');
 
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
@@ -178,7 +208,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       (_mode, description) => this.showRaceStatus(description),
     );
 
-    this.audio.enterScene(this.scene.key);
+    this.audio.enterScene(this.scene.key, false);
     this.input.once('pointerdown', () => void this.audio.unlock());
     this.input.keyboard?.once('keydown', () => void this.audio.unlock());
 
@@ -193,10 +223,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       this.player = null;
       this.playerShadow = null;
       this.nova = null;
-      this.novaLabel = null;
-      this.progressFill = null;
-      this.positionText = null;
-      this.statusText = null;
+      this.novaTag = null;
+      this.hud = null;
       this.finishPanel = null;
       this.countdownContainer = null;
       this.countdownText = null;
@@ -213,7 +241,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     this.inputController.update();
 
     if (this.inputController.justPressed('BACK')) {
-      this.exitToMeadow();
+      this.exitRace();
       return;
     }
 
@@ -266,6 +294,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
 
     const justFinished = !wasFinished && this.runState.movement.finished;
     if (justFinished) {
+      this.data.set(RACE_MUSIC_ACTIVE, false);
       this.finishTimeMs = this.elapsedMs;
       this.playerFinishPlace =
         this.getCurrentStandings().find((standing) => standing.isPlayer)?.place ?? 1;
@@ -301,6 +330,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
 
       if (countdown.readyToRace) {
         this.raceStarted = true;
+        this.data.set(RACE_MUSIC_ACTIVE, true);
         this.audio.playSfx('race-go');
         this.cameras.main.flash(110, 255, 248, 198, false);
         this.showRaceStatus('Stay with Nova, jump when you want, and reach the finish!');
@@ -326,9 +356,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createCountdownOverlay(): void {
-    const panel = this.add
-      .rectangle(0, 0, 300, 196, 0x5f4772, 0.9)
-      .setStrokeStyle(5, 0xffefb7, 0.95);
+    const panel = createRacePlate(this, 0, 0, 294, 195, 'plum', 32);
     const ready = this.add
       .text(0, -57, "NOVA'S FIRST RUN", {
         color: '#fff5cf',
@@ -403,16 +431,26 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     }
 
     const movement = this.runState.movement;
-    const stride = Math.sin(time * 0.03);
-    if (this.runState.stumbleRemaining > 0) {
-      this.player.setAngle(Math.sin(time * 0.09) * 10);
-      this.player.setDisplaySize(134, 108);
-    } else if (movement.grounded) {
-      this.player.setAngle(stride * 2.8 - (this.speedBurstRemainingMs > 0 ? 3 : 0.7));
-      this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
-    } else {
-      this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
-      this.player.setDisplaySize(142, 108);
+    if (
+      !applyPaintedRacePlayerPose(
+        this.player,
+        PLAYER_TEXTURE_KEY,
+        this.runState,
+        this.raceStarted,
+        this.elapsedMs,
+      )
+    ) {
+      if (this.runState.stumbleRemaining > 0) {
+        this.player.setAngle(Math.sin(time * 0.09) * 10);
+        this.player.setDisplaySize(134, 108);
+      } else if (movement.grounded) {
+        const stride = Math.sin(time * 0.03);
+        this.player.setAngle(stride * 2.8 - (this.speedBurstRemainingMs > 0 ? 3 : 0.7));
+        this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
+      } else {
+        this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
+        this.player.setDisplaySize(142, 108);
+      }
     }
 
     if (this.playerShadow) {
@@ -424,7 +462,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private updateNovaPresentation(time: number): void {
-    if (!this.nova || !this.novaLabel) {
+    if (!this.nova || !this.novaTag) {
       return;
     }
 
@@ -433,22 +471,31 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       return;
     }
 
-    const x = COURSE_START_X + racer.run.movement.progress;
-    const y = COURSE_GROUND_Y + TUTORIAL_RACERS[0].laneOffset + racer.run.movement.jumpOffset;
+    const movement = racer.run.movement;
+    const x = COURSE_START_X + movement.progress;
+    const y = COURSE_GROUND_Y + TUTORIAL_RACERS[0].laneOffset + movement.jumpOffset;
     this.nova.setPosition(x, y);
-    this.novaLabel.setPosition(x, y - 78);
+    positionRaceNameTag(this.novaTag, x, y - NOVA_NAME_OFFSET_Y);
 
-    if (racer.run.stumbleRemaining > 0) {
-      this.nova.setAngle(Math.sin(time * 0.085) * 9);
-      this.nova.setDisplaySize(112, 90);
-    } else if (racer.run.movement.grounded) {
+    let pose: UnicornProductionPose = 'idle';
+    let angle = 0;
+    if (this.raceStarted && !movement.finished) {
       const stride = Math.sin(time * 0.026 + 0.8);
-      this.nova.setAngle(stride * 2.4 - 0.6);
-      this.nova.setDisplaySize(118 + Math.abs(stride) * 3, 92 - stride * 2.5);
-    } else {
-      this.nova.setAngle(Phaser.Math.Clamp(racer.run.movement.verticalVelocity * 0.016, -10, 9));
-      this.nova.setDisplaySize(118, 92);
+      pose = movement.grounded && stride < 0 ? 'gallop-b' : 'gallop-a';
+      if (racer.run.stumbleRemaining > 0) {
+        angle = Math.sin(time * 0.085) * 9;
+      } else if (movement.grounded) {
+        angle = stride * 2.4 - 0.6;
+      } else {
+        angle = Phaser.Math.Clamp(movement.verticalVelocity * 0.016, -10, 9);
+      }
     }
+
+    const texture = ensureNovaRaceTexture(this, pose);
+    if (this.nova.texture.key !== texture) {
+      this.nova.setTexture(texture);
+    }
+    this.nova.setAngle(angle);
   }
 
   private handleRaceEvents(events: readonly RaceRunEvent[]): void {
@@ -466,13 +513,12 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
         this.collectableSprites.get(event.collectable.id)?.destroy(true);
         this.collectableSprites.delete(event.collectable.id);
         this.audio.playSfx('collect');
-        this.showRaceStatus('Race sparkle! Nice find. ✦');
       }
     }
   }
 
   private createCourse(): void {
-    createLayeredRaceBackdrop(this, COURSE_WORLD_WIDTH, COURSE_GROUND_Y);
+    createLayeredRaceBackdrop(this, COURSE_WORLD_WIDTH, COURSE_GROUND_Y, COURSE.id);
 
     this.add
       .rectangle(COURSE_WORLD_WIDTH / 2, COURSE_GROUND_Y + 68, COURSE_WORLD_WIDTH, 190, 0x68af68, 1)
@@ -581,37 +627,12 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createBoostZone(boost: RaceBoostZoneDefinition): void {
-    const startX = COURSE_START_X + boost.startProgress;
-    const endX = COURSE_START_X + boost.endProgress;
-    const width = endX - startX;
-    const centreX = startX + width / 2;
-    this.add.rectangle(centreX, COURSE_GROUND_Y + 18, width + 10, 68, 0xf5b6dd, 0.32).setDepth(5);
-    this.add
-      .rectangle(centreX, COURSE_GROUND_Y + 18, width, 62, 0xffe684, 0.76)
-      .setStrokeStyle(4, 0xc777b7, 0.82)
-      .setDepth(6);
-    for (let x = startX + 38; x < endX - 18; x += 68) {
-      this.add
-        .text(x, COURSE_GROUND_Y + 18, '➜', {
-          color: '#a9539e',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '28px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5)
-        .setDepth(7);
-    }
-    this.add
-      .text(centreX, COURSE_GROUND_Y - 74, 'BOOST ✨', {
-        color: '#5b4268',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff3bdf2',
-        padding: { x: 10, y: 5 },
-      })
-      .setOrigin(0.5)
-      .setDepth(12);
+    createRaceBoostZone(
+      this,
+      COURSE_START_X + boost.startProgress,
+      COURSE_START_X + boost.endProgress,
+      COURSE_GROUND_Y,
+    );
   }
 
   private createObstacle(obstacle: RaceObstacleDefinition): void {
@@ -626,152 +647,39 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .rectangle(x, COURSE_GROUND_Y - 66, obstacle.width, 18, 0xe7a5c8, 1)
       .setStrokeStyle(4, 0xb977a6, 1)
       .setDepth(17);
-    this.add
-      .text(x, COURSE_GROUND_Y - 124, '↑ JUMP', {
-        color: '#ffffff',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        backgroundColor: '#5f4772f2',
-        padding: { x: 9, y: 5 },
-      })
-      .setOrigin(0.5)
-      .setDepth(18);
+    createRaceJumpMarker(this, x, COURSE_GROUND_Y - 124);
   }
 
   private createHud(): void {
-    this.add
-      .rectangle(GAME_WIDTH / 2, 50, 900, 84, 0xfff8e8, 0.95)
-      .setStrokeStyle(4, 0xb996c6, 0.95)
-      .setScrollFactor(0)
-      .setDepth(100);
-    this.add
-      .text(GAME_WIDTH / 2, 23, `Rainbow Run • ${COURSE.name}`, {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '21px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(101);
-
-    this.positionText = this.add
-      .text(GAME_WIDTH / 2 - 330, 64, '1st / 2', {
-        color: '#60486d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        backgroundColor: '#f7e8ffee',
-        padding: { x: 9, y: 4 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(102);
-
-    this.add
-      .rectangle(GAME_WIDTH / 2 - 190, 64, 430, 14, 0xdccce6, 0.95)
-      .setOrigin(0, 0.5)
-      .setScrollFactor(0)
-      .setDepth(101);
-    this.progressFill = this.add
-      .rectangle(GAME_WIDTH / 2 - 190, 64, 1, 10, 0xc77cc8, 1)
-      .setOrigin(0, 0.5)
-      .setScrollFactor(0)
-      .setDepth(102);
-
-    this.statusText = this.add
-      .text(GAME_WIDTH / 2, 108, '', {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff8e8f2',
-        padding: { x: 12, y: 6 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(104)
-      .setVisible(false);
+    this.hud = createRaceHud(this, `Rainbow Run • ${COURSE.name}`, 2, COURSE.collectables.length);
   }
 
   private updateHud(): void {
     const ratio = Phaser.Math.Clamp(this.runState.movement.progress / COURSE.length, 0, 1);
-    this.progressFill?.setDisplaySize(Math.max(1, 430 * ratio), 10);
+    this.hud?.progress.setDisplaySize(Math.max(1, RACE_PROGRESS_WIDTH * ratio), 8);
+    this.hud?.time.setText(`${(this.elapsedMs / 1000).toFixed(1)}s`);
+    this.hud?.setSparkles?.(this.runState.collectedIds.length);
     const playerStanding = this.getCurrentStandings().find((standing) => standing.isPlayer);
     if (playerStanding) {
-      this.positionText?.setText(`${formatRacePlace(playerStanding.place)} / 2`);
+      this.hud?.position.setText(`${formatRacePlace(playerStanding.place)} / 2`);
     }
   }
 
   private createJumpButton(): void {
-    const x = GAME_WIDTH - 128;
-    const y = GAME_HEIGHT - 102;
-    this.add
-      .circle(x + 5, y + 7, 73, 0x4c3e59, 0.2)
-      .setScrollFactor(0)
-      .setDepth(109);
-    const button = this.add
-      .circle(x, y, 70, 0xfff2c6, 0.97)
-      .setStrokeStyle(6, 0xc887c4, 1)
-      .setInteractive({ useHandCursor: true })
-      .setScrollFactor(0)
-      .setDepth(110);
-    this.add
-      .text(x, y - 4, 'JUMP', {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '23px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(111);
-    this.add
-      .text(x, y + 28, 'tap / SPACE', {
-        color: '#7b6782',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '13px',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(111);
-
-    button.on('pointerdown', () => {
-      button.setScale(0.94);
-      this.pointerInput?.setButton('RACE_JUMP', true);
-    });
-    button.on('pointerup', () => {
-      button.setScale(1);
-      this.pointerInput?.setButton('RACE_JUMP', false);
-    });
-    button.on('pointerout', () => {
-      button.setScale(1);
-      this.pointerInput?.setButton('RACE_JUMP', false);
-    });
+    addRaceJumpControl(this, (pressed) => this.pointerInput?.setButton('RACE_JUMP', pressed));
   }
 
   private createExitButton(): void {
-    const button = this.add
-      .text(22, 22, '← Race Hub', {
-        color: '#5c4668',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff8e8ee',
-        padding: { x: 13, y: 8 },
-      })
-      .setInteractive({ useHandCursor: true })
-      .setScrollFactor(0)
-      .setDepth(112);
-    button.on('pointerdown', () => this.exitToMeadow());
+    addRaceBackControl(this, this.isNovaAtPicnic() ? 'Picnic Hill' : 'Race Hub', () =>
+      this.exitRace(),
+    );
   }
 
   private showRaceStatus(message: string): void {
     this.statusTimer?.destroy();
-    this.statusText?.setText(message).setVisible(true);
+    this.hud?.showStatus(message);
     this.statusTimer = this.time.delayedCall(1900, () => {
-      this.statusText?.setVisible(false);
+      this.hud?.hideStatus();
       this.statusTimer = null;
     });
   }
@@ -791,17 +699,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       ? 'You crossed the line first. Nova definitely noticed.'
       : 'You finished the course. Nova is waiting to hear how it felt.';
 
-    const shadow = this.add.rectangle(
-      GAME_WIDTH / 2 + 10,
-      GAME_HEIGHT / 2 + 12,
-      808,
-      488,
-      0x493958,
-      0.38,
-    );
-    const panel = this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, 790, 470, 0xfff8e8, 0.985)
-      .setStrokeStyle(6, 0xb689b8, 1);
+    const panel = createRacePlate(this, GAME_WIDTH / 2, GAME_HEIGHT / 2, 790, 470, 'pearl', 32);
     const title = this.add
       .text(
         GAME_WIDTH / 2,
@@ -849,31 +747,32 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       )
       .setOrigin(0.5)
       .setAlpha(0);
-    const continueButton = this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 142, 300, 76, 0xffefb7, 1)
-      .setStrokeStyle(4, 0xd49acb, 1)
-      .setAlpha(0);
+    const continueButton = createRacePlate(
+      this,
+      GAME_WIDTH / 2,
+      GAME_HEIGHT / 2 + 142,
+      300,
+      76,
+      'gold',
+      28,
+    ).setAlpha(0);
     const continueText = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 142, 'Back to Nova', {
-        color: '#60486d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '22px',
-        fontStyle: 'bold',
-      })
+      .text(
+        GAME_WIDTH / 2,
+        GAME_HEIGHT / 2 + 142,
+        this.isNovaAtPicnic() ? 'Back to Picnic Hill' : 'Back to Race Hub',
+        {
+          color: '#60486d',
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '22px',
+          fontStyle: 'bold',
+        },
+      )
       .setOrigin(0.5)
       .setAlpha(0);
 
     this.finishPanel = this.add
-      .container(0, 0, [
-        shadow,
-        panel,
-        title,
-        result,
-        ribbon,
-        rewardText,
-        continueButton,
-        continueText,
-      ])
+      .container(0, 0, [panel, title, result, ribbon, rewardText, continueButton, continueText])
       .setScrollFactor(0)
       .setDepth(150)
       .setAlpha(0)
@@ -901,16 +800,29 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     });
 
     continueButton.on('pointerdown', () => {
-      this.exitToMeadow();
+      this.exitRace();
     });
   }
 
   public exitRace(): void {
-    this.exitToMeadow();
+    const saveService = getBrowserSaveService();
+    if (this.isNovaAtPicnic()) {
+      const { x, y } = RAINBOW_MEADOW_LAYOUT.picnicHill.nova;
+      setRainbowMeadowPlayerSpawn({ x: x + 100, y: y - 70 });
+      saveLocationCheckpoint(saveService, RAINBOW_MEADOW_LOCATION_ID);
+      this.scene.start('RainbowMeadowScene');
+      return;
+    }
+
+    setRaceGateReturnSpawn(COURSE.id, 'RainbowRunEntryScene');
+    saveLocationCheckpoint(saveService, RAINBOW_RUN_HUB_LOCATION_ID);
+    this.scene.start('RainbowRunEntryScene', {});
   }
 
-  private exitToMeadow(): void {
-    saveLocationCheckpoint(getBrowserSaveService(), RAINBOW_RUN_HUB_LOCATION_ID);
-    this.scene.start('RainbowRunEntryScene');
+  private isNovaAtPicnic(): boolean {
+    return (
+      new CoreNpcPresenceService(getBrowserSaveService()).resolve(NOVA_CHARACTER_ID)?.area ===
+      'picnic-hill'
+    );
   }
 }

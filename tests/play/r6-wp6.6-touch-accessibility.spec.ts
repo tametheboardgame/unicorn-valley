@@ -81,9 +81,8 @@ function getScene(snapshot: BrowserDiagnosticSnapshot, sceneKey: string): Diagno
 }
 
 function getPlayer(scene: DiagnosticSceneSnapshot): DiagnosticObjectSnapshot {
-  const player = scene.objects
-    .filter((object) => object.textureKey?.startsWith('player-unicorn-'))
-    .sort((left, right) => right.depth - left.depth)[0];
+  const name = scene.key === 'RaceScene' ? 'race-player-unicorn' : 'world-player-unicorn';
+  const player = scene.objects.find((object) => object.name === name);
   if (!player) {
     throw new Error(`Missing player in ${scene.key}.`);
   }
@@ -168,26 +167,6 @@ async function logicalTapNamedObject(
     throw new Error(`Missing interactive ${objectName} in ${sceneKey}.`);
   }
   await logicalTap(page, object.x, object.y);
-}
-
-async function scrollUntilNamedObjectVisible(
-  page: Page,
-  sceneKey: string,
-  objectName: string,
-): Promise<void> {
-  await page.mouse.move(640, 360);
-  for (let attempt = 0; attempt < 8; attempt += 1) {
-    const snapshot = await getSnapshot(page);
-    const object = getScene(snapshot, sceneKey).objects.find(
-      (candidate) => candidate.name === objectName && candidate.visible && candidate.interactive,
-    );
-    if (object) {
-      return;
-    }
-    await page.mouse.wheel(0, 280);
-    await page.waitForTimeout(100);
-  }
-  throw new Error(`Could not scroll ${objectName} into view in ${sceneKey}.`);
 }
 
 async function waitForForwardControl(page: Page, running: boolean): Promise<void> {
@@ -443,9 +422,8 @@ test('target-tablet accessibility settings persist and Reduced Motion freezes am
   });
   await waitForScene(page, 'SettingsScene');
 
-  await scrollUntilNamedObjectVisible(page, 'SettingsScene', 'settings-row-reduced-motion');
+  await logicalTapNamedObject(page, 'SettingsScene', 'settings-tab-accessibility');
   await logicalTapNamedObject(page, 'SettingsScene', 'settings-row-reduced-motion');
-  await scrollUntilNamedObjectVisible(page, 'SettingsScene', 'settings-row-high-visibility');
   await logicalTapNamedObject(page, 'SettingsScene', 'settings-row-high-visibility');
   await page.waitForTimeout(300);
 
@@ -536,11 +514,11 @@ test('target-tablet race supports simultaneous RUN and JUMP without cancelling R
     isPrimary: false,
     buttons: 1,
   });
-  await page.waitForTimeout(140);
-  snapshot = await getSnapshot(page);
-  race = getScene(snapshot, 'RaceScene');
-  const airborne = getPlayer(race);
-  expect(airborne.y).toBeLessThan(beforeJump.y - 3);
+  await expect
+    .poll(async () => getPlayer(getScene(await getSnapshot(page), 'RaceScene')).y, {
+      intervals: [25, 50, 75],
+    })
+    .toBeLessThan(beforeJump.y - 3);
   await jumpButton.dispatchEvent('pointerup', {
     pointerId: 2,
     pointerType: 'touch',

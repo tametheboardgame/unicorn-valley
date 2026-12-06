@@ -3,57 +3,58 @@ import { getBrowserAudioSettingsStore } from '../../audio/AudioSettings';
 import { getBrowserSaveService } from '../../save/browserSaveService';
 import type { MiniGameSession } from '../MiniGameSession';
 import {
-  CRYSTAL_FAMILIES,
-  FULL_CELL_COUNT,
-  FULL_COLUMNS,
-  FULL_ROWS,
-  RESONANCE_PATTERNS,
+  moveStoredCrystal,
+  returnStoredCrystal,
+  storeBoardCrystal,
+} from './CrystalariumChamberRules';
+import { paintCrystalArt } from './CrystalariumCrystalArt';
+import { loadCrystalariumProgress, saveCrystalariumProgress } from './CrystalariumFullPersistence';
+import {
   activeResonancePattern,
+  CRYSTAL_FAMILIES,
   canOfferPattern,
   chooseCrystalSource,
   createHarmony,
+  FULL_CELL_COUNT,
+  FULL_COLUMNS,
+  FULL_ROWS,
+  type FullActionResult,
   growCrystalFromWell,
   moveOrMergeCrystal,
   polishCrystal,
+  RESONANCE_PATTERNS,
+  refinedSourceTier,
   restoreCrystal,
   restoreCrystalToCell,
-  refinedSourceTier,
-  spawnRefinedCrystal,
   spawnCrystal,
+  spawnRefinedCrystal,
   startFreshCrystalariumBoard,
   unlockedCrystalFamilies,
   washCrystal,
-  type FullActionResult,
 } from './CrystalariumFullRules';
-import { loadCrystalariumProgress, saveCrystalariumProgress } from './CrystalariumFullPersistence';
-import {
-  storeBoardCrystal,
-  returnStoredCrystal,
-  moveStoredCrystal,
-} from './CrystalariumChamberRules';
-import {
-  applyCrystalariumPotion,
-  potionChamber,
-  refillCrystalariumPotion,
-  type CrystalariumPotionState,
-  type PotionGrowthKind,
-} from './CrystalariumPotionRules';
-import { activeResonanceQueue, offerQueuedPattern } from './CrystalariumMultiOrderRules';
-import {
-  CrystalariumPortraitView,
-  type CrystalariumPortraitActions,
-  type CrystalariumPortraitPresentation,
-} from './CrystalariumPortraitView';
-import { CrystalariumIllustratedView } from './CrystalariumIllustratedView';
-import { paintCrystalArt } from './CrystalariumCrystalArt';
 import { CrystalariumGuide } from './CrystalariumGuide';
-import type { FirstLessonCommand } from './CrystalariumTutorialPolicy';
-import { combineCrystalPieces, type CrystalPiece } from './CrystalariumOpeningRules';
+import { CrystalariumIllustratedView } from './CrystalariumIllustratedView';
+import { activeResonanceQueue, offerQueuedPattern } from './CrystalariumMultiOrderRules';
 import {
   CRYSTAL_NOTE_PRESENTATION,
   CRYSTAL_TIER_NAMES,
   type CrystalFamily,
+  type CrystalPiece,
+  combineCrystalPieces,
 } from './CrystalariumOpeningRules';
+import {
+  type CrystalariumPortraitActions,
+  type CrystalariumPortraitPresentation,
+  CrystalariumPortraitView,
+} from './CrystalariumPortraitView';
+import {
+  applyCrystalariumPotion,
+  type CrystalariumPotionState,
+  type PotionGrowthKind,
+  potionChamber,
+  refillCrystalariumPotion,
+} from './CrystalariumPotionRules';
+import type { FirstLessonCommand } from './CrystalariumTutorialPolicy';
 
 const CELL = 56;
 const STEP = 62;
@@ -185,13 +186,12 @@ export class CrystalariumFullMode {
     if (CrystalariumIllustratedView.enabled()) {
       this.illustrated = new CrystalariumIllustratedView(actions);
     }
-    // Keep native controls independently interactive on portrait phones.
+    // Select native board-first controls for narrow portrait CSS viewports,
+    // including keyboard/fine-pointer browsers at 200% zoom, and narrow
+    // landscape screens. Touch is not required for readable 48px controls.
     // Never disable the Phaser scene-wide input subsystem; browser diagnostics,
     // canvas launch/return and orientation changes share that lifecycle.
-    this.portraitQuery =
-      globalThis.matchMedia?.(
-        '(pointer: coarse) and (max-width: 700px) and (orientation: portrait)',
-      ) ?? null;
+    this.portraitQuery = globalThis.matchMedia?.('(max-width: 700px)') ?? null;
     this.portraitQuery?.addEventListener('change', this.syncPortraitInput);
     this.scene.input.keyboard?.on('keydown', this.keyDown, this);
     this.scene.input.on('pointerup', this.pointerUp, this);
@@ -259,7 +259,7 @@ export class CrystalariumFullMode {
       gain.gain.exponentialRampToValueAtTime(volume, context.currentTime + 0.04);
       gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.35);
       oscillator.connect(gain);
-      gain.connect(context.destination);
+      gain.connect(audio.masterMuteNode);
       oscillator.start();
       oscillator.stop(context.currentTime + 0.36);
       oscillator.onended = () => {

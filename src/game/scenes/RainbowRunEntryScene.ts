@@ -1,6 +1,9 @@
 import Phaser from 'phaser';
-import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { NOVA_FIRST_RACE_QUEST_ID } from '../../content/r3Quests';
+import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
+import { gameEventBus } from '../events/GameEventBus';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -9,68 +12,99 @@ import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
-import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
-import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
+import { chooseTalkLine } from '../population/AmbientResidentRoutine';
+import { R6_RACE_HUB_RESIDENTS } from '../population/R6RaceHubResidents';
+import { createSupportingResidentSprite } from '../population/SupportingResidentArt';
+import { createRaceNameTag } from '../racing/RaceInterface';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
+import { getNovaRaceClue, isSunriseSprintUnlocked } from '../racing/RaceProgression';
+import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
+import type { SaveGame } from '../save/saveSchema';
 import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
 import { startNovaConversation } from '../story/WorldStoryConversations';
-import { createNovaPresentationSprite } from '../visual/NovaPresentation';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { createNovaPresentationSprite, NOVA_RACE_TINT } from '../visual/NovaPresentation';
 import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
+import type { TraversalMapDefinition } from '../world/MapTraversal';
 import {
   RAINBOW_MEADOW_LOCATION_ID,
   RAINBOW_MEADOW_MAP,
   setRainbowMeadowPlayerSpawn,
 } from '../world/RainbowMeadowMap';
+import { createRainbowRunClubhouseArt, createRainbowRunHubArt } from '../world/RainbowRunHubArt';
 import {
+  RAINBOW_RUN_CLUBHOUSE,
+  RAINBOW_RUN_CLUBHOUSE_DATA,
+  RAINBOW_RUN_CLUBHOUSE_MAP,
   RAINBOW_RUN_HUB_LAYOUT,
   RAINBOW_RUN_HUB_LOCATION_ID,
   RAINBOW_RUN_HUB_MAP,
   resetRainbowRunHubPlayerSpawn,
 } from '../world/RainbowRunHubMap';
 import { worldDepthForY } from '../world/WorldDepth';
+import { bindSceneLifecycle } from './SceneLifecycleScope';
 
 const COLLISION_TEXTURE_KEY = 'rainbow-run-hub-collision-pixel';
 const PLAYER_TEXTURE_KEY = 'player-unicorn-rainbow-run-hub';
+// The wider plaza view keeps the four gates in frame. Draw the cast at world scale.
+const PLAZA_ZOOM = 0.8;
+const PLAZA_CHARACTER_SCALE = 1 / PLAZA_ZOOM;
 
-function raceRibbonCount(): number {
-  const save = getBrowserSaveService().load();
-  return Object.values(save?.activities.racesById ?? {}).reduce(
-    (total, record) => total + record.ribbonIds.length,
-    0,
-  );
+interface HubEntry {
+  clubhouse?: boolean;
+  fromClubhouse?: boolean;
 }
 
-function raceRecordMessage(): string {
-  const save = getBrowserSaveService().load();
-  const records = Object.values(save?.activities.racesById ?? {});
-  const ribbons = records.reduce((total, record) => total + record.ribbonIds.length, 0);
-  const sunrise = save?.activities.racesById[SUNRISE_SPRINT_RACE_ID];
-  if (ribbons === 0 && !sunrise?.bestTimeMs) {
-    return 'The ribbon hooks are waiting for your first finish. Every completed run leaves something here.';
-  }
-  const best = sunrise?.bestTimeMs ? `${(sunrise.bestTimeMs / 1000).toFixed(1)}s` : 'not timed yet';
-  return `${ribbons} ribbon${ribbons === 1 ? '' : 's'} recorded. Sunrise Sprint best: ${best}. 🎀`;
-}
+const HUB_HOSTS = {
+  plaza: {
+    resident: R6_RACE_HUB_RESIDENTS.rainbow.plaza,
+    position: RAINBOW_RUN_HUB_LAYOUT.host,
+    tint: 0xf0d47f,
+    tip: 'At Sunrise Sprint, jump a little before you reach a log.',
+  },
+  clubhouse: {
+    resident: R6_RACE_HUB_RESIDENTS.rainbow.clubhouse,
+    position: RAINBOW_RUN_CLUBHOUSE.host,
+    tint: 0xf1a6c4,
+    tip: 'Try both Meadow races. Every finish gets you closer to the Crystal Cup.',
+  },
+} as const;
+
+type HubHostArea = keyof typeof HUB_HOSTS;
 
 export class RainbowRunEntryScene extends Phaser.Scene {
+  private inClubhouse = false;
+  private hostTalkCount = 0;
   private inputController: InputController | null = null;
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
   private player: PlayerEntity | null = null;
   private collisionGroup: Phaser.Physics.Arcade.StaticGroup | null = null;
-  private feedbackText: Phaser.GameObjects.Text | null = null;
-  private feedbackTimer: Phaser.Time.TimerEvent | null = null;
 
   public constructor() {
     super('RainbowRunEntryScene');
   }
 
-  public create(): void {
-    this.createEnvironment();
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
+  public create(entry: HubEntry = {}): void {
+    this.inClubhouse = entry.clubhouse === true;
+    this.hostTalkCount = 0;
+    this.data.set(RAINBOW_RUN_CLUBHOUSE_DATA, this.inClubhouse);
+    const map = this.inClubhouse ? RAINBOW_RUN_CLUBHOUSE_MAP : RAINBOW_RUN_HUB_MAP;
+    if (this.inClubhouse) {
+      createRainbowRunClubhouseArt(this);
+    } else {
+      createRainbowRunHubArt(this);
+      this.createNova();
+    }
     this.ensureCollisionTexture();
 
     const saveService = getBrowserSaveService();
@@ -79,17 +113,19 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
 
     this.physics.world.setBounds(
-      RAINBOW_RUN_HUB_MAP.margin,
-      RAINBOW_RUN_HUB_MAP.margin,
-      RAINBOW_RUN_HUB_MAP.width - RAINBOW_RUN_HUB_MAP.margin * 2,
-      RAINBOW_RUN_HUB_MAP.height - RAINBOW_RUN_HUB_MAP.margin * 2,
+      map.margin,
+      map.margin,
+      map.width - map.margin * 2,
+      map.height - map.margin * 2,
     );
 
-    this.collisionGroup = this.createCollisionMap();
-    const spawn = { ...RAINBOW_RUN_HUB_MAP.playerSpawn };
-    resetRainbowRunHubPlayerSpawn();
+    this.collisionGroup = this.createCollisionMap(map);
+    const spawn = entry.fromClubhouse
+      ? RAINBOW_RUN_HUB_LAYOUT.clubhouse.returnPoint
+      : { ...map.playerSpawn };
+    if (!this.inClubhouse) resetRainbowRunHubPlayerSpawn();
     this.player = new PlayerEntity(this, spawn.x, spawn.y, PLAYER_TEXTURE_KEY);
-    this.player.sprite.setDisplaySize(112, 92);
+    this.player.setDisplaySize(112, 92, this.inClubhouse ? 1 : PLAZA_CHARACTER_SCALE);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
 
@@ -103,21 +139,36 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     ) {
       this.touchMovementPad = new TouchMovementPad(this, this.pointerInput);
     }
-    getSceneInteractionRegistry(this).replaceOwnerTargets(
+    const interactions = getSceneInteractionRegistry(this);
+    interactions.replaceOwnerTargets(
       'rainbow-run-hub',
-      this.createInteractions(),
+      this.inClubhouse ? this.createClubhouseInteractions() : this.createInteractions(),
     );
+    const publishGate = (progress: SaveGame): void => {
+      interactions.replaceOwnerTargets('rainbow-run-hub-gate', [
+        this.createRaceGateInteraction(progress, false),
+        this.createRaceGateInteraction(progress, true),
+      ]);
+    };
+    if (!this.inClubhouse) {
+      publishGate(save);
+      bindSceneLifecycle(this.events).own(
+        gameEventBus.on('SAVE_COMPLETED', () => {
+          const progress = saveService.load();
+          if (progress) publishGate(progress);
+        }),
+      );
+    }
 
-    this.cameras.main.setBackgroundColor('#a7df90');
-    this.cameras.main.setBounds(0, 0, RAINBOW_RUN_HUB_MAP.width, RAINBOW_RUN_HUB_MAP.height);
-    this.cameras.main.startFollow(this.player.sprite, true, 0.11, 0.11);
-    this.cameras.main.setDeadzone(260, 150);
-
-    this.createHud();
+    this.cameras.main
+      .setBounds(0, 0, map.width, map.height)
+      .setZoom(this.inClubhouse ? 1 : PLAZA_ZOOM);
+    if (!this.inClubhouse) {
+      this.cameras.main.startFollow(this.player.sprite, true, 0.12, 0.12, 0, 275);
+      this.cameras.main.setDeadzone(190, 105);
+    }
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.feedbackTimer?.destroy();
-      this.feedbackTimer = null;
       this.touchMovementPad?.destroy();
       this.touchMovementPad = null;
       this.inputController?.destroy();
@@ -125,6 +176,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       this.pointerInput = null;
       this.player = null;
       getSceneInteractionRegistry(this).clearOwner('rainbow-run-hub');
+      getSceneInteractionRegistry(this).clearOwner('rainbow-run-hub-gate');
     });
   }
 
@@ -155,6 +207,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
 
     const meadowExit = RAINBOW_RUN_HUB_LAYOUT.meadowExit.walkThroughPosition;
     if (
+      !this.inClubhouse &&
       Math.abs(this.player.sprite.x - meadowExit.x) <= 105 &&
       this.player.sprite.y >= meadowExit.y
     ) {
@@ -163,7 +216,8 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     }
 
     if (this.inputController.justPressed('BACK')) {
-      this.exitToMeadow();
+      if (this.inClubhouse) this.leaveClubhouse();
+      else this.exitToMeadow();
     }
   }
 
@@ -176,7 +230,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         actionLabel: 'Return to Meadow',
         actionKind: 'enter',
         position: RAINBOW_RUN_HUB_LAYOUT.meadowExit.approach,
-        interactionRadius: 165,
+        interactionRadius: 108,
         priority: 25,
         result: { type: 'callback', activate: () => this.exitToMeadow() },
       },
@@ -192,54 +246,42 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         result: { type: 'callback', activate: () => startNovaConversation(this) },
       },
       {
-        id: 'interaction:race-hub-ribbons',
-        label: 'Ribbon Board',
-        actionLabel: 'Check record',
-        actionKind: 'inspect',
-        position: RAINBOW_RUN_HUB_LAYOUT.ribbonBoard.approach,
-        interactionRadius: 150,
-        priority: 20,
-        result: { type: 'callback', activate: () => this.showFeedback(raceRecordMessage()) },
-      },
-      {
-        id: 'interaction:race-hub-poster',
-        label: 'Course board',
-        actionLabel: 'Look',
-        actionKind: 'inspect',
-        position: RAINBOW_RUN_HUB_LAYOUT.coursePoster.approach,
-        interactionRadius: 145,
-        priority: 20,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              'Sunrise Sprint is pinned up first, with space for more Rainbow Run courses later. 🏁',
-            ),
-        },
-      },
-      {
-        id: 'interaction:race-hub-start',
-        label: 'Rainbow Run start',
-        actionLabel: 'Start race',
+        id: 'interaction:race-hub-clubhouse',
+        label: 'Rainbow Run Clubhouse',
+        actionLabel: 'Enter Clubhouse',
         actionKind: 'enter',
-        position: RAINBOW_RUN_HUB_LAYOUT.raceGate.approach,
-        interactionRadius: 175,
-        priority: 30,
-        result: { type: 'callback', activate: () => this.startRace() },
+        position: RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach,
+        interactionRadius: 110,
+        priority: 20,
+        result: { type: 'callback', activate: () => this.scene.restart({ clubhouse: true }) },
       },
+      this.createHostInteraction('plaza'),
     ] satisfies readonly InteractionTarget[];
   }
 
-  private startRace(): void {
-    const progress = getBrowserQuestEngine().getProgress(NOVA_FIRST_RACE_QUEST_ID);
-    const phase = getNovaFirstRacePhase(progress);
+  private createRaceGateInteraction(save: SaveGame, tutorial: boolean): InteractionTarget {
+    const canRace = tutorial
+      ? getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]) === 'ready-to-race'
+      : isSunriseSprintUnlocked(save);
+    return {
+      id: tutorial ? 'interaction:race-hub-nova-start' : 'interaction:race-hub-start',
+      label: tutorial ? 'Nova’s First Run' : 'Sunrise Sprint',
+      actionLabel: canRace ? 'Start race' : 'Check unlock',
+      actionKind: canRace ? 'start' : 'inspect',
+      position: (tutorial ? RAINBOW_RUN_HUB_LAYOUT.tutorialGate : RAINBOW_RUN_HUB_LAYOUT.raceGate)
+        .approach,
+      interactionRadius: 145,
+      priority: 30,
+      result: { type: 'callback', activate: () => this.startRace(tutorial) },
+    };
+  }
 
-    if (phase === 'ready-to-race') {
-      this.scene.start('NovaTutorialRaceScene');
-      return;
-    }
+  private startRace(tutorial: boolean): void {
+    const saveService = getBrowserSaveService();
+    const save = saveService.load() ?? saveService.createNewGame();
+    const phase = getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]);
 
-    if (phase === 'complete') {
+    if (!tutorial && isSunriseSprintUnlocked(save)) {
       void launchRainbowRunRace(this, {
         courseId: SUNRISE_SPRINT_RACE_ID,
         returnScene: 'RainbowRunEntryScene',
@@ -251,11 +293,93 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       return;
     }
 
-    this.showFeedback(
-      phase === 'result-ready'
-        ? 'Nova is waiting by the tent to hear how your first run went.'
-        : 'Talk to Nova before heading onto the course.',
+    if (tutorial && phase === 'ready-to-race') {
+      this.scene.start('NovaTutorialRaceScene');
+      return;
+    }
+
+    const hint =
+      tutorial && isSunriseSprintUnlocked(save)
+        ? 'You’ve finished Nova’s First Run. Try Sunrise Sprint at the gold gate.'
+        : getNovaRaceClue(save);
+    getWorldFeedbackPresenter(this).showGuidance(hint);
+  }
+
+  private createClubhouseInteractions(): readonly InteractionTarget[] {
+    return [
+      {
+        id: 'interaction:race-hub-clubhouse-exit',
+        label: 'Race plaza',
+        actionLabel: 'Leave Clubhouse',
+        actionKind: 'enter',
+        position: RAINBOW_RUN_CLUBHOUSE.entrance,
+        interactionRadius: 85,
+        priority: 20,
+        result: { type: 'callback', activate: () => this.leaveClubhouse() },
+      },
+      this.createHostInteraction('clubhouse'),
+    ];
+  }
+
+  private createHostInteraction(area: HubHostArea): InteractionTarget {
+    const host = HUB_HOSTS[area];
+    const { resident, position, tint } = host;
+    const depth = worldDepthForY(position.y);
+    const sprite = createSupportingResidentSprite(this, resident)
+      .setPosition(position.x, position.y)
+      .setFlipX(area === 'clubhouse')
+      .setDepth(depth)
+      .setName(`rainbow-run-${area}:${resident.name.toLowerCase()}`);
+    this.presentRacerAtWorldScale(
+      sprite,
+      resident.name,
+      tint,
+      area === 'plaza' ? PLAZA_CHARACTER_SCALE : 1,
     );
+    return {
+      id: `interaction:race-hub-${area}:${resident.id}`,
+      label: resident.name,
+      actionLabel: 'Talk',
+      actionKind: 'talk',
+      position,
+      interactionRadius: 127,
+      priority: 25,
+      result: { type: 'callback', activate: () => this.talkToHost(host) },
+    };
+  }
+
+  private talkToHost(host: (typeof HUB_HOSTS)[HubHostArea]): void {
+    const saveService = getBrowserSaveService();
+    const scorecard = getRainbowCupPoints(
+      saveService.load() ?? saveService.createNewGame(),
+      'meadow',
+    );
+    const [first, second] = scorecard.standings;
+    let current = 'The Cup standings will start once you finish your first event.';
+    if (first && scorecard.stageCount > 0) {
+      if (first.rank === second?.rank) {
+        current = 'It’s a tie at the top! The Cup board has everyone’s points.';
+      } else {
+        current =
+          first.name === 'You'
+            ? `You lead the Meadow Cup with ${first.points} points!`
+            : `${first.name} leads the Meadow Cup with ${first.points} points.`;
+      }
+    }
+    getWorldConversationPresenter().startChoice(
+      this,
+      host.resident.id,
+      host.resident.name,
+      chooseTalkLine(host.resident.talk.lines, this.hostTalkCount++),
+      [
+        { id: 'trail-tip', label: 'Racing tip', followUpMessage: host.tip },
+        { id: 'cup-standings', label: 'Cup standings', followUpMessage: current },
+      ],
+    );
+  }
+
+  private leaveClubhouse(): void {
+    this.scene.restart({ fromClubhouse: true });
   }
 
   private exitToMeadow(): void {
@@ -269,208 +393,6 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     this.scene.start('RainbowMeadowScene');
   }
 
-  private createEnvironment(): void {
-    this.add
-      .rectangle(
-        RAINBOW_RUN_HUB_MAP.width / 2,
-        RAINBOW_RUN_HUB_MAP.height / 2,
-        RAINBOW_RUN_HUB_MAP.width,
-        RAINBOW_RUN_HUB_MAP.height,
-        0xa7df90,
-        1,
-      )
-      .setName('rainbow-run-hub:ground')
-      .setDepth(0);
-
-    this.add
-      .ellipse(1120, 720, 1780, 980, 0xc9eca2, 0.46)
-      .setName('rainbow-run-hub:event-lawn')
-      .setDepth(1);
-
-    const path = this.add.graphics().setName('rainbow-run-hub:path').setDepth(2);
-    path.lineStyle(150, 0xd5bc84, 0.95);
-    path.beginPath();
-    const [first, ...rest] = RAINBOW_RUN_HUB_LAYOUT.pathPoints;
-    path.moveTo(first.x, first.y);
-    for (const point of rest) {
-      path.lineTo(point.x, point.y);
-    }
-    path.strokePath();
-    path.lineStyle(104, 0xf3dfab, 1);
-    path.beginPath();
-    path.moveTo(first.x, first.y);
-    for (const point of rest) {
-      path.lineTo(point.x, point.y);
-    }
-    path.strokePath();
-
-    this.createExitGate();
-    this.createTent();
-    this.createRibbonBoard();
-    this.createCupBoard();
-    this.createCoursePoster();
-    this.createRaceGate();
-    this.createFlags();
-    this.createNova();
-  }
-
-  private createExitGate(): void {
-    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.meadowExit.position;
-    this.add.rectangle(x - 110, y, 24, 180, 0x765244, 1).setDepth(8);
-    this.add.rectangle(x + 110, y, 24, 180, 0x765244, 1).setDepth(8);
-    this.add
-      .rectangle(x, y - 85, 250, 58, 0xffedbc, 1)
-      .setStrokeStyle(5, 0x9d78a7, 1)
-      .setDepth(9);
-    this.add
-      .text(x, y - 85, 'RAINBOW MEADOW', {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '20px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(10);
-  }
-
-  private createTent(): void {
-    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.tent;
-    const tent = this.add
-      .graphics()
-      .setName('rainbow-run-hub:tent')
-      .setDepth(worldDepthForY(y + 130));
-    tent.fillStyle(0xfff1cb, 1);
-    tent.fillRoundedRect(x - 215, y - 20, 430, 150, 22);
-    tent.fillStyle(0xc79bdd, 1);
-    tent.fillTriangle(x - 230, y - 5, x, y - 190, x + 230, y - 5);
-    tent.fillStyle(0xf2a0b7, 0.96);
-    tent.fillTriangle(x - 115, y - 20, x, y - 170, x + 115, y - 20);
-    tent.fillStyle(0x8a684c, 1);
-    tent.fillRect(x - 25, y + 35, 50, 95);
-  }
-
-  private createRibbonBoard(): void {
-    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.ribbonBoard.position;
-    this.add
-      .rectangle(x, y, 310, 180, 0x8e674d, 1)
-      .setName('rainbow-run-hub:ribbon-board')
-      .setStrokeStyle(8, 0x6f4d3d, 1)
-      .setDepth(8);
-    this.add
-      .text(x, y - 62, 'RIBBONS', {
-        color: '#fff1be',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '22px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(9);
-
-    const ribbonCount = Math.min(6, raceRibbonCount());
-    for (let index = 0; index < 6; index += 1) {
-      const rx = x - 92 + (index % 3) * 92;
-      const ry = y + 5 + Math.floor(index / 3) * 55;
-      this.add.rectangle(rx, ry - 10, 4, 34, 0xd8bc8a, 0.7).setDepth(9);
-      if (index < ribbonCount) {
-        this.add
-          .text(rx, ry, index % 2 === 0 ? '🎀' : '🏅', {
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '24px',
-          })
-          .setOrigin(0.5)
-          .setDepth(10);
-      }
-    }
-  }
-
-  private createCupBoard(): void {
-    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.cupBoard.position;
-    this.add
-      .rectangle(x, y, 330, 170, 0x8a684c, 0.96)
-      .setName('rainbow-run-hub:cup-board')
-      .setStrokeStyle(7, 0xf1ce77, 0.9)
-      .setDepth(8);
-    this.add
-      .text(x, y - 46, '🏆 RAINBOW CUP', {
-        color: '#fff3ba',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '20px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(9);
-    this.add
-      .text(x, y + 18, '●  ○  ○  ○  ○', {
-        color: raceRibbonCount() > 0 ? '#fff0a8' : '#d8c79d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '22px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(9);
-  }
-
-  private createCoursePoster(): void {
-    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.coursePoster.position;
-    this.add
-      .rectangle(x, y, 290, 210, 0xfff5d7, 1)
-      .setName('rainbow-run-hub:course-poster')
-      .setStrokeStyle(6, 0xb68ab6, 0.95)
-      .setDepth(8);
-    this.add
-      .text(x, y - 55, 'SUNRISE SPRINT', {
-        color: '#674b73',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '21px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(9);
-    this.add
-      .text(x, y + 20, '🏁   ✦   🪵   ✦   🏁', {
-        color: '#8c667f',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '22px',
-      })
-      .setOrigin(0.5)
-      .setDepth(9);
-  }
-
-  private createRaceGate(): void {
-    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.raceGate.position;
-    const colours = [0xf08aa3, 0xf4b66d, 0xf4db75, 0x81c77b, 0x79b9df, 0xb392da];
-    this.add.rectangle(x, y - 150, 44, 200, 0x6d4d43, 1).setDepth(8);
-    this.add.rectangle(x, y + 150, 44, 200, 0x6d4d43, 1).setDepth(8);
-    const rainbow = this.add.graphics().setName('rainbow-run-hub:race-gate').setDepth(9);
-    for (let index = 0; index < colours.length; index += 1) {
-      rainbow.lineStyle(13, colours[index], 0.96);
-      rainbow.beginPath();
-      rainbow.arc(x - 12, y, 142 - index * 13, -Math.PI / 2, Math.PI / 2, false);
-      rainbow.strokePath();
-    }
-    this.add
-      .text(x - 142, y, 'TO THE COURSE →', {
-        color: '#66476f',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '20px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff7dfe8',
-        padding: { x: 12, y: 7 },
-      })
-      .setOrigin(0.5)
-      .setDepth(10);
-  }
-
-  private createFlags(): void {
-    const colours = [0xf18dad, 0xf5c968, 0x7cc6d8, 0xa6d77a, 0xc69be0];
-    RAINBOW_RUN_HUB_LAYOUT.flags.forEach(({ x, y }, index) => {
-      this.add.rectangle(x, y - 70, 7, 145, 0x83614c, 1).setDepth(7);
-      this.add
-        .triangle(x + 4, y - 140, 0, 0, 76, 20, 0, 40, colours[index % colours.length], 1)
-        .setDepth(8);
-    });
-  }
-
   private createNova(): void {
     if (
       new CoreNpcPresenceService(getBrowserSaveService()).resolve(NOVA_CHARACTER_ID)?.area !==
@@ -478,14 +400,39 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     ) {
       return;
     }
-    createNovaPresentationSprite(this, 'core-npc:nova:race-hub')
-      .setPosition(RAINBOW_RUN_HUB_LAYOUT.nova.x, RAINBOW_RUN_HUB_LAYOUT.nova.y + 4)
-      .setDepth(worldDepthForY(RAINBOW_RUN_HUB_LAYOUT.nova.y + 56, 0.32));
+    const { x, y } = RAINBOW_RUN_HUB_LAYOUT.nova;
+    const depth = worldDepthForY(y + 56, 0.32);
+    const nova = createNovaPresentationSprite(this, 'core-npc:nova:race-hub')
+      .setPosition(x, y + 4)
+      .setDepth(depth);
+    const tag = this.presentRacerAtWorldScale(nova, 'Nova', NOVA_RACE_TINT, PLAZA_CHARACTER_SCALE);
+    tag.label.setName('rainbow-run-plaza:nova-name');
+    tag.plate.setName('rainbow-run-plaza:nova-tag');
   }
 
-  private createCollisionMap(): Phaser.Physics.Arcade.StaticGroup {
+  private presentRacerAtWorldScale(
+    sprite: Phaser.GameObjects.Sprite,
+    name: string,
+    tint: number,
+    scale: number,
+  ): ReturnType<typeof createRaceNameTag> {
+    sprite.setScale(sprite.scaleX * scale, sprite.scaleY * scale);
+    const tag = createRaceNameTag(
+      this,
+      sprite.x,
+      sprite.y - sprite.displayHeight * sprite.originY,
+      name,
+      tint,
+      sprite.depth + 1,
+    );
+    tag.label.setScale(scale);
+    tag.plate.setScale(scale);
+    return tag;
+  }
+
+  private createCollisionMap(map: TraversalMapDefinition): Phaser.Physics.Arcade.StaticGroup {
     const group = this.physics.add.staticGroup();
-    for (const collider of RAINBOW_RUN_HUB_MAP.colliders) {
+    for (const collider of map.colliders) {
       const blocker = group.create(
         collider.x,
         collider.y,
@@ -509,45 +456,5 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     graphics.fillRect(0, 0, 2, 2);
     graphics.generateTexture(COLLISION_TEXTURE_KEY, 2, 2);
     graphics.destroy();
-  }
-
-  private createHud(): void {
-    this.add
-      .text(640, 24, 'Rainbow Run Race Hub', {
-        color: '#5f4756',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '27px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff7dff2',
-        padding: { x: 18, y: 9 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(115);
-
-    this.feedbackText = this.add
-      .text(640, 120, '', {
-        color: '#5b455f',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '20px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 760 },
-        backgroundColor: '#fff9e8ee',
-        padding: { x: 18, y: 12 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(122)
-      .setVisible(false);
-  }
-
-  private showFeedback(message: string): void {
-    this.feedbackTimer?.destroy();
-    this.feedbackText?.setText(message).setVisible(true);
-    this.feedbackTimer = this.time.delayedCall(3200, () => {
-      this.feedbackText?.setVisible(false);
-      this.feedbackTimer = null;
-    });
   }
 }

@@ -179,18 +179,6 @@ async function tapTitleText(page: Page, text: string): Promise<void> {
   );
 }
 
-async function revealSettingsObject(page: Page, objectName: string): Promise<DiagnosticObject> {
-  for (let attempt = 0; attempt < 20; attempt += 1) {
-    const target = (await snapshot(page)).scenes
-      .find((scene) => scene.key === 'SettingsScene')
-      ?.objects.find((object) => object.name === objectName);
-    if (target?.visible) return target;
-    await page.keyboard.press('ArrowDown');
-  }
-
-  throw new Error(`Settings object did not become visible: ${objectName}`);
-}
-
 function sceneText(current: DiagnosticSnapshot, sceneKey: string): string[] {
   return (
     current.scenes
@@ -267,27 +255,34 @@ test('malformed settings and optional cosmetics cannot block Settings, Redesign 
 
   await tapTitleText(page, 'Settings');
   await waitForScene(page, 'SettingsScene');
+  await tapObject(page, 'SettingsScene', 'settings-tab-music');
   const settingsText = sceneText(await snapshot(page), 'SettingsScene');
   expect(settingsText).toContain('Music: Scene music');
-  const reducedMotion = await revealSettingsObject(page, 'settings-row-reduced-motion-label');
-  expect(reducedMotion.text).toBe('Reduced motion: Off');
+  await tapObject(page, 'SettingsScene', 'settings-tab-accessibility');
+  const reducedMotion = (await snapshot(page)).scenes
+    .find(({ key }) => key === 'SettingsScene')
+    ?.objects.find(({ name }) => name === 'settings-row-reduced-motion-label');
+  expect(reducedMotion?.text).toBe('Reduced motion: Off');
   await tapObject(page, 'SettingsScene', 'settings-done');
   await waitForScene(page, 'TitleScene');
 
   await tapTitleText(page, 'My Unicorn');
   await waitForScene(page, 'UnicornCreatorScene');
-  const creator = (await snapshot(page)).scenes.find(
-    (scene) => scene.key === 'UnicornCreatorScene',
-  );
-  expect(creator?.objects.find((object) => object.name === 'creator-maneStyle-value')?.text).toBe(
-    'Soft Waves',
-  );
-  expect(creator?.objects.find((object) => object.name === 'creator-hornStyle-value')?.text).toBe(
-    'Classic',
-  );
-  expect(creator?.objects.find((object) => object.name === 'creator-accessory-value')?.text).toBe(
-    'Flower Clip',
-  );
+  const selectedDefaults = [
+    ['mane', 'maneStyle-soft', 'Soft Waves'],
+    ['horn', 'hornStyle-classic', 'Classic'],
+    ['accessories', 'accessory-flower', 'Flower Clip'],
+  ] as const;
+  for (const [tab, id, label] of selectedDefaults) {
+    await tapObject(page, 'UnicornCreatorScene', `creator-category-${tab}`);
+    const creator = (await snapshot(page)).scenes.find(
+      (scene) => scene.key === 'UnicornCreatorScene',
+    );
+    expect(
+      creator?.objects.find((object) => object.name === `creator-card-label-${id}`)?.text,
+    ).toBe(`✓ ${label}`);
+  }
+
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-cancel');
   await waitForScene(page, 'TitleScene');
 

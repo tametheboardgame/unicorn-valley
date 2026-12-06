@@ -1,3 +1,4 @@
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import type { ItemId, QuestId } from '../../content/contentTypes';
 import {
@@ -163,6 +164,10 @@ export class VillageInteriorScene extends Phaser.Scene {
 
   public constructor() {
     super('VillageInteriorScene');
+  }
+
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
   }
 
   public create(data: VillageInteriorSceneData = {}): void {

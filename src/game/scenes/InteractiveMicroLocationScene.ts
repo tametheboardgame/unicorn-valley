@@ -1,3 +1,4 @@
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
@@ -38,6 +39,10 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
   private feedbackTimer: Phaser.Time.TimerEvent | null = null;
   private feedbackDurationMs = 4000;
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   protected initialiseMicroLocation(options: MicroLocationRuntimeOptions): void {
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
@@ -50,7 +55,7 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
     this.physics.world.setBounds(bounds.x, bounds.y, bounds.width, bounds.height);
     const spawn = options.playerSpawn ?? { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 150 };
     this.player = new PlayerEntity(this, spawn.x, spawn.y, options.playerTextureKey);
-    this.player.sprite.setDisplaySize(104, 86).setCollideWorldBounds(true);
+    this.player.setDisplaySize(104, 86);
     if (options.colliders?.length) {
       const blockers = this.physics.add.staticGroup();
       const key = 'micro-location-collision-pixel';
