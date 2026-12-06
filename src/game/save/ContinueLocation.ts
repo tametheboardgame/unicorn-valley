@@ -1,4 +1,3 @@
-import type { SceneKey } from '../scenes/SceneKeys';
 import { COTTAGE_INTERIOR_LOCATION_ID } from '../world/CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID } from '../world/CrystalBrookMap';
 import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
@@ -16,7 +15,7 @@ export const STARLIGHT_BEACH_CONTINUE_LOCATION_ID = 'location:starlight-beach';
 
 export interface ContinueDestination {
   locationId: string;
-  sceneKey: SceneKey;
+  sceneKey: string;
   status: string;
   lazyScene: boolean;
 }
