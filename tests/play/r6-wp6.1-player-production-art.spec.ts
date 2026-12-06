@@ -1,9 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
-import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../../src/game/world/CrystalCupHubMap';
-import { RAINBOW_RUN_HUB_LOCATION_ID } from '../../src/game/world/RainbowRunHubMap';
-import { clickNamedObject, getDiagnosticSnapshot } from '../support/browserDiagnostics';
+import { getDiagnosticSnapshot } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -135,22 +133,20 @@ test.describe('R6-WP6.1 player production art', () => {
     }
   });
 
-  for (const [sceneKey, locationId] of [
-    ['RainbowRunEntryScene', RAINBOW_RUN_HUB_LOCATION_ID],
-    ['CrystalCupEntryScene', CRYSTAL_CUP_HUB_LOCATION_ID],
+  for (const [sceneKey, preview] of [
+    ['RainbowRunEntryScene', 'race-hub'],
+    ['CrystalCupEntryScene', 'crystal-race-hub'],
   ]) {
     test(`${sceneKey} shows the player name and allows held Gallop`, async ({ page }) => {
       const save = createDefaultSave();
       save.profile.name = 'Rosie';
-      save.profile.currentLocationId = locationId;
       await page.addInitScript(
         ({ key, value }) => {
           if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
         },
         { key: SAVE_STORAGE_KEY, value: save },
       );
-      await page.goto('/?diagnostics=1');
-      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await page.goto(`/?scene=${preview}&diagnostics=1`);
       await waitForScene(page, sceneKey);
       await expect
         .poll(async () => {

@@ -85,19 +85,16 @@ export class BootScene extends Phaser.Scene {
 
     const query = new URLSearchParams(globalThis.location.search);
     const requestedScene = query.get('scene');
-    const targetScene =
-      requestedScene === 'rider-trial' && query.get('diagnostics') === '1'
+    const previewScene =
+      requestedScene === 'rider-trial'
         ? 'RiderTrialScene'
-        : (requestedScene && DIAGNOSTIC_SCENES[requestedScene]) || 'TitleScene';
-    if (targetScene === 'StarlightBeachScene') {
-      void this.startBeachAfterRegistration();
-      return;
-    }
-
-    if (targetScene === 'RiderTrialScene') {
-      void ensureSceneRegistered(this.sys.game, targetScene)
+        : requestedScene === 'crystal-race-hub'
+          ? 'CrystalCupEntryScene'
+          : null;
+    if (previewScene && query.get('diagnostics') === '1') {
+      void ensureSceneRegistered(this.sys.game, previewScene)
         .then(() => {
-          if (this.scene.isActive()) this.startTargetScene(targetScene);
+          if (this.scene.isActive()) this.startTargetScene(previewScene);
         })
         .catch(() => {
           if (this.scene.isActive()) this.startTargetScene('TitleScene');
@@ -105,6 +102,11 @@ export class BootScene extends Phaser.Scene {
       return;
     }
 
+    const targetScene = (requestedScene && DIAGNOSTIC_SCENES[requestedScene]) || 'TitleScene';
+    if (targetScene === 'StarlightBeachScene') {
+      void this.startBeachAfterRegistration();
+      return;
+    }
     this.startTargetScene(targetScene);
   }
 
