@@ -161,7 +161,6 @@ export class CreatorPortraitControlsManager {
     this.root.className = 'creator-portrait-controls';
     this.root.dataset.creatorPortraitControls = 'true';
     this.root.setAttribute('aria-label', 'Unicorn creator controls');
-    this.root.hidden = true;
 
     this.heading = document.createElement('h1');
     this.heading.className = 'creator-portrait-heading';
@@ -241,7 +240,6 @@ export class CreatorPortraitControlsManager {
     }
     this.root.append(actions);
 
-    (document.querySelector('#game-shell') ?? document.body).append(this.root);
     this.showSection(this.activeSection);
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
   }
@@ -328,11 +326,13 @@ export class CreatorPortraitControlsManager {
   private sync(): void {
     const scene = this.activeScene();
     if (!scene) {
-      this.root.hidden = true;
+      this.root.remove();
       return;
     }
 
-    this.root.hidden = false;
+    if (!this.root.isConnected) {
+      (document.querySelector('#game-shell') ?? document.body).append(this.root);
+    }
     this.refreshPreview(scene);
     if (this.markingPalette) {
       this.markingPalette.hidden = this.choiceSelected(scene, 'marking', 'none');

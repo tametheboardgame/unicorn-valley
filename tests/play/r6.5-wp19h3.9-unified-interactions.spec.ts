@@ -62,7 +62,7 @@ test('H3.9 gives both village exits one automatic shared interaction owner', asy
   await waitForScene(page, 'RainbowMeadowScene');
 });
 
-test('H3.9 uses the shared slim village resident art in Willow, Marigold and Pebble dialogue portraits', async ({
+test('H3.9 frames the shared resident heads in Willow, Marigold and Pebble dialogue', async ({
   page,
 }) => {
   const residents = [
@@ -91,7 +91,7 @@ test('H3.9 uses the shared slim village resident art in Willow, Marigold and Peb
             )?.textureKey ?? ''
         );
       })
-      .toBe(`village-core-resident:${resident.id}:idle`);
+      .toBe(`dialogue-head:village-core-resident:${resident.id}:idle`);
 
     await page.keyboard.press('Escape');
   }
