@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -6,10 +7,11 @@ import { gameEventBus } from '../events/GameEventBus';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
-import { parseUnicornAppearance } from '../player/UnicornAppearance';
+import { normaliseUnicornName, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import type { UnicornProductionPose } from '../player/UnicornProductionArt';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
+import { applyPaintedRacePlayerPose } from '../racing/PaintedRaceRacers';
 import {
   createRaceAssistanceControl,
   type RaceAssistanceControl,
@@ -66,6 +68,7 @@ import {
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { ensureNovaRaceTexture, NOVA_RACE_TINT } from '../visual/NovaPresentation';
 import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
 import {
@@ -129,6 +132,10 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     super('NovaTutorialRaceScene');
   }
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   public create(): void {
     this.runState = createRaceRunState();
     this.competitionState = createRaceCompetitionState(TUTORIAL_RACERS);
@@ -160,6 +167,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
       .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
       .setDepth(raceRacerDepth(0));
+    followUnicornNameTag(this.player, normaliseUnicornName(save.profile.name ?? ''), 0xffdb84);
     this.nova = this.add
       .sprite(
         COURSE_START_X - 20,
@@ -423,16 +431,26 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     }
 
     const movement = this.runState.movement;
-    const stride = Math.sin(time * 0.03);
-    if (this.runState.stumbleRemaining > 0) {
-      this.player.setAngle(Math.sin(time * 0.09) * 10);
-      this.player.setDisplaySize(134, 108);
-    } else if (movement.grounded) {
-      this.player.setAngle(stride * 2.8 - (this.speedBurstRemainingMs > 0 ? 3 : 0.7));
-      this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
-    } else {
-      this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
-      this.player.setDisplaySize(142, 108);
+    if (
+      !applyPaintedRacePlayerPose(
+        this.player,
+        PLAYER_TEXTURE_KEY,
+        this.runState,
+        this.raceStarted,
+        this.elapsedMs,
+      )
+    ) {
+      if (this.runState.stumbleRemaining > 0) {
+        this.player.setAngle(Math.sin(time * 0.09) * 10);
+        this.player.setDisplaySize(134, 108);
+      } else if (movement.grounded) {
+        const stride = Math.sin(time * 0.03);
+        this.player.setAngle(stride * 2.8 - (this.speedBurstRemainingMs > 0 ? 3 : 0.7));
+        this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
+      } else {
+        this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
+        this.player.setDisplaySize(142, 108);
+      }
     }
 
     if (this.playerShadow) {

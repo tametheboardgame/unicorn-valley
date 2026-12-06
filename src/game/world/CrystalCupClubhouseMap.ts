@@ -3,7 +3,7 @@ import type { TraversalMapDefinition } from './MapTraversal';
 export const CRYSTAL_CUP_CLUBHOUSE = {
   exit: { x: 640, y: 626 },
   playerSpawn: { x: 640, y: 511 },
-  breeze: { x: 935, y: 371 },
+  host: { x: 935, y: 371 },
 } as const;
 
 export const CRYSTAL_CUP_CLUBHOUSE_MAP: TraversalMapDefinition = {

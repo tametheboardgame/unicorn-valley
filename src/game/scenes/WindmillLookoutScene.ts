@@ -1,3 +1,4 @@
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
@@ -34,6 +35,10 @@ export class WindmillLookoutScene extends Phaser.Scene {
     super('WindmillLookoutScene');
   }
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   public create(): void {
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
@@ -47,7 +52,7 @@ export class WindmillLookoutScene extends Phaser.Scene {
     );
     this.physics.world.setBounds(70, 120, GAME_WIDTH - 140, GAME_HEIGHT - 190);
     this.player = new PlayerEntity(this, GAME_WIDTH / 2, GAME_HEIGHT - 160, PLAYER_TEXTURE_KEY);
-    this.player.sprite.setDisplaySize(104, 86).setCollideWorldBounds(true);
+    this.player.setDisplaySize(104, 86);
 
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);

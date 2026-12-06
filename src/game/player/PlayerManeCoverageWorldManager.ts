@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
+import { getPaintedUnicornArt } from './PaintedUnicornRuntime';
 import { parseUnicornAppearance } from './UnicornAppearance';
 import { PlayerManeCoverageLayer } from './PlayerManeCoverage';
 import type { UnicornProductionPose } from './UnicornProductionArt';
@@ -32,7 +33,11 @@ export class PlayerManeCoverageWorldManager {
 
     for (const scene of this.game.scene.getScenes(true)) {
       const object = scene.children.getByName(WORLD_PLAYER_NAME);
-      if (!(object instanceof Phaser.Physics.Arcade.Sprite) || !object.active) {
+      if (
+        !(object instanceof Phaser.Physics.Arcade.Sprite) ||
+        !object.active ||
+        getPaintedUnicornArt(scene)?.isPaintedUnicornTexture(object.texture)
+      ) {
         continue;
       }
 

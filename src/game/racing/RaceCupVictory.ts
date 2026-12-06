@@ -6,7 +6,7 @@ import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import type { SaveGame } from '../save/saveSchema';
 import { createUiText } from '../ui/UiPrimitives';
-import { ensureNovaRaceTexture } from '../visual/NovaPresentation';
+import { ensurePaintedRacerFrames } from './PaintedRaceRacers';
 import { RAINBOW_RUN_NPC_RACERS } from './RaceCompetition';
 import { RACE_HUB_CUPS, type RaceHubCup } from './RaceHubCups';
 import {
@@ -85,12 +85,11 @@ export function showRaceCupVictory(
     const height = [126, 98, 78][rank - 1];
     const floor = 558;
     const npc = RAINBOW_RUN_NPC_RACERS.find((racer) => racer.name === name);
-    const texture = name === 'Nova' ? ensureNovaRaceTexture(scene) : PLAYER_TEXTURE;
+    const texture = npc ? ensurePaintedRacerFrames(scene, npc.id) : PLAYER_TEXTURE;
     const pony = scene.add
       .sprite(x, floor - height + 5, texture)
       .setDisplaySize(154, 125)
       .setOrigin(0.5, RACE_RACER_DISPLAY.originY);
-    if (npc && name !== 'Nova') pony.setTint(npc.tint);
     const tag = createRaceNameTag(scene, x, floor - height - 103, name, npc?.tint ?? 0xffd97b, 0);
     const podium = createRacePlate(
       scene,

@@ -28,7 +28,7 @@ export function selectUnicornProductionPose(
     return 'idle';
   }
 
-  if (galloping || speed >= 250) {
+  if (galloping) {
     return Math.floor(elapsedMs / 105) % 2 === 0 ? 'gallop-a' : 'gallop-b';
   }
 

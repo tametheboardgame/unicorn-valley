@@ -267,7 +267,7 @@ test('ordinary Pip conversation stays in-world, stable and explicitly paced', as
   await waitForVisibleObject(page, 'MoonflowerGladeScene', 'dialogue-production-portrait-pip');
   scene = await sceneSnapshot(page, 'MoonflowerGladeScene');
   expect(namedObject(scene, 'dialogue-production-portrait-pip').textureKey).toBe(
-    'core-npc-production:pip:happy',
+    'dialogue-head:core-npc-production:pip:happy',
   );
 
   const activeScenes = (await snapshot(page)).activeScenes;
@@ -351,7 +351,9 @@ test('supporting resident uses the shared dialogue family with production portra
   expect(namedObject(scene, 'dialogue-production-portrait-frame').y).toBeGreaterThan(500);
   expect(namedObject(scene, 'dialogue-production-body').y).toBeGreaterThan(450);
   expect(namedObject(scene, 'dialogue-production-speaker-name').text).toBe('Juniper');
-  expect(namedObject(scene, 'dialogue-production-portrait-resident:juniper').visible).toBe(true);
+  const portrait = namedObject(scene, 'dialogue-production-portrait-resident:juniper');
+  expect(portrait.visible).toBe(true);
+  expect(portrait.textureKey).toBe('dialogue-head:supporting-resident:resident:juniper:idle');
   expect(namedObject(scene, 'dialogue-production-portrait-fallback').visible).toBe(false);
   expect(namedObject(scene, 'dialogue-production-continue-label').text).toBe('Done');
   await page.screenshot({

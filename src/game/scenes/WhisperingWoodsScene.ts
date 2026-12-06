@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
   GLOWFERN_ARCH_DISCOVERY_ID,
   MOONCAP_GROVE_DISCOVERY_ID,
@@ -40,6 +41,10 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     super('WhisperingWoodsScene');
   }
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   public create(): void {
     this.createEnvironment();
     this.ensureCollisionTexture();
@@ -67,7 +72,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
 
     const blockers = this.createCollisionMap();
     this.player = new PlayerEntity(this, map.playerSpawn.x, map.playerSpawn.y, PLAYER_TEXTURE_KEY);
-    this.player.sprite.setDisplaySize(112, 92);
+    this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, blockers);
 
     this.pointerInput = new PointerTouchInputAdapter();
