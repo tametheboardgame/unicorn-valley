@@ -8,8 +8,10 @@ import {
 import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../src/content/r5WhisperingWoods';
 import {
   BROOK_BRIDGE_RUN_FINISHER_ITEM_ID,
+  GLOWFERN_SPRINT_RACE_ID,
   MEADOW_CUP_TROPHY_ITEM_ID,
   MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
   RAINBOW_CUP_COMPLETE_FLAG,
   RAINBOW_CUP_PENNANT_ITEM_ID,
   RAINBOW_LEAGUE_TROPHY_ITEM_ID,
@@ -31,7 +33,10 @@ import {
   RAINBOW_RUN_HUB_LAYOUT,
   RAINBOW_RUN_HUB_LOCATION_ID,
 } from '../../src/game/world/RainbowRunHubMap';
-import { WHISPERING_WOODS_LOCATION_ID } from '../../src/game/world/WhisperingWoodsMap';
+import {
+  WHISPERING_WOODS_LOCATION_ID,
+  WOODS_CUP_LAYOUT,
+} from '../../src/game/world/WhisperingWoodsMap';
 import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
 const PETAL_PARADE_RACE_ID = 'race-course:rainbow-meadow-petal-parade';
@@ -213,6 +218,8 @@ test('WP12 new courses reuse shared RaceScene controls and receive distinct them
     [MOONCAP_TRAIL_RACE_ID, 'Mooncap Trail'],
     [SHORELINE_SURGE_RACE_ID, 'Shoreline Surge'],
     [BROOK_BRIDGE_RUN_RACE_ID, 'Brook Bridge Run'],
+    [MOSSY_HOLLOW_DASH_RACE_ID, 'Mossy Hollow Dash'],
+    [GLOWFERN_SPRINT_RACE_ID, 'Glowfern Sprint'],
   ] as const;
 
   for (const [courseId, courseName] of courses) {
@@ -403,7 +410,7 @@ test('the Woods Cup launches Mooncap Trail and shows the result after returning'
   await waitForNamedObject(page, woods, 'world-player-unicorn');
   await waitForNamedObject(page, woods, 'r6.5-wp12-race-entry:mooncap-trail');
   await waitForNamedObject(page, woods, 'r6.5-wp12-race-entry:woods-cup');
-  await movePlayer(page, woods, 1280, 790);
+  await movePlayer(page, woods, WOODS_CUP_LAYOUT.board.x, WOODS_CUP_LAYOUT.board.y);
   await expect
     .poll(async () => {
       return (await sceneSnapshot(page, woods)).objects.find(
@@ -427,12 +434,59 @@ test('the Woods Cup launches Mooncap Trail and shows the result after returning'
   expect(saved.collections.discoveryIds).toContain(WHISPERING_WOODS_REGION_DISCOVERY_ID);
   expect(saved.activities.racesById[MOONCAP_TRAIL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
   expect(saved.inventory.itemQuantities[MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID]).toBe(1);
-  await movePlayer(page, woods, 1280, 790);
+  await movePlayer(page, woods, WOODS_CUP_LAYOUT.board.x, WOODS_CUP_LAYOUT.board.y);
   await page.keyboard.press('KeyE', { delay: 120 });
   await waitForNamedObject(page, woods, 'r6.5-wp12-rainbow-cup-overlay');
   const records = (await sceneSnapshot(page, woods)).objects;
   expect(records.some(({ text }) => text?.includes('1 of 4 events scored'))).toBe(true);
 });
+
+for (const { gate, entry, id, label } of [
+  {
+    gate: WOODS_CUP_LAYOUT.hollow,
+    entry: 'mossy-hollow-dash',
+    id: MOSSY_HOLLOW_DASH_RACE_ID,
+    label: 'Mossy Hollow Dash',
+  },
+  {
+    gate: WOODS_CUP_LAYOUT.glowfern,
+    entry: 'glowfern-sprint',
+    id: GLOWFERN_SPRINT_RACE_ID,
+    label: 'Glowfern Sprint',
+  },
+]) {
+  test(`${label} saves a finish and returns to its own Woods gate`, async ({ page }) => {
+    test.setTimeout(75_000);
+    const woods = 'WhisperingWoodsScene';
+    await page.goto('/?scene=woods&diagnostics=1');
+    await waitForNamedObject(page, woods, `r6.5-wp12-race-entry:${entry}`);
+    await movePlayer(page, woods, gate.x, gate.y);
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, woods)).objects.find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe(label);
+    await page.keyboard.press('KeyE', { delay: 120 });
+    await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${id}`);
+    await runRegularRaceToFinish(page);
+    await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+    await waitForNamedObject(page, woods, 'world-player-unicorn');
+    const player = (await sceneSnapshot(page, woods)).objects.find(
+      ({ name }) => name === 'world-player-unicorn',
+    );
+    expect(player?.x).toBeCloseTo(gate.x, 0);
+    expect(player?.y).toBeCloseTo(gate.y + 95, 0);
+    const savedRace = await page.evaluate(
+      ({ key, raceId }) =>
+        JSON.parse(localStorage.getItem(key) ?? '{}').activities?.racesById[raceId],
+      { key: SAVE_STORAGE_KEY, raceId: id },
+    );
+    expect(savedRace?.bestTimeMs).toBeGreaterThan(0);
+  });
+}
 
 test('Crystal Raceway gives each host one spot and shows their portrait when they talk', async ({
   page,

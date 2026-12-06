@@ -1,7 +1,9 @@
 import type Phaser from 'phaser';
 import { BROOK_BRIDGE_RUN_RACE_ID, CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import {
+  GLOWFERN_SPRINT_RACE_ID,
   MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
@@ -31,6 +33,20 @@ const THEMES: Readonly<Record<string, RaceTheme>> = {
     accent: 0xb8e58a,
     secondary: 0xcab4e7,
     icon: '🍄',
+  },
+  [MOSSY_HOLLOW_DASH_RACE_ID]: {
+    background: '#b9dabb',
+    terrain: 0x6f9559,
+    accent: 0xd9bd74,
+    secondary: 0xf5dba1,
+    icon: '🍂',
+  },
+  [GLOWFERN_SPRINT_RACE_ID]: {
+    background: '#638297',
+    terrain: 0x539485,
+    accent: 0x9cf3d8,
+    secondary: 0xd0efd9,
+    icon: '🌿',
   },
   [SHORELINE_SURGE_RACE_ID]: {
     background: '#8fdcf0',

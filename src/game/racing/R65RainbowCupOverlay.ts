@@ -6,10 +6,10 @@ import type { SaveGame } from '../save/saveSchema';
 import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
 import {
   CUP_EVENT_COUNT,
+  getRiderTrailKey,
   getRiderTrailUnlockState,
   RACE_HUB_CUPS,
   type RaceHubCup,
-  RIDER_CUP_EVENT_IDS,
 } from './RaceHubCups';
 import { createRacePlate } from './RaceInterface';
 import { getNovaRaceClue } from './RaceProgression';
@@ -82,8 +82,8 @@ export function createRainbowCupOverlay(
         },
       ];
     }
-    if (id === RIDER_CUP_EVENT_IDS.meadow || id === RIDER_CUP_EVENT_IDS.crystal) {
-      const trail = id === RIDER_CUP_EVENT_IDS.meadow ? 'meadow' : 'crystal';
+    const trail = getRiderTrailKey(id);
+    if (trail) {
       const bestScore = getCupTrailBestScore(save, trail);
       return [
         {
@@ -224,16 +224,14 @@ export function createRainbowCupOverlay(
     const y = 185 + index * 78;
     const scored = scoredCourseIds.includes(event.courseId);
     const row = createRacePlate(scene, 468, y, 680, 64, scored ? 'gold' : 'pearl', 22);
-    const trail =
-      event.courseId === RIDER_CUP_EVENT_IDS.meadow ||
-      event.courseId === RIDER_CUP_EVENT_IDS.crystal;
+    const trail = getRiderTrailKey(event.courseId);
     const status =
       !scored && event.completed
         ? `${formatBestTime(event.bestTimeMs)} • No Cup result yet`
         : event.completed
-          ? event.bestScore === null
-            ? `✓ ${formatBestTime(event.bestTimeMs)}`
-            : `✓ Best ${event.bestScore} / ${RIDER_TRAILS[series === 'crystal' ? 'crystal' : 'meadow'].sparkles.length} sparkles`
+          ? trail
+            ? `✓ Best ${event.bestScore} / ${RIDER_TRAILS[trail].sparkles.length} sparkles`
+            : `✓ ${formatBestTime(event.bestTimeMs)}`
           : event.unlocked
             ? trail
               ? 'Ready • Each sparkle is worth 1 point'

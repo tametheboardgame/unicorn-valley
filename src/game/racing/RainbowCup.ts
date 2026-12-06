@@ -5,9 +5,10 @@ import {
   CRYSTAL_CASCADE_RACE_ID,
   GROTTO_GLOW_SPRINT_RACE_ID,
 } from '../../content/r5RaceIds';
-import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../content/r5WhisperingWoods';
 import {
+  GLOWFERN_SPRINT_RACE_ID,
   MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   RAINBOW_CUP_COMPLETE_FLAG,
   RAINBOW_CUP_DISCOVERY_ID,
@@ -16,7 +17,11 @@ import {
 } from '../../content/r65RaceExpansion';
 import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import type { SaveGame } from '../save/saveSchema';
-import { getCrystalCupUnlockState } from './RaceHubCups';
+import {
+  getCrystalCupUnlockState,
+  getRaceCupForCourse,
+  getWoodsCupUnlockState,
+} from './RaceHubCups';
 import {
   getCrystalCascadeUnlockState,
   getNovaRaceClue,
@@ -52,6 +57,8 @@ const VALLEY_RACING_PENNANT_EVENTS = [
 const EVENT_METADATA = [
   ...VALLEY_RACING_PENNANT_EVENTS,
   { courseId: BROOK_BRIDGE_RUN_RACE_ID, name: 'Brook Bridge Run', icon: '🌉' },
+  { courseId: MOSSY_HOLLOW_DASH_RACE_ID, name: 'Mossy Hollow Dash', icon: '🍂' },
+  { courseId: GLOWFERN_SPRINT_RACE_ID, name: 'Glowfern Sprint', icon: '🌿' },
   { courseId: GROTTO_GLOW_SPRINT_RACE_ID, name: 'Grotto Glow Sprint', icon: '✦' },
 ];
 
@@ -93,11 +100,8 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
     return getPetalParadeUnlockState(save);
   }
 
-  if (raceId === MOONCAP_TRAIL_RACE_ID) {
-    const unlocked = save.collections.discoveryIds.includes(WHISPERING_WOODS_REGION_DISCOVERY_ID);
-    return unlocked
-      ? { unlocked: true, clue: 'Ready near Mooncap Grove.' }
-      : { unlocked: false, clue: 'Visit Whispering Woods first.' };
+  if (getRaceCupForCourse(raceId) === 'woods') {
+    return getWoodsCupUnlockState(save);
   }
 
   if (raceId === SHORELINE_SURGE_RACE_ID) {

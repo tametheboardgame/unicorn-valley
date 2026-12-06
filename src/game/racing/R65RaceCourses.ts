@@ -1,6 +1,8 @@
 import { BROOK_BRIDGE_RUN_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import {
+  GLOWFERN_SPRINT_RACE_ID,
   MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
@@ -267,6 +269,144 @@ export const MOONCAP_TRAIL_RACE_COURSE = {
     collectable('collectable:mooncap-four', 'Mooncap light', 2320, 42, 58),
     collectable('collectable:mooncap-five', 'Mooncap light', 2810, 142, 62),
     collectable('collectable:mooncap-six', 'Mooncap light', 3450, 50, 58),
+  ],
+} as const satisfies RaceCourseDefinition;
+
+export const MOSSY_HOLLOW_DASH_RACE_COURSE = {
+  id: MOSSY_HOLLOW_DASH_RACE_ID,
+  name: 'Mossy Hollow Dash',
+  length: RACE_COURSE_LENGTH,
+  obstacles: [
+    {
+      id: 'obstacle:hollow-first-root',
+      kind: 'log',
+      label: 'Mossy root',
+      progress: 610,
+      width: 82,
+      clearanceHeight: 52,
+    },
+    {
+      id: 'obstacle:hollow-crossing',
+      kind: 'log',
+      label: 'Fallen branch',
+      progress: 1490,
+      width: 106,
+      clearanceHeight: 68,
+    },
+    {
+      id: 'obstacle:hollow-fern',
+      kind: 'flower-hurdle',
+      label: 'Fern bank',
+      progress: 2330,
+      width: 95,
+      clearanceHeight: 68,
+    },
+    {
+      id: 'obstacle:hollow-last-root',
+      kind: 'log',
+      label: 'Old root',
+      progress: 3090,
+      width: 118,
+      clearanceHeight: 74,
+    },
+  ],
+  boostZones: [
+    {
+      id: 'boost:hollow-breeze',
+      label: 'Grove breeze',
+      startProgress: 880,
+      endProgress: 1150,
+      speedMultiplier: 1.27,
+    },
+    {
+      id: 'boost:hollow-moss-bank',
+      label: 'Moss bank run',
+      startProgress: 2600,
+      endProgress: 2870,
+      speedMultiplier: 1.32,
+    },
+  ],
+  collectables: [
+    collectable('collectable:hollow-one', 'Hollow sparkle', 360, 42, 60),
+    collectable('collectable:hollow-two', 'Hollow sparkle', 630, 118, 63),
+    collectable('collectable:hollow-three', 'Hollow sparkle', 1060, 44, 60),
+    collectable('collectable:hollow-four', 'Hollow sparkle', 1520, 130, 63),
+    collectable('collectable:hollow-five', 'Hollow sparkle', 2070, 44, 60),
+    collectable('collectable:hollow-six', 'Hollow sparkle', 2700, 42, 60),
+    collectable('collectable:hollow-seven', 'Hollow sparkle', 3115, 135, 63),
+  ],
+} as const satisfies RaceCourseDefinition;
+
+export const GLOWFERN_SPRINT_RACE_COURSE = {
+  id: GLOWFERN_SPRINT_RACE_ID,
+  name: 'Glowfern Sprint',
+  length: RACE_COURSE_LENGTH,
+  obstacles: [
+    {
+      id: 'obstacle:glowfern-pale-bank',
+      kind: 'flower-hurdle',
+      label: 'Pale ferns',
+      progress: 940,
+      width: 94,
+      clearanceHeight: 62,
+    },
+    {
+      id: 'obstacle:glowfern-branch',
+      kind: 'log',
+      label: 'Low bough',
+      progress: 1730,
+      width: 108,
+      clearanceHeight: 68,
+    },
+    {
+      id: 'obstacle:glowfern-tall-bank',
+      kind: 'flower-hurdle',
+      label: 'Tall glowferns',
+      progress: 2650,
+      width: 110,
+      clearanceHeight: 78,
+    },
+    {
+      id: 'obstacle:glowfern-last-bank',
+      kind: 'flower-hurdle',
+      label: 'Silver ferns',
+      progress: 3290,
+      width: 98,
+      clearanceHeight: 70,
+    },
+  ],
+  boostZones: [
+    {
+      id: 'boost:glowfern-start',
+      label: 'Glowfern breeze',
+      startProgress: 460,
+      endProgress: 740,
+      speedMultiplier: 1.28,
+    },
+    {
+      id: 'boost:glowfern-straight',
+      label: 'Firefly lights',
+      startProgress: 2080,
+      endProgress: 2370,
+      speedMultiplier: 1.36,
+    },
+    {
+      id: 'boost:glowfern-finish',
+      label: 'Fern dash',
+      startProgress: 2870,
+      endProgress: 3080,
+      speedMultiplier: 1.25,
+    },
+  ],
+  collectables: [
+    collectable('collectable:glowfern-one', 'Glowfern sparkle', 520, 45, 58),
+    collectable('collectable:glowfern-two', 'Glowfern sparkle', 960, 124, 62),
+    collectable('collectable:glowfern-three', 'Glowfern sparkle', 1420, 44, 60),
+    collectable('collectable:glowfern-four', 'Glowfern sparkle', 1760, 132, 63),
+    collectable('collectable:glowfern-five', 'Glowfern sparkle', 2200, 42, 60),
+    collectable('collectable:glowfern-six', 'Glowfern sparkle', 2670, 138, 63),
+    collectable('collectable:glowfern-seven', 'Glowfern sparkle', 2980, 44, 60),
+    collectable('collectable:glowfern-eight', 'Glowfern sparkle', 3310, 130, 63),
   ],
 } as const satisfies RaceCourseDefinition;
 

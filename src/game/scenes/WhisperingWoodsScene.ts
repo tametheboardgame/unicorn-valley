@@ -20,7 +20,11 @@ import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMov
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { worldDepthForY } from '../world/WorldDepth';
-import { WHISPERING_WOODS_LOCATION_ID, WHISPERING_WOODS_MAP } from '../world/WhisperingWoodsMap';
+import {
+  WHISPERING_WOODS_LOCATION_ID,
+  WHISPERING_WOODS_MAP,
+  WOODS_CUP_LAYOUT,
+} from '../world/WhisperingWoodsMap';
 
 const COLLISION_TEXTURE_KEY = 'whispering-woods-collision-pixel';
 const PLAYER_TEXTURE_KEY = 'player-unicorn-whispering-woods';
@@ -134,6 +138,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     this.add.circle(1900, 1540, 760, 0x254b44, 0.3).setDepth(1);
     this.add.circle(2860, 790, 660, 0x3f705c, 0.32).setDepth(1);
     this.createPaths();
+    this.createMooncapRacePaths();
     this.createTrees();
     this.createMooncaps();
     this.createGlowfernArch();
@@ -163,6 +168,32 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     path.lineTo(2340, 1320);
     path.lineTo(2810, 1590);
     path.strokePath();
+  }
+
+  private createMooncapRacePaths(): void {
+    const { sign, board, mooncap, hollow, glowfern, lantern } = WOODS_CUP_LAYOUT;
+    const paths = this.add.graphics().setDepth(3);
+    paths.fillStyle(0x9a9670, 0.25).fillEllipse(1450, 760, 1080, 660);
+    for (const gate of [mooncap, hollow, glowfern, lantern]) {
+      paths.lineStyle(46, 0x8a765a, 0.84).lineBetween(board.x, board.y + 37, gate.x, gate.y + 40);
+      paths
+        .fillStyle(0xc5b080, 0.58)
+        .fillEllipse(gate.x, gate.y + 65, 204, 87)
+        .lineStyle(3, 0xe2cc91, 0.65)
+        .strokeEllipse(gate.x, gate.y + 65, 204, 87);
+    }
+    const marker = this.add
+      .text(sign.x, sign.y - 26, '↑  Mooncap Grove Races', {
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '17px',
+        fontStyle: 'bold',
+        color: '#fff5d9',
+        backgroundColor: '#405948',
+        padding: { x: 10, y: 5 },
+      })
+      .setOrigin(0.5)
+      .setName('woods-cup-wayfinding');
+    marker.setDepth(worldDepthForY(sign.y, 0.2));
   }
 
   private createTrees(): void {

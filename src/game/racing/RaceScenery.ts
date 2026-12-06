@@ -5,7 +5,9 @@ import {
   GROTTO_GLOW_SPRINT_RACE_ID,
 } from '../../content/r5RaceIds';
 import {
+  GLOWFERN_SPRINT_RACE_ID,
   MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
@@ -104,6 +106,30 @@ const COURSES: Readonly<Record<string, RaceScenery>> = {
     track: 0x9b856c,
     rim: 0xd4b994,
     accent: 0xc9ade9,
+    landmark: 'pine',
+  },
+  [MOSSY_HOLLOW_DASH_RACE_ID]: {
+    sky: 0xbee1cb,
+    haze: 0xe4f1bd,
+    light: 0xffeab4,
+    distant: 0x6f9a74,
+    near: 0x88af75,
+    verge: 0x5e8a58,
+    track: 0xab916c,
+    rim: 0xe7ca8c,
+    accent: 0xd6ba78,
+    landmark: 'pine',
+  },
+  [GLOWFERN_SPRINT_RACE_ID]: {
+    sky: 0x627a95,
+    haze: 0x86aeb5,
+    light: 0xffedb1,
+    distant: 0x436e78,
+    near: 0x5e9589,
+    verge: 0x457b71,
+    track: 0x9ca899,
+    rim: 0xc6efce,
+    accent: 0xb2f1db,
     landmark: 'pine',
   },
   [SHORELINE_SURGE_RACE_ID]: {

@@ -1,5 +1,9 @@
 import { BROOK_BRIDGE_RUN_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
-import { RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
+import {
+  GLOWFERN_SPRINT_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
+  RIDER_TRAIL_EVENTS,
+} from '../../content/r65RaceExpansion';
 import type { SceneKey } from '../scenes/SceneManifest';
 
 export const MINI_GAME_IDS = {
@@ -87,6 +91,8 @@ export const MINI_GAME_CATALOGUE = [
       })),
       { id: GROTTO_GLOW_SPRINT_RACE_ID, title: 'Grotto Glow Sprint', justGamesVisible: true },
       { id: BROOK_BRIDGE_RUN_RACE_ID, title: 'Brook Bridge Run', justGamesVisible: true },
+      { id: MOSSY_HOLLOW_DASH_RACE_ID, title: 'Mossy Hollow Dash', justGamesVisible: true },
+      { id: GLOWFERN_SPRINT_RACE_ID, title: 'Glowfern Sprint', justGamesVisible: true },
     ],
     justGames: { visible: true, availability: 'always' },
     world: { placement: 'placed' },

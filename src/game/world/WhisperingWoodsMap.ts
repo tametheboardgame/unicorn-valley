@@ -3,6 +3,15 @@ import type { CollisionRectangle, MapPoint } from './MapTraversal';
 
 export const WHISPERING_WOODS_LOCATION_ID = 'location:whispering-woods';
 
+export const WOODS_CUP_LAYOUT = {
+  sign: { x: 1210, y: 965 },
+  board: { x: 1280, y: 790 },
+  mooncap: { x: 1500, y: 560 },
+  hollow: { x: 915, y: 565 },
+  glowfern: { x: 1870, y: 535 },
+  lantern: { x: 1710, y: 965 },
+} as const;
+
 export interface WoodsEntrance {
   id: string;
   label: string;

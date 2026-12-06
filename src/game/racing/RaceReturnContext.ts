@@ -5,10 +5,17 @@ import {
   CRYSTAL_CASCADE_RACE_ID,
   GROTTO_GLOW_SPRINT_RACE_ID,
 } from '../../content/r5RaceIds';
-import { PETAL_PARADE_RACE_ID } from '../../content/r65RaceExpansion';
+import {
+  GLOWFERN_SPRINT_RACE_ID,
+  MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
+  PETAL_PARADE_RACE_ID,
+} from '../../content/r65RaceExpansion';
 import { CRYSTAL_CUP_HUB_LAYOUT, setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
 import type { MapPoint } from '../world/MapTraversal';
 import { RAINBOW_RUN_HUB_LAYOUT, setRainbowRunHubPlayerSpawn } from '../world/RainbowRunHubMap';
+import { setWhisperingWoodsPlayerSpawn, WOODS_CUP_LAYOUT } from '../world/WhisperingWoodsMap';
+import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { RIDER_CUP_EVENT_IDS } from './RaceHubCups';
 
 export const RACE_RETURN_SCENE_REGISTRY_KEY = 'race-return-scene';
@@ -77,7 +84,7 @@ export function raceReturnLabel(sceneKey: RaceReturnSceneKey): string {
 const meadow = RAINBOW_RUN_HUB_LAYOUT;
 const crystal = CRYSTAL_CUP_HUB_LAYOUT;
 
-type RaceHubSceneKey = 'RainbowRunEntryScene' | 'CrystalCupEntryScene';
+type RaceHubSceneKey = 'RainbowRunEntryScene' | 'CrystalCupEntryScene' | 'WhisperingWoodsScene';
 
 const HUB_GATES: Partial<
   Record<string, { scene: RaceHubSceneKey; point: MapPoint; offset?: number }>
@@ -111,6 +118,26 @@ const HUB_GATES: Partial<
     scene: 'CrystalCupEntryScene',
     point: crystal.regionalRaceGates.lantern,
   },
+  [MOONCAP_TRAIL_RACE_ID]: {
+    scene: 'WhisperingWoodsScene',
+    point: WOODS_CUP_LAYOUT.mooncap,
+    offset: 160,
+  },
+  [MOSSY_HOLLOW_DASH_RACE_ID]: {
+    scene: 'WhisperingWoodsScene',
+    point: WOODS_CUP_LAYOUT.hollow,
+    offset: 95,
+  },
+  [GLOWFERN_SPRINT_RACE_ID]: {
+    scene: 'WhisperingWoodsScene',
+    point: WOODS_CUP_LAYOUT.glowfern,
+    offset: 95,
+  },
+  [RIDER_CUP_EVENT_IDS.woods]: {
+    scene: 'WhisperingWoodsScene',
+    point: WOODS_CUP_LAYOUT.lantern,
+    offset: 95,
+  },
 };
 
 export function getRaceHubReturnScene(
@@ -124,6 +151,9 @@ export function setRaceGateReturnSpawn(courseId: string, destination: string): v
   const gate = HUB_GATES[courseId];
   if (!gate || gate.scene !== destination) return;
   const position = { x: gate.point.x, y: gate.point.y + (gate.offset ?? 76) };
-  if (destination === 'RainbowRunEntryScene') setRainbowRunHubPlayerSpawn(position);
+  if (gate.scene === 'WhisperingWoodsScene') {
+    setWhisperingWoodsPlayerSpawn(position);
+    setWorldArrivalFacing(gate.scene, 'left');
+  } else if (gate.scene === 'RainbowRunEntryScene') setRainbowRunHubPlayerSpawn(position);
   else setCrystalCupHubPlayerSpawn(position);
 }

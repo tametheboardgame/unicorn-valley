@@ -15,18 +15,15 @@ test_impact_scope: Woods Cup launch, score compatibility, Crystal race replaceme
 
 The approved completion roadmap starts regional racing at Mooncap Grove. Use the shared exploration and race controls, existing Cup board and course IDs. Preserve the native touch targets, adventure appearance, personal bests, original pennant and trophies already awarded. Maintain the Meadow qualification for Crystal.
 
-## First implementation
+## Playable draft
 
-- The board at Mooncap Grove launches the original Mooncap Trail in Adventure. The race returns the player to Whispering Woods. The board reads Mooncap's existing saved Crystal-stage scores under their original keys and displays them in Woods standings. Crystal standings use the new roster.
-- Brook Bridge Run replaces the Mooncap gate in Crystal. It uses the side-on race engine, two bridge spans, its own hurdles, seven sparkles, two boost zones and its own ribbons. It appears in the shared Just Games catalogue with practice isolation.
-- The Woods roster is a draft with one playable event. Cup completion requires four scored events. Add two woodland courses and the forward-view lantern trail before asking for full Cup acceptance.
+- Follow the sign off the main path to the outdoor Mooncap Grove raceway. The Cup board and all four arches use the existing race entry contracts. Each race returns to its own arch.
+- Mooncap Trail keeps its race ID, time and original Cup score keys. Mossy Hollow Dash is a brighter run over woodland roots. Glowfern Sprint is a faster route through the glowferns. Firefly Lantern Trail uses the shared forward-riding controls on a five-obstacle course with six sparkles. The Woods Cup uses the existing standings, score persistence and podium celebration.
+- Brook Bridge Run fills Mooncap's previous Crystal slot. The two bridges, seven sparkles and its own ribbons use the side-on engine. The existing Meadow qualifications, Crystal trophies and original Valley Racing Pennant remain valid.
+- All events use the canonical Adventure and Just Games variants. The world adapter passes the course ID to the race session and RaceScene selects it on arrival. This keeps the authored side-on layouts out of the title and first-playable download.
 
-## Draft evidence
+## Draft evidence and next gate
 
-Initial local validation passed 924 unit tests, TypeScript, formatting, the architecture and project-state checks, the production build, the startup performance budget and the static asset smoke. The first Chromium journey opens the Woods board, races Mooncap Trail and reads the saved stage after returning. The remaining race and tablet journeys apply before completion.
-
-## Continue from this checkpoint
-
-- Revalidate the Woods clues in PR #352 independently. Review raceway paths, landscaping and an unassisted approach to the Cup board on a physical tablet.
-- Build the other three events, register them in the shared catalogue and prove that the outdoor board links every gate, updates after a finish and retains the correct results after reload. Verify finishing fourth and winning in different replays. Confirm a returning player's legacy Mooncap result transfers to the Cup and their Crystal trophy remains in the bag.
-- Qualify and request a merge decision after the complete Cup has passed its preview gate. The Beach layout and transport frontage are the next area package.
+- The 926-unit suite, type checks and production build passed. The first-playable graph is 558.2 KiB gzip against the 560 KiB budget. Nine targeted Chromium checks cover course themes, all four Woods events, the Crystal gate and its replacement race, and touch steering and Duck. The landscape tablet scenario uses touch inputs to collect all six Firefly Lantern sparkles, wins the Cup, returns to the correct arch and verifies the saved podium after reload.
+- Review the first walk to the raceway, event signs and tablet difficulty with the owner on the reference device. The physical playtest and required exact-head qualification govern any merge or production release.
+- The independent quest and Beach work can be validated against this draft without changing its boundaries. The Beach layout reserves the raceway beside Skipper.

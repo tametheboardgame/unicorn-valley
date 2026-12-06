@@ -18,6 +18,7 @@ const TUTORIAL_POINTS = [5, 3, 0, 0] as const;
 const TRAIL_RIVAL_POINTS = {
   meadow: [2, 1, 1],
   crystal: [4, 3, 2],
+  woods: [4, 2, 2],
 } as const;
 
 function scoreKey(series: RaceHubCup, courseId: string, racerId: string): string {

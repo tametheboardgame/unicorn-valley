@@ -9,12 +9,14 @@ import {
 import {
   BROOK_BRIDGE_RUN_FINISHER_ITEM_ID,
   BROOK_BRIDGE_RUN_PODIUM_ITEM_ID,
+  GLOWFERN_SPRINT_RACE_ID,
   GROTTO_GLOW_SPRINT_FINISHER_ITEM_ID,
   GROTTO_GLOW_SPRINT_PODIUM_ITEM_ID,
   MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID,
   MOONCAP_TRAIL_PODIUM_ROSETTE_ITEM_ID,
   MOONCAP_TRAIL_RACE_ID,
   MOONCAP_TRAIL_RIBBONS_DISCOVERY_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   RAINBOW_CUP_COMPLETE_FLAG,
   RAINBOW_CUP_DISCOVERY_ID,
@@ -32,7 +34,7 @@ import { getRaceShortcut } from './RaceShortcut';
 import { getRainbowCupEventStates } from './RainbowCup';
 
 describe('R6.5-WP12 race expansion', () => {
-  it('exposes the seven regular courses while keeping Nova tutorial-only', () => {
+  it('exposes the nine regular courses while keeping Nova tutorial-only', () => {
     expect(REGULAR_RACE_COURSES.map(({ id }) => id)).toEqual([
       SUNRISE_SPRINT_RACE_ID,
       CRYSTAL_CASCADE_RACE_ID,
@@ -41,6 +43,8 @@ describe('R6.5-WP12 race expansion', () => {
       SHORELINE_SURGE_RACE_ID,
       GROTTO_GLOW_SPRINT_RACE_ID,
       BROOK_BRIDGE_RUN_RACE_ID,
+      MOSSY_HOLLOW_DASH_RACE_ID,
+      GLOWFERN_SPRINT_RACE_ID,
     ]);
   });
 
@@ -167,7 +171,7 @@ describe('R6.5-WP12 race expansion', () => {
   it('shows useful Cup readiness and lock clues from existing progression state', () => {
     const save = createDefaultSave();
     const events = getRainbowCupEventStates(save);
-    expect(events).toHaveLength(7);
+    expect(events).toHaveLength(9);
     expect(events.find(({ courseId }) => courseId === BROOK_BRIDGE_RUN_RACE_ID)).toMatchObject({
       unlocked: false,
       clue: expect.stringContaining('Finish Sunrise Sprint and Petal Parade'),

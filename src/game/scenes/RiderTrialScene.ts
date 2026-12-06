@@ -15,7 +15,7 @@ import {
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
-import { RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
+import { getRiderTrailKey, RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
 import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import { getRainbowCupPoints, recordCupTrail } from '../racing/RainbowCupPoints';
@@ -39,6 +39,7 @@ import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { createUiText } from '../ui/UiPrimitives';
 import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
+import { WHISPERING_WOODS_LOCATION_ID } from '../world/WhisperingWoodsMap';
 
 const HORIZON = 235;
 const LOOKAHEAD = 640;
@@ -67,7 +68,14 @@ const SECONDARY_RESULT_STYLE: RiderButtonStyle = {
 const COLOURS = {
   meadow: { sky: 0x9de1e9, far: 0x7fbea6, verge: 0x85bf85, road: 0xc8a873, post: 0x78d6c7 },
   crystal: { sky: 0x536394, far: 0x6b87ad, verge: 0x47597e, road: 0x819bb9, post: 0xbcecff },
+  woods: { sky: 0x3e5670, far: 0x4c7b76, verge: 0x3a6159, road: 0x9d8b76, post: 0x9fdcb2 },
 } as const;
+
+const TRAIL_CHECKPOINTS: Record<RiderTrailKey, string> = {
+  meadow: RAINBOW_RUN_HUB_LOCATION_ID,
+  crystal: CRYSTAL_CUP_HUB_LOCATION_ID,
+  woods: WHISPERING_WOODS_LOCATION_ID,
+};
 function project(distance: number, lane: number): { x: number; y: number; scale: number } {
   const proximity = Phaser.Math.Clamp(1 - distance / LOOKAHEAD, 0, 1);
   const perspective = proximity ** 2;
@@ -130,19 +138,27 @@ export class RiderTrialScene extends Phaser.Scene {
     this.data.set(RACE_MUSIC_ACTIVE, false);
     const session = readMiniGameSession(entry);
     this.session = session?.gameId === MINI_GAME_IDS.rainbowRunRacing ? session : null;
-    this.trailKey = (
-      this.session
-        ? this.session.variantId === RIDER_CUP_EVENT_IDS.crystal
-        : new URLSearchParams(globalThis.location.search).get('trail') === 'crystal'
-    )
-      ? 'crystal'
-      : 'meadow';
+    const variantId = this.session
+      ? this.session.variantId
+      : `rider-trial:${new URLSearchParams(globalThis.location.search).get('trail')}`;
+    this.trailKey = getRiderTrailKey(variantId) ?? 'meadow';
     this.touchControls = browserHasRaceTouchCapability() ? new RiderTrailTouchControls() : null;
     const colours = COLOURS[this.trailKey];
     this.cameras.main.setBackgroundColor(colours.sky);
     this.add.circle(944, 119, 52, 0xffe7b2, 0.92);
     this.add.ellipse(245, HORIZON + 4, 760, 240, colours.far, 0.81);
     this.add.ellipse(1080, HORIZON + 8, 810, 257, colours.far, 0.9);
+    if (this.trailKey === 'woods') {
+      const trees = this.add.graphics();
+      for (let index = 0; index < 10; index += 1) {
+        const offset = 74 + index * 48;
+        const peak = 132 - ((index * 41) % 103);
+        for (const x of [CENTRE - offset, CENTRE + offset]) {
+          trees.fillStyle(index % 2 ? 0x365b59 : 0x30534e);
+          trees.fillTriangle(x, peak, x - 32, HORIZON + 15, x + 32, HORIZON + 15);
+        }
+      }
+    }
     this.track = this.add.graphics();
     const { save } = getBrowserSaveService().loadWithResult({ repairStorage: false });
     const appearance = save
@@ -303,7 +319,9 @@ export class RiderTrialScene extends Phaser.Scene {
   private get returnAction(): RiderTrailAction {
     const label =
       this.session?.source === 'world'
-        ? 'Back to Race Hub'
+        ? this.trailKey === 'woods'
+          ? 'Back to Woods'
+          : 'Back to Race Hub'
         : this.session?.source === 'just-games'
           ? 'Back to Just Games'
           : 'Back to Home';
@@ -318,9 +336,7 @@ export class RiderTrialScene extends Phaser.Scene {
     if (this.session.source === 'world') {
       if (this.notice?.name === 'rider-save-error') {
         const checkpoint = getBrowserSaveService().loadWithResult({ repairStorage: false });
-        const hubLocation =
-          this.trailKey === 'crystal' ? CRYSTAL_CUP_HUB_LOCATION_ID : RAINBOW_RUN_HUB_LOCATION_ID;
-        if (checkpoint.save?.profile.currentLocationId !== hubLocation) {
+        if (checkpoint.save?.profile.currentLocationId !== TRAIL_CHECKPOINTS[this.trailKey]) {
           this.scene.start('TitleScene');
           return;
         }
@@ -547,6 +563,15 @@ export class RiderTrialScene extends Phaser.Scene {
       for (const lane of [-1.62, 1.62]) {
         const { x, y, scale } = project(distance, lane);
         track.fillStyle(colours.post, 0.9).fillEllipse(x, y - 15 * scale, 11 * scale, 33 * scale);
+        if (
+          this.trailKey === 'woods' &&
+          Math.round((distance + this.run.distance) / 72) % 3 === 0
+        ) {
+          track.fillStyle(0xffda82, 0.23).fillCircle(x, y - 36 * scale, 30 * scale);
+          track
+            .fillStyle(0xffe69e)
+            .fillRoundedRect(x - 6 * scale, y - 46 * scale, 12 * scale, 20 * scale, 3 * scale);
+        }
       }
       for (const lane of [-0.5, 0.5]) {
         const near = project(distance, lane);
