@@ -7,11 +7,7 @@ import {
   colourValue,
   type UnicornAppearance,
 } from './UnicornAppearance';
-import {
-  PAINTED_PROFILE_ATLAS_KEY,
-  PAINTED_TRAIL_BODY_KEY,
-  PAINTED_UNICORN_ATLAS_KEY,
-} from './PaintedUnicornRuntime';
+import { PAINTED_PROFILE_ATLAS_KEY, PAINTED_UNICORN_ATLAS_KEY } from './PaintedUnicornRuntime';
 import atlas from './PaintedUnicornAtlas.json';
 import type { UnicornAppearancePalette, UnicornComponent } from './UnicornAppearanceRenderer';
 import {
@@ -22,7 +18,7 @@ import {
 
 type Part = keyof typeof atlas;
 type SidePose = 'idle' | 'walk-a' | 'walk-b' | 'gallop-a' | 'gallop-b' | 'jump';
-type View = SidePose | 'rear';
+type View = SidePose | 'rear' | 'rear-mane';
 type ProfileDetail = 'glasses' | 'crown';
 type Point = readonly [number, number];
 type PaintedRole = 'baker' | 'monocle';
@@ -33,8 +29,12 @@ interface PaintedDetails {
 
 const WIDTH = 244;
 const HEIGHT = 202;
-const TRAIL_HOOF_Y = 194;
-export const PAINTED_TRAIL_HOOF_ORIGIN = TRAIL_HOOF_Y / HEIGHT;
+const TRAIL_HEIGHT = 240;
+const TRAIL_BODY_PIVOT = 107;
+const TRAIL_MANE_PIVOT = 66;
+export const PAINTED_TRAIL_BODY_ORIGIN = TRAIL_BODY_PIVOT / TRAIL_HEIGHT;
+export const PAINTED_TRAIL_MANE_ORIGIN = TRAIL_MANE_PIVOT / TRAIL_HEIGHT;
+export const PAINTED_TRAIL_MANE_OFFSET = TRAIL_MANE_PIVOT - TRAIL_BODY_PIVOT;
 const PROFILE_DETAILS = { glasses: [2, 2, 194, 69], crown: [200, 2, 128, 72] } as const;
 const LENS_CENTRES = {
   idle: [164.6, 65.1],
@@ -140,7 +140,6 @@ function createTintedPart(
   layer: 'body' | 'hair',
   colour: number,
   eyeColour?: number,
-  bounds = rect(part),
 ): HTMLCanvasElement {
   let cache = atlasTints.get(source);
   if (!cache) {
@@ -151,7 +150,7 @@ function createTintedPart(
   const cached = cache.tinted.get(key);
   if (cached) return cached;
 
-  const [x, y, width, height] = bounds;
+  const [x, y, width, height] = rect(part);
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -262,39 +261,47 @@ function paint(
   };
 
   const left = (ctx.canvas.width - WIDTH * scale) / 2;
-  const top = (ctx.canvas.height - HEIGHT * scale) / 2;
+  const trail = view === 'rear' || view === 'rear-mane';
+  const height = trail ? TRAIL_HEIGHT : HEIGHT;
+  const top = (ctx.canvas.height - height * scale) / 2;
   ctx.save();
   ctx.setTransform(scale, 0, 0, scale, left, top);
-  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+  ctx.clearRect(0, 0, WIDTH, height);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
   if (view === 'rear') {
-    const fullBody = getAtlasSource(scene, PAINTED_TRAIL_BODY_KEY);
-    if (!fullBody) {
-      ctx.restore();
-      return null;
-    }
-    const body = createTintedPart(fullBody, 'rear', 'body', coat, undefined, [
+    const body = createTintedPart(source, 'rear', 'body', coat);
+    part(horn, 112 - hornWidth * 0.25, 66 - hornHeight, hornWidth, hornHeight);
+    // Keep the head and neck at their original proportions. Extend the shoulder
+    // artwork beyond the camera edge, including at the peak of a jump.
+    const shoulderY = 230;
+    const neckHeight = Math.round((159 * shoulderY) / body.height);
+    const shoulderTop = 30 + neckHeight;
+    ctx.drawImage(body, 0, 0, body.width, shoulderY, 61, 30, 122, neckHeight);
+    ctx.drawImage(
+      body,
       0,
-      0,
-      fullBody.width,
-      fullBody.height,
-    ]);
-    const hair = createTintedPart(source, mane.part, 'hair', maneColour);
-    const tail = TAILS[appearance.tailStyle];
-    const tailArt = createTintedPart(source, tail.part, 'hair', tailColour);
-    const rearHornHeight = hornHeight * 0.72;
-    part(horn, 116 - hornWidth * 0.27, 42 - rearHornHeight, hornWidth * 0.72, rearHornHeight);
-    ctx.drawImage(body, 75, 20, 94, TRAIL_HOOF_Y - 20);
-    paintMark(ctx, appearance.marking, appearance.markingColour, [145, 123]);
-    ctx.drawImage(tailArt, 122 - tail.width * 0.4, 111, tail.width * 0.66, tail.height * 0.79);
+      shoulderY,
+      body.width,
+      body.height - shoulderY,
+      61,
+      shoulderTop,
+      122,
+      TRAIL_HEIGHT - shoulderTop,
+    );
     if (accessory === 'scarf' || accessory === 'ribbon' || accessory === 'bell') {
-      paintNeckband(ctx, accessory, 107, 78, 29);
+      paintNeckband(ctx, accessory, 102, 135, 39);
     }
-    ctx.drawImage(hair, 128 - mane.width * 0.58, 41, mane.width * 0.72, mane.height * 0.77);
-    if (accessory === 'flower' || accessory === 'bow') part(accessory, 122, 43, 19, 16);
-    if (accessory === 'crown') part('crown', 106, 35, 31, 17);
+    ctx.restore();
+    return null;
+  }
+
+  if (view === 'rear-mane') {
+    const hair = createTintedPart(source, mane.part, 'hair', maneColour);
+    ctx.drawImage(hair, 127 - mane.width * 0.87, 61, mane.width * 1.12, mane.height * 1.18);
+    if (accessory === 'flower' || accessory === 'bow') part(accessory, 119, 63, 26, 21);
+    if (accessory === 'crown') part('crown', 103, 53, 36, 21);
     ctx.restore();
     return null;
   }
@@ -584,7 +591,8 @@ export function paintUnicornTexture(
   scale = 1,
 ): void {
   const existing = scene.textures.exists(key) ? scene.textures.get(key) : null;
-  const texture = existing ?? scene.textures.createCanvas(key, WIDTH * scale, HEIGHT * scale);
+  const height = view === 'rear' || view === 'rear-mane' ? TRAIL_HEIGHT : HEIGHT;
+  const texture = existing ?? scene.textures.createCanvas(key, WIDTH * scale, height * scale);
   const canvas = texture as Phaser.Textures.CanvasTexture | null;
   if (canvas) refreshPaintedTexture(scene, canvas, appearance, view, scale, {});
 }
