@@ -61,6 +61,7 @@ interface DiagnosticObject {
 
 interface DiagnosticScene {
   key: string;
+  camera: { scrollY: number };
   objects: DiagnosticObject[];
   state?: { raceStarted?: boolean };
 }
@@ -187,6 +188,14 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   expect(hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade')).toBe(true);
 
   await startScene(page, WOODS);
+  await waitForNamedObject(page, WOODS, 'woods-cup-door:sign');
+  const { objects: woodsObjects } = await sceneSnapshot(page, WOODS);
+  const sign = woodsObjects.find(({ name }) => name === 'woods-cup-door:sign');
+  expect((sign?.y ?? 0) + 37 / 2).toBeLessThan(WOODS_CUP_DOOR.position.y - 151);
+  await movePlayer(page, WOODS, WOODS_CUP_DOOR.position.x + 150, WOODS_CUP_DOOR.position.y + 70);
+  await expect
+    .poll(async () => (sign?.y ?? 0) - (await sceneSnapshot(page, WOODS)).camera.scrollY - 37 / 2)
+    .toBeGreaterThan(95);
   await enterWoodsRaceHub(page);
   for (const entry of [
     'mooncap-trail',
@@ -196,6 +205,22 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
     'woods-cup',
   ]) {
     await waitForNamedObject(page, WOODS_HUB, `r6.5-wp12-race-entry:${entry}`);
+  }
+
+  const { plinth, boardApproach } = WOODS_CUP_LAYOUT;
+  const plinthFront = plinth.y + plinth.height / 2;
+  await movePlayer(page, WOODS_HUB, boardApproach.x, boardApproach.y);
+  const hubPlayerY = async () =>
+    (await sceneSnapshot(page, WOODS_HUB)).objects.find(
+      ({ name }) => name === 'world-player-unicorn',
+    )?.y ?? 0;
+  await page.keyboard.down('ArrowUp');
+  try {
+    await expect.poll(hubPlayerY).toBeLessThan(boardApproach.y - 10);
+    await expect.poll(hubPlayerY, { timeout: 1800 }).toBeLessThanOrEqual(plinthFront + 28);
+    await expect.poll(hubPlayerY).toBeGreaterThanOrEqual(plinthFront);
+  } finally {
+    await page.keyboard.up('ArrowUp');
   }
 
   await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.exit, 'Whispering Woods');
@@ -260,10 +285,27 @@ test('WP12 Mooncap Trail visibly exposes its Root Hop shortcut route', async ({ 
   expect(race.objects.some(({ text }) => text?.includes('Jump into the glowing route'))).toBe(true);
 });
 
-test('Nova uses her full-size racing sprite in every regular race', async ({ page }) => {
-  // All five real countdowns must complete on slow renderers before checking the gallop frames.
+test('the whole cast keeps the same full-size racing frames across side-on courses', async ({
+  page,
+}) => {
   test.setTimeout(90_000);
   await waitForDiagnostics(page);
+
+  const expectFullSize = ({ objects }: DiagnosticScene, racerCount: number, name: string) => {
+    const racers = objects.filter(
+      ({ name }) =>
+        name === 'race-player-unicorn' ||
+        name === 'nova-modern-racer' ||
+        name.startsWith('race-racer:'),
+    );
+    expect(racers, name).toHaveLength(racerCount);
+    for (const racer of racers) {
+      expect(racer, `${name} / ${racer.name}`).toMatchObject({
+        displayWidth: 168,
+        displayHeight: 136,
+      });
+    }
+  };
 
   for (const { id, name } of REGULAR_RACE_COURSES) {
     await startRace(page, id, name);
@@ -272,7 +314,6 @@ test('Nova uses her full-size racing sprite in every regular race', async ({ pag
       const { objects } = await sceneSnapshot(page, 'RaceScene');
       return {
         nova: objects.find(({ name }) => name === 'nova-modern-racer'),
-        player: objects.find(({ name }) => name === 'race-player-unicorn'),
         label: objects.find(({ name }) => name === 'nova-race-name'),
       };
     };
@@ -283,16 +324,11 @@ test('Nova uses her full-size racing sprite in every regular race', async ({ pag
     await expect
       .poll(async () => (await getRacers()).nova?.textureKey, { message: name })
       .toMatch(/^painted-racer:nova--gallop-[ab]$/);
-    const { nova, player } = await getRacers();
-    expect(nova?.displayWidth, name).toBe(idle.nova?.displayWidth);
-    expect(nova?.displayHeight, name).toBe(idle.nova?.displayHeight);
-    const widthRatio = (nova?.displayWidth ?? 0) / (player?.displayWidth ?? 0);
-    const heightRatio = (nova?.displayHeight ?? 0) / (player?.displayHeight ?? 0);
-    for (const ratio of [widthRatio, heightRatio]) {
-      expect(ratio, name).toBeGreaterThanOrEqual(0.95);
-      expect(ratio, name).toBeLessThanOrEqual(1.06);
-    }
+    expectFullSize(await sceneSnapshot(page, 'RaceScene'), 4, name);
   }
+  await startScene(page, 'NovaTutorialRaceScene');
+  await waitForNamedObject(page, 'NovaTutorialRaceScene', 'race-player-unicorn');
+  expectFullSize(await sceneSnapshot(page, 'NovaTutorialRaceScene'), 2, "Nova's First Run");
 });
 
 test.describe('the Meadow Cup on a touch tablet', () => {
@@ -444,7 +480,7 @@ test('the Woods Cup launches Mooncap Trail and shows the result after returning'
   test.setTimeout(75_000);
   await page.goto('/?scene=woods&diagnostics=1');
   await enterWoodsRaceHub(page);
-  await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.board, 'Whispering Woods Cup');
+  await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.boardApproach, 'Whispering Woods Cup');
   await waitForNamedObject(page, WOODS_HUB, 'r6.5-wp12-rainbow-cup-overlay');
   await clickNamedObject(page, WOODS_HUB, `rainbow-cup-race:${MOONCAP_TRAIL_RACE_ID}`);
   await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${MOONCAP_TRAIL_RACE_ID}`);
@@ -460,7 +496,7 @@ test('the Woods Cup launches Mooncap Trail and shows the result after returning'
   expect(saved.collections.discoveryIds).toContain(WHISPERING_WOODS_REGION_DISCOVERY_ID);
   expect(saved.activities.racesById[MOONCAP_TRAIL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
   expect(saved.inventory.itemQuantities[MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID]).toBe(1);
-  await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.board, 'Whispering Woods Cup');
+  await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.boardApproach, 'Whispering Woods Cup');
   await waitForNamedObject(page, WOODS_HUB, 'r6.5-wp12-rainbow-cup-overlay');
   const records = (await sceneSnapshot(page, WOODS_HUB)).objects;
   expect(records.some(({ text }) => text?.includes('1 of 4 events scored'))).toBe(true);

@@ -450,17 +450,18 @@ export class RaceScene extends Phaser.Scene {
         this.elapsedMs,
       )
     ) {
+      const { width, height } = RACE_RACER_DISPLAY;
       if (this.runState.stumbleRemaining > 0) {
         this.player.setAngle(Math.sin(time * 0.09) * 10);
-        this.player.setDisplaySize(134, 108);
+        this.player.setDisplaySize(width - 4, height - 4);
       } else if (movement.grounded) {
         const stride = Math.sin(time * 0.03);
         const speedLean = this.speedBurstRemainingMs > 0 ? -3.2 : -0.8;
         this.player.setAngle(stride * 2.8 + speedLean);
-        this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
+        this.player.setDisplaySize(width + 2 + Math.abs(stride) * 4, height - 2 - stride * 3.5);
       } else {
         this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
-        this.player.setDisplaySize(142, 108);
+        this.player.setDisplaySize(width + 4, height - 4);
       }
     }
 
@@ -483,10 +484,7 @@ export class RaceScene extends Phaser.Scene {
           : PLAYER_TEXTURE_KEY;
       const sprite = this.add
         .sprite(COURSE_START_X - 18 - index * 15, COURSE_GROUND_Y + definition.laneOffset, key)
-        .setDisplaySize(
-          isNova ? RACE_RACER_DISPLAY.width : 116,
-          isNova ? RACE_RACER_DISPLAY.height : 94,
-        )
+        .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
         .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
         .setDepth(raceRacerDepth(definition.laneOffset))
         .setName(isNova ? 'nova-modern-racer' : `race-racer:${definition.id}`);
@@ -523,20 +521,18 @@ export class RaceScene extends Phaser.Scene {
       const y = COURSE_GROUND_Y + visual.laneOffset + movement.jumpOffset;
       const stride = Math.sin(time * 0.026 + index * 0.8);
       let angle: number;
-      let width: number;
-      let height: number;
+      let width: number = RACE_RACER_DISPLAY.width;
+      let height: number = RACE_RACER_DISPLAY.height;
       if (racer.run.stumbleRemaining > 0) {
         angle = Math.sin(time * 0.085 + index) * 9;
-        width = 112;
-        height = 90;
+        width -= 4;
+        height -= 4;
       } else if (movement.grounded) {
         angle = stride * 2.4 - 0.6;
-        width = 118 + Math.abs(stride) * 3;
-        height = 92 - stride * 2.5;
+        width += Math.abs(stride) * 3;
+        height -= stride * 2.5;
       } else {
         angle = Phaser.Math.Clamp(movement.verticalVelocity * 0.016, -10, 9);
-        width = 118;
-        height = 92;
       }
 
       if (this.paintedRacers) {

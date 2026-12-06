@@ -7,6 +7,7 @@ export const WHISPERING_WOODS_LOCATION_ID = 'location:whispering-woods';
 export const WOODS_CUP_DOOR = {
   position: { x: 1360, y: 920 },
   returnPoint: { x: 1360, y: 1017 },
+  signHeight: 177,
 } as const;
 
 export interface WoodsEntrance {
@@ -110,7 +111,9 @@ export const WOODS_CUP_HUB_TITLE = 'Mooncap Grove Race Hub';
 
 export const WOODS_CUP_LAYOUT = {
   board: { x: 640, y: 478 },
+  boardApproach: { x: 640, y: 533 },
   trophy: { x: 640, y: 376 },
+  plinth: { id: 'collision:cup-plinth', x: 640, y: 422, width: 204, height: 112 },
   mooncap: { x: 185, y: 344 },
   hollow: { x: 488, y: 344 },
   glowfern: { x: 792, y: 344 },
@@ -136,5 +139,5 @@ export const WOODS_CUP_HUB_MAP: TraversalMapDefinition = {
   height: GAME_HEIGHT,
   margin: 40,
   playerSpawn: hubPlayerSpawn,
-  colliders: [],
+  colliders: [WOODS_CUP_LAYOUT.plinth],
 };

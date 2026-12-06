@@ -133,7 +133,14 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       ),
     );
     this.player.updatePresentation(time);
-    this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
+    const { sprite } = this.player;
+    sprite.setDepth(worldDepthForY(sprite.y, 0.5));
+    const door = WOODS_CUP_DOOR.position;
+    // Leave room above the doorway for its sign as the player approaches from the path.
+    const distanceToDoor = Phaser.Math.Distance.Between(sprite.x, sprite.y, door.x, door.y);
+    const doorFraming = Phaser.Math.Clamp((395 - distanceToDoor) / 170, 0, 1);
+    const lift = Phaser.Math.Clamp(sprite.y - door.y + 18, 0, 130);
+    this.cameras.main.setFollowOffset(0, doorFraming * lift);
     this.tryUnlockDiscoveries();
   }
 
@@ -196,7 +203,9 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     }
     door.fillStyle(0x9c866a).fillRoundedRect(-89, -14, 178, 18, 7);
 
-    const sign = createRacePlate(this, x, y - 76, 250, 37, 'plum', 17).setDepth(door.depth + 1);
+    const sign = createRacePlate(this, x, y - WOODS_CUP_DOOR.signHeight, 250, 37, 'plum', 17)
+      .setName('woods-cup-door:sign')
+      .setDepth(door.depth + 1);
     sign.add(
       this.add
         .text(0, 0, WOODS_CUP_HUB_TITLE, {

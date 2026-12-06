@@ -64,7 +64,7 @@ export const R65_RACE_EXPANSION_ITEMS = [
   {
     id: WOODS_CUP_TROPHY_ITEM_ID,
     name: 'Whispering Woods Cup Trophy',
-    description: 'A golden trophy for finishing first overall in the Whispering Woods Cup.',
+    description: 'A green and gold trophy for finishing first overall in the Whispering Woods Cup.',
     category: 'collectable',
     icon: '🏆',
   },

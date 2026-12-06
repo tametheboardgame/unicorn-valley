@@ -69,6 +69,7 @@ interface RaceEntryDefinition {
   actionLabel: string;
   icon: string;
   position: Point;
+  approachPosition?: Point;
   radius: number;
   courseId?: string;
   cup?: RaceHubCup;
@@ -181,6 +182,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     actionLabel: 'View Cup',
     icon: '🏆',
     position: WOODS_CUP_LAYOUT.board,
+    approachPosition: WOODS_CUP_LAYOUT.boardApproach,
     radius: 126,
     cup: 'woods',
   },
@@ -352,7 +354,9 @@ export class R65RaceExpansionWorldManager {
         'plum',
       )
         .setName(`r6.5-wp12-race-entry:${definition.id}`)
-        .setDepth(WORLD_SORTABLE_DEPTH_FLOOR - 1);
+        .setDepth(
+          definition.cup === 'woods' ? worldDepthForY(y, 0.4) : WORLD_SORTABLE_DEPTH_FLOOR - 1,
+        );
       container.add([
         state.scene.add
           .text(0, -14, definition.label, {
@@ -431,6 +435,9 @@ export class R65RaceExpansionWorldManager {
         actionLabel: unlocked ? definition.actionLabel : 'Check unlock',
         actionKind: unlocked ? 'start' : 'inspect',
         position: definition.position,
+        approachPosition: definition.approachPosition,
+        directArea:
+          definition.cup === 'woods' ? { width: 266, height: 80, offsetY: -32 } : undefined,
         interactionRadius: definition.radius,
         priority: 25,
         visible: () => container.active,

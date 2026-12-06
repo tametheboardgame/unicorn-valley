@@ -1,12 +1,13 @@
 import type Phaser from 'phaser';
-import { createRainbowTrophy } from '../racing/RainbowTrophyArt';
+import { createWoodsTrophy } from '../racing/RainbowTrophyArt';
 import { createRacePlate } from '../racing/RaceInterface';
 import { createUiText } from '../ui/UiPrimitives';
 import { WOODS_CUP_HUB_MAP, WOODS_CUP_LAYOUT } from './WhisperingWoodsMap';
+import { worldDepthForY } from './WorldDepth';
 
 export function createWoodsCupHubArt(scene: Phaser.Scene): void {
   const { width, height } = WOODS_CUP_HUB_MAP;
-  const { board, trophy, exit, mooncap, hollow, glowfern, lantern } = WOODS_CUP_LAYOUT;
+  const { board, trophy, plinth, exit, mooncap, hollow, glowfern, lantern } = WOODS_CUP_LAYOUT;
   const ground = scene.add.graphics().setName('woods-cup-hub:ground');
   ground.fillStyle(0x244744).fillRect(0, 0, width, height);
   ground.fillStyle(0x3d6553).fillEllipse(640, 395, 1220, 655);
@@ -42,12 +43,16 @@ export function createWoodsCupHubArt(scene: Phaser.Scene): void {
     }
   }
 
-  const pedestal = scene.add.graphics().setDepth(2);
-  pedestal.fillStyle(0x273f3d, 0.5).fillEllipse(trophy.x, trophy.y + 29, 192, 34);
-  pedestal.fillStyle(0x789084).fillRoundedRect(trophy.x - 65, trophy.y + 11, 130, 35, 10);
-  pedestal.fillStyle(0x9da98b).fillRoundedRect(trophy.x - 67, trophy.y + 7, 134, 15, 7);
-  createRainbowTrophy(scene, trophy.x, trophy.y - 5, 0.58)
-    .setDepth(3)
+  const front = plinth.y + plinth.height / 2;
+  const left = plinth.x - plinth.width / 2;
+  const pedestal = scene.add.graphics().setDepth(worldDepthForY(front));
+  pedestal.fillStyle(0x273f3d, 0.5).fillEllipse(plinth.x, front - 4, 234, 37);
+  pedestal.fillStyle(0x473a35).fillRoundedRect(left, plinth.y - 43, plinth.width, 97, 22);
+  pedestal.fillStyle(0x775c46).fillRoundedRect(left + 7, plinth.y - 43, plinth.width - 14, 89, 19);
+  pedestal.fillStyle(0xc39e73).fillEllipse(plinth.x, plinth.y - 42, plinth.width, 29);
+  pedestal.lineStyle(2, 0x9b7558).strokeEllipse(plinth.x, plinth.y - 42, 156, 18);
+  createWoodsTrophy(scene, trophy.x, trophy.y - 37, 0.65)
+    .setDepth(worldDepthForY(front, 0.2))
     .setName('woods-cup-hub:trophy');
 
   const exitPlate = createRacePlate(scene, exit.x, exit.y - 41, 222, 39, 'plum', 16)

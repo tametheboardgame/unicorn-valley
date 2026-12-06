@@ -73,3 +73,54 @@ export function createRainbowTrophy(
   );
   return art;
 }
+
+export function createWoodsTrophy(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  scale = 1,
+): Phaser.GameObjects.Graphics {
+  const art = scene.add.graphics({ x, y }).setScale(scale);
+  const outline = 0x35473a;
+  const gold = 0xe6bd76;
+
+  art.fillStyle(outline, 0.24).fillEllipse(0, 65, 134, 15);
+  art.fillStyle(0x49362d).fillRoundedRect(-55, 41, 110, 25, 9);
+  art.fillStyle(0x78573e).fillRoundedRect(-50, 44, 100, 16, 6);
+  art.fillStyle(gold).fillRoundedRect(-23, 48, 46, 9, 4);
+  art.fillStyle(outline).fillRoundedRect(-18, 10, 36, 39, 12);
+  art.fillStyle(0xbd8c50).fillRoundedRect(-13, 13, 26, 34, 10);
+  art.fillStyle(gold).fillRoundedRect(-8, 15, 8, 31, 4);
+
+  for (const side of [-1, 1]) {
+    art.beginPath();
+    art.moveTo(side * 43, 6);
+    art.lineTo(side * 70, -3);
+    art.lineTo(side * 87, -31);
+    art.lineTo(side * 87, -49);
+    art.lineTo(side * 61, -41);
+    art.lineTo(side * 47, -24);
+    art.closePath();
+    art.fillStyle(0x7ba368).fillPath();
+    art.lineStyle(4, outline).strokePath();
+    art.lineStyle(2, 0xe0cd8e).lineBetween(side * 55, -9, side * 78, -39);
+    art.lineBetween(side * 65, -23, side * 65, -35);
+  }
+
+  traceBowlBand(art, -50, 28);
+  art.fillStyle(0x47735b).fillPath();
+  art.lineStyle(4, outline).strokePath();
+  traceBowlBand(art, -50, -24);
+  art.fillStyle(0x699577).fillPath();
+  art.fillStyle(outline).fillEllipse(0, -50, 121, 26);
+  art.fillStyle(gold).fillEllipse(0, -51, 112, 22);
+  art.fillStyle(0x604c35).fillEllipse(0, -50, 93, 12);
+  art.lineStyle(2, 0xffe4ae).strokeEllipse(0, -51, 110, 20);
+
+  art.fillStyle(0x315244).fillCircle(0, -8, 22);
+  art.lineStyle(2, gold).strokeCircle(0, -8, 21);
+  art.fillStyle(0xffdfa0).fillCircle(-3, -8, 15);
+  art.fillStyle(0x315244).fillCircle(4, -13, 12);
+  art.fillStyle(0xfff0bf).fillCircle(8, -12, 3);
+  return art;
+}

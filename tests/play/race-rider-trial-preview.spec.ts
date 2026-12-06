@@ -507,8 +507,8 @@ test.describe('Woods Cup on a tablet', () => {
         page,
         hub,
         'world-player-unicorn',
-        WOODS_CUP_LAYOUT.board.x,
-        WOODS_CUP_LAYOUT.board.y,
+        WOODS_CUP_LAYOUT.boardApproach.x,
+        WOODS_CUP_LAYOUT.boardApproach.y,
       );
       await expect
         .poll(
