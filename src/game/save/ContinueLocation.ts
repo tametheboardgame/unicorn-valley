@@ -1,10 +1,14 @@
+import type { SceneKey } from '../scenes/SceneKeys';
 import { COTTAGE_INTERIOR_LOCATION_ID } from '../world/CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID } from '../world/CrystalBrookMap';
 import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from '../world/SunbeamVillageMap';
-import { WHISPERING_WOODS_LOCATION_ID } from '../world/WhisperingWoodsMap';
+import {
+  WHISPERING_WOODS_LOCATION_ID,
+  WOODS_CUP_HUB_LOCATION_ID,
+} from '../world/WhisperingWoodsMap';
 import { DEFAULT_START_LOCATION_ID, NEW_GAME_START_LOCATION_ID } from './saveSchema';
 import { MOONFLOWER_GLADE_LOCATION_ID } from './saveLocationCheckpoint';
 
@@ -12,7 +16,7 @@ export const STARLIGHT_BEACH_CONTINUE_LOCATION_ID = 'location:starlight-beach';
 
 export interface ContinueDestination {
   locationId: string;
-  sceneKey: string;
+  sceneKey: SceneKey;
   status: string;
   lazyScene: boolean;
 }
@@ -106,6 +110,15 @@ const DESTINATIONS = new Map<string, ContinueDestination>([
       sceneKey: 'WhisperingWoodsScene',
       status: 'Your unicorn is waiting in Whispering Woods.',
       lazyScene: false,
+    },
+  ],
+  [
+    WOODS_CUP_HUB_LOCATION_ID,
+    {
+      locationId: WOODS_CUP_HUB_LOCATION_ID,
+      sceneKey: 'WoodsCupEntryScene',
+      status: 'Your unicorn is waiting at Mooncap Grove Race Hub.',
+      lazyScene: true,
     },
   ],
   [

@@ -39,7 +39,7 @@ import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { createUiText } from '../ui/UiPrimitives';
 import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
-import { WHISPERING_WOODS_LOCATION_ID } from '../world/WhisperingWoodsMap';
+import { WOODS_CUP_HUB_LOCATION_ID } from '../world/WhisperingWoodsMap';
 
 const HORIZON = 235;
 const LOOKAHEAD = 640;
@@ -74,7 +74,7 @@ const COLOURS = {
 const TRAIL_CHECKPOINTS: Record<RiderTrailKey, string> = {
   meadow: RAINBOW_RUN_HUB_LOCATION_ID,
   crystal: CRYSTAL_CUP_HUB_LOCATION_ID,
-  woods: WHISPERING_WOODS_LOCATION_ID,
+  woods: WOODS_CUP_HUB_LOCATION_ID,
 };
 function project(distance: number, lane: number): { x: number; y: number; scale: number } {
   const proximity = Phaser.Math.Clamp(1 - distance / LOOKAHEAD, 0, 1);
@@ -319,9 +319,7 @@ export class RiderTrialScene extends Phaser.Scene {
   private get returnAction(): RiderTrailAction {
     const label =
       this.session?.source === 'world'
-        ? this.trailKey === 'woods'
-          ? 'Back to Woods'
-          : 'Back to Race Hub'
+        ? 'Back to Race Hub'
         : this.session?.source === 'just-games'
           ? 'Back to Just Games'
           : 'Back to Home';

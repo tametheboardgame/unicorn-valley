@@ -6,7 +6,10 @@ import { RAINBOW_MEADOW_LOCATION_ID } from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from '../world/SunbeamVillageMap';
-import { WHISPERING_WOODS_LOCATION_ID } from '../world/WhisperingWoodsMap';
+import {
+  WHISPERING_WOODS_LOCATION_ID,
+  WOODS_CUP_HUB_LOCATION_ID,
+} from '../world/WhisperingWoodsMap';
 import { CONTINUE_LOCATION_IDS, resolveContinueDestination } from './ContinueLocation';
 import { DEFAULT_START_LOCATION_ID, NEW_GAME_START_LOCATION_ID } from './saveSchema';
 import { MOONFLOWER_GLADE_LOCATION_ID } from './saveLocationCheckpoint';
@@ -23,6 +26,7 @@ describe('continue-location contract', () => {
     [CRYSTAL_BROOK_LOCATION_ID, 'CrystalBrookScene'],
     [CRYSTAL_CUP_HUB_LOCATION_ID, 'CrystalCupEntryScene'],
     [WHISPERING_WOODS_LOCATION_ID, 'WhisperingWoodsScene'],
+    [WOODS_CUP_HUB_LOCATION_ID, 'WoodsCupEntryScene'],
     [STARLIGHT_BEACH_LOCATION_ID, 'StarlightBeachScene'],
   ])('restores %s into %s', (locationId, sceneKey) => {
     expect(resolveContinueDestination(locationId).sceneKey).toBe(sceneKey);
@@ -41,6 +45,7 @@ describe('continue-location contract', () => {
         CRYSTAL_BROOK_LOCATION_ID,
         CRYSTAL_CUP_HUB_LOCATION_ID,
         WHISPERING_WOODS_LOCATION_ID,
+        WOODS_CUP_HUB_LOCATION_ID,
         STARLIGHT_BEACH_LOCATION_ID,
       ]),
     );
@@ -52,10 +57,12 @@ describe('continue-location contract', () => {
     );
   });
 
-  it('keeps Starlight Beach and Crystal Cup Raceway lazy-loaded', () => {
+  it('loads the extra race hubs and Starlight Beach on demand', () => {
     for (const locationId of CONTINUE_LOCATION_IDS) {
       expect(resolveContinueDestination(locationId).lazyScene).toBe(
-        locationId === STARLIGHT_BEACH_LOCATION_ID || locationId === CRYSTAL_CUP_HUB_LOCATION_ID,
+        locationId === STARLIGHT_BEACH_LOCATION_ID ||
+          locationId === CRYSTAL_CUP_HUB_LOCATION_ID ||
+          locationId === WOODS_CUP_HUB_LOCATION_ID,
       );
     }
   });

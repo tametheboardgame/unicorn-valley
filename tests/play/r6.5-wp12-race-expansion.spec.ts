@@ -34,13 +34,17 @@ import {
   RAINBOW_RUN_HUB_LOCATION_ID,
 } from '../../src/game/world/RainbowRunHubMap';
 import {
-  WHISPERING_WOODS_LOCATION_ID,
+  WOODS_CUP_DOOR,
+  WOODS_CUP_HUB_LOCATION_ID,
+  WOODS_CUP_HUB_TITLE,
   WOODS_CUP_LAYOUT,
 } from '../../src/game/world/WhisperingWoodsMap';
 import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
 const PETAL_PARADE_RACE_ID = 'race-course:rainbow-meadow-petal-parade';
 const MOONCAP_TRAIL_RACE_ID = 'race-course:whispering-woods-mooncap-trail';
+const WOODS = 'WhisperingWoodsScene';
+const WOODS_HUB = 'WoodsCupEntryScene';
 const SHORELINE_SURGE_RACE_ID = 'race-course:starlight-beach-shoreline-surge';
 
 interface DiagnosticObject {
@@ -182,19 +186,28 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   const hub = await sceneSnapshot(page, 'RainbowRunEntryScene');
   expect(hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade')).toBe(true);
 
-  await startScene(page, 'WhisperingWoodsScene');
-  await page.waitForFunction(() => {
-    const diagnostics = (
-      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-    ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    const woods = diagnostics?.snapshot().scenes.find(({ key }) => key === 'WhisperingWoodsScene');
-    return (
-      woods?.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:mooncap-trail') ?? false
-    );
-  });
+  await startScene(page, WOODS);
+  await enterWoodsRaceHub(page);
+  for (const entry of [
+    'mooncap-trail',
+    'mossy-hollow-dash',
+    'glowfern-sprint',
+    'woods-rider-trial',
+    'woods-cup',
+  ]) {
+    await waitForNamedObject(page, WOODS_HUB, `r6.5-wp12-race-entry:${entry}`);
+  }
 
-  // Starlight Beach is intentionally lazy-registered. Exercise the real Woods gateway so this
-  // acceptance check preserves that loading contract rather than forcing the scene into startup.
+  await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.exit, 'Whispering Woods');
+  await waitForNamedObject(page, WOODS, 'world-player-unicorn');
+  const returned = (await sceneSnapshot(page, WOODS)).objects;
+  expect(returned.find(({ name }) => name === 'world-player-unicorn')).toMatchObject(
+    WOODS_CUP_DOOR.returnPoint,
+  );
+  expect(returned.filter(({ name }) => name === 'woods-cup-door')).toHaveLength(1);
+  expect(returned.some(({ name }) => name.startsWith('r6.5-wp12-race-entry:'))).toBe(false);
+
+  // Exercise the physical Woods gateway into the lazy Beach scene.
   await movePlayer(page, 'WhisperingWoodsScene', 3180, 1690);
   await waitForScene(page, 'StarlightBeachScene');
   await page.waitForFunction(() => {
@@ -401,43 +414,55 @@ async function runRegularRaceToFinish(
   }
 }
 
+async function activateAt(
+  page: Page,
+  scene: string,
+  point: { x: number; y: number },
+  label: string,
+): Promise<void> {
+  await movePlayer(page, scene, point.x, point.y);
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, scene)).objects.find(
+          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+        )?.text,
+    )
+    .toBe(label);
+  await page.keyboard.press('KeyE', { delay: 90 });
+}
+
+async function enterWoodsRaceHub(page: Page): Promise<void> {
+  await waitForNamedObject(page, WOODS, 'woods-cup-door');
+  await activateAt(page, WOODS, WOODS_CUP_DOOR.returnPoint, WOODS_CUP_HUB_TITLE);
+  await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
+}
+
 test('the Woods Cup launches Mooncap Trail and shows the result after returning', async ({
   page,
 }) => {
   test.setTimeout(75_000);
-  const woods = 'WhisperingWoodsScene';
   await page.goto('/?scene=woods&diagnostics=1');
-  await waitForNamedObject(page, woods, 'world-player-unicorn');
-  await waitForNamedObject(page, woods, 'r6.5-wp12-race-entry:mooncap-trail');
-  await waitForNamedObject(page, woods, 'r6.5-wp12-race-entry:woods-cup');
-  await movePlayer(page, woods, WOODS_CUP_LAYOUT.board.x, WOODS_CUP_LAYOUT.board.y);
-  await expect
-    .poll(async () => {
-      return (await sceneSnapshot(page, woods)).objects.find(
-        ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
-      )?.text;
-    })
-    .toBe('Whispering Woods Cup');
-  await page.keyboard.press('KeyE', { delay: 120 });
-  await waitForNamedObject(page, woods, 'r6.5-wp12-rainbow-cup-overlay');
-  await clickNamedObject(page, woods, `rainbow-cup-race:${MOONCAP_TRAIL_RACE_ID}`);
+  await enterWoodsRaceHub(page);
+  await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.board, 'Whispering Woods Cup');
+  await waitForNamedObject(page, WOODS_HUB, 'r6.5-wp12-rainbow-cup-overlay');
+  await clickNamedObject(page, WOODS_HUB, `rainbow-cup-race:${MOONCAP_TRAIL_RACE_ID}`);
   await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${MOONCAP_TRAIL_RACE_ID}`);
   await runRegularRaceToFinish(page);
   await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
-  await waitForNamedObject(page, woods, 'world-player-unicorn');
+  await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
 
   const saved = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
     SAVE_STORAGE_KEY,
   );
-  expect(saved.profile.currentLocationId).toBe(WHISPERING_WOODS_LOCATION_ID);
+  expect(saved.profile.currentLocationId).toBe(WOODS_CUP_HUB_LOCATION_ID);
   expect(saved.collections.discoveryIds).toContain(WHISPERING_WOODS_REGION_DISCOVERY_ID);
   expect(saved.activities.racesById[MOONCAP_TRAIL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
   expect(saved.inventory.itemQuantities[MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID]).toBe(1);
-  await movePlayer(page, woods, WOODS_CUP_LAYOUT.board.x, WOODS_CUP_LAYOUT.board.y);
-  await page.keyboard.press('KeyE', { delay: 120 });
-  await waitForNamedObject(page, woods, 'r6.5-wp12-rainbow-cup-overlay');
-  const records = (await sceneSnapshot(page, woods)).objects;
+  await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.board, 'Whispering Woods Cup');
+  await waitForNamedObject(page, WOODS_HUB, 'r6.5-wp12-rainbow-cup-overlay');
+  const records = (await sceneSnapshot(page, WOODS_HUB)).objects;
   expect(records.some(({ text }) => text?.includes('1 of 4 events scored'))).toBe(true);
 });
 
@@ -457,24 +482,15 @@ for (const { gate, entry, id, label } of [
 ]) {
   test(`${label} saves a finish and returns to its own Woods gate`, async ({ page }) => {
     test.setTimeout(75_000);
-    const woods = 'WhisperingWoodsScene';
     await page.goto('/?scene=woods&diagnostics=1');
-    await waitForNamedObject(page, woods, `r6.5-wp12-race-entry:${entry}`);
-    await movePlayer(page, woods, gate.x, gate.y);
-    await expect
-      .poll(
-        async () =>
-          (await sceneSnapshot(page, woods)).objects.find(
-            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
-          )?.text,
-      )
-      .toBe(label);
-    await page.keyboard.press('KeyE', { delay: 120 });
+    await enterWoodsRaceHub(page);
+    await waitForNamedObject(page, WOODS_HUB, `r6.5-wp12-race-entry:${entry}`);
+    await activateAt(page, WOODS_HUB, gate, label);
     await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${id}`);
     await runRegularRaceToFinish(page);
     await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
-    await waitForNamedObject(page, woods, 'world-player-unicorn');
-    const player = (await sceneSnapshot(page, woods)).objects.find(
+    await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
+    const player = (await sceneSnapshot(page, WOODS_HUB)).objects.find(
       ({ name }) => name === 'world-player-unicorn',
     );
     expect(player?.x).toBeCloseTo(gate.x, 0);

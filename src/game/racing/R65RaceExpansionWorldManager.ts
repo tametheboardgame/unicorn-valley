@@ -32,7 +32,7 @@ import {
   STARLIGHT_BEACH_LOCATION_ID,
   setStarlightBeachPlayerSpawn,
 } from '../world/StarlightBeachMap';
-import { WHISPERING_WOODS_LOCATION_ID, WOODS_CUP_LAYOUT } from '../world/WhisperingWoodsMap';
+import { WOODS_CUP_LAYOUT } from '../world/WhisperingWoodsMap';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WORLD_SORTABLE_DEPTH_FLOOR, worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
@@ -92,7 +92,7 @@ interface WorldSceneState {
 const WORLD_SCENE_KEYS: readonly WorldSceneKey[] = [
   'RainbowRunEntryScene',
   'CrystalCupEntryScene',
-  'WhisperingWoodsScene',
+  'WoodsCupEntryScene',
   'StarlightBeachScene',
 ];
 
@@ -176,7 +176,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
   },
   {
     id: 'woods-cup',
-    sceneKey: 'WhisperingWoodsScene',
+    sceneKey: 'WoodsCupEntryScene',
     label: 'Whispering Woods Cup',
     actionLabel: 'View Cup',
     icon: '🏆',
@@ -186,7 +186,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
   },
   {
     id: 'mooncap-trail',
-    sceneKey: 'WhisperingWoodsScene',
+    sceneKey: 'WoodsCupEntryScene',
     label: 'Mooncap Trail',
     actionLabel: 'Race',
     icon: '🍄',
@@ -197,7 +197,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
   },
   {
     id: 'mossy-hollow-dash',
-    sceneKey: 'WhisperingWoodsScene',
+    sceneKey: 'WoodsCupEntryScene',
     label: 'Mossy Hollow Dash',
     actionLabel: 'Race',
     icon: '🍂',
@@ -208,7 +208,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
   },
   {
     id: 'glowfern-sprint',
-    sceneKey: 'WhisperingWoodsScene',
+    sceneKey: 'WoodsCupEntryScene',
     label: 'Glowfern Sprint',
     actionLabel: 'Race',
     icon: '🌿',
@@ -219,7 +219,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
   },
   {
     id: 'woods-rider-trial',
-    sceneKey: 'WhisperingWoodsScene',
+    sceneKey: 'WoodsCupEntryScene',
     label: RIDER_TRAILS.woods.title,
     actionLabel: 'Ride trail',
     icon: '✦',
@@ -343,7 +343,14 @@ export class R65RaceExpansionWorldManager {
   private createEntry(state: WorldSceneState, definition: RaceEntryDefinition): RaceEntryRuntime {
     const { x, y } = definition.position;
     if (definition.cup) {
-      const container = createRacePlate(state.scene, x, y - 32, 222, 80, 'plum')
+      const container = createRacePlate(
+        state.scene,
+        x,
+        y - 32,
+        definition.cup === 'woods' ? 266 : 222,
+        80,
+        'plum',
+      )
         .setName(`r6.5-wp12-race-entry:${definition.id}`)
         .setDepth(WORLD_SORTABLE_DEPTH_FLOOR - 1);
       container.add([
@@ -397,7 +404,7 @@ export class R65RaceExpansionWorldManager {
       .setName(`r6.5-wp12-race-entry:${definition.id}`)
       .setDepth(
         definition.sceneKey === 'RainbowRunEntryScene' ||
-          definition.sceneKey === 'WhisperingWoodsScene'
+          definition.sceneKey === 'WoodsCupEntryScene'
           ? worldDepthForY(y)
           : 16,
       );
@@ -493,7 +500,7 @@ export class R65RaceExpansionWorldManager {
     if (
       originSceneKey !== 'RainbowRunEntryScene' &&
       originSceneKey !== 'CrystalCupEntryScene' &&
-      originSceneKey !== 'WhisperingWoodsScene'
+      originSceneKey !== 'WoodsCupEntryScene'
     )
       return;
     const save = this.saveService.load() ?? this.saveService.createNewGame();
@@ -542,9 +549,7 @@ export class R65RaceExpansionWorldManager {
     this.closeCupOverlay();
     const returnScene =
       mode === 'cup' ? getRaceHubReturnScene(courseId, originSceneKey) : originSceneKey;
-    if (originSceneKey === 'WhisperingWoodsScene') {
-      saveLocationCheckpoint(this.saveService, WHISPERING_WOODS_LOCATION_ID);
-    } else if (originSceneKey === 'StarlightBeachScene') {
+    if (originSceneKey === 'StarlightBeachScene') {
       setStarlightBeachPlayerSpawn({ x: 2740, y: 900 });
       setWorldArrivalFacing('StarlightBeachScene', 'left');
       saveLocationCheckpoint(this.saveService, STARLIGHT_BEACH_LOCATION_ID);

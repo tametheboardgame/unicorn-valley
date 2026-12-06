@@ -89,6 +89,7 @@ export const SCENE_MUSIC_CONTEXT: Readonly<Record<string, MusicContextId>> = {
   CrystalBrookScene: 'brook-grotto',
   CrystalGrottoScene: 'brook-grotto',
   WhisperingWoodsScene: 'woods-nook-grove',
+  WoodsCupEntryScene: 'woods-nook-grove',
   HollowTreeNookScene: 'woods-nook-grove',
   FireflyGroveScene: 'woods-nook-grove',
   FireflyLanternScene: 'woods-nook-grove',

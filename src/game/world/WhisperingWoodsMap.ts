@@ -1,15 +1,12 @@
+import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { DiscoveryId } from '../../content/contentTypes';
-import type { CollisionRectangle, MapPoint } from './MapTraversal';
+import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './MapTraversal';
 
 export const WHISPERING_WOODS_LOCATION_ID = 'location:whispering-woods';
 
-export const WOODS_CUP_LAYOUT = {
-  sign: { x: 1210, y: 965 },
-  board: { x: 1280, y: 790 },
-  mooncap: { x: 1500, y: 560 },
-  hollow: { x: 915, y: 565 },
-  glowfern: { x: 1870, y: 535 },
-  lantern: { x: 1710, y: 965 },
+export const WOODS_CUP_DOOR = {
+  position: { x: 1360, y: 920 },
+  returnPoint: { x: 1360, y: 1017 },
 } as const;
 
 export interface WoodsEntrance {
@@ -107,3 +104,37 @@ export const WHISPERING_WOODS_MAP = {
 } as const;
 
 export type WhisperingWoodsMap = typeof WHISPERING_WOODS_MAP;
+
+export const WOODS_CUP_HUB_LOCATION_ID = 'location:woods-cup-hub';
+export const WOODS_CUP_HUB_TITLE = 'Mooncap Grove Race Hub';
+
+export const WOODS_CUP_LAYOUT = {
+  board: { x: 640, y: 478 },
+  trophy: { x: 640, y: 376 },
+  mooncap: { x: 185, y: 344 },
+  hollow: { x: 488, y: 344 },
+  glowfern: { x: 792, y: 344 },
+  lantern: { x: 1095, y: 344 },
+  exit: { x: 640, y: 672 },
+} as const;
+
+const defaultSpawn = { x: 640, y: 585 };
+const hubPlayerSpawn = { ...defaultSpawn };
+
+export function setWoodsCupHubPlayerSpawn(point: MapPoint): void {
+  Object.assign(hubPlayerSpawn, point);
+}
+
+export function consumeWoodsCupHubPlayerSpawn(): MapPoint {
+  const point = { ...hubPlayerSpawn };
+  setWoodsCupHubPlayerSpawn(defaultSpawn);
+  return point;
+}
+
+export const WOODS_CUP_HUB_MAP: TraversalMapDefinition = {
+  width: GAME_WIDTH,
+  height: GAME_HEIGHT,
+  margin: 40,
+  playerSpawn: hubPlayerSpawn,
+  colliders: [],
+};

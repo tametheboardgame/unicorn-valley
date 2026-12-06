@@ -82,9 +82,9 @@ export class ContinueRestoreManager {
         title.statusText?.setText('Opening your saved place…');
       }
       const registration =
-        destination.sceneKey === 'CrystalCupEntryScene'
-          ? ensureSceneRegistered(this.game, destination.sceneKey)
-          : this.ensureBeachRegistered();
+        destination.sceneKey === 'StarlightBeachScene'
+          ? this.ensureBeachRegistered()
+          : ensureSceneRegistered(this.game, destination.sceneKey);
       void registration.then(() => {
         if (!scene.scene.isActive()) {
           return;
