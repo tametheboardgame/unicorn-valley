@@ -38,6 +38,7 @@ import {
   WOODS_CUP_HUB_LOCATION_ID,
   WOODS_CUP_HUB_TITLE,
   WOODS_CUP_LAYOUT,
+  WOODS_CUP_PATH,
 } from '../../src/game/world/WhisperingWoodsMap';
 import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
@@ -196,7 +197,24 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   await expect
     .poll(async () => (sign?.y ?? 0) - (await sceneSnapshot(page, WOODS)).camera.scrollY - 37 / 2)
     .toBeGreaterThan(95);
-  await enterWoodsRaceHub(page);
+  const [junction] = WOODS_CUP_PATH.points;
+  await movePlayer(page, WOODS, junction.x, junction.y);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, WOODS)).objects.find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+        { intervals: [75] },
+      )
+      .toBe(WOODS_CUP_HUB_TITLE);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await page.keyboard.press('KeyE', { delay: 90 });
+  await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
   for (const entry of [
     'mooncap-trail',
     'mossy-hollow-dash',

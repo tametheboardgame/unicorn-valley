@@ -17,7 +17,7 @@ The approved completion roadmap starts regional racing at Mooncap Grove. Use the
 
 ## Playable draft
 
-- Enter the single Mooncap Grove Race Hub door along the main Whispering Woods path. A dedicated raceway holds the Cup board and all four arches. Races return to their own arch. The exit returns to the same Woods doorway, and Continue restores the hub when it was the last Adventure location.
+- Follow the wider branch north from the main Whispering Woods path, past the Mooncap Grove mushrooms to the race hub door in the clearing. The hub holds the Cup board and all four arches. Races return to their own arch. The exit returns to the doorstep, and Continue restores the hub when it was the last Adventure location.
 - Mooncap Trail keeps its race ID, time and original Cup score keys. Mossy Hollow Dash is a brighter run over woodland roots. Glowfern Sprint is a faster route through the glowferns. Firefly Lantern Trail uses the shared forward-riding controls on a five-obstacle course with six sparkles. The Woods Cup uses the existing standings, score persistence and podium celebration.
 - The Woods trophy has green enamel, leaf handles and a crescent medallion in the hub and on the podium. Its solid plinth has a clear approach to the records board. The doorway sign sits above the frame, and the camera keeps it clear of the HUD along the approach. The tutorial and all regular side-on races use the same 168 × 136 racer frame for the player and rivals.
 - Brook Bridge Run fills Mooncap's previous Crystal slot. The two bridges, seven sparkles and its own ribbons use the side-on engine. The existing Meadow qualifications, Crystal trophies and original Valley Racing Pennant remain valid.

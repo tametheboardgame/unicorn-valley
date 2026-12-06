@@ -5,9 +5,14 @@ import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './Map
 export const WHISPERING_WOODS_LOCATION_ID = 'location:whispering-woods';
 
 export const WOODS_CUP_DOOR = {
-  position: { x: 1360, y: 920 },
-  returnPoint: { x: 1360, y: 1017 },
+  position: { x: 1180, y: 470 },
+  returnPoint: { x: 1180, y: 525 },
   signHeight: 177,
+} as const;
+
+export const WOODS_CUP_PATH = {
+  points: [{ x: WOODS_CUP_DOOR.position.x, y: 980 }, WOODS_CUP_DOOR.position],
+  width: 72,
 } as const;
 
 export interface WoodsEntrance {
@@ -81,6 +86,13 @@ export const WHISPERING_WOODS_MAP = {
     },
   ] satisfies readonly WoodsDiscoverySpot[],
   colliders: [
+    {
+      id: 'collision:mooncap-race-hub-door',
+      x: WOODS_CUP_DOOR.position.x,
+      y: WOODS_CUP_DOOR.position.y - 24,
+      width: 160,
+      height: 48,
+    },
     // Tree collision follows the trunk/root footprint rather than the full canopy. This lets
     // the unicorn walk behind foliage while still preventing movement through visible trunks.
     { id: 'collision:tree-520-510', x: 520, y: 465, width: 96, height: 90 },

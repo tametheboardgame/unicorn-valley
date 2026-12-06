@@ -27,6 +27,7 @@ import {
   WHISPERING_WOODS_MAP,
   WOODS_CUP_DOOR,
   WOODS_CUP_HUB_TITLE,
+  WOODS_CUP_PATH,
 } from '../world/WhisperingWoodsMap';
 import { ensureSceneRegistered } from './SceneManifest';
 
@@ -171,11 +172,13 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     path.lineTo(2530, 930);
     path.lineTo(2940, 820);
     path.strokePath();
-    path.lineStyle(54, 0x7b684f, 0.62);
+    const [junction, doorstep] = WOODS_CUP_PATH.points;
+    path.lineStyle(WOODS_CUP_PATH.width, 0x7b684f, 0.62);
     path.beginPath();
-    path.moveTo(1180, 980);
-    path.lineTo(1180, 620);
+    path.moveTo(junction.x, junction.y);
+    path.lineTo(doorstep.x, doorstep.y);
     path.strokePath();
+    path.lineStyle(54, 0x7b684f, 0.62);
     path.beginPath();
     path.moveTo(2170, 1050);
     path.lineTo(2340, 1320);
@@ -310,6 +313,8 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     for (const [x, y] of [
       [520, 1065],
       [980, 1000],
+      [1144, 850],
+      [1216, 738],
       [1450, 1030],
       [1880, 1090],
       [2300, 1010],
