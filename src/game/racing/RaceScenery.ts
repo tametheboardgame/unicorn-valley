@@ -1,5 +1,9 @@
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import {
+  BROOK_BRIDGE_RUN_RACE_ID,
+  CRYSTAL_CASCADE_RACE_ID,
+  GROTTO_GLOW_SPRINT_RACE_ID,
+} from '../../content/r5RaceIds';
 import {
   MOONCAP_TRAIL_RACE_ID,
   PETAL_PARADE_RACE_ID,
@@ -64,6 +68,18 @@ const COURSES: Readonly<Record<string, RaceScenery>> = {
     track: 0x8799b7,
     rim: 0xccecff,
     accent: 0xbceaff,
+    landmark: 'crystal',
+  },
+  [BROOK_BRIDGE_RUN_RACE_ID]: {
+    sky: 0xaecee7,
+    haze: 0xc3e5ff,
+    light: 0xffedc0,
+    distant: 0x80a6b5,
+    near: 0x83b0a4,
+    verge: 0x72a4a0,
+    track: 0xadc5bc,
+    rim: 0xe5f5db,
+    accent: 0xaab9ed,
     landmark: 'crystal',
   },
   [GROTTO_GLOW_SPRINT_RACE_ID]: {

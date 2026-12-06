@@ -1,11 +1,16 @@
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import {
+  BROOK_BRIDGE_RUN_RACE_ID,
+  CRYSTAL_CASCADE_RACE_ID,
+  GROTTO_GLOW_SPRINT_RACE_ID,
+} from '../../content/r5RaceIds';
 import {
   CRYSTAL_CUP_TROPHY_ITEM_ID,
   MEADOW_CUP_TROPHY_ITEM_ID,
   MOONCAP_TRAIL_RACE_ID,
   PETAL_PARADE_RACE_ID,
   RIDER_TRAIL_EVENTS,
+  WOODS_CUP_TROPHY_ITEM_ID,
 } from '../../content/r65RaceExpansion';
 import type { SaveGame } from '../save/saveSchema';
 import { hasFinishedRegularRace } from './RainbowCup';
@@ -16,6 +21,8 @@ export const RIDER_CUP_EVENT_IDS = {
   meadow: RIDER_TRAIL_EVENTS.meadow.id,
   crystal: RIDER_TRAIL_EVENTS.crystal.id,
 } as const satisfies Record<RiderTrailKey, string>;
+
+export const CUP_EVENT_COUNT = 4;
 
 export const RACE_HUB_CUPS = {
   meadow: {
@@ -33,10 +40,15 @@ export const RACE_HUB_CUPS = {
     trophyItemId: CRYSTAL_CUP_TROPHY_ITEM_ID,
     courseIds: [
       CRYSTAL_CASCADE_RACE_ID,
-      MOONCAP_TRAIL_RACE_ID,
+      BROOK_BRIDGE_RUN_RACE_ID,
       GROTTO_GLOW_SPRINT_RACE_ID,
       RIDER_CUP_EVENT_IDS.crystal,
     ],
+  },
+  woods: {
+    title: 'Whispering Woods Cup',
+    trophyItemId: WOODS_CUP_TROPHY_ITEM_ID,
+    courseIds: [MOONCAP_TRAIL_RACE_ID],
   },
 } as const;
 export type RaceHubCup = keyof typeof RACE_HUB_CUPS;

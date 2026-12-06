@@ -126,6 +126,16 @@ const COTTAGE_DECORATION_PROFILES: Partial<Record<ItemId, CottageDecorationProfi
     'adventure',
     0x96e9df,
   ),
+  'item:brook-bridge-run-finisher-ribbon': profile(
+    ['wall', 'shelf', 'display'],
+    'adventure',
+    0x83c7e0,
+  ),
+  'item:brook-bridge-run-podium-rosette': profile(
+    ['wall', 'shelf', 'display'],
+    'adventure',
+    0xbcd9f3,
+  ),
   'item:shoreline-surge-finisher-ribbon': profile(
     ['wall', 'shelf', 'display'],
     'starlight',

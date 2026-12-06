@@ -1,4 +1,4 @@
-import { GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import { BROOK_BRIDGE_RUN_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import { RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
 import type { SceneKey } from '../scenes/SceneManifest';
 
@@ -86,6 +86,7 @@ export const MINI_GAME_CATALOGUE = [
         sceneKey: 'RiderTrialScene' as const,
       })),
       { id: GROTTO_GLOW_SPRINT_RACE_ID, title: 'Grotto Glow Sprint', justGamesVisible: true },
+      { id: BROOK_BRIDGE_RUN_RACE_ID, title: 'Brook Bridge Run', justGamesVisible: true },
     ],
     justGames: { visible: true, availability: 'always' },
     world: { placement: 'placed' },

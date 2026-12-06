@@ -5,6 +5,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { SaveGame } from '../save/saveSchema';
 import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
 import {
+  CUP_EVENT_COUNT,
   getRiderTrailUnlockState,
   RACE_HUB_CUPS,
   type RaceHubCup,
@@ -139,7 +140,7 @@ export function createRainbowCupOverlay(
           ? won
             ? `You won the ${title} trophy!`
             : 'All results are in. You can race again to improve your score.'
-          : `${stageCount} of ${events.length} events scored. Your best result counts.`,
+          : `${stageCount} of ${CUP_EVENT_COUNT} events scored. Your best result counts.`,
         {
           color: '#755e7d',
           fontFamily: 'system-ui, sans-serif',
@@ -166,7 +167,7 @@ export function createRainbowCupOverlay(
   } else {
     children.push(
       scene.add
-        .text(998, 244, `${stageCount} of ${events.length} events scored`, {
+        .text(998, 244, `${stageCount} of ${CUP_EVENT_COUNT} events scored`, {
           fontFamily: 'system-ui, sans-serif',
           color: '#e9d0f5',
           fontSize: '15px',

@@ -1,11 +1,18 @@
 import type { DiscoveryId, ItemId } from '../../content/contentTypes';
-import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import {
+  BROOK_BRIDGE_RUN_RACE_ID,
+  CRYSTAL_CASCADE_RACE_ID,
+  GROTTO_GLOW_SPRINT_RACE_ID,
+} from '../../content/r5RaceIds';
 import {
   CRYSTAL_CASCADE_FINISHER_RIBBON_ITEM_ID,
   CRYSTAL_CASCADE_PODIUM_ROSETTE_ITEM_ID,
   CRYSTAL_CASCADE_RIBBONS_DISCOVERY_ID,
 } from '../../content/r5RaceContent';
 import {
+  BROOK_BRIDGE_RUN_FINISHER_ITEM_ID,
+  BROOK_BRIDGE_RUN_PODIUM_ITEM_ID,
+  BROOK_BRIDGE_RUN_RIBBONS_DISCOVERY_ID,
   GROTTO_GLOW_SPRINT_FINISHER_ITEM_ID,
   GROTTO_GLOW_SPRINT_PODIUM_ITEM_ID,
   GROTTO_GLOW_SPRINT_RIBBONS_DISCOVERY_ID,
@@ -100,6 +107,14 @@ const GROTTO_GLOW_SPRINT_REWARD_PROFILE: RaceRewardProfile = {
   discoveryId: GROTTO_GLOW_SPRINT_RIBBONS_DISCOVERY_ID,
 };
 
+const BROOK_BRIDGE_RUN_REWARD_PROFILE: RaceRewardProfile = {
+  finisherRibbonId: 'ribbon:brook-bridge-run-finisher',
+  finisherItemId: BROOK_BRIDGE_RUN_FINISHER_ITEM_ID,
+  podiumRibbonId: 'ribbon:brook-bridge-run-podium',
+  podiumItemId: BROOK_BRIDGE_RUN_PODIUM_ITEM_ID,
+  discoveryId: BROOK_BRIDGE_RUN_RIBBONS_DISCOVERY_ID,
+};
+
 export interface RaceResultInput {
   raceId: string;
   finishTimeMs: number;
@@ -135,6 +150,8 @@ function rewardProfileForRace(raceId: string): RaceRewardProfile {
       return MOONCAP_TRAIL_REWARD_PROFILE;
     case SHORELINE_SURGE_RACE_ID:
       return SHORELINE_SURGE_REWARD_PROFILE;
+    case BROOK_BRIDGE_RUN_RACE_ID:
+      return BROOK_BRIDGE_RUN_REWARD_PROFILE;
     case GROTTO_GLOW_SPRINT_RACE_ID:
       return GROTTO_GLOW_SPRINT_REWARD_PROFILE;
     default:

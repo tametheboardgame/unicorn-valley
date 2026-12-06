@@ -1,4 +1,4 @@
-import { GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import { BROOK_BRIDGE_RUN_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import {
   MOONCAP_TRAIL_RACE_ID,
   PETAL_PARADE_RACE_ID,
@@ -71,6 +71,63 @@ export const GROTTO_GLOW_SPRINT_RACE_COURSE = {
     collectable('collectable:grotto-five', 'Grotto sparkle', 2400, 40, 62),
     collectable('collectable:grotto-six', 'Grotto sparkle', 2960, 135, 64),
     collectable('collectable:grotto-seven', 'Grotto sparkle', 3480, 43, 60),
+  ],
+} as const satisfies RaceCourseDefinition;
+
+export const BROOK_BRIDGE_RUN_RACE_COURSE = {
+  id: BROOK_BRIDGE_RUN_RACE_ID,
+  name: 'Brook Bridge Run',
+  length: RACE_COURSE_LENGTH,
+  obstacles: [
+    {
+      id: 'obstacle:brook-bridge-first-rail',
+      kind: 'log',
+      label: 'Fallen bridge rail',
+      progress: 820,
+      width: 84,
+      clearanceHeight: 56,
+    },
+    {
+      id: 'obstacle:brook-bridge-riverside-crystals',
+      kind: 'crystal-hurdle',
+      label: 'Riverside crystals',
+      progress: 1830,
+      width: 104,
+      clearanceHeight: 72,
+    },
+    {
+      id: 'obstacle:brook-bridge-last-rail',
+      kind: 'log',
+      label: 'Fallen bridge rail',
+      progress: 2760,
+      width: 92,
+      clearanceHeight: 64,
+    },
+  ],
+  boostZones: [
+    {
+      id: 'boost:brook-bridge-fern-breeze',
+      label: 'Fern breeze',
+      startProgress: 1220,
+      endProgress: 1510,
+      speedMultiplier: 1.25,
+    },
+    {
+      id: 'boost:brook-bridge-home-stretch',
+      label: 'Brookside breeze',
+      startProgress: 3070,
+      endProgress: 3350,
+      speedMultiplier: 1.31,
+    },
+  ],
+  collectables: [
+    collectable('collectable:brook-bridge-one', 'Brook sparkle', 460, 42, 60),
+    collectable('collectable:brook-bridge-two', 'Brook sparkle', 835, 117, 63),
+    collectable('collectable:brook-bridge-three', 'Brook sparkle', 1350, 42, 60),
+    collectable('collectable:brook-bridge-four', 'Brook sparkle', 1850, 132, 63),
+    collectable('collectable:brook-bridge-five', 'Brook sparkle', 2380, 45, 60),
+    collectable('collectable:brook-bridge-six', 'Brook sparkle', 2780, 124, 63),
+    collectable('collectable:brook-bridge-seven', 'Brook sparkle', 3270, 45, 60),
   ],
 } as const satisfies RaceCourseDefinition;
 

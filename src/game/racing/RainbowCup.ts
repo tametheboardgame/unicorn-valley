@@ -1,6 +1,10 @@
 import type { ItemId } from '../../content/contentTypes';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import {
+  BROOK_BRIDGE_RUN_RACE_ID,
+  CRYSTAL_CASCADE_RACE_ID,
+  GROTTO_GLOW_SPRINT_RACE_ID,
+} from '../../content/r5RaceIds';
 import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../content/r5WhisperingWoods';
 import {
   MOONCAP_TRAIL_RACE_ID,
@@ -47,6 +51,7 @@ const VALLEY_RACING_PENNANT_EVENTS = [
 
 const EVENT_METADATA = [
   ...VALLEY_RACING_PENNANT_EVENTS,
+  { courseId: BROOK_BRIDGE_RUN_RACE_ID, name: 'Brook Bridge Run', icon: '🌉' },
   { courseId: GROTTO_GLOW_SPRINT_RACE_ID, name: 'Grotto Glow Sprint', icon: '✦' },
 ];
 
@@ -66,7 +71,7 @@ export function isRainbowCupComplete(save: SaveGame): boolean {
 }
 
 function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean; clue: string } {
-  if (raceId === GROTTO_GLOW_SPRINT_RACE_ID) {
+  if (raceId === GROTTO_GLOW_SPRINT_RACE_ID || raceId === BROOK_BRIDGE_RUN_RACE_ID) {
     return getCrystalCupUnlockState(save);
   }
   if (hasFinishedRegularRace(save, raceId)) {

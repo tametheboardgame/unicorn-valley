@@ -22,6 +22,9 @@ export const SHORELINE_SURGE_PODIUM_ROSETTE_ITEM_ID =
   'item:shoreline-surge-podium-rosette' as const;
 export const MEADOW_CUP_TROPHY_ITEM_ID = 'item:meadow-cup-trophy' as const;
 export const CRYSTAL_CUP_TROPHY_ITEM_ID = 'item:crystal-cup-trophy' as const;
+export const WOODS_CUP_TROPHY_ITEM_ID = 'item:whispering-woods-cup-trophy' as const;
+export const BROOK_BRIDGE_RUN_FINISHER_ITEM_ID = 'item:brook-bridge-run-finisher-ribbon' as const;
+export const BROOK_BRIDGE_RUN_PODIUM_ITEM_ID = 'item:brook-bridge-run-podium-rosette' as const;
 export const RAINBOW_LEAGUE_TROPHY_ITEM_ID = 'item:rainbow-league-trophy' as const;
 export const RAINBOW_CUP_PENNANT_ITEM_ID = 'item:rainbow-cup-pennant' as const;
 
@@ -29,6 +32,7 @@ export const PETAL_PARADE_RIBBONS_DISCOVERY_ID = 'discovery:petal-parade-ribbons
 export const MOONCAP_TRAIL_RIBBONS_DISCOVERY_ID = 'discovery:mooncap-trail-ribbons' as const;
 export const GROTTO_GLOW_SPRINT_RIBBONS_DISCOVERY_ID =
   'discovery:grotto-glow-sprint-ribbons' as const;
+export const BROOK_BRIDGE_RUN_RIBBONS_DISCOVERY_ID = 'discovery:brook-bridge-run-ribbons' as const;
 export const SHORELINE_SURGE_RIBBONS_DISCOVERY_ID = 'discovery:shoreline-surge-ribbons' as const;
 export const RAINBOW_CUP_DISCOVERY_ID = 'discovery:rainbow-cup-complete' as const;
 export const RAINBOW_CUP_COMPLETE_FLAG = 'flag:rainbow-cup-complete' as const;
@@ -45,6 +49,13 @@ export const R65_RACE_EXPANSION_ITEMS = [
     id: CRYSTAL_CUP_TROPHY_ITEM_ID,
     name: 'Crystal Cup Trophy',
     description: 'A shining trophy for finishing first overall in the Crystal Cup.',
+    category: 'collectable',
+    icon: '🏆',
+  },
+  {
+    id: WOODS_CUP_TROPHY_ITEM_ID,
+    name: 'Whispering Woods Cup Trophy',
+    description: 'A golden trophy for finishing first overall in the Whispering Woods Cup.',
     category: 'collectable',
     icon: '🏆',
   },
@@ -104,6 +115,22 @@ export const R65_RACE_EXPANSION_ITEMS = [
     discoveryId: GROTTO_GLOW_SPRINT_RIBBONS_DISCOVERY_ID,
   },
   {
+    id: BROOK_BRIDGE_RUN_FINISHER_ITEM_ID,
+    name: 'Brook Bridge Run Finisher Ribbon',
+    description: 'A river-blue ribbon for finishing Brook Bridge Run.',
+    category: 'decoration',
+    icon: '🌉',
+    discoveryId: BROOK_BRIDGE_RUN_RIBBONS_DISCOVERY_ID,
+  },
+  {
+    id: BROOK_BRIDGE_RUN_PODIUM_ITEM_ID,
+    name: 'Brook Bridge Run Podium Rosette',
+    description: 'A silver-and-blue rosette for reaching the Brook Bridge Run podium.',
+    category: 'decoration',
+    icon: '🌉',
+    discoveryId: BROOK_BRIDGE_RUN_RIBBONS_DISCOVERY_ID,
+  },
+  {
     id: SHORELINE_SURGE_FINISHER_RIBBON_ITEM_ID,
     name: 'Shoreline Surge Finisher Ribbon',
     description: 'A sea-blue ribbon for finishing Skipper’s Starlight Beach course.',
@@ -152,6 +179,13 @@ export const R65_RACE_EXPANSION_DISCOVERIES = [
     description: 'Crystal keepsakes from racing through the glowing grotto.',
     icon: '💎',
     undiscoveredHint: 'Find the amethyst gate at Crystal Cup Raceway.',
+  },
+  {
+    id: BROOK_BRIDGE_RUN_RIBBONS_DISCOVERY_ID,
+    name: 'Brook Bridge Run Ribbons',
+    description: 'River-blue keepsakes from racing over the Crystal Brook bridges.',
+    icon: '🌉',
+    undiscoveredHint: 'Look for the blue bridge gate at Crystal Cup Raceway.',
   },
   {
     id: SHORELINE_SURGE_RIBBONS_DISCOVERY_ID,

@@ -1,8 +1,13 @@
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../src/content/r5RaceIds';
+import {
+  BROOK_BRIDGE_RUN_RACE_ID,
+  CRYSTAL_CASCADE_RACE_ID,
+  GROTTO_GLOW_SPRINT_RACE_ID,
+} from '../../src/content/r5RaceIds';
 import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../src/content/r5WhisperingWoods';
 import {
+  BROOK_BRIDGE_RUN_FINISHER_ITEM_ID,
   MEADOW_CUP_TROPHY_ITEM_ID,
   MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID,
   RAINBOW_CUP_COMPLETE_FLAG,
@@ -207,6 +212,7 @@ test('WP12 new courses reuse shared RaceScene controls and receive distinct them
     [PETAL_PARADE_RACE_ID, 'Petal Parade'],
     [MOONCAP_TRAIL_RACE_ID, 'Mooncap Trail'],
     [SHORELINE_SURGE_RACE_ID, 'Shoreline Surge'],
+    [BROOK_BRIDGE_RUN_RACE_ID, 'Brook Bridge Run'],
   ] as const;
 
   for (const [courseId, courseName] of courses) {
@@ -388,21 +394,26 @@ async function runRegularRaceToFinish(
   }
 }
 
-test('Mooncap Trail records a finish and returns to Whispering Woods', async ({ page }) => {
+test('the Woods Cup launches Mooncap Trail and shows the result after returning', async ({
+  page,
+}) => {
   test.setTimeout(75_000);
   const woods = 'WhisperingWoodsScene';
   await page.goto('/?scene=woods&diagnostics=1');
   await waitForNamedObject(page, woods, 'world-player-unicorn');
   await waitForNamedObject(page, woods, 'r6.5-wp12-race-entry:mooncap-trail');
-  await movePlayer(page, woods, 1500, 650);
+  await waitForNamedObject(page, woods, 'r6.5-wp12-race-entry:woods-cup');
+  await movePlayer(page, woods, 1280, 790);
   await expect
     .poll(async () => {
       return (await sceneSnapshot(page, woods)).objects.find(
         ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
       )?.text;
     })
-    .toBe('Mooncap Trail');
+    .toBe('Whispering Woods Cup');
   await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, woods, 'r6.5-wp12-rainbow-cup-overlay');
+  await clickNamedObject(page, woods, `rainbow-cup-race:${MOONCAP_TRAIL_RACE_ID}`);
   await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${MOONCAP_TRAIL_RACE_ID}`);
   await runRegularRaceToFinish(page);
   await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
@@ -416,6 +427,11 @@ test('Mooncap Trail records a finish and returns to Whispering Woods', async ({ 
   expect(saved.collections.discoveryIds).toContain(WHISPERING_WOODS_REGION_DISCOVERY_ID);
   expect(saved.activities.racesById[MOONCAP_TRAIL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
   expect(saved.inventory.itemQuantities[MOONCAP_TRAIL_FINISHER_RIBBON_ITEM_ID]).toBe(1);
+  await movePlayer(page, woods, 1280, 790);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, woods, 'r6.5-wp12-rainbow-cup-overlay');
+  const records = (await sceneSnapshot(page, woods)).objects;
+  expect(records.some(({ text }) => text?.includes('1 of 4 events scored'))).toBe(true);
 });
 
 test('Crystal Raceway gives each host one spot and shows their portrait when they talk', async ({
@@ -538,7 +554,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
   await waitForNamedObject(page, hub, 'exploration-location-title');
-  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-mooncap');
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:brook-bridge-run');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-grotto-glow');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:crystal-rider-trial');
   const grotto = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.grotto;
@@ -615,7 +631,7 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   expect(events).toEqual(
     [
       CRYSTAL_CASCADE_RACE_ID,
-      MOONCAP_TRAIL_RACE_ID,
+      BROOK_BRIDGE_RUN_RACE_ID,
       GROTTO_GLOW_SPRINT_RACE_ID,
       RIDER_CUP_EVENT_IDS.crystal,
     ].map((id) => `rainbow-cup-status:${id}`),
@@ -671,6 +687,54 @@ test('Crystal Cup shows its own gates and opens once both Meadow races are finis
   );
   expect(grottoReturn?.x).toBeCloseTo(grotto.x, 0);
   expect(grottoReturn?.y).toBeCloseTo(grotto.y + 95, 0);
+});
+
+test('Brook Bridge Run saves a finish and returns to its Crystal Cup gate', async ({ page }) => {
+  test.setTimeout(75_000);
+  const hub = 'CrystalCupEntryScene';
+  const save = createDefaultSave();
+  save.profile.name = 'Bridge racer';
+  save.profile.currentLocationId = CRYSTAL_CUP_HUB_LOCATION_ID;
+  for (const id of [SUNRISE_SPRINT_RACE_ID, PETAL_PARADE_RACE_ID]) {
+    save.activities.racesById[id] = { bestTimeMs: 24_000, ribbonIds: [] };
+  }
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await waitForDiagnostics(page);
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:brook-bridge-run');
+
+  const gate = CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.bridge;
+  await movePlayer(page, hub, gate.x, gate.y);
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, hub)).objects.find(
+          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+        )?.text,
+    )
+    .toBe('Brook Bridge Run');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${BROOK_BRIDGE_RUN_RACE_ID}`);
+  await runRegularRaceToFinish(page);
+  await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+
+  const player = (await sceneSnapshot(page, hub)).objects.find(
+    ({ name }) => name === 'world-player-unicorn',
+  );
+  expect(player?.x).toBeCloseTo(gate.x, 0);
+  expect(player?.y).toBeCloseTo(gate.y + 95, 0);
+  const stored = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+    SAVE_STORAGE_KEY,
+  );
+  expect(stored.activities.racesById[BROOK_BRIDGE_RUN_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
+  expect(stored.inventory.itemQuantities[BROOK_BRIDGE_RUN_FINISHER_ITEM_ID]).toBe(1);
 });
 
 test('the Crystal Cup shortcut cannot change a pre-race Adventure checkpoint', async ({ page }) => {
