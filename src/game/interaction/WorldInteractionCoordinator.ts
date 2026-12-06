@@ -185,7 +185,13 @@ export class WorldInteractionCoordinator {
     state.prompt = new InteractionPrompt(scene, pointer, (targetId) => {
       state.preferredTargetId = targetId;
     });
-    this.states.set(scene.scene.key, state);
+    const sceneKey = scene.scene.key;
+    this.states.set(sceneKey, state);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      if (this.states.get(sceneKey) !== state) return;
+      this.states.delete(sceneKey);
+      this.destroyState(state);
+    });
     return state;
   }
 

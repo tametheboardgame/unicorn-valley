@@ -116,6 +116,16 @@ const COTTAGE_DECORATION_PROFILES: Partial<Record<ItemId, CottageDecorationProfi
     0x9fd488,
   ),
   'item:mooncap-trail-podium-rosette': profile(['wall', 'shelf', 'display'], 'adventure', 0xc9e6a0),
+  'item:grotto-glow-sprint-finisher-ribbon': profile(
+    ['wall', 'shelf', 'display'],
+    'adventure',
+    0xc1a9f6,
+  ),
+  'item:grotto-glow-sprint-podium-rosette': profile(
+    ['wall', 'shelf', 'display'],
+    'adventure',
+    0x96e9df,
+  ),
   'item:shoreline-surge-finisher-ribbon': profile(
     ['wall', 'shelf', 'display'],
     'starlight',

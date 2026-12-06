@@ -1,6 +1,11 @@
 import type Phaser from 'phaser';
-import { resolveInteractionSfxCue, resolveMusicContext } from '../../content/audioBindings';
+import {
+  RACE_MUSIC_ACTIVE,
+  resolveInteractionSfxCue,
+  resolveMusicContext,
+} from '../../content/audioBindings';
 import { gameEventBus } from '../events/GameEventBus';
+import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { getVerticalSliceAudio, type VerticalSliceSfx } from './VerticalSliceAudio';
 
 const EVENT_CUES = [
@@ -19,6 +24,27 @@ class AudioWorldManager {
   private lastCueAt = 0;
 
   public constructor(private readonly game: Phaser.Game) {
+    const button = document.querySelector<HTMLButtonElement>('.global-mute-button');
+    if (button) {
+      preventPhaserPointerInput(button);
+      button.addEventListener('click', () => {
+        const muted = this.audio.getSettings().muted;
+        this.audio.updateSettings({ muted: !muted });
+        if (muted) void this.audio.unlock();
+      });
+      button.hidden = false;
+    }
+    const unsubscribe = this.audio.subscribeSettings(({ muted }) => {
+      this.game.sound.mute = muted;
+      if (button) {
+        button.setAttribute('aria-pressed', String(muted));
+        button.title = muted ? 'Unmute game audio' : 'Mute game audio';
+      }
+    });
+    game.events.once('destroy', () => {
+      unsubscribe();
+      button?.remove();
+    });
     for (const [event, cue] of EVENT_CUES) {
       gameEventBus.on(event, () => this.play(cue));
     }
@@ -45,6 +71,7 @@ class AudioWorldManager {
 
   private update(): void {
     let musicSceneKey: string | undefined;
+    let raceActive = true;
     for (const scene of this.game.scene.getScenes(true)) {
       if (!scene) continue;
       if (!this.attachedScenes.has(scene)) {
@@ -52,11 +79,13 @@ class AudioWorldManager {
         scene.events.once('shutdown', () => this.attachedScenes.delete(scene));
         this.attachedScenes.add(scene);
       }
-      if (resolveMusicContext(scene.scene.key)) {
+      const context = resolveMusicContext(scene.scene.key);
+      if (context) {
         musicSceneKey = scene.scene.key;
+        raceActive = context !== 'race' || scene.data.get(RACE_MUSIC_ACTIVE) === true;
       }
     }
-    if (musicSceneKey) this.audio.enterScene(musicSceneKey);
+    if (musicSceneKey) this.audio.enterScene(musicSceneKey, raceActive);
   }
 
   private onGameObjectDown(

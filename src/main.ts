@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import './style.css';
 import './portraitConceptControls.css';
 import './titlePortraitControls.css';
+import './uiEnamel.css';
 import { getContinueRestoreManager } from './game/application/ContinueRestoreManager';
 import { gameConfig } from './game/config/gameConfig';
 import {
@@ -11,7 +12,6 @@ import {
 import { getWorldInteractionCoordinator } from './game/interaction/WorldInteractionCoordinator';
 import { getClickToMoveManager } from './game/input/ClickToMoveManager';
 import { installDynamicImportRecovery } from './game/runtime/DynamicImportRecovery';
-import { getLandscapeCreatorProgressiveWorldManager } from './game/ui/LandscapeCreatorProgressiveManager';
 import { getLegacyWorldFeedbackMigrationManager } from './game/ui/LegacyWorldFeedbackMigrationManager';
 import { browserHasRaceTouchCapability } from './game/ui/RaceTouchCapability';
 import { getTitlePortraitControlsManager } from './game/ui/TitlePortraitControlsManager';
@@ -50,7 +50,6 @@ getWorldInteractionCoordinator(game);
 getLegacyWorldFeedbackMigrationManager(game);
 getClickToMoveManager(game);
 getContinueRestoreManager(game);
-getLandscapeCreatorProgressiveWorldManager(game);
 getTitlePortraitControlsManager(game);
 getExplorationGeometryPresentationManager(game);
 getExplorationPathPolishManager(game);
@@ -233,7 +232,7 @@ void Promise.all([
 );
 
 const creatorPortraitQuery = globalThis.matchMedia?.(
-  '(pointer: coarse) and (max-width: 700px) and (orientation: portrait)',
+  '(pointer: coarse) and (max-width: 1199px) and (orientation: portrait)',
 );
 let creatorPortraitControlsLoaded = false;
 

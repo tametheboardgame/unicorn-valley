@@ -729,7 +729,9 @@
   background: #041329e9;
 }
 .crystalarium-live-storage {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  column-gap: 10px;
   /* All 12 sockets must fit on screen; no nested scrollbar. Keep this a
      compact chamber, not a full-page inventory or second game board. */
   width: min(416px, calc(100vw - 24px), 70dvh);
@@ -742,9 +744,9 @@
   background: linear-gradient(140deg, #193e5c, #161e3c);
 }
 .crystalarium-live-storage-close {
-  position: absolute;
-  top: 7px;
-  right: 7px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
   display: grid;
   place-items: center;
   width: 48px;
@@ -766,22 +768,25 @@
   outline-offset: 2px;
 }
 .crystalarium-live-storage h2 {
-  padding: 4px 48px 0;
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 4px;
   color: #ffe8af;
   font:
     700 clamp(18px, 2.7dvh, 24px) Georgia,
     serif;
 }
 .crystalarium-live-storage-help {
-  /* The close cross occupies the upper-right corner of the chamber.
-     Reserve that space for the full caption, including when it wraps. */
-  width: calc(100% - 64px);
+  grid-column: 1;
+  grid-row: 2;
   margin: 7px 0 10px !important;
   color: #c4eaf4;
   font-size: clamp(11px, 1.65dvh, 13px);
   line-height: 1.35;
 }
 .crystalarium-live-storage-grid {
+  grid-column: 1 / -1;
+  grid-row: 3;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(4px, 0.9dvh, 8px);
@@ -951,8 +956,8 @@
     grid-template-rows: minmax(0, 1fr) 88px minmax(330px, 38dvh);
   }
 }
-/* Preserve native portrait controls pending C23's responsive integration. */
-@media (pointer: coarse) and (max-width: 700px) and (orientation: portrait) {
+/* C23C: native portrait controls also serve fine-pointer and keyboard zoom views. */
+@media (max-width: 700px) {
   .crystalarium-live {
     display: none;
   }

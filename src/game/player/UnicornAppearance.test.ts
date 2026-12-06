@@ -9,6 +9,7 @@ import {
   HORN_STYLES,
   MANE_STYLES,
   MARKINGS,
+  MARKING_COLOURS,
   normaliseUnicornName,
   parseUnicornAppearance,
   randomiseUnicornAppearance,
@@ -35,10 +36,19 @@ describe('unicorn appearance', () => {
       tailColour: 'ice' as const,
       hornStyle: 'crystal' as const,
       marking: 'sparkles' as const,
+      markingColour: 'rose' as const,
       accessory: 'crown' as const,
     };
 
     expect(parseUnicornAppearance(serialiseUnicornAppearance(appearance))).toEqual(appearance);
+  });
+
+  it('keeps the classic colour on older saved markings and on unknown colours', () => {
+    expect(parseUnicornAppearance({ marking: 'heart' })).toMatchObject({
+      marking: 'heart',
+      markingColour: 'classic',
+    });
+    expect(parseUnicornAppearance({ markingColour: 'unknown' }).markingColour).toBe('classic');
   });
 
   it('normalises a blank or overlong name safely', () => {
@@ -57,6 +67,7 @@ describe('unicorn appearance', () => {
     expect(randomised.tailColour).toBe(HAIR_COLOURS.at(-1)?.id);
     expect(randomised.hornStyle).toBe(HORN_STYLES.at(-1)?.id);
     expect(randomised.marking).toBe(MARKINGS.at(-1)?.id);
+    expect(randomised.markingColour).toBe(MARKING_COLOURS.at(-1)?.id);
     expect(randomised.accessory).toBe(ACCESSORIES.at(-1)?.id);
   });
 

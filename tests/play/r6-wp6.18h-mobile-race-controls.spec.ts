@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
 const SCENE_WAIT_TIMEOUT_MS = 12_000;
 const STANDARD_RACE_SCENE = 'RaceScene';
@@ -8,6 +9,7 @@ interface DiagnosticObject {
   name: string;
   visible: boolean;
   interactive: boolean;
+  textureKey: string | null;
 }
 
 interface DiagnosticSceneState {
@@ -53,25 +55,37 @@ async function startRace(page: Page, sceneKey = STANDARD_RACE_SCENE): Promise<vo
     diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__?.startScene(raceSceneKey);
   }, sceneKey);
   await waitForScene(page, sceneKey);
-  await expect(page.locator('[data-race-mobile-controls="true"]')).toBeVisible();
+  const controls = page.locator('[data-race-mobile-controls="true"]');
+  await expect(controls).toHaveJSProperty('hidden', false);
+  await expect(controls).toBeVisible();
 }
 
 async function expectControlsBelowCanvas(page: Page): Promise<void> {
-  const playArea = page.locator('#game-container');
-  const playAreaBox = await playArea.boundingBox();
-  const controlsBox = await page.locator('[data-race-mobile-controls="true"]').boundingBox();
-  const overflow = await playArea.evaluate((element) => getComputedStyle(element).overflow);
+  await expect(page.locator('#game-shell')).toHaveClass(/\brace-mobile-controls-active\b/);
+  const layout = await page.locator('#game-container').evaluate((playArea) => {
+    const controls = document.querySelector('[data-race-mobile-controls="true"]');
+    if (!controls) throw new Error('Race controls are missing from the game shell.');
 
-  expect(playAreaBox).not.toBeNull();
-  expect(controlsBox).not.toBeNull();
-  expect(overflow).toBe('hidden');
-  expect(controlsBox?.y ?? 0).toBeGreaterThanOrEqual(
-    (playAreaBox?.y ?? 0) + (playAreaBox?.height ?? 0) - 2,
-  );
+    // Read both bounds in one browser task, after the deck has activated its layout.
+    const playAreaBox = playArea.getBoundingClientRect();
+    const controlsBox = controls.getBoundingClientRect();
+    return {
+      playAreaHeight: playAreaBox.height,
+      controlsHeight: controlsBox.height,
+      controlsTop: controlsBox.top,
+      playAreaBottom: playAreaBox.bottom,
+      overflow: getComputedStyle(playArea).overflow,
+    };
+  });
+
+  expect(layout.playAreaHeight).toBeGreaterThan(0);
+  expect(layout.controlsHeight).toBeGreaterThan(0);
+  expect(layout.overflow).toBe('hidden');
+  expect(layout.controlsTop).toBeGreaterThanOrEqual(layout.playAreaBottom - 2);
 }
 
 async function expectLandscapeControlsAroundClearTrack(page: Page): Promise<void> {
-  const canvasBox = await page.locator('canvas').boundingBox();
+  const canvasBox = await page.locator('#game-container canvas').boundingBox();
   const controlsBox = await page.locator('[data-race-mobile-controls="true"]').boundingBox();
   const runBox = await page.locator('[data-race-action="run"]').boundingBox();
   const jumpBox = await page.locator('[data-race-action="jump"]').boundingBox();
@@ -164,6 +178,28 @@ async function setRunHeld(page: Page, sceneKey: string, held: boolean): Promise<
   await waitForRunState(page, sceneKey, held);
 }
 
+async function waitForPlayerRaceFrame(
+  page: Page,
+  sceneKey: string,
+  textureKey: string,
+): Promise<void> {
+  await page.waitForFunction(
+    ({ sceneKey, textureKey }) => {
+      const diagnosticWindow = window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+      };
+      const scene = diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__
+        ?.snapshot()
+        .scenes.find(({ key }) => key === sceneKey);
+      return (
+        scene?.objects.find(({ name }) => name === 'race-player-unicorn')?.textureKey === textureKey
+      );
+    },
+    { sceneKey, textureKey },
+    { timeout: 8_000 },
+  );
+}
+
 async function performRealJump(page: Page, sceneKey: string): Promise<void> {
   const jump = page.locator('[data-race-action="jump"]');
   await page.waitForFunction((activeSceneKey) => {
@@ -231,6 +267,8 @@ test.describe('portrait mobile race controls', () => {
     await expect.poll(() => help.textContent()).not.toBe(helpBefore);
 
     await setRunHeld(page, STANDARD_RACE_SCENE, true);
+    await waitForPlayerRaceFrame(page, STANDARD_RACE_SCENE, 'player-unicorn-race--gallop-a');
+    await waitForPlayerRaceFrame(page, STANDARD_RACE_SCENE, 'player-unicorn-race--gallop-b');
     await performRealJump(page, STANDARD_RACE_SCENE);
     await waitForRunState(page, STANDARD_RACE_SCENE, true);
     await setRunHeld(page, STANDARD_RACE_SCENE, false);
@@ -252,14 +290,52 @@ test.describe('portrait mobile race controls', () => {
     expect(runBox?.height ?? 0).toBeGreaterThanOrEqual(140);
     expect(jumpBox?.height ?? 0).toBeGreaterThanOrEqual(140);
 
+    const playerTexture = 'player-unicorn-nova-first-run';
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, playerTexture);
     await setRunHeld(page, TUTORIAL_RACE_SCENE, true);
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, `${playerTexture}--gallop-a`);
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, `${playerTexture}--gallop-b`);
     await performRealJump(page, TUTORIAL_RACE_SCENE);
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, `${playerTexture}--celebrate`);
     await waitForRunState(page, TUTORIAL_RACE_SCENE, true);
     await setRunHeld(page, TUTORIAL_RACE_SCENE, false);
+    await waitForPlayerRaceFrame(page, TUTORIAL_RACE_SCENE, playerTexture);
 
     await page.locator('[data-race-action="leave"]').tap();
     await waitForScene(page, 'RainbowRunEntryScene');
     await expect(page.locator('[data-race-mobile-controls="true"]')).toBeHidden();
+  });
+
+  test('Race again releases held touch controls before the next countdown', async ({ page }) => {
+    test.setTimeout(75_000);
+    await startRace(page);
+    const run = page.locator('[data-race-action="run"]');
+    const jump = page.locator('[data-race-action="jump"]');
+
+    await setRunHeld(page, STANDARD_RACE_SCENE, true);
+    await waitForNamedObject(page, STANDARD_RACE_SCENE, 'race-finish-restart-zone');
+    await expect(run).toHaveClass(/is-active/);
+    await jump.dispatchEvent('pointerdown', { pointerType: 'touch', pointerId: 8, buttons: 1 });
+    await expect(jump).toHaveClass(/is-active/);
+
+    await clickNamedObject(page, STANDARD_RACE_SCENE, 'race-finish-restart-zone');
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          return api?.sceneState('RaceScene')?.raceStarted;
+        }),
+      )
+      .toBe(false);
+    await expect(run).not.toHaveClass(/is-active/);
+    await expect(jump).not.toHaveClass(/is-active/);
+    await waitForRunState(page, STANDARD_RACE_SCENE, false);
+
+    await setRunHeld(page, STANDARD_RACE_SCENE, true);
+    await performRealJump(page, STANDARD_RACE_SCENE);
+    await setRunHeld(page, STANDARD_RACE_SCENE, false);
   });
 });
 
@@ -283,6 +359,33 @@ test.describe('landscape mobile race controls', () => {
     await setRunHeld(page, STANDARD_RACE_SCENE, true);
     await performRealJump(page, STANDARD_RACE_SCENE);
     await waitForRunState(page, STANDARD_RACE_SCENE, true);
+    await setRunHeld(page, STANDARD_RACE_SCENE, false);
+  });
+
+  test('can resume the same paused race after rotating to portrait', async ({ page }) => {
+    await startRace(page);
+    const root = page.locator('[data-race-mobile-controls="true"]');
+    const run = page.locator('[data-race-action="run"]');
+    const jump = page.locator('[data-race-action="jump"]');
+    const pause = page.locator('[data-race-action="pause"]');
+    const resume = page.locator('[data-race-action="resume"]');
+
+    await setRunHeld(page, STANDARD_RACE_SCENE, true);
+    await pause.tap();
+    await expect(root).toHaveClass(/is-paused/);
+    await expect(resume).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(root).not.toHaveClass(/is-landscape-tablet/);
+    await expect(resume).toBeVisible();
+    await expect(run).toBeHidden();
+    await expect(jump).toBeHidden();
+
+    await resume.tap();
+    await expect(root).not.toHaveClass(/is-paused/);
+    await expect(run).toBeVisible();
+    await expect(jump).toBeVisible();
+    await waitForRunState(page, STANDARD_RACE_SCENE, false);
+    await setRunHeld(page, STANDARD_RACE_SCENE, true);
     await setRunHeld(page, STANDARD_RACE_SCENE, false);
   });
 });

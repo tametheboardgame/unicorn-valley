@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 export interface DiagnosticObjectSnapshot {
   name: string;
   text?: string | null;
+  textureKey?: string | null;
   visible: boolean;
   interactive: boolean;
   x: number;
@@ -124,6 +125,7 @@ export async function waitForNamedObject(
   page: Page,
   sceneKey: string,
   objectName: string,
+  options?: { polling?: number },
 ): Promise<void> {
   await page.waitForFunction(
     ({ key, name }) => {
@@ -132,6 +134,7 @@ export async function waitForNamedObject(
       return scene?.objects.some((object) => object.name === name && object.visible) ?? false;
     },
     { key: sceneKey, name: objectName },
+    options,
   );
 }
 
@@ -153,6 +156,19 @@ export async function clickNamedObject(
   sceneKey: string,
   objectName: string,
 ): Promise<void> {
+  const overlayAttribute =
+    sceneKey === 'JustGamesScene'
+      ? 'data-just-games-action'
+      : sceneKey === 'TitleScene'
+        ? 'data-title-action'
+        : null;
+  if (overlayAttribute) {
+    const overlay = page.locator(`[${overlayAttribute}=${JSON.stringify(objectName)}]`);
+    if (await overlay.isVisible()) {
+      await overlay.click();
+      return;
+    }
+  }
   const snapshot = await getDiagnosticSnapshot(page);
   const object = snapshot.scenes
     .find((scene) => scene.key === sceneKey)
@@ -163,7 +179,7 @@ export async function clickNamedObject(
     throw new Error(`Interactive ${sceneKey}/${objectName} is not visible.`);
   }
 
-  const canvas = page.locator('canvas');
+  const canvas = page.locator('#game-container canvas');
   const bounds = await canvas.boundingBox();
   if (!bounds) {
     throw new Error('Game canvas has no browser bounds.');
@@ -195,7 +211,7 @@ export async function dragNamedObjectTo(
     throw new Error(`Interactive ${sceneKey}/${objectName} is not visible for dragging.`);
   }
 
-  const canvas = page.locator('canvas');
+  const canvas = page.locator('#game-container canvas');
   const bounds = await canvas.boundingBox();
   if (!bounds) {
     throw new Error('Game canvas has no browser bounds.');

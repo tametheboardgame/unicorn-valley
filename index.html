@@ -15,6 +15,21 @@
   <body>
     <main id="game-shell" aria-label="Unicorn Valley game">
       <div id="game-container"></div>
+      <button type="button" class="global-mute-button" aria-label="Mute game audio" hidden>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M11 5 6 9H3v6h3l5 4z" />
+          <path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+          <path class="sound-off" d="m15 9 6 6m0-6-6 6" />
+        </svg>
+      </button>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

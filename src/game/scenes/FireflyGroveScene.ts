@@ -1,3 +1,4 @@
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
@@ -39,6 +40,10 @@ export class FireflyGroveScene extends Phaser.Scene {
     super('FireflyGroveScene');
   }
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   public create(): void {
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
@@ -57,7 +62,7 @@ export class FireflyGroveScene extends Phaser.Scene {
       FIREFLY_GROVE_MAP.playerSpawn.y,
       PLAYER_TEXTURE_KEY,
     );
-    this.player.sprite.setDisplaySize(104, 86).setCollideWorldBounds(true);
+    this.player.setDisplaySize(104, 86);
     this.collisionGroup = this.createCollisionMap();
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
 

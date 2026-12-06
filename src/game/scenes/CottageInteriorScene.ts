@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { LUMA_COMPANION_HATCHED_FLAG } from '../home/CottageStoryFlags';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
@@ -90,6 +91,10 @@ export class CottageInteriorScene extends Phaser.Scene {
     super('CottageInteriorScene');
   }
 
+  public preload(): void {
+    preloadPaintedUnicornArt(this);
+  }
+
   public create(data: CottageInteriorSceneData = {}): void {
     this.decorateModeActive = data.decorateMode === true;
     // Scene start data is transient. Phaser retains scene settings between starts, so consume the
@@ -133,7 +138,7 @@ export class CottageInteriorScene extends Phaser.Scene {
     this.addDecorationColliders(homeView);
     const playerSpawn = data.playerPosition ?? map.playerSpawn;
     this.player = new PlayerEntity(this, playerSpawn.x, playerSpawn.y, SAVED_PLAYER_TEXTURE_KEY);
-    this.player.sprite.setDisplaySize(112, 92);
+    this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
     this.updatePlayerDepth();
     this.sleepController = new CottageSleepController(

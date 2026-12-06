@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   INTERACTION_SFX_BINDINGS,
   MUSIC_BINDINGS,
-  SFX_BINDINGS,
   resolveContextPlaylist,
   resolveInteractionSfxCue,
   resolveMusicContext,
+  SFX_BINDINGS,
   validateAudioBindings,
 } from '../../content/audioBindings';
 
@@ -20,10 +20,17 @@ describe('WP19H audio integration bindings', () => {
     expect(resolveMusicContext('CrystalGrottoScene')).toBe('brook-grotto');
     expect(resolveMusicContext('FireflyLanternScene')).toBe('woods-nook-grove');
     expect(resolveMusicContext('StarlightBeachScene')).toBe('beach');
-    expect(resolveMusicContext('RainbowRunEntryScene')).toBe('race');
+    expect(resolveMusicContext('RainbowRunEntryScene')).toBe('meadow');
+    expect(resolveMusicContext('CrystalCupEntryScene')).toBe('brook-grotto');
     expect(resolveMusicContext('RaceScene')).toBe('race');
   });
 
+  it('uses race music only during an active run', () => {
+    for (const scene of ['RaceScene', 'NovaTutorialRaceScene', 'RiderTrialScene']) {
+      expect(resolveMusicContext(scene, false)).toBeNull();
+      expect(resolveMusicContext(scene, true)).toBe('race');
+    }
+  });
   it('assigns uploaded music while leaving beach on its explicit fallback', () => {
     expect(resolveContextPlaylist('title-creator')).toHaveLength(1);
     expect(resolveContextPlaylist('glade-cottage')).toHaveLength(2);

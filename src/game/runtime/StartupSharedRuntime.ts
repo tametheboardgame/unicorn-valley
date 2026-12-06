@@ -36,6 +36,7 @@ export const SCENE_KEYS = [
   'CrystalCupEntryScene',
   'NovaTutorialRaceScene',
   'RaceScene',
+  'RiderTrialScene',
   'PipEggHatchScene',
   'DoorwayStubScene',
   'DialogueTestScene',
@@ -98,6 +99,11 @@ const OUTDOOR_EXPLORATION_SCENES = new Set([
   'WhisperingWoodsScene',
   'StarlightBeachScene',
 ]);
+const GALLOP_SCENES = new Set([
+  ...OUTDOOR_EXPLORATION_SCENES,
+  'RainbowRunEntryScene',
+  'CrystalCupEntryScene',
+]);
 
 let keyboardGallopHeld = false;
 let touchGallopHeld = false;
@@ -146,7 +152,7 @@ export function setTouchGallopHeld(held: boolean): void {
 
 export function isExplorationGallopHeld(sceneKey: string): boolean {
   ensureExplorationGallopTracking();
-  return OUTDOOR_EXPLORATION_SCENES.has(sceneKey) && (keyboardGallopHeld || touchGallopHeld);
+  return GALLOP_SCENES.has(sceneKey) && (keyboardGallopHeld || touchGallopHeld);
 }
 
 export function activateExplorationSnackBoost(now = Date.now()): number {
@@ -175,13 +181,12 @@ export function explorationSpeedMultiplier(
   gallopHeld: boolean,
   now = Date.now(),
 ): number {
-  if (!OUTDOOR_EXPLORATION_SCENES.has(sceneKey)) {
-    return 1;
-  }
-  if (gallopHeld) {
+  if (gallopHeld && GALLOP_SCENES.has(sceneKey)) {
     return EXPLORATION_GALLOP_MULTIPLIER;
   }
-  return isExplorationSnackBoostActive(now) ? EXPLORATION_SNACK_MULTIPLIER : 1;
+  return OUTDOOR_EXPLORATION_SCENES.has(sceneKey) && isExplorationSnackBoostActive(now)
+    ? EXPLORATION_SNACK_MULTIPLIER
+    : 1;
 }
 
 // pointer input

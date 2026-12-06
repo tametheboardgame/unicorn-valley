@@ -23,6 +23,7 @@ import { getR5RegionGatewayManager } from '../world/R5RegionGatewayManager';
 import { getR65StarlightBeachGatewayManager } from '../world/R65StarlightBeachGatewayManager';
 import { getWorldOcclusionManager } from '../world/WorldOcclusionManager';
 import { getWorldTraversalPolishManager } from '../world/WorldTraversalPolishManager';
+import { ensureSceneRegistered } from './SceneManifest';
 import { ensureStarlightBeachScene } from './StarlightBeachSceneRegistration';
 
 const DIAGNOSTIC_SCENES: Record<string, string> = {
@@ -82,13 +83,30 @@ export class BootScene extends Phaser.Scene {
       startBootDeferredManagers(this.sys.game);
     });
 
-    const requestedScene = new URLSearchParams(globalThis.location.search).get('scene');
+    const query = new URLSearchParams(globalThis.location.search);
+    const requestedScene = query.get('scene');
+    const previewScene =
+      requestedScene === 'rider-trial'
+        ? 'RiderTrialScene'
+        : requestedScene === 'crystal-race-hub'
+          ? 'CrystalCupEntryScene'
+          : null;
+    if (previewScene && query.get('diagnostics') === '1') {
+      void ensureSceneRegistered(this.sys.game, previewScene)
+        .then(() => {
+          if (this.scene.isActive()) this.startTargetScene(previewScene);
+        })
+        .catch(() => {
+          if (this.scene.isActive()) this.startTargetScene('TitleScene');
+        });
+      return;
+    }
+
     const targetScene = (requestedScene && DIAGNOSTIC_SCENES[requestedScene]) || 'TitleScene';
     if (targetScene === 'StarlightBeachScene') {
       void this.startBeachAfterRegistration();
       return;
     }
-
     this.startTargetScene(targetScene);
   }
 

@@ -1,4 +1,6 @@
 import type Phaser from 'phaser';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
+import { DEFAULT_UNICORN_APPEARANCE, type UnicornAppearance } from '../player/UnicornAppearance';
 import { createNovaPresentationSprite } from './NovaPresentation';
 
 export const CORE_NPC_IDS = ['nova', 'willow', 'pip', 'pebble', 'lumi', 'marigold'] as const;
@@ -96,6 +98,19 @@ export const CORE_NPC_VISUALS: Readonly<Record<CoreNpcId, CoreNpcVisualSpec>> = 
   },
 };
 
+const LUMI_APPEARANCE: UnicornAppearance = {
+  ...DEFAULT_UNICORN_APPEARANCE,
+  bodyColour: 'mint',
+  eyeColour: 'green',
+  maneStyle: 'cascade',
+  maneColour: 'aqua',
+  tailStyle: 'plume',
+  tailColour: 'ice',
+  hornStyle: 'moon',
+  marking: 'sparkles',
+  markingColour: 'gold',
+  accessory: 'none',
+};
 const TEXTURE_WIDTH = 184;
 const TEXTURE_HEIGHT = 148;
 export const CORE_NPC_UNICORN_LEG_COUNT = 4;
@@ -575,6 +590,18 @@ export function ensureCoreNpcTexture(
   const key = getCoreNpcTextureKey(id, expression);
   if (scene.textures.exists(key)) {
     return key;
+  }
+
+  if (id === 'lumi') {
+    const spec = CORE_NPC_VISUALS.lumi;
+    if (
+      getPaintedUnicornArt(scene)?.ensurePaintedUnicornPose(scene, key, LUMI_APPEARANCE, 'idle', {
+        textureWidth: TEXTURE_WIDTH,
+        textureHeight: TEXTURE_HEIGHT,
+        palette: { body: spec.body, eye: spec.outline, mane: spec.mane, tail: spec.maneAccent },
+      })
+    )
+      return key;
   }
 
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);

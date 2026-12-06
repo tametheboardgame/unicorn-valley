@@ -1,5 +1,4 @@
 import Phaser from 'phaser';
-import { ensureNovaPresentationTexture, NOVA_RACE_TINT } from './NovaPresentation';
 
 export const VISUAL_TIGHTENING_DETAIL_NAME = 'visual-tightening-detail';
 const VISUAL_TIGHTENING_ANCHOR_NAME = 'visual-tightening-anchor';
@@ -9,26 +8,6 @@ const VISUAL_TIGHTENING_SUPPORTED_SCENES = new Set<string>(['NovaTutorialRaceSce
 function markDetail<T extends Phaser.GameObjects.GameObject>(object: T): T {
   object.setName(VISUAL_TIGHTENING_DETAIL_NAME);
   return object;
-}
-
-function applyCanonicalNovaToRace(scene: Phaser.Scene): void {
-  ensureNovaPresentationTexture(scene, 'gallop-a');
-  const nova = scene.children.list.find(
-    (object) =>
-      object instanceof Phaser.GameObjects.Sprite && object.tintTopLeft === NOVA_RACE_TINT,
-  );
-  if (!(nova instanceof Phaser.GameObjects.Sprite)) {
-    return;
-  }
-
-  const displayWidth = nova.displayWidth;
-  const displayHeight = nova.displayHeight;
-  nova
-    .setTexture(ensureNovaPresentationTexture(scene, 'gallop-a'))
-    .setDisplaySize(displayWidth, displayHeight)
-    .clearTint()
-    .setAlpha(1)
-    .setName('nova-modern-racer');
 }
 
 function decorateRace(scene: Phaser.Scene): void {
@@ -55,8 +34,6 @@ function decorateRace(scene: Phaser.Scene): void {
         .setDepth(7.2),
     );
   }
-
-  applyCanonicalNovaToRace(scene);
 }
 
 function applyVisualTightening(scene: Phaser.Scene): void {

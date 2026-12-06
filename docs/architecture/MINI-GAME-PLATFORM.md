@@ -504,6 +504,8 @@ Treat racing as one catalogue family.
 
 Do not duplicate the race engine. Adapt the existing race return-context mechanism behind the mini-game launcher/session contract, preserving Nova/story entry and normal world progression.
 
+A catalogue variant can select a scene already registered in `SceneManifest` when its gameplay needs a different presentation. The forward riding trials use that route within Rainbow Run Racing. Adventure gates and Cup boards start a world session, while the Just Games selector starts a sandbox session and resumes the catalogue on return.
+
 ## 17. Anti-patterns prohibited by this architecture
 
 - a `JustGamesChessScene` that copies Chess;

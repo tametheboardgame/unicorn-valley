@@ -158,9 +158,9 @@ export class CottageSleepController {
 
     this.message?.setAlpha(0);
     this.player.setFacing('down');
+    this.player.setDisplaySize(112, 92);
     this.player.sprite
       .setPosition(wakePosition.x, wakePosition.y)
-      .setDisplaySize(112, 92)
       .setAngle(0)
       .setDepth(worldDepthForY(wakePosition.y + 22, 0.12));
 

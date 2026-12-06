@@ -1815,3 +1815,54 @@ canvas {
     padding-inline: 7px;
   }
 }
+
+.global-mute-button {
+  position: absolute;
+  z-index: 1040;
+  inset-block-start: max(12px, env(safe-area-inset-top));
+  inset-inline-end: max(14px, env(safe-area-inset-right));
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #d6b4e9;
+  border-radius: 50%;
+  background: #432a59;
+  color: #fff5e5;
+  box-shadow: 0 4px 12px rgb(32 19 48 / 35%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.global-mute-button[hidden] {
+  display: none;
+}
+
+.global-mute-button:hover {
+  background: #553672;
+}
+
+.global-mute-button:focus-visible {
+  outline: 3px solid #ffe6a6;
+  outline-offset: 3px;
+}
+
+.global-mute-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.global-mute-button .sound-off,
+.global-mute-button[aria-pressed="true"] .sound-waves {
+  display: none;
+}
+
+.global-mute-button[aria-pressed="true"] {
+  background: #fff0c7;
+  color: #4f315f;
+}
+
+.global-mute-button[aria-pressed="true"] .sound-off {
+  display: inline;
+}

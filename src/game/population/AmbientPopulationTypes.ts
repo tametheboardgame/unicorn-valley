@@ -22,7 +22,11 @@ export type SupportingResidentId =
   | 'resident:poppy'
   | 'resident:milo'
   | 'resident:lulu'
-  | 'resident:bean';
+  | 'resident:bean'
+  | 'resident:sunny'
+  | 'resident:daisy'
+  | 'resident:facet'
+  | 'resident:glint';
 
 export type ResidentBehaviourMode =
   | 'local-wander'

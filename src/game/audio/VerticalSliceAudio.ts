@@ -1,11 +1,11 @@
 import {
-  MUSIC_BINDINGS,
   getAudioAsset,
+  MUSIC_BINDINGS,
+  type MusicContextId,
   resolveMusicContext,
   resolveSfxAsset,
-  type MusicContextId,
 } from '../../content/audioBindings';
-import { MUSIC_CATALOGUE, type AudioCatalogueEntry } from '../../generated/audioCatalogue';
+import { type AudioCatalogueEntry, MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
 import {
   type AudioSettings,
   type AudioSettingsStore,
@@ -74,11 +74,16 @@ export function getAudioSceneLoopDurationMs(_profile: AudioSceneProfile): number
 export class VerticalSliceAudio {
   private settings: AudioSettings;
   private context: AudioContext | null = null;
+  private output: GainNode | null = null;
   private proceduralMusicTimer: number | null = null;
   private ambienceTimer: number | null = null;
   private currentSceneKey: string | null = null;
+  private raceActive = true;
   private musicElement: HTMLAudioElement | null = null;
   private musicTrackId: string | null = null;
+  private readonly fadingTracks = new Set<HTMLAudioElement>();
+  private readonly activeEffects = new Set<HTMLAudioElement>();
+  private readonly settingsListeners = new Set<(settings: AudioSettings) => void>();
 
   public constructor(
     private readonly settingsStore: AudioSettingsStore = getBrowserAudioSettingsStore(),
@@ -94,6 +99,11 @@ export class VerticalSliceAudio {
   public setSettings(settings: AudioSettings): AudioSettings {
     const previous = this.settings;
     this.settings = this.settingsStore.save(settings);
+    if (this.output) this.output.gain.value = this.settings.muted ? 0 : 1;
+    if (this.settings.muted || !this.settings.sfxEnabled) {
+      for (const effect of this.activeEffects) effect.pause();
+      this.activeEffects.clear();
+    }
     if (this.musicElement) this.musicElement.volume = this.musicElementTargetVolume();
     if (
       previous.muted !== this.settings.muted ||
@@ -103,16 +113,24 @@ export class VerticalSliceAudio {
     ) {
       this.restartSceneLoops();
     }
+    for (const listener of this.settingsListeners) listener(this.getSettings());
     return this.getSettings();
+  }
+
+  public subscribeSettings(listener: (settings: AudioSettings) => void): () => void {
+    this.settingsListeners.add(listener);
+    listener(this.getSettings());
+    return () => this.settingsListeners.delete(listener);
   }
 
   public updateSettings(patch: Partial<AudioSettings>): AudioSettings {
     return this.setSettings({ ...this.settings, ...patch });
   }
 
-  public enterScene(sceneKey: string): void {
-    if (this.currentSceneKey === sceneKey) return;
+  public enterScene(sceneKey: string, raceActive = true): void {
+    if (this.currentSceneKey === sceneKey && this.raceActive === raceActive) return;
     this.currentSceneKey = sceneKey;
+    this.raceActive = raceActive;
     this.restartSceneLoops();
   }
 
@@ -126,6 +144,9 @@ export class VerticalSliceAudio {
     let restart = false;
     if (!this.context) {
       this.context = new AudioContext();
+      this.output = this.context.createGain();
+      this.output.gain.value = this.settings.muted ? 0 : 1;
+      this.output.connect(this.context.destination);
       restart = true;
     }
     if (this.context.state === 'suspended') {
@@ -152,7 +173,7 @@ export class VerticalSliceAudio {
 
   private restartSceneLoops(): void {
     this.stopProceduralLoops();
-    const context = resolveMusicContext(this.currentSceneKey ?? '');
+    const context = resolveMusicContext(this.currentSceneKey ?? '', this.raceActive);
     if (!context || this.settings.muted) {
       this.stopMusic();
       return;
@@ -187,6 +208,7 @@ export class VerticalSliceAudio {
     next.volume = previous ? 0 : this.musicElementTargetVolume();
     this.musicElement = next;
     this.musicTrackId = track.id;
+    if (previous) this.fadingTracks.add(previous);
 
     void next.play().then(
       () => {
@@ -196,18 +218,23 @@ export class VerticalSliceAudio {
           window.setTimeout(() => {
             if (this.musicElement !== next) {
               previous.pause();
+              this.fadingTracks.delete(previous);
               return;
             }
             const mix = step / 6;
             previous.volume = startVolume * (1 - mix);
             next.volume = this.musicElementTargetVolume() * mix;
-            if (step === 6) previous.pause();
+            if (step === 6) {
+              previous.pause();
+              this.fadingTracks.delete(previous);
+            }
           }, step * 100);
         }
       },
       () => {
         if (this.musicElement !== next) return;
         if (previous) {
+          this.fadingTracks.delete(previous);
           this.musicElement = previous;
           this.musicTrackId = previousId;
           previous.volume = this.musicElementTargetVolume();
@@ -218,10 +245,12 @@ export class VerticalSliceAudio {
 
   private pauseMusicForVisibility(): void {
     this.musicElement?.pause();
+    for (const track of this.fadingTracks) track.pause();
+    this.fadingTracks.clear();
   }
 
   private stopMusic(): void {
-    this.musicElement?.pause();
+    this.pauseMusicForVisibility();
     this.musicElement = null;
     this.musicTrackId = null;
   }
@@ -233,18 +262,24 @@ export class VerticalSliceAudio {
   private async playAuthoredSfx(kind: VerticalSliceSfx): Promise<boolean> {
     const asset = resolveSfxAsset(kind);
     if (!asset || typeof Audio === 'undefined') return false;
+    const element = new Audio(asset.path);
+    const release = () => this.activeEffects.delete(element);
     try {
-      const element = new Audio(asset.path);
       element.volume = this.settings.masterVolume * this.settings.sfxVolume * 0.68;
+      element.addEventListener('ended', release, { once: true });
+      element.addEventListener('error', release, { once: true });
+      this.activeEffects.add(element);
       await element.play();
       return true;
     } catch {
+      release();
       return false;
     }
   }
 
   private playProceduralSfx(kind: VerticalSliceSfx): void {
-    if (this.context?.state !== 'running') return;
+    if (this.context?.state !== 'running' || this.settings.muted || !this.settings.sfxEnabled)
+      return;
     const frequency =
       kind === 'race-impact'
         ? 220
@@ -301,7 +336,7 @@ export class VerticalSliceAudio {
     wave: OscillatorType,
     volume: number,
   ): void {
-    if (!this.context) return;
+    if (!this.context || !this.output) return;
     const oscillator = this.context.createOscillator();
     const gain = this.context.createGain();
     const start = this.context.currentTime;
@@ -309,7 +344,7 @@ export class VerticalSliceAudio {
     oscillator.frequency.value = frequency;
     gain.gain.value = volume;
     oscillator.connect(gain);
-    gain.connect(this.context.destination);
+    gain.connect(this.output);
     oscillator.start(start);
     oscillator.stop(start + durationSeconds);
   }

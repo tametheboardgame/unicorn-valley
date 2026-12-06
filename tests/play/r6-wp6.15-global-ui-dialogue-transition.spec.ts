@@ -1,10 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
 
 const PLAYER_NAME = 'world-player-unicorn';
 const PIP_APPROACH = { x: 1110, y: 825 } as const;
 const WILLOW_APPROACH = { x: 620, y: 1345 } as const;
 const MARIGOLD_APPROACH = { x: 1700, y: 1240 } as const;
-const NOVA_RACE_HUB_APPROACH = { x: 430, y: 800 } as const;
 const RETIRED_CONVERSATION_SCENES = [
   'WillowStoryScene',
   'MarigoldPicnicScene',
@@ -267,7 +267,7 @@ test('ordinary Pip conversation stays in-world, stable and explicitly paced', as
   await waitForVisibleObject(page, 'MoonflowerGladeScene', 'dialogue-production-portrait-pip');
   scene = await sceneSnapshot(page, 'MoonflowerGladeScene');
   expect(namedObject(scene, 'dialogue-production-portrait-pip').textureKey).toBe(
-    'core-npc-production:pip:happy',
+    'dialogue-head:core-npc-production:pip:happy',
   );
 
   const activeScenes = (await snapshot(page)).activeScenes;
@@ -351,7 +351,9 @@ test('supporting resident uses the shared dialogue family with production portra
   expect(namedObject(scene, 'dialogue-production-portrait-frame').y).toBeGreaterThan(500);
   expect(namedObject(scene, 'dialogue-production-body').y).toBeGreaterThan(450);
   expect(namedObject(scene, 'dialogue-production-speaker-name').text).toBe('Juniper');
-  expect(namedObject(scene, 'dialogue-production-portrait-resident:juniper').visible).toBe(true);
+  const portrait = namedObject(scene, 'dialogue-production-portrait-resident:juniper');
+  expect(portrait.visible).toBe(true);
+  expect(portrait.textureKey).toBe('dialogue-head:supporting-resident:resident:juniper:idle');
   expect(namedObject(scene, 'dialogue-production-portrait-fallback').visible).toBe(false);
   expect(namedObject(scene, 'dialogue-production-continue-label').text).toBe('Done');
   await page.screenshot({
@@ -368,7 +370,7 @@ test('Willow, Marigold and Nova conversations activate from their current shared
   const cases = [
     ['SunbeamVillageScene', 'Willow', WILLOW_APPROACH],
     ['SunbeamVillageScene', 'Marigold', MARIGOLD_APPROACH],
-    ['RainbowRunEntryScene', 'Nova', NOVA_RACE_HUB_APPROACH],
+    ['RainbowRunEntryScene', 'Nova', RAINBOW_RUN_HUB_LAYOUT.nova],
   ] as const;
 
   for (const [sceneKey, speaker, position] of cases) {

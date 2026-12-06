@@ -1,8 +1,10 @@
 import type Phaser from 'phaser';
+import { getPaintedUnicornArt } from './PaintedUnicornRuntime';
 import {
   BODY_COLOURS,
   EYE_COLOURS,
   HAIR_COLOURS,
+  MARKING_COLOURS,
   colourValue,
   type UnicornAppearance,
 } from './UnicornAppearance';
@@ -539,7 +541,12 @@ function drawMarking(
   appearance: UnicornAppearance,
   body: number,
 ): void {
-  graphics.fillStyle(0xffffff, 0.84);
+  if (appearance.marking === 'none') return;
+  const colour =
+    (appearance.markingColour ?? 'classic') === 'classic'
+      ? 0xffffff
+      : colourValue(MARKING_COLOURS, appearance.markingColour);
+  graphics.fillStyle(colour, 0.84);
   if (appearance.marking === 'star') {
     drawStar(graphics, x - 13 * scale, y + 5 * scale, 11 * scale);
   } else if (appearance.marking === 'heart') {
@@ -1040,11 +1047,27 @@ export function drawUnicornAppearance(
   }
 }
 
+export const UNICORN_APPEARANCE_TEXTURE_LAYOUT = {
+  textureWidth: 244,
+  textureHeight: 202,
+  drawX: 118,
+  drawY: 108,
+  drawScale: 1,
+} as const;
+
 export function createUnicornAppearanceTexture(
   scene: Phaser.Scene,
   textureKey: string,
   appearance: UnicornAppearance,
 ): string {
+  const painted = getPaintedUnicornArt(scene);
+  if (painted) {
+    painted.createPaintedUnicornFrames(scene, textureKey, appearance);
+    return textureKey;
+  }
+
+  const { textureWidth, textureHeight, drawX, drawY, drawScale } =
+    UNICORN_APPEARANCE_TEXTURE_LAYOUT;
   for (const pose of UNICORN_PRODUCTION_POSES) {
     const frameKey = getUnicornProductionTextureKey(textureKey, pose);
     if (scene.textures.exists(frameKey)) {
@@ -1052,8 +1075,8 @@ export function createUnicornAppearanceTexture(
     }
 
     const graphics = scene.add.graphics();
-    drawUnicornAppearance(graphics, 118, 108, appearance, 1, pose);
-    graphics.generateTexture(frameKey, 244, 202);
+    drawUnicornAppearance(graphics, drawX, drawY, appearance, drawScale, pose);
+    graphics.generateTexture(frameKey, textureWidth, textureHeight);
     graphics.destroy();
   }
 
