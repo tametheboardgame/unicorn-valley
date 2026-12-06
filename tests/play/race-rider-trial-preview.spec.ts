@@ -580,7 +580,8 @@ test.describe('Woods Cup on a tablet', () => {
     expect(stored.inventory.itemQuantities[WOODS_CUP_TROPHY_ITEM_ID]).toBe(1);
     expect(getCupTrailBestScore(stored, 'woods')).toBe(6);
 
-    await page.reload();
+    // Start from the title to exercise Continue with the saved hub location.
+    await page.goto('/?diagnostics=1');
     await continueAdventure(page);
     await openWoodsBoard();
     await waitForNamedObject(page, hub, 'rainbow-cup-podium:You');
