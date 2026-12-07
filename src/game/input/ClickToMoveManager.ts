@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { setPlayerEntityFacing } from '../player/PlayerEntity';
-import { DEFAULT_PLAYER_SPEED } from '../player/PlayerMovement';
+import { bindPlayerEntityNavigation } from '../player/PlayerEntity';
+import { DEFAULT_PLAYER_SPEED, type PlayerMovementCommand } from '../player/PlayerMovement';
 import { COTTAGE_INTERIOR_MAP } from '../world/CottageInteriorMap';
 import { CRYSTAL_BROOK_MAP } from '../world/CrystalBrookMap';
 import type { MapPoint, TraversalMapDefinition } from '../world/MapTraversal';
@@ -23,13 +23,18 @@ import {
 import { WHISPERING_WOODS_MAP, WOODS_CUP_HUB_MAP } from '../world/WhisperingWoodsMap';
 import { parsePlayerFacing, resolveClickNavigationFacing } from './ClickNavigationFacing';
 import { findClickNavigationPath } from './ClickNavigationPath';
-import { CLICK_NAVIGATION_SUPPORTED_SCENES } from './ClickNavigationSceneClassification';
+import {
+  CLICK_NAVIGATION_MAP_DATA_KEY,
+  CLICK_NAVIGATION_SUPPORTED_SCENES,
+} from './ClickNavigationSceneClassification';
 import { isExplorationMovementBlocked } from './ExplorationMovementBlocker';
 import { hasHeldExplorationMovementInput } from './KeyboardInputAdapter';
 
 type NavigationMode = 'ground' | 'interaction';
 
 interface NavigationState {
+  player: Phaser.Physics.Arcade.Sprite | null;
+  pendingArrival: (() => void) | null;
   path: MapPoint[];
   mode: NavigationMode;
   arrivalDistance: number;
@@ -98,6 +103,9 @@ const NAVIGATION_MAPS: Readonly<Record<string, TraversalMapDefinition>> = {
 };
 
 function navigationMapForScene(scene: Phaser.Scene): TraversalMapDefinition | undefined {
+  if (scene.scene.key === 'CrystalCupEntryScene') {
+    return scene.data.get(CLICK_NAVIGATION_MAP_DATA_KEY) as TraversalMapDefinition | undefined;
+  }
   if (scene.scene.key === 'RainbowRunEntryScene' && scene.data.get(RAINBOW_RUN_CLUBHOUSE_DATA)) {
     return RAINBOW_RUN_CLUBHOUSE_MAP;
   }
@@ -122,26 +130,6 @@ function isPlayerSprite(
   );
 }
 
-function updateClickNavigationFacing(
-  player: Phaser.Physics.Arcade.Sprite,
-  directionX: number,
-  directionY: number,
-): void {
-  const previousFacing = parsePlayerFacing(player.getData('player-facing'));
-  const facing = resolveClickNavigationFacing(directionX, directionY, previousFacing);
-
-  if (setPlayerEntityFacing(player, facing)) {
-    return;
-  }
-
-  player.setData('player-facing', facing);
-  if (facing === 'left') {
-    player.setFlipX(true);
-  } else if (facing === 'right') {
-    player.setFlipX(false);
-  }
-}
-
 export class ClickToMoveManager {
   private readonly states = new WeakMap<Phaser.Scene, NavigationState>();
 
@@ -163,64 +151,88 @@ export class ClickToMoveManager {
         continue;
       }
 
+      if (state.player !== player) {
+        state.player = player;
+        bindPlayerEntityNavigation(player, (manual) =>
+          this.resolveMovement(scene, state, player, manual),
+        );
+      }
+
       if (isExplorationMovementBlocked(scene) || hasHeldExplorationMovementInput()) {
         this.cancel(state);
         continue;
       }
 
-      const body = player.body as Phaser.Physics.Arcade.Body;
-      const waypoint = state.path[state.waypointIndex];
-      if (!waypoint) {
-        continue;
-      }
+      // Arrivals can start conversations or change scenes. Run them after the scene's update,
+      // not while PlayerEntity is applying movement and selecting its next animation frame.
+      const onArrive = state.pendingArrival;
+      state.pendingArrival = null;
+      onArrive?.();
+    }
+  }
 
+  private resolveMovement(
+    scene: Phaser.Scene,
+    state: NavigationState,
+    player: Phaser.Physics.Arcade.Sprite,
+    manual: PlayerMovementCommand,
+  ): PlayerMovementCommand | null {
+    if (state.path.length === 0) {
+      return null;
+    }
+    if (manual.motionState === 'moving' || hasHeldExplorationMovementInput()) {
+      this.cancel(state);
+      return null;
+    }
+
+    let waypoint = state.path[state.waypointIndex];
+    while (waypoint) {
       const distance = Phaser.Math.Distance.Between(player.x, player.y, waypoint.x, waypoint.y);
       const isFinalWaypoint = state.waypointIndex === state.path.length - 1;
       const reachedDistance = isFinalWaypoint
         ? Math.max(WAYPOINT_REACHED_DISTANCE, state.arrivalDistance)
         : WAYPOINT_REACHED_DISTANCE;
-      if (distance <= reachedDistance) {
-        state.waypointIndex += 1;
-        state.lastDistance = Number.POSITIVE_INFINITY;
-        state.lastProgressAt = scene.time.now;
-
-        if (!state.path[state.waypointIndex]) {
-          body.setVelocity(0, 0);
-          const onArrive = state.onArrive;
-          this.cancel(state);
-          onArrive?.();
-        }
-        continue;
+      if (distance > reachedDistance) {
+        break;
       }
 
-      if (distance < state.lastDistance - MIN_PROGRESS_DISTANCE) {
-        state.lastDistance = distance;
-        state.lastProgressAt = scene.time.now;
-      } else if (scene.time.now - state.lastProgressAt >= STUCK_TIMEOUT_MS) {
-        body.setVelocity(0, 0);
-        this.cancel(state);
-        continue;
-      }
-
-      const directionX = waypoint.x - player.x;
-      const directionY = waypoint.y - player.y;
-      const magnitude = Math.hypot(directionX, directionY);
-      if (magnitude === 0) {
-        continue;
-      }
-
-      body.setVelocity(
-        (directionX / magnitude) * DEFAULT_PLAYER_SPEED,
-        (directionY / magnitude) * DEFAULT_PLAYER_SPEED,
-      );
-
-      // Pathfinding may alternate tiny horizontal/vertical segments around obstacles.
-      // Face towards the player's actual click target instead of each intermediate
-      // waypoint so presentation remains stable while velocity follows the safe path.
-      const facingTarget = state.target ?? waypoint;
-      updateClickNavigationFacing(player, facingTarget.x - player.x, facingTarget.y - player.y);
-      player.setAngle(Math.sin(scene.time.now * 0.018) * 1.6);
+      state.waypointIndex += 1;
+      state.lastDistance = Number.POSITIVE_INFINITY;
+      state.lastProgressAt = scene.time.now;
+      waypoint = state.path[state.waypointIndex];
     }
+
+    if (!waypoint) {
+      const onArrive = state.onArrive;
+      this.cancel(state);
+      state.pendingArrival = onArrive;
+      return manual;
+    }
+
+    const directionX = waypoint.x - player.x;
+    const directionY = waypoint.y - player.y;
+    const distance = Math.hypot(directionX, directionY);
+    if (distance < state.lastDistance - MIN_PROGRESS_DISTANCE) {
+      state.lastDistance = distance;
+      state.lastProgressAt = scene.time.now;
+    } else if (scene.time.now - state.lastProgressAt >= STUCK_TIMEOUT_MS) {
+      this.cancel(state);
+      return manual;
+    }
+
+    // Face the destination rather than oscillating with short intermediate waypoints.
+    const target = state.target ?? waypoint;
+    const facing = resolveClickNavigationFacing(
+      target.x - player.x,
+      target.y - player.y,
+      parsePlayerFacing(player.getData('player-facing')),
+    );
+    return {
+      velocityX: (directionX / distance) * DEFAULT_PLAYER_SPEED,
+      velocityY: (directionY / distance) * DEFAULT_PLAYER_SPEED,
+      facing,
+      motionState: 'moving',
+    };
   }
 
   private ensureScene(scene: Phaser.Scene): NavigationState {
@@ -230,6 +242,8 @@ export class ClickToMoveManager {
     }
 
     const state: NavigationState = {
+      player: null,
+      pendingArrival: null,
       path: [],
       mode: 'ground',
       arrivalDistance: WAYPOINT_REACHED_DISTANCE,
@@ -250,7 +264,13 @@ export class ClickToMoveManager {
       if (pointer.button !== 0 || isExplorationMovementBlocked(scene)) {
         return;
       }
-      if (currentlyOver.some((object) => object.getData('interaction-direct-zone') === true)) {
+      if (
+        currentlyOver.some(
+          (object) =>
+            object.getData('interaction-direct-zone') === true ||
+            object.name === 'touch-movement-gallop',
+        )
+      ) {
         return;
       }
       if (currentlyOver.length > 0 || hasHeldExplorationMovementInput()) {
@@ -281,6 +301,7 @@ export class ClickToMoveManager {
     scene.input.on('pointerdown', state.pointerHandler);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       scene.input.off('pointerdown', state.pointerHandler);
+      if (state.player) bindPlayerEntityNavigation(state.player, null);
       this.cancel(state);
       this.states.delete(scene);
     });
@@ -329,6 +350,7 @@ export class ClickToMoveManager {
     mode: NavigationMode,
     interactionTargetId: string | null,
   ): void {
+    state.pendingArrival = null;
     state.path = path;
     state.mode = mode;
     state.interactionTargetId = interactionTargetId;
@@ -386,6 +408,7 @@ export class ClickToMoveManager {
   }
 
   private cancel(state: NavigationState, destroyMarker = true): void {
+    state.pendingArrival = null;
     state.path = [];
     state.mode = 'ground';
     state.arrivalDistance = WAYPOINT_REACHED_DISTANCE;

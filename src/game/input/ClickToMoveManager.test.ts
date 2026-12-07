@@ -7,6 +7,8 @@ describe('click-navigation scene classification', () => {
       expect.arrayContaining([
         'MoonflowerGladeScene',
         'RainbowRunEntryScene',
+        'CrystalCupEntryScene',
+        'WoodsCupEntryScene',
         'CottageInteriorScene',
         'VillageInteriorScene',
         'CrystalGrottoScene',
