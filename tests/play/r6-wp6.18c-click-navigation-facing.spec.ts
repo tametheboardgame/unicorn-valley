@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
+import { startScene, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
+  textureKey: string | null;
   x: number;
   y: number;
   flipX: boolean;
@@ -27,6 +29,8 @@ interface DiagnosticSnapshot {
 
 interface BrowserDiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
+  arcadeSpriteVelocity(sceneKey: string, objectName: string): { x: number; y: number };
 }
 
 async function snapshot(page: Page): Promise<DiagnosticSnapshot> {
@@ -53,10 +57,10 @@ async function waitForScene(page: Page, sceneKey: string): Promise<void> {
   }, sceneKey);
 }
 
-function getScene(value: DiagnosticSnapshot): DiagnosticScene {
-  const scene = value.scenes.find((candidate) => candidate.key === 'MoonflowerGladeScene');
+function getScene(value: DiagnosticSnapshot, sceneKey = 'MoonflowerGladeScene'): DiagnosticScene {
+  const scene = value.scenes.find((candidate) => candidate.key === sceneKey);
   if (!scene) {
-    throw new Error('Moonflower Glade diagnostics are missing.');
+    throw new Error(`${sceneKey} diagnostics are missing.`);
   }
   return scene;
 }
@@ -141,3 +145,174 @@ test('backwards click navigation keeps authoritative facing stable until directi
   expect(player.authoritativeFacing).toBe('right');
   expect(player.flipX).toBe(false);
 });
+
+type Point = { x: number; y: number };
+
+interface LocationRoute {
+  name: string;
+  scene: string;
+  data?: object;
+  from: Point;
+  to: Point;
+  gallop?: boolean;
+}
+
+const route = (
+  name: string,
+  scene: string,
+  x: number,
+  y: number,
+  toX: number,
+  toY: number,
+  gallop = false,
+  data?: object,
+): LocationRoute => ({
+  name,
+  scene,
+  data,
+  from: { x, y },
+  to: { x: toX, y: toY },
+  gallop,
+});
+
+// Clear floor/path segments away from gates, residents and activity entrances.
+// Each layout is a separate browser test so a missing route cannot be silently skipped.
+const LOCATION_ROUTES: readonly LocationRoute[] = [
+  route('Moonflower Glade', 'MoonflowerGladeScene', 710, 1100, 1050, 1100, true),
+  route('Sunbeam Village', 'SunbeamVillageScene', 420, 1000, 760, 1000, true),
+  route('Rainbow Meadow', 'RainbowMeadowScene', 390, 1050, 740, 1050, true),
+  route('Crystal Brook', 'CrystalBrookScene', 470, 1160, 820, 1240, true),
+  route('Whispering Woods', 'WhisperingWoodsScene', 500, 1090, 850, 1090, true),
+  route('Starlight Beach', 'StarlightBeachScene', 500, 1140, 850, 1140, true),
+  route('Rainbow Run plaza', 'RainbowRunEntryScene', 1100, 1048, 1440, 1048, true),
+  route('Crystal Cup plaza', 'CrystalCupEntryScene', 900, 885, 1240, 885, true),
+  route('Woods Cup hub', 'WoodsCupEntryScene', 640, 585, 980, 585, true),
+  route('Rainbow Run clubhouse', 'RainbowRunEntryScene', 630, 520, 970, 520, true, {
+    clubhouse: true,
+  }),
+  route('Crystal Cup clubhouse', 'CrystalCupEntryScene', 630, 520, 970, 520, true, {
+    clubhouse: true,
+  }),
+  route('Moonflower Cottage', 'CottageInteriorScene', 730, 890, 1040, 900),
+  ...['bakery', 'accessory-shop', 'library', 'rosehip-cottage', 'bluebell-cottage', 'sunpetal-cottage'].map(
+    (interiorId) =>
+      route(interiorId, 'VillageInteriorScene', 610, 925, 950, 925, false, { interiorId }),
+  ),
+  route('Hollow Tree Nook', 'HollowTreeNookScene', 610, 540, 950, 540),
+  route('Windmill Lookout', 'WindmillLookoutScene', 620, 520, 960, 520),
+  route('Crystal Grotto', 'CrystalGrottoScene', 450, 600, 800, 600),
+  route('Firefly Grove', 'FireflyGroveScene', 450, 600, 800, 600),
+];
+
+async function positionPlayer(page: Page, sceneKey: string, point: Point): Promise<void> {
+  await page.evaluate(
+    ({ key, position }) => {
+      const diagnostics = (window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+      }).__UNICORN_VALLEY_DIAGNOSTICS__;
+      if (!diagnostics) throw new Error('Browser diagnostics are unavailable.');
+      diagnostics.setArcadeSpritePosition(key, 'world-player-unicorn', position.x, position.y);
+    },
+    { key: sceneKey, position: point },
+  );
+  // Wait for the real following camera to settle before converting a world target into a click.
+  let previousScroll: Point | undefined;
+  await expect
+    .poll(
+      async () => {
+        const scene = getScene(await snapshot(page), sceneKey);
+        const player = getPlayer(scene);
+        const scroll = { x: scene.camera.scrollX, y: scene.camera.scrollY };
+        const stable =
+          previousScroll !== undefined &&
+          Math.hypot(scroll.x - previousScroll.x, scroll.y - previousScroll.y) < 3;
+        previousScroll = scroll;
+        return stable && Math.hypot(player.x - point.x, player.y - point.y) < 8;
+      },
+      { intervals: [150], timeout: 8_000 },
+    )
+    .toBe(true);
+}
+
+async function verifyClickGait(
+  page: Page,
+  sceneKey: string,
+  target: Point,
+  gait: 'walk' | 'gallop',
+): Promise<void> {
+  const value = await snapshot(page);
+  const scene = getScene(value, sceneKey);
+  const initial = getPlayer(scene);
+  const idleTexture = initial.textureKey;
+  if (!idleTexture) throw new Error('Player texture is unavailable.');
+  const x = target.x - scene.camera.scrollX;
+  const y = target.y - scene.camera.scrollY;
+  expect(x).toBeGreaterThan(80);
+  expect(x).toBeLessThan(value.width - 80);
+  expect(y).toBeGreaterThan(110);
+  expect(y).toBeLessThan(value.height - 55);
+
+  if (gait === 'gallop') await page.keyboard.down('Shift');
+  try {
+    await logicalClick(page, x, y);
+    const seen = new Set<string>();
+    let fastest = 0;
+    await expect
+      .poll(
+        async () => {
+          const current = getPlayer(getScene(await snapshot(page), sceneKey));
+          const distance = Math.hypot(current.x - initial.x, current.y - initial.y);
+          for (const frame of ['a', 'b']) {
+            if (distance > 4 && current.textureKey?.endsWith(`--${gait}-${frame}`)) {
+              seen.add(frame);
+            }
+          }
+          if (gait === 'gallop') {
+            const speed = await page.evaluate((key) => {
+              const diagnostics = (window as typeof window & {
+                __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+              }).__UNICORN_VALLEY_DIAGNOSTICS__;
+              const velocity = diagnostics?.arcadeSpriteVelocity(key, 'world-player-unicorn');
+              return velocity ? Math.hypot(velocity.x, velocity.y) : 0;
+            }, sceneKey);
+            fastest = Math.max(fastest, speed);
+          }
+          return seen.size === 2 && distance > 90 && (gait === 'walk' || fastest > 300);
+        },
+        { intervals: [65, 90], timeout: 8_000 },
+      )
+      .toBe(true);
+
+    // Real movement must finish at the clicked destination, not just change animation in place.
+    await expect
+      .poll(
+        async () => {
+          const current = getPlayer(getScene(await snapshot(page), sceneKey));
+          return (
+            current.textureKey === idleTexture &&
+            Math.hypot(current.x - target.x, current.y - target.y) < 60 &&
+            Math.hypot(current.x - initial.x, current.y - initial.y) > 180
+          );
+        },
+        { intervals: [150], timeout: 10_000 },
+      )
+      .toBe(true);
+  } finally {
+    if (gait === 'gallop') await page.keyboard.up('Shift');
+  }
+}
+
+for (const location of LOCATION_ROUTES) {
+  test(`click navigation plays the correct gait in ${location.name}`, async ({ page }) => {
+    await page.goto('/?diagnostics=1');
+    await waitForNamedObject(page, 'TitleScene', 'title-menu-new-game');
+    await startScene(page, location.scene, location.data);
+    await waitForNamedObject(page, location.scene, 'world-player-unicorn');
+    await positionPlayer(page, location.scene, location.from);
+    await verifyClickGait(page, location.scene, location.to, 'walk');
+
+    if (location.gallop) {
+      await verifyClickGait(page, location.scene, location.from, 'gallop');
+    }
+  });
+}
