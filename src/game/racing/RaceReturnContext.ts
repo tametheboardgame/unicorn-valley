@@ -1,10 +1,21 @@
 import type Phaser from 'phaser';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
-import { MOONCAP_TRAIL_RACE_ID, PETAL_PARADE_RACE_ID } from '../../content/r65RaceExpansion';
+import {
+  BROOK_BRIDGE_RUN_RACE_ID,
+  CRYSTAL_CASCADE_RACE_ID,
+  GROTTO_GLOW_SPRINT_RACE_ID,
+} from '../../content/r5RaceIds';
+import {
+  GLOWFERN_SPRINT_RACE_ID,
+  MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
+  PETAL_PARADE_RACE_ID,
+} from '../../content/r65RaceExpansion';
 import { CRYSTAL_CUP_HUB_LAYOUT, setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
 import type { MapPoint } from '../world/MapTraversal';
 import { RAINBOW_RUN_HUB_LAYOUT, setRainbowRunHubPlayerSpawn } from '../world/RainbowRunHubMap';
+import { setWoodsCupHubPlayerSpawn, WOODS_CUP_LAYOUT } from '../world/WhisperingWoodsMap';
+import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { RIDER_CUP_EVENT_IDS } from './RaceHubCups';
 
 export const RACE_RETURN_SCENE_REGISTRY_KEY = 'race-return-scene';
@@ -12,6 +23,7 @@ export const RACE_RETURN_SCENE_REGISTRY_KEY = 'race-return-scene';
 export type RaceReturnSceneKey =
   | 'RainbowRunEntryScene'
   | 'CrystalCupEntryScene'
+  | 'WoodsCupEntryScene'
   | 'CrystalBrookScene'
   | 'WhisperingWoodsScene'
   | 'StarlightBeachScene';
@@ -26,6 +38,7 @@ export function isRaceReturnSceneKey(value: unknown): value is RaceReturnSceneKe
     value === 'StarlightBeachScene' ||
     value === 'CrystalBrookScene' ||
     value === 'CrystalCupEntryScene' ||
+    value === 'WoodsCupEntryScene' ||
     value === 'RainbowRunEntryScene'
   );
 }
@@ -67,13 +80,14 @@ export function raceReturnLabel(sceneKey: RaceReturnSceneKey): string {
   if (sceneKey === 'CrystalCupEntryScene') {
     return 'Crystal Cup Raceway';
   }
+  if (sceneKey === 'WoodsCupEntryScene') return 'Mooncap Grove Race Hub';
   return 'Race Hub';
 }
 
 const meadow = RAINBOW_RUN_HUB_LAYOUT;
 const crystal = CRYSTAL_CUP_HUB_LAYOUT;
 
-type RaceHubSceneKey = 'RainbowRunEntryScene' | 'CrystalCupEntryScene';
+type RaceHubSceneKey = 'RainbowRunEntryScene' | 'CrystalCupEntryScene' | 'WoodsCupEntryScene';
 
 const HUB_GATES: Partial<
   Record<string, { scene: RaceHubSceneKey; point: MapPoint; offset?: number }>
@@ -93,9 +107,9 @@ const HUB_GATES: Partial<
     point: crystal.raceGate.approach,
     offset: 0,
   },
-  [MOONCAP_TRAIL_RACE_ID]: {
+  [BROOK_BRIDGE_RUN_RACE_ID]: {
     scene: 'CrystalCupEntryScene',
-    point: crystal.regionalRaceGates.mooncap,
+    point: crystal.regionalRaceGates.bridge,
     offset: 95,
   },
   [GROTTO_GLOW_SPRINT_RACE_ID]: {
@@ -106,6 +120,26 @@ const HUB_GATES: Partial<
   [RIDER_CUP_EVENT_IDS.crystal]: {
     scene: 'CrystalCupEntryScene',
     point: crystal.regionalRaceGates.lantern,
+  },
+  [MOONCAP_TRAIL_RACE_ID]: {
+    scene: 'WoodsCupEntryScene',
+    point: WOODS_CUP_LAYOUT.mooncap,
+    offset: 95,
+  },
+  [MOSSY_HOLLOW_DASH_RACE_ID]: {
+    scene: 'WoodsCupEntryScene',
+    point: WOODS_CUP_LAYOUT.hollow,
+    offset: 95,
+  },
+  [GLOWFERN_SPRINT_RACE_ID]: {
+    scene: 'WoodsCupEntryScene',
+    point: WOODS_CUP_LAYOUT.glowfern,
+    offset: 95,
+  },
+  [RIDER_CUP_EVENT_IDS.woods]: {
+    scene: 'WoodsCupEntryScene',
+    point: WOODS_CUP_LAYOUT.lantern,
+    offset: 95,
   },
 };
 
@@ -120,6 +154,9 @@ export function setRaceGateReturnSpawn(courseId: string, destination: string): v
   const gate = HUB_GATES[courseId];
   if (!gate || gate.scene !== destination) return;
   const position = { x: gate.point.x, y: gate.point.y + (gate.offset ?? 76) };
-  if (destination === 'RainbowRunEntryScene') setRainbowRunHubPlayerSpawn(position);
+  if (gate.scene === 'WoodsCupEntryScene') {
+    setWoodsCupHubPlayerSpawn(position);
+    setWorldArrivalFacing(gate.scene, 'up');
+  } else if (gate.scene === 'RainbowRunEntryScene') setRainbowRunHubPlayerSpawn(position);
   else setCrystalCupHubPlayerSpawn(position);
 }

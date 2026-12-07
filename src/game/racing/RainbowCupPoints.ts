@@ -1,8 +1,14 @@
 import type { ItemId } from '../../content/contentTypes';
 import { NOVA_TUTORIAL_RACE_ID } from '../../content/r3RaceIds';
+import { MOONCAP_TRAIL_RACE_ID } from '../../content/r65RaceExpansion';
 import type { SaveGame } from '../save/saveSchema';
 import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
-import { RACE_HUB_CUPS, type RaceHubCup, RIDER_CUP_EVENT_IDS } from './RaceHubCups';
+import {
+  CUP_EVENT_COUNT,
+  RACE_HUB_CUPS,
+  type RaceHubCup,
+  RIDER_CUP_EVENT_IDS,
+} from './RaceHubCups';
 import { hasFinishedRegularRace } from './RainbowCup';
 import { RIDER_TRAILS, type RiderTrailKey } from './RiderTrialRun';
 
@@ -12,10 +18,13 @@ const TUTORIAL_POINTS = [5, 3, 0, 0] as const;
 const TRAIL_RIVAL_POINTS = {
   meadow: [2, 1, 1],
   crystal: [4, 3, 2],
+  woods: [4, 2, 2],
 } as const;
 
 function scoreKey(series: RaceHubCup, courseId: string, racerId: string): string {
-  return `activity:cup:${series}/${courseId}/${racerId}`;
+  // Keep Mooncap's original score keys when its event moves to the Woods Cup.
+  const savedSeries = courseId === MOONCAP_TRAIL_RACE_ID ? 'crystal' : series;
+  return `activity:cup:${savedSeries}/${courseId}/${racerId}`;
 }
 
 function readStage(save: SaveGame, series: RaceHubCup, courseId: string): readonly number[] | null {
@@ -58,7 +67,7 @@ export function getRainbowCupPoints(
   return {
     stageCount: stages.length,
     scoredCourseIds: stages.map(({ courseId }) => courseId),
-    complete: stages.length === courseIds.length,
+    complete: stages.length === CUP_EVENT_COUNT && stages.length === courseIds.length,
     standings: ranked.map((racer) => ({
       ...racer,
       rank: ranked.findIndex(({ points }) => points === racer.points) + 1,

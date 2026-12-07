@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { isSceneKey } from '../scenes/SceneKeys';
 import { ensureSceneRegistered } from '../scenes/SceneManifest';
 import { ensureStarlightBeachScene } from '../scenes/StarlightBeachSceneRegistration';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -75,21 +76,25 @@ export class ContinueRestoreManager {
     }
 
     const destination = resolveContinueDestination(save.profile.currentLocationId);
+    const { sceneKey } = destination;
 
-    if (destination.lazyScene && !this.game.scene.keys[destination.sceneKey]) {
+    if (destination.lazyScene && !this.game.scene.keys[sceneKey]) {
+      if (!isSceneKey(sceneKey)) {
+        return;
+      }
       if (!title.starting) {
         title.starting = true;
         title.statusText?.setText('Opening your saved place…');
       }
       const registration =
-        destination.sceneKey === 'CrystalCupEntryScene'
-          ? ensureSceneRegistered(this.game, destination.sceneKey)
-          : this.ensureBeachRegistered();
+        sceneKey === 'StarlightBeachScene'
+          ? this.ensureBeachRegistered()
+          : ensureSceneRegistered(this.game, sceneKey);
       void registration.then(() => {
         if (!scene.scene.isActive()) {
           return;
         }
-        title.continueScene = destination.sceneKey;
+        title.continueScene = sceneKey;
         title.starting = false;
         if (!title.resetArmed) {
           title.statusText?.setText(destination.status);
@@ -99,7 +104,7 @@ export class ContinueRestoreManager {
       return;
     }
 
-    title.continueScene = destination.sceneKey;
+    title.continueScene = sceneKey;
     if ((!title.starting && !title.resetArmed) || this.lastTitleScene !== scene) {
       title.statusText?.setText(destination.status);
     }

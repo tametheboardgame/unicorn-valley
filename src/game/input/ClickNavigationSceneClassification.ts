@@ -5,6 +5,7 @@ export const CLICK_NAVIGATION_SUPPORTED_SCENES = [
   'RainbowRunEntryScene',
   'CrystalBrookScene',
   'WhisperingWoodsScene',
+  'WoodsCupEntryScene',
   'StarlightBeachScene',
   'CottageInteriorScene',
   'VillageInteriorScene',

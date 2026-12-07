@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { EXPLORATION_MAIN_ROUTES, type ExplorationPathPoint } from './ExplorationPathRoutes';
+import { WOODS_CUP_PATH } from './WhisperingWoodsMap';
 
 const PATH_POLISH_ANCHOR = 'exploration-path-polish-anchor';
 const PATH_POLISH_NAME = 'exploration-path-polish';
@@ -99,11 +100,8 @@ const PATHS: Readonly<Partial<Record<string, readonly Stroke[]>>> = {
       depth: 2.42,
     },
     {
-      points: [
-        { x: 1180, y: 980 },
-        { x: 1180, y: 620 },
-      ],
-      width: 54,
+      points: WOODS_CUP_PATH.points,
+      width: WOODS_CUP_PATH.width,
       colour: 0x7b684f,
       alpha: 0.68,
       depth: 2.43,

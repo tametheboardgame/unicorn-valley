@@ -4,7 +4,7 @@ import { CRYSTAL_BROOK_LOCATION_ID } from './CrystalBrookMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from './RainbowMeadowMap';
 import { STARLIGHT_BEACH_LOCATION_ID } from './StarlightBeachMap';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from './SunbeamVillageMap';
-import { WHISPERING_WOODS_LOCATION_ID } from './WhisperingWoodsMap';
+import { WHISPERING_WOODS_LOCATION_ID, WOODS_CUP_HUB_LOCATION_ID } from './WhisperingWoodsMap';
 
 export type ValleyMapNodeKind = 'home' | 'region' | 'side' | 'future';
 export type ValleyMapConnectionKind = 'physical' | 'planned';
@@ -86,7 +86,7 @@ export const VALLEY_MAP_NODES = [
     x: 0.88,
     y: 0.57,
     kind: 'region',
-    locationIds: [WHISPERING_WOODS_LOCATION_ID],
+    locationIds: [WHISPERING_WOODS_LOCATION_ID, WOODS_CUP_HUB_LOCATION_ID],
     revisitHint: 'Firefly Lantern, woodland discoveries and magical weather.',
   },
   {

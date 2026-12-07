@@ -57,6 +57,25 @@ export const RIDER_TRAILS = {
       { distance: 1720, lane: 0 },
     ],
   },
+  woods: {
+    title: RIDER_TRAIL_EVENTS.woods.title,
+    distance: 2070,
+    obstacles: [
+      { distance: 365, lane: 0, action: 'dodge' },
+      { distance: 720, lane: 'all', action: 'jump' },
+      { distance: 1060, lane: 'all', action: 'duck' },
+      { distance: 1360, lane: 1, action: 'dodge' },
+      { distance: 1720, lane: 'all', action: 'jump' },
+    ],
+    sparkles: [
+      { distance: 175, lane: 0 },
+      { distance: 500, lane: -1 },
+      { distance: 890, lane: 1 },
+      { distance: 1220, lane: 0 },
+      { distance: 1515, lane: -1 },
+      { distance: 1935, lane: 0 },
+    ],
+  },
 } as const satisfies Record<string, RiderTrail>;
 
 export type RiderTrailKey = keyof typeof RIDER_TRAILS;
