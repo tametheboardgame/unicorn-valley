@@ -34,6 +34,7 @@ export const SCENE_KEYS = [
   'FireflyLanternScene',
   'RainbowRunEntryScene',
   'CrystalCupEntryScene',
+  'WoodsCupEntryScene',
   'NovaTutorialRaceScene',
   'RaceScene',
   'RiderTrialScene',
@@ -103,6 +104,7 @@ const GALLOP_SCENES = new Set([
   ...OUTDOOR_EXPLORATION_SCENES,
   'RainbowRunEntryScene',
   'CrystalCupEntryScene',
+  'WoodsCupEntryScene',
 ]);
 
 let keyboardGallopHeld = false;

@@ -2,7 +2,6 @@ import type Phaser from 'phaser';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { launchMiniGame, type MiniGameLaunchResult } from '../minigames/MiniGameLauncher';
 import type { MiniGameWorldContext } from '../minigames/MiniGameSession';
-import { selectRaceCourse } from './RaceCourse';
 import { type RaceReturnSceneKey, setRaceReturnScene } from './RaceReturnContext';
 
 export interface RainbowRunRaceLaunchRequest {
@@ -20,7 +19,6 @@ export async function launchRainbowRunRace(
     const { ensureSceneRegistered } = await import('../scenes/SceneManifest');
     await ensureSceneRegistered(scene.game, request.returnScene);
   }
-  selectRaceCourse(request.courseId);
   setRaceReturnScene(scene.game, request.returnScene);
 
   return launchMiniGame(scene, {

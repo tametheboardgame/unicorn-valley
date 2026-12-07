@@ -1,7 +1,9 @@
 import type Phaser from 'phaser';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import { BROOK_BRIDGE_RUN_RACE_ID, CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import {
+  GLOWFERN_SPRINT_RACE_ID,
   MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
@@ -32,6 +34,20 @@ const THEMES: Readonly<Record<string, RaceTheme>> = {
     secondary: 0xcab4e7,
     icon: '🍄',
   },
+  [MOSSY_HOLLOW_DASH_RACE_ID]: {
+    background: '#b9dabb',
+    terrain: 0x6f9559,
+    accent: 0xd9bd74,
+    secondary: 0xf5dba1,
+    icon: '🍂',
+  },
+  [GLOWFERN_SPRINT_RACE_ID]: {
+    background: '#638297',
+    terrain: 0x539485,
+    accent: 0x9cf3d8,
+    secondary: 0xd0efd9,
+    icon: '🌿',
+  },
   [SHORELINE_SURGE_RACE_ID]: {
     background: '#8fdcf0',
     terrain: 0xe6d196,
@@ -51,6 +67,9 @@ export function createR65RacePresentation(
   const courseId = course.id;
   if (courseId === CRYSTAL_CASCADE_RACE_ID) {
     return createCrystalCascadePresentation(scene, course);
+  }
+  if (courseId === BROOK_BRIDGE_RUN_RACE_ID) {
+    return createBrookBridgePresentation(scene, courseId);
   }
   const theme = THEMES[courseId];
   if (!theme) {
@@ -235,4 +254,40 @@ export function showCrystalCascadeShortcutFeedback(scene: Phaser.Scene): void {
     .setDepth(221);
   scene.cameras.main.flash(170, 227, 208, 255, false);
   scene.time.delayedCall(1800, () => note.destroy());
+}
+
+function createBrookBridgePresentation(
+  scene: Phaser.Scene,
+  courseId: string,
+): Phaser.GameObjects.Container {
+  const art = scene.add.graphics();
+  const deckY = COURSE_GROUND_Y + 5;
+  const twoSpans = [
+    { centre: COURSE_START_X + 820, width: 520 },
+    { centre: COURSE_START_X + 2760, width: 610 },
+  ];
+  for (const { centre, width } of twoSpans) {
+    const left = centre - width / 2;
+    const right = centre + width / 2;
+    art.fillStyle(0x559fb6).fillRoundedRect(left - 24, deckY + 17, width + 48, 133, 20);
+    for (let x = left; x < right; x += 64) {
+      art.lineStyle(3, 0xafebed, 0.75).lineBetween(x, deckY + 98, x + 34, deckY + 98);
+      art.lineStyle(2, 0xdaf9f0, 0.68).lineBetween(x + 11, deckY + 127, x + 47, deckY + 127);
+    }
+    for (const x of [left + 28, centre, right - 28]) {
+      art.fillStyle(0x56657f).fillRoundedRect(x - 14, deckY + 34, 28, 49, 7);
+      art.fillStyle(0x8bafbf).fillRect(x - 10, deckY + 39, 8, 41);
+    }
+    art.fillStyle(0x795660).fillRoundedRect(left - 4, deckY, width + 8, 49, 9);
+    art.fillStyle(0xc6a783).fillRoundedRect(left, deckY - 3, width, 41, 7);
+    for (let x = left + 32; x < right - 8; x += 32) {
+      art.lineStyle(2, 0x997c74, 0.76).lineBetween(x, deckY + 1, x + 4, deckY + 34);
+    }
+    art.lineStyle(4, 0xf4d1a5).lineBetween(left + 8, deckY + 34, right - 8, deckY + 34);
+    for (const x of [left + 24, right - 24]) {
+      art.fillStyle(0x657799).fillRoundedRect(x - 5, deckY - 35, 10, 36, 3);
+      art.fillStyle(0xf9e9ba).fillCircle(x, deckY - 37, 6);
+    }
+  }
+  return scene.add.container(0, 0, [art]).setName(`r6.5-wp12-race-theme:${courseId}`).setDepth(8);
 }

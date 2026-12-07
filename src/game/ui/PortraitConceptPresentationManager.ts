@@ -1,3 +1,4 @@
+import { WOODS_CUP_HUB_TITLE } from '../world/WhisperingWoodsMap';
 import Phaser from 'phaser';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
@@ -11,6 +12,7 @@ const LOCATION_TITLES: Readonly<Record<string, string>> = {
   SunbeamVillageScene: 'Sunbeam Village',
   RainbowMeadowScene: 'Rainbow Meadow',
   CrystalCupEntryScene: 'Crystal Cup Raceway',
+  WoodsCupEntryScene: WOODS_CUP_HUB_TITLE,
   WindmillLookoutScene: 'Windmill Lookout',
   CrystalBrookScene: 'Crystal Brook',
   CrystalGrottoScene: 'Crystal Grotto',

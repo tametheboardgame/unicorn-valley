@@ -1,12 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
-import { CRYSTAL_CASCADE_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
+import {
+  BROOK_BRIDGE_RUN_RACE_ID,
+  CRYSTAL_CASCADE_RACE_ID,
+  GROTTO_GLOW_SPRINT_RACE_ID,
+} from '../../content/r5RaceIds';
 import {
   CRYSTAL_CUP_TROPHY_ITEM_ID,
+  GLOWFERN_SPRINT_RACE_ID,
   MEADOW_CUP_TROPHY_ITEM_ID,
   MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
+  WOODS_CUP_TROPHY_ITEM_ID,
 } from '../../content/r65RaceExpansion';
 import { createDefaultSave } from '../save/createDefaultSave';
 import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
@@ -41,7 +48,7 @@ describe('Hub Cup standings', () => {
     save.activities.racesById[SHORELINE_SURGE_RACE_ID] = { bestTimeMs: 15_000, ribbonIds: [] };
     expect(getRaceCupForCourse(SHORELINE_SURGE_RACE_ID)).toBeNull();
     expect(getRaceCupForCourse(GROTTO_GLOW_SPRINT_RACE_ID)).toBe('crystal');
-    for (const id of [CRYSTAL_CASCADE_RACE_ID, MOONCAP_TRAIL_RACE_ID]) {
+    for (const id of [CRYSTAL_CASCADE_RACE_ID, BROOK_BRIDGE_RUN_RACE_ID]) {
       save = recordCupRace(save, 'crystal', id, finishOrder(1)).save;
     }
     const trail = recordCupTrail(save, 'crystal', 5);
@@ -53,6 +60,67 @@ describe('Hub Cup standings', () => {
     expect(result.trophyItemId).toBe(CRYSTAL_CUP_TROPHY_ITEM_ID);
     expect(result.save.activities.racesById[SHORELINE_SURGE_RACE_ID].bestTimeMs).toBe(15_000);
   });
+  it('carries a saved Mooncap result into Woods and keeps Crystal trophies', () => {
+    const save = createDefaultSave();
+    save.inventory.itemQuantities[CRYSTAL_CUP_TROPHY_ITEM_ID] = 1;
+    save.activities.racesById[MOONCAP_TRAIL_RACE_ID] = { bestTimeMs: 14_600, ribbonIds: [] };
+    const previousScores = [3, 5, 2, 1];
+    for (const [index, id] of [
+      'player',
+      ...RAINBOW_RUN_NPC_RACERS.map((racer) => racer.id),
+    ].entries()) {
+      save.activities.miniGameRecords[`activity:cup:crystal/${MOONCAP_TRAIL_RACE_ID}/${id}`] =
+        previousScores[index];
+    }
+
+    expect(getRaceCupForCourse(MOONCAP_TRAIL_RACE_ID)).toBe('woods');
+    expect(getRaceCupForCourse(BROOK_BRIDGE_RUN_RACE_ID)).toBe('crystal');
+    expect(getRainbowCupPoints(save, 'crystal').scoredCourseIds).toEqual([]);
+    expect(getRainbowCupPoints(save, 'woods')).toMatchObject({
+      stageCount: 1,
+      scoredCourseIds: [MOONCAP_TRAIL_RACE_ID],
+      complete: false,
+    });
+    expect(
+      getRainbowCupPoints(save, 'woods').standings.find(({ name }) => name === 'You')?.points,
+    ).toBe(3);
+
+    const worse = recordCupRace(save, 'woods', MOONCAP_TRAIL_RACE_ID, finishOrder(4));
+    expect(worse.save).toBe(save);
+    const better = recordCupRace(save, 'woods', MOONCAP_TRAIL_RACE_ID, finishOrder(1));
+    expect(better.trophyItemId).toBeNull();
+    expect(getRainbowCupPoints(better.save, 'woods').standings[0]).toMatchObject({
+      name: 'You',
+      points: 5,
+    });
+    expect(better.save.activities.racesById[MOONCAP_TRAIL_RACE_ID]?.bestTimeMs).toBe(14_600);
+    expect(better.save.inventory.itemQuantities[CRYSTAL_CUP_TROPHY_ITEM_ID]).toBe(1);
+  });
+
+  it('scores all four Woods events and only grants its trophy once', () => {
+    let save = createDefaultSave();
+    expect(RACE_HUB_CUPS.woods.courseIds).toHaveLength(4);
+    for (const [raceId, place] of [
+      [MOONCAP_TRAIL_RACE_ID, 1],
+      [MOSSY_HOLLOW_DASH_RACE_ID, 1],
+      [GLOWFERN_SPRINT_RACE_ID, 2],
+    ] as const) {
+      const result = recordCupRace(save, 'woods', raceId, finishOrder(place));
+      expect(result.trophyItemId).toBeNull();
+      save = result.save;
+    }
+    const finishedWithoutSparkles = recordCupTrail(save, 'woods', 0);
+    expect(getRainbowCupPoints(finishedWithoutSparkles.save, 'woods').complete).toBe(true);
+    expect(finishedWithoutSparkles.trophyItemId).toBeNull();
+
+    const winner = recordCupTrail(finishedWithoutSparkles.save, 'woods', 6);
+    expect(winner.trophyItemId).toBe(WOODS_CUP_TROPHY_ITEM_ID);
+    const replay = recordCupTrail(winner.save, 'woods', 1);
+    expect(replay.trophyItemId).toBeNull();
+    expect(replay.save.inventory.itemQuantities[WOODS_CUP_TROPHY_ITEM_ID]).toBe(1);
+    expect(getCupTrailBestScore(replay.save, 'woods')).toBe(6);
+  });
+
   it('awards first overall after the fourth event without requiring four first places', () => {
     let save = createDefaultSave();
     save.activities.racesById[NOVA_TUTORIAL_RACE_ID] = { bestTimeMs: 21_000, ribbonIds: [] };

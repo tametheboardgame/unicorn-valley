@@ -1,7 +1,19 @@
+import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { DiscoveryId } from '../../content/contentTypes';
-import type { CollisionRectangle, MapPoint } from './MapTraversal';
+import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './MapTraversal';
 
 export const WHISPERING_WOODS_LOCATION_ID = 'location:whispering-woods';
+
+export const WOODS_CUP_DOOR = {
+  position: { x: 1180, y: 470 },
+  returnPoint: { x: 1180, y: 525 },
+  signHeight: 177,
+} as const;
+
+export const WOODS_CUP_PATH = {
+  points: [{ x: WOODS_CUP_DOOR.position.x, y: 980 }, WOODS_CUP_DOOR.position],
+  width: 72,
+} as const;
 
 export interface WoodsEntrance {
   id: string;
@@ -74,6 +86,13 @@ export const WHISPERING_WOODS_MAP = {
     },
   ] satisfies readonly WoodsDiscoverySpot[],
   colliders: [
+    {
+      id: 'collision:mooncap-race-hub-door',
+      x: WOODS_CUP_DOOR.position.x,
+      y: WOODS_CUP_DOOR.position.y - 24,
+      width: 160,
+      height: 48,
+    },
     // Tree collision follows the trunk/root footprint rather than the full canopy. This lets
     // the unicorn walk behind foliage while still preventing movement through visible trunks.
     { id: 'collision:tree-520-510', x: 520, y: 465, width: 96, height: 90 },
@@ -98,3 +117,39 @@ export const WHISPERING_WOODS_MAP = {
 } as const;
 
 export type WhisperingWoodsMap = typeof WHISPERING_WOODS_MAP;
+
+export const WOODS_CUP_HUB_LOCATION_ID = 'location:woods-cup-hub';
+export const WOODS_CUP_HUB_TITLE = 'Mooncap Grove Race Hub';
+
+export const WOODS_CUP_LAYOUT = {
+  board: { x: 640, y: 478 },
+  boardApproach: { x: 640, y: 533 },
+  trophy: { x: 640, y: 376 },
+  plinth: { id: 'collision:cup-plinth', x: 640, y: 422, width: 204, height: 112 },
+  mooncap: { x: 185, y: 344 },
+  hollow: { x: 488, y: 344 },
+  glowfern: { x: 792, y: 344 },
+  lantern: { x: 1095, y: 344 },
+  exit: { x: 640, y: 672 },
+} as const;
+
+const defaultSpawn = { x: 640, y: 585 };
+const hubPlayerSpawn = { ...defaultSpawn };
+
+export function setWoodsCupHubPlayerSpawn(point: MapPoint): void {
+  Object.assign(hubPlayerSpawn, point);
+}
+
+export function consumeWoodsCupHubPlayerSpawn(): MapPoint {
+  const point = { ...hubPlayerSpawn };
+  setWoodsCupHubPlayerSpawn(defaultSpawn);
+  return point;
+}
+
+export const WOODS_CUP_HUB_MAP: TraversalMapDefinition = {
+  width: GAME_WIDTH,
+  height: GAME_HEIGHT,
+  margin: 40,
+  playerSpawn: hubPlayerSpawn,
+  colliders: [WOODS_CUP_LAYOUT.plinth],
+};

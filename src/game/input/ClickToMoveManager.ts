@@ -20,7 +20,7 @@ import {
   isVillageInteriorId,
   VILLAGE_INTERIOR_SCENE_DATA_KEY,
 } from '../world/VillageInteriorMap';
-import { WHISPERING_WOODS_MAP } from '../world/WhisperingWoodsMap';
+import { WHISPERING_WOODS_MAP, WOODS_CUP_HUB_MAP } from '../world/WhisperingWoodsMap';
 import { parsePlayerFacing, resolveClickNavigationFacing } from './ClickNavigationFacing';
 import { findClickNavigationPath } from './ClickNavigationPath';
 import { CLICK_NAVIGATION_SUPPORTED_SCENES } from './ClickNavigationSceneClassification';
@@ -87,6 +87,7 @@ const NAVIGATION_MAPS: Readonly<Record<string, TraversalMapDefinition>> = {
   RainbowRunEntryScene: RAINBOW_RUN_HUB_MAP,
   CrystalBrookScene: CRYSTAL_BROOK_MAP,
   WhisperingWoodsScene: WHISPERING_WOODS_MAP,
+  WoodsCupEntryScene: WOODS_CUP_HUB_MAP,
   StarlightBeachScene: STARLIGHT_BEACH_MAP,
   CottageInteriorScene: COTTAGE_INTERIOR_MAP,
   MoonflowerPatchScene: PATCH_NAVIGATION_MAP,
