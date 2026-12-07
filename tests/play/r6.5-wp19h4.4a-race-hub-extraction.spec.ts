@@ -586,7 +586,9 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
       await waitForNamedObject(page, TUTORIAL, 'race-assistance-control');
       await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');
       const tutorialSave = await readSave(page);
-      expect(tutorialSave.activities.racesById[NOVA_TUTORIAL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
+      expect(tutorialSave.activities.racesById[NOVA_TUTORIAL_RACE_ID]?.bestTimeMs).toBeGreaterThan(
+        0,
+      );
       expect(tutorialSave.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).not.toBe(true);
       await page.keyboard.press('Space', { delay: 120 });
       expect(await sceneObjects(page, TUTORIAL)).toEqual(
@@ -646,7 +648,9 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
       await waitForNamedObject(page, HUB, PLAYER_NAME, { polling: 150 });
       const continuedSave = await readSave(page);
       expect(continuedSave.profile.currentLocationId).toBe(RAINBOW_RUN_HUB_LOCATION_ID);
-      expect(continuedSave.activities.racesById[SUNRISE_SPRINT_RACE_ID]?.bestTimeMs).toBe(sunriseTime);
+      expect(continuedSave.activities.racesById[SUNRISE_SPRINT_RACE_ID]?.bestTimeMs).toBe(
+        sunriseTime,
+      );
     },
     { timeout: 25_000 },
   );

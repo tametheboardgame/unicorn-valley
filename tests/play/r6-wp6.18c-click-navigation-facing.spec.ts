@@ -207,14 +207,9 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
     clubhouse: true,
   }),
   route('Moonflower Cottage', 'CottageInteriorScene', 730, 890, 1040, 900),
-  ...[
-    'bakery',
-    'accessory-shop',
-    'rosehip-cottage',
-    'bluebell-cottage',
-    'sunpetal-cottage',
-  ].map((interiorId) =>
-    route(interiorId, 'VillageInteriorScene', 610, 925, 950, 925, false, { interiorId }),
+  ...['bakery', 'accessory-shop', 'rosehip-cottage', 'bluebell-cottage', 'sunpetal-cottage'].map(
+    (interiorId) =>
+      route(interiorId, 'VillageInteriorScene', 610, 925, 950, 925, false, { interiorId }),
   ),
   route('library', 'VillageInteriorScene', 550, 865, 900, 865, false, {
     interiorId: 'library',
