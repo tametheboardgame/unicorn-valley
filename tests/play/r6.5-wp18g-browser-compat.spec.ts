@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { startScene, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface BrowserDiagnosticsApi {
   snapshot(): {
@@ -54,4 +55,75 @@ test('WP18G browser hardening keeps the game surface contained and healthy', asy
   expect(state.lastError).toBeNull();
   expect(state.rendererContextLost).toBe(false);
   expect(state.activeScenes.length).toBeGreaterThan(0);
+});
+
+test('global fullscreen and mute stay independent across scenes', async ({ page, browserName }) => {
+  await page.goto('/?scene=woods&diagnostics=1');
+  await waitForNamedObject(page, 'WhisperingWoodsScene', 'world-player-unicorn');
+  const mute = page.locator('.global-mute-button');
+  const fullscreen = page.getByRole('button', { name: 'Fullscreen', exact: true });
+  await expect(mute).toBeVisible();
+
+  const supported = await page.evaluate(
+    () =>
+      document.fullscreenEnabled &&
+      typeof document.documentElement.requestFullscreen === 'function' &&
+      typeof document.exitFullscreen === 'function',
+  );
+  if (!supported) {
+    await expect(page.locator('.global-fullscreen-button')).toBeHidden();
+    return;
+  }
+
+  await expect(fullscreen).toBeVisible();
+  await expect(fullscreen).toHaveAttribute('aria-pressed', 'false');
+  const fullscreenBounds = await fullscreen.boundingBox();
+  const muteBounds = await mute.boundingBox();
+  if (!fullscreenBounds || !muteBounds) throw new Error('Missing global control bounds.');
+  expect(fullscreenBounds.width).toBeGreaterThanOrEqual(48);
+  expect(fullscreenBounds.height).toBeGreaterThanOrEqual(48);
+  expect(fullscreenBounds.x + fullscreenBounds.width).toBeLessThan(muteBounds.x);
+  expect(fullscreenBounds.y).toBeCloseTo(muteBounds.y, 0);
+
+  // Chromium supports native fullscreen in the hosted headless test environment.
+  // The other compatibility profiles verify visibility and safe control placement.
+  if (browserName !== 'chromium') return;
+
+  await mute.click();
+  await expect(mute).toHaveAttribute('aria-pressed', 'true');
+  await fullscreen.click();
+  await expect(fullscreen).toHaveAttribute('aria-pressed', 'true');
+  await expect(fullscreen).toHaveAttribute('title', 'Exit fullscreen');
+  await expect(fullscreen).not.toBeFocused();
+  await expect
+    .poll(() => page.evaluate(() => document.fullscreenElement === document.documentElement))
+    .toBe(true);
+  await startScene(page, 'RainbowMeadowScene');
+  await waitForNamedObject(page, 'RainbowMeadowScene', 'world-player-unicorn');
+  await expect(fullscreen).toHaveAttribute('aria-pressed', 'true');
+  await expect(mute).toHaveAttribute('aria-pressed', 'true');
+
+  await page.evaluate(() => document.exitFullscreen());
+  await expect(fullscreen).toHaveAttribute('aria-pressed', 'false');
+  await fullscreen.press('Enter');
+  await expect(fullscreen).toHaveAttribute('aria-pressed', 'true');
+  await fullscreen.press('Space');
+  await expect(fullscreen).toHaveAttribute('aria-pressed', 'false');
+  await expect(mute).toHaveAttribute('aria-pressed', 'true');
+  await mute.click();
+  await expect(mute).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('fullscreen unavailable leaves the existing mute control usable', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: false });
+  });
+  await page.goto('/?diagnostics=1');
+  const mute = page.locator('.global-mute-button');
+  await expect(mute).toBeVisible();
+  await expect(page.locator('.global-fullscreen-button')).toBeHidden();
+  await mute.click();
+  await expect(mute).toHaveAttribute('aria-pressed', 'true');
+  await mute.click();
+  await expect(mute).toHaveAttribute('aria-pressed', 'false');
 });
