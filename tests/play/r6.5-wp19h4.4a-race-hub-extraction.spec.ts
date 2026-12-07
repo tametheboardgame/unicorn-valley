@@ -61,7 +61,9 @@ interface DiagnosticSnapshot {
 
 interface DiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
-  sceneState(sceneKey: string): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
+  sceneState(
+    sceneKey: string,
+  ): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
   selectRaceCourse(courseId: string): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
