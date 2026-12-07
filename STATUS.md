@@ -1,13 +1,16 @@
 # Project Status
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 ## Current direction: finish the existing game
 
-- David approved the [completion roadmap](ROADMAP.md#finish-the-existing-game-before-expansion) on 6 December under [UV-D032](DECISIONS.md#uv-d032---complete-the-valley-and-its-four-cups). The first racing deliverable is the Whispering Woods Cup and Crystal roster change. The Beach area and its pier and station precede the Beach Cup, followed by the Valley Grand Final.
+- David approved the [completion roadmap](ROADMAP.md#finish-the-existing-game-before-expansion) on 6 December under [UV-D032](DECISIONS.md#uv-d032---complete-the-valley-and-its-four-cups). The Whispering Woods Cup and Crystal roster change is released. The Beach area and its pier and station precede the Beach Cup, followed by the Valley Grand Final.
 - Continue the [progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) and refresh the [quest library draft #350](https://github.com/tametheboardgame/unicorn-valley/pull/350) and route repairs against current main. Crystalarium C24 remains tracked in [#355](https://github.com/tametheboardgame/unicorn-valley/issues/355). Story House expansion [#329](https://github.com/tametheboardgame/unicorn-valley/pull/329) and Pond Leap expansion [#289](https://github.com/tametheboardgame/unicorn-valley/pull/289) remain deferred. WP19I, WP18H and WP17 remain the current-game exit gates.
 
 ## Current integrated main
+
+- [Whispering Woods Cup PR #367](https://github.com/tametheboardgame/unicorn-valley/pull/367) merged at `5bab23812717c255064eb120264c30e9f29c483b` on 7 December 2026 following owner approval. [Exact-head CI #47828305837](https://github.com/tametheboardgame/unicorn-valley/actions/runs/47828305837) passed on `22258f2` after a bounded retry, including the full six Chromium shards, compatibility, whole-game smoke and Merge Gate. The Nova/Sunrise journey retained all original assertions and the 90-second deadline. Cloudflare Pages reported a successful deployment of `5bab238` ([deployment](https://1ab89d34.unicorn-valley.pages.dev/)). Independent live browser replay was unavailable in this execution environment; post-merge main CI #47837509601 is separate and was running at this checkpoint. The [Woods work package](docs/work-packages/RACE-WP3.1-MOONCAP-GROVE-CUP.md) records the release.
+- **Next World slice:** [Starlight Beach transport frontage draft #368](https://github.com/tametheboardgame/unicorn-valley/pull/368), followed by the Beach Cup and Valley Grand Final. The root progression audit remains active; the Beach package file is on its draft branch, not yet on main. Shoreline Surge #351 has been refreshed to current main and remains an independent draft.
 
 - The painted creator and cast [PR #366](https://github.com/tametheboardgame/unicorn-valley/pull/366) merged at `f7b482923bc37be27401d898ce3fa70d3c1a6a49` on 6 December. The [exact-head CI run](https://github.com/tametheboardgame/unicorn-valley/actions/runs/47644043799) passed all six Chromium shards, compatibility, build, whole-game smoke and the Merge Gate. The live game served the matching bundle and painted atlases, opened the painted creator and restored a named player through Continue.
 

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "RACE-WP3.1",
-  "workPackagePath": "docs/work-packages/RACE-WP3.1-MOONCAP-GROVE-CUP.md",
-  "branch": "agent/world-mooncap-cup",
-  "prNumber": 367,
-  "baseMainSha": "f7b482923bc37be27401d898ce3fa70d3c1a6a49",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-07",
-  "note": "Woods hub, regional roster and global mute human-approved for release on 7 December. Final test-impact review reconciled; authoritative exact-head qualification and production verification remain required. Serialise dependent Beach quest #351 and integration checkpoint #354, then record the merge and hand off to the Beach Cup."
+  "note": "RACE-WP3.1 released via #367 at 5bab23812717c255064eb120264c30e9f29c483b with exact-head CI #47828305837 green after bounded retry and successful Cloudflare deployment. Integrated tablet replay and independent live smoke remain outstanding. World next: Starlight Beach layout draft #368; Beach Cup follows accepted area. #351 is refreshed to main."
 }
