@@ -194,9 +194,15 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
     clubhouse: true,
   }),
   route('Moonflower Cottage', 'CottageInteriorScene', 730, 890, 1040, 900),
-  ...['bakery', 'accessory-shop', 'library', 'rosehip-cottage', 'bluebell-cottage', 'sunpetal-cottage'].map(
-    (interiorId) =>
-      route(interiorId, 'VillageInteriorScene', 610, 925, 950, 925, false, { interiorId }),
+  ...[
+    'bakery',
+    'accessory-shop',
+    'library',
+    'rosehip-cottage',
+    'bluebell-cottage',
+    'sunpetal-cottage',
+  ].map((interiorId) =>
+    route(interiorId, 'VillageInteriorScene', 610, 925, 950, 925, false, { interiorId }),
   ),
   route('Hollow Tree Nook', 'HollowTreeNookScene', 610, 540, 950, 540),
   route('Windmill Lookout', 'WindmillLookoutScene', 620, 520, 960, 520),
@@ -207,9 +213,11 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
 async function positionPlayer(page: Page, sceneKey: string, point: Point): Promise<void> {
   await page.evaluate(
     ({ key, position }) => {
-      const diagnostics = (window as typeof window & {
-        __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
-      }).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const diagnostics = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
       if (!diagnostics) throw new Error('Browser diagnostics are unavailable.');
       diagnostics.setArcadeSpritePosition(key, 'world-player-unicorn', position.x, position.y);
     },
@@ -269,9 +277,11 @@ async function verifyClickGait(
           }
           if (gait === 'gallop') {
             const speed = await page.evaluate((key) => {
-              const diagnostics = (window as typeof window & {
-                __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
-              }).__UNICORN_VALLEY_DIAGNOSTICS__;
+              const diagnostics = (
+                window as typeof window & {
+                  __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+                }
+              ).__UNICORN_VALLEY_DIAGNOSTICS__;
               const velocity = diagnostics?.arcadeSpriteVelocity(key, 'world-player-unicorn');
               return velocity ? Math.hypot(velocity.x, velocity.y) : 0;
             }, sceneKey);
