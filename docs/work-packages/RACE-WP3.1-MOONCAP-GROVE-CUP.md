@@ -7,8 +7,8 @@ depends_on: [RACE-WP2.1]
 parallel_safe: false
 human_gate: woods-cup-tablet-preview
 mini_game_platform_impact: changed - rainbow-run-racing
-test_impact_stage: provisional
-test_impact_scope: Woods Cup launch, score compatibility, Crystal race replacement, gate return and Just Games isolation
+test_impact_stage: reviewed
+test_impact_scope: Woods Cup launch, score compatibility, Crystal race replacement, gate return, global mute, lazy Continue and Just Games isolation
 ---
 
 # Whispering Woods Cup and Crystal roster
@@ -23,11 +23,13 @@ The approved completion roadmap starts regional racing at Mooncap Grove. Use the
 - Brook Bridge Run fills Mooncap's previous Crystal slot. The two bridges, seven sparkles and its own ribbons use the side-on engine. The existing Meadow qualifications, Crystal trophies and original Valley Racing Pennant remain valid.
 - All events use the canonical Adventure and Just Games variants. The world adapter passes the course ID to the race session and RaceScene selects it on arrival. This keeps the authored side-on layouts out of the title and first-playable download.
 
-## Draft evidence and next gate
+## Review, evidence and release gate
 
 - In the initial roster preview, the 926-unit suite, type checks and production build passed. The first-playable graph is 558.2 KiB gzip against the 560 KiB budget. Nine targeted Chromium checks cover course themes, all four Woods events, the Crystal gate and its replacement race, and touch steering and Duck. The landscape tablet scenario uses touch inputs to collect all six Firefly Lantern sparkles, wins the Cup, returns to the correct arch and verifies the saved podium after reload.
 - For the dedicated race hub, 928 unit tests, TypeScript, the production build and static smoke passed. The first-playable graph is 558.8 KiB gzip against the 560 KiB budget, and the build meets the 112-chunk limit. Six selected Chromium checks cover the single Woods entrance, the hub exit, all four Woods race returns and the Crystal replacement race. The tablet test collected all six Firefly Lantern sparkles, won the Cup and reopened the saved podium through Continue.
-- David accepted the relocated Woods doorway and approach on 7 December 2026. He reported global mute toggling during location changes. The shared mute button now releases pointer focus and isolates keyboard activation; the Woods approach test exercises Enter with mute enabled, verifies mute on entry, exit and Beach arrival, then explicitly unmutes. A unit contract covers muted world, hub and race music contexts. Hosted verification of this correction is pending.
-- Review event signs and tablet difficulty with the owner on the reference device. The physical playtest and required exact-head qualification govern any merge or production release.
+- David accepted the relocated Woods doorway and approach on 7 December 2026. He reported global mute toggling during location changes. The shared mute button now releases pointer focus and isolates keyboard activation; the Woods approach test exercises Enter with mute enabled, verifies mute on entry, exit and Beach arrival, then explicitly unmutes. A unit contract covers muted world, hub and race music contexts. Cloudflare deployed the mute correction at d962245; static, unit and build checks passed in CI 47813467669.
+- On 7 December 2026 David explicitly accepted the Woods preview and authorised merge and production release. Physical tablet difficulty remains covered by the integrated replay; the automated tablet course and podium scenario passed on the earlier candidate.
+- Final source review covers stable race IDs, transferred Mooncap points, existing trophies, independent Just Games sessions, shared racer visuals, collision and gate returns, lazy-scene Continue, and global mute input. All seven changed unit/browser test contracts are reconciled in PR #367. No test, performance limit or merge gate has been relaxed.
+- Keep this package in progress until the authoritative exact-head Merge Gate succeeds and GitHub confirms merge. Verify production separately and record the actual integration SHA in the subsequent integration checkpoint. The next racing package is the Beach Cup under UV-D032.
 - The previous head's hosted CI passed the Woods approach and racing checks but failed the Nova/Sunrise Sprint Continue test on both whole-game smoke and Chromium shard 6. The full Merge Gate remains blocked pending qualification.
 - The independent quest and Beach work can be validated against this draft without changing its boundaries. The Beach layout reserves the raceway beside Skipper.
