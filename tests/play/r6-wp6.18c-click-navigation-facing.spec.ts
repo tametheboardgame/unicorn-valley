@@ -197,7 +197,7 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
   route('Crystal Brook', 'CrystalBrookScene', 470, 1160, 820, 1240, true),
   route('Whispering Woods', 'WhisperingWoodsScene', 500, 1090, 850, 1090, true),
   route('Starlight Beach', 'StarlightBeachScene', 500, 1140, 850, 1140, true),
-  route('Rainbow Run plaza', 'RainbowRunEntryScene', 1100, 1048, 1440, 1048, true),
+  route('Rainbow Run plaza', 'RainbowRunEntryScene', 1450, 1110, 1800, 1110, true),
   route('Crystal Cup plaza', 'CrystalCupEntryScene', 900, 840, 550, 840, true),
   route('Woods Cup hub', 'WoodsCupEntryScene', 210, 535, 520, 535, true),
   route('Rainbow Run clubhouse', 'RainbowRunEntryScene', 300, 470, 620, 470, true, {
@@ -292,32 +292,55 @@ async function verifyClickGait(
 
   if (gait === 'gallop') await page.keyboard.down('Shift');
   try {
-    await page.mouse.click(
-      bounds.x + (x / width) * bounds.width,
-      bounds.y + (y / height) * bounds.height,
-    );
-    const seen = new Set<string>();
-    let fastest = 0;
-    await expect
-      .poll(
-        async () => {
-          const current = await readMotion(page, sceneKey);
-          const distance = Math.hypot(current.x - initial.x, current.y - initial.y);
-          for (const frame of ['a', 'b']) {
-            if (distance > 4 && current.textureKey.endsWith(`--${gait}-${frame}`)) {
-              seen.add(frame);
+    const observation = await page.evaluateHandle(
+      ({ key, start }) => {
+        const diagnostics = (
+          window as Window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const result = { keys: [] as string[], fastest: 0, distance: 0, frame: 0 };
+        const sample = () => {
+          const sprite = diagnostics?.arcadeSpriteMotion(key, 'world-player-unicorn');
+          if (sprite) {
+            const distance = Math.hypot(sprite.x - start.x, sprite.y - start.y);
+            result.distance = Math.max(result.distance, distance);
+            result.fastest = Math.max(result.fastest, sprite.speed);
+            if (distance > 4 && !result.keys.includes(sprite.textureKey)) {
+              result.keys.push(sprite.textureKey);
             }
           }
-          fastest = Math.max(fastest, current.speed);
-          return {
-            frames: [...seen].sort(),
-            travelled: distance > 90,
-            speedCorrect: gait === 'walk' || fastest > 300,
-          };
-        },
-        { intervals: [35, 50], timeout: 8_000 },
-      )
-      .toEqual({ frames: ['a', 'b'], travelled: true, speedCorrect: true });
+          result.frame = requestAnimationFrame(sample);
+        };
+        result.frame = requestAnimationFrame(sample);
+        return result;
+      },
+      { key: sceneKey, start: initial },
+    );
+    try {
+      await page.mouse.click(
+        bounds.x + (x / width) * bounds.width,
+        bounds.y + (y / height) * bounds.height,
+      );
+      await expect
+        .poll(
+          async () => {
+            const { keys, fastest, distance } = await observation.jsonValue();
+            return {
+              frames: ['a', 'b'].filter((frame) =>
+                keys.some((key) => key.endsWith(`--${gait}-${frame}`)),
+              ),
+              travelled: distance > 90,
+              speedCorrect: gait === 'walk' || fastest > 300,
+            };
+          },
+          { intervals: [100], timeout: 8_000 },
+        )
+        .toEqual({ frames: ['a', 'b'], travelled: true, speedCorrect: true });
+    } finally {
+      await observation.evaluate(({ frame }) => cancelAnimationFrame(frame));
+      await observation.dispose();
+    }
 
     // Arrival still requires the original destination, both frames and genuine travel.
     await expect

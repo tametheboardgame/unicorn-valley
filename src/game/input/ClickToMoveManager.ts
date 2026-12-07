@@ -27,6 +27,7 @@ import {
   CLICK_NAVIGATION_MAP_DATA_KEY,
   CLICK_NAVIGATION_SUPPORTED_SCENES,
 } from './ClickNavigationSceneClassification';
+import { clickNavigationStepScale } from './ClickNavigationStep';
 import { isExplorationMovementBlocked } from './ExplorationMovementBlocker';
 import { hasHeldExplorationMovementInput } from './KeyboardInputAdapter';
 
@@ -298,8 +299,28 @@ export class ClickToMoveManager {
       this.startNavigation(scene, state, path, WAYPOINT_REACHED_DISTANCE, null, 'ground', null);
     };
 
+    const physicsWorld = scene.physics.world;
+    const boundCatchUpStep = (seconds: number) => {
+      const waypoint = state.path[state.waypointIndex];
+      const body = state.player?.body;
+      if (!waypoint || !(body instanceof Phaser.Physics.Arcade.Body)) return;
+      if (isExplorationMovementBlocked(scene) || hasHeldExplorationMovementInput()) return;
+
+      // Body coordinates reflect the physics step just completed; sprite position updates later.
+      const { x, y } = body.velocity;
+      const scale = clickNavigationStepScale(
+        waypoint.x - body.center.x,
+        waypoint.y - body.center.y,
+        x,
+        y,
+        seconds,
+      );
+      if (scale < 1) body.setVelocity(x * scale, y * scale);
+    };
+    physicsWorld.on(Phaser.Physics.Arcade.Events.WORLD_STEP, boundCatchUpStep);
     scene.input.on('pointerdown', state.pointerHandler);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      physicsWorld.off(Phaser.Physics.Arcade.Events.WORLD_STEP, boundCatchUpStep);
       scene.input.off('pointerdown', state.pointerHandler);
       if (state.player) bindPlayerEntityNavigation(state.player, null);
       this.cancel(state);
