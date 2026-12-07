@@ -117,7 +117,11 @@ test('global fullscreen and mute stay independent across scenes', async ({ page,
 test('fullscreen unavailable leaves the existing mute control usable', async ({
   page,
   hasTouch,
+  browserName,
 }) => {
+  // Headless WebKit can block inside native pause() with the menu soundtrack loaded.
+  // This fallback contract exercises real button input and persisted mute, not media decoding.
+  if (browserName === 'webkit') await page.route('**/audio/**', (route) => route.abort());
   await page.addInitScript(() => {
     if (document.fullscreenEnabled) {
       Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: false });
@@ -132,6 +136,12 @@ test('fullscreen unavailable leaves the existing mute control usable', async ({
   const activate = () => (hasTouch ? mute.tap() : mute.click());
   await activate();
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
+  const savedMute = () =>
+    page.evaluate(
+      () => JSON.parse(localStorage.getItem('unicorn-valley:audio-settings:v1') ?? '{}').muted,
+    );
+  await expect.poll(savedMute).toBe(true);
   await activate();
   await expect(mute).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(savedMute).toBe(false);
 });
