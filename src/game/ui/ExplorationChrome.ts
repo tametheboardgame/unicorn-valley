@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { getBrowserAccessibilitySettingsStore } from '../accessibility/AccessibilitySettings';
 import type { TouchMovementPad } from '../input/TouchMovementPad';
 import { rememberRainbowMeadowPlayerPosition } from '../world/RainbowMeadowReturnPoint';
+import { WOODS_CUP_HUB_TITLE } from '../world/WhisperingWoodsMap';
 import {
   CONCEPT_UI,
   createFixedGraphics,
@@ -20,6 +21,7 @@ const LOCATION_TITLES: Readonly<Record<string, string>> = {
   RainbowMeadowScene: 'Rainbow Meadow',
   RainbowRunEntryScene: 'Rainbow Run Race Hub',
   CrystalCupEntryScene: 'Crystal Cup Raceway',
+  WoodsCupEntryScene: WOODS_CUP_HUB_TITLE,
   WindmillLookoutScene: 'Windmill Lookout',
   CrystalBrookScene: 'Crystal Brook',
   CrystalGrottoScene: 'Crystal Grotto',

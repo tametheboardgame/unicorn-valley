@@ -4,7 +4,10 @@ import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from '../world/SunbeamVillageMap';
-import { WHISPERING_WOODS_LOCATION_ID } from '../world/WhisperingWoodsMap';
+import {
+  WHISPERING_WOODS_LOCATION_ID,
+  WOODS_CUP_HUB_LOCATION_ID,
+} from '../world/WhisperingWoodsMap';
 import { DEFAULT_START_LOCATION_ID, NEW_GAME_START_LOCATION_ID } from './saveSchema';
 import { MOONFLOWER_GLADE_LOCATION_ID } from './saveLocationCheckpoint';
 
@@ -106,6 +109,15 @@ const DESTINATIONS = new Map<string, ContinueDestination>([
       sceneKey: 'WhisperingWoodsScene',
       status: 'Your unicorn is waiting in Whispering Woods.',
       lazyScene: false,
+    },
+  ],
+  [
+    WOODS_CUP_HUB_LOCATION_ID,
+    {
+      locationId: WOODS_CUP_HUB_LOCATION_ID,
+      sceneKey: 'WoodsCupEntryScene',
+      status: 'Your unicorn is waiting at Mooncap Grove Race Hub.',
+      lazyScene: true,
     },
   ],
   [

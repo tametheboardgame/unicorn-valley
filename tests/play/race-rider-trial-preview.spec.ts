@@ -2,7 +2,11 @@ import { expect, type Page, test } from '@playwright/test';
 import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../src/content/r3Quests';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import {
+  GLOWFERN_SPRINT_RACE_ID,
   MEADOW_CUP_TROPHY_ITEM_ID,
+  MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
+  WOODS_CUP_TROPHY_ITEM_ID,
   PETAL_PARADE_RACE_ID,
 } from '../../src/content/r65RaceExpansion';
 import { RAINBOW_RUN_NPC_RACERS } from '../../src/game/racing/RaceCompetition';
@@ -19,6 +23,12 @@ import {
   RAINBOW_RUN_HUB_LAYOUT,
   RAINBOW_RUN_HUB_LOCATION_ID,
 } from '../../src/game/world/RainbowRunHubMap';
+import {
+  WOODS_CUP_DOOR,
+  WOODS_CUP_HUB_LOCATION_ID,
+  WOODS_CUP_HUB_TITLE,
+  WOODS_CUP_LAYOUT,
+} from '../../src/game/world/WhisperingWoodsMap';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -446,6 +456,141 @@ test('Just Games runs the Meadow trail and returns to the catalogue without writ
   await waitForNamedObject(page, catalogue, 'just-games-play');
   expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(catalogue);
   expect(await readSave()).toBe(initialSave);
+});
+
+test.describe('Woods Cup on a tablet', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+
+  test('Firefly Lantern Trail scores a Cup win and returns to the right arch', async ({ page }) => {
+    test.setTimeout(70_000);
+    const woods = 'WhisperingWoodsScene';
+    const hub = 'WoodsCupEntryScene';
+    let save = createDefaultSave();
+
+    const order = [{ id: 'player', name: 'You' }, ...RAINBOW_RUN_NPC_RACERS].map(
+      ({ id, name }, index) => ({
+        id,
+        name,
+        place: index + 1,
+        isPlayer: id === 'player',
+        finished: true,
+        finishTimeSeconds: 21 + index,
+        progress: 3600,
+      }),
+    );
+    for (const course of [
+      MOONCAP_TRAIL_RACE_ID,
+      MOSSY_HOLLOW_DASH_RACE_ID,
+      GLOWFERN_SPRINT_RACE_ID,
+    ]) {
+      save = recordCupRace(save, 'woods', course, order).save;
+    }
+    await seedAdventure(page, save);
+    await page.goto('/?scene=woods&diagnostics=1');
+    await waitForNamedObject(page, woods, 'woods-cup-door');
+    const approach = WOODS_CUP_DOOR.returnPoint;
+    await setArcadeSpritePosition(page, woods, 'world-player-unicorn', approach.x, approach.y);
+    await expect
+      .poll(
+        async () =>
+          (await getDiagnosticSnapshot(page)).scenes
+            .find(({ key }) => key === woods)
+            ?.objects.find(({ name, visible }) => name === 'exploration-tablet-hint' && visible)
+            ?.text,
+      )
+      .toBe(WOODS_CUP_HUB_TITLE);
+    await page.keyboard.press('KeyE', { delay: 90 });
+
+    const openWoodsBoard = async () => {
+      await waitForNamedObject(page, hub, 'world-player-unicorn');
+      await setArcadeSpritePosition(
+        page,
+        hub,
+        'world-player-unicorn',
+        WOODS_CUP_LAYOUT.boardApproach.x,
+        WOODS_CUP_LAYOUT.boardApproach.y,
+      );
+      await expect
+        .poll(
+          async () =>
+            (await getDiagnosticSnapshot(page)).scenes
+              .find(({ key }) => key === hub)
+              ?.objects.find(({ name, visible }) => name === 'exploration-tablet-hint' && visible)
+              ?.text,
+        )
+        .toBe('Whispering Woods Cup');
+      await page.keyboard.press('KeyE', { delay: 90 });
+      await waitForNamedObject(page, hub, 'r6.5-wp12-rainbow-cup-overlay');
+    };
+    await openWoodsBoard();
+    await clickNamedObject(page, hub, `rainbow-cup-race:${RIDER_CUP_EVENT_IDS.woods}`);
+    const control = (name: string) => page.locator(`[data-rider-action="rider-${name}"]`);
+    await control('start').tap();
+    const buttons = await Promise.all(
+      ['left', 'right', 'jump', 'duck'].map(async (name) => {
+        const box = await control(name).boundingBox();
+        if (!box) throw new Error(`Missing tablet ${name} control`);
+        return [name, { x: box.x + box.width / 2, y: box.y + box.height / 2 }] as const;
+      }),
+    );
+    const positions = Object.fromEntries(buttons);
+    const press = async (name: string) => {
+      const { x, y } = positions[name];
+      await page.touchscreen.tap(x, y);
+    };
+    await reachProgress(page, 10);
+    await press('left');
+    await reachProgress(page, 30);
+    await press('jump');
+    await reachProgress(page, 37);
+    await press('right');
+    await press('right');
+    await reachProgress(page, 46);
+
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [positions.duck],
+    });
+    try {
+      await reachProgress(page, 54);
+    } finally {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    }
+    await press('left');
+    await reachProgress(page, 68);
+    await press('left');
+    await reachProgress(page, 78);
+    await press('jump');
+    await reachProgress(page, 87);
+    await press('right');
+
+    await waitForNamedObject(page, RIDER, 'race-cup-victory-trophy');
+    await waitForNamedObject(page, hub, 'world-player-unicorn');
+    const player = (await getDiagnosticSnapshot(page)).scenes
+      .find(({ key }) => key === hub)
+      ?.objects.find(({ name }) => name === 'world-player-unicorn');
+    expect(player?.x).toBeCloseTo(WOODS_CUP_LAYOUT.lantern.x, 0);
+    expect(player?.y).toBeCloseTo(WOODS_CUP_LAYOUT.lantern.y + 95, 0);
+    const stored = await page.evaluate(
+      (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+      SAVE_STORAGE_KEY,
+    );
+    expect(stored.profile.currentLocationId).toBe(WOODS_CUP_HUB_LOCATION_ID);
+    expect(stored.inventory.itemQuantities[WOODS_CUP_TROPHY_ITEM_ID]).toBe(1);
+    expect(getCupTrailBestScore(stored, 'woods')).toBe(6);
+
+    // Start from the title to exercise Continue with the saved hub location.
+    await page.goto('/?diagnostics=1');
+    await continueAdventure(page);
+    await openWoodsBoard();
+    await waitForNamedObject(page, hub, 'rainbow-cup-podium:You');
+    const board = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === hub);
+    expect(
+      board?.objects.find(({ name }) => name === `rainbow-cup-status:${RIDER_CUP_EVENT_IDS.woods}`)
+        ?.text,
+    ).toContain('Best 6 / 6 sparkles');
+  });
 });
 
 test.describe('forward trail touch controls', () => {

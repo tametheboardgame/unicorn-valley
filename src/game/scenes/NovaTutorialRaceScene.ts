@@ -440,16 +440,17 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
         this.elapsedMs,
       )
     ) {
+      const { width, height } = RACE_RACER_DISPLAY;
       if (this.runState.stumbleRemaining > 0) {
         this.player.setAngle(Math.sin(time * 0.09) * 10);
-        this.player.setDisplaySize(134, 108);
+        this.player.setDisplaySize(width - 4, height - 4);
       } else if (movement.grounded) {
         const stride = Math.sin(time * 0.03);
         this.player.setAngle(stride * 2.8 - (this.speedBurstRemainingMs > 0 ? 3 : 0.7));
-        this.player.setDisplaySize(140 + Math.abs(stride) * 4, 110 - stride * 3.5);
+        this.player.setDisplaySize(width + 2 + Math.abs(stride) * 4, height - 2 - stride * 3.5);
       } else {
         this.player.setAngle(Phaser.Math.Clamp(movement.verticalVelocity * 0.018, -11, 10));
-        this.player.setDisplaySize(142, 108);
+        this.player.setDisplaySize(width + 4, height - 4);
       }
     }
 

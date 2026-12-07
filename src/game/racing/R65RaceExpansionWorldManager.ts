@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
 import { NOVA_TUTORIAL_RACE_ID } from '../../content/r3RaceIds';
-import { GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
-import { WHISPERING_WOODS_REGION_DISCOVERY_ID } from '../../content/r5WhisperingWoods';
+import { BROOK_BRIDGE_RUN_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import {
+  GLOWFERN_SPRINT_RACE_ID,
   MOONCAP_TRAIL_RACE_ID,
+  MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
@@ -31,10 +32,7 @@ import {
   STARLIGHT_BEACH_LOCATION_ID,
   setStarlightBeachPlayerSpawn,
 } from '../world/StarlightBeachMap';
-import {
-  setWhisperingWoodsPlayerSpawn,
-  WHISPERING_WOODS_LOCATION_ID,
-} from '../world/WhisperingWoodsMap';
+import { WOODS_CUP_LAYOUT } from '../world/WhisperingWoodsMap';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WORLD_SORTABLE_DEPTH_FLOOR, worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
@@ -42,7 +40,10 @@ import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
 import { createRaceCourseGate } from './RaceCourseGateArt';
 import {
   getCrystalCupUnlockState,
+  getRaceCupForCourse,
+  getRiderTrailKey,
   getRiderTrailUnlockState,
+  getWoodsCupUnlockState,
   isMeadowCupQualified,
   type RaceHubCup,
   RIDER_CUP_EVENT_IDS,
@@ -68,6 +69,7 @@ interface RaceEntryDefinition {
   actionLabel: string;
   icon: string;
   position: Point;
+  approachPosition?: Point;
   radius: number;
   courseId?: string;
   cup?: RaceHubCup;
@@ -91,7 +93,7 @@ interface WorldSceneState {
 const WORLD_SCENE_KEYS: readonly WorldSceneKey[] = [
   'RainbowRunEntryScene',
   'CrystalCupEntryScene',
-  'WhisperingWoodsScene',
+  'WoodsCupEntryScene',
   'StarlightBeachScene',
 ];
 
@@ -152,15 +154,15 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     gateAccent: 0xbde7fa,
   },
   {
-    id: 'crystal-mooncap',
+    id: 'brook-bridge-run',
     sceneKey: 'CrystalCupEntryScene',
-    label: 'Mooncap Trail',
+    label: 'Brook Bridge Run',
     actionLabel: 'Race',
-    icon: '🍄',
-    position: CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.mooncap,
+    icon: '🌉',
+    position: CRYSTAL_CUP_HUB_LAYOUT.regionalRaceGates.bridge,
     radius: 145,
-    courseId: MOONCAP_TRAIL_RACE_ID,
-    gateAccent: 0x83c8ad,
+    courseId: BROOK_BRIDGE_RUN_RACE_ID,
+    gateAccent: 0x8dcade,
   },
   {
     id: 'crystal-grotto-glow',
@@ -174,14 +176,59 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     gateAccent: 0xb9a9f0,
   },
   {
+    id: 'woods-cup',
+    sceneKey: 'WoodsCupEntryScene',
+    label: 'Whispering Woods Cup',
+    actionLabel: 'View Cup',
+    icon: '🏆',
+    position: WOODS_CUP_LAYOUT.board,
+    approachPosition: WOODS_CUP_LAYOUT.boardApproach,
+    radius: 126,
+    cup: 'woods',
+  },
+  {
     id: 'mooncap-trail',
-    sceneKey: 'WhisperingWoodsScene',
+    sceneKey: 'WoodsCupEntryScene',
     label: 'Mooncap Trail',
     actionLabel: 'Race',
     icon: '🍄',
-    position: { x: 1500, y: 560 },
+    position: WOODS_CUP_LAYOUT.mooncap,
     radius: 165,
     courseId: MOONCAP_TRAIL_RACE_ID,
+    gateAccent: 0x83c8ad,
+  },
+  {
+    id: 'mossy-hollow-dash',
+    sceneKey: 'WoodsCupEntryScene',
+    label: 'Mossy Hollow Dash',
+    actionLabel: 'Race',
+    icon: '🍂',
+    position: WOODS_CUP_LAYOUT.hollow,
+    radius: 145,
+    courseId: MOSSY_HOLLOW_DASH_RACE_ID,
+    gateAccent: 0xe6bc77,
+  },
+  {
+    id: 'glowfern-sprint',
+    sceneKey: 'WoodsCupEntryScene',
+    label: 'Glowfern Sprint',
+    actionLabel: 'Race',
+    icon: '🌿',
+    position: WOODS_CUP_LAYOUT.glowfern,
+    radius: 145,
+    courseId: GLOWFERN_SPRINT_RACE_ID,
+    gateAccent: 0x8de4da,
+  },
+  {
+    id: 'woods-rider-trial',
+    sceneKey: 'WoodsCupEntryScene',
+    label: RIDER_TRAILS.woods.title,
+    actionLabel: 'Ride trail',
+    icon: '✦',
+    position: WOODS_CUP_LAYOUT.lantern,
+    radius: 145,
+    riderTrail: 'woods',
+    gateAccent: 0xb3adf2,
   },
   {
     id: 'shoreline-surge',
@@ -210,7 +257,7 @@ function findPlayer(scene: Phaser.Scene): Phaser.GameObjects.Sprite | null {
 }
 
 function courseUnlock(save: SaveGame, courseId: string): { unlocked: boolean; clue: string } {
-  if (courseId === GROTTO_GLOW_SPRINT_RACE_ID) {
+  if (courseId === GROTTO_GLOW_SPRINT_RACE_ID || courseId === BROOK_BRIDGE_RUN_RACE_ID) {
     return getCrystalCupUnlockState(save);
   }
   if (courseId === PETAL_PARADE_RACE_ID) {
@@ -222,11 +269,8 @@ function courseUnlock(save: SaveGame, courseId: string): { unlocked: boolean; cl
       ? { unlocked: true, clue: 'Skipper’s route is ready.' }
       : { unlocked: false, clue: 'Help Skipper finish Follow the Wind first.' };
   }
-  if (courseId === MOONCAP_TRAIL_RACE_ID) {
-    const unlocked = save.collections.discoveryIds.includes(WHISPERING_WOODS_REGION_DISCOVERY_ID);
-    return unlocked
-      ? { unlocked: true, clue: 'Mooncap Trail is ready.' }
-      : { unlocked: false, clue: 'Explore Whispering Woods first.' };
+  if (getRaceCupForCourse(courseId) === 'woods') {
+    return getWoodsCupUnlockState(save);
   }
   return { unlocked: true, clue: 'Ready to race.' };
 }
@@ -300,10 +344,19 @@ export class R65RaceExpansionWorldManager {
 
   private createEntry(state: WorldSceneState, definition: RaceEntryDefinition): RaceEntryRuntime {
     const { x, y } = definition.position;
-    if (definition.cup && definition.clubhouse) {
-      const container = createRacePlate(state.scene, x, y - 32, 222, 80, 'plum')
+    if (definition.cup) {
+      const container = createRacePlate(
+        state.scene,
+        x,
+        y - 32,
+        definition.cup === 'woods' ? 266 : 222,
+        80,
+        'plum',
+      )
         .setName(`r6.5-wp12-race-entry:${definition.id}`)
-        .setDepth(WORLD_SORTABLE_DEPTH_FLOOR - 1);
+        .setDepth(
+          definition.cup === 'woods' ? worldDepthForY(y, 0.4) : WORLD_SORTABLE_DEPTH_FLOOR - 1,
+        );
       container.add([
         state.scene.add
           .text(0, -14, definition.label, {
@@ -353,7 +406,12 @@ export class R65RaceExpansionWorldManager {
     }
     container
       .setName(`r6.5-wp12-race-entry:${definition.id}`)
-      .setDepth(definition.sceneKey === 'RainbowRunEntryScene' ? worldDepthForY(y) : 16);
+      .setDepth(
+        definition.sceneKey === 'RainbowRunEntryScene' ||
+          definition.sceneKey === 'WoodsCupEntryScene'
+          ? worldDepthForY(y)
+          : 16,
+      );
 
     if (!isGate) {
       state.scene.tweens.add({
@@ -377,6 +435,9 @@ export class R65RaceExpansionWorldManager {
         actionLabel: unlocked ? definition.actionLabel : 'Check unlock',
         actionKind: unlocked ? 'start' : 'inspect',
         position: definition.position,
+        approachPosition: definition.approachPosition,
+        directArea:
+          definition.cup === 'woods' ? { width: 266, height: 80, offsetY: -32 } : undefined,
         interactionRadius: definition.radius,
         priority: 25,
         visible: () => container.active,
@@ -385,6 +446,7 @@ export class R65RaceExpansionWorldManager {
           definition.courseId === SHORELINE_SURGE_RACE_ID ||
           definition.riderTrail !== undefined ||
           definition.courseId === GROTTO_GLOW_SPRINT_RACE_ID ||
+          definition.courseId === BROOK_BRIDGE_RUN_RACE_ID ||
           sceneKey === 'RainbowRunEntryScene',
         result: { type: 'callback', activate: () => this.tryActivateEntry(state, definition) },
       }),
@@ -443,7 +505,11 @@ export class R65RaceExpansionWorldManager {
     originSceneKey: WorldSceneKey,
     trail: RiderTrailKey,
   ): void {
-    if (originSceneKey !== 'RainbowRunEntryScene' && originSceneKey !== 'CrystalCupEntryScene')
+    if (
+      originSceneKey !== 'RainbowRunEntryScene' &&
+      originSceneKey !== 'CrystalCupEntryScene' &&
+      originSceneKey !== 'WoodsCupEntryScene'
+    )
       return;
     const save = this.saveService.load() ?? this.saveService.createNewGame();
     const unlock = getRiderTrailUnlockState(save, trail);
@@ -474,8 +540,8 @@ export class R65RaceExpansionWorldManager {
       scene.scene.start('NovaTutorialRaceScene');
       return;
     }
-    if (courseId === RIDER_CUP_EVENT_IDS.meadow || courseId === RIDER_CUP_EVENT_IDS.crystal) {
-      const trail = courseId === RIDER_CUP_EVENT_IDS.meadow ? 'meadow' : 'crystal';
+    const trail = getRiderTrailKey(courseId);
+    if (trail) {
       this.startRiderTrail(scene, originSceneKey, trail);
       return;
     }
@@ -491,11 +557,7 @@ export class R65RaceExpansionWorldManager {
     this.closeCupOverlay();
     const returnScene =
       mode === 'cup' ? getRaceHubReturnScene(courseId, originSceneKey) : originSceneKey;
-    if (originSceneKey === 'WhisperingWoodsScene') {
-      setWhisperingWoodsPlayerSpawn({ x: 1500, y: 720 });
-      setWorldArrivalFacing('WhisperingWoodsScene', 'left');
-      saveLocationCheckpoint(this.saveService, WHISPERING_WOODS_LOCATION_ID);
-    } else if (originSceneKey === 'StarlightBeachScene') {
+    if (originSceneKey === 'StarlightBeachScene') {
       setStarlightBeachPlayerSpawn({ x: 2740, y: 900 });
       setWorldArrivalFacing('StarlightBeachScene', 'left');
       saveLocationCheckpoint(this.saveService, STARLIGHT_BEACH_LOCATION_ID);

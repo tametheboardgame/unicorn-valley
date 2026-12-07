@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "R6.5-WP19-PAINTED-UNICORN-CAST",
-  "workPackagePath": "docs/work-packages/R6.5-WP19-PAINTED-UNICORN-CAST.md",
-  "branch": "agent/world-painted-unicorn-cast",
-  "prNumber": 366,
-  "baseMainSha": "bb9369c8fc6591b07d5b49895af70c55cc191be3",
-  "updatedOn": "2026-12-06",
-  "note": "The approved painted creator from #365 is included in #366. David approved the cast and racing playtest and authorised production after exact-head qualification. Crystalarium and quest drafts remain independent. The next integration checkpoint records the actual merge, production evidence and World hand-off."
+  "workPackage": "RACE-WP3.1",
+  "workPackagePath": "docs/work-packages/RACE-WP3.1-MOONCAP-GROVE-CUP.md",
+  "branch": "agent/world-mooncap-cup",
+  "prNumber": 367,
+  "baseMainSha": "f7b482923bc37be27401d898ce3fa70d3c1a6a49",
+  "updatedOn": "2026-12-07",
+  "note": "Woods hub, regional roster and global mute human-approved for release on 7 December. Final test-impact review reconciled; authoritative exact-head qualification and production verification remain required. Serialise dependent Beach quest #351 and integration checkpoint #354, then record the merge and hand off to the Beach Cup."
 }
