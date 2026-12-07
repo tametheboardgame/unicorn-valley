@@ -61,6 +61,7 @@ interface DiagnosticSnapshot {
 
 interface DiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  sceneState(sceneKey: string): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
   selectRaceCourse(courseId: string): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
@@ -520,15 +521,30 @@ async function expectNovaGateClue(page: Page, text: string): Promise<void> {
     .toContain(text);
 }
 
+async function waitForRaceState(
+  page: Page,
+  scene: string,
+  state: 'raceStarted' | 'raceFinished',
+): Promise<void> {
+  // Full scene snapshots traverse every rendered object and its bounds. Poll only
+  // the existing lightweight state contract while the real race is running.
+  await page.waitForFunction(
+    ({ key, field }) => {
+      const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+        .__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.sceneState(key)?.[field] === true;
+    },
+    { key: scene, field: state },
+    { polling: 150 },
+  );
+}
+
 async function runToFinish(page: Page, scene: string, finishMarker: string): Promise<void> {
-  await page.waitForFunction((key) => {
-    const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
-      .__UNICORN_VALLEY_DIAGNOSTICS__;
-    return api?.snapshot().scenes.find((scene) => scene.key === key)?.state?.raceStarted;
-  }, scene);
+  await waitForRaceState(page, scene, 'raceStarted');
   await page.keyboard.down('ArrowRight');
   try {
-    await waitForNamedObject(page, scene, finishMarker);
+    await waitForRaceState(page, scene, 'raceFinished');
+    await waitForNamedObject(page, scene, finishMarker, { polling: 150 });
   } finally {
     await page.keyboard.up('ArrowRight');
   }
