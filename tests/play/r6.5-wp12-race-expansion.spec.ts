@@ -197,6 +197,12 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   await expect
     .poll(async () => (sign?.y ?? 0) - (await sceneSnapshot(page, WOODS)).camera.scrollY - 37 / 2)
     .toBeGreaterThan(95);
+  const mute = page.locator('.global-mute-button');
+  await expect(mute).toHaveAttribute('aria-pressed', 'false');
+  await mute.click();
+  await expect(mute).toHaveAttribute('aria-pressed', 'true');
+  await expect(mute).not.toBeFocused();
+
   const [junction] = WOODS_CUP_PATH.points;
   await movePlayer(page, WOODS, junction.x, junction.y);
   await page.keyboard.down('ArrowUp');
@@ -213,8 +219,9 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   } finally {
     await page.keyboard.up('ArrowUp');
   }
-  await page.keyboard.press('KeyE', { delay: 90 });
+  await page.keyboard.press('Enter', { delay: 90 });
   await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
+  await expect(mute).toHaveAttribute('aria-pressed', 'true');
   for (const entry of [
     'mooncap-trail',
     'mossy-hollow-dash',
@@ -243,6 +250,7 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
 
   await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.exit, 'Whispering Woods');
   await waitForNamedObject(page, WOODS, 'world-player-unicorn');
+  await expect(mute).toHaveAttribute('aria-pressed', 'true');
   const returned = (await sceneSnapshot(page, WOODS)).objects;
   expect(returned.find(({ name }) => name === 'world-player-unicorn')).toMatchObject(
     WOODS_CUP_DOOR.returnPoint,
@@ -253,6 +261,9 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   // Exercise the physical Woods gateway into the lazy Beach scene.
   await movePlayer(page, 'WhisperingWoodsScene', 3180, 1690);
   await waitForScene(page, 'StarlightBeachScene');
+  await expect(mute).toHaveAttribute('aria-pressed', 'true');
+  await mute.click();
+  await expect(mute).toHaveAttribute('aria-pressed', 'false');
   await page.waitForFunction(() => {
     const diagnostics = (
       window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }

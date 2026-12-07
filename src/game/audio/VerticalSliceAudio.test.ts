@@ -86,6 +86,23 @@ describe('VerticalSliceAudio visibility continuity', () => {
     expect(track.currentTime).toBe(41.25);
   });
 
+  it('keeps global mute across world, hub and race music contexts until explicitly unmuted', () => {
+    vi.stubGlobal('Audio', FakeAudioElement);
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    audio.enterScene('MoonflowerGladeScene');
+    audio.updateSettings({ muted: true });
+
+    for (const scene of ['WhisperingWoodsScene', 'WoodsCupEntryScene', 'RaceScene', 'TitleScene']) {
+      audio.enterScene(scene);
+      expect(audio.getSettings().muted).toBe(true);
+      expect(FakeAudioElement.instances).toHaveLength(1);
+      expect(FakeAudioElement.instances[0]?.paused).toBe(true);
+    }
+
+    audio.updateSettings({ muted: false });
+    expect(FakeAudioElement.instances[1]?.paused).toBe(false);
+  });
+
   it('mutes the running track and keeps the existing channel preferences on unmute', () => {
     vi.stubGlobal('Audio', FakeAudioElement);
     const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
