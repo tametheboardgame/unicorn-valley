@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
+import { startScene, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
+  textureKey: string | null;
   x: number;
   y: number;
   flipX: boolean;
@@ -25,8 +27,23 @@ interface DiagnosticSnapshot {
   scenes: DiagnosticScene[];
 }
 
+interface SpriteMotion {
+  x: number;
+  y: number;
+  speed: number;
+  textureKey: string;
+  camera: {
+    worldX: number;
+    worldY: number;
+    worldWidth: number;
+    worldHeight: number;
+  };
+}
+
 interface BrowserDiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
+  arcadeSpriteMotion(sceneKey: string, objectName: string): SpriteMotion | null;
 }
 
 async function snapshot(page: Page): Promise<DiagnosticSnapshot> {
@@ -53,10 +70,10 @@ async function waitForScene(page: Page, sceneKey: string): Promise<void> {
   }, sceneKey);
 }
 
-function getScene(value: DiagnosticSnapshot): DiagnosticScene {
-  const scene = value.scenes.find((candidate) => candidate.key === 'MoonflowerGladeScene');
+function getScene(value: DiagnosticSnapshot, sceneKey = 'MoonflowerGladeScene'): DiagnosticScene {
+  const scene = value.scenes.find((candidate) => candidate.key === sceneKey);
   if (!scene) {
-    throw new Error('Moonflower Glade diagnostics are missing.');
+    throw new Error(`${sceneKey} diagnostics are missing.`);
   }
   return scene;
 }
@@ -141,3 +158,222 @@ test('backwards click navigation keeps authoritative facing stable until directi
   expect(player.authoritativeFacing).toBe('right');
   expect(player.flipX).toBe(false);
 });
+
+type Point = { x: number; y: number };
+
+interface LocationRoute {
+  name: string;
+  scene: string;
+  data?: object;
+  from: Point;
+  to: Point;
+  gallop?: boolean;
+}
+
+const route = (
+  name: string,
+  scene: string,
+  x: number,
+  y: number,
+  toX: number,
+  toY: number,
+  gallop = false,
+  data?: object,
+): LocationRoute => ({
+  name,
+  scene,
+  data,
+  from: { x, y },
+  to: { x: toX, y: toY },
+  gallop,
+});
+
+// Clear floor/path segments away from gates, residents and activity entrances.
+// Each layout is a separate browser test so a missing route cannot be silently skipped.
+const LOCATION_ROUTES: readonly LocationRoute[] = [
+  route('Moonflower Glade', 'MoonflowerGladeScene', 320, 1100, 700, 1100, true),
+  route('Sunbeam Village', 'SunbeamVillageScene', 420, 1000, 760, 1000, true),
+  route('Rainbow Meadow', 'RainbowMeadowScene', 390, 1050, 740, 1050, true),
+  route('Crystal Brook', 'CrystalBrookScene', 470, 1160, 820, 1240, true),
+  route('Whispering Woods', 'WhisperingWoodsScene', 500, 1090, 850, 1090, true),
+  route('Starlight Beach', 'StarlightBeachScene', 500, 1140, 850, 1140, true),
+  route('Rainbow Run plaza', 'RainbowRunEntryScene', 1450, 1110, 1800, 1110, true),
+  route('Crystal Cup plaza', 'CrystalCupEntryScene', 900, 840, 550, 840, true),
+  route('Woods Cup hub', 'WoodsCupEntryScene', 210, 535, 520, 535, true),
+  route('Rainbow Run clubhouse', 'RainbowRunEntryScene', 300, 470, 620, 470, true, {
+    clubhouse: true,
+  }),
+  route('Crystal Cup clubhouse', 'CrystalCupEntryScene', 300, 470, 620, 470, true, {
+    clubhouse: true,
+  }),
+  route('Moonflower Cottage', 'CottageInteriorScene', 730, 890, 1040, 900),
+  ...['bakery', 'accessory-shop', 'rosehip-cottage', 'bluebell-cottage', 'sunpetal-cottage'].map(
+    (interiorId) =>
+      route(interiorId, 'VillageInteriorScene', 610, 925, 950, 925, false, { interiorId }),
+  ),
+  route('library', 'VillageInteriorScene', 550, 865, 900, 865, false, {
+    interiorId: 'library',
+  }),
+  route('Hollow Tree Nook', 'HollowTreeNookScene', 610, 540, 950, 540),
+  route('Windmill Lookout', 'WindmillLookoutScene', 260, 470, 600, 470),
+  route('Crystal Grotto', 'CrystalGrottoScene', 450, 600, 800, 600),
+  route('Firefly Grove', 'FireflyGroveScene', 450, 600, 800, 600),
+];
+
+async function readMotion(page: Page, sceneKey: string): Promise<SpriteMotion> {
+  const motion = await page.evaluate((key) => {
+    const diagnosticWindow = window as typeof window & {
+      __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+    };
+    return diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(
+      key,
+      'world-player-unicorn',
+    );
+  }, sceneKey);
+  if (!motion) throw new Error(`Player left ${sceneKey} during the movement contract.`);
+  return motion;
+}
+
+async function positionPlayer(page: Page, sceneKey: string, point: Point): Promise<void> {
+  await page.evaluate(
+    ({ key, position }) => {
+      const diagnostics = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      if (!diagnostics) throw new Error('Browser diagnostics are unavailable.');
+      diagnostics.setArcadeSpritePosition(key, 'world-player-unicorn', position.x, position.y);
+    },
+    { key: sceneKey, position: point },
+  );
+  // Wait for the following camera and the actual rendered idle pose to settle.
+  let previousScroll: Point | undefined;
+  await expect
+    .poll(
+      async () => {
+        const player = await readMotion(page, sceneKey);
+        const scroll = { x: player.camera.worldX, y: player.camera.worldY };
+        const stable =
+          previousScroll !== undefined &&
+          Math.hypot(scroll.x - previousScroll.x, scroll.y - previousScroll.y) < 1;
+        previousScroll = scroll;
+        return (
+          stable &&
+          player.speed < 4 &&
+          !/--(?:walk|gallop)-[ab]$/.test(player.textureKey) &&
+          Math.hypot(player.x - point.x, player.y - point.y) < 8
+        );
+      },
+      { intervals: [150], timeout: 8_000 },
+    )
+    .toBe(true);
+}
+
+async function verifyClickGait(
+  page: Page,
+  sceneKey: string,
+  target: Point,
+  gait: 'walk' | 'gallop',
+): Promise<void> {
+  const initial = await readMotion(page, sceneKey);
+  const idleTexture = initial.textureKey;
+  const { width, height } = await snapshot(page);
+  const camera = initial.camera;
+  // The camera world view includes zoom, unlike raw scroll coordinates.
+  const x = ((target.x - camera.worldX) / camera.worldWidth) * width;
+  const y = ((target.y - camera.worldY) / camera.worldHeight) * height;
+  expect(x).toBeGreaterThan(80);
+  expect(x).toBeLessThan(width - 80);
+  expect(y).toBeGreaterThan(110);
+  expect(y).toBeLessThan(height - 55);
+  const bounds = await page.locator('canvas').boundingBox();
+  if (!bounds) throw new Error('Game canvas has no browser bounds.');
+
+  if (gait === 'gallop') await page.keyboard.down('Shift');
+  try {
+    const observation = await page.evaluateHandle(
+      ({ key, start }) => {
+        const diagnostics = (
+          window as Window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const result = { keys: [] as string[], fastest: 0, distance: 0, frame: 0 };
+        const sample = () => {
+          const sprite = diagnostics?.arcadeSpriteMotion(key, 'world-player-unicorn');
+          if (sprite) {
+            const distance = Math.hypot(sprite.x - start.x, sprite.y - start.y);
+            result.distance = Math.max(result.distance, distance);
+            result.fastest = Math.max(result.fastest, sprite.speed);
+            if (distance > 4 && !result.keys.includes(sprite.textureKey)) {
+              result.keys.push(sprite.textureKey);
+            }
+          }
+          result.frame = requestAnimationFrame(sample);
+        };
+        result.frame = requestAnimationFrame(sample);
+        return result;
+      },
+      { key: sceneKey, start: initial },
+    );
+    try {
+      await page.mouse.click(
+        bounds.x + (x / width) * bounds.width,
+        bounds.y + (y / height) * bounds.height,
+      );
+      await expect
+        .poll(
+          async () => {
+            const { keys, fastest, distance } = await observation.jsonValue();
+            return {
+              frames: ['a', 'b'].filter((frame) =>
+                keys.some((key) => key.endsWith(`--${gait}-${frame}`)),
+              ),
+              travelled: distance > 90,
+              speedCorrect: gait === 'walk' || fastest > 300,
+            };
+          },
+          { intervals: [100], timeout: 8_000 },
+        )
+        .toEqual({ frames: ['a', 'b'], travelled: true, speedCorrect: true });
+    } finally {
+      await observation.evaluate(({ frame }) => cancelAnimationFrame(frame));
+      await observation.dispose();
+    }
+
+    // Arrival still requires the original destination, both frames and genuine travel.
+    await expect
+      .poll(
+        async () => {
+          const current = await readMotion(page, sceneKey);
+          return {
+            idle: current.textureKey === idleTexture && current.speed < 4,
+            atTarget: Math.hypot(current.x - target.x, current.y - target.y) < 60,
+            travelled: Math.hypot(current.x - initial.x, current.y - initial.y) > 180,
+          };
+        },
+        { intervals: [150], timeout: 10_000 },
+      )
+      .toEqual({ idle: true, atTarget: true, travelled: true });
+  } finally {
+    if (gait === 'gallop') await page.keyboard.up('Shift');
+  }
+}
+
+for (const location of LOCATION_ROUTES) {
+  test(`click navigation plays the correct gait in ${location.name}`, async ({ page }) => {
+    await page.goto('/?diagnostics=1');
+    await waitForNamedObject(page, 'TitleScene', 'title-menu-new-game');
+    await startScene(page, location.scene, location.data);
+    await waitForNamedObject(page, location.scene, 'world-player-unicorn');
+    await positionPlayer(page, location.scene, location.from);
+    await verifyClickGait(page, location.scene, location.to, 'walk');
+
+    if (location.gallop) {
+      // Reuse the independently checked ground route, not a potentially interactive return point.
+      await positionPlayer(page, location.scene, location.from);
+      await verifyClickGait(page, location.scene, location.to, 'gallop');
+    }
+  });
+}

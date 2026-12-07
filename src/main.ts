@@ -12,6 +12,7 @@ import {
 import { getWorldInteractionCoordinator } from './game/interaction/WorldInteractionCoordinator';
 import { getClickToMoveManager } from './game/input/ClickToMoveManager';
 import { installDynamicImportRecovery } from './game/runtime/DynamicImportRecovery';
+import { installGlobalFullscreenControl } from './game/ui/GlobalFullscreenControl';
 import { getLegacyWorldFeedbackMigrationManager } from './game/ui/LegacyWorldFeedbackMigrationManager';
 import { browserHasRaceTouchCapability } from './game/ui/RaceTouchCapability';
 import { getTitlePortraitControlsManager } from './game/ui/TitlePortraitControlsManager';
@@ -23,6 +24,8 @@ import { getWorldLayerAlignmentManager } from './game/world/WorldLayerAlignmentM
 installDynamicImportRecovery();
 patchCoreSceneInteractionHandlers();
 const game = new Phaser.Game(gameConfig);
+const disposeFullscreen = installGlobalFullscreenControl();
+if (disposeFullscreen) game.events.once('destroy', disposeFullscreen);
 const diagnosticsEnabled =
   new URLSearchParams(globalThis.location.search).get('diagnostics') === '1';
 

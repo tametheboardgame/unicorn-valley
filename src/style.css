@@ -1816,11 +1816,18 @@ canvas {
   }
 }
 
-.global-mute-button {
+.global-game-controls {
   position: absolute;
   z-index: 1040;
   inset-block-start: max(12px, env(safe-area-inset-top));
   inset-inline-end: max(14px, env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.global-mute-button,
+.global-fullscreen-button {
   display: grid;
   width: 48px;
   height: 48px;
@@ -1833,36 +1840,45 @@ canvas {
   box-shadow: 0 4px 12px rgb(32 19 48 / 35%);
   cursor: pointer;
   touch-action: manipulation;
+  pointer-events: auto;
 }
 
-.global-mute-button[hidden] {
+.global-mute-button[hidden],
+.global-fullscreen-button[hidden] {
   display: none;
 }
 
-.global-mute-button:hover {
+.global-mute-button:hover,
+.global-fullscreen-button:hover {
   background: #553672;
 }
 
-.global-mute-button:focus-visible {
+.global-mute-button:focus-visible,
+.global-fullscreen-button:focus-visible {
   outline: 3px solid #ffe6a6;
   outline-offset: 3px;
 }
 
-.global-mute-button svg {
+.global-mute-button svg,
+.global-fullscreen-button svg {
   width: 24px;
   height: 24px;
 }
 
 .global-mute-button .sound-off,
-.global-mute-button[aria-pressed="true"] .sound-waves {
+.global-mute-button[aria-pressed="true"] .sound-waves,
+.global-fullscreen-button .fullscreen-exit,
+.global-fullscreen-button[aria-pressed="true"] .fullscreen-enter {
   display: none;
 }
 
-.global-mute-button[aria-pressed="true"] {
+.global-mute-button[aria-pressed="true"],
+.global-fullscreen-button[aria-pressed="true"] {
   background: #fff0c7;
   color: #4f315f;
 }
 
-.global-mute-button[aria-pressed="true"] .sound-off {
+.global-mute-button[aria-pressed="true"] .sound-off,
+.global-fullscreen-button[aria-pressed="true"] .fullscreen-exit {
   display: inline;
 }
