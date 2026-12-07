@@ -116,14 +116,20 @@ test('global fullscreen and mute stay independent across scenes', async ({ page,
 
 test('fullscreen unavailable leaves the existing mute control usable', async ({ page }) => {
   await page.addInitScript(() => {
-    Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: false });
+    if (document.fullscreenEnabled) {
+      Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: false });
+    }
   });
-  await page.goto('/?diagnostics=1');
+  await page.goto('/?scene=woods&diagnostics=1');
+  await waitForNamedObject(page, 'WhisperingWoodsScene', 'world-player-unicorn', { polling: 150 });
   const mute = page.locator('.global-mute-button');
   await expect(mute).toBeVisible();
   await expect(page.locator('.global-fullscreen-button')).toBeHidden();
-  await mute.click();
+  const bounds = await mute.boundingBox();
+  if (!bounds) throw new Error('Missing mute control bounds.');
+  // Use an actual browser pointer without locator navigation synchronisation during audio unlock.
+  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
-  await mute.click();
+  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
   await expect(mute).toHaveAttribute('aria-pressed', 'false');
 });

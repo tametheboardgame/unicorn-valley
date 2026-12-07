@@ -27,10 +27,23 @@ interface DiagnosticSnapshot {
   scenes: DiagnosticScene[];
 }
 
+interface SpriteMotion {
+  x: number;
+  y: number;
+  speed: number;
+  textureKey: string;
+  camera: {
+    worldX: number;
+    worldY: number;
+    worldWidth: number;
+    worldHeight: number;
+  };
+}
+
 interface BrowserDiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
-  arcadeSpriteVelocity(sceneKey: string, objectName: string): { x: number; y: number };
+  arcadeSpriteMotion(sceneKey: string, objectName: string): SpriteMotion | null;
 }
 
 async function snapshot(page: Page): Promise<DiagnosticSnapshot> {
@@ -178,37 +191,53 @@ const route = (
 // Clear floor/path segments away from gates, residents and activity entrances.
 // Each layout is a separate browser test so a missing route cannot be silently skipped.
 const LOCATION_ROUTES: readonly LocationRoute[] = [
-  route('Moonflower Glade', 'MoonflowerGladeScene', 710, 1100, 1050, 1100, true),
+  route('Moonflower Glade', 'MoonflowerGladeScene', 320, 1100, 700, 1100, true),
   route('Sunbeam Village', 'SunbeamVillageScene', 420, 1000, 760, 1000, true),
   route('Rainbow Meadow', 'RainbowMeadowScene', 390, 1050, 740, 1050, true),
   route('Crystal Brook', 'CrystalBrookScene', 470, 1160, 820, 1240, true),
   route('Whispering Woods', 'WhisperingWoodsScene', 500, 1090, 850, 1090, true),
   route('Starlight Beach', 'StarlightBeachScene', 500, 1140, 850, 1140, true),
   route('Rainbow Run plaza', 'RainbowRunEntryScene', 1100, 1048, 1440, 1048, true),
-  route('Crystal Cup plaza', 'CrystalCupEntryScene', 900, 885, 1240, 885, true),
-  route('Woods Cup hub', 'WoodsCupEntryScene', 640, 585, 980, 585, true),
-  route('Rainbow Run clubhouse', 'RainbowRunEntryScene', 630, 520, 970, 520, true, {
+  route('Crystal Cup plaza', 'CrystalCupEntryScene', 900, 840, 550, 840, true),
+  route('Woods Cup hub', 'WoodsCupEntryScene', 210, 535, 520, 535, true),
+  route('Rainbow Run clubhouse', 'RainbowRunEntryScene', 300, 470, 620, 470, true, {
     clubhouse: true,
   }),
-  route('Crystal Cup clubhouse', 'CrystalCupEntryScene', 630, 520, 970, 520, true, {
+  route('Crystal Cup clubhouse', 'CrystalCupEntryScene', 300, 470, 620, 470, true, {
     clubhouse: true,
   }),
   route('Moonflower Cottage', 'CottageInteriorScene', 730, 890, 1040, 900),
   ...[
     'bakery',
     'accessory-shop',
-    'library',
     'rosehip-cottage',
     'bluebell-cottage',
     'sunpetal-cottage',
   ].map((interiorId) =>
     route(interiorId, 'VillageInteriorScene', 610, 925, 950, 925, false, { interiorId }),
   ),
+  route('library', 'VillageInteriorScene', 550, 865, 900, 865, false, {
+    interiorId: 'library',
+  }),
   route('Hollow Tree Nook', 'HollowTreeNookScene', 610, 540, 950, 540),
-  route('Windmill Lookout', 'WindmillLookoutScene', 620, 520, 960, 520),
+  route('Windmill Lookout', 'WindmillLookoutScene', 260, 470, 600, 470),
   route('Crystal Grotto', 'CrystalGrottoScene', 450, 600, 800, 600),
   route('Firefly Grove', 'FireflyGroveScene', 450, 600, 800, 600),
 ];
+
+async function readMotion(page: Page, sceneKey: string): Promise<SpriteMotion> {
+  const motion = await page.evaluate((key) => {
+    const diagnosticWindow = window as typeof window & {
+      __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+    };
+    return diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(
+      key,
+      'world-player-unicorn',
+    );
+  }, sceneKey);
+  if (!motion) throw new Error(`Player left ${sceneKey} during the movement contract.`);
+  return motion;
+}
 
 async function positionPlayer(page: Page, sceneKey: string, point: Point): Promise<void> {
   await page.evaluate(
@@ -223,19 +252,23 @@ async function positionPlayer(page: Page, sceneKey: string, point: Point): Promi
     },
     { key: sceneKey, position: point },
   );
-  // Wait for the real following camera to settle before converting a world target into a click.
+  // Wait for the following camera and the actual rendered idle pose to settle.
   let previousScroll: Point | undefined;
   await expect
     .poll(
       async () => {
-        const scene = getScene(await snapshot(page), sceneKey);
-        const player = getPlayer(scene);
-        const scroll = { x: scene.camera.scrollX, y: scene.camera.scrollY };
+        const player = await readMotion(page, sceneKey);
+        const scroll = { x: player.camera.worldX, y: player.camera.worldY };
         const stable =
           previousScroll !== undefined &&
-          Math.hypot(scroll.x - previousScroll.x, scroll.y - previousScroll.y) < 3;
+          Math.hypot(scroll.x - previousScroll.x, scroll.y - previousScroll.y) < 1;
         previousScroll = scroll;
-        return stable && Math.hypot(player.x - point.x, player.y - point.y) < 8;
+        return (
+          stable &&
+          player.speed < 4 &&
+          !/--(?:walk|gallop)-[ab]$/.test(player.textureKey) &&
+          Math.hypot(player.x - point.x, player.y - point.y) < 8
+        );
       },
       { intervals: [150], timeout: 8_000 },
     )
@@ -248,65 +281,63 @@ async function verifyClickGait(
   target: Point,
   gait: 'walk' | 'gallop',
 ): Promise<void> {
-  const value = await snapshot(page);
-  const scene = getScene(value, sceneKey);
-  const initial = getPlayer(scene);
+  const initial = await readMotion(page, sceneKey);
   const idleTexture = initial.textureKey;
-  if (!idleTexture) throw new Error('Player texture is unavailable.');
-  const x = target.x - scene.camera.scrollX;
-  const y = target.y - scene.camera.scrollY;
+  const { width, height } = await snapshot(page);
+  const camera = initial.camera;
+  // The camera world view includes zoom, unlike raw scroll coordinates.
+  const x = ((target.x - camera.worldX) / camera.worldWidth) * width;
+  const y = ((target.y - camera.worldY) / camera.worldHeight) * height;
   expect(x).toBeGreaterThan(80);
-  expect(x).toBeLessThan(value.width - 80);
+  expect(x).toBeLessThan(width - 80);
   expect(y).toBeGreaterThan(110);
-  expect(y).toBeLessThan(value.height - 55);
+  expect(y).toBeLessThan(height - 55);
+  const bounds = await page.locator('canvas').boundingBox();
+  if (!bounds) throw new Error('Game canvas has no browser bounds.');
 
   if (gait === 'gallop') await page.keyboard.down('Shift');
   try {
-    await logicalClick(page, x, y);
+    await page.mouse.click(
+      bounds.x + (x / width) * bounds.width,
+      bounds.y + (y / height) * bounds.height,
+    );
     const seen = new Set<string>();
     let fastest = 0;
     await expect
       .poll(
         async () => {
-          const current = getPlayer(getScene(await snapshot(page), sceneKey));
+          const current = await readMotion(page, sceneKey);
           const distance = Math.hypot(current.x - initial.x, current.y - initial.y);
           for (const frame of ['a', 'b']) {
-            if (distance > 4 && current.textureKey?.endsWith(`--${gait}-${frame}`)) {
+            if (distance > 4 && current.textureKey.endsWith(`--${gait}-${frame}`)) {
               seen.add(frame);
             }
           }
-          if (gait === 'gallop') {
-            const speed = await page.evaluate((key) => {
-              const diagnostics = (
-                window as typeof window & {
-                  __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
-                }
-              ).__UNICORN_VALLEY_DIAGNOSTICS__;
-              const velocity = diagnostics?.arcadeSpriteVelocity(key, 'world-player-unicorn');
-              return velocity ? Math.hypot(velocity.x, velocity.y) : 0;
-            }, sceneKey);
-            fastest = Math.max(fastest, speed);
-          }
-          return seen.size === 2 && distance > 90 && (gait === 'walk' || fastest > 300);
+          fastest = Math.max(fastest, current.speed);
+          return {
+            frames: [...seen].sort(),
+            travelled: distance > 90,
+            speedCorrect: gait === 'walk' || fastest > 300,
+          };
         },
-        { intervals: [65, 90], timeout: 8_000 },
+        { intervals: [35, 50], timeout: 8_000 },
       )
-      .toBe(true);
+      .toEqual({ frames: ['a', 'b'], travelled: true, speedCorrect: true });
 
-    // Real movement must finish at the clicked destination, not just change animation in place.
+    // Arrival still requires the original destination, both frames and genuine travel.
     await expect
       .poll(
         async () => {
-          const current = getPlayer(getScene(await snapshot(page), sceneKey));
-          return (
-            current.textureKey === idleTexture &&
-            Math.hypot(current.x - target.x, current.y - target.y) < 60 &&
-            Math.hypot(current.x - initial.x, current.y - initial.y) > 180
-          );
+          const current = await readMotion(page, sceneKey);
+          return {
+            idle: current.textureKey === idleTexture && current.speed < 4,
+            atTarget: Math.hypot(current.x - target.x, current.y - target.y) < 60,
+            travelled: Math.hypot(current.x - initial.x, current.y - initial.y) > 180,
+          };
         },
         { intervals: [150], timeout: 10_000 },
       )
-      .toBe(true);
+      .toEqual({ idle: true, atTarget: true, travelled: true });
   } finally {
     if (gait === 'gallop') await page.keyboard.up('Shift');
   }
@@ -322,7 +353,9 @@ for (const location of LOCATION_ROUTES) {
     await verifyClickGait(page, location.scene, location.to, 'walk');
 
     if (location.gallop) {
-      await verifyClickGait(page, location.scene, location.from, 'gallop');
+      // Reuse the independently checked ground route, not a potentially interactive return point.
+      await positionPlayer(page, location.scene, location.from);
+      await verifyClickGait(page, location.scene, location.to, 'gallop');
     }
   });
 }
