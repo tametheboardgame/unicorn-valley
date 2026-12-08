@@ -33,23 +33,27 @@ describe('Starlight Beach population contract', () => {
     const copper = R6_AMBIENT_RESIDENT_PLACEMENTS.find(
       ({ residentId }) => residentId === 'resident:copper',
     );
-    expect(marina?.waypoints.every(({ x, y }) =>
-      x > BEACH_COAST.deckLeft &&
-      x < BEACH_COAST.deckRight &&
-      y > BEACH_COAST.deckJoin &&
-      y < BEACH_COAST.deckEnd,
-    )).toBe(true);
-    expect(copper?.waypoints.every(({ x, y }) =>
-      x > BEACH_STATION.left &&
-      x < BEACH_STATION.doorLeft &&
-      y > BEACH_STATION.back &&
-      y < BEACH_STATION.platformFront,
-    )).toBe(true);
+    expect(
+      marina?.waypoints.every(
+        ({ x, y }) =>
+          x > BEACH_COAST.deckLeft &&
+          x < BEACH_COAST.deckRight &&
+          y > BEACH_COAST.deckJoin &&
+          y < BEACH_COAST.deckEnd,
+      ),
+    ).toBe(true);
+    expect(
+      copper?.waypoints.every(
+        ({ x, y }) =>
+          x > BEACH_STATION.left &&
+          x < BEACH_STATION.doorLeft &&
+          y > BEACH_STATION.back &&
+          y < BEACH_STATION.platformFront,
+      ),
+    ).toBe(true);
 
     for (const id of ['resident:sandy', 'resident:splash', 'resident:sundae']) {
-      const placement = R6_AMBIENT_RESIDENT_PLACEMENTS.find(
-        ({ residentId }) => residentId === id,
-      );
+      const placement = R6_AMBIENT_RESIDENT_PLACEMENTS.find(({ residentId }) => residentId === id);
       expect(placement).toMatchObject({ presentationScale: 0.56 });
       expect(placement?.waypoints.every(({ y }) => y < BEACH_COAST.deckStart)).toBe(true);
     }

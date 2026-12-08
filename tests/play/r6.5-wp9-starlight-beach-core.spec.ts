@@ -4,7 +4,9 @@ import {
   BEACH_RACE_ROUTE_READY_FLAG,
   DUNE_WIND_MARKER_DISCOVERY_ID,
   SKIPPER_FOLLOW_THE_WIND_QUEST_ID,
+  STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID,
 } from '../../src/content/r65StarlightBeach';
+import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import {
@@ -133,10 +135,18 @@ test('Starlight Beach boots as a playable first-class exploration region', async
   ).toBe(true);
 });
 
-test('Beach transport staff and young visitors use the shared resident conversations', async ({
+test('Beach residents, closed transport and optional ferry advance ticket persist correctly', async ({
   page,
 }) => {
   const beach = 'StarlightBeachScene';
+  const save = createDefaultSave();
+  save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 12;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
   await page.goto('/?scene=beach&diagnostics=1');
   await waitForDiagnostics(page);
   await waitForNamedObject(page, beach, 'world-player-unicorn');
@@ -146,30 +156,64 @@ test('Beach transport staff and young visitors use the shared resident conversat
   for (const id of ['marina', 'copper', 'sandy', 'splash', 'sundae', 'seaglass']) {
     await waitForNamedObject(page, beach, `supporting-resident:resident:${id}`);
   }
-
-  for (const [id, name, message, offset] of [
-    ['marina', 'Captain Marina', /boat is not ready/, -96],
-    ['copper', 'Conductor Copper', /No trains are running/, 96],
-  ] as const) {
+  const ticketState = () =>
+    page.evaluate(
+      ({ key, currency, ticket }) => {
+        const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+        const quantities = saved.inventory?.itemQuantities ?? {};
+        return [quantities[currency] ?? 0, quantities[ticket] ?? 0];
+      },
+      {
+        key: SAVE_STORAGE_KEY,
+        currency: SHIMMER_ITEM_ID,
+        ticket: STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID,
+      },
+    );
+  const body = async () =>
+    (await objects()).find(
+      (object) => object.name === 'dialogue-production-body' && object.visible,
+    )?.text;
+  const talk = async (id: string, name: string, offset: number) => {
+    await waitForNamedObject(page, beach, `supporting-resident:resident:${id}`);
     const resident = (await objects()).find(
       (object) => object.name === `supporting-resident:resident:${id}`,
     );
-    expect(resident).toBeDefined();
     if (!resident) throw new Error(`Missing resident ${id}`);
     await movePlayer(page, beach, resident.x + offset, resident.y);
     await page.keyboard.press('KeyE', { delay: 120 });
     await expect
-      .poll(async () => (await objects()).find(
-        (object) => object.name === 'dialogue-production-speaker-name' && object.visible,
-      )?.text)
+      .poll(
+        async () =>
+          (await objects()).find(
+            (object) => object.name === 'dialogue-production-speaker-name' && object.visible,
+          )?.text,
+      )
       .toBe(name);
-    await expect
-      .poll(async () => (await objects()).find(
-        (object) => object.name === 'dialogue-production-body' && object.visible,
-      )?.text)
-      .toMatch(message);
-    await clickNamedObject(page, beach, 'dialogue-production-continue');
-  }
+  };
+  const talkToMarina = () => talk('marina', 'Captain Marina', -96);
+
+  await talk('copper', 'Conductor Copper', 96);
+  await expect.poll(body).toMatch(/No trains are running/);
+  await clickNamedObject(page, beach, 'dialogue-production-continue');
+  await talkToMarina();
+  await expect.poll(body).toMatch(/boat is not ready.*5 sparkles/);
+  expect(await body()).not.toContain('50');
+  await page.keyboard.press('Enter');
+  await expect.poll(body).toBeUndefined();
+  await expect.poll(ticketState).toEqual([12, 0]);
+
+  await talkToMarina();
+  await clickNamedObject(page, beach, 'dialogue-production-choice-2');
+  await expect.poll(body).toMatch(/ticket.*safe in your bag/);
+  await expect.poll(ticketState).toEqual([7, 1]);
+  await clickNamedObject(page, beach, 'dialogue-production-continue');
+
+  await page.reload();
+  await talkToMarina();
+  await expect.poll(body).toMatch(/already have your advance ticket/);
+  expect((await objects()).some(({ name }) => name === 'dialogue-production-choice-2')).toBe(false);
+  await expect.poll(ticketState).toEqual([7, 1]);
+  await clickNamedObject(page, beach, 'dialogue-production-continue');
 });
 
 test('Whispering Woods and Starlight Beach connect through the physical walk-through gateway', async ({
