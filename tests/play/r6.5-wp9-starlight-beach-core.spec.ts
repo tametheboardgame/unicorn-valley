@@ -1,5 +1,9 @@
 import { expect, type Page, test } from '@playwright/test';
-import { SHORELINE_SURGE_RACE_ID } from '../../src/content/r65RaceExpansion';
+import {
+  MOONLIT_POINT_SURF_RACE_ID,
+  SHORELINE_SURGE_RACE_ID,
+  TIDE_POOL_SURF_RACE_ID,
+} from '../../src/content/r65RaceExpansion';
 import {
   BEACH_RACE_ROUTE_READY_FLAG,
   DUNE_WIND_MARKER_DISCOVERY_ID,
@@ -587,6 +591,137 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
   expect(outdoor?.x).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.x, 0);
   expect(outdoor?.y).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.y, 0);
 });
+
+for (const event of [
+  {
+    courseId: TIDE_POOL_SURF_RACE_ID,
+    gateId: 'tide-pool-surf',
+    gate: BEACH_CUP_LAYOUT.tidePool,
+    wave: 'wave:tide-pool-first',
+  },
+  {
+    courseId: MOONLIT_POINT_SURF_RACE_ID,
+    gateId: 'moonlit-point-surf',
+    gate: BEACH_CUP_LAYOUT.moonlit,
+    wave: 'wave:moonlit-point-first',
+  },
+]) {
+  test(`Beach Cup ${event.gateId} has moving waves, a surfboard and a saved race result`, async ({
+    page,
+  }) => {
+    test.setTimeout(110_000);
+    const hub = 'BeachCupEntryScene';
+    const race = 'RaceScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Surf explorer';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.world.flags[BEACH_RACE_ROUTE_READY_FLAG] = true;
+    await page.addInitScript(
+      ({ key, value }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+      },
+      { key: SAVE_STORAGE_KEY, value: save },
+    );
+    await page.goto('/?scene=beach&diagnostics=1');
+    await waitForNamedObject(page, 'StarlightBeachScene', 'world-player-unicorn');
+    await movePlayer(
+      page,
+      'StarlightBeachScene',
+      BEACH_CUP_DOOR.approach.x,
+      BEACH_CUP_DOOR.approach.y,
+    );
+    const objects = async (scene: string) =>
+      (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === scene)?.objects ?? [];
+    const interact = async (scene: string, label: string, ready: () => Promise<void>) => {
+      await expect
+        .poll(
+          async () =>
+            (await objects(scene)).find(
+              ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+            )?.text,
+          { timeout: 12_000, intervals: [200, 400] },
+        )
+        .toBe(label);
+      await page.keyboard.down('KeyE');
+      try {
+        await ready();
+      } finally {
+        await page.keyboard.up('KeyE');
+      }
+    };
+    await interact('StarlightBeachScene', 'Enter Race Hub', () =>
+      waitForNamedObject(page, hub, `r6.5-wp12-race-entry:${event.gateId}`),
+    );
+    for (const id of ['shoreline-surge', 'star-dunes-dash', 'tide-pool-surf', 'moonlit-point-surf']) {
+      await waitForNamedObject(page, hub, `r6.5-wp12-race-entry:${id}`);
+    }
+    await waitForNamedObject(page, hub, 'beach-cup-hub:trophy');
+    await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:beach-cup');
+    await movePlayer(page, hub, event.gate.x, event.gate.y + 95);
+    await interact(hub, 'Surf race', () => waitForNamedObject(page, race, 'surf-player-board'));
+    await waitForNamedObject(page, race, 'surf-ocean-backdrop');
+    await waitForBeachRaceState(page, 'raceStarted', 30_000);
+    const before = (await objects(race)).find(({ name }) => name === event.wave);
+    expect(before).toBeDefined();
+    await expect
+      .poll(
+        async () =>
+          Math.abs(
+            ((await objects(race)).find(({ name }) => name === event.wave)?.y ?? 0) -
+              (before?.y ?? 0),
+          ),
+        { timeout: 12_000, intervals: [200, 400] },
+      )
+      .toBeGreaterThan(12);
+    const start = (await objects(race)).find(({ name }) => name === 'race-player-unicorn');
+    expect(start).toBeDefined();
+    await page.keyboard.down('ArrowRight');
+    try {
+      await expect
+        .poll(
+          async () =>
+            (await objects(race)).find(({ name }) => name === 'race-player-unicorn')?.x ?? 0,
+          { timeout: 12_000, intervals: [200, 400] },
+        )
+        .toBeGreaterThan((start?.x ?? 260) + 40);
+      await page.keyboard.down('Space');
+      try {
+        await expect
+          .poll(
+            async () => {
+              const current = await objects(race);
+              const player = current.find(({ name }) => name === 'race-player-unicorn');
+              const board = current.find(({ name }) => name === 'surf-player-board');
+              return Boolean(
+                player && board && player.y < 550 && Math.abs(board.y - player.y - 7) < 2,
+              );
+            },
+            { timeout: 5000, intervals: [100, 150] },
+          )
+          .toBe(true);
+      } finally {
+        await page.keyboard.up('Space');
+      }
+      await waitForBeachRaceState(page, 'raceFinished', 45_000);
+      await waitForNamedObject(page, race, 'race-finish-exit-zone', { polling: 150 });
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+    await clickNamedObject(page, race, 'race-finish-exit-zone');
+    await waitForNamedObject(page, hub, 'world-player-unicorn');
+    const returned = (await objects(hub)).find(({ name }) => name === 'world-player-unicorn');
+    expect(returned?.x).toBeCloseTo(event.gate.x, 0);
+    expect(returned?.y).toBeCloseTo(event.gate.y + 95, 0);
+    const saved = await page.evaluate(
+      (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+      SAVE_STORAGE_KEY,
+    );
+    expect(saved.activities.racesById[event.courseId]?.bestTimeMs).toBeGreaterThan(0);
+    expect(
+      saved.activities.miniGameRecords[`activity:cup:beach/${event.courseId}/player`],
+    ).toBeGreaterThan(0);
+  });
+}
 
 test('visible dunes, headland and deep sea stop real galloping movement', async ({ page }) => {
   const beach = 'StarlightBeachScene';

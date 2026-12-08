@@ -107,7 +107,7 @@ export class RacePlayerControlManager {
       .setScrollFactor(0)
       .setDepth(110);
     const runLabel = scene.add
-      .text(x, y - 9, 'Run  →', {
+      .text(x, y - 9, scene.children.getByName('surf-player-board') ? 'Surf  →' : 'Run  →', {
         color: '#fff8ed',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '26px',

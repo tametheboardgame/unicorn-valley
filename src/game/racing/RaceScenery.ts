@@ -25,7 +25,7 @@ interface RaceScenery {
   track: number;
   rim: number;
   accent: number;
-  landmark: 'canopy' | 'blossom' | 'crystal' | 'pine' | 'dune';
+  landmark: 'canopy' | 'blossom' | 'crystal' | 'pine' | 'dune' | 'ocean';
 }
 
 const MEADOW: RaceScenery = {
@@ -157,7 +157,7 @@ const COURSES: Readonly<Record<string, RaceScenery>> = {
     track: 0x4dc1cf,
     rim: 0xb7f6ed,
     accent: 0xdefcff,
-    landmark: 'dune',
+    landmark: 'ocean',
   },
   [MOONLIT_POINT_SURF_RACE_ID]: {
     sky: 0x526a9b,
@@ -169,7 +169,7 @@ const COURSES: Readonly<Record<string, RaceScenery>> = {
     track: 0x368db4,
     rim: 0xa9f5f4,
     accent: 0xc7d9f7,
-    landmark: 'dune',
+    landmark: 'ocean',
   },
   [SHORELINE_SURGE_RACE_ID]: {
     sky: 0x8fdcf0,

@@ -8,5 +8,5 @@
   "prNumber": 371,
   "baseMainSha": "aa6574c74723bca49281b605c396090046ab878c",
   "updatedOn": "2026-12-08",
-  "note": "Surfing mechanic slice: shared race simulation and moving crest rendering, board presentation, clamped-clock/clearance contracts; new event IDs deliberately unregistered until hub, score, catalogue and rewards are wired. RACE-WP3.2 active; no final preview yet."
+  "note": "Four-gate Beach Cup draft integrated: land and surfing courses, shared moving crests and board art, individual rewards, standings, solid sandcastle trophy, return gates and Just Games catalogue. Formatter corrections applied; two real surf browser journeys added. Qualification and owner preview acceptance outstanding."
 }

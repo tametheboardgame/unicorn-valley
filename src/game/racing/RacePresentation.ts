@@ -128,6 +128,21 @@ export function createLayeredRaceBackdrop(
     .setScrollFactor(0.04, 1)
     .setDepth(-17);
 
+  if (scenery.landmark === 'ocean') {
+    const sea = scene.add.graphics().setName('surf-ocean-backdrop').setDepth(-7);
+    sea.fillStyle(scenery.distant).fillRect(0, 286, worldWidth, GAME_HEIGHT - 286);
+    sea.lineStyle(3, scenery.rim, 0.8).lineBetween(0, 288, worldWidth, 288);
+    for (let row = 0; row < 6; row++) {
+      const y = 320 + row * 44;
+      sea.fillStyle(row % 2 === 0 ? scenery.near : scenery.track, 0.4);
+      sea.fillRect(0, y, worldWidth, 33);
+      for (let x = 40 + row * 41; x < worldWidth; x += 190) {
+        sea.fillStyle(scenery.rim, 0.34).fillEllipse(x, y + 8, 75 + row * 6, 3);
+      }
+    }
+    return;
+  }
+
   for (let x = -160, index = 0; x < worldWidth + 500; x += 620, index += 1) {
     const distantY = groundY - 92 - (index % 2) * 18;
     scene.add

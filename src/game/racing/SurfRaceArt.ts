@@ -5,6 +5,7 @@ import { sampleSurfWaveHeight } from './SurfWave';
 export interface SurfWaveVisual {
   art: Phaser.GameObjects.Graphics;
   obstacle: RaceObstacleDefinition;
+  groundY: number;
 }
 
 export function drawSurfWave(visual: SurfWaveVisual, elapsedSeconds: number): void {
@@ -13,29 +14,42 @@ export function drawSurfWave(visual: SurfWaveVisual, elapsedSeconds: number): vo
     ? sampleSurfWaveHeight(obstacle.waveProfile, elapsedSeconds)
     : obstacle.clearanceHeight;
   const half = obstacle.width / 2;
+  art.setY(visual.groundY - height);
   art.clear();
-  // The topmost foam crest is at precisely the simulated clearance height.
-  art.fillStyle(0x137eaa, 0.95);
+  // The origin is the physical crest. Keep the base anchored to the water.
+  const contour = [
+    [-1, 1],
+    [-0.86, 0.78],
+    [-0.68, 0.51],
+    [-0.42, 0.23],
+    [-0.1, 0.04],
+    [0.2, 0],
+    [0.49, 0.06],
+    [0.65, 0.2],
+    [0.57, 0.34],
+    [0.32, 0.42],
+    [0.64, 0.68],
+    [1, 1],
+  ];
+  art.fillStyle(0x126b9e, 0.95);
   art.beginPath();
-  art.moveTo(-half, 0);
-  art.lineTo(-half * 0.76, -height * 0.3);
-  art.lineTo(-half * 0.28, -height * 0.78);
-  art.lineTo(half * 0.2, -height);
-  art.lineTo(half * 0.54, -height * 0.82);
-  art.lineTo(half * 0.34, -height * 0.53);
-  art.lineTo(half, 0);
+  art.moveTo(-half, height);
+  for (const [x, y] of contour) art.lineTo(x * half, y * height);
   art.closePath();
   art.fillPath();
-  art.fillStyle(0x60d7e4, 0.86);
-  art.fillTriangle(-half, 0, half * 0.2, -height, half * 0.34, -height * 0.53);
-  art.lineStyle(5, 0xf3ffff, 0.96);
+  art.fillStyle(0x55cdda, 0.86);
   art.beginPath();
-  art.moveTo(-half * 0.28, -height * 0.78);
-  art.lineTo(half * 0.2, -height + 2.5);
-  art.lineTo(half * 0.54, -height * 0.82);
-  art.lineTo(half * 0.34, -height * 0.53);
+  art.moveTo(-half, height);
+  for (const [x, y] of contour.slice(1, 10)) art.lineTo(x * half, y * height);
+  art.lineTo(-half * 0.1, height * 0.77);
+  art.closePath();
+  art.fillPath();
+  art.lineStyle(5, 0xf3ffff, 0.98);
+  art.beginPath();
+  art.moveTo(-half * 0.68, height * 0.51);
+  for (const [x, y] of contour.slice(3, 10)) art.lineTo(x * half, 2.5 + y * height);
   art.strokePath();
-  art.fillStyle(0xe1ffff, 0.66).fillEllipse(0, 1, obstacle.width + 16, 8);
+  art.fillStyle(0xe1ffff, 0.7).fillEllipse(0, height + 1, obstacle.width + 16, 8);
 }
 
 export function createSurfBoard(

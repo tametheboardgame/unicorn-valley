@@ -815,6 +815,7 @@ export class RaceScene extends Phaser.Scene {
     if (obstacle.kind === 'wave') {
       const visual = {
         obstacle,
+        groundY: COURSE_GROUND_Y,
         art: this.add.graphics({ x, y: COURSE_GROUND_Y }).setDepth(17).setName(obstacle.id),
       };
       this.surfWaves.push(visual);
@@ -921,7 +922,7 @@ export class RaceScene extends Phaser.Scene {
   private createHud(): void {
     this.hud = createRaceHud(
       this,
-      `Rainbow Run • ${COURSE.name}`,
+      `${getRaceCupForCourse(COURSE.id) === 'beach' ? 'Starlight Beach' : 'Rainbow Run'} • ${COURSE.name}`,
       RAINBOW_RUN_NPC_RACERS.length + 1,
       COURSE.collectables.length,
     );
