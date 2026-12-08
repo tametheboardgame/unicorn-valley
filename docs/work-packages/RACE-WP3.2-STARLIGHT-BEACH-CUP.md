@@ -1,13 +1,13 @@
 ---
 id: RACE-WP3.2
 title: Starlight Beach Cup
-status: approved
+status: in_progress
 autonomy: amber
 depends_on: [RACE-WP2.1, RACE-WP3.1, R6.5-WP19-STARLIGHT-BEACH-FINAL-PASS]
 parallel_safe: false
 human_gate: beach-cup-preview
 mini_game_platform_impact: changed - rainbow-run-racing
-test_impact_stage: reviewed
+test_impact_stage: provisional
 test_impact_scope: Four Beach Cup events, hub navigation, Cup score and distinct trophy, Adventure and Just Games isolation, save compatibility, touch controls and race return
 ---
 
@@ -17,7 +17,9 @@ Bounded next package under owner-approved UV-D032. Start from the verified Beach
 
 ## Scope
 
-- Complete four events: Shoreline Surge and three distinct coastal events themed around Star Dunes, Tide Pools and Moonlit Point. Detailed courses and visuals remain for implementation and preview review.
+- Owner revised the event format on 8 December: exactly two standard land races and two surfing races, no rider trail. Preserve Shoreline Surge as the first land race and its original ID, Skipper quest and records. Provisional additional event names: Star Dunes Dash (land), Tide Pool Surf (gentler waves), Moonlit Point Surf (more demanding waves). All four are competitive races, not sparkle-counting trials.
+- Build a visually distinct sandcastle/sand-sculpture trophy on a solid, non-walkable pedestal. Keep the existing sandcastle entrance and single four-gate hub. Use shell and coastal details; clearly distinguish the sand and surf gates.
+- Make waves genuinely rise and fall. Use the same simulation-clock crest height for drawing and collision clearance; player and rivals use the canonical race timing, scoring and save/return flow. Ride a visibly recognisable surfboard in the player's selected colour/appearance. Keep familiar tablet controls, no drowning or punitive wipeouts, and gentle recovery from bumps. Reduced Motion may suppress decorative water motion but not hide essential wave hazards.
 - Retain established Cup standards: four gates in one hub, combined standings, visually distinct trophy, winner podium, return to the previous gate, ambient hub music, racing music only in races, responsive tablet controls and replayability.
 - Preserve existing saves, trophies, quest flags, player appearance and Adventure/Just Games isolation. Validate unlocks, finishes, score and trophy persistence, returns, Continue and real keyboard/touch journeys.
 - Require full test-impact review, mandatory CI and immutable deployment smoke, owner visual acceptance and release authorisation.
@@ -29,3 +31,7 @@ Do not open rail, ferry or arcade, introduce new areas or standalone games, or i
 ## Handoff test-impact review
 
 This integration checkpoint introduces the bounded plan only, not Cup gameplay. Retain the existing Beach, race hub, return, save and Just Games contracts. Review implementation-specific test changes again on the Cup feature PR before release.
+
+## Initial implementation checkpoint (8 December 2026)
+
+Automation PR #370 merged at `aa6574c74723bca49281b605c396090046ab878c` after full CI 48131750119 and automatic candidate smoke 48131750198 passed. Cloudflare confirmed production deployment; automatic production smoke 48144113327 and main CI 48144113459 were still running when the independent Beach draft was started. The stream-local draft contains the initial authored land/surf course data and a deterministic wave height function with unit contracts. These are deliberately not registered as playable courses yet. Next connect the new wave obstacles to the existing side-on simulation and rendering using a shared clock, then connect all four gates, scoreboard, sand-sculpture trophy, podium, returns, inventory and Just Games variants. The new race identities are provisional until this preview is reviewed. Keep existing scene and save contracts and performance budgets. No playable preview or test pass is claimed by this checkpoint; hosted CI required.
