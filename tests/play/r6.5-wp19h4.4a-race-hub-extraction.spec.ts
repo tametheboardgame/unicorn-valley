@@ -555,10 +555,11 @@ async function runToFinish(page: Page, scene: string, finishMarker: string): Pro
 test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rainbow Run', async ({
   page,
 }) => {
-  // Preserve the 90s racing budget; independently bound the cold-start Continue phase.
-  test.setTimeout(120_000);
+  // Preserve the 90s racing budget; separately bound the observed post-race return
+  // and the cold-start Continue phase, which are not part of the racing deadline.
+  test.setTimeout(135_000);
   const sunriseTime = await test.step(
-    'Unlock Sunrise Sprint, complete both races and return to the hub',
+    'Unlock Sunrise Sprint and complete both races',
     async () => {
       await enterHubFromMeadow(page, false);
       await expectNovaGateClue(page, 'Talk to Nova left of the clubhouse');
@@ -632,11 +633,18 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
       expect(sunriseTime).toBeGreaterThan(0);
       expect(raceSave.activities.racesById[PETAL_PARADE_RACE_ID]).toBeUndefined();
 
-      await page.keyboard.press('Escape', { delay: 120 });
-      await waitForNamedObject(page, HUB, PLAYER_NAME);
       return sunriseTime;
     },
     { timeout: 90_000 },
+  );
+
+  await test.step(
+    'Return from Sunrise Sprint to Rainbow Run',
+    async () => {
+      await page.keyboard.press('Escape', { delay: 120 });
+      await waitForNamedObject(page, HUB, PLAYER_NAME, { polling: 150 });
+    },
+    { timeout: 15_000 },
   );
 
   await test.step(

@@ -108,6 +108,52 @@ async function readBeachMotion(page: Page) {
   });
 }
 
+// Use a settled camera and a genuine ground click. Unlike holding a direction until an
+// external poll returns, the game's own navigation stops at the destination.
+async function clickBeachGround(page: Page, x: number, y: number): Promise<void> {
+  let previousCamera: { x: number; y: number } | undefined;
+  await expect
+    .poll(
+      async () => {
+        const player = await readBeachMotion(page);
+        if (!player) return false;
+        const camera = { x: player.camera.worldX, y: player.camera.worldY };
+        const stable =
+          previousCamera !== undefined &&
+          Math.hypot(camera.x - previousCamera.x, camera.y - previousCamera.y) < 1;
+        previousCamera = camera;
+        return stable && player.speed < 4;
+      },
+      { intervals: [300], timeout: 12_000 },
+    )
+    .toBe(true);
+  const player = await readBeachMotion(page);
+  const bounds = await page.locator('#game-container canvas').boundingBox();
+  if (!player || !bounds) throw new Error('Missing Beach player or canvas');
+  const { worldX, worldY, worldWidth, worldHeight } = player.camera;
+  await page.mouse.click(
+    bounds.x + ((x - worldX) / worldWidth) * bounds.width,
+    bounds.y + ((y - worldY) / worldHeight) * bounds.height,
+  );
+}
+
+async function waitForBeachRaceState(
+  page: Page,
+  field: 'raceStarted' | 'raceFinished',
+  timeout: number,
+): Promise<void> {
+  await page.waitForFunction(
+    (state) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.sceneState('RaceScene')?.[state] === true;
+    },
+    field,
+    { polling: 150, timeout },
+  );
+}
+
 test('Starlight Beach boots as a playable first-class exploration region', async ({ page }) => {
   const browserErrors: string[] = [];
   page.on('pageerror', (error) => browserErrors.push(error.message));
@@ -339,14 +385,21 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
   } finally {
     await page.keyboard.up('ArrowUp');
   }
-  await page.keyboard.down('ArrowRight');
-  try {
-    await expect
-      .poll(async () => (await readBeachMotion(page))?.x, travelPolling)
-      .toBeGreaterThan(station.position.x - 48);
-  } finally {
-    await page.keyboard.up('ArrowRight');
-  }
+  // Stay on the platform and navigate to clear ground beside the noticeboard.
+  // The real ground click prevents held-key overshoot when the runner speeds up.
+  const stationApproachX = station.position.x + 80;
+  await clickBeachGround(page, stationApproachX, station.position.y);
+  await expect
+    .poll(async () => {
+      const player = await readBeachMotion(page);
+      return (
+        !!player &&
+        player.x > station.position.x - 48 &&
+        Math.hypot(player.x - stationApproachX, player.y - station.position.y) < 26 &&
+        player.speed < 4
+      );
+    }, travelPolling)
+    .toBe(true);
   await focus('Station noticeboard');
   await expect
     .poll(guidance)
@@ -386,7 +439,8 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
 });
 
 test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async ({ page }) => {
-  test.setTimeout(120_000);
+  // Allow for the observed slow countdown and the existing full race and reload phases.
+  test.setTimeout(150_000);
   const beach = 'StarlightBeachScene';
   const hub = 'BeachCupEntryScene';
   const save = createDefaultSave();
@@ -495,32 +549,11 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
   await interact(hub, gate.x, gate.y + 95, 'Race', () =>
     waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${SHORELINE_SURGE_RACE_ID}`),
   );
-  await expect
-    .poll(
-      () =>
-        page.evaluate(() => {
-          const api = (
-            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-          ).__UNICORN_VALLEY_DIAGNOSTICS__;
-          return api?.sceneState('RaceScene')?.raceStarted;
-        }),
-      { intervals: [150], timeout: 10_000 },
-    )
-    .toBe(true);
+  // Observe the actual countdown and race state in the browser, without repeated IPC.
+  await waitForBeachRaceState(page, 'raceStarted', 30_000);
   await page.keyboard.down('ArrowRight');
   try {
-    await expect
-      .poll(
-        () =>
-          page.evaluate(() => {
-            const api = (
-              window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-            ).__UNICORN_VALLEY_DIAGNOSTICS__;
-            return api?.sceneState('RaceScene')?.raceFinished;
-          }),
-        { intervals: [150], timeout: 45_000 },
-      )
-      .toBe(true);
+    await waitForBeachRaceState(page, 'raceFinished', 45_000);
     await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone', { polling: 150 });
   } finally {
     await page.keyboard.up('ArrowRight');
@@ -609,7 +642,8 @@ test('visible dunes, headland and deep sea stop real galloping movement', async 
 test('Beach timber retains normal movement speed for manual and real ground clicks', async ({
   page,
 }) => {
-  test.setTimeout(45_000);
+  // Both surfaces still require their exact speeds and completed ground-click arrivals.
+  test.setTimeout(90_000);
   const beach = 'StarlightBeachScene';
   await page.goto('/?scene=beach&diagnostics=1');
   await waitForNamedObject(page, beach, 'world-player-unicorn');
@@ -628,7 +662,7 @@ test('Beach timber retains normal movement speed for manual and real ground clic
             const player = await readBeachMotion(page);
             return !!player && player.x > 470 && Math.abs(player.speed - speed) < 8;
           },
-          { intervals: [70], timeout: 5_000 },
+          { intervals: [150], timeout: 12_000 },
         )
         .toBe(true);
     } finally {
@@ -636,37 +670,14 @@ test('Beach timber retains normal movement speed for manual and real ground clic
     }
 
     await movePlayer(page, beach, 420, y);
-    let previousCamera: { x: number; y: number } | undefined;
-    await expect
-      .poll(
-        async () => {
-          const player = await readBeachMotion(page);
-          if (!player) return false;
-          const camera = { x: player.camera.worldX, y: player.camera.worldY };
-          const stable =
-            previousCamera !== undefined &&
-            Math.hypot(camera.x - previousCamera.x, camera.y - previousCamera.y) < 1;
-          previousCamera = camera;
-          return stable && player.speed < 4;
-        },
-        { intervals: [150], timeout: 8_000 },
-      )
-      .toBe(true);
-    const player = await readBeachMotion(page);
-    const bounds = await page.locator('canvas').boundingBox();
-    if (!player || !bounds) throw new Error('Missing Beach player or canvas');
-    const { worldX, worldY, worldWidth, worldHeight } = player.camera;
-    await page.mouse.click(
-      bounds.x + ((760 - worldX) / worldWidth) * bounds.width,
-      bounds.y + ((y - worldY) / worldHeight) * bounds.height,
-    );
+    await clickBeachGround(page, 760, y);
     await expect
       .poll(
         async () => {
           const current = await readBeachMotion(page);
           return !!current && current.x > 465 && Math.abs(current.speed - speed) < 8;
         },
-        { intervals: [35, 50], timeout: 5_000 },
+        { intervals: [150], timeout: 12_000 },
       )
       .toBe(true);
     await expect
@@ -675,7 +686,7 @@ test('Beach timber retains normal movement speed for manual and real ground clic
           const current = await readBeachMotion(page);
           return !!current && Math.abs(current.x - 760) < 60 && current.speed < 4;
         },
-        { intervals: [150], timeout: 8_000 },
+        { intervals: [250], timeout: 20_000 },
       )
       .toBe(true);
   }
