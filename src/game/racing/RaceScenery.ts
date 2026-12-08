@@ -10,6 +10,9 @@ import {
   MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
+  STAR_DUNES_DASH_RACE_ID,
+  TIDE_POOL_SURF_RACE_ID,
+  MOONLIT_POINT_SURF_RACE_ID,
 } from '../../content/r65RaceExpansion';
 
 interface RaceScenery {
@@ -132,7 +135,7 @@ const COURSES: Readonly<Record<string, RaceScenery>> = {
     accent: 0xb2f1db,
     landmark: 'pine',
   },
-  'race-course:starlight-beach-star-dunes-dash': {
+  [STAR_DUNES_DASH_RACE_ID]: {
     sky: 0x8fdcf0,
     haze: 0xfff5d8,
     light: 0xffe5ab,
@@ -144,7 +147,7 @@ const COURSES: Readonly<Record<string, RaceScenery>> = {
     accent: 0xace7df,
     landmark: 'dune',
   },
-  'race-course:starlight-beach-tide-pool-surf': {
+  [TIDE_POOL_SURF_RACE_ID]: {
     sky: 0x8fddf2,
     haze: 0xe1ffff,
     light: 0xffe6ad,
@@ -156,7 +159,7 @@ const COURSES: Readonly<Record<string, RaceScenery>> = {
     accent: 0xdefcff,
     landmark: 'dune',
   },
-  'race-course:starlight-beach-moonlit-point-surf': {
+  [MOONLIT_POINT_SURF_RACE_ID]: {
     sky: 0x526a9b,
     haze: 0xa4c8e5,
     light: 0xf9e9c7,

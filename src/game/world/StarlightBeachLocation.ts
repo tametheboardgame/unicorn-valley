@@ -33,6 +33,12 @@ export const BEACH_CUP_HUB_LOCATION_ID = 'location:beach-cup-hub';
 export const BEACH_CUP_HUB_TITLE = 'Starlight Beach Cup';
 export const BEACH_CUP_LAYOUT = {
   shoreline: { x: 220, y: 292 },
+  dunes: { x: 500, y: 292 },
+  tidePool: { x: 780, y: 292 },
+  moonlit: { x: 1060, y: 292 },
+  board: { x: 980, y: 515 },
+  boardApproach: { x: 980, y: 565 },
+  plinth: { x: 640, y: 465, width: 190, height: 100 },
   exit: { x: 640, y: 640 },
 } as const;
 

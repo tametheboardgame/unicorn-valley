@@ -14,10 +14,12 @@ import {
   RAINBOW_CUP_DISCOVERY_ID,
   RAINBOW_CUP_PENNANT_ITEM_ID,
   SHORELINE_SURGE_RACE_ID,
+  BEACH_ADDITIONAL_RACE_EVENTS,
 } from '../../content/r65RaceExpansion';
 import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import type { SaveGame } from '../save/saveSchema';
 import {
+  getBeachCupUnlockState,
   getCrystalCupUnlockState,
   getRaceCupForCourse,
   getWoodsCupUnlockState,
@@ -60,6 +62,7 @@ const EVENT_METADATA = [
   { courseId: MOSSY_HOLLOW_DASH_RACE_ID, name: 'Mossy Hollow Dash', icon: '🍂' },
   { courseId: GLOWFERN_SPRINT_RACE_ID, name: 'Glowfern Sprint', icon: '🌿' },
   { courseId: GROTTO_GLOW_SPRINT_RACE_ID, name: 'Grotto Glow Sprint', icon: '✦' },
+  ...BEACH_ADDITIONAL_RACE_EVENTS.map(({ id, title, icon }) => ({ courseId: id, name: title, icon })),
 ];
 
 function raceBestTime(save: SaveGame, raceId: string): number | null {
@@ -109,6 +112,10 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
     return unlocked
       ? { unlocked: true, clue: 'Skipper’s shoreline route is ready.' }
       : { unlocked: false, clue: 'Help Skipper finish Follow the Wind at Starlight Beach.' };
+  }
+
+  if (getRaceCupForCourse(raceId) === 'beach') {
+    return getBeachCupUnlockState(save);
   }
 
   return { unlocked: false, clue: 'This course is unavailable.' };

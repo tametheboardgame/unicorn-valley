@@ -3,6 +3,7 @@ import {
   GLOWFERN_SPRINT_RACE_ID,
   MOSSY_HOLLOW_DASH_RACE_ID,
   RIDER_TRAIL_EVENTS,
+  BEACH_ADDITIONAL_RACE_EVENTS,
 } from '../../content/r65RaceExpansion';
 import type { SceneKey } from '../scenes/SceneManifest';
 
@@ -84,6 +85,7 @@ export const MINI_GAME_CATALOGUE = [
         title: 'Shoreline Surge',
         justGamesVisible: true,
       },
+      ...BEACH_ADDITIONAL_RACE_EVENTS.map(({ id, title }) => ({ id, title, justGamesVisible: true })),
       ...Object.values(RIDER_TRAIL_EVENTS).map((trail) => ({
         ...trail,
         justGamesVisible: true,

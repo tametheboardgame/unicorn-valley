@@ -11,6 +11,9 @@ import {
   MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
+  STAR_DUNES_DASH_RACE_ID,
+  TIDE_POOL_SURF_RACE_ID,
+  MOONLIT_POINT_SURF_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import { CRYSTAL_CUP_HUB_LAYOUT, setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
 import type { MapPoint } from '../world/MapTraversal';
@@ -148,6 +151,21 @@ const HUB_GATES: Partial<
   [SHORELINE_SURGE_RACE_ID]: {
     scene: 'BeachCupEntryScene',
     point: BEACH_CUP_LAYOUT.shoreline,
+    offset: 95,
+  },
+  [STAR_DUNES_DASH_RACE_ID]: {
+    scene: 'BeachCupEntryScene',
+    point: BEACH_CUP_LAYOUT.dunes,
+    offset: 95,
+  },
+  [TIDE_POOL_SURF_RACE_ID]: {
+    scene: 'BeachCupEntryScene',
+    point: BEACH_CUP_LAYOUT.tidePool,
+    offset: 95,
+  },
+  [MOONLIT_POINT_SURF_RACE_ID]: {
+    scene: 'BeachCupEntryScene',
+    point: BEACH_CUP_LAYOUT.moonlit,
     offset: 95,
   },
   [RIDER_CUP_EVENT_IDS.woods]: {

@@ -1,10 +1,11 @@
+import {
+  STAR_DUNES_DASH_RACE_ID,
+  TIDE_POOL_SURF_RACE_ID,
+  MOONLIT_POINT_SURF_RACE_ID,
+} from '../../content/r65RaceExpansion';
 import type { RaceCourseDefinition } from './RaceCourse';
 import { RACE_COURSE_LENGTH } from './RaceMovement';
 import { SHORELINE_SURGE_RACE_COURSE } from './R65RaceCourses';
-
-export const STAR_DUNES_DASH_RACE_ID = 'race-course:starlight-beach-star-dunes-dash' as const;
-export const TIDE_POOL_SURF_RACE_ID = 'race-course:starlight-beach-tide-pool-surf' as const;
-export const MOONLIT_POINT_SURF_RACE_ID = 'race-course:starlight-beach-moonlit-point-surf' as const;
 
 import { type SurfWaveProfile, sampleSurfWaveHeight } from './SurfWave';
 
@@ -250,8 +251,7 @@ export const MOONLIT_POINT_SURF_RACE_COURSE = {
   ],
 } as const satisfies BeachSurfCourseDefinition;
 
-// Authoring baseline only: publish the four-event roster when all gates,
-// surf rendering, shared race simulation and persistence are connected.
+// The two land courses and two surf courses share the regular race engine.
 export const BEACH_CUP_LAND_COURSES = [
   SHORELINE_SURGE_RACE_COURSE,
   STAR_DUNES_DASH_RACE_COURSE,

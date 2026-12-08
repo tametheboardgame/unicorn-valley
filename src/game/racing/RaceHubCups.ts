@@ -14,7 +14,13 @@ import {
   PETAL_PARADE_RACE_ID,
   RIDER_TRAIL_EVENTS,
   WOODS_CUP_TROPHY_ITEM_ID,
+  BEACH_CUP_TROPHY_ITEM_ID,
+  SHORELINE_SURGE_RACE_ID,
+  STAR_DUNES_DASH_RACE_ID,
+  TIDE_POOL_SURF_RACE_ID,
+  MOONLIT_POINT_SURF_RACE_ID,
 } from '../../content/r65RaceExpansion';
+import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import type { SaveGame } from '../save/saveSchema';
 import { hasFinishedRegularRace } from './RainbowCup';
 import { getNovaRaceClue, isSunriseSprintUnlocked } from './RaceProgression';
@@ -59,6 +65,16 @@ export const RACE_HUB_CUPS = {
       RIDER_CUP_EVENT_IDS.woods,
     ],
   },
+  beach: {
+    title: 'Starlight Beach Cup',
+    trophyItemId: BEACH_CUP_TROPHY_ITEM_ID,
+    courseIds: [
+      SHORELINE_SURGE_RACE_ID,
+      STAR_DUNES_DASH_RACE_ID,
+      TIDE_POOL_SURF_RACE_ID,
+      MOONLIT_POINT_SURF_RACE_ID,
+    ],
+  },
 } as const;
 export type RaceHubCup = keyof typeof RACE_HUB_CUPS;
 
@@ -101,4 +117,10 @@ export function getCrystalCupUnlockState(save: SaveGame): { unlocked: boolean; c
     unlocked: isMeadowCupQualified(save),
     clue: 'Finish Sunrise Sprint and Petal Parade in the Rainbow Meadow Cup first.',
   };
+}
+
+export function getBeachCupUnlockState(save: SaveGame): { unlocked: boolean; clue: string } {
+  return save.world.flags[BEACH_RACE_ROUTE_READY_FLAG] === true
+    ? { unlocked: true, clue: 'Skipper’s route is ready.' }
+    : { unlocked: false, clue: 'Help Skipper finish Follow the Wind first.' };
 }

@@ -7,8 +7,10 @@ import {
   MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
+  STAR_DUNES_DASH_RACE_ID,
+  TIDE_POOL_SURF_RACE_ID,
+  MOONLIT_POINT_SURF_RACE_ID,
 } from '../../content/r65RaceExpansion';
-import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
@@ -34,6 +36,7 @@ import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
 import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
 import { createRaceCourseGate } from './RaceCourseGateArt';
 import {
+  getBeachCupUnlockState,
   getCrystalCupUnlockState,
   getRaceCupForCourse,
   getRiderTrailKey,
@@ -234,7 +237,51 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     position: BEACH_CUP_LAYOUT.shoreline,
     radius: 145,
     courseId: SHORELINE_SURGE_RACE_ID,
-    gateAccent: 0x72c6cb,
+    gateAccent: 0xe2c58a,
+  },
+  {
+    id: 'star-dunes-dash',
+    sceneKey: 'BeachCupEntryScene',
+    label: 'Star Dunes Dash',
+    actionLabel: 'Race',
+    icon: '🐚',
+    position: BEACH_CUP_LAYOUT.dunes,
+    radius: 145,
+    courseId: STAR_DUNES_DASH_RACE_ID,
+    gateAccent: 0xe9b76b,
+  },
+  {
+    id: 'tide-pool-surf',
+    sceneKey: 'BeachCupEntryScene',
+    label: 'Tide Pool Surf',
+    actionLabel: 'Surf race',
+    icon: '🌊',
+    position: BEACH_CUP_LAYOUT.tidePool,
+    radius: 145,
+    courseId: TIDE_POOL_SURF_RACE_ID,
+    gateAccent: 0x54c7d5,
+  },
+  {
+    id: 'moonlit-point-surf',
+    sceneKey: 'BeachCupEntryScene',
+    label: 'Moonlit Point Surf',
+    actionLabel: 'Surf race',
+    icon: '🌙',
+    position: BEACH_CUP_LAYOUT.moonlit,
+    radius: 145,
+    courseId: MOONLIT_POINT_SURF_RACE_ID,
+    gateAccent: 0x9eb5ec,
+  },
+  {
+    id: 'beach-cup',
+    sceneKey: 'BeachCupEntryScene',
+    label: 'Starlight Beach Cup',
+    actionLabel: 'View Cup',
+    icon: '🏰',
+    position: BEACH_CUP_LAYOUT.board,
+    approachPosition: BEACH_CUP_LAYOUT.boardApproach,
+    radius: 126,
+    cup: 'beach',
   },
 ];
 
@@ -259,11 +306,8 @@ function courseUnlock(save: SaveGame, courseId: string): { unlocked: boolean; cl
   if (courseId === PETAL_PARADE_RACE_ID) {
     return getPetalParadeUnlockState(save);
   }
-  if (courseId === SHORELINE_SURGE_RACE_ID) {
-    const unlocked = save.world.flags[BEACH_RACE_ROUTE_READY_FLAG] === true;
-    return unlocked
-      ? { unlocked: true, clue: 'Skipper’s route is ready.' }
-      : { unlocked: false, clue: 'Help Skipper finish Follow the Wind first.' };
+  if (getRaceCupForCourse(courseId) === 'beach') {
+    return getBeachCupUnlockState(save);
   }
   if (getRaceCupForCourse(courseId) === 'woods') {
     return getWoodsCupUnlockState(save);
@@ -345,13 +389,15 @@ export class R65RaceExpansionWorldManager {
         state.scene,
         x,
         y - 32,
-        definition.cup === 'woods' ? 266 : 222,
+        definition.cup === 'woods' || definition.cup === 'beach' ? 266 : 222,
         80,
         'plum',
       )
         .setName(`r6.5-wp12-race-entry:${definition.id}`)
         .setDepth(
-          definition.cup === 'woods' ? worldDepthForY(y, 0.4) : WORLD_SORTABLE_DEPTH_FLOOR - 1,
+          definition.cup === 'woods' || definition.cup === 'beach'
+            ? worldDepthForY(y, 0.4)
+            : WORLD_SORTABLE_DEPTH_FLOOR - 1,
         );
       container.add([
         state.scene.add
@@ -434,13 +480,15 @@ export class R65RaceExpansionWorldManager {
         position: definition.position,
         approachPosition: definition.approachPosition,
         directArea:
-          definition.cup === 'woods' ? { width: 266, height: 80, offsetY: -32 } : undefined,
+          definition.cup === 'woods' || definition.cup === 'beach'
+            ? { width: 266, height: 80, offsetY: -32 }
+            : undefined,
         interactionRadius: definition.radius,
         priority: 25,
         visible: () => container.active,
         enabled:
           unlocked ||
-          definition.courseId === SHORELINE_SURGE_RACE_ID ||
+          (definition.courseId !== undefined && getRaceCupForCourse(definition.courseId) === 'beach') ||
           definition.riderTrail !== undefined ||
           definition.courseId === GROTTO_GLOW_SPRINT_RACE_ID ||
           definition.courseId === BROOK_BRIDGE_RUN_RACE_ID ||
@@ -535,6 +583,11 @@ export class R65RaceExpansionWorldManager {
     if (courseId === NOVA_TUTORIAL_RACE_ID) {
       this.closeCupOverlay();
       scene.scene.start('NovaTutorialRaceScene');
+      return;
+    }
+    const save = this.saveService.load() ?? this.saveService.createNewGame();
+    if (getRaceCupForCourse(courseId) === 'beach' && !getBeachCupUnlockState(save).unlocked) {
+      getWorldFeedbackPresenter(scene).showGuidance(getBeachCupUnlockState(save).clue);
       return;
     }
     const trail = getRiderTrailKey(courseId);
