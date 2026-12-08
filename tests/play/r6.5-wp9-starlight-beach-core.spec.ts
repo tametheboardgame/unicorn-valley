@@ -133,6 +133,45 @@ test('Starlight Beach boots as a playable first-class exploration region', async
   ).toBe(true);
 });
 
+test('Beach transport staff and young visitors use the shared resident conversations', async ({
+  page,
+}) => {
+  const beach = 'StarlightBeachScene';
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  const objects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === beach)?.objects ?? [];
+
+  for (const id of ['marina', 'copper', 'sandy', 'splash', 'sundae', 'seaglass']) {
+    await waitForNamedObject(page, beach, `supporting-resident:resident:${id}`);
+  }
+
+  for (const [id, name, message, offset] of [
+    ['marina', 'Captain Marina', /boat is not ready/, -96],
+    ['copper', 'Conductor Copper', /No trains are running/, 96],
+  ] as const) {
+    const resident = (await objects()).find(
+      (object) => object.name === `supporting-resident:resident:${id}`,
+    );
+    expect(resident).toBeDefined();
+    if (!resident) throw new Error(`Missing resident ${id}`);
+    await movePlayer(page, beach, resident.x + offset, resident.y);
+    await page.keyboard.press('KeyE', { delay: 120 });
+    await expect
+      .poll(async () => (await objects()).find(
+        (object) => object.name === 'dialogue-production-speaker-name' && object.visible,
+      )?.text)
+      .toBe(name);
+    await expect
+      .poll(async () => (await objects()).find(
+        (object) => object.name === 'dialogue-production-body' && object.visible,
+      )?.text)
+      .toMatch(message);
+    await clickNamedObject(page, beach, 'dialogue-production-continue');
+  }
+});
+
 test('Whispering Woods and Starlight Beach connect through the physical walk-through gateway', async ({
   page,
 }) => {

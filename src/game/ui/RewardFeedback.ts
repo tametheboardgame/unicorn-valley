@@ -130,9 +130,7 @@ export class RewardFeedback {
     const width = questComplete ? 500 : 430;
     const height = questComplete ? 92 : 62;
     const shadow = questComplete
-      ? createUiShadow(this.scene, x, y, width, height, 150, 0.2).setName(
-          'reward-feedback-shadow',
-        )
+      ? createUiShadow(this.scene, x, y, width, height, 150, 0.2).setName('reward-feedback-shadow')
       : null;
     const panel = questComplete
       ? this.scene.add

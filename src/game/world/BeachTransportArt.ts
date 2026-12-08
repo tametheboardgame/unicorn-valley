@@ -268,12 +268,7 @@ export function createBeachBoardwalkArt(scene: Phaser.Scene): void {
         const length = Math.hypot(dx, dy);
         // Very short remnants at junctions read as stray marks, not timber planks.
         if (length < 18) continue;
-        g.lineStyle(2, 0x9d7c64, 0.72).lineBetween(
-          seam.from.x,
-          seam.from.y,
-          seam.to.x,
-          seam.to.y,
-        );
+        g.lineStyle(2, 0x9d7c64, 0.72).lineBetween(seam.from.x, seam.from.y, seam.to.x, seam.to.y);
         g.lineStyle(2, 0xf1d1a4, 0.65).lineBetween(
           seam.from.x + direction.x * 3,
           seam.from.y + direction.y * 3,
@@ -282,11 +277,7 @@ export function createBeachBoardwalkArt(scene: Phaser.Scene): void {
         );
         if (length >= 42) {
           for (const t of [8 / length, 1 - 8 / length]) {
-            g.fillStyle(0x8c7462, 0.7).fillCircle(
-              seam.from.x + dx * t,
-              seam.from.y + dy * t,
-              2,
-            );
+            g.fillStyle(0x8c7462, 0.7).fillCircle(seam.from.x + dx * t, seam.from.y + dy * t, 2);
           }
         }
       }
@@ -882,10 +873,7 @@ export function createBeachTransportArt(scene: Phaser.Scene): Phaser.GameObjects
   createFerry(scene);
   createArcade(scene);
   // A life-sized sandcastle clubhouse, using the same doorway and collision footprint.
-  const club = scene.add
-    .graphics()
-    .setName('beach-cup-sandcastle')
-    .setDepth(worldDepthForY(700));
+  const club = scene.add.graphics().setName('beach-cup-sandcastle').setDepth(worldDepthForY(700));
   club.fillStyle(0x9e7951, 0.24).fillEllipse(3130, 699, 390, 48);
   club.fillStyle(0xb58a55).fillRoundedRect(2940, 550, 380, 150, 15);
   club.fillStyle(0xe2b978).fillRoundedRect(2950, 557, 360, 136, 12);
