@@ -136,7 +136,7 @@ npm run test:play
 npm run test:browser-compat
 ```
 
-For final release qualification, `.github/workflows/deployment-smoke.yml` exercises the exact immutable Cloudflare Pages preview candidate through startup, save, reload and Continue. A production deployment is separate and requires explicit authorisation.
+For final release qualification, `.github/workflows/deployment-smoke.yml` automatically exercises startup, save, reload and Continue for review-ready same-repository PRs targeting main (including new head commits) and pushes to main. Draft and external-fork PRs do not run the automatic job. The resolver polls the exact candidate SHA's Cloudflare Pages check (up to 40 attempts at 15-second intervals), requires the official app's successful check and matching commit metadata, and accepts only the immutable deployment URL, never the mutable branch or production alias. Candidate checkout, smoke evidence and the uploaded candidate.json are bound to that full SHA, URL and check ID. The workflow retains `workflow_dispatch` with `deployment_url` and `candidate_sha` as a manual recovery option; both must match the successful Cloudflare check. An absent, failed, timed-out or mismatched deployment is not qualification. Rerun the automatic job for transient failures or use the manual fallback for the exact candidate. Verify successful exact-head smoke before a package-required merge; this is separate from the existing Merge Gate and does not change branch protection. A production deployment remains a separate explicitly authorised action.
 
 ## Test principles
 
@@ -324,3 +324,7 @@ The Nova/Sunrise journey keeps a combined 90-second actual-racing allowance, sep
 ### 8 December CI health assessment
 
 See [ENG-WP3.7 pre-Beach Cup baseline tidy](docs/work-packages/ENG-WP3.7-PRE-BEACH-CUP-BASELINE-TIDY.md). The 494-case source-bound inventory exceeds the early-review threshold. Keep the static-six scheduler and all coverage; the single 108-case Crystalarium spec is the principal skew, so changing runner counts alone is not justified. No architecture redesign is in scope.
+
+### Automatic immutable smoke
+
+The resolver's dependency-free Node tests run before deployment resolution in the smoke workflow. They cover exact SHA and app binding, the newest check, rejection of aliases and hostile or mismatched URLs, and bounded polling. The existing deployed Playwright test and all its assertions remain unchanged. On a new candidate, an earlier successful smoke is not sufficient. See [ENG-WP3.8](docs/work-packages/ENG-WP3.8-AUTOMATIC-DEPLOYMENT-SMOKE.md).
