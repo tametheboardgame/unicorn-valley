@@ -24,6 +24,13 @@ export default defineConfig({
               test: /node_modules[\\/]phaser/,
               priority: 20,
             },
+            // These three UI presentation helpers already participate in the initial
+            // graph. Co-locate them without pulling in deferred scenes.
+            {
+              name: 'shared-ui-presentation',
+              test: /src[\\/]game[\\/]ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme)\.ts$/,
+              priority: 10,
+            },
             {
               name: 'game-core-shared',
               test: /src[\\/]game[\\/](?:config[\\/]gameConstants|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation))\.ts$/,

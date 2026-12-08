@@ -1,5 +1,7 @@
 # Unicorn Valley - Development Roadmap
 
+The [6 December 2026 operating roadmap](../ROADMAP.md#finish-the-existing-game-before-expansion) sets the current delivery order. The area-first racing references below describe earlier checkpoints.
+
 ## 2026-10-22 Crystal Brook H6.5A merged; racing work deferred until area reviews finish
 
 Crystal Brook H6.5A visual composition, collision and reflection stream crossing were human-approved on 16 October and merged through [PR #328](https://github.com/tametheboardgame/unicorn-valley/pull/328) as `b374aea19ae03a98a303d4a5ee0f972b0616ee57` after exact-head [CI #39755450820](https://github.com/tametheboardgame/unicorn-valley/actions/runs/39755450820) passed all mandatory checks, including six Chromium shards and cross-browser compatibility. The next World work is **H6.7** environmental/resident/interaction remediation; H6.6 is explicitly deferred. A single consolidated Racing Programme, covering Rainbow Run, Crystal Cup, courses, progression, hubs, rewards and MG-WP11, starts **only after all exploration-area reviews and approvals**. See `ROADMAP.md` for the staged future scope.

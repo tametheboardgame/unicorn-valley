@@ -1,7 +1,7 @@
 ---
 id: RACE-WP2.1
 title: Race presentation, hub Cups and rider trials
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [RACE-WP1, RACE-WP2, RACE-WP3]
 parallel_safe: false
@@ -54,12 +54,14 @@ David accepted the racing presentation and approved merging the combined build a
 
 ## Four-Cup progression proposal
 
+David approved the programme on 6 December 2026. Follow the [operating roadmap](../../ROADMAP.md#finish-the-existing-game-before-expansion) for delivery order and acceptance.
+
 - Rainbow Meadow Cup stays at Rainbow Run with Nova’s First Run, Sunrise Sprint, Petal Parade and Meadow Ribbon Trail.
-- Crystal Cup stays at Crystal Cup Raceway with Crystal Cascade and Crystal Lantern Trail. Add a course shaped around the Crystal Grotto approach and another along Crystal Brook’s bridges.
+- Crystal Cup stays at Crystal Cup Raceway with Crystal Cascade, the released Grotto Glow Sprint and Crystal Lantern Trail. The Crystal Brook bridges course takes Mooncap Trail’s place.
 - Whispering Woods gets its own Cup at Mooncap Grove with Mooncap Trail, two routes through the woods and a lantern trail.
 - Starlight Beach gets its own Cup near Skipper’s existing course, with Shoreline Surge and routes themed around Star Dunes, Tide Pools and Moonlit Point.
 - Each Cup has four distinct events. Use the current race and rider systems. Move the saved Mooncap and Shoreline results with their events when they move to the new Cups. Preserve previously earned trophies as keepsakes.
-- Completion of all four Cups unlocks a single finale. Completing every event counts regardless of finishing place. Winning a regional Cup still earns its trophy. The proposed Valley Grand Final brings the four regions together in one longer race.
+- Completion of all four Cups unlocks a single finale. Completing every event counts regardless of finishing place. Winning a regional Cup still earns its trophy. The Valley Grand Final brings the four regions together in one longer race. Record completion at any place and award the final trophy for a win.
 
 ## Follow-up
 
@@ -70,3 +72,14 @@ David accepted the racing presentation and approved merging the combined build a
 
 - [Draft CI on the plaza preview](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46848713369) passed the fresh Adventure journey through both races, the return to Rainbow Run and Continue. The trace for the returning-save smoke test reached the second conversation with Nova after the race and exceeded its 45-second budget while finishing the hand-in.
 - Cover the returning-save journey with two browser contracts. One follows the gate clue from Rainbow Run to Picnic Hill. The other uses Continue from a Meadow save with the picnic ready, drives the tutorial to its finish, returns to Picnic Hill and verifies Nova’s hand-in unlock. A local trace after the split still reached the second conversation at the 45-second cap. Allow 60 seconds for that real-time race and hand-in contract. The clue test and individual interaction assertions use their existing limits.
+
+## Current integrated roster (8 December 2026)
+
+#361 merged at `df94ad4075cb1802a6324d6bf636bc6f7ab395ed` after [CI #47127821781](https://github.com/tametheboardgame/unicorn-valley/actions/runs/47127821781). The later Crystal and Woods releases supersede the early two-Cup roster above. Source: `src/game/racing/RaceHubCups.ts` at `e1d408ca35e79c2b1952eec608d4a7d516f52d14`.
+
+- Rainbow Meadow Cup: Nova's First Run, Sunrise Sprint, Petal Parade, Meadow Ribbon Trail.
+- Crystal Cup: Crystal Cascade, Brook Bridge Run, Grotto Glow Sprint, Crystal Lantern Trail.
+- Whispering Woods Cup: Mooncap Trail, Mossy Hollow Dash, Glowfern Sprint, Firefly Lantern Trail.
+- Starlight Beach Cup: #368 released the separate sandcastle hub with Shoreline Surge and preserved unlock, result, return and Continue. Complete its three remaining events and Cup board/trophy in [RACE-WP3.2](RACE-WP3.2-STARLIGHT-BEACH-CUP.md). The Grand Final remains planned; any finish across all sixteen events counts towards access.
+
+All three released Cups have four events each. Retain the shared race engines, stable IDs and saved scores/trophies. Final integrated racing and physical tablet acceptance remains open.

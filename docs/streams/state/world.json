@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "R6.5-WP19-STARLIGHT-BEACH-FINAL-PASS",
-  "workPackagePath": "docs/work-packages/R6.5-WP19-STARLIGHT-BEACH-FINAL-PASS.md",
-  "branch": "agent/world-beach-layout",
-  "prNumber": 368,
-  "baseMainSha": "e1d408ca35e79c2b1952eec608d4a7d516f52d14",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-08",
-  "note": "Woods Cup and global fullscreen released; main e1d408c. Beach area, transport, residents and advance ticket owner accepted and final code/test/documentation review completed. Owner authorises merge and production deployment after exact-head full qualification and immutable deployment smoke. Next: Beach Cup, then Valley Grand Final. Root integration checkpoint #354 retains history and must record verified release; broader reference-tablet replay remains open."
+  "note": "Beach #368 released at main 1f934a3 after green CI 48082152736 and immutable smoke 48091826407; Cloudflare deployment confirmed. Post-merge CI 48096683768 reported a recurrent Nova/Sunrise smoke deadline failure; address it in the bounded engineering baseline tidy-up before the next Cup. Next: RACE-WP3.2 Starlight Beach Cup, then Valley Grand Final. Wider tablet replay remains open."
 }
