@@ -15,7 +15,6 @@ import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegi
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
@@ -28,12 +27,8 @@ import {
   RAINBOW_RUN_CLUBHOUSE_DATA,
   RAINBOW_RUN_HUB_LAYOUT,
 } from '../world/RainbowRunHubMap';
-import {
-  STARLIGHT_BEACH_LOCATION_ID,
-  setStarlightBeachPlayerSpawn,
-} from '../world/StarlightBeachMap';
+import { BEACH_CUP_LAYOUT } from '../world/StarlightBeachMap';
 import { WOODS_CUP_LAYOUT } from '../world/WhisperingWoodsMap';
-import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WORLD_SORTABLE_DEPTH_FLOOR, worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
 import { createRainbowCupOverlay } from './R65RainbowCupOverlay';
@@ -94,7 +89,7 @@ const WORLD_SCENE_KEYS: readonly WorldSceneKey[] = [
   'RainbowRunEntryScene',
   'CrystalCupEntryScene',
   'WoodsCupEntryScene',
-  'StarlightBeachScene',
+  'BeachCupEntryScene',
 ];
 
 const ENTRIES: readonly RaceEntryDefinition[] = [
@@ -232,13 +227,14 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
   },
   {
     id: 'shoreline-surge',
-    sceneKey: 'StarlightBeachScene',
+    sceneKey: 'BeachCupEntryScene',
     label: 'Shoreline Surge',
     actionLabel: 'Race',
     icon: '🐚',
-    position: { x: 2850, y: 720 },
-    radius: 165,
+    position: BEACH_CUP_LAYOUT.shoreline,
+    radius: 145,
     courseId: SHORELINE_SURGE_RACE_ID,
+    gateAccent: 0x72c6cb,
   },
 ];
 
@@ -408,7 +404,8 @@ export class R65RaceExpansionWorldManager {
       .setName(`r6.5-wp12-race-entry:${definition.id}`)
       .setDepth(
         definition.sceneKey === 'RainbowRunEntryScene' ||
-          definition.sceneKey === 'WoodsCupEntryScene'
+          definition.sceneKey === 'WoodsCupEntryScene' ||
+          definition.sceneKey === 'BeachCupEntryScene'
           ? worldDepthForY(y)
           : 16,
       );
@@ -443,6 +440,7 @@ export class R65RaceExpansionWorldManager {
         visible: () => container.active,
         enabled:
           unlocked ||
+          definition.courseId === SHORELINE_SURGE_RACE_ID ||
           definition.riderTrail !== undefined ||
           definition.courseId === GROTTO_GLOW_SPRINT_RACE_ID ||
           definition.courseId === BROOK_BRIDGE_RUN_RACE_ID ||
@@ -556,11 +554,6 @@ export class R65RaceExpansionWorldManager {
     this.closeCupOverlay();
     const returnScene =
       mode === 'cup' ? getRaceHubReturnScene(courseId, originSceneKey) : originSceneKey;
-    if (originSceneKey === 'StarlightBeachScene') {
-      setStarlightBeachPlayerSpawn({ x: 2740, y: 900 });
-      setWorldArrivalFacing('StarlightBeachScene', 'left');
-      saveLocationCheckpoint(this.saveService, STARLIGHT_BEACH_LOCATION_ID);
-    }
     void launchRainbowRunRace(scene, {
       courseId,
       returnScene,

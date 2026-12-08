@@ -10,10 +10,12 @@ import {
   MOONCAP_TRAIL_RACE_ID,
   MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
+  SHORELINE_SURGE_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import { CRYSTAL_CUP_HUB_LAYOUT, setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
 import type { MapPoint } from '../world/MapTraversal';
 import { RAINBOW_RUN_HUB_LAYOUT, setRainbowRunHubPlayerSpawn } from '../world/RainbowRunHubMap';
+import { BEACH_CUP_LAYOUT, setBeachCupHubPlayerSpawn } from '../world/StarlightBeachMap';
 import { setWoodsCupHubPlayerSpawn, WOODS_CUP_LAYOUT } from '../world/WhisperingWoodsMap';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { RIDER_CUP_EVENT_IDS } from './RaceHubCups';
@@ -24,6 +26,7 @@ export type RaceReturnSceneKey =
   | 'RainbowRunEntryScene'
   | 'CrystalCupEntryScene'
   | 'WoodsCupEntryScene'
+  | 'BeachCupEntryScene'
   | 'CrystalBrookScene'
   | 'WhisperingWoodsScene'
   | 'StarlightBeachScene';
@@ -39,6 +42,7 @@ export function isRaceReturnSceneKey(value: unknown): value is RaceReturnSceneKe
     value === 'CrystalBrookScene' ||
     value === 'CrystalCupEntryScene' ||
     value === 'WoodsCupEntryScene' ||
+    value === 'BeachCupEntryScene' ||
     value === 'RainbowRunEntryScene'
   );
 }
@@ -81,13 +85,18 @@ export function raceReturnLabel(sceneKey: RaceReturnSceneKey): string {
     return 'Crystal Cup Raceway';
   }
   if (sceneKey === 'WoodsCupEntryScene') return 'Mooncap Grove Race Hub';
+  if (sceneKey === 'BeachCupEntryScene') return 'Beach Cup Hub';
   return 'Race Hub';
 }
 
 const meadow = RAINBOW_RUN_HUB_LAYOUT;
 const crystal = CRYSTAL_CUP_HUB_LAYOUT;
 
-type RaceHubSceneKey = 'RainbowRunEntryScene' | 'CrystalCupEntryScene' | 'WoodsCupEntryScene';
+type RaceHubSceneKey =
+  | 'RainbowRunEntryScene'
+  | 'CrystalCupEntryScene'
+  | 'WoodsCupEntryScene'
+  | 'BeachCupEntryScene';
 
 const HUB_GATES: Partial<
   Record<string, { scene: RaceHubSceneKey; point: MapPoint; offset?: number }>
@@ -136,6 +145,11 @@ const HUB_GATES: Partial<
     point: WOODS_CUP_LAYOUT.glowfern,
     offset: 95,
   },
+  [SHORELINE_SURGE_RACE_ID]: {
+    scene: 'BeachCupEntryScene',
+    point: BEACH_CUP_LAYOUT.shoreline,
+    offset: 95,
+  },
   [RIDER_CUP_EVENT_IDS.woods]: {
     scene: 'WoodsCupEntryScene',
     point: WOODS_CUP_LAYOUT.lantern,
@@ -156,6 +170,9 @@ export function setRaceGateReturnSpawn(courseId: string, destination: string): v
   const position = { x: gate.point.x, y: gate.point.y + (gate.offset ?? 76) };
   if (gate.scene === 'WoodsCupEntryScene') {
     setWoodsCupHubPlayerSpawn(position);
+    setWorldArrivalFacing(gate.scene, 'up');
+  } else if (gate.scene === 'BeachCupEntryScene') {
+    setBeachCupHubPlayerSpawn(position);
     setWorldArrivalFacing(gate.scene, 'up');
   } else if (gate.scene === 'RainbowRunEntryScene') setRainbowRunHubPlayerSpawn(position);
   else setCrystalCupHubPlayerSpawn(position);

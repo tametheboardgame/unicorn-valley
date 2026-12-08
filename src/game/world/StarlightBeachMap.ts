@@ -61,9 +61,29 @@ export const BEACH_TRANSPORT = {
 
 export const BEACH_CUP_DOOR = {
   position: { x: 3130, y: 700 },
-  approach: { x: 3130, y: 875 },
-  returnPoint: { x: 3130, y: 945 },
+  approach: { x: 3130, y: 765 },
+  returnPoint: { x: 3130, y: 825 },
 } as const;
+
+export const BEACH_CUP_HUB_LOCATION_ID = 'location:beach-cup-hub';
+export const BEACH_CUP_HUB_TITLE = 'Starlight Beach Cup';
+export const BEACH_CUP_LAYOUT = {
+  shoreline: { x: 220, y: 292 },
+  exit: { x: 640, y: 640 },
+} as const;
+
+const defaultHubSpawn = { x: 640, y: 560 };
+const hubSpawn = { ...defaultHubSpawn };
+
+export function setBeachCupHubPlayerSpawn(point: MapPoint): void {
+  Object.assign(hubSpawn, point);
+}
+
+export function consumeBeachCupHubPlayerSpawn(): MapPoint {
+  const point = { ...hubSpawn };
+  setBeachCupHubPlayerSpawn(defaultHubSpawn);
+  return point;
+}
 
 export const BEACH_PERIMETER = [
   { id: 'dune-north', x: 1800, y: 125, width: 3600, height: 250 },

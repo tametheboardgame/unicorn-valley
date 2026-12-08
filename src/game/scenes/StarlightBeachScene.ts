@@ -20,11 +20,14 @@ import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { createBeachCoastalArt, createBeachTransportArt } from '../world/BeachTransportArt';
 import {
+  BEACH_CUP_DOOR,
+  BEACH_CUP_HUB_TITLE,
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_LOCATION_ID,
   STARLIGHT_BEACH_MAP,
 } from '../world/StarlightBeachMap';
 import { worldDepthForY } from '../world/WorldDepth';
+import { ensureSceneRegistered } from './SceneManifest';
 
 const COLLISION_TEXTURE_KEY = 'starlight-beach-collision-pixel';
 const PLAYER_TEXTURE_KEY = 'player-unicorn-starlight-beach';
@@ -32,6 +35,7 @@ const BEACH_AUDIO_SCENE_KEY = 'CrystalBrookScene';
 
 export class StarlightBeachScene extends Phaser.Scene {
   private readonly audio = getVerticalSliceAudio();
+  private openingRaceHub = false;
   private inputController: InputController | null = null;
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
@@ -289,6 +293,18 @@ export class StarlightBeachScene extends Phaser.Scene {
         },
       },
       {
+        id: 'interaction:beach-cup-door',
+        label: BEACH_CUP_HUB_TITLE,
+        actionLabel: 'Enter Race Hub',
+        actionKind: 'enter',
+        position: BEACH_CUP_DOOR.position,
+        approachPosition: BEACH_CUP_DOOR.approach,
+        interactionRadius: 145,
+        priority: 25,
+        directArea: { width: 136, height: 146, offsetY: -54 },
+        result: { type: 'callback', activate: () => void this.enterRaceHub() },
+      },
+      {
         id: 'interaction:starlight-arcade-door',
         label: 'Starlight Arcade',
         actionLabel: 'Inspect',
@@ -305,6 +321,21 @@ export class StarlightBeachScene extends Phaser.Scene {
         },
       },
     ]);
+  }
+
+  private async enterRaceHub(): Promise<void> {
+    if (this.openingRaceHub) return;
+    this.openingRaceHub = true;
+    try {
+      await ensureSceneRegistered(this.game, 'BeachCupEntryScene');
+      if (this.scene.isActive()) this.scene.start('BeachCupEntryScene');
+    } catch {
+      if (this.scene.isActive()) {
+        getWorldFeedbackPresenter(this).showGuidance('The Race Hub could not open. Try again.');
+      }
+    } finally {
+      this.openingRaceHub = false;
+    }
   }
 
   private createLandmarkLabels(): void {
