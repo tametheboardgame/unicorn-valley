@@ -35,6 +35,8 @@ interface DiagnosticSnapshot {
 
 interface BrowserDiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  sceneState(sceneKey: string): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
+  arcadeSpriteMotion(sceneKey: string, objectName: string): { x: number; y: number; speed: number } | null;
   startScene(sceneKey: string, data?: object): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
@@ -300,14 +302,32 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
     waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${SHORELINE_SURGE_RACE_ID}`),
   );
   await expect
-    .poll(async () => {
-      const state = await getDiagnosticSnapshot(page);
-      return state.scenes.find(({ key }) => key === 'RaceScene')?.state?.raceStarted;
-    }, { intervals: [150], timeout: 10_000 })
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          return api?.sceneState('RaceScene')?.raceStarted;
+        }),
+      { intervals: [150], timeout: 10_000 },
+    )
     .toBe(true);
   await page.keyboard.down('ArrowRight');
   try {
-    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone', { timeout: 45_000, polling: 150 });
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const api = (
+              window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+            ).__UNICORN_VALLEY_DIAGNOSTICS__;
+            return api?.sceneState('RaceScene')?.raceFinished;
+          }),
+        { intervals: [150], timeout: 45_000 },
+      )
+      .toBe(true);
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone', { polling: 150 });
   } finally {
     await page.keyboard.up('ArrowRight');
   }
@@ -331,4 +351,52 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
   const outdoor = (await observe(beach)).find(({ name }) => name === 'world-player-unicorn');
   expect(outdoor?.x).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.x, 0);
   expect(outdoor?.y).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.y, 0);
+});
+
+test('visible dunes, headland and deep sea stop real galloping movement', async ({ page }) => {
+  const beach = 'StarlightBeachScene';
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  const readPlayer = () =>
+    page.evaluate((key) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.arcadeSpriteMotion(key, 'world-player-unicorn');
+    }, beach);
+  const edges = [
+    { x: 2200, y: 520, key: 'ArrowUp', axis: 'y', min: 250, max: 320 },
+    { x: 400, y: 420, key: 'ArrowLeft', axis: 'x', min: 180, max: 250 },
+    { x: 3220, y: 1120, key: 'ArrowRight', axis: 'x', min: 3370, max: 3460 },
+    { x: 2600, y: 1720, key: 'ArrowDown', axis: 'y', min: 1890, max: BEACH_COAST.waterY },
+    { x: 1280, y: 2570, key: 'ArrowDown', axis: 'y', min: 2660, max: BEACH_COAST.deckEnd },
+  ] as const;
+  for (const edge of edges) {
+    await movePlayer(page, beach, edge.x, edge.y);
+    await page.keyboard.down('Shift');
+    await page.keyboard.down(edge.key);
+    try {
+      await expect
+        .poll(async () => {
+          const player = await readPlayer();
+          const position = player?.[edge.axis];
+          return (
+            position !== undefined &&
+            position >= edge.min &&
+            position <= edge.max &&
+            Math.abs(position - edge[edge.axis]) > 100
+          );
+        }, { timeout: 8_000, intervals: [100] })
+        .toBe(true);
+      // Remain held after reaching the boundary to catch tunnelling or gaps.
+      await page.waitForTimeout(550);
+      const stopped = await readPlayer();
+      expect(stopped?.[edge.axis]).toBeGreaterThanOrEqual(edge.min);
+      expect(stopped?.[edge.axis]).toBeLessThanOrEqual(edge.max);
+      expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(beach);
+    } finally {
+      await page.keyboard.up(edge.key);
+      await page.keyboard.up('Shift');
+    }
+  }
 });
