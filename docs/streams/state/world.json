@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "RACE-WP3.1",
-  "workPackagePath": "docs/work-packages/RACE-WP3.1-MOONCAP-GROVE-CUP.md",
-  "branch": "agent/world-mooncap-cup",
-  "prNumber": 367,
-  "baseMainSha": "f7b482923bc37be27401d898ce3fa70d3c1a6a49",
-  "updatedOn": "2026-12-07",
-  "note": "Woods release approved. Prior CI 47817143402 passed whole-game smoke and compatibility; Chromium shard 6 exhausted the Nova/Sunrise journey time budget at the final Continue click. Race-test observer workload reduced without changing test timeouts or assertions; fresh exact-head qualification required. Stacked #351 and #354 remain dependent; integration checkpoint and Beach hand-off follow verified merge."
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
+  "updatedOn": "2026-12-08",
+  "note": "Beach #368 released at main 1f934a3 after green CI 48082152736 and immutable smoke 48091826407; Cloudflare deployment confirmed. Post-merge CI 48096683768 running at checkpoint. Next: RACE-WP3.2 Starlight Beach Cup, then Valley Grand Final. Wider tablet replay remains open."
 }

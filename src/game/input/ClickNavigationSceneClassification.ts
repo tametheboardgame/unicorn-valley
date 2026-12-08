@@ -9,6 +9,7 @@ export const CLICK_NAVIGATION_SUPPORTED_SCENES = [
   'CrystalBrookScene',
   'WhisperingWoodsScene',
   'WoodsCupEntryScene',
+  'BeachCupEntryScene',
   'StarlightBeachScene',
   'CottageInteriorScene',
   'VillageInteriorScene',

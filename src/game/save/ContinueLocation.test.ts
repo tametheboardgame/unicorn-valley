@@ -4,7 +4,7 @@ import { CRYSTAL_BROOK_LOCATION_ID } from '../world/CrystalBrookMap';
 import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
-import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
+import { BEACH_CUP_HUB_LOCATION_ID, STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from '../world/SunbeamVillageMap';
 import {
   WHISPERING_WOODS_LOCATION_ID,
@@ -28,6 +28,7 @@ describe('continue-location contract', () => {
     [WHISPERING_WOODS_LOCATION_ID, 'WhisperingWoodsScene'],
     [WOODS_CUP_HUB_LOCATION_ID, 'WoodsCupEntryScene'],
     [STARLIGHT_BEACH_LOCATION_ID, 'StarlightBeachScene'],
+    [BEACH_CUP_HUB_LOCATION_ID, 'BeachCupEntryScene'],
   ])('restores %s into %s', (locationId, sceneKey) => {
     expect(resolveContinueDestination(locationId).sceneKey).toBe(sceneKey);
   });
@@ -47,6 +48,7 @@ describe('continue-location contract', () => {
         WHISPERING_WOODS_LOCATION_ID,
         WOODS_CUP_HUB_LOCATION_ID,
         STARLIGHT_BEACH_LOCATION_ID,
+        BEACH_CUP_HUB_LOCATION_ID,
       ]),
     );
   });
@@ -62,7 +64,8 @@ describe('continue-location contract', () => {
       expect(resolveContinueDestination(locationId).lazyScene).toBe(
         locationId === STARLIGHT_BEACH_LOCATION_ID ||
           locationId === CRYSTAL_CUP_HUB_LOCATION_ID ||
-          locationId === WOODS_CUP_HUB_LOCATION_ID,
+          locationId === WOODS_CUP_HUB_LOCATION_ID ||
+          locationId === BEACH_CUP_HUB_LOCATION_ID,
       );
     }
   });

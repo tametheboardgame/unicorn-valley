@@ -4,6 +4,18 @@ import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './Map
 
 export const WHISPERING_WOODS_LOCATION_ID = 'location:whispering-woods';
 
+export const WOODS_BEACH_PASSAGE = {
+  threshold: { x: 3180, y: 1690 },
+  returnPoint: { x: 2940, y: 1690 },
+  deckStart: 2920,
+  deckEnd: 3440,
+  deckWidth: 144,
+  trees: [
+    { x: 3210, y: 1510 },
+    { x: 3210, y: 1980 },
+  ],
+} as const;
+
 export const WOODS_CUP_DOOR = {
   position: { x: 1180, y: 470 },
   returnPoint: { x: 1180, y: 525 },
@@ -103,6 +115,13 @@ export const WHISPERING_WOODS_MAP = {
     { id: 'collision:tree-2690-540', x: 2690, y: 495, width: 102, height: 92 },
     { id: 'collision:tree-3070-1190', x: 3070, y: 1149, width: 92, height: 84 },
     { id: 'collision:tree-720-1760', x: 720, y: 1718, width: 94, height: 86 },
+    ...WOODS_BEACH_PASSAGE.trees.map(({ x, y }, i) => ({
+      id: `collision:beach-passage-tree-${i}`,
+      x,
+      y: y - 40,
+      width: 100,
+      height: 84,
+    })),
     // R6 production-pass boundary trees are visible physical objects too, so their trunk
     // footprints now participate in collision instead of acting as walk-through scenery.
     { id: 'collision:production-tree-390-430', x: 390, y: 386, width: 96, height: 90 },

@@ -9,6 +9,7 @@ export const EXPLORATION_SHELL_SCENES = new Set([
   'RainbowRunEntryScene',
   'CrystalCupEntryScene',
   'WoodsCupEntryScene',
+  'BeachCupEntryScene',
   'WindmillLookoutScene',
   'CrystalBrookScene',
   'CrystalGrottoScene',

@@ -200,6 +200,7 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
   route('Rainbow Run plaza', 'RainbowRunEntryScene', 1450, 1110, 1800, 1110, true),
   route('Crystal Cup plaza', 'CrystalCupEntryScene', 900, 840, 550, 840, true),
   route('Woods Cup hub', 'WoodsCupEntryScene', 210, 535, 520, 535, true),
+  route('Beach Cup hub', 'BeachCupEntryScene', 210, 525, 520, 525, true),
   route('Rainbow Run clubhouse', 'RainbowRunEntryScene', 300, 470, 620, 470, true, {
     clubhouse: true,
   }),

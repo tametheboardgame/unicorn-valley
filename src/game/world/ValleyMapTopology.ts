@@ -2,7 +2,7 @@ import { MOONFLOWER_GLADE_LOCATION_ID } from '../save/saveLocationCheckpoint';
 import { COTTAGE_INTERIOR_LOCATION_ID } from './CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID } from './CrystalBrookMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from './RainbowMeadowMap';
-import { STARLIGHT_BEACH_LOCATION_ID } from './StarlightBeachMap';
+import { BEACH_CUP_HUB_LOCATION_ID, STARLIGHT_BEACH_LOCATION_ID } from './StarlightBeachLocation';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from './SunbeamVillageMap';
 import { WHISPERING_WOODS_LOCATION_ID, WOODS_CUP_HUB_LOCATION_ID } from './WhisperingWoodsMap';
 
@@ -96,8 +96,8 @@ export const VALLEY_MAP_NODES = [
     x: 0.94,
     y: 0.79,
     kind: 'region',
-    locationIds: [STARLIGHT_BEACH_LOCATION_ID],
-    revisitHint: 'Starlight Shells, Tide Pools, Star Dunes and Moonlit Point.',
+    locationIds: [STARLIGHT_BEACH_LOCATION_ID, BEACH_CUP_HUB_LOCATION_ID],
+    revisitHint: 'Shells, dunes, pier, station and the Beach Cup race hub.',
   },
   {
     id: 'valley:moonflower-field',

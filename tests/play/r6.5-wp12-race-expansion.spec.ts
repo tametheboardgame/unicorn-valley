@@ -33,6 +33,7 @@ import {
   RAINBOW_RUN_HUB_LAYOUT,
   RAINBOW_RUN_HUB_LOCATION_ID,
 } from '../../src/game/world/RainbowRunHubMap';
+import { BEACH_CUP_DOOR } from '../../src/game/world/StarlightBeachMap';
 import {
   WOODS_CUP_DOOR,
   WOODS_CUP_HUB_LOCATION_ID,
@@ -264,15 +265,15 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
   await mute.click();
   await expect(mute).toHaveAttribute('aria-pressed', 'false');
-  await page.waitForFunction(() => {
-    const diagnostics = (
-      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-    ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    const beach = diagnostics?.snapshot().scenes.find(({ key }) => key === 'StarlightBeachScene');
-    return (
-      beach?.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge') ?? false
-    );
-  });
+  const beach = 'StarlightBeachScene';
+  await waitForNamedObject(page, beach, 'beach-landmark:Starlight Beach Cup');
+  expect(
+    (await sceneSnapshot(page, beach)).objects.some(
+      ({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge',
+    ),
+  ).toBe(false);
+  await activateAt(page, beach, BEACH_CUP_DOOR.approach, 'Starlight Beach Cup');
+  await waitForNamedObject(page, 'BeachCupEntryScene', 'r6.5-wp12-race-entry:shoreline-surge');
 });
 
 test('WP12 new courses reuse shared RaceScene controls and receive distinct themes', async ({
