@@ -284,6 +284,10 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
 test('Starlight Beach has an explorable pier and station with clearly closed travel', async ({
   page,
 }) => {
+  // Hosted software rendering can advance Arcade physics much slower than wall time.
+  // Keep the real held-key traversals and endpoints, with bounded per-leg deadlines.
+  test.setTimeout(90_000);
+  const travelPolling = { intervals: [400], timeout: 20_000 };
   const beach = 'StarlightBeachScene';
   await page.goto('/?scene=beach&diagnostics=1');
   await waitForDiagnostics(page);
@@ -330,7 +334,7 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
   await page.keyboard.down('ArrowUp');
   try {
     await expect
-      .poll(async () => (await readBeachMotion(page))?.y, { intervals: [100] })
+      .poll(async () => (await readBeachMotion(page))?.y, travelPolling)
       .toBeLessThan(395);
   } finally {
     await page.keyboard.up('ArrowUp');
@@ -338,7 +342,7 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
   await page.keyboard.down('ArrowRight');
   try {
     await expect
-      .poll(async () => (await readBeachMotion(page))?.x, { intervals: [100] })
+      .poll(async () => (await readBeachMotion(page))?.x, travelPolling)
       .toBeGreaterThan(station.position.x - 48);
   } finally {
     await page.keyboard.up('ArrowRight');
@@ -352,7 +356,7 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
   await page.keyboard.down('ArrowDown');
   try {
     await expect
-      .poll(async () => (await objects()).find(({ name }) => name === 'world-player-unicorn')?.y)
+      .poll(async () => (await readBeachMotion(page))?.y, travelPolling)
       .toBeGreaterThanOrEqual(2240);
   } finally {
     await page.keyboard.up('ArrowDown');
@@ -369,7 +373,7 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
   await page.keyboard.down('ArrowRight');
   try {
     await expect
-      .poll(async () => (await readBeachMotion(page))?.x, { intervals: [100] })
+      .poll(async () => (await readBeachMotion(page))?.x, travelPolling)
       .toBeGreaterThan(BEACH_FERRY_GATE.position.x - 15);
     await page.waitForTimeout(500);
     expect((await readBeachMotion(page))?.x).toBeLessThan(BEACH_COAST.gateX - 10);

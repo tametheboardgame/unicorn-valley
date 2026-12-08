@@ -25,6 +25,7 @@ import { InventoryService } from '../inventory/InventoryService';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveGame } from '../save/saveSchema';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { worldDepthForY } from '../world/WorldDepth';
 
 interface BeachContentPoint {
@@ -292,8 +293,8 @@ export class StarlightBeachContentWorldManager {
       return;
     }
 
-    this.showFeedback(
-      state,
+    // The route board gives persistent navigation guidance, not a local reaction.
+    getWorldFeedbackPresenter(state.scene).showGuidance(
       '🏁 For Shoreline Surge, enter the Starlight Beach Cup clubhouse beside Star Dunes. The race follows the shore towards Moonlit Point.',
     );
   }
