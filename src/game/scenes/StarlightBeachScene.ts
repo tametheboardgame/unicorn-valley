@@ -22,13 +22,13 @@ import {
   createBeachBoardwalkArt,
   createBeachCoastalArt,
   createBeachTransportArt,
+  beachSurfaceSpeedAt,
+  isInBeachStationPassage,
 } from '../world/BeachTransportArt';
 import {
   BEACH_CUP_DOOR,
   BEACH_CUP_HUB_TITLE,
   BEACH_FERRY_GATE,
-  beachSurfaceSpeedAt,
-  isInBeachStationPassage,
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_LOCATION_ID,
   STARLIGHT_BEACH_MAP,

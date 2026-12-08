@@ -4,6 +4,7 @@ import {
   SUNRISE_SPIRAL_SHELL_ITEM_ID,
   WAVE_FAN_SHELL_ITEM_ID,
 } from '../../content/r65StarlightBeach';
+import { beachSurfaceSpeedAt } from './BeachTransportArt';
 import {
   findUnreachableTargets,
   isPointBlocked,
@@ -12,6 +13,8 @@ import {
 import {
   BEACH_COAST,
   BEACH_CUP_DOOR,
+  BEACH_FERRY_GATE,
+  BEACH_STATION,
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_MAP,
 } from './StarlightBeachMap';
@@ -46,6 +49,7 @@ describe('Starlight Beach map', () => {
     const targets = [
       ...Object.values(BEACH_TRANSPORT).map(({ label, position }) => ({ id: label, position })),
       { id: 'beach-cup-approach', position: BEACH_CUP_DOOR.approach },
+      { id: 'ferry-gate', position: BEACH_FERRY_GATE.position },
     ];
     const colliders = STARLIGHT_BEACH_MAP.colliders;
     expect(findUnreachableTargets(STARLIGHT_BEACH_MAP, targets, 40, 42)).toEqual([]);
@@ -66,11 +70,71 @@ describe('Starlight Beach map', () => {
       { x: 3500, y: 1050 },
       { x: 2400, y: 2050 },
       { x: 1000, y: 2370 },
-      { x: 1580, y: 382 },
+      { x: 1580, y: 190 },
+      { x: BEACH_STATION.left, y: 382 },
     ]) {
       expect(isPointBlocked(point, colliders, 42)).toBe(true);
     }
     expect(isPointBlocked({ x: 120, y: 1140 }, colliders, 42)).toBe(false);
+  });
+
+  it('requires the station hall to reach the fenced platform', () => {
+    const s = BEACH_STATION;
+    const platform = [{ id: 'platform-notice', position: BEACH_TRANSPORT.station.position }];
+    expect(findUnreachableTargets(STARLIGHT_BEACH_MAP, platform)).toEqual([]);
+    expect(isPointBlocked({ x: s.centreX, y: 575 }, STARLIGHT_BEACH_MAP.colliders, 42)).toBe(
+      false,
+    );
+    const closedHall = {
+      ...STARLIGHT_BEACH_MAP,
+      colliders: [
+        ...STARLIGHT_BEACH_MAP.colliders,
+        {
+          id: 'test:close-hall',
+          x: s.centreX,
+          y: 590,
+          width: s.doorRight - s.doorLeft,
+          height: 32,
+        },
+      ],
+    };
+    expect(findUnreachableTargets(closedHall, platform)).toEqual(['platform-notice']);
+  });
+
+  it('leaves the jetty reachable but seals the gangway and sea beyond the gate', () => {
+    const c = BEACH_COAST;
+    expect(isPointBlocked(BEACH_FERRY_GATE.position, STARLIGHT_BEACH_MAP.colliders, 42)).toBe(
+      false,
+    );
+    expect(isPointBlocked({ x: c.gateX, y: 2530 }, STARLIGHT_BEACH_MAP.colliders, 42)).toBe(true);
+    expect(isPointBlocked({ x: c.jettyRight + 60, y: 2530 }, STARLIGHT_BEACH_MAP.colliders, 42)).toBe(
+      true,
+    );
+    expect(
+      findUnreachableTargets(STARLIGHT_BEACH_MAP, [
+        { id: 'ferry-gate', position: BEACH_FERRY_GATE.position },
+      ]),
+    ).toEqual([]);
+  });
+
+  it('preserves full speed on timber and platform, with a modest sand slowdown', () => {
+    for (const point of [
+      { x: 500, y: 1125 },
+      { x: 1580, y: 850 },
+      { x: BEACH_COAST.pierX, y: 2070 },
+      { x: 1460, y: 2650 },
+      BEACH_FERRY_GATE.position,
+      BEACH_TRANSPORT.station.position,
+    ]) {
+      expect(beachSurfaceSpeedAt(point)).toBe(1);
+    }
+    for (const point of [
+      { x: 500, y: 1360 },
+      { x: 900, y: 1400 },
+      { x: 2250, y: 1770 },
+    ]) {
+      expect(beachSurfaceSpeedAt(point)).toBe(0.9);
+    }
   });
 
   it('contains the four distinct Beach subareas required by WP9', () => {

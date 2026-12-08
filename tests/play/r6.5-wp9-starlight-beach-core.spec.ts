@@ -12,6 +12,8 @@ import {
   BEACH_CUP_DOOR,
   BEACH_CUP_HUB_LOCATION_ID,
   BEACH_CUP_LAYOUT,
+  BEACH_FERRY_GATE,
+  BEACH_STATION,
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_LOCATION_ID,
 } from '../../src/game/world/StarlightBeachMap';
@@ -45,7 +47,12 @@ interface BrowserDiagnosticsApi {
   arcadeSpriteMotion(
     sceneKey: string,
     objectName: string,
-  ): { x: number; y: number; speed: number } | null;
+  ): {
+    x: number;
+    y: number;
+    speed: number;
+    camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
+  } | null;
   startScene(sceneKey: string, data?: object): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
@@ -88,6 +95,15 @@ async function movePlayer(page: Page, sceneKey: string, x: number, y: number): P
     },
     { key: sceneKey, nextX: x, nextY: y },
   );
+}
+
+async function readBeachMotion(page: Page) {
+  return page.evaluate(() => {
+    const api = (
+      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    return api?.arcadeSpriteMotion('StarlightBeachScene', 'world-player-unicorn');
+  });
 }
 
 test('Starlight Beach boots as a playable first-class exploration region', async ({ page }) => {
@@ -182,7 +198,24 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
 
   const { station, pier, arcade } = BEACH_TRANSPORT;
   await waitForNamedObject(page, beach, `beach-landmark:${station.label}`);
-  await movePlayer(page, beach, station.position.x, station.position.y);
+  // Traverse the real ticket hall rather than teleporting onto the platform.
+  await movePlayer(page, beach, BEACH_STATION.centreX, 795);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await expect
+      .poll(async () => (await readBeachMotion(page))?.y, { intervals: [100] })
+      .toBeLessThan(395);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await page.keyboard.down('ArrowRight');
+  try {
+    await expect
+      .poll(async () => (await readBeachMotion(page))?.x, { intervals: [100] })
+      .toBeGreaterThan(station.position.x - 48);
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
   await focus('Station noticeboard');
   await expect
     .poll(guidance)
@@ -203,6 +236,21 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
   await movePlayer(page, beach, arcade.position.x, arcade.position.y);
   await focus('Starlight Arcade');
   await expect.poll(guidance).toContain('Starlight Arcade is coming soon!');
+
+  // Reach the jetty from the deck, then physically stop at the closed boarding gate.
+  await movePlayer(page, beach, BEACH_COAST.deckRight - 120, BEACH_FERRY_GATE.position.y);
+  await page.keyboard.down('ArrowRight');
+  try {
+    await expect
+      .poll(async () => (await readBeachMotion(page))?.x, { intervals: [100] })
+      .toBeGreaterThan(BEACH_FERRY_GATE.position.x - 15);
+    await page.waitForTimeout(500);
+    expect((await readBeachMotion(page))?.x).toBeLessThan(BEACH_COAST.gateX - 10);
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  await focus(BEACH_FERRY_GATE.label);
+  await expect.poll(guidance).toContain('The boat is not ready to sail yet');
   expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(beach);
 });
 
@@ -424,5 +472,76 @@ test('visible dunes, headland and deep sea stop real galloping movement', async 
       await page.keyboard.up(edge.key);
       await page.keyboard.up('Shift');
     }
+  }
+});
+
+test('Beach timber retains normal movement speed for manual and real ground clicks', async ({
+  page,
+}) => {
+  test.setTimeout(45_000);
+  const beach = 'StarlightBeachScene';
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+
+  for (const { y, speed } of [
+    { y: 1126, speed: 300 },
+    { y: 1360, speed: 270 },
+  ]) {
+    await movePlayer(page, beach, 420, y);
+    await page.keyboard.down('ArrowRight');
+    try {
+      await expect
+        .poll(
+          async () => {
+            const player = await readBeachMotion(page);
+            return !!player && player.x > 470 && Math.abs(player.speed - speed) < 8;
+          },
+          { intervals: [70], timeout: 5_000 },
+        )
+        .toBe(true);
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+
+    await movePlayer(page, beach, 420, y);
+    let previousCameraX = Number.NaN;
+    await expect
+      .poll(
+        async () => {
+          const player = await readBeachMotion(page);
+          if (!player) return false;
+          const stable = Math.abs(player.camera.worldX - previousCameraX) < 1;
+          previousCameraX = player.camera.worldX;
+          return stable && player.speed < 4;
+        },
+        { intervals: [150], timeout: 8_000 },
+      )
+      .toBe(true);
+    const player = await readBeachMotion(page);
+    const bounds = await page.locator('canvas').boundingBox();
+    if (!player || !bounds) throw new Error('Missing Beach player or canvas');
+    const { worldX, worldY, worldWidth, worldHeight } = player.camera;
+    await page.mouse.click(
+      bounds.x + ((760 - worldX) / worldWidth) * bounds.width,
+      bounds.y + ((y - worldY) / worldHeight) * bounds.height,
+    );
+    await expect
+      .poll(
+        async () => {
+          const current = await readBeachMotion(page);
+          return !!current && current.x > 465 && Math.abs(current.speed - speed) < 8;
+        },
+        { intervals: [35, 50], timeout: 5_000 },
+      )
+      .toBe(true);
+    await expect
+      .poll(
+        async () => {
+          const current = await readBeachMotion(page);
+          return !!current && Math.abs(current.x - 760) < 60 && current.speed < 4;
+        },
+        { intervals: [150], timeout: 8_000 },
+      )
+      .toBe(true);
   }
 });
