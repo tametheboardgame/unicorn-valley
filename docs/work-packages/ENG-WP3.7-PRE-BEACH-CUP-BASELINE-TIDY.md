@@ -1,7 +1,7 @@
 ---
 id: ENG-WP3.7
 title: Pre-Beach Cup baseline tidy-up
-status: in_progress
+status: complete
 autonomy: green
 depends_on: [R6.5-WP19-STARLIGHT-BEACH-FINAL-PASS]
 parallel_safe: false
@@ -26,3 +26,7 @@ Owner approved a small engineering and documentation pass on 8 December 2026 aft
 ## Qualification and stop point
 
 Keep exact-head protected full CI, all six Chromium shards, compatibility, immutable deployment smoke for the changed build and merge qualification. Record measured performance and the actual integration SHA at close-out. Local Git DNS remains unavailable; hosted validation is required. The next World package is RACE-WP3.2, with physical tablet replay and the wider progression audit still open.
+
+## Verified close-out (8 December 2026)
+
+**Latest integrated engineering checkpoint:** [PR #354](https://github.com/tametheboardgame/unicorn-valley/pull/354) merged at `eb444ed30ce727759100ad731932d12dddd3a966` at 18:16 GMT on 8 December 2026 after owner approval. [Exact-head CI #48101297864](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48101297864) passed on `dcc0f1eadb0d4a6c89634b1969b1e012efb1937a` after a bounded retry of Chromium 4/6 (Reduced Motion) and cancelled compatibility. All six shards, whole-game smoke, performance and Merge Gate passed. Startup 558.8 KiB gzip, 110 chunks (limits unchanged: 560 KiB/112). [Immutable smoke #48126007489](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48126007489) passed against the exact preview, artifact 16197057807. Cloudflare confirms [production deployment](https://a71bb5a3.unicorn-valley.pages.dev/) of the merge SHA. [Main CI #48128284629](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48128284629) was running at handoff. The [bounded tidy-up](docs/work-packages/ENG-WP3.7-PRE-BEACH-CUP-BASELINE-TIDY.md) is complete. Owner requested [automatic deployment smoke](docs/work-packages/ENG-WP3.8-AUTOMATIC-DEPLOYMENT-SMOKE.md) before starting the Beach Cup. The successful exact-head immutable smoke was manually dispatched; log confirms candidate `dcc0f1e`, URL `https://de3e7092.unicorn-valley.pages.dev/` and one passing startup/save/reload/Continue test. The next bounded engineering package is ENG-WP3.8, requested by the owner to automate that smoke without changing its assertions. No change to static-six or performance budgets.
