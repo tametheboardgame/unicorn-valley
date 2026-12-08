@@ -22,6 +22,7 @@ const LOCATION_TITLES: Readonly<Record<string, string>> = {
   RainbowRunEntryScene: 'Rainbow Run Race Hub',
   CrystalCupEntryScene: 'Crystal Cup Raceway',
   WoodsCupEntryScene: WOODS_CUP_HUB_TITLE,
+  BeachCupEntryScene: 'Starlight Beach Cup',
   WindmillLookoutScene: 'Windmill Lookout',
   CrystalBrookScene: 'Crystal Brook',
   CrystalGrottoScene: 'Crystal Grotto',

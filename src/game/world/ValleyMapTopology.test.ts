@@ -3,7 +3,7 @@ import { COTTAGE_INTERIOR_LOCATION_ID } from './CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID, CRYSTAL_BROOK_MAP } from './CrystalBrookMap';
 import { MOONFLOWER_GLADE_MAP } from './MoonflowerGladeMap';
 import { RAINBOW_MEADOW_LOCATION_ID, RAINBOW_MEADOW_MAP } from './RainbowMeadowMap';
-import { STARLIGHT_BEACH_LOCATION_ID } from './StarlightBeachMap';
+import { BEACH_CUP_HUB_LOCATION_ID, STARLIGHT_BEACH_LOCATION_ID } from './StarlightBeachMap';
 import {
   VALLEY_HOME_NODE_ID,
   VALLEY_MAP_CONNECTIONS,
@@ -25,6 +25,7 @@ describe('Valley map topology', () => {
       'Whispering Woods',
     );
     expect(getValleyMapNodeForLocation(STARLIGHT_BEACH_LOCATION_ID)?.label).toBe('Starlight Beach');
+    expect(getValleyMapNodeForLocation(BEACH_CUP_HUB_LOCATION_ID)?.label).toBe('Starlight Beach');
   });
 
   it('keeps implemented region travel physical while exposing real side branches', () => {

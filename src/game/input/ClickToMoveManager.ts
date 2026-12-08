@@ -104,7 +104,7 @@ const NAVIGATION_MAPS: Readonly<Record<string, TraversalMapDefinition>> = {
 };
 
 function navigationMapForScene(scene: Phaser.Scene): TraversalMapDefinition | undefined {
-  if (scene.scene.key === 'CrystalCupEntryScene') {
+  if (scene.scene.key === 'CrystalCupEntryScene' || scene.scene.key === 'BeachCupEntryScene') {
     return scene.data.get(CLICK_NAVIGATION_MAP_DATA_KEY) as TraversalMapDefinition | undefined;
   }
   if (scene.scene.key === 'RainbowRunEntryScene' && scene.data.get(RAINBOW_RUN_CLUBHOUSE_DATA)) {
