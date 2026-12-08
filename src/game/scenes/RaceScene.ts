@@ -97,6 +97,7 @@ import {
   stepRaceRun,
 } from '../racing/RaceRun';
 import { getRaceScenery } from '../racing/RaceScenery';
+import { createSurfBoard, drawSurfWave, positionSurfBoard, type SurfWaveVisual } from '../racing/SurfRaceArt';
 import { recordCupRace } from '../racing/RainbowCupPoints';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -154,6 +155,8 @@ export class RaceScene extends Phaser.Scene {
   private readonly npcRacerVisuals = new Map<string, NpcRacerVisual>();
   private exiting = false;
   private paintedRacers = false;
+  private readonly surfWaves: SurfWaveVisual[] = [];
+  private readonly surfBoards = new Map<Phaser.GameObjects.Sprite, Phaser.GameObjects.Graphics>();
 
   public constructor() {
     super('RaceScene');
@@ -189,6 +192,8 @@ export class RaceScene extends Phaser.Scene {
     this.collectableSprites.clear();
     this.npcRacerVisuals.clear();
     this.speedStreaks = [];
+    this.surfWaves.length = 0;
+    this.surfBoards.clear();
     this.exiting = false;
 
     this.createCourse();
@@ -212,6 +217,20 @@ export class RaceScene extends Phaser.Scene {
       .setDepth(raceRacerDepth(0));
     followUnicornNameTag(this.player, normaliseUnicornName(save?.profile.name ?? ''), 0xffdb84);
     this.createNpcRacers();
+    if (COURSE.surface === 'surf') {
+      this.surfBoards.set(this.player, createSurfBoard(this, 0xffc96b, 'surf-player-board'));
+      this.playerShadow.setVisible(false);
+      for (const definition of RAINBOW_RUN_NPC_RACERS) {
+        const visual = this.npcRacerVisuals.get(definition.id);
+        if (visual) {
+          this.surfBoards.set(
+            visual.sprite,
+            createSurfBoard(this, definition.tint, `surf-board:${definition.id}`),
+          );
+        }
+      }
+      this.updateSurfPresentation();
+    }
 
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
@@ -259,6 +278,8 @@ export class RaceScene extends Phaser.Scene {
       this.speedStreaks = [];
       this.collectableSprites.clear();
       this.npcRacerVisuals.clear();
+      this.surfWaves.length = 0;
+      this.surfBoards.clear();
     });
   }
 
@@ -277,6 +298,7 @@ export class RaceScene extends Phaser.Scene {
     if (!this.raceStarted && !this.updateCountdown(delta)) {
       this.updatePlayerPresentation(time);
       this.updateNpcRacerPresentation(time);
+      this.updateSurfPresentation();
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
       return;
     }
@@ -320,6 +342,7 @@ export class RaceScene extends Phaser.Scene {
 
     this.updatePlayerPresentation(time);
     this.updateNpcRacerPresentation(time);
+    this.updateSurfPresentation();
     this.handleRaceEvents(result.events);
     updateRaceSpeedStreaks(
       this.speedStreaks,
@@ -446,7 +469,7 @@ export class RaceScene extends Phaser.Scene {
         this.player,
         PLAYER_TEXTURE_KEY,
         this.runState,
-        this.raceStarted,
+        this.raceStarted && COURSE.surface !== 'surf',
         this.elapsedMs,
       )
     ) {
@@ -454,6 +477,8 @@ export class RaceScene extends Phaser.Scene {
       if (this.runState.stumbleRemaining > 0) {
         this.player.setAngle(Math.sin(time * 0.09) * 10);
         this.player.setDisplaySize(width - 4, height - 4);
+      } else if (movement.grounded && COURSE.surface === 'surf') {
+        this.player.setAngle(0).setDisplaySize(width, height);
       } else if (movement.grounded) {
         const stride = Math.sin(time * 0.03);
         const speedLean = this.speedBurstRemainingMs > 0 ? -3.2 : -0.8;
@@ -527,6 +552,8 @@ export class RaceScene extends Phaser.Scene {
         angle = Math.sin(time * 0.085 + index) * 9;
         width -= 4;
         height -= 4;
+      } else if (movement.grounded && COURSE.surface === 'surf') {
+        angle = 0;
       } else if (movement.grounded) {
         angle = stride * 2.4 - 0.6;
         width += Math.abs(stride) * 3;
@@ -538,7 +565,8 @@ export class RaceScene extends Phaser.Scene {
       if (this.paintedRacers) {
         const texture = getUnicornProductionTextureKey(
           paintedRacerKey(racer.id),
-          !this.raceStarted || movement.finished || racer.run.stumbleRemaining > 0
+          !this.raceStarted || movement.finished || racer.run.stumbleRemaining > 0 ||
+          (COURSE.surface === 'surf' && movement.grounded)
             ? 'idle'
             : !movement.grounded
               ? 'celebrate'
@@ -550,7 +578,7 @@ export class RaceScene extends Phaser.Scene {
         if (movement.grounded) angle = 0;
       } else if (racer.id === NOVA_RACER_ID) {
         const pose =
-          !this.raceStarted || movement.finished
+          !this.raceStarted || movement.finished || (COURSE.surface === 'surf' && movement.grounded)
             ? 'idle'
             : movement.grounded && stride < 0
               ? 'gallop-b'
@@ -566,6 +594,15 @@ export class RaceScene extends Phaser.Scene {
         x,
         y - visual.sprite.displayHeight * visual.sprite.originY - 4,
       );
+    }
+  }
+
+  private updateSurfPresentation(): void {
+    for (const wave of this.surfWaves) {
+      drawSurfWave(wave, this.runState.surfElapsedSeconds ?? 0);
+    }
+    for (const [sprite, board] of this.surfBoards) {
+      positionSurfBoard(board, sprite);
     }
   }
 
@@ -631,7 +668,7 @@ export class RaceScene extends Phaser.Scene {
         COURSE_GROUND_Y + 57,
         COURSE_WORLD_WIDTH,
         6,
-        0xb89b69,
+        COURSE.surface === 'surf' ? 0x9af5eb : 0xb89b69,
         0.62,
       )
       .setDepth(5);
@@ -643,7 +680,11 @@ export class RaceScene extends Phaser.Scene {
           COURSE_GROUND_Y + 28 + (index % 2) * 12,
           76,
           8,
-          index % 2 === 0 ? 0xf1d69b : 0xc9ab73,
+          COURSE.surface === 'surf'
+            ? 0xc3f9f7
+            : index % 2 === 0
+              ? 0xf1d69b
+              : 0xc9ab73,
           0.56,
         )
         .setDepth(5);
@@ -768,6 +809,16 @@ export class RaceScene extends Phaser.Scene {
 
   private createObstacle(obstacle: RaceObstacleDefinition): void {
     const x = COURSE_START_X + obstacle.progress;
+    if (obstacle.kind === 'wave') {
+      const visual = {
+        obstacle,
+        art: this.add.graphics({ x, y: COURSE_GROUND_Y }).setDepth(17).setName(obstacle.id),
+      };
+      this.surfWaves.push(visual);
+      drawSurfWave(visual, 0);
+      createRaceJumpMarker(this, x - 55, COURSE_GROUND_Y - obstacle.clearanceHeight - 55);
+      return;
+    }
     this.add.ellipse(x, COURSE_GROUND_Y + 7, obstacle.width + 44, 22, 0x554b42, 0.25).setDepth(14);
 
     if (obstacle.kind === 'log') {

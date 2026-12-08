@@ -10,10 +10,11 @@ import {
   SHORELINE_SURGE_RACE_COURSE,
 } from './R65RaceCourses';
 import { RACE_COURSE_LENGTH } from './RaceMovement';
+import type { SurfWaveProfile } from './SurfWave';
 
 export { MOONCAP_TRAIL_RACE_COURSE, PETAL_PARADE_RACE_COURSE, SHORELINE_SURGE_RACE_COURSE };
 
-export type RaceObstacleKind = 'log' | 'flower-hurdle' | 'crystal-hurdle';
+export type RaceObstacleKind = 'log' | 'flower-hurdle' | 'crystal-hurdle' | 'wave';
 
 export interface RaceObstacleDefinition {
   id: string;
@@ -22,6 +23,7 @@ export interface RaceObstacleDefinition {
   progress: number;
   width: number;
   clearanceHeight: number;
+  waveProfile?: SurfWaveProfile;
 }
 
 export interface RaceBoostZoneDefinition {
@@ -44,6 +46,7 @@ export interface RaceCourseDefinition {
   id: string;
   name: string;
   length: number;
+  surface?: 'surf';
   obstacles: readonly RaceObstacleDefinition[];
   boostZones: readonly RaceBoostZoneDefinition[];
   collectables: readonly RaceCollectableDefinition[];
@@ -389,6 +392,22 @@ export function validateRaceCourse(course: RaceCourseDefinition): string[] {
     }
     if (obstacle.width <= 0 || obstacle.clearanceHeight <= 0) {
       issues.push(`Obstacle ${obstacle.id} must have positive dimensions.`);
+    }
+    if (obstacle.kind === 'wave') {
+      const profile = obstacle.waveProfile;
+      if (
+        course.surface !== 'surf' ||
+        !profile ||
+        !Object.values(profile).every(Number.isFinite) ||
+        profile.minHeight < 0 ||
+        profile.maxHeight <= profile.minHeight ||
+        profile.periodSeconds <= 0 ||
+        profile.maxHeight !== obstacle.clearanceHeight
+      ) {
+        issues.push(`Wave ${obstacle.id} has an invalid surf profile.`);
+      }
+    } else if (obstacle.waveProfile) {
+      issues.push(`Non-wave obstacle ${obstacle.id} cannot have a surf profile.`);
     }
   }
 

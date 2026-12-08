@@ -11,6 +11,7 @@ import {
   type RaceMovementState,
 } from './RaceMovement';
 import { getRaceShortcut, type RaceShortcutDefinition } from './RaceShortcut';
+import { sampleSurfWaveHeight } from './SurfWave';
 
 export const RACE_SLOWDOWN_SECONDS = 0.85;
 export const RACE_STUMBLE_SECONDS = 0.32;
@@ -30,6 +31,7 @@ export interface RaceRunState {
   slowdownRemaining: number;
   stumbleRemaining: number;
   forwardControlMultiplier: number;
+  surfElapsedSeconds?: number;
 }
 
 export type RaceRunEvent =
@@ -115,6 +117,8 @@ export function stepRaceRun(
   }
 
   const frameSeconds = Math.max(0, Math.min(deltaSeconds, RACE_MAX_FRAME_SECONDS));
+  const surfElapsedSeconds =
+    course.surface === 'surf' ? (state.surfElapsedSeconds ?? 0) + frameSeconds : undefined;
   let slowdownRemaining = countdown(state.slowdownRemaining, frameSeconds);
   let stumbleRemaining = countdown(state.stumbleRemaining, frameSeconds);
   const boostAtStart = getBoostZoneAtProgress(course, state.movement.progress);
@@ -180,7 +184,11 @@ export function stepRaceRun(
       continue;
     }
 
-    if (playerHeight + obstacleClearanceAllowance < obstacle.clearanceHeight) {
+    const clearanceHeight =
+      obstacle.kind === 'wave' && obstacle.waveProfile
+        ? sampleSurfWaveHeight(obstacle.waveProfile, surfElapsedSeconds ?? 0)
+        : obstacle.clearanceHeight;
+    if (playerHeight + obstacleClearanceAllowance < clearanceHeight) {
       hitObstacleIds.add(obstacle.id);
       slowdownRemaining = RACE_SLOWDOWN_SECONDS;
       stumbleRemaining = RACE_STUMBLE_SECONDS;
@@ -228,6 +236,7 @@ export function stepRaceRun(
       slowdownRemaining,
       stumbleRemaining,
       forwardControlMultiplier: controlSpeedMultiplier,
+      ...(surfElapsedSeconds === undefined ? {} : { surfElapsedSeconds }),
     },
     events,
   };

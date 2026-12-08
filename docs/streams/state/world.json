@@ -8,5 +8,5 @@
   "prNumber": 371,
   "baseMainSha": "aa6574c74723bca49281b605c396090046ab878c",
   "updatedOn": "2026-12-08",
-  "note": "Owner-approved two land and two surfing races, no trail, sand sculpture trophy. Initial authored course data and deterministic crest-height unit contracts committed; next wire shared simulation/visuals, four gates, Cup scoring, trophy, save/return and catalogue. Not playable yet. Automation #370 merged; production deployment verified, automatic production smoke and post-merge CI are separate."
+  "note": "Surfing mechanic slice: shared race simulation and moving crest rendering, board presentation, clamped-clock/clearance contracts; new event IDs deliberately unregistered until hub, score, catalogue and rewards are wired. RACE-WP3.2 active; no final preview yet."
 }

@@ -6,33 +6,24 @@ export const STAR_DUNES_DASH_RACE_ID = 'race-course:starlight-beach-star-dunes-d
 export const TIDE_POOL_SURF_RACE_ID = 'race-course:starlight-beach-tide-pool-surf' as const;
 export const MOONLIT_POINT_SURF_RACE_ID = 'race-course:starlight-beach-moonlit-point-surf' as const;
 
-/** A wave crest rises and falls continuously on the shared simulation clock. */
-export interface SurfWaveProfile {
-  minHeight: number;
-  maxHeight: number;
-  periodSeconds: number;
-  phaseSeconds: number;
-}
+import { type SurfWaveProfile, sampleSurfWaveHeight } from './SurfWave';
+
+export { sampleSurfWaveHeight };
 
 export interface SurfWaveObstacle {
   id: string;
+  kind: 'wave';
   label: string;
   progress: number;
   width: number;
-  profile: SurfWaveProfile;
+  clearanceHeight: number;
+  waveProfile: SurfWaveProfile;
 }
 
-export type BeachSurfCourseDefinition = Omit<RaceCourseDefinition, 'obstacles'> & {
+export type BeachSurfCourseDefinition = RaceCourseDefinition & {
   surface: 'surf';
-  waves: readonly SurfWaveObstacle[];
+  obstacles: readonly SurfWaveObstacle[];
 };
-
-/** The same height must drive clearance and rendered crest position. */
-export function sampleSurfWaveHeight(profile: SurfWaveProfile, elapsedSeconds: number): number {
-  const phase = ((elapsedSeconds + profile.phaseSeconds) / profile.periodSeconds) * 2 * Math.PI;
-  const fraction = (1 - Math.cos(phase)) / 2;
-  return profile.minHeight + (profile.maxHeight - profile.minHeight) * fraction;
-}
 
 function wave(
   id: string,
@@ -45,10 +36,12 @@ function wave(
 ): SurfWaveObstacle {
   return {
     id,
+    kind: 'wave',
     label: 'Rolling wave',
     progress,
     width,
-    profile: { minHeight, maxHeight, periodSeconds, phaseSeconds },
+    clearanceHeight: maxHeight,
+    waveProfile: { minHeight, maxHeight, periodSeconds, phaseSeconds },
   };
 }
 
@@ -157,7 +150,7 @@ export const TIDE_POOL_SURF_RACE_COURSE = {
   name: 'Tide Pool Surf',
   surface: 'surf',
   length: RACE_COURSE_LENGTH,
-  waves: [
+  obstacles: [
     wave('wave:tide-pool-first', 700, 100, 18, 70, 3.8, 0),
     wave('wave:tide-pool-second', 1450, 110, 24, 80, 3.4, 0.8),
     wave('wave:tide-pool-third', 2220, 116, 22, 82, 3.6, 1.6),
@@ -209,7 +202,7 @@ export const MOONLIT_POINT_SURF_RACE_COURSE = {
   name: 'Moonlit Point Surf',
   surface: 'surf',
   length: RACE_COURSE_LENGTH,
-  waves: [
+  obstacles: [
     wave('wave:moonlit-point-first', 560, 110, 24, 86, 3.1, 0.5),
     wave('wave:moonlit-point-second', 1210, 116, 28, 94, 2.8, 1.2),
     wave('wave:moonlit-point-third', 1920, 120, 30, 100, 3.0, 2.0),
