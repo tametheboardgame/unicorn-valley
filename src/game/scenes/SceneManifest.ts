@@ -86,6 +86,13 @@ export const SCENE_MANIFEST = [
     'feature',
     async () => (await import('./RegionalRacewayScenes')).WoodsCupEntryScene,
   ),
+  runtime(
+    'BeachCupEntryScene',
+    'exploration',
+    'on-demand',
+    'feature',
+    async () => (await import('./RegionalRacewayScenes')).BeachCupEntryScene,
+  ),
   startup('NovaTutorialRaceScene', 'race'),
   startup('RaceScene', 'race'),
   runtime(

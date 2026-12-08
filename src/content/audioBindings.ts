@@ -94,6 +94,7 @@ export const SCENE_MUSIC_CONTEXT: Readonly<Record<string, MusicContextId>> = {
   FireflyGroveScene: 'woods-nook-grove',
   FireflyLanternScene: 'woods-nook-grove',
   StarlightBeachScene: 'beach',
+  BeachCupEntryScene: 'beach',
   RainbowRunEntryScene: 'meadow',
   CrystalCupEntryScene: 'brook-grotto',
   RaceScene: 'race',

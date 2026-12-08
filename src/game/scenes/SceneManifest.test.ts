@@ -53,13 +53,16 @@ describe('SCENE_MANIFEST', () => {
     expect(SCENE_MANIFEST.map((entry) => entry.key).sort()).toEqual([...SCENE_KEYS].sort());
   });
 
-  it.each(['CrystalCupEntryScene', 'WoodsCupEntryScene'])('lazy loads the %s hub', (key) => {
-    expect(SCENE_MANIFEST.find((entry) => entry.key === key)).toMatchObject({
-      category: 'exploration',
-      loadBoundary: 'on-demand',
-      registrationOwner: 'feature',
-    });
-  });
+  it.each(['CrystalCupEntryScene', 'WoodsCupEntryScene', 'BeachCupEntryScene'])(
+    'lazy loads the %s hub',
+    (key) => {
+      expect(SCENE_MANIFEST.find((entry) => entry.key === key)).toMatchObject({
+        category: 'exploration',
+        loadBoundary: 'on-demand',
+        registrationOwner: 'feature',
+      });
+    },
+  );
 
   it('keeps Just Games behind the on-demand feature boundary', () => {
     expect(SCENE_MANIFEST.find((entry) => entry.key === 'JustGamesScene')).toMatchObject({

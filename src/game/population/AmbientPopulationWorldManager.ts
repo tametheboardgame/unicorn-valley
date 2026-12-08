@@ -1,7 +1,9 @@
 import Phaser from 'phaser';
 import { PICNIC_READY_FLAG } from '../../content/r4PicnicEvent';
+import { STARLIGHT_FERRY_ADVANCE_FARE } from '../../content/r65StarlightBeach';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
+import { StarlightFerryTicketService } from '../economy/StarlightFerryTicketService';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { isJustGamesOpen } from '../minigames/MiniGameSession';
@@ -498,8 +500,70 @@ export class AmbientPopulationWorldManager {
         : chooseTalkLine(lines, runtime.interactionCount);
     runtime.interactionCount += 1;
     state.activeResidentId = runtime.resident.id;
-    this.showResidentConversation(state, runtime, line);
+    if (
+      runtime.resident.id === 'resident:marina' &&
+      state.scene.scene.key === 'StarlightBeachScene'
+    ) {
+      this.showFerryTicketConversation(state, runtime);
+    } else {
+      this.showResidentConversation(state, runtime, line);
+    }
     this.publishTargets(state);
+  }
+
+  private showFerryTicketConversation(
+    state: ScenePopulationRuntime,
+    runtime: ResidentRuntime,
+  ): void {
+    const service = new StarlightFerryTicketService(getBrowserSaveService());
+    const status = service.getStatus();
+    if (status === 'already-owned') {
+      this.showResidentConversation(
+        state,
+        runtime,
+        'You already have your advance ticket! Keep it safe until the ferry is ready to sail.',
+      );
+      return;
+    }
+    if (status === 'unavailable') {
+      this.showResidentConversation(
+        state,
+        runtime,
+        'I cannot check your ticket right now. Try again later.',
+      );
+      return;
+    }
+
+    // Enter/Space selects the first choice; declining must always be the default.
+    getWorldConversationPresenter().startChoice(
+      state.scene,
+      runtime.resident.id,
+      runtime.resident.name,
+      `The boat is not ready to go yet, but you can buy one advance ticket for ${STARLIGHT_FERRY_ADVANCE_FARE} sparkles. Keep it until we sail!`,
+      [
+        { id: 'not-now', label: 'Not now' },
+        { id: 'buy-advance-ticket', label: `Buy for ${STARLIGHT_FERRY_ADVANCE_FARE} sparkles` },
+      ],
+      {
+        onClose: () => this.closeResidentConversation(state),
+        onChoice: (choiceId) => {
+          if (choiceId !== 'buy-advance-ticket') {
+            this.closeResidentConversation(state);
+            return;
+          }
+
+          const result = service.purchase();
+          const messages = {
+            purchased: 'Here is your ticket! It is safe in your bag. See you when the ferry opens!',
+            'already-owned': 'You already have your advance ticket. You only need one!',
+            'insufficient-funds': `You need ${STARLIGHT_FERRY_ADVANCE_FARE} sparkles for a ticket. No worries, enjoy the beach!`,
+            'persistence-failed':
+              'I could not save your ticket. No sparkles were spent. Try again later.',
+          } as const;
+          this.showResidentConversation(state, runtime, messages[result]);
+        },
+      },
+    );
   }
 
   private showResidentConversation(

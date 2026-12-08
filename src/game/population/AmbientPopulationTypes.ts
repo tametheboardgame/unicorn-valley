@@ -26,7 +26,13 @@ export type SupportingResidentId =
   | 'resident:sunny'
   | 'resident:daisy'
   | 'resident:facet'
-  | 'resident:glint';
+  | 'resident:glint'
+  | 'resident:marina'
+  | 'resident:copper'
+  | 'resident:sandy'
+  | 'resident:splash'
+  | 'resident:sundae'
+  | 'resident:seaglass';
 
 export type ResidentBehaviourMode =
   | 'local-wander'

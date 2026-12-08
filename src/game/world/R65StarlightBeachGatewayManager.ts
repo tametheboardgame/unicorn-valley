@@ -7,11 +7,16 @@ import { ensureStarlightBeachScene } from '../scenes/StarlightBeachSceneRegistra
 import { shouldActivateWalkThroughGateway } from './RegionGatewayRules';
 import {
   setStarlightBeachPlayerSpawn,
+  STARLIGHT_BEACH_ENTRANCE,
   STARLIGHT_BEACH_LOCATION_ID,
-  STARLIGHT_BEACH_MAP,
-} from './StarlightBeachMap';
+} from './StarlightBeachLocation';
 import { setWorldArrivalFacing } from './WorldArrivalState';
-import { setWhisperingWoodsPlayerSpawn, WHISPERING_WOODS_LOCATION_ID } from './WhisperingWoodsMap';
+import {
+  setWhisperingWoodsPlayerSpawn,
+  WHISPERING_WOODS_LOCATION_ID,
+  WOODS_BEACH_PASSAGE,
+} from './WhisperingWoodsMap';
+import { worldDepthForY } from './WorldDepth';
 import { WORLD_PLAYER_NAME } from './WorldTraversalPolishManager';
 
 interface BeachGatewayDefinition {
@@ -24,7 +29,6 @@ interface BeachGatewayDefinition {
   destinationSpawn: { x: number; y: number };
   destinationFacing: PlayerFacing;
   accent: number;
-  icon: string;
 }
 
 interface BeachGatewayState {
@@ -35,34 +39,28 @@ interface BeachGatewayState {
   insideWalkThrough: boolean;
 }
 
-const WOODS_BEACH_GATE_POSITION = { x: 3180, y: 1690 } as const;
-const WOODS_BEACH_RETURN_POSITION = { x: 2940, y: 1690 } as const;
-const BEACH_ENTRANCE = STARLIGHT_BEACH_MAP.entrances[0];
-
 const BEACH_GATEWAYS: readonly BeachGatewayDefinition[] = [
   {
     id: 'gateway:whispering-woods-starlight-beach',
     sceneKey: 'WhisperingWoodsScene',
     label: 'Starlight Beach',
-    position: WOODS_BEACH_GATE_POSITION,
+    position: WOODS_BEACH_PASSAGE.threshold,
     destinationSceneKey: 'StarlightBeachScene',
     destinationLocationId: STARLIGHT_BEACH_LOCATION_ID,
-    destinationSpawn: BEACH_ENTRANCE.approach,
+    destinationSpawn: STARLIGHT_BEACH_ENTRANCE.approach,
     destinationFacing: 'right',
     accent: 0xf2c97d,
-    icon: '🏖️',
   },
   {
     id: 'gateway:starlight-beach-whispering-woods',
     sceneKey: 'StarlightBeachScene',
     label: 'Whispering Woods',
-    position: BEACH_ENTRANCE.position,
+    position: STARLIGHT_BEACH_ENTRANCE.position,
     destinationSceneKey: 'WhisperingWoodsScene',
     destinationLocationId: WHISPERING_WOODS_LOCATION_ID,
-    destinationSpawn: WOODS_BEACH_RETURN_POSITION,
+    destinationSpawn: WOODS_BEACH_PASSAGE.returnPoint,
     destinationFacing: 'left',
     accent: 0x75a97a,
-    icon: '🌲',
   },
 ];
 
@@ -127,59 +125,67 @@ export class R65StarlightBeachGatewayManager {
     }
 
     this.clearState(definition.id);
-    const glow = scene.add.circle(0, 0, 78, definition.accent, 0.16);
-    const arch = scene.add
-      .rectangle(0, 0, 112, 188, 0xfff4d5, 0.92)
-      .setStrokeStyle(7, definition.accent, 0.95);
-    const opening = scene.add.rectangle(0, 16, 72, 132, 0x6ea8a3, 0.78);
-    const icon = scene.add
-      .text(0, -58, definition.icon, {
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '34px',
-      })
-      .setOrigin(0.5);
-    const sign = scene.add
-      .text(0, 118, definition.label, {
-        color: '#5a5767',
+    // This is a physical open trail, not a portal. The walkway runs to the edge;
+    // paired driftwood lanterns and a mounted directional sign identify the route.
+    const leftwards = definition.destinationFacing === 'left';
+    const side = leftwards ? 1 : -1;
+    const art = scene.add.graphics();
+    for (const y of [-102, 102]) {
+      art.fillStyle(0x40392e, 0.2).fillEllipse(5, y + 8, 58, 22);
+      art.fillStyle(0x624d3d).fillRoundedRect(-12, y - 65, 24, 72, 7);
+      art.fillStyle(0xb49062).fillRoundedRect(-8, y - 61, 16, 64, 5);
+      art.lineStyle(2, 0x866446).lineBetween(-4, y - 45, -4, y - 8);
+      art.fillStyle(0xd6bd8c).fillRoundedRect(-17, y - 58, 34, 9, 3);
+      art.fillStyle(0x4a6560).fillRoundedRect(-16, y - 95, 32, 39, 6);
+      art.fillStyle(0xffd991).fillRoundedRect(-11, y - 89, 22, 26, 4);
+      art.fillStyle(0xfff0be).fillRoundedRect(-6, y - 86, 9, 18, 3);
+      art.fillStyle(0x49635f).fillTriangle(-21, y - 93, 0, y - 110, 21, y - 93);
+      art.fillStyle(definition.accent).fillCircle(0, y - 105, 4);
+    }
+
+    const signX = side * 112;
+    const signY = -142;
+    const label = scene.add
+      .text(signX, signY - 9, definition.label, {
         fontFamily: 'system-ui, sans-serif',
         fontSize: '18px',
         fontStyle: 'bold',
-        backgroundColor: '#fff9e8e8',
-        padding: { x: 10, y: 5 },
+        color: '#fff2cf',
       })
+      .setName(`${definition.id}:sign`)
       .setOrigin(0.5);
     const prompt = scene.add
-      .text(0, 158, `Walk through to ${definition.label} →`, {
-        color: '#5a5767',
+      .text(signX, signY + 12, leftwards ? '← Walk through' : 'Walk through →', {
         fontFamily: 'system-ui, sans-serif',
-        fontSize: '16px',
+        fontSize: '13px',
         fontStyle: 'bold',
-        backgroundColor: '#fff9eef0',
-        padding: { x: 9, y: 5 },
+        color: '#ffe6a9',
       })
+      .setName(`${definition.id}:prompt`)
       .setOrigin(0.5)
       .setVisible(false);
-    const container = scene.add
-      .container(definition.position.x, definition.position.y, [
-        glow,
-        arch,
-        opening,
-        icon,
-        sign,
-        prompt,
-      ])
-      .setName(definition.id)
-      .setDepth(17);
 
-    scene.tweens.add({
-      targets: glow,
-      alpha: { from: 0.12, to: 0.32 },
-      scale: { from: 0.94, to: 1.1 },
-      duration: 1100,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.InOut',
-    });
+    const width = Math.max(206, label.width + 35);
+    const height = 53;
+    const left = signX - width / 2;
+    const top = signY - height / 2;
+    for (const x of [left + 21, left + width - 21]) {
+      art.fillStyle(0x5e493b).fillRoundedRect(x - 6, signY, 12, 65, 3);
+      art.fillStyle(0xc5a379).fillRect(x - 3, signY, 4, 65);
+    }
+    art.fillStyle(0x453d3a, 0.3).fillRoundedRect(left + 3, top + 4, width, height, 7);
+    art.fillStyle(0xe5c79a).fillRoundedRect(left, top, width, height, 7);
+    art.fillStyle(0x416a62).fillRoundedRect(left + 4, top + 4, width - 8, height - 8, 5);
+    art
+      .lineStyle(1, 0xffe4b3, 0.8)
+      .strokeRoundedRect(left + 7, top + 7, width - 14, height - 14, 3);
+    art.fillStyle(definition.accent).fillCircle(left + 12, signY, 3);
+    art.fillCircle(left + width - 12, signY, 3);
+
+    const container = scene.add
+      .container(definition.position.x, definition.position.y, [art, label, prompt])
+      .setName(definition.id)
+      .setDepth(worldDepthForY(definition.position.y + 104, 0.5));
 
     const state: BeachGatewayState = {
       scene,

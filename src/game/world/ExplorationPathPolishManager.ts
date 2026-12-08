@@ -118,15 +118,6 @@ const PATHS: Readonly<Partial<Record<string, readonly Stroke[]>>> = {
       depth: 2.43,
     },
   ],
-  StarlightBeachScene: [
-    {
-      points: EXPLORATION_MAIN_ROUTES.StarlightBeachScene,
-      width: 104,
-      colour: 0xe7c789,
-      alpha: 0.9,
-      depth: 3.08,
-    },
-  ],
 };
 
 function drawRoundedStroke(scene: Phaser.Scene, stroke: Stroke): void {

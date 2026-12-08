@@ -20,7 +20,6 @@ import { getEnvironmentProductionPresentationManager } from '../visual/Environme
 import { getUiProductionPresentationManager } from '../visual/UiProductionPresentationManager';
 import { getVisualTighteningManager } from '../visual/VisualTighteningManager';
 import { getR5RegionGatewayManager } from '../world/R5RegionGatewayManager';
-import { getR65StarlightBeachGatewayManager } from '../world/R65StarlightBeachGatewayManager';
 import { getWorldOcclusionManager } from '../world/WorldOcclusionManager';
 import { getWorldTraversalPolishManager } from '../world/WorldTraversalPolishManager';
 import { ensureSceneRegistered } from './SceneManifest';
@@ -75,7 +74,6 @@ export class BootScene extends Phaser.Scene {
     getUiProductionPresentationManager(this.sys.game);
     getCreatorDelightPresentationManager(this.sys.game);
     getR5RegionGatewayManager(this.sys.game);
-    getR65StarlightBeachGatewayManager(this.sys.game);
     getRacePlayerControlManager(this.sys.game);
     getRacePlaytestRecoveryManager(this.sys.game);
 

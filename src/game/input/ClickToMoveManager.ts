@@ -13,7 +13,6 @@ import {
   RAINBOW_RUN_CLUBHOUSE_MAP,
   RAINBOW_RUN_HUB_MAP,
 } from '../world/RainbowRunHubMap';
-import { STARLIGHT_BEACH_MAP } from '../world/StarlightBeachMap';
 import { SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
 import {
   getVillageInteriorMap,
@@ -94,7 +93,6 @@ const NAVIGATION_MAPS: Readonly<Record<string, TraversalMapDefinition>> = {
   CrystalBrookScene: CRYSTAL_BROOK_MAP,
   WhisperingWoodsScene: WHISPERING_WOODS_MAP,
   WoodsCupEntryScene: WOODS_CUP_HUB_MAP,
-  StarlightBeachScene: STARLIGHT_BEACH_MAP,
   CottageInteriorScene: COTTAGE_INTERIOR_MAP,
   MoonflowerPatchScene: PATCH_NAVIGATION_MAP,
   HollowTreeNookScene: HOLLOW_TREE_NOOK_NAVIGATION_MAP,
@@ -104,7 +102,11 @@ const NAVIGATION_MAPS: Readonly<Record<string, TraversalMapDefinition>> = {
 };
 
 function navigationMapForScene(scene: Phaser.Scene): TraversalMapDefinition | undefined {
-  if (scene.scene.key === 'CrystalCupEntryScene') {
+  if (
+    scene.scene.key === 'CrystalCupEntryScene' ||
+    scene.scene.key === 'BeachCupEntryScene' ||
+    scene.scene.key === 'StarlightBeachScene'
+  ) {
     return scene.data.get(CLICK_NAVIGATION_MAP_DATA_KEY) as TraversalMapDefinition | undefined;
   }
   if (scene.scene.key === 'RainbowRunEntryScene' && scene.data.get(RAINBOW_RUN_CLUBHOUSE_DATA)) {

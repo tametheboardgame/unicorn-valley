@@ -27,6 +27,13 @@ export const WAVE_FAN_SHELL_ITEM_ID = 'item:starlight-shell-wave-fan' as const;
 export const SHELL_STORY_CARD_ITEM_ID = 'item:starlight-shell-story-card' as const;
 export const STAR_KITE_ROUTE_CARD_ITEM_ID = 'item:star-kite-route-card' as const;
 export const STARLIGHT_SHELL_RIBBON_ITEM_ID = 'item:starlight-shell-ribbon' as const;
+export const STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID =
+  'item:starlight-ferry-advance-ticket' as const;
+export const STARLIGHT_FERRY_ADVANCE_TICKET_PURCHASED_FLAG =
+  'flag:starlight-ferry-advance-ticket-purchased' as const;
+export const STARLIGHT_FERRY_ADVANCE_FARE = 5;
+// Reserved for the later ferry opening work package; never advertised in pre-sale dialogue.
+export const STARLIGHT_FERRY_STANDARD_FARE = 50;
 
 export const CORAL_CHARACTER_ID = 'character:coral' as const;
 export const SKIPPER_CHARACTER_ID = 'character:skipper' as const;
@@ -93,6 +100,13 @@ export const R65_STARLIGHT_BEACH_ITEMS = [
       'Skipper marked the wind clues that trace a playful route from the dunes to Moonlit Point.',
     category: 'reward',
     icon: '🪁',
+  },
+  {
+    id: STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID,
+    name: 'Starlight Ferry Advance Ticket',
+    description: 'One ticket for a future voyage on Starlight Ferry. Keep it safe until she sails!',
+    category: 'collectable',
+    icon: '🎟️',
   },
   {
     id: STARLIGHT_SHELL_RIBBON_ITEM_ID,

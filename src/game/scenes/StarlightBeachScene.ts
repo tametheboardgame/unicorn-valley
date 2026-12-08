@@ -5,10 +5,12 @@ import type { DiscoveryId } from '../../content/contentTypes';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { DiscoveryService } from '../discovery/DiscoveryService';
+import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { InventoryService } from '../inventory/InventoryService';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
@@ -16,8 +18,25 @@ import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRende
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import { STARLIGHT_BEACH_LOCATION_ID, STARLIGHT_BEACH_MAP } from '../world/StarlightBeachMap';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import {
+  createBeachBoardwalkArt,
+  createBeachLandmarkSigns,
+  createBeachCoastalArt,
+  createBeachTransportArt,
+  beachSurfaceSpeedAt,
+  isInBeachStationPassage,
+} from '../world/BeachTransportArt';
+import {
+  BEACH_CUP_DOOR,
+  BEACH_CUP_HUB_TITLE,
+  BEACH_FERRY_GATE,
+  BEACH_TRANSPORT,
+  STARLIGHT_BEACH_LOCATION_ID,
+  STARLIGHT_BEACH_MAP,
+} from '../world/StarlightBeachMap';
 import { worldDepthForY } from '../world/WorldDepth';
+import { ensureSceneRegistered } from './SceneManifest';
 
 const COLLISION_TEXTURE_KEY = 'starlight-beach-collision-pixel';
 const PLAYER_TEXTURE_KEY = 'player-unicorn-starlight-beach';
@@ -25,6 +44,8 @@ const BEACH_AUDIO_SCENE_KEY = 'CrystalBrookScene';
 
 export class StarlightBeachScene extends Phaser.Scene {
   private readonly audio = getVerticalSliceAudio();
+  private openingRaceHub = false;
+  private stationRoof: Phaser.GameObjects.Graphics | null = null;
   private inputController: InputController | null = null;
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
@@ -59,6 +80,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     const appearance = parseUnicornAppearance(save.profile.appearance);
     createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
     const map = STARLIGHT_BEACH_MAP;
+    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
     this.physics.world.setBounds(
       map.margin,
       map.margin,
@@ -83,6 +105,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     }
 
     this.createDiscoveryMarkers();
+    this.createTransportTargets();
     this.createHud();
     this.cameras.main.setBackgroundColor('#9ed9e5');
     this.cameras.main.setBounds(0, 0, map.width, map.height);
@@ -117,36 +140,24 @@ export class StarlightBeachScene extends Phaser.Scene {
         DEFAULT_PLAYER_SPEED,
         this.player.getFacing(),
       ),
+      beachSurfaceSpeedAt(this.player.sprite),
     );
+    this.stationRoof?.setAlpha(isInBeachStationPassage(this.player.sprite) ? 0.14 : 1);
     this.player.updatePresentation(time);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.tryUnlockDiscoveries();
   }
 
   private createEnvironment(): void {
-    const map = STARLIGHT_BEACH_MAP;
-    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0xf4dca8).setDepth(0);
-    this.add.rectangle(map.width / 2, 2080, map.width, 440, 0x4bb7cf, 1).setDepth(1);
-    this.add.rectangle(map.width / 2, 1915, map.width, 120, 0x84d8df, 0.95).setDepth(2);
-
-    const shoreline = this.add.graphics().setDepth(3);
-    shoreline.lineStyle(26, 0xf9f2d2, 0.92);
-    shoreline.beginPath();
-    shoreline.moveTo(120, 1840);
-    shoreline.lineTo(720, 1810);
-    shoreline.lineTo(1280, 1870);
-    shoreline.lineTo(1840, 1830);
-    shoreline.lineTo(2440, 1880);
-    shoreline.lineTo(3020, 1820);
-    shoreline.lineTo(3480, 1850);
-    shoreline.strokePath();
+    createBeachCoastalArt(this);
 
     this.createShellCove();
     this.createTidePools();
     this.createStarDunes();
     this.createMoonlitPoint();
-    this.createBeachPath();
-    this.createLandmarkLabels();
+    createBeachBoardwalkArt(this);
+    this.stationRoof = createBeachTransportArt(this);
+    createBeachLandmarkSigns(this);
     this.createAmbientSparkles();
   }
 
@@ -235,36 +246,100 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.add.circle(3110, 1610, 17, 0xfff9dd, 0.8).setDepth(8);
   }
 
-  private createBeachPath(): void {
-    const path = this.add.graphics().setDepth(3);
-    path.lineStyle(94, 0xe7c789, 0.72);
-    path.beginPath();
-    path.moveTo(100, 1140);
-    path.lineTo(650, 1120);
-    path.lineTo(1120, 1080);
-    path.lineTo(1510, 1190);
-    path.lineTo(1900, 1330);
-    path.lineTo(2370, 1180);
-    path.lineTo(2830, 1320);
-    path.lineTo(3220, 1500);
-    path.strokePath();
+  private createTransportTargets(): void {
+    getSceneInteractionRegistry(this).replaceOwnerTargets('beach-transport', [
+      {
+        id: 'interaction:starlight-station-notice',
+        label: 'Station noticeboard',
+        actionLabel: 'Read',
+        actionKind: 'inspect',
+        position: BEACH_TRANSPORT.station.position,
+        interactionRadius: 112,
+        priority: 24,
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldFeedbackPresenter(this).showGuidance(
+              'Trains beyond Starlight Beach will run in a future update.',
+            ),
+        },
+      },
+      {
+        id: 'interaction:starlight-pier-chart',
+        label: 'Island chart',
+        actionLabel: 'Read',
+        actionKind: 'inspect',
+        position: BEACH_TRANSPORT.pier.position,
+        interactionRadius: 110,
+        priority: 24,
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldFeedbackPresenter(this).showGuidance(
+              'The islands are beyond the bay. Ferries will sail in a future update.',
+            ),
+        },
+      },
+      {
+        id: 'interaction:starlight-ferry-gate',
+        label: BEACH_FERRY_GATE.label,
+        actionLabel: 'Inspect',
+        actionKind: 'inspect',
+        position: BEACH_FERRY_GATE.position,
+        interactionRadius: 104,
+        priority: 25,
+        directArea: { width: 70, height: 136, offsetX: 64 },
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldFeedbackPresenter(this).showGuidance(
+              'The boat is not ready to sail yet. Check the island chart for future trips.',
+            ),
+        },
+      },
+      {
+        id: 'interaction:beach-cup-door',
+        label: BEACH_CUP_HUB_TITLE,
+        actionLabel: 'Enter Race Hub',
+        actionKind: 'enter',
+        position: BEACH_CUP_DOOR.position,
+        approachPosition: BEACH_CUP_DOOR.approach,
+        interactionRadius: 145,
+        priority: 25,
+        directArea: { width: 136, height: 146, offsetY: -54 },
+        result: { type: 'callback', activate: () => void this.enterRaceHub() },
+      },
+      {
+        id: 'interaction:starlight-arcade-door',
+        label: 'Starlight Arcade',
+        actionLabel: 'Inspect',
+        actionKind: 'inspect',
+        position: BEACH_TRANSPORT.arcade.position,
+        interactionRadius: 108,
+        priority: 24,
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldFeedbackPresenter(this).showGuidance(
+              'Starlight Arcade is coming soon! New games will be waiting for you in a future update.',
+            ),
+        },
+      },
+    ]);
   }
 
-  private createLandmarkLabels(): void {
-    for (const landmark of STARLIGHT_BEACH_MAP.landmarks) {
-      const label = this.add
-        .text(0, 0, `${landmark.icon} ${landmark.label}`, {
-          color: '#5d596d',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-          backgroundColor: '#fff9e6e8',
-          padding: { x: 10, y: 6 },
-        })
-        .setOrigin(0.5);
-      this.add
-        .container(landmark.position.x, landmark.position.y - 120, [label])
-        .setDepth(worldDepthForY(landmark.position.y, 0.45));
+  private async enterRaceHub(): Promise<void> {
+    if (this.openingRaceHub) return;
+    this.openingRaceHub = true;
+    try {
+      await ensureSceneRegistered(this.game, 'BeachCupEntryScene');
+      if (this.scene.isActive()) this.scene.start('BeachCupEntryScene');
+    } catch {
+      if (this.scene.isActive()) {
+        getWorldFeedbackPresenter(this).showGuidance('The Race Hub could not open. Try again.');
+      }
+    } finally {
+      this.openingRaceHub = false;
     }
   }
 
@@ -437,6 +512,7 @@ export class StarlightBeachScene extends Phaser.Scene {
   }
 
   private shutdown(): void {
+    getSceneInteractionRegistry(this).clearOwner('beach-transport');
     this.audio.leaveScene(BEACH_AUDIO_SCENE_KEY);
     this.feedbackTimer?.destroy();
     this.touchMovementPad?.destroy();
@@ -454,5 +530,6 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.discoveryService = null;
     this.inventoryService = null;
     this.feedbackText = null;
+    this.stationRoof = null;
   }
 }

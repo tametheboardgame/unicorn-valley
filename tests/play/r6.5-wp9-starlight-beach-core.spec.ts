@@ -1,4 +1,29 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { SHORELINE_SURGE_RACE_ID } from '../../src/content/r65RaceExpansion';
+import {
+  BEACH_RACE_ROUTE_READY_FLAG,
+  DUNE_WIND_MARKER_DISCOVERY_ID,
+  SKIPPER_FOLLOW_THE_WIND_QUEST_ID,
+  STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID,
+} from '../../src/content/r65StarlightBeach';
+import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import {
+  BEACH_COAST,
+  BEACH_CUP_DOOR,
+  BEACH_CUP_HUB_LOCATION_ID,
+  BEACH_CUP_LAYOUT,
+  BEACH_FERRY_GATE,
+  BEACH_STATION,
+  BEACH_TRANSPORT,
+  STARLIGHT_BEACH_LOCATION_ID,
+} from '../../src/game/world/StarlightBeachMap';
+import {
+  clickNamedObject,
+  getDiagnosticSnapshot,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -18,6 +43,18 @@ interface DiagnosticSnapshot {
 
 interface BrowserDiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  sceneState(
+    sceneKey: string,
+  ): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
+  arcadeSpriteMotion(
+    sceneKey: string,
+    objectName: string,
+  ): {
+    x: number;
+    y: number;
+    speed: number;
+    camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
+  } | null;
   startScene(sceneKey: string, data?: object): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
@@ -62,6 +99,61 @@ async function movePlayer(page: Page, sceneKey: string, x: number, y: number): P
   );
 }
 
+async function readBeachMotion(page: Page) {
+  return page.evaluate(() => {
+    const api = (
+      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    return api?.arcadeSpriteMotion('StarlightBeachScene', 'world-player-unicorn');
+  });
+}
+
+// Use a settled camera and a genuine ground click. Unlike holding a direction until an
+// external poll returns, the game's own navigation stops at the destination.
+async function clickBeachGround(page: Page, x: number, y: number): Promise<void> {
+  let previousCamera: { x: number; y: number } | undefined;
+  await expect
+    .poll(
+      async () => {
+        const player = await readBeachMotion(page);
+        if (!player) return false;
+        const camera = { x: player.camera.worldX, y: player.camera.worldY };
+        const stable =
+          previousCamera !== undefined &&
+          Math.hypot(camera.x - previousCamera.x, camera.y - previousCamera.y) < 1;
+        previousCamera = camera;
+        return stable && player.speed < 4;
+      },
+      { intervals: [300], timeout: 12_000 },
+    )
+    .toBe(true);
+  const player = await readBeachMotion(page);
+  const bounds = await page.locator('#game-container canvas').boundingBox();
+  if (!player || !bounds) throw new Error('Missing Beach player or canvas');
+  const { worldX, worldY, worldWidth, worldHeight } = player.camera;
+  await page.mouse.click(
+    bounds.x + ((x - worldX) / worldWidth) * bounds.width,
+    bounds.y + ((y - worldY) / worldHeight) * bounds.height,
+  );
+}
+
+async function waitForBeachRaceState(
+  page: Page,
+  field: 'raceStarted' | 'raceFinished',
+  timeout: number,
+): Promise<void> {
+  await page.waitForFunction(
+    (state) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.sceneState('RaceScene')?.[state] === true;
+    },
+    field,
+    { polling: 150, timeout },
+  );
+}
+
 test('Starlight Beach boots as a playable first-class exploration region', async ({ page }) => {
   const browserErrors: string[] = [];
   page.on('pageerror', (error) => browserErrors.push(error.message));
@@ -89,6 +181,94 @@ test('Starlight Beach boots as a playable first-class exploration region', async
   ).toBe(true);
 });
 
+test('Beach residents, closed transport and optional ferry advance ticket persist correctly', async ({
+  page,
+}) => {
+  const beach = 'StarlightBeachScene';
+  const save = createDefaultSave();
+  save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 12;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  const objects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === beach)?.objects ?? [];
+
+  for (const id of ['marina', 'copper', 'sandy', 'splash', 'sundae', 'seaglass']) {
+    await waitForNamedObject(page, beach, `supporting-resident:resident:${id}`);
+  }
+  const ticketState = () =>
+    page.evaluate(
+      ({ key, currency, ticket }) => {
+        const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+        const quantities = saved.inventory?.itemQuantities ?? {};
+        return [quantities[currency] ?? 0, quantities[ticket] ?? 0];
+      },
+      {
+        key: SAVE_STORAGE_KEY,
+        currency: SHIMMER_ITEM_ID,
+        ticket: STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID,
+      },
+    );
+  const body = async () =>
+    (await objects()).find((object) => object.name === 'dialogue-production-body' && object.visible)
+      ?.text;
+  const talk = async (id: string, name: string, offset: number) => {
+    await waitForNamedObject(page, beach, `supporting-resident:resident:${id}`);
+    const resident = (await objects()).find(
+      (object) => object.name === `supporting-resident:resident:${id}`,
+    );
+    if (!resident) throw new Error(`Missing resident ${id}`);
+    await movePlayer(page, beach, resident.x + offset, resident.y);
+    await expect
+      .poll(
+        async () =>
+          (await objects()).find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe(name);
+    await page.keyboard.press('KeyE', { delay: 120 });
+    await expect
+      .poll(
+        async () =>
+          (await objects()).find(
+            (object) => object.name === 'dialogue-production-speaker-name' && object.visible,
+          )?.text,
+      )
+      .toBe(name);
+  };
+  const talkToMarina = () => talk('marina', 'Captain Marina', -96);
+
+  await talk('copper', 'Conductor Copper', 96);
+  await expect.poll(body).toMatch(/No trains are running/);
+  await clickNamedObject(page, beach, 'dialogue-production-continue');
+  await talkToMarina();
+  await expect.poll(body).toMatch(/boat is not ready.*5 sparkles/);
+  expect(await body()).not.toContain('50');
+  await page.keyboard.press('Enter');
+  await expect.poll(body).toBeUndefined();
+  await expect.poll(ticketState).toEqual([12, 0]);
+
+  await talkToMarina();
+  await clickNamedObject(page, beach, 'dialogue-production-choice-2');
+  await expect.poll(body).toMatch(/ticket.*safe in your bag/);
+  await expect.poll(ticketState).toEqual([7, 1]);
+  await clickNamedObject(page, beach, 'dialogue-production-continue');
+
+  await page.reload();
+  await talkToMarina();
+  await expect.poll(body).toMatch(/already have your advance ticket/);
+  expect((await objects()).some(({ name }) => name === 'dialogue-production-choice-2')).toBe(false);
+  await expect.poll(ticketState).toEqual([7, 1]);
+  await clickNamedObject(page, beach, 'dialogue-production-continue');
+});
+
 test('Whispering Woods and Starlight Beach connect through the physical walk-through gateway', async ({
   page,
 }) => {
@@ -97,11 +277,45 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
   await waitForScene(page, 'TitleScene');
   await startScene(page, 'WhisperingWoodsScene');
 
-  await movePlayer(page, 'WhisperingWoodsScene', 3180, 1690);
-  await waitForScene(page, 'StarlightBeachScene');
+  await waitForNamedObject(page, 'WhisperingWoodsScene', 'woods-beach-passage-boardwalk');
+  await waitForNamedObject(
+    page,
+    'WhisperingWoodsScene',
+    'gateway:whispering-woods-starlight-beach:sign',
+  );
+  await movePlayer(page, 'WhisperingWoodsScene', 2940, 1690);
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForScene(page, 'StarlightBeachScene');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  await waitForNamedObject(page, 'StarlightBeachScene', 'world-player-unicorn');
 
-  await movePlayer(page, 'StarlightBeachScene', 120, 1140);
-  await waitForScene(page, 'WhisperingWoodsScene');
+  await movePlayer(page, 'StarlightBeachScene', 300, 1140);
+  const promptName = 'gateway:starlight-beach-whispering-woods:prompt';
+  await waitForNamedObject(page, 'StarlightBeachScene', promptName);
+  await expect
+    .poll(async () => {
+      const beach = (await getDiagnosticSnapshot(page)).scenes.find(
+        ({ key }) => key === 'StarlightBeachScene',
+      );
+      const prompt = beach?.objects.find(({ name, visible }) => name === promptName && visible);
+      return prompt?.boundsX;
+    })
+    .toBeGreaterThanOrEqual(12);
+
+  await waitForNamedObject(
+    page,
+    'StarlightBeachScene',
+    'gateway:starlight-beach-whispering-woods:sign',
+  );
+  await page.keyboard.down('ArrowLeft');
+  try {
+    await waitForScene(page, 'WhisperingWoodsScene');
+  } finally {
+    await page.keyboard.up('ArrowLeft');
+  }
 
   const activeScenes = await page.evaluate(() => {
     const diagnostics = (
@@ -111,4 +325,369 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
   });
   expect(activeScenes).toContain('WhisperingWoodsScene');
   expect(activeScenes).not.toContain('StarlightBeachScene');
+});
+
+test('Starlight Beach has an explorable pier and station with clearly closed travel', async ({
+  page,
+}) => {
+  // Hosted software rendering can advance Arcade physics much slower than wall time.
+  // Keep the real held-key traversals and endpoints, with bounded per-leg deadlines.
+  test.setTimeout(90_000);
+  const travelPolling = { intervals: [400], timeout: 20_000 };
+  const beach = 'StarlightBeachScene';
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+
+  const objects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === beach)?.objects ?? [];
+  const focus = async (label: string) => {
+    await expect
+      .poll(
+        async () =>
+          (await objects()).find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe(label);
+    await page.keyboard.press('KeyE', { delay: 120 });
+  };
+  const guidance = async () =>
+    (await objects()).find(
+      ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
+    )?.text;
+
+  const { station, pier, arcade } = BEACH_TRANSPORT;
+  await waitForNamedObject(page, beach, `beach-landmark:${station.label}`);
+  for (const name of [
+    'beach-sign:Starlight Station',
+    'beach-sign:Platform 1',
+    'beach-departures-board',
+    'beach-cup-sandcastle',
+    'beach-sign:Shell Cove',
+    'beach-sign:Driftwood Walk',
+    'beach-sign:Tide Pools',
+    'beach-sign:Star Dunes',
+    'beach-sign:Moonlit Point',
+  ]) {
+    await waitForNamedObject(page, beach, name);
+  }
+  expect(
+    (await objects()).some(({ name }) => name === 'beach-landmark:Entrance • Platform 1'),
+  ).toBe(false);
+  // Traverse the real ticket hall rather than teleporting onto the platform.
+  await movePlayer(page, beach, BEACH_STATION.centreX, 795);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await expect
+      .poll(async () => (await readBeachMotion(page))?.y, travelPolling)
+      .toBeLessThan(395);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  // Stay on the platform and navigate to clear ground beside the noticeboard.
+  // The real ground click prevents held-key overshoot when the runner speeds up.
+  const stationApproachX = station.position.x + 80;
+  await clickBeachGround(page, stationApproachX, station.position.y);
+  await expect
+    .poll(async () => {
+      const player = await readBeachMotion(page);
+      return (
+        !!player &&
+        player.x > station.position.x - 48 &&
+        Math.hypot(player.x - stationApproachX, player.y - station.position.y) < 26 &&
+        player.speed < 4
+      );
+    }, travelPolling)
+    .toBe(true);
+  await focus('Station noticeboard');
+  await expect
+    .poll(guidance)
+    .toContain('Trains beyond Starlight Beach will run in a future update.');
+
+  await movePlayer(page, beach, BEACH_COAST.pierX, 1930);
+  await page.keyboard.down('ArrowDown');
+  try {
+    await expect
+      .poll(async () => (await readBeachMotion(page))?.y, travelPolling)
+      .toBeGreaterThanOrEqual(2240);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
+  await movePlayer(page, beach, pier.position.x, pier.position.y);
+  await focus('Island chart');
+  await expect.poll(guidance).toContain('Ferries will sail in a future update.');
+  await movePlayer(page, beach, arcade.position.x, arcade.position.y);
+  await focus('Starlight Arcade');
+  await expect.poll(guidance).toContain('Starlight Arcade is coming soon!');
+
+  // Reach the jetty from the deck, then physically stop at the closed boarding gate.
+  await movePlayer(page, beach, BEACH_COAST.deckRight - 120, BEACH_FERRY_GATE.position.y);
+  await page.keyboard.down('ArrowRight');
+  try {
+    await expect
+      .poll(async () => (await readBeachMotion(page))?.x, travelPolling)
+      .toBeGreaterThan(BEACH_FERRY_GATE.position.x - 15);
+    await page.waitForTimeout(500);
+    expect((await readBeachMotion(page))?.x).toBeLessThan(BEACH_COAST.gateX - 10);
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  await focus(BEACH_FERRY_GATE.label);
+  await expect.poll(guidance).toContain('The boat is not ready to sail yet');
+  expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(beach);
+});
+
+test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async ({ page }) => {
+  // Allow for the observed slow countdown and the existing full race and reload phases.
+  test.setTimeout(150_000);
+  const beach = 'StarlightBeachScene';
+  const hub = 'BeachCupEntryScene';
+  const save = createDefaultSave();
+  save.profile.name = 'Shoreline explorer';
+  save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  const observe = async (scene: string) =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === scene)?.objects ?? [];
+  const expectGuidance = async (scene: string, expected: RegExp) => {
+    await expect
+      .poll(
+        async () =>
+          (await observe(scene)).find(
+            ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
+          )?.text ?? '',
+        { timeout: 12_000 },
+      )
+      .toMatch(expected);
+  };
+  const interact = async (
+    scene: string,
+    x: number,
+    y: number,
+    label: string,
+    confirmed: () => Promise<void>,
+  ) => {
+    await movePlayer(page, scene, x, y);
+    await expect
+      .poll(
+        async () =>
+          (await observe(scene)).find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+      )
+      .toBe(label);
+    await page.keyboard.down('KeyE');
+    try {
+      await confirmed();
+    } finally {
+      await page.keyboard.up('KeyE');
+    }
+  };
+  const enterHub = () =>
+    interact(beach, BEACH_CUP_DOOR.approach.x, BEACH_CUP_DOOR.approach.y, 'Enter Race Hub', () =>
+      waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:shoreline-surge'),
+    );
+  const gate = BEACH_CUP_LAYOUT.shoreline;
+  expect(
+    (await observe(beach)).some(({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge'),
+  ).toBe(false);
+  await enterHub();
+  await interact(hub, gate.x, gate.y + 95, 'Check unlock', () =>
+    expectGuidance(hub, /Help Skipper finish Follow the Wind/),
+  );
+  await interact(hub, BEACH_CUP_LAYOUT.exit.x, BEACH_CUP_LAYOUT.exit.y, 'Return to Beach', () =>
+    waitForNamedObject(page, beach, 'world-player-unicorn'),
+  );
+  await interact(beach, 2400, 940, 'Talk to Skipper', () =>
+    expectGuidance(beach, /Help me test a shoreline route/),
+  );
+  await interact(beach, 2760, 920, 'Listen', async () => {
+    await expect
+      .poll(() =>
+        page.evaluate(
+          ({ key, id }) =>
+            JSON.parse(localStorage.getItem(key) ?? '{}').collections?.discoveryIds.includes(id),
+          { key: SAVE_STORAGE_KEY, id: DUNE_WIND_MARKER_DISCOVERY_ID },
+        ),
+      )
+      .toBe(true);
+  });
+  await interact(beach, 3110, 1610, 'Feel', () =>
+    expectGuidance(beach, /route sketch in Star Dunes/),
+  );
+  await interact(beach, 2400, 940, 'Talk to Skipper', () =>
+    expectGuidance(beach, /Shoreline Surge is ready.*Starlight Beach Cup/),
+  );
+  await interact(beach, 2580, 820, 'Inspect', () =>
+    expectGuidance(beach, /For Shoreline Surge.*Starlight Beach Cup/),
+  );
+  await page.reload();
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  await expect
+    .poll(() =>
+      page.evaluate(
+        ({ key, quest, flag }) => {
+          const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+          return [saved.quests?.byQuestId[quest]?.status, saved.world?.flags[flag]];
+        },
+        {
+          key: SAVE_STORAGE_KEY,
+          quest: SKIPPER_FOLLOW_THE_WIND_QUEST_ID,
+          flag: BEACH_RACE_ROUTE_READY_FLAG,
+        },
+      ),
+    )
+    .toEqual(['completed', true]);
+  await enterHub();
+  await interact(hub, gate.x, gate.y + 95, 'Race', () =>
+    waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${SHORELINE_SURGE_RACE_ID}`),
+  );
+  // Observe the actual countdown and race state in the browser, without repeated IPC.
+  await waitForBeachRaceState(page, 'raceStarted', 30_000);
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForBeachRaceState(page, 'raceFinished', 45_000);
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone', { polling: 150 });
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  const returned = (await observe(hub)).find(({ name }) => name === 'world-player-unicorn');
+  expect(returned?.x).toBeCloseTo(gate.x, 0);
+  expect(returned?.y).toBeCloseTo(gate.y + 95, 0);
+  const saved = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+    SAVE_STORAGE_KEY,
+  );
+  expect(saved.profile.currentLocationId).toBe(BEACH_CUP_HUB_LOCATION_ID);
+  expect(saved.activities.racesById[SHORELINE_SURGE_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  const restored = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+    SAVE_STORAGE_KEY,
+  );
+  expect(restored.activities.racesById[SHORELINE_SURGE_RACE_ID]).toEqual(
+    saved.activities.racesById[SHORELINE_SURGE_RACE_ID],
+  );
+  await interact(hub, BEACH_CUP_LAYOUT.exit.x, BEACH_CUP_LAYOUT.exit.y, 'Return to Beach', () =>
+    waitForNamedObject(page, beach, 'world-player-unicorn'),
+  );
+  const outdoor = (await observe(beach)).find(({ name }) => name === 'world-player-unicorn');
+  expect(outdoor?.x).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.x, 0);
+  expect(outdoor?.y).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.y, 0);
+});
+
+test('visible dunes, headland and deep sea stop real galloping movement', async ({ page }) => {
+  const beach = 'StarlightBeachScene';
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  const readPlayer = () =>
+    page.evaluate((key) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.arcadeSpriteMotion(key, 'world-player-unicorn');
+    }, beach);
+  const edges = [
+    { x: 2200, y: 520, key: 'ArrowUp', axis: 'y', min: 250, max: 320 },
+    { x: 400, y: 420, key: 'ArrowLeft', axis: 'x', min: 180, max: 250 },
+    { x: 3220, y: 1120, key: 'ArrowRight', axis: 'x', min: 3370, max: 3460 },
+    { x: 2600, y: 1720, key: 'ArrowDown', axis: 'y', min: 1890, max: BEACH_COAST.waterY },
+    { x: 1280, y: 2570, key: 'ArrowDown', axis: 'y', min: 2660, max: BEACH_COAST.deckEnd },
+  ] as const;
+  for (const edge of edges) {
+    await movePlayer(page, beach, edge.x, edge.y);
+    await page.keyboard.down('Shift');
+    await page.keyboard.down(edge.key);
+    try {
+      await expect
+        .poll(
+          async () => {
+            const player = await readPlayer();
+            const position = player?.[edge.axis];
+            return (
+              position !== undefined &&
+              position >= edge.min &&
+              position <= edge.max &&
+              Math.abs(position - edge[edge.axis]) > 100
+            );
+          },
+          { timeout: 8_000, intervals: [100] },
+        )
+        .toBe(true);
+      // Remain held after reaching the boundary to catch tunnelling or gaps.
+      await page.waitForTimeout(550);
+      const stopped = await readPlayer();
+      expect(stopped?.[edge.axis]).toBeGreaterThanOrEqual(edge.min);
+      expect(stopped?.[edge.axis]).toBeLessThanOrEqual(edge.max);
+      expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(beach);
+    } finally {
+      await page.keyboard.up(edge.key);
+      await page.keyboard.up('Shift');
+    }
+  }
+});
+
+test('Beach timber retains normal movement speed for manual and real ground clicks', async ({
+  page,
+}) => {
+  // Both surfaces still require their exact speeds and completed ground-click arrivals.
+  test.setTimeout(90_000);
+  const beach = 'StarlightBeachScene';
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+
+  for (const { y, speed } of [
+    { y: 1126, speed: 300 },
+    // Use clear sand away from the new children's play routines.
+    { y: 1270, speed: 270 },
+  ]) {
+    await movePlayer(page, beach, 420, y);
+    await page.keyboard.down('ArrowRight');
+    try {
+      await expect
+        .poll(
+          async () => {
+            const player = await readBeachMotion(page);
+            return !!player && player.x > 470 && Math.abs(player.speed - speed) < 8;
+          },
+          { intervals: [150], timeout: 12_000 },
+        )
+        .toBe(true);
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+
+    await movePlayer(page, beach, 420, y);
+    await clickBeachGround(page, 760, y);
+    await expect
+      .poll(
+        async () => {
+          const current = await readBeachMotion(page);
+          return !!current && current.x > 465 && Math.abs(current.speed - speed) < 8;
+        },
+        { intervals: [150], timeout: 12_000 },
+      )
+      .toBe(true);
+    await expect
+      .poll(
+        async () => {
+          const current = await readBeachMotion(page);
+          return !!current && Math.abs(current.x - 760) < 60 && current.speed < 4;
+        },
+        { intervals: [250], timeout: 20_000 },
+      )
+      .toBe(true);
+  }
 });

@@ -25,6 +25,7 @@ import { worldDepthForY } from '../world/WorldDepth';
 import {
   WHISPERING_WOODS_LOCATION_ID,
   WHISPERING_WOODS_MAP,
+  WOODS_BEACH_PASSAGE,
   WOODS_CUP_DOOR,
   WOODS_CUP_HUB_TITLE,
   WOODS_CUP_PATH,
@@ -183,7 +184,23 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     path.moveTo(2170, 1050);
     path.lineTo(2340, 1320);
     path.lineTo(2810, 1590);
+    path.lineTo(WOODS_BEACH_PASSAGE.deckStart, WOODS_BEACH_PASSAGE.threshold.y);
     path.strokePath();
+
+    // A timber walkway begins at the forest edge and continues into Beach.
+    const deck = this.add.graphics().setDepth(3.1).setName('woods-beach-passage-boardwalk');
+    const { deckStart, deckEnd, deckWidth, threshold } = WOODS_BEACH_PASSAGE;
+    const top = threshold.y - deckWidth / 2;
+    deck
+      .fillStyle(0xa78b6a)
+      .fillRect(deckStart - 7, top - 7, deckEnd - deckStart + 14, deckWidth + 14);
+    deck.fillStyle(0xc9a581).fillRect(deckStart, top, deckEnd - deckStart, deckWidth);
+    for (let x = deckStart + 13; x < deckEnd; x += 25) {
+      deck.lineStyle(2, 0x9d7c64, 0.72).lineBetween(x, top + 4, x, top + deckWidth - 4);
+      deck.lineStyle(2, 0xf1d1a4, 0.65).lineBetween(x + 4, top + 4, x + 4, top + deckWidth - 4);
+      deck.fillStyle(0x8c7462, 0.7).fillCircle(x, top + 12, 2);
+      deck.fillCircle(x, top + deckWidth - 12, 2);
+    }
   }
 
   private createRaceHubDoor(): void {
@@ -261,6 +278,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       [2690, 540, 1.22],
       [3070, 1190, 1.1],
       [720, 1760, 1.12],
+      ...WOODS_BEACH_PASSAGE.trees.map(({ x, y }) => [x, y, 1.16] as const),
     ] as const;
     for (const [x, y, scale] of trees) {
       const trunk = this.add.rectangle(0, -55, 42, 110, 0x5f4a3d, 1);

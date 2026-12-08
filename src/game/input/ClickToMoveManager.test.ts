@@ -10,6 +10,7 @@ describe('click-navigation scene classification', () => {
         'RainbowRunEntryScene',
         'CrystalCupEntryScene',
         'WoodsCupEntryScene',
+        'BeachCupEntryScene',
         'CottageInteriorScene',
         'VillageInteriorScene',
         'CrystalGrottoScene',

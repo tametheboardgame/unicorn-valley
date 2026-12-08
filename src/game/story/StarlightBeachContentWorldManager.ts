@@ -25,6 +25,7 @@ import { InventoryService } from '../inventory/InventoryService';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveGame } from '../save/saveSchema';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { worldDepthForY } from '../world/WorldDepth';
 
 interface BeachContentPoint {
@@ -100,8 +101,8 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     actionLabel: 'Talk to Skipper',
     actionKind: 'talk',
     icon: '🪁',
-    x: 2500,
-    y: 1060,
+    x: 2400,
+    y: 940,
     radius: 130,
     isAvailable: () => true,
   },
@@ -283,7 +284,7 @@ export class StarlightBeachContentWorldManager {
       this.discoveries.unlockDiscovery(MOONLIT_BREEZE_DISCOVERY_ID);
       this.showFeedback(
         state,
-        '🌙 Two breezes cross here. The grass bends one way while the little shells twitch the other. That must be Skipper’s second clue!',
+        '🌙 Two breezes cross here. That’s both clues! Look for Skipper’s route sketch in Star Dunes to hand them in.',
       );
       return;
     }
@@ -292,9 +293,9 @@ export class StarlightBeachContentWorldManager {
       return;
     }
 
-    this.showFeedback(
-      state,
-      '🏁 Skipper has pinned the dune marker and Moonlit Point onto one shoreline route. The idea is ready for the Rainbow Run crew to turn into a proper course later.',
+    // The route board gives persistent navigation guidance, not a local reaction.
+    getWorldFeedbackPresenter(state.scene).showGuidance(
+      '🏁 For Shoreline Surge, enter the Starlight Beach Cup clubhouse beside Star Dunes. The race follows the shore towards Moonlit Point.',
     );
   }
 
@@ -370,7 +371,7 @@ export class StarlightBeachContentWorldManager {
         this.quests.notifyCharacterTalked(SKIPPER_CHARACTER_ID);
         this.showFeedback(
           state,
-          '🪁 Skipper: “Yes! Dunes to Moonlit Point works. I have put up a route board so we remember it when the Beach gets a proper race.”',
+          '🪁 Skipper: “Shoreline Surge is ready! Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race.”',
         );
         return;
       }
@@ -384,7 +385,7 @@ export class StarlightBeachContentWorldManager {
     }
     this.showFeedback(
       state,
-      '🪁 Skipper: “The route board is staying right here. Dunes, shoreline, Moonlit Point. Very wiggly. Very promising.”',
+      '🪁 Skipper: “Fancy another go at Shoreline Surge? Enter the Starlight Beach Cup clubhouse beside Star Dunes.”',
     );
   }
 

@@ -13,7 +13,19 @@ import {
 } from '../../content/r65StarlightBeach';
 import type { CollisionRectangle, MapPoint } from './MapTraversal';
 
-export const STARLIGHT_BEACH_LOCATION_ID = 'location:starlight-beach';
+import { STARLIGHT_BEACH_ENTRANCE, STARLIGHT_BEACH_PLAYER_SPAWN } from './StarlightBeachLocation';
+
+export {
+  BEACH_CUP_DOOR,
+  BEACH_CUP_HUB_LOCATION_ID,
+  BEACH_CUP_HUB_TITLE,
+  BEACH_CUP_LAYOUT,
+  consumeBeachCupHubPlayerSpawn,
+  resetStarlightBeachPlayerSpawn,
+  setBeachCupHubPlayerSpawn,
+  setStarlightBeachPlayerSpawn,
+  STARLIGHT_BEACH_LOCATION_ID,
+} from './StarlightBeachLocation';
 
 export interface BeachEntrance {
   id: string;
@@ -40,32 +52,215 @@ export interface BeachDiscoverySpot {
   itemId?: ItemId;
 }
 
-const DEFAULT_PLAYER_SPAWN = { x: 350, y: 1140 } as const;
-const playerSpawn: MapPoint = { ...DEFAULT_PLAYER_SPAWN };
+// Shared geometry for art, physics, click navigation and resident safety.
+export const BEACH_COAST = {
+  waterY: 1970,
+  pierX: 1180,
+  pierLeft: 1010,
+  pierRight: 1350,
+  deckStart: 1810,
+  deckJoin: 2170,
+  deckLeft: 650,
+  deckRight: 1870,
+  deckEnd: 2740,
+  jettyRight: 2210,
+  jettyTop: 2420,
+  jettyBottom: 2640,
+  gateX: 2170,
+} as const;
 
-export function setStarlightBeachPlayerSpawn(point: MapPoint): void {
-  playerSpawn.x = point.x;
-  playerSpawn.y = point.y;
+export const BEACH_STATION = {
+  left: 1180,
+  right: 1980,
+  back: 250,
+  platformFront: 478,
+  buildingLeft: 1320,
+  buildingRight: 1840,
+  buildingFront: 670,
+  doorLeft: 1480,
+  doorRight: 1680,
+  centreX: 1580,
+} as const;
+
+export const BEACH_FERRY_GATE = {
+  position: { x: BEACH_COAST.gateX - 72, y: 2530 },
+  label: 'Ferry boarding gate',
+} as const;
+
+export const BEACH_TRANSPORT = {
+  station: { position: { x: 1770, y: 365 }, label: 'Starlight Station' },
+  pier: { position: { x: 1500, y: 2570 }, label: 'Starlight Pier' },
+  arcade: { position: { x: 980, y: 2540 }, label: 'Starlight Arcade' },
+} as const;
+
+export const BEACH_PERIMETER = [
+  { id: 'dune-north', x: 1800, y: 125, width: 3600, height: 250 },
+  { id: 'dune-west-north', x: 90, y: 560, width: 180, height: 790 },
+  { id: 'dune-west-south', x: 90, y: 1650, width: 180, height: 770 },
+  { id: 'headland-east', x: 3530, y: 1100, width: 140, height: 1750 },
+] as const satisfies readonly CollisionRectangle[];
+
+const coast = BEACH_COAST;
+const station = BEACH_STATION;
+
+function rect(
+  id: string,
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+): CollisionRectangle {
+  return {
+    id,
+    x: (left + right) / 2,
+    y: (top + bottom) / 2,
+    width: right - left,
+    height: bottom - top,
+  };
 }
 
-export function resetStarlightBeachPlayerSpawn(): void {
-  setStarlightBeachPlayerSpawn(DEFAULT_PLAYER_SPAWN);
-}
+// The only connection from public sand to the fenced platform is the station hall.
+export const BEACH_STATION_COLLIDERS = [
+  rect(
+    'collision:station-west-wall',
+    station.buildingLeft,
+    station.platformFront,
+    station.doorLeft,
+    station.buildingFront,
+  ),
+  rect(
+    'collision:station-east-wall',
+    station.doorRight,
+    station.platformFront,
+    station.buildingRight,
+    station.buildingFront,
+  ),
+  rect(
+    'collision:station-fence-west',
+    station.left - 12,
+    station.back - 8,
+    station.left + 12,
+    station.platformFront + 12,
+  ),
+  rect(
+    'collision:station-fence-east',
+    station.right - 12,
+    station.back - 8,
+    station.right + 12,
+    station.platformFront + 12,
+  ),
+  rect(
+    'collision:station-fence-front-west',
+    station.left,
+    station.platformFront - 12,
+    station.buildingLeft + 12,
+    station.platformFront + 12,
+  ),
+  rect(
+    'collision:station-fence-front-east',
+    station.buildingRight - 12,
+    station.platformFront - 12,
+    station.right,
+    station.platformFront + 12,
+  ),
+  rect(
+    'collision:station-fence-track',
+    station.left,
+    station.back - 12,
+    station.right,
+    station.back + 12,
+  ),
+] as const;
+
+export const BEACH_PIER_RAILS = [
+  rect(
+    'collision:pier-west-rail',
+    coast.pierLeft - 12,
+    coast.deckStart,
+    coast.pierLeft + 12,
+    coast.deckJoin + 12,
+  ),
+  rect(
+    'collision:pier-east-rail',
+    coast.pierRight - 12,
+    coast.deckStart,
+    coast.pierRight + 12,
+    coast.deckJoin + 12,
+  ),
+  rect(
+    'collision:pier-left-wing',
+    coast.deckLeft,
+    coast.deckJoin - 12,
+    coast.pierLeft,
+    coast.deckJoin + 12,
+  ),
+  rect(
+    'collision:pier-right-wing',
+    coast.pierRight,
+    coast.deckJoin - 12,
+    coast.deckRight,
+    coast.deckJoin + 12,
+  ),
+  rect(
+    'collision:pier-deck-west-rail',
+    coast.deckLeft - 12,
+    coast.deckJoin,
+    coast.deckLeft + 12,
+    coast.deckEnd,
+  ),
+  rect(
+    'collision:pier-deck-east-north-rail',
+    coast.deckRight - 12,
+    coast.deckJoin,
+    coast.deckRight + 12,
+    coast.jettyTop,
+  ),
+  rect(
+    'collision:pier-deck-east-south-rail',
+    coast.deckRight - 12,
+    coast.jettyBottom,
+    coast.deckRight + 12,
+    coast.deckEnd,
+  ),
+  rect(
+    'collision:pier-end-rail',
+    coast.deckLeft,
+    coast.deckEnd - 12,
+    coast.deckRight,
+    coast.deckEnd + 12,
+  ),
+  rect(
+    'collision:pier-jetty-north-rail',
+    coast.deckRight - 12,
+    coast.jettyTop - 12,
+    coast.jettyRight,
+    coast.jettyTop + 12,
+  ),
+  rect(
+    'collision:pier-jetty-south-rail',
+    coast.deckRight - 12,
+    coast.jettyBottom - 12,
+    coast.jettyRight,
+    coast.jettyBottom + 12,
+  ),
+] as const;
+
+const beachWaterColliders = [
+  rect('collision:sea-neck-west', 0, coast.waterY, coast.pierLeft, coast.deckJoin),
+  rect('collision:sea-neck-east', coast.pierRight, coast.waterY, 3600, coast.deckJoin),
+  rect('collision:sea-deck-west', 0, coast.deckJoin, coast.deckLeft, 2860),
+  rect('collision:sea-deck-east-north', coast.deckRight, coast.deckJoin, 3600, coast.jettyTop),
+  rect('collision:sea-jetty-east', coast.jettyRight, coast.jettyTop, 3600, coast.jettyBottom),
+  rect('collision:sea-deck-east-south', coast.deckRight, coast.jettyBottom, 3600, 2860),
+  rect('collision:sea-beyond-deck', 0, coast.deckEnd, 3600, 2860),
+] as const;
 
 export const STARLIGHT_BEACH_MAP = {
   width: 3600,
-  height: 2300,
+  height: 2860,
   margin: 90,
-  playerSpawn,
-  entrances: [
-    {
-      id: 'whispering-woods',
-      label: 'Whispering Woods',
-      position: { x: 120, y: 1140 },
-      approach: { x: 350, y: 1140 },
-      direction: 'west',
-    },
-  ] satisfies readonly BeachEntrance[],
+  playerSpawn: STARLIGHT_BEACH_PLAYER_SPAWN,
+  entrances: [STARLIGHT_BEACH_ENTRANCE] satisfies readonly BeachEntrance[],
   landmarks: [
     { id: 'shell-cove', label: 'Shell Cove', icon: '🐚', position: { x: 820, y: 760 } },
     {
@@ -161,8 +356,19 @@ export const STARLIGHT_BEACH_MAP = {
     { id: 'collision:moonlit-rock-west', x: 3010, y: 1390, width: 120, height: 70 },
     { id: 'collision:moonlit-rock-middle', x: 3260, y: 1450, width: 140, height: 80 },
     { id: 'collision:moonlit-rock-east', x: 3360, y: 1600, width: 105, height: 65 },
-    // Keep deep water impassable while leaving the pale shoreline shallows readable and usable.
-    { id: 'collision:deep-water', x: 1800, y: 2160, width: 3420, height: 280 },
+    ...BEACH_PERIMETER,
+    ...BEACH_STATION_COLLIDERS,
+    { id: 'collision:beach-cup-building', x: 3130, y: 625, width: 380, height: 150 },
+    { id: 'collision:arcade-building', x: 980, y: 2390, width: 560, height: 180 },
+    ...beachWaterColliders,
+    ...BEACH_PIER_RAILS,
+    rect(
+      'collision:ferry-closed-gate',
+      coast.gateX - 14,
+      coast.jettyTop,
+      coast.gateX + 14,
+      coast.jettyBottom,
+    ),
   ] satisfies readonly CollisionRectangle[],
 } as const;
 
