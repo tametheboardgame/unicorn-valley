@@ -396,7 +396,13 @@ export const STARLIGHT_BEACH_MAP = {
     { id: 'collision:arcade-building', x: 980, y: 2390, width: 560, height: 180 },
     ...beachWaterColliders,
     ...BEACH_PIER_RAILS,
-    rect('collision:ferry-closed-gate', coast.gateX - 14, coast.jettyTop, coast.gateX + 14, coast.jettyBottom),
+    rect(
+      'collision:ferry-closed-gate',
+      coast.gateX - 14,
+      coast.jettyTop,
+      coast.gateX + 14,
+      coast.jettyBottom,
+    ),
   ] satisfies readonly CollisionRectangle[],
 } as const;
 
