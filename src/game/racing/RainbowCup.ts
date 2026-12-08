@@ -16,7 +16,6 @@ import {
   SHORELINE_SURGE_RACE_ID,
   BEACH_ADDITIONAL_RACE_EVENTS,
 } from '../../content/r65RaceExpansion';
-import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import type { SaveGame } from '../save/saveSchema';
 import {
   getBeachCupUnlockState,
@@ -109,13 +108,6 @@ function unlockStateForRace(save: SaveGame, raceId: string): { unlocked: boolean
 
   if (getRaceCupForCourse(raceId) === 'woods') {
     return getWoodsCupUnlockState(save);
-  }
-
-  if (raceId === SHORELINE_SURGE_RACE_ID) {
-    const unlocked = save.world.flags[BEACH_RACE_ROUTE_READY_FLAG] === true;
-    return unlocked
-      ? { unlocked: true, clue: 'Skipper’s shoreline route is ready.' }
-      : { unlocked: false, clue: 'Help Skipper finish Follow the Wind at Starlight Beach.' };
   }
 
   if (getRaceCupForCourse(raceId) === 'beach') {

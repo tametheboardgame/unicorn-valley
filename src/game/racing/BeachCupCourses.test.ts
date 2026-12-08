@@ -4,11 +4,22 @@ import {
   BEACH_CUP_SURF_COURSES,
   sampleSurfWaveHeight,
 } from './BeachCupCourses';
+import { isBeachCupPlaytest } from '../world/StarlightBeachLocation';
 import { validateRaceCourse } from './RaceCourse';
 import { createRaceMovementState } from './RaceMovement';
 import { createRaceRunState, stepRaceRun, type RaceRunState } from './RaceRun';
 
 describe('Starlight Beach Cup authoring', () => {
+  it('permits the temporary shortcut only on explicit Cloudflare preview URLs', () => {
+    const search = '?scene=beach-race-hub&diagnostics=1';
+    const hostname = '96425772.unicorn-valley.pages.dev';
+    expect(isBeachCupPlaytest({ hostname, search })).toBe(true);
+    expect(isBeachCupPlaytest({ hostname: 'unicorn-valley.pages.dev', search })).toBe(false);
+    expect(isBeachCupPlaytest({ hostname, search: '?scene=beach-race-hub' })).toBe(false);
+    expect(isBeachCupPlaytest({ hostname, search: '?scene=beach&diagnostics=1' })).toBe(false);
+    expect(isBeachCupPlaytest({ hostname: 'other.example', search })).toBe(false);
+  });
+
   it('retains Shoreline Surge and authors exactly two land and two surf races', () => {
     expect(BEACH_CUP_LAND_COURSES.map(({ name }) => name)).toEqual([
       'Shoreline Surge',

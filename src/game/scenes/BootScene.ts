@@ -20,6 +20,7 @@ import { getEnvironmentProductionPresentationManager } from '../visual/Environme
 import { getUiProductionPresentationManager } from '../visual/UiProductionPresentationManager';
 import { getVisualTighteningManager } from '../visual/VisualTighteningManager';
 import { getR5RegionGatewayManager } from '../world/R5RegionGatewayManager';
+import { isBeachCupPlaytest } from '../world/StarlightBeachLocation';
 import { getWorldOcclusionManager } from '../world/WorldOcclusionManager';
 import { getWorldTraversalPolishManager } from '../world/WorldTraversalPolishManager';
 import { ensureSceneRegistered } from './SceneManifest';
@@ -83,8 +84,9 @@ export class BootScene extends Phaser.Scene {
 
     const query = new URLSearchParams(globalThis.location.search);
     const requestedScene = query.get('scene');
-    const previewScene =
-      requestedScene === 'rider-trial'
+    const previewScene = isBeachCupPlaytest()
+      ? 'BeachCupEntryScene'
+      : requestedScene === 'rider-trial'
         ? 'RiderTrialScene'
         : requestedScene === 'crystal-race-hub'
           ? 'CrystalCupEntryScene'

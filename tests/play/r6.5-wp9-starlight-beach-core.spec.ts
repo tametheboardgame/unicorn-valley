@@ -652,7 +652,12 @@ for (const event of [
     await interact('StarlightBeachScene', 'Enter Race Hub', () =>
       waitForNamedObject(page, hub, `r6.5-wp12-race-entry:${event.gateId}`),
     );
-    for (const id of ['shoreline-surge', 'star-dunes-dash', 'tide-pool-surf', 'moonlit-point-surf']) {
+    for (const id of [
+      'shoreline-surge',
+      'star-dunes-dash',
+      'tide-pool-surf',
+      'moonlit-point-surf',
+    ]) {
       await waitForNamedObject(page, hub, `r6.5-wp12-race-entry:${id}`);
     }
     await waitForNamedObject(page, hub, 'beach-cup-hub:trophy');
