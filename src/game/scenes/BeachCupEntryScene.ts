@@ -13,7 +13,7 @@ import {
   BEACH_CUP_LAYOUT,
   consumeBeachCupHubPlayerSpawn,
   setStarlightBeachPlayerSpawn,
-} from '../world/StarlightBeachMap';
+} from '../world/StarlightBeachLocation';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { ensureStarlightBeachScene } from './StarlightBeachSceneRegistration';
 import { WalkableInteriorRuntime } from './WalkableInteriorRuntime';

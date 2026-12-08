@@ -13,7 +13,22 @@ import {
 } from '../../content/r65StarlightBeach';
 import type { CollisionRectangle, MapPoint } from './MapTraversal';
 
-export const STARLIGHT_BEACH_LOCATION_ID = 'location:starlight-beach';
+import {
+  STARLIGHT_BEACH_ENTRANCE,
+  STARLIGHT_BEACH_PLAYER_SPAWN,
+} from './StarlightBeachLocation';
+
+export {
+  BEACH_CUP_DOOR,
+  BEACH_CUP_HUB_LOCATION_ID,
+  BEACH_CUP_HUB_TITLE,
+  BEACH_CUP_LAYOUT,
+  consumeBeachCupHubPlayerSpawn,
+  resetStarlightBeachPlayerSpawn,
+  setBeachCupHubPlayerSpawn,
+  setStarlightBeachPlayerSpawn,
+  STARLIGHT_BEACH_LOCATION_ID,
+} from './StarlightBeachLocation';
 
 export interface BeachEntrance {
   id: string;
@@ -80,32 +95,6 @@ export const BEACH_TRANSPORT = {
   pier: { position: { x: 1500, y: 2570 }, label: 'Starlight Pier' },
   arcade: { position: { x: 980, y: 2540 }, label: 'Starlight Arcade' },
 } as const;
-
-export const BEACH_CUP_DOOR = {
-  position: { x: 3130, y: 700 },
-  approach: { x: 3130, y: 765 },
-  returnPoint: { x: 3130, y: 825 },
-} as const;
-
-export const BEACH_CUP_HUB_LOCATION_ID = 'location:beach-cup-hub';
-export const BEACH_CUP_HUB_TITLE = 'Starlight Beach Cup';
-export const BEACH_CUP_LAYOUT = {
-  shoreline: { x: 220, y: 292 },
-  exit: { x: 640, y: 640 },
-} as const;
-
-const defaultHubSpawn = { x: 640, y: 560 };
-const hubSpawn = { ...defaultHubSpawn };
-
-export function setBeachCupHubPlayerSpawn(point: MapPoint): void {
-  Object.assign(hubSpawn, point);
-}
-
-export function consumeBeachCupHubPlayerSpawn(): MapPoint {
-  const point = { ...hubSpawn };
-  setBeachCupHubPlayerSpawn(defaultHubSpawn);
-  return point;
-}
 
 export const BEACH_PERIMETER = [
   { id: 'dune-north', x: 1800, y: 125, width: 3600, height: 250 },
@@ -269,32 +258,12 @@ const beachWaterColliders = [
   rect('collision:sea-beyond-deck', 0, coast.deckEnd, 3600, 2860),
 ] as const;
 
-const DEFAULT_PLAYER_SPAWN = { x: 350, y: 1140 } as const;
-const playerSpawn: MapPoint = { ...DEFAULT_PLAYER_SPAWN };
-
-export function setStarlightBeachPlayerSpawn(point: MapPoint): void {
-  playerSpawn.x = point.x;
-  playerSpawn.y = point.y;
-}
-
-export function resetStarlightBeachPlayerSpawn(): void {
-  setStarlightBeachPlayerSpawn(DEFAULT_PLAYER_SPAWN);
-}
-
 export const STARLIGHT_BEACH_MAP = {
   width: 3600,
   height: 2860,
   margin: 90,
-  playerSpawn,
-  entrances: [
-    {
-      id: 'whispering-woods',
-      label: 'Whispering Woods',
-      position: { x: 120, y: 1140 },
-      approach: { x: 350, y: 1140 },
-      direction: 'west',
-    },
-  ] satisfies readonly BeachEntrance[],
+  playerSpawn: STARLIGHT_BEACH_PLAYER_SPAWN,
+  entrances: [STARLIGHT_BEACH_ENTRANCE] satisfies readonly BeachEntrance[],
   landmarks: [
     { id: 'shell-cove', label: 'Shell Cove', icon: '🐚', position: { x: 820, y: 760 } },
     {

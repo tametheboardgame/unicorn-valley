@@ -13,10 +13,10 @@ export default defineConfig({
             // StartupSharedRuntime. Keep their otherwise separate empty output
             // chunks together as the catalogue gains genuine new lazy scenes.
             // This retains the fixed JavaScript chunk budget without loading
-            // the new Crystalarium gameplay scene before it is requested.
+            // deferred gameplay scenes before they are requested.
             {
               name: 'startup-runtime-forwarders',
-              test: /src[\\/]game[\\/](?:accessibility[\\/]AccessibilitySettings|discovery[\\/]DiscoveryService|interaction[\\/](?:InteractionModalState|InteractionTargeting)|inventory[\\/]InventoryService|input[\\/]PointerTouchInputAdapter|relationships[\\/]RelationshipService|scenes[\\/]SceneKeys|ui[\\/]UiPrimitives|world[\\/]WorldDepth|save[\\/]saveLocationCheckpoint)\.ts$/,
+              test: /src[\\/]game[\\/](?:accessibility[\\/]AccessibilitySettings|discovery[\\/]DiscoveryService|interaction[\\/](?:InteractionModalState|InteractionTargeting)|inventory[\\/]InventoryService|input[\\/](?:PointerTouchInputAdapter|ExplorationGallop)|relationships[\\/]RelationshipService|scenes[\\/]SceneKeys|ui[\\/](?:UiPrimitives|TransientFeedbackCoordinator)|world[\\/]WorldDepth|save[\\/]saveLocationCheckpoint)\.ts$/,
               priority: 15,
             },
             {
@@ -26,7 +26,7 @@ export default defineConfig({
             },
             {
               name: 'game-core-shared',
-              test: /src[\\/]game[\\/](?:config[\\/]gameConstants|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap))\.ts$/,
+              test: /src[\\/]game[\\/](?:config[\\/]gameConstants|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation))\.ts$/,
               priority: 10,
             },
           ],

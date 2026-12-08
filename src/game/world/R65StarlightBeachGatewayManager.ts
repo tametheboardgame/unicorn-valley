@@ -7,9 +7,9 @@ import { ensureStarlightBeachScene } from '../scenes/StarlightBeachSceneRegistra
 import { shouldActivateWalkThroughGateway } from './RegionGatewayRules';
 import {
   setStarlightBeachPlayerSpawn,
+  STARLIGHT_BEACH_ENTRANCE,
   STARLIGHT_BEACH_LOCATION_ID,
-  STARLIGHT_BEACH_MAP,
-} from './StarlightBeachMap';
+} from './StarlightBeachLocation';
 import { setWorldArrivalFacing } from './WorldArrivalState';
 import {
   setWhisperingWoodsPlayerSpawn,
@@ -39,8 +39,6 @@ interface BeachGatewayState {
   insideWalkThrough: boolean;
 }
 
-const BEACH_ENTRANCE = STARLIGHT_BEACH_MAP.entrances[0];
-
 const BEACH_GATEWAYS: readonly BeachGatewayDefinition[] = [
   {
     id: 'gateway:whispering-woods-starlight-beach',
@@ -49,7 +47,7 @@ const BEACH_GATEWAYS: readonly BeachGatewayDefinition[] = [
     position: WOODS_BEACH_PASSAGE.threshold,
     destinationSceneKey: 'StarlightBeachScene',
     destinationLocationId: STARLIGHT_BEACH_LOCATION_ID,
-    destinationSpawn: BEACH_ENTRANCE.approach,
+    destinationSpawn: STARLIGHT_BEACH_ENTRANCE.approach,
     destinationFacing: 'right',
     accent: 0xf2c97d,
   },
@@ -57,7 +55,7 @@ const BEACH_GATEWAYS: readonly BeachGatewayDefinition[] = [
     id: 'gateway:starlight-beach-whispering-woods',
     sceneKey: 'StarlightBeachScene',
     label: 'Whispering Woods',
-    position: BEACH_ENTRANCE.position,
+    position: STARLIGHT_BEACH_ENTRANCE.position,
     destinationSceneKey: 'WhisperingWoodsScene',
     destinationLocationId: WHISPERING_WOODS_LOCATION_ID,
     destinationSpawn: WOODS_BEACH_PASSAGE.returnPoint,

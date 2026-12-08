@@ -15,7 +15,7 @@ import {
 import { CRYSTAL_CUP_HUB_LAYOUT, setCrystalCupHubPlayerSpawn } from '../world/CrystalCupHubMap';
 import type { MapPoint } from '../world/MapTraversal';
 import { RAINBOW_RUN_HUB_LAYOUT, setRainbowRunHubPlayerSpawn } from '../world/RainbowRunHubMap';
-import { BEACH_CUP_LAYOUT, setBeachCupHubPlayerSpawn } from '../world/StarlightBeachMap';
+import { BEACH_CUP_LAYOUT, setBeachCupHubPlayerSpawn } from '../world/StarlightBeachLocation';
 import { setWoodsCupHubPlayerSpawn, WOODS_CUP_LAYOUT } from '../world/WhisperingWoodsMap';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { RIDER_CUP_EVENT_IDS } from './RaceHubCups';

@@ -15,6 +15,13 @@ import {
   isPointInsideWalkableBounds,
 } from './MapTraversal';
 import {
+  consumeBeachCupHubPlayerSpawn,
+  resetStarlightBeachPlayerSpawn,
+  setBeachCupHubPlayerSpawn,
+  setStarlightBeachPlayerSpawn,
+  STARLIGHT_BEACH_ENTRANCE,
+} from './StarlightBeachLocation';
+import {
   BEACH_COAST,
   BEACH_CUP_DOOR,
   BEACH_FERRY_GATE,
@@ -24,6 +31,20 @@ import {
 } from './StarlightBeachMap';
 
 describe('Starlight Beach map', () => {
+  it('shares lightweight arrival metadata with the scene-owned collision map', () => {
+    expect(STARLIGHT_BEACH_MAP.entrances[0]).toBe(STARLIGHT_BEACH_ENTRANCE);
+    try {
+      setStarlightBeachPlayerSpawn({ x: 3130, y: 825 });
+      expect(STARLIGHT_BEACH_MAP.playerSpawn).toEqual({ x: 3130, y: 825 });
+    } finally {
+      resetStarlightBeachPlayerSpawn();
+    }
+    expect(STARLIGHT_BEACH_MAP.playerSpawn).toEqual(STARLIGHT_BEACH_ENTRANCE.approach);
+    setBeachCupHubPlayerSpawn({ x: 220, y: 387 });
+    expect(consumeBeachCupHubPlayerSpawn()).toEqual({ x: 220, y: 387 });
+    expect(consumeBeachCupHubPlayerSpawn()).toEqual({ x: 640, y: 560 });
+  });
+
   it('keeps the spawn, entrance, landmarks and discovery spots safely reachable', () => {
     const targets = [
       ...STARLIGHT_BEACH_MAP.entrances.map(({ id, approach }) => ({

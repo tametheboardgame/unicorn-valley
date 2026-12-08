@@ -2,7 +2,7 @@ import { MOONFLOWER_GLADE_LOCATION_ID } from '../save/saveLocationCheckpoint';
 import { COTTAGE_INTERIOR_LOCATION_ID } from './CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID } from './CrystalBrookMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from './RainbowMeadowMap';
-import { BEACH_CUP_HUB_LOCATION_ID, STARLIGHT_BEACH_LOCATION_ID } from './StarlightBeachMap';
+import { BEACH_CUP_HUB_LOCATION_ID, STARLIGHT_BEACH_LOCATION_ID } from './StarlightBeachLocation';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from './SunbeamVillageMap';
 import { WHISPERING_WOODS_LOCATION_ID, WOODS_CUP_HUB_LOCATION_ID } from './WhisperingWoodsMap';
 

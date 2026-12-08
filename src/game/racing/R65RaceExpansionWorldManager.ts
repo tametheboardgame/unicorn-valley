@@ -27,7 +27,7 @@ import {
   RAINBOW_RUN_CLUBHOUSE_DATA,
   RAINBOW_RUN_HUB_LAYOUT,
 } from '../world/RainbowRunHubMap';
-import { BEACH_CUP_LAYOUT } from '../world/StarlightBeachMap';
+import { BEACH_CUP_LAYOUT } from '../world/StarlightBeachLocation';
 import { WOODS_CUP_LAYOUT } from '../world/WhisperingWoodsMap';
 import { WORLD_SORTABLE_DEPTH_FLOOR, worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';

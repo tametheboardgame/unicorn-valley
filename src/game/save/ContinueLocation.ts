@@ -3,7 +3,7 @@ import { CRYSTAL_BROOK_LOCATION_ID } from '../world/CrystalBrookMap';
 import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
-import { BEACH_CUP_HUB_LOCATION_ID } from '../world/StarlightBeachMap';
+import { BEACH_CUP_HUB_LOCATION_ID } from '../world/StarlightBeachLocation';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from '../world/SunbeamVillageMap';
 import {
   WHISPERING_WOODS_LOCATION_ID,

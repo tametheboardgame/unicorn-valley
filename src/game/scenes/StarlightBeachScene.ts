@@ -5,6 +5,7 @@ import type { DiscoveryId } from '../../content/contentTypes';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { DiscoveryService } from '../discovery/DiscoveryService';
+import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -79,6 +80,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     const appearance = parseUnicornAppearance(save.profile.appearance);
     createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
     const map = STARLIGHT_BEACH_MAP;
+    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
     this.physics.world.setBounds(
       map.margin,
       map.margin,
