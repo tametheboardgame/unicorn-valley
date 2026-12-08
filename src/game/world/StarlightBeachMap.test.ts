@@ -4,7 +4,11 @@ import {
   SUNRISE_SPIRAL_SHELL_ITEM_ID,
   WAVE_FAN_SHELL_ITEM_ID,
 } from '../../content/r65StarlightBeach';
-import { beachSurfaceSpeedAt, clipBoardwalkSeam } from './BeachTransportArt';
+import {
+  beachSurfaceSpeedAt,
+  buildBoardwalkPlankSeams,
+  clipBoardwalkSeam,
+} from './BeachTransportArt';
 import {
   findUnreachableTargets,
   isPointBlocked,
@@ -143,11 +147,28 @@ describe('Starlight Beach map', () => {
     expect(clipped[0].to.y).toBeLessThan(48);
     expect(clipped[1].from.y).toBeGreaterThan(152);
     expect(clipped[1].to).toEqual({ x: 200, y: 200 });
-    expect(
-      clipBoardwalkSeam({ x: 180, y: 92 }, { x: 220, y: 108 }, main),
-    ).toEqual([]);
+    expect(clipBoardwalkSeam({ x: 180, y: 92 }, { x: 220, y: 108 }, main)).toEqual([]);
     const clear = { from: { x: 150, y: 10 }, to: { x: 250, y: 10 } };
     expect(clipBoardwalkSeam(clear.from, clear.to, main)).toEqual([clear]);
+  });
+
+  it('keeps the plank seams continuous across a bend and covers the terminal caps', () => {
+    const seams = buildBoardwalkPlankSeams(
+      [
+        { x: 0, y: 0 },
+        { x: 100, y: 0 },
+        { x: 100, y: 100 },
+      ],
+      100,
+    );
+    const centres = seams.map(({ from, to }) => ({
+      x: (from.x + to.x) / 2,
+      y: (from.y + to.y) / 2,
+    }));
+    expect(centres.some(({ x, y }) => x > 75 && x < 100 && y === 0)).toBe(true);
+    expect(centres.some(({ x, y }) => x === 100 && y > 0 && y < 25)).toBe(true);
+    expect(centres.some(({ x }) => x < 0)).toBe(true);
+    expect(centres.some(({ y }) => y > 100)).toBe(true);
   });
 
   it('contains the four distinct Beach subareas required by WP9', () => {

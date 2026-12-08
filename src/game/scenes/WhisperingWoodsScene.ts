@@ -191,7 +191,9 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     const deck = this.add.graphics().setDepth(3.1).setName('woods-beach-passage-boardwalk');
     const { deckStart, deckEnd, deckWidth, threshold } = WOODS_BEACH_PASSAGE;
     const top = threshold.y - deckWidth / 2;
-    deck.fillStyle(0xa78b6a).fillRect(deckStart - 7, top - 7, deckEnd - deckStart + 14, deckWidth + 14);
+    deck
+      .fillStyle(0xa78b6a)
+      .fillRect(deckStart - 7, top - 7, deckEnd - deckStart + 14, deckWidth + 14);
     deck.fillStyle(0xc9a581).fillRect(deckStart, top, deckEnd - deckStart, deckWidth);
     for (let x = deckStart + 13; x < deckEnd; x += 25) {
       deck.lineStyle(2, 0x9d7c64, 0.72).lineBetween(x, top + 4, x, top + deckWidth - 4);

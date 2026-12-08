@@ -4,6 +4,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { gameEventBus } from '../events/GameEventBus';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import { claimTransientFeedback } from './TransientFeedbackCoordinator';
+import { createGlossPlate } from './UiGlossPlate';
 import { UI_COLOURS, UI_FONT, createUiShadow } from './uiTheme';
 
 interface PendingFeedback {
@@ -128,15 +129,17 @@ export class RewardFeedback {
     const y = questComplete ? GAME_HEIGHT / 2 : GAME_HEIGHT - 164;
     const width = questComplete ? 500 : 430;
     const height = questComplete ? 92 : 62;
-    const shadow = createUiShadow(this.scene, x, y, width, height, 150, 0.2).setName(
-      'reward-feedback-shadow',
-    );
-    const panel = this.scene.add
-      .rectangle(x, y, width, height, UI_COLOURS.cream, 0.99)
-      .setName('reward-feedback-panel')
-      .setStrokeStyle(questComplete ? 6 : 4, feedback.accent, 1)
-      .setScrollFactor(0)
-      .setDepth(151);
+    const shadow = questComplete
+      ? createUiShadow(this.scene, x, y, width, height, 150, 0.2).setName(
+          'reward-feedback-shadow',
+        )
+      : null;
+    const panel = questComplete
+      ? this.scene.add
+          .rectangle(x, y, width, height, UI_COLOURS.cream, 0.99)
+          .setStrokeStyle(6, feedback.accent, 1)
+      : createGlossPlate(this.scene, x, y, width, height, 'plum');
+    panel.setName('reward-feedback-panel').setScrollFactor(0).setDepth(151);
     const iconText = this.scene.add
       .text(x - (questComplete ? 194 : 178), y, feedback.icon, {
         fontFamily: UI_FONT,
@@ -148,7 +151,7 @@ export class RewardFeedback {
       .setDepth(152);
     const label = this.scene.add
       .text(x + (questComplete ? 18 : 14), y, feedback.message, {
-        color: UI_COLOURS.ink,
+        color: questComplete ? UI_COLOURS.ink : UI_COLOURS.creamText,
         fontFamily: UI_FONT,
         fontSize: questComplete ? '25px' : '17px',
         fontStyle: 'bold',
@@ -160,7 +163,8 @@ export class RewardFeedback {
       .setScrollFactor(0)
       .setDepth(152);
 
-    this.activeObjects.push(shadow, panel, iconText, label);
+    if (shadow) this.activeObjects.push(shadow);
+    this.activeObjects.push(panel, iconText, label);
 
     const sparkleOffsets = questComplete ? [-178, 172] : [-140, 132];
     for (const [index, offset] of sparkleOffsets.entries()) {

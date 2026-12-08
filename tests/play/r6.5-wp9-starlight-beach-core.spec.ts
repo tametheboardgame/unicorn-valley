@@ -142,7 +142,11 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
   await startScene(page, 'WhisperingWoodsScene');
 
   await waitForNamedObject(page, 'WhisperingWoodsScene', 'woods-beach-passage-boardwalk');
-  await waitForNamedObject(page, 'WhisperingWoodsScene', 'gateway:whispering-woods-starlight-beach:sign');
+  await waitForNamedObject(
+    page,
+    'WhisperingWoodsScene',
+    'gateway:whispering-woods-starlight-beach:sign',
+  );
   await movePlayer(page, 'WhisperingWoodsScene', 2940, 1690);
   await page.keyboard.down('ArrowRight');
   try {
@@ -165,7 +169,11 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
     })
     .toBeGreaterThanOrEqual(12);
 
-  await waitForNamedObject(page, 'StarlightBeachScene', 'gateway:starlight-beach-whispering-woods:sign');
+  await waitForNamedObject(
+    page,
+    'StarlightBeachScene',
+    'gateway:starlight-beach-whispering-woods:sign',
+  );
   await page.keyboard.down('ArrowLeft');
   try {
     await waitForScene(page, 'WhisperingWoodsScene');
@@ -215,6 +223,8 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
     'beach-sign:Starlight Station',
     'beach-sign:Platform 1',
     'beach-departures-board',
+    'beach-cup-sandcastle',
+    'beach-sign:Shell Cove',
     'beach-sign:Driftwood Walk',
     'beach-sign:Tide Pools',
     'beach-sign:Star Dunes',
@@ -222,7 +232,9 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
   ]) {
     await waitForNamedObject(page, beach, name);
   }
-  expect((await objects()).some(({ name }) => name === 'beach-landmark:Entrance • Platform 1')).toBe(false);
+  expect(
+    (await objects()).some(({ name }) => name === 'beach-landmark:Entrance • Platform 1'),
+  ).toBe(false);
   // Traverse the real ticket hall rather than teleporting onto the platform.
   await movePlayer(page, beach, BEACH_STATION.centreX, 795);
   await page.keyboard.down('ArrowUp');

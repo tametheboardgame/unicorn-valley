@@ -178,7 +178,9 @@ export class R65StarlightBeachGatewayManager {
     art.fillStyle(0x453d3a, 0.3).fillRoundedRect(left + 3, top + 4, width, height, 7);
     art.fillStyle(0xe5c79a).fillRoundedRect(left, top, width, height, 7);
     art.fillStyle(0x416a62).fillRoundedRect(left + 4, top + 4, width - 8, height - 8, 5);
-    art.lineStyle(1, 0xffe4b3, 0.8).strokeRoundedRect(left + 7, top + 7, width - 14, height - 14, 3);
+    art
+      .lineStyle(1, 0xffe4b3, 0.8)
+      .strokeRoundedRect(left + 7, top + 7, width - 14, height - 14, 3);
     art.fillStyle(definition.accent).fillCircle(left + 12, signY, 3);
     art.fillCircle(left + width - 12, signY, 3);
 

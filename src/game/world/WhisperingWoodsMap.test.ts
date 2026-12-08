@@ -35,7 +35,9 @@ describe('Whispering Woods map', () => {
   it('keeps the open Beach passage and return point clear between the new trees', () => {
     const map = WHISPERING_WOODS_MAP;
     const { threshold, returnPoint, trees } = WOODS_BEACH_PASSAGE;
-    expect(findUnreachableTargets(map, [{ id: 'beach-return', position: returnPoint }])).toEqual([]);
+    expect(findUnreachableTargets(map, [{ id: 'beach-return', position: returnPoint }])).toEqual(
+      [],
+    );
     for (let x = returnPoint.x; x <= threshold.x; x += 20) {
       expect(isPointBlocked({ x, y: threshold.y }, map.colliders, 42)).toBe(false);
     }

@@ -258,41 +258,111 @@ export function createBeachBoardwalkArt(scene: Phaser.Scene): void {
     }
   }
 
-  // Every plank seam has a single owner, including at bends in the main route.
-  for (const [index, { from: a, to: b, width }] of segments.entries()) {
-    const earlier = segments.slice(0, index);
-    const length = Math.hypot(b.x - a.x, b.y - a.y);
-    const ux = (b.x - a.x) / length;
-    const uy = (b.y - a.y) / length;
-    const nx = -uy;
-    const ny = ux;
-    const half = width / 2 - 4;
-    for (let d = 13; d < length; d += 25) {
-      const x = a.x + ux * d;
-      const y = a.y + uy * d;
-      for (const [offset, colour, alpha] of [
-        [0, 0x9d7c64, 0.72],
-        [4, 0xf1d1a4, 0.65],
-      ] as const) {
-        const from = { x: x + ux * offset - nx * half, y: y + uy * offset - ny * half };
-        const to = { x: x + ux * offset + nx * half, y: y + uy * offset + ny * half };
-        g.lineStyle(2, colour, alpha);
-        for (const seam of clipBoardwalkSeam(from, to, earlier)) {
-          g.lineBetween(seam.from.x, seam.from.y, seam.to.x, seam.to.y);
-        }
-      }
-      for (const side of [-1, 1]) {
-        const nail = { x: x + side * nx * (half - 8), y: y + side * ny * (half - 8) };
-        if (
-          earlier.every(
-            (segment) => distanceToSegment(nail, segment.from, segment.to) > segment.width / 2 + 3,
-          )
-        ) {
-          g.fillStyle(0x8c7462, 0.7).fillCircle(nail.x, nail.y, 2);
+  // A whole path owns its bends; only a distinct, earlier path can mask its planks.
+  const earlier: BoardwalkSegment[] = [];
+  for (const { points, width } of BEACH_BOARDWALKS) {
+    for (const { from, to, direction } of buildBoardwalkPlankSeams(points, width)) {
+      for (const seam of clipBoardwalkSeam(from, to, earlier)) {
+        const dx = seam.to.x - seam.from.x;
+        const dy = seam.to.y - seam.from.y;
+        const length = Math.hypot(dx, dy);
+        // Very short remnants at junctions read as stray marks, not timber planks.
+        if (length < 18) continue;
+        g.lineStyle(2, 0x9d7c64, 0.72).lineBetween(
+          seam.from.x,
+          seam.from.y,
+          seam.to.x,
+          seam.to.y,
+        );
+        g.lineStyle(2, 0xf1d1a4, 0.65).lineBetween(
+          seam.from.x + direction.x * 3,
+          seam.from.y + direction.y * 3,
+          seam.to.x + direction.x * 3,
+          seam.to.y + direction.y * 3,
+        );
+        if (length >= 42) {
+          for (const t of [8 / length, 1 - 8 / length]) {
+            g.fillStyle(0x8c7462, 0.7).fillCircle(
+              seam.from.x + dx * t,
+              seam.from.y + dy * t,
+              2,
+            );
+          }
         }
       }
     }
+    earlier.push(...points.slice(1).map((to, index) => ({ from: points[index], to, width })));
   }
+}
+
+interface BoardwalkPlankSeam {
+  from: MapPoint;
+  to: MapPoint;
+  direction: MapPoint;
+}
+
+/** Interpolate cross-sections through a bend instead of masking its timber with a circular cap. */
+export function buildBoardwalkPlankSeams(
+  points: readonly MapPoint[],
+  width: number,
+): BoardwalkPlankSeam[] {
+  const segments = points.slice(1).map((to, index) => {
+    const from = points[index];
+    const length = Math.hypot(to.x - from.x, to.y - from.y);
+    const direction = { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
+    return { from, to, length, direction, normal: { x: -direction.y, y: direction.x } };
+  });
+  const seams: BoardwalkPlankSeam[] = [];
+  const half = width / 2 - 7;
+  const bisect = (a: MapPoint, b: MapPoint): MapPoint => {
+    const x = a.x + b.x;
+    const y = a.y + b.y;
+    const length = Math.hypot(x, y);
+    return length > 0 ? { x: x / length, y: y / length } : b;
+  };
+  const add = (centre: MapPoint, normal: MapPoint, radius: number, direction: MapPoint) => {
+    seams.push({
+      from: { x: centre.x - normal.x * radius, y: centre.y - normal.y * radius },
+      to: { x: centre.x + normal.x * radius, y: centre.y + normal.y * radius },
+      direction,
+    });
+  };
+  for (const [index, segment] of segments.entries()) {
+    const { from, to, length, direction, normal } = segment;
+    const first = index === 0;
+    const last = index === segments.length - 1;
+    const startNormal = first ? normal : bisect(segments[index - 1].normal, normal);
+    const endNormal = last ? normal : bisect(normal, segments[index + 1].normal);
+    const count = Math.max(1, Math.round(length / 25));
+    for (let step = 0; step < count; step += 1) {
+      const t = (step + 0.5) / count;
+      const bendNormal = {
+        x: startNormal.x * (1 - t) + endNormal.x * t,
+        y: startNormal.y * (1 - t) + endNormal.y * t,
+      };
+      add(
+        { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t },
+        bendNormal,
+        half,
+        direction,
+      );
+    }
+    // Plank the rounded terminal ends as well; bends do not get separate caps.
+    for (const [end, sign] of [
+      ...(first ? [[from, -1] as const] : []),
+      ...(last ? [[to, 1] as const] : []),
+    ]) {
+      for (let d = 13; d < half - 5; d += 25) {
+        add(
+          { x: end.x + direction.x * d * sign, y: end.y + direction.y * d * sign },
+          normal,
+          Math.sqrt(half * half - d * d),
+          direction,
+        );
+      }
+    }
+  }
+  return seams;
 }
 
 function drawRailEmblem(g: Phaser.GameObjects.Graphics, x: number, y: number, size: number): void {
@@ -307,7 +377,14 @@ function drawRailEmblem(g: Phaser.GameObjects.Graphics, x: number, y: number, si
     const w = s * (0.2 + offset * 0.72);
     g.lineBetween(x - w, y + s * offset, x + w, y + s * offset);
   }
-  g.fillStyle(0xffd37b).fillTriangle(x - s * 0.24, y - s * 0.05, x + s * 0.18, y - s * 0.72, x + s * 0.31, y - s * 0.05);
+  g.fillStyle(0xffd37b).fillTriangle(
+    x - s * 0.24,
+    y - s * 0.05,
+    x + s * 0.18,
+    y - s * 0.72,
+    x + s * 0.31,
+    y - s * 0.05,
+  );
   g.lineStyle(2, 0xf5f2d8);
   g.lineBetween(x + s * 0.42, y - s * 0.55, x + s * 0.7, y - s * 0.55);
   g.lineBetween(x + s * 0.56, y - s * 0.69, x + s * 0.56, y - s * 0.41);
@@ -329,7 +406,14 @@ function sign(
   label: string,
   options: SignOptions = {},
 ): void {
-  const { colour = 0x365a67, mount = 'fascia', frontY = y, fontSize = '19px', rail = false, subtitle } = options;
+  const {
+    colour = 0x365a67,
+    mount = 'fascia',
+    frontY = y,
+    fontSize = '19px',
+    rail = false,
+    subtitle,
+  } = options;
   const text = scene.add
     .text(x, y - (subtitle ? 10 : 0), label, {
       fontFamily: 'system-ui, sans-serif',
@@ -359,7 +443,9 @@ function sign(
   board.fillStyle(0x413f45, 0.26).fillRoundedRect(left + 3, top + 4, width, height, 7);
   board.fillStyle(0xe9cfa1).fillRoundedRect(left, top, width, height, 7);
   board.fillStyle(colour).fillRoundedRect(left + 3, top + 3, width - 6, height - 6, 5);
-  board.lineStyle(1, 0xffefd1, 0.75).strokeRoundedRect(left + 6, top + 6, width - 12, height - 12, 4);
+  board
+    .lineStyle(1, 0xffefd1, 0.75)
+    .strokeRoundedRect(left + 6, top + 6, width - 12, height - 12, 4);
   for (const px of [left + 10, left + width - 10]) {
     board.fillStyle(0xd8cdb4).fillCircle(px, y, 2.5);
   }
@@ -382,7 +468,7 @@ function sign(
 
 export function createBeachLandmarkSigns(scene: Phaser.Scene): void {
   const feet = [
-    { x: 1010, y: 815 },
+    { x: 820, y: 630 },
     { x: 1390, y: 1035 },
     { x: 1870, y: 1475 },
     { x: 2480, y: 680 },
@@ -474,14 +560,11 @@ function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
       g.fillStyle(0xe3d7af).fillCircle(x, y - 22, 5);
     }
   }
-  const platform = scene.add.graphics().setDepth(worldDepthForY(320, 0.8));
-  for (const x of [1250, 1850]) {
-    platform.fillStyle(0x6d8177).fillRoundedRect(x, 317, 64, 15, 5);
-    platform.fillStyle(0xb08d64).fillRoundedRect(x - 3, 332, 70, 13, 3);
-    platform.fillStyle(0x5e716b).fillRect(x + 4, 344, 7, 10);
-    platform.fillRect(x + 52, 344, 7, 10);
-    platform.lineStyle(5, 0x58746e).lineBetween(x + 35, 300, x + 35, 264);
-    platform.fillStyle(0xffe4ad).fillCircle(x + 35, 263, 9);
+  // Keep the signs and station approach unobstructed at unicorn scale.
+  const lamps = scene.add.graphics().setDepth(worldDepthForY(300, 0.8));
+  for (const x of [1220, 1940]) {
+    lamps.lineStyle(5, 0x58746e).lineBetween(x, 300, x, 264);
+    lamps.fillStyle(0xffe4ad).fillCircle(x, 263, 9);
   }
   sign(scene, 1370, 290, 'Platform 1', {
     mount: 'post',
@@ -645,7 +728,11 @@ function createPier(scene: Phaser.Scene): void {
     lamp.fillStyle(0x456972).fillTriangle(x - 18, y - 79, x, y - 99, x + 18, y - 79);
     lamp.fillStyle(0xe4c98e).fillCircle(x, y - 91, 4);
   }
-  sign(scene, c.pierX + 155, c.deckStart - 80, pier.label, { mount: 'post', frontY: c.deckStart, colour: 0x416a76 });
+  sign(scene, c.pierX + 155, c.deckStart - 80, pier.label, {
+    mount: 'post',
+    frontY: c.deckStart,
+    colour: 0x416a76,
+  });
   const chart = scene.add.graphics().setDepth(worldDepthForY(pier.position.y));
   chart.fillStyle(0x85654f).fillRoundedRect(pier.position.x - 58, pier.position.y - 58, 116, 52, 8);
   chart.fillStyle(0xf5e3ae).fillRoundedRect(pier.position.x - 52, pier.position.y - 52, 104, 39, 5);
@@ -659,7 +746,10 @@ function createPier(scene: Phaser.Scene): void {
       pier.position.x + 21,
       pier.position.y - 31,
     );
-  sign(scene, pier.position.x, pier.position.y - 76, 'Island chart', { frontY: pier.position.y, colour: 0x416a76 });
+  sign(scene, pier.position.x, pier.position.y - 76, 'Island chart', {
+    frontY: pier.position.y,
+    colour: 0x416a76,
+  });
 }
 
 function createFerry(scene: Phaser.Scene): void {
@@ -721,7 +811,12 @@ function createFerry(scene: Phaser.Scene): void {
   }
   gate.lineStyle(7, 0x4d7076).lineBetween(c.gateX - 13, c.jettyTop, c.gateX - 13, c.jettyBottom);
   gate.fillStyle(0xffd193).fillCircle(c.gateX - 5, 2530, 10);
-  sign(scene, c.gateX - 38, c.jettyTop - 24, 'Ferry closed', { mount: 'post', frontY: c.jettyTop + 14, colour: 0x52737b, fontSize: '17px' });
+  sign(scene, c.gateX - 38, c.jettyTop - 24, 'Ferry closed', {
+    mount: 'post',
+    frontY: c.jettyTop + 14,
+    colour: 0x52737b,
+    fontSize: '17px',
+  });
 }
 
 function createArcade(scene: Phaser.Scene): void {
@@ -769,8 +864,16 @@ function createArcade(scene: Phaser.Scene): void {
     g.fillStyle(0xf6ce8f).fillTriangle(x - 16, 2390, x, 2364, x + 16, 2390);
     g.fillTriangle(x - 16, 2390, x, 2416, x + 16, 2390);
   }
-  sign(scene, arcade.position.x, 2257, 'Starlight Arcade', { frontY: 2480, colour: 0x526c8f, fontSize: '29px' });
-  sign(scene, arcade.position.x, 2412, 'OPENING SOON', { frontY: 2480, colour: 0x975d90, fontSize: '15px' });
+  sign(scene, arcade.position.x, 2257, 'Starlight Arcade', {
+    frontY: 2480,
+    colour: 0x526c8f,
+    fontSize: '29px',
+  });
+  sign(scene, arcade.position.x, 2412, 'OPENING SOON', {
+    frontY: 2480,
+    colour: 0x975d90,
+    fontSize: '15px',
+  });
 }
 
 export function createBeachTransportArt(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
@@ -778,20 +881,50 @@ export function createBeachTransportArt(scene: Phaser.Scene): Phaser.GameObjects
   createPier(scene);
   createFerry(scene);
   createArcade(scene);
-  const club = scene.add.graphics().setDepth(worldDepthForY(700));
-  club.fillStyle(0x527b86).fillRoundedRect(2940, 550, 380, 150, 16);
-  club.fillStyle(0xffe8c3).fillRoundedRect(2950, 560, 360, 133, 12);
-  club.fillStyle(0x488d99).fillTriangle(2910, 567, 3130, 452, 3350, 567);
-  club.fillStyle(0x588096).fillRoundedRect(3085, 600, 90, 100, 18);
-  for (const x of [2990, 3210]) {
-    club.fillStyle(0x75b3bd).fillRoundedRect(x, 594, 63, 50, 9);
-    club.fillStyle(0xc6e4d4).fillRoundedRect(x + 6, 600, 51, 38, 6);
-    club.lineStyle(4, 0xf3ce8f).lineBetween(x + 31, 600, x + 31, 637);
+  // A life-sized sandcastle clubhouse, using the same doorway and collision footprint.
+  const club = scene.add
+    .graphics()
+    .setName('beach-cup-sandcastle')
+    .setDepth(worldDepthForY(700));
+  club.fillStyle(0x9e7951, 0.24).fillEllipse(3130, 699, 390, 48);
+  club.fillStyle(0xb58a55).fillRoundedRect(2940, 550, 380, 150, 15);
+  club.fillStyle(0xe2b978).fillRoundedRect(2950, 557, 360, 136, 12);
+  club.fillStyle(0xf0ce91).fillRoundedRect(3010, 482, 240, 208, 15);
+  club.fillStyle(0xd4a365).fillRoundedRect(3010, 484, 240, 25, 7);
+  for (const x of [3020, 3072, 3124, 3176, 3228]) {
+    club.fillStyle(0xeed095).fillRoundedRect(x - 10, 456, 29, 44, 5);
   }
-  for (const x of [2950, 3310]) {
-    club.lineStyle(5, 0x8f745a).lineBetween(x, 554, x, 470);
-    club.fillStyle(0xea9ca6).fillTriangle(x, 470, x + 52, 484, x, 498);
+  for (const x of [2940, 3234]) {
+    club.fillStyle(0xb58a55).fillRoundedRect(x, 515, 86, 185, 12);
+    club.fillStyle(0xe4b978).fillRoundedRect(x + 7, 522, 72, 168, 9);
+    club.fillStyle(0xf5d7a0).fillRoundedRect(x - 3, 504, 92, 29, 6);
+    for (const dx of [0, 34, 68]) {
+      club.fillStyle(0xf1cb8b).fillRoundedRect(x + dx - 2, 477, 21, 41, 4);
+    }
+    club.fillStyle(0xb58b60).fillRoundedRect(x + 33, 551, 22, 40, 10);
+    club.fillStyle(0x8b715e).fillRoundedRect(x + 38, 555, 12, 34, 6);
+    club.lineStyle(4, 0x99744b).lineBetween(x + 43, 478, x + 43, 425);
+    club.fillStyle(0x4f9199).fillTriangle(x + 43, 425, x + 87, 439, x + 43, 452);
   }
-  sign(scene, BEACH_CUP_DOOR.position.x, 528, 'Starlight Beach Cup', { frontY: 700, colour: 0x416a76, fontSize: '23px' });
+  for (const y of [578, 642]) {
+    club.lineStyle(2, 0xc29460, 0.65).lineBetween(3030, y, 3072, y);
+    club.lineStyle(2, 0xc29460, 0.65).lineBetween(3188, y, 3230, y);
+  }
+  club.fillStyle(0xb68a59).fillRoundedRect(3077, 579, 106, 121, 40);
+  club.fillStyle(0x786859).fillRoundedRect(3086, 590, 88, 110, 36);
+  club.fillStyle(0x786859).fillRect(3086, 642, 88, 58);
+  club.lineStyle(3, 0xf7d99b).strokeRoundedRect(3077, 579, 106, 121, 40);
+  for (const x of [3050, 3210]) {
+    club.fillStyle(0xffe5ba).fillCircle(x, 611, 13);
+    club.lineStyle(2, 0xb88c66);
+    for (const dx of [-7, 0, 7]) {
+      club.lineBetween(x, 620, x + dx, 604);
+    }
+  }
+  sign(scene, BEACH_CUP_DOOR.position.x, 539, 'Starlight Beach Cup', {
+    frontY: 700,
+    colour: 0x416a76,
+    fontSize: '23px',
+  });
   return roof;
 }
