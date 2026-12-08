@@ -27,7 +27,14 @@ class AudioWorldManager {
     const button = document.querySelector<HTMLButtonElement>('.global-mute-button');
     if (button) {
       preventPhaserPointerInput(button);
-      button.addEventListener('click', () => {
+      // A pointer press must not leave Enter or Space targeting the mute button during play.
+      const isolateActivationKey = (event: KeyboardEvent) => {
+        if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+      };
+      button.addEventListener('keydown', isolateActivationKey);
+      button.addEventListener('keyup', isolateActivationKey);
+      button.addEventListener('click', (event) => {
+        if (event.detail > 0) button.blur();
         const muted = this.audio.getSettings().muted;
         this.audio.updateSettings({ muted: !muted });
         if (muted) void this.audio.unlock();

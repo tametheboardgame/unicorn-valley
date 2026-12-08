@@ -18,7 +18,7 @@ import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMov
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
-import { createBeachTransportArt } from '../world/BeachTransportArt';
+import { createBeachCoastalArt, createBeachTransportArt } from '../world/BeachTransportArt';
 import {
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_LOCATION_ID,
@@ -132,22 +132,7 @@ export class StarlightBeachScene extends Phaser.Scene {
   }
 
   private createEnvironment(): void {
-    const map = STARLIGHT_BEACH_MAP;
-    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0xf4dca8).setDepth(0);
-    this.add.rectangle(map.width / 2, 2080, map.width, 440, 0x4bb7cf, 1).setDepth(1);
-    this.add.rectangle(map.width / 2, 1915, map.width, 120, 0x84d8df, 0.95).setDepth(2);
-
-    const shoreline = this.add.graphics().setDepth(3);
-    shoreline.lineStyle(26, 0xf9f2d2, 0.92);
-    shoreline.beginPath();
-    shoreline.moveTo(120, 1840);
-    shoreline.lineTo(720, 1810);
-    shoreline.lineTo(1280, 1870);
-    shoreline.lineTo(1840, 1830);
-    shoreline.lineTo(2440, 1880);
-    shoreline.lineTo(3020, 1820);
-    shoreline.lineTo(3480, 1850);
-    shoreline.strokePath();
+    createBeachCoastalArt(this);
 
     this.createShellCove();
     this.createTidePools();
@@ -257,6 +242,16 @@ export class StarlightBeachScene extends Phaser.Scene {
     path.lineTo(2830, 1320);
     path.lineTo(3220, 1500);
     path.strokePath();
+    path.lineStyle(76, 0xe7c789, 0.76);
+    path.beginPath();
+    path.moveTo(650, 1120);
+    path.lineTo(780, 960);
+    path.lineTo(820, 760);
+    path.strokePath();
+    path.beginPath();
+    path.moveTo(2370, 1180);
+    path.lineTo(2480, 760);
+    path.strokePath();
   }
 
   private createTransportTargets(): void {
@@ -290,6 +285,22 @@ export class StarlightBeachScene extends Phaser.Scene {
           activate: () =>
             getWorldFeedbackPresenter(this).showGuidance(
               'The islands are beyond the bay. Ferries will sail in a future update.',
+            ),
+        },
+      },
+      {
+        id: 'interaction:starlight-arcade-door',
+        label: 'Starlight Arcade',
+        actionLabel: 'Inspect',
+        actionKind: 'inspect',
+        position: BEACH_TRANSPORT.arcade.position,
+        interactionRadius: 108,
+        priority: 24,
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldFeedbackPresenter(this).showGuidance(
+              'Starlight Arcade is coming soon! New games will be waiting for you in a future update.',
             ),
         },
       },

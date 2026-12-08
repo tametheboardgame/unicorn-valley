@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { BEACH_TRANSPORT } from '../../src/game/world/StarlightBeachMap';
+import { BEACH_COAST, BEACH_TRANSPORT } from '../../src/game/world/StarlightBeachMap';
 import { getDiagnosticSnapshot, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
@@ -154,7 +154,7 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
       ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
     )?.text;
 
-  const { station, pier } = BEACH_TRANSPORT;
+  const { station, pier, arcade } = BEACH_TRANSPORT;
   await waitForNamedObject(page, beach, `beach-landmark:${station.label}`);
   await movePlayer(page, beach, station.position.x, station.position.y);
   await focus('Station noticeboard');
@@ -162,16 +162,20 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
     .poll(guidance)
     .toContain('Trains beyond Starlight Beach will run in a future update.');
 
-  await movePlayer(page, beach, pier.position.x, 1930);
+  await movePlayer(page, beach, BEACH_COAST.pierX, 1930);
   await page.keyboard.down('ArrowDown');
   try {
     await expect
       .poll(async () => (await objects()).find(({ name }) => name === 'world-player-unicorn')?.y)
-      .toBeGreaterThanOrEqual(2034);
+      .toBeGreaterThanOrEqual(2240);
   } finally {
     await page.keyboard.up('ArrowDown');
   }
+  await movePlayer(page, beach, pier.position.x, pier.position.y);
   await focus('Island chart');
   await expect.poll(guidance).toContain('Ferries will sail in a future update.');
+  await movePlayer(page, beach, arcade.position.x, arcade.position.y);
+  await focus('Starlight Arcade');
+  await expect.poll(guidance).toContain('Starlight Arcade is coming soon!');
   expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(beach);
 });

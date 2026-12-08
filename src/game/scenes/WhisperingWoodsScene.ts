@@ -13,14 +13,23 @@ import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
+import { createRacePlate } from '../racing/RaceInterface';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { worldDepthForY } from '../world/WorldDepth';
-import { WHISPERING_WOODS_LOCATION_ID, WHISPERING_WOODS_MAP } from '../world/WhisperingWoodsMap';
+import {
+  WHISPERING_WOODS_LOCATION_ID,
+  WHISPERING_WOODS_MAP,
+  WOODS_CUP_DOOR,
+  WOODS_CUP_HUB_TITLE,
+  WOODS_CUP_PATH,
+} from '../world/WhisperingWoodsMap';
+import { ensureSceneRegistered } from './SceneManifest';
 
 const COLLISION_TEXTURE_KEY = 'whispering-woods-collision-pixel';
 const PLAYER_TEXTURE_KEY = 'player-unicorn-whispering-woods';
@@ -32,6 +41,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
   private player: PlayerEntity | null = null;
+  private openingRaceHub = false;
   private discoveryService: DiscoveryService | null = null;
   private feedbackText: Phaser.GameObjects.Text | null = null;
   private feedbackTimer: Phaser.Time.TimerEvent | null = null;
@@ -86,6 +96,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       this.touchMovementPad = new TouchMovementPad(this, this.pointerInput);
     }
 
+    this.registerRaceHubDoor();
     this.createDiscoveryMarkers();
     this.createHud();
     this.cameras.main.setBackgroundColor('#294f48');
@@ -123,7 +134,14 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       ),
     );
     this.player.updatePresentation(time);
-    this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
+    const { sprite } = this.player;
+    sprite.setDepth(worldDepthForY(sprite.y, 0.5));
+    const door = WOODS_CUP_DOOR.position;
+    // Leave room above the doorway for its sign as the player approaches from the path.
+    const distanceToDoor = Phaser.Math.Distance.Between(sprite.x, sprite.y, door.x, door.y);
+    const doorFraming = Phaser.Math.Clamp((395 - distanceToDoor) / 170, 0, 1);
+    const lift = Phaser.Math.Clamp(sprite.y - door.y + 18, 0, 130);
+    this.cameras.main.setFollowOffset(0, doorFraming * lift);
     this.tryUnlockDiscoveries();
   }
 
@@ -135,6 +153,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     this.add.circle(2860, 790, 660, 0x3f705c, 0.32).setDepth(1);
     this.createPaths();
     this.createTrees();
+    this.createRaceHubDoor();
     this.createMooncaps();
     this.createGlowfernArch();
     this.createNavigationLights();
@@ -153,16 +172,83 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     path.lineTo(2530, 930);
     path.lineTo(2940, 820);
     path.strokePath();
-    path.lineStyle(54, 0x7b684f, 0.62);
+    const [junction, doorstep] = WOODS_CUP_PATH.points;
+    path.lineStyle(WOODS_CUP_PATH.width, 0x7b684f, 0.62);
     path.beginPath();
-    path.moveTo(1180, 980);
-    path.lineTo(1180, 620);
+    path.moveTo(junction.x, junction.y);
+    path.lineTo(doorstep.x, doorstep.y);
     path.strokePath();
+    path.lineStyle(54, 0x7b684f, 0.62);
     path.beginPath();
     path.moveTo(2170, 1050);
     path.lineTo(2340, 1320);
     path.lineTo(2810, 1590);
     path.strokePath();
+  }
+
+  private createRaceHubDoor(): void {
+    const { x, y } = WOODS_CUP_DOOR.position;
+    const door = this.add
+      .graphics({ x, y })
+      .setName('woods-cup-door')
+      .setDepth(worldDepthForY(y - 18));
+    door.fillStyle(0x1c3835, 0.37).fillEllipse(0, 3, 213, 46);
+    door.fillStyle(0x3f5843).fillEllipse(0, -157, 214, 90);
+    door.fillStyle(0x76985f).fillEllipse(-20, -159, 130, 55);
+    door.fillStyle(0x493b38).fillRoundedRect(-82, -151, 164, 147, 59);
+    door.fillStyle(0x8c694d).fillRoundedRect(-70, -141, 140, 133, 49);
+    door.fillStyle(0x37534e).fillRoundedRect(-54, -124, 108, 114, 38);
+    door.lineStyle(3, 0x537466, 0.75).lineBetween(0, -117, 0, -13);
+    door.fillStyle(0xffe095).fillCircle(19, -55, 5);
+    for (const side of [-1, 1]) {
+      door.fillStyle(0xfbd480, 0.28).fillCircle(side * 68, -49, 18);
+      door.fillStyle(0xffe4a1).fillRoundedRect(side * 68 - 6, -58, 12, 17, 4);
+    }
+    door.fillStyle(0x9c866a).fillRoundedRect(-89, -14, 178, 18, 7);
+
+    const sign = createRacePlate(this, x, y - WOODS_CUP_DOOR.signHeight, 250, 37, 'plum', 17)
+      .setName('woods-cup-door:sign')
+      .setDepth(door.depth + 1);
+    sign.add(
+      this.add
+        .text(0, 0, WOODS_CUP_HUB_TITLE, {
+          color: '#fff8ed',
+          fontFamily: 'system-ui, sans-serif',
+          fontStyle: 'bold',
+          fontSize: '17px',
+        })
+        .setOrigin(0.5),
+    );
+  }
+
+  private registerRaceHubDoor(): void {
+    getSceneInteractionRegistry(this).replaceOwnerTargets('woods-cup-door', [
+      {
+        id: 'interaction:woods-cup-door',
+        label: WOODS_CUP_HUB_TITLE,
+        actionLabel: 'Enter Race Hub',
+        actionKind: 'enter',
+        position: WOODS_CUP_DOOR.position,
+        approachPosition: WOODS_CUP_DOOR.returnPoint,
+        interactionRadius: 122,
+        priority: 25,
+        directArea: { width: 184, height: 150, offsetY: -58 },
+        result: { type: 'callback', activate: () => void this.enterRaceHub() },
+      },
+    ]);
+  }
+
+  private async enterRaceHub(): Promise<void> {
+    if (this.openingRaceHub) return;
+    this.openingRaceHub = true;
+    try {
+      await ensureSceneRegistered(this.game, 'WoodsCupEntryScene');
+      if (this.scene.isActive()) this.scene.start('WoodsCupEntryScene');
+    } catch {
+      if (this.scene.isActive()) this.showFeedback('The Race Hub could not open. Try again.');
+    } finally {
+      this.openingRaceHub = false;
+    }
   }
 
   private createTrees(): void {
@@ -227,6 +313,8 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     for (const [x, y] of [
       [520, 1065],
       [980, 1000],
+      [1144, 850],
+      [1216, 738],
       [1450, 1030],
       [1880, 1090],
       [2300, 1010],
@@ -395,6 +483,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
   }
 
   private shutdown(): void {
+    getSceneInteractionRegistry(this).clearOwner('woods-cup-door');
     this.audio.leaveScene(this.scene.key);
     this.feedbackTimer?.destroy();
     this.touchMovementPad?.destroy();

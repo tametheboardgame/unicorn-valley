@@ -24,6 +24,7 @@ const PLAYER_BODY_WIDTH = 68;
 const PLAYER_BODY_HEIGHT = 44;
 // A 92 px exploration frame needs this lift to match the residents' 109 px frames.
 const PAINTED_EXPLORATION_SCALE = 1.18;
+type NavigationMovementResolver = (manual: PlayerMovementCommand) => PlayerMovementCommand | null;
 const PLAYER_ENTITIES = new WeakMap<Phaser.Physics.Arcade.Sprite, PlayerEntity>();
 
 export class PlayerEntity {
@@ -34,6 +35,7 @@ export class PlayerEntity {
   private lastStepEffectAt = -1000;
   private stepIndex = 0;
   private activeProductionPose: UnicornProductionPose = 'idle';
+  private navigationResolver: NavigationMovementResolver | null = null;
 
   public constructor(
     private readonly scene: Phaser.Scene,
@@ -77,6 +79,10 @@ export class PlayerEntity {
     );
   }
 
+  public setNavigationResolver(resolve: NavigationMovementResolver | null): void {
+    this.navigationResolver = resolve;
+  }
+
   public applyMovement(command: PlayerMovementCommand): void {
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
     if (isExplorationMovementBlocked(this.scene)) {
@@ -85,17 +91,22 @@ export class PlayerEntity {
       return;
     }
 
-    this.setFacing(command.facing);
-    this.motionState = command.motionState;
+    const navigation = this.navigationResolver?.(command);
+    const movement = navigation ?? command;
+    this.setFacing(movement.facing);
+    this.motionState = movement.motionState;
 
-    const baseResponse = command.motionState === 'moving' ? 0.34 : 0.56;
-    const response = frameRateAdjustedMovementResponse(baseResponse, this.scene.game.loop.delta);
+    const baseResponse = movement.motionState === 'moving' ? 0.34 : 0.56;
+    // Click paths retain their precise waypoint steering; manual input keeps its smoothing.
+    const response = navigation
+      ? 1
+      : frameRateAdjustedMovementResponse(baseResponse, this.scene.game.loop.delta);
     const multiplier = explorationSpeedMultiplier(
       this.scene.scene.key,
       isExplorationGallopHeld(this.scene.scene.key),
     );
-    const targetVelocityX = command.velocityX * multiplier;
-    const targetVelocityY = command.velocityY * multiplier;
+    const targetVelocityX = movement.velocityX * multiplier;
+    const targetVelocityY = movement.velocityY * multiplier;
     let velocityX = Phaser.Math.Linear(body.velocity.x, targetVelocityX, response);
     let velocityY = Phaser.Math.Linear(body.velocity.y, targetVelocityY, response);
 
@@ -237,4 +248,11 @@ export function setPlayerEntityFacing(
   }
   entity.setFacing(facing);
   return true;
+}
+
+export function bindPlayerEntityNavigation(
+  sprite: Phaser.Physics.Arcade.Sprite,
+  resolve: NavigationMovementResolver | null,
+): void {
+  PLAYER_ENTITIES.get(sprite)?.setNavigationResolver(resolve);
 }

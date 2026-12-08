@@ -40,10 +40,39 @@ export interface BeachDiscoverySpot {
   itemId?: ItemId;
 }
 
+// Shared geometry for art, physics, click navigation and resident safety.
+export const BEACH_COAST = {
+  waterY: 1970,
+  pierX: 1180,
+  pierLeft: 1010,
+  pierRight: 1350,
+  deckStart: 1810,
+  deckJoin: 2170,
+  deckLeft: 760,
+  deckRight: 1690,
+  deckEnd: 2740,
+} as const;
+
 export const BEACH_TRANSPORT = {
   station: { position: { x: 1580, y: 663 }, label: 'Starlight Station' },
-  pier: { position: { x: 1180, y: 2060 }, label: 'Starlight Pier' },
+  pier: { position: { x: 1490, y: 2540 }, label: 'Starlight Pier' },
+  arcade: { position: { x: 1000, y: 2495 }, label: 'Starlight Arcade' },
 } as const;
+
+export const BEACH_CUP_DOOR = {
+  position: { x: 3130, y: 700 },
+  approach: { x: 3130, y: 875 },
+  returnPoint: { x: 3130, y: 945 },
+} as const;
+
+export const BEACH_PERIMETER = [
+  { id: 'dune-north', x: 1800, y: 125, width: 3600, height: 250 },
+  { id: 'dune-west-north', x: 90, y: 560, width: 180, height: 790 },
+  { id: 'dune-west-south', x: 90, y: 1650, width: 180, height: 770 },
+  { id: 'headland-east', x: 3530, y: 1100, width: 140, height: 1750 },
+] as const satisfies readonly CollisionRectangle[];
+
+const coast = BEACH_COAST;
 
 const DEFAULT_PLAYER_SPAWN = { x: 350, y: 1140 } as const;
 const playerSpawn: MapPoint = { ...DEFAULT_PLAYER_SPAWN };
@@ -59,7 +88,7 @@ export function resetStarlightBeachPlayerSpawn(): void {
 
 export const STARLIGHT_BEACH_MAP = {
   width: 3600,
-  height: 2300,
+  height: 2860,
   margin: 90,
   playerSpawn,
   entrances: [
@@ -166,13 +195,24 @@ export const STARLIGHT_BEACH_MAP = {
     { id: 'collision:moonlit-rock-west', x: 3010, y: 1390, width: 120, height: 70 },
     { id: 'collision:moonlit-rock-middle', x: 3260, y: 1450, width: 140, height: 80 },
     { id: 'collision:moonlit-rock-east', x: 3360, y: 1600, width: 105, height: 65 },
-    { id: 'collision:beach-station-wall', x: 1580, y: 590, width: 380, height: 80 },
-    // The break in the water boundary follows the deck, with rails on both sides and at its end.
-    { id: 'collision:deep-water-west', x: 580, y: 2160, width: 980, height: 280 },
-    { id: 'collision:deep-water-east', x: 2400, y: 2160, width: 2220, height: 280 },
-    { id: 'collision:pier-west-rail', x: 1070, y: 2005, width: 18, height: 354 },
-    { id: 'collision:pier-east-rail', x: 1290, y: 2005, width: 18, height: 354 },
-    { id: 'collision:pier-end-rail', x: 1180, y: 2170, width: 226, height: 28 },
+    ...BEACH_PERIMETER,
+    { id: 'collision:beach-station-wall', x: 1580, y: 562, width: 380, height: 110 },
+    { id: 'collision:railway-fence', x: 1580, y: 382, width: 820, height: 74 },
+    { id: 'collision:beach-cup-building', x: 3130, y: 625, width: 380, height: 150 },
+    { id: 'collision:arcade-building', x: 1000, y: 2370, width: 300, height: 150 },
+    // The water is blocked everywhere except the two connected parts of the deck.
+    { id: 'collision:sea-neck-west', x: coast.pierLeft / 2, y: 2070, width: coast.pierLeft, height: 200 },
+    { id: 'collision:sea-neck-east', x: (coast.pierRight + 3600) / 2, y: 2070, width: 3600 - coast.pierRight, height: 200 },
+    { id: 'collision:sea-deck-west', x: coast.deckLeft / 2, y: 2515, width: coast.deckLeft, height: 690 },
+    { id: 'collision:sea-deck-east', x: (coast.deckRight + 3600) / 2, y: 2515, width: 3600 - coast.deckRight, height: 690 },
+    { id: 'collision:sea-beyond-deck', x: 1800, y: 2800, width: 3600, height: 120 },
+    { id: 'collision:pier-west-rail', x: coast.pierLeft, y: 1990, width: 24, height: 360 },
+    { id: 'collision:pier-east-rail', x: coast.pierRight, y: 1990, width: 24, height: 360 },
+    { id: 'collision:pier-left-wing', x: (coast.deckLeft + coast.pierLeft) / 2, y: coast.deckJoin, width: coast.pierLeft - coast.deckLeft, height: 24 },
+    { id: 'collision:pier-right-wing', x: (coast.pierRight + coast.deckRight) / 2, y: coast.deckJoin, width: coast.deckRight - coast.pierRight, height: 24 },
+    { id: 'collision:pier-deck-west-rail', x: coast.deckLeft, y: 2455, width: 24, height: 570 },
+    { id: 'collision:pier-deck-east-rail', x: coast.deckRight, y: 2455, width: 24, height: 570 },
+    { id: 'collision:pier-end-rail', x: 1225, y: coast.deckEnd, width: 930, height: 24 },
   ] satisfies readonly CollisionRectangle[],
 } as const;
 

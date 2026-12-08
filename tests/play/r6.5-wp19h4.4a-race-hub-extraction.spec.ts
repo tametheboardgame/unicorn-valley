@@ -61,6 +61,9 @@ interface DiagnosticSnapshot {
 
 interface DiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  sceneState(
+    sceneKey: string,
+  ): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
   selectRaceCourse(courseId: string): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
@@ -520,15 +523,30 @@ async function expectNovaGateClue(page: Page, text: string): Promise<void> {
     .toContain(text);
 }
 
+async function waitForRaceState(
+  page: Page,
+  scene: string,
+  state: 'raceStarted' | 'raceFinished',
+): Promise<void> {
+  // Full scene snapshots traverse every rendered object and its bounds. Poll only
+  // the existing lightweight state contract while the real race is running.
+  await page.waitForFunction(
+    ({ key, field }) => {
+      const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+        .__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.sceneState(key)?.[field] === true;
+    },
+    { key: scene, field: state },
+    { polling: 150 },
+  );
+}
+
 async function runToFinish(page: Page, scene: string, finishMarker: string): Promise<void> {
-  await page.waitForFunction((key) => {
-    const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
-      .__UNICORN_VALLEY_DIAGNOSTICS__;
-    return api?.snapshot().scenes.find((scene) => scene.key === key)?.state?.raceStarted;
-  }, scene);
+  await waitForRaceState(page, scene, 'raceStarted');
   await page.keyboard.down('ArrowRight');
   try {
-    await waitForNamedObject(page, scene, finishMarker);
+    await waitForRaceState(page, scene, 'raceFinished');
+    await waitForNamedObject(page, scene, finishMarker, { polling: 150 });
   } finally {
     await page.keyboard.up('ArrowRight');
   }
@@ -537,86 +555,105 @@ async function runToFinish(page: Page, scene: string, finishMarker: string): Pro
 test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rainbow Run', async ({
   page,
 }) => {
-  test.setTimeout(90_000);
-  await enterHubFromMeadow(page, false);
-  await expectNovaGateClue(page, 'Talk to Nova left of the clubhouse');
-  const { nova, tutorialGate, expandedRaceEntries } = RAINBOW_RUN_HUB_LAYOUT;
+  // Preserve the 90s racing budget; independently bound the cold-start Continue phase.
+  test.setTimeout(120_000);
+  const sunriseTime = await test.step(
+    'Unlock Sunrise Sprint, complete both races and return to the hub',
+    async () => {
+      await enterHubFromMeadow(page, false);
+      await expectNovaGateClue(page, 'Talk to Nova left of the clubhouse');
+      const { nova, tutorialGate, expandedRaceEntries } = RAINBOW_RUN_HUB_LAYOUT;
 
-  const petal = expandedRaceEntries.petalParade;
-  await positionPlayer(page, HUB, petal.x, petal.y);
-  await expectInteractionAction(page, HUB, 'Check unlock');
-  await interact(page, HUB, 'Petal Parade');
-  await expect
-    .poll(
-      async () =>
-        (await sceneObjects(page, HUB)).find(
-          ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
-        )?.text,
-    )
-    .toContain('Talk to Nova');
+      const petal = expandedRaceEntries.petalParade;
+      await positionPlayer(page, HUB, petal.x, petal.y);
+      await expectInteractionAction(page, HUB, 'Check unlock');
+      await interact(page, HUB, 'Petal Parade');
+      await expect
+        .poll(
+          async () =>
+            (await sceneObjects(page, HUB)).find(
+              ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
+            )?.text,
+        )
+        .toContain('Talk to Nova');
 
-  await positionPlayer(page, HUB, nova.x - 100, nova.y);
-  await talkToNova(page, HUB, 3);
-  await page.keyboard.press('Escape');
-  await positionPlayer(page, HUB, tutorialGate.approach.x, tutorialGate.approach.y);
-  await expectInteractionAction(page, HUB, 'Start race');
-  await interact(page, HUB, 'Nova’s First Run');
-  await waitForNamedObject(page, TUTORIAL, 'race-assistance-control');
-  await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');
-  const tutorialSave = await readSave(page);
-  expect(tutorialSave.activities.racesById[NOVA_TUTORIAL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
-  expect(tutorialSave.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).not.toBe(true);
-  await page.keyboard.press('Space', { delay: 120 });
-  expect(await sceneObjects(page, TUTORIAL)).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({ name: 'race-return-to-nova-touch-zone', visible: true }),
-    ]),
+      await positionPlayer(page, HUB, nova.x - 100, nova.y);
+      await talkToNova(page, HUB, 3);
+      await page.keyboard.press('Escape');
+      await positionPlayer(page, HUB, tutorialGate.approach.x, tutorialGate.approach.y);
+      await expectInteractionAction(page, HUB, 'Start race');
+      await interact(page, HUB, 'Nova’s First Run');
+      await waitForNamedObject(page, TUTORIAL, 'race-assistance-control');
+      await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');
+      const tutorialSave = await readSave(page);
+      expect(tutorialSave.activities.racesById[NOVA_TUTORIAL_RACE_ID]?.bestTimeMs).toBeGreaterThan(
+        0,
+      );
+      expect(tutorialSave.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).not.toBe(true);
+      await page.keyboard.press('Space', { delay: 120 });
+      expect(await sceneObjects(page, TUTORIAL)).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ name: 'race-return-to-nova-touch-zone', visible: true }),
+        ]),
+      );
+
+      await page.keyboard.press('Escape', { delay: 120 });
+      await waitForNamedObject(page, HUB, 'core-npc:nova:race-hub');
+      const returned = (await sceneObjects(page, HUB)).find(({ name }) => name === PLAYER_NAME);
+      expect(returned?.x).toBeCloseTo(tutorialGate.approach.x, 0);
+      expect(returned?.y).toBeCloseTo(tutorialGate.approach.y + 76, 0);
+      await positionPlayer(page, HUB, nova.x - 100, nova.y);
+      await talkToNova(page, HUB, 2);
+      const handInSave = await readSave(page);
+      expect(handInSave.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]?.status).toBe('completed');
+      expect(handInSave.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).toBe(true);
+      // Simulate a previously selected course to verify that Nova's prompt picks Sunrise Sprint.
+      await page.evaluate((courseId) => {
+        const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+          .__UNICORN_VALLEY_DIAGNOSTICS__;
+        api?.selectRaceCourse(courseId);
+      }, PETAL_PARADE_RACE_ID);
+      expect(await sceneObjects(page, HUB)).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ name: 'nova-race-decision', x: 640, y: 360 }),
+          expect.objectContaining({ text: 'Start Sunrise Sprint?', visible: true }),
+        ]),
+      );
+      await clickNamedObject(page, HUB, 'nova-race-decision-yes');
+      await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
+      expect(await sceneObjects(page, 'RaceScene')).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ text: expect.stringContaining('Sunrise Sprint') }),
+        ]),
+      );
+      await runToFinish(page, 'RaceScene', 'race-finish-exit-zone');
+      const raceSave = await readSave(page);
+      const sunriseTime = raceSave.activities.racesById[SUNRISE_SPRINT_RACE_ID]?.bestTimeMs;
+      expect(sunriseTime).toBeGreaterThan(0);
+      expect(raceSave.activities.racesById[PETAL_PARADE_RACE_ID]).toBeUndefined();
+
+      await page.keyboard.press('Escape', { delay: 120 });
+      await waitForNamedObject(page, HUB, PLAYER_NAME);
+      return sunriseTime;
+    },
+    { timeout: 90_000 },
   );
 
-  await page.keyboard.press('Escape', { delay: 120 });
-  await waitForNamedObject(page, HUB, 'core-npc:nova:race-hub');
-  const returned = (await sceneObjects(page, HUB)).find(({ name }) => name === PLAYER_NAME);
-  expect(returned?.x).toBeCloseTo(tutorialGate.approach.x, 0);
-  expect(returned?.y).toBeCloseTo(tutorialGate.approach.y + 76, 0);
-  await positionPlayer(page, HUB, nova.x - 100, nova.y);
-  await talkToNova(page, HUB, 2);
-  const handInSave = await readSave(page);
-  expect(handInSave.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]?.status).toBe('completed');
-  expect(handInSave.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).toBe(true);
-  // Simulate a previously selected course to verify that Nova's prompt picks Sunrise Sprint.
-  await page.evaluate((courseId) => {
-    const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
-      .__UNICORN_VALLEY_DIAGNOSTICS__;
-    api?.selectRaceCourse(courseId);
-  }, PETAL_PARADE_RACE_ID);
-  expect(await sceneObjects(page, HUB)).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({ name: 'nova-race-decision', x: 640, y: 360 }),
-      expect.objectContaining({ text: 'Start Sunrise Sprint?', visible: true }),
-    ]),
+  await test.step(
+    'Reload the actual racing save and continue to Rainbow Run',
+    async () => {
+      await page.reload();
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue', { polling: 150 });
+      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await waitForNamedObject(page, HUB, PLAYER_NAME, { polling: 150 });
+      const continuedSave = await readSave(page);
+      expect(continuedSave.profile.currentLocationId).toBe(RAINBOW_RUN_HUB_LOCATION_ID);
+      expect(continuedSave.activities.racesById[SUNRISE_SPRINT_RACE_ID]?.bestTimeMs).toBe(
+        sunriseTime,
+      );
+    },
+    { timeout: 25_000 },
   );
-  await clickNamedObject(page, HUB, 'nova-race-decision-yes');
-  await waitForNamedObject(page, 'RaceScene', 'race-assistance-control');
-  expect(await sceneObjects(page, 'RaceScene')).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({ text: expect.stringContaining('Sunrise Sprint') }),
-    ]),
-  );
-  await runToFinish(page, 'RaceScene', 'race-finish-exit-zone');
-  const raceSave = await readSave(page);
-  const sunriseTime = raceSave.activities.racesById[SUNRISE_SPRINT_RACE_ID]?.bestTimeMs;
-  expect(sunriseTime).toBeGreaterThan(0);
-  expect(raceSave.activities.racesById[PETAL_PARADE_RACE_ID]).toBeUndefined();
-
-  await page.keyboard.press('Escape', { delay: 120 });
-  await waitForNamedObject(page, HUB, PLAYER_NAME);
-  await page.reload();
-  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
-  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
-  await waitForNamedObject(page, HUB, PLAYER_NAME);
-  const continuedSave = await readSave(page);
-  expect(continuedSave.profile.currentLocationId).toBe(RAINBOW_RUN_HUB_LOCATION_ID);
-  expect(continuedSave.activities.racesById[SUNRISE_SPRINT_RACE_ID]?.bestTimeMs).toBe(sunriseTime);
 });
 
 test('Nova’s gate points returning players to Picnic Hill and the route leads back to Meadow', async ({

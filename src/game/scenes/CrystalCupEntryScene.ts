@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
+import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -83,6 +84,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
     this.hostTalkCount = 0;
     this.data.set(CRYSTAL_CUP_CLUBHOUSE_DATA, this.inClubhouse);
     const map = this.inClubhouse ? CRYSTAL_CUP_CLUBHOUSE_MAP : CRYSTAL_CUP_HUB_MAP;
+    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
     if (this.inClubhouse) {
       createCrystalRacewayClubhouse(this);
     } else {

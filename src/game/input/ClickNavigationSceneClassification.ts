@@ -1,10 +1,14 @@
+export const CLICK_NAVIGATION_MAP_DATA_KEY = 'click-navigation-map';
+
 export const CLICK_NAVIGATION_SUPPORTED_SCENES = [
   'MoonflowerGladeScene',
   'SunbeamVillageScene',
   'RainbowMeadowScene',
   'RainbowRunEntryScene',
+  'CrystalCupEntryScene',
   'CrystalBrookScene',
   'WhisperingWoodsScene',
+  'WoodsCupEntryScene',
   'StarlightBeachScene',
   'CottageInteriorScene',
   'VillageInteriorScene',

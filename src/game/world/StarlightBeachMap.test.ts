@@ -9,7 +9,7 @@ import {
   isPointBlocked,
   isPointInsideWalkableBounds,
 } from './MapTraversal';
-import { BEACH_TRANSPORT, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
+import { BEACH_COAST, BEACH_CUP_DOOR, BEACH_TRANSPORT, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
 
 describe('Starlight Beach map', () => {
   it('keeps the spawn, entrance, landmarks and discovery spots safely reachable', () => {
@@ -38,16 +38,34 @@ describe('Starlight Beach map', () => {
   });
 
   it('leaves a connected pier deck between protected water and a safe end rail', () => {
-    const targets = Object.values(BEACH_TRANSPORT).map(({ label, position }) => ({
-      id: label,
-      position,
-    }));
+    const targets = [
+      ...Object.values(BEACH_TRANSPORT).map(({ label, position }) => ({ id: label, position })),
+      { id: 'beach-cup-approach', position: BEACH_CUP_DOOR.approach },
+    ];
     const colliders = STARLIGHT_BEACH_MAP.colliders;
     expect(findUnreachableTargets(STARLIGHT_BEACH_MAP, targets, 40, 42)).toEqual([]);
-    expect(isPointBlocked({ x: 1180, y: 2090 }, colliders, 42)).toBe(false);
-    expect(isPointBlocked({ x: 970, y: 2090 }, colliders, 42)).toBe(true);
-    expect(isPointBlocked({ x: 1420, y: 2090 }, colliders, 42)).toBe(true);
-    expect(isPointBlocked({ x: 1180, y: 2190 }, colliders, 42)).toBe(true);
+    const coast = BEACH_COAST;
+    expect(isPointBlocked({ x: coast.pierX, y: 2090 }, colliders, 42)).toBe(false);
+    expect(isPointBlocked({ x: coast.pierX, y: 2250 }, colliders, 42)).toBe(false);
+    expect(isPointBlocked({ x: coast.pierLeft - 50, y: 2090 }, colliders, 42)).toBe(true);
+    expect(isPointBlocked({ x: coast.pierRight + 50, y: 2090 }, colliders, 42)).toBe(true);
+    expect(isPointBlocked({ x: coast.pierX, y: coast.deckEnd + 10 }, colliders, 42)).toBe(true);
+  });
+
+  it('seals the land perimeter except for the existing Woods passage', () => {
+    const colliders = STARLIGHT_BEACH_MAP.colliders;
+    for (const point of [
+      { x: 1800, y: 150 },
+      { x: 120, y: 700 },
+      { x: 120, y: 1600 },
+      { x: 3500, y: 1050 },
+      { x: 2400, y: 2050 },
+      { x: 1000, y: 2370 },
+      { x: 1580, y: 382 },
+    ]) {
+      expect(isPointBlocked(point, colliders, 42)).toBe(true);
+    }
+    expect(isPointBlocked({ x: 120, y: 1140 }, colliders, 42)).toBe(false);
   });
 
   it('contains the four distinct Beach subareas required by WP9', () => {
