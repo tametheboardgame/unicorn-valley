@@ -504,14 +504,17 @@ test('Beach timber retains normal movement speed for manual and real ground clic
     }
 
     await movePlayer(page, beach, 420, y);
-    let previousCameraX = Number.NaN;
+    let previousCamera: { x: number; y: number } | undefined;
     await expect
       .poll(
         async () => {
           const player = await readBeachMotion(page);
           if (!player) return false;
-          const stable = Math.abs(player.camera.worldX - previousCameraX) < 1;
-          previousCameraX = player.camera.worldX;
+          const camera = { x: player.camera.worldX, y: player.camera.worldY };
+          const stable =
+            previousCamera !== undefined &&
+            Math.hypot(camera.x - previousCamera.x, camera.y - previousCamera.y) < 1;
+          previousCamera = camera;
           return stable && player.speed < 4;
         },
         { intervals: [150], timeout: 8_000 },
