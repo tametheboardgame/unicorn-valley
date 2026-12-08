@@ -342,3 +342,7 @@ Accepted 6 December 2026 by David. [The operating roadmap](ROADMAP.md#finish-the
 Regional Cups have four events each. Carry course records by event ID and preserve earned trophies. Completing all sixteen events unlocks the Grand Final regardless of finishing place. The final has its own finish record and winner's trophy. Use the established tablet layouts and canonical Adventure and Just Games launch contracts.
 
 The pier and station are visitable landmarks. Signs and the map clearly identify their future service. Keep the route home through Whispering Woods. Build and unlock onward travel once its playable destinations are in scope. Retain WP19I integrated qualification, the unguided WP18H tablet replay and David's explicit WP17 acceptance before expansion.
+
+## UV-D032 implementation checkpoint (8 December 2026)
+
+The approved scope and unlock rules remain unchanged. The 30 November racing-priority sequence is historical, preserved in the RACE-WP0 inventory. Three regional Cups and fullscreen/movement are released. Resume the Beach frontage, Beach Cup and Grand Final before broader close-out. No expansion is authorised.

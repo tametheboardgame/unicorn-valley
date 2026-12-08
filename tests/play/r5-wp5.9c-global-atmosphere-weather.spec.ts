@@ -102,20 +102,29 @@ test.describe('R5-WP5.9C global atmosphere and weather', () => {
     await page.goto('/?scene=glade&diagnostics=1');
     await waitForScene(page, 'MoonflowerGladeScene');
 
-    await page.keyboard.press('t');
-    await page.keyboard.press('t');
+    const gladeKey = 'MoonflowerGladeScene';
+    const cycleAndRead = async (key: 't' | 'y', objectName: string, expected: string) => {
+      // A release clears Phaser's JustDown flag. Let POST_STEP consume the real key-down
+      // and verify its result before releasing, even if the browser renders slowly.
+      await page.keyboard.down(key);
+      try {
+        await expect
+          .poll(
+            async () =>
+              sceneFrom(await snapshot(page), gladeKey).objects.find(
+                ({ name }) => name === objectName,
+              )?.text,
+          )
+          .toBe(expected);
+      } finally {
+        await page.keyboard.up(key);
+      }
+    };
 
-    // Phaser key presses are edge-triggered. Check each weather mode has
-    // actually registered before sending the next press or changing scenes.
-    for (const label of ['🌤️ Clear', '🌧️ Gentle Rain']) {
-      await page.keyboard.press('y');
-      await expect
-        .poll(async () => {
-          const glade = sceneFrom(await snapshot(page), 'MoonflowerGladeScene');
-          return glade.objects.find(({ name }) => name === 'magical-weather-control')?.text;
-        })
-        .toBe(label);
-    }
+    await cycleAndRead('t', 'atmospheric-time-control', '🌤️ Morning');
+    await cycleAndRead('t', 'atmospheric-time-control', '☀️ Afternoon');
+    await cycleAndRead('y', 'magical-weather-control', '🌤️ Clear');
+    await cycleAndRead('y', 'magical-weather-control', '🌧️ Gentle Rain');
 
     await page.evaluate(() => {
       const diagnostics = (

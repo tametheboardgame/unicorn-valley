@@ -3,14 +3,14 @@
   "template_initialised": true,
   "project_id": "unicorn-valley",
   "display_name": "Unicorn Valley",
-  "phase": "R6.5 - Existing-game completion, Woods Cup integrated",
+  "phase": "R6.5 - Existing-game completion, three Cups and fullscreen/movement released",
   "current_work_package": "R6.5-WP19-PROGRESSION-AUDIT",
   "current_work_package_path": "docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md",
   "status": "in_progress",
   "autonomy_state": "green",
   "agent_state": "active",
   "branch": "main",
-  "latest_commit": "5bab23812717c255064eb120264c30e9f29c483b",
+  "latest_commit": "e1d408ca35e79c2b1952eec608d4a7d516f52d14",
   "ci_state": "passing",
   "technical_validation_state": "passing",
   "human_acceptance_state": "pending",
@@ -21,6 +21,6 @@
   "night_shift_state": "not_configured",
   "chat_disposition": "keep",
   "delivery_mode": "pr_required",
-  "last_activity_at": "2026-12-07",
-  "updated_at": "2026-12-07"
+  "last_activity_at": "2026-12-08",
+  "updated_at": "2026-12-08"
 }

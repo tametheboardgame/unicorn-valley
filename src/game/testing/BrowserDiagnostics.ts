@@ -145,6 +145,16 @@ export interface BrowserDiagnosticsApi {
     defenceCueLane: number | null;
     practiceThrows: number;
   };
+  arcadeSpriteMotion(
+    sceneKey: string,
+    objectName: string,
+  ): {
+    x: number;
+    y: number;
+    speed: number;
+    textureKey: string;
+    camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
+  } | null;
   arcadeSpriteVelocity(sceneKey: string, objectName: string): { x: number; y: number };
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
@@ -614,6 +624,28 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
         throw new Error('Rainbow Disc match diagnostics are unavailable.');
       }
       return scene.getDiagnosticMatchState();
+    },
+    // Read a single rendered sprite without traversing every object in the scene.
+    arcadeSpriteMotion: (sceneKey, objectName) => {
+      const scene = game.scene.getScene(sceneKey);
+      if (!scene?.scene.isActive()) return null;
+      const object = scene.children.getByName(objectName);
+      if (!(object instanceof Phaser.Physics.Arcade.Sprite)) return null;
+      const body = object.body;
+      if (!(body instanceof Phaser.Physics.Arcade.Body)) return null;
+      const view = scene.cameras.main.worldView;
+      return {
+        x: object.x,
+        y: object.y,
+        speed: Math.hypot(body.velocity.x, body.velocity.y),
+        textureKey: object.texture.key,
+        camera: {
+          worldX: view.x,
+          worldY: view.y,
+          worldWidth: view.width,
+          worldHeight: view.height,
+        },
+      };
     },
     arcadeSpriteVelocity: (sceneKey, objectName) => {
       const scene = game.scene.getScene(sceneKey);

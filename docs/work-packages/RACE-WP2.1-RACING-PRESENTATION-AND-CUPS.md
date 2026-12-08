@@ -1,7 +1,7 @@
 ---
 id: RACE-WP2.1
 title: Race presentation, hub Cups and rider trials
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [RACE-WP1, RACE-WP2, RACE-WP3]
 parallel_safe: false
@@ -72,3 +72,14 @@ David approved the programme on 6 December 2026. Follow the [operating roadmap](
 
 - [Draft CI on the plaza preview](https://github.com/tametheboardgame/unicorn-valley/actions/runs/46848713369) passed the fresh Adventure journey through both races, the return to Rainbow Run and Continue. The trace for the returning-save smoke test reached the second conversation with Nova after the race and exceeded its 45-second budget while finishing the hand-in.
 - Cover the returning-save journey with two browser contracts. One follows the gate clue from Rainbow Run to Picnic Hill. The other uses Continue from a Meadow save with the picnic ready, drives the tutorial to its finish, returns to Picnic Hill and verifies Nova’s hand-in unlock. A local trace after the split still reached the second conversation at the 45-second cap. Allow 60 seconds for that real-time race and hand-in contract. The clue test and individual interaction assertions use their existing limits.
+
+## Current integrated roster (8 December 2026)
+
+#361 merged at `df94ad4075cb1802a6324d6bf636bc6f7ab395ed` after [CI #47127821781](https://github.com/tametheboardgame/unicorn-valley/actions/runs/47127821781). The later Crystal and Woods releases supersede the early two-Cup roster above. Source: `src/game/racing/RaceHubCups.ts` at `e1d408ca35e79c2b1952eec608d4a7d516f52d14`.
+
+- Rainbow Meadow Cup: Nova's First Run, Sunrise Sprint, Petal Parade, Meadow Ribbon Trail.
+- Crystal Cup: Crystal Cascade, Brook Bridge Run, Grotto Glow Sprint, Crystal Lantern Trail.
+- Whispering Woods Cup: Mooncap Trail, Mossy Hollow Dash, Glowfern Sprint, Firefly Lantern Trail.
+- Starlight Beach Cup: not implemented; Shoreline Surge remains the existing coastal race. Accept #368 before placing its Cup. The Grand Final remains planned; any finish across all sixteen events counts towards access.
+
+All three released Cups have four events each. Retain the shared race engines, stable IDs and saved scores/trophies. Final integrated racing and physical tablet acceptance remains open.

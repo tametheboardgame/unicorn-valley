@@ -40,3 +40,7 @@ Give the existing Crystal Cup Raceway a distinct Crystal Brook plaza with four c
 - The [live site](https://unicorn-valley.pages.dev/) served the assets from the [verified deployment](https://a12269d4.unicorn-valley.pages.dev). Fresh Adventure startup, save, reload and Continue passed. The Raceway showed the normal unlock clues and Crystal Cascade displayed a single title and pair of arches.
 - An isolated qualified save entered Grotto Glow Sprint from the clubhouse board, finished, saved a time and Cup points, returned to the Grotto gate and retained the result after reload and Continue.
 - Integration checkpoint #354 records the World hand-off. The remaining regional Cups and Valley Grand Final are future work.
+
+## Later integrated correction
+
+#367 replaced Mooncap Trail with Brook Bridge Run in the Crystal Cup. Mooncap belongs to the Woods Cup. #369 restored click movement in the Crystal plaza and clubhouse; both passed. The earlier roster is historical.

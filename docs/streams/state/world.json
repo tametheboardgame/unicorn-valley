@@ -7,6 +7,6 @@
   "branch": null,
   "prNumber": null,
   "baseMainSha": null,
-  "updatedOn": "2026-12-07",
-  "note": "RACE-WP3.1 released via #367 at 5bab23812717c255064eb120264c30e9f29c483b with exact-head CI #47828305837 green after bounded retry and successful Cloudflare deployment. Integrated tablet replay and independent live smoke remain outstanding. World next: Starlight Beach layout draft #368; Beach Cup follows accepted area. #351 is refreshed to main."
+  "updatedOn": "2026-12-08",
+  "note": "Woods Cup and R6.5-WP19-GLOBAL-FULLSCREEN released. #369 merged at e1d408ca35e79c2b1952eec608d4a7d516f52d14; exact-head CI #47925132642 and main CI #47934108422 passed, Cloudflare successful, 22/22 location layouts passed. Physical Safari audio and reference-tablet replay remain outstanding. Next: Starlight Beach transport frontage draft #368 (refresh to current main), Beach Cup, Valley Grand Final. Preserve independent progression drafts."
 }
