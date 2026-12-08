@@ -72,12 +72,7 @@ describe('Starlight Beach Cup authoring', () => {
       },
     });
     const low = stepRaceRun(nearWave(0), course, 0.01, false);
-    const high = stepRaceRun(
-      nearWave(first.waveProfile.periodSeconds / 2),
-      course,
-      0.01,
-      false,
-    );
+    const high = stepRaceRun(nearWave(first.waveProfile.periodSeconds / 2), course, 0.01, false);
     expect(low.state.hitObstacleIds).not.toContain(first.id);
     expect(high.state.hitObstacleIds).toContain(first.id);
     expect(high.state.slowdownRemaining).toBeGreaterThan(0);
@@ -90,7 +85,8 @@ describe('Starlight Beach Cup authoring', () => {
     const initial = createRaceRunState();
     const next = stepRaceRun(initial, course, 10, false);
     expect(next.state.surfElapsedSeconds).toBeCloseTo(0.05);
-    expect(stepRaceRun(initial, BEACH_CUP_LAND_COURSES[0], 0.05, false).state.surfElapsedSeconds)
-      .toBeUndefined();
+    expect(
+      stepRaceRun(initial, BEACH_CUP_LAND_COURSES[0], 0.05, false).state.surfElapsedSeconds,
+    ).toBeUndefined();
   });
 });

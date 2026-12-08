@@ -85,7 +85,11 @@ export const MINI_GAME_CATALOGUE = [
         title: 'Shoreline Surge',
         justGamesVisible: true,
       },
-      ...BEACH_ADDITIONAL_RACE_EVENTS.map(({ id, title }) => ({ id, title, justGamesVisible: true })),
+      ...BEACH_ADDITIONAL_RACE_EVENTS.map(({ id, title }) => ({
+        id,
+        title,
+        justGamesVisible: true,
+      })),
       ...Object.values(RIDER_TRAIL_EVENTS).map((trail) => ({
         ...trail,
         justGamesVisible: true,

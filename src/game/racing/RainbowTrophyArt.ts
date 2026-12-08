@@ -153,7 +153,11 @@ export function createBeachTrophy(
   art.fillStyle(0x795939).fillRoundedRect(-8, 18, 16, 25, 8);
   art.lineStyle(3, 0x936e44).lineBetween(0, -84, 0, -111);
   art.fillStyle(0x68bdc7).fillTriangle(2, -111, 34, -102, 2, -93);
-  for (const [sx, sy, colour] of [[-63, 40, 0xffe9cf], [64, 39, 0xf3a49c], [27, 52, 0xfff0bd]]) {
+  for (const [sx, sy, colour] of [
+    [-63, 40, 0xffe9cf],
+    [64, 39, 0xf3a49c],
+    [27, 52, 0xfff0bd],
+  ]) {
     art.fillStyle(colour).fillEllipse(sx, sy, 16, 10);
     art.lineStyle(1, 0xb38b64, 0.7).lineBetween(sx, sy - 4, sx, sy + 4);
   }

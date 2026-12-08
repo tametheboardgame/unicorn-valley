@@ -97,7 +97,12 @@ import {
   stepRaceRun,
 } from '../racing/RaceRun';
 import { getRaceScenery } from '../racing/RaceScenery';
-import { createSurfBoard, drawSurfWave, positionSurfBoard, type SurfWaveVisual } from '../racing/SurfRaceArt';
+import {
+  createSurfBoard,
+  drawSurfWave,
+  positionSurfBoard,
+  type SurfWaveVisual,
+} from '../racing/SurfRaceArt';
 import { recordCupRace } from '../racing/RainbowCupPoints';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -565,8 +570,10 @@ export class RaceScene extends Phaser.Scene {
       if (this.paintedRacers) {
         const texture = getUnicornProductionTextureKey(
           paintedRacerKey(racer.id),
-          !this.raceStarted || movement.finished || racer.run.stumbleRemaining > 0 ||
-          (COURSE.surface === 'surf' && movement.grounded)
+          !this.raceStarted ||
+            movement.finished ||
+            racer.run.stumbleRemaining > 0 ||
+            (COURSE.surface === 'surf' && movement.grounded)
             ? 'idle'
             : !movement.grounded
               ? 'celebrate'
@@ -680,11 +687,7 @@ export class RaceScene extends Phaser.Scene {
           COURSE_GROUND_Y + 28 + (index % 2) * 12,
           76,
           8,
-          COURSE.surface === 'surf'
-            ? 0xc3f9f7
-            : index % 2 === 0
-              ? 0xf1d69b
-              : 0xc9ab73,
+          COURSE.surface === 'surf' ? 0xc3f9f7 : index % 2 === 0 ? 0xf1d69b : 0xc9ab73,
           0.56,
         )
         .setDepth(5);

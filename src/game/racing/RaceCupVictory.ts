@@ -66,7 +66,8 @@ export function showRaceCupVictory(
     sparkles.fillStyle(colours[index % colours.length], index % 3 ? 0.72 : 1);
     sparkles.fillCircle(x, y, 2 + (index % 4));
   }
-  const drawTrophy = cup === 'beach' ? createBeachTrophy : cup === 'woods' ? createWoodsTrophy : createRainbowTrophy;
+  const drawTrophy =
+    cup === 'beach' ? createBeachTrophy : cup === 'woods' ? createWoodsTrophy : createRainbowTrophy;
   const trophy = drawTrophy(scene, CENTRE, 241, 1.02);
   trophy.setName('race-cup-victory-trophy');
   const root = scene.add

@@ -62,7 +62,11 @@ const EVENT_METADATA = [
   { courseId: MOSSY_HOLLOW_DASH_RACE_ID, name: 'Mossy Hollow Dash', icon: '🍂' },
   { courseId: GLOWFERN_SPRINT_RACE_ID, name: 'Glowfern Sprint', icon: '🌿' },
   { courseId: GROTTO_GLOW_SPRINT_RACE_ID, name: 'Grotto Glow Sprint', icon: '✦' },
-  ...BEACH_ADDITIONAL_RACE_EVENTS.map(({ id, title, icon }) => ({ courseId: id, name: title, icon })),
+  ...BEACH_ADDITIONAL_RACE_EVENTS.map(({ id, title, icon }) => ({
+    courseId: id,
+    name: title,
+    icon,
+  })),
 ];
 
 function raceBestTime(save: SaveGame, raceId: string): number | null {

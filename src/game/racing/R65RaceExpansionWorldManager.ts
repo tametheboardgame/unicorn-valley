@@ -488,7 +488,8 @@ export class R65RaceExpansionWorldManager {
         visible: () => container.active,
         enabled:
           unlocked ||
-          (definition.courseId !== undefined && getRaceCupForCourse(definition.courseId) === 'beach') ||
+          (definition.courseId !== undefined &&
+            getRaceCupForCourse(definition.courseId) === 'beach') ||
           definition.riderTrail !== undefined ||
           definition.courseId === GROTTO_GLOW_SPRINT_RACE_ID ||
           definition.courseId === BROOK_BRIDGE_RUN_RACE_ID ||

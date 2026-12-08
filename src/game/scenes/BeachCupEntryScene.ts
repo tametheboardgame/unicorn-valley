@@ -103,7 +103,10 @@ export class BeachCupEntryScene extends Phaser.Scene {
     }
     const plinth = BEACH_CUP_LAYOUT.plinth;
     const front = plinth.y + plinth.height / 2;
-    const pedestal = this.add.graphics().setName('beach-cup-hub:plinth').setDepth(worldDepthForY(front));
+    const pedestal = this.add
+      .graphics()
+      .setName('beach-cup-hub:plinth')
+      .setDepth(worldDepthForY(front));
     pedestal.fillStyle(0xb78e5a, 0.5).fillEllipse(plinth.x, front, 220, 36);
     pedestal.fillStyle(0x946c46).fillRoundedRect(plinth.x - 95, plinth.y - 47, 190, 97, 16);
     pedestal.fillStyle(0xdbb479).fillRoundedRect(plinth.x - 88, plinth.y - 45, 176, 85, 14);
@@ -113,12 +116,15 @@ export class BeachCupEntryScene extends Phaser.Scene {
       .setName('beach-cup-hub:trophy');
 
     for (const [index, x] of [220, 500, 780, 1060].entries()) {
-      this.add.text(x, 345, index < 2 ? 'LAND RACE' : 'SURF RACE', {
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '14px',
-        fontStyle: 'bold',
-        color: index < 2 ? '#825735' : '#236b8a',
-      }).setOrigin(0.5).setDepth(3);
+      this.add
+        .text(x, 345, index < 2 ? 'LAND RACE' : 'SURF RACE', {
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '14px',
+          fontStyle: 'bold',
+          color: index < 2 ? '#825735' : '#236b8a',
+        })
+        .setOrigin(0.5)
+        .setDepth(3);
     }
     for (let i = 0; i < 42; i++) {
       const x = 76 + ((i * 127) % 1110);

@@ -88,7 +88,8 @@ export const R65_RACE_EXPANSION_ITEMS = [
   {
     id: BEACH_CUP_TROPHY_ITEM_ID,
     name: 'Starlight Beach Cup Sandcastle',
-    description: 'A miniature sandcastle sculpture for finishing first overall in the Starlight Beach Cup.',
+    description:
+      'A miniature sandcastle sculpture for finishing first overall in the Starlight Beach Cup.',
     category: 'collectable',
     icon: '🏰',
   },

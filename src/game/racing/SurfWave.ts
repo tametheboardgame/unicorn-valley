@@ -12,4 +12,3 @@ export function sampleSurfWaveHeight(profile: SurfWaveProfile, elapsedSeconds: n
   const fraction = (1 - Math.cos(phase)) / 2;
   return profile.minHeight + (profile.maxHeight - profile.minHeight) * fraction;
 }
-

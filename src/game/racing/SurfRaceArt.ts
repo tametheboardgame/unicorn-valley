@@ -55,5 +55,8 @@ export function positionSurfBoard(
   board: Phaser.GameObjects.Graphics,
   sprite: Phaser.GameObjects.Sprite,
 ): void {
-  board.setPosition(sprite.x, sprite.y + 7).setAngle(sprite.angle).setDepth(sprite.depth - 0.1);
+  board
+    .setPosition(sprite.x, sprite.y + 7)
+    .setAngle(sprite.angle)
+    .setDepth(sprite.depth - 0.1);
 }
