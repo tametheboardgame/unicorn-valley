@@ -80,6 +80,6 @@ David approved the programme on 6 December 2026. Follow the [operating roadmap](
 - Rainbow Meadow Cup: Nova's First Run, Sunrise Sprint, Petal Parade, Meadow Ribbon Trail.
 - Crystal Cup: Crystal Cascade, Brook Bridge Run, Grotto Glow Sprint, Crystal Lantern Trail.
 - Whispering Woods Cup: Mooncap Trail, Mossy Hollow Dash, Glowfern Sprint, Firefly Lantern Trail.
-- Starlight Beach Cup: not implemented; Shoreline Surge remains the existing coastal race. Accept #368 before placing its Cup. The Grand Final remains planned; any finish across all sixteen events counts towards access.
+- Starlight Beach Cup: #368 released the separate sandcastle hub with Shoreline Surge and preserved unlock, result, return and Continue. Complete its three remaining events and Cup board/trophy in [RACE-WP3.2](RACE-WP3.2-STARLIGHT-BEACH-CUP.md). The Grand Final remains planned; any finish across all sixteen events counts towards access.
 
 All three released Cups have four events each. Retain the shared race engines, stable IDs and saved scores/trophies. Final integrated racing and physical tablet acceptance remains open.

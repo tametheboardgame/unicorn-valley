@@ -8,5 +8,5 @@
   "prNumber": null,
   "baseMainSha": null,
   "updatedOn": "2026-12-08",
-  "note": "Beach #368 released at main 1f934a3 after green CI 48082152736 and immutable smoke 48091826407; Cloudflare deployment confirmed. Post-merge CI 48096683768 running at checkpoint. Next: RACE-WP3.2 Starlight Beach Cup, then Valley Grand Final. Wider tablet replay remains open."
+  "note": "Beach #368 released at main 1f934a3 after green CI 48082152736 and immutable smoke 48091826407; Cloudflare deployment confirmed. Post-merge CI 48096683768 reported a recurrent Nova/Sunrise smoke deadline failure; address it in the bounded engineering baseline tidy-up before the next Cup. Next: RACE-WP3.2 Starlight Beach Cup, then Valley Grand Final. Wider tablet replay remains open."
 }

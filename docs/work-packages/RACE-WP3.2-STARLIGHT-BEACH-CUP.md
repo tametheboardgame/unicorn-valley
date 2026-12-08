@@ -7,7 +7,7 @@ depends_on: [RACE-WP2.1, RACE-WP3.1, R6.5-WP19-STARLIGHT-BEACH-FINAL-PASS]
 parallel_safe: false
 human_gate: beach-cup-preview
 mini_game_platform_impact: changed - rainbow-run-racing
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Four Beach Cup events, hub navigation, Cup score and distinct trophy, Adventure and Just Games isolation, save compatibility, touch controls and race return
 ---
 
@@ -25,3 +25,7 @@ Bounded next package under owner-approved UV-D032. Start from the verified Beach
 ## Non-goals
 
 Do not open rail, ferry or arcade, introduce new areas or standalone games, or implement the Valley Grand Final here. The finale follows the four-Cup baseline. Broader tablet replay remains a current-game exit gate.
+
+## Handoff test-impact review
+
+This integration checkpoint introduces the bounded plan only, not Cup gameplay. Retain the existing Beach, race hub, return, save and Just Games contracts. Review implementation-specific test changes again on the Cup feature PR before release.

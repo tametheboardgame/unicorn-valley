@@ -11,7 +11,7 @@
   "agent_state": "active",
   "branch": "main",
   "latest_commit": "1f934a3da0d142cbdf7ca1b4699625d0133fdce6",
-  "ci_state": "running",
+  "ci_state": "failing",
   "technical_validation_state": "passing",
   "human_acceptance_state": "pending",
   "next_work_package": "RACE-WP3.2",

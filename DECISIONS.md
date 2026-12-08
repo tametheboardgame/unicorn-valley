@@ -345,4 +345,4 @@ The pier and station are visitable landmarks. Signs and the map clearly identify
 
 ## UV-D032 implementation checkpoint (8 December 2026)
 
-The approved scope and unlock rules remain unchanged. The 30 November racing-priority sequence is historical, preserved in the RACE-WP0 inventory. Three regional Cups and fullscreen/movement are released. Resume the Beach frontage, Beach Cup and Grand Final before broader close-out. No expansion is authorised.
+The approved scope and unlock rules remain unchanged. The 30 November racing-priority sequence is historical, preserved in the RACE-WP0 inventory. Three regional Cups, fullscreen/movement and Beach frontage are released. David approved a bounded engineering/documentation tidy-up on 8 December before RACE-WP3.2 Beach Cup and the Grand Final. Retain all mandatory checks and existing-game scope. No expansion is authorised.
