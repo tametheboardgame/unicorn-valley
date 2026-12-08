@@ -214,13 +214,17 @@ export class RewardFeedback {
         y: '-=8',
         duration: 280,
         ease: 'Sine.In',
-        onComplete: () => this.clearActiveObjects(),
+        onComplete: () => {
+          // A later reward may replace this fading panel before its tween finishes.
+          if (this.activeObjects.includes(panel)) this.clearActiveObjects();
+        },
       });
       this.activeTimer = null;
     });
   }
 
   private clearActiveObjects(): void {
+    this.scene.tweens.killTweensOf(this.activeObjects);
     for (const object of this.activeObjects) {
       object.destroy();
     }

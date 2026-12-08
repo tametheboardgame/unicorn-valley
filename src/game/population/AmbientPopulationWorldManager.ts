@@ -500,7 +500,10 @@ export class AmbientPopulationWorldManager {
         : chooseTalkLine(lines, runtime.interactionCount);
     runtime.interactionCount += 1;
     state.activeResidentId = runtime.resident.id;
-    if (runtime.resident.id === 'resident:marina' && state.scene.scene.key === 'StarlightBeachScene') {
+    if (
+      runtime.resident.id === 'resident:marina' &&
+      state.scene.scene.key === 'StarlightBeachScene'
+    ) {
       this.showFerryTicketConversation(state, runtime);
     } else {
       this.showResidentConversation(state, runtime, line);
@@ -554,7 +557,8 @@ export class AmbientPopulationWorldManager {
             purchased: 'Here is your ticket! It is safe in your bag. See you when the ferry opens!',
             'already-owned': 'You already have your advance ticket. You only need one!',
             'insufficient-funds': `You need ${STARLIGHT_FERRY_ADVANCE_FARE} sparkles for a ticket. No worries, enjoy the beach!`,
-            'persistence-failed': 'I could not save your ticket. No sparkles were spent. Try again later.',
+            'persistence-failed':
+              'I could not save your ticket. No sparkles were spent. Try again later.',
           } as const;
           this.showResidentConversation(state, runtime, messages[result]);
         },

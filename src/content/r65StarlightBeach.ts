@@ -27,7 +27,8 @@ export const WAVE_FAN_SHELL_ITEM_ID = 'item:starlight-shell-wave-fan' as const;
 export const SHELL_STORY_CARD_ITEM_ID = 'item:starlight-shell-story-card' as const;
 export const STAR_KITE_ROUTE_CARD_ITEM_ID = 'item:star-kite-route-card' as const;
 export const STARLIGHT_SHELL_RIBBON_ITEM_ID = 'item:starlight-shell-ribbon' as const;
-export const STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID = 'item:starlight-ferry-advance-ticket' as const;
+export const STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID =
+  'item:starlight-ferry-advance-ticket' as const;
 export const STARLIGHT_FERRY_ADVANCE_TICKET_PURCHASED_FLAG =
   'flag:starlight-ferry-advance-ticket-purchased' as const;
 export const STARLIGHT_FERRY_ADVANCE_FARE = 5;

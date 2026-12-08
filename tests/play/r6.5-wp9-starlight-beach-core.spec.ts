@@ -170,9 +170,8 @@ test('Beach residents, closed transport and optional ferry advance ticket persis
       },
     );
   const body = async () =>
-    (await objects()).find(
-      (object) => object.name === 'dialogue-production-body' && object.visible,
-    )?.text;
+    (await objects()).find((object) => object.name === 'dialogue-production-body' && object.visible)
+      ?.text;
   const talk = async (id: string, name: string, offset: number) => {
     await waitForNamedObject(page, beach, `supporting-resident:resident:${id}`);
     const resident = (await objects()).find(
@@ -180,6 +179,14 @@ test('Beach residents, closed transport and optional ferry advance ticket persis
     );
     if (!resident) throw new Error(`Missing resident ${id}`);
     await movePlayer(page, beach, resident.x + offset, resident.y);
+    await expect
+      .poll(
+        async () =>
+          (await objects()).find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+      )
+      .toBe(name);
     await page.keyboard.press('KeyE', { delay: 120 });
     await expect
       .poll(
@@ -605,7 +612,8 @@ test('Beach timber retains normal movement speed for manual and real ground clic
 
   for (const { y, speed } of [
     { y: 1126, speed: 300 },
-    { y: 1360, speed: 270 },
+    // Use clear sand away from the new children's play routines.
+    { y: 1270, speed: 270 },
   ]) {
     await movePlayer(page, beach, 420, y);
     await page.keyboard.down('ArrowRight');
