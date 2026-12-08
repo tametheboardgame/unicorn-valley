@@ -4,7 +4,7 @@ import {
   SUNRISE_SPIRAL_SHELL_ITEM_ID,
   WAVE_FAN_SHELL_ITEM_ID,
 } from '../../content/r65StarlightBeach';
-import { beachSurfaceSpeedAt } from './BeachTransportArt';
+import { beachSurfaceSpeedAt, clipBoardwalkSeam } from './BeachTransportArt';
 import {
   findUnreachableTargets,
   isPointBlocked,
@@ -133,6 +133,21 @@ describe('Starlight Beach map', () => {
     ]) {
       expect(beachSurfaceSpeedAt(point)).toBe(0.9);
     }
+  });
+
+  it('clips branch plank seams to the edge of the higher-priority boardwalk', () => {
+    const main = [{ from: { x: 0, y: 100 }, to: { x: 400, y: 100 }, width: 100 }];
+    const clipped = clipBoardwalkSeam({ x: 200, y: 0 }, { x: 200, y: 200 }, main);
+    expect(clipped).toHaveLength(2);
+    expect(clipped[0].from).toEqual({ x: 200, y: 0 });
+    expect(clipped[0].to.y).toBeLessThan(48);
+    expect(clipped[1].from.y).toBeGreaterThan(152);
+    expect(clipped[1].to).toEqual({ x: 200, y: 200 });
+    expect(
+      clipBoardwalkSeam({ x: 180, y: 92 }, { x: 220, y: 108 }, main),
+    ).toEqual([]);
+    const clear = { from: { x: 150, y: 10 }, to: { x: 250, y: 10 } };
+    expect(clipBoardwalkSeam(clear.from, clear.to, main)).toEqual([clear]);
   });
 
   it('contains the four distinct Beach subareas required by WP9', () => {

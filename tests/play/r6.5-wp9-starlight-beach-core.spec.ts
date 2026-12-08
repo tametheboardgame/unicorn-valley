@@ -141,8 +141,16 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
   await waitForScene(page, 'TitleScene');
   await startScene(page, 'WhisperingWoodsScene');
 
-  await movePlayer(page, 'WhisperingWoodsScene', 3180, 1690);
-  await waitForScene(page, 'StarlightBeachScene');
+  await waitForNamedObject(page, 'WhisperingWoodsScene', 'woods-beach-passage-boardwalk');
+  await waitForNamedObject(page, 'WhisperingWoodsScene', 'gateway:whispering-woods-starlight-beach:sign');
+  await movePlayer(page, 'WhisperingWoodsScene', 2940, 1690);
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForScene(page, 'StarlightBeachScene');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  await waitForNamedObject(page, 'StarlightBeachScene', 'world-player-unicorn');
 
   await movePlayer(page, 'StarlightBeachScene', 300, 1140);
   const promptName = 'gateway:starlight-beach-whispering-woods:prompt';
@@ -157,8 +165,13 @@ test('Whispering Woods and Starlight Beach connect through the physical walk-thr
     })
     .toBeGreaterThanOrEqual(12);
 
-  await movePlayer(page, 'StarlightBeachScene', 120, 1140);
-  await waitForScene(page, 'WhisperingWoodsScene');
+  await waitForNamedObject(page, 'StarlightBeachScene', 'gateway:starlight-beach-whispering-woods:sign');
+  await page.keyboard.down('ArrowLeft');
+  try {
+    await waitForScene(page, 'WhisperingWoodsScene');
+  } finally {
+    await page.keyboard.up('ArrowLeft');
+  }
 
   const activeScenes = await page.evaluate(() => {
     const diagnostics = (
@@ -198,6 +211,18 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
 
   const { station, pier, arcade } = BEACH_TRANSPORT;
   await waitForNamedObject(page, beach, `beach-landmark:${station.label}`);
+  for (const name of [
+    'beach-sign:Starlight Station',
+    'beach-sign:Platform 1',
+    'beach-departures-board',
+    'beach-sign:Driftwood Walk',
+    'beach-sign:Tide Pools',
+    'beach-sign:Star Dunes',
+    'beach-sign:Moonlit Point',
+  ]) {
+    await waitForNamedObject(page, beach, name);
+  }
+  expect((await objects()).some(({ name }) => name === 'beach-landmark:Entrance • Platform 1')).toBe(false);
   // Traverse the real ticket hall rather than teleporting onto the platform.
   await movePlayer(page, beach, BEACH_STATION.centreX, 795);
   await page.keyboard.down('ArrowUp');

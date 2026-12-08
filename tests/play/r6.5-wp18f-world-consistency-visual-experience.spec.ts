@@ -147,7 +147,7 @@ test.describe('R6.5-WP18F visual evidence', () => {
     await page.screenshot({ path: `${ARTIFACT_DIR}/rainbow-run-hub-nova-and-player.png` });
   });
 
-  test('Shell Cove reads as an enclosed cove and includes the unicorn sandcastle', async ({
+  test('Shell Cove retains its enclosed cove with mounted wayfinding and no sandcastle', async ({
     page,
   }) => {
     await page.goto('/?scene=beach&diagnostics=1');
@@ -155,10 +155,14 @@ test.describe('R6.5-WP18F visual evidence', () => {
     await waitForScene(page, 'StarlightBeachScene');
     await expectObjects(page, 'StarlightBeachScene', [
       'wp18f-world-experience:shell-cove',
-      'wp18f-world-experience:unicorn-sandcastle',
+      'beach-sign:Shell Cove',
+      'beach-boardwalk-network',
     ]);
     await movePlayer(page, 'StarlightBeachScene', 820, 1040);
-    await page.screenshot({ path: `${ARTIFACT_DIR}/shell-cove-and-sandcastle.png` });
+    expect(await sceneObjectNames(page, 'StarlightBeachScene')).not.toContain(
+      'wp18f-world-experience:unicorn-sandcastle',
+    );
+    await page.screenshot({ path: `${ARTIFACT_DIR}/shell-cove-boardwalk.png` });
   });
 
   test('Crystal Brook approach terminates in a readable crystal grotto', async ({ page }) => {
