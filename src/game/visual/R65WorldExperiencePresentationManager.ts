@@ -40,33 +40,6 @@ function enhanceShellCove(scene: Phaser.Scene): void {
       .setAngle(rotation)
       .setDepth(worldDepthForY(y, 0.25));
   }
-
-  createUnicornSandcastle(scene, 1160, 1025);
-}
-
-function createUnicornSandcastle(scene: Phaser.Scene, x: number, y: number): void {
-  if (scene.children.getByName(`${ROOT_NAME}:unicorn-sandcastle`)) {
-    return;
-  }
-
-  const sand = 0xdcae68;
-  const shadow = 0xb98751;
-  const body = scene.add.ellipse(0, 0, 102, 55, sand, 1).setStrokeStyle(4, shadow, 0.78);
-  const neck = scene.add.ellipse(38, -27, 38, 70, sand, 1).setStrokeStyle(4, shadow, 0.78);
-  const head = scene.add.circle(63, -53, 27, sand, 1).setStrokeStyle(4, shadow, 0.78);
-  const horn = scene.add
-    .triangle(68, -91, 0, 30, 8, 0, 16, 30, 0xf4d893, 1)
-    .setStrokeStyle(2, shadow, 0.7);
-  const mane = scene.add.ellipse(31, -42, 22, 62, 0xf0cf8c, 0.96).setAngle(18);
-  const tail = scene.add.ellipse(-60, -6, 25, 61, 0xf0cf8c, 0.96).setAngle(-38);
-  const eye = scene.add.circle(72, -57, 3, 0x70554b, 0.86);
-  const shellCrown = scene.add
-    .text(61, -78, '🐚', { fontFamily: 'system-ui, sans-serif', fontSize: '15px' })
-    .setOrigin(0.5);
-  scene.add
-    .container(x, y, [tail, body, neck, mane, head, horn, eye, shellCrown])
-    .setName(`${ROOT_NAME}:unicorn-sandcastle`)
-    .setDepth(worldDepthForY(y, 0.28));
 }
 
 function enhanceWhisperingWoods(scene: Phaser.Scene): void {

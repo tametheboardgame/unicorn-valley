@@ -19,6 +19,7 @@ export const BEACH_BOARDWALKS: readonly {
   {
     width: 144,
     points: [
+      { x: -140, y: 1140 },
       { x: 100, y: 1140 },
       { x: 650, y: 1120 },
       { x: 1120, y: 1080 },
@@ -191,53 +192,134 @@ export function createBeachCoastalArt(scene: Phaser.Scene): void {
 }
 
 /** One authored path network drives both rendered timber and the surface-speed contract. */
+interface BoardwalkSegment {
+  from: MapPoint;
+  to: MapPoint;
+  width: number;
+}
+
+function boardwalkSegments(): BoardwalkSegment[] {
+  return BEACH_BOARDWALKS.flatMap(({ points, width }) =>
+    points.slice(1).map((to, index) => ({ from: points[index], to, width })),
+  );
+}
+
+/**
+ * Main route first. A later segment may join it, but cannot paint transverse
+ * plank seams or nails on timber already belonging to the earlier segment.
+ */
+export function clipBoardwalkSeam(
+  from: MapPoint,
+  to: MapPoint,
+  earlier: readonly BoardwalkSegment[],
+): { from: MapPoint; to: MapPoint }[] {
+  const length = Math.hypot(to.x - from.x, to.y - from.y);
+  const steps = Math.max(1, Math.ceil(length / 2));
+  const visible: { from: MapPoint; to: MapPoint }[] = [];
+  let runStart: MapPoint | undefined;
+  let last: MapPoint | undefined;
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i / steps;
+    const point = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
+    const covered = earlier.some(
+      (segment) => distanceToSegment(point, segment.from, segment.to) <= segment.width / 2 + 2,
+    );
+    if (!covered) {
+      runStart ??= point;
+      last = point;
+    } else if (runStart && last) {
+      if (Math.hypot(last.x - runStart.x, last.y - runStart.y) > 3) {
+        visible.push({ from: runStart, to: last });
+      }
+      runStart = undefined;
+      last = undefined;
+    }
+  }
+  if (runStart && last && Math.hypot(last.x - runStart.x, last.y - runStart.y) > 3) {
+    visible.push({ from: runStart, to: last });
+  }
+  return visible;
+}
+
 export function createBeachBoardwalkArt(scene: Phaser.Scene): void {
   const g = scene.add.graphics().setDepth(3.1).setName('beach-boardwalk-network');
+  const segments = boardwalkSegments();
   for (const [extra, colour] of [
     [14, 0xa78b6a],
     [0, 0xc9a581],
   ] as const) {
-    for (const { points, width } of BEACH_BOARDWALKS) {
+    for (const { from, to, width } of segments) {
       const size = width + extra;
       g.lineStyle(size, colour);
       g.fillStyle(colour);
-      for (let i = 0; i < points.length; i += 1) {
-        const p = points[i];
-        g.fillCircle(p.x, p.y, size / 2);
-        if (i > 0) {
-          const from = points[i - 1];
-          g.lineBetween(from.x, from.y, p.x, p.y);
+      g.lineBetween(from.x, from.y, to.x, to.y);
+      g.fillCircle(from.x, from.y, size / 2);
+      g.fillCircle(to.x, to.y, size / 2);
+    }
+  }
+
+  // Every plank seam has a single owner, including at bends in the main route.
+  for (const [index, { from: a, to: b, width }] of segments.entries()) {
+    const earlier = segments.slice(0, index);
+    const length = Math.hypot(b.x - a.x, b.y - a.y);
+    const ux = (b.x - a.x) / length;
+    const uy = (b.y - a.y) / length;
+    const nx = -uy;
+    const ny = ux;
+    const half = width / 2 - 4;
+    for (let d = 13; d < length; d += 25) {
+      const x = a.x + ux * d;
+      const y = a.y + uy * d;
+      for (const [offset, colour, alpha] of [
+        [0, 0x9d7c64, 0.72],
+        [4, 0xf1d1a4, 0.65],
+      ] as const) {
+        const from = { x: x + ux * offset - nx * half, y: y + uy * offset - ny * half };
+        const to = { x: x + ux * offset + nx * half, y: y + uy * offset + ny * half };
+        g.lineStyle(2, colour, alpha);
+        for (const seam of clipBoardwalkSeam(from, to, earlier)) {
+          g.lineBetween(seam.from.x, seam.from.y, seam.to.x, seam.to.y);
+        }
+      }
+      for (const side of [-1, 1]) {
+        const nail = { x: x + side * nx * (half - 8), y: y + side * ny * (half - 8) };
+        if (
+          earlier.every(
+            (segment) => distanceToSegment(nail, segment.from, segment.to) > segment.width / 2 + 3,
+          )
+        ) {
+          g.fillStyle(0x8c7462, 0.7).fillCircle(nail.x, nail.y, 2);
         }
       }
     }
   }
-  for (const { points, width } of BEACH_BOARDWALKS) {
-    for (let i = 1; i < points.length; i += 1) {
-      const a = points[i - 1];
-      const b = points[i];
-      const length = Math.hypot(b.x - a.x, b.y - a.y);
-      const ux = (b.x - a.x) / length;
-      const uy = (b.y - a.y) / length;
-      const nx = -uy;
-      const ny = ux;
-      const half = width / 2 - 4;
-      for (let d = 13; d < length; d += 25) {
-        const x = a.x + ux * d;
-        const y = a.y + uy * d;
-        g.lineStyle(2, 0x9d7c64, 0.72);
-        g.lineBetween(x - nx * half, y - ny * half, x + nx * half, y + ny * half);
-        g.lineStyle(2, 0xf1d1a4, 0.65);
-        g.lineBetween(
-          x + ux * 4 - nx * half,
-          y + uy * 4 - ny * half,
-          x + ux * 4 + nx * half,
-          y + uy * 4 + ny * half,
-        );
-        g.fillStyle(0x8c7462, 0.7).fillCircle(x + nx * (half - 8), y + ny * (half - 8), 2);
-        g.fillCircle(x - nx * (half - 8), y - ny * (half - 8), 2);
-      }
-    }
+}
+
+function drawRailEmblem(g: Phaser.GameObjects.Graphics, x: number, y: number, size: number): void {
+  const s = size / 2;
+  g.fillStyle(0xf8e4b3).fillRoundedRect(x - s, y - s, size, size, 9);
+  g.fillStyle(0x315e65).fillRoundedRect(x - s + 3, y - s + 3, size - 6, size - 6, 7);
+  // Original horn-and-track mark, not a replica of an existing railway operator.
+  g.lineStyle(3, 0xf8e4b3);
+  g.lineBetween(x - s * 0.62, y + s * 0.57, x - s * 0.2, y - s * 0.14);
+  g.lineBetween(x + s * 0.62, y + s * 0.57, x + s * 0.2, y - s * 0.14);
+  for (const offset of [0.18, 0.46]) {
+    const w = s * (0.2 + offset * 0.72);
+    g.lineBetween(x - w, y + s * offset, x + w, y + s * offset);
   }
+  g.fillStyle(0xffd37b).fillTriangle(x - s * 0.24, y - s * 0.05, x + s * 0.18, y - s * 0.72, x + s * 0.31, y - s * 0.05);
+  g.lineStyle(2, 0xf5f2d8);
+  g.lineBetween(x + s * 0.42, y - s * 0.55, x + s * 0.7, y - s * 0.55);
+  g.lineBetween(x + s * 0.56, y - s * 0.69, x + s * 0.56, y - s * 0.41);
+}
+
+interface SignOptions {
+  colour?: number;
+  mount?: 'post' | 'fascia';
+  frontY?: number;
+  fontSize?: string;
+  rail?: boolean;
+  subtitle?: string;
 }
 
 function sign(
@@ -245,23 +327,75 @@ function sign(
   x: number,
   y: number,
   label: string,
-  colour = '#365a67',
-  frontY = y,
-  fontSize = '19px',
+  options: SignOptions = {},
 ): void {
-  scene.add
-    .text(x, y, label, {
+  const { colour = 0x365a67, mount = 'fascia', frontY = y, fontSize = '19px', rail = false, subtitle } = options;
+  const text = scene.add
+    .text(x, y - (subtitle ? 10 : 0), label, {
       fontFamily: 'system-ui, sans-serif',
       fontSize,
       fontStyle: 'bold',
       color: '#fff5db',
-      backgroundColor: colour,
-      padding: { x: 12, y: 7 },
       align: 'center',
     })
     .setOrigin(0.5)
     .setName(`beach-landmark:${label}`)
-    .setDepth(worldDepthForY(frontY, 2));
+    .setDepth(worldDepthForY(frontY, 2.1));
+  const height = Math.max(35, text.height + (subtitle ? 31 : 15));
+  const emblemSpace = rail ? 50 : 0;
+  const width = Math.max(text.width + 34 + emblemSpace, 104);
+  const left = x - width / 2;
+  const top = y - height / 2;
+  const board = scene.add.graphics().setDepth(worldDepthForY(frontY, 2));
+  board.setName(`beach-sign:${label}`);
+  if (mount === 'post') {
+    const foot = Math.max(frontY, y + height / 2 + 24);
+    for (const px of [left + 17, left + width - 17]) {
+      board.fillStyle(0x695b50, 0.18).fillEllipse(px + 4, foot + 2, 25, 10);
+      board.fillStyle(0x725b49).fillRoundedRect(px - 5, y, 10, foot - y, 3);
+      board.fillStyle(0xc6a17a).fillRect(px - 2, y, 3, foot - y);
+    }
+  }
+  board.fillStyle(0x413f45, 0.26).fillRoundedRect(left + 3, top + 4, width, height, 7);
+  board.fillStyle(0xe9cfa1).fillRoundedRect(left, top, width, height, 7);
+  board.fillStyle(colour).fillRoundedRect(left + 3, top + 3, width - 6, height - 6, 5);
+  board.lineStyle(1, 0xffefd1, 0.75).strokeRoundedRect(left + 6, top + 6, width - 12, height - 12, 4);
+  for (const px of [left + 10, left + width - 10]) {
+    board.fillStyle(0xd8cdb4).fillCircle(px, y, 2.5);
+  }
+  if (rail) {
+    drawRailEmblem(board, left + 30, y, Math.min(height - 10, 42));
+    text.setX(x + emblemSpace / 2);
+  }
+  if (subtitle) {
+    scene.add
+      .text(text.x, y + 13, subtitle, {
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '12px',
+        color: '#f8e4b3',
+        fontStyle: 'bold',
+      })
+      .setOrigin(0.5)
+      .setDepth(text.depth);
+  }
+}
+
+export function createBeachLandmarkSigns(scene: Phaser.Scene): void {
+  const feet = [
+    { x: 1010, y: 815 },
+    { x: 1390, y: 1035 },
+    { x: 1870, y: 1475 },
+    { x: 2480, y: 680 },
+    { x: 2920, y: 1390 },
+  ];
+  for (const [index, landmark] of STARLIGHT_BEACH_MAP.landmarks.entries()) {
+    const foot = feet[index];
+    sign(scene, foot.x, foot.y - 53, landmark.label, {
+      mount: 'post',
+      frontY: foot.y,
+      colour: 0x876647,
+    });
+  }
 }
 
 function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
@@ -349,14 +483,44 @@ function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
     platform.lineStyle(5, 0x58746e).lineBetween(x + 35, 300, x + 35, 264);
     platform.fillStyle(0xffe4ad).fillCircle(x + 35, 263, 9);
   }
-  sign(scene, 1370, 290, 'Platform 1', '#3f756f', 320, '17px');
+  sign(scene, 1370, 290, 'Platform 1', {
+    mount: 'post',
+    colour: 0x3f756f,
+    frontY: 332,
+    fontSize: '17px',
+    rail: true,
+  });
   const notice = BEACH_TRANSPORT.station.position;
-  platform.fillStyle(0x6f675d).fillRoundedRect(notice.x - 53, notice.y - 45, 106, 45, 6);
-  platform.fillStyle(0xf9edc9).fillRoundedRect(notice.x - 48, notice.y - 40, 96, 33, 4);
-  for (let y = notice.y - 31; y < notice.y - 10; y += 8) {
-    platform.lineStyle(2, 0x7b8c82).lineBetween(notice.x - 33, y, notice.x + 33, y);
+  const departures = scene.add.graphics().setName('beach-departures-board');
+  departures.setDepth(worldDepthForY(notice.y, 1));
+  const left = notice.x - 100;
+  const top = notice.y - 96;
+  for (const x of [left + 12, left + 188]) {
+    departures.fillStyle(0x42665f).fillRoundedRect(x - 5, top + 35, 10, 61, 3);
   }
-  sign(scene, notice.x, notice.y - 65, 'Departures', '#3f756f', notice.y, '17px');
+  departures.fillStyle(0xe1c99d).fillRoundedRect(left, top, 200, 83, 8);
+  departures.fillStyle(0x315e65).fillRoundedRect(left + 4, top + 4, 192, 75, 6);
+  departures.fillStyle(0x293d44).fillRoundedRect(left + 8, top + 35, 184, 39, 4);
+  drawRailEmblem(departures, left + 24, top + 20, 24);
+  scene.add
+    .text(notice.x + 10, top + 20, 'Departures', {
+      fontFamily: 'system-ui, sans-serif',
+      fontSize: '18px',
+      fontStyle: 'bold',
+      color: '#fff5db',
+    })
+    .setOrigin(0.5)
+    .setName('beach-landmark:Departures')
+    .setDepth(departures.depth + 0.1);
+  scene.add
+    .text(notice.x, top + 54, 'NO SERVICES YET', {
+      fontFamily: 'monospace',
+      fontSize: '15px',
+      fontStyle: 'bold',
+      color: '#ffdda1',
+    })
+    .setOrigin(0.5)
+    .setDepth(departures.depth + 0.1);
 
   const walls = scene.add.graphics().setDepth(worldDepthForY(s.buildingFront));
   for (const [left, right] of [
@@ -409,8 +573,13 @@ function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
   roof
     .fillStyle(0x355b61)
     .fillRoundedRect(s.buildingLeft - 25, 527, s.buildingRight - s.buildingLeft + 50, 24, 6);
-  sign(scene, s.centreX, 528, 'Starlight Station', '#355b61', s.buildingFront, '25px');
-  sign(scene, s.centreX, 692, 'Entrance • Platform 1', '#47796f', s.buildingFront, '16px');
+  sign(scene, s.centreX, 527, 'Starlight Station', {
+    colour: 0x355b61,
+    frontY: s.buildingFront,
+    fontSize: '25px',
+    rail: true,
+    subtitle: 'UNICORN LAND RAIL',
+  });
   return roof;
 }
 
@@ -476,7 +645,7 @@ function createPier(scene: Phaser.Scene): void {
     lamp.fillStyle(0x456972).fillTriangle(x - 18, y - 79, x, y - 99, x + 18, y - 79);
     lamp.fillStyle(0xe4c98e).fillCircle(x, y - 91, 4);
   }
-  sign(scene, c.pierX, c.deckStart - 35, pier.label, '#416a76', c.deckStart);
+  sign(scene, c.pierX + 155, c.deckStart - 80, pier.label, { mount: 'post', frontY: c.deckStart, colour: 0x416a76 });
   const chart = scene.add.graphics().setDepth(worldDepthForY(pier.position.y));
   chart.fillStyle(0x85654f).fillRoundedRect(pier.position.x - 58, pier.position.y - 58, 116, 52, 8);
   chart.fillStyle(0xf5e3ae).fillRoundedRect(pier.position.x - 52, pier.position.y - 52, 104, 39, 5);
@@ -490,7 +659,7 @@ function createPier(scene: Phaser.Scene): void {
       pier.position.x + 21,
       pier.position.y - 31,
     );
-  sign(scene, pier.position.x, pier.position.y - 80, 'Island chart', '#416a76', pier.position.y);
+  sign(scene, pier.position.x, pier.position.y - 76, 'Island chart', { frontY: pier.position.y, colour: 0x416a76 });
 }
 
 function createFerry(scene: Phaser.Scene): void {
@@ -539,7 +708,7 @@ function createFerry(scene: Phaser.Scene): void {
     boat.lineStyle(2, 0x9e826a).lineBetween(c.jettyRight - 23, y + 4, bx, by + 4);
     boat.fillStyle(0x5c717c).fillCircle(bx, by, 7);
   }
-  sign(scene, 2430, 2522, 'Starlight Ferry', '#416a76', 2599, '17px');
+  sign(scene, 2430, 2522, 'Starlight Ferry', { frontY: 2599, colour: 0x416a76, fontSize: '17px' });
   const gate = scene.add
     .graphics()
     .setName('beach-ferry-closed-gate')
@@ -552,7 +721,7 @@ function createFerry(scene: Phaser.Scene): void {
   }
   gate.lineStyle(7, 0x4d7076).lineBetween(c.gateX - 13, c.jettyTop, c.gateX - 13, c.jettyBottom);
   gate.fillStyle(0xffd193).fillCircle(c.gateX - 5, 2530, 10);
-  sign(scene, c.gateX - 38, c.jettyTop - 24, 'Ferry closed', '#52737b', 2530, '17px');
+  sign(scene, c.gateX - 38, c.jettyTop - 24, 'Ferry closed', { mount: 'post', frontY: c.jettyTop + 14, colour: 0x52737b, fontSize: '17px' });
 }
 
 function createArcade(scene: Phaser.Scene): void {
@@ -600,8 +769,8 @@ function createArcade(scene: Phaser.Scene): void {
     g.fillStyle(0xf6ce8f).fillTriangle(x - 16, 2390, x, 2364, x + 16, 2390);
     g.fillTriangle(x - 16, 2390, x, 2416, x + 16, 2390);
   }
-  sign(scene, arcade.position.x, 2257, 'Starlight Arcade', '#526c8f', 2480, '29px');
-  sign(scene, arcade.position.x, 2412, 'OPENING SOON', '#975d90', 2480, '15px');
+  sign(scene, arcade.position.x, 2257, 'Starlight Arcade', { frontY: 2480, colour: 0x526c8f, fontSize: '29px' });
+  sign(scene, arcade.position.x, 2412, 'OPENING SOON', { frontY: 2480, colour: 0x975d90, fontSize: '15px' });
 }
 
 export function createBeachTransportArt(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
@@ -623,6 +792,6 @@ export function createBeachTransportArt(scene: Phaser.Scene): Phaser.GameObjects
     club.lineStyle(5, 0x8f745a).lineBetween(x, 554, x, 470);
     club.fillStyle(0xea9ca6).fillTriangle(x, 470, x + 52, 484, x, 498);
   }
-  sign(scene, BEACH_CUP_DOOR.position.x, 528, 'Starlight Beach Cup', '#416a76', 700, '23px');
+  sign(scene, BEACH_CUP_DOOR.position.x, 528, 'Starlight Beach Cup', { frontY: 700, colour: 0x416a76, fontSize: '23px' });
   return roof;
 }

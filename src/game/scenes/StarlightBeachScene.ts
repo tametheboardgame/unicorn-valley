@@ -20,6 +20,7 @@ import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
   createBeachBoardwalkArt,
+  createBeachLandmarkSigns,
   createBeachCoastalArt,
   createBeachTransportArt,
   beachSurfaceSpeedAt,
@@ -154,7 +155,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.createMoonlitPoint();
     createBeachBoardwalkArt(this);
     this.stationRoof = createBeachTransportArt(this);
-    this.createLandmarkLabels();
+    createBeachLandmarkSigns(this);
     this.createAmbientSparkles();
   }
 
@@ -337,24 +338,6 @@ export class StarlightBeachScene extends Phaser.Scene {
       }
     } finally {
       this.openingRaceHub = false;
-    }
-  }
-
-  private createLandmarkLabels(): void {
-    for (const landmark of STARLIGHT_BEACH_MAP.landmarks) {
-      const label = this.add
-        .text(0, 0, `${landmark.icon} ${landmark.label}`, {
-          color: '#5d596d',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-          backgroundColor: '#fff9e6e8',
-          padding: { x: 10, y: 6 },
-        })
-        .setOrigin(0.5);
-      this.add
-        .container(landmark.position.x, landmark.position.y - 120, [label])
-        .setDepth(worldDepthForY(landmark.position.y, 0.45));
     }
   }
 
