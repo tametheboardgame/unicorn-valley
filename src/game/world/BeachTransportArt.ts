@@ -1,8 +1,12 @@
 import type Phaser from 'phaser';
 import {
+  BEACH_BOARDWALKS,
   BEACH_COAST,
   BEACH_CUP_DOOR,
   BEACH_PERIMETER,
+  BEACH_PIER_RAILS,
+  BEACH_STATION,
+  BEACH_STATION_COLLIDERS,
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_MAP,
 } from './StarlightBeachMap';
@@ -13,37 +17,51 @@ export function createBeachCoastalArt(scene: Phaser.Scene): void {
   const coast = BEACH_COAST;
   const sand = scene.add.graphics().setDepth(0).setName('beach-coastal-ground');
   sand.fillStyle(0xf3d9a1).fillRect(0, 0, width, height);
+  for (let i = 0; i < 440; i += 1) {
+    const x = (i * 179 + 37) % width;
+    const y = (i * 127 + 91) % 1840;
+    sand.fillStyle(i % 3 === 0 ? 0xffefca : 0xd7b47e, 0.28);
+    sand.fillEllipse(x, y, 3 + (i % 5) * 2, 2 + (i % 3));
+  }
   sand.fillStyle(0xeac68c).fillRect(0, 1850, width, 120);
-  sand.fillStyle(0x7bd0d6).fillRect(0, coast.waterY - 75, width, height - coast.waterY + 75);
-  sand.fillStyle(0x429dbd).fillRect(0, coast.waterY, width, height - coast.waterY);
-  for (let x = 0; x < width; x += 150) {
-    const ripple = (x % 420) / 14;
-    sand.fillStyle(0xe6f7df, 0.9).fillEllipse(x + 75, coast.waterY - 68 + ripple, 165, 18);
-    sand.fillStyle(0xc4e8df, 0.45).fillEllipse(x + 75, coast.waterY + 12 + ripple, 155, 8);
-    sand.fillStyle(0x8ed4db, 0.36).fillEllipse(x + 25, coast.waterY + 145 + ripple, 110, 9);
-    sand.fillStyle(0x8ed4db, 0.22).fillEllipse(x + 90, coast.waterY + 415 - ripple, 134, 9);
+  sand.fillStyle(0x83d4d5).fillRect(0, coast.waterY - 75, width, height - coast.waterY + 75);
+  sand.fillStyle(0x55b4c6).fillRect(0, coast.waterY, width, height - coast.waterY);
+  sand.fillStyle(0x4197b5).fillRect(0, 2170, width, height - 2170);
+  for (let x = -60; x < width; x += 120) {
+    const ripple = (x % 480) / 16;
+    sand.fillStyle(0xe0c295, 0.6).fillEllipse(x + 60, coast.waterY - 96 + ripple, 146, 20);
+    sand.fillStyle(0xe9f7df, 0.92).fillEllipse(x + 60, coast.waterY - 68 + ripple, 136, 15);
+    sand.fillStyle(0xc4e8df, 0.6).fillEllipse(x + 32, coast.waterY + 12 + ripple, 104, 7);
+    sand.fillStyle(0x9bd9e1, 0.4).fillEllipse(x + 21, coast.waterY + 160 + ripple, 90, 6);
+    sand.fillStyle(0x8ed4db, 0.27).fillEllipse(x + 67, coast.waterY + 430 - ripple, 112, 7);
+    sand.fillStyle(0x7dbfd2, 0.3).fillEllipse(x + 28, coast.waterY + 680 + ripple, 87, 6);
   }
   const dunes = scene.add.graphics().setDepth(2).setName('beach-natural-perimeter');
   for (const edge of BEACH_PERIMETER) {
     const left = edge.x - edge.width / 2;
     const top = edge.y - edge.height / 2;
     const rock = edge.id === 'headland-east';
-    dunes.fillStyle(rock ? 0x9e9690 : 0xd3ad6c).fillRect(left, top, edge.width, edge.height);
+    dunes.fillStyle(rock ? 0x8f8584 : 0xd5b071).fillRect(left, top, edge.width, edge.height);
     const horizontal = edge.width > edge.height;
     const length = horizontal ? edge.width : edge.height;
-    for (let offset = 0; offset < length; offset += 115) {
-      const x = horizontal ? left + offset + 60 : edge.x;
-      const y = horizontal ? edge.y : top + offset + 60;
-      const w = horizontal ? 190 : edge.width + 16;
-      const h = horizontal ? edge.height + 22 : 180;
+    for (let offset = 0; offset < length; offset += 105) {
+      const variation = Math.sin(offset * 0.021) * 18;
+      const x = horizontal ? left + offset + 60 : edge.x + variation;
+      const y = horizontal ? edge.y + variation : top + offset + 60;
+      const w = horizontal ? 190 + Math.abs(variation) * 2 : edge.width + 16;
+      const h = horizontal ? edge.height + 22 : 175 + Math.abs(variation);
       dunes.fillStyle(rock ? 0xa9a49a : 0xe5c288).fillEllipse(x, y, w, h);
-      dunes
-        .fillStyle(rock ? 0x807d79 : 0xc89e64, 0.65)
-        .fillEllipse(x + 10, y + 24, w * 0.84, h * 0.64);
-      dunes.fillStyle(rock ? 0xc7beb0 : 0xf5d6a0).fillEllipse(x - 14, y - 22, w * 0.68, h * 0.48);
-      if (!rock) {
-        for (const dx of [-11, 0, 11]) {
-          dunes.lineStyle(4, 0x82915f).lineBetween(x, y - 10, x + dx, y - 36);
+      dunes.fillStyle(rock ? 0x807d79 : 0xc89e64, 0.68);
+      dunes.fillEllipse(x + 10, y + 24, w * 0.84, h * 0.64);
+      dunes.fillStyle(rock ? 0xc7beb0 : 0xf5d6a0);
+      dunes.fillEllipse(x - 14, y - 22, w * 0.68, h * 0.48);
+      if (rock) {
+        dunes.lineStyle(3, 0x746b70, 0.5).lineBetween(x - 42, y - 12, x + 25, y + 9);
+        dunes.lineBetween(x + 25, y + 9, x + 17, y + 40);
+      } else {
+        for (const dx of [-22, -9, 8, 21]) {
+          dunes.lineStyle(3, dx < 0 ? 0x798759 : 0x9a9e64);
+          dunes.lineBetween(x, y - 13, x + dx, y - 40 - Math.abs(dx) / 2);
         }
       }
     }
@@ -57,11 +75,66 @@ export function createBeachCoastalArt(scene: Phaser.Scene): void {
   }
 }
 
-function sign(scene: Phaser.Scene, x: number, y: number, label: string, colour = '#365a67'): void {
+/** One authored path network drives both rendered timber and the surface-speed contract. */
+export function createBeachBoardwalkArt(scene: Phaser.Scene): void {
+  const g = scene.add.graphics().setDepth(3.1).setName('beach-boardwalk-network');
+  for (const [extra, colour] of [[14, 0xa78b6a], [0, 0xc9a581]] as const) {
+    for (const { points, width } of BEACH_BOARDWALKS) {
+      const size = width + extra;
+      g.lineStyle(size, colour);
+      g.fillStyle(colour);
+      for (let i = 0; i < points.length; i += 1) {
+        const p = points[i];
+        g.fillCircle(p.x, p.y, size / 2);
+        if (i > 0) {
+          const from = points[i - 1];
+          g.lineBetween(from.x, from.y, p.x, p.y);
+        }
+      }
+    }
+  }
+  for (const { points, width } of BEACH_BOARDWALKS) {
+    for (let i = 1; i < points.length; i += 1) {
+      const a = points[i - 1];
+      const b = points[i];
+      const length = Math.hypot(b.x - a.x, b.y - a.y);
+      const ux = (b.x - a.x) / length;
+      const uy = (b.y - a.y) / length;
+      const nx = -uy;
+      const ny = ux;
+      const half = width / 2 - 4;
+      for (let d = 13; d < length; d += 25) {
+        const x = a.x + ux * d;
+        const y = a.y + uy * d;
+        g.lineStyle(2, 0x9d7c64, 0.72);
+        g.lineBetween(x - nx * half, y - ny * half, x + nx * half, y + ny * half);
+        g.lineStyle(2, 0xf1d1a4, 0.65);
+        g.lineBetween(
+          x + ux * 4 - nx * half,
+          y + uy * 4 - ny * half,
+          x + ux * 4 + nx * half,
+          y + uy * 4 + ny * half,
+        );
+        g.fillStyle(0x8c7462, 0.7).fillCircle(x + nx * (half - 8), y + ny * (half - 8), 2);
+        g.fillCircle(x - nx * (half - 8), y - ny * (half - 8), 2);
+      }
+    }
+  }
+}
+
+function sign(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  label: string,
+  colour = '#365a67',
+  frontY = y,
+  fontSize = '19px',
+): void {
   scene.add
     .text(x, y, label, {
       fontFamily: 'system-ui, sans-serif',
-      fontSize: '19px',
+      fontSize,
       fontStyle: 'bold',
       color: '#fff5db',
       backgroundColor: colour,
@@ -70,143 +143,286 @@ function sign(scene: Phaser.Scene, x: number, y: number, label: string, colour =
     })
     .setOrigin(0.5)
     .setName(`beach-landmark:${label}`)
-    .setDepth(worldDepthForY(y, 0.5));
+    .setDepth(worldDepthForY(frontY, 2));
 }
 
-export function createBeachTransportArt(scene: Phaser.Scene): void {
-  const { station, pier, arcade } = BEACH_TRANSPORT;
-  const coast = BEACH_COAST;
-  const routes = scene.add.graphics().setDepth(3);
-  routes.lineStyle(82, 0xe7c58d, 0.9).lineBetween(1540, 1195, station.position.x, 710);
-  routes.lineBetween(1420, 1160, coast.pierX, coast.deckStart + 8);
-  routes.beginPath();
-  routes.moveTo(2830, 1320);
-  routes.lineTo(3010, 1100);
-  routes.lineTo(BEACH_CUP_DOOR.approach.x, BEACH_CUP_DOOR.approach.y);
-  routes.strokePath();
-  routes.fillStyle(0xc8b398).fillRoundedRect(1160, 333, 840, 118, 15);
-  routes.lineStyle(14, 0x978474).lineBetween(1170, 361, 1990, 361);
-  routes.lineStyle(3, 0xeee5cf).lineBetween(1170, 352, 1990, 352);
-  routes.lineBetween(1170, 370, 1990, 370);
-  for (let x = 1175; x < 1990; x += 34) {
-    routes.lineStyle(5, 0x8c7160).lineBetween(x, 342, x, 380);
-    routes.fillStyle(0x8c7060).fillRoundedRect(x - 4, 397, 8, 34, 3);
+function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
+  const s = BEACH_STATION;
+  const track = scene.add.graphics().setDepth(3).setName('beach-railway-through-line');
+  // The cutting crosses the whole map, beyond both ends of the camera bounds.
+  track.fillStyle(0x9e9382).fillRect(-150, 105, STARLIGHT_BEACH_MAP.width + 300, 137);
+  track.fillStyle(0xbab0a0).fillRect(-150, 115, STARLIGHT_BEACH_MAP.width + 300, 112);
+  for (let x = -144; x < STARLIGHT_BEACH_MAP.width + 144; x += 34) {
+    track.fillStyle(0x806b58).fillRoundedRect(x, 121, 16, 99, 3);
+    track.fillStyle(0xb09776).fillRoundedRect(x + 2, 124, 12, 90, 2);
+    for (const y of [143, 197]) {
+      track.fillStyle(0x6c6664).fillRect(x - 3, y - 5, 22, 15);
+    }
   }
-  routes.lineStyle(6, 0xf9e6bd).lineBetween(1170, 406, 1990, 406);
-  routes.fillStyle(0xc6b495).fillRoundedRect(1290, 603, 580, 114, 16);
-  routes.lineStyle(4, 0xffe4aa).lineBetween(1300, 703, 1860, 703);
-  const stationArt = scene.add.graphics().setDepth(worldDepthForY(617));
-  stationArt.fillStyle(0xa26b72).fillRoundedRect(1390, 481, 380, 136, 12);
-  stationArt.fillStyle(0xf5e3bf).fillRoundedRect(1401, 493, 358, 116, 10);
-  stationArt.fillStyle(0x55747e).fillTriangle(1366, 503, 1580, 426, 1794, 503);
-  stationArt.lineStyle(5, 0x8ca4a1).lineBetween(1410, 485, 1580, 434);
-  stationArt.lineBetween(1580, 434, 1748, 485);
-  stationArt.fillStyle(0x89596e).fillRoundedRect(1548, 534, 64, 79, 15);
-  for (const x of [1436, 1668]) {
-    stationArt.fillStyle(0x71828a).fillRoundedRect(x, 527, 74, 52, 8);
-    stationArt.fillStyle(0xb8d5c9).fillRoundedRect(x + 6, 533, 62, 37, 5);
-    stationArt.lineStyle(3, 0x71828a).lineBetween(x + 37, 532, x + 37, 572);
+  for (const y of [149, 201]) {
+    track.lineStyle(10, 0x625b59).lineBetween(-150, y + 4, STARLIGHT_BEACH_MAP.width + 150, y + 4);
+    track.lineStyle(5, 0xddd9ce).lineBetween(-150, y, STARLIGHT_BEACH_MAP.width + 150, y);
   }
-  for (const x of [1320, 1810]) {
-    stationArt.fillStyle(0x8c6e58).fillRoundedRect(x, 645, 72, 18, 6);
-    stationArt.fillStyle(0x725b50).fillRect(x + 7, 663, 7, 16);
-    stationArt.fillRect(x + 58, 663, 7, 16);
-  }
-  stationArt.fillStyle(0x57808c).fillRoundedRect(1280, 590, 600, 29, 7);
-  stationArt.fillStyle(0xe5d5ad).fillRoundedRect(1290, 598, 580, 10, 5);
-  sign(scene, station.position.x, 470, station.label);
 
-  const deck = scene.add.graphics().setDepth(4).setName('beach-pleasure-pier');
-  const neckWidth = coast.pierRight - coast.pierLeft;
-  deck
-    .fillStyle(0x82674e)
-    .fillRoundedRect(
-      coast.pierLeft - 12,
-      coast.deckStart,
-      neckWidth + 24,
-      coast.deckJoin - coast.deckStart + 12,
-      12,
-    );
-  deck.fillRoundedRect(
-    coast.deckLeft - 12,
-    coast.deckJoin - 4,
-    coast.deckRight - coast.deckLeft + 24,
-    coast.deckEnd - coast.deckJoin + 20,
-    14,
-  );
-  deck
-    .fillStyle(0xc9a681)
-    .fillRect(coast.pierLeft, coast.deckStart, neckWidth, coast.deckJoin - coast.deckStart);
-  deck.fillRoundedRect(
-    coast.deckLeft,
-    coast.deckJoin,
-    coast.deckRight - coast.deckLeft,
-    coast.deckEnd - coast.deckJoin,
-    12,
-  );
-  for (let y = coast.deckStart + 17; y < coast.deckEnd; y += 21) {
-    const wide = y >= coast.deckJoin;
-    deck
-      .lineStyle(2, 0x9a7b68, 0.55)
-      .lineBetween(
-        wide ? coast.deckLeft : coast.pierLeft,
-        y,
-        wide ? coast.deckRight : coast.pierRight,
-        y,
-      );
+  const floor = scene.add.graphics().setDepth(4).setName('beach-station-platform');
+  floor.fillStyle(0x8d9694).fillRect(s.left, s.back, s.right - s.left, s.platformFront - s.back);
+  floor.fillStyle(0xd5cec1).fillRect(s.left + 8, s.back + 8, s.right - s.left - 16, s.platformFront - s.back - 8);
+  floor.fillStyle(0xf7e4a7).fillRect(s.left + 10, s.back + 28, s.right - s.left - 20, 7);
+  for (let x = s.left + 34; x < s.right - 20; x += 47) {
+    floor.lineStyle(2, 0xb8b4ad, 0.7).lineBetween(x, s.back + 48, x, s.platformFront);
   }
-  for (const rail of STARLIGHT_BEACH_MAP.colliders.filter(({ id }) => id.includes('pier-'))) {
-    deck
-      .fillStyle(0xffdfaa)
-      .fillRoundedRect(
-        rail.x - rail.width / 2,
-        rail.y - rail.height / 2,
-        rail.width,
-        rail.height,
-        5,
-      );
+  for (let y = s.back + 72; y < s.platformFront; y += 41) {
+    floor.lineStyle(2, 0xb8b4ad, 0.7).lineBetween(s.left + 10, y, s.right - 10, y);
+  }
+  floor.fillStyle(0xd5cec1).fillRect(s.doorLeft, s.platformFront, s.doorRight - s.doorLeft, s.buildingFront - s.platformFront);
+  for (let y = s.platformFront + 28; y < s.buildingFront; y += 28) {
+    floor.lineStyle(2, 0xb49c81).lineBetween(s.doorLeft, y, s.doorRight, y);
+  }
+  floor.fillStyle(0xe8d6b5).fillRoundedRect(s.buildingLeft - 45, s.buildingFront, s.buildingRight - s.buildingLeft + 90, 60, 12);
+  floor.lineStyle(5, 0x9d8971).lineBetween(s.buildingLeft - 20, s.buildingFront + 56, s.buildingRight + 20, s.buildingFront + 56);
+
+  for (const fence of BEACH_STATION_COLLIDERS.filter(({ id }) => id.includes('fence'))) {
+    const g = scene.add.graphics().setDepth(worldDepthForY(fence.y, 0.8));
+    const vertical = fence.height > fence.width;
+    const length = vertical ? fence.height : fence.width;
+    const x0 = vertical ? fence.x : fence.x - length / 2;
+    const y0 = vertical ? fence.y - length / 2 : fence.y;
+    const x1 = vertical ? fence.x : fence.x + length / 2;
+    const y1 = vertical ? fence.y + length / 2 : fence.y;
+    g.lineStyle(8, 0x547a72).lineBetween(x0, y0, x1, y1);
+    g.lineStyle(3, 0xb5cdb3).lineBetween(x0, y0 - 5, x1, y1 - 5);
+    for (let d = 10; d < length; d += 35) {
+      const x = vertical ? x0 : x0 + d;
+      const y = vertical ? y0 + d : y0;
+      g.fillStyle(0x416965).fillRoundedRect(x - 4, y - 21, 8, 26, 3);
+      g.fillStyle(0xe3d7af).fillCircle(x, y - 22, 5);
+    }
+  }
+  const platform = scene.add.graphics().setDepth(worldDepthForY(320, 0.8));
+  for (const x of [1250, 1850]) {
+    platform.fillStyle(0x6d8177).fillRoundedRect(x, 317, 64, 15, 5);
+    platform.fillStyle(0xb08d64).fillRoundedRect(x - 3, 332, 70, 13, 3);
+    platform.fillStyle(0x5e716b).fillRect(x + 4, 344, 7, 10);
+    platform.fillRect(x + 52, 344, 7, 10);
+    platform.lineStyle(5, 0x58746e).lineBetween(x + 35, 300, x + 35, 264);
+    platform.fillStyle(0xffe4ad).fillCircle(x + 35, 263, 9);
+  }
+  sign(scene, 1370, 290, 'Platform 1', '#3f756f', 320, '17px');
+  const notice = BEACH_TRANSPORT.station.position;
+  platform.fillStyle(0x6f675d).fillRoundedRect(notice.x - 53, notice.y - 45, 106, 45, 6);
+  platform.fillStyle(0xf9edc9).fillRoundedRect(notice.x - 48, notice.y - 40, 96, 33, 4);
+  for (let y = notice.y - 31; y < notice.y - 10; y += 8) {
+    platform.lineStyle(2, 0x7b8c82).lineBetween(notice.x - 33, y, notice.x + 33, y);
+  }
+  sign(scene, notice.x, notice.y - 65, 'Departures', '#3f756f', notice.y, '17px');
+
+  const walls = scene.add.graphics().setDepth(worldDepthForY(s.buildingFront));
+  for (const [left, right] of [[s.buildingLeft, s.doorLeft], [s.doorRight, s.buildingRight]]) {
+    walls.fillStyle(0x8c7066).fillRoundedRect(left - 4, s.platformFront - 6, right - left + 8, 200, 7);
+    walls.fillStyle(0xf2dfb7).fillRect(left + 5, s.platformFront + 4, right - left - 10, 177);
+    walls.fillStyle(0xad766a).fillRect(left + 5, s.buildingFront - 37, right - left - 10, 33);
+    for (let y = s.platformFront + 14; y < s.buildingFront - 42; y += 22) {
+      walls.lineStyle(1, 0xcbb798, 0.7).lineBetween(left + 7, y, right - 7, y);
+    }
+    const x = (left + right) / 2;
+    walls.fillStyle(0x477970).fillRoundedRect(x - 49, 548, 98, 79, 12);
+    walls.fillStyle(0xa8cfcc).fillRoundedRect(x - 42, 554, 84, 65, 7);
+    walls.lineStyle(4, 0x477970).lineBetween(x, 554, x, 619);
+    walls.lineBetween(x - 42, 584, x + 42, 584);
+    walls.fillStyle(0x557e72).fillRect(left, s.buildingFront - 13, right - left, 13);
+  }
+  for (const x of [s.doorLeft - 6, s.doorRight - 6]) {
+    walls.fillStyle(0x52786e).fillRoundedRect(x, 524, 12, s.buildingFront - 524, 3);
+    walls.fillStyle(0xf8e8bf).fillRect(x - 4, s.buildingFront - 13, 20, 10);
+  }
+
+  const roof = scene.add.graphics().setName('beach-station-roof').setDepth(worldDepthForY(s.buildingFront, 0.6));
+  roof.fillStyle(0x345c60).fillRoundedRect(s.buildingLeft - 32, 418, s.buildingRight - s.buildingLeft + 64, 142, 11);
+  roof.fillStyle(0x507e7e).fillRoundedRect(s.buildingLeft - 25, 425, s.buildingRight - s.buildingLeft + 50, 111, 9);
+  for (let x = s.buildingLeft - 15; x < s.buildingRight + 15; x += 33) {
+    roof.lineStyle(3, 0x355f66, 0.75).lineBetween(x, 430, x, 530);
+  }
+  roof.fillStyle(0x90b0a1).fillRect(s.buildingLeft - 25, 433, s.buildingRight - s.buildingLeft + 50, 6);
+  roof.fillStyle(0x4a716c).fillTriangle(s.centreX - 144, 523, s.centreX, 391, s.centreX + 144, 523);
+  roof.lineStyle(6, 0xe8d5ad).lineBetween(s.centreX - 144, 523, s.centreX, 391);
+  roof.lineBetween(s.centreX, 391, s.centreX + 144, 523);
+  roof.fillStyle(0x41696a).fillCircle(s.centreX, 458, 30);
+  roof.fillStyle(0xf7e8c8).fillCircle(s.centreX, 458, 24);
+  roof.lineStyle(3, 0x536e67).lineBetween(s.centreX, 458, s.centreX, 443);
+  roof.lineBetween(s.centreX, 458, s.centreX + 12, 462);
+  roof.fillStyle(0x355b61).fillRoundedRect(s.buildingLeft - 25, 527, s.buildingRight - s.buildingLeft + 50, 24, 6);
+  sign(scene, s.centreX, 528, 'Starlight Station', '#355b61', s.buildingFront, '25px');
+  sign(scene, s.centreX, 692, 'Entrance • Platform 1', '#47796f', s.buildingFront, '16px');
+  return roof;
+}
+
+function createPier(scene: Phaser.Scene): void {
+  const { pier } = BEACH_TRANSPORT;
+  const c = BEACH_COAST;
+  const deck = scene.add.graphics().setDepth(4).setName('beach-pleasure-pier');
+  for (const [left, top, right, bottom] of [
+    [c.pierLeft, c.deckStart, c.pierRight, c.deckJoin],
+    [c.deckLeft, c.deckJoin, c.deckRight, c.deckEnd],
+    [c.deckRight, c.jettyTop, c.jettyRight, c.jettyBottom],
+  ] as const) {
+    deck.fillStyle(0x2f708b, 0.36).fillRoundedRect(left + 12, top + 14, right - left + 12, bottom - top + 16, 11);
+    deck.fillStyle(0x82674e).fillRoundedRect(left - 8, top - 5, right - left + 16, bottom - top + 10, 8);
+    deck.fillStyle(0xc9a681).fillRect(left, top, right - left, bottom - top);
+    for (let y = top + 17; y < bottom; y += 23) {
+      deck.lineStyle(2, 0x9a7b68, 0.7).lineBetween(left, y, right, y);
+      deck.lineStyle(1, 0xf0cfa1, 0.7).lineBetween(left, y + 3, right, y + 3);
+      for (let x = left + 12; x < right; x += 130) {
+        deck.fillStyle(0x947b68, 0.6).fillCircle(x, y + 7, 2);
+      }
+    }
+  }
+  for (const rail of BEACH_PIER_RAILS) {
     const vertical = rail.height > rail.width;
     const length = vertical ? rail.height : rail.width;
-    for (let offset = 25; offset < length; offset += 83) {
-      const x = vertical ? rail.x : rail.x - length / 2 + offset;
-      const y = vertical ? rail.y - length / 2 + offset : rail.y;
+    deck.fillStyle(0xffdfaa).fillRoundedRect(rail.x - rail.width / 2, rail.y - rail.height / 2, rail.width, rail.height, 5);
+    deck.lineStyle(3, 0x9c7868);
+    if (vertical) deck.lineBetween(rail.x + 6, rail.y - length / 2, rail.x + 6, rail.y + length / 2);
+    else deck.lineBetween(rail.x - length / 2, rail.y + 6, rail.x + length / 2, rail.y + 6);
+    for (let d = 25; d < length; d += 79) {
+      const x = vertical ? rail.x : rail.x - length / 2 + d;
+      const y = vertical ? rail.y - length / 2 + d : rail.y;
       deck.fillStyle(0x795c69).fillCircle(x, y, 10);
       deck.fillStyle(0xf7e2aa).fillCircle(x, y - 4, 6);
     }
   }
-  sign(scene, coast.pierX, coast.deckStart - 35, pier.label);
-  const ferry = scene.add.graphics().setDepth(5);
-  ferry.lineStyle(4, 0xf3d8a1).lineBetween(coast.deckRight, 2480, 1770, 2510);
-  ferry.fillStyle(0x385c73, 0.35).fillEllipse(1875, 2550, 330, 130);
-  ferry.fillStyle(0x745476).fillRoundedRect(1735, 2504, 290, 78, 37);
-  ferry.fillStyle(0xf7dcae).fillRoundedRect(1740, 2504, 278, 32, 15);
-  ferry.fillStyle(0xabd9cd).fillRoundedRect(1820, 2420, 120, 90, 18);
-  ferry.fillStyle(0x60998e).fillRoundedRect(1807, 2408, 146, 30, 12);
-  ferry.fillStyle(0xf7eac7).fillRoundedRect(1834, 2448, 88, 34, 6);
+  for (const [x, y] of [
+    [c.pierLeft + 10, 1900],
+    [c.pierRight - 10, 2050],
+    [c.deckLeft + 10, 2220],
+    [c.deckRight - 10, 2230],
+    [c.deckLeft + 10, 2680],
+    [c.deckRight - 10, 2690],
+  ] as const) {
+    const lamp = scene.add.graphics().setDepth(worldDepthForY(y, 0.8));
+    lamp.fillStyle(0x604d60, 0.24).fillEllipse(x + 15, y + 9, 44, 20);
+    lamp.fillStyle(0x536f74).fillRoundedRect(x - 5, y - 61, 10, 66, 4);
+    lamp.fillStyle(0xffedbd).fillRoundedRect(x - 13, y - 83, 26, 27, 7);
+    lamp.fillStyle(0x456972).fillTriangle(x - 18, y - 79, x, y - 99, x + 18, y - 79);
+    lamp.fillStyle(0xe4c98e).fillCircle(x, y - 91, 4);
+  }
+  sign(scene, c.pierX, c.deckStart - 35, pier.label, '#416a76', c.deckStart);
   const chart = scene.add.graphics().setDepth(worldDepthForY(pier.position.y));
-  chart.fillStyle(0x85654f).fillRoundedRect(pier.position.x - 48, pier.position.y - 55, 96, 50, 8);
-  chart.fillStyle(0xf5e3ae).fillRoundedRect(pier.position.x - 42, pier.position.y - 50, 84, 35, 5);
-  chart.fillStyle(0x80b4b2).fillEllipse(pier.position.x - 15, pier.position.y - 32, 25, 14);
-  chart.fillEllipse(pier.position.x + 18, pier.position.y - 33, 22, 12);
-  sign(scene, pier.position.x, pier.position.y - 76, 'Island chart');
+  chart.fillStyle(0x85654f).fillRoundedRect(pier.position.x - 58, pier.position.y - 58, 116, 52, 8);
+  chart.fillStyle(0xf5e3ae).fillRoundedRect(pier.position.x - 52, pier.position.y - 52, 104, 39, 5);
+  chart.fillStyle(0x80b4b2).fillEllipse(pier.position.x - 15, pier.position.y - 32, 29, 16);
+  chart.fillEllipse(pier.position.x + 22, pier.position.y - 33, 24, 13);
+  chart.lineStyle(2, 0x99805f, 0.7).lineBetween(pier.position.x - 17, pier.position.y - 31, pier.position.x + 21, pier.position.y - 31);
+  sign(scene, pier.position.x, pier.position.y - 80, 'Island chart', '#416a76', pier.position.y);
+}
 
-  const arcadeArt = scene.add.graphics().setDepth(worldDepthForY(2445));
-  arcadeArt.fillStyle(0x9f687f).fillRoundedRect(850, 2285, 300, 160, 13);
-  arcadeArt.fillStyle(0xffd6bb).fillRoundedRect(860, 2295, 280, 145, 10);
-  arcadeArt.fillStyle(0xa65e96).fillTriangle(826, 2304, 1000, 2208, 1174, 2304);
-  for (let x = 860; x < 1140; x += 35) {
-    arcadeArt.fillStyle(x % 2 ? 0xf4b6c8 : 0xffefcb).fillRect(x, 2300, 35, 21);
+function createFerry(scene: Phaser.Scene): void {
+  const c = BEACH_COAST;
+  const boat = scene.add.graphics().setDepth(5).setName('beach-ferry');
+  boat.fillStyle(0x285f83, 0.34).fillEllipse(2405, 2580, 470, 183);
+  // Hull, pointed bow, raised cabin and side trim.
+  boat.fillStyle(0x675477).fillRoundedRect(2230, 2480, 330, 119, 32);
+  boat.fillTriangle(2510, 2480, 2640, 2538, 2510, 2599);
+  boat.fillStyle(0x406e84).fillRoundedRect(2237, 2468, 318, 83, 27);
+  boat.fillTriangle(2512, 2468, 2632, 2538, 2512, 2552);
+  boat.fillStyle(0xf1e1bd).fillRoundedRect(2245, 2461, 300, 45, 20);
+  boat.fillTriangle(2500, 2461, 2611, 2506, 2500, 2506);
+  boat.fillStyle(0xead4a0).fillRoundedRect(2292, 2386, 196, 91, 17);
+  boat.fillStyle(0x447d84).fillRoundedRect(2277, 2365, 228, 35, 12);
+  boat.fillStyle(0x81b5b7).fillRoundedRect(2285, 2372, 212, 11, 6);
+  for (let x = 2308; x < 2460; x += 47) {
+    boat.fillStyle(0x4b747f).fillRoundedRect(x, 2412, 37, 39, 8);
+    boat.fillStyle(0xb9dedb).fillRoundedRect(x + 5, 2417, 27, 28, 5);
+    boat.lineStyle(2, 0xe7f2d3, 0.8).lineBetween(x + 8, 2428, x + 22, 2420);
   }
-  arcadeArt.fillStyle(0x7a587f).fillRoundedRect(966, 2350, 68, 90, 10);
-  arcadeArt.lineStyle(3, 0xf3c981).lineBetween(1000, 2355, 1000, 2435);
-  for (const x of [881, 1059]) {
-    arcadeArt.fillStyle(0x799ea6).fillRoundedRect(x, 2342, 60, 58, 8);
-    arcadeArt.fillStyle(0xc6e4d4).fillRoundedRect(x + 5, 2347, 50, 45, 5);
-    arcadeArt.lineStyle(3, 0x799ea6).lineBetween(x + 30, 2347, x + 30, 2392);
+  for (const x of [2270, 2320, 2370, 2420, 2470, 2520]) {
+    boat.fillStyle(0xe7c489).fillCircle(x, 2548, 13);
+    boat.fillStyle(0x446b81).fillCircle(x, 2548, 9);
+    boat.fillStyle(0xb0d4d8).fillCircle(x - 3, 2545, 4);
+    boat.fillStyle(0xf1dbb1).fillRoundedRect(x - 3, 2468, 6, 19, 2);
   }
-  sign(scene, arcade.position.x, 2285, arcade.label, '#975d90');
-  sign(scene, arcade.position.x, 2340, 'OPENING SOON', '#975d90');
+  boat.lineStyle(4, 0xe4c89e).lineBetween(2250, 2470, 2545, 2470);
+  boat.fillStyle(0x87627b).fillRoundedRect(2390, 2329, 48, 42, 6);
+  boat.fillStyle(0xe7c89a).fillRoundedRect(2385, 2327, 58, 14, 4);
+  boat.lineStyle(5, 0x6c777a).lineBetween(2540, 2472, 2540, 2325);
+  boat.fillStyle(0xf4c69c).fillTriangle(2540, 2325, 2598, 2343, 2540, 2361);
+  // The gangway and mooring ropes are visible, but the gate stops actual boarding.
+  boat.fillStyle(0x8d7465).fillRoundedRect(c.gateX + 7, 2492, 125, 76, 6);
+  boat.fillStyle(0xe0ba8c).fillRoundedRect(c.gateX + 15, 2500, 111, 60, 4);
+  for (let x = c.gateX + 22; x < 2290; x += 18) {
+    boat.lineStyle(2, 0xa1856a).lineBetween(x, 2500, x, 2560);
+  }
+  for (const [y, bx, by] of [[2445, 2280, 2490], [2610, 2280, 2570]]) {
+    boat.fillStyle(0x647379).fillCircle(c.jettyRight - 23, y, 11);
+    boat.fillStyle(0xc1aa8d).fillCircle(c.jettyRight - 23, y, 6);
+    boat.lineStyle(5, 0xf1d4a0).lineBetween(c.jettyRight - 23, y, bx, by);
+    boat.lineStyle(2, 0x9e826a).lineBetween(c.jettyRight - 23, y + 4, bx, by + 4);
+    boat.fillStyle(0x5c717c).fillCircle(bx, by, 7);
+  }
+  sign(scene, 2430, 2522, 'Starlight Ferry', '#416a76', 2599, '17px');
+  const gate = scene.add.graphics().setName('beach-ferry-closed-gate').setDepth(worldDepthForY(2530, 1));
+  gate.fillStyle(0x52737b).fillRoundedRect(c.gateX - 15, c.jettyTop, 30, c.jettyBottom - c.jettyTop, 6);
+  for (let y = c.jettyTop + 15; y < c.jettyBottom - 4; y += 25) {
+    gate.fillStyle(0xf4dbad).fillRoundedRect(c.gateX - 19, y, 38, 9, 3);
+  }
+  gate.lineStyle(7, 0x4d7076).lineBetween(c.gateX - 13, c.jettyTop, c.gateX - 13, c.jettyBottom);
+  gate.fillStyle(0xffd193).fillCircle(c.gateX - 5, 2530, 10);
+  sign(scene, c.gateX - 38, c.jettyTop - 24, 'Ferry closed', '#52737b', 2530, '17px');
+}
 
+function createArcade(scene: Phaser.Scene): void {
+  const { arcade } = BEACH_TRANSPORT;
+  const g = scene.add.graphics().setName('beach-starlight-arcade').setDepth(worldDepthForY(2480));
+  g.fillStyle(0x69536b, 0.24).fillEllipse(980, 2488, 590, 80);
+  g.fillStyle(0x8c517e).fillRoundedRect(700, 2290, 560, 190, 14);
+  g.fillStyle(0xf9cfbd).fillRoundedRect(711, 2301, 538, 168, 11);
+  g.fillStyle(0x80588a).fillRoundedRect(680, 2210, 600, 111, 24);
+  g.fillStyle(0xa65d96).fillRoundedRect(690, 2218, 580, 82, 19);
+  g.lineStyle(4, 0xd4a5b8).strokeRoundedRect(704, 2228, 552, 62, 14);
+  g.fillStyle(0x526c8f).fillRoundedRect(795, 2228, 370, 61, 14);
+  // A seaside amusement arcade marquee with a border of gold bulbs.
+  for (let x = 710; x <= 1250; x += 24) {
+    for (const y of [2225, 2292]) {
+      g.fillStyle(0xf8dfa3).fillCircle(x, y, 6);
+      g.fillStyle(0xffffd8).fillCircle(x - 1, y - 1, 3);
+    }
+  }
+  for (let x = 716; x < 1245; x += 38) {
+    g.fillStyle(Math.round((x - 716) / 38) % 2 === 0 ? 0xffefcb : 0xec9eb9);
+    g.fillRoundedRect(x, 2300, 38, 29, 4);
+  }
+  for (const x of [733, 875, 1086, 1227]) {
+    g.fillStyle(0x99628d).fillRoundedRect(x - 7, 2327, 14, 140, 4);
+    g.fillStyle(0xf9e2b3).fillRect(x - 8, 2330, 16, 8);
+  }
+  for (const x of [751, 1118]) {
+    g.fillStyle(0x526b84).fillRoundedRect(x, 2340, 90, 96, 12);
+    g.fillStyle(0x85c3c8).fillRoundedRect(x + 6, 2346, 78, 84, 8);
+    g.fillStyle(0x56788e).fillRoundedRect(x + 13, 2378, 34, 42, 4);
+    g.fillStyle(0xd3dfb7).fillRoundedRect(x + 18, 2384, 24, 15, 3);
+    g.fillStyle(0xf4d493).fillCircle(x + 34, 2407, 3);
+    g.fillStyle(0xf6b3b8).fillCircle(x + 62, 2371, 11);
+    g.lineStyle(3, 0xd7ece1, 0.7).lineBetween(x + 10, 2370, x + 50, 2349);
+  }
+  g.fillStyle(0x725477).fillRoundedRect(906, 2336, 148, 140, 12);
+  g.fillStyle(0x997790).fillRoundedRect(915, 2344, 130, 121, 9);
+  for (let y = 2355; y < 2463; y += 13) {
+    g.lineStyle(2, 0x765d79).lineBetween(917, y, 1043, y);
+  }
+  g.fillStyle(0xf1d2a1).fillRoundedRect(956, 2447, 48, 8, 4);
+  for (const x of [714, 1246]) {
+    g.fillStyle(0xf6ce8f).fillCircle(x, 2390, 9);
+    g.fillStyle(0xf6ce8f).fillTriangle(x - 16, 2390, x, 2364, x + 16, 2390);
+    g.fillTriangle(x - 16, 2390, x, 2416, x + 16, 2390);
+  }
+  sign(scene, arcade.position.x, 2257, 'Starlight Arcade', '#526c8f', 2480, '29px');
+  sign(scene, arcade.position.x, 2412, 'OPENING SOON', '#975d90', 2480, '15px');
+}
+
+export function createBeachTransportArt(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
+  const roof = createStation(scene);
+  createPier(scene);
+  createFerry(scene);
+  createArcade(scene);
   const club = scene.add.graphics().setDepth(worldDepthForY(700));
   club.fillStyle(0x527b86).fillRoundedRect(2940, 550, 380, 150, 16);
   club.fillStyle(0xffe8c3).fillRoundedRect(2950, 560, 360, 133, 12);
@@ -221,5 +437,6 @@ export function createBeachTransportArt(scene: Phaser.Scene): void {
     club.lineStyle(5, 0x8f745a).lineBetween(x, 554, x, 470);
     club.fillStyle(0xea9ca6).fillTriangle(x, 470, x + 52, 484, x, 498);
   }
-  sign(scene, BEACH_CUP_DOOR.position.x, 528, 'Starlight Beach Cup');
+  sign(scene, BEACH_CUP_DOOR.position.x, 528, 'Starlight Beach Cup', '#416a76', 700, '23px');
+  return roof;
 }
