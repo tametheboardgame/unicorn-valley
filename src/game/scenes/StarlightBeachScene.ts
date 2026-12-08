@@ -18,10 +18,17 @@ import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMov
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
-import { createBeachCoastalArt, createBeachTransportArt } from '../world/BeachTransportArt';
+import {
+  createBeachBoardwalkArt,
+  createBeachCoastalArt,
+  createBeachTransportArt,
+} from '../world/BeachTransportArt';
 import {
   BEACH_CUP_DOOR,
   BEACH_CUP_HUB_TITLE,
+  BEACH_FERRY_GATE,
+  beachSurfaceSpeedAt,
+  isInBeachStationPassage,
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_LOCATION_ID,
   STARLIGHT_BEACH_MAP,
@@ -36,6 +43,7 @@ const BEACH_AUDIO_SCENE_KEY = 'CrystalBrookScene';
 export class StarlightBeachScene extends Phaser.Scene {
   private readonly audio = getVerticalSliceAudio();
   private openingRaceHub = false;
+  private stationRoof: Phaser.GameObjects.Graphics | null = null;
   private inputController: InputController | null = null;
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
@@ -129,7 +137,9 @@ export class StarlightBeachScene extends Phaser.Scene {
         DEFAULT_PLAYER_SPEED,
         this.player.getFacing(),
       ),
+      beachSurfaceSpeedAt(this.player.sprite),
     );
+    this.stationRoof?.setAlpha(isInBeachStationPassage(this.player.sprite) ? 0.14 : 1);
     this.player.updatePresentation(time);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.tryUnlockDiscoveries();
@@ -142,8 +152,8 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.createTidePools();
     this.createStarDunes();
     this.createMoonlitPoint();
-    this.createBeachPath();
-    createBeachTransportArt(this);
+    createBeachBoardwalkArt(this);
+    this.stationRoof = createBeachTransportArt(this);
     this.createLandmarkLabels();
     this.createAmbientSparkles();
   }
@@ -233,31 +243,6 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.add.circle(3110, 1610, 17, 0xfff9dd, 0.8).setDepth(8);
   }
 
-  private createBeachPath(): void {
-    const path = this.add.graphics().setDepth(3);
-    path.lineStyle(94, 0xe7c789, 0.72);
-    path.beginPath();
-    path.moveTo(100, 1140);
-    path.lineTo(650, 1120);
-    path.lineTo(1120, 1080);
-    path.lineTo(1510, 1190);
-    path.lineTo(1900, 1330);
-    path.lineTo(2370, 1180);
-    path.lineTo(2830, 1320);
-    path.lineTo(3220, 1500);
-    path.strokePath();
-    path.lineStyle(76, 0xe7c789, 0.76);
-    path.beginPath();
-    path.moveTo(650, 1120);
-    path.lineTo(780, 960);
-    path.lineTo(820, 760);
-    path.strokePath();
-    path.beginPath();
-    path.moveTo(2370, 1180);
-    path.lineTo(2480, 760);
-    path.strokePath();
-  }
-
   private createTransportTargets(): void {
     getSceneInteractionRegistry(this).replaceOwnerTargets('beach-transport', [
       {
@@ -289,6 +274,23 @@ export class StarlightBeachScene extends Phaser.Scene {
           activate: () =>
             getWorldFeedbackPresenter(this).showGuidance(
               'The islands are beyond the bay. Ferries will sail in a future update.',
+            ),
+        },
+      },
+      {
+        id: 'interaction:starlight-ferry-gate',
+        label: BEACH_FERRY_GATE.label,
+        actionLabel: 'Inspect',
+        actionKind: 'inspect',
+        position: BEACH_FERRY_GATE.position,
+        interactionRadius: 104,
+        priority: 25,
+        directArea: { width: 70, height: 136, offsetX: 64 },
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldFeedbackPresenter(this).showGuidance(
+              'The boat is not ready to sail yet. Check the island chart for future trips.',
             ),
         },
       },
@@ -543,5 +545,6 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.discoveryService = null;
     this.inventoryService = null;
     this.feedbackText = null;
+    this.stationRoof = null;
   }
 }

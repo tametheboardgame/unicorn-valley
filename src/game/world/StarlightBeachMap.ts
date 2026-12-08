@@ -48,15 +48,145 @@ export const BEACH_COAST = {
   pierRight: 1350,
   deckStart: 1810,
   deckJoin: 2170,
-  deckLeft: 760,
-  deckRight: 1690,
+  deckLeft: 650,
+  deckRight: 1870,
   deckEnd: 2740,
+  jettyRight: 2210,
+  jettyTop: 2420,
+  jettyBottom: 2640,
+  gateX: 2170,
+} as const;
+
+export const BEACH_STATION = {
+  left: 1180,
+  right: 1980,
+  back: 250,
+  platformFront: 478,
+  buildingLeft: 1320,
+  buildingRight: 1840,
+  buildingFront: 670,
+  doorLeft: 1480,
+  doorRight: 1680,
+  centreX: 1580,
+} as const;
+
+export const BEACH_BOARDWALKS: readonly {
+  width: number;
+  points: readonly MapPoint[];
+}[] = [
+  {
+    width: 144,
+    points: [
+      { x: 100, y: 1140 },
+      { x: 650, y: 1120 },
+      { x: 1120, y: 1080 },
+      { x: 1510, y: 1190 },
+      { x: 1900, y: 1330 },
+      { x: 2370, y: 1180 },
+      { x: 2830, y: 1320 },
+      { x: 3130, y: 1510 },
+    ],
+  },
+  {
+    width: 126,
+    points: [
+      { x: 650, y: 1120 },
+      { x: 780, y: 960 },
+      { x: 820, y: 760 },
+    ],
+  },
+  {
+    width: 126,
+    points: [
+      { x: 2370, y: 1180 },
+      { x: 2480, y: 760 },
+    ],
+  },
+  {
+    width: 144,
+    points: [
+      { x: 1510, y: 1190 },
+      { x: 1580, y: 970 },
+      { x: 1580, y: 670 },
+      { x: 1580, y: 365 },
+    ],
+  },
+  {
+    width: 150,
+    points: [
+      { x: 1420, y: 1165 },
+      { x: 1180, y: 1510 },
+      { x: 1180, y: BEACH_COAST.deckStart + 12 },
+    ],
+  },
+  {
+    width: 132,
+    points: [
+      { x: 2830, y: 1320 },
+      { x: 3010, y: 1100 },
+      { x: 3130, y: 765 },
+    ],
+  },
+];
+
+const SAND_SPEED = 0.9;
+
+function inRect(
+  point: MapPoint,
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+): boolean {
+  return point.x >= left && point.x <= right && point.y >= top && point.y <= bottom;
+}
+
+function distanceToSegment(point: MapPoint, from: MapPoint, to: MapPoint): number {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const lengthSquared = dx * dx + dy * dy;
+  if (lengthSquared === 0) return Math.hypot(point.x - from.x, point.y - from.y);
+  const t = Math.max(
+    0,
+    Math.min(1, ((point.x - from.x) * dx + (point.y - from.y) * dy) / lengthSquared),
+  );
+  return Math.hypot(point.x - from.x - dx * t, point.y - from.y - dy * t);
+}
+
+/** Sand is gently slower; the existing normal speed is preserved on timber and platform. */
+export function beachSurfaceSpeedAt(point: MapPoint): number {
+  const c = BEACH_COAST;
+  const s = BEACH_STATION;
+  if (
+    inRect(point, c.pierLeft, c.deckStart, c.pierRight, c.deckJoin) ||
+    inRect(point, c.deckLeft, c.deckJoin, c.deckRight, c.deckEnd) ||
+    inRect(point, c.deckRight, c.jettyTop, c.jettyRight, c.jettyBottom) ||
+    inRect(point, s.left, s.back, s.right, s.platformFront) ||
+    inRect(point, s.doorLeft, s.platformFront, s.doorRight, s.buildingFront)
+  ) {
+    return 1;
+  }
+  return BEACH_BOARDWALKS.some(({ points, width }) =>
+    points.slice(1).some((to, i) => distanceToSegment(point, points[i], to) <= width / 2),
+  )
+    ? 1
+    : SAND_SPEED;
+}
+
+export function isInBeachStationPassage(point: MapPoint): boolean {
+  const s = BEACH_STATION;
+  return inRect(point, s.doorLeft - 12, s.platformFront - 48, s.doorRight + 12, s.buildingFront + 18);
+}
+
+export const BEACH_FERRY_GATE = {
+  position: { x: BEACH_COAST.gateX - 72, y: 2530 },
+  label: 'Ferry boarding gate',
 } as const;
 
 export const BEACH_TRANSPORT = {
-  station: { position: { x: 1580, y: 663 }, label: 'Starlight Station' },
-  pier: { position: { x: 1490, y: 2540 }, label: 'Starlight Pier' },
-  arcade: { position: { x: 1000, y: 2495 }, label: 'Starlight Arcade' },
+  station: { position: { x: 1770, y: 365 }, label: 'Starlight Station' },
+  pier: { position: { x: 1500, y: 2570 }, label: 'Starlight Pier' },
+  arcade: { position: { x: 980, y: 2540 }, label: 'Starlight Arcade' },
 } as const;
 
 export const BEACH_CUP_DOOR = {
@@ -93,6 +223,57 @@ export const BEACH_PERIMETER = [
 ] as const satisfies readonly CollisionRectangle[];
 
 const coast = BEACH_COAST;
+const station = BEACH_STATION;
+
+function rect(
+  id: string,
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+): CollisionRectangle {
+  return {
+    id,
+    x: (left + right) / 2,
+    y: (top + bottom) / 2,
+    width: right - left,
+    height: bottom - top,
+  };
+}
+
+// The only connection from public sand to the fenced platform is the station hall.
+export const BEACH_STATION_COLLIDERS = [
+  rect('collision:station-west-wall', station.buildingLeft, station.platformFront, station.doorLeft, station.buildingFront),
+  rect('collision:station-east-wall', station.doorRight, station.platformFront, station.buildingRight, station.buildingFront),
+  rect('collision:station-fence-west', station.left - 12, station.back - 8, station.left + 12, station.platformFront + 12),
+  rect('collision:station-fence-east', station.right - 12, station.back - 8, station.right + 12, station.platformFront + 12),
+  rect('collision:station-fence-front-west', station.left, station.platformFront - 12, station.buildingLeft + 12, station.platformFront + 12),
+  rect('collision:station-fence-front-east', station.buildingRight - 12, station.platformFront - 12, station.right, station.platformFront + 12),
+  rect('collision:station-fence-track', station.left, station.back - 12, station.right, station.back + 12),
+] as const;
+
+export const BEACH_PIER_RAILS = [
+  rect('collision:pier-west-rail', coast.pierLeft - 12, coast.deckStart, coast.pierLeft + 12, coast.deckJoin + 12),
+  rect('collision:pier-east-rail', coast.pierRight - 12, coast.deckStart, coast.pierRight + 12, coast.deckJoin + 12),
+  rect('collision:pier-left-wing', coast.deckLeft, coast.deckJoin - 12, coast.pierLeft, coast.deckJoin + 12),
+  rect('collision:pier-right-wing', coast.pierRight, coast.deckJoin - 12, coast.deckRight, coast.deckJoin + 12),
+  rect('collision:pier-deck-west-rail', coast.deckLeft - 12, coast.deckJoin, coast.deckLeft + 12, coast.deckEnd),
+  rect('collision:pier-deck-east-north-rail', coast.deckRight - 12, coast.deckJoin, coast.deckRight + 12, coast.jettyTop),
+  rect('collision:pier-deck-east-south-rail', coast.deckRight - 12, coast.jettyBottom, coast.deckRight + 12, coast.deckEnd),
+  rect('collision:pier-end-rail', coast.deckLeft, coast.deckEnd - 12, coast.deckRight, coast.deckEnd + 12),
+  rect('collision:pier-jetty-north-rail', coast.deckRight - 12, coast.jettyTop - 12, coast.jettyRight, coast.jettyTop + 12),
+  rect('collision:pier-jetty-south-rail', coast.deckRight - 12, coast.jettyBottom - 12, coast.jettyRight, coast.jettyBottom + 12),
+] as const;
+
+const beachWaterColliders = [
+  rect('collision:sea-neck-west', 0, coast.waterY, coast.pierLeft, coast.deckJoin),
+  rect('collision:sea-neck-east', coast.pierRight, coast.waterY, 3600, coast.deckJoin),
+  rect('collision:sea-deck-west', 0, coast.deckJoin, coast.deckLeft, 2860),
+  rect('collision:sea-deck-east-north', coast.deckRight, coast.deckJoin, 3600, coast.jettyTop),
+  rect('collision:sea-jetty-east', coast.jettyRight, coast.jettyTop, 3600, coast.jettyBottom),
+  rect('collision:sea-deck-east-south', coast.deckRight, coast.jettyBottom, 3600, 2860),
+  rect('collision:sea-beyond-deck', 0, coast.deckEnd, 3600, 2860),
+] as const;
 
 const DEFAULT_PLAYER_SPAWN = { x: 350, y: 1140 } as const;
 const playerSpawn: MapPoint = { ...DEFAULT_PLAYER_SPAWN };
@@ -216,59 +397,12 @@ export const STARLIGHT_BEACH_MAP = {
     { id: 'collision:moonlit-rock-middle', x: 3260, y: 1450, width: 140, height: 80 },
     { id: 'collision:moonlit-rock-east', x: 3360, y: 1600, width: 105, height: 65 },
     ...BEACH_PERIMETER,
-    { id: 'collision:beach-station-wall', x: 1580, y: 562, width: 380, height: 110 },
-    { id: 'collision:railway-fence', x: 1580, y: 382, width: 820, height: 74 },
+    ...BEACH_STATION_COLLIDERS,
     { id: 'collision:beach-cup-building', x: 3130, y: 625, width: 380, height: 150 },
-    { id: 'collision:arcade-building', x: 1000, y: 2370, width: 300, height: 150 },
-    // The water is blocked everywhere except the two connected parts of the deck.
-    {
-      id: 'collision:sea-neck-west',
-      x: coast.pierLeft / 2,
-      y: 2070,
-      width: coast.pierLeft,
-      height: 200,
-    },
-    {
-      id: 'collision:sea-neck-east',
-      x: (coast.pierRight + 3600) / 2,
-      y: 2070,
-      width: 3600 - coast.pierRight,
-      height: 200,
-    },
-    {
-      id: 'collision:sea-deck-west',
-      x: coast.deckLeft / 2,
-      y: 2515,
-      width: coast.deckLeft,
-      height: 690,
-    },
-    {
-      id: 'collision:sea-deck-east',
-      x: (coast.deckRight + 3600) / 2,
-      y: 2515,
-      width: 3600 - coast.deckRight,
-      height: 690,
-    },
-    { id: 'collision:sea-beyond-deck', x: 1800, y: 2800, width: 3600, height: 120 },
-    { id: 'collision:pier-west-rail', x: coast.pierLeft, y: 1990, width: 24, height: 360 },
-    { id: 'collision:pier-east-rail', x: coast.pierRight, y: 1990, width: 24, height: 360 },
-    {
-      id: 'collision:pier-left-wing',
-      x: (coast.deckLeft + coast.pierLeft) / 2,
-      y: coast.deckJoin,
-      width: coast.pierLeft - coast.deckLeft,
-      height: 24,
-    },
-    {
-      id: 'collision:pier-right-wing',
-      x: (coast.pierRight + coast.deckRight) / 2,
-      y: coast.deckJoin,
-      width: coast.deckRight - coast.pierRight,
-      height: 24,
-    },
-    { id: 'collision:pier-deck-west-rail', x: coast.deckLeft, y: 2455, width: 24, height: 570 },
-    { id: 'collision:pier-deck-east-rail', x: coast.deckRight, y: 2455, width: 24, height: 570 },
-    { id: 'collision:pier-end-rail', x: 1225, y: coast.deckEnd, width: 930, height: 24 },
+    { id: 'collision:arcade-building', x: 980, y: 2390, width: 560, height: 180 },
+    ...beachWaterColliders,
+    ...BEACH_PIER_RAILS,
+    rect('collision:ferry-closed-gate', coast.gateX - 14, coast.jettyTop, coast.gateX + 14, coast.jettyBottom),
   ] satisfies readonly CollisionRectangle[],
 } as const;
 

@@ -83,7 +83,7 @@ export class PlayerEntity {
     this.navigationResolver = resolve;
   }
 
-  public applyMovement(command: PlayerMovementCommand): void {
+  public applyMovement(command: PlayerMovementCommand, surfaceSpeed = 1): void {
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
     if (isExplorationMovementBlocked(this.scene)) {
       this.motionState = 'idle';
@@ -105,8 +105,8 @@ export class PlayerEntity {
       this.scene.scene.key,
       isExplorationGallopHeld(this.scene.scene.key),
     );
-    const targetVelocityX = movement.velocityX * multiplier;
-    const targetVelocityY = movement.velocityY * multiplier;
+    const targetVelocityX = movement.velocityX * multiplier * surfaceSpeed;
+    const targetVelocityY = movement.velocityY * multiplier * surfaceSpeed;
     let velocityX = Phaser.Math.Linear(body.velocity.x, targetVelocityX, response);
     let velocityY = Phaser.Math.Linear(body.velocity.y, targetVelocityY, response);
 
