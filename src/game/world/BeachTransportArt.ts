@@ -118,7 +118,13 @@ export function beachSurfaceSpeedAt(point: MapPoint): number {
 
 export function isInBeachStationPassage(point: MapPoint): boolean {
   const s = BEACH_STATION;
-  return inRect(point, s.doorLeft - 12, s.platformFront - 48, s.doorRight + 12, s.buildingFront + 18);
+  return inRect(
+    point,
+    s.doorLeft - 12,
+    s.platformFront - 48,
+    s.doorRight + 12,
+    s.buildingFront + 18,
+  );
 }
 
 export function createBeachCoastalArt(scene: Phaser.Scene): void {
@@ -187,7 +193,10 @@ export function createBeachCoastalArt(scene: Phaser.Scene): void {
 /** One authored path network drives both rendered timber and the surface-speed contract. */
 export function createBeachBoardwalkArt(scene: Phaser.Scene): void {
   const g = scene.add.graphics().setDepth(3.1).setName('beach-boardwalk-network');
-  for (const [extra, colour] of [[14, 0xa78b6a], [0, 0xc9a581]] as const) {
+  for (const [extra, colour] of [
+    [14, 0xa78b6a],
+    [0, 0xc9a581],
+  ] as const) {
     for (const { points, width } of BEACH_BOARDWALKS) {
       const size = width + extra;
       g.lineStyle(size, colour);
@@ -275,7 +284,9 @@ function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
 
   const floor = scene.add.graphics().setDepth(4).setName('beach-station-platform');
   floor.fillStyle(0x8d9694).fillRect(s.left, s.back, s.right - s.left, s.platformFront - s.back);
-  floor.fillStyle(0xd5cec1).fillRect(s.left + 8, s.back + 8, s.right - s.left - 16, s.platformFront - s.back - 8);
+  floor
+    .fillStyle(0xd5cec1)
+    .fillRect(s.left + 8, s.back + 8, s.right - s.left - 16, s.platformFront - s.back - 8);
   floor.fillStyle(0xf7e4a7).fillRect(s.left + 10, s.back + 28, s.right - s.left - 20, 7);
   for (let x = s.left + 34; x < s.right - 20; x += 47) {
     floor.lineStyle(2, 0xb8b4ad, 0.7).lineBetween(x, s.back + 48, x, s.platformFront);
@@ -283,12 +294,34 @@ function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
   for (let y = s.back + 72; y < s.platformFront; y += 41) {
     floor.lineStyle(2, 0xb8b4ad, 0.7).lineBetween(s.left + 10, y, s.right - 10, y);
   }
-  floor.fillStyle(0xd5cec1).fillRect(s.doorLeft, s.platformFront, s.doorRight - s.doorLeft, s.buildingFront - s.platformFront);
+  floor
+    .fillStyle(0xd5cec1)
+    .fillRect(
+      s.doorLeft,
+      s.platformFront,
+      s.doorRight - s.doorLeft,
+      s.buildingFront - s.platformFront,
+    );
   for (let y = s.platformFront + 28; y < s.buildingFront; y += 28) {
     floor.lineStyle(2, 0xb49c81).lineBetween(s.doorLeft, y, s.doorRight, y);
   }
-  floor.fillStyle(0xe8d6b5).fillRoundedRect(s.buildingLeft - 45, s.buildingFront, s.buildingRight - s.buildingLeft + 90, 60, 12);
-  floor.lineStyle(5, 0x9d8971).lineBetween(s.buildingLeft - 20, s.buildingFront + 56, s.buildingRight + 20, s.buildingFront + 56);
+  floor
+    .fillStyle(0xe8d6b5)
+    .fillRoundedRect(
+      s.buildingLeft - 45,
+      s.buildingFront,
+      s.buildingRight - s.buildingLeft + 90,
+      60,
+      12,
+    );
+  floor
+    .lineStyle(5, 0x9d8971)
+    .lineBetween(
+      s.buildingLeft - 20,
+      s.buildingFront + 56,
+      s.buildingRight + 20,
+      s.buildingFront + 56,
+    );
 
   for (const fence of BEACH_STATION_COLLIDERS.filter(({ id }) => id.includes('fence'))) {
     const g = scene.add.graphics().setDepth(worldDepthForY(fence.y, 0.8));
@@ -326,8 +359,13 @@ function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
   sign(scene, notice.x, notice.y - 65, 'Departures', '#3f756f', notice.y, '17px');
 
   const walls = scene.add.graphics().setDepth(worldDepthForY(s.buildingFront));
-  for (const [left, right] of [[s.buildingLeft, s.doorLeft], [s.doorRight, s.buildingRight]]) {
-    walls.fillStyle(0x8c7066).fillRoundedRect(left - 4, s.platformFront - 6, right - left + 8, 200, 7);
+  for (const [left, right] of [
+    [s.buildingLeft, s.doorLeft],
+    [s.doorRight, s.buildingRight],
+  ]) {
+    walls
+      .fillStyle(0x8c7066)
+      .fillRoundedRect(left - 4, s.platformFront - 6, right - left + 8, 200, 7);
     walls.fillStyle(0xf2dfb7).fillRect(left + 5, s.platformFront + 4, right - left - 10, 177);
     walls.fillStyle(0xad766a).fillRect(left + 5, s.buildingFront - 37, right - left - 10, 33);
     for (let y = s.platformFront + 14; y < s.buildingFront - 42; y += 22) {
@@ -345,13 +383,22 @@ function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
     walls.fillStyle(0xf8e8bf).fillRect(x - 4, s.buildingFront - 13, 20, 10);
   }
 
-  const roof = scene.add.graphics().setName('beach-station-roof').setDepth(worldDepthForY(s.buildingFront, 0.6));
-  roof.fillStyle(0x345c60).fillRoundedRect(s.buildingLeft - 32, 418, s.buildingRight - s.buildingLeft + 64, 142, 11);
-  roof.fillStyle(0x507e7e).fillRoundedRect(s.buildingLeft - 25, 425, s.buildingRight - s.buildingLeft + 50, 111, 9);
+  const roof = scene.add
+    .graphics()
+    .setName('beach-station-roof')
+    .setDepth(worldDepthForY(s.buildingFront, 0.6));
+  roof
+    .fillStyle(0x345c60)
+    .fillRoundedRect(s.buildingLeft - 32, 418, s.buildingRight - s.buildingLeft + 64, 142, 11);
+  roof
+    .fillStyle(0x507e7e)
+    .fillRoundedRect(s.buildingLeft - 25, 425, s.buildingRight - s.buildingLeft + 50, 111, 9);
   for (let x = s.buildingLeft - 15; x < s.buildingRight + 15; x += 33) {
     roof.lineStyle(3, 0x355f66, 0.75).lineBetween(x, 430, x, 530);
   }
-  roof.fillStyle(0x90b0a1).fillRect(s.buildingLeft - 25, 433, s.buildingRight - s.buildingLeft + 50, 6);
+  roof
+    .fillStyle(0x90b0a1)
+    .fillRect(s.buildingLeft - 25, 433, s.buildingRight - s.buildingLeft + 50, 6);
   roof.fillStyle(0x4a716c).fillTriangle(s.centreX - 144, 523, s.centreX, 391, s.centreX + 144, 523);
   roof.lineStyle(6, 0xe8d5ad).lineBetween(s.centreX - 144, 523, s.centreX, 391);
   roof.lineBetween(s.centreX, 391, s.centreX + 144, 523);
@@ -359,7 +406,9 @@ function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
   roof.fillStyle(0xf7e8c8).fillCircle(s.centreX, 458, 24);
   roof.lineStyle(3, 0x536e67).lineBetween(s.centreX, 458, s.centreX, 443);
   roof.lineBetween(s.centreX, 458, s.centreX + 12, 462);
-  roof.fillStyle(0x355b61).fillRoundedRect(s.buildingLeft - 25, 527, s.buildingRight - s.buildingLeft + 50, 24, 6);
+  roof
+    .fillStyle(0x355b61)
+    .fillRoundedRect(s.buildingLeft - 25, 527, s.buildingRight - s.buildingLeft + 50, 24, 6);
   sign(scene, s.centreX, 528, 'Starlight Station', '#355b61', s.buildingFront, '25px');
   sign(scene, s.centreX, 692, 'Entrance • Platform 1', '#47796f', s.buildingFront, '16px');
   return roof;
@@ -374,8 +423,12 @@ function createPier(scene: Phaser.Scene): void {
     [c.deckLeft, c.deckJoin, c.deckRight, c.deckEnd],
     [c.deckRight, c.jettyTop, c.jettyRight, c.jettyBottom],
   ] as const) {
-    deck.fillStyle(0x2f708b, 0.36).fillRoundedRect(left + 12, top + 14, right - left + 12, bottom - top + 16, 11);
-    deck.fillStyle(0x82674e).fillRoundedRect(left - 8, top - 5, right - left + 16, bottom - top + 10, 8);
+    deck
+      .fillStyle(0x2f708b, 0.36)
+      .fillRoundedRect(left + 12, top + 14, right - left + 12, bottom - top + 16, 11);
+    deck
+      .fillStyle(0x82674e)
+      .fillRoundedRect(left - 8, top - 5, right - left + 16, bottom - top + 10, 8);
     deck.fillStyle(0xc9a681).fillRect(left, top, right - left, bottom - top);
     for (let y = top + 17; y < bottom; y += 23) {
       deck.lineStyle(2, 0x9a7b68, 0.7).lineBetween(left, y, right, y);
@@ -388,9 +441,18 @@ function createPier(scene: Phaser.Scene): void {
   for (const rail of BEACH_PIER_RAILS) {
     const vertical = rail.height > rail.width;
     const length = vertical ? rail.height : rail.width;
-    deck.fillStyle(0xffdfaa).fillRoundedRect(rail.x - rail.width / 2, rail.y - rail.height / 2, rail.width, rail.height, 5);
+    deck
+      .fillStyle(0xffdfaa)
+      .fillRoundedRect(
+        rail.x - rail.width / 2,
+        rail.y - rail.height / 2,
+        rail.width,
+        rail.height,
+        5,
+      );
     deck.lineStyle(3, 0x9c7868);
-    if (vertical) deck.lineBetween(rail.x + 6, rail.y - length / 2, rail.x + 6, rail.y + length / 2);
+    if (vertical)
+      deck.lineBetween(rail.x + 6, rail.y - length / 2, rail.x + 6, rail.y + length / 2);
     else deck.lineBetween(rail.x - length / 2, rail.y + 6, rail.x + length / 2, rail.y + 6);
     for (let d = 25; d < length; d += 79) {
       const x = vertical ? rail.x : rail.x - length / 2 + d;
@@ -420,7 +482,14 @@ function createPier(scene: Phaser.Scene): void {
   chart.fillStyle(0xf5e3ae).fillRoundedRect(pier.position.x - 52, pier.position.y - 52, 104, 39, 5);
   chart.fillStyle(0x80b4b2).fillEllipse(pier.position.x - 15, pier.position.y - 32, 29, 16);
   chart.fillEllipse(pier.position.x + 22, pier.position.y - 33, 24, 13);
-  chart.lineStyle(2, 0x99805f, 0.7).lineBetween(pier.position.x - 17, pier.position.y - 31, pier.position.x + 21, pier.position.y - 31);
+  chart
+    .lineStyle(2, 0x99805f, 0.7)
+    .lineBetween(
+      pier.position.x - 17,
+      pier.position.y - 31,
+      pier.position.x + 21,
+      pier.position.y - 31,
+    );
   sign(scene, pier.position.x, pier.position.y - 80, 'Island chart', '#416a76', pier.position.y);
 }
 
@@ -460,7 +529,10 @@ function createFerry(scene: Phaser.Scene): void {
   for (let x = c.gateX + 22; x < 2290; x += 18) {
     boat.lineStyle(2, 0xa1856a).lineBetween(x, 2500, x, 2560);
   }
-  for (const [y, bx, by] of [[2445, 2280, 2490], [2610, 2280, 2570]]) {
+  for (const [y, bx, by] of [
+    [2445, 2280, 2490],
+    [2610, 2280, 2570],
+  ]) {
     boat.fillStyle(0x647379).fillCircle(c.jettyRight - 23, y, 11);
     boat.fillStyle(0xc1aa8d).fillCircle(c.jettyRight - 23, y, 6);
     boat.lineStyle(5, 0xf1d4a0).lineBetween(c.jettyRight - 23, y, bx, by);
@@ -468,8 +540,13 @@ function createFerry(scene: Phaser.Scene): void {
     boat.fillStyle(0x5c717c).fillCircle(bx, by, 7);
   }
   sign(scene, 2430, 2522, 'Starlight Ferry', '#416a76', 2599, '17px');
-  const gate = scene.add.graphics().setName('beach-ferry-closed-gate').setDepth(worldDepthForY(2530, 1));
-  gate.fillStyle(0x52737b).fillRoundedRect(c.gateX - 15, c.jettyTop, 30, c.jettyBottom - c.jettyTop, 6);
+  const gate = scene.add
+    .graphics()
+    .setName('beach-ferry-closed-gate')
+    .setDepth(worldDepthForY(2530, 1));
+  gate
+    .fillStyle(0x52737b)
+    .fillRoundedRect(c.gateX - 15, c.jettyTop, 30, c.jettyBottom - c.jettyTop, 6);
   for (let y = c.jettyTop + 15; y < c.jettyBottom - 4; y += 25) {
     gate.fillStyle(0xf4dbad).fillRoundedRect(c.gateX - 19, y, 38, 9, 3);
   }

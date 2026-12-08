@@ -82,9 +82,7 @@ describe('Starlight Beach map', () => {
     const s = BEACH_STATION;
     const platform = [{ id: 'platform-notice', position: BEACH_TRANSPORT.station.position }];
     expect(findUnreachableTargets(STARLIGHT_BEACH_MAP, platform)).toEqual([]);
-    expect(isPointBlocked({ x: s.centreX, y: 575 }, STARLIGHT_BEACH_MAP.colliders, 42)).toBe(
-      false,
-    );
+    expect(isPointBlocked({ x: s.centreX, y: 575 }, STARLIGHT_BEACH_MAP.colliders, 42)).toBe(false);
     const closedHall = {
       ...STARLIGHT_BEACH_MAP,
       colliders: [
@@ -107,9 +105,9 @@ describe('Starlight Beach map', () => {
       false,
     );
     expect(isPointBlocked({ x: c.gateX, y: 2530 }, STARLIGHT_BEACH_MAP.colliders, 42)).toBe(true);
-    expect(isPointBlocked({ x: c.jettyRight + 60, y: 2530 }, STARLIGHT_BEACH_MAP.colliders, 42)).toBe(
-      true,
-    );
+    expect(
+      isPointBlocked({ x: c.jettyRight + 60, y: 2530 }, STARLIGHT_BEACH_MAP.colliders, 42),
+    ).toBe(true);
     expect(
       findUnreachableTargets(STARLIGHT_BEACH_MAP, [
         { id: 'ferry-gate', position: BEACH_FERRY_GATE.position },
