@@ -13,10 +13,7 @@ import {
 } from '../../content/r65StarlightBeach';
 import type { CollisionRectangle, MapPoint } from './MapTraversal';
 
-import {
-  STARLIGHT_BEACH_ENTRANCE,
-  STARLIGHT_BEACH_PLAYER_SPAWN,
-} from './StarlightBeachLocation';
+import { STARLIGHT_BEACH_ENTRANCE, STARLIGHT_BEACH_PLAYER_SPAWN } from './StarlightBeachLocation';
 
 export {
   BEACH_CUP_DOOR,

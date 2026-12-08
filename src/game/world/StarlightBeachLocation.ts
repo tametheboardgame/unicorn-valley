@@ -48,4 +48,3 @@ export function consumeBeachCupHubPlayerSpawn(): MapPoint {
   setBeachCupHubPlayerSpawn(defaultHubSpawn);
   return point;
 }
-
