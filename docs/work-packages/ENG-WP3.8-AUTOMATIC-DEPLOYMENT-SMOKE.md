@@ -25,3 +25,7 @@ Owner explicitly requested automatic smoke after merging and deploying the basel
 ## Evidence and acceptance
 
 Four dependency-free local resolver tests passed with Node 22.16.0; the exact tested blob identities are 1d3f466a21283bd9aabd7e51a5b7624b36dc679d and 25a3e5629cb1d6d7fa2551a9671299a4939ccbbc. The test fixture is based on the actual successful #354 Cloudflare check output. Direct Git DNS remains unavailable; hosted CI must verify formatter/policy checks and the real workflow. Require a successful automatic run on this PR's immutable preview, full exact-head Merge Gate, then verify the authorised merge and automatic production smoke. Record observed evidence, not assumed success. No new gameplay or additional engineering redesign. RACE-WP3.2 is next.
+
+## First automatic preview qualification
+
+Automatic run 48129126949 resolved exact head 86a1bda1cbb49196abd72f8cedf9cbe7f5986491 from Cloudflare check 147700415875, used immutable preview https://c6b2287f.unicorn-valley.pages.dev/, passed the deployed smoke (23.9 seconds) and uploaded artifact 16198941376. Parallel CI 48129126654 failed only its formatter check; apply its exact reported two-hunk whitespace remediation. Fresh head qualification and automatic smoke are required again. No policy or test changes.

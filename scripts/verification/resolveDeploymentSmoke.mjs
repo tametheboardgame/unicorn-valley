@@ -60,7 +60,9 @@ async function main() {
   const output = process.env.GITHUB_OUTPUT;
   const sha = process.env.CANDIDATE_SHA ?? '';
   const manualUrl =
-    process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' ? process.env.MANUAL_DEPLOYMENT_URL : undefined;
+    process.env.GITHUB_EVENT_NAME === 'workflow_dispatch'
+      ? process.env.MANUAL_DEPLOYMENT_URL
+      : undefined;
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token || !output) {
     throw new Error('Missing GitHub repository, token or workflow output');
   }
@@ -91,7 +93,10 @@ async function main() {
     },
     pause: () => delay(15_000),
   });
-  appendFileSync(output, `sha=${candidate.sha}\nurl=${candidate.url}\ncheck_id=${candidate.checkId}\n`);
+  appendFileSync(
+    output,
+    `sha=${candidate.sha}\nurl=${candidate.url}\ncheck_id=${candidate.checkId}\n`,
+  );
   const evidence = `Candidate ${candidate.sha}\nImmutable URL ${candidate.url}\nCloudflare check ${candidate.checkId}\n`;
   console.log(evidence);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, evidence);
