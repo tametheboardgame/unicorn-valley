@@ -12,7 +12,7 @@ export const WOODS_BEACH_PASSAGE = {
   deckWidth: 144,
   trees: [
     { x: 3210, y: 1510 },
-    { x: 3210, y: 1870 },
+    { x: 3210, y: 1980 },
   ],
 } as const;
 

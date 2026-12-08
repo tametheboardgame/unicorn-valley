@@ -386,7 +386,7 @@ export function createBeachLandmarkSigns(scene: Phaser.Scene): void {
     { x: 1390, y: 1035 },
     { x: 1870, y: 1475 },
     { x: 2480, y: 680 },
-    { x: 2920, y: 1390 },
+    { x: 3150, y: 1300 },
   ];
   for (const [index, landmark] of STARLIGHT_BEACH_MAP.landmarks.entries()) {
     const foot = feet[index];
