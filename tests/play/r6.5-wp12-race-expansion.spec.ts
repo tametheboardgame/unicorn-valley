@@ -267,9 +267,11 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   await expect(mute).toHaveAttribute('aria-pressed', 'false');
   const beach = 'StarlightBeachScene';
   await waitForNamedObject(page, beach, 'beach-landmark:Starlight Beach Cup');
-  expect((await sceneSnapshot(page, beach)).objects.some(
-    ({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge',
-  )).toBe(false);
+  expect(
+    (await sceneSnapshot(page, beach)).objects.some(
+      ({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge',
+    ),
+  ).toBe(false);
   await activateAt(page, beach, BEACH_CUP_DOOR.approach, 'Starlight Beach Cup');
   await waitForNamedObject(page, 'BeachCupEntryScene', 'r6.5-wp12-race-entry:shoreline-surge');
 });

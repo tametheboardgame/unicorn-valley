@@ -9,7 +9,12 @@ import {
   isPointBlocked,
   isPointInsideWalkableBounds,
 } from './MapTraversal';
-import { BEACH_COAST, BEACH_CUP_DOOR, BEACH_TRANSPORT, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
+import {
+  BEACH_COAST,
+  BEACH_CUP_DOOR,
+  BEACH_TRANSPORT,
+  STARLIGHT_BEACH_MAP,
+} from './StarlightBeachMap';
 
 describe('Starlight Beach map', () => {
   it('keeps the spawn, entrance, landmarks and discovery spots safely reachable', () => {

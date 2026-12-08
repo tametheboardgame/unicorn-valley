@@ -15,7 +15,11 @@ import {
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_LOCATION_ID,
 } from '../../src/game/world/StarlightBeachMap';
-import { clickNamedObject, getDiagnosticSnapshot, waitForNamedObject } from '../support/browserDiagnostics';
+import {
+  clickNamedObject,
+  getDiagnosticSnapshot,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -35,8 +39,13 @@ interface DiagnosticSnapshot {
 
 interface BrowserDiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
-  sceneState(sceneKey: string): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
-  arcadeSpriteMotion(sceneKey: string, objectName: string): { x: number; y: number; speed: number } | null;
+  sceneState(
+    sceneKey: string,
+  ): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
+  arcadeSpriteMotion(
+    sceneKey: string,
+    objectName: string,
+  ): { x: number; y: number; speed: number } | null;
   startScene(sceneKey: string, data?: object): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
@@ -253,7 +262,9 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
       waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:shoreline-surge'),
     );
   const gate = BEACH_CUP_LAYOUT.shoreline;
-  expect((await observe(beach)).some(({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge')).toBe(false);
+  expect(
+    (await observe(beach)).some(({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge'),
+  ).toBe(false);
   await enterHub();
   await interact(hub, gate.x, gate.y + 95, 'Check unlock', () =>
     expectGuidance(hub, /Help Skipper finish Follow the Wind/),
@@ -293,7 +304,11 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
           const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
           return [saved.quests?.byQuestId[quest]?.status, saved.world?.flags[flag]];
         },
-        { key: SAVE_STORAGE_KEY, quest: SKIPPER_FOLLOW_THE_WIND_QUEST_ID, flag: BEACH_RACE_ROUTE_READY_FLAG },
+        {
+          key: SAVE_STORAGE_KEY,
+          quest: SKIPPER_FOLLOW_THE_WIND_QUEST_ID,
+          flag: BEACH_RACE_ROUTE_READY_FLAG,
+        },
       ),
     )
     .toEqual(['completed', true]);
@@ -336,15 +351,23 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
   const returned = (await observe(hub)).find(({ name }) => name === 'world-player-unicorn');
   expect(returned?.x).toBeCloseTo(gate.x, 0);
   expect(returned?.y).toBeCloseTo(gate.y + 95, 0);
-  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+  const saved = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+    SAVE_STORAGE_KEY,
+  );
   expect(saved.profile.currentLocationId).toBe(BEACH_CUP_HUB_LOCATION_ID);
   expect(saved.activities.racesById[SHORELINE_SURGE_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
   await page.goto('/?diagnostics=1');
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
   await waitForNamedObject(page, hub, 'world-player-unicorn');
-  const restored = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
-  expect(restored.activities.racesById[SHORELINE_SURGE_RACE_ID]).toEqual(saved.activities.racesById[SHORELINE_SURGE_RACE_ID]);
+  const restored = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+    SAVE_STORAGE_KEY,
+  );
+  expect(restored.activities.racesById[SHORELINE_SURGE_RACE_ID]).toEqual(
+    saved.activities.racesById[SHORELINE_SURGE_RACE_ID],
+  );
   await interact(hub, BEACH_CUP_LAYOUT.exit.x, BEACH_CUP_LAYOUT.exit.y, 'Return to Beach', () =>
     waitForNamedObject(page, beach, 'world-player-unicorn'),
   );
@@ -377,16 +400,19 @@ test('visible dunes, headland and deep sea stop real galloping movement', async 
     await page.keyboard.down(edge.key);
     try {
       await expect
-        .poll(async () => {
-          const player = await readPlayer();
-          const position = player?.[edge.axis];
-          return (
-            position !== undefined &&
-            position >= edge.min &&
-            position <= edge.max &&
-            Math.abs(position - edge[edge.axis]) > 100
-          );
-        }, { timeout: 8_000, intervals: [100] })
+        .poll(
+          async () => {
+            const player = await readPlayer();
+            const position = player?.[edge.axis];
+            return (
+              position !== undefined &&
+              position >= edge.min &&
+              position <= edge.max &&
+              Math.abs(position - edge[edge.axis]) > 100
+            );
+          },
+          { timeout: 8_000, intervals: [100] },
+        )
         .toBe(true);
       // Remain held after reaching the boundary to catch tunnelling or gaps.
       await page.waitForTimeout(550);

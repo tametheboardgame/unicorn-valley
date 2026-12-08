@@ -1,5 +1,11 @@
 import type Phaser from 'phaser';
-import { BEACH_COAST, BEACH_CUP_DOOR, BEACH_PERIMETER, BEACH_TRANSPORT, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
+import {
+  BEACH_COAST,
+  BEACH_CUP_DOOR,
+  BEACH_PERIMETER,
+  BEACH_TRANSPORT,
+  STARLIGHT_BEACH_MAP,
+} from './StarlightBeachMap';
 import { worldDepthForY } from './WorldDepth';
 
 export function createBeachCoastalArt(scene: Phaser.Scene): void {
@@ -31,7 +37,9 @@ export function createBeachCoastalArt(scene: Phaser.Scene): void {
       const w = horizontal ? 190 : edge.width + 16;
       const h = horizontal ? edge.height + 22 : 180;
       dunes.fillStyle(rock ? 0xa9a49a : 0xe5c288).fillEllipse(x, y, w, h);
-      dunes.fillStyle(rock ? 0x807d79 : 0xc89e64, 0.65).fillEllipse(x + 10, y + 24, w * 0.84, h * 0.64);
+      dunes
+        .fillStyle(rock ? 0x807d79 : 0xc89e64, 0.65)
+        .fillEllipse(x + 10, y + 24, w * 0.84, h * 0.64);
       dunes.fillStyle(rock ? 0xc7beb0 : 0xf5d6a0).fillEllipse(x - 14, y - 22, w * 0.68, h * 0.48);
       if (!rock) {
         for (const dx of [-11, 0, 11]) {
@@ -110,16 +118,53 @@ export function createBeachTransportArt(scene: Phaser.Scene): void {
 
   const deck = scene.add.graphics().setDepth(4).setName('beach-pleasure-pier');
   const neckWidth = coast.pierRight - coast.pierLeft;
-  deck.fillStyle(0x82674e).fillRoundedRect(coast.pierLeft - 12, coast.deckStart, neckWidth + 24, coast.deckJoin - coast.deckStart + 12, 12);
-  deck.fillRoundedRect(coast.deckLeft - 12, coast.deckJoin - 4, coast.deckRight - coast.deckLeft + 24, coast.deckEnd - coast.deckJoin + 20, 14);
-  deck.fillStyle(0xc9a681).fillRect(coast.pierLeft, coast.deckStart, neckWidth, coast.deckJoin - coast.deckStart);
-  deck.fillRoundedRect(coast.deckLeft, coast.deckJoin, coast.deckRight - coast.deckLeft, coast.deckEnd - coast.deckJoin, 12);
+  deck
+    .fillStyle(0x82674e)
+    .fillRoundedRect(
+      coast.pierLeft - 12,
+      coast.deckStart,
+      neckWidth + 24,
+      coast.deckJoin - coast.deckStart + 12,
+      12,
+    );
+  deck.fillRoundedRect(
+    coast.deckLeft - 12,
+    coast.deckJoin - 4,
+    coast.deckRight - coast.deckLeft + 24,
+    coast.deckEnd - coast.deckJoin + 20,
+    14,
+  );
+  deck
+    .fillStyle(0xc9a681)
+    .fillRect(coast.pierLeft, coast.deckStart, neckWidth, coast.deckJoin - coast.deckStart);
+  deck.fillRoundedRect(
+    coast.deckLeft,
+    coast.deckJoin,
+    coast.deckRight - coast.deckLeft,
+    coast.deckEnd - coast.deckJoin,
+    12,
+  );
   for (let y = coast.deckStart + 17; y < coast.deckEnd; y += 21) {
     const wide = y >= coast.deckJoin;
-    deck.lineStyle(2, 0x9a7b68, 0.55).lineBetween(wide ? coast.deckLeft : coast.pierLeft, y, wide ? coast.deckRight : coast.pierRight, y);
+    deck
+      .lineStyle(2, 0x9a7b68, 0.55)
+      .lineBetween(
+        wide ? coast.deckLeft : coast.pierLeft,
+        y,
+        wide ? coast.deckRight : coast.pierRight,
+        y,
+      );
   }
   for (const rail of STARLIGHT_BEACH_MAP.colliders.filter(({ id }) => id.includes('pier-'))) {
-    deck.fillStyle(0xffdfaa).fillRoundedRect(rail.x - rail.width / 2, rail.y - rail.height / 2, rail.width, rail.height, 5);
+    deck
+      .fillStyle(0xffdfaa)
+      .fillRoundedRect(
+        rail.x - rail.width / 2,
+        rail.y - rail.height / 2,
+        rail.width,
+        rail.height,
+        5,
+      );
     const vertical = rail.height > rail.width;
     const length = vertical ? rail.height : rail.width;
     for (let offset = 25; offset < length; offset += 83) {

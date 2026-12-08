@@ -39,9 +39,7 @@ export class BeachCupEntryScene extends Phaser.Scene {
       height: GAME_HEIGHT,
       margin: 40,
       playerSpawn: consumeBeachCupHubPlayerSpawn(),
-      colliders: [
-        { id: 'north-wall', x: 640, y: 110, width: 1280, height: 170 },
-      ],
+      colliders: [{ id: 'north-wall', x: 640, y: 110, width: 1280, height: 170 }],
     };
     this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
     this.createHubArt();
