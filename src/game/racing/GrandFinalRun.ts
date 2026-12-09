@@ -1,0 +1,218 @@
+import { MOONLIT_POINT_SURF_RACE_COURSE } from './BeachCupCourses';
+import {
+  createKartMotion,
+  GRAND_PRIX_LENGTH,
+  type KartMotion,
+  kartOpponentSteering,
+  stepKart,
+} from './GrandFinalKart';
+import { getNpcPaceMultiplier, RAINBOW_RUN_NPC_RACERS } from './RaceCompetition';
+import type { RaceCourseDefinition } from './RaceCourse';
+import { createRaceRunState, type RaceRunState, stepRaceRun } from './RaceRun';
+import { surfRaceMovement } from './SurfRacePhysics';
+import { sampleSurfSurface } from './SurfWave';
+
+export const GRAND_FINAL_LAND_LENGTH = 27_000;
+export const GRAND_FINAL_SURF_LENGTH = 25_000;
+export const GRAND_FINAL_LENGTH =
+  GRAND_FINAL_LAND_LENGTH + GRAND_FINAL_SURF_LENGTH + GRAND_PRIX_LENGTH;
+export const GRAND_FINAL_STEP = 1 / 60;
+export const GRAND_FINAL_DISCIPLINES = ['gallop', 'surf', 'kart'] as const;
+export type GrandFinalDiscipline = (typeof GRAND_FINAL_DISCIPLINES)[number];
+
+export const GRAND_FINAL_LAND: RaceCourseDefinition = {
+  id: 'race-course:grand-final-gallop',
+  name: 'The Valley Gallop',
+  length: GRAND_FINAL_LAND_LENGTH,
+  obstacles: Array.from({ length: 24 }, (_, i) => ({
+    id: `obstacle:grand-final-${i}`,
+    kind: i >= 8 && i < 16 ? 'crystal-hurdle' : i % 2 ? 'log' : 'flower-hurdle',
+    label: 'Jump',
+    progress: 1000 + i * 1060,
+    width: 92 + (i % 3) * 8,
+    clearanceHeight: 58 + (i % 3) * 9,
+  })),
+  boostZones: Array.from({ length: 12 }, (_, i) => ({
+    id: `boost:grand-final-${i}`,
+    label: 'Boost',
+    startProgress: 1530 + i * 2100,
+    endProgress: 1920 + i * 2100,
+    speedMultiplier: 1.32,
+  })),
+  collectables: [],
+};
+
+export const GRAND_FINAL_SURF: RaceCourseDefinition = {
+  ...MOONLIT_POINT_SURF_RACE_COURSE,
+  id: 'race-course:grand-final-surf',
+  name: 'The Ocean Crossing',
+  length: GRAND_FINAL_SURF_LENGTH,
+  collectables: [],
+};
+
+export interface GrandFinalInput {
+  throttle: number;
+  jump: boolean;
+  trick: boolean;
+  steer: number;
+}
+
+export const NEUTRAL_GRAND_FINAL_INPUT: GrandFinalInput = {
+  throttle: 0,
+  jump: false,
+  trick: false,
+  steer: 0,
+};
+
+export interface GrandFinalRacer {
+  id: string;
+  name: string;
+  tint: number;
+  discipline: GrandFinalDiscipline;
+  run: RaceRunState;
+  kart: KartMotion;
+  splitSeconds: readonly number[];
+  finishTimeSeconds: number | null;
+}
+
+export interface GrandFinalRun {
+  elapsedSeconds: number;
+  racers: readonly GrandFinalRacer[];
+  practiceKartOnly: boolean;
+}
+
+export function createGrandFinalRun(
+  playerName = 'You',
+  playerTint = 0xbc8ad0,
+  practiceKartOnly = false,
+): GrandFinalRun {
+  const racers = [
+    { id: 'player', name: playerName, tint: playerTint },
+    ...RAINBOW_RUN_NPC_RACERS.map(({ id, name, tint }) => ({ id, name, tint })),
+  ];
+  return {
+    elapsedSeconds: 0,
+    practiceKartOnly,
+    racers: racers.map((racer, index) => ({
+      ...racer,
+      discipline: practiceKartOnly ? 'kart' : 'gallop',
+      run: createRaceRunState(GRAND_FINAL_LAND),
+      kart: createKartMotion([0, -0.58, 0.55, 0.25][index]),
+      splitSeconds: [],
+      finishTimeSeconds: null,
+    })),
+  };
+}
+
+export function grandFinalProgress(racer: GrandFinalRacer): number {
+  if (racer.discipline === 'gallop') return racer.run.movement.progress;
+  if (racer.discipline === 'surf') {
+    return GRAND_FINAL_LAND_LENGTH + racer.run.movement.progress;
+  }
+  return GRAND_FINAL_LAND_LENGTH + GRAND_FINAL_SURF_LENGTH + racer.kart.progress;
+}
+
+export function getGrandFinalStandings(state: GrandFinalRun) {
+  return [...state.racers]
+    .sort((a, b) => {
+      if (a.finishTimeSeconds !== null || b.finishTimeSeconds !== null) {
+        return (a.finishTimeSeconds ?? Infinity) - (b.finishTimeSeconds ?? Infinity);
+      }
+      return grandFinalProgress(b) - grandFinalProgress(a);
+    })
+    .map((racer, index) => ({ racer, place: index + 1 }));
+}
+
+function enterSurf(racer: GrandFinalRacer, elapsed: number): GrandFinalRacer {
+  const run = createRaceRunState(GRAND_FINAL_SURF);
+  if (!run.surf || !GRAND_FINAL_SURF.surfTerrain) throw new Error('Missing surf profile');
+  const water = sampleSurfSurface(GRAND_FINAL_SURF.surfTerrain, 0, elapsed);
+  const surf = {
+    ...run.surf,
+    elapsedSeconds: elapsed,
+    height: water.height,
+    angle: (-Math.atan(water.slope) * 180) / Math.PI,
+  };
+  return {
+    ...racer,
+    discipline: 'surf',
+    run: { ...run, surf, movement: surfRaceMovement(surf) },
+    splitSeconds: [...racer.splitSeconds, elapsed],
+  };
+}
+
+/** One fixed-step clock and one independent discipline cursor per competitor. */
+export function stepGrandFinal(
+  previous: GrandFinalRun,
+  input: GrandFinalInput,
+  deltaSeconds = GRAND_FINAL_STEP,
+): GrandFinalRun {
+  const dt = Math.min(0.05, Math.max(0, deltaSeconds));
+  const elapsedSeconds = previous.elapsedSeconds + dt;
+  if (!dt || previous.racers.every((racer) => racer.finishTimeSeconds !== null)) return previous;
+
+  const racers = previous.racers.map((racer, index): GrandFinalRacer => {
+    if (racer.finishTimeSeconds !== null) return racer;
+    const isPlayer = index === 0;
+    const npc = RAINBOW_RUN_NPC_RACERS[index - 1];
+    const pace = isPlayer ? 1 : getNpcPaceMultiplier(npc, previous.elapsedSeconds) * 0.97;
+
+    if (racer.discipline === 'kart') {
+      const crowded = previous.racers.some(
+        (other) =>
+          other.id !== racer.id &&
+          other.discipline === 'kart' &&
+          other.finishTimeSeconds === null &&
+          other.kart.progress > racer.kart.progress &&
+          other.kart.progress - racer.kart.progress < 75 &&
+          Math.abs(other.kart.lateral - racer.kart.lateral) < 0.19,
+      );
+      const lane = [-0.56, 0.57, 0.3][index - 1] ?? 0;
+      const kart = stepKart(
+        racer.kart,
+        {
+          pace,
+          crowded,
+          steer: isPlayer ? input.steer : kartOpponentSteering(racer.kart, lane),
+        },
+        dt,
+      );
+      return {
+        ...racer,
+        kart,
+        finishTimeSeconds: kart.finished ? elapsedSeconds : null,
+      };
+    }
+
+    const course = racer.discipline === 'gallop' ? GRAND_FINAL_LAND : GRAND_FINAL_SURF;
+    const obstacle = course.obstacles.find(
+      ({ progress }) => progress > racer.run.movement.progress,
+    );
+    const autoJump = Boolean(
+      obstacle &&
+      racer.run.movement.grounded &&
+      obstacle.progress - racer.run.movement.progress <= 112 + index * 6,
+    );
+    const surf = racer.run.surf;
+    const autoTrick = Boolean(surf && !surf.grounded && surf.verticalSpeed > 80);
+    const result = stepRaceRun(
+      { ...racer.run, forwardControlMultiplier: isPlayer ? input.throttle : 1 },
+      course,
+      dt,
+      isPlayer ? input.jump : autoJump,
+      pace,
+      { surfTrickRequested: isPlayer ? input.trick : autoTrick },
+    );
+    const updated = { ...racer, run: result.state };
+    if (!result.state.movement.finished) return updated;
+    if (racer.discipline === 'gallop') return enterSurf(updated, elapsedSeconds);
+    return {
+      ...updated,
+      discipline: 'kart',
+      kart: createKartMotion([0, -0.58, 0.55, 0.25][index]),
+      splitSeconds: [...racer.splitSeconds, elapsedSeconds],
+    };
+  });
+
+  return { ...previous, racers, elapsedSeconds };
+}
