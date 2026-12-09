@@ -862,11 +862,12 @@ test('Beach timber retains normal movement speed for manual and real ground clic
   }
 });
 
-
 test.describe('Beach Cup tablet surf controls', () => {
   test.use({ viewport: { width: 1024, height: 600 }, hasTouch: true });
 
-  test('keeps three touch controls separate and performs a real jump and trick', async ({ page }) => {
+  test('keeps three touch controls separate and performs a real jump and trick', async ({
+    page,
+  }) => {
     test.setTimeout(110_000);
     const hub = 'BeachCupEntryScene';
     const race = 'RaceScene';
@@ -963,7 +964,8 @@ test.describe('Beach Cup tablet surf controls', () => {
           await page.waitForTimeout(1000);
         }
         if (
-          (await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text !== 'Tricks: 0'
+          (await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text !==
+          'Tricks: 0'
         ) {
           break;
         }

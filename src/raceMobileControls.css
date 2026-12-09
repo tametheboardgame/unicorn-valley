@@ -567,7 +567,9 @@
 
 .race-mobile-trick.is-ready {
   border-color: #fff6a2;
-  box-shadow: 0 0 0 3px #fff6a2, 0 4px 10px rgb(36 26 61 / 25%);
+  box-shadow:
+    0 0 0 3px #fff6a2,
+    0 4px 10px rgb(36 26 61 / 25%);
 }
 
 @media (orientation: portrait) {

@@ -153,7 +153,10 @@ describe('Starlight Beach Cup authoring', () => {
       verticalSpeed: -180,
     };
     let state = stepSurfMotion(almostLanded, profile, course.length, 1 / 60, controls).state;
-    state = stepSurfMotion(state, profile, course.length, 1 / 60, { ...controls, jump: false }).state;
+    state = stepSurfMotion(state, profile, course.length, 1 / 60, {
+      ...controls,
+      jump: false,
+    }).state;
     expect(state.grounded).toBe(false);
     expect(state.verticalSpeed).toBeGreaterThan(450);
     expect(state.jumpBufferRemaining).toBe(0);
