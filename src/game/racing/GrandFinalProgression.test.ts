@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'vitest';
+import {
+  GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
+  GRAND_FINAL_INVITED_FLAG,
+  RAINBOW_CUP_PENNANT_ITEM_ID,
+} from '../../content/r65RaceExpansion';
+import { itemRegistry } from '../../content/registries';
+import { createDefaultSave } from '../save/createDefaultSave';
+import type { SaveGame } from '../save/saveSchema';
+import {
+  applyGrandFinalInvitation,
+  canBoardGrandFinalExpress,
+  getGrandFinalQualification,
+} from './GrandFinalProgression';
+import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
+import { getRiderTrailKey, RACE_HUB_CUPS, type RaceHubCup } from './RaceHubCups';
+import { recordCupRace, recordCupTrail } from './RainbowCupPoints';
+
+const events = (Object.keys(RACE_HUB_CUPS) as RaceHubCup[]).flatMap((cup) =>
+  RACE_HUB_CUPS[cup].courseIds.map((courseId) => ({ cup, courseId })),
+);
+
+function qualifiedSave(except?: string): SaveGame {
+  let save = createDefaultSave();
+  for (const { courseId } of events) {
+    if (courseId === except) continue;
+    const trail = getRiderTrailKey(courseId);
+    if (trail) {
+      save = recordCupTrail(save, trail, 0).save;
+    } else {
+      save.activities.racesById[courseId] = { bestTimeMs: 20_000, ribbonIds: [] };
+    }
+  }
+  return save;
+}
+
+describe('Grand Final qualification and Express entitlement', () => {
+  it('requires exactly sixteen distinct canonical finishes without requiring Cup wins', () => {
+    expect(events).toHaveLength(16);
+    expect(new Set(events.map(({ courseId }) => courseId)).size).toBe(16);
+    const save = qualifiedSave();
+    expect(getGrandFinalQualification(save)).toMatchObject({
+      completedCount: 16,
+      requiredCount: 16,
+      qualified: true,
+    });
+    for (const cup of Object.values(RACE_HUB_CUPS)) {
+      expect(save.inventory.itemQuantities[cup.trophyItemId]).toBeUndefined();
+    }
+  });
+
+  it('rejects every possible missing event, including each zero-score rider trail', () => {
+    for (const { courseId } of events) {
+      const save = qualifiedSave(courseId);
+      expect(getGrandFinalQualification(save)).toMatchObject({
+        completedCount: 15,
+        qualified: false,
+      });
+      expect(applyGrandFinalInvitation(save, 'world').save).toBe(save);
+      expect(canBoardGrandFinalExpress(save)).toBe(false);
+    }
+  });
+
+  it('recognises a persisted last-place Cup result without inventing a best time', () => {
+    const courseId = RACE_HUB_CUPS.beach.courseIds[0];
+    const save = qualifiedSave(courseId);
+    const order: RaceStanding[] = [
+      ...RAINBOW_RUN_NPC_RACERS.map(({ id, name }) => ({ id, name })),
+      { id: 'player', name: 'You' },
+    ].map(({ id, name }, index) => ({
+      id,
+      name,
+      isPlayer: id === 'player',
+      finished: true,
+      progress: 3600,
+      finishTimeSeconds: 20 + index,
+      place: index + 1,
+    }));
+    const recorded = recordCupRace(save, 'beach', courseId, order).save;
+    expect(getGrandFinalQualification(recorded).qualified).toBe(true);
+    expect(recorded.activities.racesById[courseId]).toBeUndefined();
+  });
+
+  it('does not mistake old pennants, trophies or a ticket flag for qualification', () => {
+    const save = createDefaultSave();
+    save.inventory.itemQuantities[RAINBOW_CUP_PENNANT_ITEM_ID] = 1;
+    save.inventory.itemQuantities[GRAND_FINAL_EXPRESS_TICKET_ITEM_ID] = 1;
+    save.world.flags[GRAND_FINAL_INVITED_FLAG] = true;
+    for (const cup of Object.values(RACE_HUB_CUPS)) {
+      save.inventory.itemQuantities[cup.trophyItemId] = 1;
+    }
+    expect(getGrandFinalQualification(save).completedCount).toBe(0);
+    expect(canBoardGrandFinalExpress(save)).toBe(false);
+  });
+
+  it('issues one registered return ticket, preserving the original save and existing results', () => {
+    const save = qualifiedSave();
+    expect(itemRegistry.get(GRAND_FINAL_EXPRESS_TICKET_ITEM_ID).name).toBe(
+      'Grand Final Express Ticket',
+    );
+    const result = applyGrandFinalInvitation(save, 'world');
+    expect(result.ticketIssuedNow).toBe(true);
+    expect(result.save.activities).toBe(save.activities);
+    expect(save.inventory.itemQuantities[GRAND_FINAL_EXPRESS_TICKET_ITEM_ID]).toBeUndefined();
+    expect(result.save.inventory.itemQuantities[GRAND_FINAL_EXPRESS_TICKET_ITEM_ID]).toBe(1);
+    expect(canBoardGrandFinalExpress(result.save)).toBe(true);
+    const reloaded: SaveGame = JSON.parse(JSON.stringify(result.save));
+    expect(applyGrandFinalInvitation(reloaded, 'world')).toEqual({
+      save: reloaded,
+      ticketIssuedNow: false,
+    });
+    expect(applyGrandFinalInvitation(reloaded, 'world').save).toBe(reloaded);
+  });
+
+  it('never grants an invitation in Just Games practice', () => {
+    const save = qualifiedSave();
+    expect(applyGrandFinalInvitation(save, 'sandbox')).toEqual({
+      save,
+      ticketIssuedNow: false,
+    });
+    expect(canBoardGrandFinalExpress(save)).toBe(false);
+  });
+});

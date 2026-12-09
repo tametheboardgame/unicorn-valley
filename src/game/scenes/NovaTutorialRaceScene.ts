@@ -58,6 +58,7 @@ import {
   RAINBOW_RUN_FINISHER_RIBBON_ID,
   type RaceRewardSummary,
 } from '../racing/RaceResults';
+import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import {
   createRaceRunState,
@@ -414,7 +415,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       place: this.playerFinishPlace,
       participantCount: TUTORIAL_RACERS.length + 1,
     });
-    saveService.save(recordNovaFirstRaceResult(result.save, this.playerFinishPlace));
+    const storySave = recordNovaFirstRaceResult(result.save, this.playerFinishPlace);
+    saveService.save(applyGrandFinalInvitation(storySave, 'world').save);
 
     getBrowserQuestEngine();
     gameEventBus.emit('RACE_FINISHED', {

@@ -15,6 +15,7 @@ import {
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
+import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { getRiderTrailKey, RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
 import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
@@ -383,6 +384,8 @@ export class RiderTrialScene extends Phaser.Scene {
       }
       const save = previous.save ?? service.createNewGame();
       result = recordCupTrail(save, this.trailKey, this.run.collected.length);
+      const invitation = applyGrandFinalInvitation(result.save, 'world');
+      result = { ...result, save: invitation.save };
       if (result.save !== save) {
         const write = service.saveWithResult(result.save);
         if (write.status !== 'saved') {

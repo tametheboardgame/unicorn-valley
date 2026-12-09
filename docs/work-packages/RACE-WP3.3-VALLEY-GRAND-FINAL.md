@@ -1,29 +1,49 @@
 ---
 id: RACE-WP3.3
 title: Valley Grand Final
-status: approved
+status: in_progress
 autonomy: amber
 depends_on: [RACE-WP2.1, RACE-WP3.1, RACE-WP3.2]
 parallel_safe: false
 human_gate: grand-final-preview-and-release
 mini_game_platform_impact: changed - rainbow-run-racing
-test_impact_stage: reviewed
-test_impact_scope: Planning only - preserve existing Cup completion and score, course identities, Adventure and Just Games isolation, persistent race results and gate returns; final implementation review required
+test_impact_stage: provisional
+test_impact_scope: Sixteen-event qualification, ticket, station travel, three-discipline session and existing race/save/Just Games contracts; review complete implementation before release
 ---
 
 # Valley Grand Final
 
-Next bounded World package under [UV-D032](../../DECISIONS.md#uv-d032---complete-the-valley-and-its-four-cups) and the [approved completion roadmap](../../ROADMAP.md#finish-the-existing-game-before-expansion). Base: released Beach Cup PR #371, `89632d03af53b692d4543d868af57cd18592f05d`. This checkpoint defines the planned slice only, not implemented or tested finale gameplay.
+Owner approved the Grand Final Express and continuous triathlon in [issue #373](https://github.com/tametheboardgame/unicorn-valley/issues/373) on 9 December 2026. This supersedes the single-discipline proposal under UV-D032; the approved railway service is restricted to the finale, not a general transport network. Beach release #371 and the integration checkpoint #372 are merged; base `3005b936f86a2530f8c211b2dc71c8221aecf496`. Both exact-head CI and Beach production CI passed after bounded retries; production smoke passed. Root roadmap narrative is an integration follow-up; this stream-local package and issue own the revised scope.
 
-## Scope
+### A. Qualification and invitation
+- Derive qualification from all sixteen canonical IDs in `RACE_HUB_CUPS`, not ownership of the four trophies or the older five-event Valley pennant. Regular race records and the canonical scored rider trail IDs have different persistence contracts; count genuine prior finishes (including non-winning finishes and trails cleared with zero sparkles where valid), including compatible older saves. Never fabricate Cup scores or reset progress.
+- Grant a persistent, idempotent Grand Final Express Ticket and a one-time congratulations/invitation; add journal direction to Starlight Station and per-Cup completion guidance. Reconcile existing qualified saves on normal Adventure entry. Practice/Just Games must not grant the ticket. Do not require a perfect trail or trophy.
+- Use a distinct registered ticket item, compatible world flag and existing save APIs. Ticket is a reusable entitlement, not consumed on boarding. Handle storage failure/reload without duplicate grants.
 
-- Unlock the Grand Final when all sixteen canonical regional Cup events have a recorded finish, irrespective of finishing place. Cup wins retain their own trophy requirements; do not require all four trophies to enter.
-- One longer replayable race through all four regional landscapes, with consistent authored transitions and existing race controls. Final course route, visual treatment and entrance require owner preview feedback.
-- Preserve all existing Cup events, save records, earned rewards, personal bests and Adventure progression. Record permanent finale completion at any finishing place; award the final trophy for a win. Keep the Valley explorable and the finale replayable.
-- Use the existing race launch, result, reward, persistence and return contracts where suitable. Do not create a new region, unlock transport or introduce unrelated expansion.
-- Validate exact sixteen-event access (including missing one finish and non-winning finishes), migration/Continue, all outcomes, trophy idempotence, replay, save isolation, and keyboard/tablet journeys. Review the actual diff before final qualification. Existing Beach, Cup, racing, and Just Games contracts remain mandatory.
-- Owner visual acceptance, separate merge and deployment approval, exact-head full CI and automatic immutable candidate smoke before release. Verify production deployment and smoke; reconcile integration records before the next dependent package.
+### B. Starlight Station / Grand Final Express
+- Reuse the physical Starlight Beach through-station (`StarlightBeachScene.createTransportTargets`, `BeachTransportArt.createStation`, existing collision and roof reveal). Before qualification retain NO SERVICES YET, closed transport and safe platform boundaries. Once qualified, board reads GRAND FINAL EXPRESS / Platform 1, a purpose-built teal/cream Unicorn Valley Rail train arrives, and the same resident/racing cast is present on the platform with short dialogue. Explicit accessible Board train action, never walk onto the track.
+- A short scenic train sequence featuring the four regional landscapes, carriage interior and familiar racers; reduced-motion/static alternative and skip on repeat journeys. No timetable. Arrival saves a safe venue checkpoint; return train leads to Starlight Station approach. No general rail network, ferry, arcade or other destinations.
 
-## Handoff
+### C. Grand Final festival venue
+- Compact authored destination: arrival platform, paddock, cheering spectators, trophy display and one start gate. Real walkable navigation, clear collision/interaction targets, painted player-scale racers and existing ambient music conventions. Keep venue and train assets lazy; preserve existing startup budgets. Continue, leave, revisit, return and replay must always work.
 
-The existing-game progression audit remains active. Begin substantive finale work only after this integration checkpoint is qualified and merged. Physical-device breadth and final existing-game readiness remain separate gates. No runtime, tests, test policy or shared registry edits are included in the planning checkpoint.
+### D. Kart prototype — owner playtest gate
+- Independent pure deterministic kart simulation + forward-facing pseudo-3D road rendering, inspired by accessible arcade kart racing/OutRun, not a reskinned side-scroller. Personalised karts, automatic acceleration, steering through sweeping bends, boost strips, soft recoverable off-road/collision slowdown. Four racers including player, readable name/position cues. No weapons or mandatory drifting. Large touch steering controls, keyboard, reduced motion, pause/replay/rotation and safe teardown.
+- Deliver a separate preview-only practice prototype to David before full integration; no Adventure writes or production bypass. Establish pure simulation and browser control tests first.
+
+### E. Continuous Grand Final
+- Target approximately 3–5 minutes initially, tunable after physical tablet feedback. Gallop through meadow, crystal and woodland terrain using familiar jumps/boosts; surf continuous rolling waves using the released surf solver; transition into the forward-facing kart Grand Prix and stadium finish.
+- Use a single finale session, canonical cast and monotonic race clock. Each racer crosses segment boundaries independently; carry genuine time gaps and positions, with no global countdown/reset or fake redistribution. Only the player's presentation changes at their transition. Keep a clear three-stage progress display and short control cue; no intermediate results or save rewards. Reuse land/surf physics and their input adapters; add narrowly scoped orchestration rather than destabilising ordinary regional races.
+- Define transition semantics, pause/abort/replay, clean input handoff (no stuck keys/touches), and deterministic finish ordering including rivals ahead/behind. Finish commits one final result atomically, preserving previous best and Cup records; interrupted attempt must not confer completion. No need to persist an in-flight physics simulation; Continue returns to a safe venue checkpoint.
+
+### F. Celebration and return
+- Any finishing place earns a permanent Grand Final completion record; first place awards one distinctive displayable Valley Grand Champion Trophy combining regional motifs, idempotent on replay. Spectacular podium, confetti/fireworks and celebration, respecting reduced motion. Familiar racers on actual finishing podium; friendly completion acknowledgement even without first place. Replay from venue or return train to Beach, with safe persistence and no changes to earlier awards.
+
+### G. Qualification
+- Unit contracts for exactly sixteen distinct events, missing one, zero valid trail score, old saves, duplicate ticket, practice isolation, train gating, segment timing/order, kart steering/curvature/boost/recovery, trophy and result idempotence.
+- Browser journeys for locked/qualified station, ticket invitation, board train, skip, arrival, safe Continue, travel back, all disciplines and real control transitions, all finishing places, replay, save/reload and touch layout/rotation. Retain all existing Beach closed-transport, race, rider, Cup, save and Just Games contracts. Review test ownership and startup performance for new lazy scenes and assets.
+- Independent draft previews A–C, D, then E–F; owner feedback at meaningful milestones. Final owner acceptance, exact-head full CI, automatic immutable smoke and authorised production merge under project rules.
+
+## First implementation checkpoint
+
+Qualification is derived from the canonical four-Cup event catalogue, not trophies or the legacy five-event pennant. Regular best times and valid persisted Cup score rows count as evidence; genuine cleared rider trails may have zero sparkles. The pure invitation function grants a single registered return ticket and world flag only in Adventure, and is called within the existing race, tutorial and rider result save transactions. Existing save shape, regional rewards and practice isolation remain unchanged. Added focused qualification tests for each missing event, no trophies, valid score-only legacy results, old pennant, idempotence and practice isolation. Hosted verification is required. The invitation cutscene, journal, reconciliation of already-qualified saves at Adventure entry, actual departure board, train and venue are not yet implemented. Do not advertise a playable train preview until these are connected. Next implement station gating and visual arrival, then safe venue travel and return.

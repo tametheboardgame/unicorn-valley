@@ -52,6 +52,7 @@ import {
   type RaceObstacleDefinition,
   selectRaceCourse,
 } from '../racing/RaceCourse';
+import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import {
   MEADOW_RACE_DIFFICULTY,
@@ -1109,7 +1110,8 @@ export class RaceScene extends Phaser.Scene {
     const scored = cup
       ? recordCupRace(result.save, cup, COURSE.id, this.getFinalCupStandings())
       : null;
-    const write = saveService.saveWithResult(scored?.save ?? result.save);
+    const invitation = applyGrandFinalInvitation(scored?.save ?? result.save, 'world');
+    const write = saveService.saveWithResult(invitation.save);
     if (write.status !== 'saved') {
       this.raceSaveFailure = write.status;
       return null;
