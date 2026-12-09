@@ -125,5 +125,6 @@ export function createBrowserSaveRepository(): LocalStorageSaveRepository {
     setItem: (key, value) => globalThis.localStorage.setItem(key, value),
     removeItem: (key) => globalThis.localStorage.removeItem(key),
   };
-  return new LocalStorageSaveRepository(storage);
+  // Disposable playtest branch: never read or write the normal Adventure save or its backups.
+  return new LocalStorageSaveRepository(storage, 'unicorn-valley.grand-final-playtest');
 }
