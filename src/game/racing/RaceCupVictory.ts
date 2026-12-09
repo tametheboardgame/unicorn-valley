@@ -29,6 +29,7 @@ export function showRaceCupVictory(
   save: SaveGame,
   cup: RaceHubCup,
   onComplete: () => void,
+  ticketIssuedNow = false,
 ): void {
   const reducedMotion = isReducedMotionEnabled();
   const { title } = RACE_HUB_CUPS[cup];
@@ -41,10 +42,15 @@ export function showRaceCupVictory(
     fontStyle: 'bold',
     align: 'center',
   }).setOrigin(0.5);
-  const subtitle = createUiText(scene, CENTRE, 146, 'Your trophy is in your Bag.', {
-    color: '#f0dafb',
-    fontSize: '21px',
-  }).setOrigin(0.5);
+  const subtitle = createUiText(
+    scene,
+    CENTRE,
+    146,
+    ticketIssuedNow
+      ? 'All 16 events complete! Your trophy and Express Ticket are in your Bag.'
+      : 'Your trophy is in your Bag.',
+    { color: '#f0dafb', fontSize: '21px' },
+  ).setOrigin(0.5);
 
   const backdrop = scene.add.graphics();
   backdrop.fillStyle(0x2c1c42).fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
@@ -120,6 +126,42 @@ export function showRaceCupVictory(
       .setName(`race-cup-victory-medallist:${name}`);
   });
   root.add(medallists);
+  if (ticketIssuedNow) {
+    const ticket = createRacePlate(scene, 1015, 238, 320, 138, 'gold', 16).setName(
+      'grand-final-ceremony-ticket',
+    );
+    const punch = scene.add.graphics();
+    punch.lineStyle(2, 0x8a6151, 0.7);
+    for (let y = -58; y < 60; y += 12) punch.lineBetween(-114, y, -114, y + 6);
+    ticket.add([
+      punch,
+      createUiText(scene, -136, 0, '✦', {
+        color: '#6d485a',
+        fontSize: '30px',
+        fontStyle: 'bold',
+      }).setOrigin(0.5),
+      createUiText(scene, 17, -41, 'UNICORN LAND RAIL', {
+        color: '#6d485a',
+        fontSize: '13px',
+        fontStyle: 'bold',
+      }).setOrigin(0.5),
+      createUiText(scene, 17, -8, 'Grand Final Express', {
+        color: '#493053',
+        fontSize: '20px',
+        fontStyle: 'bold',
+      }).setOrigin(0.5),
+      createUiText(scene, 17, 20, 'RETURN TICKET', {
+        color: '#493053',
+        fontSize: '14px',
+        fontStyle: 'bold',
+      }).setOrigin(0.5),
+      createUiText(scene, 17, 44, 'Starlight Station · Platform 1', {
+        color: '#6d485a',
+        fontSize: '13px',
+      }).setOrigin(0.5),
+    ]);
+    root.add(ticket);
+  }
 
   const button = createRacePlate(scene, CENTRE, 632, 272, 60, 'gold');
   button.add(
@@ -131,10 +173,13 @@ export function showRaceCupVictory(
   );
   root.add(button);
   root.add(
-    createUiText(scene, CENTRE, 683, 'Returning to the race gate…', {
-      color: '#f0dafb',
-      fontSize: '16px',
-    }).setOrigin(0.5),
+    createUiText(
+      scene,
+      CENTRE,
+      683,
+      ticketIssuedNow ? 'Your next stop: Starlight Station!' : 'Returning to the race gate…',
+      { color: '#f0dafb', fontSize: '16px' },
+    ).setOrigin(0.5),
   );
   const blocker = scene.add
     .zone(CENTRE, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT)
@@ -198,7 +243,10 @@ export function showRaceCupVictory(
   const ready = scene.time.delayedCall(reducedMotion ? 0 : 1080, () => {
     action.setInteractive({ useHandCursor: true }).once('pointerdown', close);
   });
-  const automaticReturn = scene.time.delayedCall(CEREMONY_DURATION_MS, close);
+  const automaticReturn = scene.time.delayedCall(
+    ticketIssuedNow ? 12000 : CEREMONY_DURATION_MS,
+    close,
+  );
   getVerticalSliceAudio().playSfx('quest-complete');
   globalThis.addEventListener('keydown', onKeyDown, true);
   root.once('destroy', () => {
