@@ -205,6 +205,13 @@ export const SCENE_MANIFEST = [
     async () => (await import('./GrandFinalRailScenes')).GrandFinalVenueScene,
   ),
   runtime(
+    'GrandFinalRaceScene',
+    'race',
+    'on-demand',
+    'feature',
+    async () => (await import('./GrandFinalRaceScene')).GrandFinalRaceScene,
+  ),
+  runtime(
     'MapleBakingActivityScene',
     'activity',
     'on-demand',

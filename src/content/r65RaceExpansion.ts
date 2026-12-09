@@ -11,6 +11,10 @@ export const TIDE_POOL_SURF_RACE_ID = 'race-course:starlight-beach-tide-pool-sur
 export const MOONLIT_POINT_SURF_RACE_ID = 'race-course:starlight-beach-moonlit-point-surf' as const;
 export const BEACH_CUP_TROPHY_ITEM_ID = 'item:starlight-beach-cup-trophy' as const;
 export const GRAND_FINAL_EXPRESS_TICKET_ITEM_ID = 'item:grand-final-express-ticket' as const;
+export const GRAND_FINAL_RACE_ID = 'race-course:valley-grand-final' as const;
+export const GRAND_FINAL_TROPHY_ITEM_ID = 'item:valley-grand-champion-trophy' as const;
+export const GRAND_FINAL_UNICART_ITEM_ID = 'item:champion-unicart' as const;
+export const GRAND_FINAL_COMPLETED_FLAG = 'flag:valley-grand-final-completed' as const;
 export const GRAND_FINAL_INVITED_FLAG = 'flag:grand-final-invited' as const;
 
 export const BEACH_ADDITIONAL_RACE_EVENTS = [
@@ -87,6 +91,20 @@ export const RAINBOW_CUP_DISCOVERY_ID = 'discovery:rainbow-cup-complete' as cons
 export const RAINBOW_CUP_COMPLETE_FLAG = 'flag:rainbow-cup-complete' as const;
 
 export const R65_RACE_EXPANSION_ITEMS = [
+  {
+    id: GRAND_FINAL_TROPHY_ITEM_ID,
+    name: 'Valley Grand Champion Trophy',
+    description: 'The ultimate golden trophy, awarded for winning the Valley Grand Final.',
+    category: 'collectable',
+    icon: '🏆',
+  },
+  {
+    id: GRAND_FINAL_UNICART_ITEM_ID,
+    name: 'Champion Unicart',
+    description: 'Your very own championship racing kart, earned at the Valley Grand Final.',
+    category: 'collectable',
+    icon: '🏎️',
+  },
   {
     id: GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
     name: 'Grand Final Express Ticket',

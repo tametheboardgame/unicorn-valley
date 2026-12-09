@@ -1,6 +1,7 @@
 import { BROOK_BRIDGE_RUN_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import {
   GLOWFERN_SPRINT_RACE_ID,
+  GRAND_FINAL_RACE_ID,
   MOSSY_HOLLOW_DASH_RACE_ID,
   RIDER_TRAIL_EVENTS,
   BEACH_ADDITIONAL_RACE_EVENTS,
@@ -99,6 +100,12 @@ export const MINI_GAME_CATALOGUE = [
         title,
         justGamesVisible: true,
       })),
+      {
+        id: GRAND_FINAL_RACE_ID,
+        title: 'Valley Grand Final',
+        justGamesVisible: true,
+        sceneKey: 'GrandFinalRaceScene',
+      },
     ],
     justGames: { visible: true, availability: 'always' },
     world: { placement: 'placed' },

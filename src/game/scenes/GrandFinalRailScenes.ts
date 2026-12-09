@@ -1,4 +1,7 @@
 import Phaser from 'phaser';
+import { GRAND_FINAL_RACE_ID } from '../../content/r65RaceExpansion';
+import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
+import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -335,17 +338,14 @@ export class GrandFinalVenueScene extends Phaser.Scene {
       {
         id: 'interaction:grand-final-start-gate',
         label: 'Valley Grand Final',
-        actionLabel: 'Inspect',
-        actionKind: 'inspect',
+        actionLabel: 'Start race',
+        actionKind: 'start',
         position: GRAND_FINAL_VENUE_LAYOUT.startGate,
         interactionRadius: 95,
         priority: 30,
         result: {
           type: 'callback',
-          activate: () =>
-            getWorldFeedbackPresenter(this).showGuidance(
-              'The triathlon course is being prepared. Gallop, surf and race a kart in the Grand Final!',
-            ),
+          activate: () => void this.startGrandFinal(),
         },
       },
     ]);
@@ -353,6 +353,26 @@ export class GrandFinalVenueScene extends Phaser.Scene {
 
   public update(time: number): void {
     this.runtime?.update(time);
+  }
+
+  private async startGrandFinal(): Promise<void> {
+    if (this.leaving) return;
+    this.leaving = true;
+    try {
+      await launchMiniGame(this, {
+        gameId: MINI_GAME_IDS.rainbowRunRacing,
+        variantId: GRAND_FINAL_RACE_ID,
+        source: 'world',
+        returnTarget: { sceneKey: 'GrandFinalVenueScene', mode: 'start' },
+        worldContext: { locationId: GRAND_FINAL_VENUE_LOCATION_ID },
+      });
+    } catch {
+      if (this.scene.isActive()) {
+        getWorldFeedbackPresenter(this).showGuidance('Could not open the race. Please try again.');
+      }
+    } finally {
+      this.leaving = false;
+    }
   }
 
   private async boardReturn(): Promise<void> {

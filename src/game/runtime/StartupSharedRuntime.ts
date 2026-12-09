@@ -57,6 +57,7 @@ export const SCENE_KEYS = [
   'StarlightBeachScene',
   'GrandFinalExpressScene',
   'GrandFinalVenueScene',
+  'GrandFinalRaceScene',
   'MapleBakingActivityScene',
   'CoralBeachcombingActivityScene',
   'RainbowDiscActivityScene',

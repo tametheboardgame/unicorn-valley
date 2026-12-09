@@ -34,6 +34,7 @@ export const CLICK_NAVIGATION_SCENE_CLASSIFICATION = {
     'DoorwayStubScene',
     'PipEggHatchScene',
     'GrandFinalExpressScene',
+    'GrandFinalRaceScene',
     'NovaTutorialRaceScene',
     'RaceScene',
     'FireflyLanternScene',
