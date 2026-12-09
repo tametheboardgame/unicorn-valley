@@ -1,15 +1,23 @@
 import type Phaser from 'phaser';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
+import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { DEFAULT_UNICORN_APPEARANCE, type UnicornAppearance } from '../player/UnicornAppearance';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
 import { ensureResidentAppearanceTexture } from '../population/SupportingResidentArt';
-import { createCharacterNameTag } from '../ui/CharacterNameTag';
+import type { UnicornProductionPose } from '../player/UnicornProductionArt';
+import type { UnicornAppearancePalette } from '../player/UnicornAppearanceRenderer';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { createUiText } from '../ui/UiPrimitives';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
-import { GRAND_FINAL_VENUE_LAYOUT as L } from './GrandFinalLocation';
+import { NOVA_APPEARANCE, NOVA_PALETTE } from '../visual/NovaPresentation';
+import {
+  GRAND_FINAL_FLOWER_BEDS,
+  GRAND_FINAL_TREES,
+  GRAND_FINAL_VENUE_LAYOUT as L,
+} from './GrandFinalLocation';
 import { createGrandFinalTrain } from './GrandFinalRailArt';
-import type { MapPoint } from './MapTraversal';
+import { GRAND_FINAL_VISITOR_ROUTES } from './GrandFinalVillageRoutes';
 import { worldDepthForY } from './WorldDepth';
 
 const GOLD = 0xe7bb6f;
@@ -192,12 +200,13 @@ export function createGrandFinalVillageArt(scene: Phaser.Scene): void {
       960 + Math.cos(angle) * 237, 730 + Math.sin(angle) * 237, 5,
     );
   }
-  for (const x of [100, 620, 1300, 1820]) {
-    for (const y of [280, 770, 1150]) tree(floor, x, y, 0x9bc88f);
+  // Trees have their own world-sorted canopy rather than being painted on the floor.
+  for (const { x, y } of GRAND_FINAL_TREES) {
+    const canopy = scene.add.graphics().setDepth(worldDepthForY(y + 14, 0.4));
+    tree(canopy, x, y, 0x9bc88f);
   }
-  for (const x of [360, 1560]) {
-    flowerBed(floor, x, 692, 230);
-    flowerBed(floor, x, 1102, 230);
+  for (const { x, y } of GRAND_FINAL_FLOWER_BEDS) {
+    flowerBed(floor, x, y, 96);
   }
   for (const x of [685, 1235]) {
     pennant(floor, x, 408, REGION_COLOURS[x === 685 ? 0 : 1]);
@@ -274,65 +283,166 @@ export function createGrandFinalVillageArt(scene: Phaser.Scene): void {
   }
 }
 
-type Visitor = { id: string; name: string; position: MapPoint; appearance: UnicornAppearance; line: string; accent: number; residentId?: string };
+type Visitor = {
+  id: string;
+  name: string;
+  appearance: UnicornAppearance;
+  line: string;
+  accent: number;
+  residentId?: string;
+  palette?: UnicornAppearancePalette;
+};
 
 const visitingChampions: readonly Visitor[] = [
-  { id: 'aurora', name: 'Aurora', position: { x: 465, y: 278 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'peach', maneColour: 'rose', tailColour: 'rose', marking: 'heart', accessory: 'ribbon' }, line: 'I travelled from the Blossom Highlands after winning my mountain Cup. The Valley is beautiful!', accent: 0xec9abf },
-  { id: 'glimmer', name: 'Glimmer', position: { x: 1450, y: 278 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'lavender', maneColour: 'ice', tailColour: 'ice', hornStyle: 'crystal', marking: 'sparkles' }, line: 'I won the Snowbell Cup. Now I must learn how to surf!', accent: 0x82c7db },
-  { id: 'thistle', name: 'Thistle', position: { x: 600, y: 1080 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'mint', maneColour: 'midnight', tailColour: 'midnight', hornStyle: 'moon', accessory: 'scarf' }, line: 'I came from the Emerald Hills Cup. My friends are cheering for every racer.', accent: 0xa6cf8a },
-  { id: 'sunburst', name: 'Sunburst', position: { x: 1310, y: 1090 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'buttercup', maneColour: 'coral', tailColour: 'coral', maneStyle: 'crest', accessory: 'bell' }, line: 'I won the Golden Sands Cup. I cannot wait for the Grand Prix!', accent: 0xecc77f },
+  { id: 'aurora', name: 'Aurora', appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'peach', maneColour: 'rose', tailColour: 'rose', marking: 'heart', accessory: 'ribbon' }, line: 'I travelled from the Blossom Highlands after winning my mountain Cup. The Valley is beautiful!', accent: 0xec9abf },
+  { id: 'glimmer', name: 'Glimmer', appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'lavender', maneColour: 'ice', tailColour: 'ice', hornStyle: 'crystal', marking: 'sparkles' }, line: 'I won the Snowbell Cup. Now I must learn how to surf!', accent: 0x82c7db },
+  { id: 'thistle', name: 'Thistle', appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'mint', maneColour: 'midnight', tailColour: 'midnight', hornStyle: 'moon', accessory: 'scarf' }, line: 'I came from the Emerald Hills Cup. My friends are cheering for every racer.', accent: 0xa6cf8a },
+  { id: 'sunburst', name: 'Sunburst', appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'buttercup', maneColour: 'coral', tailColour: 'coral', maneStyle: 'crest', accessory: 'bell' }, line: 'I won the Golden Sands Cup. I cannot wait for the Grand Prix!', accent: 0xecc77f },
 ];
 
 const residentVisitors = [
-  ['tansy', 315, 280, 'Welcome! Every champion gets a warm welcome here.'],
-  ['maple', 310, 1020, 'The Victory Cafe is full of racers and wonderful snacks.'],
-  ['juniper', 130, 690, 'All the regional flags look magnificent together.'],
-  ['fern', 580, 690, 'Look at that enormous trophy! I wonder who will win.'],
-  ['coral', 1800, 690, 'The surfing stage will be amazing. Good luck!'],
-  ['skipper', 600, 1170, 'You made it all the way from the Beach. I am proud of you!'],
-  ['echo', 1310, 690, 'Listen to everyone cheering at the stadium.'],
-  ['poppy', 300, 1140, 'We came to cheer on the champions!'],
-  ['sandy', 1700, 1135, 'Have a look at the Unicarts before you race.'],
-  ['copper', 1130, 1275, 'The Return Express will be here whenever you are ready.'],
-  ['seaglass', 1560, 283, 'There are so many talented racers here from beyond the Valley.'],
-  ['quill', 1800, 1100, 'The Athletes Clubhouse is a lovely place to meet new friends.'],
+  ['tansy', 'Welcome! Every champion gets a warm welcome here.'],
+  ['maple', 'The Victory Cafe is full of racers and wonderful snacks.'],
+  ['juniper', 'All the regional flags look magnificent together.'],
+  ['fern', 'Look at that enormous trophy! I wonder who will win.'],
+  ['coral', 'The surfing stage will be amazing. Good luck!'],
+  ['skipper', 'You made it all the way from the Beach. I am proud of you!'],
+  ['echo', 'Listen to everyone cheering at the stadium.'],
+  ['poppy', 'We came to cheer on the champions!'],
+  ['sandy', 'Have a look at the Unicarts before you race.'],
+  ['copper', 'The Return Express will be here whenever you are ready.'],
+  ['seaglass', 'There are so many talented racers here from beyond the Valley.'],
+  ['quill', 'The Athletes Clubhouse is a lovely place to meet new friends.'],
 ] as const;
 
-export const GRAND_FINAL_VISITOR_POINTS = [
-  ...visitingChampions.map(({ id, position }) => ({ id, position })),
-  ...residentVisitors.map(([id, x, y]) => ({ id, position: { x, y } })),
-];
+function walkVisitor(
+  scene: Phaser.Scene,
+  visitor: Visitor,
+  index: number,
+): Phaser.GameObjects.Sprite {
+  const route = GRAND_FINAL_VISITOR_ROUTES[visitor.id];
+  if (!route?.length) throw new Error(`Missing village route: ${visitor.id}`);
+  const key = `grand-final-visitor:${visitor.id}`;
+  const frames = new Map<UnicornProductionPose, string>();
+  for (const pose of ['idle', 'walk-a', 'walk-b'] as const) {
+    frames.set(
+      pose,
+      ensureResidentAppearanceTexture(
+        scene,
+        `${key}:${pose}`,
+        visitor.appearance,
+        pose,
+        visitor.palette,
+      ),
+    );
+  }
+  const texture = (pose: UnicornProductionPose) => frames.get(pose) ?? key;
+  const sprite = scene.add
+    .sprite(route[0].x, route[0].y, texture('idle'))
+    .setDisplaySize(146, 100)
+    .setOrigin(0.5, 0.78)
+    .setDepth(worldDepthForY(route[0].y, 0.2))
+    .setName(key);
+  followUnicornNameTag(sprite, visitor.name, visitor.accent);
+
+  let next = 1 % route.length;
+  let pause = (index % 5) * 380;
+  let walkClock = index * 81;
+  const speed = 48 + (index % 4) * 9;
+  const update = (_time: number, delta: number): void => {
+    const player = scene.children.getByName('world-player-unicorn') as
+      | Phaser.GameObjects.Sprite
+      | null;
+    const close = player && Math.hypot(player.x - sprite.x, player.y - sprite.y) < 115;
+    if (isInteractionModalActive(scene) || close) {
+      sprite.setTexture(texture('idle'));
+      if (close && player) sprite.setFlipX(player.x < sprite.x);
+      return;
+    }
+    const elapsed = Math.min(80, Math.max(0, delta));
+    if (pause > 0) {
+      pause -= elapsed;
+      sprite.setTexture(texture('idle'));
+      return;
+    }
+    const target = route[next];
+    const dx = target.x - sprite.x;
+    const dy = target.y - sprite.y;
+    const distance = Math.hypot(dx, dy);
+    const step = (speed * elapsed) / 1000;
+    if (distance <= step || distance < 0.1) {
+      sprite.setPosition(target.x, target.y);
+      next = (next + 1) % route.length;
+      pause = 450 + ((index * 137 + next * 293) % 1600);
+      sprite.setTexture(texture('idle'));
+    } else {
+      sprite.setPosition(sprite.x + (dx / distance) * step, sprite.y + (dy / distance) * step);
+      if (Math.abs(dx) > 0.1) sprite.setFlipX(dx < 0);
+      walkClock += elapsed;
+      sprite.setTexture(texture(Math.floor(walkClock / 165) % 2 ? 'walk-a' : 'walk-b'));
+    }
+    sprite.setDepth(worldDepthForY(sprite.y, 0.2));
+  };
+  scene.events.on('update', update);
+  sprite.once('destroy', () => scene.events.off('update', update));
+  return sprite;
+}
 
 export function createGrandFinalVillageTargets(scene: Phaser.Scene): InteractionTarget[] {
-  const visitors: Visitor[] = [...visitingChampions];
-  for (const [id, x, y, line] of residentVisitors) {
+  const visitors: Visitor[] = [
+    ...visitingChampions,
+    {
+      id: 'nova',
+      name: 'Nova',
+      appearance: NOVA_APPEARANCE,
+      palette: NOVA_PALETTE,
+      residentId: 'character:nova',
+      line: 'The biggest race of our lives! Meet me at the stadium when you are ready.',
+      accent: 0xf09ad1,
+    },
+  ];
+  const supportingVisitors = [
+    ...residentVisitors,
+    ['clover', 'I like to explore the village before the starting bell. Good luck!'],
+    ['breeze', 'Gallop, surf and drive! I have been practising all three.'],
+  ] as const;
+  for (const [id, line] of supportingVisitors) {
     const resident = R6_SUPPORTING_RESIDENTS.find((entry) => entry.id === `resident:${id}`);
     if (!resident) continue;
     visitors.push({
-      id, name: resident.name, position: { x, y }, appearance: resident.appearance,
-      line, accent: 0xe8bbd4, residentId: resident.id,
+      id,
+      name: resident.name,
+      appearance: resident.appearance,
+      line,
+      accent: 0xe8bbd4,
+      residentId: resident.id,
     });
   }
   const targets: InteractionTarget[] = visitors.map((visitor, index) => {
-    const { x, y } = visitor.position;
-    const depth = worldDepthForY(y, 0.2);
-    const texture = ensureResidentAppearanceTexture(
-      scene, `grand-final-visitor:${visitor.id}`, visitor.appearance, 'idle',
-    );
-    scene.add.sprite(x, y, texture).setDisplaySize(146, 100).setOrigin(0.5, 0.78)
-      .setFlipX(index % 2 === 0).setDepth(depth).setName(`grand-final-visitor:${visitor.id}`);
-    createCharacterNameTag(scene, x, y - 86, visitor.name, visitor.accent, depth + 0.1);
+    const sprite = walkVisitor(scene, visitor, index);
     return {
       id: `interaction:grand-final-visitor:${visitor.id}`,
-      label: visitor.name, actionLabel: 'Talk', actionKind: 'talk',
-      position: visitor.position, interactionRadius: 86, priority: 12,
-      result: { type: 'callback', activate: () => {
-        if (visitor.residentId) {
-          getWorldConversationPresenter().startShort(scene, visitor.residentId, visitor.name, visitor.line);
-        } else {
-          getWorldFeedbackPresenter(scene).showGuidance(`${visitor.name}: ${visitor.line}`, 7000);
-        }
-      } },
+      label: visitor.name,
+      actionLabel: 'Talk',
+      actionKind: 'talk',
+      position: () => ({ x: sprite.x, y: sprite.y }),
+      interactionRadius: 86,
+      priority: 12,
+      result: {
+        type: 'callback',
+        activate: () => {
+          if (visitor.residentId) {
+            getWorldConversationPresenter().startShort(
+              scene,
+              visitor.residentId,
+              visitor.name,
+              visitor.line,
+            );
+          } else {
+            getWorldFeedbackPresenter(scene).showGuidance(`${visitor.name}: ${visitor.line}`, 7000);
+          }
+        },
+      },
     };
   });
   const places = [

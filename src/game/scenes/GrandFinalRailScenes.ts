@@ -18,7 +18,6 @@ import {
   GRAND_FINAL_VENUE_MAP,
 } from '../world/GrandFinalLocation';
 import {
-  createGrandFinalRacerTargets,
   createGrandFinalCarriagePassengers,
   drawGrandFinalWindow,
 } from '../world/GrandFinalRailArt';
@@ -322,15 +321,6 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     audio.enterScene(AUDIO_KEY);
     scope.own(() => audio.leaveScene(AUDIO_KEY));
     getSceneInteractionRegistry(this).replaceOwnerTargets(VENUE_OWNER, [
-      ...createGrandFinalRacerTargets(
-        this,
-        [
-          { x: 770, y: 440 },
-          { x: 1150, y: 460 },
-          { x: 1180, y: 1070 },
-        ],
-        'venue',
-      ),
       ...createGrandFinalVillageTargets(this),
       {
         id: 'interaction:grand-final-return-train',

@@ -17,6 +17,22 @@ export const GRAND_FINAL_VENUE_LAYOUT = {
   athletes: { x: 1560, y: 1040 },
 } as const;
 
+export const GRAND_FINAL_TREES = [
+  { x: 96, y: 375 },
+  { x: 96, y: 790 },
+  { x: 96, y: 1180 },
+  { x: 1824, y: 375 },
+  { x: 1824, y: 790 },
+  { x: 1824, y: 1180 },
+] as const;
+
+export const GRAND_FINAL_FLOWER_BEDS = [
+  { x: 96, y: 525 },
+  { x: 96, y: 1000 },
+  { x: 1824, y: 525 },
+  { x: 1824, y: 1000 },
+] as const;
+
 export const GRAND_FINAL_VENUE_MAP = {
   width: GRAND_FINAL_VENUE_LAYOUT.width,
   height: GRAND_FINAL_VENUE_LAYOUT.height,
@@ -33,5 +49,17 @@ export const GRAND_FINAL_VENUE_MAP = {
     { id: 'festival-cafe', x: 360, y: 855, width: 420, height: 220 },
     { id: 'athletes-clubhouse', x: 1560, y: 855, width: 420, height: 220 },
     { id: 'railway-track', x: 960, y: 1435, width: 1920, height: 170 },
+    ...GRAND_FINAL_TREES.map((point, index) => ({
+      id: `tree-${index}`,
+      ...point,
+      width: 70,
+      height: 48,
+    })),
+    ...GRAND_FINAL_FLOWER_BEDS.map((point, index) => ({
+      id: `flower-bed-${index}`,
+      ...point,
+      width: 96,
+      height: 54,
+    })),
   ],
 } as const;

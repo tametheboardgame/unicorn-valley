@@ -138,6 +138,11 @@ export function createGrandFinalCarriagePassengers(
     })),
   ];
   const painter = getPaintedUnicornArt(scene);
+  // Opaque foreground behind the seat backs occludes every passenger layer.
+  const foreground = scene.add.graphics().setDepth(3.2).setName('grand-final-seat-foreground');
+  foreground.fillStyle(0x31555a).fillRect(0, 514, 1280, 206);
+  foreground.fillStyle(0x203d48).fillRect(0, 578, 1280, 142);
+  foreground.fillStyle(0xd9ba87).fillRect(0, 576, 1280, 3);
   passengers.forEach((passenger, index) => {
     const x = [220, 500, 780, 1060][index];
     const y = 270 + (index % 2) * 10;
@@ -145,8 +150,12 @@ export function createGrandFinalCarriagePassengers(
       const key = `grand-final-passenger:${index}`;
       painter.paintUnicornTexture(scene, key, passenger.appearance, 'rear', 1.5);
       painter.paintUnicornTexture(scene, `${key}:mane`, passenger.appearance, 'rear-mane', 1.5);
-      scene.add.image(x, y, key).setOrigin(0.5, 0).setDepth(3).setName(key);
-      scene.add.image(x, y, `${key}:mane`).setOrigin(0.5, 0).setDepth(3.1);
+      // Clip rear artwork at the top of the upholstery as well.
+      const cropHeight = 515 - y;
+      const body = scene.add.image(x, y, key).setOrigin(0.5, 0).setDepth(3).setName(key);
+      body.setCrop(0, 0, body.width, cropHeight);
+      const mane = scene.add.image(x, y, `${key}:mane`).setOrigin(0.5, 0).setDepth(3.1);
+      mane.setCrop(0, 0, mane.width, cropHeight);
     } else {
       const g = scene.add.graphics({ x, y }).setDepth(3);
       const coat = colourValue(BODY_COLOURS, passenger.appearance.bodyColour);
@@ -160,10 +169,10 @@ export function createGrandFinalCarriagePassengers(
     }
     // The foreground seat back occludes the shoulders, not the heads or scenery.
     const seat = scene.add.graphics({ x, y: 520 }).setDepth(3.5);
-    seat.fillStyle(0x203d48).fillRoundedRect(-121, -5, 242, 58, 17);
-    seat.fillStyle(0x926e86).fillRoundedRect(-116, -11, 232, 48, 15);
-    seat.fillStyle(0xb08ba2).fillRoundedRect(-109, -7, 218, 29, 12);
-    seat.lineStyle(2, 0xe1bcca, 0.8).strokeRoundedRect(-105, -3, 210, 25, 10);
+    seat.fillStyle(0x203d48).fillRoundedRect(-121, -5, 242, 66, 17);
+    seat.fillStyle(0x926e86).fillRoundedRect(-116, -11, 232, 59, 15);
+    seat.fillStyle(0xb08ba2).fillRoundedRect(-109, -7, 218, 43, 12);
+    seat.lineStyle(2, 0xe1bcca, 0.8).strokeRoundedRect(-105, -3, 210, 39, 10);
     seat.fillStyle(0xd5b685).fillRoundedRect(-124, -11, 248, 10, 4);
     createUiText(scene, x, 565, passenger.name, {
       color: '#fff0cf',
