@@ -6,6 +6,12 @@ import {
   kartOpponentSteering,
   stepKart,
 } from './GrandFinalKart';
+import {
+  grandFinalLandPace,
+  LAND_DUCK_GATES,
+  LAND_JUMP_POINTS,
+  nextDuckGate,
+} from './GrandFinalTerrain';
 import { getNpcPaceMultiplier, RAINBOW_RUN_NPC_RACERS } from './RaceCompetition';
 import type { RaceCourseDefinition } from './RaceCourse';
 import { createRaceRunState, type RaceRunState, stepRaceRun } from './RaceRun';
@@ -24,20 +30,20 @@ export const GRAND_FINAL_LAND: RaceCourseDefinition = {
   id: 'race-course:grand-final-gallop',
   name: 'The Valley Gallop',
   length: GRAND_FINAL_LAND_LENGTH,
-  obstacles: Array.from({ length: 24 }, (_, i) => ({
+  obstacles: LAND_JUMP_POINTS.map((progress, i) => ({
     id: `obstacle:grand-final-${i}`,
-    kind: i >= 8 && i < 16 ? 'crystal-hurdle' : i % 2 ? 'log' : 'flower-hurdle',
+    kind: progress >= 9000 && progress < 18000 ? 'crystal-hurdle' : i % 2 ? 'log' : 'flower-hurdle',
     label: 'Jump',
-    progress: 1000 + i * 1060,
-    width: 92 + (i % 3) * 8,
-    clearanceHeight: 58 + (i % 3) * 9,
+    progress,
+    width: 70 + (i % 4) * 15,
+    clearanceHeight: 48 + (i % 4) * 13,
   })),
-  boostZones: Array.from({ length: 12 }, (_, i) => ({
+  boostZones: [1520, 5040, 8400, 10080, 13400, 18220, 22300, 25920].map((start, i) => ({
     id: `boost:grand-final-${i}`,
     label: 'Boost',
-    startProgress: 1530 + i * 2100,
-    endProgress: 1920 + i * 2100,
-    speedMultiplier: 1.32,
+    startProgress: start,
+    endProgress: start + 300 + (i % 3) * 110,
+    speedMultiplier: 1.29 + (i % 3) * 0.06,
   })),
   collectables: [],
 };
@@ -47,6 +53,7 @@ export const GRAND_FINAL_SURF: RaceCourseDefinition = {
   id: 'race-course:grand-final-surf',
   name: 'The Ocean Crossing',
   length: GRAND_FINAL_SURF_LENGTH,
+  surfTerrain: { ...MOONLIT_POINT_SURF_RACE_COURSE.surfTerrain, variation: 0.42 },
   collectables: [],
 };
 
@@ -55,6 +62,7 @@ export interface GrandFinalInput {
   jump: boolean;
   trick: boolean;
   steer: number;
+  duck?: boolean;
 }
 
 export const NEUTRAL_GRAND_FINAL_INPUT: GrandFinalInput = {
@@ -73,6 +81,8 @@ export interface GrandFinalRacer {
   kart: KartMotion;
   splitSeconds: readonly number[];
   finishTimeSeconds: number | null;
+  ducking?: boolean;
+  hitDuckGates?: readonly string[];
 }
 
 export interface GrandFinalRun {
@@ -195,15 +205,33 @@ export function stepGrandFinal(
     );
     const surf = racer.run.surf;
     const autoTrick = Boolean(surf && !surf.grounded && surf.verticalSpeed > 80);
+    const land = racer.discipline === 'gallop';
+    const duckGate = land ? nextDuckGate(racer.run.movement.progress) : undefined;
+    const ducking = Boolean(land && racer.run.movement.grounded && (isPlayer ? input.duck : duckGate && duckGate.progress - racer.run.movement.progress < 180));
+    const landPace = land ? grandFinalLandPace(racer.run.movement.progress) : 1;
     const result = stepRaceRun(
       { ...racer.run, forwardControlMultiplier: isPlayer ? input.throttle : 1 },
       course,
       dt,
-      isPlayer ? input.jump : autoJump,
-      pace,
+      !ducking && (isPlayer ? input.jump : autoJump),
+      pace * landPace * (ducking ? 0.94 : 1),
       { surfTrickRequested: isPlayer ? input.trick : autoTrick },
     );
-    const updated = { ...racer, run: result.state };
+    let nextRun = result.state;
+    let hitDuckGates = racer.hitDuckGates ?? [];
+    if (land) {
+      const hit = LAND_DUCK_GATES.find((gate) =>
+        !hitDuckGates.includes(gate.id) &&
+        racer.run.movement.progress <= gate.progress + gate.width / 2 &&
+        nextRun.movement.progress >= gate.progress - gate.width / 2 &&
+        !ducking,
+      );
+      if (hit) {
+        hitDuckGates = [...hitDuckGates, hit.id];
+        nextRun = { ...nextRun, slowdownRemaining: Math.max(nextRun.slowdownRemaining, 0.95), stumbleRemaining: 0.35 };
+      }
+    }
+    const updated = { ...racer, run: nextRun, ducking, hitDuckGates };
     if (!result.state.movement.finished) return updated;
     if (racer.discipline === 'gallop') return enterSurf(updated, elapsedSeconds);
     return {
@@ -215,4 +243,17 @@ export function stepGrandFinal(
   });
 
   return { ...previous, racers, elapsedSeconds };
+}
+
+/** Resolve the rest of the field using the identical solver, off screen. The player's
+ * actual result is frozen. Bound the calculation; unfinished rivals remain behind. */
+export function settleGrandFinalAtFinish(state: GrandFinalRun): GrandFinalRun {
+  if (state.racers[0].finishTimeSeconds === null) return state;
+  let settled = state;
+  const maximumSteps = 300 * 60;
+  for (let i = 0; i < maximumSteps; i++) {
+    if (settled.racers.every((racer) => racer.finishTimeSeconds !== null)) break;
+    settled = stepGrandFinal(settled, NEUTRAL_GRAND_FINAL_INPUT);
+  }
+  return settled;
 }

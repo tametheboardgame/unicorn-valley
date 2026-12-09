@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { kartOpponentSteering } from './GrandFinalKart';
+import { kartOpponentSteering, GRAND_PRIX_LENGTH } from './GrandFinalKart';
+import { LAND_DUCK_GATES, sampleGrandFinalLand, grandFinalLandPace } from './GrandFinalTerrain';
+import { sampleSurfSurface } from './SurfWave';
 import {
   createGrandFinalRun,
   getGrandFinalStandings,
   GRAND_FINAL_LAND,
   GRAND_FINAL_LAND_LENGTH,
   GRAND_FINAL_LENGTH,
+  GRAND_FINAL_SURF,
   GRAND_FINAL_STEP,
   grandFinalProgress,
   NEUTRAL_GRAND_FINAL_INPUT,
+  settleGrandFinalAtFinish,
   stepGrandFinal,
 } from './GrandFinalRun';
 
@@ -60,6 +64,48 @@ describe('Continuous Grand Final', () => {
     expect(player.finishTimeSeconds).toBeGreaterThan(player.splitSeconds[1]);
     expect(player.finishTimeSeconds).toBeLessThan(300);
     expect(run.elapsedSeconds).toBeCloseTo((run.elapsedSeconds / GRAND_FINAL_STEP) * GRAND_FINAL_STEP);
+  });
+
+  it('changes hill height and pace, with a smooth flat approach at the transitions', () => {
+    expect(sampleGrandFinalLand(1800).height).toBeGreaterThan(50);
+    expect(sampleGrandFinalLand(4900).height).toBeLessThan(0);
+    expect(grandFinalLandPace(1100)).toBeLessThan(1);
+    expect(grandFinalLandPace(2600)).toBeGreaterThan(1);
+    expect(sampleGrandFinalLand(GRAND_FINAL_LAND_LENGTH)).toEqual({ height: 0, slope: 0 });
+  });
+
+  it('slows a racer who runs into a duck gate but not one who holds duck', () => {
+    const gate = LAND_DUCK_GATES[0];
+    const run = createGrandFinalRun();
+    const player = run.racers[0];
+    const near = { ...run, racers: [{ ...player, run: { ...player.run, movement: { ...player.run.movement, progress: gate.progress - gate.width / 2 - 1 } } }, ...run.racers.slice(1)] };
+    const hit = stepGrandFinal(near, { ...NEUTRAL_GRAND_FINAL_INPUT, throttle: 1 });
+    const duck = stepGrandFinal(near, { ...NEUTRAL_GRAND_FINAL_INPUT, throttle: 1, duck: true });
+    expect(hit.racers[0].hitDuckGates).toContain(gate.id);
+    expect(hit.racers[0].run.slowdownRemaining).toBeGreaterThan(0);
+    expect(duck.racers[0].hitDuckGates).not.toContain(gate.id);
+    expect(duck.racers[0].ducking).toBe(true);
+  });
+
+  it('varies waves continuously using the same profile and derivative', () => {
+    const profile = GRAND_FINAL_SURF.surfTerrain;
+    if (!profile) throw new Error('Missing finale waves');
+    const x = 2300;
+    const left = sampleSurfSurface(profile, x - 0.01, 0);
+    const right = sampleSurfSurface(profile, x + 0.01, 0);
+    expect((right.height - left.height) / 0.02).toBeCloseTo(sampleSurfSurface(profile, x, 0).slope, 3);
+    expect(profile.variation).toBeGreaterThan(0);
+  });
+
+  it('settles the remaining field immediately without changing the actual player finish', () => {
+    const start = createGrandFinalRun('You', 0xbc8ad0, true);
+    const player = { ...start.racers[0], kart: { ...start.racers[0].kart, progress: GRAND_PRIX_LENGTH, finished: true }, finishTimeSeconds: 60 };
+    const finished = { ...start, elapsedSeconds: 60, racers: [player, ...start.racers.slice(1)] };
+    const resolved = settleGrandFinalAtFinish(finished);
+    expect(resolved.racers[0]).toBe(player);
+    expect(resolved.racers.every((racer) => racer.finishTimeSeconds !== null)).toBe(true);
+    expect(getGrandFinalStandings(resolved)[0].racer.id).toBe('player');
+    expect(settleGrandFinalAtFinish(start)).toBe(start);
   });
 
   it('orders finishers by their actual clock and never advances a finished racer', () => {

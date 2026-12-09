@@ -3,6 +3,7 @@ import {
   createKartMotion,
   GRAND_PRIX_BOOSTS,
   GRAND_PRIX_LENGTH,
+  GRAND_PRIX_HAZARDS,
   kartCurvature,
   kartOpponentSteering,
   KART_MAX_LATERAL,
@@ -59,6 +60,15 @@ describe('Grand Final kart discipline', () => {
     expect(projectKartRoad(camera, 3300, 1).x - far.x).toBeCloseTo(far.halfWidth);
     expect(kartCurvature(0)).toBe(0);
     expect(kartCurvature(GRAND_PRIX_LENGTH)).toBe(0);
+  });
+
+  it('slows in a marked puddle while the clear lane stays fast', () => {
+    const hazard = GRAND_PRIX_HAZARDS[0];
+    const start = { ...createKartMotion(hazard.lane), progress: hazard.start + 20, speed: 500 };
+    const wet = stepKart(start, { steer: 0, pace: 1 }, 0.05);
+    const dry = stepKart({ ...start, lateral: -hazard.lane }, { steer: 0, pace: 1 }, 0.05);
+    expect(wet.slippery).toBe(true);
+    expect(wet.speed).toBeLessThan(dry.speed);
   });
 
   it('finishes without overshooting and freezes completed motion', () => {

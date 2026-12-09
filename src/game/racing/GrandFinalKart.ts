@@ -23,6 +23,21 @@ export const GRAND_PRIX_BOOSTS: readonly KartBoostStrip[] = Array.from(
   }),
 );
 
+export const GRAND_PRIX_HAZARDS = [
+  { id: 0, start: 3350, end: 3690, lane: -0.55, halfWidth: 0.28 },
+  { id: 1, start: 6800, end: 7150, lane: 0.45, halfWidth: 0.27 },
+  { id: 2, start: 10200, end: 10650, lane: 0, halfWidth: 0.29 },
+  { id: 3, start: 15150, end: 15630, lane: -0.52, halfWidth: 0.28 },
+  { id: 4, start: 19800, end: 20250, lane: 0.5, halfWidth: 0.28 },
+  { id: 5, start: 24080, end: 24530, lane: 0, halfWidth: 0.25 },
+] as const;
+
+export function kartSurfaceAt(progress: number, lateral: number): boolean {
+  return GRAND_PRIX_HAZARDS.some((zone) =>
+    progress >= zone.start && progress <= zone.end && Math.abs(lateral - zone.lane) <= zone.halfWidth,
+  );
+}
+
 export interface KartMotion {
   progress: number;
   lateral: number;
@@ -30,6 +45,7 @@ export interface KartMotion {
   boostSeconds: number;
   usedBoosts: readonly number[];
   offRoad: boolean;
+  slippery?: boolean;
   finished: boolean;
 }
 
@@ -81,8 +97,9 @@ export function stepKart(
     KART_MAX_LATERAL,
   );
   const offRoad = Math.abs(lateral) > KART_ROAD_EDGE;
+  const slippery = kartSurfaceAt(previous.progress, lateral);
   const desiredSpeed =
-    KART_MAX_SPEED * pace * (offRoad ? 0.48 : input.crowded ? 0.84 : 1) *
+    KART_MAX_SPEED * pace * (offRoad ? 0.48 : slippery ? 0.68 : input.crowded ? 0.84 : 1) *
     (boostSeconds > 0 ? 1.22 : 1);
   let speed = previous.speed + (desiredSpeed - previous.speed) * Math.min(1, dt * 2.7);
   const tentativeProgress = Math.min(length, previous.progress + speed * dt);
@@ -108,6 +125,7 @@ export function stepKart(
     boostSeconds,
     usedBoosts,
     offRoad,
+    slippery,
     finished: progress >= length,
   };
 }
@@ -118,7 +136,8 @@ export function kartOpponentSteering(
   lane: number,
   length = GRAND_PRIX_LENGTH,
 ): number {
-  const target = Math.abs(motion.lateral) > 0.92 ? 0 : lane;
+  const hazard = GRAND_PRIX_HAZARDS.find((zone) => zone.end >= motion.progress && zone.start - motion.progress < 540 && Math.abs(lane - zone.lane) < zone.halfWidth + 0.14);
+  const target = Math.abs(motion.lateral) > 0.92 ? 0 : hazard ? (hazard.lane >= 0 ? -0.55 : 0.55) : lane;
   const correction = (target - motion.lateral) * 2.9;
   const countersteer = kartCurvature(motion.progress, length) * 0.61;
   return clamp(correction + countersteer, -1, 1);
@@ -147,7 +166,7 @@ export function projectKartRoad(
   const ahead = Math.max(0, progress - camera.progress);
   const scale = NEAR / (NEAR + ahead);
   const curve = kartCurvature(camera.progress + ahead * 0.54, length);
-  const bend = 410 * curve * (1 - scale) ** 1.65;
+  const bend = 590 * curve * (1 - scale) ** 1.48;
   const halfWidth = ROAD_HALF_WIDTH * scale;
   return {
     x: 640 + bend + (lateral - camera.lateral) * halfWidth,
