@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { kartOpponentSteering, GRAND_PRIX_LENGTH } from './GrandFinalKart';
-import { LAND_DUCK_GATES, sampleGrandFinalLand, grandFinalLandPace } from './GrandFinalTerrain';
+import { blendRaceColour, grandFinalThemeBlend, LAND_DUCK_GATES, sampleGrandFinalLand, grandFinalLandPace } from './GrandFinalTerrain';
 import { sampleSurfSurface } from './SurfWave';
 import {
   createGrandFinalRun,
@@ -64,6 +64,21 @@ describe('Continuous Grand Final', () => {
     expect(player.finishTimeSeconds).toBeGreaterThan(player.splitSeconds[1]);
     expect(player.finishTimeSeconds).toBeLessThan(300);
     expect(run.elapsedSeconds).toBeCloseTo((run.elapsedSeconds / GRAND_FINAL_STEP) * GRAND_FINAL_STEP);
+  });
+
+  it('blends regional palettes continuously across both gallop boundaries', () => {
+    const colours = [0x8cbd94, 0x9cadd5, 0x6c9b7e];
+    const colourAt = (progress: number) => {
+      const { from, to, mix } = grandFinalThemeBlend(progress, 9000, 3);
+      return blendRaceColour(colours[from], colours[to], mix);
+    };
+    expect(colourAt(0)).toBe(colours[0]);
+    expect(colourAt(27000)).toBe(colours[2]);
+    expect(colourAt(9000)).not.toBe(colours[0]);
+    expect(colourAt(9000)).not.toBe(colours[1]);
+    for (const boundary of [9000, 18000]) {
+      expect(colourAt(boundary - 1)).toBe(colourAt(boundary + 1));
+    }
   });
 
   it('changes hill height and pace, with a smooth flat approach at the transitions', () => {

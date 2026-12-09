@@ -32,10 +32,19 @@ export const GRAND_PRIX_HAZARDS = [
   { id: 5, start: 24080, end: 24530, lane: 0, halfWidth: 0.25 },
 ] as const;
 
+/** The irregular projected puddle edge is also its gameplay footprint. */
+export function kartPuddleWidth(zone: KartBoostStrip, progress: number): number {
+  const t = (progress - zone.start) / (zone.end - zone.start);
+  if (t <= 0 || t >= 1) return 0;
+  const edge = Math.sin(Math.PI * t) ** 0.48;
+  return zone.halfWidth * edge * (0.84 + 0.14 * Math.sin(t * Math.PI * 4 + zone.id));
+}
+
 export function kartSurfaceAt(progress: number, lateral: number): boolean {
-  return GRAND_PRIX_HAZARDS.some((zone) =>
-    progress >= zone.start && progress <= zone.end && Math.abs(lateral - zone.lane) <= zone.halfWidth,
-  );
+  return GRAND_PRIX_HAZARDS.some((zone) => {
+    const width = kartPuddleWidth(zone, progress);
+    return width > 0 && Math.abs(lateral - zone.lane) <= width;
+  });
 }
 
 export interface KartMotion {

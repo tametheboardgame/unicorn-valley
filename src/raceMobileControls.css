@@ -643,6 +643,63 @@
     grid-row: 2;
   }
 }
+/* The finale has a real restart action, not the legacy assistance toggle.
+   Lay out the whole pause menu as a single centred stack at every canvas size. */
+.race-mobile-restart[hidden] {
+  display: none !important;
+}
+
+.race-mobile-controls.is-grand-final.is-landscape-tablet .race-mobile-pause {
+  right: max(5%, env(safe-area-inset-right));
+  width: 13%;
+  min-height: clamp(35px, 7.5vh, 54px);
+  padding: 5px;
+  font-size: clamp(12px, 1.5vw, 16px);
+}
+
+.race-mobile-controls.is-grand-final.is-landscape-tablet.is-paused .race-mobile-control-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.2vh, 18px);
+}
+
+.race-mobile-controls.is-grand-final.is-paused .race-mobile-help,
+.race-mobile-controls.is-grand-final.is-paused .race-mobile-pause {
+  display: none;
+}
+
+.race-mobile-controls.is-grand-final.is-landscape-tablet.is-paused .race-mobile-resume,
+.race-mobile-controls.is-grand-final.is-landscape-tablet.is-paused .race-mobile-restart,
+.race-mobile-controls.is-grand-final.is-landscape-tablet.is-paused .race-mobile-leave {
+  position: relative;
+  inset: auto;
+  width: min(70%, 310px);
+  min-height: clamp(44px, 10vh, 64px);
+  display: block;
+  order: 1;
+}
+
 .race-mobile-controls.is-grand-final.is-landscape-tablet.is-paused .race-mobile-resume {
-  top: 38%;
+  order: 0;
+}
+
+.race-mobile-controls.is-grand-final.is-landscape-tablet.is-paused .race-mobile-leave {
+  order: 2;
+}
+
+.race-mobile-controls.is-grand-final.is-paused:not(.is-landscape-tablet) .race-mobile-control-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.race-mobile-controls.is-grand-final.is-paused:not(.is-landscape-tablet) .race-mobile-restart {
+  display: block;
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.race-mobile-controls.is-grand-final.is-paused:not(.is-landscape-tablet) .race-mobile-leave {
+  grid-column: 2;
+  grid-row: 2;
 }

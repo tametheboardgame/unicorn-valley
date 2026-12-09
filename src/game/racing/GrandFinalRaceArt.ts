@@ -5,6 +5,7 @@ import {
   GRAND_PRIX_HAZARDS,
   type KartMotion,
   KART_VIEW_DISTANCE,
+  kartPuddleWidth,
   projectKartRoad,
 } from './GrandFinalKart';
 import {
@@ -14,7 +15,7 @@ import {
   GRAND_FINAL_SURF_LENGTH,
   type GrandFinalRacer,
 } from './GrandFinalRun';
-import { LAND_DUCK_GATES, sampleGrandFinalLand } from './GrandFinalTerrain';
+import { blendRaceColour, grandFinalThemeBlend, LAND_DUCK_GATES, sampleGrandFinalLand } from './GrandFinalTerrain';
 import { sampleSurfSurface } from './SurfWave';
 
 type Point = { x: number; y: number };
@@ -51,31 +52,105 @@ function roadBand(
 
 const wrap = (value: number, period: number) => ((value % period) + period) % period;
 
-function scenery(g: Phaser.GameObjects.Graphics, theme: number, progress: number): void {
-  const skies = [0xa9deef, 0xc9d8f2, 0xb5d8c4, 0xb1dbec];
-  const hills = [0x8cbd94, 0x9cadd5, 0x6c9b7e, 0x86bdc4];
-  g.clear().fillStyle(skies[theme]).fillRect(0, 0, 1280, 720);
+type ThemeBlend = ReturnType<typeof grandFinalThemeBlend>;
+const SURF_THEME: ThemeBlend = { from: 3, to: 3, mix: 0 };
+
+function themeColour(colours: readonly number[], theme: ThemeBlend): number {
+  return blendRaceColour(colours[theme.from], colours[theme.to], theme.mix);
+}
+
+function regionProp(g: Phaser.GameObjects.Graphics, theme: number, x: number, alpha: number): void {
+  if (alpha <= 0.01) return;
+  if (theme === 1) {
+    g.fillStyle(0x8874b7, alpha).fillTriangle(x - 34, 420, x, 305, x + 43, 420);
+    g.fillStyle(0xd9d1ff, alpha).fillTriangle(x, 305, x + 43, 420, x + 8, 406);
+  } else if (theme === 3) {
+    g.fillStyle(0xe9d7a7, alpha).fillEllipse(x, 426, 184, 65);
+  } else {
+    g.fillStyle(0x8d785d, alpha).fillRoundedRect(x - 8, 325, 16, 93, 5);
+    g.fillStyle(theme === 2 ? 0x477965 : 0x73aa80, alpha).fillEllipse(x, 318, 94, 104);
+    g.fillStyle(theme === 2 ? 0x87b18a : 0xe6afd0, alpha).fillEllipse(x - 12, 299, 53, 65);
+  }
+}
+
+function scenery(g: Phaser.GameObjects.Graphics, theme: ThemeBlend, progress: number): void {
+  const sky = themeColour([0xa9deef, 0xc9d8f2, 0xb5d8c4, 0xb1dbec], theme);
+  const hill = themeColour([0x8cbd94, 0x9cadd5, 0x6c9b7e, 0x86bdc4], theme);
+  g.clear().fillStyle(sky).fillRect(0, 0, 1280, 720);
   g.fillStyle(0xffe8af).fillCircle(1045, 135, 43);
   for (let i = 0; i < 7; i++) {
     const x = wrap(i * 250 - progress * 0.09, 1750) - 120;
     g.fillStyle(0xffffff, 0.73).fillEllipse(x, 145 + (i % 3) * 25, 140, 32);
     g.fillEllipse(x - 24, 130 + (i % 3) * 25, 74, 40);
-    g.fillStyle(hills[theme]).fillEllipse(x, 355, 470, 255);
+    g.fillStyle(hill).fillEllipse(x, 355, 470, 255);
   }
-  g.fillStyle(hills[theme]).fillRect(0, 350, 1280, 370);
+  g.fillStyle(hill).fillRect(0, 350, 1280, 370);
   for (let i = 0; i < 13; i++) {
     const x = wrap(i * 143 - progress * 0.27, 1859) - 80;
-    if (theme === 1) {
-      g.fillStyle(0x8874b7).fillTriangle(x - 34, 420, x, 305, x + 43, 420);
-      g.fillStyle(0xd9d1ff).fillTriangle(x, 305, x + 43, 420, x + 8, 406);
-    } else if (theme === 3) {
-      g.fillStyle(0xe9d7a7).fillEllipse(x, 426, 184, 65);
-    } else {
-      g.fillStyle(0x8d785d).fillRoundedRect(x - 8, 325, 16, 93, 5);
-      g.fillStyle(theme === 2 ? 0x477965 : 0x73aa80).fillEllipse(x, 318, 94, 104);
-      g.fillStyle(theme === 2 ? 0x87b18a : 0xe6afd0).fillEllipse(x - 12, 299, 53, 65);
+    regionProp(g, theme.from, x, 1 - theme.mix);
+    if (theme.to !== theme.from) regionProp(g, theme.to, x, theme.mix);
+  }
+}
+
+const CROWD_COLOURS = [0xf6c3d1, 0xb7dbeb, 0xe9d49d, 0xbccfb5, 0xc9ade9, 0xf4d7b9];
+
+function spectator(g: Phaser.GameObjects.Graphics, x: number, y: number, s: number, index: number): void {
+  const coat = CROWD_COLOURS[index % CROWD_COLOURS.length];
+  const mane = CROWD_COLOURS[(index + 2) % CROWD_COLOURS.length];
+  g.fillStyle(0x4e455b, 0.18).fillEllipse(x, y + 12 * s, 31 * s, 10 * s);
+  g.fillStyle(coat).fillEllipse(x, y, 28 * s, 26 * s);
+  g.fillTriangle(x - 11 * s, y - 8 * s, x - 11 * s, y - 22 * s, x - 2 * s, y - 10 * s);
+  g.fillTriangle(x + 11 * s, y - 8 * s, x + 11 * s, y - 22 * s, x + 2 * s, y - 10 * s);
+  g.fillStyle(0xf6d389).fillTriangle(x - 3 * s, y - 12 * s, x + 4 * s, y - 12 * s, x + 1 * s, y - 30 * s);
+  g.fillStyle(mane).fillEllipse(x - 9 * s, y + 2 * s, 10 * s, 22 * s);
+  g.fillStyle(0x55405d).fillCircle(x + 5 * s, y - 1 * s, 1.5 * s);
+  g.fillStyle(0xfff0d5).fillEllipse(x + 5 * s, y + 7 * s, 11 * s, 7 * s);
+}
+
+/** Bounded, horned crowd art used for the start and the projected arena stands. */
+function championshipStand(g: Phaser.GameObjects.Graphics, x: number, ground: number, width: number, scale: number, columns: number): void {
+  const left = x - width / 2;
+  const top = ground - 218 * scale;
+  g.fillStyle(0x57496d).fillRoundedRect(left, top, width, 218 * scale, 12 * scale);
+  g.fillStyle(0xc9b3ca).fillRoundedRect(left + 6 * scale, top + 11 * scale, width - 12 * scale, 198 * scale, 9 * scale);
+  for (let row = 0; row < 3; row++) {
+    const y = top + (53 + row * 47) * scale;
+    g.fillStyle(0x88759a).fillRect(left + 9 * scale, y + 10 * scale, width - 18 * scale, 19 * scale);
+    for (let col = 0; col < columns; col++) {
+      spectator(g, left + (col + 0.5) * width / columns, y, scale * 0.9, row * 5 + col);
     }
   }
+  g.fillStyle(0xe2bd86).fillRect(left, ground - 24 * scale, width, 10 * scale);
+  g.fillStyle(0x756181).fillRect(left, ground - 14 * scale, width, 14 * scale);
+  g.fillStyle(0x654a78).fillRoundedRect(left - 3 * scale, top - 15 * scale, width + 6 * scale, 25 * scale, 7 * scale);
+  for (let col = 0; col < columns; col += 2) {
+    const px = left + (col + 0.4) * width / columns;
+    g.fillStyle(CROWD_COLOURS[col % 6]).fillTriangle(px, top + 8 * scale, px + 26 * scale, top + 8 * scale, px + 13 * scale, top + 29 * scale);
+  }
+}
+
+function sideStartArena(g: Phaser.GameObjects.Graphics, scroll: number): void {
+  // The grandstand sits beyond the far edge of the track, and scrolls with the course.
+  for (const centre of [-160, 410, 980, 1550]) {
+    const x = centre - scroll;
+    if (x > -330 && x < 1610) championshipStand(g, x, 452, 540, 1, 14);
+  }
+}
+
+function sideStartLine(g: Phaser.GameObjects.Graphics, scroll: number): void {
+  const x = -scroll;
+  if (x < -160 || x > 1440) return;
+  const ground = 530;
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 3; col++) {
+      g.fillStyle((row + col) % 2 ? 0x4f405f : 0xfff4d6)
+        .fillRect(x - 18 + col * 12, ground - 65 + row * 13.25, 12, 13.25);
+    }
+  }
+  g.fillStyle(0x8b715f).fillRoundedRect(x - 103, 310, 21, 149, 6);
+  g.fillRoundedRect(x + 82, 310, 21, 149, 6);
+  g.fillStyle(0x6a4c7d).fillRoundedRect(x - 112, 273, 224, 50, 12);
+  g.lineStyle(3, 0xf2cd89).strokeRoundedRect(x - 108, 277, 216, 42, 10);
 }
 
 function terrainBand(
@@ -125,7 +200,7 @@ function transitionArch(g: Phaser.GameObjects.Graphics, x: number, ground: numbe
 export function drawGrandFinalSideTrack(g: Phaser.GameObjects.Graphics, player: GrandFinalRacer, elapsed: number): void {
   const surf = player.discipline === 'surf';
   const progress = player.run.movement.progress;
-  const theme = surf ? 3 : Math.min(2, Math.floor((progress * 3) / GRAND_FINAL_LAND_LENGTH));
+  const theme = surf ? SURF_THEME : grandFinalThemeBlend(progress, GRAND_FINAL_LAND_LENGTH / 3, 3);
   scenery(g, theme, progress);
   const ground = 530;
   const scroll = progress - 300;
@@ -180,12 +255,14 @@ export function drawGrandFinalSideTrack(g: Phaser.GameObjects.Graphics, player: 
     }
     return;
   }
-  const trackColours = [0xc9a77b, 0xa7a5c9, 0xc6ab8a];
-  terrainBand(g, scroll, 0x7c9e73, -81, 400);
+  const trackColour = themeColour([0xc9a77b, 0xa7a5c9, 0xc6ab8a], theme);
+  if (progress < 2220) sideStartArena(g, scroll);
+  terrainBand(g, scroll, themeColour([0x7c9e73, 0x94a8b1, 0x709477], theme), -75, 400);
   terrainBand(g, scroll, 0xe2d0ac, -75, 130);
-  terrainBand(g, scroll, trackColours[theme], -65, 106);
+  terrainBand(g, scroll, trackColour, -65, 106);
   terrainBand(g, scroll, 0xfff1c7, -65, 4);
   terrainBand(g, scroll, 0xfff1c7, 41, 4);
+  sideStartLine(g, scroll);
   for (const boost of GRAND_FINAL_LAND.boostZones) {
     const x = boost.startProgress - scroll;
     if (x < -450 || x > 1280) continue;
@@ -235,14 +312,14 @@ export function drawGrandFinalSideTrack(g: Phaser.GameObjects.Graphics, player: 
 }
 
 export function drawGrandPrixRoad(g: Phaser.GameObjects.Graphics, camera: KartMotion): void {
-  const section = Math.min(3, Math.floor(camera.progress / 7000));
-  scenery(g, section === 3 ? 0 : section, camera.progress);
-  const verges = [0x8fc28a, 0x83b6be, 0x749e80, 0xbba68e];
-  g.fillStyle(verges[section]).fillRect(0, 200, 1280, 520);
+  const section = grandFinalThemeBlend(camera.progress, 7000, 4);
+  const backdrop = { ...section, from: section.from === 3 ? 0 : section.from, to: section.to === 3 ? 0 : section.to };
+  scenery(g, backdrop, camera.progress);
+  g.fillStyle(themeColour([0x8fc28a, 0x83b6be, 0x749e80, 0xbba68e], section)).fillRect(0, 200, 1280, 520);
   // Long silhouettes give the road a distinct setting without occluding traffic.
   for (let i = 0; i < 7; i++) {
     const x = wrap(i * 230 - camera.progress * 0.06, 1610) - 100;
-    g.fillStyle([0x72ad80, 0x9ba7cf, 0x527e69, 0xa193b0][section]).fillEllipse(x, 206, 380, 75);
+    g.fillStyle(themeColour([0x72ad80, 0x9ba7cf, 0x527e69, 0xa193b0], section)).fillEllipse(x, 206, 380, 75);
   }
   const step = 100;
   const start = Math.floor(camera.progress / step) * step;
@@ -276,15 +353,38 @@ export function drawGrandPrixRoad(g: Phaser.GameObjects.Graphics, camera: KartMo
   for (const hazard of GRAND_PRIX_HAZARDS) {
     if (hazard.end < camera.progress || hazard.start > camera.progress + KART_VIEW_DISTANCE) continue;
     const near = Math.max(camera.progress, hazard.start);
-    roadBand(g, camera, near, hazard.end, hazard.lane - hazard.halfWidth, hazard.lane + hazard.halfWidth, 0x709bb5);
-    for (let p = Math.max(near + 20, hazard.start + 20); p < hazard.end; p += 90) {
-      const left = projectKartRoad(camera, p, hazard.lane - hazard.halfWidth * 0.72);
-      const right = projectKartRoad(camera, p, hazard.lane + hazard.halfWidth * 0.72);
-      g.lineStyle(Math.max(1, 4 * left.scale), 0xe0f3ef, 0.8).lineBetween(left.x, left.y, right.x, right.y);
+    const far = Math.min(hazard.end, camera.progress + KART_VIEW_DISTANCE);
+    if (near >= far) continue;
+    // Draw the closed, irregular water outline using precisely the same width
+    // function as the kart's wet-surface test.
+    const distances = Array.from({ length: 25 }, (_, i) => near + (far - near) * i / 24);
+    for (const [ratio, colour] of [[1, 0x435f76], [0.9, 0x7eafc8], [0.67, 0x9bc9d8]] as const) {
+      g.fillStyle(colour);
+      g.beginPath();
+      for (const [i, p] of distances.entries()) {
+        const point = projectKartRoad(camera, p, hazard.lane - kartPuddleWidth(hazard, p) * ratio);
+        if (i === 0) g.moveTo(point.x, point.y);
+        else g.lineTo(point.x, point.y);
+      }
+      for (const p of [...distances].reverse()) {
+        const point = projectKartRoad(camera, p, hazard.lane + kartPuddleWidth(hazard, p) * ratio);
+        g.lineTo(point.x, point.y);
+      }
+      g.closePath();
+      g.fillPath();
+    }
+    for (let p = hazard.start + 58; p < hazard.end - 45; p += 72) {
+      if (p < near || p > far) continue;
+      const centre = projectKartRoad(camera, p, hazard.lane);
+      const width = kartPuddleWidth(hazard, p) * centre.halfWidth;
+      g.lineStyle(Math.max(1, 2.6 * centre.scale), 0xe9ffff, 0.82)
+        .strokeEllipse(centre.x - width * 0.12, centre.y, Math.max(1, width * 1.18), 12 * centre.scale);
+      g.fillStyle(0xffffff, 0.68).fillEllipse(centre.x - width * 0.42, centre.y - 3 * centre.scale, width * 0.34, 3 * centre.scale);
     }
   }
   // Roadside flags and stands recede using the road projection, not a flat backdrop.
   for (let p = start + 3000; p > camera.progress + 100; p -= 300) {
+    if (p > GRAND_PRIX_LENGTH - 1950) continue;
     for (const side of [-1, 1]) {
       const { x, y, scale } = projectKartRoad(camera, p, side * 1.48);
       const h = 95 * scale;
@@ -311,8 +411,28 @@ export function drawGrandPrixRoad(g: Phaser.GameObjects.Graphics, camera: KartMo
       g.fillTriangle(x, y - h, x + side * 47 * scale, y - h * 0.83, x, y - h * 0.64);
     }
   }
+  // Enter the Grand Final stadium before crossing the line. Perspective-locked
+  // stands and flags extend down both sides, with a grandstand behind the finish.
+  const arenaStart = GRAND_PRIX_LENGTH - 1900;
+  for (let p = GRAND_PRIX_LENGTH + 560; p >= arenaStart; p -= 280) {
+    const ahead = p - camera.progress;
+    if (ahead < 45 || ahead > KART_VIEW_DISTANCE) continue;
+    for (const side of [-1, 1]) {
+      const point = projectKartRoad(camera, p, side * 1.63);
+      championshipStand(g, point.x, point.y, 395 * point.scale, point.scale * 0.96, 7);
+    }
+  }
+  if (camera.progress < 180) {
+    // Kart-only practice also begins on a marked grid.
+    for (let i = 0; i < 12; i++) {
+      const l = -1 + i / 6;
+      roadBand(g, camera, camera.progress, 180, l, l + 1 / 6, i % 2 ? 0x3e3750 : 0xfff5d9);
+    }
+  }
   if (camera.progress < GRAND_PRIX_LENGTH && camera.progress + KART_VIEW_DISTANCE >= GRAND_PRIX_LENGTH) {
     const end = projectKartRoad(camera, GRAND_PRIX_LENGTH);
+    const arena = projectKartRoad(camera, GRAND_PRIX_LENGTH + 530);
+    championshipStand(g, arena.x, arena.y - 8 * arena.scale, 1410 * arena.scale, arena.scale * 1.15, 19);
     const far = GRAND_PRIX_LENGTH + 70;
     for (let i = 0; i < 12; i++) {
       const l = -1 + i / 6;
@@ -339,6 +459,7 @@ export function drawGrandPrixKart(
   scale: number,
   tint: number,
   boosting: boolean,
+  slippery = false,
 ): void {
   const s = Math.max(0.08, scale);
   g.fillStyle(0x3c3851, 0.24).fillEllipse(x, y - 3 * s, 154 * s, 29 * s);
@@ -358,6 +479,13 @@ export function drawGrandPrixKart(
   g.fillStyle(0x806397).fillEllipse(x, y - 117 * s, 31 * s, 43 * s);
   g.fillStyle(0xe9bf74).fillRoundedRect(x - 71 * s, y - 25 * s, 142 * s, 15 * s, 6 * s);
   g.fillStyle(0xffd3bf).fillCircle(x - 46 * s, y - 39 * s, 8 * s).fillCircle(x + 46 * s, y - 39 * s, 8 * s);
+  if (slippery) {
+    for (const side of [-1, 1]) {
+      g.fillStyle(0xc5eef1, 0.9).fillEllipse(x + side * 76 * s, y - 2 * s, 30 * s, 9 * s);
+      g.fillEllipse(x + side * 89 * s, y - 13 * s, 12 * s, 7 * s);
+      g.fillCircle(x + side * 98 * s, y - 23 * s, 3 * s);
+    }
+  }
   if (boosting) {
     g.fillStyle(0xffd876).fillTriangle(x - 31 * s, y - 8 * s, x - 9 * s, y - 8 * s, x - 20 * s, y + 31 * s);
     g.fillTriangle(x + 9 * s, y - 8 * s, x + 31 * s, y - 8 * s, x + 20 * s, y + 31 * s);

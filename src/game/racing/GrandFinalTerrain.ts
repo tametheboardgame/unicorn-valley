@@ -43,3 +43,18 @@ export const LAND_JUMP_POINTS = [
   920, 1940, 4500, 5850, 6900, 9250, 10600, 11740, 14300, 15360,
   16220, 18920, 20150, 22900, 25300,
 ] as const;
+
+/** Cross-fade the colours and regional props over a generous approach to each boundary. */
+export function grandFinalThemeBlend(progress: number, sectionLength: number, sectionCount: number) {
+  const phase = Math.max(0, Math.min(sectionCount - 1, progress / sectionLength - 0.5));
+  const from = Math.floor(phase);
+  const to = Math.min(sectionCount - 1, from + 1);
+  const t = phase - from;
+  return { from, to, mix: t * t * (3 - 2 * t) };
+}
+
+export function blendRaceColour(a: number, b: number, mix: number): number {
+  const channel = (shift: number) =>
+    Math.round(((a >> shift) & 255) * (1 - mix) + ((b >> shift) & 255) * mix);
+  return (channel(16) << 16) | (channel(8) << 8) | channel(0);
+}

@@ -69,6 +69,7 @@ export class RaceMobileControlsManager {
   private readonly leaveButton: HTMLButtonElement;
   private readonly pauseButton: HTMLButtonElement;
   private readonly resumeButton: HTMLButtonElement;
+  private readonly restartButton: HTMLButtonElement;
   private readonly shell: HTMLElement;
   private runHeld = false;
   private jumpHeld = false;
@@ -173,6 +174,20 @@ export class RaceMobileControlsManager {
     this.resumeButton.textContent = '▶ Resume';
     this.resumeButton.addEventListener('click', () => this.resumeRace());
 
+    this.restartButton = document.createElement('button');
+    this.restartButton.type = 'button';
+    this.restartButton.className = 'race-mobile-button race-mobile-restart';
+    this.restartButton.dataset.raceAction = 'restart';
+    this.restartButton.textContent = '↻ Restart race';
+    this.restartButton.hidden = true;
+    this.restartButton.addEventListener('click', () => {
+      const final = this.finalScene(this.currentRaceScene());
+      if (!final) return;
+      this.releaseHeldControls();
+      final.restartRace();
+      this.sync();
+    });
+
     for (const button of [this.runButton, this.jumpButton, this.trickButton]) {
       button.addEventListener('contextmenu', (event) => event.preventDefault());
     }
@@ -185,6 +200,7 @@ export class RaceMobileControlsManager {
       this.leaveButton,
       this.pauseButton,
       this.resumeButton,
+      this.restartButton,
     );
     this.root.append(copy, controls);
     this.shell.append(this.root);
@@ -234,6 +250,7 @@ export class RaceMobileControlsManager {
     this.root.classList.toggle('is-landscape-tablet', tabletMode);
     this.root.classList.toggle('is-paused', Boolean(this.pausedRaceScene) || final?.mobileControlState().paused === true);
     this.root.classList.toggle('is-grand-final', Boolean(final));
+    this.restartButton.hidden = !final || !final.mobileControlState().paused;
     this.shell.classList.toggle('race-mobile-controls-active', active && !tabletMode);
     this.syncTabletBounds(tabletMode);
 

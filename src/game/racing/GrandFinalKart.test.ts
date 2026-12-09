@@ -6,6 +6,8 @@ import {
   GRAND_PRIX_HAZARDS,
   kartCurvature,
   kartOpponentSteering,
+  kartPuddleWidth,
+  kartSurfaceAt,
   KART_MAX_LATERAL,
   projectKartRoad,
   stepKart,
@@ -60,6 +62,17 @@ describe('Grand Final kart discipline', () => {
     expect(projectKartRoad(camera, 3300, 1).x - far.x).toBeCloseTo(far.halfWidth);
     expect(kartCurvature(0)).toBe(0);
     expect(kartCurvature(GRAND_PRIX_LENGTH)).toBe(0);
+  });
+
+  it('uses a tapered water footprint rather than a rectangular hazard', () => {
+    const zone = GRAND_PRIX_HAZARDS[0];
+    const middle = (zone.start + zone.end) / 2;
+    expect(kartPuddleWidth(zone, zone.start)).toBe(0);
+    expect(kartPuddleWidth(zone, zone.end)).toBe(0);
+    expect(kartPuddleWidth(zone, middle)).toBeGreaterThan(kartPuddleWidth(zone, zone.start + 20));
+    expect(kartSurfaceAt(middle, zone.lane)).toBe(true);
+    expect(kartSurfaceAt(middle, zone.lane + zone.halfWidth)).toBe(false);
+    expect(kartSurfaceAt(zone.end, zone.lane)).toBe(false);
   });
 
   it('slows in a marked puddle while the clear lane stays fast', () => {
