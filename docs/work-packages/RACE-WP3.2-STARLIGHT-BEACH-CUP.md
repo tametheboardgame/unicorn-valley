@@ -78,3 +78,7 @@ David accepted the surf, hub and land changes and authorised merge and productio
 ### Qualification correction
 
 Review-ready CI 48266111910 failed Tier 0 on one formatter hunk in the Beach hub browser contract and WP2.1's stale legacy-unowned baseline entry for the now-mapped Beach browser spec. All other Tier 0 checks passed, including typecheck and final test-impact review. Applied the exact formatter patch and removed only that obsolete debt entry, retaining the existing inventory assertions and new racing ownership. Automatic immutable smoke 48266111881 passed on f18eded; the corrected head requires a fresh full CI and candidate smoke before merge.
+
+### Full browser qualification correction
+
+CI 48268544267 passed Tier 0, unit, build/performance, whole-game smoke, cross-browser compatibility and the immutable candidate smoke. Shard 6 passed the full Beach core spec, including the four race journeys, physical board and Shellby, both surf races and tablet controls; shard 4 passed the full-size cast contract. Shard 3 failed the existing Beach Cup gait route: its test-only start (210, 525) is inside the new records-board collider (137–353, 505–535). Move the walking and galloping route to the unobstructed southern aisle at y=590, retaining the original 310-pixel distance and all gait, speed, travel and destination assertions. No game collision or navigation changes and no test exclusions. Four shards passed; shard 1 was still running when this correction was prepared. Requalify the corrected exact head before merge.
