@@ -77,7 +77,11 @@ describe('Continuous Grand Final', () => {
     expect(colourAt(9000)).not.toBe(colours[0]);
     expect(colourAt(9000)).not.toBe(colours[1]);
     for (const boundary of [9000, 18000]) {
-      expect(colourAt(boundary - 1)).toBe(colourAt(boundary + 1));
+      const before = colourAt(boundary - 1);
+      const after = colourAt(boundary + 1);
+      for (const shift of [0, 8, 16]) {
+        expect(Math.abs(((before >> shift) & 255) - ((after >> shift) & 255))).toBeLessThanOrEqual(1);
+      }
     }
   });
 

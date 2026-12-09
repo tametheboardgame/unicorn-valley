@@ -96,6 +96,12 @@ const CROWD_COLOURS = [0xf6c3d1, 0xb7dbeb, 0xe9d49d, 0xbccfb5, 0xc9ade9, 0xf4d7b
 
 function spectator(g: Phaser.GameObjects.Graphics, x: number, y: number, s: number, index: number): void {
   const coat = CROWD_COLOURS[index % CROWD_COLOURS.length];
+  // Distant spectators retain the horned silhouette without dozens of tiny details.
+  if (s < 0.24) {
+    g.fillStyle(coat).fillEllipse(x, y, 28 * s, 26 * s);
+    g.fillStyle(0xf6d389).fillTriangle(x - 3 * s, y - 9 * s, x + 3 * s, y - 9 * s, x, y - 29 * s);
+    return;
+  }
   const mane = CROWD_COLOURS[(index + 2) % CROWD_COLOURS.length];
   g.fillStyle(0x4e455b, 0.18).fillEllipse(x, y + 12 * s, 31 * s, 10 * s);
   g.fillStyle(coat).fillEllipse(x, y, 28 * s, 26 * s);
