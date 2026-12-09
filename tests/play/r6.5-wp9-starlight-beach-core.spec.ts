@@ -553,6 +553,21 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
   await interact(hub, gate.x, gate.y + 95, 'Race', () =>
     waitForNamedObject(page, 'RaceScene', `r6.5-wp12-race-theme:${SHORELINE_SURGE_RACE_ID}`),
   );
+  // All rear and front lane contact shadows must lie within the sand racing surface.
+  const raceObjects = await observe('RaceScene');
+  const track = raceObjects.find(({ name }) => name === 'race-land-track');
+  expect(track?.displayHeight).toBe(138);
+  for (const [id, lane] of [
+    ['racer:nova', -34],
+    ['racer:clover', 18],
+    ['racer:breeze', 48],
+  ] as const) {
+    const shadow = raceObjects.find(({ name }) => name === `race-ground-shadow:${id}`);
+    expect(shadow?.visible).toBe(true);
+    expect(shadow?.y).toBeCloseTo(575 + lane + 6, 0);
+    expect(shadow?.y ?? 0).toBeGreaterThan((track?.y ?? 0) - 69);
+    expect(shadow?.y ?? 0).toBeLessThan((track?.y ?? 0) + 69);
+  }
   // Observe the actual countdown and race state in the browser, without repeated IPC.
   await waitForBeachRaceState(page, 'raceStarted', 30_000);
   await page.keyboard.down('ArrowRight');

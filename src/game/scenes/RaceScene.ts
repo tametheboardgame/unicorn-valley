@@ -130,6 +130,7 @@ interface NpcRacerVisual {
   sprite: Phaser.GameObjects.Sprite;
   tag: ReturnType<typeof createRaceNameTag>;
   laneOffset: number;
+  shadow: Phaser.GameObjects.Ellipse | null;
 }
 
 export class RaceScene extends Phaser.Scene {
@@ -493,6 +494,10 @@ export class RaceScene extends Phaser.Scene {
       .setDepth(132);
   }
 
+  private isBeachLandRace(): boolean {
+    return COURSE.surface !== 'surf' && getRaceCupForCourse(COURSE.id) === 'beach';
+  }
+
   private updatePlayerPresentation(time: number): void {
     if (!this.player) {
       return;
@@ -528,7 +533,10 @@ export class RaceScene extends Phaser.Scene {
     this.applySurfPose(this.player, this.runState, 0);
     if (this.playerShadow) {
       const airborne = !movement.grounded;
-      this.playerShadow.setPosition(this.player.x, COURSE_GROUND_Y + 20);
+      this.playerShadow.setPosition(
+        this.player.x,
+        COURSE_GROUND_Y + (this.isBeachLandRace() ? 6 : 20),
+      );
       this.playerShadow.setScale(airborne ? 0.72 : 1, airborne ? 0.72 : 1);
       this.playerShadow.setAlpha(airborne ? 0.11 : 0.23);
     }
@@ -561,10 +569,17 @@ export class RaceScene extends Phaser.Scene {
       );
       if (isNova) tag.label.setName('nova-race-name');
 
+      const shadow = this.isBeachLandRace()
+        ? this.add
+            .ellipse(sprite.x, COURSE_GROUND_Y + definition.laneOffset + 6, 94, 17, 0x65513d, 0.24)
+            .setName(`race-ground-shadow:${definition.id}`)
+            .setDepth(24)
+        : null;
       this.npcRacerVisuals.set(definition.id, {
         sprite,
         tag,
         laneOffset: definition.laneOffset,
+        shadow,
       });
     }
   }
@@ -628,6 +643,11 @@ export class RaceScene extends Phaser.Scene {
       }
       visual.sprite.setPosition(x, y).setAngle(angle);
       this.applySurfPose(visual.sprite, racer.run, visual.laneOffset);
+      if (visual.shadow) {
+        visual.shadow.setPosition(x, COURSE_GROUND_Y + visual.laneOffset + 6);
+        visual.shadow.setScale(movement.grounded ? 1 : 0.72);
+        visual.shadow.setAlpha(movement.grounded ? 0.24 : 0.12);
+      }
       positionRaceNameTag(
         visual.tag,
         visual.sprite.x,
@@ -735,12 +755,15 @@ export class RaceScene extends Phaser.Scene {
       return;
     }
 
+    // The sand surface must extend behind Nova's rear lane and in front of Breeze.
+    // Keep the simulation and existing non-Beach course compositions unchanged.
+    const beachLand = this.isBeachLandRace();
     this.add
       .rectangle(
         COURSE_WORLD_WIDTH / 2,
-        COURSE_GROUND_Y + 70,
+        COURSE_GROUND_Y + (beachLand ? 54 : 70),
         COURSE_WORLD_WIDTH,
-        196,
+        beachLand ? 236 : 196,
         scenery.verge,
         1,
       )
@@ -748,17 +771,18 @@ export class RaceScene extends Phaser.Scene {
     this.add
       .rectangle(
         COURSE_WORLD_WIDTH / 2,
-        COURSE_GROUND_Y + 20,
+        COURSE_GROUND_Y + (beachLand ? 13 : 20),
         COURSE_WORLD_WIDTH,
-        78,
+        beachLand ? 138 : 78,
         scenery.track,
         1,
       )
+      .setName('race-land-track')
       .setDepth(4);
     this.add
       .rectangle(
         COURSE_WORLD_WIDTH / 2,
-        COURSE_GROUND_Y + 4,
+        COURSE_GROUND_Y + (beachLand ? -52 : 4),
         COURSE_WORLD_WIDTH,
         10,
         scenery.rim,
@@ -768,7 +792,7 @@ export class RaceScene extends Phaser.Scene {
     this.add
       .rectangle(
         COURSE_WORLD_WIDTH / 2,
-        COURSE_GROUND_Y + 57,
+        COURSE_GROUND_Y + (beachLand ? 79 : 57),
         COURSE_WORLD_WIDTH,
         6,
         0xb89b69,

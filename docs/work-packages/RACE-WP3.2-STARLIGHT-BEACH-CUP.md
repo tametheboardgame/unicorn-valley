@@ -66,3 +66,7 @@ Owner accepted the surf preview and sandcastle trophy. Remove the redundant rear
 ### Hub visual refinement
 
 Owner requested player-scale Shellby and clear trophy identification after reviewing the physical board layout. Increased Shellby's display dimensions from 138 × 92 to 174 × 116, preserving aspect ratio and feet anchor; raised her name tag. Fitted a cream and timber plaque reading Starlight Beach Cup / CUP TROPHY to the original pedestal face without changing its collision footprint or the sculpture. Added the plaque identity and position to the existing hub journey and applied the exact formatting remediation from CI 48261029522. Previous preview deployment was verified; its static gate failed on formatting alone, so fresh checks remain required.
+
+### Beach land race grounding
+
+Owner reported Nova appearing suspended behind the sand track. The prior rear edge was 19 pixels behind the player anchor, while Nova's lane is 34 pixels behind. Widened the two Beach land surfaces to span groundY - 56 through groundY + 82, moved the rim lines to their new edges, and added individual lane-aligned NPC ground shadows (smaller and fainter during real jumps). The Shoreline decorative foreground now starts beyond the widened track. Keep racer lane offsets, speed, jumps, obstacle logic, surf rendering and other courses unchanged. Extended the existing real Shoreline browser journey to check the visible track and all rival shadows. Owner visual acceptance and exact-head validation remain outstanding.
