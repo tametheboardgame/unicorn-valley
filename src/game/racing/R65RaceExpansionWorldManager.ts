@@ -499,6 +499,7 @@ export class R65RaceExpansionWorldManager {
         fontStyle: 'bold',
         color: '#fff4d6',
       })
+      .setName('beach-cup-hub:records-board-title')
       .setOrigin(0.5);
     const races = scene.add
       .text(0, -81, 'LAND  •  SURF', {

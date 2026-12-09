@@ -8,5 +8,5 @@
   "prNumber": 371,
   "baseMainSha": "aa6574c74723bca49281b605c396090046ab878c",
   "updatedOn": "2026-12-09",
-  "note": "Surf accepted; hub board, larger Shellby and trophy plaque implemented. Widened the Beach land track to encompass all lanes and added ground contact shadows. Exact-head validation and land-race visual review remain open; remove preview-only shortcut before merge."
+  "note": "Owner accepted and authorised release. Cumulative review, test impact, release unlock restoration, test corrections and racing ownership completed. Require exact-head Merge Gate and immutable candidate smoke before merge; then verify production and reconcile integration summary before Grand Final."
 }

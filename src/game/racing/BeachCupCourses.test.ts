@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { isBeachCupPlaytest } from '../world/StarlightBeachLocation';
+import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
+import { createDefaultSave } from '../save/createDefaultSave';
 import { BEACH_CUP_LAND_COURSES, BEACH_CUP_SURF_COURSES } from './BeachCupCourses';
 import { validateRaceCourse } from './RaceCourse';
+import { getBeachCupUnlockState, RACE_HUB_CUPS } from './RaceHubCups';
+import { getRainbowCupEventStates } from './RainbowCup';
 import { createRaceRunState, stepRaceRun } from './RaceRun';
 import { createSurfMotion, stepSurfMotion } from './SurfRacePhysics';
 import { sampleSurfSurface } from './SurfWave';
@@ -10,14 +13,18 @@ const course = BEACH_CUP_SURF_COURSES[0];
 const profile = course.surfTerrain;
 
 describe('Starlight Beach Cup authoring', () => {
-  it('permits the temporary shortcut only on explicit Cloudflare preview URLs', () => {
-    const search = '?scene=beach-race-hub&diagnostics=1';
-    const hostname = '96425772.unicorn-valley.pages.dev';
-    expect(isBeachCupPlaytest({ hostname, search })).toBe(true);
-    expect(isBeachCupPlaytest({ hostname: 'unicorn-valley.pages.dev', search })).toBe(false);
-    expect(isBeachCupPlaytest({ hostname, search: '?scene=beach-race-hub' })).toBe(false);
-    expect(isBeachCupPlaytest({ hostname, search: '?scene=beach&diagnostics=1' })).toBe(false);
-    expect(isBeachCupPlaytest({ hostname: 'other.example', search })).toBe(false);
+  it('requires Skipper’s persisted route flag for all four Adventure events', () => {
+    const save = createDefaultSave();
+    const beachEvents = () =>
+      getRainbowCupEventStates(save).filter(({ courseId }) =>
+        RACE_HUB_CUPS.beach.courseIds.some((id) => id === courseId),
+      );
+    expect(getBeachCupUnlockState(save).unlocked).toBe(false);
+    expect(beachEvents()).toHaveLength(4);
+    expect(beachEvents().every(({ unlocked }) => !unlocked)).toBe(true);
+    save.world.flags[BEACH_RACE_ROUTE_READY_FLAG] = true;
+    expect(getBeachCupUnlockState(save).unlocked).toBe(true);
+    expect(beachEvents().every(({ unlocked }) => unlocked)).toBe(true);
   });
 
   it('retains two land races and two independent continuous-wave surf races', () => {

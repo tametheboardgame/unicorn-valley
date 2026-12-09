@@ -22,7 +22,6 @@ import {
 } from '../../content/r65RaceExpansion';
 import { BEACH_RACE_ROUTE_READY_FLAG } from '../../content/r65StarlightBeach';
 import type { SaveGame } from '../save/saveSchema';
-import { isBeachCupPlaytest } from '../world/StarlightBeachLocation';
 import { hasFinishedRegularRace } from './RainbowCup';
 import { getNovaRaceClue, isSunriseSprintUnlocked } from './RaceProgression';
 import type { RiderTrailKey } from './RiderTrialRun';
@@ -121,7 +120,6 @@ export function getCrystalCupUnlockState(save: SaveGame): { unlocked: boolean; c
 }
 
 export function getBeachCupUnlockState(save: SaveGame): { unlocked: boolean; clue: string } {
-  if (isBeachCupPlaytest()) return { unlocked: true, clue: 'Preview: all Beach races are open.' };
   return save.world.flags[BEACH_RACE_ROUTE_READY_FLAG] === true
     ? { unlocked: true, clue: 'Skipper’s route is ready.' }
     : { unlocked: false, clue: 'Help Skipper finish Follow the Wind first.' };

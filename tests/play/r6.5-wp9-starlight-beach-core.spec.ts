@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import {
   MOONLIT_POINT_SURF_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
+  STAR_DUNES_DASH_RACE_ID,
   TIDE_POOL_SURF_RACE_ID,
 } from '../../src/content/r65RaceExpansion';
 import {
@@ -607,10 +608,11 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
   expect(outdoor?.y).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.y, 0);
 });
 
-test('Beach Cup physical records board and resident open the standings and conversation', async ({
+test('Beach Cup physical board, host and Star Dunes race preserve standings and return', async ({
   page,
 }) => {
-  test.setTimeout(90_000);
+  // Includes hub interactions and the additional full land race and result phase.
+  test.setTimeout(150_000);
   const beach = 'StarlightBeachScene';
   const hub = 'BeachCupEntryScene';
   const save = createDefaultSave();
@@ -644,11 +646,16 @@ test('Beach Cup physical records board and resident open the standings and conve
   }
   await waitForNamedObject(page, hub, 'beach-cup-hub:trophy');
   await waitForNamedObject(page, hub, 'beach-cup-hub:trophy-plaque');
-  await waitForNamedObject(page, hub, 'beach-cup-hub:records-board');
+  await waitForNamedObject(page, hub, 'beach-cup-hub:records-board-title');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:beach-cup');
   const objects = async () =>
     (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === hub)?.objects ?? [];
-  expect((await objects()).filter(({ name }) => name === 'beach-cup-hub:host')).toHaveLength(1);
+  const hosts = (await objects()).filter(({ name }) => name === 'beach-cup-hub:host');
+  expect(hosts).toHaveLength(1);
+  expect(hosts[0].displayHeight).toBe(116);
+  const boardCollider = (await objects()).find(({ name }) => name === 'beach-cup-hub:records-board');
+  expect(boardCollider?.visible).toBe(false);
+  expect(boardCollider?.displayWidth).toBe(216);
   const board = (await objects()).find(({ name }) => name === 'r6.5-wp12-race-entry:beach-cup');
   expect(board?.x).toBeCloseTo(BEACH_CUP_LAYOUT.board.x, 0);
   expect(board?.y).toBeCloseTo(BEACH_CUP_LAYOUT.board.y, 0);
@@ -681,6 +688,7 @@ test('Beach Cup physical records board and resident open the standings and conve
   await interact(approach.x, approach.y, 'View Cup', 'r6.5-wp12-rainbow-cup-overlay');
   for (const courseId of [
     SHORELINE_SURGE_RACE_ID,
+    STAR_DUNES_DASH_RACE_ID,
     TIDE_POOL_SURF_RACE_ID,
     MOONLIT_POINT_SURF_RACE_ID,
   ]) {
@@ -695,6 +703,44 @@ test('Beach Cup physical records board and resident open the standings and conve
   const host = BEACH_CUP_LAYOUT.host;
   await interact(host.x, host.y + 55, 'Talk', 'dialogue-production-portrait-resident:shellby');
   await page.keyboard.press('Escape');
+  const dunes = BEACH_CUP_LAYOUT.dunes;
+  await movePlayer(page, hub, dunes.x, dunes.y + 95);
+  await expect
+    .poll(
+      async () =>
+        (await objects()).find(
+          ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+        )?.text,
+      { timeout: 12_000 },
+    )
+    .toBe('Race');
+  await page.keyboard.down('KeyE');
+  try {
+    await waitForNamedObject(page, 'RaceScene', 'race-land-track');
+  } finally {
+    await page.keyboard.up('KeyE');
+  }
+  await waitForBeachRaceState(page, 'raceStarted', 30_000);
+  await page.keyboard.down('ArrowRight');
+  try {
+    await waitForBeachRaceState(page, 'raceFinished', 45_000);
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone', { polling: 150 });
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  await clickNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  await waitForNamedObject(page, hub, 'world-player-unicorn');
+  const returned = (await objects()).find(({ name }) => name === 'world-player-unicorn');
+  expect(returned?.x).toBeCloseTo(dunes.x, 0);
+  expect(returned?.y).toBeCloseTo(dunes.y + 95, 0);
+  const saved = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
+    SAVE_STORAGE_KEY,
+  );
+  expect(saved.activities.racesById[STAR_DUNES_DASH_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
+  expect(
+    saved.activities.miniGameRecords[`activity:cup:beach/${STAR_DUNES_DASH_RACE_ID}/player`],
+  ).toBeGreaterThan(0);
 });
 
 for (const event of [
@@ -833,7 +879,7 @@ for (const event of [
           await page.waitForTimeout(850);
         }
       }
-      expect(await trickCount()).not.toBe('Tricks: 0');
+      expect(await trickCount()).toMatch(/^Tricks: [1-9]\d*$/);
       const current = await objects(race);
       const player = current.find(({ name }) => name === 'race-player-unicorn');
       const board = current.find(({ name }) => name === 'surf-player-board');
@@ -1030,7 +1076,6 @@ test.describe('Beach Cup tablet surf controls', () => {
     await interact(hub, 'Surf race', () => waitForNamedObject(page, race, 'surf-player-board'));
     await waitForNamedObject(page, race, 'surf-ocean-backdrop');
     await waitForNamedObject(page, race, 'surf-wave-surface');
-    await waitForNamedObject(page, race, 'surf-trick-target');
     await waitForBeachRaceState(page, 'raceStarted', 30_000);
     const deck = page.locator('[data-race-mobile-controls="true"]');
     const surf = deck.locator('[data-race-action="run"]');
@@ -1049,6 +1094,9 @@ test.describe('Beach Cup tablet surf controls', () => {
     expect(trickBox.y + trickBox.height).toBeLessThan(jumpBox.y);
     const canvasTrick = (await objects(race)).find(({ name }) => name === 'surf-trick-plate');
     expect(canvasTrick?.visible).toBe(false);
+    const canvasTarget = (await objects(race)).find(({ name }) => name === 'surf-trick-target');
+    expect(canvasTarget?.visible).toBe(false);
+    expect(canvasTarget?.interactive).toBe(false);
     await surf.dispatchEvent('pointerdown', { pointerId: 7, pointerType: 'touch', buttons: 1 });
     try {
       await expect
@@ -1068,15 +1116,13 @@ test.describe('Beach Cup tablet surf controls', () => {
           await trick.tap();
           await page.waitForTimeout(1000);
         }
-        if (
-          (await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text !==
-          'Tricks: 0'
-        ) {
+        const count = (await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text;
+        if (/^Tricks: [1-9]\d*$/.test(count ?? '')) {
           break;
         }
       }
-      expect((await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text).not.toBe(
-        'Tricks: 0',
+      expect((await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text).toMatch(
+        /^Tricks: [1-9]\d*$/,
       );
     } finally {
       await surf.dispatchEvent('pointerup', { pointerId: 7, pointerType: 'touch', buttons: 0 });

@@ -57,6 +57,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6-wp6.18e-crystal-cascade-balance.spec.ts',
     'tests/play/r6-wp6.18h-mobile-race-controls.spec.ts',
     'tests/play/r6.5-wp12-race-expansion.spec.ts',
+    'tests/play/r6.5-wp9-starlight-beach-core.spec.ts',
     'tests/play/race-rider-trial-preview.spec.ts',
   ],
   'mini-games': [
@@ -187,6 +188,10 @@ export const OWNERSHIP_MAP = Object.freeze([
       'src/game/scenes/RainbowRunEntryScene.ts',
       'src/game/scenes/RiderTrialScene.ts',
       'src/game/ui/RiderTrailTouchControls.ts',
+      'src/game/ui/RaceMobileControlsManager.ts',
+      'src/raceMobileControls.css',
+      'src/game/scenes/BeachCupEntryScene.ts',
+      'src/game/world/StarlightBeachLocation.ts',
       'src/game/world/RainbowRunHub*.ts',
     ],
     unitGroups: ['racing'],

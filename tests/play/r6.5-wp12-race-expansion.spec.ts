@@ -364,7 +364,16 @@ test('the whole cast keeps the same full-size racing frames across side-on cours
         .poll(async () => (await getRacers()).nova?.textureKey, { message: name })
         .toMatch(/^painted-racer:nova--gallop-[ab]$/);
     }
-    expectFullSize(await sceneSnapshot(page, 'RaceScene'), 4, name);
+    const snapshot = await sceneSnapshot(page, 'RaceScene');
+    expectFullSize(snapshot, 4, name);
+    if (name === 'Shoreline Surge' || name === 'Star Dunes Dash') {
+      const track = snapshot.objects.find(({ name }) => name === 'race-land-track');
+      expect(track?.displayHeight).toBe(138);
+      for (const { id } of RAINBOW_RUN_NPC_RACERS) {
+        const shadow = snapshot.objects.find(({ name }) => name === `race-ground-shadow:${id}`);
+        expect(shadow?.visible).toBe(true);
+      }
+    }
   }
   await startScene(page, 'NovaTutorialRaceScene');
   await waitForNamedObject(page, 'NovaTutorialRaceScene', 'race-player-unicorn');

@@ -55,13 +55,3 @@ export function consumeBeachCupHubPlayerSpawn(): MapPoint {
   setBeachCupHubPlayerSpawn(defaultHubSpawn);
   return point;
 }
-
-// Temporary owner playtest route. Never bypass the quest on the production hostname,
-// and never set the quest's persisted unlock flag.
-export function isBeachCupPlaytest(
-  location: Pick<Location, 'hostname' | 'search'> | undefined = globalThis.location,
-): boolean {
-  if (!location?.hostname.endsWith('.unicorn-valley.pages.dev')) return false;
-  const query = new URLSearchParams(location.search);
-  return query.get('scene') === 'beach-race-hub' && query.get('diagnostics') === '1';
-}
