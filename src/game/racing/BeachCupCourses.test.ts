@@ -116,6 +116,46 @@ describe('Starlight Beach Cup authoring', () => {
     expect(state.trickProgress).toBeNull();
   });
 
+  it('responds immediately on slopes and accepts a tap near a landing or natural launch', () => {
+    const controls = { throttle: 1, pace: 1, jump: true, trick: false };
+    for (const candidate of BEACH_CUP_SURF_COURSES) {
+      const terrain = candidate.surfTerrain;
+      for (const progress of [0, 120, 240, 360, 480]) {
+        const surface = sampleSurfSurface(terrain, progress, 0);
+        const initial = {
+          ...createSurfMotion(terrain),
+          progress,
+          speed: 300,
+          height: surface.height,
+        };
+        const popped = stepSurfMotion(initial, terrain, candidate.length, 1 / 60, controls).state;
+        expect(popped.grounded).toBe(false);
+        expect(popped.verticalSpeed).toBeGreaterThan(450);
+        const grace = stepSurfMotion(
+          { ...initial, grounded: false, crestGraceRemaining: 0.1, height: surface.height + 5 },
+          terrain,
+          candidate.length,
+          1 / 60,
+          controls,
+        ).state;
+        expect(grace.verticalSpeed).toBeGreaterThan(450);
+        expect(grace.crestGraceRemaining).toBe(0);
+      }
+    }
+    const surface = sampleSurfSurface(profile, 0, 0);
+    const almostLanded = {
+      ...createSurfMotion(profile),
+      grounded: false,
+      height: surface.height + 1,
+      verticalSpeed: -180,
+    };
+    let state = stepSurfMotion(almostLanded, profile, course.length, 1 / 60, controls).state;
+    state = stepSurfMotion(state, profile, course.length, 1 / 60, { ...controls, jump: false }).state;
+    expect(state.grounded).toBe(false);
+    expect(state.verticalSpeed).toBeGreaterThan(450);
+    expect(state.jumpBufferRemaining).toBe(0);
+  });
+
   it('clamps the clock, preserves land movement and does not register surf hurdle hits', () => {
     const initial = createRaceRunState(course);
     const next = stepRaceRun(initial, course, 10, false);

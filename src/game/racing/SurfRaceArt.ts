@@ -84,31 +84,57 @@ export function drawSurfTerrain(
   }
   if (!points.length) return;
   art.clear();
-  // Parallel swell faces give all four racers distinct water lanes and believable contact.
-  const lanes = [
-    { offset: -34, fill: palette.near, alpha: 0.96 },
-    { offset: 0, fill: palette.track, alpha: 0.96 },
-    { offset: 18, fill: palette.verge, alpha: 0.78 },
-    { offset: 48, fill: palette.verge, alpha: 0.98 },
+  // A moving, translucent swell behind the contact surface, not four solid parallel rails.
+  const bands = [
+    { offset: -38, fill: palette.near, alpha: 0.74, ripple: 13 },
+    { offset: 0, fill: palette.track, alpha: 0.88, ripple: 0 },
+    { offset: 39, fill: palette.verge, alpha: 0.42, ripple: 10 },
+    { offset: 94, fill: palette.verge, alpha: 0.72, ripple: 17 },
   ];
-  for (const { offset, fill, alpha } of lanes) {
+  for (const { offset, fill, alpha, ripple } of bands) {
+    const waterY = (point: { x: number; y: number }) =>
+      point.y + offset + Math.sin(point.x / 64 + elapsedSeconds * 2.1) * ripple;
     art.fillStyle(fill, alpha);
     art.beginPath();
-    art.moveTo(points[0].x, points[0].y + offset);
-    for (const point of points) art.lineTo(point.x, point.y + offset);
+    art.moveTo(points[0].x, waterY(points[0]));
+    for (const point of points) art.lineTo(point.x, waterY(point));
     art.lineTo(points[points.length - 1].x, GAME_HEIGHT + 20);
     art.lineTo(points[0].x, GAME_HEIGHT + 20);
     art.closePath();
     art.fillPath();
-    art.lineStyle(offset === 0 ? 4 : 2, palette.rim, offset === 0 ? 0.95 : 0.55);
-    art.beginPath();
-    art.moveTo(points[0].x, points[0].y + offset);
-    for (const point of points) art.lineTo(point.x, point.y + offset);
-    art.strokePath();
   }
-  for (const bubble of foam) {
-    const surface = sampleSurfSurface(profile, bubble.x - startX, elapsedSeconds);
-    bubble.setY(groundY - surface.height + 2).setAngle((-Math.atan(surface.slope) * 180) / Math.PI);
+  // Break up the contact edge into moving whitecaps and translucent, drifting water highlights.
+  for (let index = 1; index < points.length; index++) {
+    const point = points[index];
+    const prior = points[index - 1];
+    const surface = sampleSurfSurface(profile, point.x - startX, elapsedSeconds);
+    const crest = Math.max(0, Math.min(1, -surface.curvature * 360));
+    const shimmer = 0.5 + 0.5 * Math.sin(point.x / 34 + elapsedSeconds * 4);
+    art.lineStyle(2 + crest * 4, palette.rim, 0.13 + crest * shimmer * 0.74);
+    art.lineBetween(prior.x, prior.y, point.x, point.y);
+  }
+  const flow = elapsedSeconds * profile.rollSpeed * 0.72;
+  for (let row = 0; row < 4; row++) {
+    const spacing = 134 + row * 17;
+    const drift = flow * (1 + row * 0.17);
+    const first = Math.floor((left + drift) / spacing) * spacing - drift;
+    for (let x = first; x < right; x += spacing) {
+      const surface = sampleSurfSurface(profile, x - startX, elapsedSeconds);
+      const y = groundY - surface.height + 30 + row * 37;
+      const pulse = 0.5 + 0.5 * Math.sin(x / 72 + elapsedSeconds * 2 + row);
+      art.fillStyle(palette.rim, 0.12 + pulse * 0.23);
+      art.fillEllipse(x + row * 19, y, 24 + pulse * 47, 2 + pulse * 3);
+    }
+  }
+  for (const [index, bubble] of foam.entries()) {
+    const x = startX + 270 + index * 290 - (flow % 290);
+    const surface = sampleSurfSurface(profile, x - startX, elapsedSeconds);
+    const pulse = 0.5 + 0.5 * Math.sin(elapsedSeconds * 3 + index * 1.7);
+    bubble
+      .setPosition(x, groundY - surface.height + 2)
+      .setAngle((-Math.atan(surface.slope) * 180) / Math.PI)
+      .setAlpha(0.38 + pulse * 0.48)
+      .setScale(0.65 + pulse * 0.55, 0.7 + pulse * 0.3);
   }
   for (const buoy of buoys) {
     const surface = sampleSurfSurface(profile, buoy.x - startX, elapsedSeconds);
@@ -142,7 +168,7 @@ export function positionSurfBoard(
 
 export function createSurfTrickControl(scene: Phaser.Scene, onTrick: () => void) {
   const x = GAME_WIDTH - 116;
-  const y = GAME_HEIGHT - 194;
+  const y = GAME_HEIGHT - 220;
   const plate = createRacePlate(scene, x, y, 166, 76, 'purple', 25)
     .setName('surf-trick-plate')
     .setScrollFactor(0)
@@ -155,6 +181,7 @@ export function createSurfTrickControl(scene: Phaser.Scene, onTrick: () => void)
       fontStyle: 'bold',
     })
     .setOrigin(0.5)
+    .setName('surf-trick-title')
     .setScrollFactor(0)
     .setDepth(111);
   const hint = scene.add

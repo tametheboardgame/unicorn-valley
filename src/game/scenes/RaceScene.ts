@@ -343,7 +343,7 @@ export class RaceScene extends Phaser.Scene {
     );
     this.surfTrickRequested = false;
     this.runState = result.state;
-    if (jumpRequested && wasGrounded && !this.runState.movement.grounded) {
+    if ((jumpRequested || COURSE.surface === 'surf') && wasGrounded && !this.runState.movement.grounded) {
       this.audio.playSfx('race-jump');
     }
     this.competitionState = stepRaceCompetition(
@@ -1010,7 +1010,11 @@ export class RaceScene extends Phaser.Scene {
   }
 
   private createJumpButton(): void {
-    addRaceJumpControl(this, (pressed) => this.pointerInput?.setButton('RACE_JUMP', pressed));
+    addRaceJumpControl(
+      this,
+      (pressed) => this.pointerInput?.setButton('RACE_JUMP', pressed),
+      COURSE.surface === 'surf',
+    );
   }
 
   private createExitButton(): void {

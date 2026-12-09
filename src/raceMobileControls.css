@@ -542,3 +542,84 @@
   padding: 6px 14px;
   border-radius: 18px;
 }
+
+/* Surf controls belong to the same touch deck as RUN/JUMP, never beneath it. */
+.race-mobile-trick[hidden] {
+  display: none !important;
+}
+
+.race-mobile-trick {
+  border-color: #aaf5e8;
+  background: linear-gradient(180deg, #b6f3e6, #67c7c4);
+  color: #244d62;
+  touch-action: manipulation;
+}
+
+.race-mobile-trick strong,
+.race-mobile-trick span {
+  display: block;
+}
+
+.race-mobile-trick span {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.race-mobile-trick.is-ready {
+  border-color: #fff6a2;
+  box-shadow: 0 0 0 3px #fff6a2, 0 4px 10px rgb(36 26 61 / 25%);
+}
+
+@media (orientation: portrait) {
+  .race-mobile-controls.is-surf .race-mobile-control-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .race-mobile-controls.is-surf .race-mobile-trick {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .race-mobile-controls.is-surf .race-mobile-leave {
+    grid-column: 2 / -1;
+  }
+
+  .race-mobile-controls.is-surf .race-mobile-run strong,
+  .race-mobile-controls.is-surf .race-mobile-jump strong {
+    font-size: clamp(20px, 6vw, 30px);
+  }
+}
+
+@media (orientation: landscape) {
+  .race-mobile-controls.is-surf:not(.is-landscape-tablet) .race-mobile-control-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.race-mobile-controls.is-surf.is-landscape-tablet .race-mobile-trick {
+  right: max(28px, env(safe-area-inset-right));
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + clamp(122px, 13.2vw, 150px) + 14px);
+  width: clamp(112px, 13.2vw, 150px);
+  min-height: 66px;
+  padding: 8px;
+  border-radius: 24px;
+}
+
+.race-mobile-controls.is-surf.is-landscape-tablet .race-mobile-run::before,
+.race-mobile-controls.is-surf.is-landscape-tablet .race-mobile-jump::before {
+  content: none;
+}
+
+.race-mobile-controls.is-surf .race-mobile-run,
+.race-mobile-controls.is-surf .race-mobile-jump,
+.race-mobile-controls.is-surf .race-mobile-trick {
+  text-shadow: none;
+}
+
+.race-mobile-controls.is-surf.is-paused .race-mobile-trick {
+  display: none;
+}
+
+.race-mobile-controls.is-surf.is-paused:not(.is-landscape-tablet) .race-mobile-control-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}

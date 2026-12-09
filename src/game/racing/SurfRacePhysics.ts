@@ -1,9 +1,11 @@
 import { RACE_MAX_FRAME_SECONDS, type RaceMovementState } from './RaceMovement';
 import { sampleSurfSurface, type SurfTerrainProfile } from './SurfWave';
 
-const GRAVITY = 1050;
-const MAX_HEIGHT = 365;
-const TRICK_SECONDS = 0.43;
+const GRAVITY = 950;
+const MAX_HEIGHT = 405;
+const TRICK_SECONDS = 0.38;
+const JUMP_BUFFER_SECONDS = 0.2;
+const CREST_GRACE_SECONDS = 0.14;
 const TRICK_BOOST_SECONDS = 1.4;
 const MAX_STEP = 1 / 120;
 const RAD_TO_DEG = 180 / Math.PI;
@@ -24,6 +26,8 @@ export interface SurfMotionState {
   trickProgress: number | null;
   trickCount: number;
   boostRemaining: number;
+  jumpBufferRemaining: number;
+  crestGraceRemaining: number;
 }
 
 export interface SurfMotionInput {
@@ -53,6 +57,8 @@ export function createSurfMotion(profile: SurfTerrainProfile): SurfMotionState {
     trickProgress: null,
     trickCount: 0,
     boostRemaining: 0,
+    jumpBufferRemaining: 0,
+    crestGraceRemaining: 0,
   };
 }
 
@@ -80,7 +86,7 @@ export function stepSurfMotion(
   let remaining = clamp(deltaSeconds, 0, RACE_MAX_FRAME_SECONDS);
   const throttle = clamp(input.throttle, 0, 1);
   const pace = clamp(input.pace, 0.7, 1.25);
-  let jump = input.jump;
+  if (input.jump) state.jumpBufferRemaining = JUMP_BUFFER_SECONDS;
   let trick = input.trick;
 
   // Substeps keep crest launches and water contact stable at tablet frame rates.
@@ -98,25 +104,38 @@ export function stepSurfMotion(
     const next = sampleSurfSurface(profile, nextProgress, nextTime);
     const relativeSpeed = state.speed + profile.rollSpeed;
 
-    if (state.grounded) {
+    const manualJump =
+      state.jumpBufferRemaining > 0 &&
+      (state.grounded || (state.crestGraceRemaining > 0 && state.trickProgress === null));
+    if (manualJump) {
+      // A tap just after an automatic crest launch still gets the full pop.
+      const impulse = Math.max(0, surface.slope * relativeSpeed) + 510 + state.speed * 0.12;
+      const visibleLimit = Math.sqrt(2 * GRAVITY * Math.max(0, MAX_HEIGHT - state.height));
+      state.verticalSpeed = Math.min(impulse, visibleLimit, 610);
+      state.grounded = false;
+      state.jumpBufferRemaining = 0;
+      state.crestGraceRemaining = 0;
+      state.trickProgress = null;
+    } else if (state.grounded) {
       // A fast board cannot follow the downward curvature at a crest: it leaves the water.
       const launch =
         state.speed > 265 &&
         surface.slope > 0.025 &&
         surface.curvature * relativeSpeed * relativeSpeed < -GRAVITY * 0.78;
-      if (jump || launch) {
+      if (launch) {
         state.grounded = false;
-        const impulse =
-          Math.max(0, surface.slope * relativeSpeed) + (jump ? 345 + state.speed * 0.2 : 40);
+        const impulse = Math.max(0, surface.slope * relativeSpeed) + 85;
         const visibleLimit = Math.sqrt(2 * GRAVITY * Math.max(0, MAX_HEIGHT - state.height));
         state.verticalSpeed = Math.min(impulse, visibleLimit, 525);
+        state.crestGraceRemaining = CREST_GRACE_SECONDS;
         state.trickProgress = null;
       } else {
         state.height = next.height;
         state.verticalSpeed = next.slope * relativeSpeed;
       }
     }
-    jump = false;
+    state.jumpBufferRemaining = Math.max(0, state.jumpBufferRemaining - dt);
+    state.crestGraceRemaining = Math.max(0, state.crestGraceRemaining - dt);
 
     if (!state.grounded) {
       if (
@@ -136,6 +155,7 @@ export function stepSurfMotion(
       // Land on the actual moving surface, not a fixed ground line.
       if (state.height <= next.height) {
         state.grounded = true;
+        state.crestGraceRemaining = 0;
         state.height = next.height;
         state.verticalSpeed = next.slope * relativeSpeed;
         if (state.trickProgress !== null) {

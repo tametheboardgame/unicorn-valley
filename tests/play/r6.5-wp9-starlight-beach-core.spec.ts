@@ -678,6 +678,16 @@ for (const event of [
         { timeout: 12_000, intervals: [200, 400] },
       )
       .toBeGreaterThan(12);
+    await expect
+      .poll(
+        async () =>
+          Math.abs(
+            ((await objects(race)).find(({ name }) => name === 'surf-wave-foam:first')?.x ?? 0) -
+              (before?.x ?? 0),
+          ),
+        { timeout: 12_000 },
+      )
+      .toBeGreaterThan(10);
     const start = (await objects(race)).find(({ name }) => name === 'race-player-unicorn');
     expect(start).toBeDefined();
     await page.keyboard.down('ArrowRight');
@@ -850,4 +860,112 @@ test('Beach timber retains normal movement speed for manual and real ground clic
       )
       .toBe(true);
   }
+});
+
+
+test.describe('Beach Cup tablet surf controls', () => {
+  test.use({ viewport: { width: 1024, height: 600 }, hasTouch: true });
+
+  test('keeps three touch controls separate and performs a real jump and trick', async ({ page }) => {
+    test.setTimeout(110_000);
+    const hub = 'BeachCupEntryScene';
+    const race = 'RaceScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Surf explorer';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.world.flags[BEACH_RACE_ROUTE_READY_FLAG] = true;
+    await page.addInitScript(
+      ({ key, value }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+      },
+      { key: SAVE_STORAGE_KEY, value: save },
+    );
+    await page.goto('/?scene=beach&diagnostics=1');
+    await waitForNamedObject(page, 'StarlightBeachScene', 'world-player-unicorn');
+    await movePlayer(
+      page,
+      'StarlightBeachScene',
+      BEACH_CUP_DOOR.approach.x,
+      BEACH_CUP_DOOR.approach.y,
+    );
+    const objects = async (scene: string) =>
+      (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === scene)?.objects ?? [];
+    const interact = async (scene: string, label: string, ready: () => Promise<void>) => {
+      await expect
+        .poll(
+          async () =>
+            (await objects(scene)).find(
+              ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+            )?.text,
+          { timeout: 12_000, intervals: [200, 400] },
+        )
+        .toBe(label);
+      await page.keyboard.down('KeyE');
+      try {
+        await ready();
+      } finally {
+        await page.keyboard.up('KeyE');
+      }
+    };
+    await interact('StarlightBeachScene', 'Enter Race Hub', () =>
+      waitForNamedObject(page, hub, `r6.5-wp12-race-entry:tide-pool-surf`),
+    );
+    for (const id of [
+      'shoreline-surge',
+      'star-dunes-dash',
+      'tide-pool-surf',
+      'moonlit-point-surf',
+    ]) {
+      await waitForNamedObject(page, hub, `r6.5-wp12-race-entry:${id}`);
+    }
+    await waitForNamedObject(page, hub, 'beach-cup-hub:trophy');
+    await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:beach-cup');
+    await movePlayer(page, hub, BEACH_CUP_LAYOUT.tidePool.x, BEACH_CUP_LAYOUT.tidePool.y + 95);
+    await interact(hub, 'Surf race', () => waitForNamedObject(page, race, 'surf-player-board'));
+    await waitForNamedObject(page, race, 'surf-ocean-backdrop');
+    await waitForNamedObject(page, race, 'surf-wave-surface');
+    await waitForNamedObject(page, race, 'surf-trick-target');
+    await waitForBeachRaceState(page, 'raceStarted', 30_000);
+    const deck = page.locator('[data-race-mobile-controls="true"]');
+    const surf = deck.locator('[data-race-action="run"]');
+    const jump = deck.locator('[data-race-action="jump"]');
+    const trick = deck.locator('[data-race-action="trick"]');
+    await expect(deck).toHaveClass(/is-surf/);
+    await expect(surf).toHaveText(/SURF.*Hold to surf/);
+    await expect(jump).toHaveText(/JUMP.*Catch some air/);
+    await expect(deck.locator('.race-mobile-copy')).toContainText('Hold SURF to ride');
+    await expect(trick).toBeVisible();
+    const jumpBox = await jump.boundingBox();
+    const trickBox = await trick.boundingBox();
+    expect(jumpBox).not.toBeNull();
+    expect(trickBox).not.toBeNull();
+    if (!jumpBox || !trickBox) throw new Error('Missing surf touch controls');
+    expect(trickBox.y + trickBox.height).toBeLessThan(jumpBox.y);
+    const canvasTrick = (await objects(race)).find(({ name }) => name === 'surf-trick-plate');
+    expect(canvasTrick?.visible).toBe(false);
+    await surf.dispatchEvent('pointerdown', { pointerId: 7, pointerType: 'touch', buttons: 1 });
+    try {
+      await expect.poll(async () =>
+        (await objects(race)).find(({ name }) => name === 'race-player-unicorn')?.x ?? 0,
+      ).toBeGreaterThan(340);
+      for (let attempt = 0; attempt < 5; attempt++) {
+        await jump.tap();
+        const ready = await expect(trick).toContainText('Trick ready', { timeout: 1800 })
+          .then(() => true)
+          .catch(() => false);
+        if (ready) {
+          await trick.tap();
+          await page.waitForTimeout(1000);
+        }
+        if ((await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text !== 'Tricks: 0') {
+          break;
+        }
+      }
+      expect((await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text).not.toBe('Tricks: 0');
+    } finally {
+      await surf.dispatchEvent('pointerup', { pointerId: 7, pointerType: 'touch', buttons: 0 });
+    }
+    await deck.locator('[data-race-action="pause"]').tap();
+    await expect(trick).toBeHidden();
+  });
 });
