@@ -148,6 +148,12 @@ export function drawGrandFinalSideTrack(g: Phaser.GameObjects.Graphics, player: 
       g.fillStyle(0xe4fbf9, 0.8).fillEllipse(x, ground - water.height + 3, 48, 6);
       g.fillStyle(0xade1e3, 0.55).fillEllipse(x + 34, ground - water.height + 62, 70, 4);
     }
+    // The outgoing boardwalk remains visible behind the first surfboard.
+    const entry = -scroll;
+    if (entry > -300) {
+      g.fillStyle(0xc4a07a).fillRoundedRect(entry - 350, ground + 4, 350, 100, 14);
+      for (let xx = entry - 335; xx < entry - 8; xx += 36) g.fillStyle(0xe8cba0).fillRect(xx, ground + 8, 27, 88);
+    }
     // Distant rocky islands, channel markers and the approach to the paddock.
     for (let i = 0; i < 15; i++) {
       const p = 1500 + i * 1710;
@@ -210,11 +216,11 @@ export function drawGrandFinalSideTrack(g: Phaser.GameObjects.Graphics, player: 
     if (x < -200 || x > 1480) continue;
     const y = ground - sampleGrandFinalLand(gate.progress).height;
     const colour = gate.id.includes('crystal') || gate.id.includes('cave') ? 0x8f78b7 : 0x896747;
-    g.fillStyle(colour).fillRoundedRect(x - gate.width / 2, y - 178, gate.width, 30, 10);
-    g.fillStyle(colour).fillRoundedRect(x - gate.width / 2 - 18, y - 163, 14, 98, 6);
-    g.fillRoundedRect(x + gate.width / 2 + 4, y - 163, 14, 98, 6);
-    g.fillStyle(0xffd47a).fillRoundedRect(x - 30, y - 214, 60, 36, 8);
-    g.fillStyle(0x583d67).fillTriangle(x - 13, y - 205, x + 13, y - 205, x, y - 187);
+    g.fillStyle(colour).fillRoundedRect(x - gate.width / 2, y - 132, gate.width, 38, 10);
+    g.fillStyle(colour).fillRoundedRect(x - gate.width / 2 - 18, y - 120, 14, 122, 6);
+    g.fillRoundedRect(x + gate.width / 2 + 4, y - 120, 14, 122, 6);
+    g.fillStyle(0xffd47a).fillRoundedRect(x - 30, y - 170, 60, 36, 8);
+    g.fillStyle(0x583d67).fillTriangle(x - 13, y - 161, x + 13, y - 161, x, y - 143);
     g.fillStyle(0xf5d6a0).fillEllipse(x, y + 6, gate.width + 22, 15);
   }
   const exit = GRAND_FINAL_LAND_LENGTH - scroll;

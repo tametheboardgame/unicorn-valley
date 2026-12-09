@@ -64,7 +64,7 @@ export class RaceMobileControlsManager {
   private readonly trickButton: HTMLButtonElement;
   private readonly trickHint: HTMLSpanElement;
   private readonly hint: HTMLParagraphElement;
-  private surfControls = false;
+  private surfControls: boolean | null = false;
   private finalStage: 'gallop' | 'surf' | 'kart' | null = null;
   private readonly leaveButton: HTMLButtonElement;
   private readonly pauseButton: HTMLButtonElement;
@@ -239,6 +239,7 @@ export class RaceMobileControlsManager {
 
     if (!scene) {
       this.releaseHeldControls();
+      if (this.finalStage !== null) this.surfControls = null;
       this.finalStage = null;
       return;
     }
@@ -249,7 +250,7 @@ export class RaceMobileControlsManager {
       else {
         if (this.finalStage !== null) {
           this.finalStage = null;
-          this.surfControls = !Boolean(scene.children.getByName('surf-trick-target'));
+          this.surfControls = null;
         }
         this.syncSurfControls(scene);
         this.syncHelpLabel(scene);
@@ -301,7 +302,8 @@ export class RaceMobileControlsManager {
       this.hint.textContent = state.stage === 'kart' ? 'Steer round the bends and puddles.'
         : state.stage === 'surf' ? 'Hold SURF. Jump, then TRICK.' : 'Hold RUN. Jump hurdles or hold DUCK under arches.';
     }
-    this.trickHint.textContent = state.stage === 'surf' ? `${state.trickReady ? 'Trick ready' : 'Jump first'} · ${state.tricks}` : 'Hold under low arches';
+    const hint = state.stage === 'surf' ? `${state.trickReady ? 'Trick ready' : 'Jump first'} · ${state.tricks}` : 'Hold under low arches';
+    if (this.trickHint.textContent !== hint) this.trickHint.textContent = hint;
     this.trickButton.classList.toggle('is-ready', state.stage === 'surf' && state.trickReady);
     this.resumeButton.textContent = state.saveFailed ? 'Retry save' : '▶ Resume';
   }

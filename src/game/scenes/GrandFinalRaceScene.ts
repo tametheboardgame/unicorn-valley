@@ -295,6 +295,8 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       this.saveFailed = false;
       this.saveResult();
       if (this.saveFailed) return;
+      this.showResults();
+      return;
     }
     this.paused = !this.paused;
     this.pauseText.setText(this.paused ? 'Resume' : 'Pause');
@@ -424,7 +426,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         ? GRAND_FINAL_SURF_LENGTH - player.run.movement.progress
         : GRAND_PRIX_LENGTH - player.kart.progress;
     const next = this.stage === 'gallop' ? 'SURF CHANGEOVER' : this.stage === 'surf' ? 'KART PADDOCK' : 'FINISH';
-    this.transitionText.setText(remaining > 0 && remaining < 1600 ? `${next} AHEAD\n${Math.ceil(remaining / 10)} m` : '');
+    this.transitionText.setText(remaining > 0 && remaining < 1600 ? `${next} AHEAD` : '');
     const gate = this.stage === 'gallop' ? nextDuckGate(player.run.movement.progress) : undefined;
     const approachingDuck = gate && gate.progress - player.run.movement.progress < 560;
     this.instruction.setText(

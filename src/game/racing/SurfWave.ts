@@ -27,6 +27,13 @@ export function sampleSurfSurface(
   const q = (2 * Math.PI) / profile.chopLength;
   const a = k * u + profile.phase;
   const b = q * u + profile.phase * 1.7;
+  if (!profile.variation) {
+    return {
+      height: 14 + (profile.swellHeight * (1 - Math.cos(a))) / 2 + (profile.chopHeight * (1 - Math.cos(b))) / 2,
+      slope: (profile.swellHeight * k * Math.sin(a) + profile.chopHeight * q * Math.sin(b)) / 2,
+      curvature: (profile.swellHeight * k * k * Math.cos(a) + profile.chopHeight * q * q * Math.cos(b)) / 2,
+    };
+  }
   const height = (profile.swellHeight * (1 - Math.cos(a)) + profile.chopHeight * (1 - Math.cos(b))) / 2;
   const slope = (profile.swellHeight * k * Math.sin(a) + profile.chopHeight * q * Math.sin(b)) / 2;
   const curvature = (profile.swellHeight * k * k * Math.cos(a) + profile.chopHeight * q * q * Math.cos(b)) / 2;
