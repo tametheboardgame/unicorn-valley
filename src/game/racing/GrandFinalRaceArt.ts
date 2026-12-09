@@ -745,24 +745,22 @@ export function drawGrandPrixRoad(
       );
     }
     const s = end.scale;
-    foreground.fillStyle(0x614b7a).fillRoundedRect(
-      end.x - 510 * s,
-      end.y - 210 * s,
-      1020 * s,
-      63 * s,
-      10 * s,
-    );
+    foreground
+      .fillStyle(0x614b7a)
+      .fillRoundedRect(end.x - 510 * s, end.y - 210 * s, 1020 * s, 63 * s, 10 * s);
     foreground.fillStyle(0xe9bd77).fillRect(end.x - 486 * s, end.y - 151 * s, 26 * s, 151 * s);
     foreground.fillRect(end.x + 460 * s, end.y - 151 * s, 26 * s, 151 * s);
     for (let i = 0; i < 11; i++) {
-      foreground.fillStyle(i % 2 ? 0xffe6a1 : 0xecabd0).fillTriangle(
-        end.x - 440 * s + i * 80 * s,
-        end.y - 151 * s,
-        end.x - 380 * s + i * 80 * s,
-        end.y - 151 * s,
-        end.x - 410 * s + i * 80 * s,
-        end.y - 121 * s,
-      );
+      foreground
+        .fillStyle(i % 2 ? 0xffe6a1 : 0xecabd0)
+        .fillTriangle(
+          end.x - 440 * s + i * 80 * s,
+          end.y - 151 * s,
+          end.x - 380 * s + i * 80 * s,
+          end.y - 151 * s,
+          end.x - 410 * s + i * 80 * s,
+          end.y - 121 * s,
+        );
     }
   }
 }
