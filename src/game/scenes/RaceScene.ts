@@ -343,7 +343,11 @@ export class RaceScene extends Phaser.Scene {
     );
     this.surfTrickRequested = false;
     this.runState = result.state;
-    if ((jumpRequested || COURSE.surface === 'surf') && wasGrounded && !this.runState.movement.grounded) {
+    if (
+      (jumpRequested || COURSE.surface === 'surf') &&
+      wasGrounded &&
+      !this.runState.movement.grounded
+    ) {
       this.audio.playSfx('race-jump');
     }
     this.competitionState = stepRaceCompetition(

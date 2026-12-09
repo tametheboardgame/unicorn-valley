@@ -111,7 +111,12 @@ export function stepSurfMotion(
       // A tap just after an automatic crest launch still gets the full pop.
       const impulse = Math.max(0, surface.slope * relativeSpeed) + 510 + state.speed * 0.12;
       const visibleLimit = Math.sqrt(2 * GRAVITY * Math.max(0, MAX_HEIGHT - state.height));
-      state.verticalSpeed = Math.min(impulse, visibleLimit, 610);
+      // Preserve separation even when a fast-rising Moonlit swell is underneath.
+      state.verticalSpeed = Math.min(
+        impulse,
+        Math.max(visibleLimit, surface.slope * relativeSpeed + 350),
+        1150,
+      );
       state.grounded = false;
       state.jumpBufferRemaining = 0;
       state.crestGraceRemaining = 0;
@@ -148,6 +153,10 @@ export function stepSurfMotion(
       }
       state.height += state.verticalSpeed * dt - (GRAVITY * dt * dt) / 2;
       state.verticalSpeed -= GRAVITY * dt;
+      if (state.height >= MAX_HEIGHT) {
+        state.height = MAX_HEIGHT;
+        state.verticalSpeed = Math.min(0, state.verticalSpeed);
+      }
       if (state.trickProgress !== null) {
         state.trickProgress = Math.min(1, state.trickProgress + dt / TRICK_SECONDS);
       }

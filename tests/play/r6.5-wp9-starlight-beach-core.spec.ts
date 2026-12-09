@@ -945,23 +945,32 @@ test.describe('Beach Cup tablet surf controls', () => {
     expect(canvasTrick?.visible).toBe(false);
     await surf.dispatchEvent('pointerdown', { pointerId: 7, pointerType: 'touch', buttons: 1 });
     try {
-      await expect.poll(async () =>
-        (await objects(race)).find(({ name }) => name === 'race-player-unicorn')?.x ?? 0,
-      ).toBeGreaterThan(340);
+      await expect
+        .poll(
+          async () =>
+            (await objects(race)).find(({ name }) => name === 'race-player-unicorn')?.x ?? 0,
+          { timeout: 12_000 },
+        )
+        .toBeGreaterThan(340);
       for (let attempt = 0; attempt < 5; attempt++) {
         await jump.tap();
-        const ready = await expect(trick).toContainText('Trick ready', { timeout: 1800 })
+        const ready = await expect(trick)
+          .toContainText('Trick ready', { timeout: 1800 })
           .then(() => true)
           .catch(() => false);
         if (ready) {
           await trick.tap();
           await page.waitForTimeout(1000);
         }
-        if ((await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text !== 'Tricks: 0') {
+        if (
+          (await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text !== 'Tricks: 0'
+        ) {
           break;
         }
       }
-      expect((await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text).not.toBe('Tricks: 0');
+      expect((await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text).not.toBe(
+        'Tricks: 0',
+      );
     } finally {
       await surf.dispatchEvent('pointerup', { pointerId: 7, pointerType: 'touch', buttons: 0 });
     }

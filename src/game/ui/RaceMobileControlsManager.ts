@@ -319,7 +319,8 @@ export class RaceMobileControlsManager {
       const count = scene.children.getByName('surf-trick-count');
       const status = hint instanceof Phaser.GameObjects.Text ? hint.text : 'Jump first';
       const landed = count instanceof Phaser.GameObjects.Text ? count.text : 'Tricks: 0';
-      this.trickHint.textContent = status + ' · ' + landed.replace('Tricks: ', '');
+      const text = `${status} · ${landed.replace('Tricks: ', '')}`;
+      if (this.trickHint.textContent !== text) this.trickHint.textContent = text;
       this.trickButton.classList.toggle('is-ready', status === 'Trick ready');
     }
   }

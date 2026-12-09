@@ -86,34 +86,37 @@ describe('Starlight Beach Cup authoring', () => {
   });
 
   it('pops off a wave, performs one airborne trick and boosts only on a completed landing', () => {
-    const initial = { ...createSurfMotion(profile), speed: 300 };
-    const controls = { throttle: 1, pace: 1, jump: false, trick: false };
-    let state = stepSurfMotion(initial, profile, course.length, 1 / 60, {
-      ...controls,
-      jump: true,
-    }).state;
-    expect(state.grounded).toBe(false);
-    for (let i = 0; i < 6; i++) {
-      state = stepSurfMotion(state, profile, course.length, 1 / 60, controls).state;
+    for (const candidate of BEACH_CUP_SURF_COURSES) {
+      const terrain = candidate.surfTerrain;
+      const initial = { ...createSurfMotion(terrain), speed: 300 };
+      const controls = { throttle: 1, pace: 1, jump: false, trick: false };
+      let state = stepSurfMotion(initial, terrain, candidate.length, 1 / 60, {
+        ...controls,
+        jump: true,
+      }).state;
+      expect(state.grounded).toBe(false);
+      for (let i = 0; i < 6; i++) {
+        state = stepSurfMotion(state, terrain, candidate.length, 1 / 60, controls).state;
+      }
+      const started = stepSurfMotion(state, terrain, candidate.length, 1 / 60, {
+        ...controls,
+        trick: true,
+      });
+      expect(started.state.trickProgress).not.toBeNull();
+      expect(started.state.boostRemaining).toBe(0);
+      state = started.state;
+      let landed = false;
+      for (let i = 0; i < 180 && !landed; i++) {
+        const result = stepSurfMotion(state, terrain, candidate.length, 1 / 60, controls);
+        state = result.state;
+        landed = result.trickLanded;
+      }
+      expect(landed).toBe(true);
+      expect(state.grounded).toBe(true);
+      expect(state.trickCount).toBe(1);
+      expect(state.boostRemaining).toBeGreaterThan(0);
+      expect(state.trickProgress).toBeNull();
     }
-    const started = stepSurfMotion(state, profile, course.length, 1 / 60, {
-      ...controls,
-      trick: true,
-    });
-    expect(started.state.trickProgress).not.toBeNull();
-    expect(started.state.boostRemaining).toBe(0);
-    state = started.state;
-    let landed = false;
-    for (let i = 0; i < 180 && !landed; i++) {
-      const result = stepSurfMotion(state, profile, course.length, 1 / 60, controls);
-      state = result.state;
-      landed = result.trickLanded;
-    }
-    expect(landed).toBe(true);
-    expect(state.grounded).toBe(true);
-    expect(state.trickCount).toBe(1);
-    expect(state.boostRemaining).toBeGreaterThan(0);
-    expect(state.trickProgress).toBeNull();
   });
 
   it('responds immediately on slopes and accepts a tap near a landing or natural launch', () => {
