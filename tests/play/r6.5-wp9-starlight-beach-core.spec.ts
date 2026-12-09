@@ -1273,9 +1273,10 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
   expect(await raceText('grand-final-discipline')).toContain('Valley Gallop');
   const raceObjects = async () =>
     (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === race)?.objects ?? [];
-  expect((await raceObjects()).find(({ name }) => name === 'grand-final-changeover')?.visible).toBe(
-    false,
-  );
+  expect((await raceObjects()).some(({ name }) => name === 'grand-final-changeover')).toBe(false);
+  expect(
+    (await raceObjects()).some(({ name, visible }) => name === 'grand-final-grandstand' && visible),
+  ).toBe(true);
   await waitForNamedObject(page, race, 'grand-final-start-line');
   await waitForNamedObject(page, race, 'grand-final-name-tag:player');
 
@@ -1285,6 +1286,10 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
   const mobileLeave = page.locator('[data-race-action="leave"]');
   if (requireTouch) {
     await expect(mobilePause).toBeVisible();
+    await expect(page.locator('.race-mobile-copy p')).toContainText('Ready');
+    expect(
+      (await raceObjects()).find(({ name }) => name === 'grand-final-instruction')?.visible,
+    ).toBe(false);
     const snapshot = await getDiagnosticSnapshot(page);
     const timer = snapshot.scenes
       .find(({ key }) => key === race)

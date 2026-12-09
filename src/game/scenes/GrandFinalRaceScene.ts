@@ -14,11 +14,13 @@ import {
   drawGrandFinalSideTrack,
   drawGrandPrixKart,
   drawGrandPrixRoad,
+  GrandFinalCrowd,
 } from '../racing/GrandFinalRaceArt';
 import { applyGrandFinalResult } from '../racing/GrandFinalResult';
 import {
   createGrandFinalRun,
   getGrandFinalStandings,
+  GRAND_FINAL_LAND,
   GRAND_FINAL_LENGTH,
   GRAND_FINAL_LAND_LENGTH,
   GRAND_FINAL_SURF_LENGTH,
@@ -68,6 +70,8 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private run: GrandFinalRun = createGrandFinalRun();
   private stage: GrandFinalDiscipline = 'gallop';
   private track!: Phaser.GameObjects.Graphics;
+  private foreground!: Phaser.GameObjects.Graphics;
+  private crowd!: GrandFinalCrowd;
   private cars!: Phaser.GameObjects.Graphics;
   private sprites: Phaser.GameObjects.Sprite[] = [];
   private racerLabels: ReturnType<typeof createCharacterNameTag>[] = [];
@@ -75,6 +79,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private place!: Text;
   private timeText!: Text;
   private instruction!: Text;
+  private instructionPlate!: Phaser.GameObjects.Container;
   private progress!: Phaser.GameObjects.Rectangle;
   private controls: Record<
     Control,
@@ -87,13 +92,11 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private pauseTargets: Phaser.GameObjects.Rectangle[] = [];
   private startLabel!: Text;
   private finishLabel!: Text;
-  private transitionText!: Text;
   private mobileControls = false;
   private deck: Array<Phaser.GameObjects.Container | Phaser.GameObjects.Rectangle | Text> = [];
   private paused = false;
   private countdown = 3;
   private accumulator = 0;
-  private cue = 0;
   private jumpQueued = false;
   private trickQueued = false;
   private resultSaved = false;
@@ -146,7 +149,6 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.paused = false;
     this.countdown = 3;
     this.accumulator = 0;
-    this.cue = 0;
     this.resultSaved = false;
     this.saveFailed = false;
     this.resultShown = false;
@@ -161,6 +163,8 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     scope.own(() => audio.leaveScene('RaceScene'));
 
     this.track = this.add.graphics().setDepth(0).setName('grand-final-track');
+    this.foreground = this.add.graphics().setDepth(2);
+    this.crowd = new GrandFinalCrowd(this);
     this.cars = this.add.graphics().setDepth(5).setName('grand-final-vehicles');
     const playerTexture = createUnicornAppearanceTexture(this, 'grand-final-player', appearance);
     this.sprites = this.run.racers.map((racer, index) =>
@@ -227,29 +231,17 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       .setVisible(false)
       .setName('grand-final-finish-banner');
 
-    this.instruction = createUiText(this, 640, 119, '', {
+    this.instructionPlate = createRacePlate(this, 640, 668, 706, 52, 'plum').setDepth(40);
+    this.instruction = createUiText(this, 640, 668, '', {
       color: '#fff6dd',
-      backgroundColor: '#49345d',
-      fontSize: '20px',
-      padding: { x: 18, y: 8 },
-      align: 'center',
-    })
-      .setOrigin(0.5)
-      .setDepth(43)
-      .setName('grand-final-instruction');
-    this.transitionText = createUiText(this, 1010, 270, '', {
-      color: '#fff2cc',
-      backgroundColor: '#49687a',
+      fontSize: '19px',
       fontStyle: 'bold',
-      fontSize: '20px',
       align: 'center',
-      padding: { x: 12, y: 8 },
+      wordWrap: { width: 675 },
     })
       .setOrigin(0.5)
-      .setDepth(38)
-      .setVisible(false)
-      .setName('grand-final-changeover');
-    this.deck.push(this.add.rectangle(640, 670, 1280, 100, 0x382c52, 0.85).setDepth(35));
+      .setDepth(41)
+      .setName('grand-final-instruction');
     this.controls = {
       left: this.control('left', 145, 665),
       right: this.control('right', 1135, 665),
@@ -446,7 +438,6 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     } else {
       this.clearInput();
     }
-    this.cue = 3.2;
     this.title.setText(this.kartOnly ? PRACTICE_NAME : STAGE_NAMES[this.stage]);
     if (!this.controls) return;
     this.controls.left.label.setText(
@@ -464,6 +455,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       paused: this.paused,
       finished: this.resultShown,
       saveFailed: this.saveFailed,
+      instruction: this.instructionMessage(true),
       trickReady: Boolean(
         surf && !surf.grounded && surf.trickProgress === null && surf.speed >= 120,
       ),
@@ -481,6 +473,8 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     const show = !this.mobileControls && !this.resultShown && !this.paused;
     const showPause = !this.mobileControls && this.paused && !this.resultShown;
     this.pausePanel.setVisible(showPause);
+    this.instructionPlate.setVisible(show);
+    this.instruction.setVisible(show);
     for (const target of this.pauseTargets) if (target.input) target.input.enabled = showPause;
     for (const object of this.deck) {
       object.setVisible(show);
@@ -544,13 +538,56 @@ export class GrandFinalRaceScene extends Phaser.Scene {
             break;
           }
         }
-        this.cue = Math.max(0, this.cue - elapsed);
       }
     }
     this.renderRace();
     if (this.run.racers[0].finishTimeSeconds !== null && !this.resultSaved && !this.saveFailed)
       this.saveResult();
     if (this.resultSaved) this.showResults();
+  }
+
+  /** A single guidance source for the desktop plate and the existing touch panel. */
+  private instructionMessage(touch: boolean): string {
+    const player = this.run.racers[0];
+    if (this.saveFailed) return 'Could not save your result. Retry save.';
+    if (this.paused) return 'Paused';
+    if (this.countdown > 0) return `Ready… ${Math.ceil(this.countdown)}`;
+    if (player.finishTimeSeconds !== null) return 'Finished!';
+
+    if (this.stage === 'kart') {
+      if (player.kart.offRoad) return 'Steer back onto the road!';
+      if (player.kart.slippery) return 'Wet surface! Steer around puddles.';
+      if (player.kart.boostSeconds > 0) return 'BOOST!';
+      if (GRAND_PRIX_LENGTH - player.kart.progress < 1600) return 'Finish straight ahead!';
+      return touch ? 'Steer LEFT or RIGHT · aim for boosts' : '← / →: steer · aim for boosts';
+    }
+
+    const progress = player.run.movement.progress;
+    if (this.stage === 'surf') {
+      if (GRAND_FINAL_SURF_LENGTH - progress < 1600) return 'Kart paddock ahead · prepare to steer';
+      const surf = player.run.surf;
+      if (surf && !surf.grounded && surf.trickProgress === null && surf.speed >= 120) {
+        return touch ? 'TRICK now while in the air!' : 'Press T for an airborne trick!';
+      }
+      return touch ? 'Hold SURF · JUMP, then TRICK' : 'Hold → / D · Space: jump · T: trick';
+    }
+
+    const gate = nextDuckGate(progress);
+    const obstacle = GRAND_FINAL_LAND.obstacles.find(
+      ({ progress: centre, width }) => progress <= centre + width / 2,
+    );
+    const gateDistance = gate ? Math.max(0, gate.progress - progress) : Infinity;
+    const jumpDistance = obstacle ? Math.max(0, obstacle.progress - progress) : Infinity;
+    if (gateDistance < 560 && gateDistance <= jumpDistance) {
+      return touch ? 'Low arch ahead · hold DUCK' : 'Low arch ahead · hold ↓';
+    }
+    if (jumpDistance < 450) {
+      return touch ? 'Hurdle ahead · JUMP!' : 'Hurdle ahead · press Space!';
+    }
+    if (GRAND_FINAL_LAND_LENGTH - progress < 1600) return 'Surf changeover ahead · keep moving';
+    return touch
+      ? 'Hold RUN · JUMP hurdles · DUCK low arches'
+      : 'Hold → / D · Space: jump · ↓: duck';
   }
 
   private renderRace(): void {
@@ -564,52 +601,10 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       ? player.kart.progress / GRAND_PRIX_LENGTH
       : grandFinalProgress(player) / GRAND_FINAL_LENGTH;
     this.progress.setDisplaySize(Math.max(1, 410 * fraction), 8);
-    const hint =
-      this.stage === 'kart'
-        ? 'Automatic acceleration · steer with ← / → or touch · aim for turquoise boosts'
-        : this.stage === 'surf'
-          ? 'Hold → / D or Surf · Space to jump · T for an airborne trick'
-          : 'Hold → / D or Gallop · Space to jump · hold ↓ to duck';
-    const remaining =
-      this.stage === 'gallop'
-        ? GRAND_FINAL_LAND_LENGTH - player.run.movement.progress
-        : this.stage === 'surf'
-          ? GRAND_FINAL_SURF_LENGTH - player.run.movement.progress
-          : GRAND_PRIX_LENGTH - player.kart.progress;
-    const next =
-      this.stage === 'gallop'
-        ? 'SURF CHANGEOVER'
-        : this.stage === 'surf'
-          ? 'KART PADDOCK'
-          : 'FINISH';
-    const showWarning = remaining > 0 && remaining < 1600;
-    this.transitionText.setVisible(showWarning);
-    if (showWarning) this.transitionText.setText(`${next} AHEAD`);
-    const gate = this.stage === 'gallop' ? nextDuckGate(player.run.movement.progress) : undefined;
-    const approachingDuck = gate && gate.progress - player.run.movement.progress < 560;
-    this.instruction.setText(
-      this.saveFailed
-        ? 'Could not save your result. Tap Retry.'
-        : this.paused
-          ? 'Paused'
-          : this.countdown > 0
-            ? `Ready… ${Math.ceil(this.countdown)}`
-            : player.finishTimeSeconds !== null
-              ? 'Finished!'
-              : this.cue > 0
-                ? hint
-                : this.stage === 'kart'
-                  ? player.kart.offRoad
-                    ? 'Steer back onto the road!'
-                    : player.kart.slippery
-                      ? 'Wet surface! Steer around puddles.'
-                      : player.kart.boostSeconds > 0
-                        ? 'BOOST!'
-                        : 'Watch the bends and puddles'
-                  : approachingDuck
-                    ? 'Low arch ahead · hold Duck / ↓'
-                    : hint,
-    );
+    this.instruction.setText(this.instructionMessage(false));
+    const remaining = GRAND_PRIX_LENGTH - player.kart.progress;
+    this.foreground.clear();
+    this.crowd.begin();
     this.cars.clear();
     const showStart = this.stage === 'gallop' && player.run.movement.progress < 490;
     this.startLabel.setVisible(showStart);
@@ -623,7 +618,8 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         .setScale(Math.max(0.28, finish.scale));
     }
     if (this.stage === 'kart') {
-      drawGrandPrixRoad(this.track, player.kart);
+      drawGrandPrixRoad(this.track, this.foreground, this.crowd, player.kart);
+      this.crowd.end();
       for (const sprite of this.sprites) sprite.setVisible(false);
       for (const tag of this.racerLabels) {
         tag.label.setVisible(false);
@@ -669,7 +665,14 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       );
       return;
     }
-    drawGrandFinalSideTrack(this.track, player, this.run.elapsedSeconds);
+    drawGrandFinalSideTrack(
+      this.track,
+      this.foreground,
+      this.crowd,
+      player,
+      this.run.elapsedSeconds,
+    );
+    this.crowd.end();
     for (const [index, racer] of this.run.racers.entries()) {
       const sprite = this.sprites[index];
       const tag = this.racerLabels[index];

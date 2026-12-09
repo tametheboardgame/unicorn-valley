@@ -327,13 +327,8 @@ export class RaceMobileControlsManager {
           : '<strong>JUMP</strong><span>Catch some air</span>';
       const title = this.trickButton.querySelector('strong');
       if (title) title.textContent = state.stage === 'surf' ? 'TRICK' : 'DUCK';
-      this.hint.textContent =
-        state.stage === 'kart'
-          ? 'Steer round the bends and puddles.'
-          : state.stage === 'surf'
-            ? 'Hold SURF. Jump, then TRICK.'
-            : 'Hold RUN. Jump hurdles or hold DUCK under arches.';
     }
+    if (this.hint.textContent !== state.instruction) this.hint.textContent = state.instruction;
     const hint =
       state.stage === 'surf'
         ? `${state.trickReady ? 'Trick ready' : 'Jump first'} · ${state.tricks}`

@@ -1,4 +1,12 @@
 import type Phaser from 'phaser';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
+import {
+  BODY_COLOURS,
+  DEFAULT_UNICORN_APPEARANCE,
+  EYE_COLOURS,
+  HAIR_COLOURS,
+  MANE_STYLES,
+} from '../player/UnicornAppearance';
 import {
   GRAND_PRIX_BOOSTS,
   GRAND_PRIX_LENGTH,
@@ -104,98 +112,187 @@ function scenery(g: Phaser.GameObjects.Graphics, theme: ThemeBlend, progress: nu
   }
 }
 
-const CROWD_COLOURS = [0xf6c3d1, 0xb7dbeb, 0xe9d49d, 0xbccfb5, 0xc9ade9, 0xf4d7b9];
+const CROWD_COLOURS = ['#f6c3d1', '#b7dbeb', '#e9d49d', '#bccfb5', '#c9ade9', '#f4d7b9'];
+const STAND_LAYOUTS = {
+  start: { width: 540, height: 250, columns: 9, face: 54 },
+  side: { width: 720, height: 330, columns: 8, face: 82 },
+  finish: { width: 1480, height: 360, columns: 15, face: 85 },
+} as const;
 
-function spectator(
-  g: Phaser.GameObjects.Graphics,
-  x: number,
-  y: number,
-  s: number,
-  index: number,
-): void {
-  const coat = CROWD_COLOURS[index % CROWD_COLOURS.length];
-  // Distant spectators retain the horned silhouette without dozens of tiny details.
-  if (s < 0.24) {
-    g.fillStyle(coat).fillEllipse(x, y, 28 * s, 26 * s);
-    g.fillStyle(0xf6d389).fillTriangle(x - 3 * s, y - 9 * s, x + 3 * s, y - 9 * s, x, y - 29 * s);
-    return;
-  }
-  const mane = CROWD_COLOURS[(index + 2) % CROWD_COLOURS.length];
-  g.fillStyle(0x4e455b, 0.18).fillEllipse(x, y + 12 * s, 31 * s, 10 * s);
-  g.fillStyle(coat).fillEllipse(x, y, 28 * s, 26 * s);
-  g.fillTriangle(x - 11 * s, y - 8 * s, x - 11 * s, y - 22 * s, x - 2 * s, y - 10 * s);
-  g.fillTriangle(x + 11 * s, y - 8 * s, x + 11 * s, y - 22 * s, x + 2 * s, y - 10 * s);
-  g.fillStyle(0xf6d389).fillTriangle(
-    x - 3 * s,
-    y - 12 * s,
-    x + 4 * s,
-    y - 12 * s,
-    x + 1 * s,
-    y - 30 * s,
-  );
-  g.fillStyle(mane).fillEllipse(x - 9 * s, y + 2 * s, 10 * s, 22 * s);
-  g.fillStyle(0x55405d).fillCircle(x + 5 * s, y - 1 * s, 1.5 * s);
-  g.fillStyle(0xfff0d5).fillEllipse(x + 5 * s, y + 7 * s, 11 * s, 7 * s);
-}
+type StandKind = keyof typeof STAND_LAYOUTS;
+const standKey = (kind: StandKind) => `grand-final-painted-stand:${kind}`;
 
-/** Bounded, horned crowd art used for the start and the projected arena stands. */
-function championshipStand(
-  g: Phaser.GameObjects.Graphics,
-  x: number,
-  ground: number,
-  width: number,
-  scale: number,
-  columns: number,
-): void {
-  const left = x - width / 2;
-  const top = ground - 218 * scale;
-  g.fillStyle(0x57496d).fillRoundedRect(left, top, width, 218 * scale, 12 * scale);
-  g.fillStyle(0xc9b3ca).fillRoundedRect(
-    left + 6 * scale,
-    top + 11 * scale,
-    width - 12 * scale,
-    198 * scale,
-    9 * scale,
-  );
-  for (let row = 0; row < 3; row++) {
-    const y = top + (53 + row * 47) * scale;
-    g.fillStyle(0x88759a).fillRect(
-      left + 9 * scale,
-      y + 10 * scale,
-      width - 18 * scale,
-      19 * scale,
-    );
-    for (let col = 0; col < columns; col++) {
-      spectator(g, left + ((col + 0.5) * width) / columns, y, scale * 0.9, row * 5 + col);
+type CrowdPortrait = {
+  source: HTMLCanvasElement | HTMLImageElement;
+  x: number;
+  y: number;
+  size: number;
+};
+
+/** Compose the real painted head art once, not on every racing frame. */
+function crowdPortraits(scene: Phaser.Scene): CrowdPortrait[] {
+  const painter = getPaintedUnicornArt(scene);
+  if (!painter) return [];
+  const portraits: CrowdPortrait[] = [];
+  for (let i = 0; i < 8; i++) {
+    const key = `grand-final-spectator:${i}`;
+    if (!scene.textures.exists(key)) {
+      painter.paintUnicornTexture(
+        scene,
+        key,
+        {
+          ...DEFAULT_UNICORN_APPEARANCE,
+          bodyColour: BODY_COLOURS[i].id,
+          eyeColour: EYE_COLOURS[i % EYE_COLOURS.length].id,
+          maneColour: HAIR_COLOURS[(i * 3 + 1) % HAIR_COLOURS.length].id,
+          maneStyle: MANE_STYLES[i % MANE_STYLES.length].id,
+          accessory: i % 3 === 0 ? 'bow' : i % 3 === 1 ? 'flower' : 'none',
+        },
+        'idle',
+        1.5,
+      );
+    }
+    const texture = scene.textures.get(key);
+    const bounds = painter.getPaintedUnicornHeadBounds(texture);
+    const source = texture.getSourceImage();
+    if (bounds && (source instanceof HTMLCanvasElement || source instanceof HTMLImageElement)) {
+      portraits.push({ source, ...bounds });
     }
   }
-  g.fillStyle(0xe2bd86).fillRect(left, ground - 24 * scale, width, 10 * scale);
-  g.fillStyle(0x756181).fillRect(left, ground - 14 * scale, width, 14 * scale);
-  g.fillStyle(0x654a78).fillRoundedRect(
-    left - 3 * scale,
-    top - 15 * scale,
-    width + 6 * scale,
-    25 * scale,
-    7 * scale,
-  );
-  for (let col = 0; col < columns; col += 2) {
-    const px = left + ((col + 0.4) * width) / columns;
-    g.fillStyle(CROWD_COLOURS[col % 6]).fillTriangle(
-      px,
-      top + 8 * scale,
-      px + 26 * scale,
-      top + 8 * scale,
-      px + 13 * scale,
-      top + 29 * scale,
-    );
+  return portraits;
+}
+
+function paintStand(
+  scene: Phaser.Scene,
+  kind: StandKind,
+  portraits: readonly CrowdPortrait[],
+): void {
+  const { width, height, columns, face } = STAND_LAYOUTS[kind];
+  const texture = scene.textures.createCanvas(standKey(kind), width, height);
+  if (!texture) return;
+  const ctx = texture.getContext();
+  ctx.imageSmoothingQuality = 'high';
+
+  const facade = ctx.createLinearGradient(0, 0, 0, height);
+  facade.addColorStop(0, '#685179');
+  facade.addColorStop(0.45, '#ad93ba');
+  facade.addColorStop(1, '#624c74');
+  ctx.fillStyle = facade;
+  ctx.fillRect(4, 12, width - 8, height - 12);
+  ctx.fillStyle = '#493854';
+  ctx.fillRect(0, 0, width, 18);
+  ctx.fillStyle = '#e5c28b';
+  ctx.fillRect(0, 18, width, 5);
+
+  const rowHeight = (height - 56) / 3;
+  const bay = (width - 24) / columns;
+  for (let row = 0; row < 3; row++) {
+    const floor = 26 + (row + 1) * rowHeight;
+    ctx.fillStyle = '#574463';
+    ctx.fillRect(12, floor - rowHeight + 3, width - 24, rowHeight - 4);
+    for (let col = 0; col < columns; col++) {
+      const index = row * 5 + col * 3;
+      const x = 12 + (col + 0.5) * bay;
+      const size = face * (0.94 + (index % 3) * 0.03);
+      const y = floor - size - 5 + ((col + row) % 3) * 2;
+      const portrait = portraits[index % portraits.length];
+      if (portrait) {
+        ctx.save();
+        ctx.translate(x, y);
+        if ((row + col) % 2 === 0) ctx.scale(-1, 1);
+        ctx.drawImage(
+          portrait.source,
+          portrait.x,
+          portrait.y,
+          portrait.size,
+          portrait.size,
+          -size / 2,
+          0,
+          size,
+          size,
+        );
+        ctx.restore();
+      } else {
+        // The loader normally provides painted art; retain a visible crowd if it fails.
+        ctx.fillStyle = CROWD_COLOURS[index % CROWD_COLOURS.length];
+        ctx.beginPath();
+        ctx.ellipse(x, floor - size * 0.35, size * 0.3, size * 0.35, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#e5c28b';
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.08, floor - size * 0.6);
+        ctx.lineTo(x + size * 0.08, floor - size * 0.6);
+        ctx.lineTo(x, floor - size * 0.94);
+        ctx.fill();
+      }
+    }
+    // The front of each tier naturally hides the shoulders below the painted heads.
+    ctx.fillStyle = '#92769e';
+    ctx.fillRect(8, floor - 8, width - 16, 13);
+    ctx.fillStyle = '#d6bbd9';
+    ctx.fillRect(8, floor - 8, width - 16, 3);
+  }
+  ctx.fillStyle = '#51405f';
+  ctx.fillRect(0, height - 29, width, 29);
+  ctx.fillStyle = '#e9c78f';
+  ctx.fillRect(0, height - 29, width, 6);
+  for (let i = 0; i < columns; i += 2) {
+    const x = 12 + (i + 0.5) * bay;
+    ctx.fillStyle = CROWD_COLOURS[i % CROWD_COLOURS.length];
+    ctx.beginPath();
+    ctx.moveTo(x - 10, 23);
+    ctx.lineTo(x + 14, 23);
+    ctx.lineTo(x + 2, 40);
+    ctx.fill();
+  }
+  texture.refresh();
+}
+
+/** Cached grandstand textures and a bounded pool of projected images. */
+export class GrandFinalCrowd {
+  private readonly images: Phaser.GameObjects.Image[] = [];
+  private used = 0;
+
+  public constructor(private readonly scene: Phaser.Scene) {
+    const kinds = Object.keys(STAND_LAYOUTS) as StandKind[];
+    const missing = kinds.filter((kind) => !scene.textures.exists(standKey(kind)));
+    if (missing.length > 0) {
+      const portraits = crowdPortraits(scene);
+      for (const kind of missing) paintStand(scene, kind, portraits);
+    }
+  }
+
+  public begin(): void {
+    this.used = 0;
+  }
+
+  public put(kind: StandKind, x: number, ground: number, scale: number): void {
+    const { width } = STAND_LAYOUTS[kind];
+    if (x + (width * scale) / 2 < 0 || x - (width * scale) / 2 > 1280) return;
+    const key = standKey(kind);
+    if (!this.scene.textures.exists(key)) return;
+    const index = this.used++;
+    const image =
+      this.images[index] ??
+      this.scene.add.image(x, ground, key).setOrigin(0.5, 1).setName('grand-final-grandstand');
+    this.images[index] = image;
+    image
+      .setTexture(key)
+      .setPosition(x, ground)
+      .setScale(scale)
+      .setDepth(1 + index / 1000)
+      .setVisible(true);
+  }
+
+  public end(): void {
+    for (let i = this.used; i < this.images.length; i++) this.images[i].setVisible(false);
   }
 }
 
-function sideStartArena(g: Phaser.GameObjects.Graphics, scroll: number): void {
-  // The grandstand sits beyond the far edge of the track, and scrolls with the course.
+function sideStartArena(crowd: GrandFinalCrowd, scroll: number): void {
   for (const centre of [-160, 410, 980, 1550]) {
     const x = centre - scroll;
-    if (x > -330 && x < 1610) championshipStand(g, x, 452, 540, 1, 14);
+    if (x > -330 && x < 1610) crowd.put('start', x, 440, 1);
   }
 }
 
@@ -284,6 +381,8 @@ function transitionArch(
 
 export function drawGrandFinalSideTrack(
   g: Phaser.GameObjects.Graphics,
+  foreground: Phaser.GameObjects.Graphics,
+  crowd: GrandFinalCrowd,
   player: GrandFinalRacer,
   elapsed: number,
 ): void {
@@ -350,13 +449,13 @@ export function drawGrandFinalSideTrack(
     return;
   }
   const trackColour = themeColour([0xc9a77b, 0xa7a5c9, 0xc6ab8a], theme);
-  if (progress < 2220) sideStartArena(g, scroll);
+  if (progress < 2220) sideStartArena(crowd, scroll);
   terrainBand(g, scroll, themeColour([0x7c9e73, 0x94a8b1, 0x709477], theme), -75, 400);
   terrainBand(g, scroll, 0xe2d0ac, -75, 130);
   terrainBand(g, scroll, trackColour, -65, 106);
   terrainBand(g, scroll, 0xfff1c7, -65, 4);
   terrainBand(g, scroll, 0xfff1c7, 41, 4);
-  sideStartLine(g, scroll);
+  sideStartLine(foreground, scroll);
   for (const boost of GRAND_FINAL_LAND.boostZones) {
     const x = boost.startProgress - scroll;
     if (x < -450 || x > 1280) continue;
@@ -405,7 +504,12 @@ export function drawGrandFinalSideTrack(
   }
 }
 
-export function drawGrandPrixRoad(g: Phaser.GameObjects.Graphics, camera: KartMotion): void {
+export function drawGrandPrixRoad(
+  g: Phaser.GameObjects.Graphics,
+  foreground: Phaser.GameObjects.Graphics,
+  crowd: GrandFinalCrowd,
+  camera: KartMotion,
+): void {
   const section = grandFinalThemeBlend(camera.progress, 7000, 4);
   const backdrop = {
     ...section,
@@ -587,15 +691,32 @@ export function drawGrandPrixRoad(g: Phaser.GameObjects.Graphics, camera: KartMo
       g.fillTriangle(x, y - h, x + side * 47 * scale, y - h * 0.83, x, y - h * 0.64);
     }
   }
-  // Enter the Grand Final stadium before crossing the line. Perspective-locked
-  // stands and flags extend down both sides, with a grandstand behind the finish.
+  // Build a single stadium around the finish: larger tiers close to the road,
+  // a rear grandstand and continuous spectator barriers.
   const arenaStart = GRAND_PRIX_LENGTH - 1900;
-  for (let p = GRAND_PRIX_LENGTH + 560; p >= arenaStart; p -= 280) {
-    const ahead = p - camera.progress;
-    if (ahead < 45 || ahead > KART_VIEW_DISTANCE) continue;
-    for (const side of [-1, 1]) {
-      const point = projectKartRoad(camera, p, side * 1.63);
-      championshipStand(g, point.x, point.y, 395 * point.scale, point.scale * 0.96, 7);
+  const arenaEnd = GRAND_PRIX_LENGTH + 180;
+  if (camera.progress + KART_VIEW_DISTANCE >= arenaStart) {
+    for (let p = arenaEnd; p > Math.max(camera.progress, arenaStart); p -= 100) {
+      const near = Math.max(camera.progress, arenaStart, p - 100);
+      for (const side of [-1, 1]) {
+        const left = Math.min(side * 1.19, side * 1.42);
+        const right = Math.max(side * 1.19, side * 1.42);
+        roadBand(g, camera, near, p, left, right, 0xc4ad9c);
+        roadBand(g, camera, near, p, left, left + 0.035, 0xf4dcae);
+        roadBand(g, camera, near, p, right - 0.035, right, 0xf4dcae);
+      }
+    }
+    const rear = projectKartRoad(camera, arenaEnd);
+    if (arenaEnd - camera.progress <= KART_VIEW_DISTANCE) {
+      crowd.put('finish', rear.x, rear.y, rear.scale);
+    }
+    for (let p = GRAND_PRIX_LENGTH - 100; p >= arenaStart; p -= 500) {
+      const ahead = p - camera.progress;
+      if (ahead < 45 || ahead > KART_VIEW_DISTANCE) continue;
+      for (const side of [-1, 1]) {
+        const point = projectKartRoad(camera, p, side * 1.96);
+        crowd.put('side', point.x, point.y, point.scale);
+      }
     }
   }
   if (camera.progress < 180) {
@@ -610,15 +731,6 @@ export function drawGrandPrixRoad(g: Phaser.GameObjects.Graphics, camera: KartMo
     camera.progress + KART_VIEW_DISTANCE >= GRAND_PRIX_LENGTH
   ) {
     const end = projectKartRoad(camera, GRAND_PRIX_LENGTH);
-    const arena = projectKartRoad(camera, GRAND_PRIX_LENGTH + 530);
-    championshipStand(
-      g,
-      arena.x,
-      arena.y - 8 * arena.scale,
-      1410 * arena.scale,
-      arena.scale * 1.15,
-      19,
-    );
     const far = GRAND_PRIX_LENGTH + 70;
     for (let i = 0; i < 12; i++) {
       const l = -1 + i / 6;
@@ -633,17 +745,17 @@ export function drawGrandPrixRoad(g: Phaser.GameObjects.Graphics, camera: KartMo
       );
     }
     const s = end.scale;
-    g.fillStyle(0x614b7a).fillRoundedRect(
+    foreground.fillStyle(0x614b7a).fillRoundedRect(
       end.x - 510 * s,
       end.y - 210 * s,
       1020 * s,
       63 * s,
       10 * s,
     );
-    g.fillStyle(0xe9bd77).fillRect(end.x - 486 * s, end.y - 151 * s, 26 * s, 151 * s);
-    g.fillRect(end.x + 460 * s, end.y - 151 * s, 26 * s, 151 * s);
+    foreground.fillStyle(0xe9bd77).fillRect(end.x - 486 * s, end.y - 151 * s, 26 * s, 151 * s);
+    foreground.fillRect(end.x + 460 * s, end.y - 151 * s, 26 * s, 151 * s);
     for (let i = 0; i < 11; i++) {
-      g.fillStyle(i % 2 ? 0xffe6a1 : 0xecabd0).fillTriangle(
+      foreground.fillStyle(i % 2 ? 0xffe6a1 : 0xecabd0).fillTriangle(
         end.x - 440 * s + i * 80 * s,
         end.y - 151 * s,
         end.x - 380 * s + i * 80 * s,
