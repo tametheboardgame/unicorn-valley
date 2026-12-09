@@ -128,6 +128,9 @@ async function movePlayer(page: Page, sceneKey: string, x: number, y: number): P
 }
 
 async function startRace(page: Page, courseId: string, courseName?: string): Promise<void> {
+  const course = REGULAR_RACE_COURSES.find(({ id }) => id === courseId);
+  const surf = course && 'surface' in course && course.surface === 'surf';
+  const title = courseName ? `${surf ? 'Starlight Surf' : 'Rainbow Run'} • ${courseName}` : null;
   await page.evaluate((id) => {
     const diagnostics = (
       window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
@@ -145,20 +148,18 @@ async function startRace(page: Page, courseId: string, courseName?: string): Pro
     return diagnostics?.snapshot().activeScenes.includes('RaceScene') ?? false;
   });
   await page.waitForFunction(
-    ({ id, name }) => {
+    ({ id, title }) => {
       const diagnostics = (
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
       const race = diagnostics?.snapshot().scenes.find(({ key }) => key === 'RaceScene');
       return (
         race?.objects.some((object) =>
-          name
-            ? object.text === `Rainbow Run • ${name}`
-            : object.name === `r6.5-wp12-race-theme:${id}`,
+          title ? object.text === title : object.name === `r6.5-wp12-race-theme:${id}`,
         ) ?? false
       );
     },
-    { id: courseId, name: courseName },
+    { id: courseId, title },
   );
 }
 
@@ -337,7 +338,9 @@ test('the whole cast keeps the same full-size racing frames across side-on cours
     }
   };
 
-  for (const { id, name } of REGULAR_RACE_COURSES) {
+  for (const course of REGULAR_RACE_COURSES) {
+    const { id, name } = course;
+    const surf = 'surface' in course && course.surface === 'surf';
     await startRace(page, id, name);
     await waitForNamedObject(page, 'RaceScene', 'nova-modern-racer');
     const getRacers = async () => {
@@ -351,10 +354,26 @@ test('the whole cast keeps the same full-size racing frames across side-on cours
     expect(idle.nova?.textureKey, name).toBe('painted-racer:nova');
     expect(idle.label?.text, name).toBe('Nova');
     await waitForRegularRaceStart(page);
-    await expect
-      .poll(async () => (await getRacers()).nova?.textureKey, { message: name })
-      .toMatch(/^painted-racer:nova--gallop-[ab]$/);
-    expectFullSize(await sceneSnapshot(page, 'RaceScene'), 4, name);
+    if (surf) {
+      await waitForNamedObject(page, 'RaceScene', 'surf-board:racer:nova');
+      await expect
+        .poll(async () => (await getRacers()).nova?.textureKey, { message: name })
+        .toMatch(/^painted-racer:nova(?:--(?:idle|celebrate))?$/);
+    } else {
+      await expect
+        .poll(async () => (await getRacers()).nova?.textureKey, { message: name })
+        .toMatch(/^painted-racer:nova--gallop-[ab]$/);
+    }
+    const snapshot = await sceneSnapshot(page, 'RaceScene');
+    expectFullSize(snapshot, 4, name);
+    if (name === 'Shoreline Surge' || name === 'Star Dunes Dash') {
+      const track = snapshot.objects.find(({ name }) => name === 'race-land-track');
+      expect(track?.displayHeight).toBe(138);
+      for (const { id } of RAINBOW_RUN_NPC_RACERS) {
+        const shadow = snapshot.objects.find(({ name }) => name === `race-ground-shadow:${id}`);
+        expect(shadow?.visible).toBe(true);
+      }
+    }
   }
   await startScene(page, 'NovaTutorialRaceScene');
   await waitForNamedObject(page, 'NovaTutorialRaceScene', 'race-player-unicorn');

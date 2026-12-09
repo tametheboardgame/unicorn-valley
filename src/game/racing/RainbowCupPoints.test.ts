@@ -14,6 +14,10 @@ import {
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
   WOODS_CUP_TROPHY_ITEM_ID,
+  BEACH_CUP_TROPHY_ITEM_ID,
+  STAR_DUNES_DASH_RACE_ID,
+  TIDE_POOL_SURF_RACE_ID,
+  MOONLIT_POINT_SURF_RACE_ID,
 } from '../../content/r65RaceExpansion';
 import { createDefaultSave } from '../save/createDefaultSave';
 import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
@@ -43,10 +47,33 @@ function finishOrder(playerPlace: number): RaceStanding[] {
 }
 
 describe('Hub Cup standings', () => {
+  it('awards the sandcastle trophy only after scoring all four Beach races', () => {
+    let save = createDefaultSave();
+    save.activities.racesById[SHORELINE_SURGE_RACE_ID] = { bestTimeMs: 15_000, ribbonIds: [] };
+    expect(getRainbowCupPoints(save, 'beach').stageCount).toBe(0);
+    expect(RACE_HUB_CUPS.beach.courseIds).toEqual([
+      SHORELINE_SURGE_RACE_ID,
+      STAR_DUNES_DASH_RACE_ID,
+      TIDE_POOL_SURF_RACE_ID,
+      MOONLIT_POINT_SURF_RACE_ID,
+    ]);
+    for (const id of RACE_HUB_CUPS.beach.courseIds.slice(0, 3)) {
+      const result = recordCupRace(save, 'beach', id, finishOrder(1));
+      expect(result.trophyItemId).toBeNull();
+      save = result.save;
+    }
+    const winner = recordCupRace(save, 'beach', MOONLIT_POINT_SURF_RACE_ID, finishOrder(1));
+    expect(winner.trophyItemId).toBe(BEACH_CUP_TROPHY_ITEM_ID);
+    expect(getRainbowCupPoints(winner.save, 'beach').complete).toBe(true);
+    expect(winner.save.activities.racesById[SHORELINE_SURGE_RACE_ID].bestTimeMs).toBe(15_000);
+    const replay = recordCupRace(winner.save, 'beach', MOONLIT_POINT_SURF_RACE_ID, finishOrder(4));
+    expect(replay.trophyItemId).toBeNull();
+    expect(replay.save.inventory.itemQuantities[BEACH_CUP_TROPHY_ITEM_ID]).toBe(1);
+  });
   it('awards the Crystal Cup for Grotto Glow Sprint and ignores a Shoreline Surge result', () => {
     let save = createDefaultSave();
     save.activities.racesById[SHORELINE_SURGE_RACE_ID] = { bestTimeMs: 15_000, ribbonIds: [] };
-    expect(getRaceCupForCourse(SHORELINE_SURGE_RACE_ID)).toBeNull();
+    expect(getRaceCupForCourse(SHORELINE_SURGE_RACE_ID)).toBe('beach');
     expect(getRaceCupForCourse(GROTTO_GLOW_SPRINT_RACE_ID)).toBe('crystal');
     for (const id of [CRYSTAL_CASCADE_RACE_ID, BROOK_BRIDGE_RUN_RACE_ID]) {
       save = recordCupRace(save, 'crystal', id, finishOrder(1)).save;

@@ -36,6 +36,7 @@ import {
   SHORELINE_SURGE_PODIUM_ROSETTE_ITEM_ID,
   SHORELINE_SURGE_RACE_ID,
   SHORELINE_SURGE_RIBBONS_DISCOVERY_ID,
+  BEACH_ADDITIONAL_RACE_EVENTS,
 } from '../../content/r65RaceExpansion';
 import type { SaveGame } from '../save/saveSchema';
 import { applyRainbowCupCompletion } from './RainbowCup';
@@ -165,6 +166,8 @@ export interface AppliedRaceResult {
 }
 
 function rewardProfileForRace(raceId: string): RaceRewardProfile {
+  const beachEvent = BEACH_ADDITIONAL_RACE_EVENTS.find(({ id }) => id === raceId);
+  if (beachEvent) return beachEvent;
   switch (raceId) {
     case CRYSTAL_CASCADE_RACE_ID:
       return CRYSTAL_CASCADE_REWARD_PROFILE;

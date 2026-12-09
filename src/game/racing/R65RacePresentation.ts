@@ -80,7 +80,14 @@ export function createR65RacePresentation(
   scene.cameras.main.setBackgroundColor(theme.background);
   const objects: Phaser.GameObjects.GameObject[] = [
     scene.add.rectangle(worldWidth / 2, 250, worldWidth, 500, theme.terrain, 0.18),
-    scene.add.rectangle(worldWidth / 2, 690, worldWidth, 110, theme.terrain, 0.62),
+    scene.add.rectangle(
+      worldWidth / 2,
+      courseId === SHORELINE_SURGE_RACE_ID ? 704 : 690,
+      worldWidth,
+      courseId === SHORELINE_SURGE_RACE_ID ? 94 : 110,
+      theme.terrain,
+      0.62,
+    ),
   ];
 
   for (let x = 480, index = 0; x < COURSE_START_X + course.length - 120; x += 410, index += 1) {

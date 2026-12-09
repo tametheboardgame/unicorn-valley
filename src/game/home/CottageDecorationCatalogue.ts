@@ -166,6 +166,36 @@ const COTTAGE_DECORATION_PROFILES: Partial<Record<ItemId, CottageDecorationProfi
     'starlight',
     0xd5edf0,
   ),
+  'item:star-dunes-dash-finisher-ribbon': profile(
+    ['wall', 'shelf', 'display'],
+    'starlight',
+    0xe9b76b,
+  ),
+  'item:star-dunes-dash-podium-rosette': profile(
+    ['wall', 'shelf', 'display'],
+    'starlight',
+    0xffe1a3,
+  ),
+  'item:tide-pool-surf-finisher-ribbon': profile(
+    ['wall', 'shelf', 'display'],
+    'starlight',
+    0x54c7d5,
+  ),
+  'item:tide-pool-surf-podium-rosette': profile(
+    ['wall', 'shelf', 'display'],
+    'starlight',
+    0xb7f6ed,
+  ),
+  'item:moonlit-point-surf-finisher-ribbon': profile(
+    ['wall', 'shelf', 'display'],
+    'starlight',
+    0x9eb5ec,
+  ),
+  'item:moonlit-point-surf-podium-rosette': profile(
+    ['wall', 'shelf', 'display'],
+    'starlight',
+    0xc7d9f7,
+  ),
   'item:rainbow-cup-pennant': profile(['wall', 'display'], 'rainbow', 0xf0c75d),
   'item:cloud-cushion': profile(['floor'], 'starlight', 0xc8dff2),
   'item:starlight-lamp': profile(['wall', 'table', 'shelf'], 'starlight', 0xb8a7df),

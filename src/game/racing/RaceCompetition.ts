@@ -87,11 +87,12 @@ export const RAINBOW_RUN_NPC_RACERS = [
 
 export function createRaceCompetitionState(
   definitions: readonly NpcRacerDefinition[] = RAINBOW_RUN_NPC_RACERS,
+  course?: RaceCourseDefinition,
 ): RaceCompetitionState {
   return {
     npcRacers: definitions.map((definition) => ({
       id: definition.id,
-      run: createRaceRunState(),
+      run: createRaceRunState(course),
       elapsedSeconds: 0,
       finishTimeSeconds: null,
     })),
@@ -115,7 +116,7 @@ function shouldNpcJump(
   definition: NpcRacerDefinition,
   course: RaceCourseDefinition,
 ): boolean {
-  if (!state.run.movement.grounded || state.run.movement.finished) {
+  if (course.surface === 'surf' || !state.run.movement.grounded || state.run.movement.finished) {
     return false;
   }
 

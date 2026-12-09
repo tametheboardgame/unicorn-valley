@@ -102,12 +102,13 @@ export class RacePlayerControlManager {
 
     const x = 116;
     const y = GAME_HEIGHT - 92;
+    const surf = Boolean(scene.children.getByName('surf-player-board'));
     const runBackground = createRacePlate(scene, x, y, 166, 105, 'purple', 34)
       .setName('race-run-button')
       .setScrollFactor(0)
       .setDepth(110);
     const runLabel = scene.add
-      .text(x, y - 9, 'Run  →', {
+      .text(x, y - 9, surf ? 'Surf  →' : 'Run  →', {
         color: '#fff8ed',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '26px',
@@ -118,7 +119,7 @@ export class RacePlayerControlManager {
       .setScrollFactor(0)
       .setDepth(111);
     const runHint = scene.add
-      .text(x, y + 25, 'Hold or → / D', {
+      .text(x, y + 25, surf ? 'Hold to surf' : 'Hold or → / D', {
         color: '#f0d9ff',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '13px',

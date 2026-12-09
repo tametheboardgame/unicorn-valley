@@ -1,6 +1,11 @@
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import {
+  STAR_DUNES_DASH_RACE_COURSE,
+  TIDE_POOL_SURF_RACE_COURSE,
+  MOONLIT_POINT_SURF_RACE_COURSE,
+} from './BeachCupCourses';
+import {
   BROOK_BRIDGE_RUN_RACE_COURSE,
   GLOWFERN_SPRINT_RACE_COURSE,
   GROTTO_GLOW_SPRINT_RACE_COURSE,
@@ -10,6 +15,7 @@ import {
   SHORELINE_SURGE_RACE_COURSE,
 } from './R65RaceCourses';
 import { RACE_COURSE_LENGTH } from './RaceMovement';
+import { isValidSurfTerrain, type SurfTerrainProfile } from './SurfWave';
 
 export { MOONCAP_TRAIL_RACE_COURSE, PETAL_PARADE_RACE_COURSE, SHORELINE_SURGE_RACE_COURSE };
 
@@ -44,6 +50,8 @@ export interface RaceCourseDefinition {
   id: string;
   name: string;
   length: number;
+  surface?: 'surf';
+  surfTerrain?: SurfTerrainProfile;
   obstacles: readonly RaceObstacleDefinition[];
   boostZones: readonly RaceBoostZoneDefinition[];
   collectables: readonly RaceCollectableDefinition[];
@@ -334,6 +342,9 @@ export const REGULAR_RACE_COURSES = [
   BROOK_BRIDGE_RUN_RACE_COURSE,
   MOSSY_HOLLOW_DASH_RACE_COURSE,
   GLOWFERN_SPRINT_RACE_COURSE,
+  STAR_DUNES_DASH_RACE_COURSE,
+  TIDE_POOL_SURF_RACE_COURSE,
+  MOONLIT_POINT_SURF_RACE_COURSE,
 ] as const satisfies readonly RaceCourseDefinition[];
 
 export const REGULAR_RACE_COURSE_IDS = REGULAR_RACE_COURSES.map(({ id }) => id);
@@ -380,6 +391,17 @@ export function validateRaceCourse(course: RaceCourseDefinition): string[] {
 
   if (!Number.isFinite(course.length) || course.length <= 0) {
     issues.push('Course length must be a positive finite number.');
+  }
+
+  if (course.surface === 'surf') {
+    if (!course.surfTerrain || !isValidSurfTerrain(course.surfTerrain)) {
+      issues.push('Surf courses require a valid continuous water surface.');
+    }
+    if (course.obstacles.length || course.boostZones.length) {
+      issues.push('Surf courses use waves and momentum, not land hurdles or boost pads.');
+    }
+  } else if (course.surfTerrain) {
+    issues.push('Land courses cannot declare a surf terrain.');
   }
 
   for (const obstacle of course.obstacles) {

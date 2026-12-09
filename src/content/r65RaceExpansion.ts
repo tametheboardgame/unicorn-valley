@@ -6,6 +6,44 @@ export const MOSSY_HOLLOW_DASH_RACE_ID = 'race-course:whispering-woods-mossy-hol
 export const GLOWFERN_SPRINT_RACE_ID = 'race-course:whispering-woods-glowfern-sprint' as const;
 export const SHORELINE_SURGE_RACE_ID = 'race-course:starlight-beach-shoreline-surge' as const;
 
+export const STAR_DUNES_DASH_RACE_ID = 'race-course:starlight-beach-star-dunes-dash' as const;
+export const TIDE_POOL_SURF_RACE_ID = 'race-course:starlight-beach-tide-pool-surf' as const;
+export const MOONLIT_POINT_SURF_RACE_ID = 'race-course:starlight-beach-moonlit-point-surf' as const;
+export const BEACH_CUP_TROPHY_ITEM_ID = 'item:starlight-beach-cup-trophy' as const;
+
+export const BEACH_ADDITIONAL_RACE_EVENTS = [
+  {
+    id: STAR_DUNES_DASH_RACE_ID,
+    title: 'Star Dunes Dash',
+    icon: '🐚',
+    finisherItemId: 'item:star-dunes-dash-finisher-ribbon',
+    podiumItemId: 'item:star-dunes-dash-podium-rosette',
+    discoveryId: 'discovery:star-dunes-dash-ribbons',
+    finisherRibbonId: 'ribbon:star-dunes-dash-finisher',
+    podiumRibbonId: 'ribbon:star-dunes-dash-podium',
+  },
+  {
+    id: TIDE_POOL_SURF_RACE_ID,
+    title: 'Tide Pool Surf',
+    icon: '🌊',
+    finisherItemId: 'item:tide-pool-surf-finisher-ribbon',
+    podiumItemId: 'item:tide-pool-surf-podium-rosette',
+    discoveryId: 'discovery:tide-pool-surf-ribbons',
+    finisherRibbonId: 'ribbon:tide-pool-surf-finisher',
+    podiumRibbonId: 'ribbon:tide-pool-surf-podium',
+  },
+  {
+    id: MOONLIT_POINT_SURF_RACE_ID,
+    title: 'Moonlit Point Surf',
+    icon: '🌙',
+    finisherItemId: 'item:moonlit-point-surf-finisher-ribbon',
+    podiumItemId: 'item:moonlit-point-surf-podium-rosette',
+    discoveryId: 'discovery:moonlit-point-surf-ribbons',
+    finisherRibbonId: 'ribbon:moonlit-point-surf-finisher',
+    podiumRibbonId: 'ribbon:moonlit-point-surf-podium',
+  },
+] as const;
+
 export const RIDER_TRAIL_EVENTS = {
   meadow: { id: 'rider-trial:meadow', title: 'Meadow Ribbon Trail' },
   crystal: { id: 'rider-trial:crystal', title: 'Crystal Lantern Trail' },
@@ -47,6 +85,32 @@ export const RAINBOW_CUP_DISCOVERY_ID = 'discovery:rainbow-cup-complete' as cons
 export const RAINBOW_CUP_COMPLETE_FLAG = 'flag:rainbow-cup-complete' as const;
 
 export const R65_RACE_EXPANSION_ITEMS = [
+  {
+    id: BEACH_CUP_TROPHY_ITEM_ID,
+    name: 'Starlight Beach Cup Sandcastle',
+    description:
+      'A miniature sandcastle sculpture for finishing first overall in the Starlight Beach Cup.',
+    category: 'collectable',
+    icon: '🏰',
+  },
+  ...BEACH_ADDITIONAL_RACE_EVENTS.flatMap((event) => [
+    {
+      id: event.finisherItemId,
+      name: `${event.title} Finisher Ribbon`,
+      description: `A seaside ribbon for finishing ${event.title}.`,
+      category: 'decoration' as const,
+      icon: event.icon,
+      discoveryId: event.discoveryId,
+    },
+    {
+      id: event.podiumItemId,
+      name: `${event.title} Podium Rosette`,
+      description: `A seaside rosette for reaching the ${event.title} podium.`,
+      category: 'decoration' as const,
+      icon: event.icon,
+      discoveryId: event.discoveryId,
+    },
+  ]),
   {
     id: MEADOW_CUP_TROPHY_ITEM_ID,
     name: 'Rainbow Meadow Cup Trophy',
@@ -199,6 +263,13 @@ export const R65_RACE_EXPANSION_ITEMS = [
 ] as const satisfies readonly ItemDefinition[];
 
 export const R65_RACE_EXPANSION_DISCOVERIES = [
+  ...BEACH_ADDITIONAL_RACE_EVENTS.map((event) => ({
+    id: event.discoveryId,
+    name: `${event.title} Ribbons`,
+    description: `Earn seaside keepsakes by racing ${event.title}.`,
+    icon: event.icon,
+    undiscoveredHint: 'Visit the Starlight Beach Cup after helping Skipper.',
+  })),
   {
     id: PETAL_PARADE_RIBBONS_DISCOVERY_ID,
     name: 'Petal Parade Ribbons',

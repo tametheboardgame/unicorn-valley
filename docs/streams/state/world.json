@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-12-08",
-  "note": "Beach #368 released at main 1f934a3 after green CI 48082152736 and immutable smoke 48091826407; Cloudflare deployment confirmed. Post-merge CI 48096683768 reported a recurrent Nova/Sunrise smoke deadline failure; address it in the bounded engineering baseline tidy-up before the next Cup. Next: RACE-WP3.2 Starlight Beach Cup, then Valley Grand Final. Wider tablet replay remains open."
+  "status": "in_progress",
+  "workPackage": "RACE-WP3.2",
+  "workPackagePath": "docs/work-packages/RACE-WP3.2-STARLIGHT-BEACH-CUP.md",
+  "branch": "agent/world-starlight-beach-cup",
+  "prNumber": 371,
+  "baseMainSha": "aa6574c74723bca49281b605c396090046ab878c",
+  "updatedOn": "2026-12-09",
+  "note": "Owner accepted and authorised release. Cumulative review, test impact, release unlock restoration, test corrections and racing ownership completed. Require exact-head Merge Gate and immutable candidate smoke before merge; then verify production and reconcile integration summary before Grand Final."
 }

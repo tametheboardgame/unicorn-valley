@@ -60,6 +60,10 @@ export class RaceMobileControlsManager {
   private readonly helpButton: HTMLButtonElement;
   private readonly runButton: HTMLButtonElement;
   private readonly jumpButton: HTMLButtonElement;
+  private readonly trickButton: HTMLButtonElement;
+  private readonly trickHint: HTMLSpanElement;
+  private readonly hint: HTMLParagraphElement;
+  private surfControls = false;
   private readonly leaveButton: HTMLButtonElement;
   private readonly pauseButton: HTMLButtonElement;
   private readonly resumeButton: HTMLButtonElement;
@@ -83,9 +87,9 @@ export class RaceMobileControlsManager {
     copy.className = 'race-mobile-copy';
     const heading = document.createElement('h2');
     heading.textContent = 'Race controls';
-    const hint = document.createElement('p');
-    hint.textContent = 'Hold RUN to race. Tap JUMP to clear obstacles.';
-    copy.append(heading, hint);
+    this.hint = document.createElement('p');
+    this.hint.textContent = 'Hold RUN to race. Tap JUMP to clear obstacles.';
+    copy.append(heading, this.hint);
 
     const controls = document.createElement('div');
     controls.className = 'race-mobile-control-grid';
@@ -116,6 +120,18 @@ export class RaceMobileControlsManager {
       this.jumpButton.addEventListener(eventName, () => this.releaseJump());
     }
 
+    this.trickButton = document.createElement('button');
+    this.trickButton.type = 'button';
+    this.trickButton.className = 'race-mobile-button race-mobile-trick';
+    this.trickButton.dataset.raceAction = 'trick';
+    this.trickButton.hidden = true;
+    const trickLabel = document.createElement('strong');
+    trickLabel.textContent = 'TRICK';
+    this.trickHint = document.createElement('span');
+    this.trickHint.textContent = 'Jump first';
+    this.trickButton.append(trickLabel, this.trickHint);
+    this.trickButton.addEventListener('click', () => this.pressTrick());
+
     this.helpButton = document.createElement('button');
     this.helpButton.type = 'button';
     this.helpButton.className = 'race-mobile-button race-mobile-help';
@@ -144,13 +160,14 @@ export class RaceMobileControlsManager {
     this.resumeButton.textContent = '▶ Resume';
     this.resumeButton.addEventListener('click', () => this.resumeRace());
 
-    for (const button of [this.runButton, this.jumpButton]) {
+    for (const button of [this.runButton, this.jumpButton, this.trickButton]) {
       button.addEventListener('contextmenu', (event) => event.preventDefault());
     }
 
     controls.append(
       this.runButton,
       this.jumpButton,
+      this.trickButton,
       this.helpButton,
       this.leaveButton,
       this.pauseButton,
@@ -212,6 +229,7 @@ export class RaceMobileControlsManager {
 
     this.setCanvasControlsEnabled(scene, !active && !inCeremony);
     if (active) {
+      this.syncSurfControls(scene);
       this.syncHelpLabel(scene);
     } else {
       this.releaseHeldControls();
@@ -253,6 +271,11 @@ export class RaceMobileControlsManager {
       'race-run-label',
       'race-run-hint',
       RUN_TOUCH_ZONE_NAME,
+      'surf-trick-plate',
+      'surf-trick-title',
+      'surf-trick-ready',
+      'surf-trick-count',
+      'surf-trick-target',
       'race-assistance-control',
       'race-canvas-back',
     ]) {
@@ -265,6 +288,7 @@ export class RaceMobileControlsManager {
     for (const object of [
       scene.children.getByName(RACE_JUMP_TARGET),
       scene.children.getByName(RUN_TOUCH_ZONE_NAME),
+      scene.children.getByName('surf-trick-target'),
       findNestedByName(scene.children.list, 'race-assistance-toggle'),
       scene.children.getByName('race-canvas-back'),
     ]) {
@@ -272,6 +296,41 @@ export class RaceMobileControlsManager {
         object.input.enabled = enabled;
       }
     }
+  }
+
+  private syncSurfControls(scene: Phaser.Scene): void {
+    const surf = Boolean(scene.children.getByName('surf-trick-target'));
+    if (surf !== this.surfControls) {
+      this.surfControls = surf;
+      this.root.classList.toggle('is-surf', surf);
+      this.trickButton.hidden = !surf;
+      this.runButton.innerHTML = surf
+        ? '<strong>SURF</strong><span>Hold to surf</span>'
+        : '<strong>RUN</strong><span>Hold to run</span>';
+      this.jumpButton.innerHTML = surf
+        ? '<strong>JUMP</strong><span>Catch some air</span>'
+        : '<strong>JUMP</strong><span>Clear the obstacle</span>';
+      this.hint.textContent = surf
+        ? 'Hold SURF to ride. Tap JUMP for air, then TRICK.'
+        : 'Hold RUN to race. Tap JUMP to clear obstacles.';
+    }
+    if (surf) {
+      const hint = scene.children.getByName('surf-trick-ready');
+      const count = scene.children.getByName('surf-trick-count');
+      const status = hint instanceof Phaser.GameObjects.Text ? hint.text : 'Jump first';
+      const landed = count instanceof Phaser.GameObjects.Text ? count.text : 'Tricks: 0';
+      const text = `${status} · ${landed.replace('Tricks: ', '')}`;
+      if (this.trickHint.textContent !== text) this.trickHint.textContent = text;
+      this.trickButton.classList.toggle('is-ready', status === 'Trick ready');
+    }
+  }
+
+  private pressTrick(): void {
+    if (this.pausedRaceScene) return;
+    const target = this.currentRaceScene()?.children.getByName('surf-trick-target');
+    if (!target) return;
+    void getVerticalSliceAudio().unlock();
+    target.emit('pointerdown');
   }
 
   private syncHelpLabel(scene: Phaser.Scene): void {

@@ -10,6 +10,9 @@ import {
   MOSSY_HOLLOW_DASH_RACE_ID,
   PETAL_PARADE_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
+  STAR_DUNES_DASH_RACE_ID,
+  TIDE_POOL_SURF_RACE_ID,
+  MOONLIT_POINT_SURF_RACE_ID,
 } from '../../content/r65RaceExpansion';
 
 interface RaceScenery {
@@ -22,7 +25,7 @@ interface RaceScenery {
   track: number;
   rim: number;
   accent: number;
-  landmark: 'canopy' | 'blossom' | 'crystal' | 'pine' | 'dune';
+  landmark: 'canopy' | 'blossom' | 'crystal' | 'pine' | 'dune' | 'ocean';
 }
 
 const MEADOW: RaceScenery = {
@@ -131,6 +134,42 @@ const COURSES: Readonly<Record<string, RaceScenery>> = {
     rim: 0xc6efce,
     accent: 0xb2f1db,
     landmark: 'pine',
+  },
+  [STAR_DUNES_DASH_RACE_ID]: {
+    sky: 0x8fdcf0,
+    haze: 0xfff5d8,
+    light: 0xffe5ab,
+    distant: 0xc8c69f,
+    near: 0xf2d5a0,
+    verge: 0xd8bc84,
+    track: 0xf1cf96,
+    rim: 0xffedc7,
+    accent: 0xace7df,
+    landmark: 'dune',
+  },
+  [TIDE_POOL_SURF_RACE_ID]: {
+    sky: 0x8fddf2,
+    haze: 0xe1ffff,
+    light: 0xffe6ad,
+    distant: 0x72bad4,
+    near: 0x63b8c6,
+    verge: 0x258ab0,
+    track: 0x4dc1cf,
+    rim: 0xb7f6ed,
+    accent: 0xdefcff,
+    landmark: 'ocean',
+  },
+  [MOONLIT_POINT_SURF_RACE_ID]: {
+    sky: 0x526a9b,
+    haze: 0xa4c8e5,
+    light: 0xf9e9c7,
+    distant: 0x537f9c,
+    near: 0x3f8ba5,
+    verge: 0x225880,
+    track: 0x368db4,
+    rim: 0xa9f5f4,
+    accent: 0xc7d9f7,
+    landmark: 'ocean',
   },
   [SHORELINE_SURGE_RACE_ID]: {
     sky: 0x8fdcf0,

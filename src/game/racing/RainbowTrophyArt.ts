@@ -124,3 +124,42 @@ export function createWoodsTrophy(
   art.fillStyle(0xfff0bf).fillCircle(8, -12, 3);
   return art;
 }
+
+/** A carved sandcastle, shared by the Beach hub pedestal and Cup ceremony. */
+export function createBeachTrophy(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  scale = 1,
+): Phaser.GameObjects.Graphics {
+  const art = scene.add.graphics({ x, y }).setScale(scale);
+  art.fillStyle(0x8d663f, 0.24).fillEllipse(0, 64, 164, 19);
+  art.fillStyle(0x98683f).fillRoundedRect(-82, 45, 164, 22, 8);
+  art.fillStyle(0xe6ba7c).fillRoundedRect(-78, 39, 156, 21, 8);
+  art.fillStyle(0xf5d99f).fillEllipse(0, 40, 156, 22);
+  art.fillStyle(0xb98350).fillRoundedRect(-54, -19, 108, 62, 5);
+  art.fillStyle(0xe7bd80).fillRect(-50, -16, 100, 56);
+  for (const cx of [-46, 0, 46]) {
+    const top = cx === 0 ? -76 : -48;
+    art.fillStyle(0xbb884e).fillRoundedRect(cx - 23, top, 46, 92 - (cx === 0 ? 0 : 28), 5);
+    art.fillStyle(0xf3d59e).fillRoundedRect(cx - 19, top + 3, 37, 87 - (cx === 0 ? 0 : 28), 4);
+    for (const dx of [-14, 0, 14]) {
+      art.fillStyle(0xe7bf85).fillRect(cx + dx - 5, top - 8, 10, 17);
+    }
+    art.fillStyle(0xa57547).fillRoundedRect(cx - 6, top + 21, 12, 21, 6);
+    art.fillStyle(0xcaa16b).fillRect(cx - 16, top + 51, 32, 3);
+  }
+  art.fillStyle(0x98683f).fillRoundedRect(-12, 13, 24, 30, 12);
+  art.fillStyle(0x795939).fillRoundedRect(-8, 18, 16, 25, 8);
+  art.lineStyle(3, 0x936e44).lineBetween(0, -84, 0, -111);
+  art.fillStyle(0x68bdc7).fillTriangle(2, -111, 34, -102, 2, -93);
+  for (const [sx, sy, colour] of [
+    [-63, 40, 0xffe9cf],
+    [64, 39, 0xf3a49c],
+    [27, 52, 0xfff0bd],
+  ]) {
+    art.fillStyle(colour).fillEllipse(sx, sy, 16, 10);
+    art.lineStyle(1, 0xb38b64, 0.7).lineBetween(sx, sy - 4, sx, sy + 4);
+  }
+  return art;
+}

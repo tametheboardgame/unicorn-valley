@@ -195,7 +195,11 @@ export function createRaceHud(
   };
 }
 
-export function addRaceJumpControl(scene: Phaser.Scene, onPress: (pressed: boolean) => void): void {
+export function addRaceJumpControl(
+  scene: Phaser.Scene,
+  onPress: (pressed: boolean) => void,
+  surf = false,
+): void {
   const x = GAME_WIDTH - 116;
   const y = GAME_HEIGHT - 92;
   const plate = createRacePlate(scene, x, y, 166, 105, 'gold', 34)
@@ -213,7 +217,7 @@ export function addRaceJumpControl(scene: Phaser.Scene, onPress: (pressed: boole
     .setName(RACE_JUMP_LABEL)
     .setScrollFactor(0)
     .setDepth(110);
-  createUiText(scene, x, y + 23, 'Tap or Space', {
+  createUiText(scene, x, y + 23, surf ? 'Catch some air' : 'Tap or Space', {
     fontSize: '14px',
     fontStyle: 'bold',
   })
