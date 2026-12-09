@@ -10,7 +10,11 @@ import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
 import { canBoardGrandFinalExpress } from './GrandFinalProgression';
 import { type GrandFinalRun, getGrandFinalStandings, GRAND_FINAL_LENGTH, grandFinalProgress } from './GrandFinalRun';
 
-export function applyGrandFinalResult(save: SaveGame, run: GrandFinalRun, policy: MiniGameSideEffectPolicy) {
+export function applyGrandFinalResult(
+  save: SaveGame,
+  run: GrandFinalRun,
+  policy: MiniGameSideEffectPolicy,
+): { place: number; awarded: boolean; save: SaveGame } | null {
   const player = run.racers.find((racer) => racer.id === 'player');
   if (
     policy !== 'world' ||
