@@ -83,6 +83,7 @@ export class GrandFinalExpressScene extends Phaser.Scene {
   private scenery: Phaser.GameObjects.Graphics | null = null;
   private status: Phaser.GameObjects.Text | null = null;
   private progress: Phaser.GameObjects.Rectangle | null = null;
+  private skipPlate: ReturnType<typeof createRacePlate> | null = null;
   private skipLabel: Phaser.GameObjects.Text | null = null;
   private skipTarget: Phaser.GameObjects.Rectangle | null = null;
   private canSkip = false;
@@ -173,7 +174,7 @@ export class GrandFinalExpressScene extends Phaser.Scene {
     this.add.rectangle(640, 591, 680, 13, 0x203f45).setDepth(4);
     this.progress = this.add.rectangle(300, 591, 1, 9, 0xf3c46e).setOrigin(0, 0.5).setDepth(5);
 
-    const skipPlate = createRacePlate(this, 880, 656, 260, 60, 'gold', 22).setDepth(4);
+    this.skipPlate = createRacePlate(this, 880, 656, 260, 60, 'gold', 22).setDepth(4);
     this.skipLabel = createUiText(this, 880, 656, 'Skip journey', {
       color: '#493053',
       fontStyle: 'bold',
@@ -191,7 +192,7 @@ export class GrandFinalExpressScene extends Phaser.Scene {
     ).setDepth(6);
     this.skipTarget.on('pointerup', () => void this.arrive());
     if (!this.canSkip) {
-      skipPlate.setVisible(false);
+      this.skipPlate.setVisible(false);
       this.skipLabel.setVisible(false);
       this.skipTarget.setVisible(false).disableInteractive();
     }
@@ -223,6 +224,7 @@ export class GrandFinalExpressScene extends Phaser.Scene {
       this.scenery = null;
       this.status = null;
       this.progress = null;
+      this.skipPlate = null;
       this.skipLabel = null;
       this.skipTarget = null;
     });
@@ -272,6 +274,7 @@ export class GrandFinalExpressScene extends Phaser.Scene {
         this.failed = true;
         this.canSkip = true;
         this.status?.setText('Could not save arrival. Retry or return to departure.');
+        this.skipPlate?.setVisible(true);
         this.skipLabel?.setText('Retry arrival').setVisible(true);
         this.skipTarget?.setVisible(true).setInteractive({ useHandCursor: true });
       }

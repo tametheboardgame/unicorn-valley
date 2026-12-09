@@ -7,6 +7,12 @@ import {
 import { itemRegistry } from '../../content/registries';
 import { createDefaultSave } from '../save/createDefaultSave';
 import type { SaveGame } from '../save/saveSchema';
+import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
+import {
+  applyGrandFinalJourneyArrival,
+  GRAND_FINAL_TRAIN_RIDDEN_FLAG,
+} from '../world/GrandFinalRailTravel';
+import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachLocation';
 import {
   applyGrandFinalInvitation,
   canBoardGrandFinalExpress,
@@ -119,5 +125,39 @@ describe('Grand Final qualification and Express entitlement', () => {
       ticketIssuedNow: false,
     });
     expect(canBoardGrandFinalExpress(save)).toBe(false);
+  });
+});
+
+describe('Grand Final Express arrival', () => {
+  it('requires the ticket and actual departure location in both directions', () => {
+    const save = qualifiedSave();
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    expect(applyGrandFinalJourneyArrival(save, 'outbound')).toBeNull();
+    const invited = applyGrandFinalInvitation(save, 'world').save;
+    expect(applyGrandFinalJourneyArrival(invited, 'return')).toBeNull();
+    const unqualified = qualifiedSave(events[0].courseId);
+    unqualified.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    unqualified.world.flags[GRAND_FINAL_INVITED_FLAG] = true;
+    unqualified.inventory.itemQuantities[GRAND_FINAL_EXPRESS_TICKET_ITEM_ID] = 1;
+    expect(applyGrandFinalJourneyArrival(unqualified, 'outbound')).toBeNull();
+  });
+
+  it('preserves records and ticket across both journeys and reload', () => {
+    const save = qualifiedSave();
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    const invited = applyGrandFinalInvitation(save, 'world').save;
+    const arrival = applyGrandFinalJourneyArrival(invited, 'outbound');
+    expect(arrival?.profile.currentLocationId).toBe(GRAND_FINAL_VENUE_LOCATION_ID);
+    expect(arrival?.world.flags[GRAND_FINAL_TRAIN_RIDDEN_FLAG]).toBe(true);
+    expect(arrival?.activities).toBe(invited.activities);
+    expect(invited.profile.currentLocationId).toBe(STARLIGHT_BEACH_LOCATION_ID);
+    if (!arrival) throw new Error('Expected a valid arrival');
+    expect(applyGrandFinalJourneyArrival(arrival, 'outbound')).toBeNull();
+    const reloaded: SaveGame = JSON.parse(JSON.stringify(arrival));
+    const returned = applyGrandFinalJourneyArrival(reloaded, 'return');
+    expect(returned?.profile.currentLocationId).toBe(STARLIGHT_BEACH_LOCATION_ID);
+    expect(returned?.inventory.itemQuantities[GRAND_FINAL_EXPRESS_TICKET_ITEM_ID]).toBe(1);
+    expect(returned?.activities).toEqual(invited.activities);
+    expect(reloaded.profile.currentLocationId).toBe(GRAND_FINAL_VENUE_LOCATION_ID);
   });
 });

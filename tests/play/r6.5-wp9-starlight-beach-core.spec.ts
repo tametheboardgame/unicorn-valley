@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import {
+  GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
   MOONLIT_POINT_SURF_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
   STAR_DUNES_DASH_RACE_ID,
@@ -12,8 +13,15 @@ import {
   STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID,
 } from '../../src/content/r65StarlightBeach';
 import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
+import { getRiderTrailKey, RACE_HUB_CUPS } from '../../src/game/racing/RaceHubCups';
+import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import {
+  GRAND_FINAL_PLATFORM_BOARD_POINT,
+  GRAND_FINAL_VENUE_LAYOUT,
+  GRAND_FINAL_VENUE_LOCATION_ID,
+} from '../../src/game/world/GrandFinalLocation';
 import {
   BEACH_COAST,
   BEACH_CUP_DOOR,
@@ -1132,4 +1140,85 @@ test.describe('Beach Cup tablet surf controls', () => {
     await deck.locator('[data-race-action="pause"]').tap();
     await expect(trick).toBeHidden();
   });
+});
+
+test('Grand Final Express grants a return ticket and preserves both travel checkpoints', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const beach = 'StarlightBeachScene';
+  const express = 'GrandFinalExpressScene';
+  const venue = 'GrandFinalVenueScene';
+  let save = createDefaultSave();
+  save.profile.name = 'Grand Final traveller';
+  save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+  for (const cup of Object.values(RACE_HUB_CUPS)) {
+    for (const courseId of cup.courseIds) {
+      const trail = getRiderTrailKey(courseId);
+      if (trail) {
+        save = recordCupTrail(save, trail, 0).save;
+      } else {
+        save.activities.racesById[courseId] = { bestTimeMs: 20_000, ribbonIds: [] };
+      }
+    }
+  }
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  const objects = async (scene: string) =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === scene)?.objects ?? [];
+  const interactAt = async (scene: string, point: { x: number; y: number }, label: string) => {
+    await movePlayer(page, scene, point.x, point.y);
+    await expect
+      .poll(
+        async () =>
+          (await objects(scene)).find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+        { timeout: 12_000 },
+      )
+      .toBe(label);
+    await page.keyboard.press('KeyE', { delay: 120 });
+  };
+  const readTravel = () =>
+    page.evaluate(
+      ({ key, ticket }) => {
+        const stored = JSON.parse(localStorage.getItem(key) ?? '{}');
+        return {
+          location: stored.profile?.currentLocationId,
+          tickets: stored.inventory?.itemQuantities?.[ticket] ?? 0,
+          activities: stored.activities,
+        };
+      },
+      { key: SAVE_STORAGE_KEY, ticket: GRAND_FINAL_EXPRESS_TICKET_ITEM_ID },
+    );
+
+  await waitForNamedObject(page, beach, 'grand-final-express-train');
+  expect(
+    (await objects(beach)).find(({ name }) => name === 'beach-departures-service')?.text,
+  ).toContain('GRAND FINAL EXPRESS');
+  const departure = await readTravel();
+  expect(departure).toMatchObject({ location: STARLIGHT_BEACH_LOCATION_ID, tickets: 1 });
+  await interactAt(beach, GRAND_FINAL_PLATFORM_BOARD_POINT, 'Grand Final Express');
+  await waitForNamedObject(page, express, 'grand-final-train-status');
+  expect(await readTravel()).toEqual(departure);
+  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  expect(await readTravel()).toEqual({
+    ...departure,
+    location: GRAND_FINAL_VENUE_LOCATION_ID,
+  });
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  await interactAt(venue, GRAND_FINAL_VENUE_LAYOUT.returnTrain, 'Return Express');
+  await waitForNamedObject(page, express, 'grand-final-train-skip');
+  await clickNamedObject(page, express, 'grand-final-train-skip');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  expect(await readTravel()).toEqual(departure);
 });

@@ -8,5 +8,5 @@
   "prNumber": 374,
   "baseMainSha": "3005b936f86a2530f8c211b2dc71c8221aecf496",
   "updatedOn": "2026-12-09",
-  "note": "First railway and festival venue pass on draft PR #374; qualification/ticket and station entitlement, lazy train scene, saved arrival/return and Continue mapping. Hosted checks and owner playtest required; triathlon start gate is informational until actual race integration. Next invitation/journal, validation and kart prototype."
+  "note": "Draft #374: first station, animated Express and walkable venue pass deployed; exact formatter remediation applied and train arrival/Continue/return tests added. Hosted verification pending. Next resolve actual validation findings, invitation/journal and railway playtest, then kart prototype."
 }
