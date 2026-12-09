@@ -116,7 +116,7 @@ function kart(g: Phaser.GameObjects.Graphics, x: number, y: number, colour: numb
 
 function drawGrandChampionMonument(scene: Phaser.Scene): void {
   const { x, y } = L.trophy;
-  const g = scene.add.graphics({ x, y }).setDepth(worldDepthForY(y + 92));
+  const g = scene.add.graphics({ x, y: y - 92 }).setDepth(worldDepthForY(y + 92));
   g.setName('grand-final-trophy-display');
   g.fillStyle(0x4c6655, 0.2).fillEllipse(10, 87, 324, 67);
   g.fillStyle(0x8c796d).fillRoundedRect(-144, 18, 288, 166, 36);
@@ -160,7 +160,7 @@ function drawGrandChampionMonument(scene: Phaser.Scene): void {
     g.fillStyle(0xffe9a7).fillTriangle(sx - 8, sy, sx + 8, sy, sx, sy - 14);
     g.fillTriangle(sx - 8, sy, sx + 8, sy, sx, sy + 14);
   }
-  createUiText(scene, x, y + 89, 'GRAND CHAMPION', {
+  createUiText(scene, x, y - 3, 'GRAND CHAMPION', {
     color: '#fff1c9', fontSize: '15px', fontStyle: 'bold',
   }).setOrigin(0.5).setDepth(g.depth + 0.1);
 }
@@ -213,7 +213,14 @@ export function createGrandFinalVillageArt(scene: Phaser.Scene): void {
   for (const [i, colour] of [0xd99dc6, 0x81c6d2, 0xe4ba6a].entries()) {
     kart(showroom, 1430 + i * 130, 577, colour);
   }
-  sign(scene, 1560, 655, 'VIEW ONLY · WIN TO UNLOCK', 350, worldDepthForY(655), 0x456c78);
+  for (const [i, name] of ['Blossom', 'Crystal', 'Golden'].entries()) {
+    createUiText(scene, 1430 + i * 130, 632, name, {
+      color: '#514264',
+      fontSize: '15px',
+      fontStyle: 'bold',
+    }).setOrigin(0.5).setDepth(worldDepthForY(632));
+  }
+  sign(scene, 1560, 659, 'VIEW ONLY · WIN TO UNLOCK', 350, worldDepthForY(659), 0x456c78);
   drawGrandChampionMonument(scene);
 
   // The north stadium is a landmark, with terraces and a tall central triumphal entrance.
@@ -255,7 +262,7 @@ export function createGrandFinalVillageArt(scene: Phaser.Scene): void {
     floor.fillStyle(0x6f6666).fillRoundedRect(x, 1396, 22, 102, 3);
   }
   floor.fillStyle(0xc7c9c6).fillRect(0, 1410, L.width, 9).fillRect(0, 1480, L.width, 9);
-  createGrandFinalTrain(scene, 960, 1450).setScale(1.65).setDepth(worldDepthForY(1435));
+  createGrandFinalTrain(scene, 960, 1500).setScale(1.35).setDepth(worldDepthForY(1495));
   sign(scene, 960, 1240, 'Grand Final Station · Platform 1', 448, worldDepthForY(1240));
   createUiText(scene, 960, 1290, 'RETURN EXPRESS  →  STARLIGHT BEACH', {
     color: '#4c5167', fontSize: '19px', fontStyle: 'bold',
@@ -270,8 +277,8 @@ export function createGrandFinalVillageArt(scene: Phaser.Scene): void {
 type Visitor = { id: string; name: string; position: MapPoint; appearance: UnicornAppearance; line: string; accent: number; residentId?: string };
 
 const visitingChampions: readonly Visitor[] = [
-  { id: 'aurora', name: 'Aurora', position: { x: 605, y: 310 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'peach', maneColour: 'rose', tailColour: 'rose', marking: 'heart', accessory: 'ribbon' }, line: 'I travelled from the Blossom Highlands after winning my mountain Cup. The Valley is beautiful!', accent: 0xec9abf },
-  { id: 'glimmer', name: 'Glimmer', position: { x: 1320, y: 305 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'lavender', maneColour: 'ice', tailColour: 'ice', hornStyle: 'crystal', marking: 'sparkles' }, line: 'I won the Snowbell Cup. Now I must learn how to surf!', accent: 0x82c7db },
+  { id: 'aurora', name: 'Aurora', position: { x: 465, y: 278 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'peach', maneColour: 'rose', tailColour: 'rose', marking: 'heart', accessory: 'ribbon' }, line: 'I travelled from the Blossom Highlands after winning my mountain Cup. The Valley is beautiful!', accent: 0xec9abf },
+  { id: 'glimmer', name: 'Glimmer', position: { x: 1450, y: 278 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'lavender', maneColour: 'ice', tailColour: 'ice', hornStyle: 'crystal', marking: 'sparkles' }, line: 'I won the Snowbell Cup. Now I must learn how to surf!', accent: 0x82c7db },
   { id: 'thistle', name: 'Thistle', position: { x: 600, y: 1080 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'mint', maneColour: 'midnight', tailColour: 'midnight', hornStyle: 'moon', accessory: 'scarf' }, line: 'I came from the Emerald Hills Cup. My friends are cheering for every racer.', accent: 0xa6cf8a },
   { id: 'sunburst', name: 'Sunburst', position: { x: 1310, y: 1090 }, appearance: { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'buttercup', maneColour: 'coral', tailColour: 'coral', maneStyle: 'crest', accessory: 'bell' }, line: 'I won the Golden Sands Cup. I cannot wait for the Grand Prix!', accent: 0xecc77f },
 ];
@@ -333,7 +340,7 @@ export function createGrandFinalVillageTargets(scene: Phaser.Scene): Interaction
     { id: 'showroom', label: 'Unicart Showroom', point: L.showroom, text: 'Look at the Blossom, Crystal and Golden Racer displays! Win the Valley Grand Final to earn your own Unicart. Customisation and driving will unlock with the champion reward in a future pass.' },
     { id: 'cafe', label: 'Victory Cafe', point: L.cafe, text: 'Meet visiting racers and enjoy the festival. Today the cafe is celebrating all Cup finalists.' },
     { id: 'athletes', label: 'Athletes Clubhouse', point: L.athletes, text: 'A meeting place for champions from around the world. Gallop, surf and kart racing await at the stadium!' },
-    { id: 'trophy', label: 'Grand Champion Trophy', point: { x: 960, y: 860 }, text: 'The ultimate prize, forged in gold and crystal with the colours of all four Cups. Only the Grand Final winner can earn it.' },
+    { id: 'trophy', label: 'Grand Champion Trophy', point: L.trophyApproach, text: 'The ultimate prize, forged in gold and crystal with the colours of all four Cups. Only the Grand Final winner can earn it.' },
   ];
   for (const place of places) {
     targets.push({
