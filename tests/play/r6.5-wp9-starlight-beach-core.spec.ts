@@ -653,7 +653,9 @@ test('Beach Cup physical board, host and Star Dunes race preserve standings and 
   const hosts = (await objects()).filter(({ name }) => name === 'beach-cup-hub:host');
   expect(hosts).toHaveLength(1);
   expect(hosts[0].displayHeight).toBe(116);
-  const boardCollider = (await objects()).find(({ name }) => name === 'beach-cup-hub:records-board');
+  const boardCollider = (await objects()).find(
+    ({ name }) => name === 'beach-cup-hub:records-board',
+  );
   expect(boardCollider?.visible).toBe(false);
   expect(boardCollider?.displayWidth).toBe(216);
   const board = (await objects()).find(({ name }) => name === 'r6.5-wp12-race-entry:beach-cup');

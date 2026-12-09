@@ -83,7 +83,6 @@
     "tests/play/r6.5-wp5-glade-cottage-depth.spec.ts",
     "tests/play/r6.5-wp6-meadow-run-depth.spec.ts",
     "tests/play/r6.5-wp7-crystal-brook-depth.spec.ts",
-    "tests/play/r6.5-wp8-whispering-woods-depth.spec.ts",
-    "tests/play/r6.5-wp9-starlight-beach-core.spec.ts"
+    "tests/play/r6.5-wp8-whispering-woods-depth.spec.ts"
   ]
 }
