@@ -1,0 +1,11 @@
+# Disposable Grand Final Express owner playtest
+
+DO NOT MERGE this branch. It is a temporary fixture based on RACE-WP3.3 draft PR #374, not a separate product implementation.
+
+Open the deployed preview at `/?scene=grand-final-playtest` to initialise a fresh isolated playtest save and begin beside Moonlit Point Surf. Add `&reset=1` to deliberately start the playtest again. Subsequent ordinary visits show the title screen/Continue, retaining travel progress.
+
+The save contains genuine canonical records for fifteen qualifying events and the first three Cup trophies. Three Beach event wins give a secure points lead, so the final event can exercise the real podium and ticket award even if the player does not finish first. Moonlit Point Surf has no seeded result. Skipper's completed quest and route flag are in the fixture; no production gates are bypassed. The Grand Final ticket and Beach trophy are absent until the real race awards them.
+
+The preview branch uses a different storage key, including backup and schema checkpoint prefixes. The fixture, boot entry and storage change must never be merged. The proper ticket presentation lives on the product branch. No live release or production save changes are authorised.
+
+Second owner preview: championship village and rear-facing carriage. Product base `2cc470d720afbd6262bca4f29c87ef8ecf6074f8`. The original final-race fixture is preserved without modification. This branch is disposable and must never be merged.
