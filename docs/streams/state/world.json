@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "unclaimed",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
+  "status": "in_progress",
+  "workPackage": "RACE-WP3.3",
+  "workPackagePath": "docs/work-packages/RACE-WP3.3-VALLEY-GRAND-FINAL.md",
+  "branch": "agent/world-valley-grand-final",
+  "prNumber": 374,
+  "baseMainSha": "3005b936f86a2530f8c211b2dc71c8221aecf496",
   "updatedOn": "2026-12-09",
-  "note": "Beach Cup PR #371 merged at 89632d03af53b692d4543d868af57cd18592f05d after exact-head CI 48273883960 attempt 2 and candidate smoke 48273855646 passed. Production deployment confirmed; main smoke and CI still running at handoff. Next bounded package RACE-WP3.3 Valley Grand Final."
+  "note": "Owner-approved #373. First qualification/ticket code and unit contracts committed; draft hosted validation required. Next station activation, invitation, scenic train, venue checkpoint and return. Independent kart preview before triathlon integration."
 }
