@@ -25,9 +25,13 @@ export function getGrandFinalJourney(direction: GrandFinalTravelDirection) {
 }
 
 /** Only a completed journey changes the saved location. No ticket is consumed. */
-export function applyGrandFinalJourneyArrival(save: SaveGame, direction: GrandFinalTravelDirection): SaveGame | null {
+export function applyGrandFinalJourneyArrival(
+  save: SaveGame,
+  direction: GrandFinalTravelDirection,
+): SaveGame | null {
   const journey = getGrandFinalJourney(direction);
-  if (!canBoardGrandFinalExpress(save) || save.profile.currentLocationId !== journey.origin) return null;
+  if (!canBoardGrandFinalExpress(save) || save.profile.currentLocationId !== journey.origin)
+    return null;
   return {
     ...save,
     profile: { ...save.profile, currentLocationId: journey.destination },

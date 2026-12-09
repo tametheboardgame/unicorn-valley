@@ -14,9 +14,22 @@ import { createRacePlate } from '../racing/RaceInterface';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
-import { GRAND_FINAL_STATION_RETURN_POINT, GRAND_FINAL_VENUE_LAYOUT, GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
-import { createGrandFinalRacerTargets, createGrandFinalTrain, drawGrandFinalWindow } from '../world/GrandFinalRailArt';
-import { applyGrandFinalJourneyArrival, getGrandFinalJourney, GRAND_FINAL_TRAIN_RIDDEN_FLAG, type GrandFinalTravelDirection } from '../world/GrandFinalRailTravel';
+import {
+  GRAND_FINAL_STATION_RETURN_POINT,
+  GRAND_FINAL_VENUE_LAYOUT,
+  GRAND_FINAL_VENUE_LOCATION_ID,
+} from '../world/GrandFinalLocation';
+import {
+  createGrandFinalRacerTargets,
+  createGrandFinalTrain,
+  drawGrandFinalWindow,
+} from '../world/GrandFinalRailArt';
+import {
+  applyGrandFinalJourneyArrival,
+  getGrandFinalJourney,
+  GRAND_FINAL_TRAIN_RIDDEN_FLAG,
+  type GrandFinalTravelDirection,
+} from '../world/GrandFinalRailTravel';
 import { setStarlightBeachPlayerSpawn } from '../world/StarlightBeachLocation';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { defineSceneContract } from './SceneCompositionContract';
@@ -95,7 +108,8 @@ export class GrandFinalExpressScene extends Phaser.Scene {
       return;
     }
     this.reducedMotion = isReducedMotionEnabled();
-    this.canSkip = this.reducedMotion || loaded.save.world.flags[GRAND_FINAL_TRAIN_RIDDEN_FLAG] === true;
+    this.canSkip =
+      this.reducedMotion || loaded.save.world.flags[GRAND_FINAL_TRAIN_RIDDEN_FLAG] === true;
     const scope = bindSceneLifecycle(this.events);
     const audio = getVerticalSliceAudio();
     audio.enterScene(AUDIO_KEY);
@@ -118,21 +132,63 @@ export class GrandFinalExpressScene extends Phaser.Scene {
       interior.lineStyle(3, 0xcdb2bd).strokeRoundedRect(x - 97, 420, 194, 101, 16);
       interior.fillStyle(0xd8c1a1).fillRoundedRect(x - 122, 528, 244, 24, 8);
     }
-    createUnicornAppearanceTexture(this, 'grand-final-train-player', parseUnicornAppearance(loaded.save.profile.appearance));
-    const riders = [{ name: loaded.save.profile.name ?? 'You', texture: 'grand-final-train-player' }, ...RAINBOW_RUN_NPC_RACERS.map((racer) => ({ name: racer.name, texture: ensurePaintedRacerFrames(this, racer.id) }))];
+    createUnicornAppearanceTexture(
+      this,
+      'grand-final-train-player',
+      parseUnicornAppearance(loaded.save.profile.appearance),
+    );
+    const riders = [
+      { name: loaded.save.profile.name ?? 'You', texture: 'grand-final-train-player' },
+      ...RAINBOW_RUN_NPC_RACERS.map((racer) => ({
+        name: racer.name,
+        texture: ensurePaintedRacerFrames(this, racer.id),
+      })),
+    ];
     riders.forEach((rider, index) => {
       const x = [200, 490, 790, 1080][index];
-      this.add.sprite(x, 521, rider.texture).setDisplaySize(150, 122).setOrigin(0.5, 0.82).setDepth(3);
-      createUiText(this, x, 559, rider.name, { color: '#fff0cf', fontSize: '18px', fontStyle: 'bold' }).setOrigin(0.5).setDepth(3);
+      this.add
+        .sprite(x, 521, rider.texture)
+        .setDisplaySize(150, 122)
+        .setOrigin(0.5, 0.82)
+        .setDepth(3);
+      createUiText(this, x, 559, rider.name, {
+        color: '#fff0cf',
+        fontSize: '18px',
+        fontStyle: 'bold',
+      })
+        .setOrigin(0.5)
+        .setDepth(3);
     });
-    createUiText(this, 640, 44, 'Grand Final Express', { color: '#fff2ce', fontSize: '37px', fontStyle: 'bold' }).setOrigin(0.5).setDepth(4);
-    this.status = createUiText(this, 640, 91, '', { color: '#ffedcf', fontSize: '21px' }).setOrigin(0.5).setDepth(4).setName('grand-final-train-status');
+    createUiText(this, 640, 44, 'Grand Final Express', {
+      color: '#fff2ce',
+      fontSize: '37px',
+      fontStyle: 'bold',
+    })
+      .setOrigin(0.5)
+      .setDepth(4);
+    this.status = createUiText(this, 640, 91, '', { color: '#ffedcf', fontSize: '21px' })
+      .setOrigin(0.5)
+      .setDepth(4)
+      .setName('grand-final-train-status');
     this.add.rectangle(640, 591, 680, 13, 0x203f45).setDepth(4);
     this.progress = this.add.rectangle(300, 591, 1, 9, 0xf3c46e).setOrigin(0, 0.5).setDepth(5);
 
     const skipPlate = createRacePlate(this, 880, 656, 260, 60, 'gold', 22).setDepth(4);
-    this.skipLabel = createUiText(this, 880, 656, 'Skip journey', { color: '#493053', fontStyle: 'bold', fontSize: '22px' }).setOrigin(0.5).setDepth(5);
-    this.skipTarget = createUiActionHitTarget(this, 880, 656, 260, 60, 'grand-final-train-skip').setDepth(6);
+    this.skipLabel = createUiText(this, 880, 656, 'Skip journey', {
+      color: '#493053',
+      fontStyle: 'bold',
+      fontSize: '22px',
+    })
+      .setOrigin(0.5)
+      .setDepth(5);
+    this.skipTarget = createUiActionHitTarget(
+      this,
+      880,
+      656,
+      260,
+      60,
+      'grand-final-train-skip',
+    ).setDepth(6);
     this.skipTarget.on('pointerup', () => void this.arrive());
     if (!this.canSkip) {
       skipPlate.setVisible(false);
@@ -140,11 +196,21 @@ export class GrandFinalExpressScene extends Phaser.Scene {
       this.skipTarget.setVisible(false).disableInteractive();
     }
     createRacePlate(this, 400, 656, 260, 60, 'plum', 22).setDepth(4);
-    createUiText(this, 400, 656, 'Return to departure', { color: '#fff4d9', fontStyle: 'bold', fontSize: '20px' }).setOrigin(0.5).setDepth(5);
-    createUiActionHitTarget(this, 400, 656, 260, 60, 'grand-final-train-cancel').setDepth(6).on('pointerup', () => void this.cancelJourney());
+    createUiText(this, 400, 656, 'Return to departure', {
+      color: '#fff4d9',
+      fontStyle: 'bold',
+      fontSize: '20px',
+    })
+      .setOrigin(0.5)
+      .setDepth(5);
+    createUiActionHitTarget(this, 400, 656, 260, 60, 'grand-final-train-cancel')
+      .setDepth(6)
+      .on('pointerup', () => void this.cancelJourney());
     const keyboard = this.input.keyboard;
     if (keyboard) {
-      const enter = () => { if (this.canSkip || this.failed) void this.arrive(); };
+      const enter = () => {
+        if (this.canSkip || this.failed) void this.arrive();
+      };
       const back = () => void this.cancelJourney();
       keyboard.on('keydown-ENTER', enter);
       keyboard.on('keydown-ESC', back);
@@ -173,9 +239,14 @@ export class GrandFinalExpressScene extends Phaser.Scene {
   private paintJourney(): void {
     const index = Math.min(3, Math.floor(this.elapsed / (JOURNEY_MS / 4)));
     const region = this.direction === 'outbound' ? index : 3 - index;
-    if (this.scenery) drawGrandFinalWindow(this.scenery, region, this.reducedMotion ? 0 : this.elapsed * 0.09);
-    this.status?.setText(REGION_NAMES[region] + '  ·  ' + (this.direction === 'outbound' ? 'To the Grand Final' : 'To Starlight Station'));
-    this.progress?.setDisplaySize(Math.max(1, 680 * this.elapsed / JOURNEY_MS), 9);
+    if (this.scenery)
+      drawGrandFinalWindow(this.scenery, region, this.reducedMotion ? 0 : this.elapsed * 0.09);
+    this.status?.setText(
+      REGION_NAMES[region] +
+        '  ·  ' +
+        (this.direction === 'outbound' ? 'To the Grand Final' : 'To Starlight Station'),
+    );
+    this.progress?.setDisplaySize(Math.max(1, (680 * this.elapsed) / JOURNEY_MS), 9);
   }
 
   private async arrive(): Promise<void> {
@@ -188,8 +259,12 @@ export class GrandFinalExpressScene extends Phaser.Scene {
       if (!this.scene.isActive()) return;
       const service = getBrowserSaveService();
       const loaded = service.loadWithResult({ repairStorage: false });
-      const next = loaded.status === 'loaded' ? applyGrandFinalJourneyArrival(loaded.save, this.direction) : null;
-      if (!next || service.saveWithResult(next).status !== 'saved') throw new Error('Arrival could not be saved');
+      const next =
+        loaded.status === 'loaded'
+          ? applyGrandFinalJourneyArrival(loaded.save, this.direction)
+          : null;
+      if (!next || service.saveWithResult(next).status !== 'saved')
+        throw new Error('Arrival could not be saved');
       if (journey.destinationScene === 'StarlightBeachScene') prepareBeachReturn();
       this.scene.start(journey.destinationScene);
     } catch {
@@ -215,7 +290,8 @@ export class GrandFinalExpressScene extends Phaser.Scene {
       if (journey.originScene === 'StarlightBeachScene') prepareBeachReturn();
       this.scene.start(journey.originScene);
     } catch {
-      if (this.scene.isActive()) this.status?.setText('Could not reopen the departure station. Try again.');
+      if (this.scene.isActive())
+        this.status?.setText('Could not reopen the departure station. Try again.');
     } finally {
       this.transitioning = false;
     }
@@ -237,7 +313,11 @@ export class GrandFinalVenueScene extends Phaser.Scene {
   public create(): void {
     this.leaving = false;
     const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
-    if (loaded.status !== 'loaded' || !canBoardGrandFinalExpress(loaded.save) || loaded.save.profile.currentLocationId !== GRAND_FINAL_VENUE_LOCATION_ID) {
+    if (
+      loaded.status !== 'loaded' ||
+      !canBoardGrandFinalExpress(loaded.save) ||
+      loaded.save.profile.currentLocationId !== GRAND_FINAL_VENUE_LOCATION_ID
+    ) {
       this.scene.start('TitleScene');
       return;
     }
@@ -270,7 +350,15 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     audio.enterScene(AUDIO_KEY);
     scope.own(() => audio.leaveScene(AUDIO_KEY));
     getSceneInteractionRegistry(this).replaceOwnerTargets(VENUE_OWNER, [
-      ...createGrandFinalRacerTargets(this, [{ x: 300, y: 384 }, { x: 980, y: 380 }, { x: 1050, y: 552 }], 'venue'),
+      ...createGrandFinalRacerTargets(
+        this,
+        [
+          { x: 300, y: 384 },
+          { x: 980, y: 380 },
+          { x: 1050, y: 552 },
+        ],
+        'venue',
+      ),
       {
         id: 'interaction:grand-final-return-train',
         label: 'Return Express',
@@ -289,7 +377,13 @@ export class GrandFinalVenueScene extends Phaser.Scene {
         position: GRAND_FINAL_VENUE_LAYOUT.startGate,
         interactionRadius: 95,
         priority: 30,
-        result: { type: 'callback', activate: () => getWorldFeedbackPresenter(this).showGuidance('The triathlon course is being prepared. Gallop, surf and race a kart in the Grand Final!') },
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldFeedbackPresenter(this).showGuidance(
+              'The triathlon course is being prepared. Gallop, surf and race a kart in the Grand Final!',
+            ),
+        },
       },
     ]);
   }
@@ -313,12 +407,24 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     for (let x = 64; x < 1216; x += 48) {
       const y = 168 + ((x / 48) % 2) * 22;
       floor.fillStyle(0x8b6868).fillRoundedRect(x, y, 41, 31, 4);
-      floor.fillStyle([0xe5a8bf, 0x9bcee0, 0xa9d3a1, 0xf1d690][Math.floor(x / 48) % 4]).fillCircle(x + 20, y + 1, 11);
+      floor
+        .fillStyle([0xe5a8bf, 0x9bcee0, 0xa9d3a1, 0xf1d690][Math.floor(x / 48) % 4])
+        .fillCircle(x + 20, y + 1, 11);
     }
     floor.fillStyle(0x6b577c).fillRoundedRect(446, 225, 388, 74, 18);
     floor.lineStyle(5, 0xf7deac).strokeRoundedRect(446, 225, 388, 74, 18);
-    floor.fillStyle(0x957794).fillRoundedRect(453, 278, 27, 74, 8).fillRoundedRect(800, 278, 27, 74, 8);
-    createUiText(this, 640, 259, 'VALLEY GRAND FINAL', { color: '#fff2d2', fontSize: '29px', fontStyle: 'bold' }).setOrigin(0.5).setName('grand-final-start-gate').setDepth(8);
+    floor
+      .fillStyle(0x957794)
+      .fillRoundedRect(453, 278, 27, 74, 8)
+      .fillRoundedRect(800, 278, 27, 74, 8);
+    createUiText(this, 640, 259, 'VALLEY GRAND FINAL', {
+      color: '#fff2d2',
+      fontSize: '29px',
+      fontStyle: 'bold',
+    })
+      .setOrigin(0.5)
+      .setName('grand-final-start-gate')
+      .setDepth(8);
     for (let x = 84; x < 1196; x += 80) {
       floor.fillStyle(0xe8adbe).fillTriangle(x, 225, x + 35, 225, x + 17, 252);
       floor.fillStyle(0xe9c77f).fillTriangle(x + 38, 225, x + 72, 225, x + 55, 252);
@@ -334,9 +440,22 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     for (const [index, color] of [0xf1a5bf, 0xa4c5e7, 0xa0c58d, 0xeed099].entries()) {
       cup.fillStyle(color).fillCircle(612 + index * 18, 427, 7);
     }
-    createUiText(this, 640, 497, 'Grand Champion', { color: '#533c4b', fontSize: '15px', fontStyle: 'bold' }).setOrigin(0.5).setDepth(9);
+    createUiText(this, 640, 497, 'Grand Champion', {
+      color: '#533c4b',
+      fontSize: '15px',
+      fontStyle: 'bold',
+    })
+      .setOrigin(0.5)
+      .setDepth(9);
     floor.fillStyle(0x527c79).fillRoundedRect(101, 572, 208, 80, 16);
-    createUiText(this, 205, 611, '← Return Express', { color: '#fff0cf', fontSize: '20px', fontStyle: 'bold' }).setOrigin(0.5).setDepth(8).setName('grand-final-return-sign');
+    createUiText(this, 205, 611, '← Return Express', {
+      color: '#fff0cf',
+      fontSize: '20px',
+      fontStyle: 'bold',
+    })
+      .setOrigin(0.5)
+      .setDepth(8)
+      .setName('grand-final-return-sign');
   }
 
   private async boardReturn(): Promise<void> {
@@ -344,9 +463,11 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     this.leaving = true;
     try {
       await ensureSceneRegistered(this.game, 'GrandFinalExpressScene');
-      if (this.scene.isActive()) this.scene.start('GrandFinalExpressScene', { direction: 'return' });
+      if (this.scene.isActive())
+        this.scene.start('GrandFinalExpressScene', { direction: 'return' });
     } catch {
-      if (this.scene.isActive()) getWorldFeedbackPresenter(this).showGuidance('The return train could not open. Try again.');
+      if (this.scene.isActive())
+        getWorldFeedbackPresenter(this).showGuidance('The return train could not open. Try again.');
     } finally {
       this.leaving = false;
     }

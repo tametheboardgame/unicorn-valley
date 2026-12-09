@@ -13,7 +13,12 @@ const TEAL = 0x356c70;
 const CREAM = 0xf9e4b9;
 const GOLD = 0xe8b766;
 
-export function createGrandFinalTrain(scene: Phaser.Scene, x: number, y: number, animate = false): Phaser.GameObjects.Container {
+export function createGrandFinalTrain(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  animate = false,
+): Phaser.GameObjects.Container {
   const art = scene.add.graphics();
   art.fillStyle(0x28464a, 0.2).fillEllipse(0, 0, 800, 30);
   for (const offset of [-388, -132]) {
@@ -57,7 +62,10 @@ export function createGrandFinalTrain(scene: Phaser.Scene, x: number, y: number,
     color: '#fff0c6',
     fontStyle: 'bold',
   }).setOrigin(0.5);
-  const train = scene.add.container(x, y, [art, name, headboard]).setName('grand-final-express-train').setDepth(5);
+  const train = scene.add
+    .container(x, y, [art, name, headboard])
+    .setName('grand-final-express-train')
+    .setDepth(5);
   if (animate && !isReducedMotionEnabled()) {
     train.x = x - 1200;
     scene.tweens.add({ targets: train, x, duration: 1800, ease: 'Sine.Out' });
@@ -71,11 +79,16 @@ const RACER_LINES = [
   'Ready for the biggest race in the Valley? Good luck!',
 ] as const;
 
-export function createGrandFinalRacerTargets(scene: Phaser.Scene, positions: readonly MapPoint[], area: 'station' | 'venue'): InteractionTarget[] {
+export function createGrandFinalRacerTargets(
+  scene: Phaser.Scene,
+  positions: readonly MapPoint[],
+  area: 'station' | 'venue',
+): InteractionTarget[] {
   return RAINBOW_RUN_NPC_RACERS.map((racer, index) => {
     const position = positions[index];
     const depth = worldDepthForY(position.y, 0.2);
-    scene.add.sprite(position.x, position.y, ensurePaintedRacerFrames(scene, racer.id))
+    scene.add
+      .sprite(position.x, position.y, ensurePaintedRacerFrames(scene, racer.id))
       .setDisplaySize(132, 108)
       .setOrigin(0.5, 0.82)
       .setDepth(depth)
@@ -91,19 +104,24 @@ export function createGrandFinalRacerTargets(scene: Phaser.Scene, positions: rea
       priority: 15,
       result: {
         type: 'callback',
-        activate: () => getWorldConversationPresenter().startShort(
-          scene,
-          index === 0 ? 'character:nova' : racer.id.replace('racer:', 'resident:'),
-          racer.name,
-          RACER_LINES[index],
-        ),
+        activate: () =>
+          getWorldConversationPresenter().startShort(
+            scene,
+            index === 0 ? 'character:nova' : racer.id.replace('racer:', 'resident:'),
+            racer.name,
+            RACER_LINES[index],
+          ),
       },
     };
   });
 }
 
 /** Four deliberately stylised window landscapes, moving with the carriage clock. */
-export function drawGrandFinalWindow(graphics: Phaser.GameObjects.Graphics, region: number, scroll: number): void {
+export function drawGrandFinalWindow(
+  graphics: Phaser.GameObjects.Graphics,
+  region: number,
+  scroll: number,
+): void {
   const palettes = [
     { sky: 0xa7dcea, hill: 0xf0d49a, ground: 0x71bcc8, tree: 0xd5a96e },
     { sky: 0xb9d6cb, hill: 0x6a9b83, ground: 0x406f58, tree: 0x436b60 },
@@ -122,7 +140,9 @@ export function drawGrandFinalWindow(graphics: Phaser.GameObjects.Graphics, regi
     const x = 100 + ((i * 125 - scroll + 2500) % 1250);
     if (x < 124 || x > 1156) continue;
     if (region === 0) {
-      graphics.lineStyle(4, 0xe5fbef, 0.8).lineBetween(x - 18, 309 + (i % 3) * 17, x + 24, 309 + (i % 3) * 17);
+      graphics
+        .lineStyle(4, 0xe5fbef, 0.8)
+        .lineBetween(x - 18, 309 + (i % 3) * 17, x + 24, 309 + (i % 3) * 17);
     } else if (region === 2) {
       graphics.fillStyle(p.tree).fillTriangle(x - 18, 338, x, 280, x + 24, 338);
       graphics.fillStyle(0xe7dcff).fillTriangle(x, 280, x + 4, 330, x + 24, 338);

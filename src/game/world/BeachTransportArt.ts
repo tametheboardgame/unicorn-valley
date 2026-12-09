@@ -587,13 +587,18 @@ function createStation(scene: Phaser.Scene, grandFinalReady: boolean): Phaser.Ga
     .setName('beach-landmark:Departures')
     .setDepth(departures.depth + 0.1);
   scene.add
-    .text(notice.x, top + 54, grandFinalReady ? 'GRAND FINAL EXPRESS\nPLATFORM 1' : 'NO SERVICES YET', {
-      fontFamily: 'monospace',
-      align: 'center',
-      fontSize: grandFinalReady ? '12px' : '15px',
-      fontStyle: 'bold',
-      color: '#ffdda1',
-    })
+    .text(
+      notice.x,
+      top + 54,
+      grandFinalReady ? 'GRAND FINAL EXPRESS\nPLATFORM 1' : 'NO SERVICES YET',
+      {
+        fontFamily: 'monospace',
+        align: 'center',
+        fontSize: grandFinalReady ? '12px' : '15px',
+        fontStyle: 'bold',
+        color: '#ffdda1',
+      },
+    )
     .setOrigin(0.5)
     .setName('beach-departures-service')
     .setDepth(departures.depth + 0.1);
@@ -869,7 +874,10 @@ function createArcade(scene: Phaser.Scene): void {
   });
 }
 
-export function createBeachTransportArt(scene: Phaser.Scene, grandFinalReady = false): Phaser.GameObjects.Graphics {
+export function createBeachTransportArt(
+  scene: Phaser.Scene,
+  grandFinalReady = false,
+): Phaser.GameObjects.Graphics {
   const roof = createStation(scene, grandFinalReady);
   createPier(scene);
   createFerry(scene);
