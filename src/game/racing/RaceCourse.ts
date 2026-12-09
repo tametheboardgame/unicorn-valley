@@ -412,7 +412,6 @@ export function validateRaceCourse(course: RaceCourseDefinition): string[] {
     if (obstacle.width <= 0 || obstacle.clearanceHeight <= 0) {
       issues.push(`Obstacle ${obstacle.id} must have positive dimensions.`);
     }
-
   }
 
   for (const boost of course.boostZones) {

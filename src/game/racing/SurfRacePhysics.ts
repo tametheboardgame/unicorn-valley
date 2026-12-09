@@ -106,7 +106,8 @@ export function stepSurfMotion(
         surface.curvature * relativeSpeed * relativeSpeed < -GRAVITY * 0.78;
       if (jump || launch) {
         state.grounded = false;
-        const impulse = Math.max(0, surface.slope * relativeSpeed) + (jump ? 345 + state.speed * 0.2 : 40);
+        const impulse =
+          Math.max(0, surface.slope * relativeSpeed) + (jump ? 345 + state.speed * 0.2 : 40);
         const visibleLimit = Math.sqrt(2 * GRAVITY * Math.max(0, MAX_HEIGHT - state.height));
         state.verticalSpeed = Math.min(impulse, visibleLimit, 525);
         state.trickProgress = null;

@@ -30,12 +30,9 @@ export function sampleSurfSurface(
       14 +
       (profile.swellHeight * (1 - Math.cos(a))) / 2 +
       (profile.chopHeight * (1 - Math.cos(b))) / 2,
-    slope:
-      (profile.swellHeight * k * Math.sin(a) + profile.chopHeight * q * Math.sin(b)) / 2,
+    slope: (profile.swellHeight * k * Math.sin(a) + profile.chopHeight * q * Math.sin(b)) / 2,
     curvature:
-      (profile.swellHeight * k * k * Math.cos(a) +
-        profile.chopHeight * q * q * Math.cos(b)) /
-      2,
+      (profile.swellHeight * k * k * Math.cos(a) + profile.chopHeight * q * q * Math.cos(b)) / 2,
   };
 }
 

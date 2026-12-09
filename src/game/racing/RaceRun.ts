@@ -11,7 +11,12 @@ import {
   type RaceMovementState,
 } from './RaceMovement';
 import { getRaceShortcut, type RaceShortcutDefinition } from './RaceShortcut';
-import { createSurfMotion, stepSurfMotion, surfRaceMovement, type SurfMotionState } from './SurfRacePhysics';
+import {
+  createSurfMotion,
+  stepSurfMotion,
+  surfRaceMovement,
+  type SurfMotionState,
+} from './SurfRacePhysics';
 import { sampleSurfSurface } from './SurfWave';
 
 export const RACE_SLOWDOWN_SECONDS = 0.85;
@@ -277,8 +282,14 @@ function stepSurfRaceRun(
     if (collectedIds.has(collectable.id)) continue;
     const surface = sampleSurfSurface(terrain, collectable.progress, surf.elapsedSeconds);
     if (
-      crossesProgressSpan(previous.progress, surf.progress, collectable.progress, collectable.pickupRadius) &&
-      Math.abs(surf.height - surface.height - collectable.heightAboveGround) <= collectable.pickupRadius
+      crossesProgressSpan(
+        previous.progress,
+        surf.progress,
+        collectable.progress,
+        collectable.pickupRadius,
+      ) &&
+      Math.abs(surf.height - surface.height - collectable.heightAboveGround) <=
+        collectable.pickupRadius
     ) {
       collectedIds.add(collectable.id);
       events.push({ type: 'collectable-collected', collectable });

@@ -43,11 +43,14 @@ describe('Starlight Beach Cup authoring', () => {
     const at = sampleSurfSurface(profile, 180, 1);
     expect(sampleSurfSurface(profile, 180, 2).height).not.toBeCloseTo(at.height);
     const numericalSlope =
-      (sampleSurfSurface(profile, 180.1, 1).height -
-        sampleSurfSurface(profile, 179.9, 1).height) / 0.2;
+      (sampleSurfSurface(profile, 180.1, 1).height - sampleSurfSurface(profile, 179.9, 1).height) /
+      0.2;
     expect(at.slope).toBeCloseTo(numericalSlope, 4);
     expect(sampleSurfSurface(profile, 180 - profile.rollSpeed, 2).height).toBeCloseTo(at.height);
-    const heights = Array.from({ length: 361 }, (_, i) => sampleSurfSurface(profile, i * 10, 0).height);
+    const heights = Array.from(
+      { length: 361 },
+      (_, i) => sampleSurfSurface(profile, i * 10, 0).height,
+    );
     expect(Math.max(...heights) - Math.min(...heights)).toBeGreaterThan(100);
   });
 
@@ -60,7 +63,10 @@ describe('Starlight Beach Cup authoring', () => {
     for (let i = 0; i < 1800 && !state.finished; i++) {
       const previous = state;
       state = stepSurfMotion(state, profile, course.length, 1 / 60, {
-        throttle: 1, pace: 1, jump: false, trick: false,
+        throttle: 1,
+        pace: 1,
+        jump: false,
+        trick: false,
       }).state;
       if (state.grounded) {
         const surface = sampleSurfSurface(profile, state.progress, state.elapsedSeconds);
@@ -83,14 +89,16 @@ describe('Starlight Beach Cup authoring', () => {
     const initial = { ...createSurfMotion(profile), speed: 300 };
     const controls = { throttle: 1, pace: 1, jump: false, trick: false };
     let state = stepSurfMotion(initial, profile, course.length, 1 / 60, {
-      ...controls, jump: true,
+      ...controls,
+      jump: true,
     }).state;
     expect(state.grounded).toBe(false);
     for (let i = 0; i < 6; i++) {
       state = stepSurfMotion(state, profile, course.length, 1 / 60, controls).state;
     }
     const started = stepSurfMotion(state, profile, course.length, 1 / 60, {
-      ...controls, trick: true,
+      ...controls,
+      trick: true,
     });
     expect(started.state.trickProgress).not.toBeNull();
     expect(started.state.boostRemaining).toBe(0);
@@ -113,6 +121,8 @@ describe('Starlight Beach Cup authoring', () => {
     const next = stepRaceRun(initial, course, 10, false);
     expect(next.state.surf?.elapsedSeconds).toBeCloseTo(0.05);
     expect(next.state.hitObstacleIds).toEqual([]);
-    expect(stepRaceRun(createRaceRunState(), BEACH_CUP_LAND_COURSES[0], 0.05, false).state.surf).toBeUndefined();
+    expect(
+      stepRaceRun(createRaceRunState(), BEACH_CUP_LAND_COURSES[0], 0.05, false).state.surf,
+    ).toBeUndefined();
   });
 });

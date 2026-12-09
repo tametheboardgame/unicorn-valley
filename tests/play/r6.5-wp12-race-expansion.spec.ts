@@ -155,9 +155,7 @@ async function startRace(page: Page, courseId: string, courseName?: string): Pro
       const race = diagnostics?.snapshot().scenes.find(({ key }) => key === 'RaceScene');
       return (
         race?.objects.some((object) =>
-          title
-            ? object.text === title
-            : object.name === `r6.5-wp12-race-theme:${id}`,
+          title ? object.text === title : object.name === `r6.5-wp12-race-theme:${id}`,
         ) ?? false
       );
     },

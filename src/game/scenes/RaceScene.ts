@@ -222,7 +222,11 @@ export class RaceScene extends Phaser.Scene {
       .ellipse(COURSE_START_X, COURSE_GROUND_Y + 20, 104, 24, 0x4d5d46, 0.22)
       .setDepth(24);
     this.player = this.add
-      .sprite(COURSE_START_X, COURSE_GROUND_Y + this.runState.movement.jumpOffset, PLAYER_TEXTURE_KEY)
+      .sprite(
+        COURSE_START_X,
+        COURSE_GROUND_Y + this.runState.movement.jumpOffset,
+        PLAYER_TEXTURE_KEY,
+      )
       .setName('race-player-unicorn')
       .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
       .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
@@ -465,11 +469,18 @@ export class RaceScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setScale(0.66);
     const hint = this.add
-      .text(0, 74, COURSE.surface === 'surf' ? 'Ride the swell • SPACE to jump • T to trick' : 'Jump with SPACE or tap', {
-        color: '#f6eaff',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '13px',
-      })
+      .text(
+        0,
+        74,
+        COURSE.surface === 'surf'
+          ? 'Ride the swell • SPACE to jump • T to trick'
+          : 'Jump with SPACE or tap',
+        {
+          color: '#f6eaff',
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '13px',
+        },
+      )
       .setOrigin(0.5);
 
     this.countdownContainer = this.add

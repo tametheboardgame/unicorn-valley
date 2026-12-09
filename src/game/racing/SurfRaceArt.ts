@@ -108,9 +108,7 @@ export function drawSurfTerrain(
   }
   for (const bubble of foam) {
     const surface = sampleSurfSurface(profile, bubble.x - startX, elapsedSeconds);
-    bubble
-      .setY(groundY - surface.height + 2)
-      .setAngle((-Math.atan(surface.slope) * 180) / Math.PI);
+    bubble.setY(groundY - surface.height + 2).setAngle((-Math.atan(surface.slope) * 180) / Math.PI);
   }
   for (const buoy of buoys) {
     const surface = sampleSurfSurface(profile, buoy.x - startX, elapsedSeconds);

@@ -703,7 +703,9 @@ for (const event of [
               ).__UNICORN_VALLEY_DIAGNOSTICS__;
               const current = api?.snapshot().scenes.find(({ key }) => key === 'RaceScene');
               return current?.objects.some(
-                (object) => object.name === 'surf-trick-ready' && (object as { text?: string }).text === 'Trick ready',
+                (object) =>
+                  object.name === 'surf-trick-ready' &&
+                  (object as { text?: string }).text === 'Trick ready',
               );
             },
             undefined,
@@ -722,7 +724,9 @@ for (const event of [
       const board = current.find(({ name }) => name === 'surf-player-board');
       expect(player).toBeDefined();
       expect(board).toBeDefined();
-      expect(Math.hypot((board?.x ?? 0) - (player?.x ?? 0), (board?.y ?? 0) - (player?.y ?? 0))).toBeCloseTo(7, 0);
+      expect(
+        Math.hypot((board?.x ?? 0) - (player?.x ?? 0), (board?.y ?? 0) - (player?.y ?? 0)),
+      ).toBeCloseTo(7, 0);
       await waitForBeachRaceState(page, 'raceFinished', 45_000);
       await waitForNamedObject(page, race, 'race-finish-exit-zone', { polling: 150 });
     } finally {
