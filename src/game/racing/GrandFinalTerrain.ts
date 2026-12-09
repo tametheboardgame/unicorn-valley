@@ -23,10 +23,10 @@ export const LAND_DUCK_GATES = [
 export function sampleGrandFinalLand(progress: number): { height: number; slope: number } {
   const hill = LAND_HILLS.find(({ start, end }) => progress > start && progress < end);
   if (!hill) return { height: 0, slope: 0 };
-  const phase = 2 * Math.PI * (progress - hill.start) / (hill.end - hill.start);
+  const phase = (2 * Math.PI * (progress - hill.start)) / (hill.end - hill.start);
   return {
-    height: hill.height * (1 - Math.cos(phase)) / 2,
-    slope: hill.height * Math.PI * Math.sin(phase) / (hill.end - hill.start),
+    height: (hill.height * (1 - Math.cos(phase))) / 2,
+    slope: (hill.height * Math.PI * Math.sin(phase)) / (hill.end - hill.start),
   };
 }
 
@@ -40,12 +40,15 @@ export function nextDuckGate(progress: number) {
 
 /** Leave a clear recovery/approach between consecutive obstacle types. */
 export const LAND_JUMP_POINTS = [
-  920, 1940, 4500, 5850, 6900, 9250, 10600, 11740, 14300, 15360,
-  16220, 18920, 20150, 22900, 25300,
+  920, 1940, 4500, 5850, 6900, 9250, 10600, 11740, 14300, 15360, 16220, 18920, 20150, 22900, 25300,
 ] as const;
 
 /** Cross-fade the colours and regional props over a generous approach to each boundary. */
-export function grandFinalThemeBlend(progress: number, sectionLength: number, sectionCount: number) {
+export function grandFinalThemeBlend(
+  progress: number,
+  sectionLength: number,
+  sectionCount: number,
+) {
   const phase = Math.max(0, Math.min(sectionCount - 1, progress / sectionLength - 0.5));
   const from = Math.floor(phase);
   const to = Math.min(sectionCount - 1, from + 1);

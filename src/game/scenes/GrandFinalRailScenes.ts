@@ -30,7 +30,10 @@ import {
   GRAND_FINAL_TRAIN_RIDDEN_FLAG,
   type GrandFinalTravelDirection,
 } from '../world/GrandFinalRailTravel';
-import { createGrandFinalVillageArt, createGrandFinalVillageTargets } from '../world/GrandFinalVillageArt';
+import {
+  createGrandFinalVillageArt,
+  createGrandFinalVillageTargets,
+} from '../world/GrandFinalVillageArt';
 import { setStarlightBeachPlayerSpawn } from '../world/StarlightBeachLocation';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { defineSceneContract } from './SceneCompositionContract';

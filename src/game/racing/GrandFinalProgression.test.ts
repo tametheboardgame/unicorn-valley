@@ -172,7 +172,10 @@ describe('Grand Final Express arrival', () => {
 describe('Grand Final championship result', () => {
   function venueSave(): SaveGame {
     const save = applyGrandFinalInvitation(qualifiedSave(), 'world').save;
-    return { ...save, profile: { ...save.profile, currentLocationId: GRAND_FINAL_VENUE_LOCATION_ID } };
+    return {
+      ...save,
+      profile: { ...save.profile, currentLocationId: GRAND_FINAL_VENUE_LOCATION_ID },
+    };
   }
 
   function finishedRun(place: number, time = 210): GrandFinalRun {
@@ -185,7 +188,11 @@ describe('Grand Final championship result', () => {
         discipline: 'kart',
         splitSeconds: [75, 145],
         finishTimeSeconds: index === 0 ? time : index < place ? time - index : null,
-        kart: { ...racer.kart, progress: index < place ? GRAND_PRIX_LENGTH : GRAND_PRIX_LENGTH - 500, finished: index < place },
+        kart: {
+          ...racer.kart,
+          progress: index < place ? GRAND_PRIX_LENGTH : GRAND_PRIX_LENGTH - 500,
+          finished: index < place,
+        },
       })),
     };
   }
@@ -195,7 +202,9 @@ describe('Grand Final championship result', () => {
     expect(applyGrandFinalResult(save, createGrandFinalRun(), 'world')).toBeNull();
     expect(applyGrandFinalResult(save, finishedRun(1), 'sandbox')).toBeNull();
     expect(applyGrandFinalResult(createDefaultSave(), finishedRun(1), 'world')).toBeNull();
-    expect(applyGrandFinalResult(save, { ...finishedRun(1), practiceKartOnly: true }, 'world')).toBeNull();
+    expect(
+      applyGrandFinalResult(save, { ...finishedRun(1), practiceKartOnly: true }, 'world'),
+    ).toBeNull();
   });
 
   it('records a non-winning finish without granting championship prizes', () => {

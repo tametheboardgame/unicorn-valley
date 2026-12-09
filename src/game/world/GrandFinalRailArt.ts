@@ -1,7 +1,12 @@
 import type Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
-import { BODY_COLOURS, colourValue, HAIR_COLOURS, type UnicornAppearance } from '../player/UnicornAppearance';
+import {
+  BODY_COLOURS,
+  colourValue,
+  HAIR_COLOURS,
+  type UnicornAppearance,
+} from '../player/UnicornAppearance';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
 import { NOVA_APPEARANCE } from '../visual/NovaPresentation';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -130,11 +135,12 @@ export function createGrandFinalCarriagePassengers(
     { name: playerName, appearance },
     ...RAINBOW_RUN_NPC_RACERS.map((racer) => ({
       name: racer.name,
-      appearance: racer.id === 'racer:nova'
-        ? NOVA_APPEARANCE
-        : R6_SUPPORTING_RESIDENTS.find((resident) =>
-            resident.id === racer.id.replace('racer:', 'resident:'),
-          )?.appearance ?? appearance,
+      appearance:
+        racer.id === 'racer:nova'
+          ? NOVA_APPEARANCE
+          : (R6_SUPPORTING_RESIDENTS.find(
+              (resident) => resident.id === racer.id.replace('racer:', 'resident:'),
+            )?.appearance ?? appearance),
     })),
   ];
   const painter = getPaintedUnicornArt(scene);
@@ -178,7 +184,9 @@ export function createGrandFinalCarriagePassengers(
       color: '#fff0cf',
       fontSize: '18px',
       fontStyle: 'bold',
-    }).setOrigin(0.5).setDepth(4);
+    })
+      .setOrigin(0.5)
+      .setDepth(4);
   });
 }
 
