@@ -8,6 +8,7 @@ import { getWhisperingWoodsSecretWorldManager } from '../discovery/WhisperingWoo
 import { getClickToMoveManager } from '../input/ClickToMoveManager';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getRacePlayerControlManager } from '../racing/RacePlayerControlManager';
+import { prepareGrandFinalPlaytest } from '../racing/GrandFinalPlaytestFixture';
 import { getRacePlaytestRecoveryManager } from '../racing/RacePlaytestRecoveryManager';
 import { getBrowserPipEggArcService } from '../story/browserPipEggArc';
 import { getCrystalBrookStoryWorldManager } from '../story/CrystalBrookStoryWorldManager';
@@ -53,6 +54,12 @@ export class BootScene extends Phaser.Scene {
   }
 
   public create(): void {
+    const query = new URLSearchParams(globalThis.location.search);
+    const requestedScene = query.get('scene');
+    const isGrandFinalPlaytest = requestedScene === 'grand-final-playtest';
+    const playtestStart = isGrandFinalPlaytest
+      ? prepareGrandFinalPlaytest(query.get('reset') === '1')
+      : null;
     getBrowserQuestEngine();
     getBrowserPipEggArcService();
     getPipEggWorldManager(this.sys.game);
@@ -81,15 +88,23 @@ export class BootScene extends Phaser.Scene {
       startBootDeferredManagers(this.sys.game);
     });
 
-    const query = new URLSearchParams(globalThis.location.search);
-    const requestedScene = query.get('scene');
+    if (isGrandFinalPlaytest && playtestStart !== 'BeachCupEntryScene') {
+      this.startTargetScene('TitleScene');
+      return;
+    }
+    const directPractice = requestedScene === 'grand-final-kart' || requestedScene === 'grand-final-race';
+    if (directPractice) this.registry.set('grandFinalPractice', requestedScene === 'grand-final-kart' ? 'kart' : 'full');
     const previewScene =
-      requestedScene === 'rider-trial'
-        ? 'RiderTrialScene'
-        : requestedScene === 'crystal-race-hub'
-          ? 'CrystalCupEntryScene'
-          : null;
-    if (previewScene && query.get('diagnostics') === '1') {
+      directPractice
+        ? 'GrandFinalRaceScene'
+        : playtestStart === 'BeachCupEntryScene'
+        ? 'BeachCupEntryScene'
+        : requestedScene === 'rider-trial'
+          ? 'RiderTrialScene'
+          : requestedScene === 'crystal-race-hub'
+            ? 'CrystalCupEntryScene'
+            : null;
+    if (previewScene && (directPractice || isGrandFinalPlaytest || query.get('diagnostics') === '1')) {
       void ensureSceneRegistered(this.sys.game, previewScene)
         .then(() => {
           if (this.scene.isActive()) this.startTargetScene(previewScene);
