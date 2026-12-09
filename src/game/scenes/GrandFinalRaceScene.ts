@@ -18,6 +18,7 @@ import {
 } from '../racing/GrandFinalRaceArt';
 import { applyGrandFinalResult } from '../racing/GrandFinalResult';
 import {
+  canGrandFinalCrestJump,
   createGrandFinalRun,
   getGrandFinalStandings,
   GRAND_FINAL_LAND,
@@ -566,10 +567,19 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     if (this.stage === 'surf') {
       if (GRAND_FINAL_SURF_LENGTH - progress < 1600) return 'Kart paddock ahead · prepare to steer';
       const surf = player.run.surf;
+      if (surf && this.run.elapsedSeconds < (player.surfCrestBoostUntil ?? 0)) {
+        return 'Smooth crest landing · BOOST!';
+      }
+      if (surf && canGrandFinalCrestJump(surf)) {
+        return touch ? 'Wave crest · JUMP now!' : 'Wave crest · press Space!';
+      }
       if (surf && !surf.grounded && surf.trickProgress === null && surf.speed >= 120) {
+        if (player.surfCrestJumpStart !== undefined) {
+          return touch ? 'Land smoothly or tap TRICK' : 'Land smoothly or press T';
+        }
         return touch ? 'TRICK now while in the air!' : 'Press T for an airborne trick!';
       }
-      return touch ? 'Hold SURF · JUMP, then TRICK' : 'Hold → / D · Space: jump · T: trick';
+      return touch ? 'Hold SURF · jump from wave crests' : 'Hold → / D · jump from wave crests';
     }
 
     const gate = nextDuckGate(progress);
