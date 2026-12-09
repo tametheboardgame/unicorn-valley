@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
+  GRAND_FINAL_RACE_ID,
+  GRAND_FINAL_COMPLETED_FLAG,
+  GRAND_FINAL_TROPHY_ITEM_ID,
+  GRAND_FINAL_UNICART_ITEM_ID,
   GRAND_FINAL_INVITED_FLAG,
   RAINBOW_CUP_PENNANT_ITEM_ID,
 } from '../../content/r65RaceExpansion';
@@ -18,6 +22,9 @@ import {
   canBoardGrandFinalExpress,
   getGrandFinalQualification,
 } from './GrandFinalProgression';
+import { GRAND_PRIX_LENGTH } from './GrandFinalKart';
+import { applyGrandFinalResult } from './GrandFinalResult';
+import { createGrandFinalRun, type GrandFinalRun } from './GrandFinalRun';
 import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
 import { getRiderTrailKey, RACE_HUB_CUPS, type RaceHubCup } from './RaceHubCups';
 import { recordCupRace, recordCupTrail } from './RainbowCupPoints';
@@ -159,5 +166,61 @@ describe('Grand Final Express arrival', () => {
     expect(returned?.inventory.itemQuantities[GRAND_FINAL_EXPRESS_TICKET_ITEM_ID]).toBe(1);
     expect(returned?.activities).toEqual(invited.activities);
     expect(reloaded.profile.currentLocationId).toBe(GRAND_FINAL_VENUE_LOCATION_ID);
+  });
+});
+
+describe('Grand Final championship result', () => {
+  function venueSave(): SaveGame {
+    const save = applyGrandFinalInvitation(qualifiedSave(), 'world').save;
+    return { ...save, profile: { ...save.profile, currentLocationId: GRAND_FINAL_VENUE_LOCATION_ID } };
+  }
+
+  function finishedRun(place: number, time = 210): GrandFinalRun {
+    const run = createGrandFinalRun();
+    return {
+      ...run,
+      elapsedSeconds: time,
+      racers: run.racers.map((racer, index) => ({
+        ...racer,
+        discipline: 'kart',
+        splitSeconds: [75, 145],
+        finishTimeSeconds: index === 0 ? time : index < place ? time - index : null,
+        kart: { ...racer.kart, progress: index < place ? GRAND_PRIX_LENGTH : GRAND_PRIX_LENGTH - 500, finished: index < place },
+      })),
+    };
+  }
+
+  it('rejects an unfinished race, sandbox run, or unqualified save', () => {
+    const save = venueSave();
+    expect(applyGrandFinalResult(save, createGrandFinalRun(), 'world')).toBeNull();
+    expect(applyGrandFinalResult(save, finishedRun(1), 'sandbox')).toBeNull();
+    expect(applyGrandFinalResult(createDefaultSave(), finishedRun(1), 'world')).toBeNull();
+    expect(applyGrandFinalResult(save, { ...finishedRun(1), practiceKartOnly: true }, 'world')).toBeNull();
+  });
+
+  it('records a non-winning finish without granting championship prizes', () => {
+    const save = venueSave();
+    const result = applyGrandFinalResult(save, finishedRun(4), 'world');
+    expect(result?.place).toBe(4);
+    expect(result?.save.world.flags[GRAND_FINAL_COMPLETED_FLAG]).toBe(true);
+    expect(result?.save.activities.racesById[GRAND_FINAL_RACE_ID].bestTimeMs).toBe(210_000);
+    expect(result?.save.inventory.itemQuantities[GRAND_FINAL_TROPHY_ITEM_ID]).toBeUndefined();
+    expect(result?.save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID]).toBeUndefined();
+  });
+
+  it('awards exactly one trophy and Unicart, preserves prior records and improves best time', () => {
+    const save = venueSave();
+    const won = applyGrandFinalResult(save, finishedRun(1), 'world');
+    expect(won?.awarded).toBe(true);
+    if (!won) throw new Error('Expected champion result');
+    const replay = applyGrandFinalResult(won.save, finishedRun(1, 200), 'world');
+    expect(replay?.awarded).toBe(false);
+    expect(replay?.save.inventory.itemQuantities[GRAND_FINAL_TROPHY_ITEM_ID]).toBe(1);
+    expect(replay?.save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID]).toBe(1);
+    expect(replay?.save.activities.racesById[GRAND_FINAL_RACE_ID].bestTimeMs).toBe(200_000);
+    for (const [course, record] of Object.entries(save.activities.racesById)) {
+      expect(replay?.save.activities.racesById[course]).toEqual(record);
+    }
+    expect(itemRegistry.get(GRAND_FINAL_UNICART_ITEM_ID).name).toBe('Champion Unicart');
   });
 });

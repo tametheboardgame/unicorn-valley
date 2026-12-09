@@ -30,6 +30,7 @@ import {
   GRAND_FINAL_LENGTH,
   GRAND_FINAL_STEP,
   grandFinalProgress,
+  stepGrandFinal,
   type GrandFinalDiscipline,
   type GrandFinalRun,
 } from '../racing/GrandFinalRun';
@@ -74,7 +75,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private timeText!: Text;
   private instruction!: Text;
   private progress!: Phaser.GameObjects.Rectangle;
-  private controls: Record<Control, { label: Text; hit: Phaser.GameObjects.Rectangle }> | null = null;
+  private controls: Record<Control, { label: Text; hit: Phaser.GameObjects.Rectangle; plate: Phaser.GameObjects.Container }> | null = null;
   private touches = new Map<number, Control>();
   private keys: Phaser.Input.Keyboard.Key[] = [];
   private pauseText!: Text;
@@ -85,6 +86,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private jumpQueued = false;
   private trickQueued = false;
   private resultSaved = false;
+  private saveFailed = false;
   private resultShown = false;
   private resultPanel: Phaser.GameObjects.Container | null = null;
   private playerName = 'You';
@@ -133,6 +135,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.accumulator = 0;
     this.cue = 0;
     this.resultSaved = false;
+    this.saveFailed = false;
     this.resultShown = false;
     this.resultPanel = null;
     this.touches.clear();
@@ -264,6 +267,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
 
   private clearInput(): void {
     this.touches.clear();
+    for (const control of Object.values(this.controls ?? {})) control.plate.setScale(1);
     this.jumpQueued = false;
     this.trickQueued = false;
     for (const key of this.keys) key.reset();
@@ -271,6 +275,11 @@ export class GrandFinalRaceScene extends Phaser.Scene {
 
   private togglePause(): void {
     if (this.resultShown) return;
+    if (this.saveFailed) {
+      this.saveFailed = false;
+      this.saveResult();
+      if (this.saveFailed) return;
+    }
     this.paused = !this.paused;
     this.pauseText.setText(this.paused ? 'Resume' : 'Pause');
     this.clearInput();
@@ -287,6 +296,8 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.controls.right.label.setText(this.stage === 'kart' ? 'Steer right →' : 'Jump ↑');
     this.controls.trick.label.setText(this.stage === 'surf' ? 'Trick ✦' : '');
     this.controls.trick.hit.setVisible(this.stage === 'surf');
+    this.controls.trick.plate.setVisible(this.stage === 'surf');
+    this.controls.trick.label.setVisible(this.stage === 'surf');
     if (this.stage === 'surf') this.controls.trick.hit.setInteractive({ useHandCursor: true });
     else this.controls.trick.hit.disableInteractive();
   }
@@ -324,7 +335,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       }
     }
     this.renderRace();
-    if (this.run.racers[0].finishTimeSeconds !== null && !this.resultSaved) this.saveResult();
+    if (this.run.racers[0].finishTimeSeconds !== null && !this.resultSaved && !this.saveFailed) this.saveResult();
     if (
       this.run.racers.every((racer) => racer.finishTimeSeconds !== null) &&
       this.resultSaved
@@ -345,7 +356,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         ? 'Hold → / D or Surf · Space to jump · X for an airborne trick'
         : 'Hold → / D or Gallop · Space to jump over hurdles';
     this.instruction.setText(
-      this.paused ? 'Paused' : this.countdown > 0 ? `Ready… ${Math.ceil(this.countdown)}`
+      this.saveFailed ? 'Could not save your result. Tap Retry.' : this.paused ? 'Paused' : this.countdown > 0 ? `Ready… ${Math.ceil(this.countdown)}`
         : player.finishTimeSeconds !== null ? 'Finished! Waiting for the other racers…'
         : this.cue > 0 ? hint : this.stage === 'kart'
           ? player.kart.offRoad ? 'Steer back onto the road!' : player.kart.boostSeconds > 0 ? 'BOOST!' : 'Grand Prix'
@@ -409,6 +420,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       this.resultSaved = true;
     } else {
       this.paused = true;
+      this.saveFailed = true;
       this.instruction.setText('Could not save your result. Resume to retry.');
       this.pauseText.setText('Retry');
     }
@@ -457,6 +469,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.paused = false;
     this.accumulator = 0;
     this.resultSaved = false;
+    this.saveFailed = false;
     this.resultShown = false;
     this.pauseText.setText('Pause');
     this.changeStage();

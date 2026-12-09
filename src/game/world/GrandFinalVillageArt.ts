@@ -1,4 +1,6 @@
 import type Phaser from 'phaser';
+import { GRAND_FINAL_UNICART_ITEM_ID } from '../../content/r65RaceExpansion';
+import { getBrowserSaveService } from '../save/browserSaveService';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
@@ -445,9 +447,11 @@ export function createGrandFinalVillageTargets(scene: Phaser.Scene): Interaction
       },
     };
   });
+  const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
+  const ownsUnicart = loaded.status === 'loaded' && (loaded.save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] ?? 0) > 0;
   const places = [
     { id: 'information', label: 'Champions Welcome', point: L.information, text: 'Welcome to the Championship Village. Follow the grand promenade north to the stadium.' },
-    { id: 'showroom', label: 'Unicart Showroom', point: L.showroom, text: 'Look at the Blossom, Crystal and Golden Racer displays! Win the Valley Grand Final to earn your own Unicart. Customisation and driving will unlock with the champion reward in a future pass.' },
+    { id: 'showroom', label: 'Unicart Showroom', point: L.showroom, text: ownsUnicart ? 'Welcome back, Champion! Your own Unicart is in your Bag. Customisation and free driving will come in a future pass.' : 'Look at the Blossom, Crystal and Golden Racer displays! Win the Valley Grand Final to earn your own Unicart.' },
     { id: 'cafe', label: 'Victory Cafe', point: L.cafe, text: 'Meet visiting racers and enjoy the festival. Today the cafe is celebrating all Cup finalists.' },
     { id: 'athletes', label: 'Athletes Clubhouse', point: L.athletes, text: 'A meeting place for champions from around the world. Gallop, surf and kart racing await at the stadium!' },
     { id: 'trophy', label: 'Grand Champion Trophy', point: L.trophyApproach, text: 'The ultimate prize, forged in gold and crystal with the colours of all four Cups. Only the Grand Final winner can earn it.' },

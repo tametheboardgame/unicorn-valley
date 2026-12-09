@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 import {
   GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
+  GRAND_FINAL_RACE_ID,
   MOONLIT_POINT_SURF_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
   STAR_DUNES_DASH_RACE_ID,
@@ -13,6 +14,7 @@ import {
   STARLIGHT_FERRY_ADVANCE_TICKET_ITEM_ID,
 } from '../../src/content/r65StarlightBeach';
 import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
+import { applyGrandFinalInvitation } from '../../src/game/racing/GrandFinalProgression';
 import { getRiderTrailKey, RACE_HUB_CUPS } from '../../src/game/racing/RaceHubCups';
 import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
@@ -1221,4 +1223,61 @@ test('Grand Final Express grants a return ticket and preserves both travel check
   await clickNamedObject(page, express, 'grand-final-train-skip');
   await waitForNamedObject(page, beach, 'world-player-unicorn');
   expect(await readTravel()).toEqual(departure);
+});
+
+test('qualified Grand Final gate starts the real race, accepts movement and safely aborts', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const venue = 'GrandFinalVenueScene';
+  const race = 'GrandFinalRaceScene';
+  let save = createDefaultSave();
+  save.profile.name = 'Finalist';
+  save.profile.currentLocationId = GRAND_FINAL_VENUE_LOCATION_ID;
+  for (const cup of Object.values(RACE_HUB_CUPS)) {
+    for (const courseId of cup.courseIds) {
+      const trail = getRiderTrailKey(courseId);
+      if (trail) save = recordCupTrail(save, trail, 0).save;
+      else save.activities.racesById[courseId] = { bestTimeMs: 20_000, ribbonIds: [] };
+    }
+  }
+  save = applyGrandFinalInvitation(save, 'world').save;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  const gate = GRAND_FINAL_VENUE_LAYOUT.startGate;
+  await movePlayer(page, venue, gate.x, gate.y);
+  await expect.poll(async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === venue)?.objects.find(
+      ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+    )?.text,
+  ).toBe('Valley Grand Final');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, race, 'grand-final-discipline');
+  const raceText = async (objectName: string) =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === race)?.objects.find(
+      ({ name }) => name === objectName,
+    )?.text;
+  expect(await raceText('grand-final-discipline')).toContain('Valley Gallop');
+  await expect.poll(() => raceText('grand-final-time'), { timeout: 15_000 }).not.toBe('0:00');
+  await page.keyboard.down('ArrowRight');
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(1500);
+  await page.keyboard.up('ArrowRight');
+  await page.keyboard.press('Escape');
+  await expect.poll(() => raceText('grand-final-instruction')).toBe('Paused');
+  await clickNamedObject(page, race, 'grand-final-leave');
+  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  const record = await page.evaluate(({ key, raceId }) =>
+    JSON.parse(localStorage.getItem(key) ?? '{}').activities?.racesById?.[raceId] ?? null,
+    { key: SAVE_STORAGE_KEY, raceId: GRAND_FINAL_RACE_ID },
+  );
+  expect(record).toBeNull();
 });
