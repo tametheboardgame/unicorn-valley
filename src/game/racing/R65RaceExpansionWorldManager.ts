@@ -275,7 +275,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
   {
     id: 'beach-cup',
     sceneKey: 'BeachCupEntryScene',
-    label: 'Starlight Beach Cup',
+    label: 'Race Records',
     actionLabel: 'View Cup',
     icon: '🏰',
     position: BEACH_CUP_LAYOUT.board,
@@ -384,18 +384,22 @@ export class R65RaceExpansionWorldManager {
 
   private createEntry(state: WorldSceneState, definition: RaceEntryDefinition): RaceEntryRuntime {
     const { x, y } = definition.position;
+    if (definition.cup === 'beach') {
+      const container = this.createBeachRecordsBoard(state.scene, x, y);
+      return { definition, container };
+    }
     if (definition.cup) {
       const container = createRacePlate(
         state.scene,
         x,
         y - 32,
-        definition.cup === 'woods' || definition.cup === 'beach' ? 266 : 222,
+        definition.cup === 'woods' ? 266 : 222,
         80,
         'plum',
       )
         .setName(`r6.5-wp12-race-entry:${definition.id}`)
         .setDepth(
-          definition.cup === 'woods' || definition.cup === 'beach'
+          definition.cup === 'woods'
             ? worldDepthForY(y, 0.4)
             : WORLD_SORTABLE_DEPTH_FLOOR - 1,
         );
@@ -470,6 +474,55 @@ export class R65RaceExpansionWorldManager {
     return { definition, container };
   }
 
+  private createBeachRecordsBoard(
+    scene: Phaser.Scene,
+    x: number,
+    y: number,
+  ): Phaser.GameObjects.Container {
+    const art = scene.add.graphics();
+    art.fillStyle(0xb49369, 0.42).fillEllipse(0, 4, 230, 27);
+    for (const postX of [-95, 95]) {
+      art.fillStyle(0x805c3b).fillRoundedRect(postX - 10, -135, 20, 143, 5);
+      art.fillStyle(0xc79e6c).fillRoundedRect(postX - 7, -134, 14, 137, 4);
+      art.fillStyle(0xe9c592).fillEllipse(postX, -135, 23, 10);
+    }
+    art.fillStyle(0x805c3b).fillRoundedRect(-116, -140, 232, 122, 10);
+    art.fillStyle(0xe4ba80).fillRoundedRect(-111, -135, 222, 112, 8);
+    art.fillStyle(0x326b78).fillRoundedRect(-103, -128, 206, 98, 5);
+    art.fillStyle(0xfff0cb).fillRoundedRect(-94, -96, 188, 58, 4);
+    for (const pinX of [-85, 85]) {
+      art.fillStyle(0xd9a65b).fillCircle(pinX, -90, 3);
+    }
+    art.lineStyle(2, 0xd5bc91, 0.85).lineBetween(-84, -68, 84, -68);
+    const title = scene.add
+      .text(0, -112, 'RACE RECORDS', {
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '17px',
+        fontStyle: 'bold',
+        color: '#fff4d6',
+      })
+      .setOrigin(0.5);
+    const races = scene.add
+      .text(0, -81, 'LAND  •  SURF', {
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '14px',
+        fontStyle: 'bold',
+        color: '#805a40',
+      })
+      .setOrigin(0.5);
+    const hint = scene.add
+      .text(0, -53, 'Cup standings & best times', {
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '12px',
+        color: '#326b78',
+      })
+      .setOrigin(0.5);
+    return scene.add
+      .container(x, y, [art, title, races, hint])
+      .setName('r6.5-wp12-race-entry:beach-cup')
+      .setDepth(worldDepthForY(y, 0.4));
+  }
+
   private publishTargets(state: WorldSceneState, sceneKey: WorldSceneKey): void {
     const targets: InteractionTarget[] = state.entries.map(
       ({ definition, container, unlocked }) => ({
@@ -480,9 +533,11 @@ export class R65RaceExpansionWorldManager {
         position: definition.position,
         approachPosition: definition.approachPosition,
         directArea:
-          definition.cup === 'woods' || definition.cup === 'beach'
-            ? { width: 266, height: 80, offsetY: -32 }
-            : undefined,
+          definition.cup === 'beach'
+            ? { width: 232, height: 150, offsetY: -66 }
+            : definition.cup === 'woods'
+              ? { width: 266, height: 80, offsetY: -32 }
+              : undefined,
         interactionRadius: definition.radius,
         priority: 25,
         visible: () => container.active,

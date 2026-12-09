@@ -1,8 +1,14 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
+import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { chooseTalkLine } from '../population/AmbientResidentRoutine';
+import { BEACH_CUP_HOST } from '../population/R6RaceHubResidents';
+import { createSupportingResidentSprite } from '../population/SupportingResidentArt';
+import { createRaceNameTag } from '../racing/RaceInterface';
 import { createBeachTrophy } from '../racing/RainbowTrophyArt';
 import { worldDepthForY } from '../world/WorldDepth';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -11,7 +17,6 @@ import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
   BEACH_CUP_DOOR,
   BEACH_CUP_HUB_LOCATION_ID,
-  BEACH_CUP_HUB_TITLE,
   BEACH_CUP_LAYOUT,
   consumeBeachCupHubPlayerSpawn,
   setStarlightBeachPlayerSpawn,
@@ -25,6 +30,7 @@ const OWNER = 'beach-cup-hub';
 export class BeachCupEntryScene extends Phaser.Scene {
   private runtime: WalkableInteriorRuntime | null = null;
   private leaving = false;
+  private hostTalkCount = 0;
 
   public constructor() {
     super('BeachCupEntryScene');
@@ -36,6 +42,7 @@ export class BeachCupEntryScene extends Phaser.Scene {
 
   public create(): void {
     this.leaving = false;
+    this.hostTalkCount = 0;
     const map = {
       width: GAME_WIDTH,
       height: GAME_HEIGHT,
@@ -44,6 +51,7 @@ export class BeachCupEntryScene extends Phaser.Scene {
       colliders: [
         { id: 'north-wall', x: 640, y: 110, width: 1280, height: 170 },
         { id: 'beach-cup-plinth', ...BEACH_CUP_LAYOUT.plinth },
+        { id: 'records-board', ...BEACH_CUP_LAYOUT.board, width: 216, height: 30 },
       ],
     };
     this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
@@ -67,6 +75,7 @@ export class BeachCupEntryScene extends Phaser.Scene {
         priority: 25,
         result: { type: 'callback', activate: () => void this.leaveHub() },
       },
+      this.createHostInteraction(),
     ]);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       getSceneInteractionRegistry(this).clearOwner(OWNER);
@@ -135,17 +144,6 @@ export class BeachCupEntryScene extends Phaser.Scene {
       floor.fillStyle(0xf7d7a1).fillTriangle(x, 118, x + 34, 118, x + 17, 149);
       floor.fillStyle(0xe8a4ac).fillTriangle(x + 36, 118, x + 70, 118, x + 53, 149);
     }
-    this.add
-      .text(640, 92, BEACH_CUP_HUB_TITLE, {
-        color: '#fff5d9',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '24px',
-        fontStyle: 'bold',
-        backgroundColor: '#376b81',
-        padding: { x: 15, y: 7 },
-      })
-      .setOrigin(0.5)
-      .setDepth(3);
     floor.fillStyle(0x558d9c).fillRoundedRect(525, 606, 230, 76, 15);
     this.add
       .text(640, 628, '↓ Starlight Beach', {
@@ -157,6 +155,38 @@ export class BeachCupEntryScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setName('beach-cup-hub:exit')
       .setDepth(3);
+  }
+
+  private createHostInteraction(): InteractionTarget {
+    const resident = BEACH_CUP_HOST;
+    const position = BEACH_CUP_LAYOUT.host;
+    const depth = worldDepthForY(position.y);
+    createSupportingResidentSprite(this, resident)
+      .setPosition(position.x, position.y)
+      .setDisplaySize(138, 92)
+      .setFlipX(true)
+      .setDepth(depth)
+      .setName('beach-cup-hub:host');
+    createRaceNameTag(this, position.x, position.y - 72, resident.name, 0x6fddd5, depth + 1);
+    return {
+      id: 'interaction:beach-cup-host',
+      label: resident.name,
+      actionLabel: 'Talk',
+      actionKind: 'talk',
+      position,
+      interactionRadius: 105,
+      priority: 24,
+      result: {
+        type: 'callback',
+        activate: () =>
+          getWorldConversationPresenter().startShort(
+            this,
+            resident.id,
+            resident.name,
+            chooseTalkLine(resident.talk.lines, this.hostTalkCount++),
+          ),
+      },
+    };
   }
 
   private async leaveHub(): Promise<void> {

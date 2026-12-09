@@ -101,3 +101,28 @@ export const R6_RACE_HUB_RESIDENTS = {
   'rainbow' | 'crystal',
   Record<'plaza' | 'clubhouse', SupportingResidentDefinition>
 >;
+
+export const BEACH_CUP_HOST = {
+  id: 'resident:shellby',
+  name: 'Shellby',
+  role: 'Starlight Beach Cup host',
+  appearance: {
+    bodyColour: 'peach',
+    eyeColour: 'aqua',
+    maneStyle: 'braid',
+    maneColour: 'aqua',
+    tailStyle: 'plume',
+    tailColour: 'aqua',
+    hornStyle: 'classic',
+    marking: 'sparkles',
+    markingColour: 'gold',
+    accessory: 'flower',
+  },
+  talk: {
+    lines: [
+      'Welcome to the Beach Cup! Two races on the sand, two out on the waves.',
+      'Catch some air on your board, then try a trick. A good landing gives you a boost!',
+      'The race records board shows how you are doing in all four events.',
+    ],
+  },
+} as const satisfies SupportingResidentDefinition;

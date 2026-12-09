@@ -36,8 +36,9 @@ export const BEACH_CUP_LAYOUT = {
   dunes: { x: 500, y: 292 },
   tidePool: { x: 780, y: 292 },
   moonlit: { x: 1060, y: 292 },
-  board: { x: 980, y: 515 },
-  boardApproach: { x: 980, y: 565 },
+  board: { x: 245, y: 520 },
+  boardApproach: { x: 245, y: 580 },
+  host: { x: 970, y: 505 },
   plinth: { x: 640, y: 465, width: 190, height: 100 },
   exit: { x: 640, y: 640 },
 } as const;

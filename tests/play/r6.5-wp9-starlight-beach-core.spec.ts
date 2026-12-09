@@ -592,6 +592,85 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
   expect(outdoor?.y).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.y, 0);
 });
 
+test('Beach Cup physical records board and resident open the standings and conversation', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const beach = 'StarlightBeachScene';
+  const hub = 'BeachCupEntryScene';
+  const save = createDefaultSave();
+  save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+  save.world.flags[BEACH_RACE_ROUTE_READY_FLAG] = true;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  await movePlayer(page, beach, BEACH_CUP_DOOR.approach.x, BEACH_CUP_DOOR.approach.y);
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === beach)
+          ?.objects.find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+      { timeout: 12_000 },
+    )
+    .toBe('Enter Race Hub');
+  await page.keyboard.down('KeyE');
+  try {
+    await waitForNamedObject(page, hub, 'beach-cup-hub:host');
+  } finally {
+    await page.keyboard.up('KeyE');
+  }
+  await waitForNamedObject(page, hub, 'beach-cup-hub:trophy');
+  await waitForNamedObject(page, hub, 'beach-cup-hub:records-board');
+  await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:beach-cup');
+  const objects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === hub)?.objects ?? [];
+  expect((await objects()).filter(({ name }) => name === 'beach-cup-hub:host')).toHaveLength(1);
+  const board = (await objects()).find(({ name }) => name === 'r6.5-wp12-race-entry:beach-cup');
+  expect(board?.x).toBeCloseTo(BEACH_CUP_LAYOUT.board.x, 0);
+  expect(board?.y).toBeCloseTo(BEACH_CUP_LAYOUT.board.y, 0);
+  expect(
+    (await objects()).some(({ text, y }) => text === 'Starlight Beach Cup' && y === 92),
+  ).toBe(false);
+  const interact = async (x: number, y: number, label: string, object: string) => {
+    await movePlayer(page, hub, x, y);
+    await expect
+      .poll(
+        async () =>
+          (await objects()).find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+        { timeout: 12_000 },
+      )
+      .toBe(label);
+    await page.keyboard.down('KeyE');
+    try {
+      await waitForNamedObject(page, hub, object);
+    } finally {
+      await page.keyboard.up('KeyE');
+    }
+  };
+  const approach = BEACH_CUP_LAYOUT.boardApproach;
+  await interact(approach.x, approach.y, 'View Cup', 'r6.5-wp12-rainbow-cup-overlay');
+  for (const courseId of [SHORELINE_SURGE_RACE_ID, TIDE_POOL_SURF_RACE_ID, MOONLIT_POINT_SURF_RACE_ID]) {
+    await waitForNamedObject(page, hub, `rainbow-cup-status:${courseId}`);
+  }
+  await page.keyboard.press('Escape');
+  await expect
+    .poll(async () => (await objects()).some(({ name }) => name === 'r6.5-wp12-rainbow-cup-overlay'))
+    .toBe(false);
+  const host = BEACH_CUP_LAYOUT.host;
+  await interact(host.x, host.y + 55, 'Talk', 'dialogue-production-portrait-resident:shellby');
+  await page.keyboard.press('Escape');
+});
+
 for (const event of [
   {
     courseId: TIDE_POOL_SURF_RACE_ID,
