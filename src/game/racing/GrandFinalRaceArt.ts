@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
+import { createFrontFacingUnicornPortrait } from '../player/FrontUnicornPortrait';
 import {
   BODY_COLOURS,
   DEFAULT_UNICORN_APPEARANCE,
@@ -114,50 +114,27 @@ function scenery(g: Phaser.GameObjects.Graphics, theme: ThemeBlend, progress: nu
 
 const CROWD_COLOURS = ['#f6c3d1', '#b7dbeb', '#e9d49d', '#bccfb5', '#c9ade9', '#f4d7b9'];
 const STAND_LAYOUTS = {
-  start: { width: 540, height: 250, columns: 9, face: 54 },
-  side: { width: 720, height: 330, columns: 8, face: 82 },
-  finish: { width: 1480, height: 360, columns: 15, face: 85 },
+  start: { width: 540, height: 270, columns: 8, face: 64 },
+  side: { width: 690, height: 365, columns: 7, face: 95 },
+  finish: { width: 1520, height: 400, columns: 12, face: 110 },
 } as const;
 
 type StandKind = keyof typeof STAND_LAYOUTS;
 const standKey = (kind: StandKind) => `grand-final-painted-stand:${kind}`;
 
-type CrowdPortrait = {
-  source: HTMLCanvasElement | HTMLImageElement;
-  x: number;
-  y: number;
-  size: number;
-};
-
-/** Compose the real painted head art once, not on every racing frame. */
-function crowdPortraits(scene: Phaser.Scene): CrowdPortrait[] {
-  const painter = getPaintedUnicornArt(scene);
-  if (!painter) return [];
-  const portraits: CrowdPortrait[] = [];
+/** Compose a varied set of forward-facing spectators once, not every frame. */
+function crowdPortraits(scene: Phaser.Scene): HTMLCanvasElement[] {
+  const portraits: HTMLCanvasElement[] = [];
   for (let i = 0; i < 8; i++) {
-    const key = `grand-final-spectator:${i}`;
-    if (!scene.textures.exists(key)) {
-      painter.paintUnicornTexture(
-        scene,
-        key,
-        {
-          ...DEFAULT_UNICORN_APPEARANCE,
-          bodyColour: BODY_COLOURS[i].id,
-          eyeColour: EYE_COLOURS[i % EYE_COLOURS.length].id,
-          maneColour: HAIR_COLOURS[(i * 3 + 1) % HAIR_COLOURS.length].id,
-          maneStyle: MANE_STYLES[i % MANE_STYLES.length].id,
-          accessory: i % 3 === 0 ? 'bow' : i % 3 === 1 ? 'flower' : 'none',
-        },
-        'idle',
-        1.5,
-      );
-    }
-    const texture = scene.textures.get(key);
-    const bounds = painter.getPaintedUnicornHeadBounds(texture);
-    const source = texture.getSourceImage();
-    if (bounds && (source instanceof HTMLCanvasElement || source instanceof HTMLImageElement)) {
-      portraits.push({ source, ...bounds });
-    }
+    const portrait = createFrontFacingUnicornPortrait(scene, {
+      ...DEFAULT_UNICORN_APPEARANCE,
+      bodyColour: BODY_COLOURS[i].id,
+      eyeColour: EYE_COLOURS[i % EYE_COLOURS.length].id,
+      maneColour: HAIR_COLOURS[(i * 3 + 1) % HAIR_COLOURS.length].id,
+      maneStyle: MANE_STYLES[i % MANE_STYLES.length].id,
+      accessory: i % 3 === 0 ? 'bow' : i % 3 === 1 ? 'flower' : 'none',
+    });
+    if (portrait) portraits.push(portrait);
   }
   return portraits;
 }
@@ -165,7 +142,7 @@ function crowdPortraits(scene: Phaser.Scene): CrowdPortrait[] {
 function paintStand(
   scene: Phaser.Scene,
   kind: StandKind,
-  portraits: readonly CrowdPortrait[],
+  portraits: readonly HTMLCanvasElement[],
 ): void {
   const { width, height, columns, face } = STAND_LAYOUTS[kind];
   const texture = scene.textures.createCanvas(standKey(kind), width, height);
@@ -179,10 +156,14 @@ function paintStand(
   facade.addColorStop(1, '#624c74');
   ctx.fillStyle = facade;
   ctx.fillRect(4, 12, width - 8, height - 12);
-  ctx.fillStyle = '#493854';
-  ctx.fillRect(0, 0, width, 18);
+  const canopy = ctx.createLinearGradient(0, 0, 0, 26);
+  canopy.addColorStop(0, '#9c7ab1');
+  canopy.addColorStop(0.35, '#74588e');
+  canopy.addColorStop(1, '#493854');
+  ctx.fillStyle = canopy;
+  ctx.fillRect(0, 0, width, 23);
   ctx.fillStyle = '#e5c28b';
-  ctx.fillRect(0, 18, width, 5);
+  ctx.fillRect(0, 21, width, 4);
 
   const rowHeight = (height - 56) / 3;
   const bay = (width - 24) / columns;
@@ -193,24 +174,14 @@ function paintStand(
     for (let col = 0; col < columns; col++) {
       const index = row * 5 + col * 3;
       const x = 12 + (col + 0.5) * bay;
-      const size = face * (0.94 + (index % 3) * 0.03);
+      const size = face * (0.94 + ((row + col) % 3) * 0.03);
       const y = floor - size - 5 + ((col + row) % 3) * 2;
       const portrait = portraits[index % portraits.length];
       if (portrait) {
         ctx.save();
         ctx.translate(x, y);
         if ((row + col) % 2 === 0) ctx.scale(-1, 1);
-        ctx.drawImage(
-          portrait.source,
-          portrait.x,
-          portrait.y,
-          portrait.size,
-          portrait.size,
-          -size / 2,
-          0,
-          size,
-          size,
-        );
+        ctx.drawImage(portrait, -size / 2, 0, size, size);
         ctx.restore();
       } else {
         // The loader normally provides painted art; retain a visible crowd if it fails.
@@ -227,10 +198,20 @@ function paintStand(
       }
     }
     // The front of each tier naturally hides the shoulders below the painted heads.
-    ctx.fillStyle = '#92769e';
-    ctx.fillRect(8, floor - 8, width - 16, 13);
-    ctx.fillStyle = '#d6bbd9';
-    ctx.fillRect(8, floor - 8, width - 16, 3);
+    const tier = ctx.createLinearGradient(0, floor - 8, 0, floor + 8);
+    tier.addColorStop(0, '#c5a9cb');
+    tier.addColorStop(0.3, '#94769f');
+    tier.addColorStop(1, '#695476');
+    ctx.fillStyle = tier;
+    ctx.fillRect(8, floor - 8, width - 16, 15);
+    ctx.fillStyle = '#e5cfde';
+    ctx.fillRect(8, floor - 8, width - 16, 2);
+  }
+  for (const x of [4, width - 16]) {
+    ctx.fillStyle = '#5c476c';
+    ctx.fillRect(x, 25, 12, height - 25);
+    ctx.fillStyle = '#a389b3';
+    ctx.fillRect(x + 2, 25, 3, height - 25);
   }
   ctx.fillStyle = '#51405f';
   ctx.fillRect(0, height - 29, width, 29);
@@ -714,7 +695,7 @@ export function drawGrandPrixRoad(
       const ahead = p - camera.progress;
       if (ahead < 45 || ahead > KART_VIEW_DISTANCE) continue;
       for (const side of [-1, 1]) {
-        const point = projectKartRoad(camera, p, side * 1.96);
+        const point = projectKartRoad(camera, p, side * 1.8);
         crowd.put('side', point.x, point.y, point.scale);
       }
     }
@@ -745,24 +726,22 @@ export function drawGrandPrixRoad(
       );
     }
     const s = end.scale;
-    foreground.fillStyle(0x614b7a).fillRoundedRect(
-      end.x - 510 * s,
-      end.y - 210 * s,
-      1020 * s,
-      63 * s,
-      10 * s,
-    );
+    foreground
+      .fillStyle(0x614b7a)
+      .fillRoundedRect(end.x - 510 * s, end.y - 210 * s, 1020 * s, 63 * s, 10 * s);
     foreground.fillStyle(0xe9bd77).fillRect(end.x - 486 * s, end.y - 151 * s, 26 * s, 151 * s);
     foreground.fillRect(end.x + 460 * s, end.y - 151 * s, 26 * s, 151 * s);
     for (let i = 0; i < 11; i++) {
-      foreground.fillStyle(i % 2 ? 0xffe6a1 : 0xecabd0).fillTriangle(
-        end.x - 440 * s + i * 80 * s,
-        end.y - 151 * s,
-        end.x - 380 * s + i * 80 * s,
-        end.y - 151 * s,
-        end.x - 410 * s + i * 80 * s,
-        end.y - 121 * s,
-      );
+      foreground
+        .fillStyle(i % 2 ? 0xffe6a1 : 0xecabd0)
+        .fillTriangle(
+          end.x - 440 * s + i * 80 * s,
+          end.y - 151 * s,
+          end.x - 380 * s + i * 80 * s,
+          end.y - 151 * s,
+          end.x - 410 * s + i * 80 * s,
+          end.y - 121 * s,
+        );
     }
   }
 }

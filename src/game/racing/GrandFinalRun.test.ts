@@ -8,7 +8,10 @@ import {
   grandFinalLandPace,
 } from './GrandFinalTerrain';
 import { sampleSurfSurface } from './SurfWave';
+import { createRaceRunState } from './RaceRun';
+import { surfRaceMovement } from './SurfRacePhysics';
 import {
+  canGrandFinalCrestJump,
   createGrandFinalRun,
   getGrandFinalStandings,
   GRAND_FINAL_LAND,
@@ -21,6 +24,64 @@ import {
   settleGrandFinalAtFinish,
   stepGrandFinal,
 } from './GrandFinalRun';
+
+/** Equal-start surf fixtures at different phases of the continuously rolling waves. */
+function simulateSurf(startSeconds: number, crestStrategy: boolean) {
+  const base = createGrandFinalRun();
+  const profile = GRAND_FINAL_SURF.surfTerrain;
+  if (!profile) throw new Error('Missing finale surf terrain');
+  const surface = sampleSurfSurface(profile, 0, startSeconds);
+  let run = {
+    ...base,
+    elapsedSeconds: startSeconds,
+    racers: base.racers.map((racer) => {
+      const race = createRaceRunState(GRAND_FINAL_SURF);
+      if (!race.surf) throw new Error('Missing surf motion');
+      const surf = { ...race.surf, elapsedSeconds: startSeconds, height: surface.height };
+      return {
+        ...racer,
+        discipline: 'surf' as const,
+        run: { ...race, surf, movement: surfRaceMovement(surf) },
+        splitSeconds: [startSeconds],
+      };
+    }),
+  } as ReturnType<typeof createGrandFinalRun>;
+  for (let i = 0; i < 95 * 60; i++) {
+    if (run.racers.every((racer) => racer.splitSeconds.length === 2)) break;
+    const surf = run.racers[0].run.surf;
+    run = stepGrandFinal(run, {
+      ...NEUTRAL_GRAND_FINAL_INPUT,
+      throttle: 1,
+      jump: Boolean(
+        crestStrategy &&
+          run.racers[0].discipline === 'surf' &&
+          surf &&
+          canGrandFinalCrestJump(surf),
+      ),
+    });
+  }
+  return run.racers;
+}
+
+describe('Grand Final surf balance', () => {
+  it.each([0, 62])(
+    'rewards skilled crest jumps without requiring tricks, wave phase %s',
+    (startSeconds) => {
+      const casual = simulateSurf(startSeconds, false);
+      const skilled = simulateSurf(startSeconds, true);
+      const breeze = skilled.find(({ id }) => id === 'racer:breeze');
+      const casualBreeze = casual.find(({ id }) => id === 'racer:breeze');
+      expect(breeze?.splitSeconds).toHaveLength(2);
+      expect(skilled[0].splitSeconds).toHaveLength(2);
+      expect(casual[0].splitSeconds[1]).toBeGreaterThan(casualBreeze?.splitSeconds[1] ?? Infinity);
+      expect(skilled[0].splitSeconds[1]).toBeLessThan(breeze?.splitSeconds[1] ?? 0);
+      expect(skilled[0].surfCrestLandings).toBeGreaterThan(10);
+      expect(skilled[0].run.surf?.trickCount).toBe(0);
+      expect(breeze?.run.surf?.trickCount).toBeGreaterThan(0);
+      expect(breeze?.run.surf?.trickCount).toBeLessThanOrEqual(18);
+    },
+  );
+});
 
 describe('Continuous Grand Final', () => {
   it('lets rivals enter the next discipline independently while the player waits', () => {

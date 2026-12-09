@@ -15,7 +15,7 @@ import {
 import { getNpcPaceMultiplier, RAINBOW_RUN_NPC_RACERS } from './RaceCompetition';
 import type { RaceCourseDefinition } from './RaceCourse';
 import { createRaceRunState, type RaceRunState, stepRaceRun } from './RaceRun';
-import { surfRaceMovement } from './SurfRacePhysics';
+import { surfRaceMovement, type SurfMotionState } from './SurfRacePhysics';
 import { sampleSurfSurface } from './SurfWave';
 
 export const GRAND_FINAL_LAND_LENGTH = 27_000;
@@ -83,6 +83,10 @@ export interface GrandFinalRacer {
   finishTimeSeconds: number | null;
   ducking?: boolean;
   hitDuckGates?: readonly string[];
+  nextSurfTrickProgress?: number;
+  surfCrestJumpStart?: number;
+  surfCrestLandings?: number;
+  surfCrestBoostUntil?: number;
 }
 
 export interface GrandFinalRun {
@@ -151,6 +155,20 @@ function enterSurf(racer: GrandFinalRacer, elapsed: number): GrandFinalRacer {
   };
 }
 
+// Keep the regional Beach Cup physics untouched. In the much longer finale,
+// rivals need time between trick attempts, and clean crest jumps are a viable strategy.
+const SURF_TRICK_SPACING = [1550, 1900, 1450] as const;
+const CREST_BOOST_SECONDS = 1.15;
+const CREST_BOOST_SPEED = 55;
+
+export function canGrandFinalCrestJump(surf: SurfMotionState): boolean {
+  const profile = GRAND_FINAL_SURF.surfTerrain;
+  if (!profile || surf.speed <= 220 || surf.trickProgress !== null) return false;
+  if (!surf.grounded && surf.crestGraceRemaining <= 0) return false;
+  const surface = sampleSurfSurface(profile, surf.progress, surf.elapsedSeconds);
+  return surface.slope >= -0.18 && surface.curvature < -0.002;
+}
+
 /** One fixed-step clock and one independent discipline cursor per competitor. */
 export function stepGrandFinal(
   previous: GrandFinalRun,
@@ -204,7 +222,25 @@ export function stepGrandFinal(
         obstacle.progress - racer.run.movement.progress <= 112 + index * 6,
     );
     const surf = racer.run.surf;
-    const autoTrick = Boolean(surf && !surf.grounded && surf.verticalSpeed > 80);
+    const surface =
+      surf && course.surfTerrain
+        ? sampleSurfSurface(course.surfTerrain, surf.progress, surf.elapsedSeconds)
+        : undefined;
+    const autoTrick = Boolean(
+      !isPlayer &&
+        surf &&
+        surface &&
+        !surf.grounded &&
+        surf.trickProgress === null &&
+        surf.verticalSpeed > 80 &&
+        surf.speed >= 120 &&
+        surf.height - surface.height > 14 &&
+        surf.progress >= (racer.nextSurfTrickProgress ?? 0),
+    );
+    const nextSurfTrickProgress =
+      autoTrick && surf
+        ? surf.progress + (SURF_TRICK_SPACING[index - 1] ?? SURF_TRICK_SPACING[0])
+        : racer.nextSurfTrickProgress;
     const land = racer.discipline === 'gallop';
     const duckGate = land ? nextDuckGate(racer.run.movement.progress) : undefined;
     const ducking = Boolean(
@@ -222,6 +258,45 @@ export function stepGrandFinal(
       { surfTrickRequested: isPlayer ? input.trick : autoTrick },
     );
     let nextRun = result.state;
+    let surfCrestJumpStart = racer.surfCrestJumpStart;
+    let surfCrestLandings = racer.surfCrestLandings ?? 0;
+    let surfCrestBoostUntil = racer.surfCrestBoostUntil;
+    if (!land && surf && nextRun.surf && course.surfTerrain) {
+      const nextSurf = nextRun.surf;
+      if (isPlayer && input.jump && canGrandFinalCrestJump(surf) && !nextSurf.grounded) {
+        surfCrestJumpStart = surf.progress;
+      }
+      if (nextSurf.grounded) {
+        const landing = sampleSurfSurface(
+          course.surfTerrain,
+          nextSurf.progress,
+          nextSurf.elapsedSeconds,
+        );
+        const trickAttempted = result.events.some(
+          ({ type }) => type === 'surf-trick-landed' || type === 'surf-trick-missed',
+        );
+        if (
+          surfCrestJumpStart !== undefined &&
+          nextSurf.progress - surfCrestJumpStart >= 180 &&
+          landing.slope <= 0.35 &&
+          !trickAttempted
+        ) {
+          // Reward the controlled landing, never the button press. A trick and
+          // a crest landing cannot stack their rewards from the same jump.
+          surfCrestLandings += 1;
+          surfCrestBoostUntil = elapsedSeconds + CREST_BOOST_SECONDS;
+          nextRun = {
+            ...nextRun,
+            surf: {
+              ...nextSurf,
+              speed: Math.min(540 * pace, nextSurf.speed + CREST_BOOST_SPEED),
+              boostRemaining: Math.max(nextSurf.boostRemaining, CREST_BOOST_SECONDS),
+            },
+          };
+        }
+        surfCrestJumpStart = undefined;
+      }
+    }
     let hitDuckGates = racer.hitDuckGates ?? [];
     if (land) {
       const hit = LAND_DUCK_GATES.find(
@@ -240,7 +315,16 @@ export function stepGrandFinal(
         };
       }
     }
-    const updated = { ...racer, run: nextRun, ducking, hitDuckGates };
+    const updated = {
+      ...racer,
+      run: nextRun,
+      ducking,
+      hitDuckGates,
+      nextSurfTrickProgress,
+      surfCrestJumpStart,
+      surfCrestLandings,
+      surfCrestBoostUntil,
+    };
     if (!result.state.movement.finished) return updated;
     if (racer.discipline === 'gallop') return enterSurf(updated, elapsedSeconds);
     return {

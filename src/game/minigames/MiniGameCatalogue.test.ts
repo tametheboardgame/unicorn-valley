@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
+import { GRAND_FINAL_RACE_ID, RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
 import { REGULAR_RACE_COURSE_IDS } from '../racing/RaceCourse';
 import type { SceneKey } from '../scenes/SceneKeys';
 import {
@@ -104,13 +104,22 @@ describe('MiniGameCatalogue', () => {
     ]);
   });
 
-  it('exposes the regular race courses and both trail variants under Rainbow Run Racing', () => {
+  it('exposes the regular races, rider trails and Grand Final under Rainbow Run Racing', () => {
     const racing = MINI_GAME_CATALOGUE.find(
       (definition) => definition.id === MINI_GAME_IDS.rainbowRunRacing,
     );
     expect(racing?.variants.map(({ id }) => id).sort()).toEqual(
-      [...REGULAR_RACE_COURSE_IDS, ...Object.values(RIDER_TRAIL_EVENTS).map(({ id }) => id)].sort(),
+      [
+        ...REGULAR_RACE_COURSE_IDS,
+        ...Object.values(RIDER_TRAIL_EVENTS).map(({ id }) => id),
+        GRAND_FINAL_RACE_ID,
+      ].sort(),
     );
+    expect(racing?.variants.find(({ id }) => id === GRAND_FINAL_RACE_ID)).toMatchObject({
+      title: 'Valley Grand Final',
+      justGamesVisible: true,
+      sceneKey: 'GrandFinalRaceScene',
+    });
     for (const trail of Object.values(RIDER_TRAIL_EVENTS)) {
       expect(racing?.variants.find(({ id }) => id === trail.id)).toMatchObject({
         ...trail,

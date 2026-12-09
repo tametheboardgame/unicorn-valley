@@ -19,3 +19,5 @@ Fifth owner preview: actual terrain variation, signed transitions, consistent su
 Sixth owner preview: stadium start/finish, smooth regional scenery, genuine puddles, canonical name tags, reserved timer and centered restart menu. Product base `34f1f2e8609ffaf3de55157303041d3f46442464`. Direct sandbox triathlon and kart shortcuts retained, and isolated final-race seed. Never merge this branch.
 
 Seventh owner preview: detailed painted spectators, larger finish stadium tiers, and a single contextual bottom guidance panel. Product base `70f75a4385fff372e635f5cd46c9c87397fb9cbb`. Direct sandbox triathlon and kart shortcuts retained. Never merge this branch.
+
+Eighth owner preview: front-facing spectator portrait pass, more substantial stands, bounded rival surf trick attempts and clean crest landing boost with contextual guidance. Product base `7c96905a841529a1fc0ccf2d05c9d90feef64b21`. Direct sandbox shortcuts retained; never merge this disposable branch.
