@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { GRAND_FINAL_VENUE_LAYOUT as layout, GRAND_FINAL_VENUE_MAP as map } from './GrandFinalLocation';
+import {
+  GRAND_FINAL_VENUE_LAYOUT as layout,
+  GRAND_FINAL_VENUE_MAP as map,
+} from './GrandFinalLocation';
 import { GRAND_FINAL_VISITOR_ROUTES } from './GrandFinalVillageRoutes';
-import { findUnreachableTargets, isPointBlocked, isPointInsideWalkableBounds } from './MapTraversal';
+import {
+  findUnreachableTargets,
+  isPointBlocked,
+  isPointInsideWalkableBounds,
+} from './MapTraversal';
 
 describe('Grand Final championship village', () => {
   const targets = [

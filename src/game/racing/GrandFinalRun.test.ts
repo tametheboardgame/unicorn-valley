@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { kartOpponentSteering, GRAND_PRIX_LENGTH } from './GrandFinalKart';
-import { blendRaceColour, grandFinalThemeBlend, LAND_DUCK_GATES, sampleGrandFinalLand, grandFinalLandPace } from './GrandFinalTerrain';
+import {
+  blendRaceColour,
+  grandFinalThemeBlend,
+  LAND_DUCK_GATES,
+  sampleGrandFinalLand,
+  grandFinalLandPace,
+} from './GrandFinalTerrain';
 import { sampleSurfSurface } from './SurfWave';
 import {
   createGrandFinalRun,
@@ -41,9 +47,9 @@ describe('Continuous Grand Final', () => {
       );
       const jump = Boolean(
         player.discipline === 'gallop' &&
-        obstacle &&
-        obstacle.progress - player.run.movement.progress < 125 &&
-        player.run.movement.grounded,
+          obstacle &&
+          obstacle.progress - player.run.movement.progress < 125 &&
+          player.run.movement.grounded,
       );
       run = stepGrandFinal(run, {
         throttle: 1,
@@ -63,7 +69,9 @@ describe('Continuous Grand Final', () => {
     expect(player.splitSeconds[1]).toBeGreaterThan(player.splitSeconds[0]);
     expect(player.finishTimeSeconds).toBeGreaterThan(player.splitSeconds[1]);
     expect(player.finishTimeSeconds).toBeLessThan(300);
-    expect(run.elapsedSeconds).toBeCloseTo((run.elapsedSeconds / GRAND_FINAL_STEP) * GRAND_FINAL_STEP);
+    expect(run.elapsedSeconds).toBeCloseTo(
+      (run.elapsedSeconds / GRAND_FINAL_STEP) * GRAND_FINAL_STEP,
+    );
   });
 
   it('blends regional palettes continuously across both gallop boundaries', () => {
@@ -80,7 +88,9 @@ describe('Continuous Grand Final', () => {
       const before = colourAt(boundary - 1);
       const after = colourAt(boundary + 1);
       for (const shift of [0, 8, 16]) {
-        expect(Math.abs(((before >> shift) & 255) - ((after >> shift) & 255))).toBeLessThanOrEqual(1);
+        expect(Math.abs(((before >> shift) & 255) - ((after >> shift) & 255))).toBeLessThanOrEqual(
+          1,
+        );
       }
     }
   });
@@ -97,7 +107,19 @@ describe('Continuous Grand Final', () => {
     const gate = LAND_DUCK_GATES[0];
     const run = createGrandFinalRun();
     const player = run.racers[0];
-    const near = { ...run, racers: [{ ...player, run: { ...player.run, movement: { ...player.run.movement, progress: gate.progress - gate.width / 2 - 1 } } }, ...run.racers.slice(1)] };
+    const near = {
+      ...run,
+      racers: [
+        {
+          ...player,
+          run: {
+            ...player.run,
+            movement: { ...player.run.movement, progress: gate.progress - gate.width / 2 - 1 },
+          },
+        },
+        ...run.racers.slice(1),
+      ],
+    };
     const hit = stepGrandFinal(near, { ...NEUTRAL_GRAND_FINAL_INPUT, throttle: 1 });
     const duck = stepGrandFinal(near, { ...NEUTRAL_GRAND_FINAL_INPUT, throttle: 1, duck: true });
     expect(hit.racers[0].hitDuckGates).toContain(gate.id);
@@ -112,13 +134,20 @@ describe('Continuous Grand Final', () => {
     const x = 2300;
     const left = sampleSurfSurface(profile, x - 0.01, 0);
     const right = sampleSurfSurface(profile, x + 0.01, 0);
-    expect((right.height - left.height) / 0.02).toBeCloseTo(sampleSurfSurface(profile, x, 0).slope, 3);
+    expect((right.height - left.height) / 0.02).toBeCloseTo(
+      sampleSurfSurface(profile, x, 0).slope,
+      3,
+    );
     expect(profile.variation).toBeGreaterThan(0);
   });
 
   it('settles the remaining field immediately without changing the actual player finish', () => {
     const start = createGrandFinalRun('You', 0xbc8ad0, true);
-    const player = { ...start.racers[0], kart: { ...start.racers[0].kart, progress: GRAND_PRIX_LENGTH, finished: true }, finishTimeSeconds: 60 };
+    const player = {
+      ...start.racers[0],
+      kart: { ...start.racers[0].kart, progress: GRAND_PRIX_LENGTH, finished: true },
+      finishTimeSeconds: 60,
+    };
     const finished = { ...start, elapsedSeconds: 60, racers: [player, ...start.racers.slice(1)] };
     const resolved = settleGrandFinalAtFinish(finished);
     expect(resolved.racers[0]).toBe(player);

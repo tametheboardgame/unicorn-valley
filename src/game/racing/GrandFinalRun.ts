@@ -200,14 +200,18 @@ export function stepGrandFinal(
     );
     const autoJump = Boolean(
       obstacle &&
-      racer.run.movement.grounded &&
-      obstacle.progress - racer.run.movement.progress <= 112 + index * 6,
+        racer.run.movement.grounded &&
+        obstacle.progress - racer.run.movement.progress <= 112 + index * 6,
     );
     const surf = racer.run.surf;
     const autoTrick = Boolean(surf && !surf.grounded && surf.verticalSpeed > 80);
     const land = racer.discipline === 'gallop';
     const duckGate = land ? nextDuckGate(racer.run.movement.progress) : undefined;
-    const ducking = Boolean(land && racer.run.movement.grounded && (isPlayer ? input.duck : duckGate && duckGate.progress - racer.run.movement.progress < 180));
+    const ducking = Boolean(
+      land &&
+        racer.run.movement.grounded &&
+        (isPlayer ? input.duck : duckGate && duckGate.progress - racer.run.movement.progress < 180),
+    );
     const landPace = land ? grandFinalLandPace(racer.run.movement.progress) : 1;
     const result = stepRaceRun(
       { ...racer.run, forwardControlMultiplier: isPlayer ? input.throttle : 1 },
@@ -220,15 +224,20 @@ export function stepGrandFinal(
     let nextRun = result.state;
     let hitDuckGates = racer.hitDuckGates ?? [];
     if (land) {
-      const hit = LAND_DUCK_GATES.find((gate) =>
-        !hitDuckGates.includes(gate.id) &&
-        racer.run.movement.progress <= gate.progress + gate.width / 2 &&
-        nextRun.movement.progress >= gate.progress - gate.width / 2 &&
-        !ducking,
+      const hit = LAND_DUCK_GATES.find(
+        (gate) =>
+          !hitDuckGates.includes(gate.id) &&
+          racer.run.movement.progress <= gate.progress + gate.width / 2 &&
+          nextRun.movement.progress >= gate.progress - gate.width / 2 &&
+          !ducking,
       );
       if (hit) {
         hitDuckGates = [...hitDuckGates, hit.id];
-        nextRun = { ...nextRun, slowdownRemaining: Math.max(nextRun.slowdownRemaining, 0.95), stumbleRemaining: 0.35 };
+        nextRun = {
+          ...nextRun,
+          slowdownRemaining: Math.max(nextRun.slowdownRemaining, 0.95),
+          stumbleRemaining: 0.35,
+        };
       }
     }
     const updated = { ...racer, run: nextRun, ducking, hitDuckGates };

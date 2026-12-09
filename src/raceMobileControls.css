@@ -638,7 +638,8 @@
   display: block;
 }
 @media (orientation: portrait) {
-  .race-mobile-controls.is-grand-final:not(.is-landscape-tablet):not(.is-paused) .race-mobile-pause {
+  .race-mobile-controls.is-grand-final:not(.is-landscape-tablet):not(.is-paused)
+    .race-mobile-pause {
     grid-column: 1;
     grid-row: 2;
   }

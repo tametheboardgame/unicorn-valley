@@ -108,7 +108,9 @@ export function stepKart(
   const offRoad = Math.abs(lateral) > KART_ROAD_EDGE;
   const slippery = kartSurfaceAt(previous.progress, lateral);
   const desiredSpeed =
-    KART_MAX_SPEED * pace * (offRoad ? 0.48 : slippery ? 0.68 : input.crowded ? 0.84 : 1) *
+    KART_MAX_SPEED *
+    pace *
+    (offRoad ? 0.48 : slippery ? 0.68 : input.crowded ? 0.84 : 1) *
     (boostSeconds > 0 ? 1.22 : 1);
   let speed = previous.speed + (desiredSpeed - previous.speed) * Math.min(1, dt * 2.7);
   const tentativeProgress = Math.min(length, previous.progress + speed * dt);
@@ -145,8 +147,14 @@ export function kartOpponentSteering(
   lane: number,
   length = GRAND_PRIX_LENGTH,
 ): number {
-  const hazard = GRAND_PRIX_HAZARDS.find((zone) => zone.end >= motion.progress && zone.start - motion.progress < 540 && Math.abs(lane - zone.lane) < zone.halfWidth + 0.14);
-  const target = Math.abs(motion.lateral) > 0.92 ? 0 : hazard ? (hazard.lane >= 0 ? -0.55 : 0.55) : lane;
+  const hazard = GRAND_PRIX_HAZARDS.find(
+    (zone) =>
+      zone.end >= motion.progress &&
+      zone.start - motion.progress < 540 &&
+      Math.abs(lane - zone.lane) < zone.halfWidth + 0.14,
+  );
+  const target =
+    Math.abs(motion.lateral) > 0.92 ? 0 : hazard ? (hazard.lane >= 0 ? -0.55 : 0.55) : lane;
   const correction = (target - motion.lateral) * 2.9;
   const countersteer = kartCurvature(motion.progress, length) * 0.61;
   return clamp(correction + countersteer, -1, 1);

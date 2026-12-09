@@ -1253,24 +1253,30 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
   await movePlayer(page, venue, gate.x, gate.y);
   await expect
     .poll(async () =>
-      (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === venue)?.objects.some(
-        ({ name, visible, text }) =>
-          visible &&
-          (name === 'exploration-tablet-hint' || name === 'exploration-interaction-prompt-label') &&
-          text === 'Valley Grand Final',
-      ),
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === venue)
+        ?.objects.some(
+          ({ name, visible, text }) =>
+            visible &&
+            (name === 'exploration-tablet-hint' ||
+              name === 'exploration-interaction-prompt-label') &&
+            text === 'Valley Grand Final',
+        ),
     )
     .toBe(true);
   await page.keyboard.press('KeyE', { delay: 120 });
   await waitForNamedObject(page, race, 'grand-final-discipline');
   const raceText = async (objectName: string) =>
-    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === race)?.objects.find(
-      ({ name }) => name === objectName,
-    )?.text;
+    (await getDiagnosticSnapshot(page)).scenes
+      .find(({ key }) => key === race)
+      ?.objects.find(({ name }) => name === objectName)?.text;
   expect(await raceText('grand-final-discipline')).toContain('Valley Gallop');
   const raceObjects = async () =>
     (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === race)?.objects ?? [];
-  expect((await raceObjects()).find(({ name }) => name === 'grand-final-changeover')?.visible).toBe(false);
+  expect((await raceObjects()).some(({ name }) => name === 'grand-final-changeover')).toBe(false);
+  expect(
+    (await raceObjects()).some(({ name, visible }) => name === 'grand-final-grandstand' && visible),
+  ).toBe(true);
   await waitForNamedObject(page, race, 'grand-final-start-line');
   await waitForNamedObject(page, race, 'grand-final-name-tag:player');
 
@@ -1280,16 +1286,27 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
   const mobileLeave = page.locator('[data-race-action="leave"]');
   if (requireTouch) {
     await expect(mobilePause).toBeVisible();
+    await expect(page.locator('.race-mobile-copy p')).toContainText('Ready');
+    expect(
+      (await raceObjects()).find(({ name }) => name === 'grand-final-instruction')?.visible,
+    ).toBe(false);
     const snapshot = await getDiagnosticSnapshot(page);
-    const timer = snapshot.scenes.find(({ key }) => key === race)?.objects.find(
-      ({ name }) => name === 'grand-final-timer-plate',
-    );
+    const timer = snapshot.scenes
+      .find(({ key }) => key === race)
+      ?.objects.find(({ name }) => name === 'grand-final-timer-plate');
     const canvas = await page.locator('#game-container canvas').boundingBox();
     const pause = await mobilePause.boundingBox();
-    if (!timer || !canvas || !pause || timer.boundsX === undefined || timer.boundsWidth === undefined) {
+    if (
+      !timer ||
+      !canvas ||
+      !pause ||
+      timer.boundsX === undefined ||
+      timer.boundsWidth === undefined
+    ) {
       throw new Error('Missing HUD geometry');
     }
-    const timerRight = canvas.x + (timer.boundsX + timer.boundsWidth) * canvas.width / snapshot.width;
+    const timerRight =
+      canvas.x + ((timer.boundsX + timer.boundsWidth) * canvas.width) / snapshot.width;
     expect(pause.x).toBeGreaterThan(timerRight + 3);
   }
 
@@ -1306,13 +1323,15 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
     await expect(mobileRestart).toBeVisible();
     await expect(mobileLeave).toBeVisible();
     await expect(page.locator('[data-race-action="help"]')).toBeHidden();
-    const boxes = await Promise.all([mobileResume, mobileRestart, mobileLeave].map((button) => button.boundingBox()));
+    const boxes = await Promise.all(
+      [mobileResume, mobileRestart, mobileLeave].map((button) => button.boundingBox()),
+    );
     const [resume, restart, leave] = boxes;
     if (!resume || !restart || !leave) throw new Error('Missing pause menu geometry');
     expect(restart.y).toBeGreaterThan(resume.y + resume.height);
     expect(leave.y).toBeGreaterThan(restart.y + restart.height);
-    expect(Math.abs((resume.x + resume.width / 2) - (restart.x + restart.width / 2))).toBeLessThan(2);
-    expect(Math.abs((resume.x + resume.width / 2) - (leave.x + leave.width / 2))).toBeLessThan(2);
+    expect(Math.abs(resume.x + resume.width / 2 - (restart.x + restart.width / 2))).toBeLessThan(2);
+    expect(Math.abs(resume.x + resume.width / 2 - (leave.x + leave.width / 2))).toBeLessThan(2);
   }
   if (await mobileRestart.isVisible()) await mobileRestart.click();
   else await clickNamedObject(page, race, 'grand-final-restart');
@@ -1326,14 +1345,17 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
   if (await mobileLeave.isVisible()) await mobileLeave.click();
   else await clickNamedObject(page, race, 'grand-final-leave');
   await waitForNamedObject(page, venue, 'world-player-unicorn');
-  const record = await page.evaluate(({ key, raceId }) =>
-    JSON.parse(localStorage.getItem(key) ?? '{}').activities?.racesById?.[raceId] ?? null,
+  const record = await page.evaluate(
+    ({ key, raceId }) =>
+      JSON.parse(localStorage.getItem(key) ?? '{}').activities?.racesById?.[raceId] ?? null,
     { key: SAVE_STORAGE_KEY, raceId: GRAND_FINAL_RACE_ID },
   );
   expect(record).toBeNull();
 }
 
-test('qualified Grand Final gate starts the real race, accepts movement, restarts and safely aborts', async ({ page }) => {
+test('qualified Grand Final gate starts the real race, accepts movement, restarts and safely aborts', async ({
+  page,
+}) => {
   test.setTimeout(90_000);
   await exerciseGrandFinalPause(page, false);
 });
@@ -1341,7 +1363,9 @@ test('qualified Grand Final gate starts the real race, accepts movement, restart
 test.describe('Grand Final tablet pause layout', () => {
   test.use({ viewport: { width: 1024, height: 600 }, hasTouch: true });
 
-  test('reserves the timer and stacks Resume, Restart and Leave without overlap', async ({ page }) => {
+  test('reserves the timer and stacks Resume, Restart and Leave without overlap', async ({
+    page,
+  }) => {
     test.setTimeout(90_000);
     await exerciseGrandFinalPause(page, true);
   });

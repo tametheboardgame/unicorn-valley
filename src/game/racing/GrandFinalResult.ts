@@ -8,7 +8,12 @@ import type { MiniGameSideEffectPolicy } from '../minigames/MiniGameSession';
 import type { SaveGame } from '../save/saveSchema';
 import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
 import { canBoardGrandFinalExpress } from './GrandFinalProgression';
-import { type GrandFinalRun, getGrandFinalStandings, GRAND_FINAL_LENGTH, grandFinalProgress } from './GrandFinalRun';
+import {
+  type GrandFinalRun,
+  getGrandFinalStandings,
+  GRAND_FINAL_LENGTH,
+  grandFinalProgress,
+} from './GrandFinalRun';
 
 export function applyGrandFinalResult(
   save: SaveGame,
@@ -27,7 +32,8 @@ export function applyGrandFinalResult(
     grandFinalProgress(player) !== GRAND_FINAL_LENGTH ||
     save.profile.currentLocationId !== GRAND_FINAL_VENUE_LOCATION_ID ||
     !canBoardGrandFinalExpress(save)
-  ) return null;
+  )
+    return null;
 
   const place = getGrandFinalStandings(run).find(({ racer }) => racer.id === 'player')?.place;
   if (!place) return null;
