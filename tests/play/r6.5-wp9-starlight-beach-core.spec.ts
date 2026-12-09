@@ -628,6 +628,7 @@ test('Beach Cup physical records board and resident open the standings and conve
     await page.keyboard.up('KeyE');
   }
   await waitForNamedObject(page, hub, 'beach-cup-hub:trophy');
+  await waitForNamedObject(page, hub, 'beach-cup-hub:trophy-plaque');
   await waitForNamedObject(page, hub, 'beach-cup-hub:records-board');
   await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:beach-cup');
   const objects = async () =>
@@ -636,9 +637,13 @@ test('Beach Cup physical records board and resident open the standings and conve
   const board = (await objects()).find(({ name }) => name === 'r6.5-wp12-race-entry:beach-cup');
   expect(board?.x).toBeCloseTo(BEACH_CUP_LAYOUT.board.x, 0);
   expect(board?.y).toBeCloseTo(BEACH_CUP_LAYOUT.board.y, 0);
-  expect(
-    (await objects()).some(({ text, y }) => text === 'Starlight Beach Cup' && y === 92),
-  ).toBe(false);
+  const plaque = (await objects()).find(({ name }) => name === 'beach-cup-hub:trophy-plaque');
+  expect(plaque?.text).toBe('Starlight Beach Cup');
+  expect(plaque?.x).toBeCloseTo(BEACH_CUP_LAYOUT.plinth.x, 0);
+  expect(plaque?.y).toBeCloseTo(BEACH_CUP_LAYOUT.plinth.y - 3, 0);
+  expect((await objects()).some(({ text, y }) => text === 'Starlight Beach Cup' && y === 92)).toBe(
+    false,
+  );
   const interact = async (x: number, y: number, label: string, object: string) => {
     await movePlayer(page, hub, x, y);
     await expect
@@ -659,12 +664,18 @@ test('Beach Cup physical records board and resident open the standings and conve
   };
   const approach = BEACH_CUP_LAYOUT.boardApproach;
   await interact(approach.x, approach.y, 'View Cup', 'r6.5-wp12-rainbow-cup-overlay');
-  for (const courseId of [SHORELINE_SURGE_RACE_ID, TIDE_POOL_SURF_RACE_ID, MOONLIT_POINT_SURF_RACE_ID]) {
+  for (const courseId of [
+    SHORELINE_SURGE_RACE_ID,
+    TIDE_POOL_SURF_RACE_ID,
+    MOONLIT_POINT_SURF_RACE_ID,
+  ]) {
     await waitForNamedObject(page, hub, `rainbow-cup-status:${courseId}`);
   }
   await page.keyboard.press('Escape');
   await expect
-    .poll(async () => (await objects()).some(({ name }) => name === 'r6.5-wp12-rainbow-cup-overlay'))
+    .poll(async () =>
+      (await objects()).some(({ name }) => name === 'r6.5-wp12-rainbow-cup-overlay'),
+    )
     .toBe(false);
   const host = BEACH_CUP_LAYOUT.host;
   await interact(host.x, host.y + 55, 'Talk', 'dialogue-production-portrait-resident:shellby');

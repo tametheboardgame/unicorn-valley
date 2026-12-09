@@ -17,6 +17,7 @@ import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
   BEACH_CUP_DOOR,
   BEACH_CUP_HUB_LOCATION_ID,
+  BEACH_CUP_HUB_TITLE,
   BEACH_CUP_LAYOUT,
   consumeBeachCupHubPlayerSpawn,
   setStarlightBeachPlayerSpawn,
@@ -123,6 +124,33 @@ export class BeachCupEntryScene extends Phaser.Scene {
     createBeachTrophy(this, plinth.x, plinth.y - 85, 0.86)
       .setDepth(worldDepthForY(front, 0.2))
       .setName('beach-cup-hub:trophy');
+    // A fitted plaque identifies the trophy without adding a floating UI label.
+    const plaqueY = plinth.y + 4;
+    pedestal.fillStyle(0x9f7448).fillRoundedRect(plinth.x - 81, plaqueY - 23, 162, 46, 7);
+    pedestal.fillStyle(0xf9e2aa).fillRoundedRect(plinth.x - 78, plaqueY - 21, 156, 40, 5);
+    for (const offset of [-70, 70]) {
+      pedestal.fillStyle(0xb88d50).fillCircle(plinth.x + offset, plaqueY - 14, 2);
+      pedestal.fillStyle(0xb88d50).fillCircle(plinth.x + offset, plaqueY + 12, 2);
+    }
+    this.add
+      .text(plinth.x, plaqueY - 7, BEACH_CUP_HUB_TITLE, {
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '13px',
+        fontStyle: 'bold',
+        color: '#68482f',
+      })
+      .setOrigin(0.5)
+      .setDepth(worldDepthForY(front, 0.3))
+      .setName('beach-cup-hub:trophy-plaque');
+    this.add
+      .text(plinth.x, plaqueY + 8, 'CUP TROPHY', {
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '11px',
+        fontStyle: 'bold',
+        color: '#326b78',
+      })
+      .setOrigin(0.5)
+      .setDepth(worldDepthForY(front, 0.3));
 
     for (const [index, x] of [220, 500, 780, 1060].entries()) {
       this.add
@@ -163,11 +191,11 @@ export class BeachCupEntryScene extends Phaser.Scene {
     const depth = worldDepthForY(position.y);
     createSupportingResidentSprite(this, resident)
       .setPosition(position.x, position.y)
-      .setDisplaySize(138, 92)
+      .setDisplaySize(174, 116)
       .setFlipX(true)
       .setDepth(depth)
       .setName('beach-cup-hub:host');
-    createRaceNameTag(this, position.x, position.y - 72, resident.name, 0x6fddd5, depth + 1);
+    createRaceNameTag(this, position.x, position.y - 87, resident.name, 0x6fddd5, depth + 1);
     return {
       id: 'interaction:beach-cup-host',
       label: resident.name,

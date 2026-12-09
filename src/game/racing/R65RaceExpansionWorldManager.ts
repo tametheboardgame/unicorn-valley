@@ -399,9 +399,7 @@ export class R65RaceExpansionWorldManager {
       )
         .setName(`r6.5-wp12-race-entry:${definition.id}`)
         .setDepth(
-          definition.cup === 'woods'
-            ? worldDepthForY(y, 0.4)
-            : WORLD_SORTABLE_DEPTH_FLOOR - 1,
+          definition.cup === 'woods' ? worldDepthForY(y, 0.4) : WORLD_SORTABLE_DEPTH_FLOOR - 1,
         );
       container.add([
         state.scene.add
