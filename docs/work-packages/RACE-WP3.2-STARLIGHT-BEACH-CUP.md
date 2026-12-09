@@ -1,7 +1,7 @@
 ---
 id: RACE-WP3.2
 title: Starlight Beach Cup
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [RACE-WP2.1, RACE-WP3.1, R6.5-WP19-STARLIGHT-BEACH-FINAL-PASS]
 parallel_safe: false
@@ -82,3 +82,9 @@ Review-ready CI 48266111910 failed Tier 0 on one formatter hunk in the Beach hub
 ### Full browser qualification correction
 
 CI 48268544267 passed Tier 0, unit, build/performance, whole-game smoke, cross-browser compatibility and the immutable candidate smoke. Shard 6 passed the full Beach core spec, including the four race journeys, physical board and Shellby, both surf races and tablet controls; shard 4 passed the full-size cast contract. Shard 3 failed the existing Beach Cup gait route: its test-only start (210, 525) is inside the new records-board collider (137–353, 505–535). Move the walking and galloping route to the unobstructed southern aisle at y=590, retaining the original 310-pixel distance and all gait, speed, travel and destination assertions. No game collision or navigation changes and no test exclusions. Four shards passed; shard 1 was still running when this correction was prepared. Requalify the corrected exact head before merge.
+
+## Released implementation and authoritative qualification
+
+[PR #371](https://github.com/tametheboardgame/unicorn-valley/pull/371) merged at `89632d03af53b692d4543d868af57cd18592f05d` at 10:53 GMT on 9 December 2026 after owner acceptance and release approval. [Exact-head CI #48273883960](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48273883960), attempt 2, passed on `0f530ff5e1fba90318c150cf0f9bbba7840f3bf0` with all six Chromium shards, cross-browser compatibility, whole-game smoke, static/unit/build/performance, evidence reconciliation and Merge Gate. The bounded failed-job retry resolved the Tide Pool wave-animation and WebKit landscape timeouts without changing code or assertions. [Automatic candidate smoke #48273855646](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48273855646) passed against the exact candidate. Cloudflare confirmed successful [production deployment](https://ab837b76.unicorn-valley.pages.dev/) of the merge SHA. [Automatic production smoke #48285762795](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48285762795) and [main CI #48285762577](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48285762577) were running at the recorded handoff. Broader physical device and end-to-end acceptance remain separate existing-game exit gates.
+
+All four regional Cups are now released. The owner-approved Beach scope is complete, including the land and continuous-wave surf races, unique trophy, Shellby, board, progression and saved results. The temporary preview bypass is absent from the released head. Pond Leap draft #289 must refresh the shared catalogue against current main before qualification. The next bounded package is [RACE-WP3.3 Valley Grand Final](RACE-WP3.3-VALLEY-GRAND-FINAL.md).
