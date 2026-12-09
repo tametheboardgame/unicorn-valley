@@ -11,7 +11,8 @@ import {
   type RaceMovementState,
 } from './RaceMovement';
 import { getRaceShortcut, type RaceShortcutDefinition } from './RaceShortcut';
-import { sampleSurfWaveHeight } from './SurfWave';
+import { createSurfMotion, stepSurfMotion, surfRaceMovement, type SurfMotionState } from './SurfRacePhysics';
+import { sampleSurfSurface } from './SurfWave';
 
 export const RACE_SLOWDOWN_SECONDS = 0.85;
 export const RACE_STUMBLE_SECONDS = 0.32;
@@ -20,6 +21,7 @@ export const RACE_SLOWDOWN_MULTIPLIER = 0.58;
 export interface RaceRunTuning {
   obstacleClearanceAllowance?: number;
   obstacleWidthMultiplier?: number;
+  surfTrickRequested?: boolean;
 }
 
 export interface RaceRunState {
@@ -31,7 +33,7 @@ export interface RaceRunState {
   slowdownRemaining: number;
   stumbleRemaining: number;
   forwardControlMultiplier: number;
-  surfElapsedSeconds?: number;
+  surf?: SurfMotionState;
 }
 
 export type RaceRunEvent =
@@ -39,6 +41,8 @@ export type RaceRunEvent =
   | { type: 'boost-entered'; boost: RaceBoostZoneDefinition }
   | { type: 'collectable-collected'; collectable: RaceCollectableDefinition }
   | { type: 'shortcut-taken'; shortcut: RaceShortcutDefinition }
+  | { type: 'surf-trick-landed' }
+  | { type: 'surf-trick-missed' }
   | { type: 'finished' };
 
 export interface RaceRunStepResult {
@@ -46,9 +50,11 @@ export interface RaceRunStepResult {
   events: readonly RaceRunEvent[];
 }
 
-export function createRaceRunState(): RaceRunState {
+export function createRaceRunState(course?: RaceCourseDefinition): RaceRunState {
+  const surf = course?.surfTerrain ? createSurfMotion(course.surfTerrain) : undefined;
   return {
-    movement: createRaceMovementState(),
+    movement: surf ? surfRaceMovement(surf) : createRaceMovementState(),
+    ...(surf ? { surf } : {}),
     hitObstacleIds: [],
     collectedIds: [],
     usedShortcutIds: [],
@@ -116,9 +122,18 @@ export function stepRaceRun(
     return { state, events: [] };
   }
 
+  if (course.surface === 'surf' && course.surfTerrain) {
+    return stepSurfRaceRun(
+      state,
+      course,
+      deltaSeconds,
+      jumpRequested,
+      baseForwardSpeedMultiplier,
+      tuning.surfTrickRequested ?? false,
+    );
+  }
+
   const frameSeconds = Math.max(0, Math.min(deltaSeconds, RACE_MAX_FRAME_SECONDS));
-  const surfElapsedSeconds =
-    course.surface === 'surf' ? (state.surfElapsedSeconds ?? 0) + frameSeconds : undefined;
   let slowdownRemaining = countdown(state.slowdownRemaining, frameSeconds);
   let stumbleRemaining = countdown(state.stumbleRemaining, frameSeconds);
   const boostAtStart = getBoostZoneAtProgress(course, state.movement.progress);
@@ -184,11 +199,7 @@ export function stepRaceRun(
       continue;
     }
 
-    const clearanceHeight =
-      obstacle.kind === 'wave' && obstacle.waveProfile
-        ? sampleSurfWaveHeight(obstacle.waveProfile, surfElapsedSeconds ?? 0)
-        : obstacle.clearanceHeight;
-    if (playerHeight + obstacleClearanceAllowance < clearanceHeight) {
+    if (playerHeight + obstacleClearanceAllowance < obstacle.clearanceHeight) {
       hitObstacleIds.add(obstacle.id);
       slowdownRemaining = RACE_SLOWDOWN_SECONDS;
       stumbleRemaining = RACE_STUMBLE_SECONDS;
@@ -236,7 +247,54 @@ export function stepRaceRun(
       slowdownRemaining,
       stumbleRemaining,
       forwardControlMultiplier: controlSpeedMultiplier,
-      ...(surfElapsedSeconds === undefined ? {} : { surfElapsedSeconds }),
+    },
+    events,
+  };
+}
+
+/** Adapt only the result/record contract; land movement and collision logic is not used. */
+function stepSurfRaceRun(
+  state: RaceRunState,
+  course: RaceCourseDefinition,
+  deltaSeconds: number,
+  jump: boolean,
+  pace: number,
+  trick: boolean,
+): RaceRunStepResult {
+  const terrain = course.surfTerrain;
+  if (!terrain) throw new Error('Missing surf terrain');
+  const previous = state.surf ?? createSurfMotion(terrain);
+  const result = stepSurfMotion(previous, terrain, course.length, deltaSeconds, {
+    throttle: state.forwardControlMultiplier,
+    pace,
+    jump,
+    trick,
+  });
+  const surf = result.state;
+  const collectedIds = new Set(state.collectedIds);
+  const events: RaceRunEvent[] = [];
+  for (const collectable of course.collectables) {
+    if (collectedIds.has(collectable.id)) continue;
+    const surface = sampleSurfSurface(terrain, collectable.progress, surf.elapsedSeconds);
+    if (
+      crossesProgressSpan(previous.progress, surf.progress, collectable.progress, collectable.pickupRadius) &&
+      Math.abs(surf.height - surface.height - collectable.heightAboveGround) <= collectable.pickupRadius
+    ) {
+      collectedIds.add(collectable.id);
+      events.push({ type: 'collectable-collected', collectable });
+    }
+  }
+  if (result.trickLanded) events.push({ type: 'surf-trick-landed' });
+  if (result.trickMissed) events.push({ type: 'surf-trick-missed' });
+  if (!previous.finished && surf.finished) events.push({ type: 'finished' });
+  return {
+    state: {
+      ...state,
+      surf,
+      movement: surfRaceMovement(surf),
+      collectedIds: [...collectedIds],
+      slowdownRemaining: 0,
+      stumbleRemaining: 0,
     },
     events,
   };

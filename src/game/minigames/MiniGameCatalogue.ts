@@ -85,11 +85,6 @@ export const MINI_GAME_CATALOGUE = [
         title: 'Shoreline Surge',
         justGamesVisible: true,
       },
-      ...BEACH_ADDITIONAL_RACE_EVENTS.map(({ id, title }) => ({
-        id,
-        title,
-        justGamesVisible: true,
-      })),
       ...Object.values(RIDER_TRAIL_EVENTS).map((trail) => ({
         ...trail,
         justGamesVisible: true,
@@ -99,6 +94,11 @@ export const MINI_GAME_CATALOGUE = [
       { id: BROOK_BRIDGE_RUN_RACE_ID, title: 'Brook Bridge Run', justGamesVisible: true },
       { id: MOSSY_HOLLOW_DASH_RACE_ID, title: 'Mossy Hollow Dash', justGamesVisible: true },
       { id: GLOWFERN_SPRINT_RACE_ID, title: 'Glowfern Sprint', justGamesVisible: true },
+      ...BEACH_ADDITIONAL_RACE_EVENTS.map(({ id, title }) => ({
+        id,
+        title,
+        justGamesVisible: true,
+      })),
     ],
     justGames: { visible: true, availability: 'always' },
     world: { placement: 'placed' },

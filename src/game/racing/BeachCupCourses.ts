@@ -7,44 +7,12 @@ import type { RaceCourseDefinition } from './RaceCourse';
 import { RACE_COURSE_LENGTH } from './RaceMovement';
 import { SHORELINE_SURGE_RACE_COURSE } from './R65RaceCourses';
 
-import { type SurfWaveProfile, sampleSurfWaveHeight } from './SurfWave';
-
-export { sampleSurfWaveHeight };
-
-export interface SurfWaveObstacle {
-  id: string;
-  kind: 'wave';
-  label: string;
-  progress: number;
-  width: number;
-  clearanceHeight: number;
-  waveProfile: SurfWaveProfile;
-}
+import type { SurfTerrainProfile } from './SurfWave';
 
 export type BeachSurfCourseDefinition = RaceCourseDefinition & {
   surface: 'surf';
-  obstacles: readonly SurfWaveObstacle[];
+  surfTerrain: SurfTerrainProfile;
 };
-
-function wave(
-  id: string,
-  progress: number,
-  width: number,
-  minHeight: number,
-  maxHeight: number,
-  periodSeconds: number,
-  phaseSeconds: number,
-): SurfWaveObstacle {
-  return {
-    id,
-    kind: 'wave',
-    label: 'Rolling wave',
-    progress,
-    width,
-    clearanceHeight: maxHeight,
-    waveProfile: { minHeight, maxHeight, periodSeconds, phaseSeconds },
-  };
-}
 
 export const STAR_DUNES_DASH_RACE_COURSE = {
   id: STAR_DUNES_DASH_RACE_ID,
@@ -151,28 +119,16 @@ export const TIDE_POOL_SURF_RACE_COURSE = {
   name: 'Tide Pool Surf',
   surface: 'surf',
   length: RACE_COURSE_LENGTH,
-  obstacles: [
-    wave('wave:tide-pool-first', 700, 100, 18, 70, 3.8, 0),
-    wave('wave:tide-pool-second', 1450, 110, 24, 80, 3.4, 0.8),
-    wave('wave:tide-pool-third', 2220, 116, 22, 82, 3.6, 1.6),
-    wave('wave:tide-pool-final', 3100, 118, 28, 88, 3.2, 0.4),
-  ],
-  boostZones: [
-    {
-      id: 'boost:tide-pool-current',
-      label: 'Gentle current',
-      startProgress: 1000,
-      endProgress: 1270,
-      speedMultiplier: 1.27,
-    },
-    {
-      id: 'boost:tide-pool-swell',
-      label: 'Following swell',
-      startProgress: 2600,
-      endProgress: 2900,
-      speedMultiplier: 1.32,
-    },
-  ],
+  surfTerrain: {
+    swellHeight: 105,
+    swellLength: 610,
+    chopHeight: 40,
+    chopLength: 310,
+    rollSpeed: 44,
+    phase: 0.25,
+  },
+  obstacles: [],
+  boostZones: [],
   collectables: [
     {
       id: 'collectable:tide-pool-first',
@@ -203,29 +159,16 @@ export const MOONLIT_POINT_SURF_RACE_COURSE = {
   name: 'Moonlit Point Surf',
   surface: 'surf',
   length: RACE_COURSE_LENGTH,
-  obstacles: [
-    wave('wave:moonlit-point-first', 560, 110, 24, 86, 3.1, 0.5),
-    wave('wave:moonlit-point-second', 1210, 116, 28, 94, 2.8, 1.2),
-    wave('wave:moonlit-point-third', 1920, 120, 30, 100, 3.0, 2.0),
-    wave('wave:moonlit-point-fourth', 2600, 124, 24, 96, 2.6, 0.2),
-    wave('wave:moonlit-point-final', 3270, 122, 32, 104, 2.9, 1.5),
-  ],
-  boostZones: [
-    {
-      id: 'boost:moonlit-point-current',
-      label: 'Moonlit current',
-      startProgress: 800,
-      endProgress: 1040,
-      speedMultiplier: 1.33,
-    },
-    {
-      id: 'boost:moonlit-point-swell',
-      label: 'Starlight swell',
-      startProgress: 2840,
-      endProgress: 3090,
-      speedMultiplier: 1.39,
-    },
-  ],
+  surfTerrain: {
+    swellHeight: 145,
+    swellLength: 555,
+    chopHeight: 62,
+    chopLength: 320,
+    rollSpeed: 62,
+    phase: 0.65,
+  },
+  obstacles: [],
+  boostZones: [],
   collectables: [
     {
       id: 'collectable:moonlit-point-first',
@@ -251,7 +194,7 @@ export const MOONLIT_POINT_SURF_RACE_COURSE = {
   ],
 } as const satisfies BeachSurfCourseDefinition;
 
-// The two land courses and two surf courses share the regular race engine.
+// Cup records and course identities are shared; surfing has its own physics.
 export const BEACH_CUP_LAND_COURSES = [
   SHORELINE_SURGE_RACE_COURSE,
   STAR_DUNES_DASH_RACE_COURSE,

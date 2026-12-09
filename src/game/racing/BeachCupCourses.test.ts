@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import {
-  BEACH_CUP_LAND_COURSES,
-  BEACH_CUP_SURF_COURSES,
-  sampleSurfWaveHeight,
-} from './BeachCupCourses';
 import { isBeachCupPlaytest } from '../world/StarlightBeachLocation';
+import { BEACH_CUP_LAND_COURSES, BEACH_CUP_SURF_COURSES } from './BeachCupCourses';
 import { validateRaceCourse } from './RaceCourse';
-import { createRaceMovementState } from './RaceMovement';
-import { createRaceRunState, stepRaceRun, type RaceRunState } from './RaceRun';
+import { createRaceRunState, stepRaceRun } from './RaceRun';
+import { createSurfMotion, stepSurfMotion } from './SurfRacePhysics';
+import { sampleSurfSurface } from './SurfWave';
+
+const course = BEACH_CUP_SURF_COURSES[0];
+const profile = course.surfTerrain;
 
 describe('Starlight Beach Cup authoring', () => {
   it('permits the temporary shortcut only on explicit Cloudflare preview URLs', () => {
@@ -20,7 +20,7 @@ describe('Starlight Beach Cup authoring', () => {
     expect(isBeachCupPlaytest({ hostname: 'other.example', search })).toBe(false);
   });
 
-  it('retains Shoreline Surge and authors exactly two land and two surf races', () => {
+  it('retains two land races and two independent continuous-wave surf races', () => {
     expect(BEACH_CUP_LAND_COURSES.map(({ name }) => name)).toEqual([
       'Shoreline Surge',
       'Star Dunes Dash',
@@ -29,75 +29,90 @@ describe('Starlight Beach Cup authoring', () => {
       'Tide Pool Surf',
       'Moonlit Point Surf',
     ]);
-    expect(
-      new Set([...BEACH_CUP_LAND_COURSES, ...BEACH_CUP_SURF_COURSES].map(({ id }) => id)).size,
-    ).toBe(4);
-    for (const course of BEACH_CUP_LAND_COURSES) {
-      expect(validateRaceCourse(course)).toEqual([]);
+    const courses = [...BEACH_CUP_LAND_COURSES, ...BEACH_CUP_SURF_COURSES];
+    expect(new Set(courses.map(({ id }) => id)).size).toBe(4);
+    for (const candidate of courses) expect(validateRaceCourse(candidate)).toEqual([]);
+    for (const candidate of BEACH_CUP_SURF_COURSES) {
+      expect(candidate.obstacles).toEqual([]);
+      expect(candidate.boostZones).toEqual([]);
     }
+    expect(BEACH_CUP_SURF_COURSES[1].surfTerrain.swellHeight).toBeGreaterThan(profile.swellHeight);
   });
 
-  it('keeps each wave inside its course and uses positive, reachable crest heights', () => {
-    for (const course of BEACH_CUP_SURF_COURSES) {
-      expect(validateRaceCourse(course)).toEqual([]);
-      expect(course.surface).toBe('surf');
-      const ids = new Set<string>();
-      for (const wave of course.obstacles) {
-        expect(ids.has(wave.id)).toBe(false);
-        ids.add(wave.id);
-        expect(wave.width).toBeGreaterThan(0);
-        expect(wave.progress - wave.width / 2).toBeGreaterThan(0);
-        expect(wave.progress + wave.width / 2).toBeLessThan(course.length);
-        expect(wave.waveProfile.periodSeconds).toBeGreaterThan(0);
-        expect(wave.waveProfile.minHeight).toBeGreaterThanOrEqual(0);
-        expect(wave.waveProfile.maxHeight).toBeGreaterThan(wave.waveProfile.minHeight);
-        expect(wave.waveProfile.maxHeight).toBeLessThanOrEqual(104);
+  it('rolls a varied continuous water surface with a matching analytic slope', () => {
+    const at = sampleSurfSurface(profile, 180, 1);
+    expect(sampleSurfSurface(profile, 180, 2).height).not.toBeCloseTo(at.height);
+    const numericalSlope =
+      (sampleSurfSurface(profile, 180.1, 1).height -
+        sampleSurfSurface(profile, 179.9, 1).height) / 0.2;
+    expect(at.slope).toBeCloseTo(numericalSlope, 4);
+    expect(sampleSurfSurface(profile, 180 - profile.rollSpeed, 2).height).toBeCloseTo(at.height);
+    const heights = Array.from({ length: 361 }, (_, i) => sampleSurfSurface(profile, i * 10, 0).height);
+    expect(Math.max(...heights) - Math.min(...heights)).toBeGreaterThan(100);
+  });
+
+  it('surfs up and down slopes, carries momentum and leaves the water without pressing jump', () => {
+    let state = createSurfMotion(profile);
+    let naturalLaunches = 0;
+    let landings = 0;
+    const angles: number[] = [];
+    const speeds: number[] = [];
+    for (let i = 0; i < 1800 && !state.finished; i++) {
+      const previous = state;
+      state = stepSurfMotion(state, profile, course.length, 1 / 60, {
+        throttle: 1, pace: 1, jump: false, trick: false,
+      }).state;
+      if (state.grounded) {
+        const surface = sampleSurfSurface(profile, state.progress, state.elapsedSeconds);
+        expect(state.height).toBeCloseTo(surface.height, 5);
+        angles.push(state.angle);
+        if (i > 60) speeds.push(state.speed);
       }
+      if (previous.grounded && !state.grounded) naturalLaunches++;
+      if (!previous.grounded && state.grounded) landings++;
     }
-    expect(BEACH_CUP_SURF_COURSES[1].obstacles.length).toBeGreaterThan(
-      BEACH_CUP_SURF_COURSES[0].obstacles.length,
-    );
+    expect(state.finished).toBe(true);
+    expect(naturalLaunches).toBeGreaterThan(1);
+    expect(landings).toBeGreaterThan(1);
+    expect(Math.min(...angles)).toBeLessThan(-15);
+    expect(Math.max(...angles)).toBeGreaterThan(15);
+    expect(Math.max(...speeds) - Math.min(...speeds)).toBeGreaterThan(30);
   });
 
-  it('samples an actual rising and falling crest using one deterministic clock', () => {
-    const profile = { minHeight: 20, maxHeight: 80, periodSeconds: 4, phaseSeconds: 0 };
-    expect(sampleSurfWaveHeight(profile, 0)).toBeCloseTo(20);
-    expect(sampleSurfWaveHeight(profile, 1)).toBeCloseTo(50);
-    expect(sampleSurfWaveHeight(profile, 2)).toBeCloseTo(80);
-    expect(sampleSurfWaveHeight(profile, 3)).toBeCloseTo(50);
-    expect(sampleSurfWaveHeight(profile, 4)).toBeCloseTo(20);
-    expect(sampleSurfWaveHeight({ ...profile, phaseSeconds: 2 }, 0)).toBeCloseTo(80);
-  });
-
-  it('uses the current simulated crest for collision rather than a static maximum', () => {
-    const course = BEACH_CUP_SURF_COURSES[0];
-    const first = course.obstacles[0];
-    const nearWave = (surfElapsedSeconds: number): RaceRunState => ({
-      ...createRaceRunState(),
-      surfElapsedSeconds,
-      movement: {
-        ...createRaceMovementState(),
-        progress: first.progress - first.width / 2 - 1,
-        jumpOffset: -40,
-        grounded: false,
-      },
+  it('pops off a wave, performs one airborne trick and boosts only on a completed landing', () => {
+    const initial = { ...createSurfMotion(profile), speed: 300 };
+    const controls = { throttle: 1, pace: 1, jump: false, trick: false };
+    let state = stepSurfMotion(initial, profile, course.length, 1 / 60, {
+      ...controls, jump: true,
+    }).state;
+    expect(state.grounded).toBe(false);
+    for (let i = 0; i < 6; i++) {
+      state = stepSurfMotion(state, profile, course.length, 1 / 60, controls).state;
+    }
+    const started = stepSurfMotion(state, profile, course.length, 1 / 60, {
+      ...controls, trick: true,
     });
-    const low = stepRaceRun(nearWave(0), course, 0.01, false);
-    const high = stepRaceRun(nearWave(first.waveProfile.periodSeconds / 2), course, 0.01, false);
-    expect(low.state.hitObstacleIds).not.toContain(first.id);
-    expect(high.state.hitObstacleIds).toContain(first.id);
-    expect(high.state.slowdownRemaining).toBeGreaterThan(0);
-    expect(high.state.movement.finished).toBe(false);
-    expect(low.state.surfElapsedSeconds).toBeCloseTo(0.01);
+    expect(started.state.trickProgress).not.toBeNull();
+    expect(started.state.boostRemaining).toBe(0);
+    state = started.state;
+    let landed = false;
+    for (let i = 0; i < 180 && !landed; i++) {
+      const result = stepSurfMotion(state, profile, course.length, 1 / 60, controls);
+      state = result.state;
+      landed = result.trickLanded;
+    }
+    expect(landed).toBe(true);
+    expect(state.grounded).toBe(true);
+    expect(state.trickCount).toBe(1);
+    expect(state.boostRemaining).toBeGreaterThan(0);
+    expect(state.trickProgress).toBeNull();
   });
 
-  it('does not advance the wave clock beyond the clamped simulation frame', () => {
-    const course = BEACH_CUP_SURF_COURSES[0];
-    const initial = createRaceRunState();
+  it('clamps the clock, preserves land movement and does not register surf hurdle hits', () => {
+    const initial = createRaceRunState(course);
     const next = stepRaceRun(initial, course, 10, false);
-    expect(next.state.surfElapsedSeconds).toBeCloseTo(0.05);
-    expect(
-      stepRaceRun(initial, BEACH_CUP_LAND_COURSES[0], 0.05, false).state.surfElapsedSeconds,
-    ).toBeUndefined();
+    expect(next.state.surf?.elapsedSeconds).toBeCloseTo(0.05);
+    expect(next.state.hitObstacleIds).toEqual([]);
+    expect(stepRaceRun(createRaceRunState(), BEACH_CUP_LAND_COURSES[0], 0.05, false).state.surf).toBeUndefined();
   });
 });
