@@ -1,5 +1,9 @@
 import type Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
+import { BODY_COLOURS, colourValue, HAIR_COLOURS, type UnicornAppearance } from '../player/UnicornAppearance';
+import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
+import { NOVA_APPEARANCE } from '../visual/NovaPresentation';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { ensurePaintedRacerFrames } from '../racing/PaintedRaceRacers';
@@ -116,39 +120,111 @@ export function createGrandFinalRacerTargets(
   });
 }
 
-/** Four deliberately stylised window landscapes, moving with the carriage clock. */
+/** Use the same painted over-the-shoulder layers as the rider trails. */
+export function createGrandFinalCarriagePassengers(
+  scene: Phaser.Scene,
+  playerName: string,
+  appearance: UnicornAppearance,
+): void {
+  const passengers = [
+    { name: playerName, appearance },
+    ...RAINBOW_RUN_NPC_RACERS.map((racer) => ({
+      name: racer.name,
+      appearance: racer.id === 'racer:nova'
+        ? NOVA_APPEARANCE
+        : R6_SUPPORTING_RESIDENTS.find((resident) =>
+            resident.id === racer.id.replace('racer:', 'resident:'),
+          )?.appearance ?? appearance,
+    })),
+  ];
+  const painter = getPaintedUnicornArt(scene);
+  passengers.forEach((passenger, index) => {
+    const x = [220, 500, 780, 1060][index];
+    const y = 270 + (index % 2) * 10;
+    if (painter) {
+      const key = `grand-final-passenger:${index}`;
+      painter.paintUnicornTexture(scene, key, passenger.appearance, 'rear', 1.5);
+      painter.paintUnicornTexture(scene, `${key}:mane`, passenger.appearance, 'rear-mane', 1.5);
+      scene.add.image(x, y, key).setOrigin(0.5, 0).setDepth(3).setName(key);
+      scene.add.image(x, y, `${key}:mane`).setOrigin(0.5, 0).setDepth(3.1);
+    } else {
+      const g = scene.add.graphics({ x, y }).setDepth(3);
+      const coat = colourValue(BODY_COLOURS, passenger.appearance.bodyColour);
+      const mane = colourValue(HAIR_COLOURS, passenger.appearance.maneColour);
+      g.fillStyle(coat).fillEllipse(0, 195, 176, 190);
+      g.fillTriangle(-74, 111, -68, 34, -18, 105);
+      g.fillTriangle(74, 111, 68, 34, 18, 105);
+      g.fillStyle(0xe9bf77).fillTriangle(-13, 79, 0, 12, 13, 79);
+      g.fillStyle(coat).fillEllipse(0, 119, 134, 145);
+      g.fillStyle(mane).fillEllipse(0, 141, 90, 132).fillEllipse(21, 211, 87, 170);
+    }
+    // The foreground seat back occludes the shoulders, not the heads or scenery.
+    const seat = scene.add.graphics({ x, y: 520 }).setDepth(3.5);
+    seat.fillStyle(0x203d48).fillRoundedRect(-121, -5, 242, 58, 17);
+    seat.fillStyle(0x926e86).fillRoundedRect(-116, -11, 232, 48, 15);
+    seat.fillStyle(0xb08ba2).fillRoundedRect(-109, -7, 218, 29, 12);
+    seat.lineStyle(2, 0xe1bcca, 0.8).strokeRoundedRect(-105, -3, 210, 25, 10);
+    seat.fillStyle(0xd5b685).fillRoundedRect(-124, -11, 248, 10, 4);
+    createUiText(scene, x, 565, passenger.name, {
+      color: '#fff0cf',
+      fontSize: '18px',
+      fontStyle: 'bold',
+    }).setOrigin(0.5).setDepth(4);
+  });
+}
+
+/** Layered scenic views through the carriage windows. */
 export function drawGrandFinalWindow(
   graphics: Phaser.GameObjects.Graphics,
   region: number,
   scroll: number,
 ): void {
   const palettes = [
-    { sky: 0xa7dcea, hill: 0xf0d49a, ground: 0x71bcc8, tree: 0xd5a96e },
-    { sky: 0xb9d6cb, hill: 0x6a9b83, ground: 0x406f58, tree: 0x436b60 },
-    { sky: 0xc4c8ed, hill: 0x8396c3, ground: 0x80b9c2, tree: 0x9d7bcc },
-    { sky: 0xb9e4ef, hill: 0x9bd2a1, ground: 0x79b783, tree: 0xe8a9c9 },
+    { sky: 0x9bd7e6, hill: 0xe9cc99, ground: 0x74bdcb, tree: 0xd5a96e },
+    { sky: 0xb9d6cb, hill: 0x8eb69b, ground: 0x5b876c, tree: 0x436b60 },
+    { sky: 0xc9d0ef, hill: 0x8b9cc9, ground: 0x7db3be, tree: 0xa58ad3 },
+    { sky: 0xb9e4ef, hill: 0xa3d7a6, ground: 0x81b980, tree: 0xe8a9c9 },
   ];
   const p = palettes[region];
-  graphics.clear().fillStyle(p.sky).fillRect(100, 126, 1080, 260);
-  graphics.fillStyle(0xffefba).fillCircle(1050, 177, 32);
-  for (let i = 0; i < 8; i++) {
-    const x = 100 + ((i * 180 - scroll * 0.35 + 1260) % 1260);
-    graphics.fillStyle(p.hill).fillEllipse(x, 283, 330, 126);
+  const wrap = (x: number, width: number) => ((x % width) + width) % width;
+  graphics.clear().fillStyle(p.sky).fillRect(90, 110, 1100, 410);
+  graphics.fillStyle(0xffefba, 0.9).fillCircle(1050, 164, 37);
+  for (let i = 0; i < 6; i++) {
+    const x = 50 + wrap(i * 246 - scroll * 0.18, 1476);
+    graphics.fillStyle(0xffffff, 0.7).fillEllipse(x, 160 + (i % 3) * 18, 138, 24);
+    graphics.fillEllipse(x - 24, 148 + (i % 3) * 18, 66, 29);
   }
-  graphics.fillStyle(p.ground).fillRect(100, 275, 1080, 111);
-  for (let i = 0; i < 10; i++) {
-    const x = 100 + ((i * 125 - scroll + 2500) % 1250);
-    if (x < 124 || x > 1156) continue;
+  for (let i = 0; i < 8; i++) {
+    const x = -30 + wrap(i * 190 - scroll * 0.35, 1520);
+    graphics.fillStyle(p.hill).fillEllipse(x, 305, 390, 165);
+    graphics.fillStyle(p.hill, 0.65).fillEllipse(x + 95, 344, 300, 120);
+  }
+  graphics.fillStyle(p.ground).fillRect(90, 325, 1100, 195);
+  for (let i = 0; i < 12; i++) {
+    const x = -40 + wrap(i * 122 - scroll * 0.85, 1464);
     if (region === 0) {
-      graphics
-        .lineStyle(4, 0xe5fbef, 0.8)
-        .lineBetween(x - 18, 309 + (i % 3) * 17, x + 24, 309 + (i % 3) * 17);
+      graphics.fillStyle(0xf1d49b).fillEllipse(x, 380 + (i % 3) * 21, 175, 42);
+      graphics.lineStyle(3, 0xf2ffff, 0.9);
+      graphics.lineBetween(x - 40, 353 + (i % 3) * 13, x + 38, 353 + (i % 3) * 13);
+      graphics.fillStyle(0xfdf2d1).fillCircle(x + 20, 409, 6);
     } else if (region === 2) {
-      graphics.fillStyle(p.tree).fillTriangle(x - 18, 338, x, 280, x + 24, 338);
-      graphics.fillStyle(0xe7dcff).fillTriangle(x, 280, x + 4, 330, x + 24, 338);
+      const h = 45 + (i % 4) * 18;
+      graphics.fillStyle(0x629aaa).fillEllipse(x, 428, 79, 20);
+      graphics.fillStyle(p.tree).fillTriangle(x - 30, 425, x + 4, 425 - h, x + 32, 425);
+      graphics.fillStyle(0xe6e4ff).fillTriangle(x + 4, 425 - h, x + 10, 421, x + 32, 425);
+      graphics.fillStyle(0x735ca1).fillTriangle(x + 10, 421, x - 30, 425, x + 4, 425 - h);
+      graphics.fillStyle(0xc1f7f3).fillCircle(x + 42, 441, 4);
     } else {
-      graphics.fillStyle(0x8c6b57).fillRect(x - 6, 260, 12, 82);
-      graphics.fillStyle(p.tree).fillCircle(x, 256, region === 1 ? 40 : 29);
+      graphics.fillStyle(0x88735c).fillRoundedRect(x - 7, 300, 14, 110, 6);
+      const foliage = region === 1 ? 0x477960 : p.tree;
+      graphics.fillStyle(foliage).fillEllipse(x, 301, 83, 104);
+      graphics.fillStyle(region === 1 ? 0x6d9f73 : 0xf5c5da).fillEllipse(x - 15, 275, 52, 63);
+      graphics.fillStyle(region === 1 ? 0xf4d486 : 0xf9d1e7).fillCircle(x + 33, 434, 7);
+      graphics.fillCircle(x - 19, 450, 5);
     }
+  }
+  for (let i = 0; i < 15; i++) {
+    const x = wrap(i * 94 - scroll * 1.8, 1410) - 40;
+    graphics.fillStyle(region === 0 ? 0xece4ba : 0x739d69).fillEllipse(x, 498, 120, 33);
   }
 }

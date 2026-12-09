@@ -1,10 +1,35 @@
-// Stable lightweight save identity and platform coordinates; no scene imports.
+// Stable lightweight save identity and authored championship village coordinates.
 export const GRAND_FINAL_VENUE_LOCATION_ID = 'location:grand-final-venue';
 export const GRAND_FINAL_PLATFORM_BOARD_POINT = { x: 1580, y: 326 } as const;
 export const GRAND_FINAL_STATION_RETURN_POINT = { x: 1580, y: 380 } as const;
+
 export const GRAND_FINAL_VENUE_LAYOUT = {
-  spawn: { x: 300, y: 555 },
-  returnTrain: { x: 205, y: 610 },
-  startGate: { x: 640, y: 320 },
-  trophy: { x: 640, y: 475, width: 172, height: 92 },
+  width: 1920,
+  height: 1520,
+  spawn: { x: 960, y: 1200 },
+  returnTrain: { x: 960, y: 1290 },
+  startGate: { x: 960, y: 310 },
+  trophy: { x: 960, y: 730, width: 288, height: 184 },
+  showroom: { x: 1560, y: 640 },
+  information: { x: 360, y: 640 },
+  cafe: { x: 360, y: 1040 },
+  athletes: { x: 1560, y: 1040 },
+} as const;
+
+export const GRAND_FINAL_VENUE_MAP = {
+  width: GRAND_FINAL_VENUE_LAYOUT.width,
+  height: GRAND_FINAL_VENUE_LAYOUT.height,
+  margin: 40,
+  playerSpawn: GRAND_FINAL_VENUE_LAYOUT.spawn,
+  colliders: [
+    { id: 'stadium', x: 960, y: 110, width: 1840, height: 200 },
+    { id: 'stadium-west-pier', x: 680, y: 235, width: 90, height: 115 },
+    { id: 'stadium-east-pier', x: 1240, y: 235, width: 90, height: 115 },
+    { id: 'trophy-pedestal', ...GRAND_FINAL_VENUE_LAYOUT.trophy },
+    { id: 'information-building', x: 360, y: 455, width: 420, height: 220 },
+    { id: 'unicart-showroom', x: 1560, y: 455, width: 420, height: 220 },
+    { id: 'festival-cafe', x: 360, y: 855, width: 420, height: 220 },
+    { id: 'athletes-clubhouse', x: 1560, y: 855, width: 420, height: 220 },
+    { id: 'railway-track', x: 960, y: 1435, width: 1920, height: 170 },
+  ],
 } as const;

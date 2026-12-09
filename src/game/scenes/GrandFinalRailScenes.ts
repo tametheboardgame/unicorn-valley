@@ -6,10 +6,7 @@ import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClas
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
-import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
-import { ensurePaintedRacerFrames } from '../racing/PaintedRaceRacers';
-import { RAINBOW_RUN_NPC_RACERS } from '../racing/RaceCompetition';
 import { createRacePlate } from '../racing/RaceInterface';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
@@ -18,10 +15,11 @@ import {
   GRAND_FINAL_STATION_RETURN_POINT,
   GRAND_FINAL_VENUE_LAYOUT,
   GRAND_FINAL_VENUE_LOCATION_ID,
+  GRAND_FINAL_VENUE_MAP,
 } from '../world/GrandFinalLocation';
 import {
   createGrandFinalRacerTargets,
-  createGrandFinalTrain,
+  createGrandFinalCarriagePassengers,
   drawGrandFinalWindow,
 } from '../world/GrandFinalRailArt';
 import {
@@ -30,6 +28,7 @@ import {
   GRAND_FINAL_TRAIN_RIDDEN_FLAG,
   type GrandFinalTravelDirection,
 } from '../world/GrandFinalRailTravel';
+import { createGrandFinalVillageArt, createGrandFinalVillageTargets } from '../world/GrandFinalVillageArt';
 import { setStarlightBeachPlayerSpawn } from '../world/StarlightBeachLocation';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { defineSceneContract } from './SceneCompositionContract';
@@ -119,47 +118,26 @@ export class GrandFinalExpressScene extends Phaser.Scene {
 
     this.scenery = this.add.graphics().setName('grand-final-train-window').setDepth(1);
     const interior = this.add.graphics().setDepth(2);
-    interior.fillStyle(0x365a5d).fillRect(0, 0, GAME_WIDTH, 120);
-    interior.fillStyle(0x365a5d).fillRect(0, 385, GAME_WIDTH, GAME_HEIGHT - 385);
-    interior.fillStyle(0xe8d7b8).fillRect(0, 390, GAME_WIDTH, 12);
-    interior.fillStyle(0x426e6c).fillRect(0, 120, 100, 270).fillRect(1180, 120, 100, 270);
-    for (const x of [100, 460, 820, 1180]) {
-      interior.fillStyle(0x29474c).fillRoundedRect(x - 12, 115, 24, 283, 9);
-      interior.fillStyle(0xd2b37b).fillRect(x - 5, 132, 10, 250);
+    interior.fillStyle(0x27454b).fillRect(0, 0, GAME_WIDTH, 112);
+    interior.fillStyle(0x31555a).fillRect(0, 480, GAME_WIDTH, GAME_HEIGHT - 480);
+    interior.fillStyle(0x31555a).fillRect(0, 112, 90, 368).fillRect(1190, 112, 90, 368);
+    interior.fillStyle(0x182e39).fillRect(0, 473, GAME_WIDTH, 22);
+    interior.fillStyle(0xe5c18a).fillRect(0, 477, GAME_WIDTH, 8);
+    for (const x of [90, 365, 640, 915, 1190]) {
+      interior.fillStyle(0x253e46).fillRoundedRect(x - 14, 108, 28, 385, 11);
+      interior.fillStyle(0xc29c6e).fillRoundedRect(x - 7, 120, 14, 352, 5);
     }
-    for (const x of [200, 490, 790, 1080]) {
-      interior.fillStyle(0x27484d).fillRoundedRect(x - 116, 407, 232, 156, 22);
-      interior.fillStyle(0x8b718d).fillRoundedRect(x - 107, 410, 214, 124, 20);
-      interior.lineStyle(3, 0xcdb2bd).strokeRoundedRect(x - 97, 420, 194, 101, 16);
-      interior.fillStyle(0xd8c1a1).fillRoundedRect(x - 122, 528, 244, 24, 8);
+    for (const x of [227, 502, 777, 1052]) {
+      interior.lineStyle(3, 0xb7e0df, 0.32).strokeRoundedRect(x - 119, 124, 238, 340, 15);
+      interior.lineStyle(4, 0xefffff, 0.15).lineBetween(x - 99, 145, x - 15, 229);
     }
-    createUnicornAppearanceTexture(
+    interior.fillStyle(0x203d48).fillRect(0, 579, GAME_WIDTH, 141);
+    interior.fillStyle(0xd9ba87).fillRect(0, 576, GAME_WIDTH, 3);
+    createGrandFinalCarriagePassengers(
       this,
-      'grand-final-train-player',
+      loaded.save.profile.name ?? 'You',
       parseUnicornAppearance(loaded.save.profile.appearance),
     );
-    const riders = [
-      { name: loaded.save.profile.name ?? 'You', texture: 'grand-final-train-player' },
-      ...RAINBOW_RUN_NPC_RACERS.map((racer) => ({
-        name: racer.name,
-        texture: ensurePaintedRacerFrames(this, racer.id),
-      })),
-    ];
-    riders.forEach((rider, index) => {
-      const x = [200, 490, 790, 1080][index];
-      this.add
-        .sprite(x, 521, rider.texture)
-        .setDisplaySize(150, 122)
-        .setOrigin(0.5, 0.82)
-        .setDepth(3);
-      createUiText(this, x, 559, rider.name, {
-        color: '#fff0cf',
-        fontSize: '18px',
-        fontStyle: 'bold',
-      })
-        .setOrigin(0.5)
-        .setDepth(3);
-    });
     createUiText(this, 640, 44, 'Grand Final Express', {
       color: '#fff2ce',
       fontSize: '37px',
@@ -325,18 +303,9 @@ export class GrandFinalVenueScene extends Phaser.Scene {
       return;
     }
     const scope = bindSceneLifecycle(this.events);
-    const map = {
-      width: GAME_WIDTH,
-      height: GAME_HEIGHT,
-      margin: 40,
-      playerSpawn: GRAND_FINAL_VENUE_LAYOUT.spawn,
-      colliders: [
-        { id: 'grandstand', x: 640, y: 108, width: 1280, height: 220 },
-        { id: 'trophy-pedestal', ...GRAND_FINAL_VENUE_LAYOUT.trophy },
-      ],
-    };
+    const map = GRAND_FINAL_VENUE_MAP;
     this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
-    this.drawVenue();
+    createGrandFinalVillageArt(this);
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: 'player-unicorn-grand-final-venue',
       map,
@@ -356,12 +325,13 @@ export class GrandFinalVenueScene extends Phaser.Scene {
       ...createGrandFinalRacerTargets(
         this,
         [
-          { x: 300, y: 384 },
-          { x: 980, y: 380 },
-          { x: 1050, y: 552 },
+          { x: 770, y: 440 },
+          { x: 1150, y: 460 },
+          { x: 1180, y: 1070 },
         ],
         'venue',
       ),
+      ...createGrandFinalVillageTargets(this),
       {
         id: 'interaction:grand-final-return-train',
         label: 'Return Express',
@@ -393,72 +363,6 @@ export class GrandFinalVenueScene extends Phaser.Scene {
 
   public update(time: number): void {
     this.runtime?.update(time);
-  }
-
-  private drawVenue(): void {
-    const floor = this.add.graphics().setName('grand-final-venue-floor').setDepth(0);
-    floor.fillStyle(0x8cba91).fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
-    floor.fillStyle(0xd7bf95).fillRoundedRect(52, 218, 1176, 474, 48);
-    floor.fillStyle(0xf0ddb6).fillRoundedRect(66, 232, 1148, 445, 40);
-    floor.fillStyle(0xd7a984).fillRect(0, 92, GAME_WIDTH, 126);
-    floor.fillStyle(0x7a9b9c).fillRect(0, 0, GAME_WIDTH, 92);
-    for (let x = 36; x < GAME_WIDTH; x += 52) {
-      floor.fillStyle(0x66777b).fillRoundedRect(x, 18, 36, 64, 4);
-      floor.fillStyle(0xdec9ac).fillRect(x + 2, 25, 32, 6);
-    }
-    createGrandFinalTrain(this, 640, 143).setScale(0.82);
-    for (let x = 64; x < 1216; x += 48) {
-      const y = 168 + ((x / 48) % 2) * 22;
-      floor.fillStyle(0x8b6868).fillRoundedRect(x, y, 41, 31, 4);
-      floor
-        .fillStyle([0xe5a8bf, 0x9bcee0, 0xa9d3a1, 0xf1d690][Math.floor(x / 48) % 4])
-        .fillCircle(x + 20, y + 1, 11);
-    }
-    floor.fillStyle(0x6b577c).fillRoundedRect(446, 225, 388, 74, 18);
-    floor.lineStyle(5, 0xf7deac).strokeRoundedRect(446, 225, 388, 74, 18);
-    floor
-      .fillStyle(0x957794)
-      .fillRoundedRect(453, 278, 27, 74, 8)
-      .fillRoundedRect(800, 278, 27, 74, 8);
-    createUiText(this, 640, 259, 'VALLEY GRAND FINAL', {
-      color: '#fff2d2',
-      fontSize: '29px',
-      fontStyle: 'bold',
-    })
-      .setOrigin(0.5)
-      .setName('grand-final-start-gate')
-      .setDepth(8);
-    for (let x = 84; x < 1196; x += 80) {
-      floor.fillStyle(0xe8adbe).fillTriangle(x, 225, x + 35, 225, x + 17, 252);
-      floor.fillStyle(0xe9c77f).fillTriangle(x + 38, 225, x + 72, 225, x + 55, 252);
-    }
-    const p = GRAND_FINAL_VENUE_LAYOUT.trophy;
-    floor.fillStyle(0x9b7c72).fillRoundedRect(p.x - 86, p.y - 46, 172, 92, 14);
-    floor.fillStyle(0xc8af94).fillRoundedRect(p.x - 78, p.y - 38, 156, 75, 12);
-    const cup = this.add.graphics().setDepth(8).setName('grand-final-trophy-display');
-    cup.fillStyle(0xe5b560).fillRoundedRect(598, 407, 84, 48, 16);
-    cup.fillStyle(0xffe1a0).fillEllipse(640, 407, 84, 23);
-    cup.fillStyle(0xa97647).fillRect(632, 450, 16, 18);
-    cup.fillStyle(0xf3d19a).fillRoundedRect(610, 465, 60, 14, 5);
-    for (const [index, color] of [0xf1a5bf, 0xa4c5e7, 0xa0c58d, 0xeed099].entries()) {
-      cup.fillStyle(color).fillCircle(612 + index * 18, 427, 7);
-    }
-    createUiText(this, 640, 497, 'Grand Champion', {
-      color: '#533c4b',
-      fontSize: '15px',
-      fontStyle: 'bold',
-    })
-      .setOrigin(0.5)
-      .setDepth(9);
-    floor.fillStyle(0x527c79).fillRoundedRect(101, 572, 208, 80, 16);
-    createUiText(this, 205, 611, '← Return Express', {
-      color: '#fff0cf',
-      fontSize: '20px',
-      fontStyle: 'bold',
-    })
-      .setOrigin(0.5)
-      .setDepth(8)
-      .setName('grand-final-return-sign');
   }
 
   private async boardReturn(): Promise<void> {
