@@ -10,6 +10,7 @@ import {
   WHISPERING_WOODS_LOCATION_ID,
   WOODS_CUP_HUB_LOCATION_ID,
 } from '../world/WhisperingWoodsMap';
+import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
 import { CONTINUE_LOCATION_IDS, resolveContinueDestination } from './ContinueLocation';
 import { DEFAULT_START_LOCATION_ID, NEW_GAME_START_LOCATION_ID } from './saveSchema';
 import { MOONFLOWER_GLADE_LOCATION_ID } from './saveLocationCheckpoint';
@@ -29,6 +30,7 @@ describe('continue-location contract', () => {
     [WOODS_CUP_HUB_LOCATION_ID, 'WoodsCupEntryScene'],
     [STARLIGHT_BEACH_LOCATION_ID, 'StarlightBeachScene'],
     [BEACH_CUP_HUB_LOCATION_ID, 'BeachCupEntryScene'],
+    [GRAND_FINAL_VENUE_LOCATION_ID, 'GrandFinalVenueScene'],
   ])('restores %s into %s', (locationId, sceneKey) => {
     expect(resolveContinueDestination(locationId).sceneKey).toBe(sceneKey);
   });
@@ -49,6 +51,7 @@ describe('continue-location contract', () => {
         WOODS_CUP_HUB_LOCATION_ID,
         STARLIGHT_BEACH_LOCATION_ID,
         BEACH_CUP_HUB_LOCATION_ID,
+        GRAND_FINAL_VENUE_LOCATION_ID,
       ]),
     );
   });
@@ -65,7 +68,8 @@ describe('continue-location contract', () => {
         locationId === STARLIGHT_BEACH_LOCATION_ID ||
           locationId === CRYSTAL_CUP_HUB_LOCATION_ID ||
           locationId === WOODS_CUP_HUB_LOCATION_ID ||
-          locationId === BEACH_CUP_HUB_LOCATION_ID,
+          locationId === BEACH_CUP_HUB_LOCATION_ID ||
+          locationId === GRAND_FINAL_VENUE_LOCATION_ID,
       );
     }
   });

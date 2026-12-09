@@ -8,5 +8,5 @@
   "prNumber": 374,
   "baseMainSha": "3005b936f86a2530f8c211b2dc71c8221aecf496",
   "updatedOn": "2026-12-09",
-  "note": "Owner-approved #373. First qualification/ticket code and unit contracts committed; draft hosted validation required. Next station activation, invitation, scenic train, venue checkpoint and return. Independent kart preview before triathlon integration."
+  "note": "First railway and festival venue pass on draft PR #374; qualification/ticket and station entitlement, lazy train scene, saved arrival/return and Continue mapping. Hosted checks and owner playtest required; triathlon start gate is informational until actual race integration. Next invitation/journal, validation and kart prototype."
 }

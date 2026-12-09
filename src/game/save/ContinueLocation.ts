@@ -4,6 +4,7 @@ import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_MEADOW_LOCATION_ID } from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 import { BEACH_CUP_HUB_LOCATION_ID } from '../world/StarlightBeachLocation';
+import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from '../world/SunbeamVillageMap';
 import {
   WHISPERING_WOODS_LOCATION_ID,
@@ -127,6 +128,15 @@ const DESTINATIONS = new Map<string, ContinueDestination>([
       locationId: BEACH_CUP_HUB_LOCATION_ID,
       sceneKey: 'BeachCupEntryScene',
       status: 'Your unicorn is waiting at the Starlight Beach Cup.',
+      lazyScene: true,
+    },
+  ],
+  [
+    GRAND_FINAL_VENUE_LOCATION_ID,
+    {
+      locationId: GRAND_FINAL_VENUE_LOCATION_ID,
+      sceneKey: 'GrandFinalVenueScene',
+      status: 'Your unicorn is waiting at the Valley Grand Final.',
       lazyScene: true,
     },
   ],

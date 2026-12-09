@@ -191,6 +191,20 @@ export const SCENE_MANIFEST = [
     async () => (await import('./StarlightBeachScene')).StarlightBeachScene,
   ),
   runtime(
+    'GrandFinalExpressScene',
+    'story',
+    'on-demand',
+    'feature',
+    async () => (await import('./GrandFinalRailScenes')).GrandFinalExpressScene,
+  ),
+  runtime(
+    'GrandFinalVenueScene',
+    'exploration',
+    'on-demand',
+    'feature',
+    async () => (await import('./GrandFinalRailScenes')).GrandFinalVenueScene,
+  ),
+  runtime(
     'MapleBakingActivityScene',
     'activity',
     'on-demand',

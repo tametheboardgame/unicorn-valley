@@ -19,6 +19,9 @@ import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMov
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { applyGrandFinalInvitation, canBoardGrandFinalExpress, getGrandFinalQualification } from '../racing/GrandFinalProgression';
+import { createGrandFinalRacerTargets, createGrandFinalTrain } from '../world/GrandFinalRailArt';
+import { GRAND_FINAL_PLATFORM_BOARD_POINT } from '../world/GrandFinalRailTravel';
 import {
   createBeachBoardwalkArt,
   createBeachLandmarkSigns,
@@ -45,6 +48,8 @@ const BEACH_AUDIO_SCENE_KEY = 'CrystalBrookScene';
 export class StarlightBeachScene extends Phaser.Scene {
   private readonly audio = getVerticalSliceAudio();
   private openingRaceHub = false;
+  private grandFinalReady = false;
+  private openingExpress = false;
   private stationRoof: Phaser.GameObjects.Graphics | null = null;
   private inputController: InputController | null = null;
   private pointerInput: PointerTouchInputAdapter | null = null;
@@ -65,11 +70,26 @@ export class StarlightBeachScene extends Phaser.Scene {
   }
 
   public create(): void {
-    this.createEnvironment();
+    this.openingExpress = false;
     this.ensureCollisionTexture();
 
     const saveService = getBrowserSaveService();
     const save = saveLocationCheckpoint(saveService, STARLIGHT_BEACH_LOCATION_ID);
+    const loaded = saveService.loadWithResult({ repairStorage: false });
+    const invitation = loaded.status === 'loaded' ? applyGrandFinalInvitation(loaded.save, 'world') : null;
+    let invitedNow = false;
+    this.grandFinalReady = false;
+    if (invitation && loaded.status === 'loaded') {
+      const persisted = invitation.save === loaded.save
+        ? loaded.save
+        : (() => {
+            const write = saveService.saveWithResult(invitation.save);
+            return write.status === 'saved' ? write.save : null;
+          })();
+      this.grandFinalReady = persisted !== null && canBoardGrandFinalExpress(persisted);
+      invitedNow = this.grandFinalReady && invitation.ticketIssuedNow;
+    }
+    this.createEnvironment();
     this.discoveryService = new DiscoveryService(saveService);
     this.inventoryService = new InventoryService(saveService);
     const firstVisit = !this.discoveryService.hasDiscovery(STARLIGHT_BEACH_REGION_DISCOVERY_ID);
@@ -119,6 +139,10 @@ export class StarlightBeachScene extends Phaser.Scene {
       this.showFeedback('New place discovered!\nStarlight Beach 🏖️✨');
     }
 
+    if (invitedNow) {
+      getWorldFeedbackPresenter(this).showGuidance('Congratulations! Your Grand Final Express Ticket is in your Bag. Board the train at Platform 1.', 8000);
+    }
+
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.shutdown());
   }
 
@@ -156,7 +180,10 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.createStarDunes();
     this.createMoonlitPoint();
     createBeachBoardwalkArt(this);
-    this.stationRoof = createBeachTransportArt(this);
+    this.stationRoof = createBeachTransportArt(this, this.grandFinalReady);
+    if (this.grandFinalReady) {
+      createGrandFinalTrain(this, 1580, 220, true);
+    }
     createBeachLandmarkSigns(this);
     this.createAmbientSparkles();
   }
@@ -258,10 +285,17 @@ export class StarlightBeachScene extends Phaser.Scene {
         priority: 24,
         result: {
           type: 'callback',
-          activate: () =>
+          activate: () => {
+            const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
+            const count = loaded.status === 'loaded'
+              ? getGrandFinalQualification(loaded.save).completedCount
+              : 0;
             getWorldFeedbackPresenter(this).showGuidance(
-              'Trains beyond Starlight Beach will run in a future update.',
-            ),
+              this.grandFinalReady
+                ? 'Grand Final Express · Platform 1. Your return ticket is ready. Board beside the train.'
+                : `Trains beyond Starlight Beach will run in a future update. Finish all 16 Cup events to unlock the Grand Final Express (${count}/16).`,
+            );
+          },
         },
       },
       {
@@ -325,7 +359,42 @@ export class StarlightBeachScene extends Phaser.Scene {
             ),
         },
       },
+      ...(this.grandFinalReady ? [
+        {
+          id: 'interaction:grand-final-express-board',
+          label: 'Grand Final Express',
+          actionLabel: 'Board train',
+          actionKind: 'enter' as const,
+          position: GRAND_FINAL_PLATFORM_BOARD_POINT,
+          interactionRadius: 95,
+          priority: 40,
+          result: { type: 'callback' as const, activate: () => void this.boardExpress() },
+        },
+        ...createGrandFinalRacerTargets(this, [
+          { x: 1280, y: 405 },
+          { x: 1420, y: 385 },
+          { x: 1880, y: 415 },
+        ], 'station'),
+      ] : []),
     ]);
+  }
+
+  private async boardExpress(): Promise<void> {
+    if (this.openingExpress || !this.grandFinalReady) return;
+    const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    if (loaded.status !== 'loaded' || !canBoardGrandFinalExpress(loaded.save)) {
+      getWorldFeedbackPresenter(this).showGuidance('Your Grand Final Express Ticket is not ready. Check your Cup results.');
+      return;
+    }
+    this.openingExpress = true;
+    try {
+      await ensureSceneRegistered(this.game, 'GrandFinalExpressScene');
+      if (this.scene.isActive()) this.scene.start('GrandFinalExpressScene', { direction: 'outbound' });
+    } catch {
+      if (this.scene.isActive()) getWorldFeedbackPresenter(this).showGuidance('The train could not open. Try boarding again.');
+    } finally {
+      this.openingExpress = false;
+    }
   }
 
   private async enterRaceHub(): Promise<void> {

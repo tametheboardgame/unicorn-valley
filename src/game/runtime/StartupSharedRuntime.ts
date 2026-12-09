@@ -55,6 +55,8 @@ export const SCENE_KEYS = [
   'CottageStyleScene',
   'SettingsScene',
   'StarlightBeachScene',
+  'GrandFinalExpressScene',
+  'GrandFinalVenueScene',
   'MapleBakingActivityScene',
   'CoralBeachcombingActivityScene',
   'RainbowDiscActivityScene',
@@ -107,6 +109,7 @@ const GALLOP_SCENES = new Set([
   'CrystalCupEntryScene',
   'WoodsCupEntryScene',
   'BeachCupEntryScene',
+  'GrandFinalVenueScene',
 ]);
 
 let keyboardGallopHeld = false;
