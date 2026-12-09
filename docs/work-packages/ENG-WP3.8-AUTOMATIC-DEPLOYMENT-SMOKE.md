@@ -1,7 +1,7 @@
 ---
 id: ENG-WP3.8
 title: Automatic immutable deployment smoke
-status: in_progress
+status: complete
 autonomy: green
 depends_on: [ENG-WP3.7]
 parallel_safe: false
@@ -29,3 +29,9 @@ Four dependency-free local resolver tests passed with Node 22.16.0; the exact te
 ## First automatic preview qualification
 
 Automatic run 48129126949 resolved exact head 86a1bda1cbb49196abd72f8cedf9cbe7f5986491 from Cloudflare check 147700415875, used immutable preview https://c6b2287f.unicorn-valley.pages.dev/, passed the deployed smoke (23.9 seconds) and uploaded artifact 16198941376. Parallel CI 48129126654 failed only its formatter check; apply its exact reported two-hunk whitespace remediation. Fresh head qualification and automatic smoke are required again. No policy or test changes.
+
+## Released automatic workflow
+
+[ENG-WP3.8 PR #370](https://github.com/tametheboardgame/unicorn-valley/pull/370) merged on 8 December at `aa6574c74723bca49281b605c396090046ab878c`. [Exact-head CI #48131750119](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48131750119) and [automatic candidate smoke #48131750198](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48131750198) passed at `9618d401070a33b59eec57944764eb287242f02e`. [Automatic production smoke #48144113327](https://github.com/tametheboardgame/unicorn-valley/actions/runs/48144113327) passed against the merged SHA. Main CI #48144113459 was cancelled; the subsequent Beach exact-head qualification includes the merged engineering changes. The automatic candidate and main trigger paths are now demonstrated.
+
+No change to deployment smoke authority or required CI gates. Later Beach PR #371's automatic candidate smoke independently passed on its qualified head. Main release monitoring continues separately.

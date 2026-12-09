@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "RACE-WP3.2",
-  "workPackagePath": "docs/work-packages/RACE-WP3.2-STARLIGHT-BEACH-CUP.md",
-  "branch": "agent/world-starlight-beach-cup",
-  "prNumber": 371,
-  "baseMainSha": "aa6574c74723bca49281b605c396090046ab878c",
+  "status": "unclaimed",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-09",
-  "note": "Owner accepted and authorised release. Cumulative review, test impact, release unlock restoration, test corrections and racing ownership completed. Require exact-head Merge Gate and immutable candidate smoke before merge; then verify production and reconcile integration summary before Grand Final."
+  "note": "Beach Cup PR #371 merged at 89632d03af53b692d4543d868af57cd18592f05d after exact-head CI 48273883960 attempt 2 and candidate smoke 48273855646 passed. Production deployment confirmed; main smoke and CI still running at handoff. Next bounded package RACE-WP3.3 Valley Grand Final."
 }
