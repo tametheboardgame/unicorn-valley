@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import {
   GRAND_PRIX_BOOSTS,
   GRAND_PRIX_LENGTH,
+  GRAND_PRIX_HAZARDS,
   type KartMotion,
   KART_VIEW_DISTANCE,
   projectKartRoad,
@@ -10,8 +11,10 @@ import {
   GRAND_FINAL_LAND,
   GRAND_FINAL_LAND_LENGTH,
   GRAND_FINAL_SURF,
+  GRAND_FINAL_SURF_LENGTH,
   type GrandFinalRacer,
 } from './GrandFinalRun';
+import { LAND_DUCK_GATES, sampleGrandFinalLand } from './GrandFinalTerrain';
 import { sampleSurfSurface } from './SurfWave';
 
 type Point = { x: number; y: number };
@@ -75,6 +78,50 @@ function scenery(g: Phaser.GameObjects.Graphics, theme: number, progress: number
   }
 }
 
+function terrainBand(
+  g: Phaser.GameObjects.Graphics,
+  scroll: number,
+  colour: number,
+  offset: number,
+  thickness: number,
+): void {
+  g.fillStyle(colour);
+  g.beginPath();
+  for (let x = 0; x <= 1280; x += 8) {
+    const y = 530 - sampleGrandFinalLand(x + scroll).height + offset;
+    if (x === 0) g.moveTo(x, y);
+    else g.lineTo(x, y);
+  }
+  for (let x = 1280; x >= 0; x -= 8) {
+    g.lineTo(x, 530 - sampleGrandFinalLand(x + scroll).height + offset + thickness);
+  }
+  g.closePath();
+  g.fillPath();
+}
+
+function transitionArch(g: Phaser.GameObjects.Graphics, x: number, ground: number, surf: boolean): void {
+  const accent = surf ? 0x8766b4 : 0x438c95;
+  const top = ground - 226;
+  g.fillStyle(0xf3d9a5).fillRoundedRect(x - 180, ground - 20, 360, 47, 10);
+  g.fillStyle(0x69576e).fillRoundedRect(x - 144, top + 26, 28, 205, 8);
+  g.fillRoundedRect(x + 116, top + 26, 28, 205, 8);
+  g.fillStyle(accent).fillRoundedRect(x - 160, top, 320, 63, 16);
+  g.lineStyle(4, 0xffe5a7).strokeRoundedRect(x - 154, top + 5, 308, 53, 12);
+  for (let i = 0; i < 7; i++) {
+    g.fillStyle(i % 2 ? 0xe6aed2 : 0xffdb87).fillTriangle(x - 125 + i * 38, top + 62, x - 95 + i * 38, top + 62, x - 110 + i * 38, top + 87);
+  }
+  if (surf) {
+    g.fillStyle(0x443b59).fillRoundedRect(x - 56, ground - 66, 112, 51, 14);
+    g.fillStyle(0xc8a4df).fillRoundedRect(x - 49, ground - 61, 98, 38, 12);
+    g.fillStyle(0x303844).fillCircle(x - 44, ground - 13, 14).fillCircle(x + 44, ground - 13, 14);
+  } else {
+    for (const offset of [-60, -12, 36]) {
+      g.fillStyle(offset === -12 ? 0xc8a5dc : 0x83d3d0).fillEllipse(x + offset, ground - 64, 28, 104);
+      g.fillStyle(0xffecb9).fillEllipse(x + offset, ground - 65, 8, 77);
+    }
+  }
+}
+
 export function drawGrandFinalSideTrack(g: Phaser.GameObjects.Graphics, player: GrandFinalRacer, elapsed: number): void {
   const surf = player.discipline === 'surf';
   const progress = player.run.movement.progress;
@@ -101,38 +148,96 @@ export function drawGrandFinalSideTrack(g: Phaser.GameObjects.Graphics, player: 
       g.fillStyle(0xe4fbf9, 0.8).fillEllipse(x, ground - water.height + 3, 48, 6);
       g.fillStyle(0xade1e3, 0.55).fillEllipse(x + 34, ground - water.height + 62, 70, 4);
     }
+    // Distant rocky islands, channel markers and the approach to the paddock.
+    for (let i = 0; i < 15; i++) {
+      const p = 1500 + i * 1710;
+      const x = p - scroll;
+      if (x < -200 || x > 1480) continue;
+      if (i % 3 === 0) {
+        g.fillStyle(0xe6d2b0).fillEllipse(x, 376, 220, 36);
+        g.fillStyle(0x759c9a).fillEllipse(x - 25, 363, 125, 56);
+        g.fillStyle(0xb8dfd2).fillEllipse(x - 45, 347, 80, 30);
+      } else {
+        const y = ground - sampleSurfSurface(profile, p, elapsed).height;
+        g.fillStyle(0xffefbb).fillEllipse(x, y - 8, 24, 23);
+        g.fillStyle(i % 2 ? 0xe7a4c5 : 0x89d4d1).fillRoundedRect(x - 6, y - 45, 12, 37, 5);
+      }
+    }
+    const exit = GRAND_FINAL_SURF_LENGTH - scroll;
+    if (exit < 1510 && exit > -320) {
+      const y = ground - sampleSurfSurface(profile, GRAND_FINAL_SURF_LENGTH, elapsed).height;
+      g.fillStyle(0xc4a07a).fillRoundedRect(exit - 230, y + 25, 610, 105, 15);
+      for (let xx = exit - 210; xx < exit + 360; xx += 41) {
+        g.fillStyle(0xe8cba0).fillRect(xx, y + 29, 32, 91);
+      }
+      transitionArch(g, exit, y, true);
+    }
     return;
   }
   const trackColours = [0xc9a77b, 0xa7a5c9, 0xc6ab8a];
-  g.fillStyle(0x7c9e73).fillRect(0, 449, 1280, 271);
-  g.fillStyle(0xe2d0ac).fillRect(0, 455, 1280, 130);
-  g.fillStyle(trackColours[theme]).fillRect(0, 465, 1280, 106);
-  g.fillStyle(0xfff1c7, 0.75).fillRect(0, 465, 1280, 4).fillRect(0, 571, 1280, 4);
+  terrainBand(g, scroll, 0x7c9e73, -81, 400);
+  terrainBand(g, scroll, 0xe2d0ac, -75, 130);
+  terrainBand(g, scroll, trackColours[theme], -65, 106);
+  terrainBand(g, scroll, 0xfff1c7, -65, 4);
+  terrainBand(g, scroll, 0xfff1c7, 41, 4);
   for (const boost of GRAND_FINAL_LAND.boostZones) {
     const x = boost.startProgress - scroll;
     if (x < -450 || x > 1280) continue;
     const width = boost.endProgress - boost.startProgress;
-    g.fillStyle(0x78cabd).fillRoundedRect(x, 485, width, 75, 12);
+    for (let offset = 0; offset < width; offset += 12) {
+      const y = ground - sampleGrandFinalLand(boost.startProgress + offset).height;
+      g.fillStyle(0x78cabd).fillRect(x + offset, y - 45, Math.min(13, width - offset), 75);
+    }
     for (let xx = x + 20; xx < x + width - 10; xx += 65) {
-      g.fillStyle(0xfff4c8).fillTriangle(xx, 505, xx + 29, 522, xx, 539);
+      const y = ground - sampleGrandFinalLand(xx + scroll).height;
+      g.fillStyle(0xfff4c8).fillTriangle(xx, y - 25, xx + 29, y - 8, xx, y + 9);
     }
   }
   for (const obstacle of GRAND_FINAL_LAND.obstacles) {
     const x = obstacle.progress - scroll;
     if (x < -130 || x > 1410) continue;
     const width = obstacle.width;
-    const top = ground - obstacle.clearanceHeight;
+    const foot = ground - sampleGrandFinalLand(obstacle.progress).height;
+    const top = foot - obstacle.clearanceHeight;
     const colour = obstacle.kind === 'crystal-hurdle' ? 0xa58bd3 : 0x9b795d;
-    g.fillStyle(0x58455c, 0.18).fillEllipse(x, ground + 4, width + 12, 20);
+    g.fillStyle(0x58455c, 0.18).fillEllipse(x, foot + 4, width + 12, 20);
     g.fillStyle(colour).fillRoundedRect(x - width / 2, top, width, obstacle.clearanceHeight, 11);
     g.fillStyle(0xf4deb1).fillRoundedRect(x - width / 2, top + 3, width, 11, 5);
     g.fillStyle(0xfff1d6).fillTriangle(x - 13, top - 20, x + 13, top - 20, x, top - 37);
   }
+  for (const gate of LAND_DUCK_GATES) {
+    const x = gate.progress - scroll;
+    if (x < -200 || x > 1480) continue;
+    const y = ground - sampleGrandFinalLand(gate.progress).height;
+    const colour = gate.id.includes('crystal') || gate.id.includes('cave') ? 0x8f78b7 : 0x896747;
+    g.fillStyle(colour).fillRoundedRect(x - gate.width / 2, y - 178, gate.width, 30, 10);
+    g.fillStyle(colour).fillRoundedRect(x - gate.width / 2 - 18, y - 163, 14, 98, 6);
+    g.fillRoundedRect(x + gate.width / 2 + 4, y - 163, 14, 98, 6);
+    g.fillStyle(0xffd47a).fillRoundedRect(x - 30, y - 214, 60, 36, 8);
+    g.fillStyle(0x583d67).fillTriangle(x - 13, y - 205, x + 13, y - 205, x, y - 187);
+    g.fillStyle(0xf5d6a0).fillEllipse(x, y + 6, gate.width + 22, 15);
+  }
+  const exit = GRAND_FINAL_LAND_LENGTH - scroll;
+  if (exit < 1510 && exit > -320) {
+    g.fillStyle(0x78bbcc).fillRect(exit + 5, 522, 1280, 198);
+    g.fillStyle(0xc6a176).fillRoundedRect(exit - 230, 516, 450, 55, 9);
+    for (let xx = exit - 214; xx < exit + 200; xx += 32) {
+      g.fillStyle(0xe9cfa4).fillRect(xx, 521, 25, 44);
+    }
+    transitionArch(g, exit, 530, false);
+  }
 }
 
 export function drawGrandPrixRoad(g: Phaser.GameObjects.Graphics, camera: KartMotion): void {
-  scenery(g, 0, camera.progress);
-  g.fillStyle(0x8fc28a).fillRect(0, 200, 1280, 520);
+  const section = Math.min(3, Math.floor(camera.progress / 7000));
+  scenery(g, section === 3 ? 0 : section, camera.progress);
+  const verges = [0x8fc28a, 0x83b6be, 0x749e80, 0xbba68e];
+  g.fillStyle(verges[section]).fillRect(0, 200, 1280, 520);
+  // Long silhouettes give the road a distinct setting without occluding traffic.
+  for (let i = 0; i < 7; i++) {
+    const x = wrap(i * 230 - camera.progress * 0.06, 1610) - 100;
+    g.fillStyle([0x72ad80, 0x9ba7cf, 0x527e69, 0xa193b0][section]).fillEllipse(x, 206, 380, 75);
+  }
   const step = 100;
   const start = Math.floor(camera.progress / step) * step;
   for (let p = start + KART_VIEW_DISTANCE; p >= start; p -= step) {
@@ -162,17 +267,45 @@ export function drawGrandPrixRoad(g: Phaser.GameObjects.Graphics, camera: KartMo
       g.fillStyle(0xf8f0bd).fillTriangle(a.x, a.y, b.x, b.y, tip.x, tip.y);
     }
   }
+  for (const hazard of GRAND_PRIX_HAZARDS) {
+    if (hazard.end < camera.progress || hazard.start > camera.progress + KART_VIEW_DISTANCE) continue;
+    const near = Math.max(camera.progress, hazard.start);
+    roadBand(g, camera, near, hazard.end, hazard.lane - hazard.halfWidth, hazard.lane + hazard.halfWidth, 0x709bb5);
+    for (let p = Math.max(near + 20, hazard.start + 20); p < hazard.end; p += 90) {
+      const left = projectKartRoad(camera, p, hazard.lane - hazard.halfWidth * 0.72);
+      const right = projectKartRoad(camera, p, hazard.lane + hazard.halfWidth * 0.72);
+      g.lineStyle(Math.max(1, 4 * left.scale), 0xe0f3ef, 0.8).lineBetween(left.x, left.y, right.x, right.y);
+    }
+  }
   // Roadside flags and stands recede using the road projection, not a flat backdrop.
   for (let p = start + 3000; p > camera.progress + 100; p -= 300) {
     for (const side of [-1, 1]) {
       const { x, y, scale } = projectKartRoad(camera, p, side * 1.48);
       const h = 95 * scale;
+      const region = Math.min(3, Math.floor(p / 7000));
+      if (Math.floor(p / 300) % 3 === 0) {
+        const outer = projectKartRoad(camera, p, side * 1.85);
+        if (region === 1) {
+          g.fillStyle(0x9c8bc9).fillTriangle(outer.x - 65 * scale, y, outer.x, y - 180 * scale, outer.x + 70 * scale, y);
+          g.fillStyle(0xd4eff3).fillTriangle(outer.x, y - 180 * scale, outer.x + 70 * scale, y, outer.x + 5 * scale, y - 12 * scale);
+        } else if (region === 3) {
+          g.fillStyle(0x79658d).fillRoundedRect(outer.x - 75 * scale, y - 135 * scale, 150 * scale, 130 * scale, 8 * scale);
+          for (let j = 0; j < 3; j++) {
+            g.fillStyle(0xe4d3be).fillRect(outer.x - 68 * scale, y - (113 - j * 34) * scale, 136 * scale, 21 * scale);
+            for (let k = 0; k < 5; k++) g.fillStyle(k % 2 ? 0xe9a4c4 : 0x8ccecc).fillCircle(outer.x + (-55 + k * 27) * scale, y - (119 - j * 34) * scale, 9 * scale);
+          }
+        } else {
+          g.fillStyle(0x806d55).fillRoundedRect(outer.x - 12 * scale, y - 114 * scale, 24 * scale, 113 * scale, 6 * scale);
+          g.fillStyle(region === 2 ? 0x3f765f : 0x8bbb82).fillEllipse(outer.x, y - 133 * scale, 152 * scale, 161 * scale);
+          g.fillStyle(region === 2 ? 0x7eb58b : 0xd8afd1).fillEllipse(outer.x - 18 * scale, y - 155 * scale, 76 * scale, 88 * scale);
+        }
+      }
       g.fillStyle(0x79637b).fillRect(x - 3 * scale, y - h, 6 * scale, h);
       g.fillStyle(side === -1 ? 0xe7acd0 : 0xf0ca77);
       g.fillTriangle(x, y - h, x + side * 47 * scale, y - h * 0.83, x, y - h * 0.64);
     }
   }
-  if (camera.progress + KART_VIEW_DISTANCE >= GRAND_PRIX_LENGTH) {
+  if (camera.progress < GRAND_PRIX_LENGTH && camera.progress + KART_VIEW_DISTANCE >= GRAND_PRIX_LENGTH) {
     const end = projectKartRoad(camera, GRAND_PRIX_LENGTH);
     const far = GRAND_PRIX_LENGTH + 70;
     for (let i = 0; i < 12; i++) {

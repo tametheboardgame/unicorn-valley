@@ -28,12 +28,16 @@ import {
   createGrandFinalRun,
   getGrandFinalStandings,
   GRAND_FINAL_LENGTH,
+  GRAND_FINAL_LAND_LENGTH,
+  GRAND_FINAL_SURF_LENGTH,
+  settleGrandFinalAtFinish,
   GRAND_FINAL_STEP,
   grandFinalProgress,
   stepGrandFinal,
   type GrandFinalDiscipline,
   type GrandFinalRun,
 } from '../racing/GrandFinalRun';
+import { nextDuckGate, sampleGrandFinalLand } from '../racing/GrandFinalTerrain';
 import { ensurePaintedRacerFrames } from '../racing/PaintedRaceRacers';
 import { formatRacePlace } from '../racing/RaceCompetition';
 import { createRacePlate } from '../racing/RaceInterface';
@@ -79,6 +83,9 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private touches = new Map<number, Control>();
   private keys: Phaser.Input.Keyboard.Key[] = [];
   private pauseText!: Text;
+  private transitionText!: Text;
+  private mobileControls = false;
+  private deck: Array<Phaser.GameObjects.Container | Phaser.GameObjects.Rectangle | Text> = [];
   private paused = false;
   private countdown = 3;
   private accumulator = 0;
@@ -139,6 +146,8 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.resultShown = false;
     this.resultPanel = null;
     this.touches.clear();
+    this.mobileControls = false;
+    this.deck = [];
     const scope = bindSceneLifecycle(this.events);
     const audio = getVerticalSliceAudio();
     audio.enterScene('RaceScene', true);
@@ -180,34 +189,39 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       color: '#fff6dd', backgroundColor: '#49345d', fontSize: '20px',
       padding: { x: 18, y: 8 }, align: 'center',
     }).setOrigin(0.5).setDepth(43).setName('grand-final-instruction');
-    this.add.rectangle(640, 670, 1280, 100, 0x382c52, 0.85).setDepth(35);
+    this.transitionText = createUiText(this, 1010, 270, '', { color: '#fff2cc', backgroundColor: '#49687a', fontStyle: 'bold', fontSize: '20px', align: 'center', padding: { x: 12, y: 8 } }).setOrigin(0.5).setDepth(38).setName('grand-final-changeover');
+    this.deck.push(this.add.rectangle(640, 670, 1280, 100, 0x382c52, 0.85).setDepth(35));
     this.controls = {
       left: this.control('left', 145, 665),
       right: this.control('right', 1135, 665),
-      trick: this.control('trick', 640, 665),
+      trick: this.control('trick', 1135, 573),
     };
-    createRacePlate(this, 480, 665, 132, 58, 'plum').setDepth(40);
+    this.deck.push(createRacePlate(this, 480, 665, 132, 58, 'plum').setDepth(40));
     this.pauseText = createUiText(this, 480, 665, 'Pause', { color: '#fff4d9', fontSize: '19px', fontStyle: 'bold' })
       .setOrigin(0.5).setDepth(41);
-    createUiActionHitTarget(this, 480, 665, 132, 58, 'grand-final-pause')
-      .setDepth(42).on('pointerup', () => this.togglePause());
-    createRacePlate(this, 800, 665, 132, 58, 'plum').setDepth(40);
-    createUiText(this, 800, 665, 'Leave', { color: '#fff4d9', fontSize: '19px', fontStyle: 'bold' })
-      .setOrigin(0.5).setDepth(41);
-    createUiActionHitTarget(this, 800, 665, 132, 58, 'grand-final-leave')
-      .setDepth(42).on('pointerup', () => this.leave());
+    this.deck.push(
+      this.pauseText,
+      createUiActionHitTarget(this, 480, 665, 132, 58, 'grand-final-pause')
+        .setDepth(42).on('pointerup', () => this.togglePause()),
+      createRacePlate(this, 800, 665, 132, 58, 'plum').setDepth(40),
+      createUiText(this, 800, 665, 'Leave', { color: '#fff4d9', fontSize: '19px', fontStyle: 'bold' })
+        .setOrigin(0.5).setDepth(41),
+      createUiActionHitTarget(this, 800, 665, 132, 58, 'grand-final-leave')
+        .setDepth(42).on('pointerup', () => this.leave()),
+    );
 
     const keyboard = this.input.keyboard;
     this.keys = keyboard ? [
       keyboard.addKey('LEFT', true), keyboard.addKey('RIGHT', true),
       keyboard.addKey('A'), keyboard.addKey('D'), keyboard.addKey('SPACE', true),
-      keyboard.addKey('UP', true), keyboard.addKey('X'),
+      keyboard.addKey('UP', true), keyboard.addKey('T'), keyboard.addKey('DOWN', true),
     ] : [];
     const jump = (event: KeyboardEvent) => { if (!event.repeat) this.jumpQueued = true; };
     const trick = (event: KeyboardEvent) => { if (!event.repeat) this.trickQueued = true; };
     const pause = (event: KeyboardEvent) => { if (!event.repeat) this.togglePause(); };
     keyboard?.on('keydown-SPACE', jump);
     keyboard?.on('keydown-UP', jump);
+    keyboard?.on('keydown-T', trick);
     keyboard?.on('keydown-X', trick);
     keyboard?.on('keydown-ESC', pause);
     const release = (pointer: Phaser.Input.Pointer) => this.touches.delete(pointer.id);
@@ -228,6 +242,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     scope.own(() => {
       keyboard?.off('keydown-SPACE', jump);
       keyboard?.off('keydown-UP', jump);
+      keyboard?.off('keydown-T', trick);
       keyboard?.off('keydown-X', trick);
       keyboard?.off('keydown-ESC', pause);
       this.input.off('pointerup', release);
@@ -245,20 +260,21 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   }
 
   private control(control: Control, x: number, y: number) {
-    const width = control === 'trick' ? 146 : 230;
-    const plate = createRacePlate(this, x, y, width, 74, 'purple').setDepth(40);
-    const label = createUiText(this, x, y, '', { color: '#fff5de', fontSize: '24px', fontStyle: 'bold' })
+    const width = control === 'trick' ? 210 : 230;
+    const plate = createRacePlate(this, x, y, width, 74, control === 'right' ? 'gold' : 'purple').setDepth(40);
+    const label = createUiText(this, x, y, '', { color: control === 'right' ? '#493052' : '#fff5de', fontSize: '24px', fontStyle: 'bold' })
       .setOrigin(0.5).setDepth(41);
     const hit = createUiActionHitTarget(this, x, y, width, 74, `grand-final-control:${control}`).setDepth(42);
-    hit.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+    const pointerId = (pointer?: Phaser.Input.Pointer) => pointer?.id ?? -1 - ['left', 'right', 'trick'].indexOf(control);
+    hit.on('pointerdown', (pointer?: Phaser.Input.Pointer) => {
       if (this.paused || this.resultShown) return;
-      this.touches.set(pointer.id, control);
+      this.touches.set(pointerId(pointer), control);
       if (control === 'right' && this.stage !== 'kart') this.jumpQueued = true;
-      if (control === 'trick') this.trickQueued = true;
+      if (control === 'trick' && this.stage === 'surf') this.trickQueued = true;
       plate.setScale(0.97);
     });
-    const release = (pointer: Phaser.Input.Pointer) => {
-      this.touches.delete(pointer.id);
+    const release = (pointer?: Phaser.Input.Pointer) => {
+      this.touches.delete(pointerId(pointer));
       plate.setScale(1);
     };
     hit.on('pointerup', release).on('pointerout', release).on('pointerupoutside', release);
@@ -287,19 +303,63 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   }
 
   private changeStage(): void {
+    const previous = this.stage;
     this.stage = this.run.racers[0].discipline;
-    this.clearInput();
-    this.cue = 2.8;
+    if (previous === 'gallop' && this.stage === 'surf') {
+      this.jumpQueued = false;
+      this.trickQueued = false;
+      for (const [id, control] of this.touches) if (control !== 'left') this.touches.delete(id);
+    } else {
+      this.clearInput();
+    }
+    this.cue = 3.2;
     this.title.setText(this.kartOnly ? PRACTICE_NAME : STAGE_NAMES[this.stage]);
     if (!this.controls) return;
     this.controls.left.label.setText(this.stage === 'kart' ? '← Steer left' : this.stage === 'surf' ? 'Surf →' : 'Gallop →');
     this.controls.right.label.setText(this.stage === 'kart' ? 'Steer right →' : 'Jump ↑');
-    this.controls.trick.label.setText(this.stage === 'surf' ? 'Trick ✦' : '');
-    this.controls.trick.hit.setVisible(this.stage === 'surf');
-    this.controls.trick.plate.setVisible(this.stage === 'surf');
-    this.controls.trick.label.setVisible(this.stage === 'surf');
-    if (this.stage === 'surf') this.controls.trick.hit.setInteractive({ useHandCursor: true });
-    else this.controls.trick.hit.disableInteractive();
+    this.controls.trick.label.setText(this.stage === 'surf' ? 'Trick ✦' : 'Duck ↓');
+    this.syncCanvasControls();
+  }
+
+  public mobileControlState() {
+    const surf = this.run.racers[0].run.surf;
+    return {
+      stage: this.stage,
+      paused: this.paused,
+      finished: this.resultShown,
+      saveFailed: this.saveFailed,
+      trickReady: Boolean(surf && !surf.grounded && surf.trickProgress === null && surf.speed >= 120),
+      tricks: surf?.trickCount ?? 0,
+    };
+  }
+
+  public setMobileControlsActive(active: boolean): void {
+    if (this.mobileControls === active) return;
+    this.mobileControls = active;
+    this.syncCanvasControls();
+  }
+
+  private syncCanvasControls(): void {
+    const show = !this.mobileControls && !this.resultShown;
+    for (const object of this.deck) {
+      object.setVisible(show);
+      if (object.input) object.input.enabled = show;
+    }
+    for (const [key, control] of Object.entries(this.controls ?? {})) {
+      const visible = show && (key !== 'trick' || this.stage !== 'kart');
+      control.plate.setVisible(visible);
+      control.label.setVisible(visible);
+      control.hit.setVisible(visible);
+      if (control.hit.input) control.hit.input.enabled = visible;
+    }
+  }
+
+  public toggleMobilePause(): void {
+    this.togglePause();
+  }
+
+  public exitRace(): void {
+    this.leave();
   }
 
   public update(_time: number, delta: number): void {
@@ -321,10 +381,16 @@ export class GrandFinalRaceScene extends Phaser.Scene {
             throttle: down(1) || down(3) || held.includes('left') ? 1 : 0,
             jump: this.jumpQueued,
             trick: this.trickQueued,
+            duck: this.stage === 'gallop' && (down(7) || held.includes('trick')),
             steer,
           });
           this.jumpQueued = false;
           this.trickQueued = false;
+          if (this.run.racers[0].finishTimeSeconds !== null) {
+            this.run = settleGrandFinalAtFinish(this.run);
+            this.accumulator = 0;
+            break;
+          }
           if (this.stage !== this.run.racers[0].discipline) {
             this.changeStage();
             this.accumulator = 0;
@@ -336,10 +402,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     }
     this.renderRace();
     if (this.run.racers[0].finishTimeSeconds !== null && !this.resultSaved && !this.saveFailed) this.saveResult();
-    if (
-      this.run.racers.every((racer) => racer.finishTimeSeconds !== null) &&
-      this.resultSaved
-    ) this.showResults();
+    if (this.resultSaved) this.showResults();
   }
 
   private renderRace(): void {
@@ -353,14 +416,23 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     const hint = this.stage === 'kart'
       ? 'Automatic acceleration · steer with ← / → or touch · aim for turquoise boosts'
       : this.stage === 'surf'
-        ? 'Hold → / D or Surf · Space to jump · X for an airborne trick'
-        : 'Hold → / D or Gallop · Space to jump over hurdles';
+        ? 'Hold → / D or Surf · Space to jump · T for an airborne trick'
+        : 'Hold → / D or Gallop · Space to jump · hold ↓ to duck';
+    const remaining = this.stage === 'gallop'
+      ? GRAND_FINAL_LAND_LENGTH - player.run.movement.progress
+      : this.stage === 'surf'
+        ? GRAND_FINAL_SURF_LENGTH - player.run.movement.progress
+        : GRAND_PRIX_LENGTH - player.kart.progress;
+    const next = this.stage === 'gallop' ? 'SURF CHANGEOVER' : this.stage === 'surf' ? 'KART PADDOCK' : 'FINISH';
+    this.transitionText.setText(remaining > 0 && remaining < 1600 ? `${next} AHEAD\n${Math.ceil(remaining / 10)} m` : '');
+    const gate = this.stage === 'gallop' ? nextDuckGate(player.run.movement.progress) : undefined;
+    const approachingDuck = gate && gate.progress - player.run.movement.progress < 560;
     this.instruction.setText(
       this.saveFailed ? 'Could not save your result. Tap Retry.' : this.paused ? 'Paused' : this.countdown > 0 ? `Ready… ${Math.ceil(this.countdown)}`
-        : player.finishTimeSeconds !== null ? 'Finished! Waiting for the other racers…'
+        : player.finishTimeSeconds !== null ? 'Finished!'
         : this.cue > 0 ? hint : this.stage === 'kart'
-          ? player.kart.offRoad ? 'Steer back onto the road!' : player.kart.boostSeconds > 0 ? 'BOOST!' : 'Grand Prix'
-          : hint,
+          ? player.kart.offRoad ? 'Steer back onto the road!' : player.kart.slippery ? 'Wet surface! Steer around puddles.' : player.kart.boostSeconds > 0 ? 'BOOST!' : 'Watch the bends and puddles'
+          : approachingDuck ? 'Low arch ahead · hold Duck / ↓' : hint,
     );
     this.cars.clear();
     if (this.stage === 'kart') {
@@ -368,7 +440,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       for (const sprite of this.sprites) sprite.setVisible(false);
       for (const label of this.racerLabels) label.setVisible(false);
       const rivals = this.run.racers.slice(1).filter((racer) =>
-        racer.discipline === 'kart' && racer.kart.progress >= player.kart.progress &&
+        racer.discipline === 'kart' && racer.finishTimeSeconds === null && racer.kart.progress >= player.kart.progress &&
         racer.kart.progress - player.kart.progress <= KART_VIEW_DISTANCE,
       ).sort((a, b) => b.kart.progress - a.kart.progress);
       for (const rival of rivals) {
@@ -391,14 +463,16 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       label.setVisible(visible);
       if (!visible) continue;
       const movement = racer.run.movement;
-      const ground = 530 + [0, -25, 19, 38][index];
+      const ground = 530 + [0, -25, 19, 38][index] - (this.stage === 'gallop' ? sampleGrandFinalLand(movement.progress).height : 0);
       const y = ground + movement.jumpOffset;
       const key = index === 0 ? 'grand-final-player' : `painted-${racer.id}`;
       const pose = !movement.grounded ? 'celebrate' : racer.run.forwardControlMultiplier > 0
         ? Math.floor(this.run.elapsedSeconds * 10) % 2 ? 'gallop-a' : 'gallop-b' : 'idle';
       sprite.setTexture(getUnicornProductionTextureKey(key, this.stage === 'surf' ? 'idle' : pose));
-      sprite.setPosition(x, y).setDisplaySize(168, 136).setAngle(racer.run.surf?.angle ?? 0);
-      label.setPosition(x, y - 121).setScale(1);
+      const ducking = this.stage === 'gallop' && racer.ducking;
+      const angle = this.stage === 'gallop' && movement.grounded ? -Math.atan(sampleGrandFinalLand(movement.progress).slope) * 180 / Math.PI : racer.run.surf?.angle ?? 0;
+      sprite.setPosition(x, y).setDisplaySize(ducking ? 183 : 168, ducking ? 90 : 136).setAngle(angle);
+      label.setPosition(x, y - (ducking ? 85 : 121)).setScale(1);
       if (this.stage === 'surf') {
         this.cars.fillStyle(0x24576c).fillEllipse(x, y + 9, 151, 20);
         this.cars.fillStyle(racer.tint).fillEllipse(x, y + 3, 146, 15);
@@ -429,6 +503,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private showResults(): void {
     this.resultShown = true;
     this.clearInput();
+    this.syncCanvasControls();
     const standings = getGrandFinalStandings(this.run);
     const winner = standings[0].racer.id === 'player';
     const root = this.add.container(0, 0).setDepth(100).setName('grand-final-results');
@@ -441,7 +516,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     for (const [index, { racer, place }] of standings.entries()) {
       const y = 212 + index * 75;
       root.add(createRacePlate(this, 640, y, 650, 62, racer.id === 'player' ? 'gold' : 'plum'));
-      root.add(createUiText(this, 640, y, `${formatRacePlace(place)}  ·  ${racer.name}  ·  ${racer.finishTimeSeconds?.toFixed(1)} s`, {
+      root.add(createUiText(this, 640, y, `${formatRacePlace(place)}  ·  ${racer.name}  ·  ${racer.finishTimeSeconds === null ? 'Still racing' : `${racer.finishTimeSeconds.toFixed(1)} s`}`, {
         color: racer.id === 'player' ? '#493052' : '#fff1d5', fontSize: '24px', fontStyle: 'bold',
       }).setOrigin(0.5));
     }

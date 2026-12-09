@@ -625,3 +625,24 @@
 .race-mobile-controls.is-surf.is-paused:not(.is-landscape-tablet) .race-mobile-control-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+
+/* The finale uses the established touch deck, including the right-thumb trick/duck.
+   In portrait and narrow landscape, expose Pause in the existing help slot. */
+.race-mobile-controls.is-grand-final .race-mobile-help {
+  display: none;
+}
+.race-mobile-controls.is-grand-final .race-mobile-trick {
+  touch-action: none;
+}
+.race-mobile-controls.is-grand-final:not(.is-landscape-tablet):not(.is-paused) .race-mobile-pause {
+  display: block;
+}
+@media (orientation: portrait) {
+  .race-mobile-controls.is-grand-final:not(.is-landscape-tablet):not(.is-paused) .race-mobile-pause {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+.race-mobile-controls.is-grand-final.is-landscape-tablet.is-paused .race-mobile-resume {
+  top: 38%;
+}

@@ -8,5 +8,5 @@
   "prNumber": 374,
   "baseMainSha": "3005b936f86a2530f8c211b2dc71c8221aecf496",
   "updatedOn": "2026-12-09",
-  "note": "First continuous Grand Final scene and canonical launch/finish integration implemented on draft #374; pure physics tests and actual gameplay preview qualification pending. Provide isolated kart-only and full triathlon owner preview; later polish podium and showroom reward/customisation, address formatting/performance and full qualification."
+  "note": "Second triathlon playtest pass: visible changeovers, terrain/duck gates, surf variation, existing touch control deck and T, kart scenery/hazards, immediate offscreen result settlement. Pending hosted validation and new isolated preview. No production merge; formatting/performance and championship polish still open."
 }
