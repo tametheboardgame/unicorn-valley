@@ -7,6 +7,6 @@
   "branch": "agent/world-starlight-beach-cup",
   "prNumber": 371,
   "baseMainSha": "aa6574c74723bca49281b605c396090046ab878c",
-  "updatedOn": "2026-12-08",
-  "note": "Four-gate Beach Cup draft integrated: land and surfing courses, shared moving crests and board art, individual rewards, standings, solid sandcastle trophy, return gates and Just Games catalogue. Formatter corrections applied; two real surf browser journeys added. Qualification and owner preview acceptance outstanding."
+  "updatedOn": "2026-12-09",
+  "note": "Owner feedback supersedes wave hurdles: independent continuous moving-water physics with momentum, natural/jump take-off, airborne trick/landing boost and water rendering. Four-gate Cup, rewards, returns and saves retained; restore historical land titles and catalogue order. Draft validation and owner preview outstanding; temporary preview-only unlock must be removed before merge."
 }

@@ -597,16 +597,14 @@ for (const event of [
     courseId: TIDE_POOL_SURF_RACE_ID,
     gateId: 'tide-pool-surf',
     gate: BEACH_CUP_LAYOUT.tidePool,
-    wave: 'wave:tide-pool-first',
   },
   {
     courseId: MOONLIT_POINT_SURF_RACE_ID,
     gateId: 'moonlit-point-surf',
     gate: BEACH_CUP_LAYOUT.moonlit,
-    wave: 'wave:moonlit-point-first',
   },
 ]) {
-  test(`Beach Cup ${event.gateId} has moving waves, a surfboard and a saved race result`, async ({
+  test(`Beach Cup ${event.gateId} has rolling water, airborne tricks and a saved race result`, async ({
     page,
   }) => {
     test.setTimeout(110_000);
@@ -665,14 +663,16 @@ for (const event of [
     await movePlayer(page, hub, event.gate.x, event.gate.y + 95);
     await interact(hub, 'Surf race', () => waitForNamedObject(page, race, 'surf-player-board'));
     await waitForNamedObject(page, race, 'surf-ocean-backdrop');
+    await waitForNamedObject(page, race, 'surf-wave-surface');
+    await waitForNamedObject(page, race, 'surf-trick-target');
     await waitForBeachRaceState(page, 'raceStarted', 30_000);
-    const before = (await objects(race)).find(({ name }) => name === event.wave);
+    const before = (await objects(race)).find(({ name }) => name === 'surf-wave-foam:first');
     expect(before).toBeDefined();
     await expect
       .poll(
         async () =>
           Math.abs(
-            ((await objects(race)).find(({ name }) => name === event.wave)?.y ?? 0) -
+            ((await objects(race)).find(({ name }) => name === 'surf-wave-foam:first')?.y ?? 0) -
               (before?.y ?? 0),
           ),
         { timeout: 12_000, intervals: [200, 400] },
@@ -689,24 +689,40 @@ for (const event of [
           { timeout: 12_000, intervals: [200, 400] },
         )
         .toBeGreaterThan((start?.x ?? 260) + 40);
-      await page.keyboard.down('Space');
-      try {
-        await expect
-          .poll(
-            async () => {
-              const current = await objects(race);
-              const player = current.find(({ name }) => name === 'race-player-unicorn');
-              const board = current.find(({ name }) => name === 'surf-player-board');
-              return Boolean(
-                player && board && player.y < 550 && Math.abs(board.y - player.y - 7) < 2,
+      // The board can take off on a crest or by jumping. Perform a real trick in an
+      // airborne window; the count changes only when the completed flip lands.
+      const trickCount = async () =>
+        (await objects(race)).find(({ name }) => name === 'surf-trick-count')?.text;
+      for (let attempt = 0; attempt < 5 && (await trickCount()) === 'Tricks: 0'; attempt++) {
+        await page.keyboard.press('Space');
+        const ready = await page
+          .waitForFunction(
+            () => {
+              const api = (
+                window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+              ).__UNICORN_VALLEY_DIAGNOSTICS__;
+              const current = api?.snapshot().scenes.find(({ key }) => key === 'RaceScene');
+              return current?.objects.some(
+                (object) => object.name === 'surf-trick-ready' && (object as { text?: string }).text === 'Trick ready',
               );
             },
-            { timeout: 5000, intervals: [100, 150] },
+            undefined,
+            { polling: 50, timeout: 1800 },
           )
-          .toBe(true);
-      } finally {
-        await page.keyboard.up('Space');
+          .then(() => true)
+          .catch(() => false);
+        if (ready) {
+          await page.keyboard.press('KeyT');
+          await page.waitForTimeout(850);
+        }
       }
+      expect(await trickCount()).not.toBe('Tricks: 0');
+      const current = await objects(race);
+      const player = current.find(({ name }) => name === 'race-player-unicorn');
+      const board = current.find(({ name }) => name === 'surf-player-board');
+      expect(player).toBeDefined();
+      expect(board).toBeDefined();
+      expect(Math.hypot((board?.x ?? 0) - (player?.x ?? 0), (board?.y ?? 0) - (player?.y ?? 0))).toBeCloseTo(7, 0);
       await waitForBeachRaceState(page, 'raceFinished', 45_000);
       await waitForNamedObject(page, race, 'race-finish-exit-zone', { polling: 150 });
     } finally {

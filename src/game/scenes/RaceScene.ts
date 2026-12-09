@@ -99,10 +99,13 @@ import {
 import { getRaceScenery } from '../racing/RaceScenery';
 import {
   createSurfBoard,
-  drawSurfWave,
+  createSurfTerrain,
+  createSurfTrickControl,
+  drawSurfTerrain,
   positionSurfBoard,
-  type SurfWaveVisual,
+  type SurfTerrainVisual,
 } from '../racing/SurfRaceArt';
+import { sampleSurfSurface } from '../racing/SurfWave';
 import { recordCupRace } from '../racing/RainbowCupPoints';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -160,7 +163,9 @@ export class RaceScene extends Phaser.Scene {
   private readonly npcRacerVisuals = new Map<string, NpcRacerVisual>();
   private exiting = false;
   private paintedRacers = false;
-  private readonly surfWaves: SurfWaveVisual[] = [];
+  private surfTerrainVisual: SurfTerrainVisual | null = null;
+  private surfTrickControl: ReturnType<typeof createSurfTrickControl> | null = null;
+  private surfTrickRequested = false;
   private readonly surfBoards = new Map<Phaser.GameObjects.Sprite, Phaser.GameObjects.Graphics>();
 
   public constructor() {
@@ -182,8 +187,8 @@ export class RaceScene extends Phaser.Scene {
       RACE_HUB_CUPS.meadow.courseIds.some((id) => id === COURSE.id)
         ? MEADOW_RACE_DIFFICULTY
         : STANDARD_RACE_DIFFICULTY;
-    this.runState = createRaceRunState();
-    this.competitionState = createRaceCompetitionState();
+    this.runState = createRaceRunState(COURSE);
+    this.competitionState = createRaceCompetitionState(RAINBOW_RUN_NPC_RACERS, COURSE);
     this.elapsedMs = 0;
     this.finishTimeMs = 0;
     this.playerFinishPlace = 0;
@@ -197,7 +202,9 @@ export class RaceScene extends Phaser.Scene {
     this.collectableSprites.clear();
     this.npcRacerVisuals.clear();
     this.speedStreaks = [];
-    this.surfWaves.length = 0;
+    this.surfTerrainVisual = null;
+    this.surfTrickControl = null;
+    this.surfTrickRequested = false;
     this.surfBoards.clear();
     this.exiting = false;
 
@@ -215,7 +222,7 @@ export class RaceScene extends Phaser.Scene {
       .ellipse(COURSE_START_X, COURSE_GROUND_Y + 20, 104, 24, 0x4d5d46, 0.22)
       .setDepth(24);
     this.player = this.add
-      .sprite(COURSE_START_X, COURSE_GROUND_Y, PLAYER_TEXTURE_KEY)
+      .sprite(COURSE_START_X, COURSE_GROUND_Y + this.runState.movement.jumpOffset, PLAYER_TEXTURE_KEY)
       .setName('race-player-unicorn')
       .setDisplaySize(RACE_RACER_DISPLAY.width, RACE_RACER_DISPLAY.height)
       .setOrigin(0.5, RACE_RACER_DISPLAY.originY)
@@ -248,6 +255,10 @@ export class RaceScene extends Phaser.Scene {
     this.speedStreaks = createRaceSpeedStreaks(this);
     this.createHud();
     this.createJumpButton();
+    if (COURSE.surface === 'surf') {
+      this.surfTrickControl = createSurfTrickControl(this, () => this.requestSurfTrick());
+      this.input.keyboard?.on('keydown-T', this.requestSurfTrick, this);
+    }
     this.createExitButton();
     this.createCountdownOverlay();
     this.assistanceControl = createRaceAssistanceControl(
@@ -265,6 +276,7 @@ export class RaceScene extends Phaser.Scene {
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.keyboard?.off('keydown-ESC', this.exitRace, this);
+      this.input.keyboard?.off('keydown-T', this.requestSurfTrick, this);
       this.audio.leaveScene(this.scene.key);
       this.statusTimer?.destroy();
       this.statusTimer = null;
@@ -283,7 +295,9 @@ export class RaceScene extends Phaser.Scene {
       this.speedStreaks = [];
       this.collectableSprites.clear();
       this.npcRacerVisuals.clear();
-      this.surfWaves.length = 0;
+      this.surfTerrainVisual = null;
+      this.surfTrickControl = null;
+      this.surfTrickRequested = false;
       this.surfBoards.clear();
     });
   }
@@ -321,8 +335,9 @@ export class RaceScene extends Phaser.Scene {
       delta / 1000,
       jumpRequested,
       tuning.forwardSpeedMultiplier,
-      tuning,
+      { ...tuning, surfTrickRequested: this.surfTrickRequested },
     );
+    this.surfTrickRequested = false;
     this.runState = result.state;
     if (jumpRequested && wasGrounded && !this.runState.movement.grounded) {
       this.audio.playSfx('race-jump');
@@ -450,7 +465,7 @@ export class RaceScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setScale(0.66);
     const hint = this.add
-      .text(0, 74, 'Jump with SPACE or tap', {
+      .text(0, 74, COURSE.surface === 'surf' ? 'Ride the swell • SPACE to jump • T to trick' : 'Jump with SPACE or tap', {
         color: '#f6eaff',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '13px',
@@ -495,6 +510,7 @@ export class RaceScene extends Phaser.Scene {
       }
     }
 
+    this.applySurfPose(this.player, this.runState, 0);
     if (this.playerShadow) {
       const airborne = !movement.grounded;
       this.playerShadow.setPosition(this.player.x, COURSE_GROUND_Y + 20);
@@ -596,20 +612,66 @@ export class RaceScene extends Phaser.Scene {
         visual.sprite.setDisplaySize(width, height);
       }
       visual.sprite.setPosition(x, y).setAngle(angle);
+      this.applySurfPose(visual.sprite, racer.run, visual.laneOffset);
       positionRaceNameTag(
         visual.tag,
-        x,
-        y - visual.sprite.displayHeight * visual.sprite.originY - 4,
+        visual.sprite.x,
+        visual.sprite.y - visual.sprite.displayHeight * visual.sprite.originY - 4,
       );
     }
   }
 
-  private updateSurfPresentation(): void {
-    for (const wave of this.surfWaves) {
-      drawSurfWave(wave, this.runState.surfElapsedSeconds ?? 0);
+  private requestSurfTrick(event?: KeyboardEvent): void {
+    if (event?.repeat || !this.raceStarted || this.runState.movement.finished) return;
+    this.surfTrickRequested = true;
+  }
+
+  private getSurfTime(): number {
+    return Math.max(
+      this.runState.surf?.elapsedSeconds ?? 0,
+      ...this.competitionState.npcRacers.map(({ run }) => run.surf?.elapsedSeconds ?? 0),
+    );
+  }
+
+  private applySurfPose(sprite: Phaser.GameObjects.Sprite, run: RaceRunState, lane: number): void {
+    const { surf } = run;
+    const terrain = COURSE.surfTerrain;
+    if (!terrain || !surf) return;
+    if (surf.grounded || surf.finished) {
+      const surface = sampleSurfSurface(terrain, surf.progress, this.getSurfTime());
+      sprite
+        .setY(COURSE_GROUND_Y - surface.height + lane)
+        .setAngle((-Math.atan(surface.slope) * 180) / Math.PI);
+    } else {
+      sprite.setY(COURSE_GROUND_Y - surf.height + lane).setAngle(surf.angle);
     }
+  }
+
+  private updateSurfPresentation(): void {
+    const visual = this.surfTerrainVisual;
+    if (!visual) return;
+    const elapsed = this.getSurfTime();
+    drawSurfTerrain(visual, elapsed, this.cameras.main.scrollX);
     for (const [sprite, board] of this.surfBoards) {
       positionSurfBoard(board, sprite);
+    }
+    for (const collectable of COURSE.collectables) {
+      const surface = sampleSurfSurface(visual.profile, collectable.progress, elapsed);
+      this.collectableSprites
+        .get(collectable.id)
+        ?.setY(COURSE_GROUND_Y - surface.height - collectable.heightAboveGround);
+    }
+    const surf = this.runState.surf;
+    if (surf) {
+      const surface = sampleSurfSurface(visual.profile, surf.progress, elapsed);
+      const ready =
+        this.raceStarted &&
+        !surf.finished &&
+        !surf.grounded &&
+        surf.trickProgress === null &&
+        surf.speed >= 120 &&
+        surf.height - surface.height > 14;
+      this.surfTrickControl?.update(ready, surf.trickProgress !== null, surf.trickCount);
     }
   }
 
@@ -629,6 +691,12 @@ export class RaceScene extends Phaser.Scene {
         this.collectableSprites.delete(event.collectable.id);
         this.audio.playSfx('collect');
         this.cameras.main.flash(90, 255, 247, 190, false);
+      } else if (event.type === 'surf-trick-landed') {
+        this.speedBurstRemainingMs = 1400;
+        this.audio.playSfx('race-boost');
+        this.showRaceStatus('Trick landed! Surf boost!');
+      } else if (event.type === 'surf-trick-missed') {
+        this.showRaceStatus('Soft splash. Keep surfing!');
       } else if (event.type === 'shortcut-taken' && COURSE.id === CRYSTAL_CASCADE_RACE_ID) {
         showCrystalCascadeShortcutFeedback(this);
       }
@@ -638,6 +706,19 @@ export class RaceScene extends Phaser.Scene {
   private createCourse(): void {
     const scenery = getRaceScenery(COURSE.id);
     createLayeredRaceBackdrop(this, COURSE_WORLD_WIDTH, COURSE_GROUND_Y, COURSE.id);
+    if (COURSE.surfTerrain) {
+      this.surfTerrainVisual = createSurfTerrain(
+        this,
+        COURSE.surfTerrain,
+        COURSE_START_X,
+        COURSE_GROUND_Y,
+        COURSE.length,
+        COURSE_WORLD_WIDTH,
+        scenery,
+      );
+      this.createCourseFeatures();
+      return;
+    }
 
     this.add
       .rectangle(
@@ -675,7 +756,7 @@ export class RaceScene extends Phaser.Scene {
         COURSE_GROUND_Y + 57,
         COURSE_WORLD_WIDTH,
         6,
-        COURSE.surface === 'surf' ? 0x9af5eb : 0xb89b69,
+        0xb89b69,
         0.62,
       )
       .setDepth(5);
@@ -687,7 +768,7 @@ export class RaceScene extends Phaser.Scene {
           COURSE_GROUND_Y + 28 + (index % 2) * 12,
           76,
           8,
-          COURSE.surface === 'surf' ? 0xc3f9f7 : index % 2 === 0 ? 0xf1d69b : 0xc9ab73,
+          index % 2 === 0 ? 0xf1d69b : 0xc9ab73,
           0.56,
         )
         .setDepth(5);
@@ -812,17 +893,6 @@ export class RaceScene extends Phaser.Scene {
 
   private createObstacle(obstacle: RaceObstacleDefinition): void {
     const x = COURSE_START_X + obstacle.progress;
-    if (obstacle.kind === 'wave') {
-      const visual = {
-        obstacle,
-        groundY: COURSE_GROUND_Y,
-        art: this.add.graphics({ x, y: COURSE_GROUND_Y }).setDepth(17).setName(obstacle.id),
-      };
-      this.surfWaves.push(visual);
-      drawSurfWave(visual, 0);
-      createRaceJumpMarker(this, x - 55, COURSE_GROUND_Y - obstacle.clearanceHeight - 55);
-      return;
-    }
     this.add.ellipse(x, COURSE_GROUND_Y + 7, obstacle.width + 44, 22, 0x554b42, 0.25).setDepth(14);
 
     if (obstacle.kind === 'log') {
@@ -908,7 +978,7 @@ export class RaceScene extends Phaser.Scene {
 
     this.tweens.add({
       targets: container,
-      y: y - 9,
+      ...(COURSE.surface === 'surf' ? {} : { y: y - 9 }),
       angle: 6,
       scaleX: 1.06,
       scaleY: 1.06,
@@ -922,7 +992,7 @@ export class RaceScene extends Phaser.Scene {
   private createHud(): void {
     this.hud = createRaceHud(
       this,
-      `${getRaceCupForCourse(COURSE.id) === 'beach' ? 'Starlight Beach' : 'Rainbow Run'} • ${COURSE.name}`,
+      `${COURSE.surface === 'surf' ? 'Starlight Surf' : 'Rainbow Run'} • ${COURSE.name}`,
       RAINBOW_RUN_NPC_RACERS.length + 1,
       COURSE.collectables.length,
     );
