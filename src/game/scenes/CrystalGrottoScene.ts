@@ -5,6 +5,7 @@ import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { CrystalGrottoStoryService, type CrystalNoteId } from '../story/CrystalGrottoStoryService';
+import { getValleyLightsEggClue } from '../story/PipEggArc';
 import { crystalShard } from '../world/CrystalBrookDistrictPresentation';
 import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
@@ -126,10 +127,14 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       return;
     }
     if (id === 'interaction:grotto-pool') {
+      const clue = this.story?.isGrottoGlowing()
+        ? getValleyLightsEggClue(getBrowserSaveService().load())
+        : null;
       this.showMicroLocationFeedback(
-        this.story?.isStoryComplete()
-          ? 'The pool carries all three crystal notes now. Ripples spread them around the cave in a soft repeating tune. 🎵'
-          : 'Water drips into the pool in a steady rhythm. The surrounding crystals seem ready to answer it.',
+        clue ??
+          (this.story?.isStoryComplete()
+            ? 'The pool carries all three crystal notes now. Ripples spread them around the cave in a soft repeating tune. 🎵'
+            : 'Water drips into the pool in a steady rhythm. The surrounding crystals seem ready to answer it.'),
       );
       return;
     }
@@ -156,7 +161,11 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       bell: 'Ting! The little lavender crystal finishes the pattern. All three notes echo back together. 🔔🎵',
     };
     if (this.story?.playCrystalNote(note)) {
-      this.showMicroLocationFeedback(messages[note]);
+      const clue =
+        note === 'bell' && this.story.isGrottoGlowing()
+          ? getValleyLightsEggClue(getBrowserSaveService().load())
+          : null;
+      this.showMicroLocationFeedback(clue ?? messages[note]);
       this.playCrystalBurst(position, note === 'bell');
       this.completedGlow?.setVisible(this.story.isGrottoGlowing());
       return;

@@ -20,14 +20,15 @@ import {
   resolveCottageSemanticAnchor,
 } from '../world/CottageSemanticAnchors';
 import { worldDepthForY } from '../world/WorldDepth';
+import { getBrowserPipEggArcService } from './browserPipEggArc';
 import {
-  PIP_EGG_CLUE_SPOTS,
   getActivePipEggClue,
   getPipEggStage,
+  getValleyLightsEggClue,
+  PIP_EGG_CLUE_SPOTS,
   type PipEggClueSpot,
   type PipEggStage,
 } from './PipEggArc';
-import { getBrowserPipEggArcService } from './browserPipEggArc';
 
 const CLUE_INTERACTION_RADIUS = 155;
 const PIP_PRODUCTION_NAME = 'core-npc:pip:world';
@@ -746,11 +747,11 @@ export class PipEggWorldManager {
 
   private inspectCottageEgg(scene: Phaser.Scene): void {
     const before = this.eggArc.getStage();
-    const pending = this.eggArc.hasPendingGrowth();
     const after = this.eggArc.inspectEgg();
 
-    if (!pending || before === after) {
-      this.showFeedback(scene, this.eggStageMessage(after, false));
+    if (before === after) {
+      const clue = getValleyLightsEggClue(getBrowserSaveService().load());
+      this.showFeedback(scene, clue ?? this.eggStageMessage(after, false));
       return;
     }
 
