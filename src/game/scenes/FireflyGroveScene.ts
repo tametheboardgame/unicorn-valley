@@ -34,6 +34,7 @@ export class FireflyGroveScene extends Phaser.Scene {
   private lanternPlant: Phaser.GameObjects.Ellipse | null = null;
   private lanternPlantLabel: Phaser.GameObjects.Text | null = null;
   private fireflyLights: Phaser.GameObjects.Arc[] = [];
+  private groveGlow: Phaser.GameObjects.Graphics | null = null;
   private collisionGroup: Phaser.Physics.Arcade.StaticGroup | null = null;
 
   public constructor() {
@@ -110,6 +111,7 @@ export class FireflyGroveScene extends Phaser.Scene {
       this.lanternPlant = null;
       this.lanternPlantLabel = null;
       this.fireflyLights = [];
+      this.groveGlow = null;
       this.collisionGroup = null;
     });
   }
@@ -230,6 +232,7 @@ export class FireflyGroveScene extends Phaser.Scene {
   }
 
   private refreshGroveLighting(): void {
+    this.groveGlow?.setVisible(true);
     this.lanternPlant?.setFillStyle(0xffe78a, 0.86).setStrokeStyle(5, 0xfff2b1, 0.82);
     this.lanternPlantLabel?.setText('✦ 🏮 ✦').setColor('#fff3af');
     for (const light of this.fireflyLights) {
@@ -255,8 +258,27 @@ export class FireflyGroveScene extends Phaser.Scene {
     this.add
       .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x29483e)
       .setName('firefly-grove:room');
-    this.add.ellipse(620, 470, 570, 170, 0x315f59, 0.92).setName('firefly-grove:pool');
-    this.add.ellipse(620, 470, 455, 115, 0x72aaa0, 0.28);
+    const banks = this.add.graphics().setName('firefly-grove:woodland-banks');
+    for (const [x, y, width, height] of [
+      [114, 245, 450, 415],
+      [1069, 300, 420, 462],
+      [370, 598, 665, 200],
+    ]) {
+      banks.fillStyle(0x38634d, 0.8).fillEllipse(x, y, width, height);
+      banks.fillStyle(0x4d7554, 0.56).fillEllipse(x - 23, y - 21, width * 0.73, height * 0.71);
+    }
+    this.add.ellipse(620, 472, 586, 192, 0x405e51).setStrokeStyle(5, 0x6b8c69, 0.62);
+    this.add.ellipse(620, 470, 552, 161, 0x2f6c68, 0.94).setName('firefly-grove:pool');
+    this.add.ellipse(620, 454, 426, 81, 0x72aaa0, 0.31);
+    const ripples = this.add.graphics().setName('firefly-grove:pool-ripples');
+    for (const [x, y, width] of [
+      [452, 490, 57],
+      [535, 447, 60],
+      [688, 471, 88],
+      [774, 512, 51],
+    ]) {
+      ripples.fillStyle(0xb9e2c9, 0.38).fillEllipse(x, y, width, 3);
+    }
 
     this.add.rectangle(335, 340, 82, 300, 0x68503e, 1).setName('firefly-grove:friendly-tree');
     this.add.circle(270, 205, 120, 0x35664d, 1);
@@ -275,6 +297,17 @@ export class FireflyGroveScene extends Phaser.Scene {
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
+
+    this.groveGlow = this.add.graphics().setName('firefly-grove:completed-glow').setVisible(lit);
+    this.groveGlow.fillStyle(0xf6db7c, 0.26).fillEllipse(823, 374, 278, 72);
+    this.groveGlow.lineStyle(3, 0xffeb9d, 0.57).strokeEllipse(833, 375, 223, 54);
+    for (const [x, y, width] of [
+      [548, 491, 80],
+      [669, 458, 126],
+      [778, 501, 88],
+    ]) {
+      this.groveGlow.fillStyle(0xf9dd84, 0.63).fillEllipse(x, y, width, 3);
+    }
 
     const fireflies = [
       [510, 240],
