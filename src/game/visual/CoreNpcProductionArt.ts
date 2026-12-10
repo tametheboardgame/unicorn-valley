@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { DEFAULT_UNICORN_APPEARANCE, type UnicornAppearance } from '../player/UnicornAppearance';
 import { createNovaPresentationSprite } from './NovaPresentation';
+import { PAINTED_PIP_TEXTURE_KEY } from './PipSpriteAsset';
 
 export const CORE_NPC_IDS = ['nova', 'willow', 'pip', 'pebble', 'lumi', 'marigold'] as const;
 
@@ -9,7 +10,6 @@ export type CoreNpcId = (typeof CORE_NPC_IDS)[number];
 export type CoreNpcExpression = 'neutral' | 'happy';
 export type CoreNpcPresentation = 'world' | 'portrait';
 export const PIP_SPECIES_NAME = 'Glimmerling' as const;
-export const PAINTED_PIP_TEXTURE_KEY = 'painted-pip';
 
 export interface CoreNpcVisualSpec {
   label: string;

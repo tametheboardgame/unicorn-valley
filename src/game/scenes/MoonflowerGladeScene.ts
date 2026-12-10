@@ -18,7 +18,7 @@ import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRende
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
-import { PAINTED_PIP_TEXTURE_KEY } from '../visual/CoreNpcProductionArt';
+import { PAINTED_PIP_TEXTURE_KEY } from '../visual/PipSpriteAsset';
 import { renderHomeMeadow } from '../world/HomeMeadowPresentation';
 import { ensureMoonflowerGladeFinalPresentation } from '../world/MoonflowerGladeFinalPresentation';
 import { MOONFLOWER_GLADE_MAP } from '../world/MoonflowerGladeMap';
