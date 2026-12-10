@@ -1,9 +1,11 @@
+import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { CrystalGrottoStoryService, type CrystalNoteId } from '../story/CrystalGrottoStoryService';
+import { crystalShard } from '../world/CrystalBrookDistrictPresentation';
 import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
   setCrystalBrookPlayerSpawn,
@@ -43,6 +45,7 @@ const NOTE_INTERACTIONS = [
 
 export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   private story: CrystalGrottoStoryService | null = null;
+  private completedGlow: Phaser.GameObjects.Graphics | null = null;
 
   public constructor() {
     super('CrystalGrottoScene');
@@ -143,6 +146,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
 
   protected onMicroLocationShutdown(): void {
     this.story = null;
+    this.completedGlow = null;
   }
 
   private playNote(note: CrystalNoteId, position: { x: number; y: number }): void {
@@ -154,6 +158,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     if (this.story?.playCrystalNote(note)) {
       this.showMicroLocationFeedback(messages[note]);
       this.playCrystalBurst(position, note === 'bell');
+      this.completedGlow?.setVisible(this.story.isGrottoGlowing());
       return;
     }
     this.showMicroLocationFeedback(
@@ -188,42 +193,108 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     this.cameras.main.flash(grand ? 180 : 90, 205, 245, 255, false);
   }
 
+  private drawCavernWalls(): void {
+    const walls = this.add.graphics().setName('crystal-grotto:cavern-walls');
+    const mirroredX = (x: number, right: boolean) => (right ? GAME_WIDTH - x : x);
+    for (const right of [false, true]) {
+      const strata = [
+        { edge: 176, crest: 138, colour: 0x27364d },
+        { edge: 119, crest: 88, colour: 0x304058 },
+        { edge: 68, crest: 46, colour: 0x465772 },
+      ];
+      for (const { edge, crest, colour } of strata) {
+        walls.fillStyle(colour);
+        walls.fillPoints(
+          [
+            [0, 45],
+            [edge + 57, 45],
+            [edge, 143],
+            [crest, 243],
+            [edge + 12, 326],
+            [crest - 18, 435],
+            [edge - 26, 542],
+            [crest - 11, 673],
+            [0, GAME_HEIGHT],
+          ].map(([x, y]) => new Phaser.Math.Vector2(mirroredX(x, right), y)),
+          true,
+        );
+      }
+    }
+    walls.fillStyle(0x253950).fillRect(0, 0, GAME_WIDTH, 98);
+    walls.lineStyle(3, 0x7d8fa6, 0.4).lineBetween(245, 113, GAME_WIDTH - 245, 113);
+    for (const [x, y, width] of [
+      [215, 417, 32],
+      [180, 532, 22],
+      [301, 568, 26],
+      [949, 540, 29],
+      [1062, 468, 35],
+      [1094, 577, 25],
+    ]) {
+      walls.fillStyle(0x576d86, 0.65).fillEllipse(x, y, width, 8);
+      walls.fillStyle(0xa2afba, 0.34).fillEllipse(x + 4, y - 3, width * 0.65, 3);
+    }
+  }
+
   private createEnvironment(glowing: boolean): void {
     this.add
       .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x334b69)
       .setName('crystal-grotto:room');
-    this.add.ellipse(640, 470, 760, 250, 0x62cbd7, 0.6).setName('crystal-grotto:pool');
-    this.add.ellipse(640, 470, 610, 170, 0xa0eced, 0.35);
-    const crystalData = [
-      { x: 315, y: 365, width: 78, height: 220, colour: 0x78bfe2, name: 'low-crystal' },
-      { x: 650, y: 245, width: 55, height: 175, colour: 0x82e0e0, name: 'bright-crystal' },
-      { x: 955, y: 390, width: 48, height: 135, colour: 0xb7a0e8, name: 'bell-crystal' },
-    ] as const;
-    for (const crystal of crystalData) {
-      this.add
-        .triangle(
-          crystal.x,
-          crystal.y,
-          0,
-          crystal.height,
-          crystal.width / 2,
-          0,
-          crystal.width,
-          crystal.height,
-          crystal.colour,
-          0.96,
-        )
-        .setOrigin(0.5, 1)
-        .setStrokeStyle(3, 0xe3fbff, 0.55)
-        .setName(`crystal-grotto:${crystal.name}`);
-      this.add.circle(
-        crystal.x,
-        crystal.y - crystal.height / 2,
-        glowing ? 80 : 52,
-        crystal.colour,
-        glowing ? 0.22 : 0.1,
-      );
+    this.drawCavernWalls();
+    this.add
+      .ellipse(640, 470, 760, 250, 0x354b58)
+      .setStrokeStyle(7, 0x687a96, 0.67)
+      .setName('crystal-grotto:pool');
+    this.add.ellipse(640, 470, 710, 206, 0x1a617a).setStrokeStyle(5, 0x74cfd2, 0.68);
+    this.add.ellipse(640, 465, 620, 165, 0x2c95a9, 0.78);
+    this.add.ellipse(650, 442, 460, 96, 0x8bd9dd, 0.24);
+    const reflections = this.add.graphics().setName('crystal-grotto:pool-reflections');
+    for (const [x, y, width] of [
+      [406, 470, 54],
+      [502, 431, 94],
+      [677, 456, 146],
+      [739, 502, 108],
+      [810, 450, 80],
+      [518, 498, 64],
+    ]) {
+      reflections.fillStyle(0xbfebeb, 0.36).fillEllipse(x, y, width, 4);
+      reflections.fillStyle(0x88c9ec, 0.27).fillEllipse(x + 19, y + 10, width * 0.7, 3);
     }
+
+    const crystals = [
+      { width: 78, height: 190, colour: 0x78bfe2, shadow: 0x3d7598, name: 'low-crystal' },
+      { width: 55, height: 139, colour: 0x82e0d7, shadow: 0x39918e, name: 'bright-crystal' },
+      { width: 48, height: 122, colour: 0xb7a0e8, shadow: 0x6a5296, name: 'bell-crystal' },
+    ] as const;
+    NOTE_INTERACTIONS.forEach(({ position: { x, y } }, index) => {
+      const crystal = crystals[index];
+      const art = this.add.graphics().setPosition(x, y).setName(`crystal-grotto:${crystal.name}`);
+      const palette = {
+        face: crystal.colour,
+        light: 0xe8faff,
+        shadow: crystal.shadow,
+        glimmer: crystal.colour,
+      };
+      art.fillStyle(0x172837, 0.75).fillEllipse(0, 4, crystal.width + 48, 26);
+      crystalShard(
+        art,
+        -crystal.width * 0.47,
+        1,
+        crystal.width * 0.48,
+        crystal.height * 0.43,
+        -15,
+        palette,
+      );
+      crystalShard(
+        art,
+        crystal.width * 0.49,
+        5,
+        crystal.width * 0.42,
+        crystal.height * 0.34,
+        11,
+        palette,
+      );
+      crystalShard(art, 0, 0, crystal.width, crystal.height, 5, palette);
+    });
     // Distinct repeat-play destination, not part of the one-time doorway melody.
     // Keep the final Grotto environment redesign independent from H6.9C6.
     const altar = this.add.container(CRYSTALARIUM_ALTAR.x, CRYSTALARIUM_ALTAR.y).setDepth(18);
@@ -254,24 +325,15 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       duration: 1350,
       ease: 'Sine.InOut',
     });
-    if (glowing) {
-      const glow = this.add
-        .text(640, 325, '✦   ✧   ✦   ✧   ✦', {
-          color: '#fff0ad',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '34px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5)
-        .setName('crystal-grotto:completed-glow');
-      this.tweens.add({
-        targets: glow,
-        alpha: { from: 0.45, to: 1 },
-        duration: 1150,
-        yoyo: true,
-        repeat: -1,
-      });
+    this.completedGlow = this.add.graphics().setName('crystal-grotto:completed-glow');
+    for (const note of NOTE_INTERACTIONS) {
+      this.completedGlow
+        .fillStyle(0xffe9a7, 0.29)
+        .fillEllipse(note.position.x, note.position.y + 6, 125, 26)
+        .lineStyle(2, 0xffebc2, 0.75)
+        .strokeEllipse(note.position.x, note.position.y + 6, 125, 26);
     }
+    this.completedGlow.setVisible(glowing);
     this.add
       .ellipse(GAME_WIDTH / 2, GAME_HEIGHT - 76, 250, 88, 0x58705f, 0.95)
       .setStrokeStyle(5, 0xcaf1dc, 0.78)
