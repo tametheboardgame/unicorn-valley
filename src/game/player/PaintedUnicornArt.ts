@@ -589,12 +589,13 @@ export function paintUnicornTexture(
   appearance: UnicornAppearance,
   view: View = 'idle',
   scale = 1,
+  palette?: UnicornAppearancePalette,
 ): void {
   const existing = scene.textures.exists(key) ? scene.textures.get(key) : null;
   const height = view === 'rear' || view === 'rear-mane' ? TRAIL_HEIGHT : HEIGHT;
   const texture = existing ?? scene.textures.createCanvas(key, WIDTH * scale, height * scale);
   const canvas = texture as Phaser.Textures.CanvasTexture | null;
-  if (canvas) refreshPaintedTexture(scene, canvas, appearance, view, scale, {});
+  if (canvas) refreshPaintedTexture(scene, canvas, appearance, view, scale, { palette });
 }
 
 function refreshPaintedTexture(

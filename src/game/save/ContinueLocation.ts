@@ -1,3 +1,4 @@
+import { GRAND_FINAL_VENUE_LOCATION_ID } from '../../content/r65RaceExpansion';
 import { COTTAGE_INTERIOR_LOCATION_ID } from '../world/CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID } from '../world/CrystalBrookMap';
 import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
@@ -127,6 +128,15 @@ const DESTINATIONS = new Map<string, ContinueDestination>([
       locationId: BEACH_CUP_HUB_LOCATION_ID,
       sceneKey: 'BeachCupEntryScene',
       status: 'Your unicorn is waiting at the Starlight Beach Cup.',
+      lazyScene: true,
+    },
+  ],
+  [
+    GRAND_FINAL_VENUE_LOCATION_ID,
+    {
+      locationId: GRAND_FINAL_VENUE_LOCATION_ID,
+      sceneKey: 'GrandFinalVenueScene',
+      status: 'Your unicorn is waiting at the Valley Grand Final.',
       lazyScene: true,
     },
   ],

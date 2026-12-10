@@ -475,7 +475,7 @@ export function createBeachLandmarkSigns(scene: Phaser.Scene): void {
   }
 }
 
-function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
+function createStation(scene: Phaser.Scene, grandFinalReady: boolean): Phaser.GameObjects.Graphics {
   const s = BEACH_STATION;
   const track = scene.add.graphics().setDepth(3).setName('beach-railway-through-line');
   // The cutting crosses the whole map, beyond both ends of the camera bounds.
@@ -587,13 +587,20 @@ function createStation(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
     .setName('beach-landmark:Departures')
     .setDepth(departures.depth + 0.1);
   scene.add
-    .text(notice.x, top + 54, 'NO SERVICES YET', {
-      fontFamily: 'monospace',
-      fontSize: '15px',
-      fontStyle: 'bold',
-      color: '#ffdda1',
-    })
+    .text(
+      notice.x,
+      top + 54,
+      grandFinalReady ? 'GRAND FINAL EXPRESS\nPLATFORM 1' : 'NO SERVICES YET',
+      {
+        fontFamily: 'monospace',
+        align: 'center',
+        fontSize: grandFinalReady ? '12px' : '15px',
+        fontStyle: 'bold',
+        color: '#ffdda1',
+      },
+    )
     .setOrigin(0.5)
+    .setName('beach-departures-service')
     .setDepth(departures.depth + 0.1);
 
   const walls = scene.add.graphics().setDepth(worldDepthForY(s.buildingFront));
@@ -867,8 +874,11 @@ function createArcade(scene: Phaser.Scene): void {
   });
 }
 
-export function createBeachTransportArt(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
-  const roof = createStation(scene);
+export function createBeachTransportArt(
+  scene: Phaser.Scene,
+  grandFinalReady = false,
+): Phaser.GameObjects.Graphics {
+  const roof = createStation(scene, grandFinalReady);
   createPier(scene);
   createFerry(scene);
   createArcade(scene);

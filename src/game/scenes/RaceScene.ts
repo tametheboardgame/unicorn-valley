@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { GRAND_FINAL_EXPRESS_TICKET_ITEM_ID } from '../../content/r65RaceExpansion';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { itemRegistry } from '../../content/registries';
@@ -52,6 +53,7 @@ import {
   type RaceObstacleDefinition,
   selectRaceCourse,
 } from '../racing/RaceCourse';
+import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import {
   MEADOW_RACE_DIFFICULTY,
@@ -396,6 +398,7 @@ export class RaceScene extends Phaser.Scene {
           result.save,
           result.wonCup,
           () => void this.returnFromCupVictory(),
+          result.ticketIssuedNow,
         );
       } else {
         playRaceFinishBurst(this);
@@ -1086,6 +1089,7 @@ export class RaceScene extends Phaser.Scene {
     save: SaveGame;
     summary: RaceRewardSummary;
     wonCup: RaceHubCup | null;
+    ticketIssuedNow: boolean;
   } | null {
     if (this.isSandboxSession()) {
       return null;
@@ -1109,7 +1113,8 @@ export class RaceScene extends Phaser.Scene {
     const scored = cup
       ? recordCupRace(result.save, cup, COURSE.id, this.getFinalCupStandings())
       : null;
-    const write = saveService.saveWithResult(scored?.save ?? result.save);
+    const invitation = applyGrandFinalInvitation(scored?.save ?? result.save, 'world');
+    const write = saveService.saveWithResult(invitation.save);
     if (write.status !== 'saved') {
       this.raceSaveFailure = write.status;
       return null;
@@ -1117,10 +1122,16 @@ export class RaceScene extends Phaser.Scene {
     const trophy = scored?.trophyItemId;
     return {
       save: write.save,
-      summary: trophy
-        ? { ...result.summary, newRewardItemIds: [...result.summary.newRewardItemIds, trophy] }
-        : result.summary,
+      summary: {
+        ...result.summary,
+        newRewardItemIds: [
+          ...result.summary.newRewardItemIds,
+          ...(trophy ? [trophy] : []),
+          ...(invitation.ticketIssuedNow ? [GRAND_FINAL_EXPRESS_TICKET_ITEM_ID] : []),
+        ],
+      },
       wonCup: trophy ? cup : null,
+      ticketIssuedNow: invitation.ticketIssuedNow,
     };
   }
 

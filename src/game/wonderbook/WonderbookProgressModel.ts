@@ -32,6 +32,7 @@ import {
   FIREFLY_LANTERN_ENDLESS_ACTIVITY_ID,
   FIREFLY_LANTERN_MULTICOLOUR_ACTIVITY_ID,
 } from '../activities/FireflyLanternActivity';
+import { getGrandFinalQualification } from '../racing/GrandFinalProgression';
 import type { SaveGame } from '../save/saveSchema';
 
 export const WONDERBOOK_PROGRESS_ENTRIES_PER_PAGE = 2;
@@ -292,6 +293,14 @@ export function buildWonderbookGoalEntries(
   const friendshipTarget = Math.max(1, Math.min(6, options.totalFriends));
   const curiosityTarget = 12;
   const curiosityCount = Math.min(curiosityTarget, save.collections.discoveryIds.length);
+  const finale = getGrandFinalQualification(save);
+  const cupProgress = (['meadow', 'crystal', 'woods', 'beach'] as const)
+    .map((cup) => {
+      const events = finale.events.filter((event) => event.cup === cup);
+      const name = cup[0].toUpperCase() + cup.slice(1);
+      return `${name} ${events.filter(({ completed }) => completed).length}/${events.length}`;
+    })
+    .join(' · ');
 
   return [
     {
@@ -339,6 +348,19 @@ export function buildWonderbookGoalEntries(
       complete: save.collections.discoveryIds.length >= curiosityTarget,
       progressText: `${save.collections.discoveryIds.length} wonders noticed`,
       hint: 'Tap, inspect, revisit and try activities when something looks interesting.',
+    },
+    {
+      id: 'goal:grand-final-express',
+      name: 'Grand Final Express',
+      icon: '🎟️',
+      description: finale.qualified ? 'All four Cups completed!' : cupProgress,
+      current: finale.completedCount,
+      target: finale.requiredCount,
+      complete: finale.qualified,
+      progressText: `${finale.completedCount} of ${finale.requiredCount} events finished`,
+      hint: finale.qualified
+        ? 'Take the Express from Starlight Station, Platform 1.'
+        : 'Finish all the events. Any place counts.',
     },
   ];
 }

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "unclaimed",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-12-09",
-  "note": "Beach Cup PR #371 merged at 89632d03af53b692d4543d868af57cd18592f05d after exact-head CI 48273883960 attempt 2 and candidate smoke 48273855646 passed. Production deployment confirmed; main smoke and CI still running at handoff. Next bounded package RACE-WP3.3 Valley Grand Final."
+  "status": "in_progress",
+  "workPackage": "RACE-WP3.3",
+  "workPackagePath": "docs/work-packages/RACE-WP3.3-VALLEY-GRAND-FINAL.md",
+  "branch": "agent/world-valley-grand-final",
+  "prNumber": 374,
+  "baseMainSha": "3005b936f86a2530f8c211b2dc71c8221aecf496",
+  "updatedOn": "2026-12-10",
+  "note": "Owner accepted final immutable preview ce38f177. Reviewed cumulative PR #374, fixed initial performance (558.9 KiB/112 chunks on ca2727a), added canonical Wonderbook qualification guidance and result/Just Games contracts. Final exact-head CI, immutable smoke and Merge Gate required before authorised merge; root integration follow-up after actual merge."
 }

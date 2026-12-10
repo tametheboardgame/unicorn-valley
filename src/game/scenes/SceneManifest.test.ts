@@ -64,6 +64,17 @@ describe('SCENE_MANIFEST', () => {
     },
   );
 
+  it('loads the Grand Final train and venue on demand without changing startup order', () => {
+    expect(SCENE_MANIFEST.find((entry) => entry.key === 'GrandFinalExpressScene')).toMatchObject({
+      category: 'story',
+      loadBoundary: 'on-demand',
+    });
+    expect(SCENE_MANIFEST.find((entry) => entry.key === 'GrandFinalVenueScene')).toMatchObject({
+      category: 'exploration',
+      loadBoundary: 'on-demand',
+    });
+  });
+
   it('keeps Just Games behind the on-demand feature boundary', () => {
     expect(SCENE_MANIFEST.find((entry) => entry.key === 'JustGamesScene')).toMatchObject({
       category: 'modal',

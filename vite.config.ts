@@ -31,9 +31,14 @@ export default defineConfig({
               test: /src[\\/]game[\\/]ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme)\.ts$/,
               priority: 10,
             },
+            // All these map modules are already referenced by the initial world or
+            // Continue routing. Co-locate their data to reduce request overhead and
+            // repeated gzip dictionaries. Also include the dependency-free race
+            // identifiers and scene contract helper, which otherwise emit tiny
+            // separate chunks. Neither module imports any deferred gameplay.
             {
               name: 'game-core-shared',
-              test: /src[\\/]game[\\/](?:config[\\/]gameConstants|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation))\.ts$/,
+              test: /src[\\/](?:content[\\/]r5RaceIds|game[\\/](?:config[\\/]gameConstants|scenes[\\/]SceneCompositionContract|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
               priority: 10,
             },
           ],

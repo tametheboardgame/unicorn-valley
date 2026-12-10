@@ -9,12 +9,13 @@ import {
   RACE_JUMP_TARGET,
 } from '../racing/RaceInterface';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
+import type { GrandFinalRaceScene } from '../scenes/GrandFinalRaceScene';
 import type { NovaTutorialRaceScene } from '../scenes/NovaTutorialRaceScene';
 import type { RaceScene } from '../scenes/RaceScene';
 import { browserUsesLandscapeTabletPresentation } from './LandscapeTabletPresentation';
 import { browserHasRaceTouchCapability } from './RaceTouchCapability';
 
-const RACE_SCENE_KEYS = new Set(['RaceScene', 'NovaTutorialRaceScene']);
+const RACE_SCENE_KEYS = new Set(['RaceScene', 'NovaTutorialRaceScene', 'GrandFinalRaceScene']);
 const SYNC_INTERVAL_MS = 80;
 const RUN_TOUCH_ZONE_NAME = 'race-run-touch-zone';
 
@@ -63,10 +64,12 @@ export class RaceMobileControlsManager {
   private readonly trickButton: HTMLButtonElement;
   private readonly trickHint: HTMLSpanElement;
   private readonly hint: HTMLParagraphElement;
-  private surfControls = false;
+  private surfControls: boolean | null = false;
+  private finalStage: 'gallop' | 'surf' | 'kart' | null = null;
   private readonly leaveButton: HTMLButtonElement;
   private readonly pauseButton: HTMLButtonElement;
   private readonly resumeButton: HTMLButtonElement;
+  private readonly restartButton: HTMLButtonElement;
   private readonly shell: HTMLElement;
   private runHeld = false;
   private jumpHeld = false;
@@ -131,6 +134,19 @@ export class RaceMobileControlsManager {
     this.trickHint.textContent = 'Jump first';
     this.trickButton.append(trickLabel, this.trickHint);
     this.trickButton.addEventListener('click', () => this.pressTrick());
+    this.trickButton.addEventListener('pointerdown', (event) => {
+      const final = this.finalScene(this.currentRaceScene());
+      if (!final || final.mobileControlState().paused) return;
+      event.preventDefault();
+      final.children.getByName('grand-final-control:trick')?.emit('pointerdown');
+    });
+    for (const event of ['pointerup', 'pointercancel', 'pointerleave'] as const) {
+      this.trickButton.addEventListener(event, () => {
+        this.finalScene(this.currentRaceScene())
+          ?.children.getByName('grand-final-control:trick')
+          ?.emit('pointerup');
+      });
+    }
 
     this.helpButton = document.createElement('button');
     this.helpButton.type = 'button';
@@ -160,6 +176,20 @@ export class RaceMobileControlsManager {
     this.resumeButton.textContent = '▶ Resume';
     this.resumeButton.addEventListener('click', () => this.resumeRace());
 
+    this.restartButton = document.createElement('button');
+    this.restartButton.type = 'button';
+    this.restartButton.className = 'race-mobile-button race-mobile-restart';
+    this.restartButton.dataset.raceAction = 'restart';
+    this.restartButton.textContent = '↻ Restart race';
+    this.restartButton.hidden = true;
+    this.restartButton.addEventListener('click', () => {
+      const final = this.finalScene(this.currentRaceScene());
+      if (!final) return;
+      this.releaseHeldControls();
+      final.restartRace();
+      this.sync();
+    });
+
     for (const button of [this.runButton, this.jumpButton, this.trickButton]) {
       button.addEventListener('contextmenu', (event) => event.preventDefault());
     }
@@ -172,6 +202,7 @@ export class RaceMobileControlsManager {
       this.leaveButton,
       this.pauseButton,
       this.resumeButton,
+      this.restartButton,
     );
     this.root.append(copy, controls);
     this.shell.append(this.root);
@@ -212,25 +243,42 @@ export class RaceMobileControlsManager {
 
   private sync(): void {
     const scene = this.activeRaceScene() ?? this.pausedRaceScene;
-    const inCeremony = scene?.data.get(RACE_CUP_VICTORY_ACTIVE) === true;
+    const final = this.finalScene(scene);
+    const inCeremony =
+      scene?.data.get(RACE_CUP_VICTORY_ACTIVE) === true ||
+      final?.mobileControlState().finished === true;
     const active = Boolean(scene && !inCeremony && browserHasRaceTouchCapability());
     const tabletMode = active && browserUsesLandscapeTabletPresentation();
 
     this.root.hidden = !active;
     this.root.classList.toggle('is-landscape-tablet', tabletMode);
-    this.root.classList.toggle('is-paused', Boolean(this.pausedRaceScene));
+    this.root.classList.toggle(
+      'is-paused',
+      Boolean(this.pausedRaceScene) || final?.mobileControlState().paused === true,
+    );
+    this.root.classList.toggle('is-grand-final', Boolean(final));
+    this.restartButton.hidden = !final || !final.mobileControlState().paused;
     this.shell.classList.toggle('race-mobile-controls-active', active && !tabletMode);
     this.syncTabletBounds(tabletMode);
 
     if (!scene) {
       this.releaseHeldControls();
+      if (this.finalStage !== null) this.surfControls = null;
+      this.finalStage = null;
       return;
     }
 
     this.setCanvasControlsEnabled(scene, !active && !inCeremony);
     if (active) {
-      this.syncSurfControls(scene);
-      this.syncHelpLabel(scene);
+      if (final) this.syncGrandFinal(final);
+      else {
+        if (this.finalStage !== null) {
+          this.finalStage = null;
+          this.surfControls = null;
+        }
+        this.syncSurfControls(scene);
+        this.syncHelpLabel(scene);
+      }
     } else {
       this.releaseHeldControls();
     }
@@ -256,12 +304,54 @@ export class RaceMobileControlsManager {
     );
   }
 
+  private finalScene(scene: Phaser.Scene | null): GrandFinalRaceScene | null {
+    return scene?.scene.key === 'GrandFinalRaceScene' ? (scene as GrandFinalRaceScene) : null;
+  }
+
+  private syncGrandFinal(scene: GrandFinalRaceScene): void {
+    const state = scene.mobileControlState();
+    if (this.finalStage !== state.stage) {
+      if (this.finalStage === 'kart' || state.stage === 'kart') this.releaseHeldControls();
+      this.finalStage = state.stage;
+      this.root.classList.toggle('is-surf', state.stage !== 'kart');
+      this.trickButton.hidden = state.stage === 'kart';
+      this.runButton.innerHTML =
+        state.stage === 'kart'
+          ? '<strong>LEFT</strong><span>Steer left</span>'
+          : state.stage === 'surf'
+            ? '<strong>SURF</strong><span>Hold to surf</span>'
+            : '<strong>RUN</strong><span>Hold to run</span>';
+      this.jumpButton.innerHTML =
+        state.stage === 'kart'
+          ? '<strong>RIGHT</strong><span>Steer right</span>'
+          : '<strong>JUMP</strong><span>Catch some air</span>';
+      const title = this.trickButton.querySelector('strong');
+      if (title) title.textContent = state.stage === 'surf' ? 'TRICK' : 'DUCK';
+    }
+    if (this.hint.textContent !== state.instruction) this.hint.textContent = state.instruction;
+    const hint =
+      state.stage === 'surf'
+        ? `${state.trickReady ? 'Trick ready' : 'Jump first'} · ${state.tricks}`
+        : 'Hold under low arches';
+    if (this.trickHint.textContent !== hint) this.trickHint.textContent = hint;
+    this.trickButton.classList.toggle('is-ready', state.stage === 'surf' && state.trickReady);
+    this.resumeButton.textContent = state.saveFailed ? 'Retry save' : '▶ Resume';
+  }
+
   private currentRaceScene(): Phaser.Scene | null {
     const scene = this.activeRaceScene() ?? this.pausedRaceScene;
-    return scene?.data.get(RACE_CUP_VICTORY_ACTIVE) === true ? null : scene;
+    return scene?.data.get(RACE_CUP_VICTORY_ACTIVE) === true ||
+      this.finalScene(scene)?.mobileControlState().finished
+      ? null
+      : scene;
   }
 
   private setCanvasControlsEnabled(scene: Phaser.Scene, enabled: boolean): void {
+    const final = this.finalScene(scene);
+    if (final) {
+      final.setMobileControlsActive(!enabled);
+      return;
+    }
     for (const name of [
       RACE_JUMP_TARGET,
       RACE_JUMP_PLATE,
@@ -301,6 +391,9 @@ export class RaceMobileControlsManager {
   private syncSurfControls(scene: Phaser.Scene): void {
     const surf = Boolean(scene.children.getByName('surf-trick-target'));
     if (surf !== this.surfControls) {
+      const title = this.trickButton.querySelector('strong');
+      if (title) title.textContent = 'TRICK';
+      this.resumeButton.textContent = '▶ Resume';
       this.surfControls = surf;
       this.root.classList.toggle('is-surf', surf);
       this.trickButton.hidden = !surf;
@@ -327,7 +420,9 @@ export class RaceMobileControlsManager {
 
   private pressTrick(): void {
     if (this.pausedRaceScene) return;
-    const target = this.currentRaceScene()?.children.getByName('surf-trick-target');
+    const scene = this.currentRaceScene();
+    if (this.finalScene(scene)) return;
+    const target = scene?.children.getByName('surf-trick-target');
     if (!target) return;
     void getVerticalSliceAudio().unlock();
     target.emit('pointerdown');
@@ -340,11 +435,15 @@ export class RaceMobileControlsManager {
   }
 
   private runTarget(scene: Phaser.Scene): Phaser.GameObjects.GameObject | null {
-    return scene.children.getByName(RUN_TOUCH_ZONE_NAME);
+    return scene.children.getByName(
+      this.finalScene(scene) ? 'grand-final-control:left' : RUN_TOUCH_ZONE_NAME,
+    );
   }
 
   private jumpTarget(scene: Phaser.Scene): Phaser.GameObjects.GameObject | null {
-    return scene.children.getByName(RACE_JUMP_TARGET);
+    return scene.children.getByName(
+      this.finalScene(scene) ? 'grand-final-control:right' : RACE_JUMP_TARGET,
+    );
   }
 
   private pressRun(): void {
@@ -423,6 +522,13 @@ export class RaceMobileControlsManager {
 
   private pauseRace(): void {
     const scene = this.currentRaceScene();
+    const final = this.finalScene(scene);
+    if (final) {
+      this.releaseHeldControls();
+      final.toggleMobilePause();
+      this.sync();
+      return;
+    }
     if (!scene || this.pausedRaceScene || !browserUsesLandscapeTabletPresentation()) {
       return;
     }
@@ -440,6 +546,12 @@ export class RaceMobileControlsManager {
   }
 
   private resumeRace(): void {
+    const final = this.finalScene(this.activeRaceScene());
+    if (final) {
+      final.toggleMobilePause();
+      this.sync();
+      return;
+    }
     const scene = this.pausedRaceScene;
     if (!scene) {
       return;
@@ -464,7 +576,7 @@ export class RaceMobileControlsManager {
     // The old canvas Exit object was retired; call the scene's canonical exit
     // route so mobile Leave uses the same checkpoint/return logic as keyboard exit.
     void getVerticalSliceAudio().unlock();
-    (scene as RaceScene | NovaTutorialRaceScene).exitRace();
+    (scene as RaceScene | NovaTutorialRaceScene | GrandFinalRaceScene).exitRace();
   }
 }
 

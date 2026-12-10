@@ -137,6 +137,12 @@ test('WP15 Wonderbook surfaces friends, places, races and gentle long-term goals
   expect(texts).toContain('Ribbon Journey');
   expect(texts).toContain('Curiosity Cabinet');
   expect(texts.some((text) => text.includes('never chores'))).toBe(true);
+  await clickNamedObject(page, 'WonderbookScene', 'wonderbook-next-page');
+  await waitForNamedObject(page, 'WonderbookScene', 'wonderbook-sticker:goal:grand-final-express');
+  texts = await visibleTexts(page);
+  expect(texts).toContain('Grand Final Express');
+  expect(texts.some((text) => text.includes('1 of 16 events finished'))).toBe(true);
+  expect(texts.some((text) => text.includes('Any place counts'))).toBe(true);
 });
 
 test('WP15 keeps the discovery secret filter and mystery presentation', async ({ page }) => {

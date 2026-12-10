@@ -15,6 +15,7 @@ import {
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
+import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { getRiderTrailKey, RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
 import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
@@ -374,6 +375,7 @@ export class RiderTrialScene extends Phaser.Scene {
 
   private showTrailFinish(trail: RiderTrail): void {
     let result: ReturnType<typeof recordCupTrail> | null = null;
+    let ticketIssuedNow = false;
     if (this.session?.sideEffectPolicy === 'world') {
       const service = getBrowserSaveService();
       const previous = service.loadWithResult({ repairStorage: false });
@@ -383,6 +385,9 @@ export class RiderTrialScene extends Phaser.Scene {
       }
       const save = previous.save ?? service.createNewGame();
       result = recordCupTrail(save, this.trailKey, this.run.collected.length);
+      const invitation = applyGrandFinalInvitation(result.save, 'world');
+      ticketIssuedNow = invitation.ticketIssuedNow;
+      result = { ...result, save: invitation.save };
       if (result.save !== save) {
         const write = service.saveWithResult(result.save);
         if (write.status !== 'saved') {
@@ -396,11 +401,12 @@ export class RiderTrialScene extends Phaser.Scene {
       this.notice = null;
       this.noticeAction = null;
       this.touchControls?.show([]);
-      showRaceCupVictory(this, result.save, this.trailKey, () => this.leave());
+      showRaceCupVictory(this, result.save, this.trailKey, () => this.leave(), ticketIssuedNow);
       return;
     }
-    const cupMessage =
-      result && getRainbowCupPoints(result.save, this.trailKey).complete
+    const cupMessage = ticketIssuedNow
+      ? '\nGrand Final Express Ticket earned! Visit Starlight Station.'
+      : result && getRainbowCupPoints(result.save, this.trailKey).complete
         ? '\nSee the podium at the Cup board.'
         : '';
     const retry = { name: 'rider-result-retry', label: 'Race again', press: () => this.start() };
