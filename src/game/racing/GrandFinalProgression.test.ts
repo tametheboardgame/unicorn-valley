@@ -23,7 +23,7 @@ import {
   getGrandFinalQualification,
 } from './GrandFinalProgression';
 import { GRAND_PRIX_LENGTH } from './GrandFinalKart';
-import { applyGrandFinalResult } from './GrandFinalResult';
+import { applyGrandFinalResult, isGrandFinalChampion } from './GrandFinalResult';
 import { createGrandFinalRun, type GrandFinalRun } from './GrandFinalRun';
 import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
 import { getRiderTrailKey, RACE_HUB_CUPS, type RaceHubCup } from './RaceHubCups';
@@ -196,6 +196,13 @@ describe('Grand Final championship result', () => {
       })),
     };
   }
+
+  it('reserves the Valley championship ceremony for a completed full race won by the player', () => {
+    expect(isGrandFinalChampion(finishedRun(1))).toBe(true);
+    expect(isGrandFinalChampion(finishedRun(2))).toBe(false);
+    expect(isGrandFinalChampion(createGrandFinalRun())).toBe(false);
+    expect(isGrandFinalChampion({ ...finishedRun(1), practiceKartOnly: true })).toBe(false);
+  });
 
   it('rejects an unfinished race, sandbox run, or unqualified save', () => {
     const save = venueSave();

@@ -7,6 +7,6 @@
   "branch": "agent/world-valley-grand-final",
   "prNumber": 374,
   "baseMainSha": "3005b936f86a2530f8c211b2dc71c8221aecf496",
-  "updatedOn": "2026-12-09",
-  "note": "Third race spectacle pass: reserved HUD, canonical racer tags, centered pause/restart, visible starting grid and crowds, smooth scenery blending, water-shaped hazards and championship finish arena. Pending new preview and regression validation; formatter and performance release gates remain open."
+  "updatedOn": "2026-12-10",
+  "note": "Owner accepted previous race and surf balance pass. Painted rear-view kart drivers and Champion of the Valley podium/fireworks ceremony implemented for final preview. Exact-head validation and unchanged performance budgets remain outstanding; draft PR #374."
 }

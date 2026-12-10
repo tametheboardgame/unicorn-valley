@@ -8,15 +8,18 @@ import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { BODY_COLOURS, colourValue, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getUnicornProductionTextureKey } from '../player/UnicornProductionArt';
+import { showGrandFinalChampionship } from '../racing/GrandFinalChampionship';
 import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import { GRAND_PRIX_LENGTH, KART_VIEW_DISTANCE, projectKartRoad } from '../racing/GrandFinalKart';
 import {
+  createGrandPrixKartTexture,
   drawGrandFinalSideTrack,
-  drawGrandPrixKart,
+  drawGrandPrixKartEffects,
   drawGrandPrixRoad,
   GrandFinalCrowd,
+  GRAND_PRIX_KART_ORIGIN_Y,
 } from '../racing/GrandFinalRaceArt';
-import { applyGrandFinalResult } from '../racing/GrandFinalResult';
+import { applyGrandFinalResult, isGrandFinalChampion } from '../racing/GrandFinalResult';
 import {
   canGrandFinalCrestJump,
   createGrandFinalRun,
@@ -33,7 +36,7 @@ import {
   type GrandFinalRun,
 } from '../racing/GrandFinalRun';
 import { nextDuckGate, sampleGrandFinalLand } from '../racing/GrandFinalTerrain';
-import { ensurePaintedRacerFrames } from '../racing/PaintedRaceRacers';
+import { ensurePaintedRacerFrames, getPaintedRacerAppearance } from '../racing/PaintedRaceRacers';
 import { formatRacePlace } from '../racing/RaceCompetition';
 import { createRacePlate } from '../racing/RaceInterface';
 import { createCharacterNameTag, positionCharacterNameTag } from '../ui/CharacterNameTag';
@@ -75,6 +78,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private crowd!: GrandFinalCrowd;
   private cars!: Phaser.GameObjects.Graphics;
   private sprites: Phaser.GameObjects.Sprite[] = [];
+  private kartSprites: Phaser.GameObjects.Image[] = [];
   private racerLabels: ReturnType<typeof createCharacterNameTag>[] = [];
   private title!: Text;
   private place!: Text;
@@ -176,6 +180,23 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         .setDepth(8 + index)
         .setName(`grand-final-racer:${racer.id}`),
     );
+    this.kartSprites = this.run.racers.map((racer, index) => {
+      const look =
+        index === 0 ? { appearance, palette: undefined } : getPaintedRacerAppearance(racer.id);
+      const key = createGrandPrixKartTexture(
+        this,
+        `grand-final-kart-art:${racer.id}`,
+        look.appearance,
+        racer.tint,
+        look.palette,
+      );
+      return this.add
+        .image(0, 0, key)
+        .setOrigin(0.5, GRAND_PRIX_KART_ORIGIN_Y)
+        .setDepth(7)
+        .setVisible(false)
+        .setName(`grand-final-kart:${racer.id}`);
+    });
     this.racerLabels = this.run.racers.map((racer) => {
       const tag = createCharacterNameTag(this, 300, 415, racer.name, racer.tint, 20);
       tag.plate.setName(`grand-final-name-tag:${racer.id}`);
@@ -616,6 +637,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.foreground.clear();
     this.crowd.begin();
     this.cars.clear();
+    for (const kart of this.kartSprites) kart.setVisible(false);
     const showStart = this.stage === 'gallop' && player.run.movement.progress < 490;
     this.startLabel.setVisible(showStart);
     if (showStart) this.startLabel.setPosition(300 - player.run.movement.progress, 298);
@@ -645,31 +667,31 @@ export class GrandFinalRaceScene extends Phaser.Scene {
             racer.kart.progress - player.kart.progress <= KART_VIEW_DISTANCE,
         )
         .sort((a, b) => b.kart.progress - a.kart.progress);
-      for (const rival of rivals) {
+      for (const [order, rival] of rivals.entries()) {
         const point = projectKartRoad(player.kart, rival.kart.progress, rival.kart.lateral);
-        const s = Math.max(0.11, point.scale * 0.8);
-        drawGrandPrixKart(
+        const scale = Math.max(0.11, point.scale * 0.8);
+        const index = this.run.racers.indexOf(rival);
+        this.kartSprites[index]
+          .setPosition(point.x, point.y)
+          .setScale(scale)
+          .setDepth(6 + order / 10)
+          .setVisible(true);
+        drawGrandPrixKartEffects(
           this.cars,
           point.x,
           point.y,
-          s,
-          rival.tint,
+          scale,
           rival.kart.boostSeconds > 0,
           rival.kart.slippery,
         );
-        this.positionRacerTag(
-          this.run.racers.indexOf(rival),
-          point.x,
-          point.y - 181 * s,
-          Math.max(0.48, point.scale),
-        );
+        this.positionRacerTag(index, point.x, point.y - 193 * scale, Math.max(0.48, point.scale));
       }
-      drawGrandPrixKart(
+      this.kartSprites[0].setPosition(640, 612).setScale(1.15).setDepth(7).setVisible(true);
+      drawGrandPrixKartEffects(
         this.cars,
         640,
         612,
-        1.25,
-        player.tint,
+        1.15,
         player.kart.boostSeconds > 0,
         player.kart.slippery,
       );
@@ -761,14 +783,29 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.resultShown = true;
     this.clearInput();
     this.syncCanvasControls();
+    getVerticalSliceAudio().enterScene('RaceScene', false);
+    if (isGrandFinalChampion(this.run)) {
+      this.resultPanel = showGrandFinalChampionship(
+        this,
+        this.run,
+        this.session?.sideEffectPolicy === 'world',
+        () => this.showRaceResultsPanel(),
+      );
+      return;
+    }
+    getVerticalSliceAudio().playSfx('race-finish');
+    this.showRaceResultsPanel();
+  }
+
+  private showRaceResultsPanel(): void {
     const standings = getGrandFinalStandings(this.run);
-    const winner = standings[0].racer.id === 'player';
+    const winner = isGrandFinalChampion(this.run);
     const root = this.add.container(0, 0).setDepth(100).setName('grand-final-results');
     this.resultPanel = root;
     root.add(this.add.rectangle(640, 360, 1280, 720, 0x2b2146, 0.93));
     root.add(createRacePlate(this, 640, 102, 700, 96, 'gold'));
     root.add(
-      createUiText(this, 640, 102, winner ? 'Grand Champion!' : 'Grand Final complete!', {
+      createUiText(this, 640, 102, winner ? 'Champion of the Valley!' : this.kartOnly ? 'Grand Prix complete!' : 'Grand Final complete!', {
         color: '#493052',
         fontSize: '40px',
         fontStyle: 'bold',
@@ -828,6 +865,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private retry(): void {
     this.resultPanel?.destroy();
     this.resultPanel = null;
+    getVerticalSliceAudio().enterScene('RaceScene', true);
     this.run = createGrandFinalRun(this.playerName, this.tint, this.kartOnly);
     this.countdown = 3;
     this.paused = false;
