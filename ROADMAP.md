@@ -15,9 +15,9 @@ David approved this delivery order on 6 December 2026. The baseline includes the
 
 New destinations, the next books, standalone games and deferred game expansions stay outside this programme. Bounded teaching, relaxed-play and challenge modes within current games remain eligible when there is a specific need.
 
-## Proposed R6.5 Valley story and completion programme
+## Complete the first Valley section
 
-The [detailed Valley story and completion roadmap](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) brings Pip, the Strange Egg and Luma into one central story. It sets out the Crystal Brook and Whispering Woods graphics passes, the Hollow Tree Nook, Crystal Grotto and Firefly Grove close-out, the Championship Village interiors, a bounded Starlight Arcade opening, and a full mini-game and integrated playthrough pass. Review the story and package scope before implementation. The proposals feed the existing WP19I, WP18H and WP17 sequence.
+David approved The Valley Lights as this section's main story on 10 December 2026. The [work-package sequence](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) carries the story, companion, area, indoor, arcade, mini-game and navigation work through to Candyland, the last new destination before WP19I, WP18H and WP17. This updates the 6 December completion scope above. The Garden Gate, ferry and additional railway destinations belong to later sections after WP17. [Decision UV-D033](DECISIONS.md#uv-d033---complete-the-first-valley-section-with-candyland).
 
 ## 2026-09-08 approved remediation plan
 
@@ -420,15 +420,15 @@ The concrete first-pass findings include the 1,220 × 690 semi-transparent recta
 
 **Numbering contract:** the final consolidation, responsive regression, hardening, documentation and integrated H3 qualification slice remains deliberately unnumbered. It receives the next unused H3 number only after David explicitly confirms that substantive Sunbeam Village work is complete.
 
-### Future expansion - Candyland Theme Park
+### Candyland Theme Park - final destination before section sign-off
 
-Candyland remains a proposed multi-block theme park under UV-D031. Its existing Sunbeam gate is a closed future boundary. A future Candyland package will own the playable destination and its in-world unlock quest after David accepts the existing game and authorises expansion.
+The [Candyland work packages](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#candyland-as-the-final-destination-in-this-section) own the park design, the Sunbeam gate quest and the playable destination. Start after the core-Valley checkpoint and finish the agreed playable park before WP19I. The existing gate stays closed until that delivery.
 
 ### R6.5-WP19I - Integrated Qualification
 
 State: **approved, but blocked until David has completed and accepted the full open-ended H1+ area-polish programme**.
 
-WP19I remains the whole-game technical qualification package. It must run only after the audio work, H0/H0.5 architecture and title gates, every normal H-number area final-pass package David chooses, and the current-game quest and unlock remediation have been accepted, so qualification measures the finished existing-game release candidate. Candyland and other proposed expansions are outside this dependency chain.
+WP19I remains the whole-game technical qualification package. It must run only after the audio work, H0/H0.5 architecture and title gates, every normal H-number area final-pass package David chooses, and the current-game quest and unlock remediation have been accepted, so qualification measures the finished existing-game release candidate. Under [UV-D033](DECISIONS.md#uv-d033---complete-the-first-valley-section-with-candyland), the accepted Candyland build is also part of the integrated candidate. Later destinations follow WP17.
 
 ### Known open defect outside WP18K
 
