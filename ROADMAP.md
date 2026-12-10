@@ -15,6 +15,10 @@ David approved this delivery order on 6 December 2026. The baseline includes the
 
 New destinations, the next books, standalone games and deferred game expansions stay outside this programme. Bounded teaching, relaxed-play and challenge modes within current games remain eligible when there is a specific need.
 
+## Proposed R6.5 Valley story and completion programme
+
+The [detailed Valley story and completion roadmap](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) brings Pip, the Strange Egg and Luma into one central story. It sets out the Crystal Brook and Whispering Woods graphics passes, the Hollow Tree Nook, Crystal Grotto and Firefly Grove close-out, the Championship Village interiors, a bounded Starlight Arcade opening, and a full mini-game and integrated playthrough pass. Review the story and package scope before implementation. The proposals feed the existing WP19I, WP18H and WP17 sequence.
+
 ## 2026-09-08 approved remediation plan
 
 WP19B was human-approved and merged as `c2d98ae` on 9 September 2026; its merge-SHA-bound production smoke passed in Actions `34356744951`. WP19C was subsequently human-approved, merged through PR #163 and released to production. WP19D is complete, human-approved, merged and released; later WP19 remediation has progressed through the completed audio programme. David’s mild observation that some places appear to have two path layers is explicitly owned by the post-H0 area-by-area final polish programme rather than a generic final graphics pass.
