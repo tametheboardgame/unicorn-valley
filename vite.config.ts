@@ -31,9 +31,12 @@ export default defineConfig({
               test: /src[\\/]game[\\/]ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme)\.ts$/,
               priority: 10,
             },
+            // All these map modules are already referenced by the initial world or
+            // Continue routing. Co-locate their data to reduce request overhead and
+            // repeated gzip dictionaries, without pulling in deferred scene code.
             {
               name: 'game-core-shared',
-              test: /src[\\/]game[\\/](?:config[\\/]gameConstants|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation))\.ts$/,
+              test: /src[\\/]game[\\/](?:config[\\/]gameConstants|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap))\.ts$/,
               priority: 10,
             },
           ],

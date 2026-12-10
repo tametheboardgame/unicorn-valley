@@ -12,6 +12,7 @@ export const MOONLIT_POINT_SURF_RACE_ID = 'race-course:starlight-beach-moonlit-p
 export const BEACH_CUP_TROPHY_ITEM_ID = 'item:starlight-beach-cup-trophy' as const;
 export const GRAND_FINAL_EXPRESS_TICKET_ITEM_ID = 'item:grand-final-express-ticket' as const;
 export const GRAND_FINAL_RACE_ID = 'race-course:valley-grand-final' as const;
+export const GRAND_FINAL_VENUE_LOCATION_ID = 'location:grand-final-venue';
 export const GRAND_FINAL_TROPHY_ITEM_ID = 'item:valley-grand-champion-trophy' as const;
 export const GRAND_FINAL_UNICART_ITEM_ID = 'item:champion-unicart' as const;
 export const GRAND_FINAL_COMPLETED_FLAG = 'flag:valley-grand-final-completed' as const;

@@ -1,5 +1,6 @@
-// Stable lightweight save identity and authored championship village coordinates.
-export const GRAND_FINAL_VENUE_LOCATION_ID = 'location:grand-final-venue';
+// Authored championship village coordinates. The save identity is shared with Continue
+// without loading the venue layout or travel implementation at startup.
+export { GRAND_FINAL_VENUE_LOCATION_ID } from '../../content/r65RaceExpansion';
 export const GRAND_FINAL_PLATFORM_BOARD_POINT = { x: 1580, y: 326 } as const;
 export const GRAND_FINAL_STATION_RETURN_POINT = { x: 1580, y: 380 } as const;
 
