@@ -14,7 +14,7 @@
   "ci_state": "running",
   "technical_validation_state": "passing",
   "human_acceptance_state": "pending",
-  "next_work_package": "R6.5-WP19I-INTEGRATED-QUALIFICATION",
+  "next_work_package": "R6.5-WP19I",
   "next_work_package_path": "docs/work-packages/R6.5-WP19I-INTEGRATED-QUALIFICATION.md",
   "human_input_required": false,
   "blocker_reason": null,

@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "complete",
-  "workPackage": "RACE-WP3.3",
-  "workPackagePath": "docs/work-packages/RACE-WP3.3-VALLEY-GRAND-FINAL.md",
-  "branch": "main",
-  "prNumber": 374,
-  "baseMainSha": "5a2afd2ad406e28099c4506fb07f830d75334029",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-10",
   "note": "RACE-WP3.3 owner accepted, fully qualified and released. PR #374 merged 10 Dec 2026 as 5a2afd2ad406e28099c4506fb07f830d75334029. Exact-head CI #48568735438 attempt 2 and Merge Gate passed all six Chromium shards, cross-browser, whole-game smoke, static/unit/build/performance. Cloudflare Pages deployed the exact merge SHA; post-merge startup/save/reload/Continue smoke #48611210113 passed. Post-merge main CI #48611210142 was still running at the integration checkpoint. Next World focus is R6.5-WP19 progression audit; R7 remains blocked."
 }
