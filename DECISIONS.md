@@ -346,3 +346,9 @@ The pier and station are visitable landmarks. Signs and the map clearly identify
 ## UV-D032 implementation checkpoint (8 December 2026)
 
 The approved scope and unlock rules remain unchanged. The 30 November racing-priority sequence is historical, preserved in the RACE-WP0 inventory. Three regional Cups, fullscreen/movement and Beach frontage are released. David approved a bounded engineering/documentation tidy-up on 8 December before RACE-WP3.2 Beach Cup and the Grand Final. Retain all mandatory checks and existing-game scope. No expansion is authorised.
+
+## UV-D033 - Complete the first Valley section with Candyland
+
+Accepted direction, 10 December 2026. David approved *The Valley Lights* as the main story for this section of Unicorn Valley. Finish and polish the existing Valley and its planned close-out, including the companion, area and subarea work, Championship Village interiors, Starlight Arcade, the released mini-games and Story House checks. Deliver Candyland as the last playable destination in this section, then qualify and sign off the entire section together. Candyland has its own Sunbeam gate quest, theme-park design and product acceptance, with exact attractions and unlock timing agreed in its design package.
+
+This changes the Candyland deferral in UV-D031 and UV-D032. The Glade's Old Garden Gate beyond the existing world, the ferry destinations and additional train destinations belong to later sections, after this section is signed off. Other deferred projects remain in their existing backlog. The [work-package sequence](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) preserves WP19I technical qualification, WP18H physical-tablet replay and David's explicit WP17 section sign-off.
