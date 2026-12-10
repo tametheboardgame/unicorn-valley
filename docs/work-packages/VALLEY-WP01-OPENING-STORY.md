@@ -20,6 +20,7 @@ The first prototype uses the existing Pip introduction, egg trail, Cottage nest,
 | Check the Cottage and the Hollow Tree | The nest keeps the egg safe. Look for the spiral marks near the tree | Egg stage and existing tree quest |
 | Hear the bridge and visit the Nook | Echo at the bridge, open the tree, investigate the light | Existing bridge and Nook discoveries, one Star Jar |
 | Find the next light | The Jar and egg share a light. Look towards Sunbeam Village | Read the same discovery on returning saves |
+| Meet Pip at Sunbeam | Find Pip just beyond the Glade entrance. Head east through the Meadow and ask Echo in Crystal Brook | The found egg and Nook light bring Pip here until the Grotto song is complete |
 
 The first painted Pip concept retains the Glimmerling silhouette, gold scarf and compass, with existing animation and interaction anchors. It is fitted into the existing texture frame for the Glade and portrait prototype. The Nook gains root detail and light at the reward and exit as a first in-game pass. Review the character at the regular camera scale, the reading pace, and the exit and reward clarity in the playable preview. Further character poses, later Pip appearances and any final visual refinements follow review.
 

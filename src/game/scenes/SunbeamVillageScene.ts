@@ -1,26 +1,33 @@
 import Phaser from 'phaser';
-import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../content/r4EggArc';
+import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
+import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../content/r6CrystalBrookDepthContent';
+import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
 import { GAME_WIDTH } from '../config/gameConstants';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { registerSunbeamVillageInteractions } from '../interaction/SunbeamVillageInteractions';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
-import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
+import type { SaveGame } from '../save/saveSchema';
 import { isWillowGardenPlanted } from '../story/WillowMoonflowersStory';
 import { createSunbeamVillageProductionPresentation } from '../visual/EnvironmentProductionPresentationManager';
-import { SUNBEAM_VILLAGE_LOCATION_ID, SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
+import { preloadPaintedPipArt } from '../visual/PipSpriteAsset';
 import {
   resolveSunbeamShopRoofAnchor,
   SUNBEAM_VILLAGE_LAYERS,
   SUNBEAM_VILLAGE_LAYOUT,
 } from '../world/SunbeamVillageLayout';
+import { SUNBEAM_VILLAGE_LOCATION_ID, SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
 import { worldDepthForY } from '../world/WorldDepth';
 
 const COLLISION_TEXTURE_KEY = 'village-collision-pixel';
@@ -39,6 +46,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    preloadPaintedPipArt(this);
   }
 
   public create(): void {
@@ -86,6 +94,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
 
     this.createHud();
     registerSunbeamVillageInteractions(this);
+    void this.createPipStoryHandoff(save);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.touchMovementPad?.destroy();
@@ -97,6 +106,56 @@ export class SunbeamVillageScene extends Phaser.Scene {
       this.player = null;
       this.collisionGroup = null;
     });
+  }
+
+  private async createPipStoryHandoff(save: SaveGame): Promise<void> {
+    const discoveredNook =
+      save.collections.discoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID) ||
+      save.world.uniqueDiscoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID);
+    if (
+      !discoveredNook ||
+      !save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] ||
+      save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG]
+    )
+      return;
+
+    let active = true;
+    const cancel = () => {
+      active = false;
+    };
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, cancel);
+    const art = await import('../visual/CoreNpcProductionArt').catch(() => null);
+    this.events.off(Phaser.Scenes.Events.SHUTDOWN, cancel);
+    if (!art || !active) return;
+
+    const approach = SUNBEAM_VILLAGE_LAYOUT.entrances.moonflowerGlade.approach;
+    const position = { x: approach.x + 115, y: approach.y - 72 };
+    art
+      .createCoreNpcSprite(this, 'pip', position.x, position.y, 'world', 'happy')
+      .setDisplaySize(92, 74)
+      .setDepth(worldDepthForY(position.y));
+    getSceneInteractionRegistry(this).replaceOwnerTargets('sunbeam-pip-lights', [
+      {
+        id: 'interaction:sunbeam-pip-lights',
+        label: 'Pip',
+        actionLabel: 'Talk',
+        actionKind: 'talk',
+        position,
+        interactionRadius: 116,
+        priority: 24,
+        directArea: { width: 108, height: 90, offsetY: -26 },
+        result: {
+          type: 'callback',
+          activate: () =>
+            getWorldConversationPresenter().startShort(
+              this,
+              'character:pip',
+              'Pip',
+              'The tree’s light seems to know our egg. Head east through Rainbow Meadow to Crystal Brook. Ask Echo if the crystals can hear it too.',
+            ),
+        },
+      },
+    ]);
   }
 
   public update(time: number): void {

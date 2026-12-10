@@ -1,4 +1,15 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../src/content/r4EggArc';
+import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../src/content/r6CrystalBrookDepthContent';
+import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../src/content/r6GladeHomeContent';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import {
+  getDiagnosticSnapshot,
+  isNamedObjectVisible,
+  setArcadeSpritePosition,
+  startScene,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   type: string;
@@ -94,4 +105,52 @@ test('H3.1 removes legacy square, through-path residue and fake shopkeeper prese
       true,
     );
   }
+});
+
+test('Pip gives the route to Echo from Sunbeam after the Nook discovery', async ({ page }) => {
+  const village = 'SunbeamVillageScene';
+  const pip = 'core-npc:pip:world';
+  const save = createDefaultSave('2026-12-10T12:00:00.000Z');
+  save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] = true;
+  save.collections.discoveryIds.push(HOLLOW_TREE_HEART_DISCOVERY_ID);
+  await page.addInitScript((state) => {
+    if (!localStorage.getItem('unicorn-valley.save')) {
+      const serialised = JSON.stringify(state);
+      localStorage.setItem('unicorn-valley.save', serialised);
+      localStorage.setItem(`unicorn-valley.save.schema.${state.schemaVersion}`, serialised);
+    }
+  }, save);
+  const pipArt = page.waitForResponse((response) =>
+    response.url().endsWith('/assets/unicorn/pip-painted.webp'),
+  );
+  await page.goto('/?scene=village&diagnostics=1');
+  await waitForNamedObject(page, village, pip);
+  expect((await pipArt).ok()).toBe(true);
+  const resident = (await getDiagnosticSnapshot(page)).scenes
+    .find(({ key }) => key === village)
+    ?.objects.find(({ name }) => name === pip);
+  expect(resident?.textureKey).toBe('core-npc-production:pip:happy');
+  if (!resident) throw new Error('Pip is unavailable.');
+  await setArcadeSpritePosition(page, village, 'world-player-unicorn', resident.x - 52, resident.y);
+  await page.keyboard.down('KeyE');
+  try {
+    await waitForNamedObject(page, village, 'dialogue-production-body', { polling: 75 });
+  } finally {
+    await page.keyboard.up('KeyE');
+  }
+  const conversation = (await villageSnapshot(page)).objects.find(
+    ({ name, visible }) => name === 'dialogue-production-body' && visible,
+  );
+  expect(conversation?.text).toContain('Ask Echo');
+  await page.evaluate((flag) => {
+    const saved = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+    saved.world.flags[flag] = true;
+    const serialised = JSON.stringify(saved);
+    localStorage.setItem('unicorn-valley.save', serialised);
+    localStorage.setItem(`unicorn-valley.save.schema.${saved.schemaVersion}`, serialised);
+  }, CRYSTAL_GROTTO_GLOWING_FLAG);
+  await page.reload();
+  await startScene(page, village);
+  await waitForNamedObject(page, village, 'sunbeam-composition:base');
+  expect(await isNamedObjectVisible(page, village, pip)).toBe(false);
 });
