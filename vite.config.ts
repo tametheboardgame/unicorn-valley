@@ -31,6 +31,14 @@ export default defineConfig({
               test: /src[\\/]game[\\/]ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme)\.ts$/,
               priority: 10,
             },
+            // The Cup ceremony directly uses the painted racer compositor, and
+            // both are racing presentation helpers. Keep the two small shared
+            // modules together without including a deferred scene in this group.
+            {
+              name: 'race-presentation-shared',
+              test: /src[\\/]game[\\/]racing[\\/](?:PaintedRaceRacers|RaceCupVictory)\.ts$/,
+              priority: 10,
+            },
             // All these map modules are already referenced by the initial world or
             // Continue routing. Co-locate their data to reduce request overhead and
             // repeated gzip dictionaries, without pulling in deferred scene code.
