@@ -46,23 +46,23 @@ export function paintedRacerKey(id: string): string {
   return `painted-${id}`;
 }
 
+export function getPaintedRacerAppearance(id: string) {
+  const residentId = id.replace('racer:', 'resident:');
+  const appearance =
+    id === NOVA_RACER_ID
+      ? NOVA_APPEARANCE
+      : R6_SUPPORTING_RESIDENTS.find((resident) => resident.id === residentId)?.appearance;
+  if (!appearance) throw new Error(`Missing appearance for ${id}`);
+  return { appearance, palette: id === NOVA_RACER_ID ? NOVA_PALETTE : undefined };
+}
+
 export function ensurePaintedRacerFrames(scene: Phaser.Scene, id: string): string {
   const key = paintedRacerKey(id);
   if (!scene.textures.exists(key)) {
-    const residentId = id.replace('racer:', 'resident:');
-    const appearance =
-      id === NOVA_RACER_ID
-        ? NOVA_APPEARANCE
-        : R6_SUPPORTING_RESIDENTS.find((resident) => resident.id === residentId)?.appearance;
-    if (!appearance) throw new Error(`Missing appearance for ${id}`);
+    const { appearance, palette } = getPaintedRacerAppearance(id);
     const painter = getPaintedUnicornArt(scene);
     if (painter) {
-      painter.createPaintedUnicornFrames(
-        scene,
-        key,
-        appearance,
-        id === NOVA_RACER_ID ? NOVA_PALETTE : undefined,
-      );
+      painter.createPaintedUnicornFrames(scene, key, appearance, palette);
     } else {
       createUnicornAppearanceTexture(scene, key, appearance);
     }

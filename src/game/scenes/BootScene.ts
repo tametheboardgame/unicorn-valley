@@ -92,8 +92,20 @@ export class BootScene extends Phaser.Scene {
       this.startTargetScene('TitleScene');
       return;
     }
-    const directPractice = requestedScene === 'grand-final-kart' || requestedScene === 'grand-final-race';
-    if (directPractice) this.registry.set('grandFinalPractice', requestedScene === 'grand-final-kart' ? 'kart' : 'full');
+    const directPractice =
+      requestedScene === 'grand-final-kart' ||
+      requestedScene === 'grand-final-race' ||
+      requestedScene === 'grand-final-champion';
+    if (directPractice) {
+      this.registry.set(
+        'grandFinalPractice',
+        requestedScene === 'grand-final-kart'
+          ? 'kart'
+          : requestedScene === 'grand-final-champion'
+            ? 'champion'
+            : 'full',
+      );
+    }
     const previewScene =
       directPractice
         ? 'GrandFinalRaceScene'

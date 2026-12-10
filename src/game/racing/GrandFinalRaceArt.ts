@@ -1,12 +1,16 @@
 import type Phaser from 'phaser';
 import { createFrontFacingUnicornPortrait } from '../player/FrontUnicornPortrait';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import {
   BODY_COLOURS,
+  colourValue,
   DEFAULT_UNICORN_APPEARANCE,
   EYE_COLOURS,
   HAIR_COLOURS,
   MANE_STYLES,
+  type UnicornAppearance,
 } from '../player/UnicornAppearance';
+import type { UnicornAppearancePalette } from '../player/UnicornAppearanceRenderer';
 import {
   GRAND_PRIX_BOOSTS,
   GRAND_PRIX_LENGTH,
@@ -746,54 +750,121 @@ export function drawGrandPrixRoad(
   }
 }
 
-export function drawGrandPrixKart(
+export const GRAND_PRIX_KART_ORIGIN_Y = 184 / 208;
+
+function kartShade(colour: number, target: number, amount: number): string {
+  const channel = (shift: number) =>
+    Math.round(((colour >> shift) & 255) * (1 - amount) + ((target >> shift) & 255) * amount);
+  return `rgb(${channel(16)}, ${channel(8)}, ${channel(0)})`;
+}
+
+/** A complete, cached vehicle sprite. The driver is composited from the exact same
+ * painted rear body, horn, mane and accessory layers as the rider-trail renderer. */
+export function createGrandPrixKartTexture(
+  scene: Phaser.Scene,
+  key: string,
+  appearance: UnicornAppearance,
+  tint: number,
+  palette?: UnicornAppearancePalette,
+): string {
+  if (scene.textures.exists(key)) scene.textures.remove(key);
+  const texture = scene.textures.createCanvas(key, 192, 208);
+  if (!texture) throw new Error('Could not create Grand Prix kart texture');
+  const ctx = texture.getContext();
+  ctx.imageSmoothingQuality = 'high';
+  const rounded = (
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    radius: number,
+    colour: string | CanvasGradient,
+  ) => {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.fillStyle = colour;
+    ctx.fill();
+  };
+  ctx.fillStyle = 'rgba(44, 35, 57, 0.25)';
+  ctx.beginPath();
+  ctx.ellipse(96, 184, 80, 13, 0, 0, Math.PI * 2);
+  ctx.fill();
+  for (const x of [14, 142]) {
+    const tyre = ctx.createLinearGradient(x, 0, x + 36, 0);
+    tyre.addColorStop(0, '#262c3b');
+    tyre.addColorStop(0.48, '#51596a');
+    tyre.addColorStop(1, '#303545');
+    rounded(x, 121, 36, 63, 10, tyre);
+    for (let y = 131; y <= 174; y += 10) {
+      rounded(x + 5, y, 26, 3, 1, '#343a48');
+    }
+  }
+  rounded(31, 90, 130, 94, 24, '#473b58');
+  const shell = ctx.createLinearGradient(40, 90, 145, 184);
+  shell.addColorStop(0, kartShade(tint, 0xfff8df, 0.58));
+  shell.addColorStop(0.48, kartShade(tint, 0xffffff, 0.09));
+  shell.addColorStop(1, kartShade(tint, 0x594361, 0.35));
+  rounded(36, 95, 120, 83, 20, shell);
+  rounded(53, 76, 86, 62, 21, '#594560');
+  rounded(58, 79, 76, 53, 19, '#42364c');
+
+  const painter = getPaintedUnicornArt(scene);
+  if (painter) {
+    const rearKey = `${key}:rear`;
+    const maneKey = `${key}:mane`;
+    painter.paintUnicornTexture(scene, rearKey, appearance, 'rear', 1, palette);
+    painter.paintUnicornTexture(scene, maneKey, appearance, 'rear-mane', 1, palette);
+    for (const layer of [rearKey, maneKey]) {
+      const source = scene.textures.get(layer).getSourceImage();
+      if (source instanceof HTMLCanvasElement || source instanceof HTMLImageElement) {
+        ctx.drawImage(source, 44, 0, 156, 178, 48, 4, 96, 110);
+      }
+      scene.textures.remove(layer);
+    }
+  } else {
+    // Degraded loader fallback only; the normal path always uses painted art.
+    const coat = palette?.body ?? colourValue(BODY_COLOURS, appearance.bodyColour);
+    const mane = palette?.mane ?? colourValue(HAIR_COLOURS, appearance.maneColour);
+    rounded(71, 31, 50, 79, 23, kartShade(coat, 0xffffff, 0.1));
+    rounded(78, 38, 36, 67, 17, kartShade(mane, 0x49304d, 0.1));
+    ctx.fillStyle = '#f2cc79';
+    ctx.beginPath();
+    ctx.moveTo(87, 36);
+    ctx.lineTo(105, 36);
+    ctx.lineTo(96, 4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // The seat lip and bodywork cover the lower shoulders so the unicorn sits in,
+  // rather than floats above, the kart. Shiny trim and lights remain personalised.
+  rounded(39, 112, 114, 64, 19, shell);
+  rounded(47, 116, 98, 7, 3, 'rgba(255, 255, 255, 0.48)');
+  rounded(67, 137, 58, 27, 10, '#6b526e');
+  rounded(74, 141, 44, 19, 7, '#fff1ca');
+  for (const x of [51, 141]) {
+    rounded(x - 9, 142, 18, 13, 6, '#985d71');
+    rounded(x - 7, 144, 14, 8, 4, '#ffd5bd');
+  }
+  const bumper = ctx.createLinearGradient(0, 163, 0, 179);
+  bumper.addColorStop(0, '#fff0b9');
+  bumper.addColorStop(0.55, '#e9bf74');
+  bumper.addColorStop(1, '#ab805c');
+  rounded(25, 163, 142, 16, 7, bumper);
+  texture.refresh();
+  return key;
+}
+
+/** Only dynamic surface effects are drawn each frame. The complete vehicle is a sprite. */
+export function drawGrandPrixKartEffects(
   g: Phaser.GameObjects.Graphics,
   x: number,
   y: number,
   scale: number,
-  tint: number,
   boosting: boolean,
   slippery = false,
 ): void {
   const s = Math.max(0.08, scale);
-  g.fillStyle(0x3c3851, 0.24).fillEllipse(x, y - 3 * s, 154 * s, 29 * s);
-  for (const side of [-1, 1]) {
-    g.fillStyle(0x2e3445).fillRoundedRect(
-      x + side * 63 * s - 18 * s,
-      y - 57 * s,
-      36 * s,
-      55 * s,
-      10 * s,
-    );
-    g.fillStyle(0x4a5260).fillRoundedRect(
-      x + side * 63 * s - 12 * s,
-      y - 52 * s,
-      24 * s,
-      36 * s,
-      7 * s,
-    );
-  }
-  g.fillStyle(0x473b58).fillRoundedRect(x - 65 * s, y - 91 * s, 130 * s, 89 * s, 27 * s);
-  g.fillStyle(tint).fillRoundedRect(x - 59 * s, y - 86 * s, 118 * s, 78 * s, 23 * s);
-  g.fillStyle(0xfff2d0, 0.42).fillRoundedRect(x - 48 * s, y - 78 * s, 96 * s, 10 * s, 5 * s);
-  g.fillStyle(0x60465f).fillRoundedRect(x - 31 * s, y - 108 * s, 62 * s, 48 * s, 20 * s);
-  // A rear-facing unicorn driver with helmet and horn, in a personalised kart.
-  g.fillStyle(tint).fillEllipse(x, y - 110 * s, 51 * s, 57 * s);
-  g.fillTriangle(x - 25 * s, y - 124 * s, x - 24 * s, y - 152 * s, x - 6 * s, y - 124 * s);
-  g.fillTriangle(x + 25 * s, y - 124 * s, x + 24 * s, y - 152 * s, x + 6 * s, y - 124 * s);
-  g.fillStyle(0xf2cb76).fillTriangle(
-    x - 5 * s,
-    y - 136 * s,
-    x + 7 * s,
-    y - 136 * s,
-    x + 3 * s,
-    y - 166 * s,
-  );
-  g.fillStyle(0x806397).fillEllipse(x, y - 117 * s, 31 * s, 43 * s);
-  g.fillStyle(0xe9bf74).fillRoundedRect(x - 71 * s, y - 25 * s, 142 * s, 15 * s, 6 * s);
-  g.fillStyle(0xffd3bf)
-    .fillCircle(x - 46 * s, y - 39 * s, 8 * s)
-    .fillCircle(x + 46 * s, y - 39 * s, 8 * s);
   if (slippery) {
     for (const side of [-1, 1]) {
       g.fillStyle(0xc5eef1, 0.9).fillEllipse(x + side * 76 * s, y - 2 * s, 30 * s, 9 * s);

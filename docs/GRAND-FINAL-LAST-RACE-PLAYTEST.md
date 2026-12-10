@@ -21,3 +21,5 @@ Sixth owner preview: stadium start/finish, smooth regional scenery, genuine pudd
 Seventh owner preview: detailed painted spectators, larger finish stadium tiers, and a single contextual bottom guidance panel. Product base `70f75a4385fff372e635f5cd46c9c87397fb9cbb`. Direct sandbox triathlon and kart shortcuts retained. Never merge this branch.
 
 Eighth owner preview: front-facing spectator portrait pass, more substantial stands, bounded rival surf trick attempts and clean crest landing boost with contextual guidance. Product base `7c96905a841529a1fc0ccf2d05c9d90feef64b21`. Direct sandbox shortcuts retained; never merge this disposable branch.
+
+Ninth owner preview: product base `505b8874fb48776343951f9670af0d34b40abafb`. New painted rear-view kart drivers and full Valley championship ceremony. Use `?scene=grand-final-race` for the full triathlon, `?scene=grand-final-kart` for kart-only, or `?scene=grand-final-champion` for a synthetic sandbox-only first-place result and immediate ceremony visual review. The shortcut does not award prizes or mutate Adventure. Never merge these preview-only fixture changes.

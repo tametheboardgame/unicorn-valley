@@ -51,13 +51,13 @@ export class PreloadScene extends Phaser.Scene {
     const nextScene = this.registry.get('postPreloadScene');
     const practice = this.registry.get('grandFinalPractice');
     this.registry.remove('grandFinalPractice');
-    if (nextScene === 'GrandFinalRaceScene' && (practice === 'kart' || practice === 'full')) {
+    if (nextScene === 'GrandFinalRaceScene' && (practice === 'kart' || practice === 'full' || practice === 'champion')) {
       this.scene.start(nextScene, miniGameSceneData(createMiniGameSession({
         gameId: MINI_GAME_IDS.rainbowRunRacing,
         source: 'just-games',
         variantId: GRAND_FINAL_RACE_ID,
         returnTarget: { sceneKey: 'TitleScene', mode: 'start' },
-      }), { kartOnly: practice === 'kart' }));
+      }), { kartOnly: practice === 'kart', championshipPreview: practice === 'champion' }));
       return;
     }
     this.scene.start(typeof nextScene === 'string' ? nextScene : 'TitleScene');

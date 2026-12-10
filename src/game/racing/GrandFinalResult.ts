@@ -15,6 +15,20 @@ import {
   grandFinalProgress,
 } from './GrandFinalRun';
 
+/** A podium celebration requires an actual first-place full triathlon finish. */
+export function isGrandFinalChampion(run: GrandFinalRun): boolean {
+  const winner = getGrandFinalStandings(run)[0]?.racer;
+  return Boolean(
+    !run.practiceKartOnly &&
+      winner?.id === 'player' &&
+      winner.finishTimeSeconds !== null &&
+      Number.isFinite(winner.finishTimeSeconds) &&
+      winner.finishTimeSeconds > 0 &&
+      winner.splitSeconds.length === 2 &&
+      grandFinalProgress(winner) === GRAND_FINAL_LENGTH,
+  );
+}
+
 export function applyGrandFinalResult(
   save: SaveGame,
   run: GrandFinalRun,
