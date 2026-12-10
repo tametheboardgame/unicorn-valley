@@ -9,6 +9,7 @@ export type CoreNpcId = (typeof CORE_NPC_IDS)[number];
 export type CoreNpcExpression = 'neutral' | 'happy';
 export type CoreNpcPresentation = 'world' | 'portrait';
 export const PIP_SPECIES_NAME = 'Glimmerling' as const;
+export const PAINTED_PIP_TEXTURE_KEY = 'painted-pip';
 
 export interface CoreNpcVisualSpec {
   label: string;
@@ -602,6 +603,14 @@ export function ensureCoreNpcTexture(
       })
     )
       return key;
+  }
+
+  if (id === 'pip' && scene.textures.exists(PAINTED_PIP_TEXTURE_KEY)) {
+    const source = scene.textures.get(PAINTED_PIP_TEXTURE_KEY).getSourceImage();
+    if (source instanceof HTMLImageElement) {
+      scene.textures.addImage(key, source);
+      return key;
+    }
   }
 
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);

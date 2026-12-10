@@ -7,6 +7,7 @@ import {
   PIP_STRANGE_EGG_FOUND_FLAG,
   PIP_STRANGE_EGG_QUEST_ID,
 } from '../../content/r4EggArc';
+import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
 import { type GameEventMap, type TypedEventBus, gameEventBus } from '../events/GameEventBus';
 import { getQuestStepId } from '../quests/QuestEngine';
 import type { SaveService } from '../save/SaveService';
@@ -187,7 +188,10 @@ export function getPipEggDialogueId(save: SaveGame | null, progress: QuestProgre
     return 'dialogue:pip-strange-egg-warm';
   }
   if (stage === 'found') {
-    return 'dialogue:pip-strange-egg-found';
+    const foundNookLight =
+      save?.collections.discoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID) ||
+      save?.world.uniqueDiscoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID);
+    return foundNookLight ? 'dialogue:pip-nook-light-found' : 'dialogue:pip-strange-egg-found';
   }
   return 'dialogue:pip-strange-egg-searching';
 }

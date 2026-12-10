@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PIP_STRANGE_EGG_FOUND_FLAG, PIP_STRANGE_EGG_QUEST_ID } from '../../content/r4EggArc';
+import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
 import { getQuestStepId } from '../quests/QuestEngine';
 import type { SaveRepository } from '../save/SaveRepository';
 import { SaveService } from '../save/SaveService';
@@ -81,6 +82,21 @@ describe("Pip's Mysterious Trail and Strange Egg arc", () => {
         }),
       ).toBe(dialogueId);
     });
+  });
+
+  it('points to the next light when a returning player already found the Nook light', () => {
+    const saveService = new SaveService(new MemorySaveRepository());
+    createEggSave(saveService);
+    const save = saveService.load();
+    if (!save) throw new Error('Expected the egg save.');
+    const progress = {
+      status: 'completed' as const,
+      currentStepId: null,
+      completedAt: '2026-09-15T10:00:00.000Z',
+    };
+    expect(getPipEggDialogueId(save, progress)).toBe('dialogue:pip-strange-egg-found');
+    save.world.uniqueDiscoveryIds.push(HOLLOW_TREE_HEART_DISCOVERY_ID);
+    expect(getPipEggDialogueId(save, progress)).toBe('dialogue:pip-nook-light-found');
   });
 
   it('advances talk-to-Pip quest steps only after the intro and return conversations', () => {

@@ -18,6 +18,7 @@ import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRende
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { PAINTED_PIP_TEXTURE_KEY } from '../visual/CoreNpcProductionArt';
 import { renderHomeMeadow } from '../world/HomeMeadowPresentation';
 import { ensureMoonflowerGladeFinalPresentation } from '../world/MoonflowerGladeFinalPresentation';
 import { MOONFLOWER_GLADE_MAP } from '../world/MoonflowerGladeMap';
@@ -42,6 +43,9 @@ export class MoonflowerGladeScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    if (!this.textures.exists(PAINTED_PIP_TEXTURE_KEY)) {
+      this.load.image(PAINTED_PIP_TEXTURE_KEY, '/assets/unicorn/pip-painted.webp');
+    }
   }
 
   public create(): void {
