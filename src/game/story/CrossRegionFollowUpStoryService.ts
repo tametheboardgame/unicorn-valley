@@ -18,6 +18,7 @@ import { type GameEventMap, type TypedEventBus, gameEventBus } from '../events/G
 import { getQuestStepId, type QuestEngine } from '../quests/QuestEngine';
 import { RelationshipService } from '../relationships/RelationshipService';
 import type { SaveService } from '../save/SaveService';
+import { getValleyLightsProgress } from './ValleyLightsProgress';
 
 export interface CrossRegionFollowUpResult {
   changed: boolean;
@@ -109,10 +110,19 @@ export class CrossRegionFollowUpStoryService {
     if (!this.isStep(4)) {
       return { changed: false, message: this.currentHint() };
     }
-    return this.unlock(
+    const result = this.unlock(
       SHORE_STARWELL_LANTERN_MEMORY_DISCOVERY_ID,
       'Coral: “Then we should give the light somewhere to stay.” Coral adds a pearly shell, Lumi sends a firefly-safe glass glow, and a tiny Shore and Starwell Lantern now shines at the Cove. 🏮✨',
     );
+    const save = this.saveService.load();
+    if (save && getValleyLightsProgress(save).homeReady) {
+      return {
+        ...result,
+        message:
+          'Coral: “The Shore and Starwell Lantern is shining. Tell Pip at Moonflower Cottage. He kept a place for the last light at home.”',
+      };
+    }
+    return result;
   }
 
   public currentHint(): string {
