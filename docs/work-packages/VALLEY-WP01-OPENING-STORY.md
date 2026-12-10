@@ -24,3 +24,7 @@ The first prototype uses the existing Pip introduction, egg trail, Cottage nest,
 The first painted Pip concept retains the Glimmerling silhouette, gold scarf and compass, with existing animation and interaction anchors. It is fitted into the existing texture frame for the Glade and portrait prototype. The Nook gains root detail and light at the reward and exit as a first in-game pass. Review the character at the regular camera scale, the reading pace, and the exit and reward clarity in the playable preview. Further character poses, later Pip appearances and any final visual refinements follow review.
 
 Old saves keep their discovered Nook, earned Star Jar, hatched Luma and quest steps. The first prototype adds no new save flags, reward grants or scripted restrictions. WP02 owns the companion implementation and WP03 owns the egg-to-hatch midpoint. WP00 integration remains a dependency for completing this package.
+
+## Preview acceptance
+
+David approved painted Pip and the Hollow Tree Nook in the opening story preview on 10 December 2026. The [reviewed preview](https://7cc1a5cd.unicorn-valley.pages.dev/) was built from `9966acbd795311410d779d67ed9e0c9f406a7e5c`. Keep this visual and story direction while qualifying WP01 against the integrated baseline.
