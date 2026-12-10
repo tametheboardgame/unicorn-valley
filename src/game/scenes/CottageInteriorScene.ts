@@ -277,11 +277,9 @@ export class CottageInteriorScene extends Phaser.Scene {
     const sofa = COTTAGE_INTERIOR_MAP.furnitureLayout.sofa;
     const fireplace = COTTAGE_INTERIOR_MAP.furnitureLayout.fireplace;
     const window = COTTAGE_INTERIOR_MAP.windowLayout[1] ?? COTTAGE_INTERIOR_MAP.windowLayout[0];
-    const bed = COTTAGE_INTERIOR_MAP.furnitureLayout.bed;
-    const companionCorner = {
-      x: bed.x - bed.width / 2 + 34,
-      y: bed.y + bed.height / 2 + 22,
-    };
+    const companionCorner = resolveCottageSemanticAnchor(
+      COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner,
+    );
 
     return [
       {
@@ -375,15 +373,15 @@ export class CottageInteriorScene extends Phaser.Scene {
         label: 'Companion corner',
         actionLabel: 'Check',
         actionKind: 'inspect',
-        position: companionCorner,
+        position: companionCorner.position,
         interactionRadius: 125,
         priority: 10,
+        visible: !getBrowserSaveService().load()?.world.flags[LUMA_COMPANION_HATCHED_FLAG],
         result: {
           type: 'message',
           title: 'Companion corner',
-          message: getBrowserSaveService().load()?.world.flags[LUMA_COMPANION_HATCHED_FLAG]
-            ? 'Luma’s corner has tiny hoofprints, a warm blanket and one suspiciously sparkly feather. Somebody has definitely been cosy here. ✨'
-            : 'A soft little corner near the bed is ready for somebody special to call home one day.',
+          message:
+            'A soft little corner near the bed is ready for somebody special to call home one day.',
         },
       },
     ] satisfies readonly InteractionTarget[];

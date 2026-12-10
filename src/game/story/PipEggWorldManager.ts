@@ -20,6 +20,7 @@ import {
   resolveCottageSemanticAnchor,
 } from '../world/CottageSemanticAnchors';
 import { worldDepthForY } from '../world/WorldDepth';
+import { LumaCompanionWorldManager } from './LumaCompanionWorldManager';
 import {
   PIP_EGG_CLUE_SPOTS,
   getActivePipEggClue,
@@ -97,22 +98,24 @@ export class PipEggWorldManager {
   private readonly eggArc = getBrowserPipEggArcService();
   private gladeMarker: WorldMarker | null = null;
   private cottageMarker: WorldMarker | null = null;
-  private gladeLuma: Phaser.GameObjects.Container | null = null;
-  private cottageLuma: Phaser.GameObjects.Container | null = null;
+  private readonly companion: LumaCompanionWorldManager;
   private hatchSceneRequested = false;
   private introSequenceRunning = false;
   private introScene: Phaser.Scene | null = null;
 
   public constructor(private readonly game: Phaser.Game) {
+    this.companion = new LumaCompanionWorldManager(game);
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
     this.game.events.once(Phaser.Core.Events.DESTROY, () => {
       this.game.events.off(Phaser.Core.Events.POST_STEP, this.update, this);
+      this.companion.destroy();
     });
   }
 
   private update(): void {
     this.updateGlade();
     this.updateCottage();
+    this.companion.update();
   }
 
   private updateGlade(): void {
@@ -123,8 +126,6 @@ export class PipEggWorldManager {
       }
       this.destroyMarker(this.gladeMarker);
       this.gladeMarker = null;
-      this.gladeLuma?.destroy(true);
-      this.gladeLuma = null;
       if (this.introScene && this.introScene !== scene) {
         this.introSequenceRunning = false;
         this.introScene = null;
@@ -145,11 +146,8 @@ export class PipEggWorldManager {
       getSceneInteractionRegistry(scene).clearOwner(PIP_TRAIL_INTERACTION_OWNER);
       this.destroyMarker(this.gladeMarker);
       this.gladeMarker = null;
-      this.gladeLuma = this.updateLumaFollower(scene, player, this.gladeLuma);
       return;
     }
-    this.gladeLuma?.destroy(true);
-    this.gladeLuma = null;
 
     if (!isFirstDiscoveryComplete()) {
       getSceneInteractionRegistry(scene).clearOwner(PIP_TRAIL_INTERACTION_OWNER);
@@ -622,8 +620,6 @@ export class PipEggWorldManager {
     if (!scene?.scene.isActive()) {
       this.destroyMarker(this.cottageMarker);
       this.cottageMarker = null;
-      this.cottageLuma?.destroy(true);
-      this.cottageLuma = null;
       this.hatchSceneRequested = false;
       return;
     }
@@ -646,22 +642,15 @@ export class PipEggWorldManager {
     if (stage === 'none') {
       this.destroyMarker(this.cottageMarker);
       this.cottageMarker = null;
-      this.cottageLuma?.destroy(true);
-      this.cottageLuma = null;
       return;
     }
 
     if (stage === 'hatched') {
       this.destroyMarker(this.cottageMarker);
       this.cottageMarker = null;
-      if (player) {
-        this.cottageLuma = this.updateLumaFollower(scene, player, this.cottageLuma);
-      }
       return;
     }
 
-    this.cottageLuma?.destroy(true);
-    this.cottageLuma = null;
     const markerId = `cottage-egg-${stage}`;
     if (
       !this.cottageMarker ||
@@ -778,54 +767,6 @@ export class PipEggWorldManager {
       return 'The egg is wobbling!\nSomething inside is ready to hatch.';
     }
     return 'The strange egg is safe in its cottage nest.\nHave an adventure somewhere in the valley, then come back and inspect it.';
-  }
-
-  private updateLumaFollower(
-    scene: Phaser.Scene,
-    player: Phaser.Physics.Arcade.Sprite,
-    existing: Phaser.GameObjects.Container | null,
-  ): Phaser.GameObjects.Container {
-    let luma = existing;
-    if (!luma || !luma.active || luma.scene !== scene) {
-      luma?.destroy(true);
-      luma = this.createLuma(scene, player.x - 75, player.y + 50);
-    }
-    const targetX = player.x - 78;
-    const targetY = player.y + 52;
-    luma.x = Phaser.Math.Linear(luma.x, targetX, 0.08);
-    luma.y = Phaser.Math.Linear(luma.y, targetY, 0.08);
-    luma.setDepth(Math.max(10, player.depth - 1));
-    return luma;
-  }
-
-  private createLuma(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.Container {
-    const glow = scene.add.circle(0, 0, 48, 0xffef9a, 0.16);
-    const body = scene.add.ellipse(0, 0, 72, 56, 0xc6b2eb, 1);
-    const belly = scene.add.ellipse(0, 8, 43, 31, 0xf3e9ff, 0.96);
-    const earLeft = scene.add.triangle(-26, -28, 0, 28, 12, 0, 24, 27, 0x9c82ca, 1);
-    const earRight = scene.add.triangle(25, -28, 0, 27, 12, 0, 25, 29, 0x9c82ca, 1);
-    const eyeLeft = scene.add.circle(-13, -6, 3.5, 0x493d67, 1);
-    const eyeRight = scene.add.circle(13, -6, 3.5, 0x493d67, 1);
-    const star = scene.add
-      .text(0, -24, '✦', {
-        color: '#fff3a8',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-    const container = scene.add
-      .container(x, y, [glow, earLeft, earRight, body, belly, eyeLeft, eyeRight, star])
-      .setDepth(12);
-    scene.tweens.add({
-      targets: container,
-      scaleY: 1.05,
-      duration: 760,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.InOut',
-    });
-    return container;
   }
 
   private showFeedback(scene: Phaser.Scene, message: string): void {

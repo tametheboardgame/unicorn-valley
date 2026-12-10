@@ -3,6 +3,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
+import { LUMA_SPRITE_TEXTURE_KEY, preloadLumaSprite } from '../story/LumaSpriteAsset';
 import { getBrowserPipEggArcService } from '../story/browserPipEggArc';
 
 export class PipEggHatchScene extends Phaser.Scene {
@@ -13,6 +14,10 @@ export class PipEggHatchScene extends Phaser.Scene {
 
   public constructor() {
     super('PipEggHatchScene');
+  }
+
+  public preload(): void {
+    preloadLumaSprite(this);
   }
 
   public create(): void {
@@ -95,21 +100,10 @@ export class PipEggHatchScene extends Phaser.Scene {
         .setAngle(22)
         .setDepth(3);
 
-      const lumaBody = this.add.ellipse(GAME_WIDTH / 2, 420, 150, 118, 0xc6b2eb, 1).setDepth(5);
-      const lumaBelly = this.add.ellipse(GAME_WIDTH / 2, 438, 93, 68, 0xf3e9ff, 0.96).setDepth(6);
-      this.add.triangle(GAME_WIDTH / 2 - 54, 362, 0, 50, 22, 0, 47, 48, 0x9c82ca, 1).setDepth(4);
-      this.add.triangle(GAME_WIDTH / 2 + 53, 362, 0, 48, 23, 0, 49, 51, 0x9c82ca, 1).setDepth(4);
-      this.add.circle(GAME_WIDTH / 2 - 28, 398, 7, 0x493d67, 1).setDepth(7);
-      this.add.circle(GAME_WIDTH / 2 + 28, 398, 7, 0x493d67, 1).setDepth(7);
-      this.add
-        .text(GAME_WIDTH / 2, 350, '✦', {
-          color: '#fff3a8',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '34px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5)
-        .setDepth(7);
+      const luma = this.textures.exists(LUMA_SPRITE_TEXTURE_KEY)
+        ? this.add.image(GAME_WIDTH / 2, 415, LUMA_SPRITE_TEXTURE_KEY).setDisplaySize(188, 188)
+        : this.add.ellipse(GAME_WIDTH / 2, 420, 150, 118, 0xc6b2eb);
+      luma.setName('luma-hatch-reveal').setDepth(5);
       this.add
         .text(GAME_WIDTH / 2, 535, 'Luma', {
           color: '#5f4c78',
@@ -122,7 +116,7 @@ export class PipEggHatchScene extends Phaser.Scene {
         .setOrigin(0.5)
         .setDepth(8);
       this.tweens.add({
-        targets: [lumaBody, lumaBelly],
+        targets: luma,
         y: '-=8',
         duration: 760,
         yoyo: true,
