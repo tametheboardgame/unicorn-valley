@@ -116,9 +116,7 @@ export function showGrandFinalChampionship(
   const stand = 'grand-final-painted-stand:finish';
   if (scene.textures.exists(stand)) {
     for (const x of [155, 1125]) {
-      root.add(
-        scene.add.image(x, 380, stand).setDisplaySize(570, 160).setAlpha(0.82),
-      );
+      root.add(scene.add.image(x, 380, stand).setDisplaySize(570, 160).setAlpha(0.82));
     }
   }
   const stageTrim = scene.add.graphics();
@@ -179,27 +177,11 @@ export function showGrandFinalChampionship(
     const y = floor - height;
     const art = scene.add.graphics();
     art.fillStyle(0x291b3d, 0.27).fillEllipse(x, floor + 7, w + 30, 30);
-    art.fillStyle(winner ? 0xa96f45 : 0x4b365f).fillRoundedRect(
-      x - w / 2,
-      y,
-      w,
-      height,
-      12,
-    );
-    art.fillStyle(winner ? 0xf8c66c : PURPLE).fillRoundedRect(
-      x - w / 2 + 6,
-      y + 7,
-      w - 12,
-      height - 13,
-      10,
-    );
-    art.fillStyle(winner ? 0xffeda8 : 0xc1a8db).fillRoundedRect(
-      x - w / 2 + 3,
-      y,
-      w - 6,
-      16,
-      8,
-    );
+    art.fillStyle(winner ? 0xa96f45 : 0x4b365f).fillRoundedRect(x - w / 2, y, w, height, 12);
+    art
+      .fillStyle(winner ? 0xf8c66c : PURPLE)
+      .fillRoundedRect(x - w / 2 + 6, y + 7, w - 12, height - 13, 10);
+    art.fillStyle(winner ? 0xffeda8 : 0xc1a8db).fillRoundedRect(x - w / 2 + 3, y, w - 6, 16, 8);
     const medal = scene.add
       .circle(x, y + 39, winner ? 24 : 19, [GOLD, 0xe1e0f6, 0xf0b182][place - 1])
       .setStrokeStyle(3, winner ? 0xb77f4d : 0x795e85);
@@ -263,12 +245,15 @@ export function showGrandFinalChampionship(
   );
   root.add(button);
   // Block clicks on the underlying race; the only active action is Continue.
-  const blocker = scene.add
-    .zone(640, 360, 1280, 720)
-    .setDepth(101)
-    .setInteractive();
-  const target = createUiActionHitTarget(scene, 640, 665, 338, 62, 'grand-final-champion-continue')
-    .setDepth(102);
+  const blocker = scene.add.zone(640, 360, 1280, 720).setDepth(101).setInteractive();
+  const target = createUiActionHitTarget(
+    scene,
+    640,
+    665,
+    338,
+    62,
+    'grand-final-champion-continue',
+  ).setDepth(102);
   const close = () => {
     if (!root.active) return;
     root.destroy(true);

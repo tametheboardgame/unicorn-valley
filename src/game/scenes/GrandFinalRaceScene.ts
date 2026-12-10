@@ -805,11 +805,21 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     root.add(this.add.rectangle(640, 360, 1280, 720, 0x2b2146, 0.93));
     root.add(createRacePlate(this, 640, 102, 700, 96, 'gold'));
     root.add(
-      createUiText(this, 640, 102, winner ? 'Champion of the Valley!' : this.kartOnly ? 'Grand Prix complete!' : 'Grand Final complete!', {
-        color: '#493052',
-        fontSize: '40px',
-        fontStyle: 'bold',
-      }).setOrigin(0.5),
+      createUiText(
+        this,
+        640,
+        102,
+        winner
+          ? 'Champion of the Valley!'
+          : this.kartOnly
+            ? 'Grand Prix complete!'
+            : 'Grand Final complete!',
+        {
+          color: '#493052',
+          fontSize: '40px',
+          fontStyle: 'bold',
+        },
+      ).setOrigin(0.5),
     );
     for (const [index, { racer, place }] of standings.entries()) {
       const y = 212 + index * 75;
