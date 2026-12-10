@@ -210,13 +210,13 @@ export class FireflyGroveScene extends Phaser.Scene {
       if (this.story?.discoverGroveHeart()) {
         this.refreshGroveLighting();
         this.showFeedback(
-          'The lantern plant opens. Every firefly in the clearing gathers around it, and the whole Grove keeps a new warm glow. 🏮✨',
+          'The lantern plant opens and the Grove stays lit. One green light drifts towards the Beach boardwalk. Coral at Shell Cove might know where it is going.',
         );
         this.cameras.main.flash(150, 255, 238, 154, false);
       } else {
         this.showFeedback(
           this.story?.isFernStoryComplete()
-            ? 'The Grove heart opens again and the permanent trail outside twinkles in answer.'
+            ? 'The Grove heart still glows. Follow the boardwalk to Starlight Beach and look for Coral at Shell Cove.'
             : 'The lantern plant is almost ready to open. Fern’s earlier clues still need following in order.',
         );
       }
