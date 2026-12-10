@@ -32,7 +32,7 @@ function polygon(
   );
 }
 
-function crystalShard(
+export function crystalShard(
   graphics: Phaser.GameObjects.Graphics,
   x: number,
   foot: number,

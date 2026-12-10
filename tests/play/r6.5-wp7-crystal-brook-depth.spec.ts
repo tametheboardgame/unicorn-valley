@@ -1,14 +1,38 @@
-import { expect, test, type Page } from '@playwright/test';
-import { startScene } from '../support/browserDiagnostics';
+import { expect, type Page, test } from '@playwright/test';
+import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../src/content/r4EggArc';
+import {
+  CRYSTAL_GROTTO_BELL_NOTE_DISCOVERY_ID,
+  CRYSTAL_GROTTO_BRIGHT_NOTE_DISCOVERY_ID,
+  CRYSTAL_GROTTO_LOW_NOTE_DISCOVERY_ID,
+  CRYSTAL_GROTTO_OPEN_FLAG,
+  ECHO_CRYSTAL_CHIME_ITEM_ID,
+  ECHO_CRYSTAL_SONG_QUEST_ID,
+} from '../../src/content/r6CrystalBrookDepthContent';
+import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../src/content/r6GladeHomeContent';
+import { PIP_EGG_PENDING_GROWTH_MEMORY } from '../../src/game/story/PipEggArc';
+import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
+import {
+  clickNamedObject,
+  getDiagnosticSnapshot,
+  isNamedObjectVisible,
+  setArcadeSpritePosition,
+  startScene,
+  waitForNamedObject,
+  waitForScene,
+} from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
   text: string | null;
+  visible: boolean;
+  x: number;
+  y: number;
 }
 
 interface DiagnosticScene {
   key: string;
   objects: DiagnosticObject[];
+  camera: { scrollX: number; scrollY: number };
 }
 
 interface DiagnosticSnapshot {
@@ -88,4 +112,186 @@ test('Crystal Grotto is a real movable micro-location with three authored notes'
   expect(grotto.objects.some(({ name }) => name === 'crystal-grotto:bright-crystal')).toBe(true);
   expect(grotto.objects.some(({ name }) => name === 'crystal-grotto:bell-crystal')).toBe(true);
   expect(grotto.objects.some(({ name }) => name === 'crystal-grotto:exit')).toBe(true);
+});
+
+test('Echo’s song opens the Grotto, awards the chime and stays complete after reload', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const brook = 'CrystalBrookScene';
+  const opening = 'CrystalariumActivityScene';
+  const grotto = 'CrystalGrottoScene';
+  const { x: doorX, y: archY } = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
+  const doorY = archY - 65;
+  const holdKeyUntil = async (key: string, confirmed: () => Promise<void>) => {
+    await page.keyboard.down(key);
+    try {
+      await confirmed();
+    } finally {
+      await page.keyboard.up(key);
+    }
+  };
+
+  await waitForDiagnostics(page);
+  await startScene(page, brook);
+  await page.evaluate(
+    ({ egg, light }) => {
+      const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+      save.world.flags[egg] = true;
+      save.collections.discoveryIds.push(light);
+      const serialised = JSON.stringify(save);
+      localStorage.setItem('unicorn-valley.save', serialised);
+      localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
+    },
+    { egg: PIP_STRANGE_EGG_FOUND_FLAG, light: HOLLOW_TREE_HEART_DISCOVERY_ID },
+  );
+  await waitForNamedObject(page, brook, 'brook-depth:crystal-grotto-entrance');
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, brook)).objects.find(
+          ({ name }) => name === 'exploration-interaction-prompt-label',
+        )?.text,
+    )
+    .toBe('Listen at the sealed arch');
+
+  await waitForNamedObject(page, brook, 'supporting-resident:resident:echo');
+  const echo = (await sceneSnapshot(page, brook)).objects.find(
+    ({ name }) => name === 'supporting-resident:resident:echo',
+  );
+  if (!echo) throw new Error('Echo’s resident is missing.');
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', echo.x - 35, echo.y);
+  await expect
+    .poll(async () => {
+      const { objects } = await sceneSnapshot(page, brook);
+      return ['exploration-interaction-prompt-label', 'exploration-tablet-hint'].map(
+        (target) => objects.find(({ name, visible }) => name === target && visible)?.text,
+      );
+    })
+    .toEqual(['Talk', 'Echo']);
+  await holdKeyUntil('KeyE', async () => {
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, brook)).objects.find(
+            ({ name, visible }) => name === 'dialogue-production-speaker-name' && visible,
+          )?.text,
+      )
+      .toBe('Echo');
+  });
+  await holdKeyUntil('Escape', async () => {
+    await expect
+      .poll(() => isNamedObjectVisible(page, brook, 'dialogue-production-panel'))
+      .toBe(false);
+  });
+
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, brook)).objects.find(
+          ({ name }) => name === 'exploration-interaction-prompt-label',
+        )?.text,
+    )
+    .toBe('Play opening melody');
+  await holdKeyUntil('KeyE', () => waitForScene(page, opening));
+  await waitForNamedObject(page, opening, 'crystalarium-cell:0');
+  for (const index of [0, 5, 2, 4, 1, 6]) {
+    await clickNamedObject(page, opening, `crystalarium-cell:${index}`);
+  }
+  await waitForNamedObject(page, opening, 'crystalarium-finish');
+  await clickNamedObject(page, opening, 'crystalarium-finish');
+
+  await waitForScene(page, brook);
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, brook)).objects.find(
+          ({ name }) => name === 'exploration-interaction-prompt-label',
+        )?.text,
+    )
+    .toBe('Go inside');
+  await holdKeyUntil('KeyE', () => waitForScene(page, grotto));
+  const getStoryState = () =>
+    page.evaluate(
+      ({ flagId, questId, itemId }) => {
+        const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+        return {
+          open: save.world?.flags[flagId],
+          progress: save.quests?.byQuestId[questId]?.status,
+          chimes: save.inventory?.itemQuantities[itemId] ?? 0,
+        };
+      },
+      {
+        flagId: CRYSTAL_GROTTO_OPEN_FLAG,
+        questId: ECHO_CRYSTAL_SONG_QUEST_ID,
+        itemId: ECHO_CRYSTAL_CHIME_ITEM_ID,
+      },
+    );
+  await expect.poll(getStoryState).toEqual({ open: true, progress: 'active', chimes: 0 });
+  const glow = 'crystal-grotto:completed-glow';
+  await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(false);
+
+  for (const [x, y, discovery] of [
+    [315, 365, CRYSTAL_GROTTO_LOW_NOTE_DISCOVERY_ID],
+    [650, 245, CRYSTAL_GROTTO_BRIGHT_NOTE_DISCOVERY_ID],
+    [955, 390, CRYSTAL_GROTTO_BELL_NOTE_DISCOVERY_ID],
+  ] as const) {
+    await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', x, y);
+    await expect
+      .poll(
+        async () =>
+          (await sceneSnapshot(page, grotto)).objects.find(
+            ({ name }) => name === 'exploration-interaction-prompt-label',
+          )?.text,
+      )
+      .toBe('Tap gently');
+    await holdKeyUntil('KeyE', async () => {
+      await expect
+        .poll(() =>
+          page.evaluate(
+            (id) =>
+              JSON.parse(
+                localStorage.getItem('unicorn-valley.save') ?? '{}',
+              ).collections?.discoveryIds.includes(id),
+            discovery,
+          ),
+        )
+        .toBe(true);
+    });
+  }
+  await expect.poll(getStoryState).toEqual({ open: true, progress: 'completed', chimes: 1 });
+  await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(true);
+
+  await page.reload();
+  await waitForScene(page, 'TitleScene');
+  await expect.poll(getStoryState).toEqual({ open: true, progress: 'completed', chimes: 1 });
+  await startScene(page, grotto);
+  await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(true);
+
+  await page.evaluate((pendingGrowth) => {
+    const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+    save.collections.memoryIds = save.collections.memoryIds.filter(
+      (id: string) => id !== pendingGrowth,
+    );
+    const serialised = JSON.stringify(save);
+    localStorage.setItem('unicorn-valley.save', serialised);
+    localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
+  }, PIP_EGG_PENDING_GROWTH_MEMORY);
+  const cottage = 'CottageInteriorScene';
+  await startScene(page, cottage, { playerPosition: { x: 520, y: 885 } });
+  await waitForNamedObject(page, cottage, 'cottage-story:egg-nest:found');
+  const dimensions = await getDiagnosticSnapshot(page);
+  const { camera } = await sceneSnapshot(page, cottage);
+  const canvas = await page.locator('canvas').boundingBox();
+  if (!canvas) throw new Error('Canvas unavailable.');
+  await page.mouse.click(
+    canvas.x + ((420 - camera.scrollX) / dimensions.width) * canvas.width,
+    canvas.y + ((888 - camera.scrollY) / dimensions.height) * canvas.height,
+  );
+  await waitForNamedObject(page, 'PipEggHatchScene', 'luma-hatch-reveal');
+  await page.mouse.click(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+  await waitForScene(page, cottage);
 });

@@ -5,6 +5,7 @@ export const COTTAGE_SEMANTIC_ANCHOR_IDS = {
   wonderbook: 'cottage.wonderbook',
   sleep: 'cottage.sleep',
   eggNest: 'cottage.egg-nest',
+  companionCorner: 'cottage.companion-corner',
   visitorWillow: 'cottage.visitor.willow',
   visitorNova: 'cottage.visitor.nova',
   storyDisplayOne: 'cottage.story-display.1',
@@ -79,6 +80,11 @@ export const COTTAGE_SEMANTIC_ANCHORS = {
     interactionPosition: { x: 520, y: 885 },
     purpose: 'story',
     reservation: { width: 200, height: 180 },
+  },
+  [COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner]: {
+    id: COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner,
+    position: { x: 199, y: 837 },
+    purpose: 'story',
   },
   [COTTAGE_SEMANTIC_ANCHOR_IDS.visitorWillow]: {
     id: COTTAGE_SEMANTIC_ANCHOR_IDS.visitorWillow,

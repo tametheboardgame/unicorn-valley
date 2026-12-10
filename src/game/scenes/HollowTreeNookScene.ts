@@ -6,6 +6,7 @@ import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { HollowTreeStoryService } from '../story/HollowTreeStoryService';
+import { getPipEggStage } from '../story/PipEggArc';
 import { MOONFLOWER_GLADE_MAP, setMoonflowerGladePlayerSpawn } from '../world/MoonflowerGladeMap';
 import { InteractiveMicroLocationScene } from './InteractiveMicroLocationScene';
 
@@ -94,9 +95,12 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
     }
     if (id === 'interaction:hollow-tree-heart-light') {
       if (this.story?.discoverHeartLight()) {
-        this.showMicroLocationFeedback(
-          'The warm light settles into a tiny star jar for your Cottage. Pip calls from outside: “The tree wanted you to find that!” 🌟',
-        );
+        const eggStage = getPipEggStage(getBrowserSaveService().load());
+        const message =
+          eggStage === 'none' || eggStage === 'hatched'
+            ? 'The warm light settles into a Star Jar for your Cottage. Pip calls from outside: “The tree wanted you to find that!”'
+            : 'A Star Jar for your Cottage! Its light matches your egg. Pip calls from outside: “Follow the path to Sunbeam Village to look for the next light.”';
+        this.showMicroLocationFeedback(message);
         this.cameras.main.flash(160, 255, 232, 157, false);
         return;
       }
@@ -157,6 +161,25 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
     this.add
       .ellipse(GAME_WIDTH / 2, 430, 980, 500, 0x59435c, 0.72)
       .setStrokeStyle(6, 0x7a5a67, 0.5);
+    const rootLines = this.add.graphics().setName('hollow-tree-nook:root-lines');
+    for (const side of [-1, 1]) {
+      for (const [offset, width, color] of [
+        [0, 23, 0x654753],
+        [17, 12, 0x83605d],
+        [31, 6, 0xa27765],
+      ] as const) {
+        rootLines.lineStyle(width, color, 0.64);
+        rootLines.beginPath();
+        rootLines.moveTo(GAME_WIDTH / 2 + side * (500 + offset), 174);
+        rootLines.lineTo(GAME_WIDTH / 2 + side * (469 + offset), 238);
+        rootLines.lineTo(GAME_WIDTH / 2 + side * (489 + offset), 332);
+        rootLines.lineTo(GAME_WIDTH / 2 + side * (520 + offset), 395);
+        rootLines.lineTo(GAME_WIDTH / 2 + side * (471 + offset), 482);
+        rootLines.strokePath();
+      }
+    }
+    this.add.ellipse(865, 306, 290, 148, 0xe7a75a, 0.09);
+    this.add.ellipse(GAME_WIDTH / 2, GAME_HEIGHT - 120, 270, 128, 0xffd98c, 0.11);
     for (const [x, y, scale] of [
       [210, 180, 1.1],
       [1045, 165, 0.9],

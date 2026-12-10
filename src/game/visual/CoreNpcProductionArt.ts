@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { DEFAULT_UNICORN_APPEARANCE, type UnicornAppearance } from '../player/UnicornAppearance';
 import { createNovaPresentationSprite } from './NovaPresentation';
+import { PAINTED_PIP_TEXTURE_KEY } from './PipSpriteAsset';
 
 export const CORE_NPC_IDS = ['nova', 'willow', 'pip', 'pebble', 'lumi', 'marigold'] as const;
 
@@ -602,6 +603,14 @@ export function ensureCoreNpcTexture(
       })
     )
       return key;
+  }
+
+  if (id === 'pip' && scene.textures.exists(PAINTED_PIP_TEXTURE_KEY)) {
+    const source = scene.textures.get(PAINTED_PIP_TEXTURE_KEY).getSourceImage();
+    if (source instanceof HTMLImageElement) {
+      scene.textures.addImage(key, source);
+      return key;
+    }
   }
 
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);

@@ -388,10 +388,11 @@ export class CrystalBrookScene extends Phaser.Scene {
 
   private createEnvironment(): void {
     const map = CRYSTAL_BROOK_MAP;
-    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0xa8e0bd).setDepth(0);
+    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x95c9af).setDepth(0);
 
     const pathEdges = this.add.graphics().setName('crystal-brook:main-path').setDepth(2.84);
     const pathSurfaces = this.add.graphics().setName('crystal-brook:path-surfaces').setDepth(2.86);
+    const pathGravel = this.add.graphics().setName('crystal-brook:path-gravel').setDepth(2.87);
 
     const drawTrail = (
       graphics: Phaser.GameObjects.Graphics,
@@ -424,6 +425,17 @@ export class CrystalBrookScene extends Phaser.Scene {
     }
     for (const trail of CRYSTAL_BROOK_LOCAL_TRAILS) {
       drawTrail(pathSurfaces, trail.points, trail.width, 0xf0dfb2);
+      const centreline = smoothPoints(trail.points);
+      for (const [index, point] of centreline.entries()) {
+        const next = centreline[index + 1];
+        if (!next || index % 3 !== 0) continue;
+        const heading = Math.atan2(next.y - point.y, next.x - point.x);
+        const edge = trail.width * (index % 2 === 0 ? 0.32 : -0.32);
+        const x = point.x - Math.sin(heading) * edge;
+        const y = point.y + Math.cos(heading) * edge;
+        pathGravel.fillStyle(0xbca473, 0.49).fillEllipse(x, y, 9, 4);
+        pathGravel.fillStyle(0xfff4cc, 0.7).fillEllipse(x - 2, y - 1, 4, 2);
+      }
       const anchor = trail.points[0];
       this.add
         .zone(anchor.x, anchor.y, 2, 2)
@@ -446,19 +458,19 @@ export class CrystalBrookScene extends Phaser.Scene {
   private createWater(): void {
     const watercourse = smoothWatercourse(CRYSTAL_BROOK_WATERCOURSE);
     const outerWater = this.add.graphics().setName('crystal-brook:watercourse-outer').setDepth(3);
-    fillVariableRibbon(outerWater, watercourse, 'outerWidth', 0x579da4, 0.58);
+    fillVariableRibbon(outerWater, watercourse, 'outerWidth', 0x559a9a, 0.83);
 
     const innerWater = this.add
       .graphics()
       .setName('crystal-brook:watercourse-inner')
       .setDepth(3.03);
-    fillVariableRibbon(innerWater, watercourse, 'innerWidth', 0x78cbd0, 0.86);
+    fillVariableRibbon(innerWater, watercourse, 'innerWidth', 0xa0dbd1, 0.86);
 
     const deepChannel = this.add
       .graphics()
       .setName('crystal-brook:watercourse-deep')
       .setDepth(3.06);
-    fillVariableRibbon(deepChannel, watercourse, 'deepWidth', 0x438f9d, 0.58);
+    fillVariableRibbon(deepChannel, watercourse, 'deepWidth', 0x408ba0, 0.64);
 
     const reflectionFeeder = this.add
       .graphics()
@@ -512,15 +524,19 @@ export class CrystalBrookScene extends Phaser.Scene {
     cascade.fillEllipse(cascadeX, cascadeY + 82, 150, 34);
 
     const glints = this.add.graphics().setName('crystal-brook:water-glints').setDepth(3.12);
-    glints.lineStyle(5, 0xeaffff, 0.34);
     for (const glint of CRYSTAL_BROOK_WATER_GLINTS) {
       const radians = Phaser.Math.DegToRad(glint.angle);
       const dx = Math.cos(radians) * (glint.width / 2);
       const dy = Math.sin(radians) * (glint.width / 2);
-      glints.beginPath();
-      glints.moveTo(glint.x - dx, glint.y - dy);
-      glints.lineTo(glint.x + dx, glint.y + dy);
-      glints.strokePath();
+      glints.lineStyle(4, 0xeaffff, 0.49);
+      glints.lineBetween(glint.x - dx, glint.y - dy, glint.x + dx, glint.y + dy);
+      glints.lineStyle(2, 0xbfe8e2, 0.55);
+      glints.lineBetween(
+        glint.x - dx * 0.26,
+        glint.y - dy * 0.26 + 9,
+        glint.x + dx * 0.62,
+        glint.y + dy * 0.62 + 9,
+      );
     }
   }
 

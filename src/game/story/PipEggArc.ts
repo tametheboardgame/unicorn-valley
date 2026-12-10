@@ -7,7 +7,9 @@ import {
   PIP_STRANGE_EGG_FOUND_FLAG,
   PIP_STRANGE_EGG_QUEST_ID,
 } from '../../content/r4EggArc';
-import { type GameEventMap, type TypedEventBus, gameEventBus } from '../events/GameEventBus';
+import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../content/r6CrystalBrookDepthContent';
+import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
+import { type GameEventMap, gameEventBus, type TypedEventBus } from '../events/GameEventBus';
 import { getQuestStepId } from '../quests/QuestEngine';
 import type { SaveService } from '../save/SaveService';
 import type { QuestProgress, SaveGame } from '../save/saveSchema';
@@ -131,6 +133,25 @@ export function getPipEggStage(save: SaveGame | null): PipEggStage {
   return 'found';
 }
 
+export function hasHollowTreeLight(save: SaveGame | null): boolean {
+  return Boolean(
+    save?.collections.discoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID) ||
+      save?.world.uniqueDiscoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID),
+  );
+}
+
+export function getValleyLightsEggClue(save: SaveGame | null): string | null {
+  const stage = getPipEggStage(save);
+  if (stage === 'none' || stage === 'hatch-ready' || stage === 'hatched') return null;
+  if (!hasHollowTreeLight(save)) {
+    return 'Ask Pip about the Hollow Tree by Moonflower Bridge. Its little light has something to tell us.';
+  }
+  if (save?.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG] === true) {
+    return 'The egg is tapping back to the Grotto song. Return to the Cottage and check the nest.';
+  }
+  return 'The Hollow Tree’s light woke the egg. Ask Echo in Crystal Brook to help finish its song.';
+}
+
 export function shouldAdvancePipEggQuestAfterConversation(progress: QuestProgress): boolean {
   if (progress.status !== 'active') {
     return false;
@@ -187,7 +208,9 @@ export function getPipEggDialogueId(save: SaveGame | null, progress: QuestProgre
     return 'dialogue:pip-strange-egg-warm';
   }
   if (stage === 'found') {
-    return 'dialogue:pip-strange-egg-found';
+    return hasHollowTreeLight(save)
+      ? 'dialogue:pip-nook-light-found'
+      : 'dialogue:pip-strange-egg-found';
   }
   return 'dialogue:pip-strange-egg-searching';
 }
@@ -249,24 +272,19 @@ export class PipEggArcService {
   public inspectEgg(): PipEggStage {
     let save = this.saveService.load() ?? this.saveService.createNewGame();
     const currentStage = getPipEggStage(save);
-    if (
-      !save.collections.memoryIds.includes(PIP_EGG_PENDING_GROWTH_MEMORY) ||
-      currentStage === 'none' ||
-      currentStage === 'hatch-ready' ||
-      currentStage === 'hatched'
-    ) {
+    if (currentStage === 'none' || currentStage === 'hatch-ready' || currentStage === 'hatched') {
+      return currentStage;
+    }
+
+    const knowsValleySong =
+      hasHollowTreeLight(save) && save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG] === true;
+    if (!knowsValleySong && !save.collections.memoryIds.includes(PIP_EGG_PENDING_GROWTH_MEMORY)) {
       return currentStage;
     }
 
     save = withoutMemory(save, PIP_EGG_PENDING_GROWTH_MEMORY);
 
-    if (currentStage === 'found') {
-      save = withMemory(save, PIP_EGG_WARM_MEMORY);
-    } else if (currentStage === 'warm') {
-      save = withMemory(save, PIP_EGG_GLOWING_MEMORY);
-    } else if (currentStage === 'glowing') {
-      save = withMemory(save, PIP_EGG_CRACKING_MEMORY);
-    } else if (currentStage === 'cracking') {
+    if (knowsValleySong || currentStage === 'cracking') {
       save = {
         ...save,
         world: {
@@ -277,6 +295,12 @@ export class PipEggArcService {
           },
         },
       };
+    } else if (currentStage === 'found') {
+      save = withMemory(save, PIP_EGG_WARM_MEMORY);
+    } else if (currentStage === 'warm') {
+      save = withMemory(save, PIP_EGG_GLOWING_MEMORY);
+    } else {
+      save = withMemory(save, PIP_EGG_CRACKING_MEMORY);
     }
 
     const saved = this.saveService.save(save);
