@@ -15,8 +15,8 @@ import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { WoodsDepthStoryService } from '../story/WoodsDepthStoryService';
 import { InteractionPrompt } from '../ui/InteractionPrompt';
-import { setWhisperingWoodsPlayerSpawn } from '../world/WhisperingWoodsMap';
 import { FIREFLY_GROVE_MAP } from '../world/MicroLocationTraversalMaps';
+import { setWhisperingWoodsPlayerSpawn } from '../world/WhisperingWoodsMap';
 
 const PLAYER_TEXTURE_KEY = 'player-unicorn-firefly-grove';
 const WOODS_RETURN = { x: 2960, y: 835 } as const;
@@ -192,7 +192,7 @@ export class FireflyGroveScene extends Phaser.Scene {
     if (id === 'interaction:firefly-grove-friendly-tree') {
       if (this.story?.greetAncientTree()) {
         this.showFeedback(
-          'The old trunk answers with one warm hummm. A handful of leaves drift down like a very slow hello. 🌳✨',
+          'The old trunk answers with one warm hum. Look for the lantern plant across the Grove and watch where the fireflies gather. 🌳✨',
         );
         this.cameras.main.flash(90, 218, 247, 184, false);
       } else {
@@ -215,7 +215,7 @@ export class FireflyGroveScene extends Phaser.Scene {
         this.showFeedback(
           this.story?.isFernStoryComplete()
             ? 'The Grove heart opens again and the permanent trail outside twinkles in answer.'
-            : 'The lantern plant is almost ready to open. Fern’s earlier clues still need following in order.',
+            : 'The lantern plant is almost ready to open. Follow Fern’s lights and touch the bark of the old tree first.',
         );
       }
       return;

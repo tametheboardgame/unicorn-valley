@@ -1,4 +1,26 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import {
+  ANCIENT_FRIENDLY_TREE_DISCOVERY_ID,
+  FERN_FIREFLY_LANTERN_ITEM_ID,
+  FERN_FIREFLY_WAY_QUEST_ID,
+  FERN_LIGHT_TRAIL_DISCOVERY_ID,
+  FIREFLY_GROVE_HEART_DISCOVERY_ID,
+  FIREFLY_GROVE_LIT_FLAG,
+  HOLLOW_LOG_PEEK_DISCOVERY_ID,
+  LITTLE_MOSS_TAIL_DISCOVERY_ID,
+  TINY_TRACKS_ACTIVE_FLAG,
+  TINY_TRACKS_COMPLETE_FLAG,
+  TINY_TRACKS_DISCOVERY_ID,
+  TINY_TRACKS_QUEST_ID,
+  WOODS_LIGHT_TRAIL_FLAG,
+} from '../../src/content/r6WhisperingWoodsDepthContent';
+import {
+  getDiagnosticSnapshot,
+  openDiagnostics,
+  setArcadeSpritePosition,
+  waitForNamedObject,
+  waitForScene,
+} from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -111,4 +133,175 @@ test('Firefly Grove is a real movable micro-location with authored story landmar
   expect(grove.objects.some(({ name }) => name === 'firefly-grove:friendly-tree')).toBe(true);
   expect(grove.objects.some(({ name }) => name === 'firefly-grove:lantern-plant')).toBe(true);
   expect(grove.objects.some(({ name }) => name === 'firefly-grove:exit')).toBe(true);
+});
+
+async function observeSceneObjects(page: Page, scene: string) {
+  return (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === scene)?.objects ?? [];
+}
+
+async function interactAt(page: Page, scene: string, x: number, y: number, label: string) {
+  await setArcadeSpritePosition(page, scene, 'world-player-unicorn', x, y);
+  await expect
+    .poll(async () =>
+      (await observeSceneObjects(page, scene)).some(
+        ({ name, text, visible }) =>
+          name === 'exploration-interaction-prompt-label' && text === label && visible,
+      ),
+    )
+    .toBe(true);
+  await page.keyboard.press('KeyE');
+}
+
+async function expectWorldMessage(page: Page, scene: string, words: string) {
+  await expect
+    .poll(async () =>
+      (await observeSceneObjects(page, scene)).some(
+        ({ text, visible }) => visible && text?.includes(words),
+      ),
+    )
+    .toBe(true);
+}
+
+test('Tiny Tracks leads through the hollow log to the saved Little Moss-tail discovery', async ({
+  page,
+}) => {
+  const woods = 'WhisperingWoodsScene';
+  await openDiagnostics(page, '/?scene=woods&diagnostics=1');
+  await waitForScene(page, woods);
+  await waitForNamedObject(page, woods, 'woods-depth:tiny-tracks');
+
+  const readJourney = () =>
+    page.evaluate(
+      ({ quest, active, complete, discoveries }) => {
+        const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+        const found = save.collections?.discoveryIds ?? [];
+        return {
+          status: save.quests?.byQuestId[quest]?.status ?? 'not-started',
+          active: save.world?.flags[active] === true,
+          complete: save.world?.flags[complete] === true,
+          clues: discoveries.map((id) => found.includes(id)),
+        };
+      },
+      {
+        quest: TINY_TRACKS_QUEST_ID,
+        active: TINY_TRACKS_ACTIVE_FLAG,
+        complete: TINY_TRACKS_COMPLETE_FLAG,
+        discoveries: [
+          TINY_TRACKS_DISCOVERY_ID,
+          HOLLOW_LOG_PEEK_DISCOVERY_ID,
+          LITTLE_MOSS_TAIL_DISCOVERY_ID,
+        ],
+      },
+    );
+
+  await interactAt(page, woods, 1030, 820, 'Inspect');
+  await expectWorldMessage(page, woods, 'vanish under a hollow log');
+  await expect
+    .poll(readJourney)
+    .toEqual({ status: 'active', active: true, complete: false, clues: [true, false, false] });
+
+  await interactAt(page, woods, 1740, 720, 'Wait and watch');
+  await expectWorldMessage(page, woods, 'peek in the hollow log first');
+  expect(await readJourney()).toEqual({
+    status: 'active',
+    active: true,
+    complete: false,
+    clues: [true, false, false],
+  });
+
+  await interactAt(page, woods, 1460, 760, 'Peek inside');
+  await expectWorldMessage(page, woods, 'rustling ferns farther east');
+  await interactAt(page, woods, 1740, 720, 'Wait and watch');
+  await expect
+    .poll(readJourney)
+    .toEqual({ status: 'completed', active: false, complete: true, clues: [true, true, true] });
+
+  await page.reload();
+  await waitForScene(page, woods);
+  await interactAt(page, woods, 1740, 720, 'Wait and watch');
+  await expectWorldMessage(page, woods, 'shy moss-tail neighbour');
+  expect(await readJourney()).toEqual({
+    status: 'completed',
+    active: false,
+    complete: true,
+    clues: [true, true, true],
+  });
+});
+
+test('Fern’s trail leads into Firefly Grove and leaves the lantern and permanent lights', async ({
+  page,
+}) => {
+  const woods = 'WhisperingWoodsScene';
+  const grove = 'FireflyGroveScene';
+  await openDiagnostics(page, '/?scene=woods&diagnostics=1');
+  await waitForScene(page, woods);
+  await waitForNamedObject(page, woods, 'woods-depth:fern-firefly-clue');
+
+  const readJourney = () =>
+    page.evaluate(
+      ({ quest, lit, trail, reward, clues }) => {
+        const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+        return {
+          status: save.quests?.byQuestId[quest]?.status ?? 'not-started',
+          lit: save.world?.flags[lit] === true,
+          trail: save.world?.flags[trail] === true,
+          lanterns: save.inventory?.itemQuantities[reward] ?? 0,
+          clues: clues.map((clue) => save.collections?.discoveryIds.includes(clue) === true),
+        };
+      },
+      {
+        quest: FERN_FIREFLY_WAY_QUEST_ID,
+        lit: FIREFLY_GROVE_LIT_FLAG,
+        trail: WOODS_LIGHT_TRAIL_FLAG,
+        reward: FERN_FIREFLY_LANTERN_ITEM_ID,
+        clues: [
+          FERN_LIGHT_TRAIL_DISCOVERY_ID,
+          ANCIENT_FRIENDLY_TREE_DISCOVERY_ID,
+          FIREFLY_GROVE_HEART_DISCOVERY_ID,
+        ],
+      },
+    );
+
+  await interactAt(page, woods, 3130, 780, 'Go inside');
+  await expectWorldMessage(page, woods, 'Fern keeps watching');
+  expect((await readJourney()).status).toBe('not-started');
+
+  await interactAt(page, woods, 2850, 1150, 'Listen with Fern');
+  await expectWorldMessage(page, woods, 'Follow the patient lights');
+  await interactAt(page, woods, 2860, 970, 'Follow');
+  await expectWorldMessage(page, woods, 'Go inside and touch the bark');
+  await interactAt(page, woods, 3130, 780, 'Go inside');
+  await waitForScene(page, grove);
+  await waitForNamedObject(page, grove, 'firefly-grove:lantern-plant');
+
+  await interactAt(page, grove, 825, 315, 'Watch the lights');
+  await expectWorldMessage(page, grove, 'touch the bark of the old tree first');
+  expect(await readJourney()).toEqual({
+    status: 'active',
+    lit: false,
+    trail: false,
+    lanterns: 0,
+    clues: [true, false, false],
+  });
+  await interactAt(page, grove, 335, 330, 'Touch the bark');
+  await expectWorldMessage(page, grove, 'Look for the lantern plant');
+  await interactAt(page, grove, 825, 315, 'Watch the lights');
+  const completed = {
+    status: 'completed',
+    lit: true,
+    trail: true,
+    lanterns: 1,
+    clues: [true, true, true],
+  };
+  await expect.poll(readJourney).toEqual(completed);
+
+  await interactAt(page, grove, 640, 632, 'Go outside');
+  await waitForScene(page, woods);
+  await page.reload();
+  await waitForScene(page, woods);
+  await interactAt(page, woods, 3130, 780, 'Go inside');
+  await waitForScene(page, grove);
+  await interactAt(page, grove, 825, 315, 'Watch the lights');
+  await expectWorldMessage(page, grove, 'permanent trail outside');
+  expect(await readJourney()).toEqual(completed);
 });
