@@ -1,8 +1,9 @@
 import Phaser from 'phaser';
-import { PIP_STRANGE_EGG_QUEST_ID } from '../../content/r4EggArc';
+import { LUMA_COMPANION_HATCHED_FLAG, PIP_STRANGE_EGG_QUEST_ID } from '../../content/r4EggArc';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { DiscoveryService } from '../discovery/DiscoveryService';
+import { gameEventBus } from '../events/GameEventBus';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import {
   FIRST_DISCOVERY_ID,
@@ -20,7 +21,7 @@ import {
   resolveCottageSemanticAnchor,
 } from '../world/CottageSemanticAnchors';
 import { worldDepthForY } from '../world/WorldDepth';
-import { LumaCompanionWorldManager } from './LumaCompanionWorldManager';
+import type { LumaCompanionWorldManager } from './LumaCompanionWorldManager';
 import {
   PIP_EGG_CLUE_SPOTS,
   getActivePipEggClue,
@@ -98,24 +99,45 @@ export class PipEggWorldManager {
   private readonly eggArc = getBrowserPipEggArcService();
   private gladeMarker: WorldMarker | null = null;
   private cottageMarker: WorldMarker | null = null;
-  private readonly companion: LumaCompanionWorldManager;
+  private companion: LumaCompanionWorldManager | null = null;
+  private loadingCompanion = false;
+  private destroyed = false;
   private hatchSceneRequested = false;
   private introSequenceRunning = false;
   private introScene: Phaser.Scene | null = null;
 
   public constructor(private readonly game: Phaser.Game) {
-    this.companion = new LumaCompanionWorldManager(game);
+    const { save } = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    if (save?.world.flags[LUMA_COMPANION_HATCHED_FLAG] === true) void this.loadCompanion();
+    const stopListeningForHatch = gameEventBus.on('WORLD_FLAG_CHANGED', ({ flagId, value }) => {
+      if (flagId === LUMA_COMPANION_HATCHED_FLAG && value) void this.loadCompanion();
+    });
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
     this.game.events.once(Phaser.Core.Events.DESTROY, () => {
+      this.destroyed = true;
+      stopListeningForHatch();
       this.game.events.off(Phaser.Core.Events.POST_STEP, this.update, this);
-      this.companion.destroy();
+      this.companion?.destroy();
     });
+  }
+
+  private async loadCompanion(): Promise<void> {
+    if (this.loadingCompanion || this.companion) return;
+    this.loadingCompanion = true;
+    try {
+      const { LumaCompanionWorldManager } = await import('./LumaCompanionWorldManager');
+      if (!this.destroyed) this.companion = new LumaCompanionWorldManager(this.game);
+    } catch (error) {
+      console.warn('Could not load Luma’s companion art and controls.', error);
+    } finally {
+      this.loadingCompanion = false;
+    }
   }
 
   private update(): void {
     this.updateGlade();
     this.updateCottage();
-    this.companion.update();
+    this.companion?.update();
   }
 
   private updateGlade(): void {
