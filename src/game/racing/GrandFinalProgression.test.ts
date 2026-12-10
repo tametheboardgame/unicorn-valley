@@ -243,7 +243,9 @@ describe('Grand Final championship result', () => {
       const jump =
         player.discipline === 'gallop'
           ? !!obstacle && obstacle.progress - progress < 125 && player.run.movement.grounded
-          : player.discipline === 'surf' && !!player.run.surf && canGrandFinalCrestJump(player.run.surf);
+          : player.discipline === 'surf' &&
+            !!player.run.surf &&
+            canGrandFinalCrestJump(player.run.surf);
       run = stepGrandFinal(run, {
         throttle: 1,
         jump,
