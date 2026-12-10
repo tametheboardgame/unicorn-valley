@@ -6,6 +6,8 @@ import {
   TIDEPOOL_STAR_NOTEBOOK_DISCOVERY_ID,
 } from '../../content/r65RepeatableActivities';
 import { PETAL_PARADE_RACE_ID, SHORELINE_SURGE_RACE_ID } from '../../content/r65RaceExpansion';
+import { getRiderTrailKey, RACE_HUB_CUPS } from '../racing/RaceHubCups';
+import { recordCupTrail } from '../racing/RainbowCupPoints';
 import { createDefaultSave } from '../save/createDefaultSave';
 import {
   buildWonderbookGoalEntries,
@@ -99,6 +101,7 @@ describe('WonderbookProgressModel', () => {
       'goal:friendship-garden',
       'goal:ribbon-journey',
       'goal:curiosity-cabinet',
+      'goal:grand-final-express',
     ]);
     expect(goals.find(({ id }) => id === 'goal:friendship-garden')).toMatchObject({
       current: 4,
@@ -115,6 +118,27 @@ describe('WonderbookProgressModel', () => {
       target: 12,
       complete: true,
     });
+  });
+
+  it('guides the player to the Express using actual Cup finishes, not trophy ownership', () => {
+    let save = createDefaultSave();
+    const goals = () => buildWonderbookGoalEntries(save, { knownFriends: 0, totalFriends: 10 });
+    const finale = () => goals().find(({ id }) => id === 'goal:grand-final-express');
+    expect(finale()).toMatchObject({ current: 0, target: 16, complete: false });
+    for (const cup of Object.values(RACE_HUB_CUPS)) {
+      for (const courseId of cup.courseIds) {
+        const trail = getRiderTrailKey(courseId);
+        if (trail) save = recordCupTrail(save, trail, 0).save;
+        else save.activities.racesById[courseId] = { bestTimeMs: 20_000, ribbonIds: [] };
+      }
+    }
+    expect(finale()).toMatchObject({
+      current: 16,
+      target: 16,
+      complete: true,
+      hint: 'Take the Express from Starlight Station, Platform 1.',
+    });
+    expect(goals().find(({ id }) => id === 'goal:ribbon-journey')?.target).toBe(5);
   });
 
   it('paginates progress cards with two entries per visible page', () => {

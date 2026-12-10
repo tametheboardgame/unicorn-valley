@@ -22,9 +22,18 @@ import {
   canBoardGrandFinalExpress,
   getGrandFinalQualification,
 } from './GrandFinalProgression';
-import { GRAND_PRIX_LENGTH } from './GrandFinalKart';
+import { GRAND_PRIX_LENGTH, kartOpponentSteering } from './GrandFinalKart';
 import { applyGrandFinalResult, isGrandFinalChampion } from './GrandFinalResult';
-import { createGrandFinalRun, type GrandFinalRun } from './GrandFinalRun';
+import {
+  canGrandFinalCrestJump,
+  createGrandFinalRun,
+  getGrandFinalStandings,
+  GRAND_FINAL_LAND,
+  type GrandFinalRun,
+  settleGrandFinalAtFinish,
+  stepGrandFinal,
+} from './GrandFinalRun';
+import { nextDuckGate } from './GrandFinalTerrain';
 import { RAINBOW_RUN_NPC_RACERS, type RaceStanding } from './RaceCompetition';
 import { getRiderTrailKey, RACE_HUB_CUPS, type RaceHubCup } from './RaceHubCups';
 import { recordCupRace, recordCupTrail } from './RainbowCupPoints';
@@ -214,14 +223,51 @@ describe('Grand Final championship result', () => {
     ).toBeNull();
   });
 
-  it('records a non-winning finish without granting championship prizes', () => {
+  it.each([2, 3, 4])('records a %s-place finish without granting championship prizes', (place) => {
     const save = venueSave();
-    const result = applyGrandFinalResult(save, finishedRun(4), 'world');
-    expect(result?.place).toBe(4);
+    const result = applyGrandFinalResult(save, finishedRun(place), 'world');
+    expect(result?.place).toBe(place);
     expect(result?.save.world.flags[GRAND_FINAL_COMPLETED_FLAG]).toBe(true);
     expect(result?.save.activities.racesById[GRAND_FINAL_RACE_ID].bestTimeMs).toBe(210_000);
     expect(result?.save.inventory.itemQuantities[GRAND_FINAL_TROPHY_ITEM_ID]).toBeUndefined();
     expect(result?.save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID]).toBeUndefined();
+  });
+
+  it('persists the actual solver finish, freezes the player time and isolates sandbox play', () => {
+    let run = createGrandFinalRun();
+    for (let i = 0; i < 300 * 60 && run.racers[0].finishTimeSeconds === null; i++) {
+      const player = run.racers[0];
+      const progress = player.run.movement.progress;
+      const gate = nextDuckGate(progress);
+      const obstacle = GRAND_FINAL_LAND.obstacles.find((entry) => entry.progress > progress);
+      const jump =
+        player.discipline === 'gallop'
+          ? !!obstacle && obstacle.progress - progress < 125 && player.run.movement.grounded
+          : player.discipline === 'surf' && !!player.run.surf && canGrandFinalCrestJump(player.run.surf);
+      run = stepGrandFinal(run, {
+        throttle: 1,
+        jump,
+        trick: false,
+        duck: player.discipline === 'gallop' && !!gate && gate.progress - progress < 180,
+        steer: kartOpponentSteering(player.kart, 0),
+      });
+    }
+    const player = run.racers[0];
+    expect(player.finishTimeSeconds).not.toBeNull();
+    expect(player.splitSeconds).toHaveLength(2);
+    const settled = settleGrandFinalAtFinish(run);
+    expect(settled.racers[0]).toBe(player);
+    const place = getGrandFinalStandings(settled).find(({ racer }) => racer.id === 'player')?.place;
+    const save = venueSave();
+    expect(applyGrandFinalResult(save, settled, 'sandbox')).toBeNull();
+    const result = applyGrandFinalResult(save, settled, 'world');
+    expect(result?.place).toBe(place);
+    expect(result?.awarded).toBe(place === 1);
+    expect(isGrandFinalChampion(settled)).toBe(place === 1);
+    expect(result?.save.activities.racesById[GRAND_FINAL_RACE_ID].bestTimeMs).toBe(
+      Math.round((player.finishTimeSeconds ?? 0) * 1000),
+    );
+    expect(save.activities.racesById[GRAND_FINAL_RACE_ID]).toBeUndefined();
   });
 
   it('awards exactly one trophy and Unicart, preserves prior records and improves best time', () => {

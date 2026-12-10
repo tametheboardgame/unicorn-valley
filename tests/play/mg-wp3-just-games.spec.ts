@@ -146,6 +146,30 @@ test.describe('MG-WP3 Just Games catalogue', () => {
     expect(Math.max(...rows.values())).toBeLessThanOrEqual(2);
   });
 
+  test('launches the Grand Final without an Adventure save and returns to Just Games', async ({
+    page,
+  }) => {
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForScene(page, 'JustGamesScene');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
+    const variant = 'just-games-variant:race-course:valley-grand-final';
+    for (let i = 0; i < 5; i++) {
+      const objects =
+        (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === 'JustGamesScene')
+          ?.objects ?? [];
+      if (objects.some(({ name, visible }) => name === variant && visible)) break;
+      await clickNamedObject(page, 'JustGamesScene', 'just-games-variants-next');
+    }
+    await waitForNamedObject(page, 'JustGamesScene', variant);
+    await clickNamedObject(page, 'JustGamesScene', variant);
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+    await waitForNamedObject(page, 'GrandFinalRaceScene', 'grand-final-discipline');
+    await page.keyboard.press('Escape');
+    await clickNamedObject(page, 'GrandFinalRaceScene', 'grand-final-leave');
+    await waitForScene(page, 'JustGamesScene');
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+  });
+
   test('Escape from Just Games returns to the title', async ({ page }) => {
     await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
     await waitForScene(page, 'JustGamesScene');
