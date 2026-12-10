@@ -216,7 +216,7 @@ export class FireflyGroveScene extends Phaser.Scene {
       } else {
         this.showFeedback(
           this.story?.isFernStoryComplete()
-            ? 'The Grove heart still glows. Follow the boardwalk to Starlight Beach and look for Coral at Shell Cove.'
+            ? 'The permanent trail outside still glows. Follow the boardwalk to Starlight Beach and look for Coral at Shell Cove.'
             : 'The lantern plant is almost ready to open. Fern’s earlier clues still need following in order.',
         );
       }
