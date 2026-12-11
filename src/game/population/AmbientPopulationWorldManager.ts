@@ -234,7 +234,10 @@ export class AmbientPopulationWorldManager {
   private syncResidents(state: ScenePopulationRuntime, context: AmbientPopulationContext): void {
     const wanted = new Map<SupportingResidentId, ResolvedResidentLocation>();
     const occupancy = getVillageInteriorOccupancyService();
+    const echoInside =
+      state.scene.scene.key === 'CrystalBrookScene' && this.crystalSong.isGrottoOpen();
     for (const resident of R6_SUPPORTING_RESIDENTS) {
+      if (resident.id === 'resident:echo' && echoInside) continue;
       if (
         !occupancy.isResidentAllowedInScene(resident.id, state.scene.scene.key, context.timeState)
       ) {
@@ -483,10 +486,7 @@ export class AmbientPopulationWorldManager {
 
     // Echo's moving resident is the only Crystal Song entry point. The old
     // static, disconnected Brook-depth prompt has been retired.
-    const echoSong =
-      runtime.resident.id === 'resident:echo' && state.scene.scene.key === 'CrystalBrookScene'
-        ? this.crystalSong.talkToEcho()
-        : null;
+    const echoSong = runtime.resident.id === 'resident:echo' ? this.crystalSong.talkToEcho() : null;
     const configuredVariants = R6_SUPPORTING_RESIDENT_TALK_VARIANTS[runtime.resident.id];
     const talk: ResidentTalkDefinition = {
       ...runtime.resident.talk,

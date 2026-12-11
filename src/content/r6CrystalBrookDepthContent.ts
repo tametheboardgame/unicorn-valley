@@ -43,10 +43,10 @@ export const R6_CRYSTAL_BROOK_DEPTH_DISCOVERIES = [
   {
     id: CRYSTALARIUM_OPENING_DISCOVERY_ID,
     name: 'Crystalarium Opening Resonance',
-    description: 'A low hum, a clear ping and a soft bell answered the Grotto doorway.',
+    description: 'The first Crystalarium offering rang through the arch and opened the Grotto.',
     kind: 'secret',
     icon: '🎶',
-    undiscoveredHint: 'Echo has found a musical crystal instrument beside the sealed arch.',
+    undiscoveredHint: 'Make a Crystalarium offering at the musical arch after talking to Echo.',
   },
   {
     id: CRYSTAL_GROTTO_LOW_NOTE_DISCOVERY_ID,

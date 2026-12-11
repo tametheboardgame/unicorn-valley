@@ -138,20 +138,27 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     const { sprite } = this.player;
     sprite.setDepth(worldDepthForY(sprite.y, 0.5));
     const door = WOODS_CUP_DOOR.position;
-    // Leave room above the doorway for its sign as the player approaches from the path.
+    // Keep the sign below the HUD even when approaching from the south edge of the camera dead zone.
     const distanceToDoor = Phaser.Math.Distance.Between(sprite.x, sprite.y, door.x, door.y);
     const doorFraming = Phaser.Math.Clamp((395 - distanceToDoor) / 170, 0, 1);
-    const lift = Phaser.Math.Clamp(sprite.y - door.y + 18, 0, 130);
+    const lift = Phaser.Math.Clamp(sprite.y - door.y + 105, 0, 220);
     this.cameras.main.setFollowOffset(0, doorFraming * lift);
     this.tryUnlockDiscoveries();
   }
 
   private createEnvironment(): void {
     const map = WHISPERING_WOODS_MAP;
-    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x315f52).setDepth(0);
-    this.add.circle(760, 610, 710, 0x477a66, 0.34).setDepth(1);
-    this.add.circle(1900, 1540, 760, 0x254b44, 0.3).setDepth(1);
-    this.add.circle(2860, 790, 660, 0x3f705c, 0.32).setDepth(1);
+    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x315d50).setDepth(0);
+    const floor = this.add.graphics().setName('woods:forest-floor').setDepth(1);
+    for (const [x, y, width, height, colour] of [
+      [700, 590, 1190, 700, 0x62866a],
+      [1350, 1360, 1350, 700, 0x456b52],
+      [2140, 1540, 1430, 780, 0x21483f],
+      [2830, 780, 1120, 780, 0x617d5b],
+    ]) {
+      floor.fillStyle(colour, 0.19).fillEllipse(x, y, width, height);
+      floor.fillStyle(colour, 0.28).fillEllipse(x - 54, y + 36, width * 0.71, height * 0.62);
+    }
     this.createPaths();
     this.createTrees();
     this.createRaceHubDoor();
@@ -281,14 +288,22 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       ...WOODS_BEACH_PASSAGE.trees.map(({ x, y }) => [x, y, 1.16] as const),
     ] as const;
     for (const [x, y, scale] of trees) {
-      const trunk = this.add.rectangle(0, -55, 42, 110, 0x5f4a3d, 1);
-      const left = this.add.circle(-38, -120, 86, 0x244a3d, 1);
-      const right = this.add.circle(48, -118, 94, 0x2d5948, 1);
-      const top = this.add.circle(5, -185, 98, 0x376a55, 1);
-      this.add
-        .container(x, y, [trunk, left, right, top])
+      const tree = this.add
+        .graphics({ x, y })
+        .setName('woods:canopy-tree')
         .setScale(scale)
         .setDepth(worldDepthForY(y, 0.3));
+      tree.fillStyle(0x193b36, 0.39).fillEllipse(13, 10, 166, 40);
+      tree.fillStyle(0x644b40).fillRoundedRect(-25, -117, 52, 123, 15);
+      tree.fillStyle(0xa2855d, 0.66).fillRoundedRect(-13, -101, 11, 106, 6);
+      tree.lineStyle(10, 0x694f41).lineBetween(8, -52, 49, -95);
+      tree.fillStyle(0x254d42).fillEllipse(-56, -119, 134, 112);
+      tree.fillStyle(0x315b49).fillEllipse(56, -130, 152, 131);
+      tree.fillStyle(0x3c6e53).fillEllipse(-24, -178, 185, 130);
+      tree.fillStyle(0x45795c).fillEllipse(41, -189, 132, 119);
+      tree.fillStyle(0x82a575, 0.58).fillEllipse(-32, -207, 105, 46);
+      tree.fillStyle(0xa4b688, 0.32).fillEllipse(35, -217, 68, 23);
+      tree.fillStyle(0x71945c, 0.83).fillEllipse(20, 3, 31, 8);
     }
   }
 
@@ -299,8 +314,13 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       [1230, 610],
       [1280, 675],
     ] as const) {
-      this.add.ellipse(x, y, 54, 28, 0xc7ddf0, 0.95).setDepth(worldDepthForY(y, 0.1));
-      this.add.circle(x, y - 5, 30, 0xdff6ff, 0.16).setDepth(worldDepthForY(y, 0.05));
+      const cap = this.add.graphics({ x, y }).setDepth(worldDepthForY(y, 0.1));
+      cap.fillStyle(0x27473f, 0.65).fillEllipse(0, 4, 62, 19);
+      cap.fillStyle(0xa6e9ef, 0.16).fillEllipse(0, -10, 83, 62);
+      cap.fillStyle(0xabc4b8).fillRoundedRect(-6, -18, 12, 21, 5);
+      cap.fillStyle(0x91bcd0).fillEllipse(0, -18, 58, 29);
+      cap.fillStyle(0xd2ecf7, 0.93).fillEllipse(-5, -24, 45, 18);
+      cap.fillStyle(0xf0fbef, 0.82).fillCircle(-9, -26, 3);
     }
   }
 

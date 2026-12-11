@@ -477,61 +477,7 @@ export class WorldOcclusionManager {
       overlays.push(tree);
     }
 
-    overlays.push(this.createRefinedHollowTreeOccluder(scene));
     return overlays;
-  }
-
-  private createRefinedHollowTreeOccluder(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
-    const tree = scene.add.graphics().setDepth(worldDepthForY(695));
-
-    // Keep the clean original silhouette as the occluding copy so it aligns with the
-    // scene-level tree underneath instead of creating a competing second shape.
-    tree.fillStyle(0x8c6349, 1);
-    tree.fillRoundedRect(2115, 395, 170, 300, 60);
-
-    // Restrained bark texture only. No long pointed roots.
-    tree.lineStyle(6, 0xa87959, 0.42);
-    for (const [startX, startY, endX, endY] of [
-      [2150, 430, 2138, 515],
-      [2182, 415, 2173, 485],
-      [2220, 420, 2213, 495],
-      [2250, 445, 2260, 530],
-      [2153, 565, 2145, 628],
-      [2248, 570, 2256, 632],
-    ] as const) {
-      tree.beginPath();
-      tree.moveTo(startX, startY);
-      tree.lineTo(endX, endY);
-      tree.strokePath();
-    }
-
-    tree.fillStyle(0x3b2f30, 0.98);
-    tree.fillEllipse(2200, 555, 82, 118);
-    tree.lineStyle(6, 0xb98a61, 0.42);
-    tree.strokeEllipse(2200, 555, 94, 132);
-
-    tree.fillStyle(0x477a58, 1);
-    tree.fillCircle(2120, 350, 150);
-    tree.fillCircle(2250, 330, 180);
-    tree.fillStyle(0x5f966a, 1);
-    tree.fillCircle(2190, 280, 180);
-    tree.fillCircle(2290, 420, 130);
-    tree.fillStyle(0x76aa72, 0.62);
-    tree.fillCircle(2105, 292, 58);
-    tree.fillCircle(2268, 258, 64);
-
-    // Soft moss at the base gives it age without changing the collision silhouette.
-    tree.fillStyle(0x7aa56c, 0.8);
-    tree.fillEllipse(2146, 656, 58, 18);
-    tree.fillEllipse(2258, 650, 52, 17);
-    tree.fillEllipse(2196, 679, 70, 16);
-
-    tree.fillStyle(0xb98ce8, 0.28);
-    tree.fillCircle(2200, 555, 18);
-    tree.fillStyle(0xe2c9ff, 0.3);
-    tree.fillCircle(2196, 549, 7);
-
-    return tree;
   }
 }
 

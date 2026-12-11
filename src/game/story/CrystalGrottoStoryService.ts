@@ -2,6 +2,7 @@ import {
   BROOK_REFLECTION_POOL_DISCOVERY_ID,
   BROOK_STEPPING_CHIME_DISCOVERY_ID,
   BROOK_WATERFALL_RAINBOW_DISCOVERY_ID,
+  CRYSTALARIUM_OPENING_DISCOVERY_ID,
   CRYSTAL_GROTTO_BELL_NOTE_DISCOVERY_ID,
   CRYSTAL_GROTTO_BRIGHT_NOTE_DISCOVERY_ID,
   CRYSTAL_GROTTO_CHAMBER_DISCOVERY_ID,
@@ -70,11 +71,6 @@ export class CrystalGrottoStoryService {
           },
         });
       }
-      return {
-        state: 'started',
-        message:
-          'Echo found a musical crystal instrument beside the sealed Grotto arch. Match its twin crystals in order: deep hum, clear ping, soft bell. Then the doorway will sing open! 💎🎵',
-      };
     }
 
     progress = this.quests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID);
@@ -87,30 +83,45 @@ export class CrystalGrottoStoryService {
     }
 
     if (progress.currentStepId === getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 1)) {
-      return {
-        state: 'started',
-        message:
-          '“The arch is listening,” Echo whispers. “Play the opening melody: hum, ping, bell.”',
-      };
+      if (!this.isGrottoOpen()) {
+        return {
+          state: 'started',
+          message:
+            'See the arch with the golden notes? Play Crystalarium there. Grow and merge matching crystals, then make your first offering to open the Grotto. I’ll meet you inside.',
+        };
+      }
+      // Some earlier saves already opened the arch before this quest was started.
+      this.discoveries.unlockDiscovery(CRYSTALARIUM_OPENING_DISCOVERY_ID);
     }
-    if (progress.currentStepId === getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 3)) {
+    const next = this.getNextNote();
+    if (next === 'low') {
       return {
         state: 'find-low-note',
         message:
-          'Echo nods towards the broad blue crystal. “The first note should be low enough to feel in your hooves.”',
+          'Let’s play the crystals around this pool. Start with number 1, the broad blue crystal on the left.',
       };
     }
-    if (progress.currentStepId === getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 4)) {
+    if (next === 'bright') {
       return {
         state: 'find-bright-note',
         message:
-          '“Good. Now find the clearer note that sounds as if light itself made a tiny ping.”',
+          'Good! Follow the path around the pool to number 2, the tall aqua crystal at the back.',
       };
     }
     return {
       state: 'find-bell-note',
-      message: 'Echo smiles. “One more. The smallest crystal has a bell sound hiding inside it.”',
+      message: 'One more! Tap number 3, the little lavender crystal on the right.',
     };
+  }
+
+  public getNextNote(): CrystalNoteId | null {
+    const step = this.quests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID).currentStepId;
+    for (const note of ['low', 'bright', 'bell'] as const) {
+      if (step === getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, NOTE_STEP_INDEX[note])) {
+        return note;
+      }
+    }
+    return null;
   }
 
   public playCrystalNote(note: CrystalNoteId): boolean {
@@ -145,7 +156,7 @@ export class CrystalGrottoStoryService {
     return getGrottoGateAccess(this.saveService.load()).unlocked;
   }
 
-  public isOpeningMelodyReady(): boolean {
+  public isOfferingReady(): boolean {
     const progress = this.quests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID);
     return (
       !this.isGrottoOpen() &&

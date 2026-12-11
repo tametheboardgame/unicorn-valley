@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadLumaSprite } from '../story/LumaSpriteAsset';
 import {
   getPaintedUnicornArt,
   loadPaintedUnicornArt,
@@ -7,6 +8,7 @@ import {
 } from './PaintedUnicornRuntime';
 
 export function preloadPaintedUnicornArt(scene: Phaser.Scene): void {
+  preloadLumaSprite(scene);
   if (!scene.textures.exists(PAINTED_UNICORN_ATLAS_KEY)) {
     scene.load.image(PAINTED_UNICORN_ATLAS_KEY, '/assets/unicorn/painted-playtest.webp');
   }

@@ -34,6 +34,7 @@ import {
 } from '../activities/FireflyLanternActivity';
 import { getGrandFinalQualification } from '../racing/GrandFinalProgression';
 import type { SaveGame } from '../save/saveSchema';
+import { getValleyLightsProgress } from '../story/ValleyLightsProgress';
 
 export const WONDERBOOK_PROGRESS_ENTRIES_PER_PAGE = 2;
 
@@ -294,6 +295,7 @@ export function buildWonderbookGoalEntries(
   const curiosityTarget = 12;
   const curiosityCount = Math.min(curiosityTarget, save.collections.discoveryIds.length);
   const finale = getGrandFinalQualification(save);
+  const valleyLights = getValleyLightsProgress(save);
   const cupProgress = (['meadow', 'crystal', 'woods', 'beach'] as const)
     .map((cup) => {
       const events = finale.events.filter((event) => event.cup === cup);
@@ -361,6 +363,20 @@ export function buildWonderbookGoalEntries(
       hint: finale.qualified
         ? 'Take the Express from Starlight Station, Platform 1.'
         : 'Finish all the events. Any place counts.',
+    },
+    {
+      id: 'goal:valley-lights',
+      name: 'The Valley Lights',
+      icon: '🏮',
+      description: 'Follow Pip and bring the Valley’s answering lights home.',
+      current: valleyLights.chapter,
+      target: 5,
+      complete: valleyLights.chapter === 5,
+      progressText:
+        valleyLights.chapter === 5
+          ? 'The lantern is home'
+          : `${valleyLights.chapter} of 5 chapters`,
+      hint: valleyLights.hint,
     },
   ];
 }

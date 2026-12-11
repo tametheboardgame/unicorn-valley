@@ -4,6 +4,7 @@ import { sampleSurfSurface, type SurfTerrainProfile } from './SurfWave';
 const GRAVITY = 950;
 const MAX_HEIGHT = 405;
 const TRICK_SECONDS = 0.38;
+const TRICK_BUFFER_SECONDS = 0.16;
 const JUMP_BUFFER_SECONDS = 0.2;
 const CREST_GRACE_SECONDS = 0.14;
 const TRICK_BOOST_SECONDS = 1.4;
@@ -27,6 +28,7 @@ export interface SurfMotionState {
   trickCount: number;
   boostRemaining: number;
   jumpBufferRemaining: number;
+  trickBufferRemaining: number;
   crestGraceRemaining: number;
 }
 
@@ -58,6 +60,7 @@ export function createSurfMotion(profile: SurfTerrainProfile): SurfMotionState {
     trickCount: 0,
     boostRemaining: 0,
     jumpBufferRemaining: 0,
+    trickBufferRemaining: 0,
     crestGraceRemaining: 0,
   };
 }
@@ -87,7 +90,10 @@ export function stepSurfMotion(
   const throttle = clamp(input.throttle, 0, 1);
   const pace = clamp(input.pace, 0.7, 1.25);
   if (input.jump) state.jumpBufferRemaining = JUMP_BUFFER_SECONDS;
-  let trick = input.trick;
+  // Catch a quick tap during take-off as the board clears the wave.
+  if (input.trick && !state.finished && (!state.grounded || state.jumpBufferRemaining > 0)) {
+    state.trickBufferRemaining = TRICK_BUFFER_SECONDS;
+  }
 
   // Substeps keep crest launches and water contact stable at tablet frame rates.
   while (remaining > 1e-8 && !state.finished) {
@@ -144,12 +150,13 @@ export function stepSurfMotion(
 
     if (!state.grounded) {
       if (
-        trick &&
+        state.trickBufferRemaining > 0 &&
         state.trickProgress === null &&
         state.height - surface.height > 14 &&
         state.speed >= 120
       ) {
         state.trickProgress = 0;
+        state.trickBufferRemaining = 0;
       }
       state.height += state.verticalSpeed * dt - (GRAVITY * dt * dt) / 2;
       state.verticalSpeed -= GRAVITY * dt;
@@ -164,6 +171,7 @@ export function stepSurfMotion(
       // Land on the actual moving surface, not a fixed ground line.
       if (state.height <= next.height) {
         state.grounded = true;
+        state.trickBufferRemaining = 0;
         state.crestGraceRemaining = 0;
         state.height = next.height;
         state.verticalSpeed = next.slope * relativeSpeed;
@@ -181,7 +189,7 @@ export function stepSurfMotion(
         state.trickProgress = null;
       }
     }
-    trick = false;
+    state.trickBufferRemaining = Math.max(0, state.trickBufferRemaining - dt);
     state.progress = nextProgress;
     state.elapsedSeconds = nextTime;
     state.finished = nextProgress >= length;

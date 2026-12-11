@@ -126,6 +126,32 @@ describe('Starlight Beach Cup authoring', () => {
     }
   });
 
+  it('buffers a trick tapped on take-off without starting a grounded trick', () => {
+    const controls = { throttle: 1, pace: 1, jump: false, trick: false };
+    const initial = { ...createSurfMotion(profile), speed: 300 };
+    const grounded = stepSurfMotion(initial, profile, course.length, 1 / 120, {
+      ...controls,
+      trick: true,
+    }).state;
+    expect(grounded.trickBufferRemaining).toBe(0);
+    expect(grounded.trickProgress).toBeNull();
+
+    let state = stepSurfMotion(initial, profile, course.length, 1 / 120, {
+      ...controls,
+      jump: true,
+      trick: true,
+    }).state;
+    expect(state.grounded).toBe(false);
+    expect(state.trickProgress).toBeNull();
+    expect(state.trickBufferRemaining).toBeGreaterThan(0);
+    for (let step = 0; step < 12; step += 1) {
+      state = stepSurfMotion(state, profile, course.length, 1 / 120, controls).state;
+    }
+    expect(state.trickProgress).not.toBeNull();
+    expect(state.trickBufferRemaining).toBe(0);
+    expect(state.boostRemaining).toBe(0);
+  });
+
   it('responds immediately on slopes and accepts a tap near a landing or natural launch', () => {
     const controls = { throttle: 1, pace: 1, jump: true, trick: false };
     for (const candidate of BEACH_CUP_SURF_COURSES) {

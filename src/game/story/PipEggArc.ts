@@ -7,7 +7,16 @@ import {
   PIP_STRANGE_EGG_FOUND_FLAG,
   PIP_STRANGE_EGG_QUEST_ID,
 } from '../../content/r4EggArc';
-import { type GameEventMap, type TypedEventBus, gameEventBus } from '../events/GameEventBus';
+import {
+  CRYSTAL_GROTTO_GLOWING_FLAG,
+  ECHO_CRYSTAL_SONG_QUEST_ID,
+} from '../../content/r6CrystalBrookDepthContent';
+import { getGrottoGateAccess } from '../minigames/crystalarium/CrystalariumGrottoGate';
+import {
+  HOLLOW_TREE_HEART_DISCOVERY_ID,
+  PIP_HOLLOW_TREE_QUEST_ID,
+} from '../../content/r6GladeHomeContent';
+import { type GameEventMap, gameEventBus, type TypedEventBus } from '../events/GameEventBus';
 import { getQuestStepId } from '../quests/QuestEngine';
 import type { SaveService } from '../save/SaveService';
 import type { QuestProgress, SaveGame } from '../save/saveSchema';
@@ -20,8 +29,6 @@ export type PipEggStage =
   | 'cracking'
   | 'hatch-ready'
   | 'hatched';
-
-export type PipEggActivityKind = 'discovery' | 'quest' | 'race';
 
 export const PIP_EGG_PENDING_GROWTH_MEMORY = 'memory:pip-egg:pending-growth';
 export const PIP_EGG_WARM_MEMORY = 'memory:pip-egg:stage-warm';
@@ -119,6 +126,12 @@ export function getPipEggStage(save: SaveGame | null): PipEggStage {
   if (save.world.flags[PIP_EGG_HATCH_READY_FLAG] === true) {
     return 'hatch-ready';
   }
+  if (hasHollowTreeLight(save)) {
+    if (save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG]) return 'cracking';
+    return save.quests.byQuestId[ECHO_CRYSTAL_SONG_QUEST_ID]?.status === 'active'
+      ? 'glowing'
+      : 'warm';
+  }
   if (save.collections.memoryIds.includes(PIP_EGG_CRACKING_MEMORY)) {
     return 'cracking';
   }
@@ -129,6 +142,48 @@ export function getPipEggStage(save: SaveGame | null): PipEggStage {
     return 'warm';
   }
   return 'found';
+}
+
+export function hasHollowTreeLight(save: SaveGame | null): boolean {
+  return Boolean(
+    save?.collections.discoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID) ||
+      save?.world.uniqueDiscoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID),
+  );
+}
+
+export function getHollowTreeClue(save: SaveGame): string {
+  const step = save.quests.byQuestId[PIP_HOLLOW_TREE_QUEST_ID]?.currentStepId;
+  return step === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 2)
+    ? 'Go to Moonflower Bridge and choose Listen.'
+    : step === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 3) ||
+        step === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 5)
+      ? 'Return to the Hollow Tree, enter the Nook and reach for the glow.'
+      : 'Inspect the carved spirals on the Hollow Tree by the Sunbeam Village sign.';
+}
+
+export function getValleyLightsEggClue(save: SaveGame | null): string | null {
+  if (
+    !save ||
+    !save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] ||
+    save.world.flags[LUMA_COMPANION_HATCHED_FLAG]
+  )
+    return null;
+  if (save.world.flags[PIP_EGG_HATCH_READY_FLAG]) {
+    return 'The shell is wobbling! Hurry back to the Cottage to meet what’s inside.';
+  }
+  if (!hasHollowTreeLight(save)) {
+    return getHollowTreeClue(save);
+  }
+  if (save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG]) {
+    return 'The egg is cracking! Go straight to the Cottage and check the nest.';
+  }
+  if (getGrottoGateAccess(save).unlocked) {
+    return 'Go through the open Crystal Grotto arch. The egg needs the song from the crystals inside.';
+  }
+  if (save.quests.byQuestId[ECHO_CRYSTAL_SONG_QUEST_ID]?.status === 'active') {
+    return 'Go to the musical arch in Crystal Brook. Make your first Crystalarium offering to open the Grotto.';
+  }
+  return 'The Hollow Tree’s light woke the egg. Find Echo in Crystal Brook, east of Rainbow Meadow.';
 }
 
 export function shouldAdvancePipEggQuestAfterConversation(progress: QuestProgress): boolean {
@@ -177,6 +232,9 @@ export function getPipEggDialogueId(save: SaveGame | null, progress: QuestProgre
   if (stage === 'hatch-ready') {
     return 'dialogue:pip-strange-egg-hatch-ready';
   }
+  if (hasHollowTreeLight(save)) {
+    return 'dialogue:pip-nook-light-found';
+  }
   if (stage === 'cracking') {
     return 'dialogue:pip-strange-egg-cracking';
   }
@@ -216,74 +274,29 @@ export class PipEggArcService {
     return getPipEggStage(this.saveService.load());
   }
 
-  public hasPendingGrowth(): boolean {
-    return Boolean(
-      this.saveService.load()?.collections.memoryIds.includes(PIP_EGG_PENDING_GROWTH_MEMORY),
-    );
-  }
-
-  public recordActivity(kind: PipEggActivityKind): boolean {
-    let save = this.saveService.load() ?? this.saveService.createNewGame();
-    const stage = getPipEggStage(save);
-    if (stage === 'none' || stage === 'hatch-ready' || stage === 'hatched') {
-      return false;
-    }
-    if (save.collections.memoryIds.includes(PIP_EGG_PENDING_GROWTH_MEMORY)) {
-      return false;
-    }
-
-    save = withMemory(save, `memory:pip-egg:activity-${kind}`);
-    save = withMemory(save, PIP_EGG_PENDING_GROWTH_MEMORY);
-    this.saveService.save(save);
-    return true;
-  }
-
-  /**
-   * Session boundaries no longer advance the egg. H1.9 makes growth player-readable: an adventure
-   * marks the egg ready, and the next deliberate inspection in the cottage advances one stage.
-   */
-  public beginSession(): PipEggStage {
-    return this.getStage();
-  }
-
   public inspectEgg(): PipEggStage {
-    let save = this.saveService.load() ?? this.saveService.createNewGame();
+    const save = this.saveService.load();
     const currentStage = getPipEggStage(save);
     if (
-      !save.collections.memoryIds.includes(PIP_EGG_PENDING_GROWTH_MEMORY) ||
+      !save ||
       currentStage === 'none' ||
       currentStage === 'hatch-ready' ||
-      currentStage === 'hatched'
-    ) {
+      currentStage === 'hatched' ||
+      !hasHollowTreeLight(save) ||
+      !save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG]
+    )
       return currentStage;
-    }
 
-    save = withoutMemory(save, PIP_EGG_PENDING_GROWTH_MEMORY);
-
-    if (currentStage === 'found') {
-      save = withMemory(save, PIP_EGG_WARM_MEMORY);
-    } else if (currentStage === 'warm') {
-      save = withMemory(save, PIP_EGG_GLOWING_MEMORY);
-    } else if (currentStage === 'glowing') {
-      save = withMemory(save, PIP_EGG_CRACKING_MEMORY);
-    } else if (currentStage === 'cracking') {
-      save = {
-        ...save,
-        world: {
-          ...save.world,
-          flags: {
-            ...save.world.flags,
-            [PIP_EGG_HATCH_READY_FLAG]: true,
-          },
-        },
-      };
-    }
-
-    const saved = this.saveService.save(save);
-    if (saved.world.flags[PIP_EGG_HATCH_READY_FLAG] === true) {
-      this.events.emit('WORLD_FLAG_CHANGED', { flagId: PIP_EGG_HATCH_READY_FLAG, value: true });
-    }
-    return getPipEggStage(saved);
+    const cleaned = withoutMemory(save, PIP_EGG_PENDING_GROWTH_MEMORY);
+    this.saveService.save({
+      ...cleaned,
+      world: {
+        ...cleaned.world,
+        flags: { ...cleaned.world.flags, [PIP_EGG_HATCH_READY_FLAG]: true },
+      },
+    });
+    this.events.emit('WORLD_FLAG_CHANGED', { flagId: PIP_EGG_HATCH_READY_FLAG, value: true });
+    return 'hatch-ready';
   }
 
   public completeHatch(): boolean {

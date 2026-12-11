@@ -23,7 +23,22 @@ import { getWorldLayerAlignmentManager } from './game/world/WorldLayerAlignmentM
 
 installDynamicImportRecovery();
 patchCoreSceneInteractionHandlers();
+// Include controls mounted outside the canvas shell, such as the portrait title menu.
+const suppressGameContextMenu = (event: Event): void => {
+  if (
+    event.target instanceof Element &&
+    !event.target.closest(
+      'input:not([type]), input[type="text"], input[type="search"], textarea, [contenteditable="true"]',
+    )
+  ) {
+    event.preventDefault();
+  }
+};
+document.addEventListener('contextmenu', suppressGameContextMenu, true);
 const game = new Phaser.Game(gameConfig);
+game.events.once('destroy', () =>
+  document.removeEventListener('contextmenu', suppressGameContextMenu, true),
+);
 const disposeFullscreen = installGlobalFullscreenControl();
 if (disposeFullscreen) game.events.once('destroy', disposeFullscreen);
 const diagnosticsEnabled =

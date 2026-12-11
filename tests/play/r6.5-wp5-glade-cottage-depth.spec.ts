@@ -1,4 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
+import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../src/content/r4EggArc';
+import { FIRST_SPARKLE_POSITION, PIP_POSITION } from '../../src/game/intro/PipIntro';
+import { PIP_EGG_CLUE_SPOTS } from '../../src/game/story/PipEggArc';
+import {
+  clickNamedObject,
+  getDiagnosticSnapshot,
+  setArcadeSpritePosition,
+  waitForNamedObject,
+  waitForScene,
+} from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -110,4 +120,117 @@ test('Hollow Tree Nook is a real usable micro-location and Cottage has tactile h
   expect(current.objects.some(({ name }) => name === 'cottage-furniture:bed-rear')).toBe(true);
   expect(current.objects.some(({ name }) => name === 'cottage-furniture:sofa')).toBe(true);
   expect(current.objects.some(({ name }) => name === 'cottage-furniture:tea-table')).toBe(true);
+});
+
+test('A fresh Pip and egg trail leads through the bridge and Nook and on to Sunbeam', async ({
+  page,
+}) => {
+  const glade = 'MoonflowerGladeScene';
+  const nook = 'HollowTreeNookScene';
+  const player = 'world-player-unicorn';
+  test.setTimeout(90_000);
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  await startScene(page, glade);
+
+  async function nearAndInteract(
+    scene: string,
+    x: number,
+    y: number,
+    label: string,
+    waitsForScene?: string,
+  ) {
+    await setArcadeSpritePosition(page, scene, player, x, y);
+    await expect
+      .poll(
+        async () =>
+          sceneFrom(await snapshot(page), scene).objects.find(
+            ({ name }) => name === 'exploration-interaction-prompt-label',
+          )?.text,
+      )
+      .toBe(label);
+    await page.keyboard.press('KeyE', { delay: 110 });
+    if (waitsForScene) await waitForScene(page, waitsForScene);
+  }
+
+  async function finishPipDialogue(lines: number) {
+    for (let line = 0; line < lines; line += 1) {
+      await waitForNamedObject(page, glade, 'dialogue-production-continue');
+      await clickNamedObject(page, glade, 'dialogue-production-continue');
+    }
+  }
+
+  await setArcadeSpritePosition(page, glade, player, PIP_POSITION.x - 95, PIP_POSITION.y);
+  await finishPipDialogue(3);
+  await nearAndInteract(glade, FIRST_SPARKLE_POSITION.x, FIRST_SPARKLE_POSITION.y, 'Pick up');
+  await nearAndInteract(glade, PIP_POSITION.x - 95, PIP_POSITION.y, 'Talk');
+  await finishPipDialogue(3);
+  for (const clue of PIP_EGG_CLUE_SPOTS) {
+    await waitForNamedObject(page, glade, `pip-trail:${clue.id}`);
+    await nearAndInteract(glade, clue.position.x, clue.position.y + 40, clue.actionLabel);
+  }
+  await nearAndInteract(glade, PIP_POSITION.x - 95, PIP_POSITION.y, 'Talk');
+  await finishPipDialogue(2);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        (flag) =>
+          JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}').world?.flags?.[flag],
+        PIP_STRANGE_EGG_FOUND_FLAG,
+      ),
+    )
+    .toBe(true);
+
+  await nearAndInteract(glade, 2140, 729, 'Inspect the spirals');
+  await expect
+    .poll(
+      async () =>
+        sceneFrom(await snapshot(page), glade).objects.find(
+          ({ name }) => name === 'world-feedback-guidance-text',
+        )?.text,
+    )
+    .toContain('Moonflower Bridge');
+  await nearAndInteract(glade, 1396, 916, 'Listen');
+  await waitForNamedObject(page, glade, 'glade-depth:hollow-tree-open-doorway');
+  await nearAndInteract(glade, 2140, 729, 'Enter Nook', nook);
+
+  async function pushFrom(x: number, y: number, key: string) {
+    await setArcadeSpritePosition(page, nook, player, x, y);
+    await page.keyboard.down(key);
+    try {
+      await page.waitForTimeout(620);
+      const state = await getDiagnosticSnapshot(page);
+      const rider = state.scenes
+        .find(({ key }) => key === nook)
+        ?.objects.find(({ name }) => name === player);
+      if (!rider) throw new Error('The Nook player could not be found.');
+      return rider;
+    } finally {
+      await page.keyboard.up(key);
+    }
+  }
+
+  const corner = await pushFrom(943, 253, 'ArrowUp');
+  expect(Math.hypot((corner.x - 640) / 484, (corner.y - 393) / 257)).toBeLessThanOrEqual(1.04);
+  for (const [x, y, guardY] of [
+    [402, 402, 345],
+    [868, 402, 345],
+    [636, 543, 482],
+  ]) {
+    const rider = await pushFrom(x, y, 'ArrowUp');
+    expect(rider.y).toBeGreaterThan(guardY);
+    expect(rider.y).toBeLessThan(y - 15);
+  }
+  await nearAndInteract(nook, 868, 389, 'Reach for the glow');
+  await expect
+    .poll(
+      async () =>
+        sceneFrom(await snapshot(page), nook).objects.find(
+          ({ name }) => name === 'world-feedback-guidance-text',
+        )?.text,
+      { timeout: 7000 },
+    )
+    .toContain('Sunbeam Village');
+  await nearAndInteract(nook, 640, 585, 'Go outside', glade);
+  await waitForNamedObject(page, glade, 'world-feedback-guidance-text');
 });

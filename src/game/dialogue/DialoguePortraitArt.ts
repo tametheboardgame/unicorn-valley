@@ -8,6 +8,7 @@ const LEGACY_HEAD_BOUNDS = {
   resident: { x: 102, y: 8, size: 91 },
   core: { x: 79, y: -4, size: 92 },
   pip: { x: 36, y: -4, size: 110 },
+  luma: { x: -9, y: -26, size: 217 },
 } as const;
 
 export function fitDialoguePortrait(

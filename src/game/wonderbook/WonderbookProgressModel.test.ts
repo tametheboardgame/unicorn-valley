@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { PETAL_PARADE_RACE_ID, SHORELINE_SURGE_RACE_ID } from '../../content/r65RaceExpansion';
 import {
   CORAL_BEACHCOMBING_ACTIVITY_ID,
   MAPLE_BAKING_ACTIVITY_ID,
   SUNSHINE_SPRINKLE_CAKE_DISCOVERY_ID,
   TIDEPOOL_STAR_NOTEBOOK_DISCOVERY_ID,
 } from '../../content/r65RepeatableActivities';
-import { PETAL_PARADE_RACE_ID, SHORELINE_SURGE_RACE_ID } from '../../content/r65RaceExpansion';
 import { getRiderTrailKey, RACE_HUB_CUPS } from '../racing/RaceHubCups';
 import { recordCupTrail } from '../racing/RainbowCupPoints';
 import { createDefaultSave } from '../save/createDefaultSave';
@@ -102,6 +102,7 @@ describe('WonderbookProgressModel', () => {
       'goal:ribbon-journey',
       'goal:curiosity-cabinet',
       'goal:grand-final-express',
+      'goal:valley-lights',
     ]);
     expect(goals.find(({ id }) => id === 'goal:friendship-garden')).toMatchObject({
       current: 4,

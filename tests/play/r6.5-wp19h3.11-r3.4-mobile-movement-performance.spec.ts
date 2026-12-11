@@ -34,7 +34,7 @@ interface BrowserDiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
   performance(): FramePerformanceSnapshot;
   resetPerformance(): void;
-  arcadeSpriteVelocity(sceneKey: string, objectName: string): { x: number; y: number };
+  arcadeSpriteMotion(sceneKey: string, objectName: string): { x: number; speed: number } | null;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
 
@@ -50,7 +50,7 @@ interface MovementMeasurement {
 
 const SCENE_KEY = 'MoonflowerGladeScene';
 const PLAYER_NAME = 'world-player-unicorn';
-const START_X = 1600;
+const START_X = 2050;
 const START_Y = 900;
 // With only 12 frames, the nearest-rank p95 is the maximum, not a stable tail sample.
 // Sixty frames distinguish sustained poor timing from a single CI scheduling stall;
@@ -184,18 +184,10 @@ async function setPlayerStart(page: Page): Promise<void> {
   await page.waitForTimeout(80);
 }
 
-async function playerPosition(page: Page): Promise<Point> {
-  const snapshot = await getSnapshot(page);
-  const player = snapshot.scenes
-    .find((scene) => scene.key === SCENE_KEY)
-    ?.objects.find((object) => object.name === PLAYER_NAME);
-  if (!player) {
-    throw new Error('Moonflower Glade player is unavailable.');
-  }
-  return { x: player.x, y: player.y };
-}
-
-async function sceneHealth(page: Page): Promise<DiagnosticSceneHealth> {
+async function sceneHealthAtStart(page: Page): Promise<DiagnosticSceneHealth> {
+  // Compare the same part of the map so nearby interaction prompts do not count as leaks.
+  await setPlayerStart(page);
+  await page.waitForTimeout(400);
   const snapshot = await getSnapshot(page);
   const health = snapshot.health.scenes.find((scene) => scene.key === SCENE_KEY);
   if (!health) {
@@ -243,18 +235,19 @@ async function movementControlPoints(
   gallop: boolean,
 ): Promise<Point[]> {
   const phone = projectName.includes('mobile-touch');
-  const right = phone
-    ? await browserPointForDomControl(page, '.mobile-touch-right')
-    : await browserPointForCanvasObject(page, 'touch-movement-right');
+  // The western path ends at the closed Garden Gate, away from the automatic Village exit.
+  const left = phone
+    ? await browserPointForDomControl(page, '.mobile-touch-left')
+    : await browserPointForCanvasObject(page, 'touch-movement-left');
 
   if (!gallop) {
-    return [right];
+    return [left];
   }
 
   const gallopPoint = phone
     ? await browserPointForDomControl(page, '.mobile-touch-gallop')
     : await browserPointForCanvasObject(page, 'touch-movement-gallop');
-  return [right, gallopPoint];
+  return [left, gallopPoint];
 }
 
 async function measureMovement(
@@ -264,17 +257,8 @@ async function measureMovement(
   gallop: boolean,
 ): Promise<MovementMeasurement> {
   await setPlayerStart(page);
-  const before = await playerPosition(page);
   const points = await movementControlPoints(page, projectName, gallop);
-
-  await page.evaluate(() => {
-    const api = (
-      window as typeof window & {
-        __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
-      }
-    ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    api?.resetPerformance();
-  });
+  const targetSpeed = gallop ? GALLOP_SPEED_TARGET : WALK_SPEED_TARGET;
 
   const touchPoints = points.map((point, index) => ({
     x: point.x,
@@ -288,31 +272,31 @@ async function measureMovement(
   let touchReleased = false;
 
   try {
-    // Under loaded CI runners the synthetic touch can be queued for several frames before the
-    // game consumes it. Synchronise the timed sample to observed movement rather than measuring
-    // runner/input latency as if it were player movement performance.
-    await page.waitForFunction(
-      ({ sceneKey, objectName, startX, startY }) => {
+    // Sample real travel and Arcade body speed in the same frame so a delayed runner
+    // cannot read a different movement state between settling and measuring.
+    const settledSpeed = await page.waitForFunction(
+      ({ sceneKey, objectName, startX, minimumSpeed }) => {
         const api = (
           window as typeof window & {
             __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
           }
         ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        const player = api
-          ?.snapshot()
-          .scenes.find((scene) => scene.key === sceneKey)
-          ?.objects.find((object) => object.name === objectName);
-        return player ? Math.hypot(player.x - startX, player.y - startY) >= 8 : false;
+        const player = api?.arcadeSpriteMotion(sceneKey, objectName);
+        return player && startX - player.x >= 8 && player.speed >= minimumSpeed ? player.speed : 0;
       },
       {
         sceneKey: SCENE_KEY,
         objectName: PLAYER_NAME,
-        startX: before.x,
-        startY: before.y,
+        startX: START_X,
+        minimumSpeed: targetSpeed * SETTLED_SPEED_FRACTION,
       },
-      { timeout: 3_000 },
+      { timeout: 4_000 },
     );
 
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    touchReleased = true;
+
+    // Gather 60 game frames after release so queued input does not skew the frame timings.
     await page.evaluate(() => {
       const api = (
         window as typeof window & {
@@ -321,49 +305,8 @@ async function measureMovement(
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
       api?.resetPerformance();
     });
-
-    // Wait for the live Arcade body to reach a healthy movement speed, then release the touch
-    // immediately. This validates the actual movement response without allowing a stalled CI runner
-    // to keep the unicorn moving long enough to leave the scene.
-    const targetSpeed = gallop ? GALLOP_SPEED_TARGET : WALK_SPEED_TARGET;
-    const minimumSpeed = targetSpeed * SETTLED_SPEED_FRACTION;
-    await page.waitForFunction(
-      ({ sceneKey, objectName, minimum }) => {
-        const api = (
-          window as typeof window & {
-            __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
-          }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        if (!api) {
-          return false;
-        }
-        const velocity = api.arcadeSpriteVelocity(sceneKey, objectName);
-        return Math.hypot(velocity.x, velocity.y) >= minimum;
-      },
-      { sceneKey: SCENE_KEY, objectName: PLAYER_NAME, minimum: minimumSpeed },
-      { timeout: 4_000 },
-    );
-
-    const velocity = await page.evaluate(
-      ({ sceneKey, objectName }) => {
-        const api = (
-          window as typeof window & {
-            __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
-          }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        if (!api) {
-          throw new Error('Browser diagnostics are unavailable.');
-        }
-        return api.arcadeSpriteVelocity(sceneKey, objectName);
-      },
-      { sceneKey: SCENE_KEY, objectName: PLAYER_NAME },
-    );
-
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    touchReleased = true;
-
-    // Frame performance is independent of how long movement input stays held. Gather 60 actual game frames after release: the p95 must describe sustained tail
-    // performance, not the single worst frame of a tiny sample. Worst-frame guard remains.
+    const speed = await settledSpeed.jsonValue();
+    await settledSpeed.dispose();
     await page.waitForFunction(
       (requiredSamples) => {
         const api = (
@@ -390,7 +333,7 @@ async function measureMovement(
     });
 
     return {
-      speed: Math.hypot(velocity.x, velocity.y),
+      speed,
       performance,
     };
   } finally {
@@ -437,11 +380,10 @@ test('R3.4 phone/tablet walking and Gallop stay consistent under slower frame ti
       const cdp = await context.newCDPSession(page);
 
       await loadGlade(page);
-      const normalHealthBefore = await sceneHealth(page);
+      const normalHealthBefore = await sceneHealthAtStart(page);
       const normalWalk = await measureMovement(page, cdp, profile.name, false);
       const normalGallop = await measureMovement(page, cdp, profile.name, true);
-      await page.waitForTimeout(400);
-      const normalHealthAfter = await sceneHealth(page);
+      const normalHealthAfter = await sceneHealthAtStart(page);
 
       expect(normalWalk.speed, `${profile.name} normal walk speed`).toBeGreaterThanOrEqual(
         WALK_SPEED_TARGET * SETTLED_SPEED_FRACTION,
@@ -464,11 +406,10 @@ test('R3.4 phone/tablet walking and Gallop stay consistent under slower frame ti
 
       await installThirtyFpsFrameConstraint(page);
       await loadGlade(page);
-      const constrainedHealthBefore = await sceneHealth(page);
+      const constrainedHealthBefore = await sceneHealthAtStart(page);
       const constrainedWalk = await measureMovement(page, cdp, profile.name, false);
       const constrainedGallop = await measureMovement(page, cdp, profile.name, true);
-      await page.waitForTimeout(400);
-      const constrainedHealthAfter = await sceneHealth(page);
+      const constrainedHealthAfter = await sceneHealthAtStart(page);
 
       expect(
         constrainedWalk.speed,

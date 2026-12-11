@@ -62,6 +62,7 @@ export interface CrystalariumPortraitPresentation {
   state: CrystalariumPotionState;
   selected: number | null;
   message: string;
+  grottoOpened?: boolean;
   quiet: boolean;
   globallyMuted: boolean;
   washArmed: boolean;
@@ -399,7 +400,13 @@ export class CrystalariumPortraitView {
     header.append(
       intro,
       this.button(view.guide ? 'Skip guide' : 'Help', this.actions.guide, 'quiet', false, 'guide'),
-      this.button('Leave', this.actions.exit, 'quiet', false, 'exit'),
+      this.button(
+        view.grottoOpened ? 'Back to Brook' : 'Leave',
+        this.actions.exit,
+        'quiet',
+        false,
+        'exit',
+      ),
     );
     const potionHud = makeElement('section', 'crystalarium-portrait-potion');
     potionHud.setAttribute('aria-label', 'Growth Potion reservoir');

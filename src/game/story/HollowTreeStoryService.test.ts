@@ -49,11 +49,11 @@ describe('Hollow Tree story service', () => {
 
     expect(story.listenAtBridge()).toBe(true);
     expect(quests.getProgress(PIP_HOLLOW_TREE_QUEST_ID).currentStepId).toBe(
-      getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 3),
+      getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 5),
     );
 
-    expect(story.inspectTree().state).toBe('enter-nook');
     expect(saveService.load()?.world.flags[HOLLOW_TREE_NOOK_OPEN_FLAG]).toBe(true);
+    expect(story.inspectTree().state).toBe('enter-nook');
     expect(quests.getProgress(PIP_HOLLOW_TREE_QUEST_ID).currentStepId).toBe(
       getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 5),
     );

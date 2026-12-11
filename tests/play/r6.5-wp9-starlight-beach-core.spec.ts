@@ -199,6 +199,8 @@ test('Starlight Beach boots as a playable first-class exploration region', async
 test('Beach residents, closed transport and optional ferry advance ticket persist correctly', async ({
   page,
 }) => {
+  // The journey verifies two residents, the ticket transaction and a full reload.
+  test.setTimeout(75_000);
   const beach = 'StarlightBeachScene';
   const save = createDefaultSave();
   save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 12;
@@ -829,28 +831,28 @@ for (const event of [
     await waitForNamedObject(page, race, 'surf-wave-surface');
     await waitForNamedObject(page, race, 'surf-trick-target');
     await waitForBeachRaceState(page, 'raceStarted', 30_000);
-    const before = (await objects(race)).find(({ name }) => name === 'surf-wave-foam:first');
-    expect(before).toBeDefined();
+    const surfMotion = async () => {
+      const current = await objects(race);
+      const buoy = current.find(({ name }) => name === 'surf-start-buoy');
+      const foam = current.find(({ name }) => name === 'surf-wave-foam:first');
+      if (!buoy || !foam) throw new Error('Missing surf start buoy or surface foam.');
+      return { buoyY: buoy.y, foamX: foam.x };
+    };
+    // The fixed buoy rises and falls with the swell. The foam drifts with the water
+    // and can stay near the same crest height even as the surface rolls underneath.
+    const before = await surfMotion();
     await expect
       .poll(
-        async () =>
-          Math.abs(
-            ((await objects(race)).find(({ name }) => name === 'surf-wave-foam:first')?.y ?? 0) -
-              (before?.y ?? 0),
-          ),
+        async () => {
+          const current = await surfMotion();
+          return {
+            swell: Math.abs(current.buoyY - before.buoyY) > 12,
+            drift: Math.abs(current.foamX - before.foamX) > 10,
+          };
+        },
         { timeout: 12_000, intervals: [200, 400] },
       )
-      .toBeGreaterThan(12);
-    await expect
-      .poll(
-        async () =>
-          Math.abs(
-            ((await objects(race)).find(({ name }) => name === 'surf-wave-foam:first')?.x ?? 0) -
-              (before?.x ?? 0),
-          ),
-        { timeout: 12_000 },
-      )
-      .toBeGreaterThan(10);
+      .toEqual({ swell: true, drift: true });
     const start = (await objects(race)).find(({ name }) => name === 'race-player-unicorn');
     expect(start).toBeDefined();
     await page.keyboard.down('ArrowRight');

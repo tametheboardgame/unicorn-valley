@@ -41,7 +41,12 @@ import {
   WOODS_CUP_LAYOUT,
   WOODS_CUP_PATH,
 } from '../../src/game/world/WhisperingWoodsMap';
-import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
+import {
+  clickNamedObject,
+  openDiagnostics,
+  waitForNamedObject,
+  waitForReadySceneSnapshot,
+} from '../support/browserDiagnostics';
 
 const PETAL_PARADE_RACE_ID = 'race-course:rainbow-meadow-petal-parade';
 const MOONCAP_TRAIL_RACE_ID = 'race-course:whispering-woods-mooncap-trail';
@@ -78,6 +83,7 @@ interface BrowserDiagnosticsApi {
   startScene(sceneKey: string, data?: object): void;
   selectRaceCourse(courseId: string): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
+  arcadeSpriteMotion(sceneKey: string, objectName: string): { y: number } | null;
 }
 
 async function waitForDiagnostics(page: Page): Promise<void> {
@@ -178,19 +184,17 @@ async function sceneSnapshot(page: Page, sceneKey: string): Promise<DiagnosticSc
 
 test('WP12 exposes coherent regional race and Cup entry points', async ({ page }) => {
   await waitForDiagnostics(page);
+  await waitForScene(page, 'TitleScene');
 
   await startScene(page, 'RainbowRunEntryScene');
-  await page.waitForFunction(() => {
-    const diagnostics = (
-      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-    ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    const hub = diagnostics?.snapshot().scenes.find(({ key }) => key === 'RainbowRunEntryScene');
-    return hub?.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade');
-  });
-  const hub = await sceneSnapshot(page, 'RainbowRunEntryScene');
+  const hub = await waitForReadySceneSnapshot(
+    page,
+    'RainbowRunEntryScene',
+    'r6.5-wp12-race-entry:petal-parade',
+  );
   expect(hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade')).toBe(true);
 
-  await startScene(page, WOODS);
+  await openDiagnostics(page, '/?scene=woods&diagnostics=1');
   await waitForNamedObject(page, WOODS, 'woods-cup-door:sign');
   const { objects: woodsObjects } = await sceneSnapshot(page, WOODS);
   const sign = woodsObjects.find(({ name }) => name === 'woods-cup-door:sign');
@@ -209,18 +213,30 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   await movePlayer(page, WOODS, junction.x, junction.y);
   await page.keyboard.down('ArrowUp');
   try {
-    await expect
-      .poll(
-        async () =>
-          (await sceneSnapshot(page, WOODS)).objects.find(
-            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
-          )?.text,
-        { intervals: [75] },
-      )
-      .toBe(WOODS_CUP_HUB_TITLE);
+    // Read only the player while walking. Serialising the Woods scene on every poll
+    // can compete with simulation on a loaded browser runner.
+    await page.waitForFunction(
+      ({ sceneKey, arrivalY }) => {
+        const diagnostics = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const player = diagnostics?.arcadeSpriteMotion(sceneKey, 'world-player-unicorn');
+        return Boolean(player && player.y <= arrivalY);
+      },
+      { sceneKey: WOODS, arrivalY: WOODS_CUP_DOOR.returnPoint.y },
+      { polling: 150, timeout: 18_000 },
+    );
   } finally {
     await page.keyboard.up('ArrowUp');
   }
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, WOODS)).objects.find(
+          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+        )?.text,
+    )
+    .toBe(WOODS_CUP_HUB_TITLE);
   await page.keyboard.press('Enter', { delay: 90 });
   await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
@@ -366,12 +382,15 @@ test('the whole cast keeps the same full-size racing frames across side-on cours
     }
     const snapshot = await sceneSnapshot(page, 'RaceScene');
     expectFullSize(snapshot, 4, name);
-    if (name === 'Shoreline Surge' || name === 'Star Dunes Dash') {
+    if (!surf) {
       const track = snapshot.objects.find(({ name }) => name === 'race-land-track');
-      expect(track?.displayHeight).toBe(138);
+      if (!track) throw new Error(`Missing land track for ${name}`);
+      expect(track.displayHeight).toBe(138);
       for (const { id } of RAINBOW_RUN_NPC_RACERS) {
         const shadow = snapshot.objects.find(({ name }) => name === `race-ground-shadow:${id}`);
-        expect(shadow?.visible).toBe(true);
+        expect(shadow?.visible, `${name} / ${id}`).toBe(true);
+        expect(shadow?.y, `${name} / ${id}`).toBeGreaterThan(track.y - 69);
+        expect(shadow?.y, `${name} / ${id}`).toBeLessThan(track.y + 69);
       }
     }
   }

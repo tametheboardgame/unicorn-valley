@@ -5,27 +5,22 @@ import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
-import { selectInteractionTarget } from '../interaction/InteractionTargeting';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { InteractionPrompt } from '../ui/InteractionPrompt';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import type { CollisionRectangle } from '../world/MapTraversal';
 
 export interface MicroLocationRuntimeOptions {
   playerTextureKey: string;
   worldBounds: { x: number; y: number; width: number; height: number };
   playerSpawn?: { x: number; y: number };
-  feedback?: {
-    y?: number;
-    color?: string;
-    backgroundColor?: string;
-    depth?: number;
-    durationMs?: number;
-  };
+  walkableEllipse?: { x: number; y: number; radiusX: number; radiusY: number };
   colliders?: readonly CollisionRectangle[];
 }
 
@@ -34,11 +29,6 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
   private player: PlayerEntity | null = null;
-  private interactionPrompt: InteractionPrompt | null = null;
-  private feedback: Phaser.GameObjects.Text | null = null;
-  private feedbackTimer: Phaser.Time.TimerEvent | null = null;
-  private feedbackDurationMs = 4000;
-
   public preload(): void {
     preloadPaintedUnicornArt(this);
   }
@@ -81,26 +71,44 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
     ) {
       this.touchMovementPad = new TouchMovementPad(this, this.pointerInput);
     }
-    this.interactionPrompt = new InteractionPrompt(this, this.pointerInput);
+    getSceneInteractionRegistry(this).replaceOwnerTargets(
+      'local-interactions',
+      this.getMicroLocationInteractions().map((target) => ({
+        ...target,
+        result: {
+          type: 'callback',
+          activate: () => this.activateMicroLocationInteraction(target.id),
+        },
+      })),
+    );
 
-    const feedback = options.feedback ?? {};
-    this.feedbackDurationMs = feedback.durationMs ?? 4000;
-    this.feedback = this.add
-      .text(GAME_WIDTH / 2, feedback.y ?? 116, '', {
-        color: feedback.color ?? '#4d4a68',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 760 },
-        backgroundColor: feedback.backgroundColor ?? '#fff9eaf2',
-        padding: { x: 16, y: 9 },
-      })
-      .setOrigin(0.5)
-      .setDepth(feedback.depth ?? 80)
-      .setVisible(false);
+    const ellipse = options.walkableEllipse;
+    const constrainToFloor = () => {
+      const body = this.player?.sprite.body as Phaser.Physics.Arcade.Body | undefined;
+      if (!ellipse || !body) return;
+      const dx = body.center.x - ellipse.x;
+      const dy = body.center.y - ellipse.y;
+      const distance = Math.hypot(dx / ellipse.radiusX, dy / ellipse.radiusY);
+      if (distance <= 1) return;
 
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.destroyMicroLocationRuntime());
+      const x = dx / distance;
+      const y = dy / distance;
+      const normalX = x / ellipse.radiusX ** 2;
+      const normalY = y / ellipse.radiusY ** 2;
+      const velocityX = body.velocity.x;
+      const velocityY = body.velocity.y;
+      const outward =
+        Math.max(0, velocityX * normalX + velocityY * normalY) / (normalX ** 2 + normalY ** 2);
+      body.position.x += x - dx;
+      body.position.y += y - dy;
+      body.updateCenter();
+      body.setVelocity(velocityX - outward * normalX, velocityY - outward * normalY);
+    };
+    if (ellipse) this.physics.world.on(Phaser.Physics.Arcade.Events.WORLD_STEP, constrainToFloor);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.physics.world?.off(Phaser.Physics.Arcade.Events.WORLD_STEP, constrainToFloor);
+      this.destroyMicroLocationRuntime();
+    });
   }
 
   public update(time: number): void {
@@ -108,6 +116,10 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
       return;
     }
     this.inputController.update();
+    if (isInteractionModalActive(this)) {
+      this.player.sprite.setVelocity(0, 0);
+      return;
+    }
     if (this.inputController.justPressed('BACK')) {
       this.leaveMicroLocation();
       return;
@@ -122,24 +134,10 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
       ),
     );
     this.player.updatePresentation(time);
-
-    const active = selectInteractionTarget(
-      { x: this.player.sprite.x, y: this.player.sprite.y },
-      this.getMicroLocationInteractions(),
-    );
-    this.interactionPrompt?.setTarget(active);
-    if (this.inputController.justPressed('INTERACT') && active) {
-      this.activateMicroLocationInteraction(active.id);
-    }
   }
 
   protected showMicroLocationFeedback(message: string): void {
-    this.feedbackTimer?.destroy();
-    this.feedback?.setText(message).setVisible(true);
-    this.feedbackTimer = this.time.delayedCall(this.feedbackDurationMs, () => {
-      this.feedback?.setVisible(false);
-      this.feedbackTimer = null;
-    });
+    getWorldFeedbackPresenter(this).showGuidance(message);
   }
 
   protected abstract getMicroLocationInteractions(): readonly InteractionTarget[];
@@ -149,18 +147,13 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
   protected onMicroLocationShutdown(): void {}
 
   private destroyMicroLocationRuntime(): void {
-    this.feedbackTimer?.destroy();
-    this.feedbackTimer = null;
     this.touchMovementPad?.destroy();
     this.touchMovementPad = null;
     this.inputController?.destroy();
     this.inputController = null;
     this.pointerInput = null;
-    this.interactionPrompt?.destroy();
-    this.interactionPrompt = null;
     this.player?.destroy();
     this.player = null;
-    this.feedback = null;
     this.onMicroLocationShutdown();
   }
 }

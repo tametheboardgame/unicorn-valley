@@ -10,11 +10,9 @@ import type {
 import { characterRegistry, dialogueRegistry } from '../../content/registries';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
-import type { SupportingResidentDefinition } from '../population/AmbientPopulationTypes';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { preemptTransientFeedbackForDialogue } from '../ui/TransientFeedbackCoordinator';
 import { DialogueCard } from './DialogueCard';
-import { fitDialoguePortrait } from './DialoguePortraitArt';
 import { DialogueSession } from './DialogueSession';
 import { applyDialogueEffects } from './applyDialogueEffects';
 
@@ -41,18 +39,6 @@ interface ActiveConversation {
   supportingPortrait: Phaser.GameObjects.Sprite | null;
   supportingPortraitRequestId: number;
   speakerNameOverride?: string;
-}
-
-function latestVisibleNamedObject<T extends Phaser.GameObjects.GameObject & { visible: boolean }>(
-  scene: Phaser.Scene,
-  name: string,
-  matchesType: (object: Phaser.GameObjects.GameObject) => object is T,
-): T | null {
-  const matches = scene.children.list.filter(
-    (object): object is T =>
-      object.name === name && object.active && matchesType(object) && object.visible,
-  );
-  return matches.at(-1) ?? null;
 }
 
 /** Canonical, scene-independent owner for ordinary in-world conversations. */
@@ -165,10 +151,18 @@ export class WorldConversationPresenter {
       speakerNameOverride,
     };
     active.keyHandler = (event) => {
-      if (event.repeat || !['Escape', 'Enter', 'Space', 'KeyE'].includes(event.code)) return;
+      if (event.repeat) return;
+      const node = active.session.getCurrentNode();
+      const choice =
+        node?.type === 'choice' && /^[1-9]$/.test(event.key)
+          ? node.choices[Number(event.key) - 1]
+          : undefined;
+      if (!choice && !['Escape', 'Enter', 'Space', 'KeyE'].includes(event.code)) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      event.code === 'Escape' ? this.close(false) : this.advance();
+      if (choice) this.choose(choice);
+      else if (event.code === 'Escape') this.close(false);
+      else this.advance();
     };
     globalThis.addEventListener?.('keydown', active.keyHandler, true);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -233,68 +227,20 @@ export class WorldConversationPresenter {
     active.supportingPortrait = null;
     const requestId = ++active.supportingPortraitRequestId;
 
-    void Promise.all([
-      import('../population/R6SupportingResidentContent'),
-      import('../population/SupportingResidentArt'),
-    ])
-      .then(
-        ([
-          { R6_SUPPORTING_RESIDENTS },
-          { createSupportingResidentRoleSprite, createSupportingResidentSprite },
-        ]) => {
-          if (
-            this.active !== active ||
-            active.closing ||
-            requestId !== active.supportingPortraitRequestId
-          ) {
-            return;
-          }
+    void import('./SupportingDialoguePortrait')
+      .then(({ createSupportingDialoguePortrait }) => {
+        if (
+          this.active !== active ||
+          active.closing ||
+          requestId !== active.supportingPortraitRequestId
+        ) {
+          return;
+        }
 
-          const residents: readonly SupportingResidentDefinition[] = R6_SUPPORTING_RESIDENTS;
-          const resident = residents.find(
-            (candidate) => candidate.id === speakerId || candidate.characterId === speakerId,
-          );
-          if (!resident) {
-            return;
-          }
-
-          // MoonflowerGladeScene keeps a dormant scene-owned DialogueCard for its old local
-          // conversation route, while WorldConversationPresenter creates the active card. Selecting
-          // the first object by name could therefore attach resident art to the hidden card and leave
-          // the visible card showing its initial. Always resolve the newest visible frame/fallback.
-          const frame = latestVisibleNamedObject(
-            active.scene,
-            'dialogue-production-portrait-frame',
-            (object): object is Phaser.GameObjects.Arc => object instanceof Phaser.GameObjects.Arc,
-          );
-          const fallback = latestVisibleNamedObject(
-            active.scene,
-            'dialogue-production-portrait-fallback',
-            (object): object is Phaser.GameObjects.Text =>
-              object instanceof Phaser.GameObjects.Text,
-          );
-          if (!frame) {
-            return;
-          }
-
-          fallback?.setVisible(false);
-          const sprite = (
-            resident.id === 'resident:cinnamon'
-              ? createSupportingResidentRoleSprite(active.scene, resident, 'baker')
-              : resident.id === 'resident:quill'
-                ? createSupportingResidentRoleSprite(active.scene, resident, 'monocle')
-                : createSupportingResidentSprite(active.scene, resident)
-          )
-            .setName(`dialogue-production-portrait-${resident.id}`)
-            .setScrollFactor(0)
-            .setDepth(130);
-          fitDialoguePortrait(sprite, frame, 'resident');
-          sprite.setVisible(true);
-          active.supportingPortrait = sprite;
-        },
-      )
+        active.supportingPortrait = createSupportingDialoguePortrait(active.scene, speakerId);
+      })
       .catch(() => {
-        // DialogueCard's readable initial fallback remains if optional resident art cannot load.
+        // DialogueCard's readable initial fallback remains if optional art cannot load.
       });
   }
 

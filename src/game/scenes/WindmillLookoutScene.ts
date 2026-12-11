@@ -6,7 +6,7 @@ import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
-import { selectInteractionTarget } from '../interaction/InteractionTargeting';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
@@ -14,7 +14,7 @@ import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRende
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { MeadowWindmillStoryService } from '../story/MeadowWindmillStoryService';
-import { InteractionPrompt } from '../ui/InteractionPrompt';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { setRainbowMeadowPlayerSpawn } from '../world/RainbowMeadowMap';
 
 const PLAYER_TEXTURE_KEY = 'player-unicorn-windmill-lookout';
@@ -25,10 +25,6 @@ export class WindmillLookoutScene extends Phaser.Scene {
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
   private player: PlayerEntity | null = null;
-  private interactionPrompt: InteractionPrompt | null = null;
-  private activeInteraction: InteractionTarget | null = null;
-  private feedback: Phaser.GameObjects.Text | null = null;
-  private feedbackTimer: Phaser.Time.TimerEvent | null = null;
   private story: MeadowWindmillStoryService | null = null;
 
   public constructor() {
@@ -64,36 +60,21 @@ export class WindmillLookoutScene extends Phaser.Scene {
     ) {
       this.touchMovementPad = new TouchMovementPad(this, this.pointerInput);
     }
-    this.interactionPrompt = new InteractionPrompt(this, this.pointerInput);
-    this.feedback = this.add
-      .text(GAME_WIDTH / 2, 122, '', {
-        color: '#4d4a68',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 760 },
-        backgroundColor: '#fff9eaf2',
-        padding: { x: 16, y: 9 },
-      })
-      .setOrigin(0.5)
-      .setDepth(80)
-      .setVisible(false);
-
+    getSceneInteractionRegistry(this).replaceOwnerTargets(
+      'local-interactions',
+      this.interactions().map((target) => ({
+        ...target,
+        result: { type: 'callback', activate: () => this.activate(target.id) },
+      })),
+    );
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.feedbackTimer?.destroy();
-      this.feedbackTimer = null;
       this.touchMovementPad?.destroy();
       this.touchMovementPad = null;
       this.inputController?.destroy();
       this.inputController = null;
       this.pointerInput = null;
-      this.interactionPrompt?.destroy();
-      this.interactionPrompt = null;
       this.player?.destroy();
       this.player = null;
-      this.activeInteraction = null;
-      this.feedback = null;
       this.story = null;
     });
   }
@@ -116,15 +97,6 @@ export class WindmillLookoutScene extends Phaser.Scene {
     );
     this.player.applyMovement(movement);
     this.player.updatePresentation(time);
-
-    this.activeInteraction = selectInteractionTarget(
-      { x: this.player.sprite.x, y: this.player.sprite.y },
-      this.interactions(),
-    );
-    this.interactionPrompt?.setTarget(this.activeInteraction);
-    if (this.inputController.justPressed('INTERACT') && this.activeInteraction) {
-      this.activate(this.activeInteraction.id);
-    }
   }
 
   private interactions(): readonly InteractionTarget[] {
@@ -201,12 +173,7 @@ export class WindmillLookoutScene extends Phaser.Scene {
   }
 
   private showFeedback(message: string): void {
-    this.feedbackTimer?.destroy();
-    this.feedback?.setText(message).setVisible(true);
-    this.feedbackTimer = this.time.delayedCall(4000, () => {
-      this.feedback?.setVisible(false);
-      this.feedbackTimer = null;
-    });
+    getWorldFeedbackPresenter(this).showGuidance(message);
   }
 
   private createEnvironment(): void {

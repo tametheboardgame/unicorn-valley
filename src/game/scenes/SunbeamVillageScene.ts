@@ -1,26 +1,33 @@
 import Phaser from 'phaser';
-import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
 import { GAME_WIDTH } from '../config/gameConstants';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { registerSunbeamVillageInteractions } from '../interaction/SunbeamVillageInteractions';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
-import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
+import type { SaveGame } from '../save/saveSchema';
+import { getValleyLightsEggClue } from '../story/PipEggArc';
+import { resolvePipPresence } from '../world/CoreNpcPresenceService';
 import { isWillowGardenPlanted } from '../story/WillowMoonflowersStory';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { createSunbeamVillageProductionPresentation } from '../visual/EnvironmentProductionPresentationManager';
-import { SUNBEAM_VILLAGE_LOCATION_ID, SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
+import { preloadPaintedPipArt } from '../visual/PipSpriteAsset';
 import {
   resolveSunbeamShopRoofAnchor,
   SUNBEAM_VILLAGE_LAYERS,
   SUNBEAM_VILLAGE_LAYOUT,
 } from '../world/SunbeamVillageLayout';
+import { SUNBEAM_VILLAGE_LOCATION_ID, SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
 import { worldDepthForY } from '../world/WorldDepth';
 
 const COLLISION_TEXTURE_KEY = 'village-collision-pixel';
@@ -39,6 +46,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    preloadPaintedPipArt(this);
   }
 
   public create(): void {
@@ -86,6 +94,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
 
     this.createHud();
     registerSunbeamVillageInteractions(this);
+    void this.createPipStoryHandoff(save);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.touchMovementPad?.destroy();
@@ -97,6 +106,48 @@ export class SunbeamVillageScene extends Phaser.Scene {
       this.player = null;
       this.collisionGroup = null;
     });
+  }
+
+  private async createPipStoryHandoff(save: SaveGame): Promise<void> {
+    if (resolvePipPresence(save).area !== 'sunbeam-village') return;
+
+    let active = true;
+    const cancel = () => {
+      active = false;
+    };
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, cancel);
+    const art = await import('../visual/CoreNpcProductionArt').catch(() => null);
+    this.events.off(Phaser.Scenes.Events.SHUTDOWN, cancel);
+    if (!art || !active) return;
+
+    const approach = SUNBEAM_VILLAGE_LAYOUT.entrances.moonflowerGlade.approach;
+    const position = { x: approach.x + 135, y: approach.y - 32 };
+    const pip = art
+      .createCoreNpcSprite(this, 'pip', position.x, position.y, 'world', 'happy')
+      .setDisplaySize(92, 74)
+      .setDepth(worldDepthForY(position.y));
+    followUnicornNameTag(pip, 'Pip', 0xffd58f);
+    getSceneInteractionRegistry(this).replaceOwnerTargets('sunbeam-pip-lights', [
+      {
+        id: 'interaction:sunbeam-pip-lights',
+        label: 'Pip',
+        actionLabel: 'Talk',
+        actionKind: 'talk',
+        position,
+        interactionRadius: 116,
+        priority: 24,
+        directArea: { width: 108, height: 90, offsetY: -26 },
+        result: {
+          type: 'callback',
+          activate: () => {
+            const message = getValleyLightsEggClue(getBrowserSaveService().load());
+            if (message) {
+              getWorldConversationPresenter().startShort(this, 'character:pip', 'Pip', message);
+            }
+          },
+        },
+      },
+    ]);
   }
 
   public update(time: number): void {

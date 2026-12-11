@@ -196,7 +196,8 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
   route('Rainbow Meadow', 'RainbowMeadowScene', 390, 1050, 740, 1050, true),
   route('Crystal Brook', 'CrystalBrookScene', 470, 1160, 820, 1240, true),
   route('Whispering Woods', 'WhisperingWoodsScene', 500, 1090, 850, 1090, true),
-  route('Starlight Beach', 'StarlightBeachScene', 500, 1140, 850, 1140, true),
+  // Stay on the western boardwalk, clear of Coral's moving interaction at Shell Cove.
+  route('Starlight Beach', 'StarlightBeachScene', 660, 1140, 360, 1140, true),
   route('Rainbow Run plaza', 'RainbowRunEntryScene', 1450, 1110, 1800, 1110, true),
   route('Crystal Cup plaza', 'CrystalCupEntryScene', 900, 840, 550, 840, true),
   route('Woods Cup hub', 'WoodsCupEntryScene', 210, 535, 520, 535, true),

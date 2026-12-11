@@ -1,12 +1,27 @@
 import { expect, test, type Page } from '@playwright/test';
+import {
+  LUMA_COMPANION_HATCHED_FLAG,
+  PIP_STRANGE_EGG_FOUND_FLAG,
+} from '../../src/content/r4EggArc';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { LUMA_STAYS_HOME_FLAG } from '../../src/game/story/LumaCompanionState';
+import {
+  COTTAGE_SEMANTIC_ANCHOR_IDS,
+  resolveCottageSemanticAnchor,
+} from '../../src/game/world/CottageSemanticAnchors';
+
+import { setArcadeSpritePosition } from '../support/browserDiagnostics';
 
 interface ObjectSnapshot {
   name: string;
   text: string | null;
+  textureKey?: string;
   x: number;
   y: number;
   bodyWidth: number | null;
   bodyHeight: number | null;
+  displayWidth?: number;
+  flipX?: boolean;
   interactive: boolean;
   visible: boolean;
 }
@@ -105,9 +120,6 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
   await page.evaluate(() => {
     const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
     save.world.flags['flag:pip-strange-egg-found'] = true;
-    save.collections.memoryIds = Array.from(
-      new Set([...(save.collections.memoryIds ?? []), 'memory:pip-egg:pending-growth']),
-    );
     const serialised = JSON.stringify(save);
     localStorage.setItem('unicorn-valley.save', serialised);
     localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
@@ -137,22 +149,15 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
   await expect
     .poll(async () =>
       scene(await snapshot(page), 'CottageInteriorScene').objects.some(
-        ({ name }) => name === 'cottage-story:egg-nest:warm',
+        ({ text, visible }) => visible && text?.includes('carved spirals'),
       ),
     )
     .toBe(true);
 
   await page.evaluate(() => {
     const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
-    save.collections.memoryIds = Array.from(
-      new Set([
-        ...(save.collections.memoryIds ?? []).filter(
-          (id: string) => id !== 'memory:pip-egg:pending-growth',
-        ),
-        'memory:pip-egg:stage-cracking',
-        'memory:pip-egg:pending-growth',
-      ]),
-    );
+    save.collections.discoveryIds.push('discovery:hollow-tree-heart-light');
+    save.world.flags['flag:r6-crystal-grotto-glowing'] = true;
     const serialised = JSON.stringify(save);
     localStorage.setItem('unicorn-valley.save', serialised);
     localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
@@ -183,7 +188,7 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
 
   const canvas = await page.locator('canvas').boundingBox();
   if (!canvas) throw new Error('Canvas unavailable');
-  await page.mouse.click(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+  await page.mouse.click(canvas.x + canvas.width / 2, canvas.y + canvas.height * (631 / 720));
   await expect
     .poll(async () => (await snapshot(page)).activeScenes)
     .toEqual(['CottageInteriorScene']);
@@ -252,4 +257,215 @@ test('H2.9 uses the smaller detailed strange egg with collision in Moonflower Gl
       artVisible: true,
       blocker: { width: 66, height: 34 },
     });
+});
+
+test('Luma follows an older hatched save and remembers the Cottage choice across reload', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const save = createDefaultSave();
+  save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] = true;
+  save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+  await page.addInitScript((initialSave) => {
+    if (!localStorage.getItem('unicorn-valley.save')) {
+      localStorage.setItem('unicorn-valley.save', JSON.stringify(initialSave));
+    }
+  }, save);
+
+  const cottage = 'CottageInteriorScene';
+  const actorName = 'luma-valley-companion';
+  const corner = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.lumaNest).position;
+  const actor = async (key: string) =>
+    (await snapshot(page)).scenes
+      .find(({ key: candidate }) => key === candidate)
+      ?.objects.find(({ name }) => name === actorName);
+  const awaitAction = async (label: string) => {
+    await expect
+      .poll(async () =>
+        scene(await snapshot(page), cottage).objects.some(
+          ({ text, visible }) => text === label && visible,
+        ),
+      )
+      .toBe(true);
+  };
+
+  await page.goto('/?diagnostics=1');
+  await startScene(page, cottage);
+  await expect.poll(async () => Boolean(await actor(cottage))).toBe(true);
+  await expect
+    .poll(async () => {
+      const nest = scene(await snapshot(page), cottage).objects.find(
+        ({ name }) => name === 'luma-cottage-nest',
+      );
+      return nest && { x: nest.x, y: nest.y };
+    })
+    .toEqual(corner);
+  await setPlayerPosition(page, corner.x + 38, corner.y + 33);
+  await awaitAction('Stay home');
+  await page.keyboard.press('KeyE');
+  await expect.poll(async () => (await actor(cottage))?.x).toBe(corner.x);
+  await expect
+    .poll(() =>
+      page.evaluate((flag) => {
+        const payload = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+        return payload.world?.flags?.[flag];
+      }, LUMA_STAYS_HOME_FLAG),
+    )
+    .toBe(true);
+
+  await setPlayerPosition(page, 750, 875);
+  await awaitAction('Go outside');
+  await page.keyboard.press('KeyE');
+  await expect
+    .poll(async () => (await snapshot(page)).activeScenes)
+    .toContain('MoonflowerGladeScene');
+  expect(await actor('MoonflowerGladeScene')).toBeUndefined();
+
+  await page.reload();
+  await startScene(page, cottage);
+  await expect.poll(async () => (await actor(cottage))?.x).toBe(corner.x);
+  await setPlayerPosition(page, corner.x + 38, corner.y + 33);
+  await awaitAction('Come with me');
+  await page.keyboard.press('KeyE');
+  await expect.poll(async () => (await actor(cottage))?.x).not.toBe(corner.x);
+
+  await setPlayerPosition(page, 750, 875);
+  await awaitAction('Go outside');
+  await page.keyboard.press('KeyE');
+  await expect.poll(async () => Boolean(await actor('MoonflowerGladeScene'))).toBe(true);
+});
+
+test.describe('Luma on the trail', () => {
+  test.use({ hasTouch: true, viewport: { width: 1180, height: 760 } });
+
+  test('Luma can be sent to her nest after talking on the trail by keyboard or touch', async ({
+    page,
+  }) => {
+    const save = createDefaultSave();
+    save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] = true;
+    save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+    await page.addInitScript((initialSave) => {
+      if (!localStorage.getItem('unicorn-valley.save')) {
+        localStorage.setItem('unicorn-valley.save', JSON.stringify(initialSave));
+      }
+    }, save);
+
+    const lookout = 'WindmillLookoutScene';
+    const safePoint = { x: 360, y: 460 };
+    const playerName = 'world-player-unicorn';
+    const lumaName = 'luma-valley-companion';
+    const talkZone = 'interaction-direct-zone:interaction:luma:talk';
+    const dialogueBody = 'dialogue-production-body';
+    const savedHomePreference = () =>
+      page.evaluate((flag) => {
+        const payload = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+        return payload.world?.flags?.[flag];
+      }, LUMA_STAYS_HOME_FLAG);
+    const objects = async () => scene(await snapshot(page), lookout).objects;
+    const find = async (name: string) => (await objects()).find((item) => item.name === name);
+
+    await page.goto('/?diagnostics=1');
+    await startScene(page, lookout);
+    await expect.poll(async () => Boolean(await find(lumaName))).toBe(true);
+    expect((await find('luma-companion-body'))?.displayWidth).toBe(54);
+
+    await setArcadeSpritePosition(page, lookout, playerName, safePoint.x, safePoint.y);
+    await page.keyboard.down('ArrowRight');
+    try {
+      await expect.poll(async () => (await find(playerName))?.x ?? 0).toBeGreaterThan(715);
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+
+    await expect
+      .poll(async () => {
+        const world = await objects();
+        const leader = world.find(({ name }) => name === playerName);
+        const luma = world.find(({ name }) => name === lumaName);
+        return leader && luma ? leader.x - luma.x : 0;
+      })
+      .toBeGreaterThan(105);
+    expect((await find('luma-companion-body'))?.flipX).toBe(false);
+
+    const beforeTurn = await find(lumaName);
+    if (!beforeTurn) throw new Error('Luma is missing before the unicorn turns.');
+    expect(await find(talkZone)).toBeUndefined();
+    await page.keyboard.press('ArrowLeft', { delay: 85 });
+    await expect.poll(async () => (await find(talkZone))?.visible).toBe(true);
+    await expect
+      .poll(async () => {
+        const luma = await find(lumaName);
+        return luma ? Math.abs(luma.x - beforeTurn.x) : Number.POSITIVE_INFINITY;
+      })
+      .toBeLessThan(25);
+
+    await expect.poll(async () => (await find('exploration-tablet-hint'))?.text).toBe('Luma');
+    await page.keyboard.press('KeyE');
+    await expect.poll(async () => (await find(dialogueBody))?.text).toBe('Lum… Luma!');
+    await expect
+      .poll(async () =>
+        (await objects()).some(({ text, visible }) => text === 'Send home' && visible),
+      )
+      .toBe(true);
+    await expect
+      .poll(async () => (await find('dialogue-production-portrait-luma'))?.textureKey)
+      .toBe('dialogue-head:painted-luma');
+    await expect
+      .poll(async () => (await find('dialogue-production-portrait-fallback'))?.visible)
+      .toBe(false);
+    await page.keyboard.press('Enter');
+    await expect.poll(async () => (await find(dialogueBody))?.visible ?? false).toBe(false);
+    expect(await savedHomePreference()).toBeFalsy();
+
+    const luma = await find(lumaName);
+    if (!luma) throw new Error('Luma is missing after the greeting.');
+    const canvas = await page.locator('canvas').boundingBox();
+    if (!canvas) throw new Error('Canvas unavailable.');
+    const state = await snapshot(page);
+    const { camera } = scene(state, lookout);
+    await page.touchscreen.tap(
+      canvas.x + ((luma.x - camera.scrollX) / state.width) * canvas.width,
+      canvas.y + ((luma.y - 6 - camera.scrollY) / state.height) * canvas.height,
+    );
+    await expect.poll(async () => (await find(dialogueBody))?.text).toBe('Lum… Luma!');
+    await page.keyboard.press('Escape');
+    await expect.poll(async () => (await find(dialogueBody))?.visible ?? false).toBe(false);
+    expect(await savedHomePreference()).toBeFalsy();
+
+    await page.keyboard.down('ArrowLeft');
+    try {
+      await expect
+        .poll(async () => {
+          const world = await objects();
+          const leader = world.find(({ name }) => name === playerName);
+          const follower = world.find(({ name }) => name === lumaName);
+          const sprite = world.find(({ name }) => name === 'luma-companion-body');
+          return Boolean(
+            leader && follower && leader.x < 440 && follower.x - leader.x > 105 && sprite?.flipX,
+          );
+        })
+        .toBe(true);
+    } finally {
+      await page.keyboard.up('ArrowLeft');
+    }
+
+    await page.keyboard.press('ArrowRight', { delay: 85 });
+    await expect.poll(async () => (await find(talkZone))?.visible).toBe(true);
+    await page.keyboard.press('KeyE');
+    await expect.poll(async () => (await find(dialogueBody))?.text).toBe('Lum… Luma!');
+    await page.keyboard.press('2');
+    await expect.poll(async () => Boolean(await find(lumaName))).toBe(false);
+    await expect.poll(savedHomePreference).toBe(true);
+
+    await page.reload();
+    await startScene(page, 'CottageInteriorScene');
+    await expect
+      .poll(async () => {
+        const objects = scene(await snapshot(page), 'CottageInteriorScene').objects;
+        const nest = objects.find(({ name }) => name === 'luma-cottage-nest');
+        const luma = objects.find(({ name }) => name === lumaName);
+        return Boolean(nest && luma && nest.x === luma.x && nest.y === luma.y);
+      })
+      .toBe(true);
+  });
 });

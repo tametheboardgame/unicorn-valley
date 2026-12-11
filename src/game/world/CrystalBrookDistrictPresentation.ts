@@ -1,9 +1,5 @@
 import Phaser from 'phaser';
-import {
-  CRYSTAL_BROOK_CRYSTAL_SITES,
-  CRYSTAL_BROOK_GROTTO_THRESHOLD,
-  CRYSTAL_BROOK_REFLECTION_POOL,
-} from './CrystalBrookMap';
+import { CRYSTAL_BROOK_CRYSTAL_SITES, CRYSTAL_BROOK_REFLECTION_POOL } from './CrystalBrookMap';
 import { worldDepthForY } from './WorldDepth';
 
 // H6.5A: crystals share area-owned positions with their base collision footprints.
@@ -32,7 +28,7 @@ function polygon(
   );
 }
 
-function crystalShard(
+export function crystalShard(
   graphics: Phaser.GameObjects.Graphics,
   x: number,
   foot: number,
@@ -173,73 +169,6 @@ export function createCrystalBrookDistrictPresentation(scene: Phaser.Scene): voi
   for (const site of CRYSTAL_BROOK_CRYSTAL_SITES) {
     createCrystalGrove(scene, site);
   }
-}
-
-export function createCrystalBrookGrottoPresentation(scene: Phaser.Scene): void {
-  const { x, y } = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
-  const graphics = scene.add
-    .graphics()
-    .setPosition(x, y)
-    .setName('crystal-brook:grotto:authored-arch')
-    .setDepth(worldDepthForY(y, -0.68));
-
-  graphics.fillStyle(0x384f59, 0.22);
-  graphics.fillEllipse(0, 20, 360, 105);
-  graphics.fillStyle(0x6a8486, 1);
-  polygon(graphics, [
-    [-176, 37],
-    [-163, -77],
-    [-121, -168],
-    [-47, -204],
-    [45, -200],
-    [124, -147],
-    [166, -57],
-    [176, 38],
-  ]);
-  graphics.fillStyle(0x8da7a2, 0.66);
-  polygon(graphics, [
-    [-163, -77],
-    [-121, -168],
-    [-47, -204],
-    [-68, -152],
-    [-121, -85],
-  ]);
-  graphics.fillStyle(0x263c50, 1);
-  polygon(graphics, [
-    [-92, 34],
-    [-89, -55],
-    [-59, -108],
-    [0, -137],
-    [65, -103],
-    [93, -47],
-    [98, 34],
-  ]);
-  graphics.fillStyle(0x46617c, 0.52);
-  polygon(graphics, [
-    [-81, 27],
-    [-65, -57],
-    [-40, -90],
-    [0, -113],
-    [0, 32],
-  ]);
-  graphics.lineStyle(7, 0xbcdddc, 0.7);
-  graphics.beginPath();
-  graphics.moveTo(-94, 31);
-  graphics.lineTo(-89, -55);
-  graphics.lineTo(-59, -108);
-  graphics.lineTo(0, -137);
-  graphics.lineTo(65, -103);
-  graphics.lineTo(93, -47);
-  graphics.lineTo(98, 31);
-  graphics.strokePath();
-  graphics.lineStyle(3, PALETTES.prism.light, 0.62);
-  graphics.beginPath();
-  graphics.moveTo(-124, -94);
-  graphics.lineTo(-68, -164);
-  graphics.lineTo(-18, -178);
-  graphics.strokePath();
-  graphics.fillStyle(0xeacbff, 0.54);
-  graphics.fillCircle(0, -154, 6);
 }
 
 export function createCrystalBrookReflectionPoolPresentation(scene: Phaser.Scene): void {

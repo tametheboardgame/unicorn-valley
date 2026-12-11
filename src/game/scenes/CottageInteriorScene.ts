@@ -1,6 +1,4 @@
 import Phaser from 'phaser';
-import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
-import { LUMA_COMPANION_HATCHED_FLAG } from '../home/CottageStoryFlags';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -9,38 +7,42 @@ import {
   COTTAGE_DECORATE_TOGGLE_EVENT,
   COTTAGE_STYLE_OPEN_EVENT,
 } from '../home/CottageDecorateModeState';
-import { CottageFriendVisitManager } from '../home/CottageFriendVisitManager';
+import { resolveCottageDecorationPlacementBehaviour } from '../home/CottageDecorationCatalogue';
 import { renderCottageDecoration } from '../home/CottageDecorationPresentation';
+import { CottageFriendVisitManager } from '../home/CottageFriendVisitManager';
 import {
   renderCottagePermanentFurnishings,
   renderCottageWonderbookNook,
 } from '../home/CottageFurnitureRenderer';
 import { buildCottageHomeView, type CottageHomeView } from '../home/CottageHomeView';
-import { HomeDecorationService } from '../home/HomeDecorationService';
-import { resolveCottageDecorationPlacementBehaviour } from '../home/CottageDecorationCatalogue';
-import { resolveCottageStyle } from '../home/CottageStyleCatalogue';
-import { renderCottageFuturePortalBay } from '../home/CottageStoryArchitectureRenderer';
-import { renderCottageRoomSurfaces } from '../home/CottageSurfaceRenderer';
 import { CottageSleepController } from '../home/CottageSleepController';
+import { renderCottageFuturePortalBay } from '../home/CottageStoryArchitectureRenderer';
+import { LUMA_COMPANION_HATCHED_FLAG } from '../home/CottageStoryFlags';
+import { resolveCottageStyle } from '../home/CottageStyleCatalogue';
+import { renderCottageRoomSurfaces } from '../home/CottageSurfaceRenderer';
+import { createCottageValleyLights } from '../home/CottageValleyLights';
+import { HomeDecorationService } from '../home/HomeDecorationService';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
-import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
-import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import type { HomeStyleState } from '../save/saveSchema';
 import {
   MOONFLOWER_GLADE_LOCATION_ID,
   saveLocationCheckpoint,
 } from '../save/saveLocationCheckpoint';
+import type { HomeStyleState } from '../save/saveSchema';
 import { createConfirmationButton, createConfirmationPanel } from '../ui/ConfirmationModalStyle';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
+import { PAINTED_PIP_TEXTURE_KEY } from '../visual/PipSpriteAsset';
 import { renderWonderbookWorldProp } from '../wonderbook/WonderbookWorldProp';
 import {
   COTTAGE_INTERIOR_LOCATION_ID,
@@ -93,6 +95,9 @@ export class CottageInteriorScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    if (!this.textures.exists(PAINTED_PIP_TEXTURE_KEY)) {
+      this.load.image(PAINTED_PIP_TEXTURE_KEY, '/assets/unicorn/pip-painted.webp');
+    }
   }
 
   public create(data: CottageInteriorSceneData = {}): void {
@@ -120,7 +125,11 @@ export class CottageInteriorScene extends Phaser.Scene {
     const homeView = buildCottageHomeView(save);
     this.renderHomeState(homeView);
     this.renderPlacedDecorations(homeView);
-    this.normalInteractions = this.createNormalInteractions(homeView);
+    const valleyLights = createCottageValleyLights(this, saveService);
+    this.normalInteractions = [
+      ...this.createNormalInteractions(homeView),
+      ...(valleyLights ? [valleyLights] : []),
+    ];
     this.decorationInteractions = this.createDecorationInteractions(homeView);
 
     const appearance = parseUnicornAppearance(save.profile.appearance);
@@ -277,11 +286,9 @@ export class CottageInteriorScene extends Phaser.Scene {
     const sofa = COTTAGE_INTERIOR_MAP.furnitureLayout.sofa;
     const fireplace = COTTAGE_INTERIOR_MAP.furnitureLayout.fireplace;
     const window = COTTAGE_INTERIOR_MAP.windowLayout[1] ?? COTTAGE_INTERIOR_MAP.windowLayout[0];
-    const bed = COTTAGE_INTERIOR_MAP.furnitureLayout.bed;
-    const companionCorner = {
-      x: bed.x - bed.width / 2 + 34,
-      y: bed.y + bed.height / 2 + 22,
-    };
+    const companionCorner = resolveCottageSemanticAnchor(
+      COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner,
+    );
 
     return [
       {
@@ -375,15 +382,15 @@ export class CottageInteriorScene extends Phaser.Scene {
         label: 'Companion corner',
         actionLabel: 'Check',
         actionKind: 'inspect',
-        position: companionCorner,
+        position: companionCorner.position,
         interactionRadius: 125,
         priority: 10,
+        visible: !getBrowserSaveService().load()?.world.flags[LUMA_COMPANION_HATCHED_FLAG],
         result: {
           type: 'message',
           title: 'Companion corner',
-          message: getBrowserSaveService().load()?.world.flags[LUMA_COMPANION_HATCHED_FLAG]
-            ? 'Luma’s corner has tiny hoofprints, a warm blanket and one suspiciously sparkly feather. Somebody has definitely been cosy here. ✨'
-            : 'A soft little corner near the bed is ready for somebody special to call home one day.',
+          message:
+            'A soft little corner near the bed is ready for somebody special to call home one day.',
         },
       },
     ] satisfies readonly InteractionTarget[];

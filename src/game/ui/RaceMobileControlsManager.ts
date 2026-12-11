@@ -133,12 +133,17 @@ export class RaceMobileControlsManager {
     this.trickHint = document.createElement('span');
     this.trickHint.textContent = 'Jump first';
     this.trickButton.append(trickLabel, this.trickHint);
-    this.trickButton.addEventListener('click', () => this.pressTrick());
+    this.trickButton.addEventListener('click', (event) => {
+      if (event.detail !== 0) return;
+      this.pressTrick();
+      this.finalScene(this.currentRaceScene())
+        ?.children.getByName('grand-final-control:trick')
+        ?.emit('pointerup');
+    });
     this.trickButton.addEventListener('pointerdown', (event) => {
-      const final = this.finalScene(this.currentRaceScene());
-      if (!final || final.mobileControlState().paused) return;
+      if (event.button !== 0) return;
       event.preventDefault();
-      final.children.getByName('grand-final-control:trick')?.emit('pointerdown');
+      this.pressTrick();
     });
     for (const event of ['pointerup', 'pointercancel', 'pointerleave'] as const) {
       this.trickButton.addEventListener(event, () => {
@@ -189,10 +194,6 @@ export class RaceMobileControlsManager {
       final.restartRace();
       this.sync();
     });
-
-    for (const button of [this.runButton, this.jumpButton, this.trickButton]) {
-      button.addEventListener('contextmenu', (event) => event.preventDefault());
-    }
 
     controls.append(
       this.runButton,
@@ -404,7 +405,7 @@ export class RaceMobileControlsManager {
         ? '<strong>JUMP</strong><span>Catch some air</span>'
         : '<strong>JUMP</strong><span>Clear the obstacle</span>';
       this.hint.textContent = surf
-        ? 'Hold SURF to ride. Tap JUMP for air, then TRICK.'
+        ? 'Hold SURF to ride. Tap JUMP, then tap TRICK in the air.'
         : 'Hold RUN to race. Tap JUMP to clear obstacles.';
     }
     if (surf) {
@@ -421,8 +422,11 @@ export class RaceMobileControlsManager {
   private pressTrick(): void {
     if (this.pausedRaceScene) return;
     const scene = this.currentRaceScene();
-    if (this.finalScene(scene)) return;
-    const target = scene?.children.getByName('surf-trick-target');
+    const final = this.finalScene(scene);
+    if (final?.mobileControlState().paused) return;
+    const target = scene?.children.getByName(
+      final ? 'grand-final-control:trick' : 'surf-trick-target',
+    );
     if (!target) return;
     void getVerticalSliceAudio().unlock();
     target.emit('pointerdown');

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { drawNotificationSurface, NOTIFICATION_PALETTES } from '../ui/NotificationTheme';
 import {
   getFireflyLanternProgress,
   recordFireflyLanternAttempt,
@@ -651,6 +652,7 @@ export class FireflyLanternScene extends Phaser.Scene {
         wordWrap: { width: 670 },
       })
       .setOrigin(0.5, 0);
+    const earnedMilestone = !this.isSandboxSession() && Boolean(result?.newMilestones.length);
     const rewardText = this.add
       .text(
         GAME_WIDTH / 2,
@@ -661,7 +663,7 @@ export class FireflyLanternScene extends Phaser.Scene {
             ? result.newMilestones.map((milestone) => MILESTONE_LABELS[milestone]).join('\n')
             : 'Your best scores are remembered.',
         {
-          color: '#6a7145',
+          color: earnedMilestone ? NOTIFICATION_PALETTES.wonderbook.text : '#6a7145',
           fontFamily: 'system-ui, sans-serif',
           fontSize: '17px',
           fontStyle: 'bold',
@@ -670,6 +672,18 @@ export class FireflyLanternScene extends Phaser.Scene {
         },
       )
       .setOrigin(0.5);
+
+    const rewardSurface = this.add.graphics().setName('firefly-wonderbook-reward');
+    if (earnedMilestone) {
+      drawNotificationSurface(
+        rewardSurface,
+        'wonderbook',
+        GAME_WIDTH / 2,
+        438,
+        rewardText.width + 50,
+        rewardText.height + 19,
+      );
+    }
 
     const buttons: Phaser.GameObjects.Text[] = [
       this.createResultButton(395, 545, 'Try again', () => this.retryAttempt()),
@@ -680,7 +694,7 @@ export class FireflyLanternScene extends Phaser.Scene {
     }
 
     this.add
-      .container(0, 0, [panel, heading, resultText, rewardText, ...buttons])
+      .container(0, 0, [panel, heading, resultText, rewardSurface, rewardText, ...buttons])
       .setName('firefly-result-panel')
       .setDepth(120);
     this.statusText?.setText(

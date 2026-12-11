@@ -5,6 +5,8 @@ export const COTTAGE_SEMANTIC_ANCHOR_IDS = {
   wonderbook: 'cottage.wonderbook',
   sleep: 'cottage.sleep',
   eggNest: 'cottage.egg-nest',
+  companionCorner: 'cottage.companion-corner',
+  lumaNest: 'cottage.luma-nest',
   visitorWillow: 'cottage.visitor.willow',
   visitorNova: 'cottage.visitor.nova',
   storyDisplayOne: 'cottage.story-display.1',
@@ -46,6 +48,7 @@ export const COTTAGE_FUTURE_EXPANSION_ANCHOR_IDS = [
 
 export const COTTAGE_DECORATION_PROTECTED_ANCHOR_IDS = [
   COTTAGE_SEMANTIC_ANCHOR_IDS.eggNest,
+  COTTAGE_SEMANTIC_ANCHOR_IDS.lumaNest,
   ...COTTAGE_FUTURE_EXPANSION_ANCHOR_IDS,
 ] as const satisfies readonly CottageSemanticAnchorId[];
 
@@ -79,6 +82,18 @@ export const COTTAGE_SEMANTIC_ANCHORS = {
     interactionPosition: { x: 520, y: 885 },
     purpose: 'story',
     reservation: { width: 200, height: 180 },
+  },
+  [COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner]: {
+    id: COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner,
+    position: { x: 199, y: 837 },
+    purpose: 'story',
+  },
+  [COTTAGE_SEMANTIC_ANCHOR_IDS.lumaNest]: {
+    id: COTTAGE_SEMANTIC_ANCHOR_IDS.lumaNest,
+    position: { x: 440, y: 857 },
+    interactionPosition: { x: 493, y: 892 },
+    purpose: 'story',
+    reservation: { width: 110, height: 76 },
   },
   [COTTAGE_SEMANTIC_ANCHOR_IDS.visitorWillow]: {
     id: COTTAGE_SEMANTIC_ANCHOR_IDS.visitorWillow,

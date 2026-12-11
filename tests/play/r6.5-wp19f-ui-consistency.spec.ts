@@ -8,7 +8,6 @@ interface DiagnosticObject {
   interactive: boolean;
   x: number;
   y: number;
-  boundsX: number;
   boundsY: number;
   boundsWidth: number;
   boundsHeight: number;
@@ -76,15 +75,6 @@ function sceneFrom(
   return scene;
 }
 
-function overlaps(left: DiagnosticObject, right: DiagnosticObject): boolean {
-  return !(
-    left.boundsX + left.boundsWidth <= right.boundsX ||
-    right.boundsX + right.boundsWidth <= left.boundsX ||
-    left.boundsY + left.boundsHeight <= right.boundsY ||
-    right.boundsY + right.boundsHeight <= left.boundsY
-  );
-}
-
 test.describe('R6.5-WP19F UI consistency', () => {
   test('Bag category and close controls retain at least 40 CSS-pixel touch bounds at 1024x768', async ({
     page,
@@ -123,44 +113,28 @@ test.describe('R6.5-WP19F UI consistency', () => {
     });
   });
 
-  test('Hollow Tree Nook title sits below the top HUD rather than competing with it', async ({
-    page,
-  }) => {
+  test('Hollow Tree Nook is named once in the shared location HUD', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await diagnostics(page);
     await startScene(page, 'HollowTreeNookScene');
-    await page.waitForTimeout(250);
 
-    const current = await snapshot(page);
-    const nook = sceneFrom(current, 'HollowTreeNookScene');
-    const titlePanel = nook.objects.find(
-      (object) => object.name === 'nook-room-title-panel' && object.effectiveVisible,
-    );
-    const title = nook.objects.find(
-      (object) => object.name === 'nook-room-title' && object.effectiveVisible,
-    );
-    expect(titlePanel).toBeDefined();
-    expect(title).toBeDefined();
-    if (!titlePanel || !title) return;
-
-    expect(titlePanel.boundsY).toBeGreaterThanOrEqual(110);
-
-    const overlay = current.scenes.find((scene) => scene.key === 'ExplorationHudOverlayScene');
-    if (overlay) {
-      const hudObjects = overlay.objects.filter(
-        (object) =>
-          object.effectiveVisible &&
-          object.name.startsWith('exploration-hud-overlay-') &&
-          object.boundsWidth > 0 &&
-          object.boundsHeight > 0,
-      );
-      for (const hudObject of hudObjects) {
-        expect(
-          overlaps(titlePanel, hudObject),
-          `${titlePanel.name} must not overlap ${hudObject.name}`,
-        ).toBe(false);
-      }
-    }
+    const hudLabels = new Set([
+      'exploration-hud-overlay-location-label',
+      'exploration-location-title',
+    ]);
+    await expect
+      .poll(async () => {
+        const current = await snapshot(page);
+        return current.scenes
+          .filter(({ key }) => current.activeScenes.includes(key))
+          .flatMap(({ objects }) => objects)
+          .filter(({ text, effectiveVisible }) => effectiveVisible && text === 'Hollow Tree Nook')
+          .map(({ name, boundsY, boundsHeight }) => ({
+            sharedHud: hudLabels.has(name),
+            inTopBar: boundsY >= 0 && boundsY + boundsHeight < 110,
+          }));
+      })
+      .toEqual([{ sharedHud: true, inTopBar: true }]);
 
     await page.screenshot({
       path: test.info().outputPath('wp19f-hollow-tree-nook-title-hud.png'),

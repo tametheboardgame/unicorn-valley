@@ -4,14 +4,18 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { gameEventBus } from '../events/GameEventBus';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import { claimTransientFeedback } from './TransientFeedbackCoordinator';
-import { createGlossPlate } from './UiGlossPlate';
-import { UI_COLOURS, UI_FONT, createUiShadow } from './uiTheme';
+import {
+  drawNotificationSurface,
+  notificationCssColour,
+  NOTIFICATION_PALETTES,
+  type NotificationKind,
+} from './NotificationTheme';
+import { UI_FONT } from './uiTheme';
 
 interface PendingFeedback {
   message: string;
   icon: string;
-  accent: number;
-  kind: 'standard' | 'quest-complete';
+  kind: Extract<NotificationKind, 'reward' | 'wonderbook' | 'quest-complete'>;
 }
 
 export class RewardFeedback {
@@ -27,22 +31,22 @@ export class RewardFeedback {
       gameEventBus.on('ITEM_COLLECTED', ({ suppressRewardFeedback }) => {
         getVerticalSliceAudio().playSfx('collect');
         if (!suppressRewardFeedback) {
-          this.show('Treasure added to your bag!', '🎁', UI_COLOURS.gold);
+          this.show('Treasure added to your bag!', '🎁');
         }
       }),
       gameEventBus.on('DISCOVERY_UNLOCKED', ({ suppressRewardFeedback }) => {
         getVerticalSliceAudio().playSfx('discovery');
         if (!suppressRewardFeedback) {
-          this.show('New discovery for your Wonderbook!', '✨', UI_COLOURS.blush);
+          this.show('New discovery for your Wonderbook!', '✨', 'wonderbook');
         }
       }),
       gameEventBus.on('QUEST_COMPLETED', () => {
         getVerticalSliceAudio().playSfx('quest-complete');
-        this.show('Quest Complete', '✦', UI_COLOURS.mint, 'quest-complete');
+        this.show('Quest Complete', '✦', 'quest-complete');
       }),
       gameEventBus.on('SHIMMER_REWARDED', ({ amount, balance }) => {
         getVerticalSliceAudio().playSfx('collect');
-        this.show(`+${amount} Shimmer earned! Balance: ${balance}`, '✨', UI_COLOURS.gold);
+        this.show(`+${amount} Shimmer earned! Balance: ${balance}`, '✨');
       }),
     );
   }
@@ -60,13 +64,8 @@ export class RewardFeedback {
     this.clearActiveObjects();
   }
 
-  private show(
-    message: string,
-    icon: string,
-    accent: number,
-    kind: PendingFeedback['kind'] = 'standard',
-  ): void {
-    const next = { message, icon, accent, kind } satisfies PendingFeedback;
+  private show(message: string, icon: string, kind: PendingFeedback['kind'] = 'reward'): void {
+    const next = { message, icon, kind } satisfies PendingFeedback;
     if (isInteractionModalActive(this.scene)) {
       this.queueFeedback(next);
       return;
@@ -80,7 +79,7 @@ export class RewardFeedback {
 
   private queueFeedback(feedback: PendingFeedback): void {
     // Preserve a queued quest-complete moment if a lower-priority reward happens afterwards.
-    if (this.pendingFeedback?.kind === 'quest-complete' && feedback.kind === 'standard') {
+    if (this.pendingFeedback?.kind === 'quest-complete' && feedback.kind !== 'quest-complete') {
       this.schedulePendingFeedback();
       return;
     }
@@ -129,17 +128,15 @@ export class RewardFeedback {
     const y = questComplete ? GAME_HEIGHT / 2 : GAME_HEIGHT - 164;
     const width = questComplete ? 500 : 430;
     const height = questComplete ? 92 : 62;
-    const shadow = questComplete
-      ? createUiShadow(this.scene, x, y, width, height, 150, 0.2).setName('reward-feedback-shadow')
-      : null;
-    const panel = questComplete
-      ? this.scene.add
-          .rectangle(x, y, width, height, UI_COLOURS.cream, 0.99)
-          .setStrokeStyle(6, feedback.accent, 1)
-      : createGlossPlate(this.scene, x, y, width, height, 'plum');
+    const palette = NOTIFICATION_PALETTES[feedback.kind];
+    const surface = this.scene.add.graphics();
+    drawNotificationSurface(surface, feedback.kind, 0, 0, width, height);
+    const panel = this.scene.add.container(x, y, [surface]).setSize(width, height);
     panel.setName('reward-feedback-panel').setScrollFactor(0).setDepth(151);
+    panel.setData('notification-kind', feedback.kind);
     const iconText = this.scene.add
       .text(x - (questComplete ? 194 : 178), y, feedback.icon, {
+        color: notificationCssColour(palette.accent),
         fontFamily: UI_FONT,
         fontSize: questComplete ? '34px' : '25px',
       })
@@ -149,7 +146,7 @@ export class RewardFeedback {
       .setDepth(152);
     const label = this.scene.add
       .text(x + (questComplete ? 18 : 14), y, feedback.message, {
-        color: questComplete ? UI_COLOURS.ink : UI_COLOURS.creamText,
+        color: palette.text,
         fontFamily: UI_FONT,
         fontSize: questComplete ? '25px' : '17px',
         fontStyle: 'bold',
@@ -161,7 +158,6 @@ export class RewardFeedback {
       .setScrollFactor(0)
       .setDepth(152);
 
-    if (shadow) this.activeObjects.push(shadow);
     this.activeObjects.push(panel, iconText, label);
 
     const sparkleOffsets = questComplete ? [-178, 172] : [-140, 132];

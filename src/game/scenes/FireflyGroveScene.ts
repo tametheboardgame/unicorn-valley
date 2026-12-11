@@ -1,4 +1,3 @@
-import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
@@ -6,17 +5,19 @@ import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
-import { selectInteractionTarget } from '../interaction/InteractionTargeting';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { getLumaCompanionMode } from '../story/LumaCompanionState';
 import { WoodsDepthStoryService } from '../story/WoodsDepthStoryService';
-import { InteractionPrompt } from '../ui/InteractionPrompt';
-import { setWhisperingWoodsPlayerSpawn } from '../world/WhisperingWoodsMap';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { FIREFLY_GROVE_MAP } from '../world/MicroLocationTraversalMaps';
+import { setWhisperingWoodsPlayerSpawn } from '../world/WhisperingWoodsMap';
 
 const PLAYER_TEXTURE_KEY = 'player-unicorn-firefly-grove';
 const WOODS_RETURN = { x: 2960, y: 835 } as const;
@@ -26,14 +27,11 @@ export class FireflyGroveScene extends Phaser.Scene {
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
   private player: PlayerEntity | null = null;
-  private interactionPrompt: InteractionPrompt | null = null;
-  private activeInteraction: InteractionTarget | null = null;
-  private feedback: Phaser.GameObjects.Text | null = null;
-  private feedbackTimer: Phaser.Time.TimerEvent | null = null;
   private story: WoodsDepthStoryService | null = null;
   private lanternPlant: Phaser.GameObjects.Ellipse | null = null;
   private lanternPlantLabel: Phaser.GameObjects.Text | null = null;
   private fireflyLights: Phaser.GameObjects.Arc[] = [];
+  private groveGlow: Phaser.GameObjects.Graphics | null = null;
   private collisionGroup: Phaser.Physics.Arcade.StaticGroup | null = null;
 
   public constructor() {
@@ -76,40 +74,26 @@ export class FireflyGroveScene extends Phaser.Scene {
     ) {
       this.touchMovementPad = new TouchMovementPad(this, this.pointerInput);
     }
-    this.interactionPrompt = new InteractionPrompt(this, this.pointerInput);
-    this.feedback = this.add
-      .text(GAME_WIDTH / 2, 112, '', {
-        color: '#36564e',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 760 },
-        backgroundColor: '#f5fff2f0',
-        padding: { x: 16, y: 9 },
-      })
-      .setOrigin(0.5)
-      .setDepth(80)
-      .setVisible(false);
-
+    getSceneInteractionRegistry(this).replaceOwnerTargets(
+      'local-interactions',
+      this.interactions().map((target) => ({
+        ...target,
+        result: { type: 'callback', activate: () => this.activate(target.id) },
+      })),
+    );
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.feedbackTimer?.destroy();
-      this.feedbackTimer = null;
       this.touchMovementPad?.destroy();
       this.touchMovementPad = null;
       this.inputController?.destroy();
       this.inputController = null;
       this.pointerInput = null;
-      this.interactionPrompt?.destroy();
-      this.interactionPrompt = null;
       this.player?.destroy();
       this.player = null;
-      this.activeInteraction = null;
-      this.feedback = null;
       this.story = null;
       this.lanternPlant = null;
       this.lanternPlantLabel = null;
       this.fireflyLights = [];
+      this.groveGlow = null;
       this.collisionGroup = null;
     });
   }
@@ -133,15 +117,6 @@ export class FireflyGroveScene extends Phaser.Scene {
       ),
     );
     this.player.updatePresentation(time);
-
-    this.activeInteraction = selectInteractionTarget(
-      { x: this.player.sprite.x, y: this.player.sprite.y },
-      this.interactions(),
-    );
-    this.interactionPrompt?.setTarget(this.activeInteraction);
-    if (this.inputController.justPressed('INTERACT') && this.activeInteraction) {
-      this.activate(this.activeInteraction.id);
-    }
   }
 
   private interactions(): readonly InteractionTarget[] {
@@ -192,7 +167,7 @@ export class FireflyGroveScene extends Phaser.Scene {
     if (id === 'interaction:firefly-grove-friendly-tree') {
       if (this.story?.greetAncientTree()) {
         this.showFeedback(
-          'The old trunk answers with one warm hummm. A handful of leaves drift down like a very slow hello. 🌳✨',
+          'The old trunk answers with one warm hum. Look for the lantern plant across the Grove and watch where the fireflies gather. 🌳✨',
         );
         this.cameras.main.flash(90, 218, 247, 184, false);
       } else {
@@ -208,28 +183,36 @@ export class FireflyGroveScene extends Phaser.Scene {
       if (this.story?.discoverGroveHeart()) {
         this.refreshGroveLighting();
         this.showFeedback(
-          'The lantern plant opens. Every firefly in the clearing gathers around it, and the whole Grove keeps a new warm glow. 🏮✨',
+          'The lantern plant opens and the Grove stays lit. One green light drifts towards the Beach boardwalk. Coral at Shell Cove might know where it is going.',
         );
         this.cameras.main.flash(150, 255, 238, 154, false);
       } else {
         this.showFeedback(
           this.story?.isFernStoryComplete()
-            ? 'The Grove heart opens again and the permanent trail outside twinkles in answer.'
-            : 'The lantern plant is almost ready to open. Fern’s earlier clues still need following in order.',
+            ? 'The permanent trail outside still glows. Follow the boardwalk to Starlight Beach and look for Coral at Shell Cove.'
+            : 'The lantern plant is almost ready to open. Follow Fern’s lights and touch the bark of the old tree first.',
         );
       }
       return;
     }
 
-    this.showFeedback(
-      this.story?.isGroveLit()
-        ? 'Plip! A ripple crosses the pool and the settled fireflies brighten one after another.'
-        : 'Plip! A ripple crosses the dark little pool and three curious fireflies follow it to the edge.',
-    );
+    const following = getLumaCompanionMode(getBrowserSaveService().load()) === 'following';
+    if (this.story?.isGroveLit()) {
+      this.showFeedback(
+        'Plip! A ripple crosses the pool and the settled fireflies brighten one after another.',
+      );
+    } else {
+      this.showFeedback(
+        following
+          ? 'Luma’s star draws three fireflies towards the lantern plant. If Fern’s trail is still quiet, try the old tree first.'
+          : 'Three fireflies leave the pool for the lantern plant. If Fern’s trail is still quiet, try the old tree first.',
+      );
+    }
     this.cameras.main.flash(55, 194, 239, 211, false);
   }
 
   private refreshGroveLighting(): void {
+    this.groveGlow?.setVisible(true);
     this.lanternPlant?.setFillStyle(0xffe78a, 0.86).setStrokeStyle(5, 0xfff2b1, 0.82);
     this.lanternPlantLabel?.setText('✦ 🏮 ✦').setColor('#fff3af');
     for (const light of this.fireflyLights) {
@@ -243,20 +226,34 @@ export class FireflyGroveScene extends Phaser.Scene {
   }
 
   private showFeedback(message: string): void {
-    this.feedbackTimer?.destroy();
-    this.feedback?.setText(message).setVisible(true);
-    this.feedbackTimer = this.time.delayedCall(3900, () => {
-      this.feedback?.setVisible(false);
-      this.feedbackTimer = null;
-    });
+    getWorldFeedbackPresenter(this).showGuidance(message);
   }
 
   private createEnvironment(lit: boolean): void {
     this.add
       .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x29483e)
       .setName('firefly-grove:room');
-    this.add.ellipse(620, 470, 570, 170, 0x315f59, 0.92).setName('firefly-grove:pool');
-    this.add.ellipse(620, 470, 455, 115, 0x72aaa0, 0.28);
+    const banks = this.add.graphics().setName('firefly-grove:woodland-banks');
+    for (const [x, y, width, height] of [
+      [114, 245, 450, 415],
+      [1069, 300, 420, 462],
+      [370, 598, 665, 200],
+    ]) {
+      banks.fillStyle(0x38634d, 0.8).fillEllipse(x, y, width, height);
+      banks.fillStyle(0x4d7554, 0.56).fillEllipse(x - 23, y - 21, width * 0.73, height * 0.71);
+    }
+    this.add.ellipse(620, 472, 586, 192, 0x405e51).setStrokeStyle(5, 0x6b8c69, 0.62);
+    this.add.ellipse(620, 470, 552, 161, 0x2f6c68, 0.94).setName('firefly-grove:pool');
+    this.add.ellipse(620, 454, 426, 81, 0x72aaa0, 0.31);
+    const ripples = this.add.graphics().setName('firefly-grove:pool-ripples');
+    for (const [x, y, width] of [
+      [452, 490, 57],
+      [535, 447, 60],
+      [688, 471, 88],
+      [774, 512, 51],
+    ]) {
+      ripples.fillStyle(0xb9e2c9, 0.38).fillEllipse(x, y, width, 3);
+    }
 
     this.add.rectangle(335, 340, 82, 300, 0x68503e, 1).setName('firefly-grove:friendly-tree');
     this.add.circle(270, 205, 120, 0x35664d, 1);
@@ -275,6 +272,17 @@ export class FireflyGroveScene extends Phaser.Scene {
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
+
+    this.groveGlow = this.add.graphics().setName('firefly-grove:completed-glow').setVisible(lit);
+    this.groveGlow.fillStyle(0xf6db7c, 0.26).fillEllipse(823, 374, 278, 72);
+    this.groveGlow.lineStyle(3, 0xffeb9d, 0.57).strokeEllipse(833, 375, 223, 54);
+    for (const [x, y, width] of [
+      [548, 491, 80],
+      [669, 458, 126],
+      [778, 501, 88],
+    ]) {
+      this.groveGlow.fillStyle(0xf9dd84, 0.63).fillEllipse(x, y, width, 3);
+    }
 
     const fireflies = [
       [510, 240],

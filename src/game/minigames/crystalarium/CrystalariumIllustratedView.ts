@@ -597,7 +597,16 @@ export class CrystalariumIllustratedView {
     message.setAttribute('role', 'status');
     message.setAttribute('aria-live', 'polite');
     scene.append(garden, producers, orders, tools);
-    if (prompt) {
+    if (view.grottoOpened) {
+      const route = node('aside', 'crystalarium-live-guide');
+      const copy = node('div', 'crystalarium-live-guide-copy');
+      copy.append(
+        node('strong', '', 'Crystal Grotto is open'),
+        node('span', '', 'Echo is waiting just inside the arch.'),
+      );
+      route.append(copy, this.button('Back to the Brook', 'return-brook', this.actions.exit));
+      orders.insertBefore(route, orderRow);
+    } else if (prompt) {
       // Put the tutorial in the order panel; it cannot compress the main board.
       // The genuine controller still enforces each first-lesson action.
       const guide = node('aside', 'crystalarium-live-guide');
