@@ -96,7 +96,11 @@ export class ResidentCollisionManager {
       }
 
       getSceneInteractionRegistry(scene).forEachTarget((target) => {
-        if (target.actionKind !== 'talk' || !conditionIsTrue(target.visible)) {
+        if (
+          target.actionKind !== 'talk' ||
+          target.blocksMovement === false ||
+          !conditionIsTrue(target.visible)
+        ) {
           return;
         }
         const position = getInteractionTargetPosition(target);

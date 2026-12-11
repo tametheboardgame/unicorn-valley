@@ -5,7 +5,7 @@ import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { gameEventBus } from '../events/GameEventBus';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
-import { getPlayerEntityFacing } from '../player/PlayerEntity';
+import { getPlayerEntityFacing, getWalkableWorldPlayer } from '../player/PlayerEntity';
 import type { PlayerFacing } from '../player/PlayerMovement';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -14,6 +14,11 @@ import {
   COTTAGE_SEMANTIC_ANCHOR_IDS,
   resolveCottageSemanticAnchor,
 } from '../world/CottageSemanticAnchors';
+import {
+  isPointBlocked,
+  isPointInsideWalkableBounds,
+  type TraversalMapDefinition,
+} from '../world/MapTraversal';
 import { MOONFLOWER_GLADE_MAP } from '../world/MoonflowerGladeMap';
 import { worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
@@ -38,20 +43,6 @@ const FACING_VECTORS = {
   right: { x: 1, y: 0 },
 } as const satisfies Record<PlayerFacing, { x: number; y: number }>;
 
-const COMPANION_SCENES = new Set([
-  COTTAGE,
-  'MoonflowerGladeScene',
-  'HollowTreeNookScene',
-  'SunbeamVillageScene',
-  'RainbowMeadowScene',
-  'WindmillLookoutScene',
-  'CrystalBrookScene',
-  'CrystalGrottoScene',
-  'WhisperingWoodsScene',
-  'FireflyGroveScene',
-  'StarlightBeachScene',
-]);
-
 export class LumaCompanionWorldManager {
   private actor: Phaser.GameObjects.Container | null = null;
   private nest: Phaser.GameObjects.Graphics | null = null;
@@ -68,7 +59,7 @@ export class LumaCompanionWorldManager {
   public update(): void {
     const activeScene = this.game.scene
       .getScenes(true)
-      .find((scene) => COMPANION_SCENES.has(scene.sys.settings.key));
+      .find((scene) => getWalkableWorldPlayer(scene));
     if (!activeScene) {
       this.clear();
       return;
@@ -103,25 +94,37 @@ export class LumaCompanionWorldManager {
       return;
     }
 
-    const player = activeScene.children.getByName(WORLD_PLAYER_NAME);
-    if (!(player instanceof Phaser.Physics.Arcade.Sprite)) return;
-    this.followPlayer(activeScene, player);
+    const world = getWalkableWorldPlayer(activeScene);
+    if (world?.traversalMap) this.followPlayer(activeScene, world.sprite, world.traversalMap);
   }
 
-  private followPlayer(scene: Phaser.Scene, player: Phaser.Physics.Arcade.Sprite): void {
-    const bounds = scene.physics.world.bounds;
+  private followPlayer(
+    scene: Phaser.Scene,
+    player: Phaser.Physics.Arcade.Sprite,
+    map: TraversalMapDefinition,
+  ): void {
     const facing = FACING_VECTORS[getPlayerEntityFacing(player) ?? 'down'];
-    const clampX = (x: number) => Phaser.Math.Clamp(x, bounds.left + 24, bounds.right - 24);
-    const clampY = (y: number) => Phaser.Math.Clamp(y, bounds.top + 24, bounds.bottom - 24);
+    const canStandAt = (x: number, y: number) =>
+      isPointInsideWalkableBounds(map, { x, y }, 14) &&
+      !isPointBlocked({ x, y }, map.colliders, 14);
+    const nearbyStand = () => {
+      for (const distance of [FOLLOW_DISTANCE, RESTING_CLEARANCE, 48]) {
+        for (const [dx, dy] of [
+          [-facing.x, -facing.y],
+          [facing.y, -facing.x],
+          [-facing.y, facing.x],
+          [facing.x, facing.y],
+        ]) {
+          const x = player.x + dx * distance;
+          const y = player.y + dy * distance;
+          if (canStandAt(x, y)) return { x, y };
+        }
+      }
+      return { x: player.x, y: player.y };
+    };
     if (!this.actor?.active) {
-      const x = clampX(player.x - facing.x * FOLLOW_DISTANCE);
-      const y = clampY(player.y - facing.y * FOLLOW_DISTANCE);
-      const roomBehind = Math.hypot(x - player.x, y - player.y) >= RESTING_CLEARANCE;
-      this.actor = this.createActor(
-        scene,
-        roomBehind ? x : clampX(player.x + facing.x * FOLLOW_DISTANCE),
-        roomBehind ? y : clampY(player.y + facing.y * FOLLOW_DISTANCE),
-      );
+      const { x, y } = nearbyStand();
+      this.actor = this.createActor(scene, x, y);
     }
 
     const actor = this.actor;
@@ -139,10 +142,14 @@ export class LumaCompanionWorldManager {
       const x = player.x + (distance ? dx / distance : -facing.x) * spacing;
       const y = player.y + (distance ? dy / distance : -facing.y) * spacing;
       const blend = distance > 320 ? 1 : 1 - Math.exp(-this.game.loop.delta / 90);
-      actor.setPosition(
-        Phaser.Math.Linear(actor.x, clampX(x), blend),
-        Phaser.Math.Linear(actor.y, clampY(y), blend),
-      );
+      const nextX = Phaser.Math.Linear(actor.x, x, blend);
+      const nextY = Phaser.Math.Linear(actor.y, y, blend);
+      if (canStandAt(nextX, nextY)) {
+        actor.setPosition(nextX, nextY);
+      } else if (distance > FOLLOW_DISTANCE * 1.7 || !canStandAt(actor.x, actor.y)) {
+        const stand = nearbyStand();
+        actor.setPosition(stand.x, stand.y);
+      }
     }
     const body = actor.getByName('luma-companion-body');
     if (body instanceof Phaser.GameObjects.Image) {
@@ -179,6 +186,7 @@ export class LumaCompanionWorldManager {
       label: 'Luma',
       actionLabel: 'Talk',
       actionKind: 'talk',
+      blocksMovement: false,
       position: () => this.actor ?? LUMA_NEST.position,
       interactionRadius: TALK_DISTANCE,
       directArea: { width: 58, height: 60, offsetY: -6 },

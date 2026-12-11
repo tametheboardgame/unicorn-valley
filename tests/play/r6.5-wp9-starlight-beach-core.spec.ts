@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
 import {
   GRAND_FINAL_COMPLETED_FLAG,
   GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
@@ -21,6 +22,7 @@ import { getRiderTrailKey, RACE_HUB_CUPS } from '../../src/game/racing/RaceHubCu
 import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import { LUMA_STAYS_HOME_FLAG } from '../../src/game/story/LumaCompanionState';
 import {
   GRAND_FINAL_PLATFORM_BOARD_POINT,
   GRAND_FINAL_VENUE_LAYOUT,
@@ -45,6 +47,7 @@ import {
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
+  startScene as startDiagnosticScene,
   waitForNamedObject,
 } from '../support/browserDiagnostics';
 
@@ -1154,16 +1157,10 @@ test.describe('Beach Cup tablet surf controls', () => {
   });
 });
 
-test('Grand Final Express grants a return ticket and preserves both travel checkpoints', async ({
-  page,
-}) => {
-  test.setTimeout(120_000);
-  const beach = 'StarlightBeachScene';
-  const express = 'GrandFinalExpressScene';
-  const venue = 'GrandFinalVenueScene';
+function createQualifiedGrandFinalSave(location: string, name: string) {
   let save = createDefaultSave();
-  save.profile.name = 'Grand Final traveller';
-  save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+  save.profile.name = name;
+  save.profile.currentLocationId = location;
   for (const cup of Object.values(RACE_HUB_CUPS)) {
     for (const courseId of cup.courseIds) {
       const trail = getRiderTrailKey(courseId);
@@ -1174,6 +1171,18 @@ test('Grand Final Express grants a return ticket and preserves both travel check
       }
     }
   }
+  return applyGrandFinalInvitation(save, 'world').save;
+}
+
+test('Grand Final Express grants a return ticket and preserves both travel checkpoints', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const beach = 'StarlightBeachScene';
+  const express = 'GrandFinalExpressScene';
+  const venue = 'GrandFinalVenueScene';
+  const save = createQualifiedGrandFinalSave(STARLIGHT_BEACH_LOCATION_ID, 'Grand Final traveller');
+  save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
   await page.addInitScript(
     ({ key, value }) => {
       if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
@@ -1217,7 +1226,7 @@ test('Grand Final Express grants a return ticket and preserves both travel check
   const departure = await readTravel();
   expect(departure).toMatchObject({ location: STARLIGHT_BEACH_LOCATION_ID, tickets: 1 });
   await interactAt(beach, GRAND_FINAL_PLATFORM_BOARD_POINT, 'Grand Final Express');
-  await waitForNamedObject(page, express, 'grand-final-train-status');
+  await waitForNamedObject(page, express, 'grand-final-train-luma');
   expect(await readTravel()).toEqual(departure);
   await waitForNamedObject(page, venue, 'world-player-unicorn');
   expect(await readTravel()).toEqual({
@@ -1227,12 +1236,34 @@ test('Grand Final Express grants a return ticket and preserves both travel check
   await page.goto('/?diagnostics=1');
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
-  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  await waitForNamedObject(page, venue, 'luma-valley-companion');
   await interactAt(venue, GRAND_FINAL_VENUE_LAYOUT.returnTrain, 'Return Express');
   await waitForNamedObject(page, express, 'grand-final-train-skip');
+  expect((await objects(express)).some(({ name }) => name === 'grand-final-train-luma')).toBe(
+    false,
+  );
   await clickNamedObject(page, express, 'grand-final-train-skip');
   await waitForNamedObject(page, beach, 'world-player-unicorn');
   expect(await readTravel()).toEqual(departure);
+});
+
+test('Grand Final Express leaves the seat empty when Luma is home', async ({ page }) => {
+  const express = 'GrandFinalExpressScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Returning finalist');
+  save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+  save.world.flags[LUMA_STAYS_HOME_FLAG] = true;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await startDiagnosticScene(page, express, { direction: 'return' });
+  await waitForNamedObject(page, express, 'grand-final-train-status');
+  const carriage = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === express);
+  expect(carriage?.objects.some(({ name }) => name === 'grand-final-train-luma')).toBe(false);
 });
 
 async function tapGrandFinalWorld(
@@ -1240,27 +1271,29 @@ async function tapGrandFinalWorld(
   sceneKey: string,
   point: { x: number; y: number },
 ): Promise<void> {
-  const readCamera = () =>
-    page.evaluate((key) => {
+  const canvas = await page.locator('#game-container canvas').boundingBox();
+  const view = await page.waitForFunction(
+    ({ key, x, y }) => {
       const api = (
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
-      return api?.arcadeSpriteMotion(key, 'world-player-unicorn')?.camera;
-    }, sceneKey);
-  let previous = await readCamera();
-  await expect
-    .poll(async () => {
-      const next = await readCamera();
-      const settled =
-        previous &&
-        next &&
-        Math.hypot(previous.worldX - next.worldX, previous.worldY - next.worldY) < 2;
-      previous = next;
-      return settled && next && point.x >= next.worldX && point.x < next.worldX + next.worldWidth;
-    })
-    .toBe(true);
-  const camera = previous;
-  const canvas = await page.locator('#game-container canvas').boundingBox();
+      const camera = api?.arcadeSpriteMotion(key, 'world-player-unicorn')?.camera;
+      if (!camera) return false;
+      const screenX = x - camera.worldX;
+      const screenY = y - camera.worldY;
+      return (
+        screenX > 32 &&
+        screenX < camera.worldWidth - 32 &&
+        screenY > 32 &&
+        screenY < camera.worldHeight - 32 &&
+        camera
+      );
+    },
+    { key: sceneKey, ...point },
+    { timeout: 12_000 },
+  );
+  const camera = await view.jsonValue();
+  await view.dispose();
   if (!camera || !canvas) throw new Error('Missing view for the Championship Village');
   await page.touchscreen.tap(
     canvas.x + ((point.x - camera.worldX) / camera.worldWidth) * canvas.width,
@@ -1334,6 +1367,10 @@ test.describe('Championship Village first rooms', () => {
       await waitForNamedObject(page, venue, 'world-player-unicorn');
       await expect.poll(async () => (await player())?.x).toBeCloseTo(welcome.outside.x);
 
+      // Approach from the station-side checkpoint so the clubhouse is already in view.
+      // This avoids timing the camera's pan from the west to the east side after a warp.
+      await page.reload();
+      await resume();
       const club = GRAND_FINAL_ROOMS.clubhouse;
       await movePlayer(page, venue, club.entrance.x, club.entrance.y + 105);
       await tapGrandFinalWorld(page, venue, club.entrance);

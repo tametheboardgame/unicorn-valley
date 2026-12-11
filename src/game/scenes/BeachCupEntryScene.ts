@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
-import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
@@ -55,7 +54,6 @@ export class BeachCupEntryScene extends Phaser.Scene {
         { id: 'records-board', ...BEACH_CUP_LAYOUT.board, width: 216, height: 30 },
       ],
     };
-    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
     this.createHubArt();
     saveLocationCheckpoint(getBrowserSaveService(), BEACH_CUP_HUB_LOCATION_ID);
     this.runtime = new WalkableInteriorRuntime(this, {

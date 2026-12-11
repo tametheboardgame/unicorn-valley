@@ -8,7 +8,7 @@ parallel_safe: true
 human_gate: room_preview
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Walk-in doors, room exits, Continue and race-result dialogue in Championship Village
+test_impact_scope: Championship Village rooms, shared Adventure click navigation and companion presence, Express passenger presentation
 ---
 
 # Championship Village interiors
@@ -24,3 +24,9 @@ The World stream owns the venue scene registrations and local route changes. The
 ## First preview handoff
 
 Review the pinned Cloudflare candidate on [World draft PR #385](https://github.com/tametheboardgame/unicorn-valley/pull/385). Use a qualified Adventure save, board the Grand Final Express from Platform 1 and follow the lit thresholds. The two rooms have distinct floor and wall treatments. Velvet points the way around the village, and Splash reads the saved Grand Final result at the Clubhouse. The review should cover the doors, room layout and dialogue readability on a tablet before the Café and Showroom are implemented.
+
+## Eleanor’s companion and movement feedback
+
+Every walkable Adventure scene now supplies its traversal map when it creates its player. Both Luma and click-to-walk attach to that same player automatically, using the scene’s actual bounds and collision geometry. The browser contract includes every walkable entry in the scene manifest and exercises each shop and clubhouse layout. Extend that contract when adding a new scene. Menu, race, activity and scripted scenes have their own controls.
+
+Luma stays beside the player in shops, small rooms, race hubs and Championship Village when she is following. Her Talk target leaves the player’s path clear. On the Express she rides beside the player only when she is following. A home or pre-hatch save leaves the seat free. Her existing saved choice and the Express qualification remain in force. The direct review shortcut lives on a separate disposable branch with isolated playtest saves.
