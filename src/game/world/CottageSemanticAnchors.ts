@@ -47,6 +47,7 @@ export const COTTAGE_FUTURE_EXPANSION_ANCHOR_IDS = [
 
 export const COTTAGE_DECORATION_PROTECTED_ANCHOR_IDS = [
   COTTAGE_SEMANTIC_ANCHOR_IDS.eggNest,
+  COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner,
   ...COTTAGE_FUTURE_EXPANSION_ANCHOR_IDS,
 ] as const satisfies readonly CottageSemanticAnchorId[];
 
@@ -83,8 +84,10 @@ export const COTTAGE_SEMANTIC_ANCHORS = {
   },
   [COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner]: {
     id: COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner,
-    position: { x: 199, y: 837 },
+    position: { x: 208, y: 857 },
+    interactionPosition: { x: 265, y: 893 },
     purpose: 'story',
+    reservation: { width: 110, height: 76 },
   },
   [COTTAGE_SEMANTIC_ANCHOR_IDS.visitorWillow]: {
     id: COTTAGE_SEMANTIC_ANCHOR_IDS.visitorWillow,

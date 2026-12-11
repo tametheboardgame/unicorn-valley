@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
+import { LUMA_CHARACTER_ID } from '../../content/r4EggArc';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { gameEventBus } from '../events/GameEventBus';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getPlayerEntityFacing } from '../player/PlayerEntity';
@@ -22,9 +24,7 @@ import {
 } from './LumaCompanionState';
 import { LUMA_SPRITE_TEXTURE_KEY } from './LumaSpriteAsset';
 
-const LUMA_COMPANION_CORNER = resolveCottageSemanticAnchor(
-  COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner,
-).position;
+const LUMA_NEST = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner);
 
 const COTTAGE = 'CottageInteriorScene';
 const INTERACTION_OWNER = 'luma-companion';
@@ -54,6 +54,7 @@ const COMPANION_SCENES = new Set([
 
 export class LumaCompanionWorldManager {
   private actor: Phaser.GameObjects.Container | null = null;
+  private nest: Phaser.GameObjects.Graphics | null = null;
   private scene: Phaser.Scene | null = null;
   private mode: LumaCompanionMode = 'unhatched';
   private needsSaveRead = true;
@@ -86,6 +87,9 @@ export class LumaCompanionWorldManager {
       this.scene = activeScene;
       activeScene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.clear, this);
       this.registerInteractions(activeScene);
+      if (this.mode !== 'unhatched' && activeScene.sys.settings.key === COTTAGE) {
+        this.nest = this.createNest(activeScene);
+      }
     }
 
     if (
@@ -95,11 +99,7 @@ export class LumaCompanionWorldManager {
       return;
     }
     if (this.mode === 'home') {
-      this.actor ??= this.createActor(
-        activeScene,
-        LUMA_COMPANION_CORNER.x,
-        LUMA_COMPANION_CORNER.y,
-      );
+      this.actor ??= this.createActor(activeScene, LUMA_NEST.position.x, LUMA_NEST.position.y);
       return;
     }
 
@@ -179,7 +179,7 @@ export class LumaCompanionWorldManager {
       label: 'Luma',
       actionLabel: 'Talk',
       actionKind: 'talk',
-      position: () => this.actor ?? LUMA_COMPANION_CORNER,
+      position: () => this.actor ?? LUMA_NEST.position,
       interactionRadius: TALK_DISTANCE,
       directArea: { width: 58, height: 60, offsetY: -6 },
       visible: () => {
@@ -195,10 +195,27 @@ export class LumaCompanionWorldManager {
       result: {
         type: 'callback',
         activate: () => {
-          if (this.actor?.active) {
+          if (!this.actor?.active) return;
+          if (scene.sys.settings.key === COTTAGE) {
             const { x, y } = this.actor;
             getWorldFeedbackPresenter(scene).showReaction('Lum… Luma!', { x, y }, 2400);
+            return;
           }
+          getWorldConversationPresenter().startChoice(
+            scene,
+            LUMA_CHARACTER_ID,
+            'Luma',
+            'Lum… Luma!',
+            [
+              { id: 'keep-exploring', label: 'Keep exploring' },
+              { id: 'send-home', label: 'Send home (2)' },
+            ],
+            {
+              onChoice: (choice) => {
+                if (choice === 'send-home') this.setHomePreference(scene, true);
+              },
+            },
+          );
         },
       },
     };
@@ -208,10 +225,11 @@ export class LumaCompanionWorldManager {
     const staysHome = this.mode === 'home';
     return {
       id: 'interaction:luma:home-choice',
-      label: 'Luma’s corner',
+      label: 'Luma’s nest',
       actionLabel: staysHome ? 'Come with me' : 'Stay home',
       actionKind: 'interact',
-      position: LUMA_COMPANION_CORNER,
+      position: LUMA_NEST.position,
+      approachPosition: LUMA_NEST.interactionPosition,
       interactionRadius: 112,
       priority: 20,
       directArea: { width: 80, height: 72 },
@@ -264,8 +282,40 @@ export class LumaCompanionWorldManager {
       return;
     }
     getWorldFeedbackPresenter(scene).showGuidance(
-      staysHome ? 'Luma will wait here in her cosy corner.' : 'Luma is coming with you again!',
+      staysHome
+        ? 'Luma will wait in her nest at Moonflower Cottage.'
+        : 'Luma is coming with you again!',
     );
+  }
+
+  private createNest(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
+    const { x, y } = LUMA_NEST.position;
+    const nest = scene.add
+      .graphics({ x, y })
+      .setName('luma-cottage-nest')
+      .setDepth(worldDepthForY(y, -0.2));
+    nest.fillStyle(0x5d4056, 0.16);
+    nest.fillEllipse(0, 13, 108, 61);
+    nest.fillStyle(0xa97147);
+    nest.fillEllipse(0, 5, 100, 66);
+    nest.fillStyle(0xd49d67);
+    nest.fillEllipse(0, 1, 100, 62);
+    nest.lineStyle(2, 0x8e5d43);
+    nest.strokeEllipse(0, 1, 100, 62);
+    nest.fillStyle(0x835a51);
+    nest.fillEllipse(0, -4, 88, 48);
+    nest.fillStyle(0x9b75b1);
+    nest.fillEllipse(0, 0, 83, 43);
+    nest.fillStyle(0xe2c6ed);
+    nest.fillEllipse(0, -5, 81, 39);
+    nest.fillStyle(0xf6e3f2, 0.62);
+    nest.fillEllipse(-12, -12, 48, 12);
+    nest.lineStyle(2, 0xffe2a8, 0.9);
+    for (let x = -36; x <= 36; x += 8) {
+      const rimY = 23 + 6 * (1 - (x / 40) ** 2);
+      nest.lineBetween(x - 2, rimY - 3, x + 2, rimY + 1);
+    }
+    return nest;
   }
 
   private createActor(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.Container {
@@ -301,6 +351,8 @@ export class LumaCompanionWorldManager {
       this.actor.destroy(true);
     }
     this.actor = null;
+    if (this.nest?.active) this.nest.destroy();
+    this.nest = null;
     this.scene = null;
   }
 }

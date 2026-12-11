@@ -291,6 +291,14 @@ test('Luma follows an older hatched save and remembers the Cottage choice across
   await page.goto('/?diagnostics=1');
   await startScene(page, cottage);
   await expect.poll(async () => Boolean(await actor(cottage))).toBe(true);
+  await expect
+    .poll(async () => {
+      const nest = scene(await snapshot(page), cottage).objects.find(
+        ({ name }) => name === 'luma-cottage-nest',
+      );
+      return nest && { x: nest.x, y: nest.y };
+    })
+    .toEqual(corner);
   await setPlayerPosition(page, corner.x + 38, corner.y + 33);
   await awaitAction('Stay home');
   await page.keyboard.press('KeyE');
@@ -329,14 +337,16 @@ test('Luma follows an older hatched save and remembers the Cottage choice across
 test.describe('Luma on the trail', () => {
   test.use({ hasTouch: true, viewport: { width: 1180, height: 760 } });
 
-  test('Luma faces both directions on the trail and answers keyboard and touch', async ({
+  test('Luma can be sent to her nest after talking on the trail by keyboard or touch', async ({
     page,
   }) => {
     const save = createDefaultSave();
     save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] = true;
     save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
     await page.addInitScript((initialSave) => {
-      localStorage.setItem('unicorn-valley.save', JSON.stringify(initialSave));
+      if (!localStorage.getItem('unicorn-valley.save')) {
+        localStorage.setItem('unicorn-valley.save', JSON.stringify(initialSave));
+      }
     }, save);
 
     const lookout = 'WindmillLookoutScene';
@@ -344,7 +354,12 @@ test.describe('Luma on the trail', () => {
     const playerName = 'world-player-unicorn';
     const lumaName = 'luma-valley-companion';
     const talkZone = 'interaction-direct-zone:interaction:luma:talk';
-    const reaction = 'world-feedback-reaction-text';
+    const dialogueBody = 'dialogue-production-body';
+    const savedHomePreference = () =>
+      page.evaluate((flag) => {
+        const payload = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+        return payload.world?.flags?.[flag];
+      }, LUMA_STAYS_HOME_FLAG);
     const objects = async () => scene(await snapshot(page), lookout).objects;
     const find = async (name: string) => (await objects()).find((item) => item.name === name);
 
@@ -385,8 +400,15 @@ test.describe('Luma on the trail', () => {
 
     await expect.poll(async () => (await find('exploration-tablet-hint'))?.text).toBe('Luma');
     await page.keyboard.press('KeyE');
-    await expect.poll(async () => (await find(reaction))?.text).toBe('Lum… Luma!');
-    await expect.poll(async () => (await find(reaction))?.visible ?? false).toBe(false);
+    await expect.poll(async () => (await find(dialogueBody))?.text).toBe('Lum… Luma!');
+    await expect
+      .poll(async () =>
+        (await objects()).some(({ text, visible }) => text === 'Send home (2)' && visible),
+      )
+      .toBe(true);
+    await page.keyboard.press('Enter');
+    await expect.poll(async () => (await find(dialogueBody))?.visible ?? false).toBe(false);
+    expect(await savedHomePreference()).toBeFalsy();
 
     const luma = await find(lumaName);
     if (!luma) throw new Error('Luma is missing after the greeting.');
@@ -398,7 +420,10 @@ test.describe('Luma on the trail', () => {
       canvas.x + ((luma.x - camera.scrollX) / state.width) * canvas.width,
       canvas.y + ((luma.y - 6 - camera.scrollY) / state.height) * canvas.height,
     );
-    await expect.poll(async () => (await find(reaction))?.text).toBe('Lum… Luma!');
+    await expect.poll(async () => (await find(dialogueBody))?.text).toBe('Lum… Luma!');
+    await page.keyboard.press('Escape');
+    await expect.poll(async () => (await find(dialogueBody))?.visible ?? false).toBe(false);
+    expect(await savedHomePreference()).toBeFalsy();
 
     await page.keyboard.down('ArrowLeft');
     try {
@@ -416,5 +441,24 @@ test.describe('Luma on the trail', () => {
     } finally {
       await page.keyboard.up('ArrowLeft');
     }
+
+    await page.keyboard.press('ArrowRight', { delay: 85 });
+    await expect.poll(async () => (await find(talkZone))?.visible).toBe(true);
+    await page.keyboard.press('KeyE');
+    await expect.poll(async () => (await find(dialogueBody))?.text).toBe('Lum… Luma!');
+    await page.keyboard.press('2');
+    await expect.poll(async () => Boolean(await find(lumaName))).toBe(false);
+    await expect.poll(savedHomePreference).toBe(true);
+
+    await page.reload();
+    await startScene(page, 'CottageInteriorScene');
+    await expect
+      .poll(async () => {
+        const objects = scene(await snapshot(page), 'CottageInteriorScene').objects;
+        const nest = objects.find(({ name }) => name === 'luma-cottage-nest');
+        const luma = objects.find(({ name }) => name === lumaName);
+        return Boolean(nest && luma && nest.x === luma.x && nest.y === luma.y);
+      })
+      .toBe(true);
   });
 });

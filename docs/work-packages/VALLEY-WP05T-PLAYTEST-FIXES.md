@@ -28,4 +28,4 @@ Pip's story placements share the core NPC presence resolver. The Sunbeam convers
 
 ## Luma on the trail
 
-Luma's travelling sprite is smaller and follows with more room. Luma faces the direction she is travelling and looks towards the unicorn when she stops. A short turn lets the unicorn face Luma without making her cross behind them. The standard Talk action gives a brief “Lum… Luma!” reply next to her. The Cottage choice and the optional Hollow Tree clue use their existing interactions.
+Luma's travelling sprite is smaller and follows with more room. Luma faces the direction she is travelling and looks towards the unicorn when she stops. A short turn lets the unicorn face Luma without making her cross behind them. The Talk action in the field gives Luma’s “Lum… Luma!” greeting and the choice to keep exploring or send her home. The saved preference places her in a cushioned nest at the foot of the bed in Moonflower Cottage. At the nest the player can leave Luma at home or invite her back with Come with me. The optional Hollow Tree clue has its own interaction.

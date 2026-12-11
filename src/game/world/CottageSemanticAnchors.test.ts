@@ -16,6 +16,7 @@ describe('CottageSemanticAnchors', () => {
         COTTAGE_SEMANTIC_ANCHOR_IDS.wonderbook,
         COTTAGE_SEMANTIC_ANCHOR_IDS.sleep,
         COTTAGE_SEMANTIC_ANCHOR_IDS.eggNest,
+        COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner,
         COTTAGE_SEMANTIC_ANCHOR_IDS.visitorWillow,
         COTTAGE_SEMANTIC_ANCHOR_IDS.visitorNova,
         COTTAGE_SEMANTIC_ANCHOR_IDS.portalBay,
@@ -23,10 +24,11 @@ describe('CottageSemanticAnchors', () => {
     );
   });
 
-  it('reserves five future story sockets plus the egg nest and future portal', () => {
+  it('reserves the nests, five future story sockets and the future portal', () => {
     expect(COTTAGE_FUTURE_STORY_ANCHOR_IDS).toHaveLength(5);
     expect(COTTAGE_DECORATION_PROTECTED_ANCHOR_IDS).toEqual([
       COTTAGE_SEMANTIC_ANCHOR_IDS.eggNest,
+      COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner,
       ...COTTAGE_FUTURE_STORY_ANCHOR_IDS,
       COTTAGE_SEMANTIC_ANCHOR_IDS.portalBay,
     ]);

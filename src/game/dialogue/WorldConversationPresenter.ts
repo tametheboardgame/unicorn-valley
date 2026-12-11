@@ -165,10 +165,18 @@ export class WorldConversationPresenter {
       speakerNameOverride,
     };
     active.keyHandler = (event) => {
-      if (event.repeat || !['Escape', 'Enter', 'Space', 'KeyE'].includes(event.code)) return;
+      if (event.repeat) return;
+      const node = active.session.getCurrentNode();
+      const choice =
+        node?.type === 'choice' && /^[1-9]$/.test(event.key)
+          ? node.choices[Number(event.key) - 1]
+          : undefined;
+      if (!choice && !['Escape', 'Enter', 'Space', 'KeyE'].includes(event.code)) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      event.code === 'Escape' ? this.close(false) : this.advance();
+      if (choice) this.choose(choice);
+      else if (event.code === 'Escape') this.close(false);
+      else this.advance();
     };
     globalThis.addEventListener?.('keydown', active.keyHandler, true);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
