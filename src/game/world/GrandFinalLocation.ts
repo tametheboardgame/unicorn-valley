@@ -11,10 +11,8 @@ export const GRAND_FINAL_VENUE_LAYOUT = {
   returnTrain: { x: 960, y: 1290 },
   startGate: { x: 960, y: 310 },
   trophy: { x: 960, y: 730, width: 288, height: 184 },
-  showroom: { x: 1560, y: 690 },
   trophyApproach: { x: 960, y: 880 },
   information: { x: 360, y: 640 },
-  cafe: { x: 360, y: 1040 },
   athletes: { x: 1560, y: 1040 },
 } as const;
 
@@ -54,7 +52,6 @@ export const GRAND_FINAL_VENUE_MAP = {
     { id: 'trophy-pedestal', ...GRAND_FINAL_VENUE_LAYOUT.trophy },
     GRAND_FINAL_BUILDING_FOOTPRINTS.welcome,
     GRAND_FINAL_BUILDING_FOOTPRINTS.showroom,
-    { id: 'unicart-display', x: 1560, y: 579, width: 400, height: 100 },
     GRAND_FINAL_BUILDING_FOOTPRINTS.cafe,
     GRAND_FINAL_BUILDING_FOOTPRINTS.clubhouse,
     { id: 'railway-track', x: 960, y: 1435, width: 1920, height: 170 },

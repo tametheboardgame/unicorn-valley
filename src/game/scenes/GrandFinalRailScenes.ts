@@ -11,6 +11,7 @@ import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { GrandFinalRoomScene } from './GrandFinalRoomScene';
 import {
   createGrandFinalDoorTargets,
+  GRAND_FINAL_ROOM_IDS,
   GRAND_FINAL_ROOMS,
   GRAND_FINAL_VILLAGE_DOOR_HIT_AREA,
   isGrandFinalRoomId,
@@ -340,7 +341,7 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     scope.own(() => audio.leaveScene(AUDIO_KEY));
     getSceneInteractionRegistry(this).replaceOwnerTargets(VENUE_OWNER, [
       ...createGrandFinalVillageTargets(this),
-      ...(['welcome', 'clubhouse'] as const).flatMap((roomId) =>
+      ...GRAND_FINAL_ROOM_IDS.flatMap((roomId) =>
         createGrandFinalDoorTargets(
           `interaction:grand-final-room:${roomId}`,
           GRAND_FINAL_ROOMS[roomId].title,

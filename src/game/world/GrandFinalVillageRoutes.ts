@@ -45,8 +45,8 @@ export const GRAND_FINAL_VISITOR_ROUTES: Readonly<Record<string, readonly MapPoi
     { x: 205, y: 278 },
   ],
   maple: [
-    { x: 255, y: 1018 },
-    { x: 455, y: 1018 },
+    { x: 205, y: 1018 },
+    { x: 242, y: 1018 },
   ],
   // Keep the Welcome doorway clear of the visitor talk area.
   juniper: [
@@ -62,7 +62,7 @@ export const GRAND_FINAL_VISITOR_ROUTES: Readonly<Record<string, readonly MapPoi
     { x: 640, y: 755 },
   ],
   coral: [
-    { x: 1650, y: 684 },
+    { x: 1680, y: 684 },
     { x: 1740, y: 684 },
   ],
   skipper: [

@@ -44,8 +44,8 @@ export class PreloadScene extends Phaser.Scene {
     });
   }
 
-  public create(): void {
+  public create(data: { targetData?: object } = {}): void {
     const nextScene = this.registry.get('postPreloadScene');
-    this.scene.start(typeof nextScene === 'string' ? nextScene : 'TitleScene');
+    this.scene.start(typeof nextScene === 'string' ? nextScene : 'TitleScene', data.targetData);
   }
 }

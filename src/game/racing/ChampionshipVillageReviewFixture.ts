@@ -10,16 +10,21 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { createDefaultSave } from '../save/createDefaultSave';
 import { LUMA_STAYS_HOME_FLAG } from '../story/LumaCompanionState';
 import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
+import { isGrandFinalRoomId, type GrandFinalRoomId } from '../world/GrandFinalRooms';
 import { applyGrandFinalInvitation, canBoardGrandFinalExpress } from './GrandFinalProgression';
 import { getRiderTrailKey, RACE_HUB_CUPS } from './RaceHubCups';
 import { recordCupTrail } from './RainbowCupPoints';
 
-export function prepareChampionshipVillageReview(): 'GrandFinalVenueScene' | 'TitleScene' {
+type ReviewDestination =
+  | { scene: 'GrandFinalVenueScene' | 'TitleScene'; data?: undefined }
+  | { scene: 'GrandFinalRoomScene'; data: { roomId: GrandFinalRoomId } };
+
+export function prepareChampionshipVillageReview(): ReviewDestination {
   const params = new URLSearchParams(globalThis.location.search);
   const result = params.get('result');
   const service = getBrowserSaveService();
   if (service.loadWithResult({ repairStorage: false }).status === 'blocked-newer-version') {
-    return 'TitleScene';
+    return { scene: 'TitleScene' };
   }
   let save = createDefaultSave();
   save.profile.name = 'Valley Racer';
@@ -34,7 +39,7 @@ export function prepareChampionshipVillageReview(): 'GrandFinalVenueScene' | 'Ti
     }
   }
   save = applyGrandFinalInvitation(save, 'world').save;
-  if (!canBoardGrandFinalExpress(save)) return 'TitleScene';
+  if (!canBoardGrandFinalExpress(save)) return { scene: 'TitleScene' };
   if (result === 'finisher' || result === 'champion') {
     save.world.flags[GRAND_FINAL_COMPLETED_FLAG] = true;
     save.activities.racesById[GRAND_FINAL_RACE_ID] = { bestTimeMs: 115_000, ribbonIds: [] };
@@ -45,5 +50,9 @@ export function prepareChampionshipVillageReview(): 'GrandFinalVenueScene' | 'Ti
       save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] = 1;
     }
   }
-  return service.saveWithResult(save).status === 'saved' ? 'GrandFinalVenueScene' : 'TitleScene';
+  if (service.saveWithResult(save).status !== 'saved') return { scene: 'TitleScene' };
+  const roomId = params.get('room');
+  return isGrandFinalRoomId(roomId)
+    ? { scene: 'GrandFinalRoomScene', data: { roomId } }
+    : { scene: 'GrandFinalVenueScene' };
 }

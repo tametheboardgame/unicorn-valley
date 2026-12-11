@@ -54,7 +54,7 @@ export class BootScene extends Phaser.Scene {
 
   public async create(): Promise<void> {
     const direct = new URLSearchParams(globalThis.location.search).get('scene') === 'wp06a-review';
-    const previewScene = direct
+    const preview = direct
       ? await import('../racing/ChampionshipVillageReviewFixture').then(
           ({ prepareChampionshipVillageReview }) => prepareChampionshipVillageReview(),
         )
@@ -88,10 +88,10 @@ export class BootScene extends Phaser.Scene {
       startBootDeferredManagers(this.sys.game);
     });
 
-    if (previewScene) {
+    if (preview) {
       try {
-        await ensureSceneRegistered(this.sys.game, previewScene);
-        if (this.scene.isActive()) this.startTargetScene(previewScene);
+        await ensureSceneRegistered(this.sys.game, preview.scene);
+        if (this.scene.isActive()) this.startTargetScene(preview.scene, preview.data);
       } catch {
         if (this.scene.isActive()) this.startTargetScene('TitleScene');
       }
@@ -133,8 +133,8 @@ export class BootScene extends Phaser.Scene {
     this.startTargetScene('StarlightBeachScene');
   }
 
-  private startTargetScene(targetScene: string): void {
+  private startTargetScene(targetScene: string, targetData?: object): void {
     this.registry.set('postPreloadScene', targetScene);
-    this.scene.start('PreloadScene');
+    this.scene.start('PreloadScene', { targetData });
   }
 }
