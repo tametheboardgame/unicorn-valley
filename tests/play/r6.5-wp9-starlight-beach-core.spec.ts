@@ -1239,9 +1239,7 @@ test('Grand Final Express grants a return ticket and preserves both travel check
   await waitForNamedObject(page, venue, 'luma-valley-companion');
   await interactAt(venue, GRAND_FINAL_VENUE_LAYOUT.returnTrain, 'Return Express');
   await waitForNamedObject(page, express, 'grand-final-train-skip');
-  expect((await objects(express)).some(({ name }) => name === 'grand-final-train-luma')).toBe(
-    false,
-  );
+  await waitForNamedObject(page, express, 'grand-final-train-luma');
   await clickNamedObject(page, express, 'grand-final-train-skip');
   await waitForNamedObject(page, beach, 'world-player-unicorn');
   expect(await readTravel()).toEqual(departure);
