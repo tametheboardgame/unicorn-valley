@@ -13,6 +13,7 @@ export interface PlayerProfile {
   appearance: Record<string, string>;
   currentLocationId: string;
   unlockedAbilityIds: string[];
+  unicart?: { paint: string; accessory: string };
 }
 
 export interface InventoryState {

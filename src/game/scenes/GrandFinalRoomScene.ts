@@ -1,14 +1,16 @@
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
+import { getChampionUnicartStyle } from '../economy/ChampionshipVillageShopService';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
 import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { EXPLORATION_LOCATION_TITLE_DATA } from '../ui/ExplorationShellConfig';
+import { ChampionshipVillageShopPanel } from '../ui/ChampionshipVillageShopPanel';
 import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
-import { createGrandFinalRoomArt } from '../world/GrandFinalRoomArt';
+import { createGrandFinalRoomArt, drawDisplayKart } from '../world/GrandFinalRoomArt';
 import {
   createGrandFinalDoorTargets,
   getGrandFinalRoomContent,
@@ -30,7 +32,7 @@ export const GRAND_FINAL_ROOM_CONTRACT = defineSceneContract({
   category: 'interior',
   loadBoundary: 'on-demand',
   audioContext: 'world',
-  persistence: 'none',
+  persistence: 'profile',
   spawnReturn: 'return-payload',
   shell: 'exploration',
   interaction: 'world-coordinator',
@@ -55,7 +57,8 @@ export class GrandFinalRoomScene extends Phaser.Scene {
 
   public create(data: { roomId?: GrandFinalRoomId } = {}): void {
     const { roomId } = data;
-    const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    const saves = getBrowserSaveService();
+    const loaded = saves.loadWithResult({ repairStorage: false });
     if (
       loaded.status !== 'loaded' ||
       loaded.save.profile.currentLocationId !== GRAND_FINAL_VENUE_LOCATION_ID ||
@@ -78,7 +81,14 @@ export class GrandFinalRoomScene extends Phaser.Scene {
     const audio = getVerticalSliceAudio();
     const registry = getSceneInteractionRegistry(this);
     const leave = () => this.scene.start('GrandFinalVenueScene', { fromRoom: roomId });
-    createGrandFinalRoomArt(this, roomId, content.hasChampionUnicart);
+    const championUnicart = getChampionUnicartStyle(loaded.save);
+    const displayedKart = createGrandFinalRoomArt(this, roomId, championUnicart);
+    const shopId = roomId === 'cafe' || (roomId === 'showroom' && championUnicart) ? roomId : null;
+    const shop = shopId
+      ? new ChampionshipVillageShopPanel(this, saves, (style) => {
+          if (displayedKart) drawDisplayKart(displayedKart, style);
+        })
+      : null;
     createVillageInteriorResidentPresentation(this, resident, {
       ...GRAND_FINAL_ROOM_RESIDENT,
       displaySize: { width: 140, height: 106 },
@@ -94,6 +104,7 @@ export class GrandFinalRoomScene extends Phaser.Scene {
     audio.enterScene(AUDIO_KEY);
     scope.own(() => {
       registry.clearOwner(OWNER);
+      shop?.close();
       this.runtime?.destroy();
       this.runtime = null;
       audio.leaveScene(AUDIO_KEY);
@@ -131,20 +142,24 @@ export class GrandFinalRoomScene extends Phaser.Scene {
       {
         id: 'interaction:grand-final-room-resident',
         label: resident.name,
-        actionKind: 'talk',
-        actionLabel: 'Talk',
+        actionKind: shopId === 'cafe' ? 'buy' : shopId === 'showroom' ? 'decorate' : 'talk',
+        actionLabel: shopId === 'cafe' ? 'Browse' : shopId === 'showroom' ? 'Customise' : 'Talk',
         position: GRAND_FINAL_ROOM_RESIDENT,
         approachPosition: { x: GRAND_FINAL_ROOM_RESIDENT.x, y: GRAND_FINAL_ROOM_RESIDENT.y + 69 },
+        ...(shopId ? { directArea: { width: 184, height: 153, offsetY: -49 } } : {}),
         interactionRadius: 104,
         result: {
           type: 'callback',
-          activate: () =>
-            getWorldConversationPresenter().startShort(
-              this,
-              resident.id,
-              resident.name,
-              content.greet,
-            ),
+          activate: () => {
+            if (shopId && shop) shop.open(shopId);
+            else
+              getWorldConversationPresenter().startShort(
+                this,
+                resident.id,
+                resident.name,
+                content.greet,
+              );
+          },
         },
       },
     ]);

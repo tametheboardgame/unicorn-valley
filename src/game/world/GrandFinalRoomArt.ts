@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type { UnicartStyle } from '../economy/ChampionshipVillageShopService';
 import { createRegionalCupTrophy } from '../racing/RainbowTrophyArt';
 import { createUiText } from '../ui/UiPrimitives';
 import { GRAND_FINAL_ROOMS, type GrandFinalRoomId } from './GrandFinalRooms';
@@ -21,8 +22,8 @@ const CUP_PLACARDS = [
 export function createGrandFinalRoomArt(
   scene: Phaser.Scene,
   roomId: GrandFinalRoomId,
-  hasChampionUnicart: boolean,
-): void {
+  championUnicart?: UnicartStyle,
+): Phaser.GameObjects.Graphics | null {
   const { trim, wall, mat, light, dark } = ROOM_COLOURS[roomId];
   const art = scene.add.graphics().setName(`grand-final-room:${roomId}`).setDepth(0);
 
@@ -62,6 +63,7 @@ export function createGrandFinalRoomArt(
   art.fillStyle(0x88655c).fillRoundedRect(428, 174, 424, 107, 16);
   art.fillStyle(INK).fillRoundedRect(436, 180, 408, 93, 11);
   art.lineStyle(2, GOLD).strokeRoundedRect(443, 186, 394, 80, 8);
+  let displayedUnicart = null;
   if (roomId === 'welcome') {
     art.fillStyle(0xf4e3be).fillRoundedRect(460, 191, 360, 70, 10);
     art.fillStyle(0x9bb388).fillRoundedRect(468, 197, 344, 58, 7);
@@ -87,7 +89,11 @@ export function createGrandFinalRoomArt(
   } else if (roomId === 'cafe') {
     drawCafeDisplay(scene);
   } else {
-    drawShowroomDisplay(scene, hasChampionUnicart);
+    displayedUnicart = drawShowroomDisplay(scene, championUnicart);
+  }
+  if (roomId === 'cafe' || displayedUnicart) {
+    art.fillStyle(trim).fillRoundedRect(249, 211, 178, 33, 10);
+    label(scene, 338, 227, roomId === 'cafe' ? 'Buy treats' : 'Customise your kart', 15, '#fff0cd');
   }
 
   art.fillStyle(INK).fillRoundedRect(887, 263, 174, 101, 16);
@@ -119,6 +125,7 @@ export function createGrandFinalRoomArt(
   label(scene, 640, 105, GRAND_FINAL_ROOMS[roomId].title, 28, '#fff0cd');
   label(scene, 640, 299, GRAND_FINAL_ROOMS[roomId].exhibit, 18, '#513d55');
   label(scene, 640, 628, 'Exit ↓', 23, '#513d55');
+  return displayedUnicart;
 }
 
 function drawMatEmblem(art: Phaser.GameObjects.Graphics, room: GrandFinalRoomId): void {
@@ -185,50 +192,62 @@ function starPoints(x: number, y: number): Phaser.Math.Vector2[] {
   });
 }
 
-function drawShowroomDisplay(scene: Phaser.Scene, hasChampionUnicart: boolean): void {
+function drawShowroomDisplay(
+  scene: Phaser.Scene,
+  championUnicart?: UnicartStyle,
+): Phaser.GameObjects.Graphics | null {
   for (const [x, name, colour] of [
     [489, 'Blossom', 0xd88fba],
     [574, 'Crystal', 0x80cbd8],
     [659, 'Golden', 0xe5ad59],
   ] as const) {
     const model = scene.add.graphics({ x, y: 218 }).setScale(0.57).setDepth(1);
-    drawDisplayKart(model, colour, GOLD);
+    drawDisplayKart(model, { body: colour, trim: GOLD, decal: 'none' });
     label(scene, x, 252, name, 13, '#fff6e4');
   }
   const bay = scene.add.graphics({ x: 772, y: 218 }).setDepth(1);
   bay.fillStyle(0x28263d).fillRoundedRect(-61, -30, 122, 74, 10);
   bay.lineStyle(2, GOLD, 0.7).strokeRoundedRect(-60, -29, 120, 72, 9);
-  if (hasChampionUnicart) {
+  if (championUnicart) {
     const kart = scene.add
       .graphics({ x: 772, y: 216 })
       .setName('grand-final-owned-unicart')
       .setScale(0.61)
       .setDepth(1);
-    drawDisplayKart(kart, 0x935ac1, 0xffd366);
+    drawDisplayKart(kart, championUnicart);
     label(scene, 772, 251, 'Your Unicart', 13, '#fff1c9');
-  } else {
-    bay.setName('grand-final-unicart-vacant-bay');
-    bay.lineStyle(3, GOLD).strokeRoundedRect(-7, -19, 14, 15, 6);
-    bay.fillStyle(GOLD).fillRoundedRect(-10, -11, 20, 13, 4);
-    label(scene, 772, 234, 'Champion Unicart\nWin the Grand Final', 10, '#fff1c9');
+    return kart;
   }
+  bay.setName('grand-final-unicart-vacant-bay');
+  bay.lineStyle(3, GOLD).strokeRoundedRect(-7, -19, 14, 15, 6);
+  bay.fillStyle(GOLD).fillRoundedRect(-10, -11, 20, 13, 4);
+  label(scene, 772, 234, 'Champion Unicart\nWin the Grand Final', 10, '#fff1c9');
+  return null;
 }
 
-function drawDisplayKart(art: Phaser.GameObjects.Graphics, colour: number, bumper: number): void {
+export function drawDisplayKart(
+  art: Phaser.GameObjects.Graphics,
+  { body, trim, decal }: UnicartStyle,
+): void {
+  art.clear();
   art.fillStyle(0x2b263a, 0.35).fillEllipse(0, 24, 112, 31);
   for (const side of [-1, 1]) {
     art.fillStyle(0x262738).fillRoundedRect(side * 39 - 15, -32, 30, 38, 8);
     art.fillRoundedRect(side * 39 - 15, 14, 30, 38, 8);
-    art.fillStyle(bumper).fillCircle(side * 39, 32, 6);
+    art.fillStyle(trim).fillCircle(side * 39, 32, 6);
   }
   art.fillStyle(INK).fillRoundedRect(-37, -44, 74, 89, 23);
-  art.fillStyle(colour).fillRoundedRect(-33, -41, 66, 82, 20);
+  art.fillStyle(body).fillRoundedRect(-33, -41, 66, 82, 20);
   art.fillStyle(0xffffff, 0.24).fillRoundedRect(-24, -34, 11, 61, 6);
   art.fillStyle(0x574c66).fillRoundedRect(-21, -3, 42, 37, 12);
   art.fillStyle(0xa6dce6).fillRoundedRect(-22, -23, 44, 14, 7);
-  art.lineStyle(5, bumper).strokeCircle(0, -2, 10);
+  art.lineStyle(5, trim).strokeCircle(0, -2, 10);
   art.fillStyle(0xffeab2).fillCircle(-17, -35, 4).fillCircle(17, -35, 4);
-  art.fillStyle(bumper).fillRoundedRect(-44, 34, 88, 8, 4);
+  if (decal === 'star') art.fillStyle(trim).fillPoints(starPoints(0, -31), true);
+  if (decal === 'stripe') {
+    art.fillStyle(trim).fillRect(-27, -30, 5, 59).fillRect(22, -30, 5, 59);
+  }
+  art.fillStyle(trim).fillRoundedRect(-44, 34, 88, 8, 4);
 }
 
 function label(

@@ -8,7 +8,7 @@ parallel_safe: true
 human_gate: room_preview
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Championship Village rooms, shared Adventure click navigation and companion presence, Express passenger presentation
+test_impact_scope: Championship Village rooms, Cafe purchases, champion-only Unicart cosmetics, shared Adventure navigation and Luma, Express passengers
 ---
 
 # Championship Village interiors
@@ -17,10 +17,10 @@ The World stream owns the venue scene registrations and local route changes. Dav
 
 - Champions Welcome has a village map and directions to the stadium and Return Express.
 - Athletes Clubhouse has a regional Cup display and a conversation that reflects whether the player is a finalist, a finisher or the champion.
-- Victory Café has a festival treats display and a welcome from Cinnamon.
-- The Unicart Showroom displays the Blossom, Crystal and Golden models. The Champion Unicart has its own bay, which displays the earned kart when the player already has it in their Bag. Bean explains how to earn it.
+- Victory Café sells Berry Buns, Star Biscuits and Pink Lemonade for the existing Shimmer currency. Purchases go into the Food pocket.
+- The Unicart Showroom displays the Blossom, Crystal and Golden models. Champions can pay Bean in Shimmer for paint jobs and accessories for their earned kart. Owned options can be refitted for free, and the fitted look appears in the showroom and Grand Final replays.
 - Players walk through the lit doors and leave through the marked exit. Leaving brings them back just outside the same door. Continue returns to the existing safe arrival point near the village station.
-- The existing Express qualification, ticket, Grand Final entry and earned results are the baseline. Rooms read Adventure progress and grant no rewards. No new save location or migration is needed.
+- The existing Express qualification, ticket, Grand Final entry and earned results are the baseline. Adding a style to a kart requires the earned item. Paint and accessories are cosmetic. The saved style is optional on the existing player profile, so older saves still work and the rooms require no new save location.
 - Preview checks cover movement, mouse/touch entry and exit, read-only dialogue, both Continue paths and the existing Grand Final travel and race routes. Human review covers the layout, readability and discoverability.
 
 ## First preview handoff
@@ -43,4 +43,6 @@ The Café façade and collision use the same footprint, and a resident’s perso
 
 The latest URLs are on [World draft PR #385](https://github.com/tametheboardgame/unicorn-valley/pull/385). Start in the village to find the lit doors, or add `&room=cafe` or `&room=showroom` to the direct preview to start indoors. Add `&result=champion` to the showroom link to see the earned kart. The shortcuts are on the disposable preview branch and use an isolated playtest save.
 
-Try the exit, Cinnamon’s treats display and both showroom displays on a tablet. All four rooms use the same walkable map contract for the Adventure HUD, Luma, click-to-walk and collision. The showroom display reads the existing item and both rooms leave inventory and the saved Continue location alone.
+David asked for paid café treats and champion-only Unicart cosmetics after reviewing the two rooms. This includes shop purchases and fitting existing options. Free driving remains in the later scope.
+
+Try buying a treat from Cinnamon, fitting paint and an accessory with Bean, then reopening the showroom. The direct links start with 24 playtest Shimmer and keep purchases on reload. Append `&reset=1` to reset the isolated playtest. All four rooms use the shared Adventure HUD, Luma, click-to-walk and collision. The shops preserve the saved Continue location.
