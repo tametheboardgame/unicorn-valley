@@ -90,6 +90,9 @@ export class BootScene extends Phaser.Scene {
 
     if (preview) {
       try {
+        if (preview.scene === 'GrandFinalRoomScene') {
+          await ensureSceneRegistered(this.sys.game, 'GrandFinalVenueScene');
+        }
         await ensureSceneRegistered(this.sys.game, preview.scene);
         if (this.scene.isActive()) this.startTargetScene(preview.scene, preview.data);
       } catch {
