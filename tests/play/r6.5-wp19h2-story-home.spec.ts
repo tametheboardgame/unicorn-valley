@@ -273,7 +273,7 @@ test('Luma follows an older hatched save and remembers the Cottage choice across
 
   const cottage = 'CottageInteriorScene';
   const actorName = 'luma-valley-companion';
-  const corner = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner).position;
+  const corner = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.lumaNest).position;
   const actor = async (key: string) =>
     (await snapshot(page)).scenes
       .find(({ key: candidate }) => key === candidate)

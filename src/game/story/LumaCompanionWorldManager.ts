@@ -24,7 +24,7 @@ import {
 } from './LumaCompanionState';
 import { LUMA_SPRITE_TEXTURE_KEY } from './LumaSpriteAsset';
 
-const LUMA_NEST = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.companionCorner);
+const LUMA_NEST = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.lumaNest);
 
 const COTTAGE = 'CottageInteriorScene';
 const INTERACTION_OWNER = 'luma-companion';
