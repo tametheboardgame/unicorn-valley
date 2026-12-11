@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CLICK_NAVIGATION_SCENE_CLASSIFICATION } from '../input/ClickNavigationSceneClassification';
 import {
   EXPLORATION_SHELL_SCENES,
   shellManagesSceneAudio,
@@ -7,22 +8,8 @@ import {
 
 describe('exploration shell coverage', () => {
   it('covers every current free-roaming exploration scene and micro-location', () => {
-    expect([...EXPLORATION_SHELL_SCENES]).toEqual(
-      expect.arrayContaining([
-        'MoonflowerGladeScene',
-        'CottageInteriorScene',
-        'MoonflowerPatchScene',
-        'HollowTreeNookScene',
-        'SunbeamVillageScene',
-        'RainbowMeadowScene',
-        'RainbowRunEntryScene',
-        'CrystalCupEntryScene',
-        'WindmillLookoutScene',
-        'CrystalBrookScene',
-        'CrystalGrottoScene',
-        'WhisperingWoodsScene',
-        'FireflyGroveScene',
-      ]),
+    expect([...EXPLORATION_SHELL_SCENES].sort()).toEqual(
+      [...CLICK_NAVIGATION_SCENE_CLASSIFICATION.supported].sort(),
     );
   });
 

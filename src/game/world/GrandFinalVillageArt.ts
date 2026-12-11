@@ -14,6 +14,7 @@ import { createUiText } from '../ui/UiPrimitives';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { NOVA_APPEARANCE, NOVA_PALETTE } from '../visual/NovaPresentation';
 import {
+  GRAND_FINAL_BUILDING_FOOTPRINTS,
   GRAND_FINAL_FLOWER_BEDS,
   GRAND_FINAL_TREES,
   GRAND_FINAL_VENUE_LAYOUT as L,
@@ -77,8 +78,7 @@ function pennant(g: Phaser.GameObjects.Graphics, x: number, y: number, colour: n
 
 function building(
   scene: Phaser.Scene,
-  x: number,
-  y: number,
+  { x, y }: { x: number; y: number },
   title: string,
   roof: number,
   trim: number,
@@ -245,10 +245,31 @@ export function createGrandFinalVillageArt(scene: Phaser.Scene): void {
     pennant(floor, x, 408, REGION_COLOURS[x === 685 ? 0 : 1]);
     pennant(floor, x, 1022, REGION_COLOURS[x === 685 ? 2 : 3]);
   }
-  building(scene, 360, 455, 'Champions Welcome', 0x9d7cb6, 0x715986, 'information');
-  building(scene, 1560, 455, 'Unicart Showroom', 0x669da5, 0x456c78, 'kart');
-  building(scene, 360, 855, 'Victory Cafe', 0xe6a3b2, 0x9a5e79, 'cafe');
-  building(scene, 1560, 855, 'Athletes Clubhouse', 0x91b98f, 0x597d69, 'club');
+  building(
+    scene,
+    GRAND_FINAL_BUILDING_FOOTPRINTS.welcome,
+    'Champions Welcome',
+    0x9d7cb6,
+    0x715986,
+    'information',
+  );
+  building(
+    scene,
+    GRAND_FINAL_BUILDING_FOOTPRINTS.showroom,
+    'Unicart Showroom',
+    0x669da5,
+    0x456c78,
+    'kart',
+  );
+  building(scene, GRAND_FINAL_BUILDING_FOOTPRINTS.cafe, 'Victory Cafe', 0xe6a3b2, 0x9a5e79, 'cafe');
+  building(
+    scene,
+    GRAND_FINAL_BUILDING_FOOTPRINTS.clubhouse,
+    'Athletes Clubhouse',
+    0x91b98f,
+    0x597d69,
+    'club',
+  );
   for (const {
     entrance: { x, y },
   } of Object.values(GRAND_FINAL_ROOMS)) {

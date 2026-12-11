@@ -29,4 +29,10 @@ Review the pinned Cloudflare candidate on [World draft PR #385](https://github.c
 
 Every walkable Adventure scene now supplies its traversal map when it creates its player. Both Luma and click-to-walk attach to that same player automatically, using the scene’s actual bounds and collision geometry. The browser contract includes every walkable entry in the scene manifest and exercises each shop and clubhouse layout. Extend that contract when adding a new scene. Menu, race, activity and scripted scenes have their own controls.
 
-Luma stays beside the player in shops, small rooms, race hubs and Championship Village when she is following. Her Talk target leaves the player’s path clear. On the Express she rides beside the player only when she is following. A home or pre-hatch save leaves the seat free. Her existing saved choice and the Express qualification remain in force. The direct review shortcut lives on a separate disposable branch with isolated playtest saves.
+Luma stays beside the player in shops, small rooms, race hubs and Championship Village when she is following. Her Talk target leaves the player’s path clear. On the Express she rides beside the player only when she is following. A home or pre-hatch save leaves the seat free. Her existing saved choice and the Express qualification remain in force. The [direct Championship Village preview](https://preview-wp06a-championship-v.unicorn-valley.pages.dev/?scene=wp06a-review) opens on a separate disposable branch with an isolated playtest save. Append `&luma=home` to check the empty train seat and visit without Luma.
+
+## Eleanor’s room and artwork feedback
+
+The village and both rooms use the shared Adventure HUD. The scene-manifest check catches a walkable location without shared HUD configuration. The Clubhouse uses the same artwork as each regional Cup hub and victory ceremony. Crystal Brook has its own faceted crystal trophy.
+
+The Café façade and collision use the same footprint, and a resident’s personal-space adjustment checks world collision before moving the player. The shared unicorn renderer removes the faint background from all six painted horn tiles before drawing any pose or creator thumbnail.

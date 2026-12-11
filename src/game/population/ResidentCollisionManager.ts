@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import type { InteractionCondition } from '../interaction/InteractionTarget';
 import { getInteractionTargetPosition } from '../interaction/InteractionTargeting';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
+import { getWalkableWorldPlayer } from '../player/PlayerEntity';
+import { isPointBlocked, isPointInsideWalkableBounds } from '../world/MapTraversal';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
 
 const RESIDENT_NAME_PREFIX = 'supporting-resident:';
@@ -68,7 +70,7 @@ function conditionIsTrue(condition: InteractionCondition | undefined): boolean {
 /**
  * Presentation-safe physical separation for visible world NPCs.
  *
- * Every live semantic Talk target contributes physical personal space, so core NPCs and supporting
+ * Solid Talk targets contribute physical personal space, so core NPCs and supporting
  * residents cannot be walked through even when their visuals are owned by different scene systems.
  * Tween-driven supporting residents keep their authored routes in AmbientPopulationWorldManager;
  * this manager pauses those routes before they walk through the player, without introducing a
@@ -203,16 +205,43 @@ export class ResidentCollisionManager {
     }
 
     const bounds = scene.physics.world.bounds;
-    const nextX = Phaser.Math.Clamp(
+    let nextX = Phaser.Math.Clamp(
       targetX + offsetX,
       bounds.left + PLAYER_EDGE_PADDING,
       bounds.right - PLAYER_EDGE_PADDING,
     );
-    const nextY = Phaser.Math.Clamp(
+    let nextY = Phaser.Math.Clamp(
       targetY + offsetY,
       bounds.top + PLAYER_EDGE_PADDING,
       bounds.bottom - PLAYER_EDGE_PADDING,
     );
+
+    // Arcade never sweeps a reset against static bodies. If the usual separation points into a
+    // building, choose the nearest clear position around the resident before moving the player.
+    const map = getWalkableWorldPlayer(scene)?.traversalMap;
+    if (map) {
+      const padding = Math.max(body.halfWidth, body.halfHeight);
+      const clear = (x: number, y: number) =>
+        isPointInsideWalkableBounds(map, { x, y }, padding) &&
+        !isPointBlocked({ x, y }, map.colliders, padding);
+      if (!clear(nextX, nextY)) {
+        const angle = Math.atan2(offsetY, offsetX);
+        let safe = false;
+        for (let step = 1; step <= 8 && !safe; step++) {
+          for (const side of [1, -1]) {
+            const turn = angle + (side * step * Math.PI) / 8;
+            const x = targetX + Math.cos(turn) * COLLISION_RELEASE_DISTANCE;
+            const y = targetY + Math.sin(turn) * COLLISION_RELEASE_DISTANCE;
+            if (!clear(x, y)) continue;
+            nextX = x;
+            nextY = y;
+            safe = true;
+            break;
+          }
+        }
+        if (!safe) return;
+      }
+    }
 
     // Any click-driven route must yield immediately to resident separation. Separation deliberately
     // leaves a small release margin beyond the collision threshold so the next click is not

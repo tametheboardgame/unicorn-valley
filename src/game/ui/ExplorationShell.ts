@@ -6,14 +6,13 @@ import { TouchMovementPad } from '../input/TouchMovementPad';
 import { openExplorationModal } from '../interaction/InteractionModalState';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { AudioSettingsPanel } from './AudioSettingsPanel';
+import { CONCEPT_UI, createFixedGraphics, drawConceptIcon, type ConceptIcon } from './ConceptUi';
 import {
-  CONCEPT_UI,
-  createFixedGraphics,
-  drawConceptIcon,
-  drawPanelShadow,
-  drawRoundedPanel,
-  type ConceptIcon,
-} from './ConceptUi';
+  drawExplorationHudNavigation,
+  EXPLORATION_HUD_BUTTONS,
+  EXPLORATION_HUD_SHIMMER,
+} from './ExplorationHudStyle';
+import { drawEnamel, ENAMEL_INK } from './UiEnamel';
 import { ExplorationChrome } from './ExplorationChrome';
 import { shellManagesSceneAudio, supportsExplorationShell } from './ExplorationShellConfig';
 import { RewardFeedback } from './RewardFeedback';
@@ -118,52 +117,36 @@ export class ExplorationShell {
 
     this.createConceptNavigationGroup();
 
-    const bag = this.createShellButton(210, 52, 118, 72, 'Bag', 'bag', 16, 'bag');
+    const [map, bag, book, settings] = EXPLORATION_HUD_BUTTONS.map(
+      ({ x, width, label, name, size, icon }) =>
+        this.createShellButton(x, 52, width, 72, label, name, size, icon),
+    );
     this.bagShadow = bag.shadow;
     this.bagButton = bag.button;
     this.bagLabel = bag.label;
-    this.decorations.push(...bag.decorations);
-
-    const book = this.createShellButton(330, 52, 118, 72, 'Book', 'book', 16, 'book');
     this.bookShadow = book.shadow;
     this.bookButton = book.button;
     this.bookLabel = book.label;
-    this.decorations.push(...book.decorations);
-
-    this.mapButtonSet = this.createShellButton(83, 52, 118, 72, 'Map', 'map', 16, 'map');
-    this.settingsButtonSet = this.createShellButton(
-      465,
-      52,
-      136,
-      72,
-      'Settings',
-      'settings-nav',
-      15,
-      'settings',
+    this.mapButtonSet = map;
+    this.settingsButtonSet = settings;
+    this.decorations.push(
+      ...map.decorations,
+      ...bag.decorations,
+      ...book.decorations,
+      ...settings.decorations,
     );
-    this.decorations.push(...this.mapButtonSet.decorations, ...this.settingsButtonSet.decorations);
 
-    const shimmerX = 700;
-    const shimmerY = 52;
-    const shimmerWidth = 210;
-    const shimmerHeight = 62;
-    const shimmerShadow = createFixedGraphics(scene, 'exploration-shell-shimmer-shadow', 118);
-    drawPanelShadow(shimmerShadow, shimmerX, shimmerY, shimmerWidth, shimmerHeight, 28, 5, 6, 0.18);
+    const {
+      x: shimmerX,
+      y: shimmerY,
+      width: shimmerWidth,
+      height: shimmerHeight,
+    } = EXPLORATION_HUD_SHIMMER;
     const shimmerSurface = createFixedGraphics(scene, 'exploration-shell-shimmer-surface', 119);
-    drawRoundedPanel(
-      shimmerSurface,
-      shimmerX,
-      shimmerY,
-      shimmerWidth,
-      shimmerHeight,
-      28,
-      CONCEPT_UI.cream,
-      CONCEPT_UI.lavenderLine,
-      4,
-    );
+    drawEnamel(shimmerSurface, shimmerX, shimmerY, shimmerWidth, shimmerHeight, 'plum', 28);
     const shimmerIcon = createFixedGraphics(scene, 'exploration-shell-shimmer-icon', 121);
-    drawConceptIcon(shimmerIcon, 'shimmer', shimmerX - 72, shimmerY, 0.82, CONCEPT_UI.goldStrong);
-    this.decorations.push(shimmerShadow, shimmerSurface, shimmerIcon);
+    drawConceptIcon(shimmerIcon, 'shimmer', shimmerX - 72, shimmerY, 0.82, CONCEPT_UI.goldLight);
+    this.decorations.push(shimmerSurface, shimmerIcon);
 
     this.shimmerPanel = scene.add
       .rectangle(shimmerX, shimmerY, shimmerWidth, shimmerHeight, CONCEPT_UI.white, 0.001)
@@ -172,7 +155,7 @@ export class ExplorationShell {
       .setDepth(120);
     this.shimmerLabel = scene.add
       .text(shimmerX + 12, shimmerY, '', {
-        color: '#4b2b66',
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '18px',
         fontStyle: 'bold',
@@ -264,29 +247,9 @@ export class ExplorationShell {
   }
 
   private createConceptNavigationGroup(): void {
-    const x = 278;
-    const y = 52;
-    const width = 524;
-    const height = 80;
-    const shadow = createFixedGraphics(this.scene, 'exploration-shell-nav-shadow', 117);
-    drawPanelShadow(shadow, x, y, width, height, 28, 7, 8, 0.2);
     const surface = createFixedGraphics(this.scene, 'exploration-shell-nav-group', 118);
-    drawRoundedPanel(
-      surface,
-      x,
-      y,
-      width,
-      height,
-      28,
-      CONCEPT_UI.cream,
-      CONCEPT_UI.lavenderLine,
-      4,
-    );
-    surface.lineStyle(2, CONCEPT_UI.lavenderLine, 0.34);
-    for (const dividerX of [150, 270, 390]) {
-      surface.lineBetween(dividerX, 23, dividerX, 81);
-    }
-    this.decorations.push(shadow, surface);
+    drawExplorationHudNavigation(surface);
+    this.decorations.push(surface);
   }
 
   private createShellButton(
@@ -316,10 +279,10 @@ export class ExplorationShell {
       .setInteractive({ useHandCursor: true });
     const iconGraphic = createFixedGraphics(this.scene, `exploration-shell-${name}-icon`, 121);
     const iconScale = icon === 'settings' ? 0.76 : 0.9;
-    drawConceptIcon(iconGraphic, icon, x, y - 14, iconScale, CONCEPT_UI.purpleDeep);
+    drawConceptIcon(iconGraphic, icon, x, y - 14, iconScale, CONCEPT_UI.goldLight);
     const label = this.scene.add
       .text(x, y + 22, text, {
-        color: '#4b2b66',
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: `${fontSize}px`,
         fontStyle: 'bold',
@@ -331,11 +294,11 @@ export class ExplorationShell {
 
     button.on('pointerover', () => {
       hover.setFillStyle(CONCEPT_UI.purpleLight, 0.17);
-      label.setColor('#642d8a');
+      label.setColor('#ffe4ba');
     });
     button.on('pointerout', () => {
       hover.setFillStyle(CONCEPT_UI.purpleLight, 0);
-      label.setColor('#4b2b66');
+      label.setColor(ENAMEL_INK);
     });
     button.on('pointerdown', () => {
       hover.setFillStyle(CONCEPT_UI.goldLight, 0.28);
