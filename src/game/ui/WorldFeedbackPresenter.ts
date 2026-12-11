@@ -2,6 +2,11 @@ import Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
+import {
+  drawNotificationSurface,
+  notificationCssColour,
+  NOTIFICATION_PALETTES,
+} from './NotificationTheme';
 import { claimTransientFeedback } from './TransientFeedbackCoordinator';
 import { UI_FONT } from './uiTheme';
 
@@ -83,7 +88,7 @@ export class WorldFeedbackPresenter {
     const centerX = GAME_WIDTH / 2;
     const text = this.scene.add
       .text(centerX + GUIDANCE_TEXT_CENTER_OFFSET, GUIDANCE_Y, message, {
-        color: '#244f5c',
+        color: NOTIFICATION_PALETTES.guidance.text,
         fontFamily: UI_FONT,
         fontSize: '18px',
         fontStyle: 'bold',
@@ -97,45 +102,16 @@ export class WorldFeedbackPresenter {
       .setDepth(20_162);
 
     const height = Math.max(72, text.height + 30);
-    const shadow = this.scene.add
-      .graphics()
-      .setName(`${GUIDANCE_NAME}-shadow`)
-      .setScrollFactor(0)
-      .setDepth(20_160);
-    shadow.fillStyle(0x263948, 0.2);
-    shadow.fillRoundedRect(
-      centerX - GUIDANCE_WIDTH / 2 + 6,
-      GUIDANCE_Y - height / 2 + 7,
-      GUIDANCE_WIDTH,
-      height,
-      22,
-    );
-
     const panel = this.scene.add
       .graphics()
       .setName(GUIDANCE_NAME)
       .setScrollFactor(0)
       .setDepth(20_161);
-    panel.fillStyle(0xe9fff8, 0.98);
-    panel.lineStyle(4, 0x55aebb, 1);
-    panel.fillRoundedRect(
-      centerX - GUIDANCE_WIDTH / 2,
-      GUIDANCE_Y - height / 2,
-      GUIDANCE_WIDTH,
-      height,
-      22,
-    );
-    panel.strokeRoundedRect(
-      centerX - GUIDANCE_WIDTH / 2,
-      GUIDANCE_Y - height / 2,
-      GUIDANCE_WIDTH,
-      height,
-      22,
-    );
+    drawNotificationSurface(panel, 'guidance', centerX, GUIDANCE_Y, GUIDANCE_WIDTH, height);
 
     const marker = this.scene.add
       .text(centerX - GUIDANCE_WIDTH / 2 + GUIDANCE_ICON_GUTTER / 2, GUIDANCE_Y, '✦', {
-        color: '#297f8e',
+        color: notificationCssColour(NOTIFICATION_PALETTES.guidance.accent),
         fontFamily: UI_FONT,
         fontSize: '24px',
         fontStyle: 'bold',
@@ -145,7 +121,7 @@ export class WorldFeedbackPresenter {
       .setScrollFactor(0)
       .setDepth(20_162);
 
-    this.guidanceObjects = [shadow, panel, marker, text];
+    this.guidanceObjects = [panel, marker, text];
     if (!isReducedMotionEnabled()) {
       for (const object of this.guidanceObjects) {
         object.setAlpha(0);
@@ -189,7 +165,7 @@ export class WorldFeedbackPresenter {
 
     const text = this.scene.add
       .text(0, 0, message, {
-        color: '#694632',
+        color: NOTIFICATION_PALETTES.reaction.text,
         fontFamily: UI_FONT,
         fontSize: '16px',
         fontStyle: 'bold',
@@ -204,12 +180,7 @@ export class WorldFeedbackPresenter {
     const width = Math.min(REACTION_MAX_TEXT_WIDTH + 38, Math.max(210, text.width + 34));
     const height = Math.max(54, text.height + 24);
     const panel = this.scene.add.graphics().setName(REACTION_NAME).setDepth(20_121);
-    panel.fillStyle(0x4b3022, 0.18);
-    panel.fillRoundedRect(-width / 2 + 5, -height / 2 + 6, width, height, 18);
-    panel.fillStyle(0xffedcf, 0.98);
-    panel.lineStyle(3, 0xd49a58, 1);
-    panel.fillRoundedRect(-width / 2, -height / 2, width, height, 18);
-    panel.strokeRoundedRect(-width / 2, -height / 2, width, height, 18);
+    drawNotificationSurface(panel, 'reaction', 0, 0, width, height);
 
     this.reactionPanel = panel;
     this.reactionText = text;

@@ -1,7 +1,10 @@
 import { LUMA_COMPANION_HATCHED_FLAG, PIP_STRANGE_EGG_FOUND_FLAG } from '../../content/r4EggArc';
 import { STARWELL_REVEALED_FLAG } from '../../content/r5LumiWoodsStory';
 import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../content/r6CrystalBrookDepthContent';
-import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
+import {
+  HOLLOW_TREE_HEART_DISCOVERY_ID,
+  PIP_HOLLOW_TREE_QUEST_ID,
+} from '../../content/r6GladeHomeContent';
 import { FIREFLY_GROVE_LIT_FLAG } from '../../content/r6WhisperingWoodsDepthContent';
 import { LIGHT_FOUND_SEA_QUEST_ID } from '../../content/r65CrossRegionFollowUp';
 import { CORAL_SHELL_STORIES_QUEST_ID } from '../../content/r65StarlightBeach';
@@ -48,10 +51,21 @@ export function getValleyLightsProgress(save: SaveGame) {
     !save.collections.discoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID) &&
     !uniqueDiscoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID)
   ) {
-    return { chapter: 1, hint: 'Look for the Hollow Tree by Moonflower Bridge.' };
+    const step = save.quests.byQuestId[PIP_HOLLOW_TREE_QUEST_ID]?.currentStepId;
+    const hint =
+      step === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 2)
+        ? 'Go to Moonflower Bridge and choose Listen.'
+        : step === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 3) ||
+            step === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 5)
+          ? 'Return to the Hollow Tree, enter the Nook and reach for the glow.'
+          : 'Inspect the carved spirals on the Hollow Tree by the Sunbeam Village sign.';
+    return { chapter: 1, hint };
   }
   if (!flags[CRYSTAL_GROTTO_GLOWING_FLAG]) {
-    return { chapter: 2, hint: 'Find Echo in Crystal Brook and finish the Crystal Song.' };
+    return {
+      chapter: 2,
+      hint: 'Meet Pip just inside Sunbeam Village, then find Echo in Crystal Brook and finish the Crystal Song.',
+    };
   }
   if (!flags[LUMA_COMPANION_HATCHED_FLAG]) {
     return { chapter: 2, hint: 'Return to the Cottage to check the egg in its nest.' };

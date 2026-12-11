@@ -61,7 +61,6 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       worldBounds: { x: 70, y: 115, width: GAME_WIDTH - 140, height: GAME_HEIGHT - 185 },
       playerSpawn: CRYSTAL_GROTTO_MAP.playerSpawn,
       colliders: CRYSTAL_GROTTO_MAP.colliders,
-      feedback: { y: 112, color: '#4b4668', backgroundColor: '#f4fbfff0' },
     });
   }
 

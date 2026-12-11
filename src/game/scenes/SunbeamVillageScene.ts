@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../content/r4EggArc';
+import { LUMA_COMPANION_HATCHED_FLAG, PIP_STRANGE_EGG_FOUND_FLAG } from '../../content/r4EggArc';
 import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
 import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../content/r6CrystalBrookDepthContent';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
@@ -20,6 +20,7 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
 import { isWillowGardenPlanted } from '../story/WillowMoonflowersStory';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { createSunbeamVillageProductionPresentation } from '../visual/EnvironmentProductionPresentationManager';
 import { preloadPaintedPipArt } from '../visual/PipSpriteAsset';
 import {
@@ -114,10 +115,16 @@ export class SunbeamVillageScene extends Phaser.Scene {
       save.world.uniqueDiscoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID);
     if (
       !discoveredNook ||
-      !save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] ||
-      save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG]
+      (save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG] &&
+        save.world.flags[LUMA_COMPANION_HATCHED_FLAG])
     )
       return;
+    const message = save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG]
+      ? 'Echo’s song woke the egg. Go back to the Cottage and check the nest.'
+      : save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] ||
+          save.world.flags[LUMA_COMPANION_HATCHED_FLAG]
+        ? 'The tree’s light seems to know our egg. Head east through Rainbow Meadow to Crystal Brook. Ask Echo if the crystals can hear it too.'
+        : 'You found the Star Jar! Come and talk to me in Moonflower Glade first. I’ll show you the trail to the egg.';
 
     let active = true;
     const cancel = () => {
@@ -129,11 +136,12 @@ export class SunbeamVillageScene extends Phaser.Scene {
     if (!art || !active) return;
 
     const approach = SUNBEAM_VILLAGE_LAYOUT.entrances.moonflowerGlade.approach;
-    const position = { x: approach.x + 115, y: approach.y - 72 };
-    art
+    const position = { x: approach.x + 135, y: approach.y - 32 };
+    const pip = art
       .createCoreNpcSprite(this, 'pip', position.x, position.y, 'world', 'happy')
       .setDisplaySize(92, 74)
       .setDepth(worldDepthForY(position.y));
+    followUnicornNameTag(pip, 'Pip', 0xffd58f);
     getSceneInteractionRegistry(this).replaceOwnerTargets('sunbeam-pip-lights', [
       {
         id: 'interaction:sunbeam-pip-lights',
@@ -147,12 +155,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
         result: {
           type: 'callback',
           activate: () =>
-            getWorldConversationPresenter().startShort(
-              this,
-              'character:pip',
-              'Pip',
-              'The tree’s light seems to know our egg. Head east through Rainbow Meadow to Crystal Brook. Ask Echo if the crystals can hear it too.',
-            ),
+            getWorldConversationPresenter().startShort(this, 'character:pip', 'Pip', message),
         },
       },
     ]);

@@ -793,21 +793,7 @@ export class PipEggWorldManager {
   }
 
   private showFeedback(scene: Phaser.Scene, message: string): void {
-    const text = scene.add
-      .text(640, 120, message, {
-        color: '#5f4b6d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '20px',
-        fontStyle: 'bold',
-        align: 'center',
-        backgroundColor: '#fff9edf2',
-        padding: { x: 18, y: 12 },
-        wordWrap: { width: 620 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(120);
-    scene.time.delayedCall(4200, () => text.destroy());
+    getWorldFeedbackPresenter(scene).showGuidance(message);
   }
 
   private destroyMarker(marker: WorldMarker | null): void {

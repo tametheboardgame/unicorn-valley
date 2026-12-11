@@ -12,6 +12,7 @@ import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegi
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { HollowTreeStoryService } from '../story/HollowTreeStoryService';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { MOONFLOWER_GLADE_MAP } from './MoonflowerGladeMap';
 import { worldDepthForY } from './WorldDepth';
 
@@ -41,9 +42,8 @@ interface GladeDepthState {
   scene: Phaser.Scene;
   fixed: InteractionRuntime[];
   secrets: Map<string, InteractionRuntime>;
-  feedback: Phaser.GameObjects.Text;
   persistentVisuals: Phaser.GameObjects.Container | null;
-  nookDoorwayVisuals: Phaser.GameObjects.Container | null;
+  nookDoorwayVisuals: Phaser.GameObjects.Graphics | null;
   outdoorDisplayVisuals: Phaser.GameObjects.Container | null;
   persistentSignature: string;
 }
@@ -62,7 +62,7 @@ const FIXED_INTERACTIONS: readonly FixedGladeInteractionDefinition[] = [
   {
     id: 'moonflower-bridge',
     label: 'Moonflower Bridge',
-    actionLabel: 'Listen / skim pebble',
+    actionLabel: 'Listen',
     actionKind: 'interact',
     position: { x: 1400, y: 900 },
     radius: 145,
@@ -142,7 +142,6 @@ export class GladeDepthWorldManager {
       scene,
       fixed: [],
       secrets: new Map(),
-      feedback: this.createFeedback(scene),
       persistentVisuals: null,
       nookDoorwayVisuals: null,
       outdoorDisplayVisuals: null,
@@ -155,24 +154,6 @@ export class GladeDepthWorldManager {
     this.syncSecrets(state);
     this.publishTargets(state);
     return state;
-  }
-
-  private createFeedback(scene: Phaser.Scene): Phaser.GameObjects.Text {
-    return scene.add
-      .text(640, 118, '', {
-        color: '#574a61',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '19px',
-        fontStyle: 'bold',
-        align: 'center',
-        backgroundColor: '#fff9eaf2',
-        padding: { x: 18, y: 10 },
-        wordWrap: { width: 720 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(188)
-      .setVisible(false);
   }
 
   private createFixedRuntime(
@@ -214,13 +195,14 @@ export class GladeDepthWorldManager {
       if (this.story.listenAtBridge()) {
         this.showFeedback(
           state,
-          'The water answers with the same three notes. Pip cheers from the path: “That is definitely a clue!” 🎵',
+          'The bridge answered and opened the Hollow Tree. Return to the tree and choose Enter Nook.',
         );
         state.scene.cameras.main.flash(90, 210, 245, 255, false);
       } else {
         this.showFeedback(
           state,
           'A flat pebble skitters across the stream: one, two, three tiny skips. The bridge gives a soft wooden knock back. 🌉',
+          definition.position,
         );
       }
       return;
@@ -230,6 +212,7 @@ export class GladeDepthWorldManager {
       this.showFeedback(
         state,
         'Splash! Rings of pale blue light spread across the stream and a pair of silver fish-shaped sparkles dart underneath. 💧',
+        definition.position,
       );
       return;
     }
@@ -241,6 +224,7 @@ export class GladeDepthWorldManager {
         save?.world.flags[WILLOW_GARDEN_PLANTED_FLAG]
           ? 'Willow’s Moonflowers are thriving. New buds have appeared between the older blooms, and Juniper has been counting visiting butterflies. 🌸'
           : 'The garden corner is ready for something to grow. Tiny shoots are already testing the warm soil.',
+        definition.position,
       );
       return;
     }
@@ -248,6 +232,7 @@ export class GladeDepthWorldManager {
     this.showFeedback(
       state,
       'The little fireflies gather into a loose star, orbit your horn once, then drift back towards the Moonflower Field. ✨',
+      definition.position,
     );
   }
 
@@ -303,11 +288,17 @@ export class GladeDepthWorldManager {
 
   private publishTargets(state: GladeDepthState): void {
     const runtimes = [...state.fixed, ...state.secrets.values()];
+    const nookOpen = this.story.isNookOpen();
     const targets: InteractionTarget[] = runtimes.map((runtime) => ({
       id: `interaction:glade-depth:${runtime.id}`,
       label: runtime.label,
-      actionLabel: runtime.actionLabel,
-      actionKind: runtime.actionKind,
+      actionLabel:
+        runtime.id === 'hollow-tree'
+          ? nookOpen
+            ? 'Enter Nook'
+            : 'Inspect the spirals'
+          : runtime.actionLabel,
+      actionKind: runtime.id === 'hollow-tree' && nookOpen ? 'enter' : runtime.actionKind,
       worldAffordance: runtime.worldAffordance,
       position: runtime.position,
       interactionRadius: runtime.radius,
@@ -345,7 +336,7 @@ export class GladeDepthWorldManager {
     }
     state.persistentSignature = signature;
     state.persistentVisuals?.destroy(true);
-    state.nookDoorwayVisuals?.destroy(true);
+    state.nookDoorwayVisuals?.destroy();
     state.outdoorDisplayVisuals?.destroy(true);
     state.persistentVisuals = null;
     state.nookDoorwayVisuals = null;
@@ -353,22 +344,31 @@ export class GladeDepthWorldManager {
 
     const objects: Phaser.GameObjects.GameObject[] = [];
     if (this.story.isNookOpen()) {
-      const doorway = state.scene.add
-        .ellipse(0, 0, 106, 142, 0x59415e, 0.92)
-        .setStrokeStyle(5, 0xffe5a2, 0.72);
-      const light = state.scene.add.ellipse(0, 5, 70, 105, 0xffe8a3, 0.2);
-      state.nookDoorwayVisuals = state.scene.add
-        .container(2200, 650, [doorway, light])
+      const door = state.scene.add
+        .graphics({ x: 2200, y: 663 })
         .setName('glade-depth:hollow-tree-open-doorway')
         .setDepth(worldDepthForY(695, 0.25));
-      state.scene.tweens.add({
-        targets: light,
-        alpha: { from: 0.12, to: 0.34 },
-        duration: 1000,
-        yoyo: true,
-        repeat: -1,
-      });
+      state.nookDoorwayVisuals = door;
+      door
+        .fillStyle(0x633e29)
+        .fillRoundedRect(-55, -128, 110, 138, { tl: 43, tr: 43, bl: 9, br: 9 });
+      door
+        .fillStyle(0xd1a06b)
+        .fillRoundedRect(-46, -121, 92, 126, { tl: 38, tr: 38, bl: 6, br: 6 });
+      door
+        .fillStyle(0x392723)
+        .fillRoundedRect(-37, -112, 74, 114, { tl: 34, tr: 34, bl: 4, br: 4 });
+      door.fillStyle(0xeebc62, 0.6).fillEllipse(0, -10, 54, 17);
+      for (const [stepY, width] of [
+        [0, 79],
+        [9, 94],
+        [18, 108],
+      ]) {
+        door.fillStyle(0x805439).fillRoundedRect(-width / 2, stepY, width, 10, 4);
+        door.lineStyle(2, 0xf0ba78).lineBetween(-width / 2 + 5, stepY, width / 2 - 5, stepY);
+      }
     }
+    this.publishTargets(state);
 
     if (save.world.flags[WILLOW_GARDEN_PLANTED_FLAG] === true) {
       for (const [x, y] of [
@@ -424,14 +424,14 @@ export class GladeDepthWorldManager {
     state.persistentVisuals = state.scene.add.container(0, 0, objects).setDepth(12);
   }
 
-  private showFeedback(state: GladeDepthState, message: string): void {
-    const serial = ((state.feedback.getData('feedback-serial') as number | undefined) ?? 0) + 1;
-    state.feedback.setData('feedback-serial', serial).setText(message).setVisible(true);
-    state.scene.time.delayedCall(3900, () => {
-      if (state.feedback.active && state.feedback.getData('feedback-serial') === serial) {
-        state.feedback.setVisible(false);
-      }
-    });
+  private showFeedback(
+    state: GladeDepthState,
+    message: string,
+    anchor?: { x: number; y: number },
+  ): void {
+    const presenter = getWorldFeedbackPresenter(state.scene);
+    if (anchor) presenter.showReaction(message, anchor);
+    else presenter.showGuidance(message);
   }
 
   private destroyState(): void {
@@ -446,9 +446,8 @@ export class GladeDepthWorldManager {
       runtime.container.destroy(true);
     }
     this.state.persistentVisuals?.destroy(true);
-    this.state.nookDoorwayVisuals?.destroy(true);
+    this.state.nookDoorwayVisuals?.destroy();
     this.state.outdoorDisplayVisuals?.destroy(true);
-    this.state.feedback.destroy();
     this.state = null;
   }
 }

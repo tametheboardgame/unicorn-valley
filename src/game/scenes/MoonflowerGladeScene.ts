@@ -1,4 +1,7 @@
 import Phaser from 'phaser';
+import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../content/r4EggArc';
+import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../content/r6CrystalBrookDepthContent';
+import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
 import { ensureMoonflowerStreamLife } from '../atmosphere/MoonflowerStreamLife';
 import { DiscoveryService } from '../discovery/DiscoveryService';
 import { renderCottageExterior } from '../home/CottageExteriorPresentation';
@@ -46,7 +49,8 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     preloadPaintedPipArt(this);
   }
 
-  public create(): void {
+  public create(data: { returningFromNook?: boolean } = {}): void {
+    this.sys.settings.data = {};
     this.createEnvironment();
     ensureMoonflowerStreamLife(this);
     ensureMoonflowerGladeFinalPresentation(this);
@@ -92,6 +96,19 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     camera.setBounds(0, 0, map.width, map.height);
     camera.startFollow(this.player.sprite, true, 0.11, 0.11);
     camera.setDeadzone(260, 150);
+
+    if (
+      data.returningFromNook &&
+      !save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG] &&
+      (save.collections.discoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID) ||
+        save.world.uniqueDiscoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID))
+    ) {
+      getWorldFeedbackPresenter(this).showGuidance(
+        save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG]
+          ? 'Follow the Sunbeam Village sign. Pip is waiting beside the entrance path.'
+          : 'Talk to Pip in Moonflower Glade to find the egg. The Star Jar is already yours.',
+      );
+    }
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.inputController?.destroy();
@@ -279,20 +296,79 @@ export class MoonflowerGladeScene extends Phaser.Scene {
   }
 
   private createHollowTree(): void {
-    const tree = this.add.graphics().setDepth(10);
-    tree.fillStyle(0x8c6349, 1);
-    tree.fillRoundedRect(2115, 395, 170, 300, 60);
-    tree.fillStyle(0x5b413a, 1);
-    tree.fillEllipse(2200, 555, 76, 112);
-    tree.fillStyle(0x477a58, 1);
-    tree.fillCircle(2120, 350, 150);
-    tree.fillCircle(2250, 330, 180);
-    tree.fillStyle(0x5f966a, 1);
-    tree.fillCircle(2190, 280, 180);
-    tree.fillCircle(2290, 420, 130);
+    const tree = this.add
+      .graphics({ x: 2200, y: 651 })
+      .setDepth(worldDepthForY(695))
+      .setName('hollow-tree:oak');
+    tree.fillStyle(0x38624b, 0.36).fillEllipse(0, 12, 292, 72);
+    tree.fillStyle(0x604132).fillRoundedRect(-87, -269, 174, 285, 45);
+    tree.fillStyle(0x946542).fillRoundedRect(-63, -250, 140, 266, 39);
+    tree.fillStyle(0xb08050, 0.76).fillRoundedRect(-48, -218, 74, 221, 30);
 
-    this.add.circle(2200, 555, 22, 0x2f2638, 0.92).setDepth(12);
-    this.add.circle(2200, 555, 8, 0xb98ce8, 0.28).setDepth(13);
+    for (const [side, turn, length] of [
+      [-1, 38, 131],
+      [1, 29, 120],
+      [-1, 7, 102],
+      [1, 4, 96],
+    ]) {
+      tree.lineStyle(23, 0x704c37);
+      tree.beginPath();
+      tree.moveTo(side * 51, -58 - turn);
+      tree.lineTo(side * 75, -4);
+      tree.lineTo(side * length, turn / 2);
+      tree.strokePath();
+      tree.lineStyle(7, 0xbc8958, 0.72).lineBetween(side * 72, -7, side * length, turn / 2);
+    }
+    for (const [x, rise, lean] of [
+      [-63, 163, 9],
+      [-45, 200, -5],
+      [35, 182, 11],
+      [57, 194, -8],
+      [68, 157, 4],
+    ]) {
+      tree.lineStyle(3, 0x5b3e33, 0.72);
+      tree.beginPath();
+      tree.moveTo(x, -rise);
+      tree.lineTo(x + lean, -101);
+      tree.lineTo(x + lean * 0.34, -40);
+      tree.strokePath();
+    }
+    // Closed bark is marked with cuts. The opened doorway is painted into this same trunk.
+    for (const [x, y] of [
+      [-23, -67],
+      [9, -84],
+      [30, -64],
+    ]) {
+      tree.lineStyle(3, 0xf0bd78, 0.82);
+      tree.beginPath();
+      tree.arc(x, y, 8, -0.8, 4.4);
+      tree.strokePath();
+    }
+
+    for (const [x, y, width, height, colour] of [
+      [-109, -284, 231, 154, 0x355b44],
+      [99, -277, 245, 154, 0x3d684a],
+      [-36, -348, 290, 189, 0x4d8052],
+      [64, -344, 248, 172, 0x568958],
+      [-112, -346, 148, 116, 0x5c9160],
+      [18, -408, 184, 113, 0x75a05f],
+      [122, -367, 105, 84, 0x6a985b],
+      [-57, -387, 111, 70, 0x81a965],
+    ]) {
+      tree.fillStyle(colour).fillEllipse(x, y, width, height);
+    }
+    for (const [x, y] of [
+      [-87, -391],
+      [-23, -441],
+      [74, -415],
+      [130, -362],
+      [-132, -320],
+      [40, -377],
+    ]) {
+      tree.fillStyle(0xabbe77, 0.64).fillEllipse(x, y, 25, 9);
+    }
+    tree.fillStyle(0x709358, 0.87).fillEllipse(-92, 12, 54, 14);
+    tree.fillEllipse(87, 21, 69, 14);
   }
 
   private createMoonflowerField(): void {

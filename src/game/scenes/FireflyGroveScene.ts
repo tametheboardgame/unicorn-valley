@@ -16,6 +16,7 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { getLumaCompanionMode } from '../story/LumaCompanionState';
 import { WoodsDepthStoryService } from '../story/WoodsDepthStoryService';
 import { InteractionPrompt } from '../ui/InteractionPrompt';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { FIREFLY_GROVE_MAP } from '../world/MicroLocationTraversalMaps';
 import { setWhisperingWoodsPlayerSpawn } from '../world/WhisperingWoodsMap';
 
@@ -29,8 +30,6 @@ export class FireflyGroveScene extends Phaser.Scene {
   private player: PlayerEntity | null = null;
   private interactionPrompt: InteractionPrompt | null = null;
   private activeInteraction: InteractionTarget | null = null;
-  private feedback: Phaser.GameObjects.Text | null = null;
-  private feedbackTimer: Phaser.Time.TimerEvent | null = null;
   private story: WoodsDepthStoryService | null = null;
   private lanternPlant: Phaser.GameObjects.Ellipse | null = null;
   private lanternPlantLabel: Phaser.GameObjects.Text | null = null;
@@ -79,24 +78,7 @@ export class FireflyGroveScene extends Phaser.Scene {
       this.touchMovementPad = new TouchMovementPad(this, this.pointerInput);
     }
     this.interactionPrompt = new InteractionPrompt(this, this.pointerInput);
-    this.feedback = this.add
-      .text(GAME_WIDTH / 2, 112, '', {
-        color: '#36564e',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 760 },
-        backgroundColor: '#f5fff2f0',
-        padding: { x: 16, y: 9 },
-      })
-      .setOrigin(0.5)
-      .setDepth(80)
-      .setVisible(false);
-
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.feedbackTimer?.destroy();
-      this.feedbackTimer = null;
       this.touchMovementPad?.destroy();
       this.touchMovementPad = null;
       this.inputController?.destroy();
@@ -107,7 +89,6 @@ export class FireflyGroveScene extends Phaser.Scene {
       this.player?.destroy();
       this.player = null;
       this.activeInteraction = null;
-      this.feedback = null;
       this.story = null;
       this.lanternPlant = null;
       this.lanternPlantLabel = null;
@@ -254,12 +235,7 @@ export class FireflyGroveScene extends Phaser.Scene {
   }
 
   private showFeedback(message: string): void {
-    this.feedbackTimer?.destroy();
-    this.feedback?.setText(message).setVisible(true);
-    this.feedbackTimer = this.time.delayedCall(3900, () => {
-      this.feedback?.setVisible(false);
-      this.feedbackTimer = null;
-    });
+    getWorldFeedbackPresenter(this).showGuidance(message);
   }
 
   private createEnvironment(lit: boolean): void {

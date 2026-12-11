@@ -5,14 +5,12 @@ import type { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter
 import { shouldUsePortraitTouchControls } from '../input/TouchMovementPad';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
 import { getInteractionTargetPosition } from '../interaction/InteractionTargeting';
+import { CONCEPT_UI, createFixedGraphics, drawConceptIcon, type ConceptIcon } from './ConceptUi';
 import {
-  CONCEPT_UI,
-  createFixedGraphics,
-  drawConceptIcon,
-  drawPanelShadow,
-  drawRoundedPanel,
-  type ConceptIcon,
-} from './ConceptUi';
+  drawNotificationSurface,
+  notificationCssColour,
+  NOTIFICATION_PALETTES,
+} from './NotificationTheme';
 import { UI_FONT } from './uiTheme';
 
 interface PrimaryActionPresentation {
@@ -128,18 +126,7 @@ export class InteractionPrompt {
     const hintWidth = 420;
     const hintHeight = 50;
     this.hintSurface = createFixedGraphics(scene, 'exploration-tablet-hint-surface', 118);
-    drawPanelShadow(this.hintSurface, hintX, hintY, hintWidth, hintHeight, 24, 5, 6, 0.17);
-    drawRoundedPanel(
-      this.hintSurface,
-      hintX,
-      hintY,
-      hintWidth,
-      hintHeight,
-      24,
-      CONCEPT_UI.cream,
-      CONCEPT_UI.lavenderLine,
-      4,
-    );
+    drawNotificationSurface(this.hintSurface, 'context', hintX, hintY, hintWidth, hintHeight);
     this.hintPanel = scene.add
       .rectangle(hintX, hintY, hintWidth, hintHeight, CONCEPT_UI.white, 0.001)
       .setName('exploration-tablet-hint-panel')
@@ -152,11 +139,11 @@ export class InteractionPrompt {
       hintX - hintWidth / 2 + 31,
       hintY,
       0.72,
-      CONCEPT_UI.goldStrong,
+      NOTIFICATION_PALETTES.context.accent,
     );
     this.hintText = scene.add
       .text(hintX + 10, hintY, '', {
-        color: '#60436e',
+        color: NOTIFICATION_PALETTES.context.text,
         fontFamily: UI_FONT,
         fontSize: '16px',
         fontStyle: 'bold',
@@ -309,6 +296,10 @@ export class InteractionPrompt {
   private createResponsiveDomPrompt(): void {
     const root = globalThis.document.createElement('div');
     root.className = 'mobile-interaction-prompt';
+    const palette = NOTIFICATION_PALETTES.context;
+    root.style.setProperty('--interaction-surface', notificationCssColour(palette.fill));
+    root.style.setProperty('--interaction-border', notificationCssColour(palette.border));
+    root.style.setProperty('--interaction-text', palette.text);
     root.dataset.mobileInteractionPrompt = 'true';
     root.hidden = true;
 

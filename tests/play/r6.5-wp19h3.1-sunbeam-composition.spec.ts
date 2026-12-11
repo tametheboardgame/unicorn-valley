@@ -1,5 +1,8 @@
 import { expect, type Page, test } from '@playwright/test';
-import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../src/content/r4EggArc';
+import {
+  LUMA_COMPANION_HATCHED_FLAG,
+  PIP_STRANGE_EGG_FOUND_FLAG,
+} from '../../src/content/r4EggArc';
 import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../src/content/r6CrystalBrookDepthContent';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../src/content/r6GladeHomeContent';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
@@ -130,6 +133,9 @@ test('Pip gives the route to Echo from Sunbeam after the Nook discovery', async 
     .find(({ key }) => key === village)
     ?.objects.find(({ name }) => name === pip);
   expect(resident?.textureKey).toBe('core-npc-production:pip:happy');
+  expect(
+    (await villageSnapshot(page)).objects.some(({ text, visible }) => text === 'Pip' && visible),
+  ).toBe(true);
   if (!resident) throw new Error('Pip is unavailable.');
   await setArcadeSpritePosition(page, village, 'world-player-unicorn', resident.x - 52, resident.y);
   await page.keyboard.down('KeyE');
@@ -142,13 +148,16 @@ test('Pip gives the route to Echo from Sunbeam after the Nook discovery', async 
     ({ name, visible }) => name === 'dialogue-production-body' && visible,
   );
   expect(conversation?.text).toContain('Ask Echo');
-  await page.evaluate((flag) => {
-    const saved = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
-    saved.world.flags[flag] = true;
-    const serialised = JSON.stringify(saved);
-    localStorage.setItem('unicorn-valley.save', serialised);
-    localStorage.setItem(`unicorn-valley.save.schema.${saved.schemaVersion}`, serialised);
-  }, CRYSTAL_GROTTO_GLOWING_FLAG);
+  await page.evaluate(
+    (flags) => {
+      const saved = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+      for (const flag of flags) saved.world.flags[flag] = true;
+      const serialised = JSON.stringify(saved);
+      localStorage.setItem('unicorn-valley.save', serialised);
+      localStorage.setItem(`unicorn-valley.save.schema.${saved.schemaVersion}`, serialised);
+    },
+    [CRYSTAL_GROTTO_GLOWING_FLAG, LUMA_COMPANION_HATCHED_FLAG],
+  );
   await page.reload();
   await startScene(page, village);
   await waitForNamedObject(page, village, 'sunbeam-composition:base');

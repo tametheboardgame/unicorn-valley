@@ -40,9 +40,7 @@ export class HollowTreeStoryService {
       this.discoveries.unlockDiscovery(HOLLOW_TREE_MARKS_DISCOVERY_ID);
       return {
         state: 'started',
-        message: foundLegacyStar
-          ? 'A tiny golden star is tucked beneath one old root. As you lift it free, three spiral marks brighten inside the Hollow Tree. Pip trots over, squints at them, then points towards Moonflower Bridge: “They look like ripples. Maybe the water can answer them!” 🌟🌀'
-          : 'Three spiral marks brighten inside the Hollow Tree. Pip trots over, squints at them, then points towards Moonflower Bridge: “They look like ripples. Maybe the water can answer them!” 🌀',
+        message: 'The carved spirals look like ripples. Go to Moonflower Bridge and choose Listen.',
       };
     }
 
@@ -59,9 +57,8 @@ export class HollowTreeStoryService {
     if (progress.currentStepId === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 2)) {
       return {
         state: 'listen-bridge',
-        message: foundLegacyStar
-          ? 'A tiny golden star was hiding beneath one old root. Behind it, the spiral marks are still waiting for the matching sound beneath Moonflower Bridge. 🌟'
-          : 'The spiral marks are waiting for the matching sound beneath Moonflower Bridge.',
+        message:
+          'Go to Moonflower Bridge and choose Listen. The carved spirals are waiting for an echo.',
       };
     }
 
@@ -99,7 +96,13 @@ export class HollowTreeStoryService {
     }
 
     this.discoveries.unlockDiscovery(HOLLOW_TREE_BRIDGE_ECHO_DISCOVERY_ID);
-    return true;
+    if (
+      this.quests.getProgress(PIP_HOLLOW_TREE_QUEST_ID).currentStepId ===
+      getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 3)
+    ) {
+      this.discoveries.unlockDiscovery(HOLLOW_TREE_NOOK_DISCOVERY_ID);
+    }
+    return this.isNookOpen();
   }
 
   public discoverHeartLight(): boolean {
