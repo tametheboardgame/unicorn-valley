@@ -11,6 +11,7 @@ export const EXPLORATION_SHELL_SCENES = new Set([
   'WoodsCupEntryScene',
   'BeachCupEntryScene',
   'GrandFinalVenueScene',
+  'GrandFinalRoomScene',
   'WindmillLookoutScene',
   'CrystalBrookScene',
   'CrystalGrottoScene',
@@ -21,6 +22,7 @@ export const EXPLORATION_SHELL_SCENES = new Set([
 
 const DEDICATED_AUDIO_SCENES = new Set([
   'GrandFinalVenueScene',
+  'GrandFinalRoomScene',
   'CrystalBrookScene',
   'WhisperingWoodsScene',
   'StarlightBeachScene',

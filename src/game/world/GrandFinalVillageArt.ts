@@ -19,6 +19,7 @@ import {
   GRAND_FINAL_VENUE_LAYOUT as L,
 } from './GrandFinalLocation';
 import { createGrandFinalTrain } from './GrandFinalRailArt';
+import { GRAND_FINAL_ROOMS } from './GrandFinalRooms';
 import { GRAND_FINAL_VISITOR_ROUTES } from './GrandFinalVillageRoutes';
 import { worldDepthForY } from './WorldDepth';
 
@@ -100,7 +101,13 @@ function building(
   }
   g.fillStyle(0x634d64).fillRoundedRect(-46, 11, 92, 95, 14);
   g.fillStyle(trim).fillRoundedRect(-39, 18, 78, 82, 9);
-  g.fillStyle(0xe6bc70).fillCircle(25, 64, 4);
+  if (kind === 'information' || kind === 'club') {
+    g.fillStyle(0xffe4a1).fillRoundedRect(-33, 21, 66, 79, 8);
+    g.fillStyle(0xf5bc75).fillTriangle(-31, 31, 12, 94, -31, 94);
+    g.fillStyle(trim).fillRect(28, 26, 10, 74);
+  } else {
+    g.fillStyle(0xe6bc70).fillCircle(25, 64, 4);
+  }
   g.fillStyle(0xd2ad83).fillRoundedRect(-61, 100, 122, 12, 5);
   g.fillStyle(INK).fillRoundedRect(-231, -139, 462, 85, 18);
   g.fillStyle(roof).fillRoundedRect(-224, -146, 448, 79, 17);
@@ -242,6 +249,13 @@ export function createGrandFinalVillageArt(scene: Phaser.Scene): void {
   building(scene, 1560, 455, 'Unicart Showroom', 0x669da5, 0x456c78, 'kart');
   building(scene, 360, 855, 'Victory Cafe', 0xe6a3b2, 0x9a5e79, 'cafe');
   building(scene, 1560, 855, 'Athletes Clubhouse', 0x91b98f, 0x597d69, 'club');
+  for (const {
+    entrance: { x, y },
+  } of Object.values(GRAND_FINAL_ROOMS)) {
+    floor.fillStyle(0xa27862).fillRoundedRect(x - 48, y - 49, 96, 68, 16);
+    floor.fillStyle(0xf7d58d).fillRoundedRect(x - 43, y - 44, 86, 59, 12);
+    floor.fillStyle(0xffefbb).fillTriangle(x, y - 24, x - 15, y - 5, x + 15, y - 5);
+  }
   const showroom = scene.add
     .graphics()
     .setName('grand-final-unicart-display')
@@ -544,12 +558,6 @@ export function createGrandFinalVillageTargets(scene: Phaser.Scene): Interaction
     (loaded.save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] ?? 0) > 0;
   const places = [
     {
-      id: 'information',
-      label: 'Champions Welcome',
-      point: L.information,
-      text: 'Welcome to the Championship Village. Follow the grand promenade north to the stadium.',
-    },
-    {
       id: 'showroom',
       label: 'Unicart Showroom',
       point: L.showroom,
@@ -562,12 +570,6 @@ export function createGrandFinalVillageTargets(scene: Phaser.Scene): Interaction
       label: 'Victory Cafe',
       point: L.cafe,
       text: 'Meet visiting racers and enjoy the festival. Today the cafe is celebrating all Cup finalists.',
-    },
-    {
-      id: 'athletes',
-      label: 'Athletes Clubhouse',
-      point: L.athletes,
-      text: 'A meeting place for champions from around the world. Gallop, surf and kart racing await at the stadium!',
     },
     {
       id: 'trophy',

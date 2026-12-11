@@ -11,6 +11,7 @@ export const CLICK_NAVIGATION_SUPPORTED_SCENES = [
   'WoodsCupEntryScene',
   'BeachCupEntryScene',
   'GrandFinalVenueScene',
+  'GrandFinalRoomScene',
   'StarlightBeachScene',
   'CottageInteriorScene',
   'VillageInteriorScene',

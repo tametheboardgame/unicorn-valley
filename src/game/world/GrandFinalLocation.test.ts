@@ -3,6 +3,14 @@ import {
   GRAND_FINAL_VENUE_LAYOUT as layout,
   GRAND_FINAL_VENUE_MAP as map,
 } from './GrandFinalLocation';
+import { findClickNavigationPath } from '../input/ClickNavigationPath';
+import {
+  GRAND_FINAL_ROOMS,
+  GRAND_FINAL_VILLAGE_DOOR_HIT_AREA,
+  GRAND_FINAL_ROOM_EXIT,
+  GRAND_FINAL_ROOM_EXHIBIT,
+  GRAND_FINAL_ROOM_MAP,
+} from './GrandFinalRooms';
 import { GRAND_FINAL_VISITOR_ROUTES } from './GrandFinalVillageRoutes';
 import {
   findUnreachableTargets,
@@ -29,8 +37,32 @@ describe('Grand Final championship village', () => {
     expect(findUnreachableTargets(map, targets)).toEqual([]);
   });
 
+  it('can walk and click to reach both room entrances and the interior exit', () => {
+    for (const { entrance, outside } of Object.values(GRAND_FINAL_ROOMS)) {
+      const path = findClickNavigationPath(map, layout.spawn, entrance);
+      expect(path.at(-1)).toEqual(entrance);
+      expect(Math.hypot(outside.x - entrance.x, outside.y - entrance.y)).toBeGreaterThan(31);
+      expect(isPointBlocked(outside, map.colliders, 22)).toBe(false);
+    }
+    for (const target of [GRAND_FINAL_ROOM_EXIT, GRAND_FINAL_ROOM_EXHIBIT]) {
+      expect(
+        findClickNavigationPath(GRAND_FINAL_ROOM_MAP, GRAND_FINAL_ROOM_MAP.playerSpawn, target).at(
+          -1,
+        ),
+      ).toEqual(target);
+    }
+  });
+
   it('keeps all nineteen walking circuits clear for their complete length', () => {
     expect(Object.keys(GRAND_FINAL_VISITOR_ROUTES)).toHaveLength(19);
+    const { width, height, offsetY } = GRAND_FINAL_VILLAGE_DOOR_HIT_AREA;
+    const doorAreas = Object.entries(GRAND_FINAL_ROOMS).map(([id, { entrance }]) => ({
+      id,
+      x: entrance.x,
+      y: entrance.y + offsetY,
+      width,
+      height,
+    }));
     for (const route of Object.values(GRAND_FINAL_VISITOR_ROUTES)) {
       expect(route.length).toBeGreaterThan(1);
       for (const [index, start] of route.entries()) {
@@ -44,6 +76,8 @@ describe('Grand Final championship village', () => {
           };
           expect(isPointInsideWalkableBounds(map, point, 42)).toBe(true);
           expect(isPointBlocked(point, map.colliders, 42)).toBe(false);
+          // The coordinator's default resident tap zone extends 63px around the sprite.
+          expect(isPointBlocked(point, doorAreas, 63)).toBe(false);
         }
       }
     }

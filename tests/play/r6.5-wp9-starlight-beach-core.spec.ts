@@ -1,6 +1,8 @@
 import { expect, type Page, test } from '@playwright/test';
 import {
+  GRAND_FINAL_COMPLETED_FLAG,
   GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
+  GRAND_FINAL_TROPHY_ITEM_ID,
   GRAND_FINAL_RACE_ID,
   MOONLIT_POINT_SURF_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
@@ -24,6 +26,12 @@ import {
   GRAND_FINAL_VENUE_LAYOUT,
   GRAND_FINAL_VENUE_LOCATION_ID,
 } from '../../src/game/world/GrandFinalLocation';
+import {
+  GRAND_FINAL_ROOMS,
+  GRAND_FINAL_ROOM_EXIT,
+  GRAND_FINAL_ROOM_EXHIBIT,
+  GRAND_FINAL_ROOM_RESIDENT,
+} from '../../src/game/world/GrandFinalRooms';
 import {
   BEACH_COAST,
   BEACH_CUP_DOOR,
@@ -1225,6 +1233,131 @@ test('Grand Final Express grants a return ticket and preserves both travel check
   await clickNamedObject(page, express, 'grand-final-train-skip');
   await waitForNamedObject(page, beach, 'world-player-unicorn');
   expect(await readTravel()).toEqual(departure);
+});
+
+async function tapGrandFinalWorld(
+  page: Page,
+  sceneKey: string,
+  point: { x: number; y: number },
+): Promise<void> {
+  const readCamera = () =>
+    page.evaluate((key) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.arcadeSpriteMotion(key, 'world-player-unicorn')?.camera;
+    }, sceneKey);
+  let previous = await readCamera();
+  await expect
+    .poll(async () => {
+      const next = await readCamera();
+      const settled =
+        previous &&
+        next &&
+        Math.hypot(previous.worldX - next.worldX, previous.worldY - next.worldY) < 2;
+      previous = next;
+      return settled && next && point.x >= next.worldX && point.x < next.worldX + next.worldWidth;
+    })
+    .toBe(true);
+  const camera = previous;
+  const canvas = await page.locator('#game-container canvas').boundingBox();
+  if (!camera || !canvas) throw new Error('Missing view for the Championship Village');
+  await page.touchscreen.tap(
+    canvas.x + ((point.x - camera.worldX) / camera.worldWidth) * canvas.width,
+    canvas.y + ((point.y - camera.worldY) / camera.worldHeight) * canvas.height,
+  );
+}
+
+test.describe('Championship Village first rooms', () => {
+  test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
+
+  for (const outcome of ['finalist', 'finisher', 'champion'] as const) {
+    test(`opens the walk-in rooms for a ${outcome} and keeps Continue safe`, async ({ page }) => {
+      test.setTimeout(65_000);
+      const venue = 'GrandFinalVenueScene';
+      const room = 'GrandFinalRoomScene';
+      let save = createDefaultSave();
+      save.profile.name = 'Village visitor';
+      save.profile.currentLocationId = GRAND_FINAL_VENUE_LOCATION_ID;
+      for (const cup of Object.values(RACE_HUB_CUPS)) {
+        for (const courseId of cup.courseIds) {
+          const trail = getRiderTrailKey(courseId);
+          if (trail) save = recordCupTrail(save, trail, 0).save;
+          else save.activities.racesById[courseId] = { bestTimeMs: 20_000, ribbonIds: [] };
+        }
+      }
+      save = applyGrandFinalInvitation(save, 'world').save;
+      if (outcome !== 'finalist') {
+        save.world.flags[GRAND_FINAL_COMPLETED_FLAG] = true;
+        save.activities.racesById[GRAND_FINAL_RACE_ID] = { bestTimeMs: 100_000, ribbonIds: [] };
+      }
+      if (outcome === 'champion') save.inventory.itemQuantities[GRAND_FINAL_TROPHY_ITEM_ID] = 1;
+      await page.addInitScript(
+        ({ key, value }) => {
+          if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+        },
+        { key: SAVE_STORAGE_KEY, value: save },
+      );
+
+      const resume = async () => {
+        await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+        await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+        await waitForNamedObject(page, venue, 'world-player-unicorn');
+      };
+      const player = async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === venue)
+          ?.objects.find(({ name }) => name === 'world-player-unicorn');
+      const dialogue = async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === room)
+          ?.objects.find(({ name }) => name === 'dialogue-production-body')?.text ?? '';
+      const readSave = () =>
+        page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+
+      await page.goto('/?diagnostics=1');
+      await resume();
+      const arrival = await readSave();
+      const welcome = GRAND_FINAL_ROOMS.welcome;
+      await movePlayer(page, venue, welcome.entrance.x, welcome.entrance.y + 105);
+      await page.keyboard.down('ArrowUp');
+      try {
+        await waitForNamedObject(page, room, 'grand-final-room:welcome');
+      } finally {
+        await page.keyboard.up('ArrowUp');
+      }
+      await tapGrandFinalWorld(page, room, { x: GRAND_FINAL_ROOM_EXHIBIT.x, y: 252 });
+      await expect.poll(dialogue, { timeout: 12_000 }).toContain('The stadium is north');
+      await page.keyboard.press('Escape');
+      await expect.poll(dialogue).toBe('');
+      await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_EXIT);
+      await waitForNamedObject(page, venue, 'world-player-unicorn');
+      await expect.poll(async () => (await player())?.x).toBeCloseTo(welcome.outside.x);
+
+      const club = GRAND_FINAL_ROOMS.clubhouse;
+      await movePlayer(page, venue, club.entrance.x, club.entrance.y + 105);
+      await tapGrandFinalWorld(page, venue, club.entrance);
+      await waitForNamedObject(page, room, 'grand-final-room:clubhouse');
+      await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_RESIDENT);
+      const expected = {
+        finalist: 'Hello, finalist!',
+        finisher: 'You finished the Grand Final!',
+        champion: 'Welcome back, Champion of the Valley!',
+      }[outcome];
+      await expect.poll(dialogue, { timeout: 12_000 }).toContain(expected);
+      expect(await readSave()).toEqual(arrival);
+
+      await page.reload();
+      await resume();
+      await expect
+        .poll(async () => (await player())?.x)
+        .toBeCloseTo(GRAND_FINAL_VENUE_LAYOUT.spawn.x);
+      await expect
+        .poll(async () => (await player())?.y)
+        .toBeCloseTo(GRAND_FINAL_VENUE_LAYOUT.spawn.y);
+      expect(await readSave()).toEqual(arrival);
+    });
+  }
 });
 
 async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promise<void> {

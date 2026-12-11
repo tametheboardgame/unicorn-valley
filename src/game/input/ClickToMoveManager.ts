@@ -103,6 +103,8 @@ const NAVIGATION_MAPS: Readonly<Record<string, TraversalMapDefinition>> = {
 
 function navigationMapForScene(scene: Phaser.Scene): TraversalMapDefinition | undefined {
   if (
+    scene.scene.key === 'GrandFinalVenueScene' ||
+    scene.scene.key === 'GrandFinalRoomScene' ||
     scene.scene.key === 'CrystalCupEntryScene' ||
     scene.scene.key === 'BeachCupEntryScene' ||
     scene.scene.key === 'StarlightBeachScene'

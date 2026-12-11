@@ -48,11 +48,12 @@ export const GRAND_FINAL_VISITOR_ROUTES: Readonly<Record<string, readonly MapPoi
     { x: 255, y: 1018 },
     { x: 455, y: 1018 },
   ],
+  // Keep the Welcome doorway clear of the visitor talk area.
   juniper: [
     { x: 205, y: 645 },
     { x: 205, y: 681 },
-    { x: 300, y: 681 },
-    { x: 300, y: 645 },
+    { x: 240, y: 681 },
+    { x: 240, y: 645 },
   ],
   fern: [
     { x: 640, y: 620 },
@@ -94,8 +95,9 @@ export const GRAND_FINAL_VISITOR_ROUTES: Readonly<Record<string, readonly MapPoi
     { x: 1600, y: 278 },
     { x: 1740, y: 278 },
   ],
+  // Quill stays beside the Clubhouse path, clear of its doorway.
   quill: [
-    { x: 1600, y: 1025 },
-    { x: 1710, y: 1025 },
+    { x: 1680, y: 1025 },
+    { x: 1725, y: 1025 },
   ],
 };
