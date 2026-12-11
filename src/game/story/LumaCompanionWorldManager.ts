@@ -125,6 +125,7 @@ export class LumaCompanionWorldManager {
     }
 
     const actor = this.actor;
+    const previousX = actor.x;
     const dx = actor.x - player.x;
     const dy = actor.y - player.y;
     const distance = Math.hypot(dx, dy);
@@ -142,6 +143,13 @@ export class LumaCompanionWorldManager {
         Phaser.Math.Linear(actor.x, clampX(x), blend),
         Phaser.Math.Linear(actor.y, clampY(y), blend),
       );
+    }
+    const body = actor.getByName('luma-companion-body');
+    if (body instanceof Phaser.GameObjects.Image) {
+      const stepX = actor.x - previousX;
+      const lookX = player.x - actor.x;
+      if (Math.abs(stepX) > 0.1) body.setFlipX(stepX < 0);
+      else if (Math.abs(lookX) > 16) body.setFlipX(lookX < 0);
     }
     actor.setDepth(Math.max(10, player.depth - 1));
   }

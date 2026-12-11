@@ -28,4 +28,4 @@ Pip's story placements share the core NPC presence resolver. The Sunbeam convers
 
 ## Luma on the trail
 
-Luma's travelling sprite is smaller and follows with more room. A short turn lets the unicorn face Luma without making her cross behind them. The standard Talk action gives a brief “Lum… Luma!” reply next to her. The Cottage choice and the optional Hollow Tree clue use their existing interactions.
+Luma's travelling sprite is smaller and follows with more room. Luma faces the direction she is travelling and looks towards the unicorn when she stops. A short turn lets the unicorn face Luma without making her cross behind them. The standard Talk action gives a brief “Lum… Luma!” reply next to her. The Cottage choice and the optional Hollow Tree clue use their existing interactions.

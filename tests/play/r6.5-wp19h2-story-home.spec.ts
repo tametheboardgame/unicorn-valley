@@ -20,6 +20,7 @@ interface ObjectSnapshot {
   bodyWidth: number | null;
   bodyHeight: number | null;
   displayWidth?: number;
+  flipX?: boolean;
   interactive: boolean;
   visible: boolean;
 }
@@ -328,7 +329,7 @@ test('Luma follows an older hatched save and remembers the Cottage choice across
 test.describe('Luma on the trail', () => {
   test.use({ hasTouch: true, viewport: { width: 1180, height: 760 } });
 
-  test('Luma keeps back, waits for the unicorn to turn and answers keyboard and touch', async ({
+  test('Luma faces both directions on the trail and answers keyboard and touch', async ({
     page,
   }) => {
     const save = createDefaultSave();
@@ -368,6 +369,7 @@ test.describe('Luma on the trail', () => {
         return leader && luma ? leader.x - luma.x : 0;
       })
       .toBeGreaterThan(105);
+    expect((await find('luma-companion-body'))?.flipX).toBe(false);
 
     const beforeTurn = await find(lumaName);
     if (!beforeTurn) throw new Error('Luma is missing before the unicorn turns.');
@@ -397,5 +399,22 @@ test.describe('Luma on the trail', () => {
       canvas.y + ((luma.y - 6 - camera.scrollY) / state.height) * canvas.height,
     );
     await expect.poll(async () => (await find(reaction))?.text).toBe('Lum… Luma!');
+
+    await page.keyboard.down('ArrowLeft');
+    try {
+      await expect
+        .poll(async () => {
+          const world = await objects();
+          const leader = world.find(({ name }) => name === playerName);
+          const follower = world.find(({ name }) => name === lumaName);
+          const sprite = world.find(({ name }) => name === 'luma-companion-body');
+          return Boolean(
+            leader && follower && leader.x < 440 && follower.x - leader.x > 105 && sprite?.flipX,
+          );
+        })
+        .toBe(true);
+    } finally {
+      await page.keyboard.up('ArrowLeft');
+    }
   });
 });
