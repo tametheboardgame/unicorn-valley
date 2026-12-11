@@ -125,5 +125,13 @@ export function createBrowserSaveRepository(): LocalStorageSaveRepository {
     setItem: (key, value) => globalThis.localStorage.setItem(key, value),
     removeItem: (key) => globalThis.localStorage.removeItem(key),
   };
-  return new LocalStorageSaveRepository(storage);
+  // Disposable review branch. Use its own storage, including backups, for each scenario.
+  const params = new URLSearchParams(globalThis.location.search);
+  const result = params.get('result');
+  const outcome = result === 'finisher' || result === 'champion' ? result : 'finalist';
+  const companion = params.get('luma') === 'home' ? 'home' : 'following';
+  return new LocalStorageSaveRepository(
+    storage,
+    `unicorn-valley.wp06a-review.${outcome}.${companion}`,
+  );
 }

@@ -52,7 +52,14 @@ export class BootScene extends Phaser.Scene {
     super('BootScene');
   }
 
-  public create(): void {
+  public async create(): Promise<void> {
+    const direct = new URLSearchParams(globalThis.location.search).get('scene') === 'wp06a-review';
+    const previewScene = direct
+      ? await import('../racing/ChampionshipVillageReviewFixture').then(
+          ({ prepareChampionshipVillageReview }) => prepareChampionshipVillageReview(),
+        )
+      : null;
+    if (!this.scene.isActive()) return;
     getBrowserQuestEngine();
     getBrowserPipEggArcService();
     getPipEggWorldManager(this.sys.game);
@@ -81,18 +88,28 @@ export class BootScene extends Phaser.Scene {
       startBootDeferredManagers(this.sys.game);
     });
 
+    if (previewScene) {
+      try {
+        await ensureSceneRegistered(this.sys.game, previewScene);
+        if (this.scene.isActive()) this.startTargetScene(previewScene);
+      } catch {
+        if (this.scene.isActive()) this.startTargetScene('TitleScene');
+      }
+      return;
+    }
+
     const query = new URLSearchParams(globalThis.location.search);
     const requestedScene = query.get('scene');
-    const previewScene =
+    const diagnosticScene =
       requestedScene === 'rider-trial'
         ? 'RiderTrialScene'
         : requestedScene === 'crystal-race-hub'
           ? 'CrystalCupEntryScene'
           : null;
-    if (previewScene && query.get('diagnostics') === '1') {
-      void ensureSceneRegistered(this.sys.game, previewScene)
+    if (diagnosticScene && query.get('diagnostics') === '1') {
+      void ensureSceneRegistered(this.sys.game, diagnosticScene)
         .then(() => {
-          if (this.scene.isActive()) this.startTargetScene(previewScene);
+          if (this.scene.isActive()) this.startTargetScene(diagnosticScene);
         })
         .catch(() => {
           if (this.scene.isActive()) this.startTargetScene('TitleScene');
