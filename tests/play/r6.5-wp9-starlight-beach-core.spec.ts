@@ -4,6 +4,7 @@ import {
   GRAND_FINAL_COMPLETED_FLAG,
   GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
   GRAND_FINAL_TROPHY_ITEM_ID,
+  GRAND_FINAL_UNICART_ITEM_ID,
   GRAND_FINAL_RACE_ID,
   MOONLIT_POINT_SURF_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
@@ -1298,7 +1299,7 @@ test('Maple cannot push the player through the Victory Café wall', async ({ pag
     })
     .toEqual({ separated: true, outside: true });
 
-  await movePlayer(page, venue, facade.x, front + 38);
+  await movePlayer(page, venue, facade.x + 130, front + 38);
   await page.keyboard.down('ArrowUp');
   try {
     await page.waitForTimeout(750);
@@ -1466,6 +1467,103 @@ test.describe('Championship Village first rooms', () => {
         .poll(async () => (await player())?.y)
         .toBeCloseTo(GRAND_FINAL_VENUE_LAYOUT.spawn.y);
       expect(await readSave()).toEqual(arrival);
+    });
+  }
+});
+
+test.describe('Championship Village Café and Showroom', () => {
+  test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
+
+  for (const outcome of ['finalist', 'champion'] as const) {
+    test(`opens both new doors and reads the ${outcome} save without changing it`, async ({
+      page,
+    }) => {
+      test.setTimeout(70_000);
+      const venue = 'GrandFinalVenueScene';
+      const room = 'GrandFinalRoomScene';
+      const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Festival visitor');
+      const champion = outcome === 'champion';
+      save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+      if (champion) {
+        save.world.flags[GRAND_FINAL_COMPLETED_FLAG] = true;
+        save.inventory.itemQuantities[GRAND_FINAL_TROPHY_ITEM_ID] = 1;
+        save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] = 1;
+        save.activities.racesById[GRAND_FINAL_RACE_ID] = { bestTimeMs: 100_000, ribbonIds: [] };
+      }
+      await page.addInitScript(
+        ({ key, value }) => {
+          if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+        },
+        { key: SAVE_STORAGE_KEY, value: save },
+      );
+      const resume = async () => {
+        await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+        await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+        await waitForNamedObject(page, venue, 'world-player-unicorn');
+      };
+      const readSave = () => page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+      const objects = async (key: string) =>
+        (await getDiagnosticSnapshot(page)).scenes.find((entry) => entry.key === key)?.objects ??
+        [];
+      const dialogue = async () =>
+        (await objects(room)).find(({ name }) => name === 'dialogue-production-body')?.text ?? '';
+      const assertAtVenue = async ({ x, y }: { x: number; y: number }) => {
+        await waitForNamedObject(page, venue, 'world-player-unicorn');
+        await expect
+          .poll(async () => {
+            const player = (await objects(venue)).find(
+              ({ name }) => name === 'world-player-unicorn',
+            );
+            return player ? Math.hypot(player.x - x, player.y - y) : Infinity;
+          })
+          .toBeLessThan(4);
+      };
+
+      await page.goto('/?diagnostics=1');
+      await resume();
+      const original = await readSave();
+      for (const id of ['cafe', 'showroom'] as const) {
+        const definition = GRAND_FINAL_ROOMS[id];
+        await startDiagnosticScene(page, venue, { fromRoom: id });
+        await assertAtVenue(definition.outside);
+        if (id === 'cafe') {
+          await tapGrandFinalWorld(page, venue, definition.entrance);
+          await waitForNamedObject(page, room, 'grand-final-cafe-treats');
+        } else {
+          await page.keyboard.down('ArrowUp');
+          try {
+            await waitForNamedObject(page, room, 'grand-final-room:showroom');
+          } finally {
+            await page.keyboard.up('ArrowUp');
+          }
+          await waitForNamedObject(
+            page,
+            room,
+            champion ? 'grand-final-owned-unicart' : 'grand-final-unicart-vacant-bay',
+          );
+        }
+        await waitForNamedObject(page, room, 'luma-valley-companion');
+        await tapGrandFinalWorld(page, room, { x: GRAND_FINAL_ROOM_EXHIBIT.x, y: 252 });
+        const expected =
+          id === 'cafe'
+            ? 'Berry buns'
+            : champion
+              ? 'already in your Bag'
+              : 'Win the Valley Grand Final';
+        await expect.poll(dialogue, { timeout: 12_000 }).toContain(expected);
+        await page.keyboard.press('Escape');
+        await expect.poll(dialogue).toBe('');
+        expect(await readSave()).toBe(original);
+        if (id === 'showroom' && champion) {
+          await page.reload();
+          await resume();
+          await assertAtVenue(GRAND_FINAL_VENUE_LAYOUT.spawn);
+        } else {
+          await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_EXIT);
+          await assertAtVenue(definition.outside);
+        }
+      }
+      expect(await readSave()).toBe(original);
     });
   }
 });

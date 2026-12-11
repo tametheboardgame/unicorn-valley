@@ -235,6 +235,12 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
   route('Athletes Clubhouse', 'GrandFinalRoomScene', 760, 475, 496, 439, false, {
     roomId: 'clubhouse',
   }),
+  route('Victory Café', 'GrandFinalRoomScene', 760, 475, 496, 439, false, {
+    roomId: 'cafe',
+  }),
+  route('Unicart Showroom', 'GrandFinalRoomScene', 760, 475, 496, 439, false, {
+    roomId: 'showroom',
+  }),
   route('Firefly Grove', 'FireflyGroveScene', 450, 600, 800, 600),
 ];
 

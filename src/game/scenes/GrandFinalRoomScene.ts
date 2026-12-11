@@ -11,7 +11,7 @@ import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
 import { createGrandFinalRoomArt } from '../world/GrandFinalRoomArt';
 import {
   createGrandFinalDoorTargets,
-  getClubhouseGreeting,
+  getGrandFinalRoomContent,
   GRAND_FINAL_ROOM_EXHIBIT,
   GRAND_FINAL_ROOM_EXIT,
   GRAND_FINAL_ROOM_MAP,
@@ -41,10 +41,6 @@ export const GRAND_FINAL_ROOM_CONTRACT = defineSceneContract({
 
 const OWNER = 'grand-final-room';
 const AUDIO_KEY = 'CrystalBrookScene';
-const WAYFINDING =
-  'The stadium is north, past the big gold trophy. The Return Express is south, at the station.';
-const CUP_DISPLAY =
-  'Four Cups, four places: Rainbow Meadow, Crystal Brook, Whispering Woods and Starlight Beach. Finish all sixteen events to ride the Express.';
 
 export class GrandFinalRoomScene extends Phaser.Scene {
   private runtime: WalkableInteriorRuntime | null = null;
@@ -75,13 +71,14 @@ export class GrandFinalRoomScene extends Phaser.Scene {
 
     const scope = bindSceneLifecycle(this.events);
     const room = GRAND_FINAL_ROOMS[roomId];
+    const content = getGrandFinalRoomContent(roomId, loaded.save);
     this.data.set(EXPLORATION_LOCATION_TITLE_DATA, room.title);
     const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === room.residentId);
     if (!resident) throw new Error(`Missing resident for ${room.title}`);
     const audio = getVerticalSliceAudio();
     const registry = getSceneInteractionRegistry(this);
     const leave = () => this.scene.start('GrandFinalVenueScene', { fromRoom: roomId });
-    createGrandFinalRoomArt(this, roomId);
+    createGrandFinalRoomArt(this, roomId, content.hasChampionUnicart);
     createVillageInteriorResidentPresentation(this, resident, {
       ...GRAND_FINAL_ROOM_RESIDENT,
       displaySize: { width: 140, height: 106 },
@@ -127,7 +124,7 @@ export class GrandFinalRoomScene extends Phaser.Scene {
               this,
               resident.id,
               resident.name,
-              roomId === 'welcome' ? WAYFINDING : CUP_DISPLAY,
+              content.inspect,
             ),
         },
       },
@@ -146,9 +143,7 @@ export class GrandFinalRoomScene extends Phaser.Scene {
               this,
               resident.id,
               resident.name,
-              roomId === 'welcome'
-                ? `Welcome to the village! ${WAYFINDING}`
-                : getClubhouseGreeting(loaded.save),
+              content.greet,
             ),
         },
       },
