@@ -1,8 +1,8 @@
 import {
   GRAND_FINAL_COMPLETED_FLAG,
   GRAND_FINAL_TROPHY_ITEM_ID,
-  GRAND_FINAL_UNICART_ITEM_ID,
 } from '../../content/r65RaceExpansion';
+import { ownsChampionUnicart } from '../economy/ChampionshipVillageShopService';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import type { SaveGame } from '../save/saveSchema';
 import { GRAND_FINAL_BUILDING_FOOTPRINTS } from './GrandFinalLocation';
@@ -81,7 +81,7 @@ function getClubhouseGreeting(save: SaveGame): string {
 }
 
 export function getGrandFinalRoomContent(room: GrandFinalRoomId, save: SaveGame) {
-  const hasChampionUnicart = (save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] ?? 0) > 0;
+  const hasChampionUnicart = ownsChampionUnicart(save);
   const wayfinding =
     'The stadium is north, past the big gold trophy. The Return Express is south, at the station.';
   switch (room) {
@@ -109,7 +109,7 @@ export function getGrandFinalRoomContent(room: GrandFinalRoomId, save: SaveGame)
     case 'showroom':
       return {
         inspect: hasChampionUnicart
-          ? 'That gold-and-purple kart is your Champion Unicart. It’s the one you earned at the Grand Final and it’s already in your Bag.'
+          ? 'That’s the Champion Unicart you earned at the Grand Final. It’s already in your Bag. Visit Bean to change the paint and accessories.'
           : 'Here are the Blossom, Crystal and Golden display karts. Win the Valley Grand Final and your Champion Unicart will take pride of place beside them.',
         greet: hasChampionUnicart
           ? 'Welcome back, Champion! I’ve put your Unicart on display so you can have a proper look.'

@@ -6,6 +6,7 @@ import {
   GRAND_FINAL_TROPHY_ITEM_ID,
   GRAND_FINAL_UNICART_ITEM_ID,
 } from '../../content/r65RaceExpansion';
+import { applyShimmerEarnToSave } from '../economy/ShimmerEconomyService';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { createDefaultSave } from '../save/createDefaultSave';
 import { LUMA_STAYS_HOME_FLAG } from '../story/LumaCompanionState';
@@ -21,12 +22,30 @@ type ReviewDestination =
 
 export function prepareChampionshipVillageReview(): ReviewDestination {
   const params = new URLSearchParams(globalThis.location.search);
-  const result = params.get('result');
   const service = getBrowserSaveService();
-  if (service.loadWithResult({ repairStorage: false }).status === 'blocked-newer-version') {
+  const loaded = service.loadWithResult({ repairStorage: false });
+  if (loaded.status === 'blocked-newer-version') {
     return { scene: 'TitleScene' };
   }
-  let save = createDefaultSave();
+  const existing = loaded.status === 'loaded' && params.get('reset') !== '1' ? loaded.save : null;
+  const save = existing ?? seedReview(params);
+  if (!canBoardGrandFinalExpress(save)) return { scene: 'TitleScene' };
+  if (!existing || save.profile.currentLocationId !== GRAND_FINAL_VENUE_LOCATION_ID) {
+    const write = service.saveWithResult({
+      ...save,
+      profile: { ...save.profile, currentLocationId: GRAND_FINAL_VENUE_LOCATION_ID },
+    });
+    if (write.status !== 'saved') return { scene: 'TitleScene' };
+  }
+  const roomId = params.get('room');
+  return isGrandFinalRoomId(roomId)
+    ? { scene: 'GrandFinalRoomScene', data: { roomId } }
+    : { scene: 'GrandFinalVenueScene' };
+}
+
+function seedReview(params: URLSearchParams) {
+  const result = params.get('result');
+  let save = applyShimmerEarnToSave(createDefaultSave(), 24);
   save.profile.name = 'Valley Racer';
   save.profile.currentLocationId = GRAND_FINAL_VENUE_LOCATION_ID;
   save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
@@ -39,7 +58,6 @@ export function prepareChampionshipVillageReview(): ReviewDestination {
     }
   }
   save = applyGrandFinalInvitation(save, 'world').save;
-  if (!canBoardGrandFinalExpress(save)) return { scene: 'TitleScene' };
   if (result === 'finisher' || result === 'champion') {
     save.world.flags[GRAND_FINAL_COMPLETED_FLAG] = true;
     save.activities.racesById[GRAND_FINAL_RACE_ID] = { bestTimeMs: 115_000, ribbonIds: [] };
@@ -50,9 +68,5 @@ export function prepareChampionshipVillageReview(): ReviewDestination {
       save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] = 1;
     }
   }
-  if (service.saveWithResult(save).status !== 'saved') return { scene: 'TitleScene' };
-  const roomId = params.get('room');
-  return isGrandFinalRoomId(roomId)
-    ? { scene: 'GrandFinalRoomScene', data: { roomId } }
-    : { scene: 'GrandFinalVenueScene' };
+  return save;
 }

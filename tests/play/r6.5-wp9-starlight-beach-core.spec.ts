@@ -1474,6 +1474,72 @@ test.describe('Championship Village first rooms', () => {
 test.describe('Championship Village Café and Showroom', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
+  test('buys café treats and fits owned Unicart styles without paying twice', async ({ page }) => {
+    test.setTimeout(75_000);
+    const venue = 'GrandFinalVenueScene';
+    const room = 'GrandFinalRoomScene';
+    const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Champion shopper');
+    save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] = 1;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 16;
+    await page.addInitScript(
+      ({ key, value }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+      },
+      { key: SAVE_STORAGE_KEY, value: save },
+    );
+    const resume = async () => {
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await waitForNamedObject(page, venue, 'world-player-unicorn');
+    };
+    const enterShop = async (id: 'cafe' | 'showroom') => {
+      await startDiagnosticScene(page, venue, { fromRoom: id });
+      await tapGrandFinalWorld(page, venue, GRAND_FINAL_ROOMS[id].entrance);
+      await waitForNamedObject(page, room, `grand-final-room:${id}`);
+      await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_RESIDENT);
+      await waitForNamedObject(page, room, 'championship-shop-title');
+    };
+    const textFor = async (name: string) =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === room)
+        ?.objects.find((object) => object.name === name)?.text;
+    const readSave = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+
+    await page.goto('/?diagnostics=1');
+    await resume();
+    await enterShop('cafe');
+    await clickNamedObject(page, room, 'victory-cafe-buy:item:victory-star-biscuit');
+    await expect.poll(() => textFor('championship-shop-balance')).toBe('14 Shimmer');
+    expect((await readSave()).inventory.itemQuantities['item:victory-star-biscuit']).toBe(1);
+    await clickNamedObject(page, room, 'championship-shop-close');
+    await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_EXIT);
+    await waitForNamedObject(page, venue, 'world-player-unicorn');
+
+    await enterShop('showroom');
+    await clickNamedObject(page, room, 'unicart-paint:crystal-blue');
+    await expect.poll(() => textFor('championship-shop-balance')).toBe('6 Shimmer');
+    await clickNamedObject(page, room, 'unicart-accessory:star');
+    await expect.poll(() => textFor('championship-shop-balance')).toBe('1 Shimmer');
+    await clickNamedObject(page, room, 'unicart-paint:sunset-coral');
+    await expect.poll(() => textFor('championship-shop-feedback')).toContain('7 more Shimmer');
+    await clickNamedObject(page, room, 'unicart-paint:royal-purple');
+    await expect.poll(() => textFor('unicart-paint:crystal-blue-label')).toBe('Fit for free');
+    await clickNamedObject(page, room, 'unicart-paint:crystal-blue');
+    await expect.poll(() => textFor('unicart-paint:crystal-blue-label')).toBe('Fitted');
+
+    await page.reload();
+    await resume();
+    const after = await readSave();
+    expect(after.profile.currentLocationId).toBe(GRAND_FINAL_VENUE_LOCATION_ID);
+    expect(after.profile.unicart).toEqual({ paint: 'crystal-blue', accessory: 'star' });
+    expect(after.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
+    expect(after.inventory.itemQuantities['item:unicart-crystal-blue']).toBe(1);
+    await enterShop('showroom');
+    expect(await textFor('unicart-paint:crystal-blue-label')).toBe('Fitted');
+    expect(await textFor('unicart-accessory:star-label')).toBe('Fitted');
+  });
+
   for (const outcome of ['finalist', 'champion'] as const) {
     test(`opens both new doors and reads the ${outcome} save without changing it`, async ({
       page,
