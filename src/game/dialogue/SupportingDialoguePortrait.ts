@@ -1,0 +1,69 @@
+import Phaser from 'phaser';
+import { LUMA_CHARACTER_ID } from '../../content/r4EggArc';
+import type { SupportingResidentDefinition } from '../population/AmbientPopulationTypes';
+import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
+import {
+  createSupportingResidentRoleSprite,
+  createSupportingResidentSprite,
+} from '../population/SupportingResidentArt';
+import { LUMA_SPRITE_TEXTURE_KEY } from '../story/LumaSpriteAsset';
+import { fitDialoguePortrait } from './DialoguePortraitArt';
+
+function latestVisibleNamedObject<T extends Phaser.GameObjects.GameObject & { visible: boolean }>(
+  scene: Phaser.Scene,
+  name: string,
+  matchesType: (object: Phaser.GameObjects.GameObject) => object is T,
+): T | null {
+  const matches = scene.children.list.filter(
+    (object): object is T =>
+      object.name === name && object.active && matchesType(object) && object.visible,
+  );
+  return matches.at(-1) ?? null;
+}
+
+export function createSupportingDialoguePortrait(
+  scene: Phaser.Scene,
+  speakerId: string,
+): Phaser.GameObjects.Sprite | null {
+  // The Glade can have a dormant DialogueCard alongside the active world conversation.
+  const frame = latestVisibleNamedObject(
+    scene,
+    'dialogue-production-portrait-frame',
+    (object): object is Phaser.GameObjects.Arc => object instanceof Phaser.GameObjects.Arc,
+  );
+  if (!frame) return null;
+
+  let sprite: Phaser.GameObjects.Sprite;
+  let kind: 'luma' | 'resident';
+  if (speakerId === LUMA_CHARACTER_ID && scene.textures.exists(LUMA_SPRITE_TEXTURE_KEY)) {
+    sprite = scene.add.sprite(0, 0, LUMA_SPRITE_TEXTURE_KEY);
+    sprite.setName('dialogue-production-portrait-luma');
+    kind = 'luma';
+  } else {
+    const residents: readonly SupportingResidentDefinition[] = R6_SUPPORTING_RESIDENTS;
+    const resident = residents.find(
+      (candidate) => candidate.id === speakerId || candidate.characterId === speakerId,
+    );
+    if (!resident) return null;
+
+    if (resident.id === 'resident:cinnamon') {
+      sprite = createSupportingResidentRoleSprite(scene, resident, 'baker');
+    } else if (resident.id === 'resident:quill') {
+      sprite = createSupportingResidentRoleSprite(scene, resident, 'monocle');
+    } else {
+      sprite = createSupportingResidentSprite(scene, resident);
+    }
+    sprite.setName(`dialogue-production-portrait-${resident.id}`);
+    kind = 'resident';
+  }
+
+  const fallback = latestVisibleNamedObject(
+    scene,
+    'dialogue-production-portrait-fallback',
+    (object): object is Phaser.GameObjects.Text => object instanceof Phaser.GameObjects.Text,
+  );
+  sprite.setScrollFactor(0).setDepth(130);
+  fitDialoguePortrait(sprite, frame, kind);
+  fallback?.setVisible(false);
+  return sprite;
+}

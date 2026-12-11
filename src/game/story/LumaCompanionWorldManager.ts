@@ -208,7 +208,7 @@ export class LumaCompanionWorldManager {
             'Lum… Luma!',
             [
               { id: 'keep-exploring', label: 'Keep exploring' },
-              { id: 'send-home', label: 'Send home (2)' },
+              { id: 'send-home', label: 'Send home' },
             ],
             {
               onChoice: (choice) => {

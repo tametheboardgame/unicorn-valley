@@ -15,6 +15,7 @@ import { setArcadeSpritePosition } from '../support/browserDiagnostics';
 interface ObjectSnapshot {
   name: string;
   text: string | null;
+  textureKey?: string;
   x: number;
   y: number;
   bodyWidth: number | null;
@@ -403,9 +404,15 @@ test.describe('Luma on the trail', () => {
     await expect.poll(async () => (await find(dialogueBody))?.text).toBe('Lum… Luma!');
     await expect
       .poll(async () =>
-        (await objects()).some(({ text, visible }) => text === 'Send home (2)' && visible),
+        (await objects()).some(({ text, visible }) => text === 'Send home' && visible),
       )
       .toBe(true);
+    await expect
+      .poll(async () => (await find('dialogue-production-portrait-luma'))?.textureKey)
+      .toBe('dialogue-head:painted-luma');
+    await expect
+      .poll(async () => (await find('dialogue-production-portrait-fallback'))?.visible)
+      .toBe(false);
     await page.keyboard.press('Enter');
     await expect.poll(async () => (await find(dialogueBody))?.visible ?? false).toBe(false);
     expect(await savedHomePreference()).toBeFalsy();
