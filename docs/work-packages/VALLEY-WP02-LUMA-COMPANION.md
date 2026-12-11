@@ -7,6 +7,8 @@ depends_on: [VALLEY-WP01]
 parallel_safe: false
 human_gate: visual_and_player_journey
 mini_game_platform_impact: none
+test_impact_stage: reviewed
+test_impact_scope: Fresh hatch, legacy saves, companion movement, touch dialogue and persistent Cottage preference
 ---
 
 # Luma companion first playable slice

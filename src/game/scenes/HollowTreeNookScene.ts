@@ -6,7 +6,7 @@ import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { HollowTreeStoryService } from '../story/HollowTreeStoryService';
-import { getPipEggStage } from '../story/PipEggArc';
+import { getHollowTreeReturnClue } from '../story/ValleyLightsProgress';
 import { MOONFLOWER_GLADE_MAP, setMoonflowerGladePlayerSpawn } from '../world/MoonflowerGladeMap';
 import { InteractiveMicroLocationScene } from './InteractiveMicroLocationScene';
 
@@ -95,23 +95,16 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
       return;
     }
     if (id === 'interaction:hollow-tree-heart-light') {
-      if (this.story?.discoverHeartLight()) {
-        const eggStage = getPipEggStage(getBrowserSaveService().load());
-        const message =
-          eggStage === 'none'
-            ? 'You found the Star Jar. Go outside and talk to Pip in Moonflower Glade to find the egg.'
-            : 'You found the Star Jar! Go outside, follow the Sunbeam Village sign and talk to Pip beside the entrance path.';
-        this.showMicroLocationFeedback(message);
-        this.cameras.main.flash(160, 255, 232, 157, false);
-        return;
+      const discovered = this.story?.discoverHeartLight();
+      const save = getBrowserSaveService().load();
+      if (save && this.discoveryService?.hasDiscovery(HOLLOW_TREE_HEART_DISCOVERY_ID)) {
+        this.showMicroLocationFeedback(`The Star Jar is yours. ${getHollowTreeReturnClue(save)}`);
+        if (discovered) this.cameras.main.flash(160, 255, 232, 157, false);
+      } else {
+        this.showMicroLocationFeedback(
+          'The shelf is warm and bright, but the Hollow Tree seems to be waiting for its clues to line up first.',
+        );
       }
-      this.showMicroLocationFeedback(
-        this.discoveryService?.hasDiscovery(HOLLOW_TREE_HEART_DISCOVERY_ID)
-          ? getPipEggStage(getBrowserSaveService().load()) === 'none'
-            ? 'You found the Star Jar. Talk to Pip in Moonflower Glade to find the egg.'
-            : 'The Star Jar is yours. Follow the Sunbeam Village sign outside to meet Pip beside the entrance path.'
-          : 'The shelf is warm and bright, but the Hollow Tree seems to be waiting for its clues to line up first.',
-      );
       return;
     }
     if (id === 'interaction:hollow-tree-memory-shelf') {

@@ -7,6 +7,8 @@ depends_on: [VALLEY-WP01, VALLEY-WP02]
 parallel_safe: false
 human_gate: visual_and_player_journey
 mini_game_platform_impact: none
+test_impact_stage: reviewed
+test_impact_scope: Saved adventure offering, legacy gate access, Echo’s song and launch and return from the merging table
 ---
 
 # Crystal Brook and Crystal Grotto

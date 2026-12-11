@@ -1,7 +1,4 @@
 import Phaser from 'phaser';
-import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../content/r4EggArc';
-import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../content/r6CrystalBrookDepthContent';
-import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
 import { ensureMoonflowerStreamLife } from '../atmosphere/MoonflowerStreamLife';
 import { DiscoveryService } from '../discovery/DiscoveryService';
 import { renderCottageExterior } from '../home/CottageExteriorPresentation';
@@ -20,6 +17,8 @@ import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { hasHollowTreeLight } from '../story/PipEggArc';
+import { getHollowTreeReturnClue } from '../story/ValleyLightsProgress';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { preloadPaintedPipArt } from '../visual/PipSpriteAsset';
 import { renderHomeMeadow } from '../world/HomeMeadowPresentation';
@@ -97,17 +96,8 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     camera.startFollow(this.player.sprite, true, 0.11, 0.11);
     camera.setDeadzone(260, 150);
 
-    if (
-      data.returningFromNook &&
-      !save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG] &&
-      (save.collections.discoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID) ||
-        save.world.uniqueDiscoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID))
-    ) {
-      getWorldFeedbackPresenter(this).showGuidance(
-        save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG]
-          ? 'Follow the Sunbeam Village sign. Pip is waiting beside the entrance path.'
-          : 'Talk to Pip in Moonflower Glade to find the egg. The Star Jar is already yours.',
-      );
+    if (data.returningFromNook && hasHollowTreeLight(save)) {
+      getWorldFeedbackPresenter(this).showGuidance(getHollowTreeReturnClue(save));
     }
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

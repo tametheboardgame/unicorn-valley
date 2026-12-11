@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "R6.5-WP19-PROGRESSION-AUDIT",
-  "workPackagePath": "docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md",
-  "branch": "agent/world-valley-wp00",
-  "prNumber": 378,
+  "workPackage": "VALLEY-WP05T",
+  "workPackagePath": "docs/work-packages/VALLEY-WP05T-PLAYTEST-FIXES.md",
+  "branch": "agent/world-valley-wp05-home",
+  "prNumber": 383,
   "baseMainSha": "8e996d266a89904ae5791e1a41cd735c7dafbe36",
-  "updatedOn": "2026-12-10",
-  "note": "Valley roadmap PR #377 merged as 8e996d26 after full CI #48626847355. VALLEY-WP00 route and quest-library baseline is in fresh-main qualification on #378. The subsequent Pip, Luma, Grotto and Woods previews are in #379–382."
+  "updatedOn": "2026-12-11",
+  "note": "WP00–WP05T playtest acceptance and review are recorded on joined PR #383. Exact-head merge qualification precedes integration and WP06A. Crystalarium C24 Brook Wash confirmation remains a follow-up under issue #355."
 }

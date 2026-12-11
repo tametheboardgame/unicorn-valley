@@ -186,7 +186,7 @@ export const MINI_GAME_CATALOGUE = [
     group: 'puzzle',
     order: 65,
     variants: [
-      { id: 'opening-melody', title: 'First offering', justGamesVisible: false },
+      { id: 'opening-melody', title: 'Opening melody', justGamesVisible: false },
       { id: 'resonance-patterns', title: 'Resonance garden', justGamesVisible: true },
     ],
     justGames: { visible: true, availability: 'always' },

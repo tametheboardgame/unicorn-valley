@@ -41,7 +41,11 @@ import {
   WOODS_CUP_LAYOUT,
   WOODS_CUP_PATH,
 } from '../../src/game/world/WhisperingWoodsMap';
-import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
+import {
+  clickNamedObject,
+  waitForNamedObject,
+  waitForReadySceneSnapshot,
+} from '../support/browserDiagnostics';
 
 const PETAL_PARADE_RACE_ID = 'race-course:rainbow-meadow-petal-parade';
 const MOONCAP_TRAIL_RACE_ID = 'race-course:whispering-woods-mooncap-trail';
@@ -178,16 +182,14 @@ async function sceneSnapshot(page: Page, sceneKey: string): Promise<DiagnosticSc
 
 test('WP12 exposes coherent regional race and Cup entry points', async ({ page }) => {
   await waitForDiagnostics(page);
+  await waitForScene(page, 'TitleScene');
 
   await startScene(page, 'RainbowRunEntryScene');
-  await page.waitForFunction(() => {
-    const diagnostics = (
-      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-    ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    const hub = diagnostics?.snapshot().scenes.find(({ key }) => key === 'RainbowRunEntryScene');
-    return hub?.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade');
-  });
-  const hub = await sceneSnapshot(page, 'RainbowRunEntryScene');
+  const hub = await waitForReadySceneSnapshot(
+    page,
+    'RainbowRunEntryScene',
+    'r6.5-wp12-race-entry:petal-parade',
+  );
   expect(hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade')).toBe(true);
 
   await startScene(page, WOODS);

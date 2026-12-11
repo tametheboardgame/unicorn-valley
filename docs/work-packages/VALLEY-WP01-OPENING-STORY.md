@@ -7,6 +7,8 @@ depends_on: [R6.5-WP19-PROGRESSION-AUDIT]
 parallel_safe: false
 human_gate: visual_and_player_journey
 mini_game_platform_impact: none
+test_impact_stage: reviewed
+test_impact_scope: Pip dialogue and single-location handoffs, the earned egg trail and Hollow Tree entry, collision and exit
 ---
 
 # Valley Lights opening chapter

@@ -4,11 +4,17 @@ import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../content/r6CrystalBrookDepthCo
 import { FIREFLY_GROVE_LIT_FLAG } from '../../content/r6WhisperingWoodsDepthContent';
 import { LIGHT_FOUND_SEA_QUEST_ID } from '../../content/r65CrossRegionFollowUp';
 import { CORAL_SHELL_STORIES_QUEST_ID } from '../../content/r65StarlightBeach';
+import { getGrottoGateAccess } from '../minigames/crystalarium/CrystalariumGrottoGate';
 import { getQuestStepId } from '../quests/QuestEngine';
 import type { SaveService } from '../save/SaveService';
 import type { SaveGame } from '../save/saveSchema';
 
-import { getHollowTreeClue, getValleyLightsEggClue, hasHollowTreeLight } from './PipEggArc';
+import {
+  getHollowTreeClue,
+  getPipEggStage,
+  getValleyLightsEggClue,
+  hasHollowTreeLight,
+} from './PipEggArc';
 
 export const VALLEY_LIGHTS_FINISHED_FLAG = 'flag:valley-lights-home';
 
@@ -67,6 +73,13 @@ export function getValleyLightsProgress(save: SaveGame) {
     hint: 'Go to Moonflower Cottage. Pip is waiting by the lantern.',
     homeReady: true,
   };
+}
+
+export function getHollowTreeReturnClue(save: SaveGame): string {
+  if (getPipEggStage(save) === 'warm' && !getGrottoGateAccess(save).unlocked) {
+    return 'Follow the Sunbeam Village sign. Pip is waiting beside the entrance path.';
+  }
+  return getValleyLightsProgress(save).hint;
 }
 
 export function finishValleyLights(saveService: SaveService): boolean {

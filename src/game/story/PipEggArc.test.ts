@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  LUMA_COMPANION_HATCHED_FLAG,
   PIP_EGG_HATCH_READY_FLAG,
   PIP_STRANGE_EGG_FOUND_FLAG,
   PIP_STRANGE_EGG_QUEST_ID,
@@ -23,6 +24,8 @@ import {
   PipEggArcService,
   shouldAdvancePipEggQuestAfterConversation,
 } from './PipEggArc';
+
+import { getHollowTreeReturnClue } from './ValleyLightsProgress';
 
 class MemorySaveRepository implements SaveRepository {
   public value: string | null = null;
@@ -75,6 +78,20 @@ describe("Pip's Mysterious Trail and Strange Egg arc", () => {
     expect(reloadedArc.completeHatch()).toBe(true);
     expect(reloadedArc.inspectEgg()).toBe('hatched');
     expect(reloadedArc.completeHatch()).toBe(false);
+  });
+
+  it('uses current progress when returning to the Nook after the Sunbeam hand-off', () => {
+    const service = new SaveService(new MemorySaveRepository());
+    const save = createEggSave(service);
+    save.collections.discoveryIds.push(HOLLOW_TREE_HEART_DISCOVERY_ID);
+
+    expect(getHollowTreeReturnClue(save)).toContain('Pip is waiting');
+    save.world.flags[CRYSTAL_GROTTO_OPEN_FLAG] = true;
+    expect(getHollowTreeReturnClue(save)).toContain('open Crystal Grotto arch');
+    save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG] = true;
+    expect(getHollowTreeReturnClue(save)).toContain('check the egg');
+    save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+    expect(getHollowTreeReturnClue(save)).toContain('Fern');
   });
 
   it('maps each trail step to one visible physical clue and then stops at return-to-Pip', () => {

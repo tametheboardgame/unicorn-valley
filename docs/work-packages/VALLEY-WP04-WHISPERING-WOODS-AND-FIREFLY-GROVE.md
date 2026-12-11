@@ -7,6 +7,8 @@ depends_on: [VALLEY-WP00, VALLEY-WP02, VALLEY-WP03]
 parallel_safe: false
 human_gate: integrated_player_journey
 mini_game_platform_impact: none
+test_impact_stage: reviewed
+test_impact_scope: Tiny Tracks, Fern’s lantern trail, persisted Grove lighting and the route to the Beach
 ---
 
 # Whispering Woods and Firefly Grove

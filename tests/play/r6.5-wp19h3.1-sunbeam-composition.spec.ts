@@ -11,6 +11,7 @@ import {
   isNamedObjectVisible,
   setArcadeSpritePosition,
   startScene,
+  waitForDiagnostics,
   waitForNamedObject,
 } from '../support/browserDiagnostics';
 
@@ -184,6 +185,7 @@ test('Pip gives the route to Echo from Sunbeam after the Nook discovery', async 
     [CRYSTAL_GROTTO_GLOWING_FLAG, LUMA_COMPANION_HATCHED_FLAG],
   );
   await page.reload();
+  await waitForDiagnostics(page);
   await startScene(page, village);
   await waitForNamedObject(page, village, 'sunbeam-composition:base');
   expect(await isNamedObjectVisible(page, village, pip)).toBe(false);

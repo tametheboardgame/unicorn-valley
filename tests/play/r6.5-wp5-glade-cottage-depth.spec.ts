@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../src/content/r4EggArc';
-import { FIRST_DISCOVERY_ID, PIP_WELCOME_COMPLETE_FLAG } from '../../src/game/intro/PipIntro';
-import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { FIRST_SPARKLE_POSITION, PIP_POSITION } from '../../src/game/intro/PipIntro';
+import { PIP_EGG_CLUE_SPOTS } from '../../src/game/story/PipEggArc';
 import {
+  clickNamedObject,
   getDiagnosticSnapshot,
   setArcadeSpritePosition,
   waitForNamedObject,
@@ -121,22 +122,13 @@ test('Hollow Tree Nook is a real usable micro-location and Cottage has tactile h
   expect(current.objects.some(({ name }) => name === 'cottage-furniture:tea-table')).toBe(true);
 });
 
-test('The Hollow Tree points to the bridge, opens, keeps the player on the floor and directs them to Pip', async ({
+test('A fresh Pip and egg trail leads through the bridge and Nook and on to Sunbeam', async ({
   page,
 }) => {
   const glade = 'MoonflowerGladeScene';
   const nook = 'HollowTreeNookScene';
   const player = 'world-player-unicorn';
-  const save = createDefaultSave('2026-12-11T12:00:00.000Z');
-  save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] = true;
-  save.world.flags[PIP_WELCOME_COMPLETE_FLAG] = true;
-  save.collections.discoveryIds.push(FIRST_DISCOVERY_ID);
-  await page.addInitScript((state) => {
-    if (localStorage.getItem('unicorn-valley.save')) return;
-    const payload = JSON.stringify(state);
-    localStorage.setItem('unicorn-valley.save', payload);
-    localStorage.setItem(`unicorn-valley.save.schema.${state.schemaVersion}`, payload);
-  }, save);
+  test.setTimeout(90_000);
   await page.goto('/?diagnostics=1');
   await waitForScene(page, 'TitleScene');
   await startScene(page, glade);
@@ -160,6 +152,34 @@ test('The Hollow Tree points to the bridge, opens, keeps the player on the floor
     await page.keyboard.press('KeyE', { delay: 110 });
     if (waitsForScene) await waitForScene(page, waitsForScene);
   }
+
+  async function finishPipDialogue(lines: number) {
+    for (let line = 0; line < lines; line += 1) {
+      await waitForNamedObject(page, glade, 'dialogue-production-continue');
+      await clickNamedObject(page, glade, 'dialogue-production-continue');
+    }
+  }
+
+  await setArcadeSpritePosition(page, glade, player, PIP_POSITION.x - 95, PIP_POSITION.y);
+  await finishPipDialogue(3);
+  await nearAndInteract(glade, FIRST_SPARKLE_POSITION.x, FIRST_SPARKLE_POSITION.y, 'Pick up');
+  await nearAndInteract(glade, PIP_POSITION.x - 95, PIP_POSITION.y, 'Talk');
+  await finishPipDialogue(3);
+  for (const clue of PIP_EGG_CLUE_SPOTS) {
+    await waitForNamedObject(page, glade, `pip-trail:${clue.id}`);
+    await nearAndInteract(glade, clue.position.x, clue.position.y + 40, clue.actionLabel);
+  }
+  await nearAndInteract(glade, PIP_POSITION.x - 95, PIP_POSITION.y, 'Talk');
+  await finishPipDialogue(2);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        (flag) =>
+          JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}').world?.flags?.[flag],
+        PIP_STRANGE_EGG_FOUND_FLAG,
+      ),
+    )
+    .toBe(true);
 
   await nearAndInteract(glade, 2140, 729, 'Inspect the spirals');
   await expect

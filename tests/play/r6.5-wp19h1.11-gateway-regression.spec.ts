@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { waitForDiagnostics, waitForNamedObject } from '../support/browserDiagnostics';
 
 const PLAYER_NAME = 'world-player-unicorn';
 
@@ -123,6 +124,7 @@ test('Moonflower Glade and Sunbeam Village gateways cross automatically without 
 }) => {
   await seedIntroducedPip(page);
   await page.goto('/?scene=glade&diagnostics=1');
+  await waitForDiagnostics(page);
   await waitForScene(page, 'MoonflowerGladeScene');
 
   await setPlayerPosition(page, 'MoonflowerGladeScene', 2680, 900);
@@ -147,8 +149,10 @@ test('Moonflower Glade and Sunbeam Village gateways cross automatically without 
 test('the Old Garden Gate tells the player that its path is closed for now', async ({ page }) => {
   await seedIntroducedPip(page);
   await page.goto('/?scene=glade&diagnostics=1');
+  await waitForDiagnostics(page);
   await waitForScene(page, 'MoonflowerGladeScene');
 
+  await waitForNamedObject(page, 'MoonflowerGladeScene', PLAYER_NAME);
   await setPlayerPosition(page, 'MoonflowerGladeScene', 315, 900);
   await expect
     .poll(async () => {
@@ -159,7 +163,7 @@ test('the Old Garden Gate tells the player that its path is closed for now', asy
     })
     .toBe('Check gate');
 
-  await page.keyboard.press('KeyE');
+  await page.keyboard.press('KeyE', { delay: 90 });
   await expect
     .poll(async () => {
       const glade = (await snapshot(page)).scenes.find(({ key }) => key === 'MoonflowerGladeScene');
