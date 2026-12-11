@@ -1,43 +1,11 @@
-export const CLICK_NAVIGATION_MAP_DATA_KEY = 'click-navigation-map';
+import { SCENE_MANIFEST } from '../scenes/SceneManifest';
 
-export const CLICK_NAVIGATION_SUPPORTED_SCENES = [
-  'MoonflowerGladeScene',
-  'SunbeamVillageScene',
-  'RainbowMeadowScene',
-  'RainbowRunEntryScene',
-  'CrystalCupEntryScene',
-  'CrystalBrookScene',
-  'WhisperingWoodsScene',
-  'WoodsCupEntryScene',
-  'BeachCupEntryScene',
-  'GrandFinalVenueScene',
-  'GrandFinalRoomScene',
-  'StarlightBeachScene',
-  'CottageInteriorScene',
-  'VillageInteriorScene',
-  'MoonflowerPatchScene',
-  'HollowTreeNookScene',
-  'WindmillLookoutScene',
-  'CrystalGrottoScene',
-  'FireflyGroveScene',
-] as const;
+// Diagnostics and tests derive their inventory from the same manifest as scene loading.
+// Runtime navigation attaches to the canonical walkable player and its actual collision map.
+const walkable = (entry: (typeof SCENE_MANIFEST)[number]) =>
+  entry.category === 'exploration' || entry.category === 'interior';
 
 export const CLICK_NAVIGATION_SCENE_CLASSIFICATION = {
-  supported: CLICK_NAVIGATION_SUPPORTED_SCENES,
-  intentionallyStatic: [
-    'TitleScene',
-    'UnicornCreatorScene',
-    'InventoryScene',
-    'WonderbookScene',
-    'SettingsScene',
-    'CottageDecorateScene',
-    'ShopScene',
-    'DoorwayStubScene',
-    'PipEggHatchScene',
-    'GrandFinalExpressScene',
-    'GrandFinalRaceScene',
-    'NovaTutorialRaceScene',
-    'RaceScene',
-    'FireflyLanternScene',
-  ],
+  supported: SCENE_MANIFEST.filter(walkable).map(({ key }) => key),
+  intentionallyStatic: SCENE_MANIFEST.filter((entry) => !walkable(entry)).map(({ key }) => key),
 } as const;

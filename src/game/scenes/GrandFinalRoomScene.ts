@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
-import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
@@ -80,7 +79,6 @@ export class GrandFinalRoomScene extends Phaser.Scene {
     const audio = getVerticalSliceAudio();
     const registry = getSceneInteractionRegistry(this);
     const leave = () => this.scene.start('GrandFinalVenueScene', { fromRoom: roomId });
-    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, GRAND_FINAL_ROOM_MAP);
     createGrandFinalRoomArt(this, roomId);
     createVillageInteriorResidentPresentation(this, resident, {
       ...GRAND_FINAL_ROOM_RESIDENT,

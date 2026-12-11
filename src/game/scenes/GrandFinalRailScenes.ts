@@ -5,7 +5,6 @@ import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
@@ -19,6 +18,7 @@ import {
 } from '../world/GrandFinalRooms';
 import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import { createRacePlate } from '../racing/RaceInterface';
+import { getLumaCompanionMode } from '../story/LumaCompanionState';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
@@ -152,6 +152,7 @@ export class GrandFinalExpressScene extends Phaser.Scene {
       this,
       loaded.save.profile.name ?? 'You',
       parseUnicornAppearance(loaded.save.profile.appearance),
+      getLumaCompanionMode(loaded.save) === 'following',
     );
     createUiText(this, 640, 44, 'Grand Final Express', {
       color: '#fff2ce',
@@ -321,7 +322,6 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     const map = isGrandFinalRoomId(data.fromRoom)
       ? { ...GRAND_FINAL_VENUE_MAP, playerSpawn: GRAND_FINAL_ROOMS[data.fromRoom].outside }
       : GRAND_FINAL_VENUE_MAP;
-    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
     createGrandFinalVillageArt(this);
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: 'player-unicorn-grand-final-venue',

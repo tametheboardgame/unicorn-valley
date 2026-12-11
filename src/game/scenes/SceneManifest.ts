@@ -61,7 +61,7 @@ export const SCENE_MANIFEST = [
   startup('CottageInteriorScene', 'interior'),
   runtime(
     'CottageDecorateScene',
-    'interior',
+    'modal',
     'on-demand',
     'feature',
     async () => (await import('./CottageDecorateScene')).CottageDecorateScene,

@@ -1,31 +1,9 @@
 import Phaser from 'phaser';
-import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { bindPlayerEntityNavigation } from '../player/PlayerEntity';
+import { bindPlayerEntityNavigation, getWalkableWorldPlayer } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, type PlayerMovementCommand } from '../player/PlayerMovement';
-import { COTTAGE_INTERIOR_MAP } from '../world/CottageInteriorMap';
-import { CRYSTAL_BROOK_MAP } from '../world/CrystalBrookMap';
-import type { MapPoint, TraversalMapDefinition } from '../world/MapTraversal';
-import { CRYSTAL_GROTTO_MAP, FIREFLY_GROVE_MAP } from '../world/MicroLocationTraversalMaps';
-import { MOONFLOWER_GLADE_MAP } from '../world/MoonflowerGladeMap';
-import { RAINBOW_MEADOW_MAP } from '../world/RainbowMeadowMap';
-import {
-  RAINBOW_RUN_CLUBHOUSE_DATA,
-  RAINBOW_RUN_CLUBHOUSE_MAP,
-  RAINBOW_RUN_HUB_MAP,
-} from '../world/RainbowRunHubMap';
-import { SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
-import {
-  getVillageInteriorMap,
-  isVillageInteriorId,
-  VILLAGE_INTERIOR_SCENE_DATA_KEY,
-} from '../world/VillageInteriorMap';
-import { WHISPERING_WOODS_MAP, WOODS_CUP_HUB_MAP } from '../world/WhisperingWoodsMap';
+import type { MapPoint } from '../world/MapTraversal';
 import { parsePlayerFacing, resolveClickNavigationFacing } from './ClickNavigationFacing';
 import { findClickNavigationPath } from './ClickNavigationPath';
-import {
-  CLICK_NAVIGATION_MAP_DATA_KEY,
-  CLICK_NAVIGATION_SUPPORTED_SCENES,
-} from './ClickNavigationSceneClassification';
 import { clickNavigationStepScale } from './ClickNavigationStep';
 import { isExplorationMovementBlocked } from './ExplorationMovementBlocker';
 import { hasHeldExplorationMovementInput } from './KeyboardInputAdapter';
@@ -51,89 +29,10 @@ interface NavigationState {
   ) => void;
 }
 
-const SUPPORTED_SCENES = new Set<string>(CLICK_NAVIGATION_SUPPORTED_SCENES);
-
-const PATCH_NAVIGATION_MAP: TraversalMapDefinition = {
-  width: GAME_WIDTH,
-  height: GAME_HEIGHT,
-  margin: 80,
-  playerSpawn: { x: 250, y: 500 },
-  colliders: [],
-};
-
-const HOLLOW_TREE_NOOK_NAVIGATION_MAP: TraversalMapDefinition = {
-  width: GAME_WIDTH,
-  height: GAME_HEIGHT,
-  margin: 65,
-  playerSpawn: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 150 },
-  colliders: [
-    {
-      id: 'collision:hollow-tree-nook-upper-bound',
-      x: GAME_WIDTH / 2,
-      y: 90,
-      width: GAME_WIDTH,
-      height: 50,
-    },
-  ],
-};
-
-const WINDMILL_LOOKOUT_NAVIGATION_MAP: TraversalMapDefinition = {
-  width: GAME_WIDTH,
-  height: GAME_HEIGHT,
-  margin: 70,
-  playerSpawn: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 160 },
-  colliders: [],
-};
-
-const NAVIGATION_MAPS: Readonly<Record<string, TraversalMapDefinition>> = {
-  MoonflowerGladeScene: MOONFLOWER_GLADE_MAP,
-  SunbeamVillageScene: SUNBEAM_VILLAGE_MAP,
-  RainbowMeadowScene: RAINBOW_MEADOW_MAP,
-  RainbowRunEntryScene: RAINBOW_RUN_HUB_MAP,
-  CrystalBrookScene: CRYSTAL_BROOK_MAP,
-  WhisperingWoodsScene: WHISPERING_WOODS_MAP,
-  WoodsCupEntryScene: WOODS_CUP_HUB_MAP,
-  CottageInteriorScene: COTTAGE_INTERIOR_MAP,
-  MoonflowerPatchScene: PATCH_NAVIGATION_MAP,
-  HollowTreeNookScene: HOLLOW_TREE_NOOK_NAVIGATION_MAP,
-  WindmillLookoutScene: WINDMILL_LOOKOUT_NAVIGATION_MAP,
-  CrystalGrottoScene: CRYSTAL_GROTTO_MAP,
-  FireflyGroveScene: FIREFLY_GROVE_MAP,
-};
-
-function navigationMapForScene(scene: Phaser.Scene): TraversalMapDefinition | undefined {
-  if (
-    scene.scene.key === 'GrandFinalVenueScene' ||
-    scene.scene.key === 'GrandFinalRoomScene' ||
-    scene.scene.key === 'CrystalCupEntryScene' ||
-    scene.scene.key === 'BeachCupEntryScene' ||
-    scene.scene.key === 'StarlightBeachScene'
-  ) {
-    return scene.data.get(CLICK_NAVIGATION_MAP_DATA_KEY) as TraversalMapDefinition | undefined;
-  }
-  if (scene.scene.key === 'RainbowRunEntryScene' && scene.data.get(RAINBOW_RUN_CLUBHOUSE_DATA)) {
-    return RAINBOW_RUN_CLUBHOUSE_MAP;
-  }
-  if (scene.scene.key === 'VillageInteriorScene') {
-    const interiorId = scene.data.get(VILLAGE_INTERIOR_SCENE_DATA_KEY);
-    return isVillageInteriorId(interiorId) ? getVillageInteriorMap(interiorId) : undefined;
-  }
-  return NAVIGATION_MAPS[scene.scene.key];
-}
-
 const WAYPOINT_REACHED_DISTANCE = 22;
 const STUCK_TIMEOUT_MS = 950;
 const MIN_PROGRESS_DISTANCE = 2;
 export const CLICK_TO_MOVE_MANAGER_REGISTRY_KEY = 'click-to-move-manager';
-
-function isPlayerSprite(
-  gameObject: Phaser.GameObjects.GameObject,
-): gameObject is Phaser.Physics.Arcade.Sprite {
-  return (
-    gameObject instanceof Phaser.Physics.Arcade.Sprite &&
-    gameObject.texture.key.startsWith('player-unicorn-')
-  );
-}
 
 export class ClickToMoveManager {
   private readonly states = new WeakMap<Phaser.Scene, NavigationState>();
@@ -145,17 +44,10 @@ export class ClickToMoveManager {
 
   private update(): void {
     for (const scene of this.game.scene.getScenes(true)) {
-      if (!SUPPORTED_SCENES.has(scene.scene.key)) {
-        continue;
-      }
+      const player = getWalkableWorldPlayer(scene)?.sprite;
+      if (!player) continue;
 
       const state = this.ensureScene(scene);
-      const player = scene.children.list.find(isPlayerSprite);
-      if (!player) {
-        this.cancel(state);
-        continue;
-      }
-
       if (state.player !== player) {
         state.player = player;
         bindPlayerEntityNavigation(player, (manual) =>
@@ -283,18 +175,13 @@ export class ClickToMoveManager {
         return;
       }
 
-      const player = scene.children.list.find(isPlayerSprite);
-      const map = navigationMapForScene(scene);
-      if (!player || !map) {
+      const world = getWalkableWorldPlayer(scene);
+      if (!world?.traversalMap) {
         return;
       }
 
       const worldPoint = scene.cameras.main.getWorldPoint(pointer.x, pointer.y);
-      const path = findClickNavigationPath(
-        map,
-        { x: player.x, y: player.y },
-        { x: worldPoint.x, y: worldPoint.y },
-      );
+      const path = findClickNavigationPath(world.traversalMap, world.sprite, worldPoint);
       if (path.length === 0) {
         this.cancel(state);
         return;
@@ -342,13 +229,12 @@ export class ClickToMoveManager {
     onArrive: () => void,
   ): boolean {
     const state = this.ensureScene(scene);
-    const player = scene.children.list.find(isPlayerSprite);
-    const map = navigationMapForScene(scene);
-    if (!player || !map || isExplorationMovementBlocked(scene)) {
+    const world = getWalkableWorldPlayer(scene);
+    if (!world?.traversalMap || isExplorationMovementBlocked(scene)) {
       return false;
     }
 
-    const path = findClickNavigationPath(map, { x: player.x, y: player.y }, target);
+    const path = findClickNavigationPath(world.traversalMap, world.sprite, target);
     if (path.length === 0) {
       this.cancel(state);
       return false;
