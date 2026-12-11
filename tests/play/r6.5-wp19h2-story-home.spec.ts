@@ -10,6 +10,8 @@ import {
   resolveCottageSemanticAnchor,
 } from '../../src/game/world/CottageSemanticAnchors';
 
+import { setArcadeSpritePosition } from '../support/browserDiagnostics';
+
 interface ObjectSnapshot {
   name: string;
   text: string | null;
@@ -17,6 +19,7 @@ interface ObjectSnapshot {
   y: number;
   bodyWidth: number | null;
   bodyHeight: number | null;
+  displayWidth?: number;
   interactive: boolean;
   visible: boolean;
 }
@@ -320,4 +323,79 @@ test('Luma follows an older hatched save and remembers the Cottage choice across
   await awaitAction('Go outside');
   await page.keyboard.press('KeyE');
   await expect.poll(async () => Boolean(await actor('MoonflowerGladeScene'))).toBe(true);
+});
+
+test.describe('Luma on the trail', () => {
+  test.use({ hasTouch: true, viewport: { width: 1180, height: 760 } });
+
+  test('Luma keeps back, waits for the unicorn to turn and answers keyboard and touch', async ({
+    page,
+  }) => {
+    const save = createDefaultSave();
+    save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] = true;
+    save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+    await page.addInitScript((initialSave) => {
+      localStorage.setItem('unicorn-valley.save', JSON.stringify(initialSave));
+    }, save);
+
+    const lookout = 'WindmillLookoutScene';
+    const safePoint = { x: 360, y: 460 };
+    const playerName = 'world-player-unicorn';
+    const lumaName = 'luma-valley-companion';
+    const talkZone = 'interaction-direct-zone:interaction:luma:talk';
+    const reaction = 'world-feedback-reaction-text';
+    const objects = async () => scene(await snapshot(page), lookout).objects;
+    const find = async (name: string) => (await objects()).find((item) => item.name === name);
+
+    await page.goto('/?diagnostics=1');
+    await startScene(page, lookout);
+    await expect.poll(async () => Boolean(await find(lumaName))).toBe(true);
+    expect((await find('luma-companion-body'))?.displayWidth).toBe(54);
+
+    await setArcadeSpritePosition(page, lookout, playerName, safePoint.x, safePoint.y);
+    await page.keyboard.down('ArrowRight');
+    try {
+      await expect.poll(async () => (await find(playerName))?.x ?? 0).toBeGreaterThan(715);
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+
+    await expect
+      .poll(async () => {
+        const world = await objects();
+        const leader = world.find(({ name }) => name === playerName);
+        const luma = world.find(({ name }) => name === lumaName);
+        return leader && luma ? leader.x - luma.x : 0;
+      })
+      .toBeGreaterThan(105);
+
+    const beforeTurn = await find(lumaName);
+    if (!beforeTurn) throw new Error('Luma is missing before the unicorn turns.');
+    expect(await find(talkZone)).toBeUndefined();
+    await page.keyboard.press('ArrowLeft', { delay: 85 });
+    await expect.poll(async () => (await find(talkZone))?.visible).toBe(true);
+    await expect
+      .poll(async () => {
+        const luma = await find(lumaName);
+        return luma ? Math.abs(luma.x - beforeTurn.x) : Number.POSITIVE_INFINITY;
+      })
+      .toBeLessThan(25);
+
+    await expect.poll(async () => (await find('exploration-tablet-hint'))?.text).toBe('Luma');
+    await page.keyboard.press('KeyE');
+    await expect.poll(async () => (await find(reaction))?.text).toBe('Lum… Luma!');
+    await expect.poll(async () => (await find(reaction))?.visible ?? false).toBe(false);
+
+    const luma = await find(lumaName);
+    if (!luma) throw new Error('Luma is missing after the greeting.');
+    const canvas = await page.locator('canvas').boundingBox();
+    if (!canvas) throw new Error('Canvas unavailable.');
+    const state = await snapshot(page);
+    const { camera } = scene(state, lookout);
+    await page.touchscreen.tap(
+      canvas.x + ((luma.x - camera.scrollX) / state.width) * canvas.width,
+      canvas.y + ((luma.y - 6 - camera.scrollY) / state.height) * canvas.height,
+    );
+    await expect.poll(async () => (await find(reaction))?.text).toBe('Lum… Luma!');
+  });
 });

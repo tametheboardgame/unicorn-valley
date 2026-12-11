@@ -2,6 +2,9 @@ import Phaser from 'phaser';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { gameEventBus } from '../events/GameEventBus';
+import type { InteractionTarget } from '../interaction/InteractionTarget';
+import { getPlayerEntityFacing } from '../player/PlayerEntity';
+import type { PlayerFacing } from '../player/PlayerMovement';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
@@ -25,6 +28,16 @@ const LUMA_COMPANION_CORNER = resolveCottageSemanticAnchor(
 
 const COTTAGE = 'CottageInteriorScene';
 const INTERACTION_OWNER = 'luma-companion';
+const FOLLOW_DISTANCE = 118;
+const RESTING_CLEARANCE = 78;
+const TALK_DISTANCE = 150;
+const FACING_VECTORS = {
+  up: { x: 0, y: -1 },
+  down: { x: 0, y: 1 },
+  left: { x: -1, y: 0 },
+  right: { x: 1, y: 0 },
+} as const satisfies Record<PlayerFacing, { x: number; y: number }>;
+
 const COMPANION_SCENES = new Set([
   COTTAGE,
   'MoonflowerGladeScene',
@@ -72,14 +85,7 @@ export class LumaCompanionWorldManager {
       this.clear();
       this.scene = activeScene;
       activeScene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.clear, this);
-      if (activeScene.sys.settings.key === COTTAGE && this.mode !== 'unhatched') {
-        this.registerHomeChoice(activeScene);
-      } else if (
-        activeScene.sys.settings.key === 'MoonflowerGladeScene' &&
-        this.mode === 'following'
-      ) {
-        this.registerGladeClue(activeScene);
-      }
+      this.registerInteractions(activeScene);
     }
 
     if (
@@ -99,24 +105,45 @@ export class LumaCompanionWorldManager {
 
     const player = activeScene.children.getByName(WORLD_PLAYER_NAME);
     if (!(player instanceof Phaser.Physics.Arcade.Sprite)) return;
-    const bounds = activeScene.physics.world.bounds;
-    const x = Phaser.Math.Clamp(
-      player.x + (player.flipX ? 72 : -72),
-      bounds.left + 20,
-      bounds.right - 20,
-    );
-    const y = Phaser.Math.Clamp(player.y + 28, bounds.top + 20, bounds.bottom - 20);
+    this.followPlayer(activeScene, player);
+  }
+
+  private followPlayer(scene: Phaser.Scene, player: Phaser.Physics.Arcade.Sprite): void {
+    const bounds = scene.physics.world.bounds;
+    const facing = FACING_VECTORS[getPlayerEntityFacing(player) ?? 'down'];
+    const clampX = (x: number) => Phaser.Math.Clamp(x, bounds.left + 24, bounds.right - 24);
+    const clampY = (y: number) => Phaser.Math.Clamp(y, bounds.top + 24, bounds.bottom - 24);
     if (!this.actor?.active) {
-      this.actor = this.createActor(activeScene, x, y);
+      const x = clampX(player.x - facing.x * FOLLOW_DISTANCE);
+      const y = clampY(player.y - facing.y * FOLLOW_DISTANCE);
+      const roomBehind = Math.hypot(x - player.x, y - player.y) >= RESTING_CLEARANCE;
+      this.actor = this.createActor(
+        scene,
+        roomBehind ? x : clampX(player.x + facing.x * FOLLOW_DISTANCE),
+        roomBehind ? y : clampY(player.y + facing.y * FOLLOW_DISTANCE),
+      );
     }
 
-    const distance = Phaser.Math.Distance.Between(this.actor.x, this.actor.y, x, y);
-    const blend = distance > 240 ? 1 : 1 - Math.exp(-this.game.loop.delta / 125);
-    this.actor.setPosition(
-      Phaser.Math.Linear(this.actor.x, x, blend),
-      Phaser.Math.Linear(this.actor.y, y, blend),
-    );
-    this.actor.setDepth(Math.max(10, player.depth - 1));
+    const actor = this.actor;
+    const dx = actor.x - player.x;
+    const dy = actor.y - player.y;
+    const distance = Math.hypot(dx, dy);
+    const velocity = player.body?.velocity;
+    const resting = !velocity || Math.hypot(velocity.x, velocity.y) < 8;
+
+    // Keep her position when the player turns. Running away pulls her after the player;
+    // doubling back and stopping close lets her make a little room.
+    if (distance > FOLLOW_DISTANCE || (resting && distance < RESTING_CLEARANCE)) {
+      const spacing = distance > FOLLOW_DISTANCE ? FOLLOW_DISTANCE : RESTING_CLEARANCE;
+      const x = player.x + (distance ? dx / distance : -facing.x) * spacing;
+      const y = player.y + (distance ? dy / distance : -facing.y) * spacing;
+      const blend = distance > 320 ? 1 : 1 - Math.exp(-this.game.loop.delta / 90);
+      actor.setPosition(
+        Phaser.Math.Linear(actor.x, clampX(x), blend),
+        Phaser.Math.Linear(actor.y, clampY(y), blend),
+      );
+    }
+    actor.setDepth(Math.max(10, player.depth - 1));
   }
 
   public destroy(): void {
@@ -124,53 +151,94 @@ export class LumaCompanionWorldManager {
     this.clear();
   }
 
-  private registerHomeChoice(scene: Phaser.Scene): void {
-    const staysHome = this.mode === 'home';
-    getSceneInteractionRegistry(scene).replaceOwnerTargets(INTERACTION_OWNER, [
-      {
-        id: 'interaction:luma:home-choice',
-        label: 'Luma’s corner',
-        actionLabel: staysHome ? 'Come with me' : 'Stay home',
-        actionKind: 'interact',
-        position: LUMA_COMPANION_CORNER,
-        interactionRadius: 112,
-        priority: 20,
-        directArea: { width: 80, height: 72 },
-        result: { type: 'callback', activate: () => this.setHomePreference(scene, !staysHome) },
-      },
-    ]);
+  private registerInteractions(scene: Phaser.Scene): void {
+    if (this.mode === 'unhatched') return;
+    const targets: InteractionTarget[] = [];
+    if (scene.sys.settings.key === COTTAGE) targets.push(this.homeChoice(scene));
+    if (this.mode === 'following') {
+      targets.push(this.talkTarget(scene));
+      if (scene.sys.settings.key === 'MoonflowerGladeScene') {
+        const clue = this.gladeClue(scene);
+        if (clue) targets.push(clue);
+      }
+    }
+    getSceneInteractionRegistry(scene).replaceOwnerTargets(INTERACTION_OWNER, targets);
   }
 
-  private registerGladeClue(scene: Phaser.Scene): void {
-    const tree = MOONFLOWER_GLADE_MAP.landmarks.find(({ id }) => id === 'hollow-tree');
-    if (!tree) return;
-    getSceneInteractionRegistry(scene).replaceOwnerTargets(INTERACTION_OWNER, [
-      {
-        id: 'interaction:luma:hollow-tree-clue',
-        label: 'Luma',
-        actionLabel: 'Ask for a clue',
-        actionKind: 'interact',
-        position: { x: tree.approach.x - 100, y: tree.approach.y + 70 },
-        interactionRadius: 85,
-        worldAffordance: true,
-        priority: 5,
-        visible: () => this.actor?.active === true,
-        result: {
-          type: 'callback',
-          activate: () => {
-            const save = this.saveService.loadWithResult({ repairStorage: false }).save;
-            const foundLight = save?.collections.discoveryIds.includes(
-              HOLLOW_TREE_HEART_DISCOVERY_ID,
-            );
-            getWorldFeedbackPresenter(scene).showGuidance(
-              foundLight
-                ? 'Luma remembers the tree’s light. Your Star Jar can glow at home in the Cottage.'
-                : 'Luma’s star twinkles towards the spiral marks on the Hollow Tree. Look by the roots.',
-            );
-          },
+  private talkTarget(scene: Phaser.Scene): InteractionTarget {
+    return {
+      id: 'interaction:luma:talk',
+      label: 'Luma',
+      actionLabel: 'Talk',
+      actionKind: 'talk',
+      position: () => this.actor ?? LUMA_COMPANION_CORNER,
+      interactionRadius: TALK_DISTANCE,
+      directArea: { width: 58, height: 60, offsetY: -6 },
+      visible: () => {
+        const actor = this.actor;
+        const player = scene.children.getByName(WORLD_PLAYER_NAME);
+        if (!actor?.active || !(player instanceof Phaser.Physics.Arcade.Sprite)) return false;
+        const facing = FACING_VECTORS[getPlayerEntityFacing(player) ?? 'down'];
+        const dx = actor.x - player.x;
+        const dy = actor.y - player.y;
+        const distance = Math.hypot(dx, dy);
+        return distance <= TALK_DISTANCE && facing.x * dx + facing.y * dy > 0.65 * distance;
+      },
+      result: {
+        type: 'callback',
+        activate: () => {
+          if (this.actor?.active) {
+            const { x, y } = this.actor;
+            getWorldFeedbackPresenter(scene).showReaction('Lum… Luma!', { x, y }, 2400);
+          }
         },
       },
-    ]);
+    };
+  }
+
+  private homeChoice(scene: Phaser.Scene): InteractionTarget {
+    const staysHome = this.mode === 'home';
+    return {
+      id: 'interaction:luma:home-choice',
+      label: 'Luma’s corner',
+      actionLabel: staysHome ? 'Come with me' : 'Stay home',
+      actionKind: 'interact',
+      position: LUMA_COMPANION_CORNER,
+      interactionRadius: 112,
+      priority: 20,
+      directArea: { width: 80, height: 72 },
+      result: { type: 'callback', activate: () => this.setHomePreference(scene, !staysHome) },
+    };
+  }
+
+  private gladeClue(scene: Phaser.Scene): InteractionTarget | null {
+    const tree = MOONFLOWER_GLADE_MAP.landmarks.find(({ id }) => id === 'hollow-tree');
+    if (!tree) return null;
+    return {
+      id: 'interaction:luma:hollow-tree-clue',
+      label: 'Luma',
+      actionLabel: 'Ask for a clue',
+      actionKind: 'interact',
+      position: { x: tree.approach.x - 100, y: tree.approach.y + 70 },
+      interactionRadius: 85,
+      worldAffordance: true,
+      priority: 5,
+      visible: () => this.actor?.active === true,
+      result: {
+        type: 'callback',
+        activate: () => {
+          const save = this.saveService.loadWithResult({ repairStorage: false }).save;
+          const foundLight = save?.collections.discoveryIds.includes(
+            HOLLOW_TREE_HEART_DISCOVERY_ID,
+          );
+          getWorldFeedbackPresenter(scene).showGuidance(
+            foundLight
+              ? 'Luma remembers the tree’s light. Your Star Jar can glow at home in the Cottage.'
+              : 'Luma’s star twinkles towards the spiral marks on the Hollow Tree. Look by the roots.',
+          );
+        },
+      },
+    };
   }
 
   private setHomePreference(scene: Phaser.Scene, staysHome: boolean): void {
@@ -193,10 +261,11 @@ export class LumaCompanionWorldManager {
   }
 
   private createActor(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.Container {
-    const glow = scene.add.circle(0, 0, 40, 0xffef9a, 0.17);
+    const glow = scene.add.circle(0, 0, 27, 0xffef9a, 0.17);
     const body = scene.textures.exists(LUMA_SPRITE_TEXTURE_KEY)
-      ? scene.add.image(0, -10, LUMA_SPRITE_TEXTURE_KEY).setDisplaySize(76, 76)
-      : scene.add.ellipse(0, 0, 65, 52, 0xcbb8eb).setStrokeStyle(2, 0x7a62a4, 0.75);
+      ? scene.add.image(0, -6, LUMA_SPRITE_TEXTURE_KEY).setDisplaySize(54, 54)
+      : scene.add.ellipse(0, 0, 44, 38, 0xcbb8eb).setStrokeStyle(2, 0x7a62a4, 0.75);
+    body.setName('luma-companion-body');
     const actor = scene.add
       .container(x, y, [glow, body])
       .setName('luma-valley-companion')

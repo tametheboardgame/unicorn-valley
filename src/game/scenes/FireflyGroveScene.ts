@@ -5,7 +5,7 @@ import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
-import { selectInteractionTarget } from '../interaction/InteractionTargeting';
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
@@ -15,7 +15,6 @@ import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { getLumaCompanionMode } from '../story/LumaCompanionState';
 import { WoodsDepthStoryService } from '../story/WoodsDepthStoryService';
-import { InteractionPrompt } from '../ui/InteractionPrompt';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { FIREFLY_GROVE_MAP } from '../world/MicroLocationTraversalMaps';
 import { setWhisperingWoodsPlayerSpawn } from '../world/WhisperingWoodsMap';
@@ -28,8 +27,6 @@ export class FireflyGroveScene extends Phaser.Scene {
   private pointerInput: PointerTouchInputAdapter | null = null;
   private touchMovementPad: TouchMovementPad | null = null;
   private player: PlayerEntity | null = null;
-  private interactionPrompt: InteractionPrompt | null = null;
-  private activeInteraction: InteractionTarget | null = null;
   private story: WoodsDepthStoryService | null = null;
   private lanternPlant: Phaser.GameObjects.Ellipse | null = null;
   private lanternPlantLabel: Phaser.GameObjects.Text | null = null;
@@ -77,18 +74,21 @@ export class FireflyGroveScene extends Phaser.Scene {
     ) {
       this.touchMovementPad = new TouchMovementPad(this, this.pointerInput);
     }
-    this.interactionPrompt = new InteractionPrompt(this, this.pointerInput);
+    getSceneInteractionRegistry(this).replaceOwnerTargets(
+      'local-interactions',
+      this.interactions().map((target) => ({
+        ...target,
+        result: { type: 'callback', activate: () => this.activate(target.id) },
+      })),
+    );
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.touchMovementPad?.destroy();
       this.touchMovementPad = null;
       this.inputController?.destroy();
       this.inputController = null;
       this.pointerInput = null;
-      this.interactionPrompt?.destroy();
-      this.interactionPrompt = null;
       this.player?.destroy();
       this.player = null;
-      this.activeInteraction = null;
       this.story = null;
       this.lanternPlant = null;
       this.lanternPlantLabel = null;
@@ -117,15 +117,6 @@ export class FireflyGroveScene extends Phaser.Scene {
       ),
     );
     this.player.updatePresentation(time);
-
-    this.activeInteraction = selectInteractionTarget(
-      { x: this.player.sprite.x, y: this.player.sprite.y },
-      this.interactions(),
-    );
-    this.interactionPrompt?.setTarget(this.activeInteraction);
-    if (this.inputController.justPressed('INTERACT') && this.activeInteraction) {
-      this.activate(this.activeInteraction.id);
-    }
   }
 
   private interactions(): readonly InteractionTarget[] {

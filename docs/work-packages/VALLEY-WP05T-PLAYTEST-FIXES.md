@@ -25,3 +25,7 @@ The musical arch launches the normal Crystalarium adventure board. The first sav
 Echo moves inside when the arch opens. The three crystals have numbered markers, and a gold ring and short instruction point to the next note. The last note completes the song and tells the player to check the Cottage nest. The Grotto art has a deeper vaulted interior, lit crystal banks and a clearer musical lock.
 
 Pip's story placements share the core NPC presence resolver. The Sunbeam conversation reads the latest milestone when the player talks. The Cottage nest uses the shared notification style and reflects the current story step without progressing through earlier prompts. Finding the Nook light and completing Echo's song allows the player to hatch Luma on their first return. Existing hatch-ready and hatched saves still work. The hatch reveal fits inside the game viewport and uses the shared confirmation button.
+
+## Luma on the trail
+
+Luma's travelling sprite is smaller and follows with more room. A short turn lets the unicorn face Luma without making her cross behind them. The standard Talk action gives a brief “Lum… Luma!” reply next to her. The Cottage choice and the optional Hollow Tree clue use their existing interactions.
