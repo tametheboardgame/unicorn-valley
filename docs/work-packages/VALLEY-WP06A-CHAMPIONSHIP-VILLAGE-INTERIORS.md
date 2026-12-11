@@ -7,8 +7,8 @@ depends_on: [VALLEY-WP05T]
 parallel_safe: true
 human_gate: room_preview
 mini_game_platform_impact: none
-test_impact_stage: provisional
-test_impact_scope: Championship Village rooms, Cafe purchases, champion-only Unicart cosmetics, shared Adventure navigation and Luma, Express passengers
+test_impact_stage: reviewed
+test_impact_scope: Championship Village rooms, café purchases, champion-only Unicart cosmetics, shared Adventure navigation and Luma, Express passengers
 ---
 
 # Championship Village interiors
@@ -41,8 +41,14 @@ The Café façade and collision use the same footprint, and a resident’s perso
 
 ## Café and Showroom review
 
-The latest URLs are on [World draft PR #385](https://github.com/tametheboardgame/unicorn-valley/pull/385). Start in the village to find the lit doors, or add `&room=cafe` or `&room=showroom` to the direct preview to start indoors. Add `&result=champion` to the showroom link to see the earned kart. The shortcuts are on the disposable preview branch and use an isolated playtest save.
+The latest URLs are on [World PR #385](https://github.com/tametheboardgame/unicorn-valley/pull/385). Start in the village to find the lit doors, or add `&room=cafe` or `&room=showroom` to the direct preview to start indoors. Add `&result=champion` to the showroom link to see the earned kart. The shortcuts are on the disposable preview branch and use an isolated playtest save.
 
 David asked for paid café treats and champion-only Unicart cosmetics after reviewing the two rooms. This includes shop purchases and fitting existing options. Free driving remains in the later scope.
 
 Try buying a treat from Cinnamon, fitting paint and an accessory with Bean, then reopening the showroom. The direct links start with 24 playtest Shimmer and keep purchases on reload. Append `&reset=1` to reset the isolated playtest. All four rooms use the shared Adventure HUD, Luma, click-to-walk and collision. The shops preserve the saved Continue location.
+
+## Product acceptance and qualification
+
+David accepted the café and showroom playtest on 11 December 2026 and asked to continue to the next part. The verified purchase preview is [available here](https://7e6cdca5.unicorn-valley.pages.dev/?scene=wp06a-review). The product build excludes the disposable preview shortcuts.
+
+Reviewed the cumulative change across scene registration, traversal, companion placement, HUD, collision, economy, optional save fields and race presentation. The new purchase tests cover debit, repeat and free refitting, the earned-item gate and rejected writes. The retained travel and movement checks cover first entry, safe Continue, room and Express returns, touch routes and dialogue. All 1,007 local unit tests and the build, format, architecture, static smoke and performance checks passed. The PR holds the exact-head hosted qualification and integration evidence.
