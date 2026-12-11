@@ -3,15 +3,15 @@
   "template_initialised": true,
   "project_id": "unicorn-valley",
   "display_name": "Unicorn Valley",
-  "phase": "R6.5 - Existing-game completion; all four Cups and Valley Grand Final released",
+  "phase": "R6.5 - Existing-game completion; Valley Lights and Valley Grand Final released",
   "current_work_package": "R6.5-WP19-PROGRESSION-AUDIT",
   "current_work_package_path": "docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md",
   "status": "in_progress",
   "autonomy_state": "green",
   "agent_state": "active",
   "branch": "main",
-  "latest_commit": "5a2afd2ad406e28099c4506fb07f830d75334029",
-  "ci_state": "running",
+  "latest_commit": "a7be073ff9d578fbc7d8e18a58a7bf464a42e986",
+  "ci_state": "passing",
   "technical_validation_state": "passing",
   "human_acceptance_state": "pending",
   "next_work_package": "R6.5-WP19I",
@@ -21,6 +21,6 @@
   "night_shift_state": "not_configured",
   "chat_disposition": "keep",
   "delivery_mode": "pr_required",
-  "last_activity_at": "2026-12-10",
-  "updated_at": "2026-12-10"
+  "last_activity_at": "2026-12-11",
+  "updated_at": "2026-12-11"
 }
