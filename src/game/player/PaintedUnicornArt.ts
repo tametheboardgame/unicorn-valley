@@ -110,6 +110,41 @@ function rect(part: Part): [number, number, number, number] {
   return [x, y, w, h];
 }
 
+// The painted horn tiles have a low-alpha rectangular matte. Remove it at the shared
+// compositing boundary, before resizing, so both poses and creator thumbnails use the cut-out.
+const hornCutouts = new WeakMap<
+  HTMLImageElement | HTMLCanvasElement,
+  Map<Part, HTMLCanvasElement>
+>();
+
+function getHornCutout(
+  source: HTMLImageElement | HTMLCanvasElement,
+  horn: Part,
+): HTMLCanvasElement {
+  let cutouts = hornCutouts.get(source);
+  if (!cutouts) {
+    cutouts = new Map();
+    hornCutouts.set(source, cutouts);
+  }
+  const cached = cutouts.get(horn);
+  if (cached) return cached;
+  const [x, y, width, height] = rect(horn);
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (ctx) {
+    ctx.drawImage(source, x, y, width, height, 0, 0, width, height);
+    const image = ctx.getImageData(0, 0, width, height);
+    for (let i = 3; i < image.data.length; i += 4) {
+      image.data[i] = Math.max(0, ((image.data[i] - 96) * 255) / (252 - 96));
+    }
+    ctx.putImageData(image, 0, 0);
+  }
+  cutouts.set(horn, canvas);
+  return canvas;
+}
+
 function paintedTailLayout(style: UnicornAppearance['tailStyle'], pose: SidePose) {
   const tail = TAILS[style];
   const {
@@ -257,7 +292,8 @@ function paint(
   const hornWidth = (rect(horn)[2] * hornHeight) / rect(horn)[3];
 
   const part = (key: Part, x: number, y: number, w: number, h: number): void => {
-    ctx.drawImage(source, ...rect(key), x, y, w, h);
+    if (key in HORN_HEIGHT) ctx.drawImage(getHornCutout(source, key), x, y, w, h);
+    else ctx.drawImage(source, ...rect(key), x, y, w, h);
   };
 
   const left = (ctx.canvas.width - WIDTH * scale) / 2;
@@ -546,7 +582,9 @@ export function createPaintedComponent(
     const dh = height * scale;
     const dx = centre - dw / 2;
     const dy = centre - dh / 2;
-    if (hair) {
+    if (component === 'hornStyle') {
+      ctx.drawImage(getHornCutout(source, part), dx, dy, dw, dh);
+    } else if (hair) {
       const tintedHair = createTintedPart(source, part, 'hair', colourValue(HAIR_COLOURS, colour));
       ctx.drawImage(tintedHair, dx, dy, dw, dh);
     } else if (profile && id === 'crown') {

@@ -24,6 +24,7 @@ import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { LUMA_STAYS_HOME_FLAG } from '../../src/game/story/LumaCompanionState';
 import {
+  GRAND_FINAL_BUILDING_FOOTPRINTS,
   GRAND_FINAL_PLATFORM_BOARD_POINT,
   GRAND_FINAL_VENUE_LAYOUT,
   GRAND_FINAL_VENUE_LOCATION_ID,
@@ -1264,6 +1265,50 @@ test('Grand Final Express leaves the seat empty when Luma is home', async ({ pag
   expect(carriage?.objects.some(({ name }) => name === 'grand-final-train-luma')).toBe(false);
 });
 
+test('Maple cannot push the player through the Victory Café wall', async ({ page }) => {
+  const venue = 'GrandFinalVenueScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Café visitor');
+  await page.addInitScript(
+    ({ key, value }) => {
+      localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await startDiagnosticScene(page, venue);
+  await waitForNamedObject(page, venue, 'grand-final-visitor:maple');
+  const objects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === venue)?.objects ?? [];
+  const maple = (await objects()).find(({ name }) => name === 'grand-final-visitor:maple');
+  if (!maple) throw new Error('Maple is missing outside Victory Café.');
+  const facade = GRAND_FINAL_BUILDING_FOOTPRINTS.cafe;
+  const front = facade.y + facade.height / 2;
+
+  // This used to reset the player north of Maple inside the collision rectangle.
+  await movePlayer(page, venue, maple.x, maple.y - 24);
+  await expect
+    .poll(async () => {
+      const player = (await objects()).find(({ name }) => name === 'world-player-unicorn');
+      if (!player) return null;
+      return {
+        separated: Math.hypot(player.x - maple.x, player.y - maple.y) > 63,
+        outside: player.y > front,
+      };
+    })
+    .toEqual({ separated: true, outside: true });
+
+  await movePlayer(page, venue, facade.x, front + 38);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await page.waitForTimeout(750);
+    const player = (await objects()).find(({ name }) => name === 'world-player-unicorn');
+    expect(player?.y).toBeGreaterThanOrEqual(front);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+});
+
 async function tapGrandFinalWorld(
   page: Page,
   sceneKey: string,
@@ -1307,6 +1352,7 @@ test.describe('Championship Village first rooms', () => {
       test.setTimeout(65_000);
       const venue = 'GrandFinalVenueScene';
       const room = 'GrandFinalRoomScene';
+      const overlay = 'ExplorationHudOverlayScene';
       let save = createDefaultSave();
       save.profile.name = 'Village visitor';
       save.profile.currentLocationId = GRAND_FINAL_VENUE_LOCATION_ID;
@@ -1357,6 +1403,26 @@ test.describe('Championship Village first rooms', () => {
       } finally {
         await page.keyboard.up('ArrowUp');
       }
+      if (outcome === 'finalist') {
+        await expect
+          .poll(async () => {
+            const scenes = (await getDiagnosticSnapshot(page)).scenes;
+            return {
+              fixedTitle: scenes
+                .find(({ key }) => key === overlay)
+                ?.objects.find(
+                  ({ name, visible }) =>
+                    name === 'exploration-hud-overlay-location-label' && visible,
+                )?.text,
+              sourceHidden:
+                (scenes
+                  .find(({ key }) => key === room)
+                  ?.objects.find(({ name }) => name === 'exploration-shell-nav-group')?.alpha ??
+                  1) <= 0.01,
+            };
+          })
+          .toEqual({ fixedTitle: 'Champions Welcome', sourceHidden: true });
+      }
       await tapGrandFinalWorld(page, room, { x: GRAND_FINAL_ROOM_EXHIBIT.x, y: 252 });
       await expect.poll(dialogue, { timeout: 12_000 }).toContain('The stadium is north');
       await page.keyboard.press('Escape');
@@ -1373,6 +1439,15 @@ test.describe('Championship Village first rooms', () => {
       await expect.poll(async () => (await player())?.y).toBeCloseTo(club.outside.y);
       await tapGrandFinalWorld(page, venue, club.entrance);
       await waitForNamedObject(page, room, 'grand-final-room:clubhouse');
+      if (outcome === 'finalist') {
+        for (const cup of ['meadow', 'crystal', 'woods', 'beach']) {
+          await waitForNamedObject(page, room, `grand-final-exhibit-trophy:${cup}`);
+        }
+        const title = (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === room)
+          ?.objects.find(({ name }) => name === 'exploration-location-title');
+        expect(title?.text).toBe('Athletes Clubhouse');
+      }
       await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_RESIDENT);
       const expected = {
         finalist: 'Hello, finalist!',

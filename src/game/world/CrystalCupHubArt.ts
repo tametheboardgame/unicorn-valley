@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import { createRacePlate } from '../racing/RaceInterface';
-import { createRainbowTrophy } from '../racing/RainbowTrophyArt';
+import { createRegionalCupTrophy } from '../racing/RainbowTrophyArt';
 import { createUiText } from '../ui/UiPrimitives';
 import { CRYSTAL_CUP_HUB_LAYOUT } from './CrystalCupHubMap';
 import { worldDepthForY } from './WorldDepth';
@@ -147,7 +147,9 @@ export function createCrystalRacewayClubhouse(scene: Phaser.Scene): void {
   art.fillStyle(FRAME).fillRoundedRect(528, 249, 224, 58, 13);
   art.fillStyle(TEAL).fillRoundedRect(533, 253, 214, 34, 9);
   art.fillStyle(ICE).fillRoundedRect(536, 253, 208, 9, 4);
-  createRainbowTrophy(scene, 640, 235, 0.55).setName('crystal-cup-clubhouse:trophy').setDepth(2);
+  createRegionalCupTrophy(scene, 'crystal', 640, 235, 0.55)
+    .setName('crystal-cup-clubhouse:trophy')
+    .setDepth(2);
   nameplate(scene, 640, 156, 'Crystal Cup Clubhouse', 2);
   nameplate(scene, 640, 626, 'Raceway plaza', 2);
 }

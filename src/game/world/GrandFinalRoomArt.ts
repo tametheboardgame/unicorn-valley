@@ -1,11 +1,16 @@
 import type Phaser from 'phaser';
+import { createRegionalCupTrophy } from '../racing/RainbowTrophyArt';
 import { createUiText } from '../ui/UiPrimitives';
 import { GRAND_FINAL_ROOMS, type GrandFinalRoomId } from './GrandFinalRooms';
 
 const INK = 0x513d55;
 const GOLD = 0xe8bd77;
-const CUP_COLOURS = [0xdc8bb6, 0x85bfd9, 0x8cb17b, 0xeab56d] as const;
-const CUP_NAMES = ['Rainbow Meadow', 'Crystal Brook', 'Whispering Woods', 'Starlight Beach'];
+const CUP_PLACARDS = [
+  ['meadow', 'Rainbow\nMeadow'],
+  ['crystal', 'Crystal\nBrook'],
+  ['woods', 'Whispering\nWoods'],
+  ['beach', 'Starlight\nBeach'],
+] as const;
 
 export function createGrandFinalRoomArt(scene: Phaser.Scene, roomId: GrandFinalRoomId): void {
   const welcome = roomId === 'welcome';
@@ -64,14 +69,12 @@ export function createGrandFinalRoomArt(scene: Phaser.Scene, roomId: GrandFinalR
       art.fillStyle(colour).fillCircle(x, y, 5);
     }
   } else {
-    CUP_COLOURS.forEach((colour, index) => {
+    CUP_PLACARDS.forEach(([cup, name], index) => {
       const x = 493 + 98 * index;
-      art.fillStyle(colour).fillRoundedRect(x - 18, 198, 36, 21, 8);
-      art.lineStyle(3, colour).strokeEllipse(x - 18, 205, 14, 12);
-      art.strokeEllipse(x + 18, 205, 14, 12);
-      art.fillStyle(GOLD).fillRect(x - 3, 219, 6, 8);
-      art.fillRoundedRect(x - 11, 226, 22, 5, 2);
-      label(scene, x, 250, CUP_NAMES[index], 13, '#fff0cd');
+      createRegionalCupTrophy(scene, cup, x, 219, 0.35)
+        .setName(`grand-final-exhibit-trophy:${cup}`)
+        .setDepth(1);
+      label(scene, x, 252, name, 13, '#fff0cd');
     });
   }
 
@@ -108,6 +111,7 @@ function label(
     color: colour,
     fontSize: `${size}px`,
     fontStyle: 'bold',
+    align: 'center',
   })
     .setOrigin(0.5)
     .setDepth(2);

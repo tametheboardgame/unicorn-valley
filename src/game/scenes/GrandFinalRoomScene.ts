@@ -6,6 +6,7 @@ import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
 import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { EXPLORATION_LOCATION_TITLE_DATA } from '../ui/ExplorationShellConfig';
 import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
 import { createGrandFinalRoomArt } from '../world/GrandFinalRoomArt';
 import {
@@ -74,6 +75,7 @@ export class GrandFinalRoomScene extends Phaser.Scene {
 
     const scope = bindSceneLifecycle(this.events);
     const room = GRAND_FINAL_ROOMS[roomId];
+    this.data.set(EXPLORATION_LOCATION_TITLE_DATA, room.title);
     const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === room.residentId);
     if (!resident) throw new Error(`Missing resident for ${room.title}`);
     const audio = getVerticalSliceAudio();
