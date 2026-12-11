@@ -4,6 +4,7 @@ import {
   CRYSTAL_BROOK_MAP,
   CRYSTAL_BROOK_SHALLOW_RIPPLE,
 } from '../../src/game/world/CrystalBrookMap';
+import { waitForNamedObject } from '../support/browserDiagnostics';
 
 const GROTTO_APPROACH = {
   x: CRYSTAL_BROOK_GROTTO_THRESHOLD.position.x,
@@ -117,7 +118,7 @@ async function showReferenceGuidance(page: Page, portraitDomAction: boolean): Pr
         (object) => object.name === 'world-feedback-guidance-text' && object.effectiveVisible,
       )?.text;
     })
-    .toContain('Grotto doorway is sealed');
+    .toContain('The arch is sealed');
 }
 
 async function captureGuidanceEvidence(
@@ -140,7 +141,7 @@ async function captureGuidanceEvidence(
         object.effectiveVisible &&
         object.scrollFactorX === 0 &&
         object.y < 190 &&
-        (object.text?.includes('Grotto doorway is sealed') ?? false),
+        (object.text?.includes('The arch is sealed') ?? false),
     ),
   ).toBe(false);
 
@@ -219,7 +220,9 @@ test.describe('R6.5-WP19E1 semantic distinction evidence', () => {
     if (!northBankCrystal) {
       throw new Error('Missing canonical north-bank River Crystal collectable.');
     }
-    await openCrystalBrook(page, northBankCrystal.position);
+    await openCrystalBrook(page);
+    await waitForNamedObject(page, 'CrystalBrookScene', 'exploration-location-title');
+    await positionPlayer(page, northBankCrystal.position.x, northBankCrystal.position.y);
 
     await expect
       .poll(async () => {

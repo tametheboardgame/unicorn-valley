@@ -11,7 +11,6 @@ interface DiagnosticObject {
   boundsY: number;
   boundsHeight: number;
   depth: number;
-  alpha: number;
   visible: boolean;
 }
 
@@ -93,11 +92,20 @@ test('Whispering Woods uses one connected entrance path and one light-shaft trea
     objects.some((object) => object.name === 'exploration-path-polish' && object.visible),
   ).toBe(true);
 
-  const largeBackdropCircles = objects.filter(
-    (object) => object.type === 'Arc' && object.depth === 1 && object.displayWidth > 1200,
-  );
-  expect(largeBackdropCircles.length).toBeGreaterThanOrEqual(3);
-  expect(Math.max(...largeBackdropCircles.map((object) => object.alpha))).toBeLessThanOrEqual(0.15);
+  const floor = objects.filter(({ name, visible }) => name === 'woods:forest-floor' && visible);
+  expect(floor).toHaveLength(1);
+  expect(floor[0]).toMatchObject({ type: 'Graphics', depth: 1 });
+  expect(
+    objects.some(
+      ({ type, depth, displayWidth }) => type === 'Arc' && depth === 1 && displayWidth > 1200,
+    ),
+  ).toBe(false);
+  expect(
+    objects.some(
+      ({ name, visible }) =>
+        name === 'environment-production:whispering-woods:signature' && visible,
+    ),
+  ).toBe(true);
 });
 
 test('Crystal Brook owns one continuous filled water system without legacy replacement layers', async ({

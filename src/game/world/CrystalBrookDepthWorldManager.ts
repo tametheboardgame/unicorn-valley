@@ -282,9 +282,9 @@ export class CrystalBrookDepthWorldManager {
         return;
       case 'shallow-ripple':
         state.scene.cameras.main.flash(70, 196, 241, 246, false);
-        this.showFeedback(
-          state,
+        getWorldFeedbackPresenter(state.scene).showReaction(
           'Splish! The shallow water runs around your hooves and sends bright rings downstream. 💧',
+          definition.position,
         );
         return;
       case 'singing-crystals':

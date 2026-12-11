@@ -147,7 +147,9 @@ test.describe('R6.5-WP19E1 contextual feedback placement', () => {
     await page.keyboard.press('KeyE');
 
     const guidance = await visibleObject(page, 'CrystalBrookScene', 'world-feedback-guidance-text');
-    expect(guidance.text).toContain('Grotto doorway is sealed');
+    expect(guidance.text).toContain('The arch is sealed');
+    expect(guidance.text).toContain('Talk to Echo');
+    expect(guidance.text).toContain('crystal offering');
     expect(guidance.scrollFactorX).toBe(0);
     expect(guidance.y).toBeGreaterThan(500);
 
@@ -158,7 +160,7 @@ test.describe('R6.5-WP19E1 contextual feedback placement', () => {
           object.effectiveVisible &&
           object.scrollFactorX === 0 &&
           object.y < 190 &&
-          (object.text?.includes('Grotto doorway is sealed') ?? false),
+          (object.text?.includes('The arch is sealed') ?? false),
       ),
     ).toBe(false);
     expect(

@@ -83,6 +83,7 @@ interface BrowserDiagnosticsApi {
   startScene(sceneKey: string, data?: object): void;
   selectRaceCourse(courseId: string): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
+  arcadeSpriteMotion(sceneKey: string, objectName: string): { y: number } | null;
 }
 
 async function waitForDiagnostics(page: Page): Promise<void> {
@@ -212,18 +213,30 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   await movePlayer(page, WOODS, junction.x, junction.y);
   await page.keyboard.down('ArrowUp');
   try {
-    await expect
-      .poll(
-        async () =>
-          (await sceneSnapshot(page, WOODS)).objects.find(
-            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
-          )?.text,
-        { intervals: [75] },
-      )
-      .toBe(WOODS_CUP_HUB_TITLE);
+    // Read only the player while walking. Serialising the Woods scene on every poll
+    // can compete with simulation on a loaded browser runner.
+    await page.waitForFunction(
+      ({ sceneKey, arrivalY }) => {
+        const diagnostics = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const player = diagnostics?.arcadeSpriteMotion(sceneKey, 'world-player-unicorn');
+        return Boolean(player && player.y <= arrivalY);
+      },
+      { sceneKey: WOODS, arrivalY: WOODS_CUP_DOOR.returnPoint.y },
+      { polling: 150, timeout: 18_000 },
+    );
   } finally {
     await page.keyboard.up('ArrowUp');
   }
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, WOODS)).objects.find(
+          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+        )?.text,
+    )
+    .toBe(WOODS_CUP_HUB_TITLE);
   await page.keyboard.press('Enter', { delay: 90 });
   await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
