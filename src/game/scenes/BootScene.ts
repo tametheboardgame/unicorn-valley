@@ -52,7 +52,16 @@ export class BootScene extends Phaser.Scene {
     super('BootScene');
   }
 
-  public create(): void {
+  public async create(): Promise<void> {
+    const query = new URLSearchParams(globalThis.location.search);
+    const requestedScene = query.get('scene');
+    const arcadeReview = requestedScene === 'arcade-review';
+    const reviewReady =
+      arcadeReview &&
+      (await import('../world/StarlightArcadeReviewFixture').then(
+        ({ prepareStarlightArcadeReview }) => prepareStarlightArcadeReview(query),
+      ));
+    if (!this.scene.isActive()) return;
     getBrowserQuestEngine();
     getBrowserPipEggArcService();
     getPipEggWorldManager(this.sys.game);
@@ -81,8 +90,19 @@ export class BootScene extends Phaser.Scene {
       startBootDeferredManagers(this.sys.game);
     });
 
-    const query = new URLSearchParams(globalThis.location.search);
-    const requestedScene = query.get('scene');
+    if (arcadeReview) {
+      try {
+        if (reviewReady) {
+          await ensureStarlightBeachScene(this.sys.game);
+          await ensureSceneRegistered(this.sys.game, 'StarlightArcadeScene');
+        }
+        if (this.scene.isActive())
+          this.startTargetScene(reviewReady ? 'StarlightArcadeScene' : 'TitleScene');
+      } catch {
+        if (this.scene.isActive()) this.startTargetScene('TitleScene');
+      }
+      return;
+    }
     const previewScene =
       requestedScene === 'rider-trial'
         ? 'RiderTrialScene'

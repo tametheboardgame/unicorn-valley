@@ -125,5 +125,8 @@ export function createBrowserSaveRepository(): LocalStorageSaveRepository {
     setItem: (key, value) => globalThis.localStorage.setItem(key, value),
     removeItem: (key) => globalThis.localStorage.removeItem(key),
   };
-  return new LocalStorageSaveRepository(storage);
+  const query = new URLSearchParams(globalThis.location?.search);
+  if (query.get('scene') !== 'arcade-review') return new LocalStorageSaveRepository(storage);
+  const companion = query.get('luma') === 'home' ? 'home' : 'following';
+  return new LocalStorageSaveRepository(storage, `unicorn-valley.wp06b-review.${companion}`);
 }
