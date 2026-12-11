@@ -43,6 +43,7 @@ import {
 } from '../../src/game/world/WhisperingWoodsMap';
 import {
   clickNamedObject,
+  openDiagnostics,
   waitForNamedObject,
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
@@ -192,7 +193,7 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   );
   expect(hub.objects.some(({ name }) => name === 'r6.5-wp12-race-entry:petal-parade')).toBe(true);
 
-  await startScene(page, WOODS);
+  await openDiagnostics(page, '/?scene=woods&diagnostics=1');
   await waitForNamedObject(page, WOODS, 'woods-cup-door:sign');
   const { objects: woodsObjects } = await sceneSnapshot(page, WOODS);
   const sign = woodsObjects.find(({ name }) => name === 'woods-cup-door:sign');
