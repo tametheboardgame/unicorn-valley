@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "VALLEY-WP06A",
-  "workPackagePath": "docs/work-packages/VALLEY-WP06A-CHAMPIONSHIP-VILLAGE-INTERIORS.md",
-  "branch": "agent/world-valley-wp06a-championship-village",
-  "prNumber": 385,
+  "status": "waiting_human",
+  "workPackage": "VALLEY-WP06B",
+  "workPackagePath": "docs/work-packages/VALLEY-WP06B-STARLIGHT-ARCADE.md",
+  "branch": "agent/world-valley-wp06b-starlight-arcade",
+  "prNumber": 386,
   "baseMainSha": "a7be073ff9d578fbc7d8e18a58a7bf464a42e986",
   "updatedOn": "2026-12-11",
-  "note": "David accepted WP06A, including the café purchases and champion Unicart cosmetics. PR #385 is in technical qualification. WP06B Starlight Arcade is the next World preview. WP05/WP05T release evidence remains in checkpoint PR #384."
+  "note": "Starlight Arcade is at its tablet preview gate. Land WP06A PR #385 before qualifying WP06B against main. The two cabinets reuse the released Lily Pad Leap and Firefly Lantern Endless."
 }

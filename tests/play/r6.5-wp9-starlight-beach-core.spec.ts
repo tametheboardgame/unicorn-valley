@@ -1408,11 +1408,16 @@ test.describe('Starlight Arcade touch play', () => {
 
     await page.goto('/?diagnostics=1');
     await resume();
+    await assertPosition(beach, STARLIGHT_BEACH_MAP.playerSpawn, 4);
     const originalSave = await readSave();
-    await startDiagnosticScene(page, beach, { fromArcade: true });
+    await movePlayer(page, beach, BEACH_ARCADE_DOOR.outside.x, BEACH_ARCADE_DOOR.outside.y);
     await assertPosition(beach, BEACH_ARCADE_DOOR.outside, 4);
-    await tapWorldPoint(page, beach, BEACH_ARCADE_DOOR.position);
-    await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
+    await page.keyboard.down('ArrowUp');
+    try {
+      await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
+    } finally {
+      await page.keyboard.up('ArrowUp');
+    }
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
 
     const [lily, endless] = STARLIGHT_ARCADE_CABINETS;
