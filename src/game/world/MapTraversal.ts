@@ -11,12 +11,24 @@ export interface CollisionRectangle {
   height: number;
 }
 
+export interface WalkableBounds extends MapPoint {
+  width: number;
+  height: number;
+}
+
+export interface WalkableEllipse extends MapPoint {
+  radiusX: number;
+  radiusY: number;
+}
+
 export interface TraversalMapDefinition {
   width: number;
   height: number;
   margin: number;
   playerSpawn: MapPoint;
   colliders: readonly CollisionRectangle[];
+  walkableBounds?: WalkableBounds;
+  walkableEllipse?: WalkableEllipse;
 }
 
 export interface TraversalTarget {
@@ -24,16 +36,35 @@ export interface TraversalTarget {
   position: MapPoint;
 }
 
+export function getTraversalLimits(map: TraversalMapDefinition, clearance = 0) {
+  const bounds = map.walkableBounds;
+  const left = bounds?.x ?? map.margin;
+  const top = bounds?.y ?? map.margin;
+  const right = bounds ? bounds.x + bounds.width : map.width - map.margin;
+  const bottom = bounds ? bounds.y + bounds.height : map.height - map.margin;
+  return {
+    minX: left + clearance,
+    maxX: right - clearance,
+    minY: top + clearance,
+    maxY: bottom - clearance,
+  };
+}
+
 export function isPointInsideWalkableBounds(
   map: TraversalMapDefinition,
   point: MapPoint,
   clearance = 0,
 ): boolean {
+  const { minX, maxX, minY, maxY } = getTraversalLimits(map, clearance);
+  if (point.x < minX || point.x > maxX || point.y < minY || point.y > maxY) return false;
+  const ellipse = map.walkableEllipse;
+  if (!ellipse) return true;
+  const radiusX = ellipse.radiusX - clearance;
+  const radiusY = ellipse.radiusY - clearance;
   return (
-    point.x >= map.margin + clearance &&
-    point.x <= map.width - map.margin - clearance &&
-    point.y >= map.margin + clearance &&
-    point.y <= map.height - map.margin - clearance
+    radiusX > 0 &&
+    radiusY > 0 &&
+    Math.hypot((point.x - ellipse.x) / radiusX, (point.y - ellipse.y) / radiusY) <= 1
   );
 }
 
@@ -64,10 +95,7 @@ export function findUnreachableTargets(
   cellSize = 40,
   clearance = 42,
 ): string[] {
-  const minX = map.margin + clearance;
-  const maxX = map.width - map.margin - clearance;
-  const minY = map.margin + clearance;
-  const maxY = map.height - map.margin - clearance;
+  const { minX, maxX, minY, maxY } = getTraversalLimits(map, clearance);
   const columns = Math.floor((maxX - minX) / cellSize) + 1;
   const rows = Math.floor((maxY - minY) / cellSize) + 1;
 

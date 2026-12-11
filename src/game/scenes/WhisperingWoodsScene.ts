@@ -82,7 +82,13 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     );
 
     const blockers = this.createCollisionMap();
-    this.player = new PlayerEntity(this, map.playerSpawn.x, map.playerSpawn.y, PLAYER_TEXTURE_KEY);
+    this.player = new PlayerEntity(
+      this,
+      map.playerSpawn.x,
+      map.playerSpawn.y,
+      PLAYER_TEXTURE_KEY,
+      map,
+    );
     this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, blockers);
 

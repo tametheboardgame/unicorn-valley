@@ -61,7 +61,7 @@ export const SCENE_MANIFEST = [
   startup('CottageInteriorScene', 'interior'),
   runtime(
     'CottageDecorateScene',
-    'interior',
+    'modal',
     'on-demand',
     'feature',
     async () => (await import('./CottageDecorateScene')).CottageDecorateScene,
@@ -203,6 +203,13 @@ export const SCENE_MANIFEST = [
     'on-demand',
     'feature',
     async () => (await import('./GrandFinalRailScenes')).GrandFinalVenueScene,
+  ),
+  runtime(
+    'GrandFinalRoomScene',
+    'interior',
+    'on-demand',
+    'feature',
+    async () => (await import('./GrandFinalRailScenes')).GrandFinalRoomScene,
   ),
   runtime(
     'GrandFinalRaceScene',

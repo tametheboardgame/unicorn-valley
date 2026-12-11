@@ -1,6 +1,4 @@
 import type Phaser from 'phaser';
-import { GRAND_FINAL_UNICART_ITEM_ID } from '../../content/r65RaceExpansion';
-import { getBrowserSaveService } from '../save/browserSaveService';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
@@ -14,11 +12,13 @@ import { createUiText } from '../ui/UiPrimitives';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { NOVA_APPEARANCE, NOVA_PALETTE } from '../visual/NovaPresentation';
 import {
+  GRAND_FINAL_BUILDING_FOOTPRINTS,
   GRAND_FINAL_FLOWER_BEDS,
   GRAND_FINAL_TREES,
   GRAND_FINAL_VENUE_LAYOUT as L,
 } from './GrandFinalLocation';
 import { createGrandFinalTrain } from './GrandFinalRailArt';
+import { GRAND_FINAL_ROOMS } from './GrandFinalRooms';
 import { GRAND_FINAL_VISITOR_ROUTES } from './GrandFinalVillageRoutes';
 import { worldDepthForY } from './WorldDepth';
 
@@ -76,8 +76,7 @@ function pennant(g: Phaser.GameObjects.Graphics, x: number, y: number, colour: n
 
 function building(
   scene: Phaser.Scene,
-  x: number,
-  y: number,
+  { x, y }: { x: number; y: number },
   title: string,
   roof: number,
   trim: number,
@@ -100,7 +99,9 @@ function building(
   }
   g.fillStyle(0x634d64).fillRoundedRect(-46, 11, 92, 95, 14);
   g.fillStyle(trim).fillRoundedRect(-39, 18, 78, 82, 9);
-  g.fillStyle(0xe6bc70).fillCircle(25, 64, 4);
+  g.fillStyle(0xffe4a1).fillRoundedRect(-33, 21, 66, 79, 8);
+  g.fillStyle(0xf5bc75).fillTriangle(-31, 31, 12, 94, -31, 94);
+  g.fillStyle(trim).fillRect(28, 26, 10, 74);
   g.fillStyle(0xd2ad83).fillRoundedRect(-61, 100, 122, 12, 5);
   g.fillStyle(INK).fillRoundedRect(-231, -139, 462, 85, 18);
   g.fillStyle(roof).fillRoundedRect(-224, -146, 448, 79, 17);
@@ -115,33 +116,12 @@ function building(
   }
   if (kind === 'kart') {
     // A recognisable race-car garage, not a generic shop label.
-    g.fillStyle(0x454c63).fillRoundedRect(-70, 4, 140, 100, 9);
-    g.fillStyle(0x667886).fillRect(-63, 10, 126, 37);
-    for (let yy = 14; yy < 49; yy += 9) {
-      g.lineStyle(2, 0x93a8af).lineBetween(-60, yy, 60, yy);
+    g.lineStyle(8, 0x454c63).strokeRoundedRect(-70, 5, 140, 101, 9);
+    for (let tile = 0; tile < 8; tile++) {
+      g.fillStyle(tile % 2 ? 0xd4e8e4 : 0x456c78).fillRect(-64 + tile * 16, 8, 16, 11);
     }
-    g.fillStyle(0xeac16f).fillRect(-64, 94, 128, 10);
   }
   sign(scene, x, y - 90, title, 330, depth + 0.1, trim);
-}
-
-function kart(g: Phaser.GameObjects.Graphics, x: number, y: number, colour: number): void {
-  g.fillStyle(0x454052, 0.23).fillEllipse(x, y + 23, 116, 35);
-  for (const side of [-1, 1]) {
-    g.fillStyle(0x303c49).fillRoundedRect(x + side * 39 - 13, y - 32, 26, 37, 7);
-    g.fillRoundedRect(x + side * 39 - 15, y + 14, 30, 38, 8);
-    g.fillStyle(0xe5c17c).fillCircle(x + side * 39, y + 32, 6);
-  }
-  g.fillStyle(INK).fillRoundedRect(x - 37, y - 44, 74, 89, 26);
-  g.fillStyle(colour).fillRoundedRect(x - 33, y - 41, 66, 82, 23);
-  g.fillStyle(0xffffff, 0.24).fillRoundedRect(x - 24, y - 34, 11, 61, 6);
-  g.fillStyle(0x574c66).fillRoundedRect(x - 21, y - 3, 42, 37, 12);
-  g.fillStyle(0xa6dce6).fillRoundedRect(x - 22, y - 23, 44, 14, 7);
-  g.lineStyle(5, GOLD).strokeCircle(x, y - 2, 10);
-  g.fillStyle(0xffeab2)
-    .fillCircle(x - 17, y - 35, 4)
-    .fillCircle(x + 17, y - 35, 4);
-  g.fillStyle(GOLD).fillRoundedRect(x - 44, y + 34, 88, 8, 4);
 }
 
 function drawGrandChampionMonument(scene: Phaser.Scene): void {
@@ -238,29 +218,45 @@ export function createGrandFinalVillageArt(scene: Phaser.Scene): void {
     pennant(floor, x, 408, REGION_COLOURS[x === 685 ? 0 : 1]);
     pennant(floor, x, 1022, REGION_COLOURS[x === 685 ? 2 : 3]);
   }
-  building(scene, 360, 455, 'Champions Welcome', 0x9d7cb6, 0x715986, 'information');
-  building(scene, 1560, 455, 'Unicart Showroom', 0x669da5, 0x456c78, 'kart');
-  building(scene, 360, 855, 'Victory Cafe', 0xe6a3b2, 0x9a5e79, 'cafe');
-  building(scene, 1560, 855, 'Athletes Clubhouse', 0x91b98f, 0x597d69, 'club');
-  const showroom = scene.add
-    .graphics()
-    .setName('grand-final-unicart-display')
-    .setDepth(worldDepthForY(605));
-  showroom.fillStyle(0x806d76).fillRoundedRect(1360, 571, 400, 51, 15);
-  showroom.fillStyle(0xb5a09c).fillRoundedRect(1370, 578, 380, 35, 10);
-  for (const [i, colour] of [0xd99dc6, 0x81c6d2, 0xe4ba6a].entries()) {
-    kart(showroom, 1430 + i * 130, 577, colour);
+  building(
+    scene,
+    GRAND_FINAL_BUILDING_FOOTPRINTS.welcome,
+    'Champions Welcome',
+    0x9d7cb6,
+    0x715986,
+    'information',
+  );
+  building(
+    scene,
+    GRAND_FINAL_BUILDING_FOOTPRINTS.showroom,
+    'Unicart Showroom',
+    0x669da5,
+    0x456c78,
+    'kart',
+  );
+  building(
+    scene,
+    GRAND_FINAL_BUILDING_FOOTPRINTS.cafe,
+    GRAND_FINAL_ROOMS.cafe.title,
+    0xe6a3b2,
+    0x9a5e79,
+    'cafe',
+  );
+  building(
+    scene,
+    GRAND_FINAL_BUILDING_FOOTPRINTS.clubhouse,
+    'Athletes Clubhouse',
+    0x91b98f,
+    0x597d69,
+    'club',
+  );
+  for (const {
+    entrance: { x, y },
+  } of Object.values(GRAND_FINAL_ROOMS)) {
+    floor.fillStyle(0xa27862).fillRoundedRect(x - 48, y - 49, 96, 68, 16);
+    floor.fillStyle(0xf7d58d).fillRoundedRect(x - 43, y - 44, 86, 59, 12);
+    floor.fillStyle(0xffefbb).fillTriangle(x, y - 24, x - 15, y - 5, x + 15, y - 5);
   }
-  for (const [i, name] of ['Blossom', 'Crystal', 'Golden'].entries()) {
-    createUiText(scene, 1430 + i * 130, 632, name, {
-      color: '#514264',
-      fontSize: '15px',
-      fontStyle: 'bold',
-    })
-      .setOrigin(0.5)
-      .setDepth(worldDepthForY(632));
-  }
-  sign(scene, 1560, 659, 'VIEW ONLY · WIN TO UNLOCK', 350, worldDepthForY(659), 0x456c78);
   drawGrandChampionMonument(scene);
 
   // The north stadium is a landmark, with terraces and a tall central triumphal entrance.
@@ -395,7 +391,7 @@ const visitingChampions: readonly Visitor[] = [
 
 const residentVisitors = [
   ['tansy', 'Welcome! Every champion gets a warm welcome here.'],
-  ['maple', 'The Victory Cafe is full of racers and wonderful snacks.'],
+  ['maple', 'Cinnamon brought berry buns to the Victory Café. Just follow the lit door!'],
   ['juniper', 'All the regional flags look magnificent together.'],
   ['fern', 'Look at that enormous trophy! I wonder who will win.'],
   ['coral', 'The surfing stage will be amazing. Good luck!'],
@@ -538,58 +534,22 @@ export function createGrandFinalVillageTargets(scene: Phaser.Scene): Interaction
       },
     };
   });
-  const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
-  const ownsUnicart =
-    loaded.status === 'loaded' &&
-    (loaded.save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] ?? 0) > 0;
-  const places = [
-    {
-      id: 'information',
-      label: 'Champions Welcome',
-      point: L.information,
-      text: 'Welcome to the Championship Village. Follow the grand promenade north to the stadium.',
+  targets.push({
+    id: 'interaction:grand-final-trophy',
+    label: 'Grand Champion Trophy',
+    actionLabel: 'Inspect',
+    actionKind: 'inspect',
+    position: L.trophyApproach,
+    interactionRadius: 105,
+    priority: 20,
+    result: {
+      type: 'callback',
+      activate: () =>
+        getWorldFeedbackPresenter(scene).showGuidance(
+          'The ultimate prize, forged in gold and crystal with the colours of all four Cups. Only the Grand Final winner can earn it.',
+          8000,
+        ),
     },
-    {
-      id: 'showroom',
-      label: 'Unicart Showroom',
-      point: L.showroom,
-      text: ownsUnicart
-        ? 'Welcome back, Champion! Your own Unicart is in your Bag. Customisation and free driving will come in a future pass.'
-        : 'Look at the Blossom, Crystal and Golden Racer displays! Win the Valley Grand Final to earn your own Unicart.',
-    },
-    {
-      id: 'cafe',
-      label: 'Victory Cafe',
-      point: L.cafe,
-      text: 'Meet visiting racers and enjoy the festival. Today the cafe is celebrating all Cup finalists.',
-    },
-    {
-      id: 'athletes',
-      label: 'Athletes Clubhouse',
-      point: L.athletes,
-      text: 'A meeting place for champions from around the world. Gallop, surf and kart racing await at the stadium!',
-    },
-    {
-      id: 'trophy',
-      label: 'Grand Champion Trophy',
-      point: L.trophyApproach,
-      text: 'The ultimate prize, forged in gold and crystal with the colours of all four Cups. Only the Grand Final winner can earn it.',
-    },
-  ];
-  for (const place of places) {
-    targets.push({
-      id: `interaction:grand-final-${place.id}`,
-      label: place.label,
-      actionLabel: 'Inspect',
-      actionKind: 'inspect',
-      position: place.point,
-      interactionRadius: 105,
-      priority: 20,
-      result: {
-        type: 'callback',
-        activate: () => getWorldFeedbackPresenter(scene).showGuidance(place.text, 8000),
-      },
-    });
-  }
+  });
   return targets;
 }

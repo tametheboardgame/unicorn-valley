@@ -1,4 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
+import { CLICK_NAVIGATION_SCENE_CLASSIFICATION } from '../../src/game/input/ClickNavigationSceneClassification';
+import { applyGrandFinalInvitation } from '../../src/game/racing/GrandFinalProgression';
+import { getRiderTrailKey, RACE_HUB_CUPS } from '../../src/game/racing/RaceHubCups';
+import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import { GRAND_FINAL_VENUE_LOCATION_ID } from '../../src/game/world/GrandFinalLocation';
 import { startScene, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
@@ -219,7 +227,20 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
   }),
   route('Hollow Tree Nook', 'HollowTreeNookScene', 610, 540, 950, 540),
   route('Windmill Lookout', 'WindmillLookoutScene', 260, 470, 600, 470),
-  route('Crystal Grotto', 'CrystalGrottoScene', 450, 600, 800, 600),
+  route('Crystal Grotto, around the pool', 'CrystalGrottoScene', 450, 600, 1125, 460),
+  route('Championship Village', 'GrandFinalVenueScene', 890, 1170, 1050, 975),
+  route('Champions Welcome', 'GrandFinalRoomScene', 760, 475, 496, 439, false, {
+    roomId: 'welcome',
+  }),
+  route('Athletes Clubhouse', 'GrandFinalRoomScene', 760, 475, 496, 439, false, {
+    roomId: 'clubhouse',
+  }),
+  route('Victory Café', 'GrandFinalRoomScene', 760, 475, 496, 439, false, {
+    roomId: 'cafe',
+  }),
+  route('Unicart Showroom', 'GrandFinalRoomScene', 760, 475, 496, 439, false, {
+    roomId: 'showroom',
+  }),
   route('Firefly Grove', 'FireflyGroveScene', 450, 600, 800, 600),
 ];
 
@@ -364,12 +385,43 @@ async function verifyClickGait(
   }
 }
 
+test('the walking and companion checks cover every walkable scene in the manifest', () => {
+  expect([...new Set(LOCATION_ROUTES.map(({ scene }) => scene))].sort()).toEqual(
+    [...CLICK_NAVIGATION_SCENE_CLASSIFICATION.supported].sort(),
+  );
+});
+
+function createWalkableSave(scene: string) {
+  let save = createDefaultSave();
+  save.profile.name = 'Valley walker';
+  save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+  if (scene === 'GrandFinalVenueScene' || scene === 'GrandFinalRoomScene') {
+    save.profile.currentLocationId = GRAND_FINAL_VENUE_LOCATION_ID;
+    for (const cup of Object.values(RACE_HUB_CUPS)) {
+      for (const courseId of cup.courseIds) {
+        const trail = getRiderTrailKey(courseId);
+        if (trail) save = recordCupTrail(save, trail, 0).save;
+        else save.activities.racesById[courseId] = { bestTimeMs: 20_000, ribbonIds: [] };
+      }
+    }
+    save = applyGrandFinalInvitation(save, 'world').save;
+  }
+  return save;
+}
+
 for (const location of LOCATION_ROUTES) {
   test(`click navigation plays the correct gait in ${location.name}`, async ({ page }) => {
+    await page.addInitScript(
+      ({ key, save }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(save));
+      },
+      { key: SAVE_STORAGE_KEY, save: createWalkableSave(location.scene) },
+    );
     await page.goto('/?diagnostics=1');
     await waitForNamedObject(page, 'TitleScene', 'title-menu-new-game');
     await startScene(page, location.scene, location.data);
     await waitForNamedObject(page, location.scene, 'world-player-unicorn');
+    await waitForNamedObject(page, location.scene, 'luma-valley-companion');
     await positionPlayer(page, location.scene, location.from);
     await verifyClickGait(page, location.scene, location.to, 'walk');
 

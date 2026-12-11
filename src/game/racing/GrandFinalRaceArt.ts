@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import type { UnicartStyle } from '../economy/ChampionshipVillageShopService';
 import { createFrontFacingUnicornPortrait } from '../player/FrontUnicornPortrait';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import {
@@ -766,11 +767,13 @@ export function createGrandPrixKartTexture(
   appearance: UnicornAppearance,
   tint: number,
   palette?: UnicornAppearancePalette,
+  style?: UnicartStyle,
 ): string {
   if (scene.textures.exists(key)) scene.textures.remove(key);
   const texture = scene.textures.createCanvas(key, 192, 208);
   if (!texture) throw new Error('Could not create Grand Prix kart texture');
   const ctx = texture.getContext();
+  const body = style?.body ?? tint;
   ctx.imageSmoothingQuality = 'high';
   const rounded = (
     x: number,
@@ -801,9 +804,9 @@ export function createGrandPrixKartTexture(
   }
   rounded(31, 90, 130, 94, 24, '#473b58');
   const shell = ctx.createLinearGradient(40, 90, 145, 184);
-  shell.addColorStop(0, kartShade(tint, 0xfff8df, 0.58));
-  shell.addColorStop(0.48, kartShade(tint, 0xffffff, 0.09));
-  shell.addColorStop(1, kartShade(tint, 0x594361, 0.35));
+  shell.addColorStop(0, kartShade(body, 0xfff8df, 0.58));
+  shell.addColorStop(0.48, kartShade(body, 0xffffff, 0.09));
+  shell.addColorStop(1, kartShade(body, 0x594361, 0.35));
   rounded(36, 95, 120, 83, 20, shell);
   rounded(53, 76, 86, 62, 21, '#594560');
   rounded(58, 79, 76, 53, 19, '#42364c');
@@ -842,6 +845,21 @@ export function createGrandPrixKartTexture(
   rounded(47, 116, 98, 7, 3, 'rgba(255, 255, 255, 0.48)');
   rounded(67, 137, 58, 27, 10, '#6b526e');
   rounded(74, 141, 44, 19, 7, '#fff1ca');
+  if (style?.decal === 'stripe') {
+    const colour = kartShade(style.trim, 0xffffff, 0.2);
+    rounded(60, 114, 5, 48, 2, colour);
+    rounded(127, 114, 5, 48, 2, colour);
+  } else if (style?.decal === 'star') {
+    ctx.beginPath();
+    for (let index = 0; index < 10; index++) {
+      const angle = (index * Math.PI) / 5 - Math.PI / 2;
+      const radius = index % 2 ? 4 : 9;
+      ctx.lineTo(96 + Math.cos(angle) * radius, 151 + Math.sin(angle) * radius);
+    }
+    ctx.closePath();
+    ctx.fillStyle = kartShade(style.trim, 0x80592d, 0.35);
+    ctx.fill();
+  }
   for (const x of [51, 141]) {
     rounded(x - 9, 142, 18, 13, 6, '#985d71');
     rounded(x - 7, 144, 14, 8, 4, '#ffd5bd');
@@ -850,7 +868,8 @@ export function createGrandPrixKartTexture(
   bumper.addColorStop(0, '#fff0b9');
   bumper.addColorStop(0.55, '#e9bf74');
   bumper.addColorStop(1, '#ab805c');
-  rounded(25, 163, 142, 16, 7, bumper);
+  const trim = style && style.decal !== 'none' ? kartShade(style.trim, 0x6d4760, 0.15) : bumper;
+  rounded(25, 163, 142, 16, 7, trim);
   texture.refresh();
   return key;
 }

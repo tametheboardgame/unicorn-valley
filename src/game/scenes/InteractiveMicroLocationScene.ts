@@ -14,13 +14,13 @@ import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
-import type { CollisionRectangle } from '../world/MapTraversal';
+import type { CollisionRectangle, WalkableBounds, WalkableEllipse } from '../world/MapTraversal';
 
 export interface MicroLocationRuntimeOptions {
   playerTextureKey: string;
-  worldBounds: { x: number; y: number; width: number; height: number };
+  worldBounds: WalkableBounds;
   playerSpawn?: { x: number; y: number };
-  walkableEllipse?: { x: number; y: number; radiusX: number; radiusY: number };
+  walkableEllipse?: WalkableEllipse;
   colliders?: readonly CollisionRectangle[];
 }
 
@@ -44,16 +44,24 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
     const bounds = options.worldBounds;
     this.physics.world.setBounds(bounds.x, bounds.y, bounds.width, bounds.height);
     const spawn = options.playerSpawn ?? { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 150 };
-    this.player = new PlayerEntity(this, spawn.x, spawn.y, options.playerTextureKey);
+    const colliders = options.colliders ?? [];
+    this.player = new PlayerEntity(this, spawn.x, spawn.y, options.playerTextureKey, {
+      width: GAME_WIDTH,
+      height: GAME_HEIGHT,
+      margin: 0,
+      playerSpawn: spawn,
+      colliders,
+      walkableEllipse: options.walkableEllipse,
+    });
     this.player.setDisplaySize(104, 86);
-    if (options.colliders?.length) {
+    if (colliders.length) {
       const blockers = this.physics.add.staticGroup();
       const key = 'micro-location-collision-pixel';
       if (!this.textures.exists(key)) {
         const graphics = this.add.graphics().fillStyle(0xffffff).fillRect(0, 0, 2, 2);
         graphics.generateTexture(key, 2, 2).destroy();
       }
-      for (const collider of options.colliders) {
+      for (const collider of colliders) {
         const blocker = blockers.create(collider.x, collider.y, key) as Phaser.Physics.Arcade.Image;
         blocker.setDisplaySize(collider.width, collider.height).setVisible(false).refreshBody();
         blocker.setName(`micro-location-collider:${collider.id}`);

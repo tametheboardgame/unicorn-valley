@@ -57,6 +57,7 @@ export const SCENE_KEYS = [
   'StarlightBeachScene',
   'GrandFinalExpressScene',
   'GrandFinalVenueScene',
+  'GrandFinalRoomScene',
   'GrandFinalRaceScene',
   'MapleBakingActivityScene',
   'CoralBeachcombingActivityScene',
@@ -499,6 +500,7 @@ const SAFE_RETURN_RECOVERY: Readonly<Record<string, string>> = {
   WindmillLookoutScene: 'RainbowMeadowScene',
   CrystalGrottoScene: 'CrystalBrookScene',
   FireflyGroveScene: 'WhisperingWoodsScene',
+  GrandFinalRoomScene: 'GrandFinalVenueScene',
 };
 
 export function hasOpenExplorationModal(scene: Phaser.Scene): boolean {
