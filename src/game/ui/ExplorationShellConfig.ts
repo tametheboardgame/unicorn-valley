@@ -21,6 +21,7 @@ const LOCATION_TITLES: Readonly<Record<string, string>> = {
   WhisperingWoodsScene: 'Whispering Woods',
   FireflyGroveScene: 'Firefly Grove',
   StarlightBeachScene: 'Starlight Beach',
+  StarlightArcadeScene: 'Starlight Arcade',
   GrandFinalVenueScene: 'Championship Village',
   GrandFinalRoomScene: 'Championship Village',
 };
@@ -45,6 +46,7 @@ const DEDICATED_AUDIO_SCENES = new Set([
   'CrystalBrookScene',
   'WhisperingWoodsScene',
   'StarlightBeachScene',
+  'StarlightArcadeScene',
 ]);
 
 export function supportsExplorationShell(sceneKey: string): boolean {

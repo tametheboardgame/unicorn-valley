@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { getChampionUnicartStyle } from '../economy/ChampionshipVillageShopService';
+import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
@@ -12,7 +13,6 @@ import { ChampionshipVillageShopPanel } from '../ui/ChampionshipVillageShopPanel
 import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
 import { createGrandFinalRoomArt, drawDisplayKart } from '../world/GrandFinalRoomArt';
 import {
-  createGrandFinalDoorTargets,
   getGrandFinalRoomContent,
   GRAND_FINAL_ROOM_EXHIBIT,
   GRAND_FINAL_ROOM_EXIT,
@@ -111,7 +111,7 @@ export class GrandFinalRoomScene extends Phaser.Scene {
     });
 
     registry.replaceOwnerTargets(OWNER, [
-      ...createGrandFinalDoorTargets(
+      ...createWalkInDoorTargets(
         'interaction:grand-final-room-exit',
         'Exit to Championship Village',
         'Exit',

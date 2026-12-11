@@ -165,7 +165,7 @@ export class FireflyLanternScene extends Phaser.Scene {
       if (this.retryKey && Phaser.Input.Keyboard.JustDown(this.retryKey)) {
         this.retryAttempt();
       } else if (
-        this.modesUnlocked &&
+        this.canChooseGame() &&
         this.modeKey &&
         Phaser.Input.Keyboard.JustDown(this.modeKey)
       ) {
@@ -245,6 +245,13 @@ export class FireflyLanternScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
     ui.add([title, this.instructionText, this.scoreText, this.statusText]);
+    if (this.miniGameSession?.source === 'arcade') {
+      ui.add(
+        this.createResultButton(1118, 48, this.backButtonLabel(), () =>
+          this.leaveActivity(),
+        ).setName('firefly-arcade-back'),
+      );
+    }
   }
 
   private createKeyboardInput(): void {
@@ -594,6 +601,8 @@ export class FireflyLanternScene extends Phaser.Scene {
       this.scoreText?.setText(
         `Yellow: ${this.score} / ${FIREFLY_NORMAL_TARGET} • Mistakes: ${this.mistakes} / ${FIREFLY_MULTICOLOUR_MISTAKE_LIMIT}`,
       );
+    } else if (this.miniGameSession?.source === 'arcade') {
+      this.scoreText?.setText(`Glow streak: ${this.score}`);
     } else {
       this.scoreText?.setText(`Glow streak: ${this.score} • Best: ${this.endlessBestAtStart}`);
     }
@@ -686,10 +695,12 @@ export class FireflyLanternScene extends Phaser.Scene {
     }
 
     const buttons: Phaser.GameObjects.Text[] = [
-      this.createResultButton(395, 545, 'Try again', () => this.retryAttempt()),
+      this.createResultButton(395, 545, 'Try again', () => this.retryAttempt()).setName(
+        'firefly-try-again',
+      ),
       this.createResultButton(885, 545, this.backButtonLabel(), () => this.leaveActivity()),
     ];
-    if (this.modesUnlocked) {
+    if (this.canChooseGame()) {
       buttons.push(this.createResultButton(640, 545, 'Choose game', () => this.restartActivity()));
     }
 
@@ -698,12 +709,16 @@ export class FireflyLanternScene extends Phaser.Scene {
       .setName('firefly-result-panel')
       .setDepth(120);
     this.statusText?.setText(
-      this.modesUnlocked ? 'R: retry   M: choose game   Esc: back' : 'R: retry   Esc: back',
+      this.canChooseGame() ? 'R: retry   M: choose game   Esc: back' : 'R: retry   Esc: back',
     );
   }
 
   private isSandboxSession(): boolean {
     return this.miniGameSession?.sideEffectPolicy === 'sandbox';
+  }
+
+  private canChooseGame(): boolean {
+    return this.modesUnlocked && this.miniGameSession?.source !== 'arcade';
   }
 
   private resultHeading(completed: boolean): string {
@@ -769,6 +784,7 @@ export class FireflyLanternScene extends Phaser.Scene {
   }
 
   private backDestinationLabel(): string {
+    if (this.miniGameSession?.source === 'arcade') return 'Arcade';
     return this.miniGameSession?.source === 'just-games' ? 'Games' : 'the Woods';
   }
 

@@ -3,7 +3,6 @@ import {
   GRAND_FINAL_TROPHY_ITEM_ID,
 } from '../../content/r65RaceExpansion';
 import { ownsChampionUnicart } from '../economy/ChampionshipVillageShopService';
-import type { InteractionTarget } from '../interaction/InteractionTarget';
 import type { SaveGame } from '../save/saveSchema';
 import { GRAND_FINAL_BUILDING_FOOTPRINTS } from './GrandFinalLocation';
 import type { TraversalMapDefinition } from './MapTraversal';
@@ -117,29 +116,4 @@ export function getGrandFinalRoomContent(room: GrandFinalRoomId, save: SaveGame)
         hasChampionUnicart,
       };
   }
-}
-
-/** The threshold supports walking straight through and tapping its doorway. */
-export function createGrandFinalDoorTargets(
-  id: string,
-  label: string,
-  actionLabel: string,
-  position: InteractionTarget['position'],
-  directArea: NonNullable<InteractionTarget['directArea']>,
-  activate: () => void,
-): InteractionTarget[] {
-  const door: InteractionTarget = {
-    id,
-    label,
-    actionLabel,
-    actionKind: 'enter',
-    position,
-    interactionRadius: 31,
-    priority: 25,
-    result: { type: 'callback', activate },
-  };
-  return [
-    { ...door, activationMode: 'automatic' },
-    { ...door, id: `${id}:tap`, approachPosition: position, directArea },
-  ];
 }

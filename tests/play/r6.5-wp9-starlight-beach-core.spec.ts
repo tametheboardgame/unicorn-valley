@@ -37,6 +37,7 @@ import {
   GRAND_FINAL_ROOM_RESIDENT,
 } from '../../src/game/world/GrandFinalRooms';
 import {
+  BEACH_ARCADE_DOOR,
   BEACH_COAST,
   BEACH_CUP_DOOR,
   BEACH_CUP_HUB_LOCATION_ID,
@@ -45,7 +46,12 @@ import {
   BEACH_STATION,
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_LOCATION_ID,
+  STARLIGHT_BEACH_MAP,
 } from '../../src/game/world/StarlightBeachMap';
+import {
+  STARLIGHT_ARCADE_CABINETS,
+  STARLIGHT_ARCADE_EXIT,
+} from '../../src/game/world/StarlightArcadeMap';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -387,7 +393,7 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
       ({ name, visible }) => name === 'world-feedback-guidance-text' && visible,
     )?.text;
 
-  const { station, pier, arcade } = BEACH_TRANSPORT;
+  const { station, pier } = BEACH_TRANSPORT;
   await waitForNamedObject(page, beach, `beach-landmark:${station.label}`);
   for (const name of [
     'beach-sign:Starlight Station',
@@ -447,9 +453,8 @@ test('Starlight Beach has an explorable pier and station with clearly closed tra
   await movePlayer(page, beach, pier.position.x, pier.position.y);
   await focus('Island chart');
   await expect.poll(guidance).toContain('Ferries will sail in a future update.');
-  await movePlayer(page, beach, arcade.position.x, arcade.position.y);
-  await focus('Starlight Arcade');
-  await expect.poll(guidance).toContain('Starlight Arcade is coming soon!');
+  await waitForNamedObject(page, beach, 'beach-sign:Starlight Arcade');
+  await waitForNamedObject(page, beach, 'beach-sign:FREE PLAY');
 
   // Reach the jetty from the deck, then physically stop at the closed boarding gate.
   await movePlayer(page, beach, BEACH_COAST.deckRight - 120, BEACH_FERRY_GATE.position.y);
@@ -1310,7 +1315,7 @@ test('Maple cannot push the player through the Victory Café wall', async ({ pag
   }
 });
 
-async function tapGrandFinalWorld(
+async function tapWorldPoint(
   page: Page,
   sceneKey: string,
   point: { x: number; y: number },
@@ -1338,12 +1343,113 @@ async function tapGrandFinalWorld(
   );
   const camera = await view.jsonValue();
   await view.dispose();
-  if (!camera || !canvas) throw new Error('Missing view for the Championship Village');
+  if (!camera || !canvas) throw new Error('Missing world camera view');
   await page.touchscreen.tap(
     canvas.x + ((point.x - camera.worldX) / camera.worldWidth) * canvas.width,
     canvas.y + ((point.y - camera.worldY) / camera.worldHeight) * canvas.height,
   );
 }
+
+test.describe('Starlight Arcade touch play', () => {
+  test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
+
+  test('starts both cabinets on a first Beach visit, retries and returns without saving rewards', async ({
+    page,
+  }) => {
+    test.setTimeout(85_000);
+    const beach = 'StarlightBeachScene';
+    const arcade = 'StarlightArcadeScene';
+    const pond = 'PondLeapActivityScene';
+    const lantern = 'FireflyLanternScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Arcade player';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+    await page.addInitScript(
+      ({ key, seed }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(seed));
+      },
+      { key: SAVE_STORAGE_KEY, seed: save },
+    );
+    const readSave = () => page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+    const resume = async () => {
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await waitForNamedObject(page, beach, 'world-player-unicorn');
+    };
+    const touchControl = async (scene: string, name: string) => {
+      await waitForNamedObject(page, scene, name);
+      const snapshot = await getDiagnosticSnapshot(page);
+      const button = snapshot.scenes
+        .find(({ key }) => key === scene)
+        ?.objects.find((object) => object.name === name && object.interactive);
+      const bounds = await page.locator('#game-container canvas').boundingBox();
+      if (!bounds || !button) throw new Error(`Touch control ${name} was missing.`);
+      await page.touchscreen.tap(
+        bounds.x + (button.x / snapshot.width) * bounds.width,
+        bounds.y + (button.y / snapshot.height) * bounds.height,
+      );
+    };
+    const assertPosition = async (
+      scene: string,
+      point: { x: number; y: number },
+      radius: number,
+    ) => {
+      await expect
+        .poll(async () => {
+          const objects = (await getDiagnosticSnapshot(page)).scenes.find(
+            ({ key }) => key === scene,
+          )?.objects;
+          const player = objects?.find(({ name }) => name === 'world-player-unicorn');
+          return player ? Math.hypot(player.x - point.x, player.y - point.y) : Infinity;
+        })
+        .toBeLessThan(radius);
+    };
+
+    await page.goto('/?diagnostics=1');
+    await resume();
+    const originalSave = await readSave();
+    await startDiagnosticScene(page, beach, { fromArcade: true });
+    await assertPosition(beach, BEACH_ARCADE_DOOR.outside, 4);
+    await tapWorldPoint(page, beach, BEACH_ARCADE_DOOR.position);
+    await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
+    await waitForNamedObject(page, arcade, 'luma-valley-companion');
+
+    const [lily, endless] = STARLIGHT_ARCADE_CABINETS;
+    await tapWorldPoint(page, arcade, lily.display);
+    await touchControl(pond, 'pond-leap:leap');
+    await touchControl(pond, 'pond-leap:restart');
+    await expect
+      .poll(async () => {
+        const objects = (await getDiagnosticSnapshot(page)).scenes.find(
+          ({ key }) => key === pond,
+        )?.objects;
+        return objects?.find(({ name }) => name === 'pond-leap:progress')?.text;
+      })
+      .toBe('Pad 1 of 5');
+    await touchControl(pond, 'pond-leap:back');
+    await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    await assertPosition(arcade, lily.approach, 72);
+
+    await tapWorldPoint(page, arcade, endless.display);
+    await waitForNamedObject(page, lantern, 'firefly-lantern-target');
+    await waitForNamedObject(page, lantern, 'firefly-result-panel');
+    await touchControl(lantern, 'firefly-try-again');
+    await waitForNamedObject(page, lantern, 'firefly-lantern-target');
+    await touchControl(lantern, 'firefly-arcade-back');
+    await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    await assertPosition(arcade, endless.approach, 72);
+    expect(await readSave()).toBe(originalSave);
+
+    await tapWorldPoint(page, arcade, STARLIGHT_ARCADE_EXIT);
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    await assertPosition(beach, BEACH_ARCADE_DOOR.outside, 4);
+    expect(await readSave()).toBe(originalSave);
+    await page.reload();
+    await resume();
+    await assertPosition(beach, STARLIGHT_BEACH_MAP.playerSpawn, 4);
+  });
+});
 
 test.describe('Championship Village first rooms', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
@@ -1424,11 +1530,11 @@ test.describe('Championship Village first rooms', () => {
           })
           .toEqual({ fixedTitle: 'Champions Welcome', sourceHidden: true });
       }
-      await tapGrandFinalWorld(page, room, { x: GRAND_FINAL_ROOM_EXHIBIT.x, y: 252 });
+      await tapWorldPoint(page, room, { x: GRAND_FINAL_ROOM_EXHIBIT.x, y: 252 });
       await expect.poll(dialogue, { timeout: 12_000 }).toContain('The stadium is north');
       await page.keyboard.press('Escape');
       await expect.poll(dialogue).toBe('');
-      await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_EXIT);
+      await tapWorldPoint(page, room, GRAND_FINAL_ROOM_EXIT);
       await waitForNamedObject(page, venue, 'world-player-unicorn');
       await expect.poll(async () => (await player())?.x).toBeCloseTo(welcome.outside.x);
 
@@ -1438,7 +1544,7 @@ test.describe('Championship Village first rooms', () => {
       await startDiagnosticScene(page, venue, { fromRoom: 'clubhouse' });
       await expect.poll(async () => (await player())?.x).toBeCloseTo(club.outside.x);
       await expect.poll(async () => (await player())?.y).toBeCloseTo(club.outside.y);
-      await tapGrandFinalWorld(page, venue, club.entrance);
+      await tapWorldPoint(page, venue, club.entrance);
       await waitForNamedObject(page, room, 'grand-final-room:clubhouse');
       if (outcome === 'finalist') {
         for (const cup of ['meadow', 'crystal', 'woods', 'beach']) {
@@ -1449,7 +1555,7 @@ test.describe('Championship Village first rooms', () => {
           ?.objects.find(({ name }) => name === 'exploration-location-title');
         expect(title?.text).toBe('Athletes Clubhouse');
       }
-      await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_RESIDENT);
+      await tapWorldPoint(page, room, GRAND_FINAL_ROOM_RESIDENT);
       const expected = {
         finalist: 'Hello, finalist!',
         finisher: 'You finished the Grand Final!',
@@ -1494,9 +1600,9 @@ test.describe('Championship Village Café and Showroom', () => {
     };
     const enterShop = async (id: 'cafe' | 'showroom') => {
       await startDiagnosticScene(page, venue, { fromRoom: id });
-      await tapGrandFinalWorld(page, venue, GRAND_FINAL_ROOMS[id].entrance);
+      await tapWorldPoint(page, venue, GRAND_FINAL_ROOMS[id].entrance);
       await waitForNamedObject(page, room, `grand-final-room:${id}`);
-      await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_RESIDENT);
+      await tapWorldPoint(page, room, GRAND_FINAL_ROOM_RESIDENT);
       await waitForNamedObject(page, room, 'championship-shop-title');
     };
     const textFor = async (name: string) =>
@@ -1513,7 +1619,7 @@ test.describe('Championship Village Café and Showroom', () => {
     await expect.poll(() => textFor('championship-shop-balance')).toBe('14 Shimmer');
     expect((await readSave()).inventory.itemQuantities['item:victory-star-biscuit']).toBe(1);
     await clickNamedObject(page, room, 'championship-shop-close');
-    await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_EXIT);
+    await tapWorldPoint(page, room, GRAND_FINAL_ROOM_EXIT);
     await waitForNamedObject(page, venue, 'world-player-unicorn');
 
     await enterShop('showroom');
@@ -1593,7 +1699,7 @@ test.describe('Championship Village Café and Showroom', () => {
         await startDiagnosticScene(page, venue, { fromRoom: id });
         await assertAtVenue(definition.outside);
         if (id === 'cafe') {
-          await tapGrandFinalWorld(page, venue, definition.entrance);
+          await tapWorldPoint(page, venue, definition.entrance);
           await waitForNamedObject(page, room, 'grand-final-cafe-treats');
         } else {
           await page.keyboard.down('ArrowUp');
@@ -1609,7 +1715,7 @@ test.describe('Championship Village Café and Showroom', () => {
           );
         }
         await waitForNamedObject(page, room, 'luma-valley-companion');
-        await tapGrandFinalWorld(page, room, { x: GRAND_FINAL_ROOM_EXHIBIT.x, y: 252 });
+        await tapWorldPoint(page, room, { x: GRAND_FINAL_ROOM_EXHIBIT.x, y: 252 });
         const expected =
           id === 'cafe'
             ? 'Berry buns'
@@ -1625,7 +1731,7 @@ test.describe('Championship Village Café and Showroom', () => {
           await resume();
           await assertAtVenue(GRAND_FINAL_VENUE_LAYOUT.spawn);
         } else {
-          await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_EXIT);
+          await tapWorldPoint(page, room, GRAND_FINAL_ROOM_EXIT);
           await assertAtVenue(definition.outside);
         }
       }

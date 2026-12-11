@@ -5,12 +5,12 @@ import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { GrandFinalRoomScene } from './GrandFinalRoomScene';
 import {
-  createGrandFinalDoorTargets,
   GRAND_FINAL_ROOM_IDS,
   GRAND_FINAL_ROOMS,
   GRAND_FINAL_VILLAGE_DOOR_HIT_AREA,
@@ -342,7 +342,7 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     getSceneInteractionRegistry(this).replaceOwnerTargets(VENUE_OWNER, [
       ...createGrandFinalVillageTargets(this),
       ...GRAND_FINAL_ROOM_IDS.flatMap((roomId) =>
-        createGrandFinalDoorTargets(
+        createWalkInDoorTargets(
           `interaction:grand-final-room:${roomId}`,
           GRAND_FINAL_ROOMS[roomId].title,
           'Enter',
