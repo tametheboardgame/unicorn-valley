@@ -15,11 +15,13 @@ import {
 } from '../intro/PipIntro';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { createNotificationLabel } from '../ui/NotificationTheme';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
   COTTAGE_SEMANTIC_ANCHOR_IDS,
   resolveCottageSemanticAnchor,
 } from '../world/CottageSemanticAnchors';
+import { resolvePipPresence } from '../world/CoreNpcPresenceService';
 import { worldDepthForY } from '../world/WorldDepth';
 import { getBrowserPipEggArcService } from './browserPipEggArc';
 import type { LumaCompanionWorldManager } from './LumaCompanionWorldManager';
@@ -205,6 +207,12 @@ export class PipEggWorldManager {
     const welcomeComplete = save?.world.flags[PIP_WELCOME_COMPLETE_FLAG] === true;
     const firstDiscoveryComplete = isFirstDiscoveryComplete();
     const sparkle = findFirstSparkle(scene);
+
+    if (save && resolvePipPresence(save).area !== 'moonflower-glade') {
+      setNamedVisibility(scene, PIP_PRODUCTION_NAME, false);
+      sparkle?.setVisible(firstDiscoveryComplete);
+      return;
+    }
 
     if (!introduced) {
       setNamedVisibility(scene, PIP_PRODUCTION_NAME, false);
@@ -704,16 +712,12 @@ export class PipEggWorldManager {
     stage: Exclude<PipEggStage, 'none' | 'hatch-ready' | 'hatched'>,
   ): WorldMarker {
     const eggArt = this.createEggArtwork(scene, stage, 0.96);
-    const label = scene.add
-      .text(0, 66, stage === 'cracking' ? 'The egg is cracking!' : 'Strange egg', {
-        color: '#604b6d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '13px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff9eddd',
-        padding: { x: 7, y: 3 },
-      })
-      .setOrigin(0.5);
+    const label = createNotificationLabel(
+      scene,
+      0,
+      66,
+      stage === 'cracking' ? 'The egg is cracking!' : 'Strange egg',
+    );
     const zone = scene.add
       .zone(0, -12, 124, 124)
       .setName('cottage-story:egg-inspect')
@@ -757,39 +761,13 @@ export class PipEggWorldManager {
   }
 
   private inspectCottageEgg(scene: Phaser.Scene): void {
-    const before = this.eggArc.getStage();
-    const after = this.eggArc.inspectEgg();
-
-    if (before === after) {
+    try {
+      if (this.eggArc.inspectEgg() === 'hatch-ready') return;
       const clue = getValleyLightsEggClue(getBrowserSaveService().load());
-      this.showFeedback(scene, clue ?? this.eggStageMessage(after, false));
-      return;
+      if (clue) this.showFeedback(scene, clue);
+    } catch {
+      this.showFeedback(scene, 'The nest could not be saved. Check the egg again to retry.');
     }
-
-    scene.cameras.main.flash(220, 255, 238, 178, false);
-    this.showFeedback(scene, this.eggStageMessage(after, true));
-  }
-
-  private eggStageMessage(stage: PipEggStage, justGrew: boolean): string {
-    if (stage === 'warm') {
-      return justGrew
-        ? 'The egg changed!\nIt feels warm and cosy after your adventure. Have another adventure, then come back and check it again.'
-        : 'The egg is warm.\nHave another adventure somewhere in the valley, then come home and check it again.';
-    }
-    if (stage === 'glowing') {
-      return justGrew
-        ? 'The egg changed again!\nA soft light is glowing through the shell. One more adventure might wake it further.'
-        : 'The egg is glowing softly.\nHave another adventure, then come back and inspect it again.';
-    }
-    if (stage === 'cracking') {
-      return justGrew
-        ? 'Crack!\nA tiny crack has appeared in the shell. Have one more adventure, then hurry back to check the nest.'
-        : 'A tiny crack is visible.\nHave one more adventure, then come back and inspect the egg.';
-    }
-    if (stage === 'hatch-ready') {
-      return 'The egg is wobbling!\nSomething inside is ready to hatch.';
-    }
-    return 'The strange egg is safe in its cottage nest.\nHave an adventure somewhere in the valley, then come back and inspect it.';
   }
 
   private showFeedback(scene: Phaser.Scene, message: string): void {

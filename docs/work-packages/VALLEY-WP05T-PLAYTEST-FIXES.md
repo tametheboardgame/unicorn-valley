@@ -6,7 +6,7 @@ autonomy: amber
 depends_on: [VALLEY-WP05]
 parallel_safe: false
 human_gate: integrated_player_journey
-mini_game_platform_impact: changed - firefly-lantern
+mini_game_platform_impact: changed - crystalarium
 ---
 
 # Valley Lights playtest fixes
@@ -16,3 +16,12 @@ The 11 December playtest found inconsistent notification surfaces, an unclear Ho
 The Hollow Tree entrance is drawn into the trunk and opens when the bridge clue is found. The Nook floor, shelf and table collision match the room artwork. The Wonderbook and Nook exit repeat the next step. Pip stands beside the Sunbeam entrance path with a nameplate and uses saved egg and song progress to give the relevant instruction.
 
 This is a playtest checkpoint on the joined preview. The existing Nova race alignment item remains open for the WP05T race pass.
+
+
+## Crystal Grotto and egg follow-up
+
+The musical arch launches the normal Crystalarium adventure board. The first saved offering opens the arch and carries across to the nursery and the altar. Earlier adventure offerings count and Just Games stays isolated. The stable scene, variant and quest IDs, as well as legacy access evidence, are preserved.
+
+Echo moves inside when the arch opens. The three crystals have numbered markers, and a gold ring and short instruction point to the next note. The last note completes the song and tells the player to check the Cottage nest. The Grotto art has a deeper vaulted interior, lit crystal banks and a clearer musical lock.
+
+Pip's story placements share the core NPC presence resolver. The Sunbeam conversation reads the latest milestone when the player talks. The Cottage nest uses the shared notification style and reflects the current story step without progressing through earlier prompts. Finding the Nook light and completing Echo's song allows the player to hatch Luma on their first return. Existing hatch-ready and hatched saves still work. The hatch reveal fits inside the game viewport and uses the shared confirmation button.

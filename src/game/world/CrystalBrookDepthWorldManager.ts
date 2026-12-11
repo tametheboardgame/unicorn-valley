@@ -11,6 +11,7 @@ import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getGrottoGateAccess } from '../minigames/crystalarium/CrystalariumGrottoGate';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { CrystalGrottoStoryService } from '../story/CrystalGrottoStoryService';
 import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
@@ -47,8 +48,8 @@ interface BrookInteractionRuntime {
 interface BrookDepthState {
   scene: Phaser.Scene;
   interactions: BrookInteractionRuntime[];
-  feedback: Phaser.GameObjects.Text;
   persistent: Phaser.GameObjects.Container | null;
+  entrance: Phaser.GameObjects.Container | null;
   signature: string;
 }
 
@@ -163,22 +164,8 @@ export class CrystalBrookDepthWorldManager {
     const state: BrookDepthState = {
       scene,
       interactions: [],
-      feedback: scene.add
-        .text(640, 116, '', {
-          color: '#435d66',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-          align: 'center',
-          wordWrap: { width: 760 },
-          backgroundColor: '#f3fff8f2',
-          padding: { x: 17, y: 9 },
-        })
-        .setOrigin(0.5)
-        .setScrollFactor(0)
-        .setDepth(188)
-        .setVisible(false),
       persistent: null,
+      entrance: null,
       signature: '',
     };
     state.interactions = INTERACTIONS.map((definition) =>
@@ -226,8 +213,8 @@ export class CrystalBrookDepthWorldManager {
         definition.id === 'crystal-grotto'
           ? this.story.isGrottoOpen()
             ? 'Go inside'
-            : this.story.isOpeningMelodyReady()
-              ? 'Play opening melody'
+            : this.story.isOfferingReady()
+              ? 'Make an offering'
               : 'Listen at the sealed arch'
           : definition.actionLabel,
       actionKind:
@@ -261,7 +248,7 @@ export class CrystalBrookDepthWorldManager {
       case 'crystal-grotto':
         if (this.story.isGrottoOpen()) {
           state.scene.scene.start('CrystalGrottoScene');
-        } else if (this.story.isOpeningMelodyReady()) {
+        } else if (this.story.isOfferingReady()) {
           void launchMiniGame(state.scene, {
             gameId: 'crystalarium',
             variantId: 'opening-melody',
@@ -277,7 +264,7 @@ export class CrystalBrookDepthWorldManager {
         } else {
           this.showFeedback(
             state,
-            'The Grotto doorway is sealed by three sleeping crystal notes. Talk to Echo to learn the opening melody.',
+            'The arch is sealed. Talk to Echo on the nearby path to learn about its crystal offering.',
           );
         }
         return;
@@ -298,7 +285,7 @@ export class CrystalBrookDepthWorldManager {
         state.scene.cameras.main.flash(75, 211, 248, 255, false);
         this.showFeedback(
           state,
-          'Ping… pong… ting! Three river crystals answer one another, but the deeper Grotto sounds are richer still. 🔷',
+          'Ping… pong… ting! These river crystals chime together. Echo’s song uses the numbered crystals inside the Grotto. 🔷',
         );
         return;
       case 'shell-sparkle':
@@ -359,7 +346,7 @@ export class CrystalBrookDepthWorldManager {
     const save = this.saveService.load() ?? this.saveService.createNewGame();
     const signature = [
       getGrottoGateAccess(save).unlocked ? 'open' : '',
-      this.story.isOpeningMelodyReady() ? 'ready' : '',
+      this.story.isOfferingReady() ? 'ready' : '',
       save.world.flags[ECHO_CRYSTAL_SONG_COMPLETE_FLAG] === true ? 'song' : '',
       Math.min(5, Math.floor((save.activities.crystalarium?.completed ?? 0) / 10)),
     ].join('|');
@@ -370,7 +357,8 @@ export class CrystalBrookDepthWorldManager {
     state.signature = signature;
     state.persistent?.destroy(true);
     const objects: Phaser.GameObjects.GameObject[] = [];
-    this.addGrottoEntrance(state.scene, objects, this.story.isGrottoOpen());
+    state.entrance?.destroy(true);
+    state.entrance = this.createGrottoEntrance(state.scene, this.story.isGrottoOpen());
     this.addNurseryRestoration(state.scene, objects, save.activities.crystalarium?.completed ?? 0);
     this.publishTargets(state);
     state.persistent = state.scene.add
@@ -379,11 +367,7 @@ export class CrystalBrookDepthWorldManager {
       .setDepth(12);
   }
 
-  private addGrottoEntrance(
-    scene: Phaser.Scene,
-    objects: Phaser.GameObjects.GameObject[],
-    open: boolean,
-  ): void {
+  private createGrottoEntrance(scene: Phaser.Scene, open: boolean): Phaser.GameObjects.Container {
     const grotto = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
     // The permanent rock arch and portal are now painted once by CrystalBrookScene.
     // This manager owns only the unlock-state glimmer, not duplicate cave geometry.
@@ -395,37 +379,34 @@ export class CrystalBrookDepthWorldManager {
     marker.fillCircle(0, -151, open ? 9 : 5);
     marker.lineStyle(2, 0xf1e3ff, open ? 0.8 : 0.35);
     marker.strokeCircle(0, -151, open ? 17 : 12);
-    objects.push(marker);
-    if (!open) {
-      const seal = scene.add
-        .graphics()
-        .setPosition(grotto.x, grotto.y)
-        .setName('brook-depth:grotto-sealed-resonance');
-      seal.fillStyle(0x9d7cc9, 0.42);
-      seal.fillEllipse(0, -65, 122, 126);
-      seal.lineStyle(3, 0xe0c5ff, 0.92);
-      seal.strokeEllipse(0, -65, 122, 126);
-      for (const [index, colour] of [0x568acc, 0x66d5ba, 0xb99aeb].entries()) {
-        seal.fillStyle(colour, 0.9);
-        seal.fillCircle((index - 1) * 34, -67, 11);
-        seal.lineStyle(2, 0xffffff, 0.75);
-        seal.strokeCircle((index - 1) * 34, -67, 11);
-      }
-      objects.push(seal);
-    }
+    const portal = scene.add
+      .graphics()
+      .setPosition(grotto.x, grotto.y)
+      .setName(open ? 'brook-depth:grotto-open-portal' : 'brook-depth:grotto-sealed-resonance');
     if (open) {
-      objects.push(
-        scene.add
-          .text(grotto.x, grotto.y - 50, '✦  💎  ✦', {
-            color: '#d6fbff',
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '26px',
-            fontStyle: 'bold',
-          })
-          .setOrigin(0.5)
-          .setDepth(9),
-      );
+      portal.fillStyle(0x072a41).fillRoundedRect(-66, -113, 132, 145, 35);
+      for (let i = 0; i < 4; i += 1) {
+        portal
+          .fillStyle(0x78dfe4, 0.14 + i * 0.1)
+          .fillRoundedRect(-61 + i * 9, -102 + i * 18, 122 - i * 18, 130 - i * 23, 27);
+        portal.fillStyle(0xc5fff3, 0.45).fillEllipse(0, 25 - i * 8, 117 - i * 22, 5);
+      }
+    } else {
+      portal.fillStyle(0x402859).fillRoundedRect(-68, -117, 136, 146, 35);
+      portal.lineStyle(4, 0xe3b9ff, 0.85).strokeRoundedRect(-65, -114, 130, 141, 33);
+      for (let i = 0; i < 5; i += 1) {
+        portal.lineStyle(2, 0xe4baf3, 0.54).lineBetween(-52, -65 + i * 10, 52, -65 + i * 10);
+      }
+      for (const [index, colour] of [0x9dd7ff, 0xa5f5d8, 0xf1beff].entries()) {
+        const x = (index - 1) * 34;
+        const y = -30 - index * 10;
+        portal.fillStyle(colour).fillEllipse(x, y, 16, 11);
+        portal.lineStyle(3, colour).lineBetween(x + 7, y, x + 7, y - 24);
+        portal.lineBetween(x + 7, y - 24, x + 14, y - 18);
+      }
+      portal.fillStyle(0xffd999).fillCircle(0, -88, 7);
     }
+    return scene.add.container(0, 0, [portal, marker]).setDepth(worldDepthForY(grotto.y, -0.55));
   }
 
   private addNurseryRestoration(
@@ -467,13 +448,7 @@ export class CrystalBrookDepthWorldManager {
   }
 
   private showFeedback(state: BrookDepthState, message: string): void {
-    const serial = ((state.feedback.getData('feedback-serial') as number | undefined) ?? 0) + 1;
-    state.feedback.setData('feedback-serial', serial).setText(message).setVisible(true);
-    state.scene.time.delayedCall(3900, () => {
-      if (state.feedback.active && state.feedback.getData('feedback-serial') === serial) {
-        state.feedback.setVisible(false);
-      }
-    });
+    getWorldFeedbackPresenter(state.scene).showGuidance(message);
   }
 
   private destroyState(): void {
@@ -485,7 +460,7 @@ export class CrystalBrookDepthWorldManager {
       runtime.container.destroy(true);
     }
     this.state.persistent?.destroy(true);
-    this.state.feedback.destroy();
+    this.state.entrance?.destroy(true);
     this.state = null;
   }
 }

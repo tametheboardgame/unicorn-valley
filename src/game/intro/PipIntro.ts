@@ -5,6 +5,7 @@ import { getQuestStepId } from '../quests/QuestEngine';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { QuestProgress, SaveGame } from '../save/saveSchema';
+import { resolvePipPresence } from '../world/CoreNpcPresenceService';
 import { getPipEggDialogueId, shouldAdvancePipEggQuestAfterConversation } from '../story/PipEggArc';
 
 export const FIRST_DISCOVERY_ID = 'discovery:moonflower-sparkle' as const;
@@ -87,6 +88,12 @@ function completeCurrentPipTalkStep(): void {
 }
 
 export function createPipInteraction(hasFirstDiscovery: boolean): InteractionTarget {
+  const present = () => {
+    const save = getBrowserSaveService().load();
+    return Boolean(
+      save && isPipIntroduced(save) && resolvePipPresence(save).area === 'moonflower-glade',
+    );
+  };
   return {
     id: 'interaction:pip',
     label: 'Pip',
@@ -95,8 +102,8 @@ export function createPipInteraction(hasFirstDiscovery: boolean): InteractionTar
     position: PIP_POSITION,
     interactionRadius: 185,
     priority: 20,
-    visible: () => isPipIntroduced(getBrowserSaveService().load()),
-    enabled: () => isPipIntroduced(getBrowserSaveService().load()),
+    visible: present,
+    enabled: present,
     result: {
       type: 'dialogue',
       get dialogueId(): DialogueId {

@@ -1,8 +1,13 @@
+import { ECHO_CRYSTAL_SONG_QUEST_ID } from '../../../content/r6CrystalBrookDepthContent';
 import type { SaveService } from '../../save/SaveService';
 import type { MiniGameSession } from '../MiniGameSession';
 import { createCrystalariumFullState, type CrystalariumFullState } from './CrystalariumFullRules';
 import { readCrystalariumPotion, type CrystalariumPotionState } from './CrystalariumPotionRules';
-import { CRYSTALARIUM_FULL_VARIANT_ID, CRYSTALARIUM_GAME_ID } from './CrystalariumOpeningRules';
+import {
+  CRYSTALARIUM_FULL_VARIANT_ID,
+  CRYSTALARIUM_GAME_ID,
+  CRYSTALARIUM_OPENING_VARIANT_ID,
+} from './CrystalariumOpeningRules';
 
 export const CRYSTALARIUM_SANDBOX_STORAGE_KEY = 'unicorn-valley:just-games:crystalarium:v1';
 
@@ -17,6 +22,20 @@ function browserStorage(): CrystalariumProgressStorage | null {
     return null;
   }
 }
+export function isGrottoOpeningSession(session: MiniGameSession | null): boolean {
+  return Boolean(
+    session &&
+      session.gameId === CRYSTALARIUM_GAME_ID &&
+      session.variantId === CRYSTALARIUM_OPENING_VARIANT_ID &&
+      session.source === 'world' &&
+      session.sideEffectPolicy === 'world' &&
+      session.returnTarget.sceneKey === 'CrystalBrookScene' &&
+      session.worldContext?.locationId === 'crystal-brook' &&
+      session.worldContext.interactionId === 'crystal-grotto' &&
+      session.worldContext.questContext === ECHO_CRYSTAL_SONG_QUEST_ID,
+  );
+}
+
 export function isFullCrystalariumSession(session: MiniGameSession | null): boolean {
   return Boolean(
     session &&
@@ -41,7 +60,7 @@ export function loadCrystalariumProgress(
 ): CrystalariumPotionState {
   const fresh = readCrystalariumPotion(createCrystalariumFullState());
   if (!fresh) throw new Error('Crystalarium default save migration failed');
-  if (!isFullCrystalariumSession(session)) return fresh;
+  if (!isFullCrystalariumSession(session) && !isGrottoOpeningSession(session)) return fresh;
   if (session?.source === 'world') {
     const value = saves.load()?.activities.crystalarium;
     return readCrystalariumPotion(value) ?? fresh;
@@ -62,7 +81,8 @@ export function saveCrystalariumProgress(
   storage: CrystalariumProgressStorage | null = browserStorage(),
 ): boolean {
   const queue = readCrystalariumPotion(progress);
-  if (!isFullCrystalariumSession(session) || !queue) return false;
+  if ((!isFullCrystalariumSession(session) && !isGrottoOpeningSession(session)) || !queue)
+    return false;
   if (session?.source === 'world') {
     const existing = saves.load();
     if (!existing) return false;

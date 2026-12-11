@@ -9,6 +9,7 @@ import {
 import { type GameEventMap, TypedEventBus } from '../events/GameEventBus';
 import { getQuestStepId, QuestEngine } from '../quests/QuestEngine';
 import { createMiniGameSession } from '../minigames/MiniGameSession';
+import { createCrystalariumFullState } from '../minigames/crystalarium/CrystalariumFullRules';
 import { completeCrystalariumOpening } from '../minigames/crystalarium/CrystalariumWorldOutcome';
 import type { SaveRepository } from '../save/SaveRepository';
 import { SaveService } from '../save/SaveService';
@@ -52,23 +53,35 @@ function createHarness() {
       quests,
       events,
     );
-  return { repository, saveService, quests, story, completeOpening };
+  const saveOffering = () => {
+    const save = saveService.load();
+    if (!save) throw new Error('Expected saved profile');
+    saveService.save({
+      ...save,
+      activities: {
+        ...save.activities,
+        crystalarium: { ...createCrystalariumFullState(), completed: 1 },
+      },
+    });
+  };
+  return { repository, saveService, quests, story, completeOpening, saveOffering };
 }
 
 describe('Crystal Grotto story service', () => {
-  it('keeps the entrance sealed until the opening melody succeeds, then completes the Crystal Song', () => {
-    const { saveService, quests, story, completeOpening } = createHarness();
+  it('keeps the entrance sealed until the first offering succeeds, then completes the Crystal Song', () => {
+    const { saveService, quests, story, completeOpening, saveOffering } = createHarness();
 
     expect(story.talkToEcho().state).toBe('started');
     expect(story.isGrottoOpen()).toBe(false);
-    expect(story.isOpeningMelodyReady()).toBe(true);
+    expect(story.isOfferingReady()).toBe(true);
     expect(saveService.load()?.world.flags[CRYSTAL_GROTTO_OPEN_FLAG]).not.toBe(true);
     expect(quests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID).currentStepId).toBe(
       getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 1),
     );
+    saveOffering();
     expect(completeOpening()).toBe(true);
     expect(story.isGrottoOpen()).toBe(true);
-    expect(story.isOpeningMelodyReady()).toBe(false);
+    expect(story.isOfferingReady()).toBe(false);
     expect(quests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID).currentStepId).toBe(
       getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 3),
     );
@@ -93,8 +106,10 @@ describe('Crystal Grotto story service', () => {
   });
 
   it('retains the first opening, quest step and access after a persisted save reload', () => {
-    const { repository, saveService, quests, story, completeOpening } = createHarness();
+    const { repository, saveService, quests, story, completeOpening, saveOffering } =
+      createHarness();
     expect(story.talkToEcho().state).toBe('started');
+    saveOffering();
     expect(completeOpening()).toBe(true);
 
     const reloadedSave = new SaveService(repository);
@@ -111,7 +126,7 @@ describe('Crystal Grotto story service', () => {
     );
 
     expect(reloadedStory.isGrottoOpen()).toBe(true);
-    expect(reloadedStory.isOpeningMelodyReady()).toBe(false);
+    expect(reloadedStory.isOfferingReady()).toBe(false);
     expect(reloadedQuests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID).currentStepId).toBe(
       getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 3),
     );
@@ -159,7 +174,7 @@ describe('Crystal Grotto story service', () => {
     );
 
     expect(reloadedStory.isGrottoOpen()).toBe(true);
-    expect(reloadedStory.isOpeningMelodyReady()).toBe(false);
+    expect(reloadedStory.isOfferingReady()).toBe(false);
     expect(reloadedQuests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID).currentStepId).toBe(
       getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 4),
     );

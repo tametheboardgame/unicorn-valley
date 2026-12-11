@@ -1,11 +1,19 @@
 import Phaser from 'phaser';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
+import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
+import {
+  createSupportingResidentSprite,
+  resolveSupportingResidentDisplaySize,
+} from '../population/SupportingResidentArt';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { CrystalGrottoStoryService, type CrystalNoteId } from '../story/CrystalGrottoStoryService';
 import { getValleyLightsEggClue } from '../story/PipEggArc';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
+import { createNotificationLabel } from '../ui/NotificationTheme';
 import { crystalShard } from '../world/CrystalBrookDistrictPresentation';
 import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
@@ -16,12 +24,13 @@ import { InteractiveMicroLocationScene } from './InteractiveMicroLocationScene';
 
 const PLAYER_TEXTURE_KEY = 'player-unicorn-crystal-grotto';
 const BROOK_RETURN = CRYSTAL_BROOK_GROTTO_THRESHOLD.returnPosition;
+const ECHO_POSITION = { x: 427, y: 570 } as const;
 const CRYSTALARIUM_ALTAR = { x: 1090, y: 190 } as const;
 const NOTE_INTERACTIONS = [
   {
     id: 'interaction:grotto-note-low',
     note: 'low',
-    label: 'Broad blue crystal',
+    label: '1 · Broad blue crystal',
     actionLabel: 'Tap gently',
     position: { x: 315, y: 365 },
     interactionRadius: 145,
@@ -29,7 +38,7 @@ const NOTE_INTERACTIONS = [
   {
     id: 'interaction:grotto-note-bright',
     note: 'bright',
-    label: 'Slim aqua crystal',
+    label: '2 · Tall aqua crystal',
     actionLabel: 'Tap gently',
     position: { x: 650, y: 245 },
     interactionRadius: 145,
@@ -37,7 +46,7 @@ const NOTE_INTERACTIONS = [
   {
     id: 'interaction:grotto-note-bell',
     note: 'bell',
-    label: 'Little lavender crystal',
+    label: '3 · Little lavender crystal',
     actionLabel: 'Tap gently',
     position: { x: 955, y: 390 },
     interactionRadius: 145,
@@ -46,6 +55,7 @@ const NOTE_INTERACTIONS = [
 
 export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   private story: CrystalGrottoStoryService | null = null;
+  private readonly noteBeacons = new Map<CrystalNoteId, Phaser.GameObjects.Graphics>();
   private completedGlow: Phaser.GameObjects.Graphics | null = null;
 
   public constructor() {
@@ -62,10 +72,25 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       playerSpawn: CRYSTAL_GROTTO_MAP.playerSpawn,
       colliders: CRYSTAL_GROTTO_MAP.colliders,
     });
+    if (this.story.isGrottoOpen()) this.createEcho();
+    this.refreshNoteBeacons();
+    const instruction = this.noteInstruction();
+    if (instruction) this.showMicroLocationFeedback(instruction);
   }
 
   protected getMicroLocationInteractions(): readonly InteractionTarget[] {
     return [
+      {
+        id: 'interaction:grotto-echo',
+        label: 'Echo',
+        actionLabel: 'Talk',
+        actionKind: 'talk',
+        position: ECHO_POSITION,
+        interactionRadius: 104,
+        priority: 23,
+        visible: () => this.story?.isGrottoOpen() === true,
+        result: { type: 'message', title: 'Echo', message: '' },
+      },
       {
         id: 'interaction:grotto-crystalarium-altar',
         label: 'Crystalarium Altar',
@@ -107,6 +132,16 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   }
 
   protected activateMicroLocationInteraction(id: string): void {
+    if (id === 'interaction:grotto-echo') {
+      const message = this.story?.isStoryComplete()
+        ? (getValleyLightsEggClue(getBrowserSaveService().load()) ??
+          this.story.talkToEcho().message)
+        : this.story?.talkToEcho().message;
+      this.refreshNoteBeacons();
+      if (message)
+        getWorldConversationPresenter().startShort(this, 'resident:echo', 'Echo', message);
+      return;
+    }
     if (id === 'interaction:grotto-crystalarium-altar') {
       void launchMiniGame(this, {
         gameId: 'crystalarium',
@@ -133,7 +168,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         clue ??
           (this.story?.isStoryComplete()
             ? 'The pool carries all three crystal notes now. Ripples spread them around the cave in a soft repeating tune. 🎵'
-            : 'Water drips into the pool in a steady rhythm. The surrounding crystals seem ready to answer it.'),
+            : (this.noteInstruction() ?? 'Talk to Echo on the near bank to start the song.')),
       );
       return;
     }
@@ -151,6 +186,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   protected onMicroLocationShutdown(): void {
     this.story = null;
     this.completedGlow = null;
+    this.noteBeacons.clear();
   }
 
   private playNote(note: CrystalNoteId, position: { x: number; y: number }): void {
@@ -164,7 +200,8 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         note === 'bell' && this.story.isGrottoGlowing()
           ? getValleyLightsEggClue(getBrowserSaveService().load())
           : null;
-      this.showMicroLocationFeedback(clue ?? messages[note]);
+      this.refreshNoteBeacons();
+      this.showMicroLocationFeedback(clue ?? this.noteInstruction() ?? messages[note]);
       this.playCrystalBurst(position, note === 'bell');
       this.completedGlow?.setVisible(this.story.isGrottoGlowing());
       return;
@@ -172,8 +209,31 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     this.showMicroLocationFeedback(
       this.story?.isStoryComplete()
         ? `${messages[note]} The grotto already knows where this note belongs.`
-        : 'That crystal makes a lovely sound, but Echo’s pattern is waiting for a different note first.',
+        : (this.noteInstruction() ?? 'Talk to Echo on the near bank before playing the song.'),
     );
+  }
+
+  private createEcho(): void {
+    const echo = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === 'resident:echo');
+    if (!echo) return;
+    const size = resolveSupportingResidentDisplaySize(0.7);
+    const sprite = createSupportingResidentSprite(this, echo)
+      .setPosition(ECHO_POSITION.x, ECHO_POSITION.y)
+      .setDisplaySize(size.width, size.height)
+      .setDepth(7)
+      .setName('supporting-resident:resident:echo');
+    followUnicornNameTag(sprite, echo.name, 0x9be8fa);
+  }
+
+  private noteInstruction(): string | null {
+    const next = this.story?.getNextNote();
+    const note = NOTE_INTERACTIONS.find(({ note }) => note === next);
+    return note ? `Tap ${note.label} to play the next note.` : null;
+  }
+
+  private refreshNoteBeacons(): void {
+    const active = this.story?.getNextNote();
+    for (const [note, beacon] of this.noteBeacons) beacon.setVisible(note === active);
   }
 
   private playCrystalBurst(position: { x: number; y: number }, grand: boolean): void {
@@ -228,8 +288,47 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         );
       }
     }
-    walls.fillStyle(0x253950).fillRect(0, 0, GAME_WIDTH, 98);
-    walls.lineStyle(3, 0x7d8fa6, 0.4).lineBetween(245, 113, GAME_WIDTH - 245, 113);
+    const vault = [
+      [0, 0],
+      [1280, 0],
+      [1280, 111],
+      [1101, 130],
+      [922, 84],
+      [751, 98],
+      [574, 76],
+      [381, 108],
+      [126, 151],
+      [0, 127],
+    ];
+    walls.fillStyle(0x182139).fillPoints(
+      vault.map(([x, y]) => new Phaser.Math.Vector2(x, y)),
+      true,
+    );
+    for (const [x, y, width, height, tilt] of [
+      [112, 320, 47, 99, 19],
+      [85, 344, 29, 65, -20],
+      [178, 612, 41, 87, -16],
+      [138, 635, 22, 46, 12],
+      [1106, 509, 47, 105, -12],
+      [1152, 529, 32, 67, 19],
+      [1100, 150, 36, 56, -19],
+      [251, 154, 24, 39, 18],
+    ]) {
+      walls.fillStyle(0x74afe9, 0.12).fillEllipse(x, y - height * 0.3, width * 3.1, height * 1.4);
+      crystalShard(walls, x, y, width, height, tilt, {
+        face: 0x607ec0,
+        light: 0xc3bdff,
+        shadow: 0x303b79,
+        glimmer: 0x7898e4,
+      });
+    }
+    for (let i = 0; i < 38; i += 1) {
+      const x = 92 + ((i * 173) % 1090);
+      const y = 117 + ((i * 73) % 520);
+      walls
+        .fillStyle(i % 3 === 0 ? 0xc9c0ff : 0x7293b9, 0.27 + (i % 3) * 0.12)
+        .fillCircle(x, y, i % 4 === 0 ? 2.5 : 1.2);
+    }
     for (const [x, y, width] of [
       [215, 417, 32],
       [180, 532, 22],
@@ -245,15 +344,20 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
 
   private createEnvironment(glowing: boolean): void {
     this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x334b69)
+      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x26344c)
       .setName('crystal-grotto:room');
+    const floor = this.add.graphics();
+    floor.fillStyle(0x3c5069, 0.52).fillEllipse(640, 469, 1110, 630);
+    floor.fillStyle(0x5e607e, 0.3).fillEllipse(644, 583, 1044, 219);
+    floor.lineStyle(3, 0x8596b0, 0.18).strokeEllipse(648, 489, 1028, 533);
     this.drawCavernWalls();
     this.add
-      .ellipse(640, 470, 760, 250, 0x354b58)
+      .ellipse(640, 470, 748, 247, 0x152c43)
       .setStrokeStyle(7, 0x687a96, 0.67)
       .setName('crystal-grotto:pool');
     this.add.ellipse(640, 470, 710, 206, 0x1a617a).setStrokeStyle(5, 0x74cfd2, 0.68);
     this.add.ellipse(640, 465, 620, 165, 0x2c95a9, 0.78);
+    this.add.ellipse(640, 473, 682, 184, 0x307fa5, 0.22).setStrokeStyle(2, 0xb1f8f1, 0.45);
     this.add.ellipse(650, 442, 460, 96, 0x8bd9dd, 0.24);
     const reflections = this.add.graphics().setName('crystal-grotto:pool-reflections');
     for (const [x, y, width] of [
@@ -273,7 +377,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       { width: 55, height: 139, colour: 0x82e0d7, shadow: 0x39918e, name: 'bright-crystal' },
       { width: 48, height: 122, colour: 0xb7a0e8, shadow: 0x6a5296, name: 'bell-crystal' },
     ] as const;
-    NOTE_INTERACTIONS.forEach(({ position: { x, y } }, index) => {
+    NOTE_INTERACTIONS.forEach(({ note, label, position: { x, y } }, index) => {
       const crystal = crystals[index];
       const art = this.add.graphics().setPosition(x, y).setName(`crystal-grotto:${crystal.name}`);
       const palette = {
@@ -282,6 +386,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         shadow: crystal.shadow,
         glimmer: crystal.colour,
       };
+      art.fillStyle(crystal.colour, 0.11).fillEllipse(0, -14, crystal.width * 2.65, 100);
       art.fillStyle(0x172837, 0.75).fillEllipse(0, 4, crystal.width + 48, 26);
       crystalShard(
         art,
@@ -302,6 +407,11 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         palette,
       );
       crystalShard(art, 0, 0, crystal.width, crystal.height, 5, palette);
+      const beacon = this.add.graphics({ x, y }).setDepth(2);
+      beacon.lineStyle(3, 0xffdb91, 0.9).strokeEllipse(0, 4, crystal.width + 62, 34);
+      beacon.lineStyle(2, 0xffeeb8, 0.58).strokeEllipse(0, 5, crystal.width + 81, 45);
+      this.noteBeacons.set(note, beacon);
+      createNotificationLabel(this, x, y + 23, label).setDepth(3);
     });
     // Distinct repeat-play destination, not part of the one-time doorway melody.
     // Keep the final Grotto environment redesign independent from H6.9C6.
@@ -314,16 +424,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       this.add.triangle(-34, -3, 0, 44, 18, 0, 36, 44, 0x63cddd),
       this.add.triangle(3, -16, 0, 60, 20, 0, 40, 60, 0xbd91e7),
       this.add.triangle(35, -3, 0, 46, 18, 0, 36, 46, 0x82bfff),
-      this.add
-        .text(0, 63, '✦ PLAY CRYSTALARIUM ✦', {
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '16px',
-          fontStyle: 'bold',
-          color: '#fff7d4',
-          backgroundColor: '#223e5cdd',
-          padding: { x: 8, y: 5 },
-        })
-        .setOrigin(0.5),
+      createNotificationLabel(this, 0, 63, 'Play Crystalarium'),
     ]);
     this.tweens.add({
       targets: altar,
@@ -346,30 +447,6 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       .ellipse(GAME_WIDTH / 2, GAME_HEIGHT - 76, 250, 88, 0x58705f, 0.95)
       .setStrokeStyle(5, 0xcaf1dc, 0.78)
       .setName('crystal-grotto:exit');
-    this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT - 76, '🌿 Crystal Brook', {
-        color: '#f4fff7',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-    this.add
-      .text(GAME_WIDTH / 2, 54, '💎 Crystal Grotto', {
-        color: '#f2fbff',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '30px',
-        fontStyle: 'bold',
-        backgroundColor: '#263a55dc',
-        padding: { x: 16, y: 7 },
-      })
-      .setOrigin(0.5);
-    this.add
-      .text(GAME_WIDTH / 2, 91, 'Three crystals, three notes, one very echoey pool', {
-        color: '#d8edf1',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '15px',
-      })
-      .setOrigin(0.5);
+    createNotificationLabel(this, GAME_WIDTH / 2, GAME_HEIGHT - 76, 'Crystal Brook');
   }
 }

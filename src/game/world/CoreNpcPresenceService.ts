@@ -1,25 +1,35 @@
 import type { CharacterId } from '../../content/contentTypes';
+import {
+  LUMA_COMPANION_HATCHED_FLAG,
+  PIP_EGG_HATCH_READY_FLAG,
+  PIP_STRANGE_EGG_FOUND_FLAG,
+} from '../../content/r4EggArc';
 import { MARIGOLD_CHARACTER_ID } from '../../content/r4PicnicEvent';
 import { buildCottageHomeView } from '../home/CottageHomeView';
 import { FriendVisitService } from '../home/FriendVisitService';
 import type { SaveService } from '../save/SaveService';
 import type { SaveGame } from '../save/saveSchema';
+import { hasHollowTreeLight } from '../story/PipEggArc';
+import { getValleyLightsProgress } from '../story/ValleyLightsProgress';
 import { isMarigoldPicnicReady } from '../story/MarigoldPicnicStory';
 
+export const PIP_CHARACTER_ID = 'character:pip' as const;
 export const NOVA_CHARACTER_ID = 'character:nova' as const;
 
 export type NovaPresenceArea = 'rainbow-run-hub' | 'picnic-hill' | 'moonflower-cottage';
 export type MarigoldPresenceArea = 'sunbeam-village' | 'picnic-hill';
-export type CoreNpcPresenceArea = NovaPresenceArea | MarigoldPresenceArea;
+export type PipPresenceArea = 'moonflower-glade' | 'sunbeam-village' | 'moonflower-cottage';
+export type CoreNpcPresenceArea = NovaPresenceArea | MarigoldPresenceArea | PipPresenceArea;
 export type CoreNpcPresenceActivity =
   | 'race-hosting'
   | 'picnic'
   | 'cottage-visit'
+  | 'valley-lights'
   | 'village-resident';
-export type CoreNpcPresenceRepresentation = 'canonical-unicorn';
+export type CoreNpcPresenceRepresentation = 'canonical-unicorn' | 'painted-glimmerling';
 
 export interface CoreNpcPresence {
-  characterId: typeof NOVA_CHARACTER_ID | typeof MARIGOLD_CHARACTER_ID;
+  characterId: typeof NOVA_CHARACTER_ID | typeof MARIGOLD_CHARACTER_ID | typeof PIP_CHARACTER_ID;
   area: CoreNpcPresenceArea;
   activity: CoreNpcPresenceActivity;
   representation: CoreNpcPresenceRepresentation;
@@ -85,6 +95,28 @@ export function resolveMarigoldPresence(save: SaveGame): CoreNpcPresence {
   return isMarigoldPicnicReady(save) ? MARIGOLD_PICNIC_PRESENCE : MARIGOLD_VILLAGE_PRESENCE;
 }
 
+export function resolvePipPresence(save: SaveGame): CoreNpcPresence & { area: PipPresenceArea } {
+  const progress = getValleyLightsProgress(save);
+  const flags = save.world.flags;
+  let area: PipPresenceArea = 'moonflower-glade';
+  if (progress.homeReady || progress.chapter === 5) {
+    area = 'moonflower-cottage';
+  } else if (
+    flags[PIP_STRANGE_EGG_FOUND_FLAG] &&
+    !flags[LUMA_COMPANION_HATCHED_FLAG] &&
+    (hasHollowTreeLight(save) || flags[PIP_EGG_HATCH_READY_FLAG])
+  ) {
+    area = 'sunbeam-village';
+  }
+  return {
+    characterId: PIP_CHARACTER_ID,
+    area,
+    activity: 'valley-lights',
+    representation: 'painted-glimmerling',
+    availableForConcurrentActivity: false,
+  };
+}
+
 /**
  * Authoritative recurring-character presence resolver.
  *
@@ -99,6 +131,8 @@ export class CoreNpcPresenceService {
   public resolve(characterId: CharacterId): CoreNpcPresence | null {
     const storedSave = this.saveService.load();
     const save = storedSave ?? this.saveService.createNewGame();
+
+    if (characterId === PIP_CHARACTER_ID) return resolvePipPresence(save);
 
     if (characterId === MARIGOLD_CHARACTER_ID) {
       return resolveMarigoldPresence(save);

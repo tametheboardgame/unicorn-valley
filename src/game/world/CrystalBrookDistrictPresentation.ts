@@ -238,8 +238,23 @@ export function createCrystalBrookGrottoPresentation(scene: Phaser.Scene): void 
   graphics.lineTo(-68, -164);
   graphics.lineTo(-18, -178);
   graphics.strokePath();
-  graphics.fillStyle(0xeacbff, 0.54);
-  graphics.fillCircle(0, -154, 6);
+  const crown = [
+    { x: -114, y: -99, width: 42, height: 77, tilt: -23 },
+    { x: -66, y: -151, width: 48, height: 92, tilt: -14 },
+    { x: 0, y: -175, width: 59, height: 108, tilt: 0 },
+    { x: 66, y: -147, width: 46, height: 85, tilt: 14 },
+    { x: 113, y: -95, width: 41, height: 71, tilt: 24 },
+  ];
+  for (const { x, y, width, height, tilt } of crown) {
+    crystalShard(graphics, x, y, width, height, tilt, PALETTES.prism);
+  }
+  for (const x of [-123, 123]) {
+    graphics.fillStyle(0x314960).fillEllipse(x, -8, 64, 22);
+    crystalShard(graphics, x, -10, 48, 88, x < 0 ? -8 : 8, PALETTES.prism);
+    graphics.fillStyle(0xffdfa1, 0.85).fillCircle(x, -46, 4.5);
+  }
+  graphics.lineStyle(5, 0xf0c981, 0.85).strokeCircle(0, -151, 15);
+  graphics.fillStyle(0xffe4a2, 0.9).fillCircle(0, -151, 6);
 }
 
 export function createCrystalBrookReflectionPoolPresentation(scene: Phaser.Scene): void {

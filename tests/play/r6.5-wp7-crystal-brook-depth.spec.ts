@@ -9,7 +9,6 @@ import {
   ECHO_CRYSTAL_SONG_QUEST_ID,
 } from '../../src/content/r6CrystalBrookDepthContent';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../src/content/r6GladeHomeContent';
-import { PIP_EGG_PENDING_GROWTH_MEMORY } from '../../src/game/story/PipEggArc';
 import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
 import {
   clickNamedObject,
@@ -44,8 +43,8 @@ interface BrowserDiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
 }
 
-async function waitForDiagnostics(page: Page): Promise<void> {
-  await page.goto('/?diagnostics=1');
+async function waitForDiagnostics(page: Page, illustrated = false): Promise<void> {
+  await page.goto(illustrated ? '/?diagnostics=1&crystalariumLiveArt=1' : '/?diagnostics=1');
   await page.waitForFunction(() =>
     Boolean(
       (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi })
@@ -132,7 +131,7 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
     }
   };
 
-  await waitForDiagnostics(page);
+  await waitForDiagnostics(page, true);
   await startScene(page, brook);
   await page.evaluate(
     ({ egg, light }) => {
@@ -194,14 +193,23 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
           ({ name }) => name === 'exploration-interaction-prompt-label',
         )?.text,
     )
-    .toBe('Play opening melody');
+    .toBe('Make an offering');
   await holdKeyUntil('KeyE', () => waitForScene(page, opening));
-  await waitForNamedObject(page, opening, 'crystalarium-cell:0');
-  for (const index of [0, 5, 2, 4, 1, 6]) {
-    await clickNamedObject(page, opening, `crystalarium-cell:${index}`);
-  }
-  await waitForNamedObject(page, opening, 'crystalarium-finish');
-  await clickNamedObject(page, opening, 'crystalarium-finish');
+  const board = page.locator('[data-crystalarium-live="true"]');
+  await board.locator('[data-crystalarium-action="well-low"]').click();
+  await board.locator('.crystalarium-live-cell.is-guide-focus').click();
+  await board.locator('.crystalarium-live-cell.is-guide-focus').click();
+  await board.locator('[data-crystalarium-action="goal-continue"]').click();
+  await board.locator('[data-crystalarium-action="offer"]').click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+        return save.activities?.crystalarium?.completed;
+      }),
+    )
+    .toBe(1);
+  await board.locator('[data-crystalarium-action="exit"]').click();
 
   await waitForScene(page, brook);
   await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
@@ -213,7 +221,11 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
         )?.text,
     )
     .toBe('Go inside');
+  await expect
+    .poll(() => isNamedObjectVisible(page, brook, 'supporting-resident:resident:echo'))
+    .toBe(false);
   await holdKeyUntil('KeyE', () => waitForScene(page, grotto));
+  await waitForNamedObject(page, grotto, 'supporting-resident:resident:echo');
   const getStoryState = () =>
     page.evaluate(
       ({ flagId, questId, itemId }) => {
@@ -271,18 +283,9 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   await startScene(page, grotto);
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(true);
 
-  await page.evaluate((pendingGrowth) => {
-    const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
-    save.collections.memoryIds = save.collections.memoryIds.filter(
-      (id: string) => id !== pendingGrowth,
-    );
-    const serialised = JSON.stringify(save);
-    localStorage.setItem('unicorn-valley.save', serialised);
-    localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
-  }, PIP_EGG_PENDING_GROWTH_MEMORY);
   const cottage = 'CottageInteriorScene';
   await startScene(page, cottage, { playerPosition: { x: 520, y: 885 } });
-  await waitForNamedObject(page, cottage, 'cottage-story:egg-nest:found');
+  await waitForNamedObject(page, cottage, 'cottage-story:egg-nest:cracking');
   const dimensions = await getDiagnosticSnapshot(page);
   const { camera } = await sceneSnapshot(page, cottage);
   const canvas = await page.locator('canvas').boundingBox();
@@ -292,6 +295,6 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
     canvas.y + ((888 - camera.scrollY) / dimensions.height) * canvas.height,
   );
   await waitForNamedObject(page, 'PipEggHatchScene', 'luma-hatch-reveal');
-  await page.mouse.click(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+  await clickNamedObject(page, 'PipEggHatchScene', 'luma-hatch-welcome');
   await waitForScene(page, cottage);
 });

@@ -1,16 +1,14 @@
 import { LUMA_COMPANION_HATCHED_FLAG, PIP_STRANGE_EGG_FOUND_FLAG } from '../../content/r4EggArc';
 import { STARWELL_REVEALED_FLAG } from '../../content/r5LumiWoodsStory';
 import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../content/r6CrystalBrookDepthContent';
-import {
-  HOLLOW_TREE_HEART_DISCOVERY_ID,
-  PIP_HOLLOW_TREE_QUEST_ID,
-} from '../../content/r6GladeHomeContent';
 import { FIREFLY_GROVE_LIT_FLAG } from '../../content/r6WhisperingWoodsDepthContent';
 import { LIGHT_FOUND_SEA_QUEST_ID } from '../../content/r65CrossRegionFollowUp';
 import { CORAL_SHELL_STORIES_QUEST_ID } from '../../content/r65StarlightBeach';
 import { getQuestStepId } from '../quests/QuestEngine';
 import type { SaveService } from '../save/SaveService';
 import type { SaveGame } from '../save/saveSchema';
+
+import { getHollowTreeClue, getValleyLightsEggClue, hasHollowTreeLight } from './PipEggArc';
 
 export const VALLEY_LIGHTS_FINISHED_FLAG = 'flag:valley-lights-home';
 
@@ -37,7 +35,7 @@ function getShoreClue(save: SaveGame): string {
 }
 
 export function getValleyLightsProgress(save: SaveGame) {
-  const { flags, uniqueDiscoveryIds } = save.world;
+  const { flags } = save.world;
   if (flags[VALLEY_LIGHTS_FINISHED_FLAG]) {
     return {
       chapter: 5,
@@ -47,24 +45,12 @@ export function getValleyLightsProgress(save: SaveGame) {
   if (!flags[PIP_STRANGE_EGG_FOUND_FLAG] && !flags[LUMA_COMPANION_HATCHED_FLAG]) {
     return { chapter: 0, hint: 'Meet Pip in Moonflower Glade and follow the trail to the egg.' };
   }
-  if (
-    !save.collections.discoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID) &&
-    !uniqueDiscoveryIds.includes(HOLLOW_TREE_HEART_DISCOVERY_ID)
-  ) {
-    const step = save.quests.byQuestId[PIP_HOLLOW_TREE_QUEST_ID]?.currentStepId;
-    const hint =
-      step === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 2)
-        ? 'Go to Moonflower Bridge and choose Listen.'
-        : step === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 3) ||
-            step === getQuestStepId(PIP_HOLLOW_TREE_QUEST_ID, 5)
-          ? 'Return to the Hollow Tree, enter the Nook and reach for the glow.'
-          : 'Inspect the carved spirals on the Hollow Tree by the Sunbeam Village sign.';
-    return { chapter: 1, hint };
-  }
+  if (!hasHollowTreeLight(save)) return { chapter: 1, hint: getHollowTreeClue(save) };
   if (!flags[CRYSTAL_GROTTO_GLOWING_FLAG]) {
     return {
       chapter: 2,
-      hint: 'Meet Pip just inside Sunbeam Village, then find Echo in Crystal Brook and finish the Crystal Song.',
+      hint:
+        getValleyLightsEggClue(save) ?? 'Find Echo in Crystal Brook and finish the Crystal Song.',
     };
   }
   if (!flags[LUMA_COMPANION_HATCHED_FLAG]) {

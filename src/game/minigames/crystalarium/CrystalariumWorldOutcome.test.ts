@@ -11,6 +11,7 @@ import type { SaveRepository } from '../../save/SaveRepository';
 import { SaveService } from '../../save/SaveService';
 import { createDefaultSave } from '../../save/createDefaultSave';
 import { CrystalGrottoStoryService } from '../../story/CrystalGrottoStoryService';
+import { createCrystalariumFullState } from './CrystalariumFullRules';
 import { completeCrystalariumOpening } from './CrystalariumWorldOutcome';
 
 class MemoryRepository implements SaveRepository {
@@ -45,16 +46,32 @@ function createHarness() {
   });
   const win = (value: MiniGameSession | null = session) =>
     completeCrystalariumOpening(value, save, quests, events);
-  return { save, quests, story, session, win };
+  const saveFirstOffer = () => {
+    const current = save.load();
+    if (!current) throw new Error('Expected saved profile');
+    save.save({
+      ...current,
+      activities: {
+        ...current.activities,
+        crystalarium: {
+          ...createCrystalariumFullState(),
+          completed: 1,
+        },
+      },
+    });
+  };
+  return { save, quests, story, session, win, saveFirstOffer };
 }
 
 describe('H6.9B Crystalarium world outcome boundary', () => {
   it('does not open the door before Echo or by replaying a completed callback', () => {
-    const { save, quests, story, win } = createHarness();
+    const { save, quests, story, win, saveFirstOffer } = createHarness();
     expect(win()).toBe(false);
     story.talkToEcho();
-    expect(story.isOpeningMelodyReady()).toBe(true);
+    expect(story.isOfferingReady()).toBe(true);
     expect(save.load()?.world.flags[CRYSTAL_GROTTO_OPEN_FLAG]).not.toBe(true);
+    expect(win()).toBe(false);
+    saveFirstOffer();
     expect(win()).toBe(true);
     expect(win()).toBe(false);
     expect(save.load()?.world.flags[CRYSTAL_GROTTO_OPEN_FLAG]).toBe(true);
@@ -70,8 +87,9 @@ describe('H6.9B Crystalarium world outcome boundary', () => {
   });
 
   it('rejects missing, sandboxed, mismatched and forged sessions without writes', () => {
-    const { save, quests, story, session, win } = createHarness();
+    const { save, quests, story, session, win, saveFirstOffer } = createHarness();
     story.talkToEcho();
+    saveFirstOffer();
     const sandbox = createMiniGameSession({
       gameId: 'crystalarium',
       source: 'just-games',
@@ -98,8 +116,9 @@ describe('H6.9B Crystalarium world outcome boundary', () => {
   });
 
   it('preserves existing entrance access without replaying opening rewards', () => {
-    const { save, quests, story, win } = createHarness();
+    const { save, quests, story, win, saveFirstOffer } = createHarness();
     story.talkToEcho();
+    saveFirstOffer();
     const current = save.load();
     if (!current) throw new Error('Expected saved profile');
     save.save({

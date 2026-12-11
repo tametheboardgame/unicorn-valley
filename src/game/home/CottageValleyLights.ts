@@ -9,6 +9,8 @@ import {
   COTTAGE_SEMANTIC_ANCHOR_IDS,
   resolveCottageSemanticAnchor,
 } from '../world/CottageSemanticAnchors';
+import { resolvePipPresence } from '../world/CoreNpcPresenceService';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { worldDepthForY } from '../world/WorldDepth';
 
 export function createCottageValleyLights(
@@ -19,7 +21,7 @@ export function createCottageValleyLights(
   if (!save) return null;
   const progress = getValleyLightsProgress(save);
   let lit = progress.chapter === 5;
-  if (!lit && !progress.homeReady) return null;
+  if (resolvePipPresence(save).area !== 'moonflower-cottage') return null;
 
   const { x, y } = resolveCottageSemanticAnchor(
     COTTAGE_SEMANTIC_ANCHOR_IDS.storyDisplayFive,
@@ -40,6 +42,7 @@ export function createCottageValleyLights(
 
   const pip = createCoreNpcSprite(scene, 'pip', x + 64, y + 8, 'world', 'happy');
   pip.setDisplaySize(94, 85).setDepth(worldDepthForY(pip.y));
+  followUnicornNameTag(pip, 'Pip', 0xffd58f);
   return {
     id: 'interaction:cottage-valley-lights',
     label: 'Pip',

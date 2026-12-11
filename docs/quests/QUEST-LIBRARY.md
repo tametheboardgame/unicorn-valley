@@ -358,10 +358,10 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 ### Echo and the Crystal Song
 
 - `quest:echo-crystal-song` · Quest · Crystal Brook, Crystal Grotto
-- **Start.** Talk to Echo to reveal the chamber clue, then play the short opening melody at the door.
-- **Outcome.** The opening melody gets you inside. Play the Low, Bright and Bell notes in order to finish Echo’s song and light the Grotto.
+- **Start.** Talk to Echo near the arch, then play Crystalarium and make your first offering.
+- **Outcome.** The offering opens the arch. Find Echo inside, then play the blue, aqua and lavender notes in order to light the Grotto.
 - **Leads to** [Crystal Grotto door](#unlock-crystal-grotto)
-- **Evidence.** Chromium verified the sealed door, Echo conversation, melody, notes, chime reward and reload on a fresh quest state. The test positions the player at interactions.
+- **Evidence.** Chromium verified the sealed door, Echo conversation, first Crystalarium offering, notes, chime reward and reload on a fresh quest state. The test positions the player at interactions.
 - **Source** [CrystalGrottoStoryService.ts](../../src/game/story/CrystalGrottoStoryService.ts) · [CrystalariumWorldOutcome.ts](../../src/game/minigames/crystalarium/CrystalariumWorldOutcome.ts)
 
 **Engine steps in order**
@@ -383,10 +383,10 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 
 - `unlock:crystal-grotto` · Playable unlock · Crystal Brook, Crystal Grotto
 - **Start.** Check the Grotto door after Echo starts the Crystal Song.
-- **Outcome.** Finish the short Crystalarium opening melody to open the Grotto. Earlier compatible adventure saves can retain access through legacy evidence.
+- **Outcome.** Make the first Crystalarium offering on the adventure board to open the Grotto. Earlier compatible adventure saves can retain access through legacy evidence.
 - **Prerequisites**
-  - [Echo and the Crystal Song](#quest-echo-crystal-song). Reach the opening-melody step. The remaining notes are inside.
-- **Evidence.** Chromium verified that completing the world opening melody opens the arch and that the door flag survives reload.
+  - [Echo and the Crystal Song](#quest-echo-crystal-song). Talk to Echo to reveal the offering. Echo and the numbered notes will be inside once it opens.
+- **Evidence.** Chromium verified that making the first adventure offering opens the arch and that the door flag survives reload.
 - **Source** [CrystalBrookDepthWorldManager.ts](../../src/game/world/CrystalBrookDepthWorldManager.ts) · [CrystalariumGrottoGate.ts](../../src/game/minigames/crystalarium/CrystalariumGrottoGate.ts)
 
 <a name="quest-fern-fireflies-know-the-way"></a>

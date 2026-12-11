@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { drawUiPanel, drawUiPanelShadow } from './UiPrimitives';
+import { createUiText, drawUiPanel, drawUiPanelShadow } from './UiPrimitives';
 
 // The message kind owns the palette, including the tablet DOM version of the contextual hint.
 export const NOTIFICATION_PALETTES = {
@@ -34,4 +34,20 @@ export function drawNotificationSurface(
     lineWidth: 3,
     radius,
   });
+}
+
+export function createNotificationLabel(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  message: string,
+): Phaser.GameObjects.Container {
+  const text = createUiText(scene, 0, 0, message, {
+    color: NOTIFICATION_PALETTES.context.text,
+    fontSize: '15px',
+    fontStyle: 'bold',
+  }).setOrigin(0.5);
+  const surface = scene.add.graphics();
+  drawNotificationSurface(surface, 'context', 0, 0, text.width + 26, 28);
+  return scene.add.container(x, y, [surface, text]);
 }

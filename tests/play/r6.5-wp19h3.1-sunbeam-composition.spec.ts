@@ -115,6 +115,7 @@ test('Pip gives the route to Echo from Sunbeam after the Nook discovery', async 
   const pip = 'core-npc:pip:world';
   const save = createDefaultSave('2026-12-10T12:00:00.000Z');
   save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] = true;
+  save.world.flags['flag:pip-intro-appeared'] = true;
   save.collections.discoveryIds.push(HOLLOW_TREE_HEART_DISCOVERY_ID);
   await page.addInitScript((state) => {
     if (!localStorage.getItem('unicorn-valley.save')) {
@@ -147,7 +148,31 @@ test('Pip gives the route to Echo from Sunbeam after the Nook discovery', async 
   const conversation = (await villageSnapshot(page)).objects.find(
     ({ name, visible }) => name === 'dialogue-production-body' && visible,
   );
-  expect(conversation?.text).toContain('Ask Echo');
+  expect(conversation?.text).toContain('Find Echo');
+  await page.keyboard.press('Escape');
+  const glade = 'MoonflowerGladeScene';
+  await startScene(page, glade);
+  await waitForNamedObject(page, glade, 'world-player-unicorn');
+  expect(await isNamedObjectVisible(page, glade, pip)).toBe(false);
+  await startScene(page, village);
+  await waitForNamedObject(page, village, pip);
+  await page.evaluate((flag) => {
+    const saved = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+    saved.world.flags[flag] = true;
+    const serialised = JSON.stringify(saved);
+    localStorage.setItem('unicorn-valley.save', serialised);
+    localStorage.setItem(`unicorn-valley.save.schema.${saved.schemaVersion}`, serialised);
+  }, CRYSTAL_GROTTO_GLOWING_FLAG);
+  await setArcadeSpritePosition(page, village, 'world-player-unicorn', resident.x - 52, resident.y);
+  await page.keyboard.press('KeyE');
+  await expect
+    .poll(
+      async () =>
+        (await villageSnapshot(page)).objects.find(
+          ({ name, visible }) => name === 'dialogue-production-body' && visible,
+        )?.text,
+    )
+    .toContain('Go straight to the Cottage');
   await page.evaluate(
     (flags) => {
       const saved = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');

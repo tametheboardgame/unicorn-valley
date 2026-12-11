@@ -5,6 +5,7 @@ import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { selectInteractionTarget } from '../interaction/InteractionTargeting';
 import { PlayerEntity } from '../player/PlayerEntity';
@@ -108,6 +109,11 @@ export abstract class InteractiveMicroLocationScene extends Phaser.Scene {
       return;
     }
     this.inputController.update();
+    if (isInteractionModalActive(this)) {
+      this.player.sprite.setVelocity(0, 0);
+      this.interactionPrompt?.setTarget(null);
+      return;
+    }
     if (this.inputController.justPressed('BACK')) {
       this.leaveMicroLocation();
       return;

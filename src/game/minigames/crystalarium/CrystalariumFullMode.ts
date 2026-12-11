@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { getBrowserAudioSettingsStore } from '../../audio/AudioSettings';
+import { getBrowserQuestEngine } from '../../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../../save/browserSaveService';
 import type { MiniGameSession } from '../MiniGameSession';
 import {
@@ -8,7 +9,11 @@ import {
   storeBoardCrystal,
 } from './CrystalariumChamberRules';
 import { paintCrystalArt } from './CrystalariumCrystalArt';
-import { loadCrystalariumProgress, saveCrystalariumProgress } from './CrystalariumFullPersistence';
+import {
+  isGrottoOpeningSession,
+  loadCrystalariumProgress,
+  saveCrystalariumProgress,
+} from './CrystalariumFullPersistence';
 import {
   activeResonancePattern,
   CRYSTAL_FAMILIES,
@@ -55,15 +60,19 @@ import {
   refillCrystalariumPotion,
 } from './CrystalariumPotionRules';
 import type { FirstLessonCommand } from './CrystalariumTutorialPolicy';
+import { completeCrystalariumOpening } from './CrystalariumWorldOutcome';
 
 const CELL = 56;
 const STEP = 62;
 const LEFT = 174;
 const TOP = 181;
 const FONT = 'system-ui, sans-serif';
+const GROTTO_OPEN_MESSAGE = 'The Grotto is open! Return to the Brook and go through the arch.';
 
 export class CrystalariumFullMode {
   private state: CrystalariumPotionState;
+  private readonly openingGrotto: boolean;
+  private grottoOpened = false;
   private readonly guide: CrystalariumGuide;
   private holder: Phaser.GameObjects.Container | null = null;
   private portrait: CrystalariumPortraitView | null = null;
@@ -92,6 +101,11 @@ export class CrystalariumFullMode {
   ) {
     this.state = loadCrystalariumProgress(session, getBrowserSaveService());
     this.guide = new CrystalariumGuide(session.source, this.state);
+    this.openingGrotto = isGrottoOpeningSession(session);
+    if (this.openingGrotto) {
+      this.message = 'Make your first offering to open the Crystal Grotto.';
+      this.tryOpenGrotto();
+    }
   }
 
   public start(): void {
@@ -347,6 +361,7 @@ export class CrystalariumFullMode {
         ? { id: ++this.growthSequence, family: growthFamily, cellIndex: grownIndex }
         : null;
     this.message = updated.message;
+    this.tryOpenGrotto();
     this.celebration = completed ? 'offer' : craftedHarmony ? 'harmony' : merged ? 'merge' : null;
     this.washArmed = false;
     this.resetArmed = false;
@@ -355,6 +370,19 @@ export class CrystalariumFullMode {
       this.playResonanceTone(note ?? (completed ? 'bell' : 'bright'));
     }
     this.render();
+  }
+
+  private tryOpenGrotto(): void {
+    if (!this.openingGrotto || this.grottoOpened || this.state.completed === 0) return;
+    try {
+      this.grottoOpened = completeCrystalariumOpening(
+        this.session,
+        getBrowserSaveService(),
+        getBrowserQuestEngine(),
+      );
+    } catch {
+      this.message = 'Your offering is saved. If the door is still sealed, use the arch again.';
+    }
   }
 
   private keyDown(event: KeyboardEvent): void {
@@ -741,7 +769,7 @@ export class CrystalariumFullMode {
     const presentation: CrystalariumPortraitPresentation = {
       state: this.state,
       selected: this.selected,
-      message: this.message,
+      message: this.grottoOpened ? GROTTO_OPEN_MESSAGE : this.message,
       quiet: this.quiet,
       globallyMuted: getBrowserAudioSettingsStore().load().muted,
       washArmed: this.washArmed,
@@ -1088,7 +1116,7 @@ export class CrystalariumFullMode {
         holder.add(shelfArt);
       }
     }
-    this.addText(holder, 698, 666, this.message, 13, '#fbe8ba', 450);
+    this.addText(holder, 698, 666, presentation.message, 13, '#fbe8ba', 450);
     this.addText(
       holder,
       173,

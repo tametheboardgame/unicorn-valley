@@ -115,9 +115,6 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
   await page.evaluate(() => {
     const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
     save.world.flags['flag:pip-strange-egg-found'] = true;
-    save.collections.memoryIds = Array.from(
-      new Set([...(save.collections.memoryIds ?? []), 'memory:pip-egg:pending-growth']),
-    );
     const serialised = JSON.stringify(save);
     localStorage.setItem('unicorn-valley.save', serialised);
     localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
@@ -147,22 +144,15 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
   await expect
     .poll(async () =>
       scene(await snapshot(page), 'CottageInteriorScene').objects.some(
-        ({ name }) => name === 'cottage-story:egg-nest:warm',
+        ({ text, visible }) => visible && text?.includes('carved spirals'),
       ),
     )
     .toBe(true);
 
   await page.evaluate(() => {
     const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
-    save.collections.memoryIds = Array.from(
-      new Set([
-        ...(save.collections.memoryIds ?? []).filter(
-          (id: string) => id !== 'memory:pip-egg:pending-growth',
-        ),
-        'memory:pip-egg:stage-cracking',
-        'memory:pip-egg:pending-growth',
-      ]),
-    );
+    save.collections.discoveryIds.push('discovery:hollow-tree-heart-light');
+    save.world.flags['flag:r6-crystal-grotto-glowing'] = true;
     const serialised = JSON.stringify(save);
     localStorage.setItem('unicorn-valley.save', serialised);
     localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
@@ -193,7 +183,7 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
 
   const canvas = await page.locator('canvas').boundingBox();
   if (!canvas) throw new Error('Canvas unavailable');
-  await page.mouse.click(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+  await page.mouse.click(canvas.x + canvas.width / 2, canvas.y + canvas.height * (631 / 720));
   await expect
     .poll(async () => (await snapshot(page)).activeScenes)
     .toEqual(['CottageInteriorScene']);

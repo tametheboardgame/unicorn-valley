@@ -191,12 +191,11 @@ export const questRoutes: readonly QuestRoute[] = [
   {
     id: 'quest:echo-crystal-song',
     evidence:
-      'Chromium verified the sealed door, Echo conversation, melody, notes, chime reward and reload on a fresh quest state. The test positions the player at interactions.',
+      'Chromium verified the sealed door, Echo conversation, first Crystalarium offering, notes, chime reward and reload on a fresh quest state. The test positions the player at interactions.',
     areas: ['Crystal Brook', 'Crystal Grotto'],
-    start:
-      'Talk to Echo to reveal the chamber clue, then play the short opening melody at the door.',
+    start: 'Talk to Echo near the arch, then play Crystalarium and make your first offering.',
     outcome:
-      'The opening melody gets you inside. Play the Low, Bright and Bell notes in order to finish Echo’s song and light the Grotto.',
+      'The offering opens the arch. Find Echo inside, then play the blue, aqua and lavender notes in order to light the Grotto.',
     sources: [
       'src/game/story/CrystalGrottoStoryService.ts',
       'src/game/minigames/crystalarium/CrystalariumWorldOutcome.ts',
@@ -205,13 +204,13 @@ export const questRoutes: readonly QuestRoute[] = [
   {
     id: 'unlock:crystal-grotto',
     evidence:
-      'Chromium verified that completing the world opening melody opens the arch and that the door flag survives reload.',
+      'Chromium verified that making the first adventure offering opens the arch and that the door flag survives reload.',
     title: 'Crystal Grotto door',
     kind: 'unlock',
     areas: ['Crystal Brook', 'Crystal Grotto'],
     start: 'Check the Grotto door after Echo starts the Crystal Song.',
     outcome:
-      'Finish the short Crystalarium opening melody to open the Grotto. Earlier compatible adventure saves can retain access through legacy evidence.',
+      'Make the first Crystalarium offering on the adventure board to open the Grotto. Earlier compatible adventure saves can retain access through legacy evidence.',
     sources: [
       'src/game/world/CrystalBrookDepthWorldManager.ts',
       'src/game/minigames/crystalarium/CrystalariumGrottoGate.ts',
@@ -219,7 +218,8 @@ export const questRoutes: readonly QuestRoute[] = [
     requires: [
       {
         id: 'quest:echo-crystal-song',
-        condition: 'Reach the opening-melody step. The remaining notes are inside.',
+        condition:
+          'Talk to Echo to reveal the offering. Echo and the numbered notes will be inside once it opens.',
       },
     ],
   },

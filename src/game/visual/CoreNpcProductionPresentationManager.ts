@@ -10,6 +10,7 @@ import {
   CoreNpcPresenceService,
   type MarigoldPresenceArea,
   NOVA_CHARACTER_ID,
+  PIP_CHARACTER_ID,
   type NovaPresenceArea,
 } from '../world/CoreNpcPresenceService';
 import { RAINBOW_MEADOW_LAYOUT } from '../world/RainbowMeadowMap';
@@ -103,6 +104,7 @@ export class CoreNpcProductionPresentationManager {
     if (
       !scene ||
       !isPipIntroduced(getBrowserSaveService().load()) ||
+      this.presenceService.resolve(PIP_CHARACTER_ID)?.area !== 'moonflower-glade' ||
       scene.children.getByName('core-npc:pip:world')
     ) {
       return;
