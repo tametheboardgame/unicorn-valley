@@ -770,6 +770,7 @@ export class CrystalariumFullMode {
       state: this.state,
       selected: this.selected,
       message: this.grottoOpened ? GROTTO_OPEN_MESSAGE : this.message,
+      grottoOpened: this.grottoOpened,
       quiet: this.quiet,
       globallyMuted: getBrowserAudioSettingsStore().load().muted,
       washArmed: this.washArmed,
@@ -882,8 +883,14 @@ export class CrystalariumFullMode {
       '#d1e7f5',
       490,
     );
-    this.button(holder, 160, 624, 162, '← Leave & save', 'crystalarium-full-exit', () =>
-      this.leave(),
+    this.button(
+      holder,
+      160,
+      624,
+      162,
+      this.grottoOpened ? 'Back to Brook' : '← Leave & save',
+      'crystalarium-full-exit',
+      () => this.leave(),
     );
     this.button(holder, 330, 624, 144, 'Shelf selected', 'crystalarium-full-shelve', () =>
       this.shelveSelected(),

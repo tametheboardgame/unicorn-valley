@@ -209,7 +209,7 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
       }),
     )
     .toBe(1);
-  await board.locator('[data-crystalarium-action="exit"]').click();
+  await board.getByRole('button', { name: 'Back to the Brook' }).click();
 
   await waitForScene(page, brook);
   await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
