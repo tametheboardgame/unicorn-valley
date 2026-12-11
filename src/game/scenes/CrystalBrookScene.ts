@@ -41,7 +41,6 @@ import {
 } from '../world/CrystalBrookInteractivePresentation';
 import {
   createCrystalBrookDistrictPresentation,
-  createCrystalBrookGrottoPresentation,
   createCrystalBrookReflectionPoolPresentation,
 } from '../world/CrystalBrookDistrictPresentation';
 import { worldDepthForY } from '../world/WorldDepth';
@@ -447,7 +446,6 @@ export class CrystalBrookScene extends Phaser.Scene {
 
     this.createWater();
     createCrystalBrookDistrictPresentation(this);
-    createCrystalBrookGrottoPresentation(this);
     this.createMeadowGorge();
     createCrystalBrookBoundaryPresentation(this);
     this.createIceBridges();

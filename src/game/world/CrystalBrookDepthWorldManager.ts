@@ -24,6 +24,10 @@ import {
   CRYSTAL_BROOK_WATERFALL_MIST,
 } from './CrystalBrookMap';
 import { worldDepthForY } from './WorldDepth';
+import {
+  createCrystalBrookGrottoPresentation,
+  drawGrottoThresholdSeal,
+} from './CrystalGrottoEntranceArt';
 
 interface Point {
   x: number;
@@ -50,6 +54,7 @@ interface BrookDepthState {
   interactions: BrookInteractionRuntime[];
   persistent: Phaser.GameObjects.Container | null;
   entrance: Phaser.GameObjects.Container | null;
+  cliff: Phaser.GameObjects.Graphics;
   signature: string;
 }
 
@@ -166,6 +171,7 @@ export class CrystalBrookDepthWorldManager {
       interactions: [],
       persistent: null,
       entrance: null,
+      cliff: createCrystalBrookGrottoPresentation(scene),
       signature: '',
     };
     state.interactions = INTERACTIONS.map((definition) =>
@@ -369,44 +375,15 @@ export class CrystalBrookDepthWorldManager {
 
   private createGrottoEntrance(scene: Phaser.Scene, open: boolean): Phaser.GameObjects.Container {
     const grotto = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
-    // The permanent rock arch and portal are now painted once by CrystalBrookScene.
-    // This manager owns only the unlock-state glimmer, not duplicate cave geometry.
-    const marker = scene.add
-      .graphics()
-      .setPosition(grotto.x, grotto.y)
-      .setName('brook-depth:crystal-grotto-entrance');
-    marker.fillStyle(open ? 0xd5faff : 0xc7a7e5, open ? 0.78 : 0.36);
-    marker.fillCircle(0, -151, open ? 9 : 5);
-    marker.lineStyle(2, 0xf1e3ff, open ? 0.8 : 0.35);
-    marker.strokeCircle(0, -151, open ? 17 : 12);
-    const portal = scene.add
+    const seal = scene.add
       .graphics()
       .setPosition(grotto.x, grotto.y)
       .setName(open ? 'brook-depth:grotto-open-portal' : 'brook-depth:grotto-sealed-resonance');
-    if (open) {
-      portal.fillStyle(0x072a41).fillRoundedRect(-66, -113, 132, 145, 35);
-      for (let i = 0; i < 4; i += 1) {
-        portal
-          .fillStyle(0x78dfe4, 0.14 + i * 0.1)
-          .fillRoundedRect(-61 + i * 9, -102 + i * 18, 122 - i * 18, 130 - i * 23, 27);
-        portal.fillStyle(0xc5fff3, 0.45).fillEllipse(0, 25 - i * 8, 117 - i * 22, 5);
-      }
-    } else {
-      portal.fillStyle(0x402859).fillRoundedRect(-68, -117, 136, 146, 35);
-      portal.lineStyle(4, 0xe3b9ff, 0.85).strokeRoundedRect(-65, -114, 130, 141, 33);
-      for (let i = 0; i < 5; i += 1) {
-        portal.lineStyle(2, 0xe4baf3, 0.54).lineBetween(-52, -65 + i * 10, 52, -65 + i * 10);
-      }
-      for (const [index, colour] of [0x9dd7ff, 0xa5f5d8, 0xf1beff].entries()) {
-        const x = (index - 1) * 34;
-        const y = -30 - index * 10;
-        portal.fillStyle(colour).fillEllipse(x, y, 16, 11);
-        portal.lineStyle(3, colour).lineBetween(x + 7, y, x + 7, y - 24);
-        portal.lineBetween(x + 7, y - 24, x + 14, y - 18);
-      }
-      portal.fillStyle(0xffd999).fillCircle(0, -88, 7);
-    }
-    return scene.add.container(0, 0, [portal, marker]).setDepth(worldDepthForY(grotto.y, -0.55));
+    drawGrottoThresholdSeal(seal, open);
+    return scene.add
+      .container(0, 0, [seal])
+      .setName('brook-depth:crystal-grotto-entrance')
+      .setDepth(worldDepthForY(grotto.y, -0.55));
   }
 
   private addNurseryRestoration(
@@ -461,6 +438,7 @@ export class CrystalBrookDepthWorldManager {
     }
     this.state.persistent?.destroy(true);
     this.state.entrance?.destroy(true);
+    this.state.cliff.destroy();
     this.state = null;
   }
 }

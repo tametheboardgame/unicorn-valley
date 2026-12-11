@@ -647,6 +647,12 @@ test.describe('forward trail touch controls', () => {
       touchPoints: [duck],
     });
     await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
+    // Inspect the native-menu default while the thumb is still holding Duck.
+    const menuIsAllowed = (element: Element) =>
+      element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+    expect(await control('rider-duck').locator('span').evaluate(menuIsAllowed)).toBe(false);
+    expect(await control('rider-home').evaluate(menuIsAllowed)).toBe(false);
+    expect(await page.locator('canvas').evaluate(menuIsAllowed)).toBe(false);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [duck, right] });
     const riderX = async () => {
       const { scenes } = await getDiagnosticSnapshot(page);

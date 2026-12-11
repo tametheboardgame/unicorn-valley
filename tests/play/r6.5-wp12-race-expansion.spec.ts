@@ -366,12 +366,15 @@ test('the whole cast keeps the same full-size racing frames across side-on cours
     }
     const snapshot = await sceneSnapshot(page, 'RaceScene');
     expectFullSize(snapshot, 4, name);
-    if (name === 'Shoreline Surge' || name === 'Star Dunes Dash') {
+    if (!surf) {
       const track = snapshot.objects.find(({ name }) => name === 'race-land-track');
-      expect(track?.displayHeight).toBe(138);
+      if (!track) throw new Error(`Missing land track for ${name}`);
+      expect(track.displayHeight).toBe(138);
       for (const { id } of RAINBOW_RUN_NPC_RACERS) {
         const shadow = snapshot.objects.find(({ name }) => name === `race-ground-shadow:${id}`);
-        expect(shadow?.visible).toBe(true);
+        expect(shadow?.visible, `${name} / ${id}`).toBe(true);
+        expect(shadow?.y, `${name} / ${id}`).toBeGreaterThan(track.y - 69);
+        expect(shadow?.y, `${name} / ${id}`).toBeLessThan(track.y + 69);
       }
     }
   }
