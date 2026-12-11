@@ -1,6 +1,19 @@
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { TraversalMapDefinition } from './MapTraversal';
 
+export const CRYSTALARIUM_TABLE = {
+  id: 'grotto-crystalarium-table',
+  x: 1090,
+  y: 215,
+  width: 188,
+  height: 104,
+} as const;
+
+export const CRYSTALARIUM_TABLE_APPROACH = {
+  x: CRYSTALARIUM_TABLE.x,
+  y: CRYSTALARIUM_TABLE.y + CRYSTALARIUM_TABLE.height / 2 + 55,
+} as const;
+
 export const CRYSTAL_GROTTO_MAP = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
@@ -12,6 +25,7 @@ export const CRYSTAL_GROTTO_MAP = {
     { id: 'grotto-bright-crystal', x: 650, y: 245, width: 76, height: 175 },
     { id: 'grotto-bell-crystal', x: 955, y: 390, width: 70, height: 135 },
     { id: 'grotto-pool', x: 640, y: 470, width: 610, height: 120 },
+    CRYSTALARIUM_TABLE,
   ],
 } satisfies TraversalMapDefinition;
 

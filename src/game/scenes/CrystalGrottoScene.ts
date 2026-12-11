@@ -15,18 +15,25 @@ import { getValleyLightsEggClue } from '../story/PipEggArc';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { createNotificationLabel } from '../ui/NotificationTheme';
 import { crystalShard } from '../world/CrystalBrookDistrictPresentation';
-import { drawCrystalGrottoChamber, drawResonancePlinth } from '../world/CrystalGrottoArt';
+import {
+  drawCrystalariumTable,
+  drawCrystalGrottoChamber,
+  drawResonancePlinth,
+} from '../world/CrystalGrottoArt';
 import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
   setCrystalBrookPlayerSpawn,
 } from '../world/CrystalBrookMap';
-import { CRYSTAL_GROTTO_MAP } from '../world/MicroLocationTraversalMaps';
+import {
+  CRYSTAL_GROTTO_MAP,
+  CRYSTALARIUM_TABLE,
+  CRYSTALARIUM_TABLE_APPROACH,
+} from '../world/MicroLocationTraversalMaps';
 import { InteractiveMicroLocationScene } from './InteractiveMicroLocationScene';
 
 const PLAYER_TEXTURE_KEY = 'player-unicorn-crystal-grotto';
 const BROOK_RETURN = CRYSTAL_BROOK_GROTTO_THRESHOLD.returnPosition;
 const ECHO_POSITION = { x: 427, y: 570 } as const;
-const CRYSTALARIUM_ALTAR = { x: 1090, y: 190 } as const;
 const NOTE_INTERACTIONS = [
   {
     id: 'interaction:grotto-note-low',
@@ -94,10 +101,13 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       },
       {
         id: 'interaction:grotto-crystalarium-altar',
-        label: 'Crystalarium Altar',
+        label: 'Crystalarium Table',
         actionLabel: 'Play Crystalarium',
-        position: CRYSTALARIUM_ALTAR,
-        interactionRadius: 110,
+        actionKind: 'start',
+        position: CRYSTALARIUM_TABLE,
+        approachPosition: CRYSTALARIUM_TABLE_APPROACH,
+        directArea: { width: CRYSTALARIUM_TABLE.width, height: CRYSTALARIUM_TABLE.height },
+        interactionRadius: 125,
         priority: 35,
         result: { type: 'message', title: 'Crystalarium', message: '' },
       },
@@ -306,22 +316,20 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       this.noteBeacons.set(note, beacon);
       createNotificationLabel(this, x, y + 23, label).setDepth(3);
     });
-    const altar = this.add.container(CRYSTALARIUM_ALTAR.x, CRYSTALARIUM_ALTAR.y).setDepth(18);
-    altar.setName('crystal-grotto:crystalarium-altar');
-    const altarArt = this.add.graphics();
-    drawResonancePlinth(altarArt, 105, 0xacd6d1);
-    altarArt.fillStyle(0x514c65).fillRoundedRect(-43, -44, 86, 48, 12);
-    altarArt.fillStyle(0xa28981).fillEllipse(0, -43, 101, 35);
-    altarArt.lineStyle(3, 0xe1bb83).strokeEllipse(0, -43, 88, 25);
-    const altarPalette = { face: 0x8dbfd1, light: 0xe3fcf3, shadow: 0x596b9c, glimmer: 0xbbafd5 };
-    for (const [x, width, height] of [
-      [-24, 22, 34],
-      [0, 31, 56],
-      [25, 21, 38],
-    ]) {
-      crystalShard(altarArt, x, -43, width, height, x * 0.15, altarPalette);
-    }
-    altar.add([altarArt, createNotificationLabel(this, 0, 28, 'Play Crystalarium')]);
+    const table = this.add
+      .graphics({
+        x: CRYSTALARIUM_TABLE.x,
+        y: CRYSTALARIUM_TABLE.y,
+      })
+      .setName('crystal-grotto:crystalarium-altar')
+      .setDepth(18);
+    drawCrystalariumTable(table);
+    createNotificationLabel(
+      this,
+      table.x,
+      table.y - CRYSTALARIUM_TABLE.height / 2 - 18,
+      'Crystalarium',
+    ).setDepth(18);
     this.completedGlow = this.add.graphics().setName('crystal-grotto:completed-glow');
     for (const note of NOTE_INTERACTIONS) {
       this.completedGlow

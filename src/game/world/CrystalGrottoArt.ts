@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { FULL_COLUMNS, FULL_ROWS } from '../minigames/crystalarium/CrystalariumFullRules';
 import { crystalShard } from './CrystalBrookDistrictPresentation';
+import { CRYSTALARIUM_TABLE } from './MicroLocationTraversalMaps';
 
 type Point = readonly [number, number];
 
@@ -338,4 +340,83 @@ export function drawResonancePlinth(
   ]);
   art.lineStyle(2, 0xf2d6a0, 0.7).strokeEllipse(0, 1, radius * 1.58, 19);
   art.fillStyle(colour, 0.36).fillEllipse(0, -2, radius * 1.4, 21);
+}
+
+export function drawCrystalariumTable(art: Phaser.GameObjects.Graphics): void {
+  const halfWidth = CRYSTALARIUM_TABLE.width / 2;
+  const back = -CRYSTALARIUM_TABLE.height / 2;
+  const front = CRYSTALARIUM_TABLE.height / 2;
+  const brass = 0xd7b76f;
+
+  art.fillStyle(0x222335, 0.5).fillEllipse(0, front - 4, 201, 24);
+  art.fillStyle(0x353746).fillRoundedRect(-76, 18, 152, front - 18, 8);
+  art.fillStyle(0x706477).fillRoundedRect(-71, 26, 142, front - 31, 6);
+  art.fillStyle(0x4c475f).fillRoundedRect(-50, 29, 100, 15, 6);
+
+  // The visible tabletop widens towards the player. Every socket follows its plane.
+  const lip = 25;
+  const project = (x: number, y: number): Point => [
+    x * (0.86 + (0.14 * (y - back)) / (lip - back)),
+    y,
+  ];
+  const slab = (left: number, top: number, right: number, bottom: number): Point[] => [
+    project(left, top),
+    project(right, top),
+    project(right, bottom),
+    project(left, bottom),
+  ];
+  contour(art, 0x554b63, [
+    [-halfWidth, lip],
+    [halfWidth, lip],
+    [89, 37],
+    [-89, 37],
+  ]);
+  contour(art, brass, slab(-halfWidth, back, halfWidth, lip));
+  contour(art, 0x183752, slab(-91, back + 3, 91, lip - 3));
+  contour(art, 0x285271, slab(-86, back + 8, 43, lip - 6));
+  contour(art, 0x102a45, slab(48, back + 8, 86, lip - 6));
+  art.lineStyle(1.5, brass, 0.8).lineBetween(45, back + 9, 46, lip - 7);
+
+  const gridLeft = -83;
+  const gridTop = back + 10;
+  const cellWidth = 18;
+  const cellHeight = 10;
+  for (let row = 0; row < FULL_ROWS; row += 1) {
+    for (let column = 0; column < FULL_COLUMNS; column += 1) {
+      const x = gridLeft + column * cellWidth;
+      const y = gridTop + row * cellHeight;
+      contour(art, 0x59819b, slab(x, y, x + 16, y + 8.5));
+      contour(art, 0x112b45, slab(x + 1, y + 1, x + 15, y + 7.5));
+    }
+  }
+
+  const blue = { face: 0x5cd7ff, light: 0xe5fbff, shadow: 0x247bb8, glimmer: 0x63a9f0 };
+  const green = { face: 0x7ce2a3, light: 0xe2ffd5, shadow: 0x318762, glimmer: 0x85cb7b };
+  const violet = { face: 0xc789f3, light: 0xf6d7ff, shadow: 0x7845a0, glimmer: 0xa17adb };
+  const pieces = [
+    { column: 1, row: 1, palette: blue },
+    { column: 2, row: 1, palette: blue },
+    { column: 4, row: 3, palette: green },
+    { column: 3, row: 4, palette: violet },
+  ];
+  for (const { column, row, palette } of pieces) {
+    const [x, y] = project(gridLeft + column * cellWidth + 8, gridTop + row * cellHeight + 7);
+    art.fillStyle(palette.face, 0.27).fillEllipse(x, y - 1, 15, 8);
+    crystalShard(art, x, y, 9, 14, 1, palette);
+  }
+  for (const [index, palette] of [blue, green, violet].entries()) {
+    const [x, y] = project(65, back + 18 + index * 22);
+    art.fillStyle(0x345570).fillEllipse(x, y, 29, 15);
+    art.lineStyle(1.5, brass).strokeEllipse(x, y, 24, 12);
+    art.fillStyle(palette.face, 0.38).fillEllipse(x, y - 2, 19, 7);
+    crystalShard(art, x - 6, y - 1, 6, 11, -2, palette);
+    crystalShard(art, x + 4, y - 1, 11, 18, 1, palette);
+  }
+  art.lineStyle(1.5, 0xe2c78c, 0.63).lineBetween(-80, 32, 80, 32);
+  contour(art, 0xe2c78c, [
+    [0, 32],
+    [6, 39],
+    [0, 46],
+    [-6, 39],
+  ]);
 }

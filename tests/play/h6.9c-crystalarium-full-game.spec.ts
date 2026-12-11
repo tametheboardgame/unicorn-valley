@@ -7,6 +7,11 @@ import {
 import { readCrystalariumPotion } from '../../src/game/minigames/crystalarium/CrystalariumPotionRules';
 import { CRYSTAL_BROOK_CRYSTALARIUM_NURSERY } from '../../src/game/world/CrystalBrookMap';
 import {
+  CRYSTAL_GROTTO_MAP,
+  CRYSTALARIUM_TABLE,
+  CRYSTALARIUM_TABLE_APPROACH,
+} from '../../src/game/world/MicroLocationTraversalMaps';
+import {
   clickNamedObject,
   dragNamedObjectTo,
   getDiagnosticSnapshot,
@@ -518,7 +523,7 @@ test('H6.9C Crystal Brook nursery saves world progress and returns without reope
   await waitForScene(page, 'CrystalBrookScene');
 });
 
-test('H6.9C6 Crystal Grotto altar launches and returns to the cave, keeping adventure saves', async ({
+test('H6.9C6 Crystal Grotto table blocks movement and launches and saves the game', async ({
   page,
 }) => {
   await page.addInitScript(({ key, save }) => localStorage.setItem(key, JSON.stringify(save)), {
@@ -536,7 +541,22 @@ test('H6.9C6 Crystal Grotto altar launches and returns to the cave, keeping adve
   });
   await waitForScene(page, 'CrystalGrottoScene');
   await waitForNamedObject(page, 'CrystalGrottoScene', 'crystal-grotto:crystalarium-altar');
-  await setArcadeSpritePosition(page, 'CrystalGrottoScene', 'world-player-unicorn', 1090, 205);
+  const grotto = 'CrystalGrottoScene';
+  const playerName = 'world-player-unicorn';
+  const tableEdge = CRYSTALARIUM_TABLE.y + CRYSTALARIUM_TABLE.height / 2;
+  const tableApproach = CRYSTALARIUM_TABLE_APPROACH;
+  const readPlayerTop = async () =>
+    (await getDiagnosticSnapshot(page)).scenes
+      .find((scene) => scene.key === grotto)
+      ?.objects.find((object) => object.name === playerName)?.bodyY;
+  await setArcadeSpritePosition(page, grotto, playerName, tableApproach.x, tableApproach.y);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await expect.poll(readPlayerTop).toBeCloseTo(tableEdge, 0);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  expect(await readPlayerTop()).toBeCloseTo(tableEdge, 0);
   await expect
     .poll(async () => {
       const snapshot = await getDiagnosticSnapshot(page);
@@ -544,13 +564,19 @@ test('H6.9C6 Crystal Grotto altar launches and returns to the cave, keeping adve
         .find((scene) => scene.key === 'CrystalGrottoScene')
         ?.objects.find((o) => o.name === 'exploration-tablet-hint' && o.visible)?.text;
     })
-    .toBe('Crystalarium Altar');
+    .toBe('Crystalarium Table');
   // This scenario verifies world save/return, not the novice lesson; first-time
   // world guidance is checked independently and cannot be bypassed in production.
   await page.evaluate(() =>
     localStorage.setItem('unicorn-valley:crystalarium:guide:world:v1', 'seen'),
   );
-  await page.keyboard.press('KeyE');
+  const spawn = CRYSTAL_GROTTO_MAP.playerSpawn;
+  await setArcadeSpritePosition(page, grotto, playerName, spawn.x, spawn.y);
+  await clickNamedObject(
+    page,
+    grotto,
+    'interaction-direct-zone:interaction:grotto-crystalarium-altar',
+  );
   await waitForNamedObject(page, SCENE, 'crystalarium-full-cell:0');
   await clickNamedObject(page, SCENE, 'crystalarium-full-cell:0');
   await clickNamedObject(page, SCENE, 'crystalarium-full-cell:1');
