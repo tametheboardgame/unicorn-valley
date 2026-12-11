@@ -1365,12 +1365,12 @@ test.describe('Championship Village first rooms', () => {
       await waitForNamedObject(page, venue, 'world-player-unicorn');
       await expect.poll(async () => (await player())?.x).toBeCloseTo(welcome.outside.x);
 
-      // Approach from the station-side checkpoint so the clubhouse is already in view.
-      // This avoids timing the camera's pan from the west to the east side after a warp.
-      await page.reload();
-      await resume();
+      // Use the normal exterior spawn to stage the touch entry at the opposite door.
+      // A long diagnostic warp across the village would also move the camera.
       const club = GRAND_FINAL_ROOMS.clubhouse;
-      await movePlayer(page, venue, club.entrance.x, club.entrance.y + 105);
+      await startDiagnosticScene(page, venue, { fromRoom: 'clubhouse' });
+      await expect.poll(async () => (await player())?.x).toBeCloseTo(club.outside.x);
+      await expect.poll(async () => (await player())?.y).toBeCloseTo(club.outside.y);
       await tapGrandFinalWorld(page, venue, club.entrance);
       await waitForNamedObject(page, room, 'grand-final-room:clubhouse');
       await tapGrandFinalWorld(page, room, GRAND_FINAL_ROOM_RESIDENT);
