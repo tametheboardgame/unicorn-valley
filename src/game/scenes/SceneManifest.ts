@@ -1,8 +1,9 @@
 import type Phaser from 'phaser';
 import type { SceneCategory, SceneLoadBoundary } from './SceneCompositionContract';
 import type { SceneKey } from './SceneKeys';
-export { isSceneKey } from './SceneKeys';
+
 export type { SceneKey } from './SceneKeys';
+export { isSceneKey } from './SceneKeys';
 
 export type SceneConstructor = new () => Phaser.Scene;
 export type SceneRegistrationOwner = 'game-config' | 'bootstrap' | 'feature';
@@ -217,6 +218,13 @@ export const SCENE_MANIFEST = [
     'on-demand',
     'feature',
     async () => (await import('./StarlightArcadeScene')).CloudClawScene,
+  ),
+  runtime(
+    'PierPuckScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).PierPuckScene,
   ),
   runtime(
     'GrandFinalExpressScene',

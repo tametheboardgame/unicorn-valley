@@ -35,6 +35,7 @@ import { WalkableInteriorRuntime } from './WalkableInteriorRuntime';
 
 export { CloudClawScene } from '../activities/CloudClawScene';
 export { PearlPitchScene } from '../activities/PearlPitchScene';
+export { PierPuckScene } from '../activities/PierPuckScene';
 export { StarlightReelsScene } from '../activities/StarlightReelsScene';
 
 export const STARLIGHT_ARCADE_CONTRACT = defineSceneContract({
@@ -187,7 +188,11 @@ export class StarlightArcadeScene extends Phaser.Scene {
         approachPosition: cabinet.approach,
         interactionRadius: 68,
         priority: 24,
-        directArea: { width: cabinet.display.width + 8, height: 191, offsetY: -136 },
+        directArea: {
+          width: cabinet.display.width + 8,
+          height: Math.max(166, cabinet.display.height + 29),
+          offsetY: cabinet.display.y - cabinet.approach.y + 4,
+        },
         result: { type: 'callback' as const, activate: () => void this.play(cabinet.id) },
       })),
       {

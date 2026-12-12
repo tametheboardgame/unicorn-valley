@@ -1,10 +1,10 @@
 import { BROOK_BRIDGE_RUN_RACE_ID, GROTTO_GLOW_SPRINT_RACE_ID } from '../../content/r5RaceIds';
 import {
+  BEACH_ADDITIONAL_RACE_EVENTS,
   GLOWFERN_SPRINT_RACE_ID,
   GRAND_FINAL_RACE_ID,
   MOSSY_HOLLOW_DASH_RACE_ID,
   RIDER_TRAIL_EVENTS,
-  BEACH_ADDITIONAL_RACE_EVENTS,
 } from '../../content/r65RaceExpansion';
 import type { SceneKey } from '../scenes/SceneManifest';
 
@@ -18,6 +18,7 @@ export const MINI_GAME_IDS = {
   pearlPitch: 'pearl-pitch',
   starlightReels: 'starlight-reels',
   cloudClaw: 'cloud-claw',
+  pierPuck: 'pier-puck',
   coralBeachcombing: 'coral-beachcombing',
   crystalarium: 'crystalarium',
 } as const;
@@ -227,6 +228,18 @@ export const MINI_GAME_CATALOGUE = [
     description: 'Aim the claw and scoop up soft toys in three grabs.',
     group: 'other',
     order: 77,
+    variants: [],
+    justGames: { visible: true, availability: 'always' },
+    world: { placement: 'placed' },
+    sandbox: { sideEffects: 'none' },
+  },
+  {
+    id: MINI_GAME_IDS.pierPuck,
+    sceneKey: 'PierPuckScene',
+    title: 'Pier Puck',
+    description: 'Slide your mallet, bank the puck off the rails and score three goals.',
+    group: 'sport',
+    order: 78,
     variants: [],
     justGames: { visible: true, availability: 'always' },
     world: { placement: 'placed' },

@@ -193,6 +193,12 @@ export const STARLIGHT_REELS_CABINET = {
   display: { x: 2080, y: 675, width: 202, height: 162 },
   approach: { x: 2080, y: 815 },
 } as const;
+export const PIER_PUCK_CABINET = {
+  id: 'pier-puck',
+  title: 'Pier Puck',
+  display: { x: 2056, y: 1082, width: 284, height: 114 },
+  approach: { x: 2056, y: 1200 },
+} as const;
 export const STARLIGHT_PRIZE_COUNTER = {
   id: 'prize-counter',
   title: 'Prize Counter',
@@ -212,7 +218,7 @@ export const STARLIGHT_ARCADE_VISITORS = [
     id: 'resident:sandy',
     x: 2320,
     y: 1059,
-    line: 'I am sketching a game with a puck that can bounce off both walls.',
+    line: 'Try bouncing your puck off the side rail to get around the Harbour Keeper!',
   },
 ] as const;
 export const STARLIGHT_ARCADE_BENCHES = [
@@ -241,7 +247,6 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
     width: 206,
     height: 97,
   },
-  { id: 'pier-puck', name: 'Pier Puck', kind: 'hockey', x: 2056, y: 1082, width: 284, height: 114 },
   {
     id: 'tidepool-billiards',
     name: 'Tidepool Billiards',
@@ -257,6 +262,7 @@ export const STARLIGHT_ARCADE_CABINETS = [
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
   STARLIGHT_REELS_CABINET,
+  PIER_PUCK_CABINET,
 ] as const;
 
 const OUTER_WALLS: CollisionRectangle[] = [

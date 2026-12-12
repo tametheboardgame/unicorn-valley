@@ -40,6 +40,7 @@ import {
 import {
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
+  PIER_PUCK_CABINET,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_GOLF_HOLES,
@@ -1494,6 +1495,93 @@ test.describe('Starlight Arcade touch play', () => {
     await page.getByRole('button', { name: 'Bag', exact: true }).tap();
     const balance = await visibleObject(page, 'InventoryScene', 'bag-arcade-ticket-balance');
     expect(balance?.text).toBe('1,000 arcade tickets');
+  });
+
+  test('drags the Pier Puck mallet and reopens the paid match on the same receipt', async ({
+    page,
+  }) => {
+    test.setTimeout(65_000);
+    const arcade = 'StarlightArcadeScene';
+    const game = 'PierPuckScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Pier Puck player';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 1;
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    const readSave = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    await movePlayer(page, arcade, 1620, 1155);
+    await tapArcadePoint(page, PIER_PUCK_CABINET.display);
+    expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe(
+      'Start · 1 sparkle',
+    );
+    const before = await readSave();
+    expect(before.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
+    const canvas = await page.locator('#game-container canvas').boundingBox();
+    if (!canvas) throw new Error('Missing Pier Puck canvas');
+    const point = (x: number, y: number) => ({
+      x: canvas.x + (x * canvas.width) / 1280,
+      y: canvas.y + (y * canvas.height) / 720,
+    });
+    const tap = (x: number, y: number) => {
+      const position = point(x, y);
+      return page.touchscreen.tap(position.x, position.y);
+    };
+    await tap(640, 658);
+    await expect
+      .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text)
+      .toBe('Pause');
+    const paid = await readSave();
+    expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
+    expect(paid.activities.starlightArcade.rounds['pier-puck']).toEqual({ id: 1, settled: false });
+
+    const touch = await page.context().newCDPSession(page);
+    try {
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [point(640, 500)],
+      });
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [point(850, 400)],
+      });
+      await expect
+        .poll(async () => (await visibleObject(page, game, 'pier-puck-player'))?.x)
+        .toBeGreaterThan(800);
+    } finally {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await touch.detach();
+    }
+    await tap(640, 658);
+    await expect
+      .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text)
+      .toBe('Paused');
+    await tap(1122, 59);
+    await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    await tapArcadePoint(page, PIER_PUCK_CABINET.display);
+    expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe('Resume round');
+    await tap(640, 658);
+    expect(await readSave()).toEqual(paid);
+    await tap(870, 523);
+    await expect
+      .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text, {
+        timeout: 15_000,
+      })
+      .toBe('Play again');
+    expect((await visibleObject(page, game, 'pier-puck-keeper-score'))?.text).toBe('3 / 3');
+    const settled = await readSave();
+    expect(settled.activities.starlightArcade.rounds['pier-puck']).toEqual({
+      id: 1,
+      settled: true,
+    });
+    expect(settled.activities.starlightArcade.tickets).toBe(0);
+    await tap(1122, 59);
+    await waitForNamedObject(page, arcade, 'world-player-unicorn');
   });
 
   test('plays all three paid cabinets, talks to Starling and redeems a daily prize', async ({

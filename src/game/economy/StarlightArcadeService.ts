@@ -3,6 +3,7 @@ import { getDailyArcadePrizes } from '../../content/starlightArcadePrizes';
 import { CLAW_TRIES } from '../minigames/CloudClawRules';
 import type { MiniGameSession } from '../minigames/MiniGameSession';
 import { PEARLS_PER_ROUND } from '../minigames/PearlPitchRules';
+import { PIER_PUCK_MAX_TICKETS } from '../minigames/PierPuckRules';
 import { MAX_REEL_SCORE } from '../minigames/StarlightReelsRules';
 import type { SaveService } from '../save/SaveService';
 import type { SaveGame, StarlightArcadeProgress } from '../save/saveSchema';
@@ -15,6 +16,7 @@ const MAX_TICKETS = {
   'pearl-pitch': PEARLS_PER_ROUND * 2,
   'starlight-reels': MAX_REEL_SCORE,
   'cloud-claw': CLAW_TRIES * 2,
+  'pier-puck': PIER_PUCK_MAX_TICKETS,
 };
 
 function isArcadeGame(gameId: string): gameId is CabinetId {
