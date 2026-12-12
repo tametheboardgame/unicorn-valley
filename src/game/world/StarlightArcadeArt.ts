@@ -2,18 +2,24 @@ import type Phaser from 'phaser';
 import { createUiText } from '../ui/UiPrimitives';
 import { ARCADE_ROUND_PRICE } from '../economy/StarlightArcadeService';
 import {
+  arcadeBayEntrance,
+  arcadeBayWalls,
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
+  STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_BENCHES,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_GAME_BAYS,
+  STARLIGHT_ARCADE_GOLF_SIGN,
   STARLIGHT_ARCADE_MAP,
   STARLIGHT_ARCADE_PASSAGES,
+  STARLIGHT_ARCADE_UPPER_MAP,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINET,
   STARLIGHT_GOLF_HOLES,
   type ArcadeFloor,
 } from './StarlightArcadeMap';
+import type { CollisionRectangle } from './MapTraversal';
 import { worldDepthForY } from './WorldDepth';
 
 const INK = 0x423351;
@@ -21,48 +27,13 @@ const GOLD = 0xffdb99;
 
 export function createStarlightArcadeArt(scene: Phaser.Scene): Phaser.GameObjects.Text {
   const art = scene.add.graphics().setName('starlight-arcade-interior').setDepth(0);
-  const { width, height } = STARLIGHT_ARCADE_MAP;
-  art.fillStyle(0x27213b).fillRect(0, 0, width, height);
-  art.fillStyle(0x3f355b).fillRoundedRect(55, 54, 1790, 950, 48);
-  art.fillStyle(0xe1bb98).fillRect(102, 186, 1696, 766);
-  for (let row = 0; row < 20; row++) {
-    const y = 186 + row * 38;
-    art.fillStyle(row % 2 ? 0xf2cfaa : 0xeac09e).fillRect(102, y, 1696, 37);
-    art.lineStyle(2, 0xb4808b, 0.33).lineBetween(102, y, 1798, y);
-    for (let x = row % 2 ? 154 : 225; x < 1780; x += 150) art.lineBetween(x, y, x, y + 37);
-  }
-
-  art.fillStyle(0x5e497e).fillRoundedRect(94, 69, 1712, 136, 30);
-  art.fillStyle(0x7a5c93).fillRect(104, 98, 1692, 95);
-  art.fillStyle(GOLD).fillRect(102, 199, 1696, 4);
-  art.fillStyle(INK).fillRoundedRect(700, 100, 500, 81, 23);
-  art.lineStyle(3, GOLD).strokeRoundedRect(707, 107, 486, 67, 19);
-  label(scene, 950, 140, 'Starlight Arcade', 42, '#fff1ca');
-  for (const x of [240, 521, 1379, 1660]) {
-    art.fillStyle(INK).fillRoundedRect(x - 87, 102, 174, 75, 26);
-    art.fillStyle(0x809fbe).fillRoundedRect(x - 79, 108, 158, 62, 23);
-    art.fillStyle(0xb2d7d1).fillEllipse(x, 152, 151, 24);
-    sparkle(art, x - 26, 131, 11, 0xffe4ae);
-    sparkle(art, x + 34, 133, 6, 0xffe4ae);
-  }
-
-  art.fillStyle(0x69658c).fillRoundedRect(245, 354, 523, 265, 34);
-  art.fillStyle(0x426479).fillRoundedRect(1180, 354, 506, 265, 34);
-  art.lineStyle(3, 0xf8d797, 0.78).strokeRoundedRect(254, 363, 505, 247, 28);
-  art.strokeRoundedRect(1189, 363, 488, 247, 28);
-  art.fillStyle(0x527d91).fillRoundedRect(807, 525, 286, 411, 76);
-  art.lineStyle(4, GOLD).strokeRoundedRect(819, 537, 262, 387, 63);
-  for (const [x, y, size] of [
-    [950, 692, 32],
-    [888, 724, 13],
-    [1012, 651, 13],
-  ]) {
-    sparkle(art, x, y, size, 0xf8deb0);
-  }
+  drawFloorShell(scene, art, 'ground');
   const counterSign = STARLIGHT_PRIZE_COUNTER.sign;
   sign(scene, art, counterSign.x, counterSign.y, 218, '↑ Prize Counter');
-  sign(scene, art, 506, 325, 232, 'Skill Cabinets');
-  sign(scene, art, 1296, 325, 206, 'Reel Gallery');
+  const golfSign = STARLIGHT_ARCADE_GOLF_SIGN;
+  sign(scene, art, golfSign.x, golfSign.y, 218, '↑ Mini Golf');
+  sign(scene, art, 1114, 1350, 192, '← Skill Alley');
+  sign(scene, art, 1606, 1350, 200, 'Table Games →');
   for (const { x, y, width: benchWidth, height: benchHeight } of STARLIGHT_ARCADE_BENCHES) {
     art.fillStyle(INK).fillRoundedRect(x - benchWidth / 2, y - 36, benchWidth, benchHeight, 23);
     art
@@ -70,14 +41,10 @@ export function createStarlightArcadeArt(scene: Phaser.Scene): Phaser.GameObject
       .fillRoundedRect(x - benchWidth / 2 + 8, y - 27, benchWidth - 16, 43, 18);
     art.fillStyle(GOLD).fillRoundedRect(x - benchWidth / 2 + 14, y + 16, benchWidth - 28, 8, 4);
   }
-  for (const { x, y, width: w, height: h, id } of STARLIGHT_ARCADE_MAP.colliders) {
-    if (id.endsWith('counter-wall')) {
-      art.fillStyle(0x644d72).fillRoundedRect(x - w / 2, y - h / 2, w, h, 13);
-      art.lineStyle(3, GOLD).lineBetween(x, y - h / 2 + 15, x, y + h / 2 - 12);
-    }
-    if (id.startsWith('front-')) {
-      art.fillStyle(0x574269).fillRoundedRect(x - w / 2, y - h / 2, w, h, 12);
-    }
+  for (const partition of STARLIGHT_ARCADE_MAP.colliders.filter(({ id }) =>
+    id.endsWith('counter-wall'),
+  )) {
+    drawPartition(scene, partition, 0x6e567a);
   }
   const exit = STARLIGHT_ARCADE_EXIT;
   sign(scene, art, exit.x, exit.y, 132, 'Exit ↓');
@@ -87,9 +54,87 @@ export function createStarlightArcadeArt(scene: Phaser.Scene): Phaser.GameObject
   drawPrizeCounter(scene);
   drawGameBays(scene);
   drawPassages(scene, art, 'ground');
-  art.fillStyle(0x534267).fillRoundedRect(840, 411, 220, 36, 14);
-  art.lineStyle(2, GOLD, 0.8).strokeRoundedRect(844, 414, 212, 30, 11);
-  return label(scene, 950, 429, '', 18, '#fff1ca').setName('starlight-arcade-tickets');
+  const { x, y } = STARLIGHT_PRIZE_COUNTER.approach;
+  art.fillStyle(0x534267).fillRoundedRect(x - 110, y - 55, 220, 36, 14);
+  art.lineStyle(2, GOLD, 0.8).strokeRoundedRect(x - 106, y - 52, 212, 30, 11);
+  return label(scene, x, y - 37, '', 18, '#fff1ca').setName('starlight-arcade-tickets');
+}
+
+function drawFloorShell(
+  scene: Phaser.Scene,
+  art: Phaser.GameObjects.Graphics,
+  floor: ArcadeFloor,
+): void {
+  const upper = floor === 'upper';
+  const { width, height, colliders } = upper ? STARLIGHT_ARCADE_UPPER_MAP : STARLIGHT_ARCADE_MAP;
+  const middle = width / 2;
+  const floorBottom = height - 68;
+  art.fillStyle(0x292542).fillRect(0, 0, width, height);
+  art.fillStyle(0x514361).fillRoundedRect(56, 55, width - 112, height - 100, 44);
+  art.fillStyle(0xe4bf9e).fillRect(103, 181, width - 206, floorBottom - 181);
+  for (let row = 0, y = 181; y < floorBottom; y += 54, row++) {
+    art
+      .fillStyle(row % 2 ? 0xf2ceb0 : 0xe9c0a4)
+      .fillRect(103, y, width - 206, Math.min(52, floorBottom - y));
+    art.lineStyle(2, 0xb58087, 0.32).lineBetween(103, y, width - 103, y);
+    for (let x = row % 2 ? 178 : 290; x < width - 110; x += 226) {
+      art.lineBetween(x, y, x, Math.min(y + 52, floorBottom));
+    }
+  }
+
+  art.fillStyle(upper ? 0x594c79 : 0x685487).fillRoundedRect(94, 69, width - 188, 128, 30);
+  art.fillStyle(0x866e9d).fillRect(104, 95, width - 208, 91);
+  art.fillStyle(GOLD).fillRect(103, 190, width - 206, 4);
+  for (const x of [312, 767, width - 767, width - 312]) {
+    art.fillStyle(INK).fillRoundedRect(x - 111, 94, 222, 80, 26);
+    art.fillStyle(0x7797b2).fillRoundedRect(x - 104, 101, 208, 64, 23);
+    art.fillStyle(0xa7c7c8).fillEllipse(x, 148, 197, 26);
+    sparkle(art, x - 37, 128, 11, 0xffe4ae);
+    sparkle(art, x + 42, 127, 7, 0xffe4ae);
+  }
+  sign(scene, art, middle, 127, 413, upper ? 'Moonbeam Mini Golf' : 'Starlight Arcade');
+  art
+    .fillStyle(upper ? 0x7a7ba1 : 0x547d91)
+    .fillRoundedRect(middle - 236, 520, 472, floorBottom - 548, 68);
+  art.lineStyle(4, GOLD, 0.86).strokeRoundedRect(middle - 224, 533, 448, floorBottom - 574, 58);
+  for (let y = 600; y < floorBottom - 60; y += 155) {
+    sparkle(art, middle, y, 13, 0xffe0a9);
+    sparkle(art, middle - 61, y + 24, 6, 0xffe0a9);
+    sparkle(art, middle + 65, y - 21, 6, 0xffe0a9);
+  }
+
+  for (const bay of STARLIGHT_ARCADE_BAYS[floor]) {
+    const { x, y, width: bayWidth, height: bayHeight, colour } = bay;
+    art.fillStyle(colour).fillRoundedRect(x, y, bayWidth, bayHeight, 24);
+    art
+      .lineStyle(3, GOLD, 0.67)
+      .strokeRoundedRect(x + 23, y + 24, bayWidth - 46, bayHeight - 48, 16);
+    const entrance = arcadeBayEntrance(bay);
+    const entranceOffset = bay.opensTo === 'east' ? -21 : 21;
+    art.fillStyle(colour).fillRoundedRect(entrance.x - 44, entrance.y - 46, 88, 92, 15);
+    sparkle(art, entrance.x + entranceOffset, entrance.y - 24, 9, GOLD);
+    sparkle(art, entrance.x + entranceOffset, entrance.y + 24, 9, GOLD);
+    sign(scene, art, x + bayWidth / 2, y + 43, 282, bay.title).setName(
+      `starlight-arcade-section:${bay.id}`,
+    );
+    for (const segment of arcadeBayWalls(bay)) drawPartition(scene, segment, colour);
+  }
+  for (const wall of colliders.filter(
+    ({ id }) => id.startsWith('front-') || id === 'left-wall' || id === 'right-wall',
+  )) {
+    drawPartition(scene, wall, 0x5f4d72);
+  }
+}
+
+function drawPartition(scene: Phaser.Scene, wall: CollisionRectangle, colour: number): void {
+  const { x, y, width, height } = wall;
+  const w = width / 2;
+  const h = height / 2;
+  const shape = scene.add.graphics({ x, y }).setDepth(worldDepthForY(y + h, 0.14));
+  shape.fillStyle(INK, 0.24).fillRoundedRect(-w, -h + 8, width + 5, height + 4, 9);
+  shape.fillStyle(INK).fillRoundedRect(-w, -h, width, height, 9);
+  shape.fillStyle(colour).fillRoundedRect(-w + 4, -h + 3, width - 8, height - 9, 6);
+  shape.lineStyle(2, GOLD, 0.55).strokeRoundedRect(-w + 4, -h + 3, width - 8, height - 9, 6);
 }
 
 function drawCabinet(scene: Phaser.Scene): void {
@@ -179,10 +224,10 @@ function sign(
   y: number,
   width: number,
   value: string,
-): void {
+): Phaser.GameObjects.Text {
   art.fillStyle(INK).fillRoundedRect(x - width / 2, y - 22, width, 44, 15);
   art.lineStyle(2, GOLD).strokeRoundedRect(x - width / 2 + 4, y - 18, width - 8, 36, 12);
-  label(scene, x, y, value, 22, '#fff1ca');
+  return label(scene, x, y, value, 22, '#fff1ca');
 }
 
 function sparkle(
@@ -338,30 +383,11 @@ function drawPassages(
 
 export function createStarlightGolfArt(scene: Phaser.Scene): void {
   const art = scene.add.graphics().setName('starlight-arcade-upper').setDepth(0);
-  art.fillStyle(0x292747).fillRect(0, 0, 1900, 1040);
-  art.fillStyle(0x656284).fillRoundedRect(54, 54, 1792, 950, 48);
-  art.fillStyle(0xe0b59d).fillRoundedRect(106, 194, 1688, 758, 21);
-  for (let y = 202; y < 945; y += 55) {
-    art.fillStyle(y % 2 ? 0xe9c6ad : 0xf1d5b8).fillRect(111, y, 1678, 52);
-    art.lineStyle(2, 0xc28d90, 0.42).lineBetween(111, y, 1789, y);
-    for (let x = y % 2 ? 166 : 252; x < 1780; x += 178) art.lineBetween(x, y, x, y + 52);
-  }
-  art.fillStyle(0x544870).fillRoundedRect(105, 75, 1690, 121, 24);
-  for (const x of [251, 551, 1349, 1649]) {
-    art.fillStyle(INK).fillRoundedRect(x - 103, 95, 206, 82, 27);
-    art.fillStyle(0x617ea5).fillRoundedRect(x - 95, 103, 190, 66, 22);
-    art.fillStyle(0x8bb7bf).fillEllipse(x, 156, 186, 24);
-    art.fillStyle(0xffe6b7).fillCircle(x + 37, 126, 15);
-    sparkle(art, x - 42, 129, 10, 0xffe2ab);
-    sparkle(art, x + 69, 145, 6, 0xffe2ab);
-  }
-  sign(scene, art, 950, 123, 386, 'Moonbeam Mini Golf');
-  label(scene, 950, 167, 'Upstairs course preview', 20, '#fff1ca');
-  art.fillStyle(0x876f9a).fillRoundedRect(952, 801, 370, 125, 28);
-  art.lineStyle(3, GOLD).strokeRoundedRect(963, 809, 348, 106, 24);
+  drawFloorShell(scene, art, 'upper');
+  sign(scene, art, STARLIGHT_ARCADE_UPPER_MAP.width / 2, 1333, 262, 'Course Preview');
   drawPassages(scene, art, 'upper');
   for (const course of STARLIGHT_GOLF_HOLES) {
-    const { id, kind, title, x, y, width, height } = course;
+    const { id, kind, x, y, width, height } = course;
     const trail = scene.add.graphics({ x, y }).setName(`starlight-golf-hole:${id}`);
     const halfW = width / 2;
     const halfH = height / 2;
@@ -395,13 +421,12 @@ export function createStarlightGolfArt(scene: Phaser.Scene): void {
       trail.fillStyle(0xf2cb93).fillRoundedRect(-39, -12, 79, 24, 6);
       trail.lineStyle(3, 0xb07782).lineBetween(-32, 0, 33, 0);
     }
-    sign(scene, art, x, y + halfH + 28, 225, title);
   }
   for (const [x, y] of [
-    [230, 310],
-    [1790 - 121, 404],
-    [698, 744],
-    [470, 828],
+    [1090, 910],
+    [1580, 558],
+    [1090, 1275],
+    [2180, 1350],
   ]) {
     art.fillStyle(0xc39588).fillEllipse(x, y + 20, 85, 32);
     art

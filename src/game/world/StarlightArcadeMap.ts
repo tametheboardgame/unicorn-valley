@@ -1,73 +1,209 @@
-import type { MapPoint, TraversalMapDefinition } from './MapTraversal';
+import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './MapTraversal';
 
 export type ArcadeFloor = 'ground' | 'upper';
 export type ArcadePassage = 'stairs' | 'lift';
 
+export interface ArcadeBay extends MapPoint {
+  id: string;
+  title: string;
+  width: number;
+  height: number;
+  opensTo: 'east' | 'west';
+  colour: number;
+}
+
+const BUILDING = { width: 2720, height: 1660, margin: 42 };
+const CENTRE = BUILDING.width / 2;
+const PARTITION = 28;
+
+export const STARLIGHT_ARCADE_BAYS = {
+  ground: [
+    {
+      id: 'skill',
+      title: 'Skill Alley',
+      x: 208,
+      y: 948,
+      width: 780,
+      height: 436,
+      opensTo: 'east',
+      colour: 0x665e87,
+    },
+    {
+      id: 'rhythm',
+      title: 'Rhythm & Darts',
+      x: 208,
+      y: 612,
+      width: 780,
+      height: 262,
+      opensTo: 'east',
+      colour: 0x845e7d,
+    },
+    {
+      id: 'maze',
+      title: 'Maze Nook',
+      x: 208,
+      y: 222,
+      width: 780,
+      height: 310,
+      opensTo: 'east',
+      colour: 0x585b83,
+    },
+    {
+      id: 'tables',
+      title: 'Table Games',
+      x: 1732,
+      y: 948,
+      width: 780,
+      height: 436,
+      opensTo: 'west',
+      colour: 0x50786e,
+    },
+    {
+      id: 'reels',
+      title: 'Reel Gallery',
+      x: 1732,
+      y: 566,
+      width: 780,
+      height: 318,
+      opensTo: 'west',
+      colour: 0x4a6e85,
+    },
+    {
+      id: 'golf-lobby',
+      title: 'Upstairs to Mini Golf',
+      x: 1732,
+      y: 222,
+      width: 780,
+      height: 274,
+      opensTo: 'west',
+      colour: 0x7d6a91,
+    },
+  ],
+  upper: [
+    {
+      id: 'practice',
+      title: '1 · Practice Green',
+      x: 215,
+      y: 964,
+      width: 850,
+      height: 438,
+      opensTo: 'east',
+      colour: 0xa1bba0,
+    },
+    {
+      id: 'shell-bend',
+      title: '2 · Shell Bend',
+      x: 215,
+      y: 354,
+      width: 850,
+      height: 426,
+      opensTo: 'east',
+      colour: 0xc0bb8c,
+    },
+    {
+      id: 'tide-gate',
+      title: '3 · Tide Gate',
+      x: 1655,
+      y: 659,
+      width: 850,
+      height: 437,
+      opensTo: 'west',
+      colour: 0xa3bfc0,
+    },
+  ],
+} as const satisfies Record<ArcadeFloor, readonly ArcadeBay[]>;
+
+export function arcadeBayEntrance(bay: ArcadeBay): MapPoint {
+  return { x: bay.opensTo === 'east' ? bay.x + bay.width : bay.x, y: bay.y + bay.height / 2 };
+}
+
+export function arcadeBayWalls(bay: ArcadeBay): CollisionRectangle[] {
+  const { x, y, width, height } = bay;
+  const entrance = arcadeBayEntrance(bay);
+  const farX = entrance.x === x ? x + width : x;
+  const cap = Math.max(38, (height - 304) / 2);
+  return [
+    { id: `${bay.id}-back`, x: x + width / 2, y, width, height: PARTITION },
+    { id: `${bay.id}-front`, x: x + width / 2, y: y + height, width, height: PARTITION },
+    { id: `${bay.id}-end`, x: farX, y: y + height / 2, width: PARTITION, height },
+    { id: `${bay.id}-opening-north`, x: entrance.x, y: y + cap / 2, width: PARTITION, height: cap },
+    {
+      id: `${bay.id}-opening-south`,
+      x: entrance.x,
+      y: y + height - cap / 2,
+      width: PARTITION,
+      height: cap,
+    },
+  ];
+}
+
 export const STARLIGHT_ARCADE_PASSAGES = {
-  ground: { stairs: { x: 1500, y: 298 }, lift: { x: 1690, y: 298 } },
-  upper: { stairs: { x: 1040, y: 898 }, lift: { x: 1240, y: 898 } },
+  ground: { stairs: { x: 1990, y: 337 }, lift: { x: 2300, y: 337 } },
+  upper: { stairs: { x: 1205, y: 1490 }, lift: { x: 1515, y: 1490 } },
 } as const satisfies Record<ArcadeFloor, Record<ArcadePassage, MapPoint>>;
 
 export function arcadeLanding(floor: ArcadeFloor, passage: ArcadePassage): MapPoint {
   const portal = STARLIGHT_ARCADE_PASSAGES[floor][passage];
-  return { x: portal.x, y: portal.y + (floor === 'upper' ? -96 : 96) };
+  return { x: portal.x, y: portal.y + (floor === 'upper' ? -104 : 82) };
 }
 
-export const STARLIGHT_ARCADE_EXIT = { x: 950, y: 952 };
+export const STARLIGHT_ARCADE_EXIT = { x: CENTRE, y: 1546 };
+export const STARLIGHT_ARCADE_GOLF_SIGN = { x: 1480, y: 1245 };
 export const CLOUD_CLAW_CABINET = {
   id: 'cloud-claw',
   title: 'Cloud Claw',
-  display: { x: 360, y: 460, width: 202, height: 162 },
-  approach: { x: 360, y: 600 },
+  display: { x: 438, y: 1096, width: 202, height: 162 },
+  approach: { x: 438, y: 1236 },
 } as const;
 export const PEARL_PITCH_CABINET = {
   id: 'pearl-pitch',
   title: 'Pearl Pitch',
-  display: { x: 610, y: 460, width: 202, height: 162 },
-  approach: { x: 610, y: 600 },
+  display: { x: 759, y: 1096, width: 202, height: 162 },
+  approach: { x: 759, y: 1236 },
 } as const;
 export const STARLIGHT_REELS_CABINET = {
   id: 'starlight-reels',
   title: 'Starlight Reels',
-  display: { x: 1300, y: 460, width: 202, height: 162 },
-  approach: { x: 1300, y: 600 },
+  display: { x: 2080, y: 675, width: 202, height: 162 },
+  approach: { x: 2080, y: 815 },
 } as const;
 export const STARLIGHT_PRIZE_COUNTER = {
   id: 'prize-counter',
   title: 'Prize Counter',
-  display: { x: 950, y: 351, width: 344, height: 96 },
-  approach: { x: 950, y: 465 },
-  attendant: { x: 950, y: 280 },
-  sign: { x: 950, y: 594 },
+  display: { x: CENTRE, y: 382, width: 344, height: 96 },
+  approach: { x: CENTRE, y: 496 },
+  attendant: { x: CENTRE, y: 310 },
+  sign: { x: 1239, y: 1245 },
 } as const;
 export const STARLIGHT_ARCADE_VISITORS = [
   {
     id: 'resident:poppy',
-    x: 468,
-    y: 692,
+    x: 622,
+    y: 1329,
     line: 'I like watching the pearl go splash when I miss.',
   },
-  { id: 'resident:milo', x: 1620, y: 588, line: 'I saw three matching moons on the reels!' },
+  { id: 'resident:milo', x: 2265, y: 722, line: 'I saw three matching moons on the reels!' },
   {
     id: 'resident:sandy',
-    x: 1728,
-    y: 779,
+    x: 2320,
+    y: 1059,
     line: 'I am sketching a game with a puck that can bounce off both walls.',
   },
 ] as const;
 export const STARLIGHT_ARCADE_BENCHES = [
-  { id: 'west-bench', x: 228, y: 852, width: 178, height: 61 },
-  { id: 'east-bench', x: 1680, y: 500, width: 178, height: 61 },
+  { id: 'skill-seat', x: 354, y: 1306, width: 178, height: 61 },
+  { id: 'reel-seat', x: 2390, y: 784, width: 160, height: 61 },
+  { id: 'foyer-seat', x: 2260, y: 1490, width: 212, height: 61 },
 ] as const;
 
 export const STARLIGHT_ARCADE_GAME_BAYS = [
-  { id: 'pier-pulse', name: 'Pier Pulse', kind: 'dance', x: 277, y: 704, width: 194, height: 95 },
+  { id: 'pier-pulse', name: 'Pier Pulse', kind: 'dance', x: 455, y: 726, width: 194, height: 95 },
   {
     id: 'lantern-darts',
     name: 'Lantern Darts',
     kind: 'darts',
-    x: 552,
-    y: 795,
+    x: 751,
+    y: 726,
     width: 164,
     height: 82,
   },
@@ -75,51 +211,27 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
     id: 'moonlight-maze',
     name: 'Moonlight Maze',
     kind: 'maze',
-    x: 550,
-    y: 265,
+    x: 600,
+    y: 360,
     width: 206,
     height: 97,
   },
-  { id: 'pier-puck', name: 'Pier Puck', kind: 'hockey', x: 1370, y: 733, width: 284, height: 114 },
+  { id: 'pier-puck', name: 'Pier Puck', kind: 'hockey', x: 2056, y: 1082, width: 284, height: 114 },
   {
     id: 'tidepool-billiards',
     name: 'Tidepool Billiards',
     kind: 'pool',
-    x: 1575,
-    y: 874,
+    x: 2260,
+    y: 1240,
     width: 288,
     height: 106,
   },
 ] as const;
 
 export const STARLIGHT_GOLF_HOLES = [
-  {
-    id: 'practice-green',
-    title: '1 · Practice Green',
-    kind: 'straight',
-    x: 430,
-    y: 479,
-    width: 474,
-    height: 176,
-  },
-  {
-    id: 'shell-bend',
-    title: '2 · Shell Bend',
-    kind: 'bank',
-    x: 1070,
-    y: 355,
-    width: 492,
-    height: 181,
-  },
-  {
-    id: 'tide-gate',
-    title: '3 · Tide Gate',
-    kind: 'gate',
-    x: 1405,
-    y: 655,
-    width: 534,
-    height: 188,
-  },
+  { id: 'practice-green', kind: 'straight', x: 640, y: 1146, width: 548, height: 190 },
+  { id: 'shell-bend', kind: 'bank', x: 640, y: 532, width: 565, height: 198 },
+  { id: 'tide-gate', kind: 'gate', x: 2080, y: 835, width: 600, height: 206 },
 ] as const;
 
 export const STARLIGHT_ARCADE_CABINETS = [
@@ -128,19 +240,22 @@ export const STARLIGHT_ARCADE_CABINETS = [
   STARLIGHT_REELS_CABINET,
 ] as const;
 
+const OUTER_WALLS: CollisionRectangle[] = [
+  { id: 'back-wall', x: CENTRE, y: 125, width: 2552, height: 134 },
+  { id: 'left-wall', x: 82, y: 886, width: 44, height: 1432 },
+  { id: 'right-wall', x: BUILDING.width - 82, y: 886, width: 44, height: 1432 },
+];
+
 export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
-  width: 1900,
-  height: 1040,
-  margin: 42,
-  playerSpawn: { x: 950, y: 845 },
+  ...BUILDING,
+  playerSpawn: { x: CENTRE, y: 1426 },
   colliders: [
-    { id: 'back-wall', x: 950, y: 127, width: 1790, height: 150 },
-    { id: 'left-wall', x: 85, y: 577, width: 44, height: 795 },
-    { id: 'right-wall', x: 1815, y: 577, width: 44, height: 795 },
-    { id: 'front-left-wall', x: 478, y: 972, width: 784, height: 66 },
-    { id: 'front-right-wall', x: 1422, y: 972, width: 784, height: 66 },
-    { id: 'west-counter-wall', x: 751, y: 277, width: 55, height: 158 },
-    { id: 'east-counter-wall', x: 1149, y: 277, width: 55, height: 158 },
+    ...OUTER_WALLS,
+    { id: 'front-left-wall', x: 672, y: 1594, width: 1140, height: 66 },
+    { id: 'front-right-wall', x: 2048, y: 1594, width: 1140, height: 66 },
+    { id: 'west-counter-wall', x: CENTRE - 200, y: 284, width: 55, height: 186 },
+    { id: 'east-counter-wall', x: CENTRE + 200, y: 284, width: 55, height: 186 },
+    ...STARLIGHT_ARCADE_BAYS.ground.flatMap(arcadeBayWalls),
     ...STARLIGHT_ARCADE_CABINETS.map(({ id, display }) => ({ id, ...display })),
     ...STARLIGHT_ARCADE_BENCHES,
     ...STARLIGHT_ARCADE_GAME_BAYS,
@@ -149,15 +264,12 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
 };
 
 export const STARLIGHT_ARCADE_UPPER_MAP: TraversalMapDefinition = {
-  width: 1900,
-  height: 1040,
-  margin: 42,
+  ...BUILDING,
   playerSpawn: arcadeLanding('upper', 'stairs'),
   colliders: [
-    { id: 'back-wall', x: 950, y: 127, width: 1790, height: 150 },
-    { id: 'left-wall', x: 85, y: 577, width: 44, height: 795 },
-    { id: 'right-wall', x: 1815, y: 577, width: 44, height: 795 },
-    { id: 'front-wall', x: 950, y: 977, width: 1728, height: 66 },
+    ...OUTER_WALLS,
+    { id: 'front-wall', x: CENTRE, y: 1594, width: 2516, height: 66 },
+    ...STARLIGHT_ARCADE_BAYS.upper.flatMap(arcadeBayWalls),
     ...STARLIGHT_GOLF_HOLES,
   ],
 };

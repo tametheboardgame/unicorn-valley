@@ -54,7 +54,9 @@ import {
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
   STARLIGHT_PRIZE_COUNTER,
+  STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_GOLF_SIGN,
   STARLIGHT_ARCADE_PASSAGES,
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_REELS_CABINET,
@@ -1360,6 +1362,31 @@ async function tapWorldPoint(
 test.describe('Starlight Arcade touch play', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
+  async function tapArcadePoint(page: Page, point: { x: number; y: number }): Promise<void> {
+    const key = 'StarlightArcadeScene';
+    let previous: { x: number; y: number } | undefined;
+    await expect
+      .poll(
+        async () => {
+          const camera = await page.evaluate((scene) => {
+            const api = (
+              window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+            ).__UNICORN_VALLEY_DIAGNOSTICS__;
+            return api?.arcadeSpriteMotion(scene, 'world-player-unicorn')?.camera;
+          }, key);
+          if (!camera) return false;
+          const scroll = { x: camera.worldX, y: camera.worldY };
+          const settled =
+            previous !== undefined && Math.hypot(previous.x - scroll.x, previous.y - scroll.y) < 1;
+          previous = scroll;
+          return settled;
+        },
+        { timeout: 10_000 },
+      )
+      .toBe(true);
+    await tapWorldPoint(page, key, point);
+  }
+
   test('takes the stairs up and the lift down with Luma and keeps the Beach save', async ({
     page,
   }) => {
@@ -1380,52 +1407,35 @@ test.describe('Starlight Arcade touch play', () => {
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
 
-    await movePlayer(
-      page,
-      arcade,
-      STARLIGHT_REELS_CABINET.approach.x,
-      STARLIGHT_REELS_CABINET.approach.y,
-    );
-    const arcadeMotion = () =>
-      page.evaluate((scene) => {
-        const api = (
-          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        return api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
-      }, arcade);
-    let previousScroll: number | undefined;
-    await expect
-      .poll(async () => {
-        const scroll = (await arcadeMotion())?.camera.worldX ?? 0;
-        const settled = previousScroll !== undefined && Math.abs(previousScroll - scroll) < 1;
-        previousScroll = scroll;
-        return scroll > 460 && settled;
-      })
-      .toBe(true);
-    const stairsApproach = { x: 1494, y: 423 };
-    await tapWorldPoint(page, arcade, stairsApproach);
-    await expect
-      .poll(async () => {
-        const player = await arcadeMotion();
-        return player
-          ? Math.hypot(player.x - stairsApproach.x, player.y - stairsApproach.y)
-          : Infinity;
-      })
-      .toBeLessThan(34);
-    await page.keyboard.down('ArrowUp');
-    try {
-      await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
-    } finally {
-      await page.keyboard.up('ArrowUp');
+    for (const { id } of STARLIGHT_ARCADE_BAYS.ground) {
+      await waitForNamedObject(page, arcade, `starlight-arcade-section:${id}`);
     }
+    await tapArcadePoint(page, STARLIGHT_ARCADE_GOLF_SIGN);
+    await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
     for (const { id } of STARLIGHT_GOLF_HOLES) {
       await waitForNamedObject(page, arcade, `starlight-golf-hole:${id}`);
     }
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
 
+    const practiceGate = { x: 1012, y: 1184 };
+    await tapArcadePoint(page, practiceGate);
+    await expect
+      .poll(
+        async () => {
+          const player = (await getDiagnosticSnapshot(page)).scenes
+            .find(({ key }) => key === arcade)
+            ?.objects.find(({ name }) => name === 'world-player-unicorn');
+          return player
+            ? Math.hypot(player.x - practiceGate.x, player.y - practiceGate.y)
+            : Infinity;
+        },
+        { timeout: 12_000 },
+      )
+      .toBeLessThan(32);
+
     const lift = arcadeLanding('upper', 'lift');
     await movePlayer(page, arcade, lift.x, lift.y);
-    await tapWorldPoint(page, arcade, STARLIGHT_ARCADE_PASSAGES.upper.lift);
+    await tapArcadePoint(page, STARLIGHT_ARCADE_PASSAGES.upper.lift);
     await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
@@ -1434,7 +1444,7 @@ test.describe('Starlight Arcade touch play', () => {
   test('plays all three paid cabinets, talks to Starling and redeems a daily prize', async ({
     page,
   }) => {
-    test.setTimeout(130_000);
+    test.setTimeout(210_000);
     const beach = 'StarlightBeachScene';
     const arcade = 'StarlightArcadeScene';
     const pearl = 'PearlPitchScene';
@@ -1502,7 +1512,7 @@ test.describe('Starlight Arcade touch play', () => {
     }
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
 
-    await tapWorldPoint(page, arcade, PEARL_PITCH_CABINET.display);
+    await tapArcadePoint(page, PEARL_PITCH_CABINET.display);
     await waitForNamedObject(page, pearl, 'pearl-pitch-ring');
     const sceneText = async (scene: string, name: string) =>
       (await getDiagnosticSnapshot(page)).scenes
@@ -1555,7 +1565,7 @@ test.describe('Starlight Arcade touch play', () => {
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
     await assertPosition(arcade, PEARL_PITCH_CABINET.approach, 72);
 
-    await tapWorldPoint(page, arcade, CLOUD_CLAW_CABINET.display);
+    await tapArcadePoint(page, CLOUD_CLAW_CABINET.display);
     await expect.poll(() => sceneText(claw, 'cloud-claw-action-label')).toBe('Start · 1 sparkle');
     await touchControl(claw, 'cloud-claw-action');
     const gantryX = async () =>
@@ -1594,9 +1604,15 @@ test.describe('Starlight Arcade touch play', () => {
     await expect.poll(() => sceneText(claw, 'cloud-claw-status')).toBe('2 tickets earned');
     await touchControl(claw, 'cloud-claw-back');
     await assertPosition(arcade, CLOUD_CLAW_CABINET.approach, 72);
-    await tapWorldPoint(page, arcade, { x: 860, y: 678 });
-    await assertPosition(arcade, { x: 860, y: 678 }, 32);
-    await tapWorldPoint(page, arcade, STARLIGHT_REELS_CABINET.display);
+    for (const aisle of [
+      { x: 902, y: 1240 },
+      { x: 1250, y: 1151 },
+      { x: 1518, y: 862 },
+    ]) {
+      await tapArcadePoint(page, aisle);
+      await assertPosition(arcade, aisle, 34);
+    }
+    await tapArcadePoint(page, STARLIGHT_REELS_CABINET.display);
     await expect
       .poll(() => sceneText(reels, 'starlight-reels-action-label'))
       .toBe('Start · 1 sparkle');
@@ -1649,7 +1665,13 @@ test.describe('Starlight Arcade touch play', () => {
     await touchControl(reels, 'starlight-reels-back');
     await assertPosition(arcade, STARLIGHT_REELS_CABINET.approach, 72);
 
-    await tapWorldPoint(page, arcade, STARLIGHT_PRIZE_COUNTER.sign);
+    await tapArcadePoint(page, { x: 1604, y: 759 });
+    await assertPosition(arcade, { x: 1604, y: 759 }, 34);
+    await tapArcadePoint(page, { x: 1360, y: 676 });
+    await assertPosition(arcade, { x: 1360, y: 676 }, 34);
+    await tapArcadePoint(page, { x: 1360, y: 523 });
+    await assertPosition(arcade, { x: 1360, y: 523 }, 34);
+    await tapArcadePoint(page, STARLIGHT_PRIZE_COUNTER.display);
     await waitForNamedObject(page, arcade, 'dialogue-production-choice-2');
     await expect.poll(() => sceneText(arcade, 'dialogue-production-speaker-name')).toBe('Starling');
     await waitForNamedObject(page, arcade, 'dialogue-production-portrait-resident:starling');
@@ -1658,7 +1680,7 @@ test.describe('Starlight Arcade touch play', () => {
       .poll(() => sceneText(arcade, 'dialogue-production-body'))
       .toContain('changes each day');
     await touchControl(arcade, 'dialogue-production-continue');
-    await tapWorldPoint(page, arcade, STARLIGHT_PRIZE_COUNTER.display);
+    await tapArcadePoint(page, STARLIGHT_PRIZE_COUNTER.display);
     await touchControl(arcade, 'dialogue-production-choice-1');
     for (const { id } of prizes) {
       await waitForNamedObject(page, arcade, `starlight-prize-redeem:${id}`);
@@ -1687,9 +1709,16 @@ test.describe('Starlight Arcade touch play', () => {
     });
     expect(redeemed.quests).toEqual(original.quests);
 
-    await tapWorldPoint(page, arcade, { x: 950, y: 835 });
-    await assertPosition(arcade, { x: 950, y: 835 }, 32);
-    await tapWorldPoint(page, arcade, STARLIGHT_ARCADE_EXIT);
+    for (const aisle of [
+      { x: 1360, y: 765 },
+      { x: 1360, y: 1030 },
+      { x: 1360, y: 1300 },
+      { x: 1360, y: 1412 },
+    ]) {
+      await tapArcadePoint(page, aisle);
+      await assertPosition(arcade, aisle, 34);
+    }
+    await tapArcadePoint(page, STARLIGHT_ARCADE_EXIT);
     await waitForNamedObject(page, beach, 'world-player-unicorn');
     await assertPosition(beach, BEACH_ARCADE_DOOR.outside, 4);
     await page.reload();
