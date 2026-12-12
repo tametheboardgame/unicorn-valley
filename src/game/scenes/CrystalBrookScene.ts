@@ -215,7 +215,13 @@ export class CrystalBrookScene extends Phaser.Scene {
       map.height - map.margin * 2,
     );
     this.collisionGroup = this.createCollisionMap();
-    this.player = new PlayerEntity(this, map.playerSpawn.x, map.playerSpawn.y, PLAYER_TEXTURE_KEY);
+    this.player = new PlayerEntity(
+      this,
+      map.playerSpawn.x,
+      map.playerSpawn.y,
+      PLAYER_TEXTURE_KEY,
+      map,
+    );
     this.player.setDisplaySize(112, 92);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.physics.add.collider(this.player.sprite, this.collisionGroup);

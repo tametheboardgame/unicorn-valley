@@ -47,7 +47,14 @@ export class WindmillLookoutScene extends Phaser.Scene {
       parseUnicornAppearance(save.profile.appearance),
     );
     this.physics.world.setBounds(70, 120, GAME_WIDTH - 140, GAME_HEIGHT - 190);
-    this.player = new PlayerEntity(this, GAME_WIDTH / 2, GAME_HEIGHT - 160, PLAYER_TEXTURE_KEY);
+    const spawn = { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 160 };
+    this.player = new PlayerEntity(this, spawn.x, spawn.y, PLAYER_TEXTURE_KEY, {
+      width: GAME_WIDTH,
+      height: GAME_HEIGHT,
+      margin: 70,
+      playerSpawn: spawn,
+      colliders: [],
+    });
     this.player.setDisplaySize(104, 86);
 
     this.pointerInput = new PointerTouchInputAdapter();

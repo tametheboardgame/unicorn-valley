@@ -93,6 +93,10 @@ describe('MiniGameCatalogue', () => {
       MINI_GAME_IDS.pondLeap,
       MINI_GAME_IDS.crystalarium,
       MINI_GAME_IDS.coralBeachcombing,
+      MINI_GAME_IDS.pearlPitch,
+      MINI_GAME_IDS.starlightReels,
+      MINI_GAME_IDS.cloudClaw,
+      MINI_GAME_IDS.pierPuck,
     ]);
   });
 

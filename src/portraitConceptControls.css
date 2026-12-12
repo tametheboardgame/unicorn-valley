@@ -65,6 +65,16 @@
     color: #654b2d;
   }
 
+  .mobile-exploration-tickets {
+    grid-column: 2;
+    padding-inline: 5px;
+    white-space: normal;
+  }
+
+  .mobile-exploration-tickets[hidden] {
+    display: none;
+  }
+
   .mobile-exploration-nav {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

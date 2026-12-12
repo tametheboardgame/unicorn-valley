@@ -775,7 +775,7 @@ export class CrystalariumFullMode {
       globallyMuted: getBrowserAudioSettingsStore().load().muted,
       washArmed: this.washArmed,
       resetArmed: this.resetArmed,
-      source: this.session.source,
+      source: this.session.sideEffectPolicy === 'world' ? 'world' : 'just-games',
       guide: this.guide.getPrompt(),
       celebration: this.celebration,
       growthCue: this.growthCue,

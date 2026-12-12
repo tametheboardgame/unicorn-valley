@@ -2,46 +2,11 @@ import Phaser from 'phaser';
 import { getBrowserAccessibilitySettingsStore } from '../accessibility/AccessibilitySettings';
 import type { TouchMovementPad } from '../input/TouchMovementPad';
 import { rememberRainbowMeadowPlayerPosition } from '../world/RainbowMeadowReturnPoint';
-import { WOODS_CUP_HUB_TITLE } from '../world/WhisperingWoodsMap';
-import {
-  CONCEPT_UI,
-  createFixedGraphics,
-  drawConceptIcon,
-  drawPanelShadow,
-  drawRoundedPanel,
-} from './ConceptUi';
+import { CONCEPT_UI, createFixedGraphics, drawConceptIcon } from './ConceptUi';
+import { resolveLocationTitle } from './ExplorationShellConfig';
+import { EXPLORATION_HUD_LOCATION } from './ExplorationHudStyle';
+import { drawEnamel, ENAMEL_INK } from './UiEnamel';
 import { UI_FONT } from './uiTheme';
-
-const LOCATION_TITLES: Readonly<Record<string, string>> = {
-  MoonflowerGladeScene: 'Moonflower Glade',
-  CottageInteriorScene: 'Moonflower Cottage',
-  MoonflowerPatchScene: 'Moonflower Patch',
-  HollowTreeNookScene: 'Hollow Tree Nook',
-  SunbeamVillageScene: 'Sunbeam Village',
-  RainbowMeadowScene: 'Rainbow Meadow',
-  RainbowRunEntryScene: 'Rainbow Run Race Hub',
-  CrystalCupEntryScene: 'Crystal Cup Raceway',
-  WoodsCupEntryScene: WOODS_CUP_HUB_TITLE,
-  BeachCupEntryScene: 'Starlight Beach Cup',
-  WindmillLookoutScene: 'Windmill Lookout',
-  CrystalBrookScene: 'Crystal Brook',
-  CrystalGrottoScene: 'Crystal Grotto',
-  WhisperingWoodsScene: 'Whispering Woods',
-  FireflyGroveScene: 'Firefly Grove',
-  StarlightBeachScene: 'Starlight Beach',
-};
-
-function resolveLocationTitle(scene: Phaser.Scene): string | null {
-  if (scene.scene.key !== 'VillageInteriorScene') {
-    return LOCATION_TITLES[scene.scene.key] ?? null;
-  }
-
-  const interiorId = scene.data.get('village-interior-id');
-  if (interiorId === 'bakery') return 'Sunbeam Bakery';
-  if (interiorId === 'accessory-shop') return 'Twinkle & Thread';
-  if (interiorId === 'library') return 'Story House';
-  return 'Sunbeam Village';
-}
 
 const REDUCED_MOTION_DISCOVERY_INTERVAL_MS = 300;
 
@@ -80,46 +45,36 @@ export class ExplorationChrome {
     }
 
     // Reserve the right edge for the global fullscreen and mute controls.
-    const titleX = 984;
-    const titleY = 52;
-    const titleWidth = 316;
-    const titleHeight = 62;
-    const titleShadow = createFixedGraphics(scene, 'exploration-location-title-shadow', 123);
-    drawPanelShadow(titleShadow, titleX, titleY, titleWidth, titleHeight, 28, 5, 6, 0.18);
+    const {
+      x: titleX,
+      y: titleY,
+      width: titleWidth,
+      height: titleHeight,
+    } = EXPLORATION_HUD_LOCATION;
     const titleSurface = createFixedGraphics(scene, 'exploration-location-title-surface', 124);
-    drawRoundedPanel(
-      titleSurface,
-      titleX,
-      titleY,
-      titleWidth,
-      titleHeight,
-      28,
-      CONCEPT_UI.cream,
-      CONCEPT_UI.lavenderLine,
-      4,
-    );
+    drawEnamel(titleSurface, titleX, titleY, titleWidth, titleHeight, 'plum', 28);
     const titlePanel = scene.add
       .rectangle(titleX, titleY, titleWidth, titleHeight, CONCEPT_UI.white, 0.001)
       .setName('exploration-location-title-panel')
       .setScrollFactor(0)
       .setDepth(124);
     const locationIcon = createFixedGraphics(scene, 'exploration-location-icon', 126);
-    drawConceptIcon(locationIcon, 'location', titleX - 116, titleY, 0.9, CONCEPT_UI.purpleDeep);
+    drawConceptIcon(locationIcon, 'location', titleX - 126, titleY, 0.82, CONCEPT_UI.purpleLight);
     this.titleText = scene.add
-      .text(titleX + 20, titleY, locationTitle, {
-        color: '#4b2b66',
+      .text(titleX + 22, titleY, locationTitle, {
+        color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '19px',
         fontStyle: 'bold',
         align: 'center',
-        wordWrap: { width: 230 },
+        wordWrap: { width: 234 },
       })
       .setName('exploration-location-title')
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(126);
 
-    this.objects.push(titleShadow, titleSurface, titlePanel, locationIcon, this.titleText);
+    this.objects.push(titleSurface, titlePanel, locationIcon, this.titleText);
     this.unsubscribeAccessibility = this.accessibility.subscribe(() => {
       this.applyReducedMotionPreference(true);
     });

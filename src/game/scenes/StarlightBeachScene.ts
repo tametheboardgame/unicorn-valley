@@ -1,40 +1,42 @@
 import Phaser from 'phaser';
-import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
-import { STARLIGHT_BEACH_REGION_DISCOVERY_ID } from '../../content/r65StarlightBeach';
 import type { DiscoveryId } from '../../content/contentTypes';
+import { STARLIGHT_BEACH_REGION_DISCOVERY_ID } from '../../content/r65StarlightBeach';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { DiscoveryService } from '../discovery/DiscoveryService';
-import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { InventoryService } from '../inventory/InventoryService';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
-import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
-import { getBrowserSaveService } from '../save/browserSaveService';
-import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
   applyGrandFinalInvitation,
   canBoardGrandFinalExpress,
   getGrandFinalQualification,
 } from '../racing/GrandFinalProgression';
-import { createGrandFinalRacerTargets, createGrandFinalTrain } from '../world/GrandFinalRailArt';
-import { GRAND_FINAL_PLATFORM_BOARD_POINT } from '../world/GrandFinalRailTravel';
+import { getBrowserSaveService } from '../save/browserSaveService';
+import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
-  createBeachBoardwalkArt,
-  createBeachLandmarkSigns,
-  createBeachCoastalArt,
-  createBeachTransportArt,
   beachSurfaceSpeedAt,
+  createBeachBoardwalkArt,
+  createBeachCoastalArt,
+  createBeachLandmarkSigns,
+  createBeachTransportArt,
   isInBeachStationPassage,
 } from '../world/BeachTransportArt';
+import { createGrandFinalRacerTargets, createGrandFinalTrain } from '../world/GrandFinalRailArt';
+import { GRAND_FINAL_PLATFORM_BOARD_POINT } from '../world/GrandFinalRailTravel';
+import { STARLIGHT_PLAYER_TEXTURE_KEY } from '../world/StarlightBeachLocation';
 import {
+  BEACH_ARCADE_DOOR,
   BEACH_CUP_DOOR,
   BEACH_CUP_HUB_TITLE,
   BEACH_FERRY_GATE,
@@ -46,12 +48,12 @@ import { worldDepthForY } from '../world/WorldDepth';
 import { ensureSceneRegistered } from './SceneManifest';
 
 const COLLISION_TEXTURE_KEY = 'starlight-beach-collision-pixel';
-const PLAYER_TEXTURE_KEY = 'player-unicorn-starlight-beach';
 const BEACH_AUDIO_SCENE_KEY = 'CrystalBrookScene';
 
 export class StarlightBeachScene extends Phaser.Scene {
   private readonly audio = getVerticalSliceAudio();
   private openingRaceHub = false;
+  private openingArcade = false;
   private grandFinalReady = false;
   private openingExpress = false;
   private stationRoof: Phaser.GameObjects.Graphics | null = null;
@@ -73,8 +75,9 @@ export class StarlightBeachScene extends Phaser.Scene {
     preloadPaintedUnicornArt(this);
   }
 
-  public create(): void {
+  public create(data: { fromArcade?: boolean } = {}): void {
     this.openingExpress = false;
+    this.openingArcade = false;
     this.ensureCollisionTexture();
 
     const saveService = getBrowserSaveService();
@@ -104,9 +107,9 @@ export class StarlightBeachScene extends Phaser.Scene {
     }
 
     const appearance = parseUnicornAppearance(save.profile.appearance);
-    createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
+    createUnicornAppearanceTexture(this, STARLIGHT_PLAYER_TEXTURE_KEY, appearance);
     const map = STARLIGHT_BEACH_MAP;
-    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
+    const spawn = data.fromArcade ? BEACH_ARCADE_DOOR.outside : map.playerSpawn;
     this.physics.world.setBounds(
       map.margin,
       map.margin,
@@ -115,7 +118,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     );
 
     const blockers = this.createCollisionMap();
-    this.player = new PlayerEntity(this, map.playerSpawn.x, map.playerSpawn.y, PLAYER_TEXTURE_KEY);
+    this.player = new PlayerEntity(this, spawn.x, spawn.y, STARLIGHT_PLAYER_TEXTURE_KEY, map);
     this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, blockers);
 
@@ -353,22 +356,14 @@ export class StarlightBeachScene extends Phaser.Scene {
         directArea: { width: 136, height: 146, offsetY: -54 },
         result: { type: 'callback', activate: () => void this.enterRaceHub() },
       },
-      {
-        id: 'interaction:starlight-arcade-door',
-        label: 'Starlight Arcade',
-        actionLabel: 'Inspect',
-        actionKind: 'inspect',
-        position: BEACH_TRANSPORT.arcade.position,
-        interactionRadius: 108,
-        priority: 24,
-        result: {
-          type: 'callback',
-          activate: () =>
-            getWorldFeedbackPresenter(this).showGuidance(
-              'Starlight Arcade is coming soon! New games will be waiting for you in a future update.',
-            ),
-        },
-      },
+      ...createWalkInDoorTargets(
+        'interaction:starlight-arcade-door',
+        BEACH_TRANSPORT.arcade.label,
+        'Enter Arcade',
+        BEACH_ARCADE_DOOR.position,
+        BEACH_ARCADE_DOOR.hitArea,
+        () => void this.enterArcade(),
+      ),
       ...(this.grandFinalReady
         ? [
             {
@@ -431,6 +426,23 @@ export class StarlightBeachScene extends Phaser.Scene {
       }
     } finally {
       this.openingRaceHub = false;
+    }
+  }
+
+  private async enterArcade(): Promise<void> {
+    if (this.openingArcade) return;
+    this.openingArcade = true;
+    try {
+      await ensureSceneRegistered(this.game, 'StarlightArcadeScene');
+      if (this.scene.isActive()) this.scene.start('StarlightArcadeScene');
+    } catch {
+      if (this.scene.isActive()) {
+        getWorldFeedbackPresenter(this).showGuidance(
+          'The Arcade could not open. Step back and try again.',
+        );
+      }
+    } finally {
+      this.openingArcade = false;
     }
   }
 

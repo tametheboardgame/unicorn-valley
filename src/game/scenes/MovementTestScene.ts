@@ -41,6 +41,7 @@ export class MovementTestScene extends Phaser.Scene {
       WORLD_WIDTH / 2,
       WORLD_HEIGHT / 2,
       PLAYER_PLACEHOLDER_TEXTURE_KEY,
+      'diagnostic',
     );
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);

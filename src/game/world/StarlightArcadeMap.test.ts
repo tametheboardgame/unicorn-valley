@@ -1,0 +1,117 @@
+import { describe, expect, it } from 'vitest';
+import { findClickNavigationPath } from '../input/ClickNavigationPath';
+import { getMiniGameDefinition, MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
+import {
+  createMiniGameSession,
+  miniGameSceneData,
+  readMiniGameSession,
+} from '../minigames/MiniGameSession';
+import { isPointBlocked } from './MapTraversal';
+import {
+  arcadeBayEntrance,
+  arcadeBayWalls,
+  arcadeLanding,
+  CLOUD_CLAW_CABINET,
+  PEARL_PITCH_CABINET,
+  PIER_PUCK_CABINET,
+  STARLIGHT_ARCADE_BAYS,
+  STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_GAME_BAYS,
+  STARLIGHT_ARCADE_MAP,
+  STARLIGHT_ARCADE_STAIRS,
+  STARLIGHT_ARCADE_UPPER_MAP,
+  STARLIGHT_GOLF_HOLES,
+  STARLIGHT_PRIZE_COUNTER,
+  STARLIGHT_REELS_CABINET,
+} from './StarlightArcadeMap';
+import { BEACH_ARCADE_DOOR, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
+
+describe('Starlight Arcade', () => {
+  it('keeps the façade and cabinets solid and leaves all thresholds reachable', () => {
+    const beach = STARLIGHT_BEACH_MAP;
+    expect(isPointBlocked({ x: 980, y: 2390 }, beach.colliders)).toBe(true);
+    expect(
+      findClickNavigationPath(beach, BEACH_ARCADE_DOOR.outside, BEACH_ARCADE_DOOR.position).at(-1),
+    ).toEqual(BEACH_ARCADE_DOOR.position);
+    const room = STARLIGHT_ARCADE_MAP;
+    expect(isPointBlocked(CLOUD_CLAW_CABINET.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(PEARL_PITCH_CABINET.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(STARLIGHT_REELS_CABINET.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(PIER_PUCK_CABINET.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(STARLIGHT_PRIZE_COUNTER.display, room.colliders)).toBe(true);
+    for (const target of [
+      STARLIGHT_ARCADE_EXIT,
+      CLOUD_CLAW_CABINET.approach,
+      PEARL_PITCH_CABINET.approach,
+      STARLIGHT_REELS_CABINET.approach,
+      PIER_PUCK_CABINET.approach,
+      STARLIGHT_PRIZE_COUNTER.approach,
+    ]) {
+      expect(findClickNavigationPath(room, room.playerSpawn, target).at(-1)).toEqual(target);
+    }
+  });
+
+  it('keeps the staircase reachable from both floors and its well solid', () => {
+    for (const floor of ['ground', 'upper'] as const) {
+      const map = floor === 'ground' ? STARLIGHT_ARCADE_MAP : STARLIGHT_ARCADE_UPPER_MAP;
+      const spawn = arcadeLanding(floor);
+      const stairs = STARLIGHT_ARCADE_STAIRS[floor];
+      const well = { x: stairs.x, y: stairs.y + (floor === 'upper' ? 60 : -75) };
+      expect(isPointBlocked(spawn, map.colliders, 38)).toBe(false);
+      expect(isPointBlocked(well, map.colliders)).toBe(true);
+      expect(findClickNavigationPath(map, spawn, stairs).at(-1)).toEqual(stairs);
+      expect(findClickNavigationPath(map, map.playerSpawn, stairs).at(-1)).toEqual(stairs);
+    }
+    expect(
+      STARLIGHT_ARCADE_GAME_BAYS.every((bay) =>
+        isPointBlocked(bay, STARLIGHT_ARCADE_MAP.colliders),
+      ),
+    ).toBe(true);
+    expect(
+      STARLIGHT_GOLF_HOLES.every((hole) =>
+        isPointBlocked(hole, STARLIGHT_ARCADE_UPPER_MAP.colliders),
+      ),
+    ).toBe(true);
+  });
+
+  it('has wide open entrances and space to walk inside every bay', () => {
+    for (const floor of ['ground', 'upper'] as const) {
+      const map = floor === 'ground' ? STARLIGHT_ARCADE_MAP : STARLIGHT_ARCADE_UPPER_MAP;
+      for (const bay of STARLIGHT_ARCADE_BAYS[floor]) {
+        const entry = arcadeBayEntrance(bay);
+        const inside = { x: entry.x + (bay.opensTo === 'east' ? -78 : 78), y: entry.y };
+        const wall = arcadeBayWalls(bay)[2];
+        for (const dy of [-50, 0, 50]) {
+          const lane = { x: entry.x, y: entry.y + dy };
+          expect(isPointBlocked(lane, map.colliders, 38), bay.title).toBe(false);
+        }
+        expect(isPointBlocked(wall, map.colliders), bay.title).toBe(true);
+        expect(findClickNavigationPath(map, map.playerSpawn, inside).at(-1), bay.title).toEqual(
+          inside,
+        );
+      }
+    }
+  });
+
+  it('sets out exactly three numbered holes on each side of the aisle', () => {
+    const left = STARLIGHT_GOLF_HOLES.filter(({ side }) => side === 'left');
+    const right = STARLIGHT_GOLF_HOLES.filter(({ side }) => side === 'right');
+    expect(left.map(({ number }) => number)).toEqual([1, 2, 3]);
+    expect(right.map(({ number }) => number)).toEqual([4, 5, 6]);
+    expect(left.map(({ y }) => y)).toEqual(right.map(({ y }) => y).reverse());
+  });
+
+  it('launches canonical games in a sandbox and rejects a writeable arcade payload', () => {
+    expect(getMiniGameDefinition(MINI_GAME_IDS.pearlPitch).sandbox.sideEffects).toBe('none');
+    const session = createMiniGameSession({
+      gameId: MINI_GAME_IDS.pearlPitch,
+      source: 'arcade',
+      returnTarget: { sceneKey: 'StarlightArcadeScene', mode: 'resume' },
+    });
+    expect(session.sideEffectPolicy).toBe('sandbox');
+    expect(readMiniGameSession(miniGameSceneData(session))).toEqual(session);
+    expect(
+      readMiniGameSession(miniGameSceneData({ ...session, sideEffectPolicy: 'world' })),
+    ).toBeNull();
+  });
+});

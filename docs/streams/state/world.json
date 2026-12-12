@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "VALLEY-WP05T",
-  "workPackagePath": "docs/work-packages/VALLEY-WP05T-PLAYTEST-FIXES.md",
-  "branch": "agent/world-valley-wp05-home",
-  "prNumber": 383,
-  "baseMainSha": "8e996d266a89904ae5791e1a41cd735c7dafbe36",
-  "updatedOn": "2026-12-11",
-  "note": "WP00–WP05T playtest acceptance and review are recorded on joined PR #383. Exact-head merge qualification precedes integration and WP06A. Crystalarium C24 Brook Wash confirmation remains a follow-up under issue #355."
+  "status": "waiting_human",
+  "workPackage": "VALLEY-WP06B",
+  "workPackagePath": "docs/work-packages/VALLEY-WP06B-STARLIGHT-ARCADE.md",
+  "branch": "agent/world-valley-wp06b-starlight-arcade",
+  "prNumber": 386,
+  "baseMainSha": "a7be073ff9d578fbc7d8e18a58a7bf464a42e986",
+  "updatedOn": "2026-12-12",
+  "note": "David accepted the arcade layout at 2804544. The draft incorporates the Pier Puck difficulty, shared keyboard and touch controls, and arcade loading feedback. Land WP06A PR #385 before qualifying WP06B against main."
 }

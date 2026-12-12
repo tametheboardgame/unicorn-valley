@@ -13,6 +13,7 @@ import { getWorldConversationPresenter } from '../dialogue/WorldConversationPres
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { ensurePaintedRacerFrames } from '../racing/PaintedRaceRacers';
 import { RAINBOW_RUN_NPC_RACERS } from '../racing/RaceCompetition';
+import { LUMA_SPRITE_TEXTURE_KEY } from '../story/LumaSpriteAsset';
 import { createCharacterNameTag } from '../ui/CharacterNameTag';
 import { createUiText } from '../ui/UiPrimitives';
 import type { MapPoint } from './MapTraversal';
@@ -130,6 +131,7 @@ export function createGrandFinalCarriagePassengers(
   scene: Phaser.Scene,
   playerName: string,
   appearance: UnicornAppearance,
+  lumaIsTravelling: boolean,
 ): void {
   const passengers = [
     { name: playerName, appearance },
@@ -188,6 +190,17 @@ export function createGrandFinalCarriagePassengers(
       .setOrigin(0.5)
       .setDepth(4);
   });
+
+  if (lumaIsTravelling && scene.textures.exists(LUMA_SPRITE_TEXTURE_KEY)) {
+    scene.add.ellipse(309, 474, 97, 31, 0x68495f).setDepth(3.05);
+    scene.add.ellipse(309, 470, 92, 26, 0xc995b9).setDepth(3.06);
+    scene.add
+      .image(309, 441, LUMA_SPRITE_TEXTURE_KEY)
+      .setDisplaySize(78, 78)
+      .setFlipX(true)
+      .setDepth(3.12)
+      .setName('grand-final-train-luma');
+  }
 }
 
 /** Layered scenic views through the carriage windows. */

@@ -5,7 +5,13 @@ import {
   isInteractionModalActive,
 } from '../interaction/InteractionModalState';
 import { CONCEPT_UI, type ConceptIcon, createFixedGraphics, drawConceptIcon } from './ConceptUi';
-import { supportsExplorationShell } from './ExplorationShellConfig';
+import {
+  drawExplorationHudNavigation,
+  EXPLORATION_HUD_BUTTONS,
+  EXPLORATION_HUD_LOCATION,
+  EXPLORATION_HUD_SHIMMER,
+} from './ExplorationHudStyle';
+import { resolveArcadeTicketBalance, supportsExplorationShell } from './ExplorationShellConfig';
 import { drawEnamel, ENAMEL_INK } from './UiEnamel';
 import { UI_FONT } from './uiTheme';
 
@@ -82,6 +88,8 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
   private readonly hudObjects: Phaser.GameObjects.GameObject[] = [];
   private locationLabel: Phaser.GameObjects.Text | null = null;
   private shimmerLabel: Phaser.GameObjects.Text | null = null;
+  private ticketSurface: Phaser.GameObjects.Graphics | null = null;
+  private ticketLabel: Phaser.GameObjects.Text | null = null;
   private syncTimer: Phaser.Time.TimerEvent | null = null;
   private currentWorld: Phaser.Scene | null = null;
   private suppressedSourceWorld: Phaser.Scene | null = null;
@@ -98,6 +106,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
     this.cameras.main.roundPixels = true;
     this.createNavigation();
     this.createShimmer();
+    this.createArcadeTickets();
     this.createLocation();
     this.setHudVisible(false);
     this.syncTimer = this.time.addEvent({
@@ -115,37 +124,22 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
 
   private createNavigation(): void {
     const navSurface = createFixedGraphics(this, 'exploration-hud-overlay-nav-surface', 11);
-    drawEnamel(navSurface, 278, 52, 524, 80, 'panel', 24);
-    navSurface.lineStyle(2, CONCEPT_UI.lavenderLine, 0.34);
-    for (const dividerX of [150, 270, 390]) {
-      navSurface.lineBetween(dividerX, 23, dividerX, 81);
-    }
+    drawExplorationHudNavigation(navSurface);
     this.hudObjects.push(navSurface);
 
-    this.createButton(83, 52, 118, 72, 'Map', 'map', 16, 'map', 'exploration-shell-map-button');
-    this.createButton(210, 52, 118, 72, 'Bag', 'bag', 16, 'bag', 'exploration-shell-bag-button');
-    this.createButton(
-      330,
-      52,
-      118,
-      72,
-      'Book',
-      'book',
-      16,
-      'book',
-      'exploration-shell-book-button',
-    );
-    this.createButton(
-      465,
-      52,
-      136,
-      72,
-      'Settings',
-      'settings-nav',
-      15,
-      'settings',
-      'exploration-shell-settings-nav-button',
-    );
+    for (const { x, width, label, name, size, icon } of EXPLORATION_HUD_BUTTONS) {
+      this.createButton(
+        x,
+        52,
+        width,
+        72,
+        label,
+        name,
+        size,
+        icon,
+        `exploration-shell-${name}-button`,
+      );
+    }
   }
 
   private createButton(
@@ -209,10 +203,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
   }
 
   private createShimmer(): void {
-    const x = 700;
-    const y = 52;
-    const width = 210;
-    const height = 62;
+    const { x, y, width, height } = EXPLORATION_HUD_SHIMMER;
     const surface = createFixedGraphics(this, 'exploration-hud-overlay-shimmer-surface', 11);
     drawEnamel(surface, x, y, width, height, 'plum', 28);
     const icon = createFixedGraphics(this, 'exploration-hud-overlay-shimmer-icon', 14);
@@ -235,10 +226,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
   }
 
   private createLocation(): void {
-    const x = 1007;
-    const y = 52;
-    const width = 324;
-    const height = 62;
+    const { x, y, width, height } = EXPLORATION_HUD_LOCATION;
     const surface = createFixedGraphics(this, 'exploration-hud-overlay-location-surface', 11);
     drawEnamel(surface, x, y, width, height, 'plum', 28);
     const panel = this.add
@@ -260,6 +248,29 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(15);
     this.hudObjects.push(surface, panel, icon, this.locationLabel);
+  }
+
+  private createArcadeTickets(): void {
+    const { x, y, width, height } = EXPLORATION_HUD_SHIMMER;
+    const ticketsY = y + height;
+    this.ticketSurface = createFixedGraphics(this, 'exploration-hud-overlay-tickets-surface', 11);
+    drawEnamel(this.ticketSurface, x, ticketsY, width, 42, 'plum', 20);
+    this.ticketLabel = this.add
+      .text(x, ticketsY, '', {
+        color: ENAMEL_INK,
+        fontFamily: UI_FONT,
+        fontSize: '17px',
+        fontStyle: 'bold',
+      })
+      .setName('exploration-hud-overlay-tickets-label')
+      .setOrigin(0.5)
+      .setDepth(15);
+  }
+
+  private syncArcadeTickets(balance: string | null): void {
+    this.ticketSurface?.setVisible(balance !== null);
+    this.ticketLabel?.setVisible(balance !== null);
+    if (balance !== null && this.ticketLabel?.text !== balance) this.ticketLabel?.setText(balance);
   }
 
   private sync(): void {
@@ -302,6 +313,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       this.shimmerLabel?.setText(sourceShimmer.text);
     }
     this.setHudVisible(true);
+    this.syncArcadeTickets(resolveArcadeTicketBalance(world));
   }
 
   private findActiveWorldScene(): Phaser.Scene | null {
@@ -335,6 +347,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
   }
 
   private setHudVisible(visible: boolean): void {
+    if (!visible) this.syncArcadeTickets(null);
     if (this.hudVisible === visible) {
       return;
     }
