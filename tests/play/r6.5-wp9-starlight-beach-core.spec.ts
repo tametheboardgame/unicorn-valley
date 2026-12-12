@@ -1540,6 +1540,27 @@ test.describe('Starlight Arcade touch play', () => {
     expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
     expect(paid.activities.starlightArcade.rounds['pier-puck']).toEqual({ id: 1, settled: false });
 
+    for (const [key, axis, direction] of [
+      ['a', 'x', -1],
+      ['ArrowRight', 'x', 1],
+      ['w', 'y', -1],
+      ['s', 'y', 1],
+    ] as const) {
+      const before = (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? 0;
+      await page.keyboard.down(key);
+      try {
+        await expect
+          .poll(async () => {
+            const position =
+              (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
+            return (position - before) * direction;
+          })
+          .toBeGreaterThan(10);
+      } finally {
+        await page.keyboard.up(key);
+      }
+    }
+
     const touch = await page.context().newCDPSession(page);
     try {
       await touch.send('Input.dispatchTouchEvent', {

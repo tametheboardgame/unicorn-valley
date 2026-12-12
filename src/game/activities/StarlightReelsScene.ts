@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
 import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
+import { ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
 import {
+  matchingReelRows,
   REEL_COUNT,
   REEL_SYMBOLS,
-  matchingReelRows,
   reelFrame,
   reelWindow,
 } from '../minigames/StarlightReelsRules';
@@ -64,14 +65,10 @@ export class StarlightReelsScene extends Phaser.Scene {
     this.cabinet = new ArcadeCabinetRound(session);
     this.createCabinet();
     this.ready();
-    const keyboard = this.input.keyboard;
-    keyboard?.on('keydown-SPACE', this.onActionKey, this);
-    keyboard?.on('keydown-ENTER', this.onActionKey, this);
-    keyboard?.on('keydown-ESC', this.leave, this);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      keyboard?.off('keydown-SPACE', this.onActionKey, this);
-      keyboard?.off('keydown-ENTER', this.onActionKey, this);
-      keyboard?.off('keydown-ESC', this.leave, this);
+    new ArcadeKeyboardControls(this, {
+      action: () => this.activate(),
+      back: () => this.leave(),
+      primaryDirection: 'down',
     });
   }
 
@@ -89,7 +86,7 @@ export class StarlightReelsScene extends Phaser.Scene {
     art.fillStyle(0x614977).fillRoundedRect(185, 178, 910, 368, 45);
     art.fillStyle(0x49385c).fillRoundedRect(218, 208, 844, 298, 34);
     this.text(640, 59, 'Starlight Reels', 45);
-    this.text(640, 109, 'Stop the reels to match three symbols across any row.', 24);
+    this.text(640, 109, 'Tap Stop or press ↓ / S to match three across a row.', 24);
 
     this.reels = Array.from({ length: REEL_COUNT }, (_, index) => {
       const x = 378 + REEL_STEP * index;
@@ -147,10 +144,6 @@ export class StarlightReelsScene extends Phaser.Scene {
     this.status.setText(`Matching row +2 ${unit}s. Match all three rows for +6.`);
     this.tally.setText(this.cabinet.isPaid ? this.cabinet.entry.balance : 'Practice round');
     this.action.label.setText(this.cabinet.isPaid ? this.cabinet.entry.label : 'Spin reels');
-  }
-
-  private onActionKey(event: KeyboardEvent): void {
-    if (!event.repeat) this.activate();
   }
 
   private activate(): void {

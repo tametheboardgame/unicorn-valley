@@ -5,14 +5,19 @@ import {
   type TablePoint,
 } from './ArcadeTablePhysics';
 
-export const PIER_PUCK_TABLE = { width: 720, height: 406, goalWidth: 198 } as const;
+export const PIER_PUCK_TABLE = {
+  width: 720,
+  height: 406,
+  keeperGoalWidth: 236,
+  playerGoalWidth: 186,
+} as const;
+export const PIER_PUCK_MALLET_RADII = { player: 33, keeper: 22 } as const;
 export const PIER_PUCK_GOALS_TO_WIN = 3;
 export const PIER_PUCK_TICKETS_PER_GOAL = 2;
 export const PIER_PUCK_MAX_TICKETS = PIER_PUCK_GOALS_TO_WIN * PIER_PUCK_TICKETS_PER_GOAL;
 export const PIER_PUCK_STEP = 1 / 120;
 const MALLET_SPEED = 820;
-const PUCK_SPEED_LIMIT = 1_190;
-const MALLET_RADIUS = 25;
+const PUCK_SPEED_LIMIT = 960;
 const PUCK_RADIUS = 12;
 const MID_X = PIER_PUCK_TABLE.width / 2;
 const MID_Y = PIER_PUCK_TABLE.height / 2;
@@ -42,13 +47,13 @@ function disc(point: TablePoint, radius: number): TableDisc {
 
 export function createPierPuckMatch(practice: boolean): PierPuckMatch {
   return {
-    player: disc(PLAYER_START, MALLET_RADIUS),
-    keeper: disc(KEEPER_START, MALLET_RADIUS),
+    player: disc(PLAYER_START, PIER_PUCK_MALLET_RADII.player),
+    keeper: disc(KEEPER_START, PIER_PUCK_MALLET_RADII.keeper),
     puck: disc({ x: MID_X, y: MID_Y }, PUCK_RADIUS),
     goals: { player: 0, keeper: 0 },
     scorer: null,
     winner: null,
-    serveSeconds: 0.8,
+    serveSeconds: 1.15,
     slowSeconds: 0,
     remainder: 0,
     keeperThinkSeconds: 0,
@@ -62,9 +67,10 @@ function clamp(value: number, low: number, high: number): number {
 }
 
 export function pierPuckPlayerTarget(point: TablePoint): TablePoint {
+  const radius = PIER_PUCK_MALLET_RADII.player;
   return {
-    x: clamp(point.x, MALLET_RADIUS, PIER_PUCK_TABLE.width - MALLET_RADIUS),
-    y: clamp(point.y, MID_Y + MALLET_RADIUS, PIER_PUCK_TABLE.height - MALLET_RADIUS),
+    x: clamp(point.x, radius, PIER_PUCK_TABLE.width - radius),
+    y: clamp(point.y, MID_Y + radius, PIER_PUCK_TABLE.height - radius),
   };
 }
 
@@ -86,7 +92,8 @@ export function movePierPuck(puck: TableDisc, dt: number): Side | null {
     const boundary = top ? radius : endY;
     const fraction = clamp((boundary - beforeY) / (puck.y - beforeY), 0, 1);
     const crossX = beforeX + (puck.x - beforeX) * fraction;
-    if (Math.abs(crossX - MID_X) <= PIER_PUCK_TABLE.goalWidth / 2 - radius) {
+    const goalWidth = top ? PIER_PUCK_TABLE.keeperGoalWidth : PIER_PUCK_TABLE.playerGoalWidth;
+    if (Math.abs(crossX - MID_X) <= goalWidth / 2 - radius) {
       return top ? 'player' : 'keeper';
     }
     puck.y = boundary;
@@ -100,7 +107,7 @@ export function movePierPuck(puck: TableDisc, dt: number): Side | null {
 
 function resetPierPuckServe(match: PierPuckMatch): void {
   match.puck = disc({ x: MID_X, y: MID_Y }, PUCK_RADIUS);
-  match.serveSeconds = 0.95;
+  match.serveSeconds = 1.15;
   match.slowSeconds = 0;
 }
 
@@ -124,20 +131,21 @@ function stepPierPuck(match: PierPuckMatch, target: TablePoint): void {
     match.keeperTarget = {
       x: clamp(
         puck.y < MID_Y + 48 ? puck.x : MID_X,
-        MALLET_RADIUS,
-        PIER_PUCK_TABLE.width - MALLET_RADIUS,
+        keeper.radius,
+        PIER_PUCK_TABLE.width - keeper.radius,
       ),
-      y: attack ? clamp(puck.y - 38, 62, MID_Y - MALLET_RADIUS) : KEEPER_START.y,
+      y: attack ? clamp(puck.y - 38, 62, MID_Y - keeper.radius) : KEEPER_START.y,
     };
-    match.keeperThinkSeconds = match.practice ? 0.25 : 0.17;
+    match.keeperThinkSeconds = match.practice ? 0.34 : 0.25;
   }
-  moveTableDisc(keeper, match.keeperTarget, match.practice ? 300 : 420, dt);
+  moveTableDisc(keeper, match.keeperTarget, match.practice ? 230 : 310, dt);
   if (match.serveSeconds > 0) {
     match.serveSeconds = Math.max(0, match.serveSeconds - dt);
     if (match.serveSeconds === 0) {
       const alternating = (match.goals.player + match.goals.keeper) % 2 === 0 ? 1 : -1;
-      puck.vx = 115 * alternating;
-      puck.vy = match.scorer === 'player' ? -310 : 310;
+      const speed = match.practice ? 235 : 260;
+      puck.vx = speed * 0.3 * alternating;
+      puck.vy = match.scorer === 'player' ? -speed : speed;
     }
     return;
   }

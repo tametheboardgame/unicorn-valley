@@ -1,14 +1,10 @@
 import Phaser from 'phaser';
 import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
+import { ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
-import {
-  PEARL_RING_RADIUS,
-  PEARLS_PER_ROUND,
-  pearlRingX,
-  scorePearlPitch,
-} from '../minigames/PearlPitchRules';
+import { PEARLS_PER_ROUND, pearlRingX, scorePearlPitch } from '../minigames/PearlPitchRules';
 import { defineSceneContract } from '../scenes/SceneCompositionContract';
 import {
   type ConfirmationButtonPresentation,
@@ -53,6 +49,7 @@ export class PearlPitchScene extends Phaser.Scene {
   private pitches = 0;
   private pitching = false;
   private playing = false;
+  private aimPointer: number | null = null;
 
   public constructor() {
     super(PEARL_PITCH_CONTRACT.key);
@@ -68,18 +65,23 @@ export class PearlPitchScene extends Phaser.Scene {
     this.cabinet = new ArcadeCabinetRound(session);
     this.createBoard();
     this.resetRound();
-    const keyboard = this.input.keyboard;
-    keyboard?.on('keydown-LEFT', this.moveLeft, this);
-    keyboard?.on('keydown-RIGHT', this.moveRight, this);
-    keyboard?.on('keydown-SPACE', this.onActionKey, this);
-    keyboard?.on('keydown-ENTER', this.onActionKey, this);
-    keyboard?.on('keydown-ESC', this.leave, this);
+    new ArcadeKeyboardControls(this, {
+      action: () => this.playOrPitch(),
+      back: () => this.leave(),
+      primaryDirection: 'up',
+      direction: (direction) => {
+        if (direction === 'left') this.setAim(this.aim - 28);
+        if (direction === 'right') this.setAim(this.aim + 28);
+      },
+    });
+    this.input.on('pointermove', this.moveAimPointer, this);
+    this.input.on('pointerup', this.releaseAimPointer, this);
+    this.input.on('pointerupoutside', this.releaseAimPointer, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      keyboard?.off('keydown-LEFT', this.moveLeft, this);
-      keyboard?.off('keydown-RIGHT', this.moveRight, this);
-      keyboard?.off('keydown-SPACE', this.onActionKey, this);
-      keyboard?.off('keydown-ENTER', this.onActionKey, this);
-      keyboard?.off('keydown-ESC', this.leave, this);
+      this.input.off('pointermove', this.moveAimPointer, this);
+      this.input.off('pointerup', this.releaseAimPointer, this);
+      this.input.off('pointerupoutside', this.releaseAimPointer, this);
+      this.aimPointer = null;
       this.result.length = 0;
       this.session = null;
     });
@@ -112,7 +114,7 @@ export class PearlPitchScene extends Phaser.Scene {
       board.fillStyle(0xffe5b4).fillCircle(x, START_Y, 3);
 
     this.text(CENTRE, 59, 'Pearl Pitch', 43);
-    this.text(CENTRE, 103, 'Tap to aim or use ← →. Pitch when the ring lines up.', 23);
+    this.text(CENTRE, 103, 'Drag to aim or use A / D or ← / →. Tap Pitch or press W / ↑.', 23);
     this.tally = this.text(CENTRE, 135, '', 19).setName('pearl-pitch-tally');
     this.status = this.text(CENTRE, 600, '', 22).setName('pearl-pitch-status');
     this.button(
@@ -137,7 +139,11 @@ export class PearlPitchScene extends Phaser.Scene {
     this.add
       .rectangle(CENTRE, 365, 992, 350, 0, 0)
       .setInteractive({ useHandCursor: true })
-      .on('pointerdown', (pointer: Phaser.Input.Pointer) => this.setAim(pointer.x));
+      .on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+        if (!this.playing || this.pitching || this.aimPointer !== null) return;
+        this.aimPointer = pointer.id;
+        this.setAim(pointer.x);
+      });
 
     this.ring = this.add.graphics({ x: CENTRE, y: RING_Y }).setName('pearl-pitch-ring');
     this.ring.fillStyle(0x194a65).fillEllipse(0, 6, 160, 80);
@@ -166,15 +172,11 @@ export class PearlPitchScene extends Phaser.Scene {
       .lineBetween(this.aim, RING_Y + 45, this.aim, START_Y - 17);
   }
 
-  private moveLeft(): void {
-    this.setAim(this.aim - 28);
+  private moveAimPointer(pointer: Phaser.Input.Pointer): void {
+    if (pointer.id === this.aimPointer) this.setAim(pointer.x);
   }
-  private moveRight(): void {
-    this.setAim(this.aim + 28);
-  }
-
-  private onActionKey(event: KeyboardEvent): void {
-    if (!event.repeat) this.playOrPitch();
+  private releaseAimPointer(pointer: Phaser.Input.Pointer): void {
+    if (pointer.id === this.aimPointer) this.aimPointer = null;
   }
 
   private playOrPitch(): void {
@@ -193,6 +195,7 @@ export class PearlPitchScene extends Phaser.Scene {
     }
     if (this.pitching || this.pitches >= PEARLS_PER_ROUND) return;
     this.pitching = true;
+    this.aimPointer = null;
     this.aimGuide.clear();
     const points = scorePearlPitch(this.aim, this.ring.x);
     this.tweens.add({

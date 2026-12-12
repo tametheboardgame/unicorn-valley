@@ -27,6 +27,7 @@ import {
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_PRIZE_COUNTER,
 } from '../world/StarlightArcadeMap';
+import { STARLIGHT_PLAYER_TEXTURE_KEY } from '../world/StarlightBeachLocation';
 import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
 import { defineSceneContract } from './SceneCompositionContract';
 import { bindSceneLifecycle } from './SceneLifecycleScope';
@@ -109,7 +110,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
     );
     const leave = () => this.scene.start('StarlightBeachScene', { fromArcade: true });
     this.runtime = new WalkableInteriorRuntime(this, {
-      playerTextureKey: 'player-unicorn-starlight-arcade',
+      playerTextureKey: STARLIGHT_PLAYER_TEXTURE_KEY,
       map: data.throughStairs ? { ...map, playerSpawn: arcadeLanding(floor) } : map,
       colliderNamePrefix: OWNER,
       onBack: floor === 'upper' ? takeStairs : leave,
@@ -132,22 +133,45 @@ export class StarlightArcadeScene extends Phaser.Scene {
     createStarlightArcadeArt(this);
     const counter = new StarlightPrizeCounter(this, arcade, refreshTickets);
     const conversations = getWorldConversationPresenter();
-    createVillageInteriorResidentPresentation(this, STARLING, {
-      ...STARLIGHT_PRIZE_COUNTER.attendant,
-      displaySize: { width: 154, height: 113 },
-    });
     const visitors = STARLIGHT_ARCADE_VISITORS.map((visitor) => {
       const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === visitor.id);
       if (!resident) throw new Error(`Arcade visitor is missing: ${visitor.id}`);
       return { visitor, resident };
     });
-    for (const { visitor, resident } of visitors) {
-      createVillageInteriorResidentPresentation(this, resident, {
+    const pendingResidents = [
+      {
+        resident: STARLING,
+        ...STARLIGHT_PRIZE_COUNTER.attendant,
+        displaySize: { width: 154, height: 113 },
+      },
+      ...visitors.map(({ visitor, resident }) => ({
+        resident,
         ...visitor,
         displaySize: { width: 104, height: 76 },
-      });
-    }
+      })),
+    ];
+    // Compose each painted resident only as the camera approaches their bay.
+    const residentLoading = this.time.addEvent({
+      delay: 100,
+      loop: true,
+      callback: () => {
+        const view = this.cameras.main.worldView;
+        const margin = 96;
+        const index = pendingResidents.findIndex(
+          ({ x, y }) =>
+            x >= view.left - margin &&
+            x <= view.right + margin &&
+            y >= view.top - margin &&
+            y <= view.bottom + margin,
+        );
+        if (index < 0) return;
+        const [{ resident, ...presentation }] = pendingResidents.splice(index, 1);
+        createVillageInteriorResidentPresentation(this, resident, presentation);
+        if (pendingResidents.length === 0) residentLoading.remove();
+      },
+    });
     scope.own(() => counter.close());
+    scope.own(() => residentLoading.remove());
     const talkToStarling = () =>
       conversations.startChoice(
         this,

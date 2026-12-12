@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
-import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
-import { STARLIGHT_BEACH_REGION_DISCOVERY_ID } from '../../content/r65StarlightBeach';
 import type { DiscoveryId } from '../../content/contentTypes';
+import { STARLIGHT_BEACH_REGION_DISCOVERY_ID } from '../../content/r65StarlightBeach';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { DiscoveryService } from '../discovery/DiscoveryService';
@@ -12,28 +11,30 @@ import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMove
 import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { InventoryService } from '../inventory/InventoryService';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
-import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
-import { getBrowserSaveService } from '../save/browserSaveService';
-import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
   applyGrandFinalInvitation,
   canBoardGrandFinalExpress,
   getGrandFinalQualification,
 } from '../racing/GrandFinalProgression';
-import { createGrandFinalRacerTargets, createGrandFinalTrain } from '../world/GrandFinalRailArt';
-import { GRAND_FINAL_PLATFORM_BOARD_POINT } from '../world/GrandFinalRailTravel';
+import { getBrowserSaveService } from '../save/browserSaveService';
+import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
-  createBeachBoardwalkArt,
-  createBeachLandmarkSigns,
-  createBeachCoastalArt,
-  createBeachTransportArt,
   beachSurfaceSpeedAt,
+  createBeachBoardwalkArt,
+  createBeachCoastalArt,
+  createBeachLandmarkSigns,
+  createBeachTransportArt,
   isInBeachStationPassage,
 } from '../world/BeachTransportArt';
+import { createGrandFinalRacerTargets, createGrandFinalTrain } from '../world/GrandFinalRailArt';
+import { GRAND_FINAL_PLATFORM_BOARD_POINT } from '../world/GrandFinalRailTravel';
+import { STARLIGHT_PLAYER_TEXTURE_KEY } from '../world/StarlightBeachLocation';
 import {
   BEACH_ARCADE_DOOR,
   BEACH_CUP_DOOR,
@@ -47,7 +48,6 @@ import { worldDepthForY } from '../world/WorldDepth';
 import { ensureSceneRegistered } from './SceneManifest';
 
 const COLLISION_TEXTURE_KEY = 'starlight-beach-collision-pixel';
-const PLAYER_TEXTURE_KEY = 'player-unicorn-starlight-beach';
 const BEACH_AUDIO_SCENE_KEY = 'CrystalBrookScene';
 
 export class StarlightBeachScene extends Phaser.Scene {
@@ -107,7 +107,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     }
 
     const appearance = parseUnicornAppearance(save.profile.appearance);
-    createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
+    createUnicornAppearanceTexture(this, STARLIGHT_PLAYER_TEXTURE_KEY, appearance);
     const map = STARLIGHT_BEACH_MAP;
     const spawn = data.fromArcade ? BEACH_ARCADE_DOOR.outside : map.playerSpawn;
     this.physics.world.setBounds(
@@ -118,7 +118,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     );
 
     const blockers = this.createCollisionMap();
-    this.player = new PlayerEntity(this, spawn.x, spawn.y, PLAYER_TEXTURE_KEY, map);
+    this.player = new PlayerEntity(this, spawn.x, spawn.y, STARLIGHT_PLAYER_TEXTURE_KEY, map);
     this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, blockers);
 
