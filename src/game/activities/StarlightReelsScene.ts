@@ -7,6 +7,7 @@ import {
   REEL_COUNT,
   REEL_SYMBOLS,
   matchingReelRows,
+  reelFrame,
   reelWindow,
 } from '../minigames/StarlightReelsRules';
 import { defineSceneContract } from '../scenes/SceneCompositionContract';
@@ -93,12 +94,17 @@ export class StarlightReelsScene extends Phaser.Scene {
     this.reels = Array.from({ length: REEL_COUNT }, (_, index) => {
       const x = 378 + REEL_STEP * index;
       art.fillStyle(0xffdea3).fillRoundedRect(x - 105, ROW_TOP - 10, 210, 278, 23);
-      return Array.from({ length: REEL_COUNT }, (_, row) => {
-        const y = ROW_TOP + row * ROW_HEIGHT;
-        art.fillStyle(0x272234).fillRoundedRect(x - 98, y, 196, ROW_HEIGHT - 6, 12);
+      art.fillStyle(0x272234).fillRoundedRect(x - 98, ROW_TOP, 196, 255, 12);
+      for (let row = 1; row < REEL_COUNT; row++) {
+        const y = ROW_TOP + row * ROW_HEIGHT - 3;
+        art.lineStyle(2, 0x68536d).lineBetween(x - 94, y, x + 94, y);
+      }
+      return Array.from({ length: REEL_COUNT + 2 }, (_, slot) => {
+        const row = slot - 1;
+        const y = ROW_TOP + row * ROW_HEIGHT + 41;
         return {
-          mark: this.text(x - 49, y + 41, '', 54),
-          name: this.text(x + 27, y + 41, '', 22).setName(
+          mark: this.text(x - 49, y, '', 54),
+          name: this.text(x + 27, y, '', 22).setName(
             row === 1 ? `starlight-reel:${index}` : `starlight-reel:${index}:${row}`,
           ),
         };
@@ -185,9 +191,24 @@ export class StarlightReelsScene extends Phaser.Scene {
 
   private paintReels(): void {
     this.reels.forEach((cells, index) => {
-      const window = this.stopped[index] ?? reelWindow(this.elapsed, index);
-      cells.forEach(({ mark, name }, row) => {
-        const symbol = window[row];
+      const frozen = this.stopped[index];
+      const frame = frozen
+        ? { symbols: [null, ...frozen, null], offset: 0 }
+        : reelFrame(this.elapsed, index);
+      cells.forEach(({ mark, name }, slot) => {
+        const symbol = frame.symbols[slot];
+        const y = ROW_TOP + (slot - 1 - frame.offset) * ROW_HEIGHT + 41;
+        const edge = Math.min(y - ROW_TOP, ROW_TOP + ROW_HEIGHT * REEL_COUNT - y);
+        const alpha = symbol === null ? 0 : Phaser.Math.Clamp((edge - 9) / 28, 0, 1);
+        mark
+          .setY(y)
+          .setAlpha(alpha)
+          .setVisible(alpha > 0);
+        name
+          .setY(y)
+          .setAlpha(alpha)
+          .setVisible(alpha > 0);
+        if (symbol === null) return;
         if (name.text === REEL_SYMBOLS[symbol]) return;
         mark.setText(SYMBOL_MARKS[symbol]).setColor(SYMBOL_COLOURS[symbol]);
         name.setText(REEL_SYMBOLS[symbol]);

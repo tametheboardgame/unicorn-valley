@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { getDailyArcadePrizes, STARLIGHT_ARCADE_PRIZES } from '../../content/starlightArcadePrizes';
-import { CLAW_TOYS, findClawToy } from '../minigames/CloudClawRules';
+import {
+  CLAW_RAIL,
+  CLAW_TOYS,
+  clawGripX,
+  driveClaw,
+  findClawToy,
+} from '../minigames/CloudClawRules';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { createMiniGameSession } from '../minigames/MiniGameSession';
 import { PEARL_RING_RADIUS, pearlRingX, scorePearlPitch } from '../minigames/PearlPitchRules';
-import { matchingReelRows, reelWindow } from '../minigames/StarlightReelsRules';
+import { matchingReelRows, reelFrame, reelWindow } from '../minigames/StarlightReelsRules';
 import { createDefaultSave } from '../save/createDefaultSave';
 import type { SaveRepository } from '../save/SaveRepository';
 import { SaveService } from '../save/SaveService';
@@ -73,7 +79,9 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
 
   it('scores only three matching symbols on the same horizontal row', () => {
     expect(reelWindow(0, 0)).toEqual([3, 0, 1]);
-    expect(reelWindow(820, 0)).toEqual([0, 1, 3]);
+    expect(reelWindow(560, 0)).toEqual([0, 1, 3]);
+    expect(reelFrame(140, 0).offset).toBe(0.25);
+    expect(reelFrame(420, 0).offset).toBe(-0.25);
     expect(
       matchingReelRows([
         [1, 0, 3],
@@ -99,9 +107,20 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
 
   it('grabs the nearest uncaught plush only inside its capture radius', () => {
     const toy = CLAW_TOYS[0];
-    expect(findClawToy(toy.x + toy.radius, toy.y, new Set())).toBe(0);
-    expect(findClawToy(toy.x + toy.radius + 1, toy.y, new Set())).toBe(-1);
-    expect(findClawToy(toy.x, toy.y, new Set([0]))).toBe(-1);
+    expect(findClawToy(toy.x + toy.radius, new Set())).toBe(0);
+    expect(findClawToy(toy.x + toy.radius + 1, new Set())).toBe(-1);
+    expect(findClawToy(toy.x, new Set([0]))).toBe(-1);
+  });
+
+  it('drives and brakes the claw and keeps the trolley on the rail', () => {
+    const push = driveClaw({ x: 650, velocity: 0 }, -0.5, 20);
+    expect(push.x).toBeLessThan(650);
+    expect(clawGripX(push)).toBeLessThan(push.x);
+    expect(Math.abs(driveClaw(push, 0, 20).velocity)).toBeLessThan(Math.abs(push.velocity));
+    expect(driveClaw({ x: CLAW_RAIL.right - 1, velocity: 420 }, 1, 16)).toEqual({
+      x: CLAW_RAIL.right,
+      velocity: 0,
+    });
   });
 
   it('selects all 300 prizes across 75 days, one per tier and stable within a day', () => {
@@ -111,7 +130,7 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
     expect(ids.has('item:pier-lantern-charm')).toBe(true);
     for (let day = 1; day <= 75; day++) {
       const open = getDailyArcadePrizes(new Date(2026, 11, day, 0, 1));
-      expect(open.map(({ tickets }) => tickets)).toEqual([3, 6, 12, 24]);
+      expect(open.map(({ tickets }) => tickets)).toEqual([25, 100, 350, 1000]);
       expect(getDailyArcadePrizes(new Date(2026, 11, day, 23, 59))).toEqual(open);
       for (const prize of open) expect(ids.delete(prize.id)).toBe(true);
     }
@@ -119,7 +138,7 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
   });
 
   it('rejects yesterday’s selection after midnight without changing the save', () => {
-    const { arcade, read, setDate } = setup(1, { tickets: 8 });
+    const { arcade, read, setDate } = setup(1, { tickets: 30 });
     const prize = arcade.stock()[0];
     const prior = read();
     setDate(new Date(2026, 11, 13, 0, 1));
@@ -175,8 +194,17 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
     expect(getStarlightArcadeProgress(read()).tickets).toBe(4);
   });
 
+  it('charges exactly 1,000 tickets for the Showcase prize', () => {
+    const short = setup(0, { tickets: 999 });
+    expect(short.arcade.redeem(short.arcade.stock()[3].id)).toBe('insufficient');
+    expect(getStarlightArcadeProgress(short.read()).tickets).toBe(999);
+    const enough = setup(0, { tickets: 1_000 });
+    expect(enough.arcade.redeem(enough.arcade.stock()[3].id)).toBe('redeemed');
+    expect(getStarlightArcadeProgress(enough.read()).tickets).toBe(0);
+  });
+
   it('redeems prizes once and persists a debit and the keepsake together', () => {
-    const { arcade, read, setWritable } = setup();
+    const { arcade, read, setWritable } = setup(4, { tickets: 24 });
     const { id: prize } = arcade.stock()[0];
     expect(arcade.redeem(prize)).toBe('insufficient');
     setWritable(false);
@@ -186,7 +214,7 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
     expect(arcade.start(cabinet)).toBe(1);
     setWritable(false);
     expect(arcade.award(cabinet, 1, 5)).toBe('retry');
-    expect(getStarlightArcadeProgress(read()).tickets).toBe(0);
+    expect(getStarlightArcadeProgress(read()).tickets).toBe(24);
     setWritable(true);
     expect(arcade.start(cabinet)).toBe(1);
     expect(getShimmerBalanceFromSave(read())).toBe(3);
@@ -194,11 +222,11 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
     setWritable(false);
     expect(arcade.redeem(prize)).toBe('retry');
     expect(read().inventory.itemQuantities[prize]).toBeUndefined();
-    expect(getStarlightArcadeProgress(read()).tickets).toBe(5);
+    expect(getStarlightArcadeProgress(read()).tickets).toBe(29);
     setWritable(true);
     expect(arcade.redeem(prize)).toBe('redeemed');
     expect(arcade.redeem(prize)).toBe('owned');
     expect(read().inventory.itemQuantities[prize]).toBe(1);
-    expect(getStarlightArcadeProgress(read()).tickets).toBe(2);
+    expect(getStarlightArcadeProgress(read()).tickets).toBe(4);
   });
 });

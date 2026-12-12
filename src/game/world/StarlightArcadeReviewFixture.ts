@@ -16,6 +16,7 @@ export function prepareStarlightArcadeReview(query: URLSearchParams): boolean {
   const save = createDefaultSave();
   save.profile.name = 'Arcade Player';
   save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+  save.activities.starlightArcade = { tickets: 25 };
   save.collections.discoveryIds.push(STARLIGHT_BEACH_REGION_DISCOVERY_ID);
   save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
   save.world.flags[LUMA_STAYS_HOME_FLAG] = query.get('luma') === 'home';

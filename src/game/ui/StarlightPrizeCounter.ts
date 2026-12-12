@@ -94,7 +94,7 @@ export class StarlightPrizeCounter {
       const button = this.button(
         876,
         y,
-        owned ? 'In your Bag' : `Redeem for ${prize.tickets}`,
+        owned ? 'In your Bag' : `Redeem for ${prize.tickets.toLocaleString('en-GB')}`,
         `starlight-prize-redeem:${prize.id}`,
         () => this.redeem(prize.id, prize.name),
         owned || !save,
