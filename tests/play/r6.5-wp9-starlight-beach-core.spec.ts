@@ -38,13 +38,12 @@ import {
   GRAND_FINAL_ROOMS,
 } from '../../src/game/world/GrandFinalRooms';
 import {
-  arcadeLanding,
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
   STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_GOLF_SIGN,
-  STARLIGHT_ARCADE_PASSAGES,
+  STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINET,
@@ -1387,9 +1386,7 @@ test.describe('Starlight Arcade touch play', () => {
     await tapWorldPoint(page, key, point);
   }
 
-  test('takes the stairs up and the lift down with Luma and keeps the Beach save', async ({
-    page,
-  }) => {
+  test('takes the staircase both ways with Luma and keeps the Beach save', async ({ page }) => {
     test.setTimeout(65_000);
     const arcade = 'StarlightArcadeScene';
     const save = createDefaultSave();
@@ -1404,6 +1401,7 @@ test.describe('Starlight Arcade touch play', () => {
     await waitForScene(page, 'TitleScene');
     await startDiagnosticScene(page, arcade);
     await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
+    await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
 
@@ -1412,6 +1410,7 @@ test.describe('Starlight Arcade touch play', () => {
     }
     await tapArcadePoint(page, STARLIGHT_ARCADE_GOLF_SIGN);
     await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
+    await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:upper');
     for (const { id } of STARLIGHT_GOLF_HOLES) {
       await waitForNamedObject(page, arcade, `starlight-golf-hole:${id}`);
     }
@@ -1433,9 +1432,9 @@ test.describe('Starlight Arcade touch play', () => {
       )
       .toBeLessThan(32);
 
-    const lift = arcadeLanding('upper', 'lift');
-    await movePlayer(page, arcade, lift.x, lift.y);
-    await tapArcadePoint(page, STARLIGHT_ARCADE_PASSAGES.upper.lift);
+    await tapArcadePoint(page, { x: 1242, y: 1320 });
+    const stairs = STARLIGHT_ARCADE_STAIRS.upper;
+    await tapArcadePoint(page, { x: stairs.x, y: stairs.y - 51 });
     await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);

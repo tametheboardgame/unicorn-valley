@@ -13,18 +13,18 @@ import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { R6_SUPPORTING_RESIDENTS, STARLING } from '../population/R6SupportingResidentContent';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { EXPLORATION_LOCATION_TITLE_DATA } from '../ui/ExplorationShellConfig';
-import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { StarlightPrizeCounter } from '../ui/StarlightPrizeCounter';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { createStarlightArcadeArt, createStarlightGolfArt } from '../world/StarlightArcadeArt';
 import {
   type ArcadeFloor,
-  type ArcadePassage,
   arcadeLanding,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_FOYER_SIGN_FACE,
   STARLIGHT_ARCADE_GOLF_SIGN,
   STARLIGHT_ARCADE_MAP,
-  STARLIGHT_ARCADE_PASSAGES,
+  STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_ARCADE_UPPER_MAP,
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_PRIZE_COUNTER,
@@ -34,9 +34,10 @@ import { defineSceneContract } from './SceneCompositionContract';
 import { bindSceneLifecycle } from './SceneLifecycleScope';
 import { createVillageInteriorResidentPresentation } from './VillageInteriorResidentPresentation';
 import { WalkableInteriorRuntime } from './WalkableInteriorRuntime';
+
+export { CloudClawScene } from '../activities/CloudClawScene';
 export { PearlPitchScene } from '../activities/PearlPitchScene';
 export { StarlightReelsScene } from '../activities/StarlightReelsScene';
-export { CloudClawScene } from '../activities/CloudClawScene';
 
 export const STARLIGHT_ARCADE_CONTRACT = defineSceneContract({
   key: 'StarlightArcadeScene',
@@ -67,7 +68,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
     preloadPaintedUnicornArt(this);
   }
 
-  public create(data: { floor?: ArcadeFloor; arrival?: ArcadePassage } = {}): void {
+  public create(data: { floor?: ArcadeFloor; throughStairs?: boolean } = {}): void {
     const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
     if (
       loaded.status !== 'loaded' ||
@@ -82,20 +83,19 @@ export class StarlightArcadeScene extends Phaser.Scene {
     const audio = getVerticalSliceAudio();
     const floor = data.floor === 'upper' ? 'upper' : 'ground';
     const map = floor === 'upper' ? STARLIGHT_ARCADE_UPPER_MAP : STARLIGHT_ARCADE_MAP;
-    const arrival = data.arrival;
-    const usePassage = (passage: ArcadePassage) =>
-      this.scene.restart({ floor: floor === 'upper' ? 'ground' : 'upper', arrival: passage });
+    const takeStairs = () =>
+      this.scene.restart({ floor: floor === 'upper' ? 'ground' : 'upper', throughStairs: true });
     this.data.set(
       EXPLORATION_LOCATION_TITLE_DATA,
       floor === 'upper' ? 'Moonbeam Mini Golf' : 'Starlight Arcade',
     );
-    const floorTargets = this.passageTargets(floor, usePassage);
+    const floorTargets = this.stairTargets(floor, takeStairs);
     const leave = () => this.scene.start('StarlightBeachScene', { fromArcade: true });
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: 'player-unicorn-starlight-arcade',
-      map: arrival ? { ...map, playerSpawn: arcadeLanding(floor, arrival) } : map,
+      map: data.throughStairs ? { ...map, playerSpawn: arcadeLanding(floor) } : map,
       colliderNamePrefix: OWNER,
-      onBack: floor === 'upper' ? () => usePassage(arrival ?? 'stairs') : leave,
+      onBack: floor === 'upper' ? takeStairs : leave,
     });
     this.runtime.create();
     audio.enterScene(AUDIO_KEY);
@@ -188,8 +188,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         { id: 'counter', width: 344, height: 187, offsetY: -125 },
         {
           id: 'sign',
-          width: 218,
-          height: 44,
+          ...STARLIGHT_ARCADE_FOYER_SIGN_FACE,
           offsetX: STARLIGHT_PRIZE_COUNTER.sign.x - STARLIGHT_PRIZE_COUNTER.approach.x,
           offsetY: STARLIGHT_PRIZE_COUNTER.sign.y - STARLIGHT_PRIZE_COUNTER.approach.y,
         },
@@ -227,23 +226,18 @@ export class StarlightArcadeScene extends Phaser.Scene {
     this.runtime?.update(time);
   }
 
-  private passageTargets(
-    floor: ArcadeFloor,
-    usePassage: (passage: ArcadePassage) => void,
-  ): InteractionTarget[] {
+  private stairTargets(floor: ArcadeFloor, takeStairs: () => void): InteractionTarget[] {
     const upstairs = floor === 'upper';
-    const targets = (['stairs', 'lift'] as const).flatMap((passage) => {
-      return createWalkInDoorTargets(
-        `interaction:starlight-arcade:${floor}:${passage}`,
-        passage === 'stairs' ? 'Stairs' : 'Lift',
-        upstairs ? 'Go downstairs' : 'Go upstairs',
-        STARLIGHT_ARCADE_PASSAGES[floor][passage],
-        { width: 148, height: 104, offsetY: upstairs ? 6 : -5 },
-        () => usePassage(passage),
-      );
-    });
+    const stairs = STARLIGHT_ARCADE_STAIRS[floor];
+    const targets = createWalkInDoorTargets(
+      `interaction:starlight-arcade:${floor}:stairs`,
+      'Stairs',
+      upstairs ? 'Go downstairs' : 'Go upstairs',
+      stairs,
+      { width: 260, height: upstairs ? 168 : 204, offsetY: upstairs ? 16 : -91 },
+      takeStairs,
+    );
     if (upstairs) return targets;
-    const stairs = STARLIGHT_ARCADE_PASSAGES.ground.stairs;
     return [
       ...targets,
       {
@@ -255,12 +249,11 @@ export class StarlightArcadeScene extends Phaser.Scene {
         approachPosition: stairs,
         interactionRadius: 24,
         directArea: {
-          width: 218,
-          height: 44,
+          ...STARLIGHT_ARCADE_FOYER_SIGN_FACE,
           offsetX: STARLIGHT_ARCADE_GOLF_SIGN.x - stairs.x,
           offsetY: STARLIGHT_ARCADE_GOLF_SIGN.y - stairs.y,
         },
-        result: { type: 'callback', activate: () => usePassage('stairs') },
+        result: { type: 'callback', activate: takeStairs },
       },
     ];
   }
