@@ -6,8 +6,8 @@ import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGame
 import {
   REEL_COUNT,
   REEL_SYMBOLS,
-  reelSymbolIndex,
-  scoreStarlightReels,
+  matchingReelRows,
+  reelWindow,
 } from '../minigames/StarlightReelsRules';
 import { defineSceneContract } from '../scenes/SceneCompositionContract';
 import {
@@ -32,13 +32,16 @@ export const STARLIGHT_REELS_CONTRACT = defineSceneContract({
 
 const SYMBOL_COLOURS = ['#ffd982', '#dfcff7', '#ffbdc7', '#9ce7d5'];
 const SYMBOL_MARKS = ['✦', '☾', '◒', '◈'];
-type Reel = { mark: Phaser.GameObjects.Text; name: Phaser.GameObjects.Text };
+type ReelCell = { mark: Phaser.GameObjects.Text; name: Phaser.GameObjects.Text };
+const REEL_STEP = 262;
+const ROW_TOP = 235;
+const ROW_HEIGHT = 87;
 
 export class StarlightReelsScene extends Phaser.Scene {
   private session!: MiniGameSession;
   private cabinet!: ArcadeCabinetRound;
-  private reels: Reel[] = [];
-  private stopped: number[] = [];
+  private reels: ReelCell[][] = [];
+  private stopped: (readonly number[])[] = [];
   private elapsed = 0;
   private state: 'ready' | 'spinning' | 'result' | 'save-retry' = 'ready';
   private action!: ConfirmationButtonPresentation;
@@ -85,21 +88,25 @@ export class StarlightReelsScene extends Phaser.Scene {
     art.fillStyle(0x614977).fillRoundedRect(185, 178, 910, 368, 45);
     art.fillStyle(0x49385c).fillRoundedRect(218, 208, 844, 298, 34);
     this.text(640, 59, 'Starlight Reels', 45);
-    this.text(640, 109, 'Stop each reel when the star lights up.', 24);
+    this.text(640, 109, 'Stop the reels to match three symbols across any row.', 24);
 
     this.reels = Array.from({ length: REEL_COUNT }, (_, index) => {
-      const x = 378 + 262 * index;
-      art.fillStyle(0xffdea3).fillRoundedRect(x - 105, 246, 210, 204, 23);
-      art.fillStyle(0x272234).fillRoundedRect(x - 98, 253, 196, 190, 18);
-      art.lineStyle(2, 0x866a8b).lineBetween(x - 82, 393, x + 82, 393);
-      return {
-        mark: this.text(x, 332, '', 108),
-        name: this.text(x, 419, '', 22).setName(`starlight-reel:${index}`),
-      };
+      const x = 378 + REEL_STEP * index;
+      art.fillStyle(0xffdea3).fillRoundedRect(x - 105, ROW_TOP - 10, 210, 278, 23);
+      return Array.from({ length: REEL_COUNT }, (_, row) => {
+        const y = ROW_TOP + row * ROW_HEIGHT;
+        art.fillStyle(0x272234).fillRoundedRect(x - 98, y, 196, ROW_HEIGHT - 6, 12);
+        return {
+          mark: this.text(x - 49, y + 41, '', 54),
+          name: this.text(x + 27, y + 41, '', 22).setName(
+            row === 1 ? `starlight-reel:${index}` : `starlight-reel:${index}:${row}`,
+          ),
+        };
+      });
     });
     this.activeFrame = this.add.graphics();
     this.tally = this.text(640, 593, '', 22).setName('starlight-reels-tally');
-    this.status = this.text(640, 519, '', 21).setName('starlight-reels-status');
+    this.status = this.text(640, 529, '', 21).setName('starlight-reels-status');
     this.action = createConfirmationButton(this, {
       name: 'starlight-reels-action',
       x: 640,
@@ -131,7 +138,7 @@ export class StarlightReelsScene extends Phaser.Scene {
     this.activeFrame.clear();
     this.paintReels();
     const unit = this.cabinet.isPaid ? 'ticket' : 'point';
-    this.status.setText(`1 ${unit} per star. Three stars earn 6 ${unit}s.`);
+    this.status.setText(`Matching row +2 ${unit}s. Match all three rows for +6.`);
     this.tally.setText(this.cabinet.isPaid ? this.cabinet.entry.balance : 'Practice round');
     this.action.label.setText(this.cabinet.isPaid ? this.cabinet.entry.label : 'Spin reels');
   }
@@ -153,7 +160,7 @@ export class StarlightReelsScene extends Phaser.Scene {
         return;
       }
       case 'spinning':
-        this.stopped.push(reelSymbolIndex(this.elapsed, this.stopped.length));
+        this.stopped.push(reelWindow(this.elapsed, this.stopped.length));
         this.paintReels();
         if (this.stopped.length === REEL_COUNT) this.finish();
         else this.showStopAction();
@@ -171,26 +178,36 @@ export class StarlightReelsScene extends Phaser.Scene {
     this.activeFrame
       .clear()
       .lineStyle(5, 0x98eddd)
-      .strokeRoundedRect(268 + 262 * (next - 1), 241, 220, 214, 27);
+      .strokeRoundedRect(268 + REEL_STEP * (next - 1), ROW_TOP - 15, 220, 287, 27);
     this.tally.setText(`Reel ${next} of ${REEL_COUNT}`);
     this.action.label.setText(`Stop reel ${next}`);
   }
 
   private paintReels(): void {
-    this.reels.forEach(({ mark, name }, index) => {
-      const symbol = this.stopped[index] ?? reelSymbolIndex(this.elapsed, index);
-      mark.setText(SYMBOL_MARKS[symbol]).setColor(SYMBOL_COLOURS[symbol]);
-      name.setText(REEL_SYMBOLS[symbol]).setAlpha(this.stopped.length === index ? 1 : 0.83);
+    this.reels.forEach((cells, index) => {
+      const window = this.stopped[index] ?? reelWindow(this.elapsed, index);
+      cells.forEach(({ mark, name }, row) => {
+        const symbol = window[row];
+        if (name.text === REEL_SYMBOLS[symbol]) return;
+        mark.setText(SYMBOL_MARKS[symbol]).setColor(SYMBOL_COLOURS[symbol]);
+        name.setText(REEL_SYMBOLS[symbol]);
+      });
     });
   }
 
   private finish(): void {
-    const score = scoreStarlightReels(this.stopped);
+    const rows = matchingReelRows(this.stopped);
+    const score = rows.length * 2;
     const saved = this.cabinet.settle(score);
     this.state = saved ? 'result' : 'save-retry';
     this.activeFrame.clear();
     const unit = this.cabinet.isPaid ? 'ticket' : 'point';
-    this.status.setText(saved && score === 6 ? 'Three stars!' : 'Round complete');
+    for (const row of rows) {
+      this.activeFrame
+        .lineStyle(5, 0x98eddd)
+        .strokeRoundedRect(268, ROW_TOP - 3 + row * ROW_HEIGHT, 744, ROW_HEIGHT - 1, 14);
+    }
+    this.status.setText(rows.length ? `Matched ${rows.length} of 3 rows!` : 'Round complete');
     this.tally.setText(
       saved ? `${score} ${unit}${score === 1 ? '' : 's'} earned` : 'Tickets could not be saved.',
     );
