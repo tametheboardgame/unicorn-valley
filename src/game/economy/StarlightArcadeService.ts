@@ -1,23 +1,31 @@
 import type { ItemId } from '../../content/contentTypes';
 import { STARLIGHT_ARCADE_PRIZES } from '../../content/starlightArcadePrizes';
-import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import type { MiniGameSession } from '../minigames/MiniGameSession';
 import { PEARLS_PER_ROUND } from '../minigames/PearlPitchRules';
+import { MAX_REEL_SCORE } from '../minigames/StarlightReelsRules';
 import type { SaveService } from '../save/SaveService';
-import type { SaveGame } from '../save/saveSchema';
+import type { SaveGame, StarlightArcadeProgress } from '../save/saveSchema';
 import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
+import { applyShimmerSpendToSave, getShimmerBalanceFromSave } from './ShimmerEconomyService';
 
-export function getStarlightArcadeProgress(save: SaveGame) {
-  return save.activities.starlightArcade ?? { tickets: 0, settledPearlRounds: 0 };
+type CabinetId = keyof NonNullable<StarlightArcadeProgress['rounds']>;
+export const ARCADE_ROUND_PRICE = 1;
+const MAX_TICKETS = { 'pearl-pitch': PEARLS_PER_ROUND * 2, 'starlight-reels': MAX_REEL_SCORE };
+
+export function getStarlightArcadeProgress(save: SaveGame): StarlightArcadeProgress {
+  return save.activities.starlightArcade ?? { tickets: 0 };
 }
 
-export function earnsArcadeTickets(session: MiniGameSession): boolean {
-  return (
-    session.gameId === MINI_GAME_IDS.pearlPitch &&
-    session.source === 'arcade' &&
-    session.sideEffectPolicy === 'sandbox' &&
-    session.returnTarget.sceneKey === 'StarlightArcadeScene'
-  );
+export function getArcadeCabinet(session: MiniGameSession): CabinetId | null {
+  if (
+    session.source !== 'world' ||
+    session.sideEffectPolicy !== 'world' ||
+    session.worldContext?.locationId !== STARLIGHT_BEACH_LOCATION_ID ||
+    session.returnTarget.sceneKey !== 'StarlightArcadeScene' ||
+    (session.gameId !== 'pearl-pitch' && session.gameId !== 'starlight-reels')
+  )
+    return null;
+  return session.gameId;
 }
 
 export class StarlightArcadeService {
@@ -28,32 +36,71 @@ export class StarlightArcadeService {
     return loaded.status === 'loaded' ? loaded.save : null;
   }
 
+  public getEntry(session: MiniGameSession) {
+    const gameId = getArcadeCabinet(session);
+    const save = this.read();
+    if (!gameId || save?.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return null;
+    const round = getStarlightArcadeProgress(save).rounds?.[gameId];
+    return { balance: getShimmerBalanceFromSave(save), resume: round?.settled === false };
+  }
+
+  public start(session: MiniGameSession): number | 'insufficient' | 'retry' {
+    const gameId = getArcadeCabinet(session);
+    const save = this.read();
+    if (!gameId || save?.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return 'retry';
+    const progress = getStarlightArcadeProgress(save);
+    const previous = progress.rounds?.[gameId];
+    if (previous?.settled === false) return previous.id;
+    const paid = applyShimmerSpendToSave(save, ARCADE_ROUND_PRICE);
+    if (!paid) return 'insufficient';
+    const id = (previous?.id ?? 0) + 1;
+    if (!Number.isSafeInteger(id)) return 'retry';
+    const write = this.saves.saveWithResult({
+      ...paid,
+      activities: {
+        ...paid.activities,
+        starlightArcade: {
+          ...progress,
+          rounds: { ...progress.rounds, [gameId]: { id, settled: false } },
+        },
+      },
+    });
+    return write.status === 'saved' ? id : 'retry';
+  }
+
   public award(
     session: MiniGameSession,
     round: number,
     score: number,
   ): 'saved' | 'already-saved' | 'retry' {
+    const gameId = getArcadeCabinet(session);
     if (
-      !earnsArcadeTickets(session) ||
+      !gameId ||
       !Number.isSafeInteger(round) ||
       round < 1 ||
       !Number.isSafeInteger(score) ||
-      score < 1 ||
-      score > PEARLS_PER_ROUND * 2
+      score < 0 ||
+      score > MAX_TICKETS[gameId]
     ) {
       return 'retry';
     }
     const save = this.read();
     if (!save || save.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return 'retry';
     const progress = getStarlightArcadeProgress(save);
-    if (round <= progress.settledPearlRounds) return 'already-saved';
+    const entry = progress.rounds?.[gameId];
+    if (entry?.id !== round) return 'retry';
+    if (entry.settled) return 'already-saved';
     const tickets = progress.tickets + score;
-    if (round !== progress.settledPearlRounds + 1 || !Number.isSafeInteger(tickets)) return 'retry';
+    if (!Number.isSafeInteger(tickets)) return 'retry';
     const write = this.saves.saveWithResult({
       ...save,
       activities: {
         ...save.activities,
-        starlightArcade: { tickets, settledPearlRounds: round },
+        starlightArcade: {
+          ...progress,
+          tickets,
+          rounds: { ...progress.rounds, [gameId]: { id: round, settled: true } },
+        },
       },
     });
     return write.status === 'saved' ? 'saved' : 'retry';

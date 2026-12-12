@@ -1,9 +1,5 @@
 import Phaser from 'phaser';
-import {
-  earnsArcadeTickets,
-  getStarlightArcadeProgress,
-  StarlightArcadeService,
-} from '../economy/StarlightArcadeService';
+import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
@@ -13,9 +9,12 @@ import {
   pearlRingX,
   scorePearlPitch,
 } from '../minigames/PearlPitchRules';
-import { getBrowserSaveService } from '../save/browserSaveService';
 import { defineSceneContract } from '../scenes/SceneCompositionContract';
-import { createConfirmationButton, createConfirmationPanel } from '../ui/ConfirmationModalStyle';
+import {
+  type ConfirmationButtonPresentation,
+  createConfirmationButton,
+  createConfirmationPanel,
+} from '../ui/ConfirmationModalStyle';
 import { createUiText } from '../ui/UiPrimitives';
 
 export const PEARL_PITCH_CONTRACT = defineSceneContract({
@@ -40,19 +39,20 @@ const AIM_MAX = 1058;
 
 export class PearlPitchScene extends Phaser.Scene {
   private session: MiniGameSession | null = null;
-  private arcade: StarlightArcadeService | null = null;
+  private cabinet!: ArcadeCabinetRound;
   private readonly result: Phaser.GameObjects.GameObject[] = [];
   private ring!: Phaser.GameObjects.Graphics;
   private aimGuide!: Phaser.GameObjects.Graphics;
   private pearl!: Phaser.GameObjects.Graphics;
   private status!: Phaser.GameObjects.Text;
   private tally!: Phaser.GameObjects.Text;
+  private pitchButton!: ConfirmationButtonPresentation;
   private elapsed = 0;
   private aim = CENTRE;
   private score = 0;
   private pitches = 0;
   private pitching = false;
-  private round: number | null = null;
+  private playing = false;
 
   public constructor() {
     super(PEARL_PITCH_CONTRACT.key);
@@ -65,31 +65,28 @@ export class PearlPitchScene extends Phaser.Scene {
       return;
     }
     this.session = session;
-    this.arcade = earnsArcadeTickets(session)
-      ? new StarlightArcadeService(getBrowserSaveService())
-      : null;
+    this.cabinet = new ArcadeCabinetRound(session);
     this.createBoard();
     this.resetRound();
     const keyboard = this.input.keyboard;
     keyboard?.on('keydown-LEFT', this.moveLeft, this);
     keyboard?.on('keydown-RIGHT', this.moveRight, this);
-    keyboard?.on('keydown-SPACE', this.pitch, this);
-    keyboard?.on('keydown-ENTER', this.pitch, this);
+    keyboard?.on('keydown-SPACE', this.onActionKey, this);
+    keyboard?.on('keydown-ENTER', this.onActionKey, this);
     keyboard?.on('keydown-ESC', this.leave, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       keyboard?.off('keydown-LEFT', this.moveLeft, this);
       keyboard?.off('keydown-RIGHT', this.moveRight, this);
-      keyboard?.off('keydown-SPACE', this.pitch, this);
-      keyboard?.off('keydown-ENTER', this.pitch, this);
+      keyboard?.off('keydown-SPACE', this.onActionKey, this);
+      keyboard?.off('keydown-ENTER', this.onActionKey, this);
       keyboard?.off('keydown-ESC', this.leave, this);
       this.result.length = 0;
       this.session = null;
-      this.arcade = null;
     });
   }
 
   public update(_time: number, delta: number): void {
-    if (!this.session || this.pitching || this.pitches >= PEARLS_PER_ROUND) return;
+    if (!this.playing || this.pitching || this.pitches >= PEARLS_PER_ROUND) return;
     this.elapsed += delta;
     this.ring.setX(pearlRingX(this.elapsed));
   }
@@ -122,11 +119,21 @@ export class PearlPitchScene extends Phaser.Scene {
       1120,
       65,
       255,
-      this.arcade ? 'Back to Arcade' : 'Back to Games',
+      this.cabinet.isPaid ? 'Back to Arcade' : 'Back to Games',
       'pearl-pitch-back',
       () => this.leave(),
     );
-    this.button(CENTRE, 653, 220, 'Pitch', 'pearl-pitch-throw', () => this.pitch());
+    this.pitchButton = createConfirmationButton(this, {
+      x: CENTRE,
+      y: 653,
+      width: 260,
+      height: 55,
+      label: 'Pitch',
+      name: 'pearl-pitch-throw',
+      depth: 3,
+      variant: 'primary',
+      onActivate: () => this.playOrPitch(),
+    });
     this.add
       .rectangle(CENTRE, 365, 992, 350, 0, 0)
       .setInteractive({ useHandCursor: true })
@@ -150,7 +157,7 @@ export class PearlPitchScene extends Phaser.Scene {
   }
 
   private setAim(x: number): void {
-    if (this.pitching || this.pitches >= PEARLS_PER_ROUND) return;
+    if (!this.playing || this.pitching || this.pitches >= PEARLS_PER_ROUND) return;
     this.aim = Phaser.Math.Clamp(x, AIM_MIN, AIM_MAX);
     this.pearl.setPosition(this.aim, START_Y);
     this.aimGuide
@@ -166,7 +173,24 @@ export class PearlPitchScene extends Phaser.Scene {
     this.setAim(this.aim + 28);
   }
 
-  private pitch(): void {
+  private onActionKey(event: KeyboardEvent): void {
+    if (!event.repeat) this.playOrPitch();
+  }
+
+  private playOrPitch(): void {
+    if (!this.playing) {
+      const error = this.cabinet.start();
+      if (error) {
+        this.status.setText(error);
+        return;
+      }
+      this.playing = true;
+      this.pitchButton.label.setText('Pitch');
+      this.refreshTally();
+      this.setAim(CENTRE);
+      this.status.setText('Ring +1 ticket. Bullseye +2 tickets.');
+      return;
+    }
     if (this.pitching || this.pitches >= PEARLS_PER_ROUND) return;
     this.pitching = true;
     this.aimGuide.clear();
@@ -203,29 +227,30 @@ export class PearlPitchScene extends Phaser.Scene {
     this.pitching = false;
     this.elapsed = 0;
     this.ring.setX(CENTRE);
-    const save = this.arcade?.read();
-    this.round = save ? getStarlightArcadeProgress(save).settledPearlRounds + 1 : null;
+    this.playing = !this.cabinet.isPaid;
+    const entry = this.cabinet.entry;
+    this.pearl.setPosition(CENTRE, START_Y).setScale(1);
+    this.aimGuide.clear();
+    this.pitchButton.label.setText(this.playing ? 'Pitch' : entry.label);
     this.setAim(CENTRE);
-    this.refreshTally();
+    if (this.playing) this.refreshTally();
+    else this.tally.setText(entry.balance);
     this.status.setText(
-      this.arcade ? 'Ring +1 ticket. Bullseye +2 tickets.' : 'Ring +1 point. Bullseye +2 points.',
+      this.cabinet.isPaid
+        ? 'Ring +1 ticket. Bullseye +2 tickets.'
+        : 'Ring +1 point. Bullseye +2 points.',
     );
   }
 
   private refreshTally(): void {
     this.tally.setText(
-      `${PEARLS_PER_ROUND - this.pitches} pearls left   ·   ${this.score} ${this.arcade ? 'tickets' : 'points'}`,
+      `${PEARLS_PER_ROUND - this.pitches} pearls left   ·   ${this.score} ${this.cabinet.isPaid ? 'tickets' : 'points'}`,
     );
   }
 
   private showResult(): void {
     for (const object of this.result.splice(0)) object.destroy();
-    const session = this.session;
-    const payout =
-      this.arcade && session && this.score > 0 && this.round !== null
-        ? this.arcade.award(session, this.round, this.score)
-        : null;
-    const retry = payout === 'retry' || (this.arcade && this.score > 0 && this.round === null);
+    const retry = !this.cabinet.settle(this.score);
     this.result.push(
       this.add.rectangle(CENTRE, 360, 1280, 720, 0x211c38, 0.7).setDepth(9).setInteractive(),
       ...createConfirmationPanel(this, {
@@ -242,7 +267,7 @@ export class PearlPitchScene extends Phaser.Scene {
         311,
         retry
           ? 'Tickets could not be saved.'
-          : this.arcade
+          : this.cabinet.isPaid
             ? `${this.score} arcade tickets won`
             : `${this.score} practice points`,
         27,
@@ -255,7 +280,7 @@ export class PearlPitchScene extends Phaser.Scene {
         359,
         retry
           ? 'Try saving your tickets again.'
-          : this.arcade && this.score > 0
+          : this.cabinet.isPaid && this.score > 0
             ? 'Spend your tickets at the prize counter.'
             : 'A bullseye is worth two.',
         20,
@@ -267,22 +292,14 @@ export class PearlPitchScene extends Phaser.Scene {
         206,
         retry ? 'Save tickets' : 'Play again',
         retry ? 'pearl-pitch-retry-save' : 'pearl-pitch-replay',
-        () => {
-          if (!retry) {
-            this.resetRound();
-            return;
-          }
-          const save = this.round === null ? this.arcade?.read() : null;
-          if (save) this.round = getStarlightArcadeProgress(save).settledPearlRounds + 1;
-          this.showResult();
-        },
+        () => (retry ? this.showResult() : this.resetRound()),
         15,
       ),
       ...this.button(
         788,
         448,
         222,
-        this.arcade ? 'Back to Arcade' : 'Back to Games',
+        this.cabinet.isPaid ? 'Back to Arcade' : 'Back to Games',
         'pearl-pitch-result-back',
         () => this.leave(),
         15,

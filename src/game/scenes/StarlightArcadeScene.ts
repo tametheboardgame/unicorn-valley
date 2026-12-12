@@ -7,14 +7,13 @@ import {
 import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
-import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { StarlightPrizeCounter } from '../ui/StarlightPrizeCounter';
 import { createStarlightArcadeArt } from '../world/StarlightArcadeArt';
 import {
-  PEARL_PITCH_CABINET,
+  STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_MAP,
   STARLIGHT_PRIZE_COUNTER,
@@ -24,6 +23,7 @@ import { defineSceneContract } from './SceneCompositionContract';
 import { bindSceneLifecycle } from './SceneLifecycleScope';
 import { WalkableInteriorRuntime } from './WalkableInteriorRuntime';
 export { PearlPitchScene } from '../activities/PearlPitchScene';
+export { StarlightReelsScene } from '../activities/StarlightReelsScene';
 
 export const STARLIGHT_ARCADE_CONTRACT = defineSceneContract({
   key: 'StarlightArcadeScene',
@@ -104,18 +104,18 @@ export class StarlightArcadeScene extends Phaser.Scene {
         { width: 144, height: 66, offsetY: -15 },
         leave,
       ),
-      {
-        id: `interaction:starlight-cabinet:${PEARL_PITCH_CABINET.id}`,
-        label: PEARL_PITCH_CABINET.title,
+      ...STARLIGHT_ARCADE_CABINETS.map((cabinet) => ({
+        id: `interaction:starlight-cabinet:${cabinet.id}`,
+        label: cabinet.title,
         actionLabel: 'Play',
         actionKind: 'start' as const,
-        position: PEARL_PITCH_CABINET.approach,
-        approachPosition: PEARL_PITCH_CABINET.approach,
+        position: cabinet.approach,
+        approachPosition: cabinet.approach,
         interactionRadius: 68,
         priority: 24,
-        directArea: { width: 210, height: 191, offsetY: -136 },
-        result: { type: 'callback', activate: () => void this.play() },
-      },
+        directArea: { width: cabinet.display.width + 8, height: 191, offsetY: -136 },
+        result: { type: 'callback' as const, activate: () => void this.play(cabinet.id) },
+      })),
       {
         id: 'interaction:starlight-prize-counter',
         label: STARLIGHT_PRIZE_COUNTER.title,
@@ -135,13 +135,14 @@ export class StarlightArcadeScene extends Phaser.Scene {
     this.runtime?.update(time);
   }
 
-  private async play(): Promise<void> {
+  private async play(gameId: (typeof STARLIGHT_ARCADE_CABINETS)[number]['id']): Promise<void> {
     if (this.launching) return;
     this.launching = true;
     try {
       await launchMiniGame(this, {
-        gameId: MINI_GAME_IDS.pearlPitch,
-        source: 'arcade',
+        gameId,
+        source: 'world',
+        worldContext: { locationId: STARLIGHT_BEACH_LOCATION_ID },
       });
     } catch {
       if (this.scene.isActive()) {

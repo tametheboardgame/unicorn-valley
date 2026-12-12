@@ -78,10 +78,15 @@ export interface RaceRecord {
   ribbonIds: string[];
 }
 
+export interface StarlightArcadeProgress {
+  tickets: number;
+  rounds?: Partial<Record<'pearl-pitch' | 'starlight-reels', { id: number; settled: boolean }>>;
+}
+
 export interface ActivityState {
   racesById: Record<string, RaceRecord>;
   miniGameRecords: Record<string, number>;
-  starlightArcade?: { tickets: number; settledPearlRounds: number };
+  starlightArcade?: StarlightArcadeProgress;
   crystalarium?:
     | CrystalariumFullState
     | CrystalariumQueueState

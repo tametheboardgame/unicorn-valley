@@ -60,6 +60,12 @@ const JUST_GAMES_LAUNCH_RETURN_CASES: readonly JustGamesLaunchReturnCase[] = [
   },
   { gameId: 'coral-beachcombing', sceneKey: 'CoralBeachcombingActivityScene' },
   {
+    gameId: 'starlight-reels',
+    sceneKey: 'StarlightReelsScene',
+    readyObjectName: 'starlight-reels-action',
+    secondCataloguePage: true,
+  },
+  {
     gameId: 'crystalarium',
     variantId: 'resonance-patterns',
     sceneKey: 'CrystalariumActivityScene',

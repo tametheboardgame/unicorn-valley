@@ -12,6 +12,7 @@ import {
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_MAP,
   STARLIGHT_PRIZE_COUNTER,
+  STARLIGHT_REELS_CABINET,
 } from './StarlightArcadeMap';
 import { BEACH_ARCADE_DOOR, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
 
@@ -24,10 +25,12 @@ describe('Starlight Arcade', () => {
     ).toEqual(BEACH_ARCADE_DOOR.position);
     const room = STARLIGHT_ARCADE_MAP;
     expect(isPointBlocked(PEARL_PITCH_CABINET.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(STARLIGHT_REELS_CABINET.display, room.colliders)).toBe(true);
     expect(isPointBlocked(STARLIGHT_PRIZE_COUNTER.display, room.colliders)).toBe(true);
     for (const target of [
       STARLIGHT_ARCADE_EXIT,
       PEARL_PITCH_CABINET.approach,
+      STARLIGHT_REELS_CABINET.approach,
       STARLIGHT_PRIZE_COUNTER.approach,
     ]) {
       expect(findClickNavigationPath(room, room.playerSpawn, target).at(-1)).toEqual(target);
