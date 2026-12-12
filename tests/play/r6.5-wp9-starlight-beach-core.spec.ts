@@ -1713,7 +1713,8 @@ test.describe('Starlight Arcade touch play', () => {
 
     for (const aisle of [
       { x: 1360, y: 765 },
-      { x: 1360, y: 1030 },
+      { x: 1360, y: 940 },
+      { x: 1360, y: 1120 },
       { x: 1360, y: 1300 },
       { x: 1360, y: 1412 },
     ]) {
