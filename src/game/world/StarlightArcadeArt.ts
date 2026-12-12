@@ -117,9 +117,11 @@ function drawFloorShell(
     sparkle(art, entrance.x + entranceOffset, entrance.y - 24, 9, GOLD);
     sparkle(art, entrance.x + entranceOffset, entrance.y + 24, 9, GOLD);
     for (const segment of arcadeBayWalls(bay)) drawPartition(scene, segment);
-    sign(scene, x + bayWidth / 2, y - 13, 282, bay.title, 'wall').setName(
-      `starlight-arcade-section:${bay.id}`,
-    );
+    if (bay.id !== 'golf-lobby') {
+      sign(scene, x + bayWidth / 2, y - 13, 282, bay.title, 'wall').setName(
+        `starlight-arcade-section:${bay.id}`,
+      );
+    }
   }
   for (const wall of colliders.filter(
     ({ id }) => id.startsWith('front-') || id === 'left-wall' || id === 'right-wall',
@@ -414,20 +416,21 @@ function drawStairs(scene: Phaser.Scene, floor: ArcadeFloor): void {
     art.lineStyle(4, STONE_CAP).lineBetween(post, nearY - 29, side * 79, farY - 15);
     art.fillStyle(GOLD).fillCircle(post, nearY - 28, 8);
   }
-  sign(
+  const stairSign = sign(
     scene,
     x,
-    y - (downstairs ? 51 : 151),
+    y - (downstairs ? 51 : 169),
     226,
     downstairs ? 'Arcade ↓' : 'Mini Golf ↑',
     downstairs ? 'posts' : 'wall',
   );
+  if (!downstairs) stairSign.setName('starlight-arcade-section:golf-lobby');
 }
 
 export function createStarlightGolfArt(scene: Phaser.Scene): void {
   const art = scene.add.graphics().setName('starlight-arcade-upper').setDepth(0);
   drawFloorShell(scene, art, 'upper');
-  sign(scene, 1490, 1320, 218, 'Course Preview', 'posts');
+  sign(scene, 1570, 1282, 218, 'Course Preview', 'posts');
   drawStairs(scene, 'upper');
   for (const course of STARLIGHT_GOLF_HOLES) {
     const { id, kind, x, y, width, height } = course;
