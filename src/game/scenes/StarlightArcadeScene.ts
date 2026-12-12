@@ -171,6 +171,8 @@ export class StarlightArcadeScene extends Phaser.Scene {
         label: STARLING.name,
         actionLabel: 'Talk',
         actionKind: 'talk' as const,
+        // Both targets lead to the same standing spot. The solid counter separates Starling.
+        blocksMovement: false,
         position: STARLIGHT_PRIZE_COUNTER.approach,
         approachPosition: STARLIGHT_PRIZE_COUNTER.approach,
         interactionRadius: 68,
