@@ -96,6 +96,7 @@ describe('MiniGameCatalogue', () => {
       MINI_GAME_IDS.pearlPitch,
       MINI_GAME_IDS.starlightReels,
       MINI_GAME_IDS.cloudClaw,
+      MINI_GAME_IDS.pierPuck,
     ]);
   });
 

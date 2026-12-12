@@ -181,6 +181,23 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
     expect(read()).toEqual(prior);
   });
 
+  it('starts and settles Pier Puck receipts without duplicating charges or tickets', () => {
+    const { arcade, read } = setup(1, { tickets: 25 });
+    const hockey = createMiniGameSession({
+      gameId: MINI_GAME_IDS.pierPuck,
+      source: 'world',
+      worldContext: { locationId: STARLIGHT_BEACH_LOCATION_ID },
+      returnTarget: { sceneKey: 'StarlightArcadeScene', mode: 'resume' },
+    });
+    expect(arcade.start(hockey)).toBe(1);
+    expect(arcade.start(hockey)).toBe(1);
+    expect(getShimmerBalanceFromSave(read())).toBe(0);
+    expect(arcade.award(hockey, 1, 7)).toBe('retry');
+    expect(arcade.award(hockey, 1, 6)).toBe('saved');
+    expect(arcade.award(hockey, 1, 6)).toBe('already-saved');
+    expect(getStarlightArcadeProgress(read()).tickets).toBe(31);
+  });
+
   it('preserves legacy tickets and allows a paid round to resume at zero balance', () => {
     const { arcade, read } = setup(1, { tickets: 4, settledPearlRounds: 3 });
     expect(getStarlightArcadeProgress(read()).tickets).toBe(4);

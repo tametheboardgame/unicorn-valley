@@ -1,6 +1,6 @@
+import type { CrystalariumChamberState } from '../minigames/crystalarium/CrystalariumChamberRules';
 import type { CrystalariumFullState } from '../minigames/crystalarium/CrystalariumFullRules';
 import type { CrystalariumQueueState } from '../minigames/crystalarium/CrystalariumMultiOrderRules';
-import type { CrystalariumChamberState } from '../minigames/crystalarium/CrystalariumChamberRules';
 import type { CrystalariumPotionState } from '../minigames/crystalarium/CrystalariumPotionRules';
 
 export const CURRENT_SAVE_SCHEMA_VERSION = 13;
@@ -81,7 +81,10 @@ export interface RaceRecord {
 export interface StarlightArcadeProgress {
   tickets: number;
   rounds?: Partial<
-    Record<'pearl-pitch' | 'starlight-reels' | 'cloud-claw', { id: number; settled: boolean }>
+    Record<
+      'pearl-pitch' | 'starlight-reels' | 'cloud-claw' | 'pier-puck',
+      { id: number; settled: boolean }
+    >
   >;
 }
 

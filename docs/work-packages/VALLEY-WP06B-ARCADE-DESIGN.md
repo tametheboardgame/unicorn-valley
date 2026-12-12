@@ -1,3 +1,14 @@
+---
+id: VALLEY-WP06B-ARCADE-DESIGN
+title: Starlight Arcade design and build sequence
+status: in_progress
+autonomy: amber
+depends_on: []
+parallel_safe: false
+human_gate: arcade_preview
+mini_game_platform_impact: new - pier-puck - world-first
+---
+
 # Starlight Arcade design and build sequence
 
 The arcade is a walk-in destination on Starlight Pier. Its first floor should be enjoyable to visit before choosing a game. David asked for a larger arcade, a staffed prize counter, rotating prizes, more cabinets and younger unicorns hanging out. This record defines the layout, game rules and review slices for WP06B.
@@ -47,7 +58,9 @@ Show three symbols vertically on each of three reels. Press Stop for each reel. 
 
 ### Table hockey · Pier Puck
 
-The player drags their mallet within their half. Pointer position sets a bounded target, and the mallet follows with a capped speed so touch and keyboard generate comparable impacts. Use circle-to-circle impulse, wall rebound, a speed cap and swept goal crossing. Run at a fixed 120 Hz or use adaptive substeps for fast pucks. Opponent reactions should be delayed and capped, with time to recover between shots. A short match is first to three, with gentle assists in practice.
+Drag the pink mallet or steer it with the arrow keys. Both control methods use the same speed cap and stay in the player's half. Face the Harbour Keeper in a race to three goals. Each paid match costs one sparkle and awards two tickets per goal scored. Practice in Just Games is free, with a slower keeper and no ticket payout. Pause between shots or leave and reopen an unfinished match on the same receipt.
+
+Simulate puck drag, rail rebounds and mallet impacts at 120 Hz. Check the puck's swept crossing against the goal mouth and its radius. After a goal, serve towards the player who conceded it. Serve again if the puck stalls without awarding a goal. The keeper reacts at fixed intervals and moves more slowly than the player. The simulation is independent of Phaser rendering. Review the mallet speed, bank shots and keeper difficulty on a tablet before reusing the table primitives for Tidepool Billiards.
 
 ### Pool · Tidepool Billiards
 
@@ -75,8 +88,8 @@ For the layout preview, walk past six numbered tees, cups and obstacles from the
 
 ## Implementation and reviews
 
-1. Review the complete two-floor walk-through, staff dialogue, 300-item rotation, scrolling reels and lever-driven claw in the existing World draft. Check touch paths, both floor transfers, companion return, isolation and economy before publishing the direct preview.
-2. Qualify one shared fixed-step table engine against hockey's fast puck and pool's settling first. Compare Phaser's included Matter integration against small scale domain physics if the swept collision tests expose a real gap. Keep an engine decision tied to measured accuracy and package bytes. Stick to existing Phaser rendering and UI controls across cabinets.
+1. David accepted the arcade layout on 12 December 2026 after reviewing the clear foyer and the six-hole upstairs layout at `2804544`. Keep this as the layout baseline while developing cabinets.
+2. Preview Pier Puck first and test the fixed-step table code against fast shots, rebounds and touch control. Use the same primitives for Tidepool Billiards where they fit, and add ball-to-ball collisions and pocket capture for that game. Consider Phaser's Matter integration if the table tests expose a gap in the small domain simulation.
 3. Add Pier Pulse, Lantern Darts and Moonlight Maze through the existing catalogue and test them individually with paid Adventure and free practice. Time and touch controls should remain readable without sound.
 4. Add the playable strokes and scoring to the upstairs courses. Review game pacing and costs with a physical tablet before broader qualification.
 

@@ -8,6 +8,7 @@ import {
   arcadeBayWalls,
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
+  PIER_PUCK_CABINET,
   STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_BENCHES,
   STARLIGHT_ARCADE_EXIT,
@@ -267,7 +268,16 @@ function label(
 }
 
 function drawGameBays(scene: Phaser.Scene): void {
-  for (const { id, kind, name, x, y, width, height } of STARLIGHT_ARCADE_GAME_BAYS) {
+  const puckTable = {
+    id: PIER_PUCK_CABINET.id,
+    name: PIER_PUCK_CABINET.title,
+    kind: 'hockey',
+    ...PIER_PUCK_CABINET.display,
+  } as const;
+  for (const { id, kind, name, x, y, width, height } of [
+    puckTable,
+    ...STARLIGHT_ARCADE_GAME_BAYS,
+  ]) {
     const art = scene.add.graphics({ x, y }).setName(`starlight-bay:${id}`);
     const halfW = width / 2;
     const halfH = height / 2;
@@ -339,7 +349,14 @@ function drawGameBays(scene: Phaser.Scene): void {
     }
     drawSignFace(art, 0, halfH + 12, width - 12, 44);
     label(scene, x, y + halfH + 4, name, 17, '#462e3b');
-    label(scene, x, y + halfH + 21, 'Coming soon', 13, '#623f4f');
+    label(
+      scene,
+      x,
+      y + halfH + 21,
+      kind === 'hockey' ? `${ARCADE_ROUND_PRICE} sparkle` : 'Coming soon',
+      13,
+      '#623f4f',
+    );
   }
 }
 

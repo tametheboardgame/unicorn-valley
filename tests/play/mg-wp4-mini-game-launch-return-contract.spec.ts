@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
 import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
 import { REGULAR_RACE_COURSE_IDS } from '../../src/game/racing/RaceCourse';
@@ -69,6 +69,12 @@ const JUST_GAMES_LAUNCH_RETURN_CASES: readonly JustGamesLaunchReturnCase[] = [
     gameId: 'starlight-reels',
     sceneKey: 'StarlightReelsScene',
     readyObjectName: 'starlight-reels-action',
+    secondCataloguePage: true,
+  },
+  {
+    gameId: 'pier-puck',
+    sceneKey: 'PierPuckScene',
+    readyObjectName: 'pier-puck-table',
     secondCataloguePage: true,
   },
   {

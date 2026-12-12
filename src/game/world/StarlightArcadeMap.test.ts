@@ -13,6 +13,7 @@ import {
   arcadeLanding,
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
+  PIER_PUCK_CABINET,
   STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_GAME_BAYS,
@@ -36,12 +37,14 @@ describe('Starlight Arcade', () => {
     expect(isPointBlocked(CLOUD_CLAW_CABINET.display, room.colliders)).toBe(true);
     expect(isPointBlocked(PEARL_PITCH_CABINET.display, room.colliders)).toBe(true);
     expect(isPointBlocked(STARLIGHT_REELS_CABINET.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(PIER_PUCK_CABINET.display, room.colliders)).toBe(true);
     expect(isPointBlocked(STARLIGHT_PRIZE_COUNTER.display, room.colliders)).toBe(true);
     for (const target of [
       STARLIGHT_ARCADE_EXIT,
       CLOUD_CLAW_CABINET.approach,
       PEARL_PITCH_CABINET.approach,
       STARLIGHT_REELS_CABINET.approach,
+      PIER_PUCK_CABINET.approach,
       STARLIGHT_PRIZE_COUNTER.approach,
     ]) {
       expect(findClickNavigationPath(room, room.playerSpawn, target).at(-1)).toEqual(target);
