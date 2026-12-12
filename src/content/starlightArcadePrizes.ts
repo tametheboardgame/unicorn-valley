@@ -1,10 +1,14 @@
 import type { ItemDefinition } from './contentTypes';
 
 const TIERS = [
-  { name: 'Everyday', tickets: 3, styles: ['Pin', 'Sticker', 'Badge', 'Patch', 'Button'] },
-  { name: 'Special', tickets: 6, styles: ['Charm', 'Keyring', 'Ribbon', 'Bookmark', 'Mirror'] },
-  { name: 'Rare', tickets: 12, styles: ['Plush', 'Glass Figure', 'Puzzle', 'Music Box', 'Kite'] },
-  { name: 'Showcase', tickets: 24, styles: ['Snow Globe', 'Clock', 'Diorama', 'Lamp', 'Trophy'] },
+  { name: 'Everyday', tickets: 25, styles: ['Pin', 'Sticker', 'Badge', 'Patch', 'Button'] },
+  { name: 'Special', tickets: 100, styles: ['Charm', 'Keyring', 'Ribbon', 'Bookmark', 'Mirror'] },
+  { name: 'Rare', tickets: 350, styles: ['Plush', 'Glass Figure', 'Puzzle', 'Music Box', 'Kite'] },
+  {
+    name: 'Showcase',
+    tickets: 1_000,
+    styles: ['Snow Globe', 'Clock', 'Diorama', 'Lamp', 'Trophy'],
+  },
 ] as const;
 
 const THEMES = [

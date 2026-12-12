@@ -8,10 +8,15 @@ import {
 } from '../minigames/MiniGameSession';
 import { isPointBlocked } from './MapTraversal';
 import {
+  arcadeLanding,
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
   STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_GAME_BAYS,
   STARLIGHT_ARCADE_MAP,
+  STARLIGHT_ARCADE_PASSAGES,
+  STARLIGHT_ARCADE_UPPER_MAP,
+  STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINET,
 } from './StarlightArcadeMap';
@@ -38,6 +43,29 @@ describe('Starlight Arcade', () => {
     ]) {
       expect(findClickNavigationPath(room, room.playerSpawn, target).at(-1)).toEqual(target);
     }
+  });
+
+  it('keeps both floors, stairs and lift reachable and their fixtures solid', () => {
+    for (const floor of ['ground', 'upper'] as const) {
+      const map = floor === 'ground' ? STARLIGHT_ARCADE_MAP : STARLIGHT_ARCADE_UPPER_MAP;
+      for (const entry of ['stairs', 'lift'] as const) {
+        const spawn = arcadeLanding(floor, entry);
+        expect(isPointBlocked(spawn, map.colliders, 38)).toBe(false);
+        for (const target of Object.values(STARLIGHT_ARCADE_PASSAGES[floor])) {
+          expect(findClickNavigationPath(map, spawn, target).at(-1)).toEqual(target);
+        }
+      }
+    }
+    expect(
+      STARLIGHT_ARCADE_GAME_BAYS.every((bay) =>
+        isPointBlocked(bay, STARLIGHT_ARCADE_MAP.colliders),
+      ),
+    ).toBe(true);
+    expect(
+      STARLIGHT_GOLF_HOLES.every((hole) =>
+        isPointBlocked(hole, STARLIGHT_ARCADE_UPPER_MAP.colliders),
+      ),
+    ).toBe(true);
   });
 
   it('launches canonical games in a sandbox and rejects a writeable arcade payload', () => {
