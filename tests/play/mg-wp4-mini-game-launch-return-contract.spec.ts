@@ -96,6 +96,7 @@ async function openJustGames(page: Page): Promise<void> {
 async function assertJustGamesLaunchReturnContract(
   page: Page,
   entry: JustGamesLaunchReturnCase,
+  exercise?: (page: Page, sceneKey: string) => Promise<void>,
 ): Promise<void> {
   if (entry.secondCataloguePage) {
     await clickNamedObject(page, 'JustGamesScene', 'just-games-catalogue-next');
@@ -118,6 +119,7 @@ async function assertJustGamesLaunchReturnContract(
     await waitForScene(page, entry.sceneKey);
   }
 
+  await exercise?.(page, entry.sceneKey);
   expect(await page.evaluate((key) => window.localStorage.getItem(key), SAVE_KEY)).toBeNull();
 
   await page.keyboard.press('Escape');
@@ -141,6 +143,126 @@ test.describe('MG-WP4 reusable Just Games launch/return contract', () => {
     }) => {
       await openJustGames(page);
       await assertJustGamesLaunchReturnContract(page, entry);
+    });
+  }
+});
+
+test.describe('Arcade keyboard and touch controls', () => {
+  test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
+
+  const read = async (page: Page, scene: string, name: string) =>
+    (await getDiagnosticSnapshot(page)).scenes
+      .find(({ key }) => key === scene)
+      ?.objects.find((object) => object.name === name);
+
+  async function touchPoint(page: Page, x: number, y: number) {
+    const canvas = await page.locator('#game-container canvas').boundingBox();
+    if (!canvas) throw new Error('The game canvas is missing.');
+    return { x: canvas.x + (x * canvas.width) / 1280, y: canvas.y + (y * canvas.height) / 720 };
+  }
+
+  async function tap(page: Page, scene: string, name: string) {
+    await waitForNamedObject(page, scene, name);
+    const button = await read(page, scene, name);
+    if (!button?.interactive) throw new Error(`The ${name} control is unavailable.`);
+    const point = await touchPoint(page, button.x, button.y);
+    await page.touchscreen.tap(point.x, point.y);
+  }
+
+  async function drag(page: Page, from: [number, number], to: [number, number]) {
+    const touch = await page.context().newCDPSession(page);
+    try {
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [await touchPoint(page, ...from)],
+      });
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [await touchPoint(page, ...to)],
+      });
+    } finally {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await touch.detach();
+    }
+  }
+
+  const scenarios: Record<string, (page: Page, scene: string) => Promise<void>> = {
+    'pearl-pitch': async (page, scene) => {
+      await page.keyboard.press('d');
+      await expect
+        .poll(async () => (await read(page, scene, 'pearl-pitch-pearl'))?.x)
+        .toBeGreaterThan(640);
+      await page.keyboard.press('ArrowLeft');
+      await expect.poll(async () => (await read(page, scene, 'pearl-pitch-pearl'))?.x).toBe(640);
+      await drag(page, [540, 505], [740, 507]);
+      await expect
+        .poll(async () => (await read(page, scene, 'pearl-pitch-pearl'))?.x)
+        .toBeGreaterThan(715);
+      await page.keyboard.press('w');
+      await expect
+        .poll(async () => (await read(page, scene, 'pearl-pitch-tally'))?.text)
+        .toContain('4 pearls left');
+      await tap(page, scene, 'pearl-pitch-throw');
+      await expect
+        .poll(async () => (await read(page, scene, 'pearl-pitch-tally'))?.text)
+        .toContain('3 pearls left');
+    },
+    'cloud-claw': async (page, scene) => {
+      await tap(page, scene, 'cloud-claw-action');
+      const gantryX = async () => (await read(page, scene, 'cloud-claw-gantry'))?.x ?? 0;
+      await page.keyboard.down('d');
+      try {
+        await expect.poll(gantryX).toBeGreaterThan(670);
+      } finally {
+        await page.keyboard.up('d');
+      }
+      await page.keyboard.down('ArrowLeft');
+      try {
+        await expect.poll(gantryX).toBeLessThan(650);
+      } finally {
+        await page.keyboard.up('ArrowLeft');
+      }
+      const beforeDrag = await gantryX();
+      const touch = await page.context().newCDPSession(page);
+      try {
+        await touch.send('Input.dispatchTouchEvent', {
+          type: 'touchStart',
+          touchPoints: [await touchPoint(page, 398, 634)],
+        });
+        await touch.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [await touchPoint(page, 447, 634)],
+        });
+        await expect.poll(gantryX).toBeGreaterThan(beforeDrag + 20);
+      } finally {
+        await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await touch.detach();
+      }
+      await page.keyboard.press('s');
+      await expect
+        .poll(async () => (await read(page, scene, 'cloud-claw-action-label'))?.text)
+        .toBe('Grabbing…');
+    },
+    'starlight-reels': async (page, scene) => {
+      const action = async () => (await read(page, scene, 'starlight-reels-action-label'))?.text;
+      await tap(page, scene, 'starlight-reels-action');
+      await expect.poll(action).toBe('Stop reel 1');
+      await page.keyboard.press('s');
+      await expect.poll(action).toBe('Stop reel 2');
+      await page.keyboard.press('ArrowDown');
+      await expect.poll(action).toBe('Stop reel 3');
+      await tap(page, scene, 'starlight-reels-action');
+      await expect.poll(action).toBe('Play again');
+    },
+  };
+  for (const entry of JUST_GAMES_LAUNCH_RETURN_CASES) {
+    const exercise = scenarios[entry.gameId];
+    if (!exercise) continue;
+    test(`${entry.gameId} responds to keyboard aliases and touchscreen controls`, async ({
+      page,
+    }) => {
+      await openJustGames(page);
+      await assertJustGamesLaunchReturnContract(page, entry, exercise);
     });
   }
 });

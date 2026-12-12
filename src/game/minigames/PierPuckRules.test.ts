@@ -5,16 +5,18 @@ import {
   createPierPuckMatch,
   movePierPuck,
   PIER_PUCK_STEP,
+  PIER_PUCK_TABLE,
   pierPuckPlayerTarget,
 } from './PierPuckRules';
 
 describe('Pier Puck', () => {
   it('sweeps fast pucks through the goal mouth at the crossing point', () => {
-    const puck = { x: 446, y: 14, vx: 300, vy: -1100, radius: 12 };
+    const goalEdge = (PIER_PUCK_TABLE.width + PIER_PUCK_TABLE.keeperGoalWidth) / 2 - 12;
+    const puck = { x: goalEdge - 1, y: 14, vx: 300, vy: -1100, radius: 12 };
     expect(movePierPuck(puck, PIER_PUCK_STEP)).toBe('player');
-    expect(puck.x).toBeGreaterThan(447);
+    expect(puck.x).toBeGreaterThan(goalEdge);
 
-    const rail = { x: 446, y: 20, vx: 300, vy: -1100, radius: 12 };
+    const rail = { x: goalEdge - 1, y: 20, vx: 300, vy: -1100, radius: 12 };
     expect(movePierPuck(rail, PIER_PUCK_STEP)).toBeNull();
     expect(rail.y).toBe(12);
     expect(rail.vy).toBeGreaterThan(0);
@@ -43,7 +45,7 @@ describe('Pier Puck', () => {
 
   it('keeps the mallet in its half and produces the same rally at 30, 60 and 120 Hz', () => {
     const aim = pierPuckPlayerTarget({ x: 900, y: 150 });
-    expect(aim).toEqual({ x: 695, y: 228 });
+    expect(aim).toEqual({ x: 687, y: 236 });
     const run = (rate: number) => {
       const match = createPierPuckMatch(false);
       for (let tick = 0; tick < rate * 3; tick++) advancePierPuck(match, 1 / rate, aim);
@@ -51,6 +53,16 @@ describe('Pier Puck', () => {
     };
     expect(run(30)).toEqual(run(120));
     expect(run(60)).toEqual(run(120));
+  });
+
+  it('gives the player a larger mallet, a wider target and time to get ready', () => {
+    const match = createPierPuckMatch(false);
+    expect(match.player.radius).toBeGreaterThan(match.keeper.radius);
+    expect(match.serveSeconds).toBeGreaterThanOrEqual(1);
+    const behindKeeper = { x: 455, y: 14, vx: 0, vy: -700, radius: 12 };
+    const behindPlayer = { ...behindKeeper, y: PIER_PUCK_TABLE.height - 14, vy: 700 };
+    expect(movePierPuck(behindKeeper, PIER_PUCK_STEP)).toBe('player');
+    expect(movePierPuck(behindPlayer, PIER_PUCK_STEP)).toBeNull();
   });
 
   it('scores for either side and stops the match on the third goal', () => {

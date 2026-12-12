@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
+import { ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
 import {
   CLAW_RAIL,
   CLAW_TOYS,
@@ -53,7 +54,7 @@ export class CloudClawScene extends Phaser.Scene {
   private heldToy: Phaser.GameObjects.Container | null = null;
   private leverPointer: number | null = null;
   private leverDeflection = 0;
-  private heldKeys = { left: false, right: false };
+  private controls!: ArcadeKeyboardControls;
   private action!: ConfirmationButtonPresentation;
   private status!: Phaser.GameObjects.Text;
   private tally!: Phaser.GameObjects.Text;
@@ -70,18 +71,18 @@ export class CloudClawScene extends Phaser.Scene {
     }
     this.session = session;
     this.cabinet = new ArcadeCabinetRound(session);
+    this.controls = new ArcadeKeyboardControls(this, {
+      action: () => this.activate(),
+      back: () => returnFromMiniGame(this, this.session),
+      primaryDirection: 'down',
+    });
     this.makeBoard();
     this.reset();
-    const keyboard = this.input.keyboard;
-    keyboard?.on('keydown', this.onKeyDown, this);
-    keyboard?.on('keyup', this.onKeyUp, this);
     this.input.on('pointermove', this.moveLever, this);
     this.input.on('pointerup', this.releaseLever, this);
     this.input.on('pointerupoutside', this.releaseLever, this);
     this.game.events.on(Phaser.Core.Events.BLUR, this.releaseControls, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      keyboard?.off('keydown', this.onKeyDown, this);
-      keyboard?.off('keyup', this.onKeyUp, this);
       this.input.off('pointermove', this.moveLever, this);
       this.input.off('pointerup', this.releaseLever, this);
       this.input.off('pointerupoutside', this.releaseLever, this);
@@ -91,10 +92,9 @@ export class CloudClawScene extends Phaser.Scene {
 
   public update(_time: number, delta: number): void {
     if (this.state === 'aiming') {
-      const keyDrive = Number(this.heldKeys.right) - Number(this.heldKeys.left);
       this.motion = driveClaw(
         this.motion,
-        this.leverPointer === null ? keyDrive : this.leverDeflection,
+        this.leverPointer === null ? this.controls.horizontal : this.leverDeflection,
         delta,
       );
       this.claw.x = clawGripX(this.motion);
@@ -106,7 +106,7 @@ export class CloudClawScene extends Phaser.Scene {
   private makeBoard(): void {
     this.cameras.main.setBackgroundColor('#332846');
     this.text(640, 53, 'Cloud Claw', 46);
-    this.text(640, 105, 'Pull the lever left or right. Line up above a plush and drop.', 25);
+    this.text(640, 105, 'Aim with the lever, A / D or ← / →. Tap Drop or press S / ↓.', 23);
     const board = this.add.graphics();
     board.fillStyle(0xa483a5).fillRoundedRect(184, 155, 912, 409, 39);
     board.fillStyle(0xffd998).fillRoundedRect(197, 165, 886, 389, 33);
@@ -199,18 +199,6 @@ export class CloudClawScene extends Phaser.Scene {
     this.status.setText('Three grabs. Let the claw settle before dropping.');
   }
 
-  private onKeyDown(event: KeyboardEvent): void {
-    if (event.code === 'ArrowLeft') this.heldKeys.left = true;
-    else if (event.code === 'ArrowRight') this.heldKeys.right = true;
-    else if (event.code === 'Escape') returnFromMiniGame(this, this.session);
-    else if (!event.repeat && (event.code === 'Space' || event.code === 'Enter')) this.activate();
-  }
-
-  private onKeyUp(event: KeyboardEvent): void {
-    if (event.code === 'ArrowLeft') this.heldKeys.left = false;
-    if (event.code === 'ArrowRight') this.heldKeys.right = false;
-  }
-
   private moveLever(pointer: Phaser.Input.Pointer): void {
     if (this.leverPointer !== pointer.id) return;
     this.leverDeflection = Phaser.Math.Clamp((pointer.x - LEVER.x) / LEVER.travel, -1, 1);
@@ -225,7 +213,7 @@ export class CloudClawScene extends Phaser.Scene {
   private releaseControls(): void {
     this.leverPointer = null;
     this.leverDeflection = 0;
-    this.heldKeys = { left: false, right: false };
+    this.controls.clear();
   }
 
   private activate(): void {

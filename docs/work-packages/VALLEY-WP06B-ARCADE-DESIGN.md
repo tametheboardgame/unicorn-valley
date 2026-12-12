@@ -34,6 +34,8 @@ flowchart TD
 
 All cabinets, benches and barriers have shared traversal geometry for walking, touch navigation and companion following. Approach markers are outside fixtures. Cabinet names and prices are fitted to the machines. Render children at smaller scale with readable name tags and short lines about what they are doing. Every active control must work on a landscape tablet.
 
+Render the floor and low walls to cached textures. Keep wall depth tied to the shared traversal geometry. The arcade reuses the Beach player textures so walking through the door does not regenerate the same unicorn poses.
+
 ## Tickets, sparkles and prizes
 
 - A game explicitly confirms its sparkle fee before play. Begin with one sparkle per round for the ground-floor prototype. Use the same Adventure currency shown as Shimmer in the HUD. Opening a machine is free. Re-entering an unfinished round restarts the game with the existing receipt. Just Games uses the same scene for free practice.
@@ -58,7 +60,7 @@ Show three symbols vertically on each of three reels. Press Stop for each reel. 
 
 ### Table hockey · Pier Puck
 
-Drag the pink mallet or steer it with the arrow keys. Both control methods use the same speed cap and stay in the player's half. Face the Harbour Keeper in a race to three goals. Each paid match costs one sparkle and awards two tickets per goal scored. Practice in Just Games is free, with a slower keeper and no ticket payout. Pause between shots or leave and reopen an unfinished match on the same receipt.
+Drag the pink mallet or steer it with WASD or the arrow keys. Both control methods use the same speed cap and stay in the player's half. Face the Harbour Keeper in a race to three goals. The player has a larger mallet, a wider goal to aim for and a longer pause before each serve. Each paid match costs one sparkle and awards two tickets per goal scored. Practice in Just Games is free, with a slower keeper and no ticket payout. Pause between shots or leave and reopen an unfinished match on the same receipt.
 
 Simulate puck drag, rail rebounds and mallet impacts at 120 Hz. Check the puck's swept crossing against the goal mouth and its radius. After a goal, serve towards the player who conceded it. Serve again if the puck stalls without awarding a goal. The keeper reacts at fixed intervals and moves more slowly than the player. The simulation is independent of Phaser rendering. Review the mallet speed, bank shots and keeper difficulty on a tablet before reusing the table primitives for Tidepool Billiards.
 
@@ -94,3 +96,5 @@ For the layout preview, walk past six numbered tees, cups and obstacles from the
 4. Add the playable strokes and scoring to the upstairs courses. Review game pacing and costs with a physical tablet before broader qualification.
 
 In every slice keep the original Beach route, Grand Final and Express rules. Confirm exit, safe Continue, no duplicate rewards, local-midnight stock change, touch/keyboard parity, and branch-preview save isolation. Review all source/asset licences and the startup/lazy bundle budget before adding dependencies. The package remains draft pending product review and WP06A integration.
+
+Use the same arrow and WASD bindings whenever a cabinet has directional controls. Pearl Pitch aims with A / D or ← / → and pitches with W / ↑. Cloud Claw moves with A / D or ← / → and drops with S / ↓. Starlight Reels uses S / ↓ for its main action. Space and Enter also activate each cabinet's main action. Every game retains a touch route through the whole round.

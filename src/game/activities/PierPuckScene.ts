@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
+import { ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
 import type { TablePoint } from '../minigames/ArcadeTablePhysics';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
@@ -8,6 +9,7 @@ import {
   advancePierPuck,
   createPierPuckMatch,
   PIER_PUCK_GOALS_TO_WIN,
+  PIER_PUCK_MALLET_RADII,
   PIER_PUCK_TABLE,
   PIER_PUCK_TICKETS_PER_GOAL,
   type PierPuckMatch,
@@ -39,7 +41,7 @@ const TOP = 162;
 const CENTRE = 640;
 const PLAYER_COLOR = 0xdd849e;
 const KEEPER_COLOR = 0x7fc5d8;
-const { width, height, goalWidth } = PIER_PUCK_TABLE;
+const { width, height } = PIER_PUCK_TABLE;
 type MatchStatus = 'ready' | 'playing' | 'paused' | 'result' | 'save-retry';
 
 export class PierPuckScene extends Phaser.Scene {
@@ -49,7 +51,7 @@ export class PierPuckScene extends Phaser.Scene {
   private state: MatchStatus = 'ready';
   private target!: TablePoint;
   private pointerId: number | null = null;
-  private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
+  private controls!: ArcadeKeyboardControls;
   private action!: ConfirmationButtonPresentation;
   private message!: Phaser.GameObjects.Text;
   private tally!: Phaser.GameObjects.Text;
@@ -74,19 +76,15 @@ export class PierPuckScene extends Phaser.Scene {
     this.cabinet = new ArcadeCabinetRound(session);
     this.createTable();
     this.ready();
-    const keyboard = this.input.keyboard;
-    this.cursors = keyboard?.createCursorKeys();
-    keyboard?.on('keydown-SPACE', this.actionKey, this);
-    keyboard?.on('keydown-ENTER', this.actionKey, this);
-    keyboard?.on('keydown-ESC', this.leave, this);
+    this.controls = new ArcadeKeyboardControls(this, {
+      action: () => this.activate(),
+      back: () => this.leave(),
+    });
     this.input.on('pointermove', this.movePointer, this);
     this.input.on('pointerup', this.releasePointer, this);
     this.input.on('pointerupoutside', this.releasePointer, this);
     this.game.events.on(Phaser.Core.Events.BLUR, this.pause, this);
     bindSceneLifecycle(this.events).own(() => {
-      keyboard?.off('keydown-SPACE', this.actionKey, this);
-      keyboard?.off('keydown-ENTER', this.actionKey, this);
-      keyboard?.off('keydown-ESC', this.leave, this);
       this.input.off('pointermove', this.movePointer, this);
       this.input.off('pointerup', this.releasePointer, this);
       this.input.off('pointerupoutside', this.releasePointer, this);
@@ -100,10 +98,8 @@ export class PierPuckScene extends Phaser.Scene {
     const { player, goals } = this.match;
     const beforeGoals = goals.player + goals.keeper;
     const wasServing = this.match.serveSeconds > 0;
-    const moveX =
-      Number(this.cursors?.right.isDown ?? false) - Number(this.cursors?.left.isDown ?? false);
-    const moveY =
-      Number(this.cursors?.down.isDown ?? false) - Number(this.cursors?.up.isDown ?? false);
+    const moveX = this.controls.horizontal;
+    const moveY = this.controls.vertical;
     const steering = moveX !== 0 || moveY !== 0;
     const target = steering ? { x: player.x + moveX * 96, y: player.y + moveY * 96 } : this.target;
     advancePierPuck(this.match, delta / 1000, target);
@@ -123,12 +119,7 @@ export class PierPuckScene extends Phaser.Scene {
   private createTable(): void {
     this.cameras.main.setBackgroundColor('#302541');
     this.text(CENTRE, 49, 'Pier Puck', 43);
-    this.text(
-      CENTRE,
-      100,
-      'Drag your pink mallet or use the arrow keys. First to three goals wins.',
-      20,
-    );
+    this.text(CENTRE, 100, 'Drag the pink mallet or use WASD or arrows. First to three wins.', 20);
     const frame = this.add.graphics({ x: LEFT, y: TOP }).setName('pier-puck-table');
     frame.fillStyle(0x160f28, 0.45).fillRoundedRect(-24, -20, width + 48, height + 60, 40);
     frame.fillStyle(0xcc8e83).fillRoundedRect(-20, -25, width + 40, height + 50, 34);
@@ -140,6 +131,7 @@ export class PierPuckScene extends Phaser.Scene {
     frame.strokeCircle(width / 2, height / 2, 72).strokeCircle(width / 2, height / 2, 8);
     for (const y of [0, height]) {
       const top = y === 0;
+      const goalWidth = top ? PIER_PUCK_TABLE.keeperGoalWidth : PIER_PUCK_TABLE.playerGoalWidth;
       const x = (width - goalWidth) / 2;
       const mouthY = top ? y - 10 : y;
       frame
@@ -157,8 +149,12 @@ export class PierPuckScene extends Phaser.Scene {
     this.text(1143, 286, 'Harbour Keeper', 22).setColor('#beeaf0');
     this.playerScore = this.text(137, 338, '', 43).setName('pier-puck-player-score');
     this.keeperScore = this.text(1143, 338, '', 43).setName('pier-puck-keeper-score');
-    this.mallet = this.drawMallet(PLAYER_COLOR, 0x8d4664, 'pier-puck-player');
-    this.keeper = this.drawMallet(KEEPER_COLOR, 0x356281, 'pier-puck-keeper');
+    this.mallet = this.drawMallet(PLAYER_COLOR, 0x8d4664, 'pier-puck-player').setScale(
+      PIER_PUCK_MALLET_RADII.player / 25,
+    );
+    this.keeper = this.drawMallet(KEEPER_COLOR, 0x356281, 'pier-puck-keeper').setScale(
+      PIER_PUCK_MALLET_RADII.keeper / 25,
+    );
     this.puck = this.add.graphics().setName('pier-puck-disc').setDepth(2);
     this.puck.fillStyle(0x213046, 0.6).fillEllipse(3, 5, 30, 23);
     this.puck.fillStyle(0x25314b).fillCircle(0, 0, 13);
@@ -238,17 +234,13 @@ export class PierPuckScene extends Phaser.Scene {
     if (pointer.id === this.pointerId) this.pointerId = null;
   }
 
-  private actionKey(event: KeyboardEvent): void {
-    if (!event.repeat) this.activate();
-  }
-
   private activate(): void {
     if (this.state === 'playing') {
       this.pause();
     } else if (this.state === 'paused') {
       this.state = 'playing';
       this.action.label.setText('Pause');
-      this.message.setText('Drag your mallet to meet the puck.');
+      this.message.setText('Get behind the puck and push towards the blue goal.');
     } else if (this.state === 'result') {
       this.ready();
     } else if (this.state === 'save-retry') {
@@ -262,7 +254,7 @@ export class PierPuckScene extends Phaser.Scene {
       this.state = 'playing';
       this.action.label.setText('Pause');
       this.tally.setText(this.cabinet.isPaid ? 'Arcade match' : 'Practice match');
-      this.message.setText('Drag your mallet to meet the puck.');
+      this.message.setText('Get behind the puck and push towards the blue goal.');
     }
   }
 

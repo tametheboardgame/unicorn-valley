@@ -28,25 +28,12 @@ const STONE_CAP = 0xffe3bf;
 const WALNUT = 0x633e47;
 
 export function createStarlightArcadeArt(scene: Phaser.Scene): void {
-  const art = scene.add.graphics().setName('starlight-arcade-interior').setDepth(0);
-  drawFloorShell(scene, art, 'ground');
-  for (const { x, y, width: benchWidth, height: benchHeight } of STARLIGHT_ARCADE_BENCHES) {
-    art.fillStyle(INK).fillRoundedRect(x - benchWidth / 2, y - 36, benchWidth, benchHeight, 23);
-    art
-      .fillStyle(0xad86ab)
-      .fillRoundedRect(x - benchWidth / 2 + 8, y - 27, benchWidth - 16, 43, 18);
-    art.fillStyle(GOLD).fillRoundedRect(x - benchWidth / 2 + 14, y + 16, benchWidth - 28, 8, 4);
-  }
+  createFloorBackdrop(scene, 'ground', drawGroundDetails);
   for (const partition of STARLIGHT_ARCADE_MAP.colliders.filter(({ id }) =>
     id.endsWith('counter-wall'),
   )) {
     drawPartition(scene, partition);
   }
-  const { x: exitX, y: exitY } = STARLIGHT_ARCADE_EXIT;
-  art.fillStyle(WALNUT).fillRoundedRect(exitX - 116, exitY + 13, 232, 54, 8);
-  art.fillStyle(0xca9b80).fillRoundedRect(exitX - 110, exitY + 16, 220, 43, 6);
-  art.fillStyle(STONE_CAP).fillRect(exitX - 108, exitY + 21, 216, 6);
-  art.lineStyle(3, 0xa77770).lineBetween(exitX - 107, exitY + 46, exitX + 107, exitY + 46);
   drawCabinet(scene);
   drawClawCabinet(scene);
   drawReelsCabinet(scene);
@@ -55,13 +42,50 @@ export function createStarlightArcadeArt(scene: Phaser.Scene): void {
   drawStairs(scene, 'ground');
 }
 
-function drawFloorShell(
+function drawGroundDetails(art: Phaser.GameObjects.Graphics): void {
+  for (const { x, y, width: benchWidth, height: benchHeight } of STARLIGHT_ARCADE_BENCHES) {
+    art.fillStyle(INK).fillRoundedRect(x - benchWidth / 2, y - 36, benchWidth, benchHeight, 23);
+    art
+      .fillStyle(0xad86ab)
+      .fillRoundedRect(x - benchWidth / 2 + 8, y - 27, benchWidth - 16, 43, 18);
+    art.fillStyle(GOLD).fillRoundedRect(x - benchWidth / 2 + 14, y + 16, benchWidth - 28, 8, 4);
+  }
+  const { x: exitX, y: exitY } = STARLIGHT_ARCADE_EXIT;
+  art.fillStyle(WALNUT).fillRoundedRect(exitX - 116, exitY + 13, 232, 54, 8);
+  art.fillStyle(0xca9b80).fillRoundedRect(exitX - 110, exitY + 16, 220, 43, 6);
+  art.fillStyle(STONE_CAP).fillRect(exitX - 108, exitY + 21, 216, 6);
+  art.lineStyle(3, 0xa77770).lineBetween(exitX - 107, exitY + 46, exitX + 107, exitY + 46);
+}
+
+function createFloorBackdrop(
   scene: Phaser.Scene,
-  art: Phaser.GameObjects.Graphics,
   floor: ArcadeFloor,
+  details: (art: Phaser.GameObjects.Graphics) => void,
 ): void {
+  const map = floor === 'upper' ? STARLIGHT_ARCADE_UPPER_MAP : STARLIGHT_ARCADE_MAP;
+  const name = floor === 'upper' ? 'starlight-arcade-upper' : 'starlight-arcade-interior';
+  const key = `${name}:backdrop`;
+  if (!scene.textures.exists(key)) {
+    // Below 2,048 px in either direction, with no live Graphics tessellation during walking.
+    const art = scene.make.graphics({ x: 0, y: 0 }, false).scaleCanvas(0.5, 0.5);
+    drawFloorShell(art, floor);
+    details(art);
+    art.generateTexture(key, map.width / 2, map.height / 2).destroy();
+  }
+  scene.add.image(0, 0, key).setOrigin(0).setScale(2).setName(name);
+  for (const bay of STARLIGHT_ARCADE_BAYS[floor]) {
+    for (const segment of arcadeBayWalls(bay)) drawPartition(scene, segment);
+  }
+  for (const wall of map.colliders.filter(
+    ({ id }) => id.startsWith('front-') || id === 'left-wall' || id === 'right-wall',
+  )) {
+    drawPartition(scene, wall);
+  }
+}
+
+function drawFloorShell(art: Phaser.GameObjects.Graphics, floor: ArcadeFloor): void {
   const upper = floor === 'upper';
-  const { width, height, colliders } = upper ? STARLIGHT_ARCADE_UPPER_MAP : STARLIGHT_ARCADE_MAP;
+  const { width, height } = upper ? STARLIGHT_ARCADE_UPPER_MAP : STARLIGHT_ARCADE_MAP;
   const middle = width / 2;
   const floorBottom = height - 68;
   art.fillStyle(0x292542).fillRect(0, 0, width, height);
@@ -108,25 +132,26 @@ function drawFloorShell(
     art.fillStyle(colour).fillRoundedRect(entrance.x - 44, entrance.y - 46, 88, 92, 15);
     sparkle(art, entrance.x + entranceOffset, entrance.y - 24, 9, GOLD);
     sparkle(art, entrance.x + entranceOffset, entrance.y + 24, 9, GOLD);
-    for (const segment of arcadeBayWalls(bay)) drawPartition(scene, segment);
-  }
-  for (const wall of colliders.filter(
-    ({ id }) => id.startsWith('front-') || id === 'left-wall' || id === 'right-wall',
-  )) {
-    drawPartition(scene, wall);
   }
 }
 
 function drawPartition(scene: Phaser.Scene, wall: CollisionRectangle): void {
   const { x, y, width, height } = wall;
-  const w = width / 2;
-  const h = height / 2;
-  const shape = scene.add.graphics({ x, y }).setDepth(worldDepthForY(y + h, 0.14));
-  shape.fillStyle(INK, 0.27).fillRoundedRect(-w, -h + 7, width + 6, height + 3, 7);
-  shape.fillStyle(WALNUT).fillRoundedRect(-w, -h, width, height, 7);
-  shape.fillStyle(0xbd897b).fillRoundedRect(-w + 3, -h + 3, width - 6, height - 6, 5);
-  shape.fillStyle(STONE_CAP).fillRoundedRect(-w + 3, -h + 1, width - 6, height - 13, 5);
-  shape.lineStyle(2, 0xfff3d8).strokeRoundedRect(-w + 5, -h + 2, width - 10, height - 16, 4);
+  const key = `starlight-arcade:wall:${width}x${height}`;
+  if (!scene.textures.exists(key)) {
+    const shape = scene.make.graphics({ x: 0, y: 0 }, false).scaleCanvas(0.5, 0.5);
+    shape.fillStyle(INK, 0.27).fillRoundedRect(0, 7, width + 6, height + 3, 7);
+    shape.fillStyle(WALNUT).fillRoundedRect(0, 0, width, height, 7);
+    shape.fillStyle(0xbd897b).fillRoundedRect(3, 3, width - 6, height - 6, 5);
+    shape.fillStyle(STONE_CAP).fillRoundedRect(3, 1, width - 6, height - 13, 5);
+    shape.lineStyle(2, 0xfff3d8).strokeRoundedRect(5, 2, width - 10, height - 16, 4);
+    shape.generateTexture(key, Math.ceil((width + 6) / 2), Math.ceil((height + 10) / 2)).destroy();
+  }
+  scene.add
+    .image(x - width / 2, y - height / 2, key)
+    .setOrigin(0)
+    .setScale(2)
+    .setDepth(worldDepthForY(y + height / 2, 0.14));
 }
 
 function drawCabinet(scene: Phaser.Scene): void {
@@ -397,8 +422,7 @@ function drawStairs(scene: Phaser.Scene, floor: ArcadeFloor): void {
 }
 
 export function createStarlightGolfArt(scene: Phaser.Scene): void {
-  const art = scene.add.graphics().setName('starlight-arcade-upper').setDepth(0);
-  drawFloorShell(scene, art, 'upper');
+  createFloorBackdrop(scene, 'upper', drawGolfPlanters);
   drawStairs(scene, 'upper');
   for (const course of STARLIGHT_GOLF_HOLES) {
     const { id, kind, number, x, y, width, height, side } = course;
@@ -464,6 +488,9 @@ export function createStarlightGolfArt(scene: Phaser.Scene): void {
       sparkle(trail, 7, -21, 9, GOLD);
     }
   }
+}
+
+function drawGolfPlanters(art: Phaser.GameObjects.Graphics): void {
   for (const [x, y] of [
     [1090, 910],
     [1580, 558],
