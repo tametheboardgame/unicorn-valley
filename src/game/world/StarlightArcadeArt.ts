@@ -1,7 +1,12 @@
 import type Phaser from 'phaser';
 import { createUiText } from '../ui/UiPrimitives';
 import type { ItemId } from '../../content/contentTypes';
-import { PEARL_PITCH_CABINET, STARLIGHT_PRIZE_COUNTER } from './StarlightArcadeMap';
+import { ARCADE_ROUND_PRICE } from '../economy/StarlightArcadeService';
+import {
+  PEARL_PITCH_CABINET,
+  STARLIGHT_PRIZE_COUNTER,
+  STARLIGHT_REELS_CABINET,
+} from './StarlightArcadeMap';
 
 const INK = 0x423351;
 const GOLD = 0xffdb99;
@@ -54,10 +59,11 @@ export function createStarlightArcadeArt(scene: Phaser.Scene): Phaser.GameObject
   label(scene, 640, 636, 'Exit ↓', 22, '#513754');
 
   drawCabinet(scene);
+  drawReelsCabinet(scene);
   drawPrizeCounter(scene);
-  art.fillStyle(0x534267).fillRoundedRect(545, 224, 190, 42, 16);
-  art.lineStyle(2, GOLD, 0.8).strokeRoundedRect(549, 228, 182, 34, 13);
-  return label(scene, 640, 245, '', 20, '#fff1ca').setName('starlight-arcade-tickets');
+  art.fillStyle(0x534267).fillRoundedRect(540, 162, 200, 37, 14);
+  art.lineStyle(2, GOLD, 0.8).strokeRoundedRect(544, 166, 192, 29, 11);
+  return label(scene, 640, 180, '', 18, '#fff1ca').setName('starlight-arcade-tickets');
 }
 
 function drawCabinet(scene: Phaser.Scene): void {
@@ -79,8 +85,26 @@ function drawCabinet(scene: Phaser.Scene): void {
   art.fillStyle(0xe997c3).fillCircle(42, 43, 7);
   art.fillStyle(0x9cdbcd).fillCircle(62, 47, 6);
   art.fillStyle(0xffe8be).fillRoundedRect(-42, 67, 84, 4, 2);
-  for (const x of [-21, 0, 21]) sparkle(art, x, -69, 7, INK);
-  label(scene, x, y + 104, PEARL_PITCH_CABINET.title, 24, '#4c3455');
+  label(scene, x, y - 69, PEARL_PITCH_CABINET.title, 19, '#4c3455');
+  label(scene, x, y + 120, `${ARCADE_ROUND_PRICE} sparkle`, 17, '#4c3455');
+}
+
+function drawReelsCabinet(scene: Phaser.Scene): void {
+  const { x, y } = STARLIGHT_REELS_CABINET.display;
+  const art = scene.add.graphics({ x, y }).setName('starlight-cabinet:starlight-reels').setDepth(1);
+  art.fillStyle(0x563d55, 0.29).fillEllipse(0, 74, 226, 38);
+  art.fillStyle(INK).fillRoundedRect(-101, -95, 202, 174, 17);
+  art.fillStyle(0x825d8a).fillRoundedRect(-92, -88, 184, 153, 13);
+  art.fillStyle(GOLD).fillRoundedRect(-85, -80, 170, 25, 10);
+  for (const offset of [-54, 0, 54]) {
+    art.fillStyle(0xffe4bc).fillRoundedRect(offset - 24, -39, 48, 57, 7);
+    art.fillStyle(INK).fillRoundedRect(offset - 20, -35, 40, 49, 5);
+    sparkle(art, offset, -11, 13, offset === 0 ? 0xf3c0d7 : GOLD);
+  }
+  art.fillStyle(INK).fillRoundedRect(-87, 30, 174, 24, 8);
+  art.fillStyle(0x99d6c7).fillCircle(0, 42, 10);
+  label(scene, x, y - 67, STARLIGHT_REELS_CABINET.title, 19, '#4c3455');
+  label(scene, x, y + 120, `${ARCADE_ROUND_PRICE} sparkle`, 17, '#4c3455');
 }
 
 function drawPrizeCounter(scene: Phaser.Scene): void {

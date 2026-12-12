@@ -52,6 +52,7 @@ import {
   PEARL_PITCH_CABINET,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_REELS_CABINET,
 } from '../../src/game/world/StarlightArcadeMap';
 import {
   clickNamedObject,
@@ -1354,14 +1355,18 @@ async function tapWorldPoint(
 test.describe('Starlight Arcade touch play', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
-  test('pitches pearls, redeems a prize and keeps the Beach checkpoint', async ({ page }) => {
-    test.setTimeout(85_000);
+  test('charges for both cabinets, redeems a prize and keeps the Beach checkpoint', async ({
+    page,
+  }) => {
+    test.setTimeout(110_000);
     const beach = 'StarlightBeachScene';
     const arcade = 'StarlightArcadeScene';
     const pearl = 'PearlPitchScene';
+    const reels = 'StarlightReelsScene';
     const save = createDefaultSave();
     save.profile.name = 'Arcade player';
     save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 2;
     save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
     await page.addInitScript(
       ({ key, seed }) => {
@@ -1425,6 +1430,10 @@ test.describe('Starlight Arcade touch play', () => {
         .find(({ key }) => key === scene)
         ?.objects.find((object) => object.name === name)?.text;
 
+    expect(await readSave()).toBe(originalSave);
+    await expect.poll(() => sceneText(pearl, 'pearl-pitch-throw-label')).toBe('Start · 1 sparkle');
+    await touchControl(pearl, 'pearl-pitch-throw');
+    await expect.poll(() => sceneText(pearl, 'pearl-pitch-throw-label')).toBe('Pitch');
     const canvas = await page.locator('#game-container canvas').boundingBox();
     if (!canvas) throw new Error('Missing Pearl Pitch canvas');
     const tapPitch = (x: number, y: number) =>
@@ -1433,24 +1442,25 @@ test.describe('Starlight Arcade touch play', () => {
         canvas.y + (y * canvas.height) / 720,
       );
     for (let shot = 0; shot < 5; shot++) {
-      const peak = await page.waitForFunction((key) => {
-        const api = (
-          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        const ring = api
-          ?.snapshot()
-          .scenes.find((scene) => scene.key === key)
-          ?.objects.find((object) => object.name === 'pearl-pitch-ring') as
-          | { x?: number }
-          | undefined;
-        const x = ring?.x ?? 640;
-        return x >= 979 ? 990 : x <= 301 ? 290 : false;
-      }, pearl);
-      const aim = await peak.jsonValue();
-      await peak.dispose();
-      if (typeof aim !== 'number') throw new Error('The ring did not reach the edge');
+      const aim = shot % 2 === 0 ? 990 : 290;
       await tapPitch(aim, 464);
+      const peak = await page.waitForFunction(
+        ({ key, target }) => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          const ring = api
+            ?.snapshot()
+            .scenes.find((scene) => scene.key === key)
+            ?.objects.find((object) => object.name === 'pearl-pitch-ring') as
+            | { x?: number }
+            | undefined;
+          return Math.abs((ring?.x ?? 640) - target) < 16;
+        },
+        { key: pearl, target: aim },
+      );
       await tapPitch(640, 653);
+      await peak.dispose();
       await expect
         .poll(() => sceneText(pearl, 'pearl-pitch-tally'))
         .toContain(`${4 - shot} pearls left`);
@@ -1458,19 +1468,58 @@ test.describe('Starlight Arcade touch play', () => {
     await waitForNamedObject(page, pearl, 'pearl-pitch-result');
     const paid = JSON.parse((await readSave()) ?? '{}');
     const tickets = paid.activities.starlightArcade.tickets;
-    expect(tickets).toBeGreaterThanOrEqual(3);
+    expect(tickets).toBeGreaterThan(0);
+    expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
     await touchControl(pearl, 'pearl-pitch-replay');
-    await expect
-      .poll(() => sceneText(pearl, 'pearl-pitch-tally'))
-      .toBe('5 pearls left   ·   0 tickets');
+    await expect.poll(() => sceneText(pearl, 'pearl-pitch-tally')).toBe('Your sparkles: 1');
     await touchControl(pearl, 'pearl-pitch-back');
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
     await assertPosition(arcade, PEARL_PITCH_CABINET.approach, 72);
 
+    await tapWorldPoint(page, arcade, STARLIGHT_REELS_CABINET.display);
+    await expect
+      .poll(() => sceneText(reels, 'starlight-reels-action-label'))
+      .toBe('Start · 1 sparkle');
+    await touchControl(reels, 'starlight-reels-action');
+    for (let reel = 0; reel < 3; reel++) {
+      await expect
+        .poll(() => sceneText(reels, 'starlight-reels-action-label'))
+        .toBe(`Stop reel ${reel + 1}`);
+      await page.waitForFunction(
+        ({ key, name }) => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          return api
+            ?.snapshot()
+            .scenes.find((scene) => scene.key === key)
+            ?.objects.some(
+              (object) => object.name === name && 'text' in object && object.text === 'Star',
+            );
+        },
+        { key: reels, name: `starlight-reel:${reel}` },
+      );
+      await tapPitch(640, 654);
+    }
+    await expect.poll(() => sceneText(reels, 'starlight-reels-action-label')).toBe('Play again');
+    const afterReels = JSON.parse((await readSave()) ?? '{}');
+    const total = afterReels.activities.starlightArcade.tickets;
+    expect(total).toBeGreaterThan(tickets);
+    expect(total).toBeGreaterThanOrEqual(3);
+    expect(afterReels.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
+    await touchControl(reels, 'starlight-reels-action');
+    await touchControl(reels, 'starlight-reels-action');
+    await expect
+      .poll(() => sceneText(reels, 'starlight-reels-tally'))
+      .toBe('You need 1 sparkle to play.');
+    expect(JSON.parse((await readSave()) ?? '{}')).toEqual(afterReels);
+    await touchControl(reels, 'starlight-reels-back');
+    await assertPosition(arcade, STARLIGHT_REELS_CABINET.approach, 72);
+
     await tapWorldPoint(page, arcade, STARLIGHT_PRIZE_COUNTER.display);
     await expect
       .poll(() => sceneText(arcade, 'starlight-prize-balance'))
-      .toBe(`${tickets} arcade tickets`);
+      .toBe(`${total} arcade tickets`);
     await touchControl(arcade, 'starlight-prize-redeem:item:moon-shell-pin');
     await expect
       .poll(() => sceneText(arcade, 'starlight-prize-feedback'))
@@ -1479,12 +1528,15 @@ test.describe('Starlight Arcade touch play', () => {
     const redeemed = JSON.parse((await readSave()) ?? '{}');
     const original = JSON.parse(originalSave ?? '{}');
     expect(redeemed.inventory.itemQuantities).toEqual({
-      ...original.inventory.itemQuantities,
+      ...afterReels.inventory.itemQuantities,
       'item:moon-shell-pin': 1,
     });
     expect(redeemed.activities.starlightArcade).toEqual({
-      tickets: tickets - 3,
-      settledPearlRounds: 1,
+      tickets: total - 3,
+      rounds: {
+        'pearl-pitch': { id: 1, settled: true },
+        'starlight-reels': { id: 1, settled: true },
+      },
     });
     expect(redeemed.quests).toEqual(original.quests);
 

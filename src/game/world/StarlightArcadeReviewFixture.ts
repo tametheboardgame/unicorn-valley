@@ -1,6 +1,7 @@
 // Disposable review branch only. The normal Adventure save stays separate.
 import { LUMA_COMPANION_HATCHED_FLAG } from '../../content/r4EggArc';
 import { STARLIGHT_BEACH_REGION_DISCOVERY_ID } from '../../content/r65StarlightBeach';
+import { applyShimmerEarnToSave } from '../economy/ShimmerEconomyService';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { createDefaultSave } from '../save/createDefaultSave';
 import { LUMA_STAYS_HOME_FLAG } from '../story/LumaCompanionState';
@@ -18,5 +19,5 @@ export function prepareStarlightArcadeReview(query: URLSearchParams): boolean {
   save.collections.discoveryIds.push(STARLIGHT_BEACH_REGION_DISCOVERY_ID);
   save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
   save.world.flags[LUMA_STAYS_HOME_FLAG] = query.get('luma') === 'home';
-  return service.saveWithResult(save).status === 'saved';
+  return service.saveWithResult(applyShimmerEarnToSave(save, 20)).status === 'saved';
 }
