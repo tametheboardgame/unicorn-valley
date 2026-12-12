@@ -4,7 +4,7 @@ The arcade is a walk-in destination on Starlight Pier. Its first floor should be
 
 ## Ground floor
 
-The floor is 1,900 × 1,040 world pixels. The camera follows the player while the shared Map, Bag, Book and Settings stay fixed on screen.
+Each floor is 2,720 × 1,660 world pixels. Low partitions and a broad central walkway separate the bays. The camera follows the player while the shared Map, Bag, Book and Settings stay fixed on screen.
 
 ```mermaid
 flowchart TD
@@ -15,11 +15,11 @@ flowchart TD
     East <-->|"Stairs and lift"| Golf["Upstairs · Mini golf"]
 ```
 
-- South. Enter from the pier into a wide lobby. The carpet and overhead signs lead to the counter. Keep the doorway free of queues, benches and cabinet collision.
-- North. Put Starling behind the prize counter facing the main aisle. From the front, Talk opens Claim prizes, Ask about the arcade and Goodbye. Tapping the aisle sign also takes the player to Starling. The shelf shows four items and their ticket prices.
-- West. Cloud Claw and Pearl Pitch flank the central route. The Pier Pulse dance pad and Lantern Darts cabinet are along the south-west wall. The Moonlight Maze cabinet is in the north-west.
-- East. Starlight Reels has its own row. Pier Puck and Tidepool Billiards have separate tables to the south. Outer benches give Poppy, Milo and Sandy room to hang out.
-- North-east. Full-width stair and lift entrances lead to the upper landing. Both open from the floor beside the reel gallery. The upstairs landing has both routes back downstairs. Cabinet shells on the walk-through carry Coming soon labels while their games are being made.
+- South. The pier entrance leads into a clear foyer. Tap the Prize Counter or Mini Golf sign to walk to the counter or stairs.
+- West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze has a small nook of its own.
+- East. Table Games has separate spaces around Pier Puck and Tidepool Billiards. The Reel Gallery has its own bay and seating. The stairs and lift are together in the north-east.
+- North. Starling's counter fronts the main walkway. Talk to Starling to claim prizes or ask about the arcade.
+- Upstairs. Practice Green, Shell Bend and Tide Gate have separate bays, each with a wide entrance facing the shared walkway. The lift and stairs both return to the ground floor. The course layout is open for a walkthrough while gameplay is in development.
 
 All cabinets, benches and barriers have shared traversal geometry for walking, touch navigation and companion following. Approach markers are outside fixtures. Use floor colours and real machine marquees for wayfinding. Render children at smaller scale with readable name tags and short lines about what they are doing. Every active control must work on a landscape tablet.
 

@@ -22,6 +22,7 @@ import {
   arcadeLanding,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_GOLF_SIGN,
   STARLIGHT_ARCADE_MAP,
   STARLIGHT_ARCADE_PASSAGES,
   STARLIGHT_ARCADE_UPPER_MAP,
@@ -189,6 +190,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
           id: 'sign',
           width: 218,
           height: 44,
+          offsetX: STARLIGHT_PRIZE_COUNTER.sign.x - STARLIGHT_PRIZE_COUNTER.approach.x,
           offsetY: STARLIGHT_PRIZE_COUNTER.sign.y - STARLIGHT_PRIZE_COUNTER.approach.y,
         },
       ].map(({ id, ...directArea }) => ({
@@ -229,8 +231,8 @@ export class StarlightArcadeScene extends Phaser.Scene {
     floor: ArcadeFloor,
     usePassage: (passage: ArcadePassage) => void,
   ): InteractionTarget[] {
-    return (['stairs', 'lift'] as const).flatMap((passage) => {
-      const upstairs = floor === 'upper';
+    const upstairs = floor === 'upper';
+    const targets = (['stairs', 'lift'] as const).flatMap((passage) => {
       return createWalkInDoorTargets(
         `interaction:starlight-arcade:${floor}:${passage}`,
         passage === 'stairs' ? 'Stairs' : 'Lift',
@@ -240,6 +242,27 @@ export class StarlightArcadeScene extends Phaser.Scene {
         () => usePassage(passage),
       );
     });
+    if (upstairs) return targets;
+    const stairs = STARLIGHT_ARCADE_PASSAGES.ground.stairs;
+    return [
+      ...targets,
+      {
+        id: 'interaction:starlight-arcade:golf-sign',
+        label: 'Mini Golf',
+        actionLabel: 'Go upstairs',
+        actionKind: 'enter',
+        position: stairs,
+        approachPosition: stairs,
+        interactionRadius: 24,
+        directArea: {
+          width: 218,
+          height: 44,
+          offsetX: STARLIGHT_ARCADE_GOLF_SIGN.x - stairs.x,
+          offsetY: STARLIGHT_ARCADE_GOLF_SIGN.y - stairs.y,
+        },
+        result: { type: 'callback', activate: () => usePassage('stairs') },
+      },
+    ];
   }
 
   private async play(gameId: (typeof STARLIGHT_ARCADE_CABINETS)[number]['id']): Promise<void> {

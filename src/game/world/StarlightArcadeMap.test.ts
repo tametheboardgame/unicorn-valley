@@ -9,9 +9,12 @@ import {
 import { isPointBlocked } from './MapTraversal';
 import {
   arcadeLanding,
+  arcadeBayEntrance,
+  arcadeBayWalls,
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
   STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_GAME_BAYS,
   STARLIGHT_ARCADE_MAP,
   STARLIGHT_ARCADE_PASSAGES,
@@ -66,6 +69,25 @@ describe('Starlight Arcade', () => {
         isPointBlocked(hole, STARLIGHT_ARCADE_UPPER_MAP.colliders),
       ),
     ).toBe(true);
+  });
+
+  it('has wide open entrances and space to walk inside every bay', () => {
+    for (const floor of ['ground', 'upper'] as const) {
+      const map = floor === 'ground' ? STARLIGHT_ARCADE_MAP : STARLIGHT_ARCADE_UPPER_MAP;
+      for (const bay of STARLIGHT_ARCADE_BAYS[floor]) {
+        const entry = arcadeBayEntrance(bay);
+        const inside = { x: entry.x + (bay.opensTo === 'east' ? -78 : 78), y: entry.y };
+        const wall = arcadeBayWalls(bay)[2];
+        for (const dy of [-50, 0, 50]) {
+          const lane = { x: entry.x, y: entry.y + dy };
+          expect(isPointBlocked(lane, map.colliders, 38), bay.title).toBe(false);
+        }
+        expect(isPointBlocked(wall, map.colliders), bay.title).toBe(true);
+        expect(findClickNavigationPath(map, map.playerSpawn, inside).at(-1), bay.title).toEqual(
+          inside,
+        );
+      }
+    }
   });
 
   it('launches canonical games in a sandbox and rejects a writeable arcade payload', () => {
