@@ -1380,8 +1380,38 @@ test.describe('Starlight Arcade touch play', () => {
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
 
-    const stairs = arcadeLanding('ground', 'stairs');
-    await movePlayer(page, arcade, stairs.x, stairs.y);
+    await movePlayer(
+      page,
+      arcade,
+      STARLIGHT_REELS_CABINET.approach.x,
+      STARLIGHT_REELS_CABINET.approach.y,
+    );
+    const arcadeMotion = () =>
+      page.evaluate((scene) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+      }, arcade);
+    let previousScroll: number | undefined;
+    await expect
+      .poll(async () => {
+        const scroll = (await arcadeMotion())?.camera.worldX ?? 0;
+        const settled = previousScroll !== undefined && Math.abs(previousScroll - scroll) < 1;
+        previousScroll = scroll;
+        return scroll > 460 && settled;
+      })
+      .toBe(true);
+    const stairsApproach = { x: 1494, y: 423 };
+    await tapWorldPoint(page, arcade, stairsApproach);
+    await expect
+      .poll(async () => {
+        const player = await arcadeMotion();
+        return player
+          ? Math.hypot(player.x - stairsApproach.x, player.y - stairsApproach.y)
+          : Infinity;
+      })
+      .toBeLessThan(34);
     await page.keyboard.down('ArrowUp');
     try {
       await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
