@@ -20,6 +20,7 @@ interface JustGamesLaunchReturnCase {
   sceneKey: string;
   variantId?: string;
   readyObjectName?: string;
+  secondCataloguePage?: boolean;
 }
 
 const JUST_GAMES_LAUNCH_RETURN_CASES: readonly JustGamesLaunchReturnCase[] = [
@@ -51,6 +52,12 @@ const JUST_GAMES_LAUNCH_RETURN_CASES: readonly JustGamesLaunchReturnCase[] = [
     sceneKey: 'PondLeapActivityScene',
     readyObjectName: 'pond-leap:frog',
   },
+  {
+    gameId: 'pearl-pitch',
+    sceneKey: 'PearlPitchScene',
+    readyObjectName: 'pearl-pitch-ring',
+    secondCataloguePage: true,
+  },
   { gameId: 'coral-beachcombing', sceneKey: 'CoralBeachcombingActivityScene' },
   {
     gameId: 'crystalarium',
@@ -72,6 +79,9 @@ async function assertJustGamesLaunchReturnContract(
   page: Page,
   entry: JustGamesLaunchReturnCase,
 ): Promise<void> {
+  if (entry.secondCataloguePage) {
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-catalogue-next');
+  }
   await clickNamedObject(page, 'JustGamesScene', `just-games-card:${entry.gameId}`);
 
   if (entry.variantId) {

@@ -45,8 +45,6 @@ export class PondLeapActivityScene extends Phaser.Scene {
   private timingMarker: Phaser.GameObjects.Rectangle | null = null;
   private timingZone: Phaser.GameObjects.Rectangle | null = null;
   private completionLayer: Phaser.GameObjects.Container | null = null;
-  private flightTween: Phaser.Tweens.Tween | null = null;
-  private missTimer: Phaser.Time.TimerEvent | null = null;
 
   public constructor() {
     super('PondLeapActivityScene');
@@ -81,8 +79,6 @@ export class PondLeapActivityScene extends Phaser.Scene {
       this.timingZone = null;
       this.completionLayer?.destroy(true);
       this.completionLayer = null;
-      this.flightTween = null;
-      this.missTimer = null;
     });
   }
 
@@ -153,7 +149,6 @@ export class PondLeapActivityScene extends Phaser.Scene {
         align: 'center',
         wordWrap: { width: 850 },
       })
-      .setName('pond-leap:status')
       .setOrigin(0.5);
 
     this.progressText = this.add
@@ -163,7 +158,6 @@ export class PondLeapActivityScene extends Phaser.Scene {
         fontSize: '15px',
         fontStyle: 'bold',
       })
-      .setName('pond-leap:progress')
       .setOrigin(0, 0.5);
   }
 
@@ -386,7 +380,7 @@ export class PondLeapActivityScene extends Phaser.Scene {
 
     const flight = { progress: 0 };
     this.statusText?.setText('Boing!');
-    this.flightTween = this.tweens.add({
+    this.tweens.add({
       targets: flight,
       progress: 1,
       duration: 520,
@@ -400,7 +394,6 @@ export class PondLeapActivityScene extends Phaser.Scene {
         );
       },
       onComplete: () => {
-        this.flightTween = null;
         this.hopIndex += 1;
         this.actionLocked = false;
         if (this.hopIndex >= PADS.length - 1) {
@@ -430,18 +423,13 @@ export class PondLeapActivityScene extends Phaser.Scene {
 
     this.statusText?.setText('Splash! Same pad, try that leap again.');
     this.cameras.main.shake(80, 0.0015);
-    this.missTimer = this.time.delayedCall(430, () => {
-      this.missTimer = null;
+    this.time.delayedCall(430, () => {
       this.actionLocked = false;
       this.syncRunPresentation();
     });
   }
 
   private restartRun(): void {
-    this.flightTween?.stop();
-    this.flightTween = null;
-    this.missTimer?.remove();
-    this.missTimer = null;
     this.completionLayer?.destroy(true);
     this.completionLayer = null;
     this.hopIndex = 0;
@@ -457,7 +445,6 @@ export class PondLeapActivityScene extends Phaser.Scene {
   }
 
   private resultBackLabel(): string {
-    if (this.miniGameSession?.source === 'arcade') return 'Back to Arcade';
     return this.miniGameSession?.source === 'just-games' ? 'Back to Games' : 'Back to Meadow';
   }
 

@@ -143,6 +143,11 @@ function isActivityState(value: unknown): boolean {
   return (
     validRaces &&
     isRecordOf(value.miniGameRecords, (entry) => typeof entry === 'number' && entry >= 0) &&
+    (value.starlightArcade === undefined ||
+      (isRecord(value.starlightArcade) &&
+        [value.starlightArcade.tickets, value.starlightArcade.settledPearlRounds].every(
+          (count) => typeof count === 'number' && Number.isSafeInteger(count) && count >= 0,
+        ))) &&
     (value.crystalarium === undefined ||
       value.crystalarium === null ||
       isCrystalariumFullState(value.crystalarium) ||

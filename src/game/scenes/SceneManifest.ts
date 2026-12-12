@@ -198,6 +198,13 @@ export const SCENE_MANIFEST = [
     async () => (await import('./StarlightArcadeScene')).StarlightArcadeScene,
   ),
   runtime(
+    'PearlPitchScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).PearlPitchScene,
+  ),
+  runtime(
     'GrandFinalExpressScene',
     'story',
     'on-demand',

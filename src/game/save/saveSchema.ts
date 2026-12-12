@@ -81,6 +81,7 @@ export interface RaceRecord {
 export interface ActivityState {
   racesById: Record<string, RaceRecord>;
   miniGameRecords: Record<string, number>;
+  starlightArcade?: { tickets: number; settledPearlRounds: number };
   crystalarium?:
     | CrystalariumFullState
     | CrystalariumQueueState
