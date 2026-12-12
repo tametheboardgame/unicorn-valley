@@ -47,11 +47,11 @@ export const STARLIGHT_ARCADE_VISITORS = [
     y: 692,
     line: 'I like watching the pearl go splash when I miss.',
   },
-  { id: 'resident:milo', x: 1455, y: 555, line: 'I saw three matching moons on the reels!' },
+  { id: 'resident:milo', x: 1620, y: 588, line: 'I saw three matching moons on the reels!' },
   {
     id: 'resident:sandy',
     x: 1728,
-    y: 879,
+    y: 779,
     line: 'I am sketching a game with a puck that can bounce off both walls.',
   },
 ] as const;
@@ -85,7 +85,7 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
     id: 'tidepool-billiards',
     name: 'Tidepool Billiards',
     kind: 'pool',
-    x: 1512,
+    x: 1575,
     y: 874,
     width: 288,
     height: 106,
