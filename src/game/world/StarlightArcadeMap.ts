@@ -1,7 +1,6 @@
 import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './MapTraversal';
 
 export type ArcadeFloor = 'ground' | 'upper';
-export type ArcadePassage = 'stairs' | 'lift';
 
 export interface ArcadeBay extends MapPoint {
   id: string;
@@ -137,18 +136,19 @@ export function arcadeBayWalls(bay: ArcadeBay): CollisionRectangle[] {
   ];
 }
 
-export const STARLIGHT_ARCADE_PASSAGES = {
-  ground: { stairs: { x: 1990, y: 337 }, lift: { x: 2300, y: 337 } },
-  upper: { stairs: { x: 1205, y: 1490 }, lift: { x: 1515, y: 1490 } },
-} as const satisfies Record<ArcadeFloor, Record<ArcadePassage, MapPoint>>;
+export const STARLIGHT_ARCADE_STAIRS = {
+  ground: { x: 2122, y: 350 },
+  upper: { x: CENTRE, y: 1490 },
+} as const satisfies Record<ArcadeFloor, MapPoint>;
 
-export function arcadeLanding(floor: ArcadeFloor, passage: ArcadePassage): MapPoint {
-  const portal = STARLIGHT_ARCADE_PASSAGES[floor][passage];
-  return { x: portal.x, y: portal.y + (floor === 'upper' ? -104 : 82) };
+export function arcadeLanding(floor: ArcadeFloor): MapPoint {
+  const stairs = STARLIGHT_ARCADE_STAIRS[floor];
+  return { x: stairs.x, y: stairs.y + (floor === 'upper' ? -104 : 82) };
 }
 
 export const STARLIGHT_ARCADE_EXIT = { x: CENTRE, y: 1546 };
 export const STARLIGHT_ARCADE_GOLF_SIGN = { x: 1480, y: 1245 };
+export const STARLIGHT_ARCADE_FOYER_SIGN_FACE = { width: 218, height: 46 };
 export const CLOUD_CLAW_CABINET = {
   id: 'cloud-claw',
   title: 'Cloud Claw',
@@ -256,6 +256,7 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
     { id: 'west-counter-wall', x: CENTRE - 200, y: 284, width: 55, height: 186 },
     { id: 'east-counter-wall', x: CENTRE + 200, y: 284, width: 55, height: 186 },
     ...STARLIGHT_ARCADE_BAYS.ground.flatMap(arcadeBayWalls),
+    { id: 'lower-stairwell', x: STARLIGHT_ARCADE_STAIRS.ground.x, y: 267, width: 198, height: 66 },
     ...STARLIGHT_ARCADE_CABINETS.map(({ id, display }) => ({ id, ...display })),
     ...STARLIGHT_ARCADE_BENCHES,
     ...STARLIGHT_ARCADE_GAME_BAYS,
@@ -265,11 +266,12 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
 
 export const STARLIGHT_ARCADE_UPPER_MAP: TraversalMapDefinition = {
   ...BUILDING,
-  playerSpawn: arcadeLanding('upper', 'stairs'),
+  playerSpawn: arcadeLanding('upper'),
   colliders: [
     ...OUTER_WALLS,
     { id: 'front-wall', x: CENTRE, y: 1594, width: 2516, height: 66 },
     ...STARLIGHT_ARCADE_BAYS.upper.flatMap(arcadeBayWalls),
+    { id: 'upper-stairwell', x: STARLIGHT_ARCADE_STAIRS.upper.x, y: 1556, width: 198, height: 52 },
     ...STARLIGHT_GOLF_HOLES,
   ],
 };

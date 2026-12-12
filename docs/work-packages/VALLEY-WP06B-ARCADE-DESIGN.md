@@ -4,7 +4,7 @@ The arcade is a walk-in destination on Starlight Pier. Its first floor should be
 
 ## Ground floor
 
-Each floor is 2,720 × 1,660 world pixels. Low partitions and a broad central walkway separate the bays. The camera follows the player while the shared Map, Bag, Book and Settings stay fixed on screen.
+Each floor is 2,720 × 1,660 world pixels. Low walls with pale stone caps and dark bases separate the bays from the broad central walkway. Wall-mounted timber signs name the bays, and timber signposts point the way from the foyer. The camera follows the player while the shared Map, Bag, Book and Settings stay fixed on screen.
 
 ```mermaid
 flowchart TD
@@ -12,16 +12,16 @@ flowchart TD
     Aisle --- West["West · Skill cabinets"]
     Aisle --- East["East · Reel gallery"]
     Aisle --- Lobby["South · Lobby and pier door"]
-    East <-->|"Stairs and lift"| Golf["Upstairs · Mini golf"]
+    East <-->|"Staircase"| Golf["Upstairs · Mini golf"]
 ```
 
 - South. The pier entrance leads into a clear foyer. Tap the Prize Counter or Mini Golf sign to walk to the counter or stairs.
 - West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze has a small nook of its own.
-- East. Table Games has separate spaces around Pier Puck and Tidepool Billiards. The Reel Gallery has its own bay and seating. The stairs and lift are together in the north-east.
+- East. Table Games has separate spaces around Pier Puck and Tidepool Billiards. The Reel Gallery has its own bay and seating. A broad staircase with handrails leads to mini golf from the north-east.
 - North. Starling's counter fronts the main walkway. Talk to Starling to claim prizes or ask about the arcade.
-- Upstairs. Practice Green, Shell Bend and Tide Gate have separate bays, each with a wide entrance facing the shared walkway. The lift and stairs both return to the ground floor. The course layout is open for a walkthrough while gameplay is in development.
+- Upstairs. Practice Green, Shell Bend and Tide Gate have separate bays, each with a wide entrance facing the shared walkway. Take the staircase marked Arcade to return downstairs. The course layout is open for a walkthrough while gameplay is in development.
 
-All cabinets, benches and barriers have shared traversal geometry for walking, touch navigation and companion following. Approach markers are outside fixtures. Use floor colours and real machine marquees for wayfinding. Render children at smaller scale with readable name tags and short lines about what they are doing. Every active control must work on a landscape tablet.
+All cabinets, benches and barriers have shared traversal geometry for walking, touch navigation and companion following. Approach markers are outside fixtures. Cabinet names and prices are fitted to the machines. Render children at smaller scale with readable name tags and short lines about what they are doing. Every active control must work on a landscape tablet.
 
 ## Tickets, sparkles and prizes
 

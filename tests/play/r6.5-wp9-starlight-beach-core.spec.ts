@@ -3,9 +3,9 @@ import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
 import {
   GRAND_FINAL_COMPLETED_FLAG,
   GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
+  GRAND_FINAL_RACE_ID,
   GRAND_FINAL_TROPHY_ITEM_ID,
   GRAND_FINAL_UNICART_ITEM_ID,
-  GRAND_FINAL_RACE_ID,
   MOONLIT_POINT_SURF_RACE_ID,
   SHORELINE_SURGE_RACE_ID,
   STAR_DUNES_DASH_RACE_ID,
@@ -32,11 +32,22 @@ import {
   GRAND_FINAL_VENUE_LOCATION_ID,
 } from '../../src/game/world/GrandFinalLocation';
 import {
-  GRAND_FINAL_ROOMS,
-  GRAND_FINAL_ROOM_EXIT,
   GRAND_FINAL_ROOM_EXHIBIT,
+  GRAND_FINAL_ROOM_EXIT,
   GRAND_FINAL_ROOM_RESIDENT,
+  GRAND_FINAL_ROOMS,
 } from '../../src/game/world/GrandFinalRooms';
+import {
+  CLOUD_CLAW_CABINET,
+  PEARL_PITCH_CABINET,
+  STARLIGHT_ARCADE_BAYS,
+  STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_GOLF_SIGN,
+  STARLIGHT_ARCADE_STAIRS,
+  STARLIGHT_GOLF_HOLES,
+  STARLIGHT_PRIZE_COUNTER,
+  STARLIGHT_REELS_CABINET,
+} from '../../src/game/world/StarlightArcadeMap';
 import {
   BEACH_ARCADE_DOOR,
   BEACH_COAST,
@@ -49,18 +60,6 @@ import {
   STARLIGHT_BEACH_LOCATION_ID,
   STARLIGHT_BEACH_MAP,
 } from '../../src/game/world/StarlightBeachMap';
-import {
-  arcadeLanding,
-  CLOUD_CLAW_CABINET,
-  PEARL_PITCH_CABINET,
-  STARLIGHT_PRIZE_COUNTER,
-  STARLIGHT_ARCADE_BAYS,
-  STARLIGHT_ARCADE_EXIT,
-  STARLIGHT_ARCADE_GOLF_SIGN,
-  STARLIGHT_ARCADE_PASSAGES,
-  STARLIGHT_GOLF_HOLES,
-  STARLIGHT_REELS_CABINET,
-} from '../../src/game/world/StarlightArcadeMap';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -1387,9 +1386,7 @@ test.describe('Starlight Arcade touch play', () => {
     await tapWorldPoint(page, key, point);
   }
 
-  test('takes the stairs up and the lift down with Luma and keeps the Beach save', async ({
-    page,
-  }) => {
+  test('takes the staircase both ways with Luma and keeps the Beach save', async ({ page }) => {
     test.setTimeout(65_000);
     const arcade = 'StarlightArcadeScene';
     const save = createDefaultSave();
@@ -1404,6 +1401,7 @@ test.describe('Starlight Arcade touch play', () => {
     await waitForScene(page, 'TitleScene');
     await startDiagnosticScene(page, arcade);
     await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
+    await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
 
@@ -1412,6 +1410,7 @@ test.describe('Starlight Arcade touch play', () => {
     }
     await tapArcadePoint(page, STARLIGHT_ARCADE_GOLF_SIGN);
     await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
+    await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:upper');
     for (const { id } of STARLIGHT_GOLF_HOLES) {
       await waitForNamedObject(page, arcade, `starlight-golf-hole:${id}`);
     }
@@ -1433,9 +1432,9 @@ test.describe('Starlight Arcade touch play', () => {
       )
       .toBeLessThan(32);
 
-    const lift = arcadeLanding('upper', 'lift');
-    await movePlayer(page, arcade, lift.x, lift.y);
-    await tapArcadePoint(page, STARLIGHT_ARCADE_PASSAGES.upper.lift);
+    await tapArcadePoint(page, { x: 1242, y: 1320 });
+    const stairs = STARLIGHT_ARCADE_STAIRS.upper;
+    await tapArcadePoint(page, { x: stairs.x, y: stairs.y - 51 });
     await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
@@ -1607,7 +1606,9 @@ test.describe('Starlight Arcade touch play', () => {
     for (const aisle of [
       { x: 902, y: 1240 },
       { x: 1250, y: 1151 },
+      { x: 1360, y: 1000 },
       { x: 1518, y: 862 },
+      { x: 1760, y: 750 },
     ]) {
       await tapArcadePoint(page, aisle);
       await assertPosition(arcade, aisle, 34);
@@ -1711,7 +1712,8 @@ test.describe('Starlight Arcade touch play', () => {
 
     for (const aisle of [
       { x: 1360, y: 765 },
-      { x: 1360, y: 1030 },
+      { x: 1360, y: 940 },
+      { x: 1360, y: 1120 },
       { x: 1360, y: 1300 },
       { x: 1360, y: 1412 },
     ]) {
