@@ -1,0 +1,156 @@
+import type Phaser from 'phaser';
+import type { ItemId } from '../../content/contentTypes';
+import { STARLIGHT_ARCADE_PRIZES } from '../../content/starlightArcadePrizes';
+import {
+  getStarlightArcadeProgress,
+  type StarlightArcadeService,
+} from '../economy/StarlightArcadeService';
+import { setInteractionModalActive } from '../interaction/InteractionModalState';
+import { drawArcadePrize } from '../world/StarlightArcadeArt';
+import { createConfirmationButton, createConfirmationPanel } from './ConfirmationModalStyle';
+import { createUiText } from './UiPrimitives';
+
+const DEPTH = 20_500;
+
+export class StarlightPrizeCounter {
+  private readonly objects: Phaser.GameObjects.GameObject[] = [];
+  private opened = false;
+
+  public constructor(
+    private readonly scene: Phaser.Scene,
+    private readonly arcade: StarlightArcadeService,
+    private readonly onChange: () => void,
+  ) {}
+
+  public open(): void {
+    if (this.opened) return;
+    this.opened = true;
+    setInteractionModalActive(this.scene, true);
+    this.scene.input.keyboard?.on('keydown-ESC', this.close, this);
+    this.render('');
+  }
+
+  public close(): void {
+    if (!this.opened) return;
+    this.opened = false;
+    this.clear();
+    this.scene.input.keyboard?.off('keydown-ESC', this.close, this);
+    setInteractionModalActive(this.scene, false);
+  }
+
+  private clear(): void {
+    for (const object of this.objects.splice(0)) object.destroy();
+  }
+
+  private render(feedback: string): void {
+    this.clear();
+    const save = this.arcade.read();
+    const tickets = save ? getStarlightArcadeProgress(save).tickets : 0;
+    this.objects.push(
+      this.scene.add
+        .rectangle(640, 360, 1280, 720, 0x2d213f, 0.75)
+        .setScrollFactor(0)
+        .setDepth(DEPTH - 1)
+        .setInteractive(),
+      ...createConfirmationPanel(this.scene, {
+        name: 'starlight-prize-panel',
+        x: 640,
+        y: 360,
+        width: 886,
+        height: 500,
+        depth: DEPTH,
+      }),
+    );
+    this.text(640, 165, 'Prize Counter', 40, 'starlight-prize-title');
+    this.text(
+      640,
+      221,
+      save ? `${tickets} arcade tickets` : 'Ticket balance unavailable',
+      23,
+      'starlight-prize-balance',
+    );
+
+    for (const [index, prize] of STARLIGHT_ARCADE_PRIZES.entries()) {
+      const y = 310 + index * 100;
+      const owned = (save?.inventory.itemQuantities[prize.id] ?? 0) > 0;
+      const icon = this.scene.add
+        .graphics({ x: 271, y })
+        .setScrollFactor(0)
+        .setDepth(DEPTH + 3)
+        .setScale(1.28);
+      drawArcadePrize(icon, prize.id);
+      this.objects.push(icon);
+      this.text(330, y, prize.name, 26).setOrigin(0, 0.5);
+      const button = this.button(
+        876,
+        y,
+        owned ? 'In your Bag' : `Redeem for ${prize.tickets}`,
+        `starlight-prize-redeem:${prize.id}`,
+        () => this.redeem(prize.id, prize.name),
+        owned || !save,
+      );
+      this.objects.push(...button.objects);
+    }
+    this.text(640, 491, feedback || 'Earn tickets at Pearl Pitch.', 20, 'starlight-prize-feedback');
+    this.objects.push(
+      ...this.button(640, 550, 'Back to Arcade', 'starlight-prize-close', () => this.close())
+        .objects,
+    );
+  }
+
+  private redeem(id: ItemId, name: string): void {
+    const result = this.arcade.redeem(id);
+    if (result === 'redeemed') this.onChange();
+    this.render(
+      {
+        redeemed: `${name} added to your Bag.`,
+        owned: 'You already have this keepsake.',
+        insufficient: 'Play Pearl Pitch to earn more tickets.',
+        retry: 'The prize could not be saved. Please try again.',
+      }[result],
+    );
+  }
+
+  private text(
+    x: number,
+    y: number,
+    value: string,
+    size: number,
+    name = '',
+  ): Phaser.GameObjects.Text {
+    const text = createUiText(this.scene, x, y, value, {
+      color: '#533c65',
+      fontSize: `${size}px`,
+      fontStyle: 'bold',
+    })
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(DEPTH + 3)
+      .setName(name);
+    this.objects.push(text);
+    return text;
+  }
+
+  private button(
+    x: number,
+    y: number,
+    label: string,
+    name: string,
+    onActivate: () => void,
+    disabled = false,
+  ) {
+    const button = createConfirmationButton(this.scene, {
+      x,
+      y,
+      width: 236,
+      height: 57,
+      label,
+      name,
+      depth: DEPTH + 4,
+      onActivate,
+      variant: disabled ? 'secondary' : 'primary',
+    });
+    if (disabled) button.hitTarget.disableInteractive();
+    return button;
+  }
+}

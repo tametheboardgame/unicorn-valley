@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { findClickNavigationPath } from '../input/ClickNavigationPath';
-import { getMiniGameDefinition } from '../minigames/MiniGameCatalogue';
+import { getMiniGameDefinition, MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import {
   createMiniGameSession,
   miniGameSceneData,
@@ -8,9 +8,10 @@ import {
 } from '../minigames/MiniGameSession';
 import { isPointBlocked } from './MapTraversal';
 import {
-  STARLIGHT_ARCADE_CABINETS,
+  PEARL_PITCH_CABINET,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_MAP,
+  STARLIGHT_PRIZE_COUNTER,
 } from './StarlightArcadeMap';
 import { BEACH_ARCADE_DOOR, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
 
@@ -22,31 +23,28 @@ describe('Starlight Arcade', () => {
       findClickNavigationPath(beach, BEACH_ARCADE_DOOR.outside, BEACH_ARCADE_DOOR.position).at(-1),
     ).toEqual(BEACH_ARCADE_DOOR.position);
     const room = STARLIGHT_ARCADE_MAP;
-    for (const cabinet of STARLIGHT_ARCADE_CABINETS) {
-      expect(isPointBlocked(cabinet.display, room.colliders)).toBe(true);
-    }
+    expect(isPointBlocked(PEARL_PITCH_CABINET.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(STARLIGHT_PRIZE_COUNTER.display, room.colliders)).toBe(true);
     for (const target of [
       STARLIGHT_ARCADE_EXIT,
-      ...STARLIGHT_ARCADE_CABINETS.map(({ approach }) => approach),
+      PEARL_PITCH_CABINET.approach,
+      STARLIGHT_PRIZE_COUNTER.approach,
     ]) {
       expect(findClickNavigationPath(room, room.playerSpawn, target).at(-1)).toEqual(target);
     }
   });
 
   it('launches canonical games in a sandbox and rejects a writeable arcade payload', () => {
-    for (const cabinet of STARLIGHT_ARCADE_CABINETS) {
-      expect(getMiniGameDefinition(cabinet.gameId).sandbox.sideEffects).toBe('none');
-      const session = createMiniGameSession({
-        gameId: cabinet.gameId,
-        source: 'arcade',
-        ...('variantId' in cabinet ? { variantId: cabinet.variantId } : {}),
-        returnTarget: { sceneKey: 'StarlightArcadeScene', mode: 'resume' },
-      });
-      expect(session.sideEffectPolicy).toBe('sandbox');
-      expect(readMiniGameSession(miniGameSceneData(session))).toEqual(session);
-      expect(
-        readMiniGameSession(miniGameSceneData({ ...session, sideEffectPolicy: 'world' })),
-      ).toBeNull();
-    }
+    expect(getMiniGameDefinition(MINI_GAME_IDS.pearlPitch).sandbox.sideEffects).toBe('none');
+    const session = createMiniGameSession({
+      gameId: MINI_GAME_IDS.pearlPitch,
+      source: 'arcade',
+      returnTarget: { sceneKey: 'StarlightArcadeScene', mode: 'resume' },
+    });
+    expect(session.sideEffectPolicy).toBe('sandbox');
+    expect(readMiniGameSession(miniGameSceneData(session))).toEqual(session);
+    expect(
+      readMiniGameSession(miniGameSceneData({ ...session, sideEffectPolicy: 'world' })),
+    ).toBeNull();
   });
 });

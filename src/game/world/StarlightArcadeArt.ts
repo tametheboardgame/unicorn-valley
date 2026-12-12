@@ -1,11 +1,12 @@
 import type Phaser from 'phaser';
 import { createUiText } from '../ui/UiPrimitives';
-import { type ArcadeCabinet, STARLIGHT_ARCADE_CABINETS } from './StarlightArcadeMap';
+import type { ItemId } from '../../content/contentTypes';
+import { PEARL_PITCH_CABINET, STARLIGHT_PRIZE_COUNTER } from './StarlightArcadeMap';
 
 const INK = 0x423351;
 const GOLD = 0xffdb99;
 
-export function createStarlightArcadeArt(scene: Phaser.Scene): void {
+export function createStarlightArcadeArt(scene: Phaser.Scene): Phaser.GameObjects.Text {
   const art = scene.add.graphics().setName('starlight-arcade-interior').setDepth(0);
   art.fillStyle(0x322943).fillRect(0, 0, 1280, 720);
   art.fillStyle(0x5c466a).fillRoundedRect(104, 51, 1072, 626, 35);
@@ -52,55 +53,71 @@ export function createStarlightArcadeArt(scene: Phaser.Scene): void {
   art.fillStyle(GOLD).fillRoundedRect(576, 617, 128, 41, 8);
   label(scene, 640, 636, 'Exit ↓', 22, '#513754');
 
-  for (const cabinet of STARLIGHT_ARCADE_CABINETS) drawCabinet(scene, cabinet);
+  drawCabinet(scene);
+  drawPrizeCounter(scene);
+  art.fillStyle(0x534267).fillRoundedRect(545, 224, 190, 42, 16);
+  art.lineStyle(2, GOLD, 0.8).strokeRoundedRect(549, 228, 182, 34, 13);
+  return label(scene, 640, 245, '', 20, '#fff1ca').setName('starlight-arcade-tickets');
 }
 
-function drawCabinet(scene: Phaser.Scene, cabinet: ArcadeCabinet): void {
-  const { x, y } = cabinet.display;
-  const art = scene.add.graphics({ x, y }).setName(`starlight-cabinet:${cabinet.id}`).setDepth(1);
+function drawCabinet(scene: Phaser.Scene): void {
+  const { x, y } = PEARL_PITCH_CABINET.display;
+  const art = scene.add.graphics({ x, y }).setName('starlight-cabinet:pearl-pitch').setDepth(1);
   art.fillStyle(0x563d55, 0.29).fillEllipse(0, 74, 228, 38);
   art.fillStyle(INK).fillRoundedRect(-101, -95, 202, 174, 17);
-  art.fillStyle(cabinet.colour).fillRoundedRect(-92, -88, 184, 153, 13);
-  art.fillStyle(cabinet.light).fillRoundedRect(-86, -82, 172, 26, 7);
+  art.fillStyle(0x477c87).fillRoundedRect(-92, -88, 184, 153, 13);
+  art.fillStyle(0xf0c48d).fillRoundedRect(-86, -82, 172, 26, 7);
   art.fillStyle(0x35364c).fillRoundedRect(-77, -50, 154, 83, 11);
-  const lily = cabinet.id === 'lily-pad-leap';
-  art.fillStyle(lily ? 0x5da4b8 : 0x363961).fillRoundedRect(-69, -42, 138, 67, 7);
-  if (lily) drawLilyScreen(art);
-  else drawLanternScreen(art);
+  art.fillStyle(0x5da4b8).fillRoundedRect(-69, -42, 138, 67, 7);
+  art.fillStyle(0xfad18e).fillEllipse(0, -25, 52, 22);
+  art.fillStyle(0x40748c).fillEllipse(0, -25, 37, 12);
+  art.lineStyle(2, 0xe6e8d3, 0.85).lineBetween(0, -10, 0, 11);
+  art.fillStyle(0xffedce).fillCircle(0, 12, 10);
+  art.fillStyle(0xffffff).fillCircle(-3, 9, 4);
   art.fillStyle(0x392c49).fillRoundedRect(-91, 32, 182, 30, 8);
   art.fillStyle(GOLD).fillCircle(-45, 45, 10);
   art.fillStyle(0xe997c3).fillCircle(42, 43, 7);
-  art.fillStyle(cabinet.light).fillCircle(62, 47, 6);
+  art.fillStyle(0x9cdbcd).fillCircle(62, 47, 6);
   art.fillStyle(0xffe8be).fillRoundedRect(-42, 67, 84, 4, 2);
   for (const x of [-21, 0, 21]) sparkle(art, x, -69, 7, INK);
-  label(scene, x, y + 104, cabinet.title, 22, '#4c3455');
+  label(scene, x, y + 104, PEARL_PITCH_CABINET.title, 24, '#4c3455');
 }
 
-function drawLilyScreen(art: Phaser.GameObjects.Graphics): void {
-  for (const [x, y] of [
-    [-42, 9],
-    [-3, 4],
-    [38, -2],
-  ]) {
-    art.fillStyle(0x8cc783).fillEllipse(x, y, 34, 15);
-    art.lineStyle(2, 0x518e75).lineBetween(x, y, x + 13, y + 6);
+function drawPrizeCounter(scene: Phaser.Scene): void {
+  const { x, y } = STARLIGHT_PRIZE_COUNTER.display;
+  const art = scene.add.graphics({ x, y }).setName('starlight-prize-counter').setDepth(1);
+  art.fillStyle(0x563d55, 0.28).fillEllipse(0, 75, 278, 40);
+  art.fillStyle(INK).fillRoundedRect(-127, -83, 254, 158, 16);
+  art.fillStyle(0x765987).fillRoundedRect(-118, -75, 236, 137, 10);
+  art.fillStyle(0xa6799a).fillRoundedRect(-106, 27, 212, 33, 7);
+  art.fillStyle(0xf3cb9b).fillRoundedRect(-125, 9, 250, 20, 6);
+  art.fillStyle(0x574a76).fillRoundedRect(-97, -63, 194, 73, 10);
+  art.fillStyle(0x876d96).fillRoundedRect(-90, -56, 180, 58, 8);
+  art.lineStyle(2, GOLD, 0.82).lineBetween(-97, -9, 97, -9);
+  for (const [offset, id] of [
+    [-52, 'item:moon-shell-pin'],
+    [52, 'item:pier-lantern-charm'],
+  ] as const) {
+    const prize = scene.add.graphics({ x: x + offset, y: y - 30 }).setDepth(2);
+    drawArcadePrize(prize, id);
   }
-  art.fillStyle(0x4b8168).fillEllipse(-3, -8, 29, 18);
-  art.fillStyle(0xc5e69b).fillCircle(-12, -15, 6).fillCircle(6, -15, 6);
-  art.fillStyle(INK).fillCircle(-12, -15, 2).fillCircle(6, -15, 2);
+  label(scene, x, y + 104, STARLIGHT_PRIZE_COUNTER.title, 24, '#4c3455');
 }
 
-function drawLanternScreen(art: Phaser.GameObjects.Graphics): void {
-  art.fillStyle(0xe2a96f).fillRoundedRect(-16, -25, 32, 36, 7);
-  art.fillStyle(0xffdb91).fillRoundedRect(-11, -20, 22, 24, 5);
-  art.lineStyle(2, 0xffefb7).strokeCircle(0, -27, 7);
-  for (const [x, y, scale] of [
-    [-37, -23, 6],
-    [38, 6, 7],
-    [28, -22, 4],
-    [-44, 9, 4],
-  ]) {
-    sparkle(art, x, y, scale, GOLD);
+export function drawArcadePrize(art: Phaser.GameObjects.Graphics, id: ItemId): void {
+  if (id === 'item:moon-shell-pin') {
+    art.fillStyle(0x63597c).fillEllipse(0, 15, 38, 9);
+    art.fillStyle(0xf3c8cb).fillEllipse(0, 1, 44, 32);
+    art.fillStyle(0xffe6d5).fillEllipse(-2, -4, 35, 22);
+    art.lineStyle(2, 0xd891a5).lineBetween(-2, 10, -12, -9);
+    art.lineBetween(2, 10, 11, -9);
+    sparkle(art, 11, -8, 8, 0xfff7cd);
+  } else {
+    art.lineStyle(3, 0xffdd9f).strokeCircle(0, -15, 6);
+    art.fillStyle(0xab7959).fillRoundedRect(-15, -12, 30, 31, 7);
+    art.fillStyle(0xffcc82).fillRoundedRect(-10, -7, 20, 21, 5);
+    art.fillStyle(0xffeab8).fillCircle(0, 2, 6);
+    art.fillStyle(0xf3af76).fillRoundedRect(-19, 12, 38, 7, 3);
   }
 }
 
@@ -124,8 +141,8 @@ function label(
   text: string,
   size: number,
   colour: string,
-): void {
-  createUiText(scene, x, y, text, {
+): Phaser.GameObjects.Text {
+  return createUiText(scene, x, y, text, {
     color: colour,
     fontSize: `${size}px`,
     fontStyle: 'bold',

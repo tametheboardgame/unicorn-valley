@@ -49,7 +49,8 @@ import {
   STARLIGHT_BEACH_MAP,
 } from '../../src/game/world/StarlightBeachMap';
 import {
-  STARLIGHT_ARCADE_CABINETS,
+  PEARL_PITCH_CABINET,
+  STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_ARCADE_EXIT,
 } from '../../src/game/world/StarlightArcadeMap';
 import {
@@ -1353,14 +1354,11 @@ async function tapWorldPoint(
 test.describe('Starlight Arcade touch play', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
-  test('starts both cabinets on a first Beach visit, retries and returns without saving rewards', async ({
-    page,
-  }) => {
+  test('pitches pearls, redeems a prize and keeps the Beach checkpoint', async ({ page }) => {
     test.setTimeout(85_000);
     const beach = 'StarlightBeachScene';
     const arcade = 'StarlightArcadeScene';
-    const pond = 'PondLeapActivityScene';
-    const lantern = 'FireflyLanternScene';
+    const pearl = 'PearlPitchScene';
     const save = createDefaultSave();
     save.profile.name = 'Arcade player';
     save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
@@ -1420,39 +1418,85 @@ test.describe('Starlight Arcade touch play', () => {
     }
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
 
-    const [lily, endless] = STARLIGHT_ARCADE_CABINETS;
-    await tapWorldPoint(page, arcade, lily.display);
-    await touchControl(pond, 'pond-leap:leap');
-    await touchControl(pond, 'pond-leap:restart');
-    await expect
-      .poll(async () => {
-        const objects = (await getDiagnosticSnapshot(page)).scenes.find(
-          ({ key }) => key === pond,
-        )?.objects;
-        return objects?.find(({ name }) => name === 'pond-leap:progress')?.text;
-      })
-      .toBe('Pad 1 of 5');
-    await touchControl(pond, 'pond-leap:back');
-    await waitForNamedObject(page, arcade, 'world-player-unicorn');
-    await assertPosition(arcade, lily.approach, 72);
+    await tapWorldPoint(page, arcade, PEARL_PITCH_CABINET.display);
+    await waitForNamedObject(page, pearl, 'pearl-pitch-ring');
+    const sceneText = async (scene: string, name: string) =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === scene)
+        ?.objects.find((object) => object.name === name)?.text;
 
-    await tapWorldPoint(page, arcade, endless.display);
-    await waitForNamedObject(page, lantern, 'firefly-lantern-target');
-    await waitForNamedObject(page, lantern, 'firefly-result-panel');
-    await touchControl(lantern, 'firefly-try-again');
-    await waitForNamedObject(page, lantern, 'firefly-lantern-target');
-    await touchControl(lantern, 'firefly-arcade-back');
+    const canvas = await page.locator('#game-container canvas').boundingBox();
+    if (!canvas) throw new Error('Missing Pearl Pitch canvas');
+    const tapPitch = (x: number, y: number) =>
+      page.touchscreen.tap(
+        canvas.x + (x * canvas.width) / 1280,
+        canvas.y + (y * canvas.height) / 720,
+      );
+    for (let shot = 0; shot < 5; shot++) {
+      const peak = await page.waitForFunction((key) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const ring = api
+          ?.snapshot()
+          .scenes.find((scene) => scene.key === key)
+          ?.objects.find((object) => object.name === 'pearl-pitch-ring') as
+          | { x?: number }
+          | undefined;
+        const x = ring?.x ?? 640;
+        return x >= 979 ? 990 : x <= 301 ? 290 : false;
+      }, pearl);
+      const aim = await peak.jsonValue();
+      await peak.dispose();
+      if (typeof aim !== 'number') throw new Error('The ring did not reach the edge');
+      await tapPitch(aim, 464);
+      await tapPitch(640, 653);
+      await expect
+        .poll(() => sceneText(pearl, 'pearl-pitch-tally'))
+        .toContain(`${4 - shot} pearls left`);
+    }
+    await waitForNamedObject(page, pearl, 'pearl-pitch-result');
+    const paid = JSON.parse((await readSave()) ?? '{}');
+    const tickets = paid.activities.starlightArcade.tickets;
+    expect(tickets).toBeGreaterThanOrEqual(3);
+    await touchControl(pearl, 'pearl-pitch-replay');
+    await expect
+      .poll(() => sceneText(pearl, 'pearl-pitch-tally'))
+      .toBe('5 pearls left   ·   0 tickets');
+    await touchControl(pearl, 'pearl-pitch-back');
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
-    await assertPosition(arcade, endless.approach, 72);
-    expect(await readSave()).toBe(originalSave);
+    await assertPosition(arcade, PEARL_PITCH_CABINET.approach, 72);
+
+    await tapWorldPoint(page, arcade, STARLIGHT_PRIZE_COUNTER.display);
+    await expect
+      .poll(() => sceneText(arcade, 'starlight-prize-balance'))
+      .toBe(`${tickets} arcade tickets`);
+    await touchControl(arcade, 'starlight-prize-redeem:item:moon-shell-pin');
+    await expect
+      .poll(() => sceneText(arcade, 'starlight-prize-feedback'))
+      .toContain('added to your Bag');
+    await touchControl(arcade, 'starlight-prize-close');
+    const redeemed = JSON.parse((await readSave()) ?? '{}');
+    const original = JSON.parse(originalSave ?? '{}');
+    expect(redeemed.inventory.itemQuantities).toEqual({
+      ...original.inventory.itemQuantities,
+      'item:moon-shell-pin': 1,
+    });
+    expect(redeemed.activities.starlightArcade).toEqual({
+      tickets: tickets - 3,
+      settledPearlRounds: 1,
+    });
+    expect(redeemed.quests).toEqual(original.quests);
 
     await tapWorldPoint(page, arcade, STARLIGHT_ARCADE_EXIT);
     await waitForNamedObject(page, beach, 'world-player-unicorn');
     await assertPosition(beach, BEACH_ARCADE_DOOR.outside, 4);
-    expect(await readSave()).toBe(originalSave);
     await page.reload();
     await resume();
     await assertPosition(beach, STARLIGHT_BEACH_MAP.playerSpawn, 4);
+    const reloaded = JSON.parse((await readSave()) ?? '{}');
+    expect(reloaded.activities.starlightArcade).toEqual(redeemed.activities.starlightArcade);
+    expect(reloaded.inventory.itemQuantities).toEqual(redeemed.inventory.itemQuantities);
   });
 });
 
