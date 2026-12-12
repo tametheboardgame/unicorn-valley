@@ -1366,6 +1366,20 @@ test.describe('Starlight Arcade touch play', () => {
       ?.objects.find((object) => object.name === name && object.visible);
   }
 
+  async function enterArcadeFromBeach(page: Page): Promise<void> {
+    const beach = 'StarlightBeachScene';
+    await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+    await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    await movePlayer(page, beach, BEACH_ARCADE_DOOR.outside.x, BEACH_ARCADE_DOOR.outside.y);
+    await page.keyboard.down('ArrowUp');
+    try {
+      await waitForNamedObject(page, 'StarlightArcadeScene', 'starlight-arcade-interior');
+    } finally {
+      await page.keyboard.up('ArrowUp');
+    }
+  }
+
   async function tapArcadePoint(page: Page, point: { x: number; y: number }): Promise<void> {
     const key = 'StarlightArcadeScene';
     let previous: { x: number; y: number } | undefined;
@@ -1405,9 +1419,7 @@ test.describe('Starlight Arcade touch play', () => {
       seed: save,
     });
     await page.goto('/?diagnostics=1');
-    await waitForScene(page, 'TitleScene');
-    await startDiagnosticScene(page, arcade);
-    await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
+    await enterArcadeFromBeach(page);
     await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
@@ -1457,7 +1469,6 @@ test.describe('Starlight Arcade touch play', () => {
 
   test('shows tickets in the portrait arcade HUD and in the Bag outside', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    const arcade = 'StarlightArcadeScene';
     const beach = 'StarlightBeachScene';
     const save = createDefaultSave();
     save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
@@ -1467,8 +1478,7 @@ test.describe('Starlight Arcade touch play', () => {
       seed: save,
     });
     await page.goto('/?diagnostics=1');
-    await waitForScene(page, 'TitleScene');
-    await startDiagnosticScene(page, arcade);
+    await enterArcadeFromBeach(page);
     await expect(page.locator('.mobile-exploration-tickets')).toHaveText('1,000 arcade tickets');
     await expect(page.locator('.mobile-exploration-tickets')).toBeVisible();
     await page.keyboard.press('Escape');
