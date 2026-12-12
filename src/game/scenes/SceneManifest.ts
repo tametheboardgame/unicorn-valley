@@ -212,6 +212,13 @@ export const SCENE_MANIFEST = [
     async () => (await import('./StarlightArcadeScene')).StarlightReelsScene,
   ),
   runtime(
+    'CloudClawScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).CloudClawScene,
+  ),
+  runtime(
     'GrandFinalExpressScene',
     'story',
     'on-demand',

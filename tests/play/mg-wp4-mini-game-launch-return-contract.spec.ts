@@ -60,6 +60,12 @@ const JUST_GAMES_LAUNCH_RETURN_CASES: readonly JustGamesLaunchReturnCase[] = [
   },
   { gameId: 'coral-beachcombing', sceneKey: 'CoralBeachcombingActivityScene' },
   {
+    gameId: 'cloud-claw',
+    sceneKey: 'CloudClawScene',
+    readyObjectName: 'cloud-claw-gantry',
+    secondCataloguePage: true,
+  },
+  {
     gameId: 'starlight-reels',
     sceneKey: 'StarlightReelsScene',
     readyObjectName: 'starlight-reels-action',

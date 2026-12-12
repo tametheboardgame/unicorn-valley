@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { getDailyArcadePrizes, STARLIGHT_ARCADE_PRIZES } from '../../content/starlightArcadePrizes';
+import { CLAW_TOYS, findClawToy } from '../minigames/CloudClawRules';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { createMiniGameSession } from '../minigames/MiniGameSession';
 import { PEARL_RING_RADIUS, pearlRingX, scorePearlPitch } from '../minigames/PearlPitchRules';
-import { reelSymbolIndex, scoreStarlightReels } from '../minigames/StarlightReelsRules';
+import { matchingReelRows, reelWindow } from '../minigames/StarlightReelsRules';
 import { createDefaultSave } from '../save/createDefaultSave';
 import type { SaveRepository } from '../save/SaveRepository';
 import { SaveService } from '../save/SaveService';
@@ -21,7 +23,7 @@ const practice = createMiniGameSession({
   source: 'just-games',
   returnTarget: { sceneKey: 'JustGamesScene', mode: 'resume' },
 });
-const prize = 'item:moon-shell-pin';
+const testDay = new Date(2026, 11, 12, 12);
 const reels = createMiniGameSession({
   gameId: MINI_GAME_IDS.starlightReels,
   source: 'world',
@@ -32,6 +34,7 @@ const reels = createMiniGameSession({
 function setup(sparkles = 4, previousArcade?: object) {
   let stored: string | null = null;
   let writable = true;
+  let now = testDay;
   const repository: SaveRepository = {
     read: () => stored,
     write: (value) => {
@@ -48,7 +51,10 @@ function setup(sparkles = 4, previousArcade?: object) {
   if (previousArcade) Object.assign(initial.activities, { starlightArcade: previousArcade });
   service.save(sparkles ? applyShimmerEarnToSave(initial, sparkles) : initial);
   return {
-    arcade: new StarlightArcadeService(service),
+    arcade: new StarlightArcadeService(service, () => now),
+    setDate: (date: Date) => {
+      now = date;
+    },
     read: () => new SaveService(repository).load()!,
     setWritable: (value: boolean) => {
       writable = value;
@@ -65,14 +71,62 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
     expect(scorePearlPitch(641 + PEARL_RING_RADIUS, 640)).toBe(0);
   });
 
-  it('cycles reels in a predictable order and gives a bonus for three stars', () => {
-    expect(reelSymbolIndex(0, 1)).toBe(1);
-    expect(reelSymbolIndex(600, 0)).toBe(0);
-    expect(reelSymbolIndex(1200, 0)).toBe(1);
-    expect(reelSymbolIndex(3000, 0)).toBe(0);
-    expect(scoreStarlightReels([1, 2, 3])).toBe(0);
-    expect(scoreStarlightReels([0, 1, 0])).toBe(2);
-    expect(scoreStarlightReels([0, 0, 0])).toBe(6);
+  it('scores only three matching symbols on the same horizontal row', () => {
+    expect(reelWindow(0, 0)).toEqual([3, 0, 1]);
+    expect(reelWindow(820, 0)).toEqual([0, 1, 3]);
+    expect(
+      matchingReelRows([
+        [1, 0, 3],
+        [2, 0, 3],
+        [1, 0, 3],
+      ]),
+    ).toEqual([1, 2]);
+    expect(
+      matchingReelRows([
+        [0, 1, 2],
+        [1, 2, 0],
+        [2, 0, 1],
+      ]),
+    ).toEqual([]);
+    expect(
+      matchingReelRows([
+        [1, 0, 3],
+        [1, 0, 3],
+        [1, 0, 3],
+      ]),
+    ).toEqual([0, 1, 2]);
+  });
+
+  it('grabs the nearest uncaught plush only inside its capture radius', () => {
+    const toy = CLAW_TOYS[0];
+    expect(findClawToy(toy.x + toy.radius, toy.y, new Set())).toBe(0);
+    expect(findClawToy(toy.x + toy.radius + 1, toy.y, new Set())).toBe(-1);
+    expect(findClawToy(toy.x, toy.y, new Set([0]))).toBe(-1);
+  });
+
+  it('selects all 300 prizes across 75 days, one per tier and stable within a day', () => {
+    const ids = new Set(STARLIGHT_ARCADE_PRIZES.map(({ id }) => id));
+    expect(ids.size).toBe(300);
+    expect(ids.has('item:moon-shell-pin')).toBe(true);
+    expect(ids.has('item:pier-lantern-charm')).toBe(true);
+    for (let day = 1; day <= 75; day++) {
+      const open = getDailyArcadePrizes(new Date(2026, 11, day, 0, 1));
+      expect(open.map(({ tickets }) => tickets)).toEqual([3, 6, 12, 24]);
+      expect(getDailyArcadePrizes(new Date(2026, 11, day, 23, 59))).toEqual(open);
+      for (const prize of open) expect(ids.delete(prize.id)).toBe(true);
+    }
+    expect(ids.size).toBe(0);
+  });
+
+  it('rejects yesterday’s selection after midnight without changing the save', () => {
+    const { arcade, read, setDate } = setup(1, { tickets: 8 });
+    const prize = arcade.stock()[0];
+    const prior = read();
+    setDate(new Date(2026, 11, 13, 0, 1));
+    expect(arcade.redeem(prize.id)).toBe('off-shelf');
+    expect(read()).toEqual(prior);
+    expect(arcade.redeem(arcade.stock()[0].id)).toBe('redeemed');
+    expect(getStarlightArcadeProgress(read()).tickets).toBe(5);
   });
 
   it('charges one sparkle per start and awards each paid round once across reloads', () => {
@@ -123,6 +177,7 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
 
   it('redeems prizes once and persists a debit and the keepsake together', () => {
     const { arcade, read, setWritable } = setup();
+    const { id: prize } = arcade.stock()[0];
     expect(arcade.redeem(prize)).toBe('insufficient');
     setWritable(false);
     expect(arcade.start(cabinet)).toBe('retry');

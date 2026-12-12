@@ -8,6 +8,7 @@ import {
 } from '../minigames/MiniGameSession';
 import { isPointBlocked } from './MapTraversal';
 import {
+  CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_MAP,
@@ -24,11 +25,13 @@ describe('Starlight Arcade', () => {
       findClickNavigationPath(beach, BEACH_ARCADE_DOOR.outside, BEACH_ARCADE_DOOR.position).at(-1),
     ).toEqual(BEACH_ARCADE_DOOR.position);
     const room = STARLIGHT_ARCADE_MAP;
+    expect(isPointBlocked(CLOUD_CLAW_CABINET.display, room.colliders)).toBe(true);
     expect(isPointBlocked(PEARL_PITCH_CABINET.display, room.colliders)).toBe(true);
     expect(isPointBlocked(STARLIGHT_REELS_CABINET.display, room.colliders)).toBe(true);
     expect(isPointBlocked(STARLIGHT_PRIZE_COUNTER.display, room.colliders)).toBe(true);
     for (const target of [
       STARLIGHT_ARCADE_EXIT,
+      CLOUD_CLAW_CABINET.approach,
       PEARL_PITCH_CABINET.approach,
       STARLIGHT_REELS_CABINET.approach,
       STARLIGHT_PRIZE_COUNTER.approach,

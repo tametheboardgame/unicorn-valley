@@ -80,7 +80,9 @@ export interface RaceRecord {
 
 export interface StarlightArcadeProgress {
   tickets: number;
-  rounds?: Partial<Record<'pearl-pitch' | 'starlight-reels', { id: number; settled: boolean }>>;
+  rounds?: Partial<
+    Record<'pearl-pitch' | 'starlight-reels' | 'cloud-claw', { id: number; settled: boolean }>
+  >;
 }
 
 export interface ActivityState {

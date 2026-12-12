@@ -1,69 +1,88 @@
 import type Phaser from 'phaser';
 import { createUiText } from '../ui/UiPrimitives';
-import type { ItemId } from '../../content/contentTypes';
 import { ARCADE_ROUND_PRICE } from '../economy/StarlightArcadeService';
 import {
+  CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
+  STARLIGHT_ARCADE_BENCHES,
+  STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_MAP,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINET,
 } from './StarlightArcadeMap';
+import { worldDepthForY } from './WorldDepth';
 
 const INK = 0x423351;
 const GOLD = 0xffdb99;
 
 export function createStarlightArcadeArt(scene: Phaser.Scene): Phaser.GameObjects.Text {
   const art = scene.add.graphics().setName('starlight-arcade-interior').setDepth(0);
-  art.fillStyle(0x322943).fillRect(0, 0, 1280, 720);
-  art.fillStyle(0x5c466a).fillRoundedRect(104, 51, 1072, 626, 35);
-  art.fillStyle(0xe0b99f).fillRoundedRect(127, 160, 1026, 487, 18);
-  for (let row = 0; row < 11; row++) {
-    const y = 181 + row * 40;
-    art.fillStyle(row % 2 ? 0xe4bd9e : 0xf4d4b2).fillRect(131, y, 1018, 38);
-    art.lineStyle(2, 0xb88687, 0.44).lineBetween(131, y, 1149, y);
-    for (let x = row % 2 ? 228 : 158; x < 1140; x += 159) {
-      art.lineBetween(x, y, x, y + 38);
+  const { width, height } = STARLIGHT_ARCADE_MAP;
+  art.fillStyle(0x27213b).fillRect(0, 0, width, height);
+  art.fillStyle(0x3f355b).fillRoundedRect(55, 54, 1790, 950, 48);
+  art.fillStyle(0xe1bb98).fillRect(102, 186, 1696, 766);
+  for (let row = 0; row < 20; row++) {
+    const y = 186 + row * 38;
+    art.fillStyle(row % 2 ? 0xf2cfaa : 0xeac09e).fillRect(102, y, 1696, 37);
+    art.lineStyle(2, 0xb4808b, 0.33).lineBetween(102, y, 1798, y);
+    for (let x = row % 2 ? 154 : 225; x < 1780; x += 150) art.lineBetween(x, y, x, y + 37);
+  }
+
+  art.fillStyle(0x5e497e).fillRoundedRect(94, 69, 1712, 136, 30);
+  art.fillStyle(0x7a5c93).fillRect(104, 98, 1692, 95);
+  art.fillStyle(GOLD).fillRect(102, 199, 1696, 4);
+  art.fillStyle(INK).fillRoundedRect(700, 100, 500, 81, 23);
+  art.lineStyle(3, GOLD).strokeRoundedRect(707, 107, 486, 67, 19);
+  label(scene, 950, 140, 'Starlight Arcade', 42, '#fff1ca');
+  for (const x of [240, 521, 1379, 1660]) {
+    art.fillStyle(INK).fillRoundedRect(x - 87, 102, 174, 75, 26);
+    art.fillStyle(0x809fbe).fillRoundedRect(x - 79, 108, 158, 62, 23);
+    art.fillStyle(0xb2d7d1).fillEllipse(x, 152, 151, 24);
+    sparkle(art, x - 26, 131, 11, 0xffe4ae);
+    sparkle(art, x + 34, 133, 6, 0xffe4ae);
+  }
+
+  art.fillStyle(0x69658c).fillRoundedRect(245, 354, 523, 265, 34);
+  art.fillStyle(0x426479).fillRoundedRect(1180, 354, 506, 265, 34);
+  art.lineStyle(3, 0xf8d797, 0.78).strokeRoundedRect(254, 363, 505, 247, 28);
+  art.strokeRoundedRect(1189, 363, 488, 247, 28);
+  art.fillStyle(0x527d91).fillRoundedRect(807, 525, 286, 411, 76);
+  art.lineStyle(4, GOLD).strokeRoundedRect(819, 537, 262, 387, 63);
+  for (const [x, y, size] of [
+    [950, 692, 32],
+    [888, 724, 13],
+    [1012, 651, 13],
+  ]) {
+    sparkle(art, x, y, size, 0xf8deb0);
+  }
+  sign(scene, art, 950, 594, 218, '↑ Prize Counter');
+  sign(scene, art, 506, 325, 232, 'Skill Cabinets');
+  sign(scene, art, 1400, 325, 224, 'Reel Gallery');
+  for (const { x, y, width: benchWidth, height: benchHeight } of STARLIGHT_ARCADE_BENCHES) {
+    art.fillStyle(INK).fillRoundedRect(x - benchWidth / 2, y - 36, benchWidth, benchHeight, 23);
+    art
+      .fillStyle(0xad86ab)
+      .fillRoundedRect(x - benchWidth / 2 + 8, y - 27, benchWidth - 16, 43, 18);
+    art.fillStyle(GOLD).fillRoundedRect(x - benchWidth / 2 + 14, y + 16, benchWidth - 28, 8, 4);
+  }
+  for (const { x, y, width: w, height: h, id } of STARLIGHT_ARCADE_MAP.colliders) {
+    if (id.endsWith('counter-wall')) {
+      art.fillStyle(0x644d72).fillRoundedRect(x - w / 2, y - h / 2, w, h, 13);
+      art.lineStyle(3, GOLD).lineBetween(x, y - h / 2 + 15, x, y + h / 2 - 12);
+    }
+    if (id.startsWith('front-')) {
+      art.fillStyle(0x574269).fillRoundedRect(x - w / 2, y - h / 2, w, h, 12);
     }
   }
-  art.fillStyle(0x645382).fillRoundedRect(128, 67, 1024, 127, 15);
-  art.fillStyle(0x8d6598).fillRect(134, 78, 1012, 98);
-  art.fillStyle(GOLD).fillRect(131, 177, 1018, 4);
-  art.fillStyle(0x4a385d).fillRect(130, 181, 1020, 15);
-  for (const x of [242, 1038]) {
-    art.fillStyle(INK).fillRoundedRect(x - 69, 94, 138, 61, 25);
-    art.fillStyle(0x8ecdcf).fillRoundedRect(x - 62, 100, 124, 47, 20);
-    art.fillStyle(0x5998b4).fillEllipse(x, 132, 122, 26);
-    art.fillStyle(0xffe5ae).fillCircle(x - 33, 116, 10);
-    art.lineStyle(3, 0xd8ebd7, 0.75).lineBetween(x - 10, 130, x + 38, 130);
-  }
-  art.fillStyle(INK).fillRoundedRect(435, 85, 410, 70, 22);
-  art.lineStyle(2, GOLD).strokeRoundedRect(441, 91, 398, 58, 18);
-  for (const x of [458, 822]) {
-    art.fillStyle(GOLD).fillCircle(x, 120, 5);
-  }
-  label(scene, 640, 120, 'Starlight Arcade', 34, '#fff1ca');
-
-  art.fillStyle(0xa87587, 0.42).fillRoundedRect(405, 421, 470, 149, 62);
-  art.fillStyle(0x5a809d).fillRoundedRect(411, 416, 458, 145, 61);
-  art.lineStyle(3, GOLD).strokeRoundedRect(425, 428, 430, 121, 50);
-  for (const [x, y, scale] of [
-    [640, 488, 24],
-    [590, 506, 10],
-    [689, 467, 12],
-  ]) {
-    sparkle(art, x, y, scale, 0xf9e2ac);
-  }
-  art.fillStyle(0x5a466a).fillRoundedRect(128, 603, 430, 49, 10);
-  art.fillRoundedRect(722, 603, 430, 49, 10);
-  art.fillStyle(0xe0a66d).fillRoundedRect(568, 611, 144, 53, 10);
-  art.fillStyle(GOLD).fillRoundedRect(576, 617, 128, 41, 8);
-  label(scene, 640, 636, 'Exit ↓', 22, '#513754');
-
+  const exit = STARLIGHT_ARCADE_EXIT;
+  sign(scene, art, exit.x, exit.y, 132, 'Exit ↓');
   drawCabinet(scene);
+  drawClawCabinet(scene);
   drawReelsCabinet(scene);
   drawPrizeCounter(scene);
-  art.fillStyle(0x534267).fillRoundedRect(540, 162, 200, 37, 14);
-  art.lineStyle(2, GOLD, 0.8).strokeRoundedRect(544, 166, 192, 29, 11);
-  return label(scene, 640, 180, '', 18, '#fff1ca').setName('starlight-arcade-tickets');
+  art.fillStyle(0x534267).fillRoundedRect(840, 411, 220, 36, 14);
+  art.lineStyle(2, GOLD, 0.8).strokeRoundedRect(844, 414, 212, 30, 11);
+  return label(scene, 950, 429, '', 18, '#fff1ca').setName('starlight-arcade-tickets');
 }
 
 function drawCabinet(scene: Phaser.Scene): void {
@@ -107,42 +126,56 @@ function drawReelsCabinet(scene: Phaser.Scene): void {
   label(scene, x, y + 120, `${ARCADE_ROUND_PRICE} sparkle`, 17, '#4c3455');
 }
 
-function drawPrizeCounter(scene: Phaser.Scene): void {
-  const { x, y } = STARLIGHT_PRIZE_COUNTER.display;
-  const art = scene.add.graphics({ x, y }).setName('starlight-prize-counter').setDepth(1);
-  art.fillStyle(0x563d55, 0.28).fillEllipse(0, 75, 278, 40);
-  art.fillStyle(INK).fillRoundedRect(-127, -83, 254, 158, 16);
-  art.fillStyle(0x765987).fillRoundedRect(-118, -75, 236, 137, 10);
-  art.fillStyle(0xa6799a).fillRoundedRect(-106, 27, 212, 33, 7);
-  art.fillStyle(0xf3cb9b).fillRoundedRect(-125, 9, 250, 20, 6);
-  art.fillStyle(0x574a76).fillRoundedRect(-97, -63, 194, 73, 10);
-  art.fillStyle(0x876d96).fillRoundedRect(-90, -56, 180, 58, 8);
-  art.lineStyle(2, GOLD, 0.82).lineBetween(-97, -9, 97, -9);
-  for (const [offset, id] of [
-    [-52, 'item:moon-shell-pin'],
-    [52, 'item:pier-lantern-charm'],
-  ] as const) {
-    const prize = scene.add.graphics({ x: x + offset, y: y - 30 }).setDepth(2);
-    drawArcadePrize(prize, id);
+function drawClawCabinet(scene: Phaser.Scene): void {
+  const { x, y } = CLOUD_CLAW_CABINET.display;
+  const art = scene.add.graphics({ x, y }).setName('starlight-cabinet:cloud-claw').setDepth(1);
+  art.fillStyle(INK).fillRoundedRect(-101, -95, 202, 174, 17);
+  art.fillStyle(0xac76a2).fillRoundedRect(-92, -88, 184, 153, 13);
+  art.fillStyle(GOLD).fillRoundedRect(-85, -80, 170, 25, 10);
+  art.fillStyle(0x494967).fillRoundedRect(-80, -48, 160, 87, 13);
+  art.fillStyle(0x9bb3c9).fillRoundedRect(-73, -41, 146, 73, 9);
+  art.lineStyle(4, 0xffedc8).lineBetween(0, -38, 0, -18);
+  art.lineBetween(0, -18, -12, -10).lineBetween(0, -18, 12, -10);
+  for (const [offset, colour] of [
+    [-48, 0xefabc4],
+    [0, 0xfad48d],
+    [48, 0x9fdbca],
+  ]) {
+    art.fillStyle(colour).fillRoundedRect(offset - 17, 4, 34, 25, 10);
   }
-  label(scene, x, y + 104, STARLIGHT_PRIZE_COUNTER.title, 24, '#4c3455');
+  art.fillStyle(INK).fillRoundedRect(-74, 42, 148, 20, 7);
+  label(scene, x, y - 67, CLOUD_CLAW_CABINET.title, 19, '#4c3455');
+  label(scene, x, y + 117, `${ARCADE_ROUND_PRICE} sparkle`, 17, '#fff1ca');
 }
 
-export function drawArcadePrize(art: Phaser.GameObjects.Graphics, id: ItemId): void {
-  if (id === 'item:moon-shell-pin') {
-    art.fillStyle(0x63597c).fillEllipse(0, 15, 38, 9);
-    art.fillStyle(0xf3c8cb).fillEllipse(0, 1, 44, 32);
-    art.fillStyle(0xffe6d5).fillEllipse(-2, -4, 35, 22);
-    art.lineStyle(2, 0xd891a5).lineBetween(-2, 10, -12, -9);
-    art.lineBetween(2, 10, 11, -9);
-    sparkle(art, 11, -8, 8, 0xfff7cd);
-  } else {
-    art.lineStyle(3, 0xffdd9f).strokeCircle(0, -15, 6);
-    art.fillStyle(0xab7959).fillRoundedRect(-15, -12, 30, 31, 7);
-    art.fillStyle(0xffcc82).fillRoundedRect(-10, -7, 20, 21, 5);
-    art.fillStyle(0xffeab8).fillCircle(0, 2, 6);
-    art.fillStyle(0xf3af76).fillRoundedRect(-19, 12, 38, 7, 3);
-  }
+function drawPrizeCounter(scene: Phaser.Scene): void {
+  const { x, y, width } = STARLIGHT_PRIZE_COUNTER.display;
+  const art = scene.add
+    .graphics({ x, y })
+    .setName('starlight-prize-counter')
+    .setDepth(worldDepthForY(y + 42));
+  art.fillStyle(INK).fillRoundedRect(-width / 2, -48, width, 96, 22);
+  art.fillStyle(0x93749f).fillRoundedRect(-width / 2 + 9, -37, width - 18, 71, 15);
+  art.fillStyle(0xf9d797).fillRoundedRect(-width / 2, -39, width, 16, 9);
+  art.fillStyle(0x5e4a76).fillRoundedRect(-122, -14, 244, 41, 15);
+  label(scene, x, y + 6, STARLIGHT_PRIZE_COUNTER.title, 25, '#fff1ca').setDepth(
+    worldDepthForY(y + 43),
+  );
+  sparkle(art, -146, 8, 10, GOLD);
+  sparkle(art, 146, 8, 10, GOLD);
+}
+
+function sign(
+  scene: Phaser.Scene,
+  art: Phaser.GameObjects.Graphics,
+  x: number,
+  y: number,
+  width: number,
+  value: string,
+): void {
+  art.fillStyle(INK).fillRoundedRect(x - width / 2, y - 22, width, 44, 15);
+  art.lineStyle(2, GOLD).strokeRoundedRect(x - width / 2 + 4, y - 18, width - 8, 36, 12);
+  label(scene, x, y, value, 22, '#fff1ca');
 }
 
 function sparkle(
