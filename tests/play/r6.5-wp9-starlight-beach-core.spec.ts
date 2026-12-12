@@ -1366,10 +1366,14 @@ test.describe('Starlight Arcade touch play', () => {
       ?.objects.find((object) => object.name === name && object.visible);
   }
 
-  async function enterArcadeFromBeach(page: Page): Promise<void> {
+  async function enterArcadeFromBeach(page: Page, portrait = false): Promise<void> {
     const beach = 'StarlightBeachScene';
-    await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
-    await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+    if (portrait) {
+      await page.getByRole('button', { name: /^Continue\b/ }).tap();
+    } else {
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+    }
     await waitForNamedObject(page, beach, 'world-player-unicorn');
     await movePlayer(page, beach, BEACH_ARCADE_DOOR.outside.x, BEACH_ARCADE_DOOR.outside.y);
     await page.keyboard.down('ArrowUp');
@@ -1471,6 +1475,7 @@ test.describe('Starlight Arcade touch play', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const beach = 'StarlightBeachScene';
     const save = createDefaultSave();
+    save.profile.name = 'Arcade portrait';
     save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
     save.activities.starlightArcade = { tickets: 1000 };
     await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
@@ -1478,9 +1483,11 @@ test.describe('Starlight Arcade touch play', () => {
       seed: save,
     });
     await page.goto('/?diagnostics=1');
-    await enterArcadeFromBeach(page);
-    await expect(page.locator('.mobile-exploration-tickets')).toHaveText('1,000 arcade tickets');
-    await expect(page.locator('.mobile-exploration-tickets')).toBeVisible();
+    await enterArcadeFromBeach(page, true);
+    const liveBalance = page.locator('.mobile-exploration-tickets');
+    await expect(liveBalance).toHaveText('1,000 arcade tickets');
+    await expect(liveBalance).toBeVisible();
+    expect(await liveBalance.evaluate((pill) => pill.scrollWidth <= pill.clientWidth)).toBe(true);
     await page.keyboard.press('Escape');
     await waitForNamedObject(page, beach, 'world-player-unicorn');
     await expect(page.locator('.mobile-exploration-tickets')).toBeHidden();

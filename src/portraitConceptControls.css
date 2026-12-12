@@ -67,6 +67,8 @@
 
   .mobile-exploration-tickets {
     grid-column: 2;
+    padding-inline: 5px;
+    white-space: normal;
   }
 
   .mobile-exploration-tickets[hidden] {
