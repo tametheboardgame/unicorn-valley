@@ -46,6 +46,11 @@ export class PreloadScene extends Phaser.Scene {
 
   public create(): void {
     const nextScene = this.registry.get('postPreloadScene');
-    this.scene.start(typeof nextScene === 'string' ? nextScene : 'TitleScene');
+    const upstairs = this.registry.get('arcadeReviewStartsUpstairs') === true;
+    this.registry.remove('arcadeReviewStartsUpstairs');
+    this.scene.start(
+      typeof nextScene === 'string' ? nextScene : 'TitleScene',
+      upstairs && nextScene === 'StarlightArcadeScene' ? { floor: 'upper' } : undefined,
+    );
   }
 }

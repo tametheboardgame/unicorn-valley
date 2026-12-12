@@ -96,8 +96,12 @@ export class BootScene extends Phaser.Scene {
           await ensureStarlightBeachScene(this.sys.game);
           await ensureSceneRegistered(this.sys.game, 'StarlightArcadeScene');
         }
-        if (this.scene.isActive())
+        if (this.scene.isActive()) {
+          if (reviewReady && query.get('floor') === 'upper') {
+            this.registry.set('arcadeReviewStartsUpstairs', true);
+          }
           this.startTargetScene(reviewReady ? 'StarlightArcadeScene' : 'TitleScene');
+        }
       } catch {
         if (this.scene.isActive()) this.startTargetScene('TitleScene');
       }

@@ -40,9 +40,7 @@ import {
 import {
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
-  STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_EXIT,
-  STARLIGHT_ARCADE_GOLF_SIGN,
   STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
@@ -1361,6 +1359,13 @@ async function tapWorldPoint(
 test.describe('Starlight Arcade touch play', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
+  async function visibleObject(page: Page, scene: string, name: string) {
+    await waitForNamedObject(page, scene, name);
+    return (await getDiagnosticSnapshot(page)).scenes
+      .find(({ key }) => key === scene)
+      ?.objects.find((object) => object.name === name && object.visible);
+  }
+
   async function tapArcadePoint(page: Page, point: { x: number; y: number }): Promise<void> {
     const key = 'StarlightArcadeScene';
     let previous: { x: number; y: number } | undefined;
@@ -1389,10 +1394,12 @@ test.describe('Starlight Arcade touch play', () => {
   test('takes the staircase both ways with Luma and keeps the Beach save', async ({ page }) => {
     test.setTimeout(65_000);
     const arcade = 'StarlightArcadeScene';
+    const overlay = 'ExplorationHudOverlayScene';
     const save = createDefaultSave();
     save.profile.name = 'Floor tour';
     save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
     save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+    save.activities.starlightArcade = { tickets: 25 };
     await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
       key: SAVE_STORAGE_KEY,
       seed: save,
@@ -1405,16 +1412,24 @@ test.describe('Starlight Arcade touch play', () => {
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
 
-    for (const { id } of STARLIGHT_ARCADE_BAYS.ground) {
-      await waitForNamedObject(page, arcade, `starlight-arcade-section:${id}`);
-    }
-    await tapArcadePoint(page, STARLIGHT_ARCADE_GOLF_SIGN);
+    const balance = await visibleObject(page, overlay, 'exploration-hud-overlay-tickets-label');
+    expect(balance?.text).toBe('25 arcade tickets');
+    const shimmer = await visibleObject(page, overlay, 'exploration-hud-overlay-shimmer-label');
+    expect(balance?.y).toBeGreaterThan(shimmer?.y ?? Infinity);
+    const ground = STARLIGHT_ARCADE_STAIRS.ground;
+    await movePlayer(page, arcade, ground.x, ground.y + 100);
+    await tapArcadePoint(page, { x: ground.x, y: ground.y - 44 });
     await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
     await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:upper');
-    for (const { id } of STARLIGHT_GOLF_HOLES) {
+    for (const { id, number } of STARLIGHT_GOLF_HOLES) {
       await waitForNamedObject(page, arcade, `starlight-golf-hole:${id}`);
+      const tee = await visibleObject(page, arcade, `starlight-golf-tee:${id}`);
+      expect(tee?.text).toBe(String(number));
     }
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
+    expect(
+      (await visibleObject(page, overlay, 'exploration-hud-overlay-tickets-label'))?.text,
+    ).toBe('25 arcade tickets');
 
     const practiceGate = { x: 1012, y: 1184 };
     await tapArcadePoint(page, practiceGate);
@@ -1434,10 +1449,34 @@ test.describe('Starlight Arcade touch play', () => {
 
     await tapArcadePoint(page, { x: 1242, y: 1320 });
     const stairs = STARLIGHT_ARCADE_STAIRS.upper;
-    await tapArcadePoint(page, { x: stairs.x, y: stairs.y - 51 });
+    await tapArcadePoint(page, { x: stairs.x, y: stairs.y + 24 });
     await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
+  });
+
+  test('shows tickets in the portrait arcade HUD and in the Bag outside', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const arcade = 'StarlightArcadeScene';
+    const beach = 'StarlightBeachScene';
+    const save = createDefaultSave();
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.activities.starlightArcade = { tickets: 1000 };
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    await page.goto('/?diagnostics=1');
+    await waitForScene(page, 'TitleScene');
+    await startDiagnosticScene(page, arcade);
+    await expect(page.locator('.mobile-exploration-tickets')).toHaveText('1,000 arcade tickets');
+    await expect(page.locator('.mobile-exploration-tickets')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    await expect(page.locator('.mobile-exploration-tickets')).toBeHidden();
+    await page.getByRole('button', { name: 'Bag', exact: true }).tap();
+    const balance = await visibleObject(page, 'InventoryScene', 'bag-arcade-ticket-balance');
+    expect(balance?.text).toBe('1,000 arcade tickets');
   });
 
   test('plays all three paid cabinets, talks to Starling and redeems a daily prize', async ({
@@ -1694,6 +1733,11 @@ test.describe('Starlight Arcade touch play', () => {
       .poll(() => sceneText(arcade, 'starlight-prize-feedback'))
       .toContain('added to your Bag');
     await touchControl(arcade, 'starlight-prize-close');
+    const newBalance = total - 25;
+    const ticketLabel = `${newBalance} arcade ${newBalance === 1 ? 'ticket' : 'tickets'}`;
+    await expect
+      .poll(() => sceneText('ExplorationHudOverlayScene', 'exploration-hud-overlay-tickets-label'))
+      .toBe(ticketLabel);
     const redeemed = JSON.parse((await readSave()) ?? '{}');
     const original = JSON.parse(originalSave ?? '{}');
     expect(redeemed.inventory.itemQuantities).toEqual({

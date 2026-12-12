@@ -4,7 +4,7 @@ The arcade is a walk-in destination on Starlight Pier. Its first floor should be
 
 ## Ground floor
 
-Each floor is 2,720 × 1,660 world pixels. Low walls with pale stone caps and dark bases separate the bays from the broad central walkway. Wall-mounted timber signs name the bays, and timber signposts point the way from the foyer. The camera follows the player while the shared Map, Bag, Book and Settings stay fixed on screen.
+Each floor is 2,720 × 1,660 world pixels. Low walls with pale stone caps and dark bases separate the bays from the broad central walkway. The staircase, the door threshold and the cabinets provide landmarks. The camera follows the player while the shared Map, Bag, Book and Settings stay fixed on screen.
 
 ```mermaid
 flowchart TD
@@ -15,17 +15,18 @@ flowchart TD
     East <-->|"Staircase"| Golf["Upstairs · Mini golf"]
 ```
 
-- South. The pier entrance leads into a clear foyer. Tap the Prize Counter or Mini Golf sign to walk to the counter or stairs.
+- South. The pier entrance leads into a clear foyer. Tap the threshold to return to the pier.
 - West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze has a small nook of its own.
 - East. Table Games has separate spaces around Pier Puck and Tidepool Billiards. The Reel Gallery has its own bay and seating. A broad staircase with handrails leads to mini golf from the north-east.
 - North. Starling's counter fronts the main walkway. Talk to Starling to claim prizes or ask about the arcade.
-- Upstairs. Practice Green, Shell Bend and Tide Gate have separate bays, each with a wide entrance facing the shared walkway. Take the staircase marked Arcade to return downstairs. The course layout is open for a walkthrough while gameplay is in development.
+- Upstairs. Holes 1–3 go up the left side through Practice Green, Shell Bend and Tide Gate. Holes 4–6 come down the right through Driftwood Run, Star Bridge and Moonbeam Finish. Every tee has its hole number, and each bay opens onto the central walkway. The staircase returns to the arcade. The course is open for a walkthrough while gameplay is in development.
 
 All cabinets, benches and barriers have shared traversal geometry for walking, touch navigation and companion following. Approach markers are outside fixtures. Cabinet names and prices are fitted to the machines. Render children at smaller scale with readable name tags and short lines about what they are doing. Every active control must work on a landscape tablet.
 
 ## Tickets, sparkles and prizes
 
 - A game explicitly confirms its sparkle fee before play. Begin with one sparkle per round for the ground-floor prototype. Use the same Adventure currency shown as Shimmer in the HUD. Opening a machine is free. Re-entering an unfinished round restarts the game with the existing receipt. Just Games uses the same scene for free practice.
+- Show the ticket balance below Shimmer on both arcade floors and in the Bag in all Adventure locations. Read the existing saved balance and refresh it after a cabinet round or a prize redemption.
 - Keep sparkles and tickets separate. Use tickets for every cabinet initially. Reels award tickets only. Trial capped sparkle awards later for repeatable skill milestones in rhythm, hockey, pool, darts, maze or golf. Start with a first qualifying result per skill cabinet per local day and a maximum of one returned sparkle for each qualifying result. Measure earn/spend rates against existing Beach play before enabling it. Tickets, prizes, game receipts and any sparkle rewards use the shared save transaction.
 - Register 300 cosmetic Bag keepsakes, 75 each in Everyday, Special, Rare and Showcase. The tiers cost 25, 100, 350 and 1,000 tickets. The catalogue combines fifteen illustrated themes with five distinct collectible types per tier. Keep stable item IDs and preserve the Moon Shell Pin and Pier Lantern Charm.
 - Stock exactly one item per tier. Select each tier by an independently seeded 75-day permutation of unique items, indexed by the player's local calendar date. Refresh the line-up at midnight, without rerolling on reload and with every item returning once each rotation. Mark owned items, and validate the current day's stock at redemption. One local write applies the ticket debit and the reward together. The catalogue and rotation work offline and require no clock service.
@@ -62,7 +63,7 @@ Throw soft beanbag darts at a circular lantern board. Drag to aim or steer with 
 
 ### Upstairs mini golf · Moonbeam Mini Golf
 
-For the layout preview, explore Practice Green, Shell Bend and Tide Gate from the circulation aisle around the fairways. The tee, cup and obstacles mark the future shot routes. In playable golf, the first green teaches drag-to-aim and release, Shell Bend adds a bank shot and Tide Gate adds a gently moving barrier. Model continuous movement in board space with damped velocity, rail collisions and shallow slopes. Advance into a cup only below its capture velocity. Use checkpoints for out of bounds and show Par, Strokes and Hole. Keep course data separate from the physics so iteration can add holes without new code. Depart from either floor with Luma and keep Continue on the pier.
+For the layout preview, walk past six numbered tees, cups and obstacles from the circulation aisle around the fairways. In playable golf, the first green teaches drag-to-aim and release, Shell Bend adds a bank shot and Tide Gate adds a gently moving barrier. Driftwood Run adds staggered bumpers, Star Bridge puts two crossings in sequence and Moonbeam Finish bends around a crescent. Model continuous movement in board space with damped velocity, rail collisions and shallow slopes. Advance into a cup only below its capture velocity. Use checkpoints for out of bounds and show Par, Strokes and Hole. Keep course data separate from the physics so iteration can add holes without new code. Depart from either floor with Luma and keep Continue on the pier.
 
 ### Physics review points
 

@@ -14,6 +14,54 @@ export interface ArcadeBay extends MapPoint {
 const BUILDING = { width: 2720, height: 1660, margin: 42 };
 const CENTRE = BUILDING.width / 2;
 const PARTITION = 28;
+const GOLF_BAY_LEFT = { left: 215, right: 1655 };
+const GOLF_BAY_WIDTH = 850;
+const GOLF_BAY_HEIGHT = 330;
+
+export const STARLIGHT_GOLF_HOLES = (
+  [
+    {
+      id: 'practice-green',
+      title: 'Practice Green',
+      kind: 'straight',
+      side: 'left',
+      y: 1190,
+      colour: 0xa1bba0,
+    },
+    { id: 'shell-bend', title: 'Shell Bend', kind: 'bank', side: 'left', y: 790, colour: 0xc0bb8c },
+    { id: 'tide-gate', title: 'Tide Gate', kind: 'gate', side: 'left', y: 390, colour: 0xa3bfc0 },
+    {
+      id: 'driftwood-run',
+      title: 'Driftwood Run',
+      kind: 'bumpers',
+      side: 'right',
+      y: 390,
+      colour: 0xbaadca,
+    },
+    {
+      id: 'star-bridge',
+      title: 'Star Bridge',
+      kind: 'bridge',
+      side: 'right',
+      y: 790,
+      colour: 0x9db9ca,
+    },
+    {
+      id: 'moonbeam-finish',
+      title: 'Moonbeam Finish',
+      kind: 'moon',
+      side: 'right',
+      y: 1190,
+      colour: 0xc4aab9,
+    },
+  ] as const
+).map((hole, index) => ({
+  ...hole,
+  number: index + 1,
+  x: hole.side === 'left' ? 624 : 2096,
+  width: 552,
+  height: 168,
+}));
 
 export const STARLIGHT_ARCADE_BAYS = {
   ground: [
@@ -78,38 +126,18 @@ export const STARLIGHT_ARCADE_BAYS = {
       colour: 0x7d6a91,
     },
   ],
-  upper: [
-    {
-      id: 'practice',
-      title: '1 · Practice Green',
-      x: 215,
-      y: 964,
-      width: 850,
-      height: 438,
-      opensTo: 'east',
-      colour: 0xa1bba0,
-    },
-    {
-      id: 'shell-bend',
-      title: '2 · Shell Bend',
-      x: 215,
-      y: 354,
-      width: 850,
-      height: 426,
-      opensTo: 'east',
-      colour: 0xc0bb8c,
-    },
-    {
-      id: 'tide-gate',
-      title: '3 · Tide Gate',
-      x: 1655,
-      y: 659,
-      width: 850,
-      height: 437,
-      opensTo: 'west',
-      colour: 0xa3bfc0,
-    },
-  ],
+  upper: STARLIGHT_GOLF_HOLES.map(
+    ({ id, title, side, y, colour }): ArcadeBay => ({
+      id,
+      title,
+      x: GOLF_BAY_LEFT[side],
+      y: y - GOLF_BAY_HEIGHT / 2,
+      width: GOLF_BAY_WIDTH,
+      height: GOLF_BAY_HEIGHT,
+      opensTo: side === 'left' ? 'east' : 'west',
+      colour,
+    }),
+  ),
 } as const satisfies Record<ArcadeFloor, readonly ArcadeBay[]>;
 
 export function arcadeBayEntrance(bay: ArcadeBay): MapPoint {
@@ -147,8 +175,6 @@ export function arcadeLanding(floor: ArcadeFloor): MapPoint {
 }
 
 export const STARLIGHT_ARCADE_EXIT = { x: CENTRE, y: 1546 };
-export const STARLIGHT_ARCADE_GOLF_SIGN = { x: 1480, y: 1245 };
-export const STARLIGHT_ARCADE_FOYER_SIGN_FACE = { width: 218, height: 46 };
 export const CLOUD_CLAW_CABINET = {
   id: 'cloud-claw',
   title: 'Cloud Claw',
@@ -173,7 +199,6 @@ export const STARLIGHT_PRIZE_COUNTER = {
   display: { x: CENTRE, y: 382, width: 344, height: 96 },
   approach: { x: CENTRE, y: 496 },
   attendant: { x: CENTRE, y: 310 },
-  sign: { x: 1239, y: 1245 },
 } as const;
 export const STARLIGHT_ARCADE_VISITORS = [
   {
@@ -226,12 +251,6 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
     width: 288,
     height: 106,
   },
-] as const;
-
-export const STARLIGHT_GOLF_HOLES = [
-  { id: 'practice-green', kind: 'straight', x: 640, y: 1146, width: 548, height: 190 },
-  { id: 'shell-bend', kind: 'bank', x: 640, y: 532, width: 565, height: 198 },
-  { id: 'tide-gate', kind: 'gate', x: 2080, y: 835, width: 600, height: 206 },
 ] as const;
 
 export const STARLIGHT_ARCADE_CABINETS = [
