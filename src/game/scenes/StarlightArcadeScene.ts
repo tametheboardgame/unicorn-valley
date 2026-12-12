@@ -9,8 +9,7 @@ import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets'
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
-import type { SupportingResidentDefinition } from '../population/AmbientPopulationTypes';
-import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
+import { R6_SUPPORTING_RESIDENTS, STARLING } from '../population/R6SupportingResidentContent';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { StarlightPrizeCounter } from '../ui/StarlightPrizeCounter';
@@ -47,25 +46,6 @@ export const STARLIGHT_ARCADE_CONTRACT = defineSceneContract({
 
 const OWNER = 'starlight-arcade';
 const AUDIO_KEY = 'CrystalBrookScene';
-const STARLING: SupportingResidentDefinition = {
-  id: 'resident:starling',
-  name: 'Starling',
-  role: 'Starlight Arcade prize keeper',
-  appearance: {
-    bodyColour: 'lavender',
-    eyeColour: 'violet',
-    maneStyle: 'braid',
-    maneColour: 'gold',
-    tailStyle: 'braid',
-    tailColour: 'gold',
-    hornStyle: 'star',
-    marking: 'star',
-    accessory: 'ribbon',
-  },
-  talk: {
-    lines: ['The prize shelf has one keepsake from each tier and changes each day.'],
-  },
-};
 
 export class StarlightArcadeScene extends Phaser.Scene {
   private runtime: WalkableInteriorRuntime | null = null;
@@ -136,6 +116,27 @@ export class StarlightArcadeScene extends Phaser.Scene {
       this.runtime = null;
       audio.leaveScene(AUDIO_KEY);
     });
+    const talkToStarling = () =>
+      conversations.startChoice(
+        this,
+        STARLING.id,
+        STARLING.name,
+        'Welcome to Starlight Arcade! What can I do for you?',
+        [
+          { id: 'prizes', label: 'Claim prizes' },
+          {
+            id: 'chat',
+            label: 'Ask about the arcade',
+            followUpMessage: STARLING.talk.lines[0],
+          },
+          { id: 'bye', label: 'Goodbye' },
+        ],
+        {
+          onChoice: (choice) => {
+            if (choice === 'prizes') counter.open();
+          },
+        },
+      );
     registry.replaceOwnerTargets(OWNER, [
       ...createWalkInDoorTargets(
         'interaction:starlight-arcade-exit',
@@ -157,41 +158,26 @@ export class StarlightArcadeScene extends Phaser.Scene {
         directArea: { width: cabinet.display.width + 8, height: 191, offsetY: -136 },
         result: { type: 'callback' as const, activate: () => void this.play(cabinet.id) },
       })),
-      {
-        id: 'interaction:starlight-prize-counter',
+      ...[
+        { id: 'counter', width: 344, height: 187, offsetY: -125 },
+        {
+          id: 'sign',
+          width: 218,
+          height: 44,
+          offsetY: STARLIGHT_PRIZE_COUNTER.sign.y - STARLIGHT_PRIZE_COUNTER.approach.y,
+        },
+      ].map(({ id, ...directArea }) => ({
+        id: `interaction:starlight-prize-counter:${id}`,
         label: STARLING.name,
         actionLabel: 'Talk',
-        actionKind: 'talk',
+        actionKind: 'talk' as const,
         position: STARLIGHT_PRIZE_COUNTER.approach,
         approachPosition: STARLIGHT_PRIZE_COUNTER.approach,
         interactionRadius: 68,
-        priority: 24,
-        directArea: { width: 344, height: 187, offsetY: -125 },
-        result: {
-          type: 'callback',
-          activate: () =>
-            conversations.startChoice(
-              this,
-              STARLING.id,
-              STARLING.name,
-              'Welcome to Starlight Arcade! What can I do for you?',
-              [
-                { id: 'prizes', label: 'Claim prizes' },
-                {
-                  id: 'chat',
-                  label: 'Ask about the arcade',
-                  followUpMessage: STARLING.talk.lines[0],
-                },
-                { id: 'bye', label: 'Goodbye' },
-              ],
-              {
-                onChoice: (choice) => {
-                  if (choice === 'prizes') counter.open();
-                },
-              },
-            ),
-        },
-      },
+        priority: id === 'counter' ? 24 : 23,
+        directArea,
+        result: { type: 'callback' as const, activate: talkToStarling },
+      })),
       ...visitors.map(({ visitor, resident }) => ({
         id: `interaction:starlight-arcade:${visitor.id}`,
         label: resident.name,

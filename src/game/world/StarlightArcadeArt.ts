@@ -55,7 +55,8 @@ export function createStarlightArcadeArt(scene: Phaser.Scene): Phaser.GameObject
   ]) {
     sparkle(art, x, y, size, 0xf8deb0);
   }
-  sign(scene, art, 950, 594, 218, '↑ Prize Counter');
+  const counterSign = STARLIGHT_PRIZE_COUNTER.sign;
+  sign(scene, art, counterSign.x, counterSign.y, 218, '↑ Prize Counter');
   sign(scene, art, 506, 325, 232, 'Skill Cabinets');
   sign(scene, art, 1400, 325, 224, 'Reel Gallery');
   for (const { x, y, width: benchWidth, height: benchHeight } of STARLIGHT_ARCADE_BENCHES) {
