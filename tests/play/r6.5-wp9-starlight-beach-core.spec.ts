@@ -1543,6 +1543,7 @@ test.describe('Starlight Arcade touch play', () => {
     await assertPosition(arcade, STARLIGHT_REELS_CABINET.approach, 72);
 
     await tapWorldPoint(page, arcade, STARLIGHT_PRIZE_COUNTER.sign);
+    await waitForNamedObject(page, arcade, 'dialogue-production-choice-2');
     await expect.poll(() => sceneText(arcade, 'dialogue-production-speaker-name')).toBe('Starling');
     await waitForNamedObject(page, arcade, 'dialogue-production-portrait-resident:starling');
     await touchControl(arcade, 'dialogue-production-choice-2');
