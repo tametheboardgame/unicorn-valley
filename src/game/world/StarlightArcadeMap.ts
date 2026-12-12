@@ -25,6 +25,7 @@ export const STARLIGHT_PRIZE_COUNTER = {
   display: { x: 950, y: 351, width: 344, height: 96 },
   approach: { x: 950, y: 465 },
   attendant: { x: 950, y: 280 },
+  sign: { x: 950, y: 594 },
 } as const;
 export const STARLIGHT_ARCADE_VISITORS = [
   {

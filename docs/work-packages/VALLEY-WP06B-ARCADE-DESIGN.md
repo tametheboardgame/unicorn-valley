@@ -16,7 +16,7 @@ flowchart TD
 ```
 
 - South. Enter from the pier into a wide lobby. The carpet and overhead signs lead to the counter. Keep the doorway free of queues, benches and cabinet collision.
-- North. Put Starling behind a curved prize counter facing the main aisle. From the front, Talk opens Claim prizes, Ask about the arcade and Goodbye. The prize cabinet shows four items and their ticket prices. A pupil playing a game can leave and talk without resetting the pier checkpoint.
+- North. Put Starling behind the prize counter facing the main aisle. From the front, Talk opens Claim prizes, Ask about the arcade and Goodbye. Tapping the aisle sign also takes the player to Starling. The shelf shows four items and their ticket prices.
 - West. Divide the floor into skill cabinets and hands-on machines. Start with Pearl Pitch and a claw cabinet. Leave a wide central route for the Dance and Darts machines.
 - East. Put the reels in their own row. Leave floor space for the air hockey table and banks of maze machines. Put seating against the outer wall so Poppy, Milo and Sandy can hang out without obstructing play.
 - North-east extension. Leave the gallery area available for the pool table and a future stair and lift landing. The upstairs plan keeps a direct return to the lobby and room for three miniature golf holes. Publish that floor only when all three holes, staircase/lift and Luma return work.
@@ -63,6 +63,14 @@ Throw soft beanbag darts at a circular lantern board. Drag to aim or steer with 
 ### Upstairs mini golf · Moonbeam Mini Golf
 
 Start with three holes of distinct character. The practice green teaches drag-to-aim and release, the second adds a bank shot, and the third has a gently moving tide gate. Model continuous movement in board space with damped velocity, rail collisions and shallow slopes. Advance into a cup only below its capture velocity. Use checkpoints for out of bounds and show Par, Strokes and Hole. Keep course data separate from the physics so iteration can add holes without new code. Depart from either floor with Luma and keep Continue on the pier.
+
+### Physics review points
+
+- Express positions and speeds in board coordinates. A 120 Hz simulation advances independently of drawing. Try the same scripted shots at 30, 60 and 120 rendered frames per second and compare their outcomes. Pause the simulation on focus loss and clear drag input on return.
+- In hockey, test a fast puck crossing the goal line between steps, glancing rebounds and mallet contact at the centre line. Give the opponent a finite movement speed and a reaction delay a player can recognise.
+- In pool, test head-on transfers, glancing cuts, several contacts in one step, pocket capture and the settle threshold. Set rail restitution and cloth damping separately so a good bank shot stays possible.
+- In golf, test a slow ball capture, a fast ball passing over the hole, collisions at the tide gate and exact restoration at an out-of-bounds checkpoint. Make the gate readable both in colour and through its motion.
+- Keep unit tests on geometry, timing and results. Use real touch play to review input latency, finger occlusion and how quickly a child can understand a miss or a win.
 
 ## Implementation and reviews
 

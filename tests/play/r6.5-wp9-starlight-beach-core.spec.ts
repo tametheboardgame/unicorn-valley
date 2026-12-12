@@ -1494,7 +1494,7 @@ test.describe('Starlight Arcade touch play', () => {
     await touchControl(claw, 'cloud-claw-back');
     await assertPosition(arcade, CLOUD_CLAW_CABINET.approach, 72);
     await tapWorldPoint(page, arcade, { x: 860, y: 678 });
-    await assertPosition(arcade, { x: 860, y: 678 }, 8);
+    await assertPosition(arcade, { x: 860, y: 678 }, 32);
     await tapWorldPoint(page, arcade, STARLIGHT_REELS_CABINET.display);
     await expect
       .poll(() => sceneText(reels, 'starlight-reels-action-label'))
@@ -1521,9 +1521,16 @@ test.describe('Starlight Arcade touch play', () => {
       await tapPitch(640, 654);
     }
     await expect.poll(() => sceneText(reels, 'starlight-reels-action-label')).toBe('Play again');
+    const rows = await Promise.all(
+      [':0', '', ':2'].map((suffix) =>
+        Promise.all([0, 1, 2].map((reel) => sceneText(reels, `starlight-reel:${reel}${suffix}`))),
+      ),
+    );
+    expect(rows.flat()).not.toContain(undefined);
+    const matched = rows.filter(([first, second, third]) => first === second && second === third);
     const afterReels = JSON.parse((await readSave()) ?? '{}');
     const total = afterReels.activities.starlightArcade.tickets;
-    expect(total).toBeGreaterThan(tickets + 6);
+    expect(total).toBe(tickets + 6 + matched.length * 2);
     expect(total).toBeGreaterThanOrEqual(3);
     expect(afterReels.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
     await touchControl(reels, 'starlight-reels-action');
@@ -1535,8 +1542,9 @@ test.describe('Starlight Arcade touch play', () => {
     await touchControl(reels, 'starlight-reels-back');
     await assertPosition(arcade, STARLIGHT_REELS_CABINET.approach, 72);
 
-    await tapWorldPoint(page, arcade, STARLIGHT_PRIZE_COUNTER.display);
+    await tapWorldPoint(page, arcade, STARLIGHT_PRIZE_COUNTER.sign);
     await expect.poll(() => sceneText(arcade, 'dialogue-production-speaker-name')).toBe('Starling');
+    await waitForNamedObject(page, arcade, 'dialogue-production-portrait-resident:starling');
     await touchControl(arcade, 'dialogue-production-choice-2');
     await expect
       .poll(() => sceneText(arcade, 'dialogue-production-body'))
@@ -1572,7 +1580,7 @@ test.describe('Starlight Arcade touch play', () => {
     expect(redeemed.quests).toEqual(original.quests);
 
     await tapWorldPoint(page, arcade, { x: 950, y: 835 });
-    await assertPosition(arcade, { x: 950, y: 835 }, 8);
+    await assertPosition(arcade, { x: 950, y: 835 }, 32);
     await tapWorldPoint(page, arcade, STARLIGHT_ARCADE_EXIT);
     await waitForNamedObject(page, beach, 'world-player-unicorn');
     await assertPosition(beach, BEACH_ARCADE_DOOR.outside, 4);
