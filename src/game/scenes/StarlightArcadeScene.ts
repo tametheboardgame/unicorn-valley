@@ -1,18 +1,18 @@
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
-import {
-  getStarlightArcadeProgress,
-  StarlightArcadeService,
-} from '../economy/StarlightArcadeService';
+import { formatArcadeTicketBalance } from '../economy/ArcadeTicketBalance';
+import { StarlightArcadeService } from '../economy/StarlightArcadeService';
 import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
-import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { R6_SUPPORTING_RESIDENTS, STARLING } from '../population/R6SupportingResidentContent';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { EXPLORATION_LOCATION_TITLE_DATA } from '../ui/ExplorationShellConfig';
+import {
+  EXPLORATION_ARCADE_TICKET_BALANCE_DATA,
+  EXPLORATION_LOCATION_TITLE_DATA,
+} from '../ui/ExplorationShellConfig';
 import { StarlightPrizeCounter } from '../ui/StarlightPrizeCounter';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { createStarlightArcadeArt, createStarlightGolfArt } from '../world/StarlightArcadeArt';
@@ -21,8 +21,6 @@ import {
   arcadeLanding,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
-  STARLIGHT_ARCADE_FOYER_SIGN_FACE,
-  STARLIGHT_ARCADE_GOLF_SIGN,
   STARLIGHT_ARCADE_MAP,
   STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_ARCADE_UPPER_MAP,
@@ -69,7 +67,8 @@ export class StarlightArcadeScene extends Phaser.Scene {
   }
 
   public create(data: { floor?: ArcadeFloor; throughStairs?: boolean } = {}): void {
-    const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    const saveService = getBrowserSaveService();
+    const loaded = saveService.loadWithResult({ repairStorage: false });
     if (
       loaded.status !== 'loaded' ||
       loaded.save.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID
@@ -89,7 +88,24 @@ export class StarlightArcadeScene extends Phaser.Scene {
       EXPLORATION_LOCATION_TITLE_DATA,
       floor === 'upper' ? 'Moonbeam Mini Golf' : 'Starlight Arcade',
     );
-    const floorTargets = this.stairTargets(floor, takeStairs);
+    const refreshTickets = () => {
+      this.data.set(
+        EXPLORATION_ARCADE_TICKET_BALANCE_DATA,
+        formatArcadeTicketBalance(saveService.load()),
+      );
+    };
+    this.data.set(EXPLORATION_ARCADE_TICKET_BALANCE_DATA, formatArcadeTicketBalance(loaded.save));
+    this.events.on(Phaser.Scenes.Events.RESUME, refreshTickets);
+    const stairs = createWalkInDoorTargets(
+      `interaction:starlight-arcade:${floor}:stairs`,
+      'Stairs',
+      floor === 'upper' ? 'Go downstairs' : 'Go upstairs',
+      STARLIGHT_ARCADE_STAIRS[floor],
+      floor === 'upper'
+        ? { width: 246, height: 100, offsetY: 35 }
+        : { width: 264, height: 166, offsetY: -67 },
+      takeStairs,
+    );
     const leave = () => this.scene.start('StarlightBeachScene', { fromArcade: true });
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: 'player-unicorn-starlight-arcade',
@@ -100,6 +116,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
     this.runtime.create();
     audio.enterScene(AUDIO_KEY);
     scope.own(() => {
+      this.events.off(Phaser.Scenes.Events.RESUME, refreshTickets);
       registry.clearOwner(OWNER);
       this.runtime?.destroy();
       this.runtime = null;
@@ -107,17 +124,11 @@ export class StarlightArcadeScene extends Phaser.Scene {
     });
     if (floor === 'upper') {
       createStarlightGolfArt(this);
-      registry.replaceOwnerTargets(OWNER, floorTargets);
+      registry.replaceOwnerTargets(OWNER, stairs);
       return;
     }
-    const arcade = new StarlightArcadeService(getBrowserSaveService());
-    const tally = createStarlightArcadeArt(this);
-    const refreshTickets = () => {
-      const save = arcade.read();
-      tally.setText(
-        save ? `${getStarlightArcadeProgress(save).tickets} arcade tickets` : 'Tickets unavailable',
-      );
-    };
+    const arcade = new StarlightArcadeService(saveService);
+    createStarlightArcadeArt(this);
     const counter = new StarlightPrizeCounter(this, arcade, refreshTickets);
     const conversations = getWorldConversationPresenter();
     createVillageInteriorResidentPresentation(this, STARLING, {
@@ -135,12 +146,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         displaySize: { width: 104, height: 76 },
       });
     }
-    refreshTickets();
-    this.events.on(Phaser.Scenes.Events.RESUME, refreshTickets);
-    scope.own(() => {
-      this.events.off(Phaser.Scenes.Events.RESUME, refreshTickets);
-      counter.close();
-    });
+    scope.own(() => counter.close());
     const talkToStarling = () =>
       conversations.startChoice(
         this,
@@ -163,7 +169,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         },
       );
     registry.replaceOwnerTargets(OWNER, [
-      ...floorTargets,
+      ...stairs,
       ...createWalkInDoorTargets(
         'interaction:starlight-arcade-exit',
         'Exit to Starlight Pier',
@@ -184,28 +190,19 @@ export class StarlightArcadeScene extends Phaser.Scene {
         directArea: { width: cabinet.display.width + 8, height: 191, offsetY: -136 },
         result: { type: 'callback' as const, activate: () => void this.play(cabinet.id) },
       })),
-      ...[
-        { id: 'counter', width: 344, height: 187, offsetY: -125 },
-        {
-          id: 'sign',
-          ...STARLIGHT_ARCADE_FOYER_SIGN_FACE,
-          offsetX: STARLIGHT_PRIZE_COUNTER.sign.x - STARLIGHT_PRIZE_COUNTER.approach.x,
-          offsetY: STARLIGHT_PRIZE_COUNTER.sign.y - STARLIGHT_PRIZE_COUNTER.approach.y,
-        },
-      ].map(({ id, ...directArea }) => ({
-        id: `interaction:starlight-prize-counter:${id}`,
+      {
+        id: 'interaction:starlight-prize-counter:counter',
         label: STARLING.name,
         actionLabel: 'Talk',
-        actionKind: 'talk' as const,
-        // Both targets lead to the same standing spot. The solid counter separates Starling.
+        actionKind: 'talk',
         blocksMovement: false,
         position: STARLIGHT_PRIZE_COUNTER.approach,
         approachPosition: STARLIGHT_PRIZE_COUNTER.approach,
         interactionRadius: 68,
-        priority: id === 'counter' ? 24 : 23,
-        directArea,
-        result: { type: 'callback' as const, activate: talkToStarling },
-      })),
+        priority: 24,
+        directArea: { width: 344, height: 187, offsetY: -125 },
+        result: { type: 'callback', activate: talkToStarling },
+      },
       ...visitors.map(({ visitor, resident }) => ({
         id: `interaction:starlight-arcade:${visitor.id}`,
         label: resident.name,
@@ -224,38 +221,6 @@ export class StarlightArcadeScene extends Phaser.Scene {
 
   public update(time: number): void {
     this.runtime?.update(time);
-  }
-
-  private stairTargets(floor: ArcadeFloor, takeStairs: () => void): InteractionTarget[] {
-    const upstairs = floor === 'upper';
-    const stairs = STARLIGHT_ARCADE_STAIRS[floor];
-    const targets = createWalkInDoorTargets(
-      `interaction:starlight-arcade:${floor}:stairs`,
-      'Stairs',
-      upstairs ? 'Go downstairs' : 'Go upstairs',
-      stairs,
-      { width: 260, height: upstairs ? 168 : 204, offsetY: upstairs ? 16 : -91 },
-      takeStairs,
-    );
-    if (upstairs) return targets;
-    return [
-      ...targets,
-      {
-        id: 'interaction:starlight-arcade:golf-sign',
-        label: 'Mini Golf',
-        actionLabel: 'Go upstairs',
-        actionKind: 'enter',
-        position: stairs,
-        approachPosition: stairs,
-        interactionRadius: 24,
-        directArea: {
-          ...STARLIGHT_ARCADE_FOYER_SIGN_FACE,
-          offsetX: STARLIGHT_ARCADE_GOLF_SIGN.x - stairs.x,
-          offsetY: STARLIGHT_ARCADE_GOLF_SIGN.y - stairs.y,
-        },
-        result: { type: 'callback', activate: takeStairs },
-      },
-    ];
   }
 
   private async play(gameId: (typeof STARLIGHT_ARCADE_CABINETS)[number]['id']): Promise<void> {

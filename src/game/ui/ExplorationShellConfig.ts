@@ -3,6 +3,12 @@ import { VILLAGE_INTERIOR_SCENE_DATA_KEY } from '../world/VillageInteriorMap';
 import { WOODS_CUP_HUB_TITLE } from '../world/WhisperingWoodsMap';
 
 export const EXPLORATION_LOCATION_TITLE_DATA = 'exploration-location-title';
+export const EXPLORATION_ARCADE_TICKET_BALANCE_DATA = 'exploration-arcade-ticket-balance';
+
+export function resolveArcadeTicketBalance(scene: Phaser.Scene): string | null {
+  const balance = scene.data.get(EXPLORATION_ARCADE_TICKET_BALANCE_DATA);
+  return typeof balance === 'string' ? balance : null;
+}
 
 const LOCATION_TITLES: Readonly<Record<string, string>> = {
   MoonflowerGladeScene: 'Moonflower Glade',

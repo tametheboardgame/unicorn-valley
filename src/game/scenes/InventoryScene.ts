@@ -2,10 +2,12 @@ import Phaser from 'phaser';
 import type { ItemId } from '../../content/contentTypes';
 import { itemRegistry } from '../../content/registries';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { formatArcadeTicketBalance } from '../economy/ArcadeTicketBalance';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
+import { closeExplorationModal } from '../interaction/InteractionModalState';
 import {
   BAG_POCKETS,
   type BagPocketId,
@@ -20,7 +22,6 @@ import {
   type OwnedInventoryItem,
 } from '../inventory/InventoryService';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { closeExplorationModal } from '../interaction/InteractionModalState';
 import {
   getHomewardNextNode,
   getValleyMapNode,
@@ -195,10 +196,23 @@ export class InventoryScene extends Phaser.Scene {
           fontSize: '15px',
           fontStyle: 'bold',
           backgroundColor: '#f4d9df',
-          padding: { x: 12, y: 6 },
+          padding: { x: 12, y: 2 },
         })
         .setOrigin(0.5)
         .setName('bag-shimmer-balance'),
+    );
+    this.track(
+      this.add
+        .text(1040, 180, formatArcadeTicketBalance(saveService.load()), {
+          color: '#69435d',
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '15px',
+          fontStyle: 'bold',
+          backgroundColor: '#f4dfba',
+          padding: { x: 12, y: 2 },
+        })
+        .setOrigin(0.5)
+        .setName('bag-arcade-ticket-balance'),
     );
 
     BAG_POCKETS.forEach((pocket, index) => {

@@ -1,9 +1,7 @@
 import type Phaser from 'phaser';
 import type { ItemId } from '../../content/contentTypes';
-import {
-  getStarlightArcadeProgress,
-  type StarlightArcadeService,
-} from '../economy/StarlightArcadeService';
+import { formatArcadeTicketBalance } from '../economy/ArcadeTicketBalance';
+import type { StarlightArcadeService } from '../economy/StarlightArcadeService';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import { createConfirmationButton, createConfirmationPanel } from './ConfirmationModalStyle';
 import { createUiText } from './UiPrimitives';
@@ -58,7 +56,6 @@ export class StarlightPrizeCounter {
   private render(feedback: string): void {
     this.clear();
     const save = this.arcade.read();
-    const tickets = save ? getStarlightArcadeProgress(save).tickets : 0;
     this.objects.push(
       this.scene.add
         .rectangle(640, 360, 1280, 720, 0x2d213f, 0.75)
@@ -78,7 +75,7 @@ export class StarlightPrizeCounter {
     this.text(
       640,
       168,
-      save ? `${tickets} arcade tickets` : 'Ticket balance unavailable',
+      save ? formatArcadeTicketBalance(save) : 'Ticket balance unavailable',
       23,
       'starlight-prize-balance',
     );

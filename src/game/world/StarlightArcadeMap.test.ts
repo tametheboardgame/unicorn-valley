@@ -90,6 +90,14 @@ describe('Starlight Arcade', () => {
     }
   });
 
+  it('sets out exactly three numbered holes on each side of the aisle', () => {
+    const left = STARLIGHT_GOLF_HOLES.filter(({ side }) => side === 'left');
+    const right = STARLIGHT_GOLF_HOLES.filter(({ side }) => side === 'right');
+    expect(left.map(({ number }) => number)).toEqual([1, 2, 3]);
+    expect(right.map(({ number }) => number)).toEqual([4, 5, 6]);
+    expect(left.map(({ y }) => y)).toEqual(right.map(({ y }) => y).reverse());
+  });
+
   it('launches canonical games in a sandbox and rejects a writeable arcade payload', () => {
     expect(getMiniGameDefinition(MINI_GAME_IDS.pearlPitch).sandbox.sideEffects).toBe('none');
     const session = createMiniGameSession({
