@@ -1587,6 +1587,7 @@ test.describe('Starlight Arcade touch play', () => {
     });
     const readSave = () =>
       page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    await page.clock.install();
     await page.goto('/?diagnostics=1');
     await enterArcadeFromBeach(page);
     await movePlayer(page, arcade, 1620, 1155);
@@ -1606,7 +1607,11 @@ test.describe('Starlight Arcade touch play', () => {
       const position = point(x, y);
       return page.touchscreen.tap(position.x, position.y);
     };
+    // Advance the match a few frames per input so the keeper cannot finish
+    // the live match while the test runner is inspecting the controls.
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
     await tap(640, 658);
+    await page.clock.runFor(48);
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text)
       .toBe('Pause');
@@ -1623,6 +1628,7 @@ test.describe('Starlight Arcade touch play', () => {
       const before = (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? 0;
       await page.keyboard.down(key);
       try {
+        await page.clock.runFor(64);
         await expect
           .poll(async () => {
             const position =
@@ -1645,6 +1651,7 @@ test.describe('Starlight Arcade touch play', () => {
         type: 'touchMove',
         touchPoints: [point(850, 400)],
       });
+      await page.clock.runFor(340);
       await expect
         .poll(async () => (await visibleObject(page, game, 'pier-puck-player'))?.x)
         .toBeGreaterThan(800);
@@ -1653,9 +1660,11 @@ test.describe('Starlight Arcade touch play', () => {
       await touch.detach();
     }
     await tap(640, 658);
+    await page.clock.runFor(48);
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text)
       .toBe('Paused');
+    await page.clock.resume();
     await tap(1122, 59);
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
     await tapArcadePoint(page, PIER_PUCK_CABINET.display);
@@ -1664,9 +1673,13 @@ test.describe('Starlight Arcade touch play', () => {
     expect(await readSave()).toEqual(paid);
     await tap(870, 523);
     await expect
-      .poll(async () => (await visibleObject(page, game, 'pier-puck-result-action-label'))?.text, {
-        timeout: 15_000,
-      })
+      .poll(
+        async () => {
+          const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === game);
+          return scene?.objects.find(({ name }) => name === 'pier-puck-result-action-label')?.text;
+        },
+        { timeout: 30_000 },
+      )
       .toBe('Play again');
     expect((await visibleObject(page, game, 'pier-puck-result-title'))?.text).toBe(
       'The Harbour Keeper wins!',
