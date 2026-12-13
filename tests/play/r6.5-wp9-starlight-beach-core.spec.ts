@@ -1334,36 +1334,39 @@ async function tapWorldPoint(
   waitForCamera = false,
 ): Promise<void> {
   const canvas = await page.locator('#game-container canvas').boundingBox();
-  const view = await page.waitForFunction(
+  const camera = await page.evaluate(
     async ({ key, x, y, settle }) => {
       const api = (
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
       const readCamera = () => api?.arcadeSpriteMotion(key, 'world-player-unicorn')?.camera;
-      const previous = readCamera();
-      if (!previous) return false;
-      if (settle) await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
-      const camera = settle ? readCamera() : previous;
-      if (
-        !camera ||
-        Math.hypot(camera.worldX - previous.worldX, camera.worldY - previous.worldY) > 1
-      )
-        return false;
-      const screenX = x - camera.worldX;
-      const screenY = y - camera.worldY;
-      return (
-        screenX > 32 &&
-        screenX < camera.worldWidth - 32 &&
-        screenY > 32 &&
-        screenY < camera.worldHeight - 32 &&
-        camera
-      );
+      const deadline = performance.now() + 12_000;
+      let previous: ReturnType<typeof readCamera>;
+      do {
+        const view = readCamera();
+        if (view) {
+          const screenX = x - view.worldX;
+          const screenY = y - view.worldY;
+          const steady =
+            previous &&
+            Math.hypot(view.worldX - previous.worldX, view.worldY - previous.worldY) <= 1;
+          if (
+            (!settle || steady) &&
+            screenX > 32 &&
+            screenX < view.worldWidth - 32 &&
+            screenY > 32 &&
+            screenY < view.worldHeight - 32
+          ) {
+            return view;
+          }
+        }
+        previous = view;
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      } while (performance.now() < deadline);
+      return null;
     },
     { key: sceneKey, ...point, settle: waitForCamera },
-    { timeout: 12_000 },
   );
-  const camera = await view.jsonValue();
-  await view.dispose();
   if (!camera || !canvas) throw new Error('Missing world camera view');
   await page.touchscreen.tap(
     canvas.x + ((point.x - camera.worldX) / camera.worldWidth) * canvas.width,
