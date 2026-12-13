@@ -1,26 +1,47 @@
-export const EXPLORATION_SHELL_SCENES = new Set([
-  'MoonflowerGladeScene',
-  'CottageInteriorScene',
-  'MoonflowerPatchScene',
-  'HollowTreeNookScene',
-  'SunbeamVillageScene',
-  'VillageInteriorScene',
-  'RainbowMeadowScene',
-  'RainbowRunEntryScene',
-  'CrystalCupEntryScene',
-  'WoodsCupEntryScene',
-  'BeachCupEntryScene',
-  'GrandFinalVenueScene',
-  'WindmillLookoutScene',
-  'CrystalBrookScene',
-  'CrystalGrottoScene',
-  'WhisperingWoodsScene',
-  'FireflyGroveScene',
-  'StarlightBeachScene',
-]);
+import type Phaser from 'phaser';
+import { VILLAGE_INTERIOR_SCENE_DATA_KEY } from '../world/VillageInteriorMap';
+import { WOODS_CUP_HUB_TITLE } from '../world/WhisperingWoodsMap';
+
+export const EXPLORATION_LOCATION_TITLE_DATA = 'exploration-location-title';
+
+const LOCATION_TITLES: Readonly<Record<string, string>> = {
+  MoonflowerGladeScene: 'Moonflower Glade',
+  CottageInteriorScene: 'Moonflower Cottage',
+  HollowTreeNookScene: 'Hollow Tree Nook',
+  SunbeamVillageScene: 'Sunbeam Village',
+  VillageInteriorScene: 'Sunbeam Village',
+  RainbowMeadowScene: 'Rainbow Meadow',
+  RainbowRunEntryScene: 'Rainbow Run Race Hub',
+  CrystalCupEntryScene: 'Crystal Cup Raceway',
+  WoodsCupEntryScene: WOODS_CUP_HUB_TITLE,
+  BeachCupEntryScene: 'Starlight Beach Cup',
+  WindmillLookoutScene: 'Windmill Lookout',
+  CrystalBrookScene: 'Crystal Brook',
+  CrystalGrottoScene: 'Crystal Grotto',
+  WhisperingWoodsScene: 'Whispering Woods',
+  FireflyGroveScene: 'Firefly Grove',
+  StarlightBeachScene: 'Starlight Beach',
+  GrandFinalVenueScene: 'Championship Village',
+  GrandFinalRoomScene: 'Championship Village',
+};
+
+export function resolveLocationTitle(scene: Phaser.Scene): string | null {
+  const title = scene.data.get(EXPLORATION_LOCATION_TITLE_DATA);
+  if (typeof title === 'string' && title.length > 0) return title;
+  if (scene.scene.key === 'VillageInteriorScene') {
+    const interiorId = scene.data.get(VILLAGE_INTERIOR_SCENE_DATA_KEY);
+    if (interiorId === 'bakery') return 'Sunbeam Bakery';
+    if (interiorId === 'accessory-shop') return 'Twinkle & Thread';
+    if (interiorId === 'library') return 'Story House';
+  }
+  return LOCATION_TITLES[scene.scene.key] ?? null;
+}
+
+export const EXPLORATION_SHELL_SCENES = new Set(Object.keys(LOCATION_TITLES));
 
 const DEDICATED_AUDIO_SCENES = new Set([
   'GrandFinalVenueScene',
+  'GrandFinalRoomScene',
   'CrystalBrookScene',
   'WhisperingWoodsScene',
   'StarlightBeachScene',

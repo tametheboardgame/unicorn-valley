@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { createWoodsTrophy } from '../racing/RainbowTrophyArt';
+import { createRegionalCupTrophy } from '../racing/RainbowTrophyArt';
 import { createRacePlate } from '../racing/RaceInterface';
 import { createUiText } from '../ui/UiPrimitives';
 import { WOODS_CUP_HUB_MAP, WOODS_CUP_LAYOUT } from './WhisperingWoodsMap';
@@ -51,7 +51,7 @@ export function createWoodsCupHubArt(scene: Phaser.Scene): void {
   pedestal.fillStyle(0x775c46).fillRoundedRect(left + 7, plinth.y - 43, plinth.width - 14, 89, 19);
   pedestal.fillStyle(0xc39e73).fillEllipse(plinth.x, plinth.y - 42, plinth.width, 29);
   pedestal.lineStyle(2, 0x9b7558).strokeEllipse(plinth.x, plinth.y - 42, 156, 18);
-  createWoodsTrophy(scene, trophy.x, trophy.y - 37, 0.65)
+  createRegionalCupTrophy(scene, 'woods', trophy.x, trophy.y - 37, 0.65)
     .setDepth(worldDepthForY(front, 0.2))
     .setName('woods-cup-hub:trophy');
 

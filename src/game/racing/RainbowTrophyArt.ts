@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type { RaceHubCup } from './RaceHubCups';
 
 const RAINBOW = [0xf392b1, 0xffb28f, 0xffdc88, 0xaee3ae, 0x8ad9e1, 0xbc9be7];
 const OUTLINE = 0x6c4761;
@@ -22,7 +23,7 @@ function traceBowlBand(art: Phaser.GameObjects.Graphics, top: number, bottom: nu
   art.closePath();
 }
 
-export function createRainbowTrophy(
+function createRainbowTrophy(
   scene: Phaser.Scene,
   x: number,
   y: number,
@@ -74,7 +75,7 @@ export function createRainbowTrophy(
   return art;
 }
 
-export function createWoodsTrophy(
+function createWoodsTrophy(
   scene: Phaser.Scene,
   x: number,
   y: number,
@@ -126,7 +127,7 @@ export function createWoodsTrophy(
 }
 
 /** A carved sandcastle, shared by the Beach hub pedestal and Cup ceremony. */
-export function createBeachTrophy(
+function createBeachTrophy(
   scene: Phaser.Scene,
   x: number,
   y: number,
@@ -161,5 +162,71 @@ export function createBeachTrophy(
     art.fillStyle(colour).fillEllipse(sx, sy, 16, 10);
     art.lineStyle(1, 0xb38b64, 0.7).lineBetween(sx, sy - 4, sx, sy + 4);
   }
+  return art;
+}
+
+/** One trophy for each regional Cup, shared by exhibits, hubs and the podium. */
+export function createRegionalCupTrophy(
+  scene: Phaser.Scene,
+  cup: RaceHubCup,
+  x: number,
+  y: number,
+  scale = 1,
+): Phaser.GameObjects.Graphics {
+  const create = {
+    meadow: createRainbowTrophy,
+    crystal: createCrystalTrophy,
+    woods: createWoodsTrophy,
+    beach: createBeachTrophy,
+  }[cup];
+  return create(scene, x, y, scale).setData('regional-cup-trophy', cup);
+}
+
+function createCrystalTrophy(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  scale: number,
+): Phaser.GameObjects.Graphics {
+  const art = scene.add.graphics({ x, y }).setScale(scale);
+  art.fillStyle(0x212c55, 0.24).fillEllipse(0, 65, 144, 17);
+  art.fillStyle(0x384269).fillRoundedRect(-59, 36, 118, 29, 8);
+  art.fillStyle(0x7783b1).fillRoundedRect(-55, 35, 110, 12, 7);
+  art.fillStyle(0x4f5a87).fillRoundedRect(-53, 47, 106, 13, 5);
+  art.fillStyle(0xd8d8f5).fillRoundedRect(-24, 48, 48, 9, 3);
+
+  const crystal = (cx: number, tip: number, width: number, base: number, colour: number) => {
+    const left = cx - width;
+    const right = cx + width;
+    const shoulder = tip + 24;
+    art
+      .beginPath()
+      .moveTo(cx, tip)
+      .lineTo(right, shoulder)
+      .lineTo(right, base - 10)
+      .lineTo(cx, base)
+      .lineTo(left, base - 10)
+      .lineTo(left, shoulder)
+      .closePath();
+    art.fillStyle(colour).fillPath();
+    art.lineStyle(3, 0x304674).strokePath();
+    art.fillStyle(0xdfffff, 0.8).fillTriangle(cx, tip + 3, left + 3, shoulder, cx, shoulder + 8);
+    art.fillStyle(0x3e74b7, 0.6).fillTriangle(cx, tip + 4, right - 3, shoulder, cx, shoulder + 8);
+    art
+      .fillStyle(0xe8ffff, 0.43)
+      .fillTriangle(left + 3, shoulder, cx, shoulder + 8, left + 3, base - 11);
+    art
+      .fillStyle(0x495bb2, 0.45)
+      .fillTriangle(cx, shoulder + 8, right - 3, base - 11, cx, base - 2);
+    art.lineStyle(2, 0xefffff, 0.75).lineBetween(cx, shoulder + 8, cx, base - 4);
+  };
+
+  crystal(-40, -29, 17, 38, 0x9ca7ed);
+  crystal(38, -43, 19, 38, 0xb6a9f2);
+  crystal(1, -91, 29, 43, 0x82d2ed);
+  crystal(-24, -7, 11, 43, 0xafe9ee);
+  crystal(24, -13, 12, 43, 0x8cd4f4);
+  art.lineStyle(2, 0xfff5e2).lineBetween(-41, -62, -41, -48).lineBetween(-48, -55, -34, -55);
+  art.lineBetween(49, -74, 49, -57).lineBetween(41, -65, 57, -65);
   return art;
 }

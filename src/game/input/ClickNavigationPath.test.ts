@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { TraversalMapDefinition } from '../world/MapTraversal';
+import { isPointInsideWalkableBounds, type TraversalMapDefinition } from '../world/MapTraversal';
 import { findClickNavigationPath } from './ClickNavigationPath';
 
 const map: TraversalMapDefinition = {
@@ -17,8 +17,8 @@ describe('findClickNavigationPath', () => {
   it('routes through a safe gap instead of walking straight into collision geometry', () => {
     const path = findClickNavigationPath(
       map,
-      { x: 90, y: 210 },
-      { x: 510, y: 210 },
+      { x: 90, y: 150 },
+      { x: 510, y: 230 },
       { cellSize: 28, clearance: 18 },
     );
 
@@ -26,7 +26,7 @@ describe('findClickNavigationPath', () => {
     expect(
       path.some((point) => point.x > 260 && point.x < 340 && point.y > 185 && point.y < 280),
     ).toBe(true);
-    expect(path.at(-1)).toEqual({ x: 510, y: 210 });
+    expect(path.at(-1)).toEqual({ x: 510, y: 230 });
   });
 
   it('moves a blocked click to the nearest safe destination', () => {
@@ -39,6 +39,24 @@ describe('findClickNavigationPath', () => {
 
     expect(path.length).toBeGreaterThan(0);
     expect(path.at(-1)).not.toEqual({ x: 300, y: 105 });
+  });
+
+  it('keeps clicks within the real room bounds and elliptical floor', () => {
+    const floor: TraversalMapDefinition = {
+      ...map,
+      walkableBounds: { x: 40, y: 100, width: 500, height: 240 },
+      walkableEllipse: { x: 290, y: 220, radiusX: 220, radiusY: 110 },
+      colliders: [],
+    };
+    const path = findClickNavigationPath(floor, { x: 260, y: 260 }, { x: 470, y: 105 });
+    expect(path.length).toBeGreaterThan(0);
+    expect(path.every((point) => isPointInsideWalkableBounds(floor, point, 38))).toBe(true);
+  });
+
+  it('uses a clear exact target even when it shares the start grid cell', () => {
+    expect(findClickNavigationPath(map, { x: 131, y: 210 }, { x: 138, y: 219 })).toEqual([
+      { x: 138, y: 219 },
+    ]);
   });
 
   it('returns no route when the walkable area is fully divided', () => {

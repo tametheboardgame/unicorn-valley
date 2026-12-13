@@ -63,6 +63,8 @@ export interface InteractionTarget {
   label: string;
   actionLabel: string;
   actionKind?: InteractionActionKind;
+  /** Talk targets have physical personal space unless they explicitly allow pass-through. */
+  blocksMovement?: boolean;
   activationMode?: InteractionActivationMode;
   worldAffordance?: boolean;
   position: InteractionPosition;

@@ -5,12 +5,21 @@ import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
+import { GrandFinalRoomScene } from './GrandFinalRoomScene';
+import {
+  createGrandFinalDoorTargets,
+  GRAND_FINAL_ROOM_IDS,
+  GRAND_FINAL_ROOMS,
+  GRAND_FINAL_VILLAGE_DOOR_HIT_AREA,
+  isGrandFinalRoomId,
+  type GrandFinalRoomId,
+} from '../world/GrandFinalRooms';
 import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import { createRacePlate } from '../racing/RaceInterface';
+import { getLumaCompanionMode } from '../story/LumaCompanionState';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
@@ -68,6 +77,8 @@ export const GRAND_FINAL_VENUE_CONTRACT = defineSceneContract({
   teardown: 'scene-lifecycle-scope',
   testTags: ['grand-final-travel', 'continue', 'click-navigation', 'racing'],
 });
+
+export { GrandFinalRoomScene };
 
 const JOURNEY_MS = 9000;
 const REGION_NAMES = ['Starlight Beach', 'Whispering Woods', 'Crystal Brook', 'Rainbow Meadow'];
@@ -142,6 +153,7 @@ export class GrandFinalExpressScene extends Phaser.Scene {
       this,
       loaded.save.profile.name ?? 'You',
       parseUnicornAppearance(loaded.save.profile.appearance),
+      getLumaCompanionMode(loaded.save) === 'following',
     );
     createUiText(this, 640, 44, 'Grand Final Express', {
       color: '#fff2ce',
@@ -296,7 +308,7 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     preloadPaintedUnicornArt(this);
   }
 
-  public create(): void {
+  public create(data: { fromRoom?: GrandFinalRoomId } = {}): void {
     this.leaving = false;
     const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
     if (
@@ -308,8 +320,9 @@ export class GrandFinalVenueScene extends Phaser.Scene {
       return;
     }
     const scope = bindSceneLifecycle(this.events);
-    const map = GRAND_FINAL_VENUE_MAP;
-    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
+    const map = isGrandFinalRoomId(data.fromRoom)
+      ? { ...GRAND_FINAL_VENUE_MAP, playerSpawn: GRAND_FINAL_ROOMS[data.fromRoom].outside }
+      : GRAND_FINAL_VENUE_MAP;
     createGrandFinalVillageArt(this);
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: 'player-unicorn-grand-final-venue',
@@ -328,6 +341,16 @@ export class GrandFinalVenueScene extends Phaser.Scene {
     scope.own(() => audio.leaveScene(AUDIO_KEY));
     getSceneInteractionRegistry(this).replaceOwnerTargets(VENUE_OWNER, [
       ...createGrandFinalVillageTargets(this),
+      ...GRAND_FINAL_ROOM_IDS.flatMap((roomId) =>
+        createGrandFinalDoorTargets(
+          `interaction:grand-final-room:${roomId}`,
+          GRAND_FINAL_ROOMS[roomId].title,
+          'Enter',
+          GRAND_FINAL_ROOMS[roomId].entrance,
+          GRAND_FINAL_VILLAGE_DOOR_HIT_AREA,
+          () => void this.enterRoom(roomId),
+        ),
+      ),
       {
         id: 'interaction:grand-final-return-train',
         label: 'Return Express',
@@ -356,6 +379,23 @@ export class GrandFinalVenueScene extends Phaser.Scene {
 
   public update(time: number): void {
     this.runtime?.update(time);
+  }
+
+  private async enterRoom(roomId: GrandFinalRoomId): Promise<void> {
+    if (this.leaving) return;
+    this.leaving = true;
+    try {
+      await ensureSceneRegistered(this.game, 'GrandFinalRoomScene');
+      if (this.scene.isActive()) this.scene.start('GrandFinalRoomScene', { roomId });
+    } catch {
+      if (this.scene.isActive()) {
+        getWorldFeedbackPresenter(this).showGuidance(
+          'This door could not open. Step back and try again.',
+        );
+      }
+    } finally {
+      this.leaving = false;
+    }
   }
 
   private async startGrandFinal(): Promise<void> {

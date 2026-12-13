@@ -16,7 +16,7 @@ import {
   RACE_RACER_DISPLAY,
 } from './RaceInterface';
 import { getRainbowCupPoints } from './RainbowCupPoints';
-import { createBeachTrophy, createRainbowTrophy, createWoodsTrophy } from './RainbowTrophyArt';
+import { createRegionalCupTrophy } from './RainbowTrophyArt';
 
 const CENTRE = GAME_WIDTH / 2;
 const PLAYER_TEXTURE = 'race-cup-victory-player';
@@ -72,9 +72,7 @@ export function showRaceCupVictory(
     sparkles.fillStyle(colours[index % colours.length], index % 3 ? 0.72 : 1);
     sparkles.fillCircle(x, y, 2 + (index % 4));
   }
-  const drawTrophy =
-    cup === 'beach' ? createBeachTrophy : cup === 'woods' ? createWoodsTrophy : createRainbowTrophy;
-  const trophy = drawTrophy(scene, CENTRE, 241, 1.02);
+  const trophy = createRegionalCupTrophy(scene, cup, CENTRE, 241, 1.02);
   trophy.setName('race-cup-victory-trophy');
   const root = scene.add
     .container(0, 0, [backdrop, sparkles, titleText, subtitle, trophy])

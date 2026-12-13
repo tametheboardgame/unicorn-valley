@@ -1,5 +1,9 @@
 import type { MapPoint, TraversalMapDefinition } from '../world/MapTraversal';
-import { isPointBlocked, isPointInsideWalkableBounds } from '../world/MapTraversal';
+import {
+  getTraversalLimits,
+  isPointBlocked,
+  isPointInsideWalkableBounds,
+} from '../world/MapTraversal';
 
 interface GridCell {
   column: number;
@@ -40,10 +44,7 @@ export function findClickNavigationPath(
 ): MapPoint[] {
   const cellSize = options.cellSize ?? DEFAULT_CELL_SIZE;
   const clearance = options.clearance ?? DEFAULT_CLEARANCE;
-  const minX = map.margin + clearance;
-  const maxX = map.width - map.margin - clearance;
-  const minY = map.margin + clearance;
-  const maxY = map.height - map.margin - clearance;
+  const { minX, maxX, minY, maxY } = getTraversalLimits(map, clearance);
 
   if (minX > maxX || minY > maxY) {
     return [];
@@ -111,8 +112,11 @@ export function findClickNavigationPath(
 
   const startKey = cellKey(startCell);
   const targetKey = cellKey(targetCell);
+  const targetIsWalkable =
+    isPointInsideWalkableBounds(map, requestedTarget, clearance) &&
+    !isPointBlocked(requestedTarget, map.colliders, clearance);
   if (startKey === targetKey) {
-    return [toPoint(targetCell)];
+    return [targetIsWalkable ? requestedTarget : toPoint(targetCell)];
   }
 
   const open: OpenCell[] = [
@@ -161,9 +165,6 @@ export function findClickNavigationPath(
       cellPath.reverse();
 
       const points = cellPath.slice(1).map(toPoint);
-      const targetIsWalkable =
-        isPointInsideWalkableBounds(map, requestedTarget, clearance) &&
-        !isPointBlocked(requestedTarget, map.colliders, clearance);
       if (targetIsWalkable) {
         points.push({ ...requestedTarget });
       }

@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GRAND_FINAL_RACE_ID } from '../../content/r65RaceExpansion';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
+import { getChampionUnicartStyle } from '../economy/ChampionshipVillageShopService';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
@@ -172,6 +173,10 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.crowd = new GrandFinalCrowd(this);
     this.cars = this.add.graphics().setDepth(5).setName('grand-final-vehicles');
     const playerTexture = createUnicornAppearanceTexture(this, 'grand-final-player', appearance);
+    const playerUnicart =
+      session.sideEffectPolicy === 'world' && loaded.status === 'loaded'
+        ? getChampionUnicartStyle(loaded.save)
+        : undefined;
     this.sprites = this.run.racers.map((racer, index) =>
       this.add
         .sprite(300, 530, index === 0 ? playerTexture : ensurePaintedRacerFrames(this, racer.id))
@@ -189,6 +194,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         look.appearance,
         racer.tint,
         look.palette,
+        index === 0 ? playerUnicart : undefined,
       );
       return this.add
         .image(0, 0, key)

@@ -72,6 +72,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
       map.playerSpawn.x,
       map.playerSpawn.y,
       SAVED_PLAYER_TEXTURE_KEY,
+      map,
     );
     this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, this.collisionGroup);

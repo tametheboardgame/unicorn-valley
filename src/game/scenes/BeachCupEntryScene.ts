@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
-import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
@@ -9,7 +8,7 @@ import { chooseTalkLine } from '../population/AmbientResidentRoutine';
 import { BEACH_CUP_HOST } from '../population/R6RaceHubResidents';
 import { createSupportingResidentSprite } from '../population/SupportingResidentArt';
 import { createRaceNameTag } from '../racing/RaceInterface';
-import { createBeachTrophy } from '../racing/RainbowTrophyArt';
+import { createRegionalCupTrophy } from '../racing/RainbowTrophyArt';
 import { worldDepthForY } from '../world/WorldDepth';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
@@ -55,7 +54,6 @@ export class BeachCupEntryScene extends Phaser.Scene {
         { id: 'records-board', ...BEACH_CUP_LAYOUT.board, width: 216, height: 30 },
       ],
     };
-    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
     this.createHubArt();
     saveLocationCheckpoint(getBrowserSaveService(), BEACH_CUP_HUB_LOCATION_ID);
     this.runtime = new WalkableInteriorRuntime(this, {
@@ -121,7 +119,7 @@ export class BeachCupEntryScene extends Phaser.Scene {
     pedestal.fillStyle(0x946c46).fillRoundedRect(plinth.x - 95, plinth.y - 47, 190, 97, 16);
     pedestal.fillStyle(0xdbb479).fillRoundedRect(plinth.x - 88, plinth.y - 45, 176, 85, 14);
     pedestal.fillStyle(0xfbe1ad).fillEllipse(plinth.x, plinth.y - 45, 190, 31);
-    createBeachTrophy(this, plinth.x, plinth.y - 85, 0.86)
+    createRegionalCupTrophy(this, 'beach', plinth.x, plinth.y - 85, 0.86)
       .setDepth(worldDepthForY(front, 0.2))
       .setName('beach-cup-hub:trophy');
     // A fitted plaque identifies the trophy without adding a floating UI label.

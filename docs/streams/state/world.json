@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "VALLEY-WP05T",
-  "workPackagePath": "docs/work-packages/VALLEY-WP05T-PLAYTEST-FIXES.md",
-  "branch": "agent/world-valley-wp05-home",
-  "prNumber": 383,
-  "baseMainSha": "8e996d266a89904ae5791e1a41cd735c7dafbe36",
+  "workPackage": "VALLEY-WP06A",
+  "workPackagePath": "docs/work-packages/VALLEY-WP06A-CHAMPIONSHIP-VILLAGE-INTERIORS.md",
+  "branch": "agent/world-valley-wp06a-championship-village",
+  "prNumber": 385,
+  "baseMainSha": "a7be073ff9d578fbc7d8e18a58a7bf464a42e986",
   "updatedOn": "2026-12-11",
-  "note": "WP00–WP05T playtest acceptance and review are recorded on joined PR #383. Exact-head merge qualification precedes integration and WP06A. Crystalarium C24 Brook Wash confirmation remains a follow-up under issue #355."
+  "note": "David accepted WP06A, including the café purchases and champion Unicart cosmetics. PR #385 is in technical qualification. WP06B Starlight Arcade is the next World preview. WP05/WP05T release evidence remains in checkpoint PR #384."
 }

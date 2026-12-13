@@ -20,6 +20,7 @@ export interface ItemDefinition {
   icon?: string;
   discoveryId?: DiscoveryId;
   questCritical?: boolean;
+  drink?: boolean;
 }
 
 export interface CharacterDefinition {

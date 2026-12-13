@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import type { ItemId } from '../../content/contentTypes';
+import { itemRegistry } from '../../content/registries';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { InputController } from '../input/InputController';
@@ -509,7 +510,7 @@ export class InventoryScene extends Phaser.Scene {
         .setInteractive({ useHandCursor: true })
         .setName(`bag-eat-button:${selected.definition.id}`);
       const eatLabel = this.add
-        .text(1005, 522, `Eat ${presentation.icon}`, {
+        .text(1005, 522, `${selected.definition.drink ? 'Drink' : 'Eat'} ${presentation.icon}`, {
           color: '#5d4369',
           fontFamily: 'system-ui, sans-serif',
           fontSize: '19px',
@@ -898,7 +899,8 @@ export class InventoryScene extends Phaser.Scene {
   private useFood(itemId: ItemId, inventory: InventoryService): void {
     const result = new FoodUseService(inventory).use(itemId);
     if (result.status === 'used') {
-      this.bagFeedback = `${result.itemName} eaten! ⚡ Quick hooves for ${result.boostSecondsRemaining}s.`;
+      const action = itemRegistry.get(itemId).drink ? 'finished' : 'eaten';
+      this.bagFeedback = `${result.itemName} ${action}! ⚡ Quick hooves for ${result.boostSecondsRemaining}s.`;
       if (result.remainingQuantity === 0) {
         this.selectedItemId = null;
       }

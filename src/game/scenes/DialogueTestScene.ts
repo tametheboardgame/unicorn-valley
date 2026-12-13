@@ -63,7 +63,7 @@ export class DialogueTestScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    this.player = new PlayerEntity(this, 330, 360, PLAYER_PLACEHOLDER_TEXTURE_KEY);
+    this.player = new PlayerEntity(this, 330, 360, PLAYER_PLACEHOLDER_TEXTURE_KEY, 'diagnostic');
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
     this.prompt = new InteractionPrompt(this, this.pointerInput);
