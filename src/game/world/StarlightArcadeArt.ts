@@ -19,6 +19,7 @@ import {
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_MAZE_CHART,
+  STARLIGHT_MINI_GOLF_OPEN,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINETS,
 } from './StarlightArcadeMap';
@@ -469,6 +470,14 @@ function drawStairs(scene: Phaser.Scene, floor: ArcadeFloor): void {
     art.lineStyle(11, WALNUT).lineBetween(post, nearY - 26, side * 79, farY - 12);
     art.lineStyle(4, STONE_CAP).lineBetween(post, nearY - 29, side * 79, farY - 15);
     art.fillStyle(GOLD).fillCircle(post, nearY - 28, 8);
+  }
+  if (!downstairs && !STARLIGHT_MINI_GOLF_OPEN) {
+    art.fillStyle(WALNUT).fillRoundedRect(-127, -29, 254, 48, 10);
+    art.fillStyle(STONE_CAP).fillRoundedRect(-121, -24, 242, 37, 7);
+    art.fillStyle(WALNUT).fillCircle(-110, -5, 3).fillCircle(110, -5, 3);
+    label(scene, x, y - 5, 'Mini Golf opening soon', 18, '#533448')
+      .setName('starlight-mini-golf-opening-soon')
+      .setDepth(art.depth + 1);
   }
 }
 

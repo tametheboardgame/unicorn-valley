@@ -7,6 +7,8 @@ depends_on: []
 parallel_safe: false
 human_gate: arcade_preview
 mini_game_platform_impact: new - pier-puck - world-first
+test_impact_stage: reviewed
+test_impact_scope: Downstairs cabinet rules and round receipts, ticket purchases, scenery and movement around the closed staircase
 ---
 
 # Starlight Arcade design and build sequence
@@ -23,14 +25,14 @@ flowchart TD
     Aisle --- West["West · Skill cabinets"]
     Aisle --- East["East · Reel gallery"]
     Aisle --- Lobby["South · Lobby and pier door"]
-    East <-->|"Staircase"| Golf["Upstairs · Mini golf"]
+    East -->|"Closed staircase"| Golf["Mini Golf opening soon"]
 ```
 
 - South. The pier entrance leads into a clear foyer. Tap the threshold to return to the pier.
 - West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze shares its nook with a constellation display and a viewing bench.
 - East. Pier Puck and Tidepool Billiards stand side by side with matching 148 × 226 footprints oriented north–south. Three Starlight Reels cabinets fill the Reel Gallery. Pier Fizz and Moon Snacks flank the broad staircase to mini golf from the north-east. Tap either vending machine to see six treats priced at 3–5 arcade tickets. Enter the two-digit shelf number and press OK on the keypad or keyboard. The selected coil turns and drops the treat into the collection tray, and the ticket debit and Bag item are saved together after the drop. About one in ten valid attempts jams the machine for 15 seconds without charging. The other machine remains available.
 - North. Starling's counter fronts the main walkway. Talk to Starling to claim prizes or ask about the arcade.
-- Upstairs. Holes 1–3 go up the left side through Practice Green, Shell Bend and Tide Gate. Holes 4–6 come down the right through Driftwood Run, Star Bridge and Moonbeam Finish. Every tee has its hole number, and each bay opens onto the central walkway. The staircase returns to the arcade. The course is open for a walkthrough while gameplay is in development.
+- Upstairs. Holes 1–3 go up the left side through Practice Green, Shell Bend and Tide Gate. Holes 4–6 come down the right through Driftwood Run, Star Bridge and Moonbeam Finish. Every tee has its hole number, and each bay opens onto the central walkway. The course layout stays available for development. For the downstairs release, the staircase has a Mini Golf opening soon sign, a solid barrier and no ascent interaction.
 
 All cabinets, benches and barriers have shared traversal geometry for walking, touch navigation and companion following. Approach markers are outside fixtures. Cabinet names and prices are fitted to the machines. Render children at smaller scale with readable name tags and short lines about what they are doing. Every active control must work on a landscape tablet.
 
@@ -96,8 +98,8 @@ For the layout preview, walk past six numbered tees, cups and obstacles from the
 2. David confirmed the revised Pier Puck could be won on 13 December 2026 and requested result screens, new fixtures and the revised Cloud Claw. David accepted that polish on 13 December and requested shorter, wider table housings and working versions of the remaining downstairs games.
 3. Tidepool Billiards (`tidepool-billiards`), Pier Pulse (`pier-pulse`), Lantern Darts (`lantern-darts`) and Moonlight Maze (`moonlight-maze`) are world-first games in the shared catalogue. Each has a paid arcade round, free Just Games practice and a score/replay screen. Review aiming, timing and navigation on the tablet.
 4. David liked the Moonlight Maze and Tidepool Billiards playtests on 13 December. The follow-up makes Pier Pulse approachable at its default settings, and adds numbered stock, dispensing and occasional jams to vending.
-5. Add the playable strokes and scoring to the upstairs courses. Review game pacing and costs with a physical tablet before broader qualification.
+5. David accepted the downstairs games and vending on 13 December and asked to release them with the mini golf staircase closed. After confirming that release, start playable strokes and scoring on a separate Moonbeam Mini Golf branch. Review game pacing and costs with a physical tablet before opening the staircase.
 
-In every slice keep the original Beach route, Grand Final and Express rules. Confirm exit, safe Continue, no duplicate rewards, local-midnight stock change, touch/keyboard parity, and branch-preview save isolation. Review all source/asset licences and the startup/lazy bundle budget before adding dependencies. The package remains draft pending product review and WP06A integration.
+In every slice keep the original Beach route, Grand Final and Express rules. Confirm exit, safe Continue, no duplicate rewards, local-midnight stock change, touch/keyboard parity, and branch-preview save isolation. Review all source/asset licences and the startup/lazy bundle budget before adding dependencies. The downstairs release proceeds through WP06A integration, exact-head qualification and production verification.
 
 Use the same arrow and WASD bindings whenever a cabinet has directional controls. Pearl Pitch aims with A / D or ← / → and pitches with W / ↑. Cloud Claw moves with A / D or ← / → and drops with S / ↓. Starlight Reels uses S / ↓ for its main action. Space and Enter also activate each cabinet's main action. Every game retains a touch route through the whole round.

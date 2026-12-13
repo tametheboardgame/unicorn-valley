@@ -60,7 +60,7 @@ describe('Starlight Arcade', () => {
     }
   });
 
-  it('keeps the staircase reachable from both floors and its well solid', () => {
+  it('blocks the closed staircase while keeping the sign and upstairs layout reachable', () => {
     for (const floor of ['ground', 'upper'] as const) {
       const map = floor === 'ground' ? STARLIGHT_ARCADE_MAP : STARLIGHT_ARCADE_UPPER_MAP;
       const spawn = arcadeLanding(floor);
@@ -68,8 +68,11 @@ describe('Starlight Arcade', () => {
       const well = { x: stairs.x, y: stairs.y + (floor === 'upper' ? 60 : -75) };
       expect(isPointBlocked(spawn, map.colliders, 38)).toBe(false);
       expect(isPointBlocked(well, map.colliders)).toBe(true);
-      expect(findClickNavigationPath(map, spawn, stairs).at(-1)).toEqual(stairs);
-      expect(findClickNavigationPath(map, map.playerSpawn, stairs).at(-1)).toEqual(stairs);
+      const destination = floor === 'ground' ? spawn : stairs;
+      expect(isPointBlocked(stairs, map.colliders)).toBe(floor === 'ground');
+      expect(findClickNavigationPath(map, map.playerSpawn, destination).at(-1)).toEqual(
+        destination,
+      );
     }
     expect(
       STARLIGHT_ARCADE_GAME_BAYS.every((bay) =>
