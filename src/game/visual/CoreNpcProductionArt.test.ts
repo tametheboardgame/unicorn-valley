@@ -1,5 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import type Phaser from 'phaser';
+import { describe, expect, it, vi } from 'vitest';
+import { getBrowserAccessibilitySettingsStore } from '../accessibility/AccessibilitySettings';
 import {
+  addCoreNpcIdleTween,
   CORE_NPC_IDS,
   CORE_NPC_UNICORN_LEG_COUNT,
   CORE_NPC_VISUALS,
@@ -36,5 +39,31 @@ describe('CoreNpcProductionArt', () => {
     expect(new Set(keys).size).toBe(CORE_NPC_IDS.length * 2);
     expect(getCoreNpcTextureKey('nova', 'neutral')).toBe('core-npc-production:nova:neutral');
     expect(getCoreNpcTextureKey('pip', 'happy')).toBe('core-npc-production:pip:happy');
+  });
+
+  it.each([
+    { reducedMotion: true, timeScale: 0 },
+    { reducedMotion: false, timeScale: 1 },
+  ])('starts idle tweens at time scale $timeScale', ({ reducedMotion, timeScale }) => {
+    const settings = vi.spyOn(getBrowserAccessibilitySettingsStore(), 'load').mockReturnValue({
+      reducedMotion,
+      highVisibilityInteractions: false,
+    });
+    const tween = {
+      timeScale: 1,
+      setTimeScale(value: number) {
+        this.timeScale = value;
+        return this;
+      },
+    };
+    const scene = { tweens: { add: () => tween } } as unknown as Phaser.Scene;
+    const sprite = { y: 833 } as Phaser.GameObjects.Sprite;
+
+    try {
+      expect(addCoreNpcIdleTween(scene, sprite, 'pip')).toBe(tween);
+      expect(tween.timeScale).toBe(timeScale);
+    } finally {
+      settings.mockRestore();
+    }
   });
 });
