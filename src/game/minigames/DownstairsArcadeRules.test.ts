@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   LANTERN_DART_BOARD,
+  LANTERN_IDEAL_FORCE,
+  lanternDartAngle,
   lanternDartLanding,
   lanternDartPower,
   scoreLanternDart,
@@ -9,16 +11,11 @@ import {
   advanceMaze,
   createMazeRound,
   mazeClouds,
-  MOONLIGHT_BOARD,
-  MOONLIGHT_CRITTERS,
-  MOONLIGHT_STABLE,
+  MOONLIGHT_LEVELS,
+  MOONLIGHT_FREEZE_TICKS,
+  MOONLIGHT_MAX_SCORE,
 } from './MoonlightMazeRules';
-import {
-  PIER_PULSE_BEAT,
-  PIER_PULSE_MAX_SCORE,
-  PIER_PULSE_PHRASES,
-  pierPulseBeat,
-} from './PierPulseRules';
+import { createPierPulseChart, hitPulseNote, PIER_PULSE_MAX_SCORE } from './PierPulseRules';
 import {
   advanceBilliardRound,
   createBilliardRound,
@@ -54,52 +51,62 @@ describe('Downstairs arcade game rules', () => {
     expect(round.balls[0]).toMatchObject({ x: 165, y: 250, sunk: false });
   });
 
-  it('uses the same visible beat boundaries for the call and response', () => {
-    expect(PIER_PULSE_PHRASES.map((phrase) => phrase.length)).toEqual([3, 4, 5]);
+  it('scores an approaching note only in its matching lane and hit window', () => {
+    const notes = createPierPulseChart(false);
+    expect(notes).toHaveLength(24);
     expect(PIER_PULSE_MAX_SCORE).toBe(12);
-    expect(pierPulseBeat(PIER_PULSE_BEAT - 1, PIER_PULSE_BEAT, 3)).toBe(0);
-    expect(pierPulseBeat(PIER_PULSE_BEAT, PIER_PULSE_BEAT, 3)).toBe(1);
-    expect(pierPulseBeat(2 * PIER_PULSE_BEAT, PIER_PULSE_BEAT, 3)).toBe(2);
+    expect(createPierPulseChart(true)[1].at).toBeGreaterThan(notes[1].at);
+    expect(hitPulseNote(notes, 1, 0, 155)).toBe(false);
+    expect(hitPulseNote(notes, 0, -156, 155)).toBe(false);
+    expect(hitPulseNote(notes, 0, -155, 155)).toBe(true);
+    expect(hitPulseNote(notes, 0, 0, 155)).toBe(false);
+    expect(hitPulseNote(notes, 2, notes[1].at + 155, 155)).toBe(true);
   });
 
-  it('makes stronger darts land higher and applies the visible ring boundaries', () => {
+  it('tests the angle and force independently against the smaller dart bullseye', () => {
     const { x, y, radius, bull } = LANTERN_DART_BOARD;
-    expect(lanternDartPower(0)).toBe(0);
-    expect(lanternDartPower(1200)).toBe(1);
-    expect(lanternDartPower(2400)).toBe(0);
-    expect(lanternDartLanding({ x, y }, 0.55)).toEqual({ x, y });
-    expect(lanternDartLanding({ x, y }, 1).y).toBeLessThan(y);
+    expect(lanternDartAngle(525, 0, false)).toBeCloseTo(0);
+    expect(lanternDartAngle(1050, 0, false)).toBeGreaterThan(0);
+    expect(lanternDartPower(0, 0, false)).toBe(0);
+    expect(lanternDartPower(890, 0, false)).toBe(1);
+    expect(lanternDartLanding(0, LANTERN_IDEAL_FORCE)).toEqual({ x, y });
+    expect(lanternDartLanding(0, 1).y).toBeLessThan(y);
+    expect(lanternDartLanding(0.4, LANTERN_IDEAL_FORCE).x).toBeGreaterThan(x + bull);
+    expect(lanternDartLanding(-0.4, LANTERN_IDEAL_FORCE).y).toBe(y);
     expect(scoreLanternDart({ x: x + bull, y })).toBe(2);
     expect(scoreLanternDart({ x: x + bull + 1, y })).toBe(1);
     expect(scoreLanternDart({ x: x + radius, y })).toBe(1);
     expect(scoreLanternDart({ x: x + radius + 1, y })).toBe(0);
   });
 
-  it('keeps the four critters and patrol paths accessible from the stable', () => {
-    const reachable = new Set<string>();
-    const queue = [MOONLIGHT_STABLE];
-    for (const { x, y } of queue) {
-      const key = `${x}:${y}`;
-      if (reachable.has(key)) continue;
-      reachable.add(key);
-      for (const [dx, dy] of [
-        [1, 0],
-        [0, 1],
-        [-1, 0],
-        [0, -1],
-      ]) {
-        const tile = MOONLIGHT_BOARD[y + dy]?.[x + dx];
-        if (tile && tile !== '#') queue.push({ x: x + dx, y: y + dy });
+  it('keeps all three mazes rectangular and reachable as they get larger', () => {
+    expect(MOONLIGHT_LEVELS.map(({ critters }) => critters.length)).toEqual([4, 5, 6]);
+    expect(MOONLIGHT_MAX_SCORE).toBe(21);
+    for (const level of MOONLIGHT_LEVELS) {
+      expect(new Set(level.board.map((row) => row.length)).size).toBe(1);
+      const reachable = new Set<string>();
+      const queue = [level.stable];
+      for (const { x, y } of queue) {
+        const key = `${x}:${y}`;
+        if (reachable.has(key)) continue;
+        reachable.add(key);
+        for (const [dx, dy] of [
+          [1, 0],
+          [0, 1],
+          [-1, 0],
+          [0, -1],
+        ]) {
+          const tile = level.board[y + dy]?.[x + dx];
+          if (tile && tile !== '#') queue.push({ x: x + dx, y: y + dy });
+        }
       }
-    }
-    expect(MOONLIGHT_CRITTERS).toHaveLength(4);
-    for (const { x, y } of MOONLIGHT_CRITTERS) expect(reachable.has(`${x}:${y}`)).toBe(true);
-    for (let tick = 0; tick < 72; tick++) {
-      for (const { x, y } of mazeClouds(tick)) expect(reachable.has(`${x}:${y}`)).toBe(true);
+      for (const { x, y } of [...level.critters, ...level.pickups, ...level.patrols.flat()]) {
+        expect(reachable.has(`${x}:${y}`), level.name).toBe(true);
+      }
     }
   });
 
-  it('queues a turn at a junction and requires a deliberate return after a cloud bump', () => {
+  it('queues a turn and requires a deliberate return after a cloud bump', () => {
     const round = createMazeRound();
     round.turn = 'right';
     advanceMaze(round);
@@ -107,18 +114,37 @@ describe('Downstairs arcade game rules', () => {
     round.turn = 'down';
     for (let tick = 0; tick < 4; tick++) advanceMaze(round);
     expect(round.player).toEqual({ x: 5, y: 2 });
-    round.collected = new Set(MOONLIGHT_CRITTERS.map((_, index) => index));
+    round.collected = new Set(round.level.critters.map((_, index) => index));
     round.graceTicks = 0;
-    round.tick = 0;
+    round.patrolTick = 0;
     round.player = { x: 6, y: 3 };
     round.turn = 'right';
-    expect(advanceMaze(round)).toBe('bumped');
-    expect(round.player).toEqual(MOONLIGHT_STABLE);
+    expect(advanceMaze(round).outcome).toBe('bumped');
+    expect(round.player).toEqual(round.level.stable);
     expect(round.collected.size).toBe(4);
-    expect(round.home).toBe(false);
     round.turn = 'right';
     advanceMaze(round);
     round.turn = 'left';
-    expect(advanceMaze(round)).toBe('home');
+    expect(advanceMaze(round).outcome).toBe('home');
+  });
+
+  it('applies a shield once and keeps patrols still while a Frost Spark lasts', () => {
+    const shielded = createMazeRound();
+    Object.assign(shielded, { player: { x: 6, y: 3 }, turn: 'right', graceTicks: 0, shield: true });
+    expect(advanceMaze(shielded).outcome).toBe('shielded');
+    expect(shielded.shield).toBe(false);
+    expect(shielded.player).toEqual({ x: 7, y: 3 });
+    const frozen = createMazeRound(MOONLIGHT_LEVELS[2]);
+    const pickup = frozen.level.pickups.find((value) => value.kind === 'freeze');
+    if (!pickup) throw new Error('Missing Frost Spark');
+    frozen.player = { x: pickup.x - 1, y: pickup.y };
+    frozen.turn = 'right';
+    expect(advanceMaze(frozen).power).toBe('freeze');
+    const clouds = mazeClouds(frozen.level, frozen.patrolTick);
+    expect(frozen.freezeTicks).toBe(MOONLIGHT_FREEZE_TICKS);
+    advanceMaze(frozen);
+    expect(mazeClouds(frozen.level, frozen.patrolTick)).toEqual(clouds);
+    frozen.turn = 'left';
+    expect(advanceMaze(frozen).power).toBeUndefined();
   });
 });

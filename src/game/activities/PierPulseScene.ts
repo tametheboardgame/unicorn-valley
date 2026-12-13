@@ -3,97 +3,97 @@ import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import {
-  PIER_PULSE_BEAT,
-  PIER_PULSE_MAX_SCORE,
-  PIER_PULSE_PHRASES,
-  pierPulseBeat,
+  createPierPulseChart,
+  hitPulseNote,
+  PIER_PULSE_LEAD_MS,
+  type PierPulseNote,
 } from '../minigames/PierPulseRules';
 import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
 
 export const PIER_PULSE_CONTRACT = arcadeChallengeContract('PierPulseScene');
 const PADS = [
-  { direction: 'left', mark: '←', key: 'A', base: 0x8b5e9b, bright: 0xe3a5e5 },
-  { direction: 'down', mark: '↓', key: 'S', base: 0x4c7896, bright: 0x8ddce8 },
-  { direction: 'up', mark: '↑', key: 'W', base: 0xa36c7d, bright: 0xf4adac },
-  { direction: 'right', mark: '→', key: 'D', base: 0x517e76, bright: 0xa2e2b4 },
+  { direction: 'left', mark: '←', key: 'A', colour: 0xd897df },
+  { direction: 'down', mark: '↓', key: 'S', colour: 0x82cbd9 },
+  { direction: 'up', mark: '↑', key: 'W', colour: 0xf5a898 },
+  { direction: 'right', mark: '→', key: 'D', colour: 0xa1d6a9 },
 ] as const;
-const PAD_CENTRE = 294;
-const PAD_SPACING = 230;
-const PAD_Y = 388;
+const TOP = 203;
+const HIT_LINE = 474;
+const PAD_Y = 515;
+const LANE_WIDTH = 168;
+const LEFT = 640 - LANE_WIDTH * 1.5;
 
 export class PierPulseScene extends ArcadeChallengeScene {
-  private stage: 'call' | 'waiting' | 'echo' | 'between' = 'waiting';
-  private beatMs = PIER_PULSE_BEAT;
-  private phrase = 0;
-  private elapsed = 0;
-  private sounded = -1;
-  private score = 0;
-  private picked: (number | undefined)[] = [];
+  private elapsed = -PIER_PULSE_LEAD_MS;
+  private notes: PierPulseNote[] = [];
+  private flash = [0, 0, 0, 0];
+  private hits = 0;
+  private streak = 0;
+  private best = 0;
   private art!: Phaser.GameObjects.Graphics;
   private cue!: Phaser.GameObjects.Text;
-  private labels: Phaser.GameObjects.Text[] = [];
+  private tokens: Phaser.GameObjects.Text[] = [];
 
   public constructor() {
     super(PIER_PULSE_CONTRACT.key, {
       id: MINI_GAME_IDS.pierPulse,
       title: 'Pier Pulse',
-      instructions:
-        'Watch the pads light up. Echo the beat by tapping a pad or pressing its arrow or WASD key.',
-      introduction: 'Three short patterns. Each correct pad on its beat earns a point.',
+      instructions: 'Tap a pad or press its arrow or WASD key as the note reaches the gold line.',
+      introduction: 'Follow the incoming notes. Every two hits earn a reward.',
       accent: 0xc384b1,
     });
   }
 
+  private get hitWindow(): number {
+    return this.isPaid ? 155 : 225;
+  }
+
   protected createBoard(): void {
     const frame = this.add.graphics().setName('pier-pulse-board');
-    frame.fillStyle(0x221a37).fillRoundedRect(137, 169, 1006, 398, 42);
-    frame.fillStyle(0x875c87).fillRoundedRect(146, 172, 988, 384, 38);
-    frame.fillStyle(0x45365e).fillRoundedRect(156, 183, 968, 359, 31);
-    frame.fillStyle(0x312744).fillRoundedRect(370, 200, 540, 55, 17);
-    this.art = this.add.graphics().setDepth(1).setName('pier-pulse-lights');
-    this.cue = this.text(640, 227, '', 28).setName('pier-pulse-cue');
-    this.labels = PADS.map(({ mark, key }, index) => {
-      const x = PAD_CENTRE + index * PAD_SPACING;
+    frame.fillStyle(0x261d39).fillRoundedRect(273, 170, 734, 408, 24);
+    frame.fillStyle(0x514063).fillRoundedRect(282, 178, 716, 389, 21);
+    for (const [lane, pad] of PADS.entries()) {
+      const x = LEFT + lane * LANE_WIDTH;
+      frame
+        .fillStyle(lane % 2 ? 0x332b4c : 0x3c3053)
+        .fillRoundedRect(x - 78, TOP - 8, 156, HIT_LINE - TOP + 11, 10);
+      frame.lineStyle(2, pad.colour, 0.45).lineBetween(x - 76, TOP, x - 76, HIT_LINE);
       this.add
-        .rectangle(x, PAD_Y, 180, 176, 0, 0)
+        .rectangle(x, PAD_Y, 150, 74, 0, 0)
         .setDepth(3)
-        .setName(`pier-pulse-pad:${key}`)
+        .setName(`pier-pulse-pad:${pad.key}`)
         .setInteractive({ useHandCursor: true })
-        .on('pointerdown', () => this.playPad(index));
-      this.text(x, PAD_Y + 64, key, 21).setDepth(2);
-      return this.text(x, PAD_Y - 4, mark, 66).setDepth(2);
-    });
+        .on('pointerdown', () => this.playPad(lane));
+      this.text(x, PAD_Y, `${pad.mark}  ${pad.key}`, 32).setDepth(2);
+    }
+    frame.lineStyle(5, 0xffdc91).lineBetween(301, HIT_LINE, 979, HIT_LINE);
+    this.art = this.add.graphics().setDepth(1).setName('pier-pulse-lights');
+    this.cue = this.text(1100, 300, '', 24).setName('pier-pulse-cue');
+    this.tokens = createPierPulseChart(true).map(({ lane }) =>
+      this.text(0, 0, PADS[lane].mark, 31, '#32253d').setDepth(2).setVisible(false),
+    );
   }
 
   protected resetGame(): void {
-    this.stage = 'waiting';
-    this.beatMs = this.isPaid ? PIER_PULSE_BEAT : 900;
-    this.phrase = 0;
-    this.elapsed = 0;
-    this.picked = [];
-    this.score = 0;
-    this.cue.setText('Watch, then echo');
+    this.notes = createPierPulseChart(!this.isPaid);
+    this.elapsed = -PIER_PULSE_LEAD_MS;
+    this.hits = 0;
+    this.streak = 0;
+    this.best = 0;
+    this.flash.fill(0);
+    this.cue.setText('');
     this.paint();
   }
 
   protected startGame(): void {
-    this.beginCall();
+    this.cue.setText('Ready…');
+    this.action.label.setText('Pause');
+    this.status.setText('Hit the matching pad at the gold line.');
+    this.showTally();
   }
 
   protected onAction(): void {
-    if (this.stage === 'waiting') {
-      this.stage = 'echo';
-      this.elapsed = -this.beatMs;
-      this.sounded = -1;
-      this.cue.setText('Get ready…');
-      this.action.label.setText('Pause');
-      this.status.setText('One pad for each beat.');
-    } else if (this.stage === 'between') {
-      this.phrase++;
-      this.beginCall();
-    } else {
-      this.pause();
-    }
+    this.pause();
   }
 
   protected override onDirection(direction: ArcadeDirection): void {
@@ -101,114 +101,82 @@ export class PierPulseScene extends ArcadeChallengeScene {
   }
 
   public update(_time: number, delta: number): void {
-    if (this.phase !== 'playing' || (this.stage !== 'call' && this.stage !== 'echo')) return;
-    this.elapsed += Math.min(delta, 100);
-    const notes = this.notes();
-    if (this.elapsed >= notes.length * this.beatMs) {
-      if (this.stage === 'call') {
-        this.stage = 'waiting';
-        this.cue.setText('Your turn');
-        this.action.label.setText('Start your turn');
-      } else {
-        this.endPhrase();
-      }
-    } else if (this.elapsed >= 0) {
-      const beat = this.beat();
-      if (this.sounded !== beat) {
-        this.sounded = beat;
-        getVerticalSliceAudio().playSfx('ui');
-        this.cue.setText(
-          this.stage === 'call' ? `Watch beat ${beat + 1}` : `Play beat ${beat + 1}`,
-        );
+    if (this.phase !== 'playing') return;
+    const before = this.elapsed;
+    this.elapsed += Math.min(delta, 85);
+    if (before < 0 && this.elapsed >= 0) this.cue.setText('Go!');
+    if (before < 450 && this.elapsed >= 450 && this.cue.text === 'Go!') this.cue.setText('');
+    for (const note of this.notes) {
+      if (note.state === 'waiting' && this.elapsed > note.at + this.hitWindow) {
+        note.state = 'missed';
+        this.streak = 0;
+        this.cue.setText('Miss');
+        this.showTally();
       }
     }
-    this.paint();
-  }
-
-  private beginCall(): void {
-    this.elapsed = 0;
-    this.sounded = -1;
-    this.picked = [];
-    this.stage = 'call';
-    this.cue.setText('Watch the pads');
-    this.status.setText('Remember the order as each pad lights up.');
-    this.action.label.setText('Pause');
-    this.showTally();
-  }
-
-  private playPad(pad: number): void {
-    if (this.phase !== 'playing' || this.stage !== 'echo' || this.elapsed < 0 || pad < 0) return;
-    const beat = this.beat();
-    if (this.picked[beat] !== undefined) return;
-    this.picked[beat] = pad;
-    if (this.notes()[beat] === pad) this.score++;
-    this.showTally();
-    this.paint();
-  }
-
-  private endPhrase(): void {
-    const hits = this.notes().filter((pad, beat) => pad === this.picked[beat]).length;
-    this.stage = 'between';
-    if (this.phrase + 1 === PIER_PULSE_PHRASES.length) {
+    const last = this.notes.at(-1);
+    if (last && this.elapsed > last.at + 550) {
       this.finish(
-        this.score,
-        this.score === PIER_PULSE_MAX_SCORE ? 'Perfect rhythm!' : 'Pier Pulse complete!',
-        `${this.score} of ${PIER_PULSE_MAX_SCORE} beats matched`,
+        Math.floor(this.hits / 2),
+        this.hits === this.notes.length ? 'Perfect rhythm!' : 'Pier Pulse complete!',
+        `${this.hits} of ${this.notes.length} notes hit  ·  Best streak ${this.best}`,
       );
       return;
     }
-    this.cue.setText(`${hits} of ${this.notes().length} beats matched`);
-    this.status.setText('Get ready for the next pattern.');
-    this.action.label.setText('Next pattern');
+    this.paint();
   }
 
-  private notes(): readonly number[] {
-    return PIER_PULSE_PHRASES[this.phrase];
-  }
-
-  private beat(): number {
-    return pierPulseBeat(this.elapsed, this.beatMs, this.notes().length);
+  private playPad(lane: number): void {
+    if (this.phase !== 'playing' || lane < 0 || this.elapsed < -this.hitWindow) return;
+    const hit = hitPulseNote(this.notes, lane, this.elapsed, this.hitWindow);
+    this.flash[lane] = this.elapsed + 190;
+    if (hit) {
+      this.hits++;
+      this.streak++;
+      this.best = Math.max(this.best, this.streak);
+      this.cue.setText('Hit!');
+      getVerticalSliceAudio().playSfx('ui');
+    } else {
+      this.streak = 0;
+      this.cue.setText('Off beat');
+    }
+    this.showTally();
+    this.paint();
   }
 
   private showTally(): void {
-    this.tally.setText(
-      `Pattern ${this.phrase + 1} of ${PIER_PULSE_PHRASES.length}  ·  ${this.score} beats matched`,
-    );
+    this.tally.setText(`${this.hits} of ${this.notes.length} hit  ·  Streak ${this.streak}`);
   }
 
   private paint(): void {
     const art = this.art.clear();
-    const beat = this.beat();
-    const pulse = this.elapsed >= 0 && this.elapsed % this.beatMs < this.beatMs * 0.72;
-    const showing =
-      this.phase === 'playing' && this.stage === 'call' && pulse ? this.notes()[beat] : -1;
-    const chosen =
-      this.phase === 'playing' && this.stage === 'echo' ? this.picked[beat] : undefined;
-    for (const [index, pad] of PADS.entries()) {
-      const x = PAD_CENTRE + index * PAD_SPACING;
-      const lit = index === showing || index === chosen;
-      art.fillStyle(0x28213c).fillRoundedRect(x - 96, PAD_Y - 86, 192, 188, 24);
-      art.fillStyle(lit ? pad.bright : pad.base).fillRoundedRect(x - 88, PAD_Y - 86, 176, 175, 21);
+    for (const [lane, pad] of PADS.entries()) {
+      const x = LEFT + lane * LANE_WIDTH;
+      const approach = this.notes.some(
+        (note) =>
+          note.lane === lane &&
+          note.state === 'waiting' &&
+          Math.abs(note.at - this.elapsed) <= this.hitWindow,
+      );
+      const glow =
+        this.phase === 'playing' &&
+        (approach || (this.flash[lane] !== 0 && this.flash[lane] > this.elapsed));
+      art.fillStyle(glow ? pad.colour : 0x5b496d).fillRoundedRect(x - 74, PAD_Y - 30, 148, 62, 13);
       art
-        .lineStyle(3, lit ? 0xfff2d0 : 0xf0c3aa, lit ? 1 : 0.6)
-        .strokeRoundedRect(x - 82, PAD_Y - 80, 164, 163, 18);
-      this.labels[index].setColor(lit ? '#3f2e55' : '#fff1d7');
+        .lineStyle(3, pad.colour, glow ? 1 : 0.7)
+        .strokeRoundedRect(x - 74, PAD_Y - 30, 148, 62, 13);
     }
-    const notes = this.notes();
-    for (const [index, pad] of notes.entries()) {
-      const picked = this.picked[index];
-      const active = this.stage === 'echo' && this.elapsed >= 0 && index === beat;
-      const fill =
-        picked === undefined
-          ? active && pulse
-            ? 0xffdc92
-            : 0x8d79a9
-          : picked === pad
-            ? 0x9bddbd
-            : 0xe9a0aa;
-      art
-        .fillStyle(fill)
-        .fillCircle(640 + (index - (notes.length - 1) / 2) * 36, 513, active ? 11 : 8);
+    for (const [index, note] of this.notes.entries()) {
+      const time = note.at - this.elapsed;
+      const y = HIT_LINE - (time / PIER_PULSE_LEAD_MS) * (HIT_LINE - TOP);
+      const visible =
+        this.phase !== 'ready' && note.state === 'waiting' && y >= TOP && y <= HIT_LINE + 18;
+      const x = LEFT + note.lane * LANE_WIDTH;
+      this.tokens[index].setVisible(visible);
+      if (!visible) continue;
+      art.fillStyle(PADS[note.lane].colour).fillRoundedRect(x - 38, y - 17, 76, 34, 11);
+      art.lineStyle(2, 0xffefcb, 0.7).strokeRoundedRect(x - 38, y - 17, 76, 34, 11);
+      this.tokens[index].setPosition(x, y);
     }
   }
 }

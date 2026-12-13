@@ -1,9 +1,13 @@
 import type { ItemId } from '../../content/contentTypes';
 import { getDailyArcadePrizes } from '../../content/starlightArcadePrizes';
+import {
+  STARLIGHT_VENDING_STOCK,
+  type StarlightVendingMachine,
+} from '../../content/starlightArcadeVending';
 import { CLAW_TRIES } from '../minigames/CloudClawRules';
 import { LANTERN_MAX_PER_TOSS, LANTERN_TOSSES } from '../minigames/LanternDartsRules';
 import type { MiniGameSession } from '../minigames/MiniGameSession';
-import { MOONLIGHT_CRITTERS, MOONLIGHT_HOME_BONUS } from '../minigames/MoonlightMazeRules';
+import { MOONLIGHT_MAX_SCORE } from '../minigames/MoonlightMazeRules';
 import { PEARLS_PER_ROUND } from '../minigames/PearlPitchRules';
 import { PIER_PUCK_MAX_TICKETS } from '../minigames/PierPuckRules';
 import { PIER_PULSE_MAX_SCORE } from '../minigames/PierPulseRules';
@@ -26,7 +30,7 @@ const MAX_TICKETS: Readonly<Record<CabinetId, number>> = {
   'tidepool-billiards': BILLIARD_TARGETS * BILLIARD_TICKETS_PER_BALL,
   'pier-pulse': PIER_PULSE_MAX_SCORE,
   'lantern-darts': LANTERN_TOSSES * LANTERN_MAX_PER_TOSS,
-  'moonlight-maze': MOONLIGHT_CRITTERS.length + MOONLIGHT_HOME_BONUS,
+  'moonlight-maze': MOONLIGHT_MAX_SCORE,
 };
 
 function isArcadeGame(gameId: string): gameId is CabinetId {
@@ -142,19 +146,41 @@ export class StarlightArcadeService {
     if (!save || save.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return 'retry';
     if (!prize) return 'off-shelf';
     if ((save.inventory.itemQuantities[id] ?? 0) > 0) return 'owned';
+    const result = this.buyWithTickets(save, id, prize.tickets);
+    return result === 'purchased' ? 'redeemed' : result;
+  }
+
+  public buyVending(
+    machine: StarlightVendingMachine,
+    id: ItemId,
+  ): 'purchased' | 'insufficient' | 'off-shelf' | 'retry' {
+    const item = STARLIGHT_VENDING_STOCK[machine]?.find((entry) => entry.id === id);
+    const save = this.read();
+    if (!save || save.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return 'retry';
+    if (!item) return 'off-shelf';
+    return this.buyWithTickets(save, id, item.tickets);
+  }
+
+  private buyWithTickets(
+    save: SaveGame,
+    id: ItemId,
+    cost: number,
+  ): 'purchased' | 'insufficient' | 'retry' {
     const progress = getStarlightArcadeProgress(save);
-    if (progress.tickets < prize.tickets) return 'insufficient';
+    if (progress.tickets < cost) return 'insufficient';
+    const quantity = (save.inventory.itemQuantities[id] ?? 0) + 1;
+    if (!Number.isSafeInteger(quantity)) return 'retry';
     const write = this.saves.saveWithResult({
       ...save,
       activities: {
         ...save.activities,
-        starlightArcade: { ...progress, tickets: progress.tickets - prize.tickets },
+        starlightArcade: { ...progress, tickets: progress.tickets - cost },
       },
       inventory: {
         ...save.inventory,
-        itemQuantities: { ...save.inventory.itemQuantities, [id]: 1 },
+        itemQuantities: { ...save.inventory.itemQuantities, [id]: quantity },
       },
     });
-    return write.status === 'saved' ? 'redeemed' : 'retry';
+    return write.status === 'saved' ? 'purchased' : 'retry';
   }
 }

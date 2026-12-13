@@ -174,6 +174,27 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
     });
   });
 
+  it('sells repeatable treats from the vending machine and applies both changes in one write', () => {
+    const { arcade, read, setWritable } = setup(4, { tickets: 10 });
+    const opening = read();
+    expect(arcade.buyVending('moon-munchies', 'item:pier-fizz')).toBe('off-shelf');
+    expect(read()).toEqual(opening);
+    setWritable(false);
+    expect(arcade.buyVending('pier-fizz', 'item:pier-fizz')).toBe('retry');
+    expect(read()).toEqual(opening);
+    setWritable(true);
+    expect(arcade.buyVending('pier-fizz', 'item:pier-fizz')).toBe('purchased');
+    expect(arcade.buyVending('pier-fizz', 'item:pier-fizz')).toBe('purchased');
+    expect(arcade.buyVending('moon-munchies', 'item:berry-bun')).toBe('purchased');
+    const spent = read();
+    expect(spent.inventory.itemQuantities['item:pier-fizz']).toBe(2);
+    expect(spent.inventory.itemQuantities['item:berry-bun']).toBe(1);
+    expect(getStarlightArcadeProgress(spent).tickets).toBe(0);
+    expect(getShimmerBalanceFromSave(spent)).toBe(4);
+    expect(arcade.buyVending('moon-munchies', 'item:cloud-biscuit')).toBe('insufficient');
+    expect(read()).toEqual(spent);
+  });
+
   it('selects all 300 prizes across 75 days, one per tier and stable within a day', () => {
     const ids = new Set(STARLIGHT_ARCADE_PRIZES.map(({ id }) => id));
     expect(ids.size).toBe(300);

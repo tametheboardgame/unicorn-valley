@@ -255,6 +255,12 @@ export const STARLIGHT_ARCADE_VENDING = [
   },
 ] as const;
 
+export function arcadeVendingApproach(
+  machine: (typeof STARLIGHT_ARCADE_VENDING)[number],
+): MapPoint {
+  return { x: machine.x, y: machine.y + machine.height / 2 + 40 };
+}
+
 export const STARLIGHT_MAZE_CHART = {
   id: 'moonlight-chart',
   x: 400,

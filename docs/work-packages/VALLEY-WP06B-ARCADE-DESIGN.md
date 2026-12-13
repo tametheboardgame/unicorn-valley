@@ -28,7 +28,7 @@ flowchart TD
 
 - South. The pier entrance leads into a clear foyer. Tap the threshold to return to the pier.
 - West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze shares its nook with a constellation display and a viewing bench.
-- East. Pier Puck and Tidepool Billiards stand side by side with matching 148 × 226 footprints oriented north–south. Three Starlight Reels cabinets fill the Reel Gallery. Pier Fizz and Moon Snacks flank the broad staircase to mini golf from the north-east. Both vending machines are scenery.
+- East. Pier Puck and Tidepool Billiards stand side by side with matching 148 × 226 footprints oriented north–south. Three Starlight Reels cabinets fill the Reel Gallery. Pier Fizz and Moon Snacks flank the broad staircase to mini golf from the north-east. Tap either vending machine to buy a treat for 3 or 4 arcade tickets. The item goes into the Bag and the receipt applies the ticket debit and item together.
 - North. Starling's counter fronts the main walkway. Talk to Starling to claim prizes or ask about the arcade.
 - Upstairs. Holes 1–3 go up the left side through Practice Green, Shell Bend and Tide Gate. Holes 4–6 come down the right through Driftwood Run, Star Bridge and Moonbeam Finish. Every tee has its hole number, and each bay opens onto the central walkway. The staircase returns to the arcade. The course is open for a walkthrough while gameplay is in development.
 
@@ -52,7 +52,7 @@ Three grabs per round. Show the machine from the front with a layered pile of tw
 
 ### Rhythm · Pier Pulse
 
-Four labelled pads flash three short phrases of three, four and five notes. Watch a call, then start its reply and hit one pad for each visible beat. Match the pad during its beat to earn one ticket, for up to twelve. A short beat sound reinforces the visual cue. Paid beats last 720 ms and free practice beats last 900 ms. Pause on blur. Chords, sustained notes and input calibration remain candidates after playtesting.
+An original 24-note chart approaches the gold line in four lanes. After a short lead-in, play continuously with the labelled pads or keyboard. Notes get closer together in the second half. The tighter arcade hit window and wider practice window both centre on the gold line. Every two hits earn a ticket in the arcade, and the end screen shows the longest streak.
 
 ### Reels · Starlight Reels
 
@@ -70,11 +70,11 @@ The solo puzzle gives eight shots and three coloured balls, worth two tickets ea
 
 ### Maze · Moonlight Maze
 
-Guide a unicorn round a 17 × 9 maze and bring four cloud critters back to their lit stable within 64 seconds. Swipes, the on-screen arrows and keyboard all queue the next permitted turn. Two clouds follow fixed patrols. Contact returns the player to the stable with the collected critters and costs 3.5 seconds. Each collected critter earns one ticket. Escorting all four home earns two more.
+Advance through Moonflower Paths, Cloudberry Crossings and Midnight Labyrinth in one round. The boards grow from 17 × 9 to 21 × 11, add more patrolling clouds and ask players to rescue four, five and six critters. Each critter earns one ticket and each cleared maze adds two. The Time Star adds eight seconds, the Moon Shield blocks one cloud collision and the Frost Spark freezes patrols for about five seconds. A hit without a shield sends the player back to the stable and costs 3.5 seconds.
 
 ### Darts · Lantern Darts
 
-Throw five soft darts at the lantern board. Drag to aim or steer with arrows or WASD. Tap Toss as the power marker crosses the green band. A weaker throw falls low and a stronger one goes high. The bullseye earns two tickets and the remaining board earns one. A high-contrast crosshair, approach arc and landed darts show the outcome.
+Five soft darts use two timing steps. Tap Set angle to lock the horizontal sweep, then tap Throw to lock the force. Weak throws fall low and strong throws go high. The smaller bullseye earns two tickets and the remaining board earns one. The meter and guide show the locked angle, and the force sweep runs slower in free practice.
 
 ### Upstairs mini golf · Moonbeam Mini Golf
 

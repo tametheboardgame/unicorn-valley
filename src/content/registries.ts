@@ -109,6 +109,7 @@ import type {
 import { assertValidContent } from './validateContent';
 import { CHAMPIONSHIP_VILLAGE_SHOP_ITEMS } from './championshipVillageShops';
 import { STARLIGHT_ARCADE_PRIZES } from './starlightArcadePrizes';
+import { STARLIGHT_VENDING_ITEMS } from './starlightArcadeVending';
 
 const ALL_ITEMS = [
   ...ITEMS,
@@ -130,6 +131,7 @@ const ALL_ITEMS = [
   ...R65_RACE_EXPANSION_ITEMS,
   ...CHAMPIONSHIP_VILLAGE_SHOP_ITEMS,
   ...STARLIGHT_ARCADE_PRIZES,
+  ...STARLIGHT_VENDING_ITEMS,
   ...R65_CROSS_REGION_FOLLOW_UP_ITEMS,
 ] satisfies readonly ItemDefinition[];
 const ALL_CHARACTERS = [
