@@ -1,4 +1,4 @@
-export const PIER_PULSE_CHART = [
+const FOUR_BUTTON_CHART = [
   [0, 0],
   [1, 2],
   [2, 1],
@@ -24,8 +24,20 @@ export const PIER_PULSE_CHART = [
   [19.5, 1],
   [20.5, 2],
 ] as const;
-export const PIER_PULSE_MAX_SCORE = PIER_PULSE_CHART.length / 2;
-export const PIER_PULSE_LEAD_MS = 1850;
+const TWO_BUTTON_PATTERN = [0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0];
+const THREE_BUTTON_PATTERN = [
+  0, 1, 2, 1, 0, 0, 1, 2, 2, 1, 0, 1, 2, 1, 2, 0, 0, 1, 0, 2, 1, 2, 1, 0,
+];
+
+export const PIER_PULSE_BUTTONS = [2, 3, 4] as const;
+export type PierPulseButtons = (typeof PIER_PULSE_BUTTONS)[number];
+export const PIER_PULSE_SPEEDS = {
+  Slow: { beat: 1050, lead: 3000, window: 345 },
+  Normal: { beat: 825, lead: 2425, window: 260 },
+  Fast: { beat: 635, lead: 1875, window: 180 },
+} as const;
+export type PierPulseSpeed = keyof typeof PIER_PULSE_SPEEDS;
+export const PIER_PULSE_MAX_SCORE = FOUR_BUTTON_CHART.length / 2;
 
 export interface PierPulseNote {
   lane: number;
@@ -33,9 +45,16 @@ export interface PierPulseNote {
   state: 'waiting' | 'hit' | 'missed';
 }
 
-export function createPierPulseChart(practice: boolean): PierPulseNote[] {
-  const beat = practice ? 790 : 610;
-  return PIER_PULSE_CHART.map(([offset, lane]) => ({ lane, at: offset * beat, state: 'waiting' }));
+export function createPierPulseChart(
+  buttons: PierPulseButtons,
+  speed: PierPulseSpeed,
+): PierPulseNote[] {
+  const { beat } = PIER_PULSE_SPEEDS[speed];
+  return FOUR_BUTTON_CHART.map(([offset, lane], index) => ({
+    lane: buttons === 4 ? lane : (buttons === 2 ? TWO_BUTTON_PATTERN : THREE_BUTTON_PATTERN)[index],
+    at: (buttons === 4 ? offset : index) * beat,
+    state: 'waiting',
+  }));
 }
 
 export function hitPulseNote(

@@ -3,7 +3,7 @@ import { getDailyArcadePrizes } from '../../content/starlightArcadePrizes';
 import {
   STARLIGHT_VENDING_STOCK,
   type StarlightVendingMachine,
-} from '../../content/starlightArcadeVending';
+} from '../../content/starlightArcadeVendingStock';
 import { CLAW_TRIES } from '../minigames/CloudClawRules';
 import { LANTERN_MAX_PER_TOSS, LANTERN_TOSSES } from '../minigames/LanternDartsRules';
 import type { MiniGameSession } from '../minigames/MiniGameSession';
