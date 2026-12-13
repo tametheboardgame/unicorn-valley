@@ -82,7 +82,12 @@ export interface StarlightArcadeProgress {
   tickets: number;
   rounds?: Partial<
     Record<
-      'pearl-pitch' | 'starlight-reels' | 'cloud-claw' | 'pier-puck',
+      | 'pearl-pitch'
+      | 'starlight-reels'
+      | 'starlight-reels-medium'
+      | 'starlight-reels-hard'
+      | 'cloud-claw'
+      | 'pier-puck',
       { id: number; settled: boolean }
     >
   >;

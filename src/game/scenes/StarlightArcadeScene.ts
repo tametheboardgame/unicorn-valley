@@ -19,6 +19,7 @@ import { createStarlightArcadeArt, createStarlightGolfArt } from '../world/Starl
 import {
   type ArcadeFloor,
   arcadeLanding,
+  PIER_PUCK_CABINET,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_MAP,
@@ -213,11 +214,11 @@ export class StarlightArcadeScene extends Phaser.Scene {
         interactionRadius: 68,
         priority: 24,
         directArea: {
-          width: cabinet.display.width + 8,
-          height: Math.max(166, cabinet.display.height + 29),
-          offsetY: cabinet.display.y - cabinet.approach.y + 4,
+          width: cabinet.id === PIER_PUCK_CABINET.id ? 180 : cabinet.display.width + 8,
+          height: Math.max(166, cabinet.display.height + 37),
+          offsetY: cabinet.display.y - cabinet.approach.y + 10,
         },
-        result: { type: 'callback' as const, activate: () => void this.play(cabinet.id) },
+        result: { type: 'callback' as const, activate: () => void this.play(cabinet) },
       })),
       {
         id: 'interaction:starlight-prize-counter:counter',
@@ -252,12 +253,13 @@ export class StarlightArcadeScene extends Phaser.Scene {
     this.runtime?.update(time);
   }
 
-  private async play(gameId: (typeof STARLIGHT_ARCADE_CABINETS)[number]['id']): Promise<void> {
+  private async play(cabinet: (typeof STARLIGHT_ARCADE_CABINETS)[number]): Promise<void> {
     if (this.launching) return;
     this.launching = true;
     try {
       await launchMiniGame(this, {
-        gameId,
+        gameId: 'gameId' in cabinet ? cabinet.gameId : cabinet.id,
+        variantId: 'variantId' in cabinet ? cabinet.variantId : undefined,
         source: 'world',
         worldContext: { locationId: STARLIGHT_BEACH_LOCATION_ID },
       });

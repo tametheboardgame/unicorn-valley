@@ -1,3 +1,4 @@
+import { REEL_CABINETS } from '../minigames/StarlightReelsRules';
 import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './MapTraversal';
 
 export type ArcadeFloor = 'ground' | 'upper';
@@ -187,17 +188,22 @@ export const PEARL_PITCH_CABINET = {
   display: { x: 759, y: 1096, width: 202, height: 162 },
   approach: { x: 759, y: 1236 },
 } as const;
-export const STARLIGHT_REELS_CABINET = {
-  id: 'starlight-reels',
-  title: 'Starlight Reels',
-  display: { x: 2080, y: 675, width: 202, height: 162 },
-  approach: { x: 2080, y: 815 },
-} as const;
+export const STARLIGHT_REELS_CABINETS = REEL_CABINETS.map((cabinet, index) => {
+  const x = 1960 + 210 * index;
+  return {
+    ...cabinet,
+    gameId: 'starlight-reels',
+    title: `Starlight Reels · ${cabinet.level}`,
+    display: { x, y: 678, width: 202, height: 162 },
+    approach: { x, y: 816 },
+  } as const;
+});
+export const STARLIGHT_REELS_CABINET = STARLIGHT_REELS_CABINETS[0];
 export const PIER_PUCK_CABINET = {
   id: 'pier-puck',
   title: 'Pier Puck',
-  display: { x: 2056, y: 1082, width: 284, height: 114 },
-  approach: { x: 2056, y: 1200 },
+  display: { x: 1974, y: 1120, width: 114, height: 284 },
+  approach: { x: 1974, y: 1324 },
 } as const;
 export const STARLIGHT_PRIZE_COUNTER = {
   id: 'prize-counter',
@@ -213,19 +219,48 @@ export const STARLIGHT_ARCADE_VISITORS = [
     y: 1329,
     line: 'I like watching the pearl go splash when I miss.',
   },
-  { id: 'resident:milo', x: 2265, y: 722, line: 'I saw three matching moons on the reels!' },
+  { id: 'resident:milo', x: 2430, y: 815, line: 'I saw three matching moons on the reels!' },
   {
     id: 'resident:sandy',
-    x: 2320,
-    y: 1059,
+    x: 2428,
+    y: 1166,
     line: 'Try bouncing your puck off the side rail to get around the Harbour Keeper!',
   },
 ] as const;
 export const STARLIGHT_ARCADE_BENCHES = [
   { id: 'skill-seat', x: 354, y: 1306, width: 178, height: 61 },
-  { id: 'reel-seat', x: 2390, y: 784, width: 160, height: 61 },
+  { id: 'maze-seat', x: 410, y: 467, width: 152, height: 59 },
   { id: 'foyer-seat', x: 2260, y: 1490, width: 212, height: 61 },
 ] as const;
+
+export const STARLIGHT_ARCADE_VENDING = [
+  {
+    id: 'pier-fizz',
+    title: 'Pier Fizz',
+    x: 1930,
+    y: 284,
+    width: 112,
+    height: 100,
+    colour: 0x538c9b,
+  },
+  {
+    id: 'moon-munchies',
+    title: 'Moon Snacks',
+    x: 2362,
+    y: 284,
+    width: 112,
+    height: 100,
+    colour: 0xaa6d93,
+  },
+] as const;
+
+export const STARLIGHT_MAZE_CHART = {
+  id: 'moonlight-chart',
+  x: 400,
+  y: 282,
+  width: 152,
+  height: 84,
+} as const;
 
 export const STARLIGHT_ARCADE_GAME_BAYS = [
   { id: 'pier-pulse', name: 'Pier Pulse', kind: 'dance', x: 455, y: 726, width: 194, height: 95 },
@@ -242,8 +277,8 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
     id: 'moonlight-maze',
     name: 'Moonlight Maze',
     kind: 'maze',
-    x: 600,
-    y: 360,
+    x: 710,
+    y: 333,
     width: 206,
     height: 97,
   },
@@ -251,17 +286,17 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
     id: 'tidepool-billiards',
     name: 'Tidepool Billiards',
     kind: 'pool',
-    x: 2260,
-    y: 1240,
-    width: 288,
-    height: 106,
+    x: 2254,
+    y: 1120,
+    width: 106,
+    height: 288,
   },
 ] as const;
 
 export const STARLIGHT_ARCADE_CABINETS = [
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
-  STARLIGHT_REELS_CABINET,
+  ...STARLIGHT_REELS_CABINETS,
   PIER_PUCK_CABINET,
 ] as const;
 
@@ -284,6 +319,8 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
     { id: 'lower-stairwell', x: STARLIGHT_ARCADE_STAIRS.ground.x, y: 267, width: 198, height: 66 },
     ...STARLIGHT_ARCADE_CABINETS.map(({ id, display }) => ({ id, ...display })),
     ...STARLIGHT_ARCADE_BENCHES,
+    ...STARLIGHT_ARCADE_VENDING,
+    STARLIGHT_MAZE_CHART,
     ...STARLIGHT_ARCADE_GAME_BAYS,
     { id: STARLIGHT_PRIZE_COUNTER.id, ...STARLIGHT_PRIZE_COUNTER.display },
   ],

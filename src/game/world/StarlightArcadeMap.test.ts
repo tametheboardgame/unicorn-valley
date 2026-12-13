@@ -15,14 +15,17 @@ import {
   PEARL_PITCH_CABINET,
   PIER_PUCK_CABINET,
   STARLIGHT_ARCADE_BAYS,
+  STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_GAME_BAYS,
   STARLIGHT_ARCADE_MAP,
   STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_ARCADE_UPPER_MAP,
+  STARLIGHT_ARCADE_VENDING,
   STARLIGHT_GOLF_HOLES,
+  STARLIGHT_MAZE_CHART,
   STARLIGHT_PRIZE_COUNTER,
-  STARLIGHT_REELS_CABINET,
+  STARLIGHT_REELS_CABINETS,
 } from './StarlightArcadeMap';
 import { BEACH_ARCADE_DOOR, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
 
@@ -36,14 +39,19 @@ describe('Starlight Arcade', () => {
     const room = STARLIGHT_ARCADE_MAP;
     expect(isPointBlocked(CLOUD_CLAW_CABINET.display, room.colliders)).toBe(true);
     expect(isPointBlocked(PEARL_PITCH_CABINET.display, room.colliders)).toBe(true);
-    expect(isPointBlocked(STARLIGHT_REELS_CABINET.display, room.colliders)).toBe(true);
+    for (const cabinet of STARLIGHT_ARCADE_CABINETS) {
+      expect(isPointBlocked(cabinet.display, room.colliders), cabinet.title).toBe(true);
+      expect(
+        findClickNavigationPath(room, room.playerSpawn, cabinet.approach).at(-1),
+        cabinet.title,
+      ).toEqual(cabinet.approach);
+    }
     expect(isPointBlocked(PIER_PUCK_CABINET.display, room.colliders)).toBe(true);
     expect(isPointBlocked(STARLIGHT_PRIZE_COUNTER.display, room.colliders)).toBe(true);
     for (const target of [
       STARLIGHT_ARCADE_EXIT,
       CLOUD_CLAW_CABINET.approach,
       PEARL_PITCH_CABINET.approach,
-      STARLIGHT_REELS_CABINET.approach,
       PIER_PUCK_CABINET.approach,
       STARLIGHT_PRIZE_COUNTER.approach,
     ]) {
@@ -90,6 +98,22 @@ describe('Starlight Arcade', () => {
           inside,
         );
       }
+    }
+  });
+
+  it('aligns the rotated tables and leaves space at the reels, stairs and maze', () => {
+    const room = STARLIGHT_ARCADE_MAP;
+    const puck = PIER_PUCK_CABINET.display;
+    const pool = STARLIGHT_ARCADE_GAME_BAYS.find(({ id }) => id === 'tidepool-billiards');
+    if (!pool) throw new Error('Missing Tidepool Billiards table');
+    expect(puck.y).toBe(pool.y);
+    expect(puck.height).toBeGreaterThan(puck.width);
+    expect(pool.height).toBeGreaterThan(pool.width);
+    expect(STARLIGHT_REELS_CABINETS.map(({ level }) => level)).toEqual(['Easy', 'Medium', 'Hard']);
+    for (const fixture of [...STARLIGHT_ARCADE_VENDING, STARLIGHT_MAZE_CHART]) {
+      expect(isPointBlocked(fixture, room.colliders)).toBe(true);
+      const approach = { x: fixture.x, y: fixture.y + fixture.height / 2 + 40 };
+      expect(findClickNavigationPath(room, room.playerSpawn, approach).at(-1)).toEqual(approach);
     }
   });
 

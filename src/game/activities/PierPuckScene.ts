@@ -19,6 +19,7 @@ import { bindSceneLifecycle } from '../scenes/SceneLifecycleScope';
 import {
   type ConfirmationButtonPresentation,
   createConfirmationButton,
+  createConfirmationPanel,
 } from '../ui/ConfirmationModalStyle';
 import { createUiText } from '../ui/UiPrimitives';
 
@@ -58,6 +59,7 @@ export class PierPuckScene extends Phaser.Scene {
   private playerScore!: Phaser.GameObjects.Text;
   private keeperScore!: Phaser.GameObjects.Text;
   private serve!: Phaser.GameObjects.Text;
+  private readonly result: Phaser.GameObjects.GameObject[] = [];
   private mallet!: Phaser.GameObjects.Graphics;
   private keeper!: Phaser.GameObjects.Graphics;
   private puck!: Phaser.GameObjects.Graphics;
@@ -90,6 +92,7 @@ export class PierPuckScene extends Phaser.Scene {
       this.input.off('pointerupoutside', this.releasePointer, this);
       this.game.events.off(Phaser.Core.Events.BLUR, this.pause, this);
       this.pointerId = null;
+      this.result.length = 0;
     });
   }
 
@@ -269,6 +272,7 @@ export class PierPuckScene extends Phaser.Scene {
   }
 
   private ready(): void {
+    for (const object of this.result.splice(0)) object.destroy();
     this.state = 'ready';
     this.pointerId = null;
     this.match = createPierPuckMatch(!this.cabinet.isPaid);
@@ -288,17 +292,85 @@ export class PierPuckScene extends Phaser.Scene {
     const saved = this.cabinet.settle(earned);
     this.state = saved ? 'result' : 'save-retry';
     this.pointerId = null;
-    this.serve.setText('');
-    this.action.label.setText(saved ? 'Play again' : 'Save tickets');
-    this.message.setText(
-      saved
-        ? this.match.winner === 'player'
-          ? 'You won the match!'
-          : 'Well played! The Harbour Keeper won this one.'
-        : 'Your tickets could not be saved. Tap Save tickets to try again.',
-    );
-    this.tally.setText(
-      this.cabinet.isPaid && saved ? `${earned} tickets earned` : 'Match complete',
+    for (const object of this.result.splice(0)) object.destroy();
+    const won = this.match.winner === 'player';
+    const accent = won ? 0xd4904f : 0x5d9cb4;
+    const backdrop = this.add
+      .rectangle(CENTRE, 360, 1280, 720, 0x302541)
+      .setInteractive()
+      .setDepth(9);
+    const emblem = this.add.graphics({ x: CENTRE, y: 221 }).setDepth(13);
+    emblem.fillStyle(won ? 0xffdc90 : 0xbfe1e9).fillCircle(0, 0, 40);
+    if (won) {
+      emblem.fillStyle(0xad683e).fillRoundedRect(-14, -19, 28, 24, 8);
+      emblem.lineStyle(4, 0xad683e).strokeCircle(-14, -11, 9).strokeCircle(14, -11, 9);
+      emblem
+        .fillStyle(0xad683e)
+        .fillRoundedRect(-3, 3, 6, 13, 2)
+        .fillRoundedRect(-13, 13, 26, 5, 2);
+    } else {
+      emblem.fillStyle(0x4d6b85).fillCircle(0, 0, 22);
+      emblem.lineStyle(4, 0xffe3b3).strokeCircle(0, 0, 15);
+      emblem.fillStyle(0xffe3b3).fillCircle(0, 0, 5);
+    }
+    const resultText = (y: number, text: string, size: number, name: string) =>
+      this.text(CENTRE, y, text, size).setColor('#4a335d').setName(name).setDepth(14);
+    this.result.push(
+      backdrop,
+      ...createConfirmationPanel(this, {
+        name: 'pier-puck-result',
+        x: CENTRE,
+        y: 360,
+        width: 754,
+        height: 466,
+        depth: 10,
+        accent,
+      }),
+      emblem,
+      resultText(
+        296,
+        won ? 'You won Pier Puck!' : 'The Harbour Keeper wins!',
+        49,
+        'pier-puck-result-title',
+      ),
+      resultText(
+        366,
+        `You  ${this.match.goals.player}  –  ${this.match.goals.keeper}  Harbour Keeper`,
+        32,
+        'pier-puck-result-score',
+      ),
+      resultText(
+        433,
+        !saved
+          ? 'Tickets could not be saved. Try again.'
+          : this.cabinet.isPaid
+            ? `${earned} tickets earned`
+            : 'Practice match complete',
+        23,
+        'pier-puck-result-tally',
+      ),
+      ...createConfirmationButton(this, {
+        name: 'pier-puck-result-action',
+        x: 493,
+        y: 518,
+        width: 244,
+        height: 56,
+        depth: 15,
+        label: saved ? 'Play again' : 'Save tickets',
+        variant: 'primary',
+        onActivate: () => this.activate(),
+      }).objects,
+      ...createConfirmationButton(this, {
+        name: 'pier-puck-result-back',
+        x: 787,
+        y: 518,
+        width: 244,
+        height: 56,
+        depth: 15,
+        label: this.cabinet.isPaid ? 'Back to Arcade' : 'Back to Games',
+        variant: 'secondary',
+        onActivate: () => this.leave(),
+      }).objects,
     );
   }
 

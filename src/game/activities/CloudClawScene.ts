@@ -7,6 +7,7 @@ import {
   CLAW_TRIES,
   type ClawMotion,
   clawGripX,
+  clawSlipChance,
   driveClaw,
   findClawToy,
 } from '../minigames/CloudClawRules';
@@ -52,6 +53,7 @@ export class CloudClawScene extends Phaser.Scene {
   private motion: ClawMotion = { x: START_X, velocity: 0 };
   private jawsClosed = false;
   private heldToy: Phaser.GameObjects.Container | null = null;
+  private grabStatus = '';
   private leverPointer: number | null = null;
   private leverDeflection = 0;
   private controls!: ArcadeKeyboardControls;
@@ -122,17 +124,23 @@ export class CloudClawScene extends Phaser.Scene {
     this.text(CHUTE.x, 540, 'Chute', 18);
 
     this.toys = CLAW_TOYS.map((toy, index) => {
-      const pillow = this.add.graphics();
-      pillow.fillStyle(0x435579, 0.46).fillEllipse(0, 13, 94, 26);
-      pillow.fillStyle(toy.colour).fillEllipse(0, -1, 88, 66);
-      pillow.fillCircle(-24, -26, 17).fillCircle(24, -26, 17);
-      pillow.lineStyle(2, 0xffffff, 0.55).strokeEllipse(0, -4, 72, 43);
-      const mark = this.text(0, -5, toy.symbol, 35).setColor('#443758');
-      return this.add.container(toy.x, toy.y, [pillow, mark]).setName(`cloud-claw-toy:${index}`);
+      const plush = this.add.graphics();
+      plush.fillStyle(toy.colour);
+      if (toy.shape === 'star') {
+        plush.fillTriangle(0, -37, -30, 19, 30, 19).fillTriangle(0, 31, -31, -11, 31, -11);
+        plush.fillCircle(0, 0, 24);
+      } else {
+        plush.fillEllipse(0, 0, 76, 55);
+        if (toy.shape === 'bear') plush.fillCircle(-23, -22, 14).fillCircle(23, -22, 14);
+        else plush.fillEllipse(-14, -25, 16, 42).fillEllipse(14, -25, 16, 42);
+        plush.lineStyle(2, 0xffffff, 0.48).strokeEllipse(0, 0, 57, 34);
+      }
+      const mark = this.text(0, 0, toy.symbol, 26).setColor('#443758');
+      return this.add.container(toy.x, toy.y, [plush, mark]).setName(`cloud-claw-toy:${index}`);
     });
 
     this.hardware = this.add.graphics().setDepth(2);
-    this.claw = this.add.graphics().setDepth(3).setName('cloud-claw-gantry');
+    this.claw = this.add.graphics().setDepth(4).setName('cloud-claw-gantry');
     this.leverArt = this.add.graphics().setDepth(3).setName('cloud-claw-lever-handle');
     board.fillStyle(0x76577d).fillRoundedRect(LEVER.x - 135, LEVER.y - 40, 270, 93, 24);
     board.fillStyle(0x493952).fillRoundedRect(LEVER.x - 101, LEVER.y - 11, 202, 37, 18);
@@ -189,14 +197,20 @@ export class CloudClawScene extends Phaser.Scene {
     this.claw.setPosition(this.motion.x, REST_Y);
     this.jawsClosed = false;
     this.heldToy = null;
+    this.grabStatus = '';
     this.releaseControls();
     this.toys.forEach((object, index) => {
-      object.setPosition(CLAW_TOYS[index].x, CLAW_TOYS[index].y).setVisible(true);
+      const toy = CLAW_TOYS[index];
+      object
+        .setPosition(toy.x, toy.y)
+        .setAngle(toy.turn)
+        .setDepth(index / 10)
+        .setVisible(true);
     });
     const entry = this.cabinet.entry;
     this.tally.setText(this.cabinet.isPaid ? entry.balance : 'Practice round');
     this.action.label.setText(this.cabinet.isPaid ? entry.label : 'Start grabbing');
-    this.status.setText('Three grabs. Let the claw settle before dropping.');
+    this.status.setText('Three grabs. Centre the claw and let it settle for a better grip.');
   }
 
   private moveLever(pointer: Phaser.Input.Pointer): void {
@@ -250,35 +264,51 @@ export class CloudClawScene extends Phaser.Scene {
     this.state = 'grabbing';
     this.releaseControls();
     this.action.label.setText('Grabbing…');
-    const picked = findClawToy(this.claw.x, this.caught);
-    this.moveClaw(this.claw.x, 435, 460, () => {
+    const targets = this.toys.map(({ x }, index) => ({ x, radius: CLAW_TOYS[index].radius }));
+    const picked = findClawToy(this.claw.x, this.caught, targets);
+    const plush = this.toys[picked];
+    const slips =
+      plush && Math.random() < clawSlipChance(this.claw.x, this.motion.velocity, targets[picked]);
+    const reachY = plush ? plush.y - 29 : 441;
+    this.moveClaw(this.claw.x, reachY, 460, () => {
       this.jawsClosed = true;
-      if (picked >= 0) {
-        this.caught.add(picked);
-        this.heldToy = this.toys[picked];
-      }
+      if (plush) this.heldToy = plush.setDepth(3);
       this.moveClaw(this.claw.x, REST_Y, 370, () => {
-        if (picked < 0) {
-          this.status.setText('The claw missed. Line up above the middle of a plush.');
-          this.afterGrab();
+        if (!plush) {
+          this.afterGrab('The claw missed. Aim above the middle of a plush.');
           return;
         }
-        this.moveClaw(CHUTE.x, REST_Y, 440, () => {
-          const plush = this.toys[picked];
-          this.heldToy = null;
-          this.jawsClosed = false;
-          this.tweens.add({
-            targets: plush,
-            y: CHUTE.y,
-            duration: 300,
-            onComplete: () => {
-              plush.setVisible(false);
-              this.status.setText('Plush caught! +2');
-              this.afterGrab();
-            },
-          });
-        });
+        if (slips) {
+          const releaseX = Phaser.Math.Linear(this.claw.x, CHUTE.x, 0.26);
+          this.moveClaw(releaseX, REST_Y, 190, () => this.dropToy(picked, false));
+        } else {
+          this.moveClaw(CHUTE.x, REST_Y, 440, () => this.dropToy(picked, true));
+        }
       });
+    });
+  }
+
+  private dropToy(index: number, inChute: boolean): void {
+    const plush = this.toys[index];
+    this.heldToy = null;
+    this.jawsClosed = false;
+    const landingX = inChute ? CHUTE.x : Phaser.Math.Clamp(this.claw.x + 18, 290, 920);
+    if (!inChute) this.status.setText('It slipped!');
+    this.tweens.add({
+      targets: plush,
+      x: landingX,
+      y: inChute ? CHUTE.y : CLAW_TOYS[index].y,
+      angle: inChute ? 0 : -plush.angle - 12,
+      duration: 340,
+      ease: inChute ? 'Quad.In' : 'Bounce.Out',
+      onComplete: () => {
+        plush.setDepth(index / 10);
+        if (inChute) {
+          this.caught.add(index);
+          plush.setVisible(false);
+        }
+        this.afterGrab(inChute ? 'Plush caught! +2' : 'It slipped back into the pile!');
+      },
     });
   }
 
@@ -286,7 +316,9 @@ export class CloudClawScene extends Phaser.Scene {
     this.tweens.add({ targets: this.claw, x, y, duration, ease: 'Sine.InOut', onComplete });
   }
 
-  private afterGrab(): void {
+  private afterGrab(message: string): void {
+    this.grabStatus = message;
+    this.status.setText(message);
     this.tries++;
     this.jawsClosed = false;
     this.motion = {
@@ -307,7 +339,9 @@ export class CloudClawScene extends Phaser.Scene {
         ? `${score} ${this.cabinet.isPaid ? 'tickets' : 'points'} earned`
         : 'Tickets could not be saved.',
     );
-    this.tally.setText(`Plushies caught: ${this.caught.size} of ${CLAW_TRIES}`);
+    this.tally.setText(
+      `${this.grabStatus}   ·   Plushies caught: ${this.caught.size} of ${CLAW_TRIES}`,
+    );
     this.action.label.setText(saved ? 'Play again' : 'Save tickets');
   }
 
