@@ -219,7 +219,7 @@ export const STARLIGHT_ARCADE_VISITORS = [
     y: 1329,
     line: 'I like watching the pearl go splash when I miss.',
   },
-  { id: 'resident:milo', x: 2430, y: 815, line: 'I saw three matching moons on the reels!' },
+  { id: 'resident:milo', x: 1832, y: 644, line: 'I saw three matching moons on the reels!' },
   {
     id: 'resident:sandy',
     x: 2428,
