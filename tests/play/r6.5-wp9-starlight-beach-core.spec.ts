@@ -1424,10 +1424,8 @@ test.describe('Starlight Arcade touch play', () => {
     );
   }
 
-  test('buys drinks and snacks from the two vending machines with arcade tickets', async ({
-    page,
-  }) => {
-    test.setTimeout(65_000);
+  test('uses both vending keypads and recovers from a jam without charging', async ({ page }) => {
+    test.setTimeout(85_000);
     const scene = 'StarlightArcadeScene';
     const save = createDefaultSave();
     save.profile.name = 'Vending playtest';
@@ -1439,23 +1437,78 @@ test.describe('Starlight Arcade touch play', () => {
     });
     await page.goto('/?diagnostics=1');
     await enterArcadeFromBeach(page);
-    for (const [machine, item, balance] of [
-      [STARLIGHT_ARCADE_VENDING[0], 'item:pier-fizz', 4],
-      [STARLIGHT_ARCADE_VENDING[1], 'item:berry-bun', 0],
-    ] as const) {
+    const stored = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    const feedback = async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === scene)
+        ?.objects.find(({ name }) => name === 'starlight-vending-feedback')?.text;
+    const random = await page.evaluateHandle(() => Math.random);
+    const forceJam = (jam: boolean) =>
+      page.evaluate(
+        ({ random, jam }) => {
+          Math.random = () => (jam ? random() * 0.095 : 0.12 + random() * 0.88);
+        },
+        { random, jam },
+      );
+    const press = (key: string) => touchArcadeControl(page, scene, `starlight-vending-key-${key}`);
+    const open = async (machine: (typeof STARLIGHT_ARCADE_VENDING)[number]) => {
       const approach = arcadeVendingApproach(machine);
       await movePlayer(page, scene, approach.x, approach.y);
       await tapArcadePoint(page, machine);
-      expect((await visibleObject(page, scene, 'starlight-prize-title'))?.text).toBe(machine.title);
-      await touchArcadeControl(page, scene, `starlight-vending-buy:${item}`);
-      const stored = await page.evaluate(
-        (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
-        SAVE_STORAGE_KEY,
+      expect((await visibleObject(page, scene, 'starlight-vending-title'))?.text).toBe(
+        machine.title,
       );
-      expect(stored.inventory.itemQuantities[item]).toBe(1);
-      expect(stored.activities.starlightArcade.tickets).toBe(balance);
-      await touchArcadeControl(page, scene, 'starlight-prize-close');
-    }
+    };
+
+    await open(STARLIGHT_ARCADE_VENDING[0]);
+    await press('9');
+    await press('9');
+    await press('ok');
+    await expect.poll(feedback).toContain('Choose one of the numbers');
+    // Keep Phaser's randomly generated texture keys distinct while forcing each outcome.
+    await forceJam(true);
+    await press('1');
+    await press('1');
+    await press('ok');
+    await expect.poll(feedback).toContain('Dispensing');
+    await expect.poll(feedback).toContain('No tickets spent');
+    expect((await visibleObject(page, scene, 'starlight-vending-display'))?.text).toBe(
+      'OUT OF SERVICE',
+    );
+    await forceJam(false);
+    await press('1');
+    await press('2');
+    await press('ok');
+    const jammed = await stored();
+    expect(jammed.activities.starlightArcade.tickets).toBe(7);
+    expect(jammed.inventory.itemQuantities['item:pier-fizz']).toBeUndefined();
+    await expect.poll(feedback, { timeout: 20_000 }).toContain('Back in service');
+
+    await press('1');
+    await press('3');
+    await press('ok');
+    expect((await stored()).activities.starlightArcade.tickets).toBe(7);
+    await expect.poll(feedback).toBe('Apple Pop added to your Bag.');
+    const drinks = await stored();
+    expect(drinks.inventory.itemQuantities['item:arcade-apple-pop']).toBe(1);
+    expect(drinks.activities.starlightArcade.tickets).toBe(4);
+    await touchArcadeControl(page, scene, 'starlight-vending-close');
+
+    await open(STARLIGHT_ARCADE_VENDING[1]);
+    await page.keyboard.press('2');
+    await page.keyboard.press('2');
+    await page.keyboard.press('Enter');
+    await expect.poll(feedback).toBe('Berry Bun added to your Bag.');
+    const snacks = await stored();
+    expect(snacks.inventory.itemQuantities['item:berry-bun']).toBe(1);
+    expect(snacks.activities.starlightArcade.tickets).toBe(0);
+    await page.keyboard.press('2');
+    await page.keyboard.press('1');
+    await page.keyboard.press('Enter');
+    await expect.poll(feedback).toContain('You need more arcade tickets');
+    expect(await stored()).toEqual(snacks);
+    await touchArcadeControl(page, scene, 'starlight-vending-close');
   });
 
   test('opens all four new downstairs games by touch and pays only once per cabinet', async ({
@@ -1488,6 +1541,21 @@ test.describe('Starlight Arcade touch play', () => {
       await tapArcadePoint(page, cabinet.display);
       const action = async () => (await visibleObject(page, scene, `${id}-action-label`))?.text;
       expect(await action()).toBe('Start · 1 sparkle');
+      if (id === 'pier-pulse') {
+        const activePads = async () =>
+          (await getDiagnosticSnapshot(page)).scenes
+            .find(({ key }) => key === scene)
+            ?.objects.filter(({ name, visible }) => visible && name.startsWith('pier-pulse-pad:'))
+            .map(({ name }) => name.split(':')[1]);
+        expect(await activePads()).toEqual(['A', 'D']);
+        await touchArcadeControl(page, scene, 'pier-pulse-buttons-3');
+        expect(await activePads()).toEqual(['A', 'S', 'D']);
+        await touchArcadeControl(page, scene, 'pier-pulse-buttons-4');
+        expect(await activePads()).toEqual(['A', 'S', 'W', 'D']);
+        await touchArcadeControl(page, scene, 'pier-pulse-speed-fast');
+        expect(await activePads()).toEqual(['A', 'S', 'W', 'D']);
+        await touchArcadeControl(page, scene, 'pier-pulse-speed-slow');
+      }
       expect((await wallet()).inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(sparkles);
       await touchArcadeControl(page, scene, `${id}-action`);
       await expect.poll(action).toBe(firstAction);

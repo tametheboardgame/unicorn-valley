@@ -14,6 +14,7 @@ import {
   EXPLORATION_LOCATION_TITLE_DATA,
 } from '../ui/ExplorationShellConfig';
 import { StarlightPrizeCounter } from '../ui/StarlightPrizeCounter';
+import { StarlightVending } from '../ui/StarlightVending';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { createStarlightArcadeArt, createStarlightGolfArt } from '../world/StarlightArcadeArt';
 import {
@@ -138,6 +139,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
     const arcade = new StarlightArcadeService(saveService);
     createStarlightArcadeArt(this);
     const counter = new StarlightPrizeCounter(this, arcade, refreshTickets);
+    const vending = new StarlightVending(this, arcade, refreshTickets);
     const conversations = getWorldConversationPresenter();
     const visitors = STARLIGHT_ARCADE_VISITORS.map((visitor) => {
       const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === visitor.id);
@@ -177,6 +179,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
       },
     });
     scope.own(() => counter.close());
+    scope.own(() => vending.close());
     scope.own(() => residentLoading.remove());
     const talkToStarling = () =>
       conversations.startChoice(
@@ -241,7 +244,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
             height: machine.height + 10,
             offsetY: machine.y - approach.y,
           },
-          result: { type: 'callback' as const, activate: () => counter.open(machine) },
+          result: { type: 'callback' as const, activate: () => vending.open(machine) },
         };
       }),
       {

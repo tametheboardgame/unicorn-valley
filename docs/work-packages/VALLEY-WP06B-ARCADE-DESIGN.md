@@ -28,7 +28,7 @@ flowchart TD
 
 - South. The pier entrance leads into a clear foyer. Tap the threshold to return to the pier.
 - West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze shares its nook with a constellation display and a viewing bench.
-- East. Pier Puck and Tidepool Billiards stand side by side with matching 148 × 226 footprints oriented north–south. Three Starlight Reels cabinets fill the Reel Gallery. Pier Fizz and Moon Snacks flank the broad staircase to mini golf from the north-east. Tap either vending machine to buy a treat for 3 or 4 arcade tickets. The item goes into the Bag and the receipt applies the ticket debit and item together.
+- East. Pier Puck and Tidepool Billiards stand side by side with matching 148 × 226 footprints oriented north–south. Three Starlight Reels cabinets fill the Reel Gallery. Pier Fizz and Moon Snacks flank the broad staircase to mini golf from the north-east. Tap either vending machine to see six treats priced at 3–5 arcade tickets. Enter the two-digit shelf number and press OK on the keypad or keyboard. The selected coil turns and drops the treat into the collection tray, and the ticket debit and Bag item are saved together after the drop. About one in ten valid attempts jams the machine for 15 seconds without charging. The other machine remains available.
 - North. Starling's counter fronts the main walkway. Talk to Starling to claim prizes or ask about the arcade.
 - Upstairs. Holes 1–3 go up the left side through Practice Green, Shell Bend and Tide Gate. Holes 4–6 come down the right through Driftwood Run, Star Bridge and Moonbeam Finish. Every tee has its hole number, and each bay opens onto the central walkway. The staircase returns to the arcade. The course is open for a walkthrough while gameplay is in development.
 
@@ -52,7 +52,7 @@ Three grabs per round. Show the machine from the front with a layered pile of tw
 
 ### Rhythm · Pier Pulse
 
-An original 24-note chart approaches the gold line in four lanes. After a short lead-in, play continuously with the labelled pads or keyboard. Notes get closer together in the second half. The tighter arcade hit window and wider practice window both centre on the gold line. Every two hits earn a ticket in the arcade, and the end screen shows the longest streak.
+Choose two, three or four buttons and separately choose Slow, Normal or Fast. The default is two buttons at Slow speed in both the arcade and Just Games. The two- and three-button charts use even spacing. The four-button chart introduces some quicker pairs. Each chart has 24 notes and starts with a countdown. Tap a pad or press its key while it lights up near the gold line. Slower speeds give longer to see the notes and a wider hit window. Settings carry through Play again. Every two hits earn a ticket in the arcade, and the end screen shows the longest streak.
 
 ### Reels · Starlight Reels
 
@@ -71,6 +71,8 @@ The solo puzzle gives eight shots and three coloured balls, worth two tickets ea
 ### Maze · Moonlight Maze
 
 Advance through Moonflower Paths, Cloudberry Crossings and Midnight Labyrinth in one round. The boards grow from 17 × 9 to 21 × 11, add more patrolling clouds and ask players to rescue four, five and six critters. Each critter earns one ticket and each cleared maze adds two. The Time Star adds eight seconds, the Moon Shield blocks one cloud collision and the Frost Spark freezes patrols for about five seconds. A hit without a shield sends the player back to the stable and costs 3.5 seconds.
+
+**Later phase.** David liked the current three-level game. After the current Valley Lights section is finished, revisit the same Moonlight Maze game to add more levels, more intricate routes, new obstacles and additional power-up combinations. Plan and playtest that expansion as its own work package.
 
 ### Darts · Lantern Darts
 
@@ -93,7 +95,8 @@ For the layout preview, walk past six numbered tees, cups and obstacles from the
 1. David accepted the arcade layout on 12 December 2026 after reviewing the clear foyer and the six-hole upstairs layout at `2804544`. Keep this as the layout baseline while developing cabinets.
 2. David confirmed the revised Pier Puck could be won on 13 December 2026 and requested result screens, new fixtures and the revised Cloud Claw. David accepted that polish on 13 December and requested shorter, wider table housings and working versions of the remaining downstairs games.
 3. Tidepool Billiards (`tidepool-billiards`), Pier Pulse (`pier-pulse`), Lantern Darts (`lantern-darts`) and Moonlight Maze (`moonlight-maze`) are world-first games in the shared catalogue. Each has a paid arcade round, free Just Games practice and a score/replay screen. Review aiming, timing and navigation on the tablet.
-4. Add the playable strokes and scoring to the upstairs courses. Review game pacing and costs with a physical tablet before broader qualification.
+4. David liked the Moonlight Maze and Tidepool Billiards playtests on 13 December. The follow-up makes Pier Pulse approachable at its default settings, and adds numbered stock, dispensing and occasional jams to vending.
+5. Add the playable strokes and scoring to the upstairs courses. Review game pacing and costs with a physical tablet before broader qualification.
 
 In every slice keep the original Beach route, Grand Final and Express rules. Confirm exit, safe Continue, no duplicate rewards, local-midnight stock change, touch/keyboard parity, and branch-preview save isolation. Review all source/asset licences and the startup/lazy bundle budget before adding dependencies. The package remains draft pending product review and WP06A integration.
 

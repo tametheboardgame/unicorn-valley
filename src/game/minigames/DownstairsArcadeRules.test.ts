@@ -15,7 +15,12 @@ import {
   MOONLIGHT_FREEZE_TICKS,
   MOONLIGHT_MAX_SCORE,
 } from './MoonlightMazeRules';
-import { createPierPulseChart, hitPulseNote, PIER_PULSE_MAX_SCORE } from './PierPulseRules';
+import {
+  createPierPulseChart,
+  hitPulseNote,
+  PIER_PULSE_BUTTONS,
+  PIER_PULSE_MAX_SCORE,
+} from './PierPulseRules';
 import {
   advanceBilliardRound,
   createBilliardRound,
@@ -52,15 +57,31 @@ describe('Downstairs arcade game rules', () => {
   });
 
   it('scores an approaching note only in its matching lane and hit window', () => {
-    const notes = createPierPulseChart(false);
+    const notes = createPierPulseChart(4, 'Normal');
     expect(notes).toHaveLength(24);
     expect(PIER_PULSE_MAX_SCORE).toBe(12);
-    expect(createPierPulseChart(true)[1].at).toBeGreaterThan(notes[1].at);
     expect(hitPulseNote(notes, 1, 0, 155)).toBe(false);
     expect(hitPulseNote(notes, 0, -156, 155)).toBe(false);
     expect(hitPulseNote(notes, 0, -155, 155)).toBe(true);
     expect(hitPulseNote(notes, 0, 0, 155)).toBe(false);
     expect(hitPulseNote(notes, 2, notes[1].at + 155, 155)).toBe(true);
+  });
+
+  it('keeps button count independent from speed and gives the easier charts even spacing', () => {
+    for (const buttons of PIER_PULSE_BUTTONS) {
+      const slow = createPierPulseChart(buttons, 'Slow');
+      const normal = createPierPulseChart(buttons, 'Normal');
+      const fast = createPierPulseChart(buttons, 'Fast');
+      expect(fast.map(({ lane }) => lane)).toEqual(slow.map(({ lane }) => lane));
+      expect(normal.map(({ lane }) => lane)).toEqual(slow.map(({ lane }) => lane));
+      expect(new Set(slow.map(({ lane }) => lane)).size).toBe(buttons);
+      expect(Math.max(...slow.map(({ lane }) => lane))).toBe(buttons - 1);
+      expect(slow.at(-1)?.at).toBeGreaterThan(normal.at(-1)?.at ?? 0);
+      expect(normal.at(-1)?.at).toBeGreaterThan(fast.at(-1)?.at ?? 0);
+      if (buttons < 4) {
+        expect(new Set(slow.slice(1).map((note, index) => note.at - slow[index].at)).size).toBe(1);
+      }
+    }
   });
 
   it('tests the angle and force independently against the smaller dart bullseye', () => {
