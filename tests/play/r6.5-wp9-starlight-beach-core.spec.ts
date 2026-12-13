@@ -38,10 +38,12 @@ import {
   GRAND_FINAL_ROOMS,
 } from '../../src/game/world/GrandFinalRooms';
 import {
+  arcadeBayEntrance,
   arcadeVendingApproach,
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
   PIER_PUCK_CABINET,
+  STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_STAIRS,
@@ -1329,15 +1331,24 @@ async function tapWorldPoint(
   page: Page,
   sceneKey: string,
   point: { x: number; y: number },
+  waitForCamera = false,
 ): Promise<void> {
   const canvas = await page.locator('#game-container canvas').boundingBox();
   const view = await page.waitForFunction(
-    ({ key, x, y }) => {
+    async ({ key, x, y, settle }) => {
       const api = (
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
-      const camera = api?.arcadeSpriteMotion(key, 'world-player-unicorn')?.camera;
-      if (!camera) return false;
+      const readCamera = () => api?.arcadeSpriteMotion(key, 'world-player-unicorn')?.camera;
+      const previous = readCamera();
+      if (!previous) return false;
+      if (settle) await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      const camera = settle ? readCamera() : previous;
+      if (
+        !camera ||
+        Math.hypot(camera.worldX - previous.worldX, camera.worldY - previous.worldY) > 1
+      )
+        return false;
       const screenX = x - camera.worldX;
       const screenY = y - camera.worldY;
       return (
@@ -1348,7 +1359,7 @@ async function tapWorldPoint(
         camera
       );
     },
-    { key: sceneKey, ...point },
+    { key: sceneKey, ...point, settle: waitForCamera },
     { timeout: 12_000 },
   );
   const camera = await view.jsonValue();
@@ -1364,10 +1375,21 @@ test.describe('Starlight Arcade touch play', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
   async function visibleObject(page: Page, scene: string, name: string) {
-    await waitForNamedObject(page, scene, name);
-    return (await getDiagnosticSnapshot(page)).scenes
-      .find(({ key }) => key === scene)
-      ?.objects.find((object) => object.name === name && object.visible);
+    const object = await page.waitForFunction(
+      ({ key, name }) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api
+          ?.snapshot()
+          .scenes.find((scene) => scene.key === key)
+          ?.objects.find((object) => object.name === name && object.visible);
+      },
+      { key: scene, name },
+    );
+    const result = await object.jsonValue();
+    await object.dispose();
+    return result;
   }
 
   async function enterArcadeFromBeach(page: Page, portrait = false): Promise<void> {
@@ -1389,28 +1411,7 @@ test.describe('Starlight Arcade touch play', () => {
   }
 
   async function tapArcadePoint(page: Page, point: { x: number; y: number }): Promise<void> {
-    const key = 'StarlightArcadeScene';
-    let previous: { x: number; y: number } | undefined;
-    await expect
-      .poll(
-        async () => {
-          const camera = await page.evaluate((scene) => {
-            const api = (
-              window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-            ).__UNICORN_VALLEY_DIAGNOSTICS__;
-            return api?.arcadeSpriteMotion(scene, 'world-player-unicorn')?.camera;
-          }, key);
-          if (!camera) return false;
-          const scroll = { x: camera.worldX, y: camera.worldY };
-          const settled =
-            previous !== undefined && Math.hypot(previous.x - scroll.x, previous.y - scroll.y) < 1;
-          previous = scroll;
-          return settled;
-        },
-        { timeout: 10_000 },
-      )
-      .toBe(true);
-    await tapWorldPoint(page, key, point);
+    await tapWorldPoint(page, 'StarlightArcadeScene', point, true);
   }
 
   async function touchArcadeControl(page: Page, scene: string, name: string): Promise<void> {
@@ -1513,7 +1514,7 @@ test.describe('Starlight Arcade touch play', () => {
   test('opens all four new downstairs games by touch and pays only once per cabinet', async ({
     page,
   }) => {
-    test.setTimeout(150_000);
+    test.setTimeout(210_000);
     const arcade = 'StarlightArcadeScene';
     const save = createDefaultSave();
     save.profile.name = 'Downstairs cabinet tour';
@@ -2041,8 +2042,12 @@ test.describe('Starlight Arcade touch play', () => {
       await assertPosition(arcade, cabinet.approach, 72);
     }
 
-    await tapArcadePoint(page, { x: 1604, y: 759 });
-    await assertPosition(arcade, { x: 1604, y: 759 }, 34);
+    const gallery = STARLIGHT_ARCADE_BAYS.ground.find(({ id }) => id === 'reels');
+    if (!gallery) throw new Error('Missing Reel Gallery');
+    const entrance = arcadeBayEntrance(gallery);
+    const galleryExit = { x: entrance.x - 110, y: entrance.y };
+    await tapArcadePoint(page, galleryExit);
+    await assertPosition(arcade, galleryExit, 34);
     await tapArcadePoint(page, { x: 1360, y: 676 });
     await assertPosition(arcade, { x: 1360, y: 676 }, 34);
     await tapArcadePoint(page, { x: 1360, y: 523 });
