@@ -373,8 +373,8 @@ function drawGameBays(scene: Phaser.Scene): void {
       art.lineStyle(3, hockey ? 0x7c7898 : 0x90ae92, 0.86);
       art.lineBetween(-halfW + 15, 0, halfW - 15, 0).strokeCircle(0, 0, 25);
       if (hockey) {
-        art.fillStyle(0xc76282).fillCircle(14, 80, 12);
-        art.fillStyle(0x536ea2).fillCircle(-12, -80, 12);
+        art.fillStyle(0xc76282).fillCircle(18, 61, 13);
+        art.fillStyle(0x536ea2).fillCircle(-15, -60, 13);
         art.fillStyle(INK).fillCircle(9, -25, 7);
         for (const end of [-halfH + 14, halfH - 17]) {
           art.fillStyle(INK).fillRoundedRect(-19, end - 5, 38, 10, 4);
@@ -387,14 +387,14 @@ function drawGameBays(scene: Phaser.Scene): void {
             .fillCircle(halfW - 17, pocketY, 9);
         }
         for (const [ballX, ballY, colour] of [
-          [-8, 50, 0xffe6b4],
-          [2, -46, 0xde8b93],
-          [11, -63, 0x9ba6e0],
-          [-7, -63, 0xddba72],
+          [-12, 41, 0xffe6b4],
+          [3, -32, 0xde8b93],
+          [13, -50, 0x9ba6e0],
+          [-7, -50, 0xddba72],
         ]) {
           art.fillStyle(colour).fillCircle(ballX, ballY, 7);
         }
-        art.lineStyle(4, 0xd6a36e).lineBetween(-30, 83, -10, -8);
+        art.lineStyle(4, 0xd6a36e).lineBetween(-31, 68, -12, -8);
       }
     } else if (kind === 'dance') {
       art.fillStyle(0x4b4a73).fillRoundedRect(-halfW + 14, -halfH + 12, width - 28, height - 25, 9);
@@ -432,14 +432,7 @@ function drawGameBays(scene: Phaser.Scene): void {
     const signWidth = kind === 'hockey' || kind === 'pool' ? 176 : width - 12;
     drawSignFace(art, 0, halfH + 12, signWidth, 44);
     label(scene, x, y + halfH + 4, name, 17, '#462e3b');
-    label(
-      scene,
-      x,
-      y + halfH + 21,
-      kind === 'hockey' ? `${ARCADE_ROUND_PRICE} sparkle` : 'Coming soon',
-      13,
-      '#623f4f',
-    );
+    label(scene, x, y + halfH + 21, `${ARCADE_ROUND_PRICE} sparkle`, 13, '#623f4f');
   }
 }
 

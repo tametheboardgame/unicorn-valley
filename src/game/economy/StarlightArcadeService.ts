@@ -1,10 +1,14 @@
 import type { ItemId } from '../../content/contentTypes';
 import { getDailyArcadePrizes } from '../../content/starlightArcadePrizes';
 import { CLAW_TRIES } from '../minigames/CloudClawRules';
+import { LANTERN_MAX_PER_TOSS, LANTERN_TOSSES } from '../minigames/LanternDartsRules';
 import type { MiniGameSession } from '../minigames/MiniGameSession';
+import { MOONLIGHT_CRITTERS, MOONLIGHT_HOME_BONUS } from '../minigames/MoonlightMazeRules';
 import { PEARLS_PER_ROUND } from '../minigames/PearlPitchRules';
 import { PIER_PUCK_MAX_TICKETS } from '../minigames/PierPuckRules';
+import { PIER_PULSE_MAX_SCORE } from '../minigames/PierPulseRules';
 import { getReelCabinet, MAX_REEL_SCORE } from '../minigames/StarlightReelsRules';
+import { BILLIARD_TARGETS, BILLIARD_TICKETS_PER_BALL } from '../minigames/TidepoolBilliardsRules';
 import type { SaveService } from '../save/SaveService';
 import type { SaveGame, StarlightArcadeProgress } from '../save/saveSchema';
 import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
@@ -19,6 +23,10 @@ const MAX_TICKETS: Readonly<Record<CabinetId, number>> = {
   'starlight-reels-hard': MAX_REEL_SCORE,
   'cloud-claw': CLAW_TRIES * 2,
   'pier-puck': PIER_PUCK_MAX_TICKETS,
+  'tidepool-billiards': BILLIARD_TARGETS * BILLIARD_TICKETS_PER_BALL,
+  'pier-pulse': PIER_PULSE_MAX_SCORE,
+  'lantern-darts': LANTERN_TOSSES * LANTERN_MAX_PER_TOSS,
+  'moonlight-maze': MOONLIGHT_CRITTERS.length + MOONLIGHT_HOME_BONUS,
 };
 
 function isArcadeGame(gameId: string): gameId is CabinetId {

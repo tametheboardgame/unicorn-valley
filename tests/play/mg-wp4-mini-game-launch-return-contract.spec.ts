@@ -78,6 +78,30 @@ const JUST_GAMES_LAUNCH_RETURN_CASES: readonly JustGamesLaunchReturnCase[] = [
     secondCataloguePage: true,
   },
   {
+    gameId: 'tidepool-billiards',
+    sceneKey: 'TidepoolBilliardsScene',
+    readyObjectName: 'tidepool-billiards-board',
+    secondCataloguePage: true,
+  },
+  {
+    gameId: 'pier-pulse',
+    sceneKey: 'PierPulseScene',
+    readyObjectName: 'pier-pulse-board',
+    secondCataloguePage: true,
+  },
+  {
+    gameId: 'lantern-darts',
+    sceneKey: 'LanternDartsScene',
+    readyObjectName: 'lantern-darts-board',
+    secondCataloguePage: true,
+  },
+  {
+    gameId: 'moonlight-maze',
+    sceneKey: 'MoonlightMazeScene',
+    readyObjectName: 'moonlight-maze-board',
+    secondCataloguePage: true,
+  },
+  {
     gameId: 'crystalarium',
     variantId: 'resonance-patterns',
     sceneKey: 'CrystalariumActivityScene',

@@ -199,11 +199,12 @@ export const STARLIGHT_REELS_CABINETS = REEL_CABINETS.map((cabinet, index) => {
   } as const;
 });
 export const STARLIGHT_REELS_CABINET = STARLIGHT_REELS_CABINETS[0];
+const ARCADE_TABLE_SIZE = { width: 148, height: 226 };
 export const PIER_PUCK_CABINET = {
   id: 'pier-puck',
   title: 'Pier Puck',
-  display: { x: 1974, y: 1120, width: 114, height: 284 },
-  approach: { x: 1974, y: 1324 },
+  display: { x: 1974, y: 1120, ...ARCADE_TABLE_SIZE },
+  approach: { x: 1974, y: 1295 },
 } as const;
 export const STARLIGHT_PRIZE_COUNTER = {
   id: 'prize-counter',
@@ -263,18 +264,29 @@ export const STARLIGHT_MAZE_CHART = {
 } as const;
 
 export const STARLIGHT_ARCADE_GAME_BAYS = [
-  { id: 'pier-pulse', name: 'Pier Pulse', kind: 'dance', x: 455, y: 726, width: 194, height: 95 },
+  {
+    id: 'pier-pulse',
+    name: 'Pier Pulse',
+    kind: 'dance',
+    x: 455,
+    y: 696,
+    width: 194,
+    height: 95,
+    approachY: 801,
+  },
   {
     id: 'lantern-darts',
+    approachY: 801,
     name: 'Lantern Darts',
     kind: 'darts',
     x: 751,
-    y: 726,
+    y: 696,
     width: 164,
     height: 82,
   },
   {
     id: 'moonlight-maze',
+    approachY: 438,
     name: 'Moonlight Maze',
     kind: 'maze',
     x: 710,
@@ -288,8 +300,8 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
     kind: 'pool',
     x: 2254,
     y: 1120,
-    width: 106,
-    height: 288,
+    ...ARCADE_TABLE_SIZE,
+    approachY: 1295,
   },
 ] as const;
 
@@ -298,6 +310,12 @@ export const STARLIGHT_ARCADE_CABINETS = [
   PEARL_PITCH_CABINET,
   ...STARLIGHT_REELS_CABINETS,
   PIER_PUCK_CABINET,
+  ...STARLIGHT_ARCADE_GAME_BAYS.map(({ id, name, x, y, width, height, approachY }) => ({
+    id,
+    title: name,
+    display: { x, y, width, height },
+    approach: { x, y: approachY },
+  })),
 ] as const;
 
 const OUTER_WALLS: CollisionRectangle[] = [
@@ -321,7 +339,6 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
     ...STARLIGHT_ARCADE_BENCHES,
     ...STARLIGHT_ARCADE_VENDING,
     STARLIGHT_MAZE_CHART,
-    ...STARLIGHT_ARCADE_GAME_BAYS,
     { id: STARLIGHT_PRIZE_COUNTER.id, ...STARLIGHT_PRIZE_COUNTER.display },
   ],
 };
