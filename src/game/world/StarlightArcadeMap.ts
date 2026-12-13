@@ -170,6 +170,8 @@ export const STARLIGHT_ARCADE_STAIRS = {
   upper: { x: CENTRE, y: 1490 },
 } as const satisfies Record<ArcadeFloor, MapPoint>;
 
+export const STARLIGHT_MINI_GOLF_OPEN = false;
+
 export function arcadeLanding(floor: ArcadeFloor): MapPoint {
   const stairs = STARLIGHT_ARCADE_STAIRS[floor];
   return { x: stairs.x, y: stairs.y + (floor === 'upper' ? -104 : 82) };
@@ -340,7 +342,21 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
     { id: 'west-counter-wall', x: CENTRE - 200, y: 284, width: 55, height: 186 },
     { id: 'east-counter-wall', x: CENTRE + 200, y: 284, width: 55, height: 186 },
     ...STARLIGHT_ARCADE_BAYS.ground.flatMap(arcadeBayWalls),
-    { id: 'lower-stairwell', x: STARLIGHT_ARCADE_STAIRS.ground.x, y: 267, width: 198, height: 66 },
+    STARLIGHT_MINI_GOLF_OPEN
+      ? {
+          id: 'lower-stairwell',
+          x: STARLIGHT_ARCADE_STAIRS.ground.x,
+          y: 267,
+          width: 198,
+          height: 66,
+        }
+      : {
+          id: 'closed-golf-stairs',
+          x: STARLIGHT_ARCADE_STAIRS.ground.x,
+          y: 296,
+          width: 228,
+          height: 126,
+        },
     ...STARLIGHT_ARCADE_CABINETS.map(({ id, display }) => ({ id, ...display })),
     ...STARLIGHT_ARCADE_BENCHES,
     ...STARLIGHT_ARCADE_VENDING,

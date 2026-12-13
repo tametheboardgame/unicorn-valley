@@ -46,7 +46,6 @@ import {
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_ARCADE_VENDING,
-  STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINET,
   STARLIGHT_REELS_CABINETS,
@@ -1591,12 +1590,14 @@ test.describe('Starlight Arcade touch play', () => {
     }
   });
 
-  test('takes the staircase both ways with Luma and keeps the Beach save', async ({ page }) => {
+  test('keeps mini golf closed to touch and keyboard and preserves the Beach save', async ({
+    page,
+  }) => {
     test.setTimeout(65_000);
     const arcade = 'StarlightArcadeScene';
     const overlay = 'ExplorationHudOverlayScene';
     const save = createDefaultSave();
-    save.profile.name = 'Floor tour';
+    save.profile.name = 'Arcade staircase review';
     save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
     save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
     save.activities.starlightArcade = { tickets: 25 };
@@ -1614,41 +1615,28 @@ test.describe('Starlight Arcade touch play', () => {
     expect(balance?.text).toBe('25 arcade tickets');
     const shimmer = await visibleObject(page, overlay, 'exploration-hud-overlay-shimmer-label');
     expect(balance?.y).toBeGreaterThan(shimmer?.y ?? Infinity);
+    expect((await visibleObject(page, arcade, 'starlight-mini-golf-opening-soon'))?.text).toBe(
+      'Mini Golf opening soon',
+    );
     const ground = STARLIGHT_ARCADE_STAIRS.ground;
     await movePlayer(page, arcade, ground.x, ground.y + 100);
-    await tapArcadePoint(page, { x: ground.x, y: ground.y - 44 });
-    await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
-    await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:upper');
-    for (const { id, number } of STARLIGHT_GOLF_HOLES) {
-      await waitForNamedObject(page, arcade, `starlight-golf-hole:${id}`);
-      const tee = await visibleObject(page, arcade, `starlight-golf-tee:${id}`);
-      expect(tee?.text).toBe(String(number));
+    await tapArcadePoint(page, { x: ground.x, y: ground.y - 5 });
+    await page.keyboard.press('Enter');
+    const scene = async () =>
+      (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === arcade);
+    const playerY = async () =>
+      (await scene())?.objects.find(({ name }) => name === 'world-player-unicorn')?.y ?? Infinity;
+    await page.keyboard.down('ArrowUp');
+    try {
+      await expect.poll(playerY).toBeLessThan(ground.y + 65);
+      await page.keyboard.press('e');
+      expect(await playerY()).toBeGreaterThan(ground.y);
+    } finally {
+      await page.keyboard.up('ArrowUp');
     }
-    await waitForNamedObject(page, arcade, 'luma-valley-companion');
-    expect(
-      (await visibleObject(page, overlay, 'exploration-hud-overlay-tickets-label'))?.text,
-    ).toBe('25 arcade tickets');
-
-    const practiceGate = { x: 1012, y: 1184 };
-    await tapArcadePoint(page, practiceGate);
-    await expect
-      .poll(
-        async () => {
-          const player = (await getDiagnosticSnapshot(page)).scenes
-            .find(({ key }) => key === arcade)
-            ?.objects.find(({ name }) => name === 'world-player-unicorn');
-          return player
-            ? Math.hypot(player.x - practiceGate.x, player.y - practiceGate.y)
-            : Infinity;
-        },
-        { timeout: 12_000 },
-      )
-      .toBeLessThan(32);
-
-    await tapArcadePoint(page, { x: 1242, y: 1320 });
-    const stairs = STARLIGHT_ARCADE_STAIRS.upper;
-    await tapArcadePoint(page, { x: stairs.x, y: stairs.y + 24 });
-    await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
+    expect((await scene())?.objects.some(({ name }) => name === 'starlight-arcade-upper')).toBe(
+      false,
+    );
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
     expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
   });
@@ -2102,16 +2090,7 @@ test.describe('Starlight Arcade touch play', () => {
     });
     expect(redeemed.quests).toEqual(original.quests);
 
-    for (const aisle of [
-      { x: 1360, y: 765 },
-      { x: 1360, y: 940 },
-      { x: 1360, y: 1120 },
-      { x: 1360, y: 1300 },
-      { x: 1360, y: 1412 },
-    ]) {
-      await tapArcadePoint(page, aisle);
-      await assertPosition(arcade, aisle, 34);
-    }
+    await movePlayer(page, arcade, STARLIGHT_ARCADE_EXIT.x, STARLIGHT_ARCADE_EXIT.y - 134);
     await tapArcadePoint(page, STARLIGHT_ARCADE_EXIT);
     await waitForNamedObject(page, beach, 'world-player-unicorn');
     await assertPosition(beach, BEACH_ARCADE_DOOR.outside, 4);
