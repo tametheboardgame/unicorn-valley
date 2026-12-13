@@ -2,14 +2,27 @@ import type { TablePoint } from './ArcadeTablePhysics';
 
 export const LANTERN_TOSSES = 5;
 export const LANTERN_MAX_PER_TOSS = 2;
-export const LANTERN_DART_BOARD = { x: 476, y: 364, radius: 176, bull: 49 } as const;
+export const LANTERN_DART_BOARD = { x: 476, y: 364, radius: 176, bull: 27 } as const;
+export const LANTERN_IDEAL_FORCE = 0.57;
+export const LANTERN_MAX_ANGLE = 0.57;
 
-export function lanternDartPower(elapsed: number): number {
-  return 1 - Math.abs((elapsed % 2400) / 1200 - 1);
+function sweep(elapsed: number, period: number): number {
+  return 1 - Math.abs(((elapsed % period) / period) * 2 - 1);
 }
 
-export function lanternDartLanding(aim: TablePoint, power: number): TablePoint {
-  return { x: aim.x, y: aim.y + (0.55 - power) * 260 };
+export function lanternDartAngle(elapsed: number, toss: number, practice: boolean): number {
+  return (sweep(elapsed + toss * 340, practice ? 2850 : 2100) * 2 - 1) * LANTERN_MAX_ANGLE;
+}
+
+export function lanternDartPower(elapsed: number, toss: number, practice: boolean): number {
+  return sweep(elapsed + toss * 273, practice ? 2600 : 1780);
+}
+
+export function lanternDartLanding(angle: number, power: number): TablePoint {
+  return {
+    x: LANTERN_DART_BOARD.x + Math.tan(angle) * 314,
+    y: LANTERN_DART_BOARD.y + (LANTERN_IDEAL_FORCE - power) * 390,
+  };
 }
 
 export function scoreLanternDart(landing: TablePoint): number {

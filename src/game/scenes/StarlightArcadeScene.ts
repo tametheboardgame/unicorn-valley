@@ -19,11 +19,13 @@ import { createStarlightArcadeArt, createStarlightGolfArt } from '../world/Starl
 import {
   type ArcadeFloor,
   arcadeLanding,
+  arcadeVendingApproach,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_MAP,
   STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_ARCADE_UPPER_MAP,
+  STARLIGHT_ARCADE_VENDING,
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_PRIZE_COUNTER,
 } from '../world/StarlightArcadeMap';
@@ -223,6 +225,25 @@ export class StarlightArcadeScene extends Phaser.Scene {
         },
         result: { type: 'callback' as const, activate: () => void this.play(cabinet) },
       })),
+      ...STARLIGHT_ARCADE_VENDING.map((machine) => {
+        const approach = arcadeVendingApproach(machine);
+        return {
+          id: `interaction:starlight-vending:${machine.id}`,
+          label: machine.title,
+          actionLabel: 'Browse',
+          actionKind: 'buy' as const,
+          position: approach,
+          approachPosition: approach,
+          interactionRadius: 66,
+          priority: 23,
+          directArea: {
+            width: machine.width + 8,
+            height: machine.height + 10,
+            offsetY: machine.y - approach.y,
+          },
+          result: { type: 'callback' as const, activate: () => counter.open(machine) },
+        };
+      }),
       {
         id: 'interaction:starlight-prize-counter:counter',
         label: STARLING.name,
