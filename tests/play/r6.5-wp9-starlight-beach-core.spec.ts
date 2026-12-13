@@ -46,6 +46,7 @@ import {
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINET,
+  STARLIGHT_REELS_CABINETS,
 } from '../../src/game/world/StarlightArcadeMap';
 import {
   BEACH_ARCADE_DOOR,
@@ -1590,18 +1591,26 @@ test.describe('Starlight Arcade touch play', () => {
     expect(await readSave()).toEqual(paid);
     await tap(870, 523);
     await expect
-      .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text, {
+      .poll(async () => (await visibleObject(page, game, 'pier-puck-result-action-label'))?.text, {
         timeout: 15_000,
       })
       .toBe('Play again');
-    expect((await visibleObject(page, game, 'pier-puck-keeper-score'))?.text).toBe('3 / 3');
+    expect((await visibleObject(page, game, 'pier-puck-result-title'))?.text).toBe(
+      'The Harbour Keeper wins!',
+    );
+    expect((await visibleObject(page, game, 'pier-puck-result-score'))?.text).toBe(
+      'You  0  –  3  Harbour Keeper',
+    );
+    expect((await visibleObject(page, game, 'pier-puck-result-tally'))?.text).toBe(
+      '0 tickets earned',
+    );
     const settled = await readSave();
     expect(settled.activities.starlightArcade.rounds['pier-puck']).toEqual({
       id: 1,
       settled: true,
     });
     expect(settled.activities.starlightArcade.tickets).toBe(0);
-    await tap(1122, 59);
+    await tap(787, 518);
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
   });
 
@@ -1758,14 +1767,20 @@ test.describe('Starlight Arcade touch play', () => {
       await touchscreen.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await touchscreen.detach();
     }
-    await touchControl(claw, 'cloud-claw-action');
-    await expect.poll(() => sceneText(claw, 'cloud-claw-tally')).toContain('Plushies caught: 1');
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < 3; attempt++) {
       await expect.poll(() => sceneText(claw, 'cloud-claw-action-label')).toBe('Drop claw');
       await touchControl(claw, 'cloud-claw-action');
       await expect.poll(() => sceneText(claw, 'cloud-claw-action-label')).not.toBe('Grabbing…');
     }
-    await expect.poll(() => sceneText(claw, 'cloud-claw-status')).toBe('2 tickets earned');
+    const plushies = (await sceneText(claw, 'cloud-claw-tally'))?.match(
+      /Plushies caught: (\d) of 3/,
+    );
+    expect(plushies).not.toBeNull();
+    const clawTickets = Number(plushies?.[1]) * 2;
+    expect(await sceneText(claw, 'cloud-claw-status')).toBe(`${clawTickets} tickets earned`);
+    expect(JSON.parse((await readSave()) ?? '{}').activities.starlightArcade.tickets).toBe(
+      tickets + clawTickets,
+    );
     await touchControl(claw, 'cloud-claw-back');
     await assertPosition(arcade, CLOUD_CLAW_CABINET.approach, 72);
     for (const aisle of [
@@ -1818,7 +1833,7 @@ test.describe('Starlight Arcade touch play', () => {
     const matched = rows.filter(([first, second, third]) => first === second && second === third);
     const afterReels = JSON.parse((await readSave()) ?? '{}');
     const total = afterReels.activities.starlightArcade.tickets;
-    expect(total).toBe(tickets + 2 + matched.length * 2);
+    expect(total).toBe(tickets + clawTickets + matched.length * 2);
     expect(await reelY()).toBe(363);
     expect(total).toBeGreaterThanOrEqual(3);
     expect(afterReels.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
@@ -1830,6 +1845,20 @@ test.describe('Starlight Arcade touch play', () => {
     expect(JSON.parse((await readSave()) ?? '{}')).toEqual(afterReels);
     await touchControl(reels, 'starlight-reels-back');
     await assertPosition(arcade, STARLIGHT_REELS_CABINET.approach, 72);
+    for (const cabinet of STARLIGHT_REELS_CABINETS.slice(1)) {
+      await tapArcadePoint(page, cabinet.display);
+      await expect.poll(() => sceneText(reels, 'starlight-reels-title')).toBe(cabinet.title);
+      await expect
+        .poll(() => sceneText(reels, 'starlight-reels-action-label'))
+        .toBe('Start · 1 sparkle');
+      await touchControl(reels, 'starlight-reels-action');
+      await expect
+        .poll(() => sceneText(reels, 'starlight-reels-tally'))
+        .toBe('You need 1 sparkle to play.');
+      expect(JSON.parse((await readSave()) ?? '{}')).toEqual(afterReels);
+      await touchControl(reels, 'starlight-reels-back');
+      await assertPosition(arcade, cabinet.approach, 72);
+    }
 
     await tapArcadePoint(page, { x: 1604, y: 759 });
     await assertPosition(arcade, { x: 1604, y: 759 }, 34);

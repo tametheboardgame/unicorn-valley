@@ -7,6 +7,7 @@ import {
   RIDER_TRAIL_EVENTS,
 } from '../../content/r65RaceExpansion';
 import type { SceneKey } from '../scenes/SceneManifest';
+import { REEL_CABINETS } from './StarlightReelsRules';
 
 export const MINI_GAME_IDS = {
   rainbowRunRacing: 'rainbow-run-racing',
@@ -216,7 +217,11 @@ export const MINI_GAME_CATALOGUE = [
     description: 'Stop three reels to match symbols across the rows.',
     group: 'other',
     order: 76,
-    variants: [],
+    variants: REEL_CABINETS.map(({ variantId, level }) => ({
+      id: variantId,
+      title: level,
+      justGamesVisible: true,
+    })),
     justGames: { visible: true, availability: 'always' },
     world: { placement: 'placed' },
     sandbox: { sideEffects: 'none' },

@@ -5,6 +5,7 @@ import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
 import {
+  getReelCabinet,
   matchingReelRows,
   REEL_COUNT,
   REEL_SYMBOLS,
@@ -42,6 +43,7 @@ const ROW_HEIGHT = 87;
 export class StarlightReelsScene extends Phaser.Scene {
   private session!: MiniGameSession;
   private cabinet!: ArcadeCabinetRound;
+  private difficulty = getReelCabinet();
   private reels: ReelCell[][] = [];
   private stopped: (readonly number[])[] = [];
   private elapsed = 0;
@@ -63,6 +65,7 @@ export class StarlightReelsScene extends Phaser.Scene {
     }
     this.session = session;
     this.cabinet = new ArcadeCabinetRound(session);
+    this.difficulty = getReelCabinet(session.variantId);
     this.createCabinet();
     this.ready();
     new ArcadeKeyboardControls(this, {
@@ -83,9 +86,11 @@ export class StarlightReelsScene extends Phaser.Scene {
     const art = this.add.graphics();
     art.fillStyle(0x9b6d97).fillRoundedRect(157, 152, 966, 425, 60);
     art.fillStyle(0xffd28f).fillRoundedRect(173, 165, 934, 396, 52);
-    art.fillStyle(0x614977).fillRoundedRect(185, 178, 910, 368, 45);
+    art.fillStyle(this.difficulty.colour).fillRoundedRect(185, 178, 910, 368, 45);
     art.fillStyle(0x49385c).fillRoundedRect(218, 208, 844, 298, 34);
-    this.text(640, 59, 'Starlight Reels', 45);
+    this.text(640, 59, `Starlight Reels · ${this.difficulty.level}`, 45).setName(
+      'starlight-reels-title',
+    );
     this.text(640, 109, 'Tap Stop or press ↓ / S to match three across a row.', 24);
 
     this.reels = Array.from({ length: REEL_COUNT }, (_, index) => {
@@ -159,7 +164,7 @@ export class StarlightReelsScene extends Phaser.Scene {
         return;
       }
       case 'spinning':
-        this.stopped.push(reelWindow(this.elapsed, this.stopped.length));
+        this.stopped.push(reelWindow(this.elapsed, this.stopped.length, this.difficulty.stepMs));
         this.paintReels();
         if (this.stopped.length === REEL_COUNT) this.finish();
         else this.showStopAction();
@@ -187,7 +192,7 @@ export class StarlightReelsScene extends Phaser.Scene {
       const frozen = this.stopped[index];
       const frame = frozen
         ? { symbols: [null, ...frozen, null], offset: 0 }
-        : reelFrame(this.elapsed, index);
+        : reelFrame(this.elapsed, index, this.difficulty.stepMs);
       cells.forEach(({ mark, name }, slot) => {
         const symbol = frame.symbols[slot];
         const y = ROW_TOP + (slot - 1 - frame.offset) * ROW_HEIGHT + 41;

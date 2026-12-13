@@ -27,8 +27,8 @@ flowchart TD
 ```
 
 - South. The pier entrance leads into a clear foyer. Tap the threshold to return to the pier.
-- West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze has a small nook of its own.
-- East. Table Games has separate spaces around Pier Puck and Tidepool Billiards. The Reel Gallery has its own bay and seating. A broad staircase with handrails leads to mini golf from the north-east.
+- West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze shares its nook with a constellation display and a viewing bench.
+- East. Pier Puck and Tidepool Billiards stand side by side with their long axes running north–south. Three Starlight Reels cabinets fill the Reel Gallery. Pier Fizz and Moon Snacks flank the broad staircase to mini golf from the north-east. Both vending machines are scenery.
 - North. Starling's counter fronts the main walkway. Talk to Starling to claim prizes or ask about the arcade.
 - Upstairs. Holes 1–3 go up the left side through Practice Green, Shell Bend and Tide Gate. Holes 4–6 come down the right through Driftwood Run, Star Bridge and Moonbeam Finish. Every tee has its hole number, and each bay opens onto the central walkway. The staircase returns to the arcade. The course is open for a walkthrough while gameplay is in development.
 
@@ -48,7 +48,7 @@ Render the floor and low walls to cached textures. Keep wall depth tied to the s
 
 ### Claw machine · Cloud Claw
 
-Three grabs per round. Show the machine from the front with the five plushies on a shelf. Pull the on-screen lever to drive the gantry left or right, or hold the arrow keys. The claw has a little inertia and leans while moving, so stopping above a small plush matters. The Drop button lowers the real jaw, which closes, lifts and carries a caught plush to the chute. A grab must be inside that toy's narrow horizontal capture area. Test a miss, a clean catch and a released lever on a tablet. Direct taps on the window are for looking at the toys.
+Three grabs per round. Show the machine from the front with a layered pile of twelve plushies in different shapes and angles. Pull the on-screen lever to drive the gantry left or right, or hold the arrow keys. The claw has a little inertia and leans while moving, so stopping above a small plush matters. The claw grabs the closest reachable plush. A centred, still grab has a 45% chance of slipping. An off-centre or moving grab raises that chance, up to 82%. When the grip slips, the toy falls back into the pile and can be grabbed again. Only a delivery into the chute scores. Test a miss, a slip, a clean catch and a released lever on a tablet. Direct taps on the window are for looking at the toys.
 
 ### Rhythm · Pier Pulse
 
@@ -56,11 +56,11 @@ Four hooves or lanes. Watch a short original call-and-response pattern, then ans
 
 ### Reels · Starlight Reels
 
-Show three symbols vertically on each of three reels. Press Stop for each reel. Each of the three horizontal rows scores two tickets when its three symbols match, for up to six tickets. Highlight exactly the rows that won. Show the three row rule before charging. Scroll the symbol strips vertically through the three-row window. Each reel locks the nearest visible step at the stop and settles on the ruled grid. Retain clear, generous timing and visible symbols for touch players. Winnings are tickets and the fixed cost stays visible.
+Show three symbols vertically on each of three reels. Press Stop for each reel. Each of the three horizontal rows scores two tickets when its three symbols match, for up to six tickets. Highlight exactly the rows that won. Show the three row rule before charging. Label the cabinets Easy, Medium and Hard and increase the reel speed at each step. Each cabinet has its own paid round receipt. An existing Starlight Reels receipt belongs to Easy. Scroll the symbol strips vertically through the three-row window. Each reel locks the nearest visible step at the stop and settles on the ruled grid. Retain clear, generous timing and visible symbols for touch players. Winnings are tickets and the fixed cost stays visible.
 
 ### Table hockey · Pier Puck
 
-Drag the pink mallet or steer it with WASD or the arrow keys. Both control methods use the same speed cap and stay in the player's half. Face the Harbour Keeper in a race to three goals. The player has a larger mallet, a wider goal to aim for and a longer pause before each serve. Each paid match costs one sparkle and awards two tickets per goal scored. Practice in Just Games is free, with a slower keeper and no ticket payout. Pause between shots or leave and reopen an unfinished match on the same receipt.
+Drag the pink mallet or steer it with WASD or the arrow keys. Both control methods use the same speed cap and stay in the player's half. Face the Harbour Keeper in a race to three goals. The player has a larger mallet, a wider goal to aim for and a longer pause before each serve. Each paid match costs one sparkle and awards two tickets per goal scored. Practice in Just Games is free, with a slower keeper and no ticket payout. Pause between shots or leave and reopen an unfinished match on the same receipt. After the third goal, show a dedicated win or loss screen with the final score, paid ticket award and buttons to play again or return.
 
 Simulate puck drag, rail rebounds and mallet impacts at 120 Hz. Check the puck's swept crossing against the goal mouth and its radius. After a goal, serve towards the player who conceded it. Serve again if the puck stalls without awarding a goal. The keeper reacts at fixed intervals and moves more slowly than the player. The simulation is independent of Phaser rendering. Review the mallet speed, bank shots and keeper difficulty on a tablet before reusing the table primitives for Tidepool Billiards.
 
@@ -91,7 +91,7 @@ For the layout preview, walk past six numbered tees, cups and obstacles from the
 ## Implementation and reviews
 
 1. David accepted the arcade layout on 12 December 2026 after reviewing the clear foyer and the six-hole upstairs layout at `2804544`. Keep this as the layout baseline while developing cabinets.
-2. Preview Pier Puck first and test the fixed-step table code against fast shots, rebounds and touch control. Use the same primitives for Tidepool Billiards where they fit, and add ball-to-ball collisions and pocket capture for that game. Consider Phaser's Matter integration if the table tests expose a gap in the small domain simulation.
+2. David confirmed the revised Pier Puck could be won on 13 December 2026 and requested result screens, new fixtures and the revised Cloud Claw. Review those changes on a tablet. Test the fixed-step table code against fast shots, rebounds and touch control. Use the same primitives for Tidepool Billiards where they fit, and add ball-to-ball collisions and pocket capture for that game. Consider Phaser's Matter integration if the table tests expose a gap in the small domain simulation.
 3. Add Pier Pulse, Lantern Darts and Moonlight Maze through the existing catalogue and test them individually with paid Adventure and free practice. Time and touch controls should remain readable without sound.
 4. Add the playable strokes and scoring to the upstairs courses. Review game pacing and costs with a physical tablet before broader qualification.
 

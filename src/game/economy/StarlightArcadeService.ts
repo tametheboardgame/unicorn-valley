@@ -4,7 +4,7 @@ import { CLAW_TRIES } from '../minigames/CloudClawRules';
 import type { MiniGameSession } from '../minigames/MiniGameSession';
 import { PEARLS_PER_ROUND } from '../minigames/PearlPitchRules';
 import { PIER_PUCK_MAX_TICKETS } from '../minigames/PierPuckRules';
-import { MAX_REEL_SCORE } from '../minigames/StarlightReelsRules';
+import { getReelCabinet, MAX_REEL_SCORE } from '../minigames/StarlightReelsRules';
 import type { SaveService } from '../save/SaveService';
 import type { SaveGame, StarlightArcadeProgress } from '../save/saveSchema';
 import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
@@ -12,9 +12,11 @@ import { applyShimmerSpendToSave, getShimmerBalanceFromSave } from './ShimmerEco
 
 type CabinetId = keyof NonNullable<StarlightArcadeProgress['rounds']>;
 export const ARCADE_ROUND_PRICE = 1;
-const MAX_TICKETS = {
+const MAX_TICKETS: Readonly<Record<CabinetId, number>> = {
   'pearl-pitch': PEARLS_PER_ROUND * 2,
   'starlight-reels': MAX_REEL_SCORE,
+  'starlight-reels-medium': MAX_REEL_SCORE,
+  'starlight-reels-hard': MAX_REEL_SCORE,
   'cloud-claw': CLAW_TRIES * 2,
   'pier-puck': PIER_PUCK_MAX_TICKETS,
 };
@@ -36,7 +38,9 @@ export function getArcadeCabinet(session: MiniGameSession): CabinetId | null {
     !isArcadeGame(session.gameId)
   )
     return null;
-  return session.gameId;
+  return session.gameId === 'starlight-reels'
+    ? getReelCabinet(session.variantId).id
+    : session.gameId;
 }
 
 export class StarlightArcadeService {

@@ -4,13 +4,20 @@ import {
   CLAW_RAIL,
   CLAW_TOYS,
   clawGripX,
+  clawSlipChance,
   driveClaw,
   findClawToy,
 } from '../minigames/CloudClawRules';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { createMiniGameSession } from '../minigames/MiniGameSession';
 import { PEARL_RING_RADIUS, pearlRingX, scorePearlPitch } from '../minigames/PearlPitchRules';
-import { matchingReelRows, reelFrame, reelWindow } from '../minigames/StarlightReelsRules';
+import {
+  getReelCabinet,
+  matchingReelRows,
+  REEL_CABINETS,
+  reelFrame,
+  reelWindow,
+} from '../minigames/StarlightReelsRules';
 import { createDefaultSave } from '../save/createDefaultSave';
 import type { SaveRepository } from '../save/SaveRepository';
 import { SaveService } from '../save/SaveService';
@@ -105,11 +112,55 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
     ).toEqual([0, 1, 2]);
   });
 
-  it('grabs the nearest uncaught plush only inside its capture radius', () => {
+  it('makes the harder reel cabinets cycle faster and retains the visible stop window', () => {
+    const speeds = REEL_CABINETS.map(({ stepMs }) => stepMs);
+    expect(speeds[0]).toBeGreaterThan(speeds[1]);
+    expect(speeds[1]).toBeGreaterThan(speeds[2]);
+    for (const stepMs of speeds) {
+      expect(reelWindow(stepMs, 0, stepMs)).toEqual([0, 1, 3]);
+      expect(reelFrame(stepMs / 4, 0, stepMs).offset).toBeCloseTo(0.25);
+    }
+  });
+
+  it('tracks separate reel receipts and resumes a pre-existing easy round', () => {
+    const { arcade, read } = setup(2, {
+      tickets: 3,
+      rounds: { 'starlight-reels': { id: 8, settled: false } },
+    });
+    const medium = { ...reels, variantId: 'medium' };
+    const hard = { ...reels, variantId: 'hard' };
+    expect(arcade.getEntry(reels)?.resume).toBe(true);
+    expect(arcade.start(reels)).toBe(8);
+    expect(arcade.start(medium)).toBe(1);
+    expect(arcade.start(hard)).toBe(1);
+    expect(arcade.start(hard)).toBe(1);
+    expect(arcade.award(medium, 8, 2)).toBe('retry');
+    expect(arcade.award(medium, 1, 2)).toBe('saved');
+    expect(arcade.award(medium, 1, 2)).toBe('already-saved');
+    expect(arcade.getEntry(hard)?.resume).toBe(true);
+    expect(arcade.getEntry(reels)?.balance).toBe(0);
+    expect(getStarlightArcadeProgress(read())).toMatchObject({
+      tickets: 5,
+      rounds: { [getReelCabinet('medium').id]: { id: 1, settled: true } },
+    });
+  });
+
+  it('grabs the nearest uncaught plush inside its capture radius', () => {
+    const toys = [
+      { x: 100, radius: 19 },
+      { x: 123, radius: 19 },
+    ];
+    expect(findClawToy(116, new Set(), toys)).toBe(1);
+    expect(findClawToy(116, new Set([1]), toys)).toBe(0);
+    expect(findClawToy(81, new Set(), toys)).toBe(0);
+    expect(findClawToy(80, new Set(), toys)).toBe(-1);
+  });
+
+  it('makes a centred still grip the strongest and leaves a real chance of slipping', () => {
     const toy = CLAW_TOYS[0];
-    expect(findClawToy(toy.x + toy.radius, new Set())).toBe(0);
-    expect(findClawToy(toy.x + toy.radius + 1, new Set())).toBe(-1);
-    expect(findClawToy(toy.x, new Set([0]))).toBe(-1);
+    expect(clawSlipChance(toy.x, 0, toy)).toBeCloseTo(0.45);
+    expect(clawSlipChance(toy.x + toy.radius, 0, toy)).toBeCloseTo(0.7);
+    expect(clawSlipChance(toy.x - toy.radius, -420, toy)).toBeCloseTo(0.82);
   });
 
   it('drives and brakes the claw and keeps the trolley on the rail', () => {

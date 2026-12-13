@@ -16,9 +16,11 @@ import {
   STARLIGHT_ARCADE_MAP,
   STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_ARCADE_UPPER_MAP,
+  STARLIGHT_ARCADE_VENDING,
   STARLIGHT_GOLF_HOLES,
+  STARLIGHT_MAZE_CHART,
   STARLIGHT_PRIZE_COUNTER,
-  STARLIGHT_REELS_CABINET,
+  STARLIGHT_REELS_CABINETS,
 } from './StarlightArcadeMap';
 import { worldDepthForY } from './WorldDepth';
 
@@ -36,7 +38,9 @@ export function createStarlightArcadeArt(scene: Phaser.Scene): void {
   }
   drawCabinet(scene);
   drawClawCabinet(scene);
-  drawReelsCabinet(scene);
+  for (const cabinet of STARLIGHT_REELS_CABINETS) drawReelsCabinet(scene, cabinet);
+  drawVendingMachines(scene);
+  drawMazeChart(scene);
   drawPrizeCounter(scene);
   drawGameBays(scene);
   drawStairs(scene, 'ground');
@@ -176,12 +180,15 @@ function drawCabinet(scene: Phaser.Scene): void {
   drawPricePlate(scene, art, x, y);
 }
 
-function drawReelsCabinet(scene: Phaser.Scene): void {
-  const { x, y } = STARLIGHT_REELS_CABINET.display;
-  const art = scene.add.graphics({ x, y }).setName('starlight-cabinet:starlight-reels').setDepth(1);
+function drawReelsCabinet(
+  scene: Phaser.Scene,
+  cabinet: (typeof STARLIGHT_REELS_CABINETS)[number],
+): void {
+  const { x, y } = cabinet.display;
+  const art = scene.add.graphics({ x, y }).setName(`starlight-cabinet:${cabinet.id}`).setDepth(1);
   art.fillStyle(0x563d55, 0.29).fillEllipse(0, 74, 226, 38);
   art.fillStyle(INK).fillRoundedRect(-101, -95, 202, 174, 17);
-  art.fillStyle(0x825d8a).fillRoundedRect(-92, -88, 184, 153, 13);
+  art.fillStyle(cabinet.colour).fillRoundedRect(-92, -88, 184, 153, 13);
   art.fillStyle(GOLD).fillRoundedRect(-85, -80, 170, 25, 10);
   for (const offset of [-54, 0, 54]) {
     art.fillStyle(0xffe4bc).fillRoundedRect(offset - 24, -39, 48, 57, 7);
@@ -189,9 +196,58 @@ function drawReelsCabinet(scene: Phaser.Scene): void {
     sparkle(art, offset, -11, 13, offset === 0 ? 0xf3c0d7 : GOLD);
   }
   art.fillStyle(INK).fillRoundedRect(-87, 30, 174, 24, 8);
-  art.fillStyle(0x99d6c7).fillCircle(0, 42, 10);
-  label(scene, x, y - 67, STARLIGHT_REELS_CABINET.title, 19, '#4c3455');
+  art.fillStyle(0x99d6c7).fillCircle(-65, 42, 6);
+  label(scene, x, y - 67, 'Starlight Reels', 18, '#4c3455');
+  label(scene, x, y + 42, cabinet.level, 16, '#ffe4bc');
   drawPricePlate(scene, art, x, y);
+}
+
+function drawVendingMachines(scene: Phaser.Scene): void {
+  for (const { id, title, x, y, width, height, colour } of STARLIGHT_ARCADE_VENDING) {
+    const left = -width / 2;
+    const top = -height / 2;
+    const art = scene.add.graphics({ x, y }).setName(`starlight-vending:${id}`).setDepth(1);
+    art.fillStyle(INK, 0.25).fillEllipse(2, 56, width + 16, 18);
+    art.fillStyle(INK).fillRoundedRect(left, top, width, height, 12);
+    art.fillStyle(colour).fillRoundedRect(left + 6, top + 5, width - 12, height - 11, 8);
+    art.fillStyle(GOLD).fillRoundedRect(left + 9, top + 8, width - 18, 20, 5);
+    art.fillStyle(0x354058).fillRoundedRect(-44, -22, 65, 54, 5);
+    for (const row of [-17, 7]) {
+      art.fillStyle(0x91acbc).fillRect(-42, row + 18, 60, 2);
+      for (const [slot, wrapper] of [0xffca83, 0xc7e0c4, 0xf2a2b8].entries()) {
+        const productX = -36 + slot * 18;
+        art.fillStyle(wrapper).fillRoundedRect(productX, row, 11, 16, 3);
+        art.fillStyle(0xfff0cd).fillRect(productX + 2, row + 5, 7, 3);
+      }
+    }
+    art.fillStyle(0x99d6c7).fillCircle(35, -6, 5);
+    art.fillStyle(INK).fillRoundedRect(-27, 38, 54, 9, 4);
+    label(scene, x, y + top + 18, title, 14, '#462e3b');
+  }
+}
+
+function drawMazeChart(scene: Phaser.Scene): void {
+  const { id, x, y, width, height } = STARLIGHT_MAZE_CHART;
+  const art = scene.add.graphics({ x, y }).setName(`starlight-bay:${id}`).setDepth(1);
+  art.fillStyle(INK).fillRoundedRect(-width / 2, -height / 2, width, height, 11);
+  art.fillStyle(0x47496e).fillRoundedRect(-69, -34, 138, 64, 8);
+  art
+    .lineStyle(2, 0xaeb8df, 0.8)
+    .lineBetween(-51, 6, -28, -15)
+    .lineBetween(-28, -15, 1, 0)
+    .lineBetween(1, 0, 36, -19)
+    .lineBetween(36, -19, 55, 4);
+  for (const [starX, starY] of [
+    [-51, 6],
+    [-28, -15],
+    [1, 0],
+    [36, -19],
+    [55, 4],
+  ]) {
+    sparkle(art, starX, starY, 5, GOLD);
+  }
+  drawSignFace(art, 0, 29, 112, 25);
+  label(scene, x, y + 29, 'Moon Map', 15, '#462e3b');
 }
 
 function drawClawCabinet(scene: Phaser.Scene): void {
@@ -315,29 +371,30 @@ function drawGameBays(scene: Phaser.Scene): void {
         .fillStyle(hockey ? 0xadced6 : 0x416e67)
         .fillRoundedRect(-halfW + 15, -halfH + 14, width - 30, height - 31, 10);
       art.lineStyle(3, hockey ? 0x7c7898 : 0x90ae92, 0.86);
-      art.lineBetween(0, -halfH + 14, 0, halfH - 17).strokeCircle(0, 0, 25);
+      art.lineBetween(-halfW + 15, 0, halfW - 15, 0).strokeCircle(0, 0, 25);
       if (hockey) {
-        art.fillStyle(0xc76282).fillCircle(-80, -14, 12);
-        art.fillStyle(0x536ea2).fillCircle(80, 12, 12);
-        art.fillStyle(INK).fillCircle(25, -9, 7);
-        for (const x of [-halfW + 14, halfW - 14])
-          art.fillStyle(INK).fillRoundedRect(x - 5, -19, 10, 38, 4);
+        art.fillStyle(0xc76282).fillCircle(14, 80, 12);
+        art.fillStyle(0x536ea2).fillCircle(-12, -80, 12);
+        art.fillStyle(INK).fillCircle(9, -25, 7);
+        for (const end of [-halfH + 14, halfH - 17]) {
+          art.fillStyle(INK).fillRoundedRect(-19, end - 5, 38, 10, 4);
+        }
       } else {
-        for (const x of [-halfW + 20, 0, halfW - 20]) {
+        for (const pocketY of [-halfH + 20, 0, halfH - 22]) {
           art
             .fillStyle(0x314646)
-            .fillCircle(x, -halfH + 18, 9)
-            .fillCircle(x, halfH - 20, 9);
+            .fillCircle(-halfW + 17, pocketY, 9)
+            .fillCircle(halfW - 17, pocketY, 9);
         }
-        for (const [x, y, colour] of [
-          [-50, 8, 0xffe6b4],
-          [46, -2, 0xde8b93],
-          [63, -11, 0x9ba6e0],
-          [63, 7, 0xddba72],
+        for (const [ballX, ballY, colour] of [
+          [-8, 50, 0xffe6b4],
+          [2, -46, 0xde8b93],
+          [11, -63, 0x9ba6e0],
+          [-7, -63, 0xddba72],
         ]) {
-          art.fillStyle(colour).fillCircle(x, y, 7);
+          art.fillStyle(colour).fillCircle(ballX, ballY, 7);
         }
-        art.lineStyle(4, 0xd6a36e).lineBetween(-83, 30, 8, 10);
+        art.lineStyle(4, 0xd6a36e).lineBetween(-30, 83, -10, -8);
       }
     } else if (kind === 'dance') {
       art.fillStyle(0x4b4a73).fillRoundedRect(-halfW + 14, -halfH + 12, width - 28, height - 25, 9);
@@ -372,7 +429,8 @@ function drawGameBays(scene: Phaser.Scene): void {
         .strokePath();
       sparkle(art, 65, 21, 8, GOLD);
     }
-    drawSignFace(art, 0, halfH + 12, width - 12, 44);
+    const signWidth = kind === 'hockey' || kind === 'pool' ? 176 : width - 12;
+    drawSignFace(art, 0, halfH + 12, signWidth, 44);
     label(scene, x, y + halfH + 4, name, 17, '#462e3b');
     label(
       scene,
