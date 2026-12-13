@@ -58,6 +58,8 @@ async function startRace(page: Page, sceneKey = STANDARD_RACE_SCENE): Promise<vo
   const controls = page.locator('[data-race-mobile-controls="true"]');
   await expect(controls).toHaveJSProperty('hidden', false);
   await expect(controls).toBeVisible();
+  // The race input manager sets the idle multiplier after initialising its Run target.
+  await waitForRunState(page, sceneKey, false);
 }
 
 async function expectControlsBelowCanvas(page: Page): Promise<void> {
@@ -164,6 +166,7 @@ async function waitForRunState(page: Page, sceneKey: string, running: boolean): 
       return expectedRunning ? Number(multiplier) > 0.5 : multiplier === 0;
     },
     { activeSceneKey: sceneKey, expectedRunning: running },
+    { timeout: SCENE_WAIT_TIMEOUT_MS },
   );
 }
 
