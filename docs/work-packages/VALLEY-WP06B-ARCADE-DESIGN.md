@@ -28,7 +28,7 @@ flowchart TD
 
 - South. The pier entrance leads into a clear foyer. Tap the threshold to return to the pier.
 - West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze shares its nook with a constellation display and a viewing bench.
-- East. Pier Puck and Tidepool Billiards stand side by side with their long axes running north–south. Three Starlight Reels cabinets fill the Reel Gallery. Pier Fizz and Moon Snacks flank the broad staircase to mini golf from the north-east. Both vending machines are scenery.
+- East. Pier Puck and Tidepool Billiards stand side by side with matching 148 × 226 footprints oriented north–south. Three Starlight Reels cabinets fill the Reel Gallery. Pier Fizz and Moon Snacks flank the broad staircase to mini golf from the north-east. Both vending machines are scenery.
 - North. Starling's counter fronts the main walkway. Talk to Starling to claim prizes or ask about the arcade.
 - Upstairs. Holes 1–3 go up the left side through Practice Green, Shell Bend and Tide Gate. Holes 4–6 come down the right through Driftwood Run, Star Bridge and Moonbeam Finish. Every tee has its hole number, and each bay opens onto the central walkway. The staircase returns to the arcade. The course is open for a walkthrough while gameplay is in development.
 
@@ -52,7 +52,7 @@ Three grabs per round. Show the machine from the front with a layered pile of tw
 
 ### Rhythm · Pier Pulse
 
-Four hooves or lanes. Watch a short original call-and-response pattern, then answer with big pads or keys. Begin with six to twelve notes at a moderate tempo. Provide a visual pulse and chord symbols, a slower practice mode and hold duration hints. Time hits against an audio or monotonic song clock, with symmetric early/late windows. Keep isolated input offsets per audio device where practical. Pause cleanly on blur. Licence original tracks or create them for the game. The preview can use simple percussion and visual cues.
+Four labelled pads flash three short phrases of three, four and five notes. Watch a call, then start its reply and hit one pad for each visible beat. Match the pad during its beat to earn one ticket, for up to twelve. A short beat sound reinforces the visual cue. Paid beats last 720 ms and free practice beats last 900 ms. Pause on blur. Chords, sustained notes and input calibration remain candidates after playtesting.
 
 ### Reels · Starlight Reels
 
@@ -66,15 +66,15 @@ Simulate puck drag, rail rebounds and mallet impacts at 120 Hz. Check the puck's
 
 ### Pool · Tidepool Billiards
 
-Use an original small-table puzzle before considering opponent play. Aim by dragging the cue line, set power by draw-back or a large slider, then release. Use continuous or substepped circle collisions, tangential damping, rail restitution and clearly defined pockets. Stop low velocities for predictable settling. Score a fixed number of target balls in a few shots. Show an aim guide and allow keyboard cue rotation and adjustable power.
+The solo puzzle gives eight shots and three coloured balls, worth two tickets each. Drag an aim line, use a power slider and tap Shoot. Arrows and WASD can adjust the aim and power. The 120 Hz simulation handles ball contacts, rail rebounds, pocket capture and cloth drag. A scratched cue ball returns to an open spot after the balls settle.
 
 ### Maze · Moonlight Maze
 
-A young unicorn follows glowing hoofprints and rescues scattered tiny cloud critters while drifting night clouds patrol. Use an original board and different creature movement and scoring. Move from tile to tile and queue the next permitted turn, so swipes and arrow keys feel responsive. Give each cloud an individually predictable route. Offer safe alcoves and a short wind-down after contact. Win by escorting the critters to a stable before the lanterns go out. Test path reachability and behavioural differences from the cabinet inspiration.
+Guide a unicorn round a 17 × 9 maze and bring four cloud critters back to their lit stable within 64 seconds. Swipes, the on-screen arrows and keyboard all queue the next permitted turn. Two clouds follow fixed patrols. Contact returns the player to the stable with the collected critters and costs 3.5 seconds. Each collected critter earns one ticket. Escorting all four home earns two more.
 
 ### Darts · Lantern Darts
 
-Throw soft beanbag darts at a circular lantern board. Drag to aim or steer with arrows, then release from a power meter with a slow sweep. Use a simple screen-plane ballistic endpoint. Separate scoring bands from presentation and make ring/sector boundaries deterministic. Offer five throws and a broad outer scoring band. Provide an accessible high-contrast aim guide.
+Throw five soft darts at the lantern board. Drag to aim or steer with arrows or WASD. Tap Toss as the power marker crosses the green band. A weaker throw falls low and a stronger one goes high. The bullseye earns two tickets and the remaining board earns one. A high-contrast crosshair, approach arc and landed darts show the outcome.
 
 ### Upstairs mini golf · Moonbeam Mini Golf
 
@@ -91,8 +91,8 @@ For the layout preview, walk past six numbered tees, cups and obstacles from the
 ## Implementation and reviews
 
 1. David accepted the arcade layout on 12 December 2026 after reviewing the clear foyer and the six-hole upstairs layout at `2804544`. Keep this as the layout baseline while developing cabinets.
-2. David confirmed the revised Pier Puck could be won on 13 December 2026 and requested result screens, new fixtures and the revised Cloud Claw. Review those changes on a tablet. Test the fixed-step table code against fast shots, rebounds and touch control. Use the same primitives for Tidepool Billiards where they fit, and add ball-to-ball collisions and pocket capture for that game. Consider Phaser's Matter integration if the table tests expose a gap in the small domain simulation.
-3. Add Pier Pulse, Lantern Darts and Moonlight Maze through the existing catalogue and test them individually with paid Adventure and free practice. Time and touch controls should remain readable without sound.
+2. David confirmed the revised Pier Puck could be won on 13 December 2026 and requested result screens, new fixtures and the revised Cloud Claw. David accepted that polish on 13 December and requested shorter, wider table housings and working versions of the remaining downstairs games.
+3. Tidepool Billiards (`tidepool-billiards`), Pier Pulse (`pier-pulse`), Lantern Darts (`lantern-darts`) and Moonlight Maze (`moonlight-maze`) are world-first games in the shared catalogue. Each has a paid arcade round, free Just Games practice and a score/replay screen. Review aiming, timing and navigation on the tablet.
 4. Add the playable strokes and scoring to the upstairs courses. Review game pacing and costs with a physical tablet before broader qualification.
 
 In every slice keep the original Beach route, Grand Final and Express rules. Confirm exit, safe Continue, no duplicate rewards, local-midnight stock change, touch/keyboard parity, and branch-preview save isolation. Review all source/asset licences and the startup/lazy bundle budget before adding dependencies. The package remains draft pending product review and WP06A integration.

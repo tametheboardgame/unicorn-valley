@@ -87,7 +87,11 @@ export interface StarlightArcadeProgress {
       | 'starlight-reels-medium'
       | 'starlight-reels-hard'
       | 'cloud-claw'
-      | 'pier-puck',
+      | 'pier-puck'
+      | 'tidepool-billiards'
+      | 'pier-pulse'
+      | 'lantern-darts'
+      | 'moonlight-maze',
       { id: number; settled: boolean }
     >
   >;

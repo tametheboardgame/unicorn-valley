@@ -1,9 +1,9 @@
 import type Phaser from 'phaser';
 import { bindSceneLifecycle } from '../scenes/SceneLifecycleScope';
 
-type Direction = 'left' | 'right' | 'up' | 'down';
+export type ArcadeDirection = 'left' | 'right' | 'up' | 'down';
 
-const DIRECTION_KEYS = new Map<string, Direction>([
+const DIRECTION_KEYS = new Map<string, ArcadeDirection>([
   ['ArrowLeft', 'left'],
   ['KeyA', 'left'],
   ['ArrowRight', 'right'],
@@ -17,8 +17,8 @@ const DIRECTION_KEYS = new Map<string, Direction>([
 interface ArcadeKeyboardActions {
   action: () => void;
   back: () => void;
-  primaryDirection?: Direction;
-  direction?: (direction: Direction) => void;
+  primaryDirection?: ArcadeDirection;
+  direction?: (direction: ArcadeDirection, repeat: boolean) => void;
 }
 
 export class ArcadeKeyboardControls {
@@ -37,7 +37,7 @@ export class ArcadeKeyboardControls {
       const direction = DIRECTION_KEYS.get(code);
       if (direction) {
         this.held.add(code);
-        actions.direction?.(direction);
+        actions.direction?.(direction, event.repeat);
       }
       if (event.repeat) return;
       if (event.code === 'Escape') actions.back();

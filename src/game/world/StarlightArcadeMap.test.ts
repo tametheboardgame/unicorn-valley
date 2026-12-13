@@ -110,6 +110,8 @@ describe('Starlight Arcade', () => {
     expect(puck.y).toBe(pool.y);
     expect(puck.height).toBeGreaterThan(puck.width);
     expect(pool.height).toBeGreaterThan(pool.width);
+    expect(puck.height / puck.width).toBeLessThan(1.65);
+    expect(pool.height / pool.width).toBeLessThan(1.65);
     expect(STARLIGHT_REELS_CABINETS.map(({ level }) => level)).toEqual(['Easy', 'Medium', 'Hard']);
     for (const { approach } of STARLIGHT_REELS_CABINETS) {
       for (const visitor of STARLIGHT_ARCADE_VISITORS) {

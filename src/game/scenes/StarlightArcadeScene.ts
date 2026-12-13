@@ -19,7 +19,6 @@ import { createStarlightArcadeArt, createStarlightGolfArt } from '../world/Starl
 import {
   type ArcadeFloor,
   arcadeLanding,
-  PIER_PUCK_CABINET,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_MAP,
@@ -36,9 +35,13 @@ import { createVillageInteriorResidentPresentation } from './VillageInteriorResi
 import { WalkableInteriorRuntime } from './WalkableInteriorRuntime';
 
 export { CloudClawScene } from '../activities/CloudClawScene';
+export { LanternDartsScene } from '../activities/LanternDartsScene';
+export { MoonlightMazeScene } from '../activities/MoonlightMazeScene';
 export { PearlPitchScene } from '../activities/PearlPitchScene';
 export { PierPuckScene } from '../activities/PierPuckScene';
+export { PierPulseScene } from '../activities/PierPulseScene';
 export { StarlightReelsScene } from '../activities/StarlightReelsScene';
+export { TidepoolBilliardsScene } from '../activities/TidepoolBilliardsScene';
 
 export const STARLIGHT_ARCADE_CONTRACT = defineSceneContract({
   key: 'StarlightArcadeScene',
@@ -214,7 +217,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         interactionRadius: 68,
         priority: 24,
         directArea: {
-          width: cabinet.id === PIER_PUCK_CABINET.id ? 180 : cabinet.display.width + 8,
+          width: cabinet.display.height > cabinet.display.width ? 180 : cabinet.display.width + 8,
           height: Math.max(166, cabinet.display.height + 37),
           offsetY: cabinet.display.y - cabinet.approach.y + 10,
         },

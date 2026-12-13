@@ -41,6 +41,7 @@ import {
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
   PIER_PUCK_CABINET,
+  STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_GOLF_HOLES,
@@ -1410,6 +1411,78 @@ test.describe('Starlight Arcade touch play', () => {
       .toBe(true);
     await tapWorldPoint(page, key, point);
   }
+
+  test('opens all four new downstairs games by touch and pays only once per cabinet', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    const arcade = 'StarlightArcadeScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Downstairs cabinet tour';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 4;
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    const wallet = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    const touchObject = async (scene: string, name: string) => {
+      const object = await visibleObject(page, scene, name);
+      const canvas = await page.locator('#game-container canvas').boundingBox();
+      if (!object || !canvas) throw new Error(`Missing ${name}`);
+      await page.touchscreen.tap(
+        canvas.x + (object.x / 1280) * canvas.width,
+        canvas.y + (object.y / 720) * canvas.height,
+      );
+    };
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    let sparkles = 4;
+    for (const [id, scene, firstAction] of [
+      ['tidepool-billiards', 'TidepoolBilliardsScene', 'Shoot'],
+      ['pier-pulse', 'PierPulseScene', 'Pause'],
+      ['moonlight-maze', 'MoonlightMazeScene', 'Pause'],
+      ['lantern-darts', 'LanternDartsScene', 'Toss'],
+    ] as const) {
+      const cabinet = STARLIGHT_ARCADE_CABINETS.find((candidate) => candidate.id === id);
+      if (!cabinet) throw new Error(`Missing ${id} cabinet`);
+      await movePlayer(page, arcade, cabinet.approach.x, cabinet.approach.y);
+      await tapArcadePoint(page, cabinet.display);
+      const action = async () => (await visibleObject(page, scene, `${id}-action-label`))?.text;
+      expect(await action()).toBe('Start · 1 sparkle');
+      expect((await wallet()).inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(sparkles);
+      await touchObject(scene, `${id}-action`);
+      await expect.poll(action).toBe(firstAction);
+      sparkles--;
+      const paid = await wallet();
+      expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID] ?? 0).toBe(sparkles);
+      expect(paid.activities.starlightArcade.rounds[id]).toEqual({ id: 1, settled: false });
+      await touchObject(scene, `${id}-back`);
+      await waitForNamedObject(page, arcade, 'world-player-unicorn');
+      await tapArcadePoint(page, cabinet.display);
+      expect(await action()).toBe('Resume round');
+      await touchObject(scene, `${id}-action`);
+      await expect.poll(action).toBe(firstAction);
+      expect(await wallet()).toEqual(paid);
+      if (id === 'lantern-darts') {
+        for (let toss = 0; toss < 5; toss++) {
+          await expect.poll(action).toBe('Toss');
+          await touchObject(scene, `${id}-action`);
+        }
+        const result = await visibleObject(page, scene, `${id}-result-score`);
+        const earned = Number(result?.text?.match(/^\d+/)?.[0]);
+        const settled = await wallet();
+        expect(earned).toBeGreaterThanOrEqual(0);
+        expect(settled.activities.starlightArcade.tickets).toBe(earned);
+        expect(settled.activities.starlightArcade.rounds[id]).toEqual({ id: 1, settled: true });
+        await touchObject(scene, `${id}-result-back`);
+      } else {
+        await touchObject(scene, `${id}-back`);
+      }
+      await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    }
+  });
 
   test('takes the staircase both ways with Luma and keeps the Beach save', async ({ page }) => {
     test.setTimeout(65_000);
