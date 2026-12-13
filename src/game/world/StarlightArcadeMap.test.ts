@@ -22,6 +22,7 @@ import {
   STARLIGHT_ARCADE_STAIRS,
   STARLIGHT_ARCADE_UPPER_MAP,
   STARLIGHT_ARCADE_VENDING,
+  STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_MAZE_CHART,
   STARLIGHT_PRIZE_COUNTER,
@@ -110,6 +111,11 @@ describe('Starlight Arcade', () => {
     expect(puck.height).toBeGreaterThan(puck.width);
     expect(pool.height).toBeGreaterThan(pool.width);
     expect(STARLIGHT_REELS_CABINETS.map(({ level }) => level)).toEqual(['Easy', 'Medium', 'Hard']);
+    for (const { approach } of STARLIGHT_REELS_CABINETS) {
+      for (const visitor of STARLIGHT_ARCADE_VISITORS) {
+        expect(Math.hypot(approach.x - visitor.x, approach.y - visitor.y)).toBeGreaterThan(90);
+      }
+    }
     for (const fixture of [...STARLIGHT_ARCADE_VENDING, STARLIGHT_MAZE_CHART]) {
       expect(isPointBlocked(fixture, room.colliders)).toBe(true);
       const approach = { x: fixture.x, y: fixture.y + fixture.height / 2 + 40 };
