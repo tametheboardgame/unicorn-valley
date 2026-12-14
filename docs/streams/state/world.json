@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "VALLEY-WP06C",
-  "workPackagePath": "docs/work-packages/VALLEY-WP06C-MOONBEAM-MINI-GOLF.md",
-  "branch": "agent/world-moonbeam-mini-golf",
-  "prNumber": 389,
-  "baseMainSha": "eb1b6eb763929d7bc1056e1768765b09a934dc05",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-14",
-  "note": "PR #389 connects both floors. Any tee offers Solo or Multiplayer (2–10). One sparkle covers six holes for everyone. Resume completed turns at no extra cost. Review integrated tablet play before release."
+  "note": "VALLEY-WP06C implementation complete in PR #389. Moonbeam Mini Golf shares one course across paid Arcade rounds and free Just Games. Record merge and deployment evidence at the next integration checkpoint with #384."
 }

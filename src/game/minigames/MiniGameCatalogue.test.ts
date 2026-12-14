@@ -101,6 +101,7 @@ describe('MiniGameCatalogue', () => {
       MINI_GAME_IDS.pierPulse,
       MINI_GAME_IDS.lanternDarts,
       MINI_GAME_IDS.moonlightMaze,
+      MINI_GAME_IDS.moonbeamGolf,
     ]);
   });
 

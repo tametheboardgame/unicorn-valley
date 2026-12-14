@@ -248,6 +248,13 @@ export const SCENE_MANIFEST = [
     async () => (await import('./StarlightArcadeScene')).LanternDartsScene,
   ),
   runtime(
+    'MoonbeamGolfScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('../activities/MoonbeamGolfScene')).MoonbeamGolfScene,
+  ),
+  runtime(
     'MoonlightMazeScene',
     'activity',
     'on-demand',

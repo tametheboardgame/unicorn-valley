@@ -1,4 +1,3 @@
-import { openGolf } from '../ui/MoonbeamGolf';
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -138,11 +137,9 @@ export class StarlightArcadeScene extends Phaser.Scene {
     });
     if (floor === 'upper') {
       createStarlightGolfArt(this);
-      let closeGolf: (() => void) | undefined;
-      scope.own(() => closeGolf?.());
       registry.replaceOwnerTargets(OWNER, [
         ...stairs,
-        ...STARLIGHT_GOLF_HOLES.map((hole, index) => {
+        ...STARLIGHT_GOLF_HOLES.map((hole) => {
           const direction = hole.side === 'left' ? 1 : -1;
           const position = { x: hole.x + direction * 342, y: hole.y };
           return {
@@ -157,18 +154,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
             directArea: { width: 240, height: 165, offsetX: -direction * 115 },
             result: {
               type: 'callback' as const,
-              activate: () => {
-                if (closeGolf) return;
-                this.scene.pause();
-                closeGolf = openGolf(
-                  index,
-                  () => {
-                    closeGolf = undefined;
-                    if (this.scene.isPaused()) this.scene.resume();
-                  },
-                  saveService,
-                );
-              },
+              activate: () => void this.play({ id: 'moonbeam-golf' }),
             },
           };
         }),
@@ -325,7 +311,9 @@ export class StarlightArcadeScene extends Phaser.Scene {
     this.runtime?.update(time);
   }
 
-  private async play(cabinet: (typeof STARLIGHT_ARCADE_CABINETS)[number]): Promise<void> {
+  private async play(
+    cabinet: (typeof STARLIGHT_ARCADE_CABINETS)[number] | { id: 'moonbeam-golf' },
+  ): Promise<void> {
     if (this.launching) return;
     this.launching = true;
     try {

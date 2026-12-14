@@ -171,6 +171,20 @@ test.describe('MG-WP4 reusable Just Games launch/return contract', () => {
   }
 });
 
+test('Moonbeam Mini Golf offers free practice without touching Adventure', async ({ page }) => {
+  await openJustGames(page);
+  for (let i = 0; i < 2; i++)
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-catalogue-next');
+  await clickNamedObject(page, 'JustGamesScene', 'just-games-card:moonbeam-golf');
+  await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+  await expect(page.getByText(/Free practice · Six holes/)).toBeVisible();
+  await page.getByRole('button', { name: 'Solo', exact: true }).click();
+  await page.getByRole('button', { name: 'Skip tutorial' }).click();
+  await page.getByRole('button', { name: 'Exit', exact: true }).click();
+  await waitForScene(page, 'JustGamesScene');
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+});
+
 test.describe('Arcade keyboard and touch controls', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 

@@ -9,28 +9,9 @@ class BrowserSaveService extends SaveService {
   }
 }
 
-const query = new URLSearchParams(globalThis.location?.search);
-export const arcadePierPreview =
-  query.get('scene') === 'beach' &&
-  query.get('diagnostics') === '1' &&
-  query.get('golf') === 'pier';
-
 let browserSaveService: SaveService | null = null;
 
 export function getBrowserSaveService(): SaveService {
-  // Keep the pier playtest in memory from boot, including all location checkpoints.
-  if (!browserSaveService && arcadePierPreview) {
-    let data: string | null = null;
-    browserSaveService = new BrowserSaveService({
-      read: () => data,
-      write: (value) => {
-        data = value;
-      },
-      remove: () => {
-        data = null;
-      },
-    });
-  }
   browserSaveService ??= new BrowserSaveService(createBrowserSaveRepository());
   return browserSaveService;
 }

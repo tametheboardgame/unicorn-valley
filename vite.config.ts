@@ -9,6 +9,13 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            // Keep golf separate from the downstairs arcade presentation.
+            {
+              name: 'moonbeam-golf',
+              includeDependenciesRecursively: false,
+              test: /src[\\/]game[\\/](?:(?:ui|economy|minigames)[\\/]Moonbeam[^/]+|world[\\/]StarlightArcadeMap)\.ts$/,
+              priority: 15,
+            },
             // Keep the two tiny purchase helpers together, outside startup.
             {
               name: 'shop-helpers',

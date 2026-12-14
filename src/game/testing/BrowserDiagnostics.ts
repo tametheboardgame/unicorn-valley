@@ -1,6 +1,3 @@
-import { SaveService } from '../save/SaveService';
-import { applyShimmerEarnToSave } from '../economy/ShimmerEconomyService';
-import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachLocation';
 import Phaser from 'phaser';
 import {
   type FramePerformanceSnapshot,
@@ -429,28 +426,6 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   if (existing) {
     return existing;
   }
-  const golfPreview = new URLSearchParams(location.search).get('golf');
-  if (golfPreview === 'arcade') {
-    // Disposable admission review. Never use the Adventure save for a preview purchase.
-    let data: string | null = null;
-    const demo = new SaveService({
-      read: () => data,
-      write: (value) => {
-        data = value;
-      },
-      remove: () => {
-        data = null;
-      },
-    });
-    const seed = demo.createNewGame();
-    seed.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
-    demo.save(applyShimmerEarnToSave(seed, 3));
-    void import('../ui/MoonbeamGolf').then(({ openGolf }) => openGolf(0, () => {}, demo));
-  }
-  if (golfPreview && /^[1-6]$/.test(golfPreview))
-    void import('../ui/MoonbeamGolf').then(({ openGolf }) =>
-      openGolf(Number(golfPreview) - 1, () => {}),
-    );
 
   const frameDurations: number[] = [];
   const events: BrowserDiagnosticEvent[] = [];

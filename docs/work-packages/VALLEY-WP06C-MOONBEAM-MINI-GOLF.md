@@ -1,13 +1,13 @@
 ---
 id: VALLEY-WP06C
 title: Moonbeam Mini Golf
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [VALLEY-WP06B]
 parallel_safe: false
 human_gate: tablet_playtest
-mini_game_platform_impact: new - world-first course preview
-test_impact_stage: provisional
+mini_game_platform_impact: new - moonbeam-golf - world-first
+test_impact_stage: reviewed
 test_impact_scope: Six greens, scorecards, stair traversal, shared admission, save validation and turn recovery
 ---
 
@@ -21,13 +21,17 @@ Take the stairs between the vending machines in Starlight Arcade. Tap any number
 
 The optional Adventure golf receipt records the player count and completed turns. Solo records completed holes. Exit saves completed turns, with the current turn restarting on free resume from any tee. A confirmed abandonment closes the receipt. Insufficient balance, cancelled setup and failed purchases do not debit the wallet. A stale receipt cannot replace a later result. Continue still returns to the pier.
 
-Use /?diagnostics=1&golf=arcade for the admission preview with three disposable sparkles. The preview does not access the Adventure wallet. Direct practice URLs /?diagnostics=1&golf=1 through 6 are for tuning only. Normal play now uses the stairs with no query flags.
+Just Games launches the same moonbeam-golf session in free sandbox mode. Solo and multiplayer are both available without reading or writing an Adventure receipt. Both routes use the scene manifest and shared return contract. Temporary pier, direct practice and admission diagnostics have been removed.
 
 Practice Green teaches distance. Shell Bend teaches banking. Tide Gate rewards timing. Driftwood Run has spring drums. Star Bridge has offset crossings and a gentle downhill slope. Moonbeam Finish has a crescent, three lettered one-way warp pairs and a guarded cup.
 
-## Before release
+## Release review
 
-David accepted the gameplay and set a single one-sparkle group price on 14 December. Review the integrated route on a physical tablet. Finalise the catalogue assessment, diagnostics cleanup and release qualification before merge. Keep the existing loading limits.
+David accepted the gameplay, set a single one-sparkle group price and authorised merge and deployment on 14 December. The paid and sandbox routes passed targeted Chromium tests. All 1,075 unit tests passed, including failed payments, stale receipts and player rotation. Physical hardware was not available for automated checks. The original loading limits remain in force.
+
+PR #389 owns the catalogue and manifest registration. The integration checkpoint should record the verified merge and deployment references and resume the Valley Lights close-out with #384.
+
+## Earlier playtest notes
 
 ## Preview iteration 2
 
@@ -50,7 +54,3 @@ Tested a complete 12-turn draw and rematch with an accelerated clock in isolated
 Multiplayer replaces the fixed two-player button. A fresh setup starts at two and offers every group size up to ten. Each player completes the same hole in number order. The scorecard highlights the incoming player and scrolls on short screens. Joint winners share first place. Play again keeps the group size and clears every score.
 
 Verified all nine sizes in unit tests, including a partial tie. An accelerated Chromium run completed all 60 turns with ten players and reset the scores for a rematch. Touch checks covered the default count, ten-player selection, handover, exit and fresh setup.
-
-## Pier playtest shortcut
-
-Open /?scene=beach&diagnostics=1&golf=pier to start at the Arcade entrance with three disposable sparkles. The shortcut uses an in-memory Adventure save from boot. Refreshing resets this playtest. Remove the shortcut with the other temporary golf diagnostics before release.

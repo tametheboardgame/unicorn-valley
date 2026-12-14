@@ -7,7 +7,7 @@ import { advance, ballAt, tick } from '../minigames/MoonbeamPhysics';
 import { STARLIGHT_GOLF_HOLES } from '../world/StarlightArcadeMap';
 import { paintGreen } from './MoonbeamGreen';
 
-export function openGolf(first: number, onExit: () => void, saves?: SaveService) {
+export function openGolf(onExit: () => void, saves?: SaveService) {
   const shop = saves ? new MoonbeamRoundService(saves) : null;
   let receipt: GolfReceipt | null = null;
   const dialog = document.createElement('dialog');
@@ -21,7 +21,7 @@ export function openGolf(first: number, onExit: () => void, saves?: SaveService)
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 main{--gold:#ffdf89;--mint:#83f6df;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 0 14px;gap:clamp(6px,1.2vh,15px);font:700 clamp(14px,2vmin,19px) "Trebuchet MS",system-ui,sans-serif;text-align:center;background:radial-gradient(circle,#fff9 1px,transparent 1.6px) 4px 13px/131px 157px,radial-gradient(circle,#dabaff66 1.4px,transparent 2px) 72px 20px/177px 119px,radial-gradient(ellipse at 50% 85%,#71409988,transparent 72%)}
-header,section,footer,nav,aside,article{display:flex;align-items:center;justify-content:center}
+header,section,footer,aside,article{display:flex;align-items:center;justify-content:center}
 header{position:absolute;top:12px;left:0;right:0;height:48px;gap:10px;font-size:clamp(18px,3.4vmin,32px);letter-spacing:-.03em;text-shadow:0 3px #29153e}
 svg{width:1.55em;height:1.55em;fill:var(--gold)}
 button{font:inherit;color:white;padding:0 18px;min-height:44px;background:linear-gradient(#62478e,#422b6c);border:2px solid #bda4ed;border-radius:24px;box-shadow:0 3px #190f38;cursor:pointer;touch-action:manipulation}
@@ -33,9 +33,7 @@ section,footer{width:min(95%,1060px);border:1px solid #bb9aea80;border-radius:23
 article{align-items:flex-start;flex-direction:column;text-align:left;gap:2px}
 small{text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-size:.73em}
 b{font-size:1.24em}
-nav{gap:6px}
-nav button{padding:0;min-width:43px;border-radius:16px}
-nav [aria-current=true],#next{color:#382048;border-color:#fff0b6;background:linear-gradient(#fff0aa,#ffbc58);box-shadow:0 4px #ae5a45}
+#next{color:#382048;border-color:#fff0b6;background:linear-gradient(#fff0aa,#ffbc58);box-shadow:0 4px #ae5a45}
 span{font-size:.88em;color:#e4dcff}
 aside{gap:8px}
 i{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;font-style:normal;background:#34265d;color:#d8cbef;border:2px solid #8877b3}
@@ -56,7 +54,6 @@ meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,#64dcca,#ddf
 #next{min-width:145px;font-size:1.12em}
 @media(max-width:970px){
 section{flex-wrap:wrap;justify-content:center;gap:8px 18px}
-main:not(.training) nav{order:4;width:100%}
 canvas{width:min(100%,max(260px,calc((100dvh - 365px)*1.92)))}
 }
 @media(max-width:650px){
@@ -66,7 +63,6 @@ header svg{display:none}
 main{gap:12px}
 section,footer{padding:10px 7px;gap:9px}
 article{align-items:center;width:100%}
-nav button{min-width:38px}
 button{padding:0 10px}
 footer{flex-wrap:wrap;justify-content:space-around}
 label{order:-1;flex-basis:100%}
@@ -80,7 +76,6 @@ section,footer{width:100%;padding:5px;gap:5px;justify-content:center;flex-wrap:w
 article{align-items:center;text-align:center}
 canvas{grid-row:1/4;grid-column:1;width:min(100%,calc((100dvh - 78px)*1.92));justify-self:center}
 output{font-size:13px;padding:4px;max-width:100%}
-nav{gap:2px;width:100%}nav button{min-width:14%;min-height:32px}
 button{padding:0 7px;min-height:36px}label{flex-basis:100%;order:-1}meter{width:60%}
 #next{min-width:80px}i{width:26px;height:26px}
 }
@@ -91,7 +86,6 @@ article{width:auto}
 header{top:8px}
 button{min-height:33px}output{font-size:12px}
 }
-#mode{background:linear-gradient(#276d75,#164457);border-color:var(--mint);font-size:.9em;padding:0 12px}
 #panel{position:fixed;inset:0;display:grid;place-items:center;background:#140d32d9;z-index:5;overflow:auto;text-align:center;font:700 clamp(14px,2.1vmin,19px) system-ui;padding:70px 10px 14px}
 #card{width:min(96%,570px);padding:clamp(14px,3vh,30px);border-radius:28px;border:2px solid #b88edf;background:linear-gradient(145deg,#493172,#251943);box-shadow:0 10px 50px #13092d}
 #card h2{color:#ffdf89;margin:5px 0;font-size:1.65em}
@@ -112,14 +106,12 @@ button{min-height:33px}output{font-size:12px}
 @media(max-height:480px){#counts{margin:6px auto}#board{max-height:max(66px,calc(100dvh - 248px))}#board em{padding:3px}}
 
 #turn{color:#83f6df;padding:7px 14px;background:#171029;border-radius:18px}
-@media(min-width:740px){#mode{position:absolute;top:14px;left:100px}}
-@media(max-width:970px){#mode{min-height:36px}}
 @media(max-height:480px){#panel{padding-top:60px}#card{padding:9px}#card p,#board{margin:5px auto}#card h2{font-size:1.2em}}
 </style>
 <slot></slot>
 <main>
 <header><button id="exit">Exit</button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3a21 21 0 1 0 17 29A19 19 0 0 1 27 3"/><path d="m35 6 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff7cf"/></svg><strong>Moonbeam Mini Golf</strong></header>
-<section><article><small></small><b></b></article><nav aria-label="Choose a hole"></nav><aside aria-label="Tutorial progress"><i>1</i><i>2</i><i>3</i></aside><div id="turn" hidden></div><span></span><button id="mode">Multiplayer</button><button id="lesson">Tutorial</button></section>
+<section><article><small></small><b></b></article><aside aria-label="Tutorial progress"><i>1</i><i>2</i><i>3</i></aside><div id="turn" hidden></div><span></span><button id="lesson">Tutorial</button></section>
 <output aria-live="polite"></output>
 <canvas width="1920" height="1000" aria-label="Drag towards your target. Use arrows or WASD to aim and set power, Space to putt."></canvas>
 <footer><button id="reset">Retry hole</button><label>Power <meter max="1"></meter></label><button id="next">Putt</button></footer></main>
@@ -146,8 +138,8 @@ button{min-height:33px}output{font-size:12px}
   let lesson = -1;
   let offered = false;
   const scores: number[] = [];
-  let index = first,
-    g = greens[first],
+  let index = 0,
+    g = greens[0],
     b = ballAt(g.tee),
     start = g.tee,
     strokes = 0,
@@ -180,7 +172,7 @@ button{min-height:33px}output{font-size:12px}
     count = n;
     for (const choice of counts.querySelectorAll('button'))
       choice.setAttribute('aria-pressed', String(choice.value === String(n)));
-    button('ready').textContent = (shop ? 'Confirm · ' : 'Start · ') + n + ' players';
+    button('ready').textContent = 'Confirm · ' + n + ' players';
   }
   for (const n of playerCounts) {
     const choice = document.createElement('button');
@@ -191,8 +183,6 @@ button{min-height:33px}output{font-size:12px}
   }
   const panel = root.querySelector<HTMLElement>('#panel')!;
   const main = root.querySelector('main')!;
-  let soloIndex = first,
-    soloLesson = -1;
   function dismiss() {
     panel.hidden = true;
     main.inert = false;
@@ -248,14 +238,7 @@ button{min-height:33px}output{font-size:12px}
     button('back').textContent = back;
     button('back').onclick = () => {
       dismiss();
-      if (shop && match?.finished) {
-        dialog.close();
-        return;
-      }
-      if (match?.finished) {
-        match = undefined;
-        load(soloIndex, soloLesson);
-      }
+      if (match?.finished) dialog.close();
     };
     panel.tabIndex = -1;
     panel.focus();
@@ -306,7 +289,12 @@ button{min-height:33px}output{font-size:12px}
     }
   }
   function confirmPrice(players: number) {
-    const entry = shop?.entry();
+    if (!shop) {
+      playPaid({ players, id: 0, results: [], closed: false });
+      receipt = null;
+      return;
+    }
+    const entry = shop.entry();
     if (!entry || entry.resume) {
       lobby();
       return;
@@ -317,7 +305,7 @@ button{min-height:33px}output{font-size:12px}
       `Your balance is ${entry.balance}. One sparkle covers the whole round for everyone. Start at hole 1. No arcade tickets are awarded.`,
       entry.balance < golfPrice ? 'Need 1 sparkle' : 'Pay 1 sparkle and play',
       () => {
-        const paid = shop?.start(players);
+        const paid = shop.start(players);
         if (paid) playPaid(paid);
         else retry();
       },
@@ -328,7 +316,21 @@ button{min-height:33px}output{font-size:12px}
   function lobby() {
     match = undefined;
     receipt = null;
-    const entry = shop?.entry();
+    if (!shop) {
+      menu(
+        'How would you like to play?',
+        'Free practice · Six holes. Play solo or pass the tablet. Your Adventure is unchanged.',
+        'Solo',
+        () => confirmPrice(1),
+      );
+      button('back').textContent = 'Exit';
+      extra('Multiplayer · 2–10', () => {
+        choosePlayers();
+        button('back').onclick = lobby;
+      });
+      return;
+    }
+    const entry = shop.entry();
     if (!entry) {
       retry();
       return;
@@ -352,7 +354,7 @@ button{min-height:33px}output{font-size:12px}
           'Your saved scores will be cleared. A new round costs 1 sparkle.',
           'End saved round',
           () => {
-            if (shop?.advance(previous, null)) lobby();
+            if (shop.advance(previous, null)) lobby();
             else retry();
           },
           lobby,
@@ -372,23 +374,12 @@ button{min-height:33px}output{font-size:12px}
       button('back').onclick = lobby;
     });
   }
-  function startMatch() {
-    if (shop) {
-      confirmPrice(count);
-      return;
-    }
-    match = new MoonbeamMatch(count);
-    load(0, -1);
-  }
-  button('mode').onclick = choosePlayers;
   function choosePlayers() {
-    soloIndex = index;
-    soloLesson = lesson;
     promptTurn(
       'How many players?',
       'Pass the tablet after each turn. Everyone plays each hole, up to eight shots. Lowest total wins.',
       'Start',
-      startMatch,
+      () => confirmPrice(count),
       'Back',
     );
     selectCount(2);
@@ -405,9 +396,9 @@ button{min-height:33px}output{font-size:12px}
           : match.winners.length > 1
             ? 'Joint winners · Players ' + match.winners.join(', ')
             : 'Six holes complete! The lowest total wins.',
-        shop ? 'New round · 1 sparkle' : 'Play again',
-        shop ? lobby : startMatch,
-        shop ? 'Exit' : 'Back to solo',
+        shop ? 'New round · 1 sparkle' : 'New round',
+        lobby,
+        'Exit',
       );
       return;
     }
@@ -430,31 +421,17 @@ button{min-height:33px}output{font-size:12px}
       'Player ' + next + ' ready',
       () => load(match?.hole ?? 0, -1),
     );
-    if (shop) extra('Save and exit', () => dialog.close());
+    extra(shop ? 'Save and exit' : 'Exit', () => dialog.close());
   }
   const velocity = () => ({
     x: power * 1000 * Math.cos(angle),
     y: power * 1000 * Math.sin(angle),
   });
-  const tabs = greens.map((_, i) => {
-    const tab = document.createElement('button');
-    tab.title = STARLIGHT_GOLF_HOLES[i].title;
-    tab.onclick = () => load(i);
-    root.querySelector('nav')!.append(tab);
-    return tab;
-  });
   function update() {
     const total = scores.reduce((a, v) => a + v, 0);
     const complete = scores.filter(Boolean).length === greens.length;
-    tabs.forEach((tab, i) => {
-      tab.textContent = String(i + 1) + (scores[i] ? ' ✓' : '');
-      tab.setAttribute('aria-current', String(i === index));
-      tab.disabled = rolling;
-    });
-    button('lesson').hidden = !!match || index !== 0 || !!(shop && won && lesson < 0);
-    button('mode').hidden = !!match || !!shop;
-    button('mode').disabled = rolling;
-    button('reset').hidden = !!match || !!(shop && won);
+    button('lesson').hidden = !!match || index !== 0 || (won && lesson < 0);
+    button('reset').hidden = !!match || won;
     const turn = root.querySelector<HTMLElement>('#turn')!;
     turn.hidden = !match;
     if (match) {
@@ -468,7 +445,6 @@ button{min-height:33px}output{font-size:12px}
     root.querySelector('strong')!.textContent = teaching
       ? 'Mini Golf Tutorial'
       : 'Moonbeam Mini Golf';
-    root.querySelector('nav')!.hidden = teaching || !!match || !!shop;
     root.querySelector('aside')!.hidden = !teaching;
     root.querySelectorAll('i').forEach((marker, i) => {
       const done = i < lesson || (i === lesson && won);
@@ -493,9 +469,7 @@ button{min-height:33px}output{font-size:12px}
           ? 'Play hole 1'
           : 'Next step'
         : complete
-          ? shop
-            ? 'Finish round'
-            : 'New round'
+          ? 'Finish round'
           : 'Next hole'
       : 'Putt';
     button('next').disabled = rolling;
@@ -528,12 +502,11 @@ button{min-height:33px}output{font-size:12px}
         return;
       }
       const next = greens.findIndex((_, i) => !scores[i]);
-      if (next < 0 && shop) {
+      if (next < 0) {
         lobby();
         return;
       }
-      if (next < 0) scores.length = 0;
-      load(next < 0 ? 0 : next);
+      load(next);
       return;
     }
     if (power < 0.035) {
@@ -636,7 +609,7 @@ button{min-height:33px}output{font-size:12px}
   button('lesson').onclick = () => load(0, lesson >= 0 ? -1 : 0);
   button('reset').onclick = () => load(index, lesson);
   function exitGolf() {
-    if (shop && receipt && !receipt.closed) {
+    if (receipt && !receipt.closed) {
       promptTurn(
         'Leave the course?',
         'Completed turns are saved. Return to any tee to restart the current turn for free.',
@@ -648,20 +621,7 @@ button{min-height:33px}output{font-size:12px}
       subtitle.textContent = 'Moonbeam Mini Golf';
       return;
     }
-    if (!match || shop) {
-      dialog.close();
-      return;
-    }
-    promptTurn(
-      'End this match?',
-      'All match scores will be cleared.',
-      'End match',
-      () => {
-        match = undefined;
-        load(soloIndex, soloLesson);
-      },
-      'Keep playing',
-    );
+    dialog.close();
   }
   button('exit').onclick = exitGolf;
   dialog.oncancel = (e) => {
@@ -723,8 +683,8 @@ button{min-height:33px}output{font-size:12px}
   canvas.tabIndex = -1;
   dialog.showModal();
 
-  load(shop ? 0 : first);
-  if (shop) lobby();
+  load(0);
+  lobby();
   frame = requestAnimationFrame(draw);
   return () => dialog.close();
 }
