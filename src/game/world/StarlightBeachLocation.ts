@@ -3,6 +3,7 @@ import type { MapPoint } from './MapTraversal';
 // Lightweight location metadata for Continue, gateways and race returns.
 // The full coastal collision map is loaded by the Beach scene, not by startup.
 export const STARLIGHT_BEACH_LOCATION_ID = 'location:starlight-beach';
+export const STARLIGHT_PLAYER_TEXTURE_KEY = 'player-unicorn-starlight-beach';
 export const STARLIGHT_BEACH_ENTRANCE = {
   id: 'whispering-woods',
   label: 'Whispering Woods',

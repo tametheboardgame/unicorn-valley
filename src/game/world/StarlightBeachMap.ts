@@ -87,10 +87,16 @@ export const BEACH_FERRY_GATE = {
   label: 'Ferry boarding gate',
 } as const;
 
+export const BEACH_ARCADE_DOOR = {
+  position: { x: 980, y: 2524 },
+  outside: { x: 980, y: 2584 },
+  hitArea: { width: 156, height: 170, offsetY: -76 },
+} as const;
+
 export const BEACH_TRANSPORT = {
   station: { position: { x: 1770, y: 365 }, label: 'Starlight Station' },
   pier: { position: { x: 1500, y: 2570 }, label: 'Starlight Pier' },
-  arcade: { position: { x: 980, y: 2540 }, label: 'Starlight Arcade' },
+  arcade: { position: BEACH_ARCADE_DOOR.position, label: 'Starlight Arcade' },
 } as const;
 
 export const BEACH_PERIMETER = [

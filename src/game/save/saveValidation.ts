@@ -143,6 +143,21 @@ function isActivityState(value: unknown): boolean {
   return (
     validRaces &&
     isRecordOf(value.miniGameRecords, (entry) => typeof entry === 'number' && entry >= 0) &&
+    (value.starlightArcade === undefined ||
+      (isRecord(value.starlightArcade) &&
+        typeof value.starlightArcade.tickets === 'number' &&
+        Number.isSafeInteger(value.starlightArcade.tickets) &&
+        value.starlightArcade.tickets >= 0 &&
+        (value.starlightArcade.rounds === undefined ||
+          isRecordOf(
+            value.starlightArcade.rounds,
+            (round) =>
+              isRecord(round) &&
+              typeof round.id === 'number' &&
+              Number.isSafeInteger(round.id) &&
+              round.id > 0 &&
+              typeof round.settled === 'boolean',
+          )))) &&
     (value.crystalarium === undefined ||
       value.crystalarium === null ||
       isCrystalariumFullState(value.crystalarium) ||

@@ -1,8 +1,9 @@
 import type Phaser from 'phaser';
 import type { SceneCategory, SceneLoadBoundary } from './SceneCompositionContract';
 import type { SceneKey } from './SceneKeys';
-export { isSceneKey } from './SceneKeys';
+
 export type { SceneKey } from './SceneKeys';
+export { isSceneKey } from './SceneKeys';
 
 export type SceneConstructor = new () => Phaser.Scene;
 export type SceneRegistrationOwner = 'game-config' | 'bootstrap' | 'feature';
@@ -189,6 +190,69 @@ export const SCENE_MANIFEST = [
     'on-demand',
     'feature',
     async () => (await import('./StarlightBeachScene')).StarlightBeachScene,
+  ),
+  runtime(
+    'StarlightArcadeScene',
+    'interior',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).StarlightArcadeScene,
+  ),
+  runtime(
+    'PearlPitchScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).PearlPitchScene,
+  ),
+  runtime(
+    'StarlightReelsScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).StarlightReelsScene,
+  ),
+  runtime(
+    'CloudClawScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).CloudClawScene,
+  ),
+  runtime(
+    'PierPuckScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).PierPuckScene,
+  ),
+  runtime(
+    'TidepoolBilliardsScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).TidepoolBilliardsScene,
+  ),
+  runtime(
+    'PierPulseScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).PierPulseScene,
+  ),
+  runtime(
+    'LanternDartsScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).LanternDartsScene,
+  ),
+  runtime(
+    'MoonlightMazeScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).MoonlightMazeScene,
   ),
   runtime(
     'GrandFinalExpressScene',

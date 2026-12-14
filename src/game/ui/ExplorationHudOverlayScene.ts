@@ -5,13 +5,13 @@ import {
   isInteractionModalActive,
 } from '../interaction/InteractionModalState';
 import { CONCEPT_UI, type ConceptIcon, createFixedGraphics, drawConceptIcon } from './ConceptUi';
-import { supportsExplorationShell } from './ExplorationShellConfig';
 import {
   drawExplorationHudNavigation,
   EXPLORATION_HUD_BUTTONS,
   EXPLORATION_HUD_LOCATION,
   EXPLORATION_HUD_SHIMMER,
 } from './ExplorationHudStyle';
+import { resolveArcadeTicketBalance, supportsExplorationShell } from './ExplorationShellConfig';
 import { drawEnamel, ENAMEL_INK } from './UiEnamel';
 import { UI_FONT } from './uiTheme';
 
@@ -88,6 +88,8 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
   private readonly hudObjects: Phaser.GameObjects.GameObject[] = [];
   private locationLabel: Phaser.GameObjects.Text | null = null;
   private shimmerLabel: Phaser.GameObjects.Text | null = null;
+  private ticketSurface: Phaser.GameObjects.Graphics | null = null;
+  private ticketLabel: Phaser.GameObjects.Text | null = null;
   private syncTimer: Phaser.Time.TimerEvent | null = null;
   private currentWorld: Phaser.Scene | null = null;
   private suppressedSourceWorld: Phaser.Scene | null = null;
@@ -104,6 +106,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
     this.cameras.main.roundPixels = true;
     this.createNavigation();
     this.createShimmer();
+    this.createArcadeTickets();
     this.createLocation();
     this.setHudVisible(false);
     this.syncTimer = this.time.addEvent({
@@ -247,6 +250,29 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
     this.hudObjects.push(surface, panel, icon, this.locationLabel);
   }
 
+  private createArcadeTickets(): void {
+    const { x, y, width, height } = EXPLORATION_HUD_SHIMMER;
+    const ticketsY = y + height;
+    this.ticketSurface = createFixedGraphics(this, 'exploration-hud-overlay-tickets-surface', 11);
+    drawEnamel(this.ticketSurface, x, ticketsY, width, 42, 'plum', 20);
+    this.ticketLabel = this.add
+      .text(x, ticketsY, '', {
+        color: ENAMEL_INK,
+        fontFamily: UI_FONT,
+        fontSize: '17px',
+        fontStyle: 'bold',
+      })
+      .setName('exploration-hud-overlay-tickets-label')
+      .setOrigin(0.5)
+      .setDepth(15);
+  }
+
+  private syncArcadeTickets(balance: string | null): void {
+    this.ticketSurface?.setVisible(balance !== null);
+    this.ticketLabel?.setVisible(balance !== null);
+    if (balance !== null && this.ticketLabel?.text !== balance) this.ticketLabel?.setText(balance);
+  }
+
   private sync(): void {
     if (usesPortraitDock() || this.modalSceneIsOpen()) {
       this.currentWorld = null;
@@ -287,6 +313,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       this.shimmerLabel?.setText(sourceShimmer.text);
     }
     this.setHudVisible(true);
+    this.syncArcadeTickets(resolveArcadeTicketBalance(world));
   }
 
   private findActiveWorldScene(): Phaser.Scene | null {
@@ -320,6 +347,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
   }
 
   private setHudVisible(visible: boolean): void {
+    if (!visible) this.syncArcadeTickets(null);
     if (this.hudVisible === visible) {
       return;
     }

@@ -1,0 +1,152 @@
+import { describe, expect, it } from 'vitest';
+import { findClickNavigationPath } from '../input/ClickNavigationPath';
+import { getMiniGameDefinition, MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
+import {
+  createMiniGameSession,
+  miniGameSceneData,
+  readMiniGameSession,
+} from '../minigames/MiniGameSession';
+import { isPointBlocked } from './MapTraversal';
+import {
+  arcadeBayEntrance,
+  arcadeBayWalls,
+  arcadeLanding,
+  CLOUD_CLAW_CABINET,
+  PEARL_PITCH_CABINET,
+  PIER_PUCK_CABINET,
+  STARLIGHT_ARCADE_BAYS,
+  STARLIGHT_ARCADE_CABINETS,
+  STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_GAME_BAYS,
+  STARLIGHT_ARCADE_MAP,
+  STARLIGHT_ARCADE_STAIRS,
+  STARLIGHT_ARCADE_UPPER_MAP,
+  STARLIGHT_ARCADE_VENDING,
+  STARLIGHT_ARCADE_VISITORS,
+  STARLIGHT_GOLF_HOLES,
+  STARLIGHT_MAZE_CHART,
+  STARLIGHT_PRIZE_COUNTER,
+  STARLIGHT_REELS_CABINETS,
+} from './StarlightArcadeMap';
+import { BEACH_ARCADE_DOOR, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
+
+describe('Starlight Arcade', () => {
+  it('keeps the façade and cabinets solid and leaves all thresholds reachable', () => {
+    const beach = STARLIGHT_BEACH_MAP;
+    expect(isPointBlocked({ x: 980, y: 2390 }, beach.colliders)).toBe(true);
+    expect(
+      findClickNavigationPath(beach, BEACH_ARCADE_DOOR.outside, BEACH_ARCADE_DOOR.position).at(-1),
+    ).toEqual(BEACH_ARCADE_DOOR.position);
+    const room = STARLIGHT_ARCADE_MAP;
+    expect(isPointBlocked(CLOUD_CLAW_CABINET.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(PEARL_PITCH_CABINET.display, room.colliders)).toBe(true);
+    for (const cabinet of STARLIGHT_ARCADE_CABINETS) {
+      expect(isPointBlocked(cabinet.display, room.colliders), cabinet.title).toBe(true);
+      expect(
+        findClickNavigationPath(room, room.playerSpawn, cabinet.approach).at(-1),
+        cabinet.title,
+      ).toEqual(cabinet.approach);
+    }
+    expect(isPointBlocked(PIER_PUCK_CABINET.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(STARLIGHT_PRIZE_COUNTER.display, room.colliders)).toBe(true);
+    for (const target of [
+      STARLIGHT_ARCADE_EXIT,
+      CLOUD_CLAW_CABINET.approach,
+      PEARL_PITCH_CABINET.approach,
+      PIER_PUCK_CABINET.approach,
+      STARLIGHT_PRIZE_COUNTER.approach,
+    ]) {
+      expect(findClickNavigationPath(room, room.playerSpawn, target).at(-1)).toEqual(target);
+    }
+  });
+
+  it('blocks the closed staircase while keeping the sign and upstairs layout reachable', () => {
+    for (const floor of ['ground', 'upper'] as const) {
+      const map = floor === 'ground' ? STARLIGHT_ARCADE_MAP : STARLIGHT_ARCADE_UPPER_MAP;
+      const spawn = arcadeLanding(floor);
+      const stairs = STARLIGHT_ARCADE_STAIRS[floor];
+      const well = { x: stairs.x, y: stairs.y + (floor === 'upper' ? 60 : -75) };
+      expect(isPointBlocked(spawn, map.colliders, 38)).toBe(false);
+      expect(isPointBlocked(well, map.colliders)).toBe(true);
+      const destination = floor === 'ground' ? spawn : stairs;
+      expect(isPointBlocked(stairs, map.colliders)).toBe(floor === 'ground');
+      expect(findClickNavigationPath(map, map.playerSpawn, destination).at(-1)).toEqual(
+        destination,
+      );
+    }
+    expect(
+      STARLIGHT_ARCADE_GAME_BAYS.every((bay) =>
+        isPointBlocked(bay, STARLIGHT_ARCADE_MAP.colliders),
+      ),
+    ).toBe(true);
+    expect(
+      STARLIGHT_GOLF_HOLES.every((hole) =>
+        isPointBlocked(hole, STARLIGHT_ARCADE_UPPER_MAP.colliders),
+      ),
+    ).toBe(true);
+  });
+
+  it('has wide open entrances and space to walk inside every bay', () => {
+    for (const floor of ['ground', 'upper'] as const) {
+      const map = floor === 'ground' ? STARLIGHT_ARCADE_MAP : STARLIGHT_ARCADE_UPPER_MAP;
+      for (const bay of STARLIGHT_ARCADE_BAYS[floor]) {
+        const entry = arcadeBayEntrance(bay);
+        const inside = { x: entry.x + (bay.opensTo === 'east' ? -78 : 78), y: entry.y };
+        const wall = arcadeBayWalls(bay)[2];
+        for (const dy of [-50, 0, 50]) {
+          const lane = { x: entry.x, y: entry.y + dy };
+          expect(isPointBlocked(lane, map.colliders, 38), bay.title).toBe(false);
+        }
+        expect(isPointBlocked(wall, map.colliders), bay.title).toBe(true);
+        expect(findClickNavigationPath(map, map.playerSpawn, inside).at(-1), bay.title).toEqual(
+          inside,
+        );
+      }
+    }
+  });
+
+  it('aligns the rotated tables and leaves space at the reels, stairs and maze', () => {
+    const room = STARLIGHT_ARCADE_MAP;
+    const puck = PIER_PUCK_CABINET.display;
+    const pool = STARLIGHT_ARCADE_GAME_BAYS.find(({ id }) => id === 'tidepool-billiards');
+    if (!pool) throw new Error('Missing Tidepool Billiards table');
+    expect(puck.y).toBe(pool.y);
+    expect(puck.height).toBeGreaterThan(puck.width);
+    expect(pool.height).toBeGreaterThan(pool.width);
+    expect(puck.height / puck.width).toBeLessThan(1.65);
+    expect(pool.height / pool.width).toBeLessThan(1.65);
+    expect(STARLIGHT_REELS_CABINETS.map(({ level }) => level)).toEqual(['Easy', 'Medium', 'Hard']);
+    for (const { approach } of STARLIGHT_REELS_CABINETS) {
+      for (const visitor of STARLIGHT_ARCADE_VISITORS) {
+        expect(Math.hypot(approach.x - visitor.x, approach.y - visitor.y)).toBeGreaterThan(90);
+      }
+    }
+    for (const fixture of [...STARLIGHT_ARCADE_VENDING, STARLIGHT_MAZE_CHART]) {
+      expect(isPointBlocked(fixture, room.colliders)).toBe(true);
+      const approach = { x: fixture.x, y: fixture.y + fixture.height / 2 + 40 };
+      expect(findClickNavigationPath(room, room.playerSpawn, approach).at(-1)).toEqual(approach);
+    }
+  });
+
+  it('sets out exactly three numbered holes on each side of the aisle', () => {
+    const left = STARLIGHT_GOLF_HOLES.filter(({ side }) => side === 'left');
+    const right = STARLIGHT_GOLF_HOLES.filter(({ side }) => side === 'right');
+    expect(left.map(({ number }) => number)).toEqual([1, 2, 3]);
+    expect(right.map(({ number }) => number)).toEqual([4, 5, 6]);
+    expect(left.map(({ y }) => y)).toEqual(right.map(({ y }) => y).reverse());
+  });
+
+  it('launches canonical games in a sandbox and rejects a writeable arcade payload', () => {
+    expect(getMiniGameDefinition(MINI_GAME_IDS.pearlPitch).sandbox.sideEffects).toBe('none');
+    const session = createMiniGameSession({
+      gameId: MINI_GAME_IDS.pearlPitch,
+      source: 'arcade',
+      returnTarget: { sceneKey: 'StarlightArcadeScene', mode: 'resume' },
+    });
+    expect(session.sideEffectPolicy).toBe('sandbox');
+    expect(readMiniGameSession(miniGameSceneData(session))).toEqual(session);
+    expect(
+      readMiniGameSession(miniGameSceneData({ ...session, sideEffectPolicy: 'world' })),
+    ).toBeNull();
+  });
+});

@@ -9,7 +9,7 @@ import {
 
 export const MINI_GAME_SESSION_DATA_KEY = 'miniGameSession' as const;
 
-export type MiniGameLaunchSource = 'world' | 'just-games';
+export type MiniGameLaunchSource = 'world' | 'just-games' | 'arcade';
 export type MiniGameSideEffectPolicy = 'world' | 'sandbox';
 export type MiniGameReturnMode = 'resume' | 'start';
 
@@ -87,7 +87,9 @@ export function readMiniGameSession(data: unknown): MiniGameSession | null {
   if (
     typeof session.gameId !== 'string' ||
     !isMiniGameId(session.gameId) ||
-    (session.source !== 'world' && session.source !== 'just-games') ||
+    (session.source !== 'world' &&
+      session.source !== 'just-games' &&
+      session.source !== 'arcade') ||
     (session.sideEffectPolicy !== 'world' && session.sideEffectPolicy !== 'sandbox') ||
     session.sideEffectPolicy !== (session.source === 'world' ? 'world' : 'sandbox') ||
     !session.returnTarget ||
