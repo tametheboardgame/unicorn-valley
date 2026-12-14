@@ -1802,7 +1802,9 @@ test.describe('Starlight Arcade touch play', () => {
   test('plays all three paid cabinets, talks to Starling and redeems a daily prize', async ({
     page,
   }) => {
-    test.setTimeout(210_000);
+    // This route finances and plays each cabinet before redeeming and reloading the save.
+    // Allow for its real travel and cabinet animations under the software renderer.
+    test.setTimeout(300_000);
     const beach = 'StarlightBeachScene';
     const arcade = 'StarlightArcadeScene';
     const pearl = 'PearlPitchScene';
@@ -1846,13 +1848,22 @@ test.describe('Starlight Arcade touch play', () => {
       radius: number,
     ) => {
       await expect
-        .poll(async () => {
-          const objects = (await getDiagnosticSnapshot(page)).scenes.find(
-            ({ key }) => key === scene,
-          )?.objects;
-          const player = objects?.find(({ name }) => name === 'world-player-unicorn');
-          return player ? Math.hypot(player.x - point.x, player.y - point.y) : Infinity;
-        })
+        .poll(
+          () =>
+            page.evaluate(
+              ({ key, x, y }) => {
+                const api = (
+                  window as typeof window & {
+                    __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+                  }
+                ).__UNICORN_VALLEY_DIAGNOSTICS__;
+                const player = api?.arcadeSpriteMotion(key, 'world-player-unicorn');
+                return player ? Math.hypot(player.x - x, player.y - y) : Infinity;
+              },
+              { key: scene, ...point },
+            ),
+          { timeout: 15_000 },
+        )
         .toBeLessThan(radius);
     };
 

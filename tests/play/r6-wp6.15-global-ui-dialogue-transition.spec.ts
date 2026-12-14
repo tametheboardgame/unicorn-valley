@@ -39,6 +39,7 @@ interface DiagnosticSnapshot {
 interface DiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
   startScene(sceneKey: string, data?: object): void;
+  arcadeSpriteMotion(sceneKey: string, objectName: string): { x: number; y: number } | null;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
 
@@ -149,17 +150,18 @@ async function startScene(page: Page, sceneKey: string): Promise<void> {
 }
 
 async function positionPlayer(page: Page, sceneKey: string, x: number, y: number): Promise<void> {
-  await page.evaluate(
+  await page.waitForFunction(
     ({ key, playerName, targetX, targetY }) => {
       const diagnostics = (
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi }
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
-      if (!diagnostics) {
-        throw new Error('Browser diagnostics are unavailable.');
-      }
+      // Check that the player is ready and position it in the same browser task.
+      if (!diagnostics?.arcadeSpriteMotion(key, playerName)) return false;
       diagnostics.setArcadeSpritePosition(key, playerName, targetX, targetY);
+      return true;
     },
     { key: sceneKey, playerName: PLAYER_NAME, targetX: x, targetY: y },
+    { timeout: 12_000 },
   );
 }
 
@@ -228,7 +230,6 @@ async function assertMigratedConversationStarts(
   speaker: 'Willow' | 'Marigold' | 'Nova',
   position: { x: number; y: number },
 ): Promise<void> {
-  await waitForScene(page, sceneKey);
   await positionPlayer(page, sceneKey, position.x, position.y);
   await waitForTalkTarget(page, sceneKey, speaker);
   await page.keyboard.press('KeyE');
@@ -365,7 +366,9 @@ test('Willow, Marigold and Nova conversations activate from their current shared
   page,
 }) => {
   test.setTimeout(90_000);
-  await page.addInitScript(() => window.localStorage.clear());
+  await page.addInitScript(() => {
+    if (window.location.origin !== 'null') window.localStorage.clear();
+  });
 
   const cases = [
     ['SunbeamVillageScene', 'Willow', WILLOW_APPROACH],

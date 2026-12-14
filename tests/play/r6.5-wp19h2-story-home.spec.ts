@@ -42,6 +42,7 @@ interface Snapshot {
 interface Diagnostics {
   snapshot(): Snapshot;
   startScene(key: string, data?: object): void;
+  arcadeSpriteMotion(sceneKey: string, objectName: string): { x: number; y: number } | null;
   setArcadeSpritePosition(key: string, objectName: string, x: number, y: number): void;
 }
 
@@ -372,7 +373,16 @@ test.describe('Luma on the trail', () => {
     await setArcadeSpritePosition(page, lookout, playerName, safePoint.x, safePoint.y);
     await page.keyboard.down('ArrowRight');
     try {
-      await expect.poll(async () => (await find(playerName))?.x ?? 0).toBeGreaterThan(715);
+      // The same distance takes longer when Chromium renders the lookout in software.
+      await page.waitForFunction(
+        ({ key, name }) => {
+          const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: Diagnostics })
+            .__UNICORN_VALLEY_DIAGNOSTICS__;
+          return (api?.arcadeSpriteMotion(key, name)?.x ?? 0) > 715;
+        },
+        { key: lookout, name: playerName },
+        { timeout: 12_000 },
+      );
     } finally {
       await page.keyboard.up('ArrowRight');
     }
