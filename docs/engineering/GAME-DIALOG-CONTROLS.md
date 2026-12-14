@@ -17,3 +17,9 @@ The Just Games launch test checks position, one live group, mute toggle, keyboar
 The production build groups already loaded quest, companion and resident code. Initial JavaScript went from 14 to 10 chunks and 559.9 to 558.6 KiB gzip. Total JS chunks fell from 112 to 108. Budget limits did not change. No claim about device load time follows from transfer size alone. Check first entry latency on physical tablets before broadening the change.
 
 Next compare Grand Final timer and pause placement with the measured control rectangle. Review Rainbow Disc and Cottage menus against UiPrimitives and UiDesignSystem before choosing a Phaser pilot. Keep distinct artwork and input contracts. Capture portrait, landscape, keyboard and long-label evidence for visual review. Avoid migrating all scenes at once.
+
+## PR #392 regression checks, 14 December 2026
+
+Local headless Chromium passed the Just Games practice and paid ten-player Arcade journeys. A separate rotation probe checked that mute remained reachable at 390×844, 844×390, 768×1024, 1024×768 and 1280×720. The captured course layouts kept the controls clear of Exit, Tutorial and Putt. Physical tablet acceptance remains open.
+
+Run 49317594264 also exposed two browser timeouts. The Crystal Cup unlock and return checks now run separately from the full Grotto Glow failed-write race. Rainbow Disc waits for the recorded visible route before checking that the cue has gone and input is unlocked. Both scenarios passed locally. No game timing, global timeout or retry policy changed.
