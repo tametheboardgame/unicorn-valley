@@ -12,26 +12,97 @@ export function openGolf(first: number, onExit: () => void) {
   dialog.append(host);
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
- main{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;font:700 clamp(13px,2.2vmin,21px) system-ui;gap:1vh;text-align:center}
- header,footer,nav{display:flex;align-items:center;justify-content:center;gap:1.5vw;flex-wrap:wrap}
- b{color:#ffe196;font-size:1.25em}
- button{border:2px solid #b098eb;border-radius:30px;background:#423477;color:white;font:inherit;min-height:40px;min-width:40px;padding:.35em .85em;cursor:pointer}
- button[aria-current=true],#next{background:#ffe196;color:#352252;border-color:#fff2ba}
- canvas{outline:none;width:min(99vw,max(48vh,calc((100dvh - 226px)*1.92)),1050px);height:auto;touch-action:none;cursor:crosshair}
- span{color:#d6cafa}output{max-width:94vw}meter{width:20vw}button:disabled{opacity:.45}
- @media(max-width:540px){nav{gap:3px}button{padding:.35em .55em}main{gap:2vh}}
- </style><main><header><b></b><slot></slot><button id="exit">Exit</button></header>
- <nav><button id="lesson">Tutorial</button></nav><span></span><canvas width="1920" height="1000" aria-label="Drag towards your target. Use arrows or WASD to aim and set power, Space to putt."></canvas>
- <output aria-live="polite"></output><footer><button id="reset">Retry hole</button><label>Power <meter max="1"></meter></label><button id="next">Putt</button></footer></main>`;
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+main{--gold:#ffdf89;--mint:#83f6df;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 0 14px;gap:clamp(6px,1.2vh,15px);font:700 clamp(14px,2vmin,19px) "Trebuchet MS",system-ui,sans-serif;text-align:center;background:radial-gradient(circle,#fff9 1px,transparent 1.6px) 4px 13px/131px 157px,radial-gradient(circle,#dabaff66 1.4px,transparent 2px) 72px 20px/177px 119px,radial-gradient(ellipse at 50% 85%,#71409988,transparent 72%)}
+header,section,footer,nav,aside,article{display:flex;align-items:center;justify-content:center}
+header{position:absolute;top:12px;left:0;right:0;height:48px;gap:10px;font-size:clamp(18px,3.4vmin,32px);letter-spacing:-.03em;text-shadow:0 3px #29153e}
+svg{width:1.55em;height:1.55em;fill:var(--gold)}
+button{font:inherit;color:white;padding:0 18px;min-height:44px;background:linear-gradient(#62478e,#422b6c);border:2px solid #bda4ed;border-radius:24px;box-shadow:0 3px #190f38;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:none}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+button:disabled{opacity:.6}
+#exit{position:absolute;left:max(14px,env(safe-area-inset-left));font-size:16px}
+section,footer{width:min(95%,1060px);border:1px solid #bb9aea80;border-radius:23px;background:#211741e8;box-shadow:0 5px 18px #11092b44;padding:10px 16px;gap:14px;justify-content:space-between}
+article{align-items:flex-start;flex-direction:column;text-align:left;gap:2px}
+small{text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-size:.73em}
+b{font-size:1.24em}
+nav{gap:6px}
+nav button{padding:0;min-width:43px;border-radius:16px}
+nav [aria-current=true],#next{color:#382048;border-color:#fff0b6;background:linear-gradient(#fff0aa,#ffbc58);box-shadow:0 4px #ae5a45}
+span{font-size:.88em;color:#e4dcff}
+aside{gap:8px}
+i{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;font-style:normal;background:#34265d;color:#d8cbef;border:2px solid #8877b3}
+i.active{background:var(--mint);border-color:white;color:#143645}
+i.done{color:var(--mint);border-color:var(--mint)}
+.training section{border-color:#89eddc;background:linear-gradient(110deg,#194253,#302458)}
+.training small,.training span{color:var(--mint)}
+.training small{font-size:.87em}
+output{display:block;max-width:96%;background:#271c49ea;border-radius:16px;padding:8px 17px;line-height:1.3}
+.training output{background:#fff3d4;color:#402758;border:2px solid #ffda83;box-shadow:0 3px #c18a57}
+canvas{display:block;outline:none;width:min(100%,max(280px,calc((100dvh - 305px)*1.92)),1100px);height:auto;touch-action:none;cursor:crosshair}
+footer{padding:10px 14px}
+label{display:flex;align-items:center;justify-content:center;flex:1;gap:12px}
+meter{appearance:none;width:min(100%,320px);height:18px;background:#100d2c;border-radius:20px;overflow:hidden;border:2px solid #8875b3}
+meter::-webkit-meter-inner-element{display:block;height:100%}
+meter::-webkit-meter-bar{background:#100d2c;border:none;height:100%}
+meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,#64dcca,#ddf794,#ffce69);border-radius:20px}
+#next{min-width:145px;font-size:1.12em}
+@media(max-width:970px){
+section{flex-wrap:wrap;justify-content:center;gap:8px 18px}
+main:not(.training) nav{order:4;width:100%}
+canvas{width:min(100%,max(260px,calc((100dvh - 365px)*1.92)))}
+}
+@media(max-width:650px){
+header{font-size:16px;justify-content:flex-start;padding-left:85px;gap:4px}
+header svg{display:none}
+#exit{font-size:14px;padding:0 12px}
+main{gap:12px}
+section,footer{padding:10px 7px;gap:9px}
+article{align-items:center;width:100%}
+nav button{min-width:38px}
+button{padding:0 10px}
+footer{flex-wrap:wrap;justify-content:space-around}
+label{order:-1;flex-basis:100%}
+meter{width:60%;max-width:65%}
+#next{min-width:120px}
+}
+@media(max-width:440px){header strong{max-width:100px;line-height:1.05}}
+@media(max-height:540px) and (orientation:landscape){
+main{padding:66px 8px 5px;display:grid;grid-template-columns:1fr 32%;grid-template-rows:auto auto auto;gap:5px;align-content:center}
+section,footer{width:100%;padding:5px;gap:5px;justify-content:center;flex-wrap:wrap}
+article{align-items:center;text-align:center}
+canvas{grid-row:1/4;grid-column:1;width:min(100%,calc((100dvh - 78px)*1.92));justify-self:center}
+output{font-size:13px;padding:4px;max-width:100%}
+nav{gap:2px;width:100%}nav button{min-width:14%;min-height:32px}
+button{padding:0 7px;min-height:36px}label{flex-basis:100%;order:-1}meter{width:60%}
+#next{min-width:80px}i{width:26px;height:26px}
+}
+@media(max-height:400px) and (orientation:landscape){
+main{font-size:13px;grid-template-columns:1fr 36%}
+section,footer{gap:3px;padding:3px}
+article{width:auto}
+header{top:8px}
+button{min-height:33px}output{font-size:12px}
+}
+</style>
+<slot></slot>
+<main>
+<header><button id="exit">Exit</button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3a21 21 0 1 0 17 29A19 19 0 0 1 27 3"/><path d="m35 6 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff7cf"/></svg><strong>Moonbeam Mini Golf</strong></header>
+<section><article><small></small><b></b></article><nav aria-label="Choose a hole"></nav><aside aria-label="Tutorial progress"><i>1</i><i>2</i><i>3</i></aside><span></span><button id="lesson">Tutorial</button></section>
+<output aria-live="polite"></output>
+<canvas width="1920" height="1000" aria-label="Drag towards your target. Use arrows or WASD to aim and set power, Space to putt."></canvas>
+<footer><button id="reset">Retry hole</button><label>Power <meter max="1"></meter></label><button id="next">Putt</button></footer></main>
+`;
   document.body.append(dialog);
-  // A modal makes siblings inert. Slot the existing controls into the header
+  // A modal makes siblings inert. Slot the existing controls above the course
   // so the game's audio settings and fullscreen listeners remain authoritative.
   const controls = document.querySelector<HTMLElement>('.global-game-controls');
   const anchor = document.createComment('golf controls');
   const position = controls?.style.position;
   if (controls) {
     controls.before(anchor);
-    controls.style.position = 'static';
+    controls.style.position = 'fixed';
     host.append(controls);
   }
   const canvas = root.querySelector('canvas')!;
@@ -80,25 +151,36 @@ export function openGolf(first: number, onExit: () => void) {
     button('lesson').hidden = index !== 0;
     button('lesson').textContent = lesson >= 0 ? 'Skip tutorial' : 'Tutorial';
     button('reset').textContent = lesson >= 0 ? 'Retry step' : 'Retry hole';
-    root.querySelector('b')!.textContent =
-      'Hole ' + (index + 1) + ' · ' + STARLIGHT_GOLF_HOLES[index].title;
-    root.querySelector('span')!.textContent =
-      'Par ' +
-      g.par +
-      '　 Strokes ' +
-      strokes +
-      '　 Best total ' +
-      total +
-      (complete ? ' / 20' : '');
-    button('next').textContent = won ? (complete ? 'New round' : 'Next hole') : 'Putt';
-    if (lesson >= 0) {
-      root.querySelector('b')!.textContent =
-        'Practice · ' + ['First putt', 'Aim and power', 'Around the shell'][lesson];
-      root.querySelector('span')!.textContent =
-        'Step ' + (lesson + 1) + ' of ' + lessons.length + ' · Practice shots do not count';
-      if (won)
-        button('next').textContent = lesson === lessons.length - 1 ? 'Play hole 1' : 'Next step';
-    }
+    const teaching = lesson >= 0;
+    root.querySelector('main')!.classList.toggle('training', teaching);
+    root.querySelector('strong')!.textContent = teaching
+      ? 'Mini Golf Tutorial'
+      : 'Moonbeam Mini Golf';
+    root.querySelector('nav')!.hidden = teaching;
+    root.querySelector('aside')!.hidden = !teaching;
+    root.querySelectorAll('i').forEach((marker, i) => {
+      const done = i < lesson || (i === lesson && won);
+      marker.textContent = done ? '✓' : String(i + 1);
+      marker.className = done ? 'done' : i === lesson ? 'active' : '';
+    });
+    root.querySelector('small')!.textContent = teaching
+      ? `Step ${lesson + 1} of ${lessons.length}`
+      : `Hole ${index + 1} of ${greens.length}`;
+    root.querySelector('b')!.textContent = teaching
+      ? ['Your first putt', 'Aim and power', 'Around the shell'][lesson]
+      : STARLIGHT_GOLF_HOLES[index].title;
+    root.querySelector('span')!.textContent = teaching
+      ? 'Practice only · No score'
+      : `Par ${g.par}　 Strokes ${strokes}　 Best total ${total}${complete ? ' / 20' : ''}`;
+    button('next').textContent = won
+      ? teaching
+        ? lesson === lessons.length - 1
+          ? 'Play hole 1'
+          : 'Next step'
+        : complete
+          ? 'New round'
+          : 'Next hole'
+      : 'Putt';
     button('next').disabled = rolling;
     meter.value = power;
   }
@@ -157,9 +239,11 @@ export function openGolf(first: number, onExit: () => void) {
       rolling = false;
       won = event === 'cup';
       if (won && lesson >= 0) {
-        output.textContent = ['Great first putt!', 'Nice aim!', 'You’re ready for the course!'][
-          lesson
-        ];
+        output.textContent = [
+          'Great first putt! Tap Next step to learn how to aim.',
+          'Nice aim! Tap Next step to try an obstacle.',
+          'Tutorial complete! Tap Play hole 1 to start scoring.',
+        ][lesson];
       } else if (won) {
         scores[index] = Math.min(scores[index] ?? Infinity, strokes);
         output.textContent =
@@ -167,7 +251,12 @@ export function openGolf(first: number, onExit: () => void) {
           '  ' +
           greens.map((_, i) => scores[i] ?? '·').join(' / ');
       } else {
-        output.textContent = event === 'splash' ? 'Splash! Try again from the same spot.' : g.hint;
+        output.textContent =
+          event === 'splash'
+            ? 'Splash! Try again from the same spot.'
+            : lesson === 2 && b.x > 360 && b.y < 165
+              ? 'Now aim at the flag. Tap Putt to finish.'
+              : g.hint;
         target();
       }
       update();

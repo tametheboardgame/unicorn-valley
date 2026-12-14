@@ -30,3 +30,7 @@ Review visibility, tablet controls, difficulty and costs with David. Check walki
 The first visit to hole one offers three unscored practice steps covering putting, angled shots and a shell obstacle. Skip at any time or replay from hole one. The dialog temporarily hosts the existing fullscreen and mute buttons. On exit they return to their original location. Each final-hole entrance matches its exit by letter and colour. Exit arrows indicate launch direction. No warp directly sinks the ball.
 
 Local Chromium checks covered both controls, skip, replay, all three lessons, starting at zero strokes, the former winning portal shot and control restoration. Check physical tablet sizing and the difficulty of the three routes before acceptance.
+
+## Preview iteration 3
+
+Keep the shared audio and fullscreen controls at their normal top-right inset and Exit on the left. Mini Golf Tutorial replaces the game title during practice, with numbered steps, a no-score label and a highlighted instruction. Show the hole selector and scoreboard only during scored play. Compact landscape uses a side panel so the green stays visible.
