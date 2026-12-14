@@ -34,3 +34,9 @@ Local Chromium checks covered both controls, skip, replay, all three lessons, st
 ## Preview iteration 3
 
 Keep the shared audio and fullscreen controls at their normal top-right inset and Exit on the left. Mini Golf Tutorial replaces the game title during practice, with numbered steps, a no-score label and a highlighted instruction. Show the hole selector and scoreboard only during scored play. Compact landscape uses a side panel so the green stays visible.
+
+## Preview iteration 4
+
+Select 2 players to start a local match from hole one. Each player plays the same green before advancing. Player 1 starts each hole. A ready screen protects the handover. Each turn ends at the cup or eight strokes. Both scorecards show actual strokes, with no retries or hole selection. Lowest total wins, equal totals draw. Play again resets both cards. Leaving a match restores solo best scores and restarts the previous hole or lesson. Match state lasts only while the golf panel is open. No save or economy changes.
+
+Tested a complete 12-turn draw and rematch with an accelerated clock in isolated Chromium, plus touch handovers, controls, exit confirmation and solo return in the built preview. Verify on a physical tablet before release and review the eight-stroke limit with David.

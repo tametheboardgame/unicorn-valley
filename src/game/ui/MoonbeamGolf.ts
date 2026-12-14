@@ -1,3 +1,4 @@
+import { MoonbeamMatch, strokeLimit } from '../minigames/MoonbeamMatch';
 import { greens, lessons } from '../minigames/MoonbeamCourse';
 import { advance, ballAt, tick } from '../minigames/MoonbeamPhysics';
 import { STARLIGHT_GOLF_HOLES } from '../world/StarlightArcadeMap';
@@ -85,14 +86,30 @@ article{width:auto}
 header{top:8px}
 button{min-height:33px}output{font-size:12px}
 }
+#mode{background:linear-gradient(#276d75,#164457);border-color:var(--mint);font-size:.9em;padding:0 12px}
+#panel{position:fixed;inset:0;display:grid;place-items:center;background:#140d32d9;z-index:5;overflow:auto;text-align:center;font:700 clamp(14px,2.1vmin,19px) system-ui;padding:70px 10px 14px}
+#card{width:min(96%,570px);padding:clamp(14px,3vh,30px);border-radius:28px;border:2px solid #b88edf;background:linear-gradient(145deg,#493172,#251943);box-shadow:0 10px 50px #13092d}
+#card h2{color:#ffdf89;margin:5px 0;font-size:1.65em}
+#card p{line-height:1.45;margin:10px auto 18px;max-width:40ch}
+#card button{margin:4px}
+#ready{background:linear-gradient(#fff0aa,#ffbc58);color:#382048;border-color:#fff0b6}
+#board{display:grid;grid-template-columns:auto repeat(6,1fr) auto;align-items:center;gap:3px;margin:16px 0;font-size:.9em}
+#board em{font-style:normal;background:#22183b;padding:6px 3px;border-radius:6px}
+#board em:nth-child(8n+1),#board em:nth-child(8n){color:#83f6df}
+#board em:nth-child(n+17){color:#ffbcde}
+#turn{color:#83f6df;padding:7px 14px;background:#171029;border-radius:18px}
+@media(min-width:971px){#mode{position:absolute;top:14px;left:100px}}
+@media(max-width:970px){#mode{min-height:36px}}
+@media(max-height:480px){#panel{padding-top:60px}#card{padding:9px}#card p,#board{margin:5px auto}#card h2{font-size:1.2em}}
 </style>
 <slot></slot>
 <main>
 <header><button id="exit">Exit</button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3a21 21 0 1 0 17 29A19 19 0 0 1 27 3"/><path d="m35 6 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff7cf"/></svg><strong>Moonbeam Mini Golf</strong></header>
-<section><article><small></small><b></b></article><nav aria-label="Choose a hole"></nav><aside aria-label="Tutorial progress"><i>1</i><i>2</i><i>3</i></aside><span></span><button id="lesson">Tutorial</button></section>
+<section><article><small></small><b></b></article><nav aria-label="Choose a hole"></nav><aside aria-label="Tutorial progress"><i>1</i><i>2</i><i>3</i></aside><div id="turn" hidden></div><span></span><button id="mode">2 players</button><button id="lesson">Tutorial</button></section>
 <output aria-live="polite"></output>
 <canvas width="1920" height="1000" aria-label="Drag towards your target. Use arrows or WASD to aim and set power, Space to putt."></canvas>
 <footer><button id="reset">Retry hole</button><label>Power <meter max="1"></meter></label><button id="next">Putt</button></footer></main>
+<div id="panel" hidden><div id="card" role="dialog" aria-labelledby="headline"><small>Moonbeam Mini Golf · 2 players</small><h2 id="headline"></h2><p></p><div id="board"></div><button id="back"></button><button id="ready"></button></div></div>
 `;
   document.body.append(dialog);
   // A modal makes siblings inert. Slot the existing controls above the course
@@ -129,6 +146,112 @@ button{min-height:33px}output{font-size:12px}
     last = performance.now(),
     carry = 0;
   let drag: number | null = null;
+  let match: MoonbeamMatch | undefined;
+  const panel = root.querySelector<HTMLElement>('#panel')!;
+  const main = root.querySelector('main')!;
+  let soloIndex = first,
+    soloLesson = -1;
+  function dismiss() {
+    panel.hidden = true;
+    main.inert = false;
+    canvas.focus({ preventScroll: true });
+  }
+  function promptTurn(
+    title: string,
+    message: string,
+    action: string,
+    accept: () => void,
+    back = '',
+  ) {
+    drag = null;
+    main.inert = true;
+    panel.hidden = false;
+    root.querySelector('#headline')!.textContent = title;
+    root.querySelector('p')!.textContent = message;
+    const board = root.querySelector<HTMLElement>('#board')!;
+    board.replaceChildren();
+    board.hidden = !match;
+    if (match) {
+      const cells = ['Hole', ...greens.map((_, i) => String(i + 1)), 'Total'];
+      for (const player of [0, 1] as const) {
+        cells.push(
+          'Player ' + (player + 1),
+          ...greens.map((_, i) => String(match?.cards[player][i] ?? '·')),
+          String(match.total(player)),
+        );
+      }
+      for (const text of cells) {
+        const cell = document.createElement('em');
+        cell.textContent = text;
+        board.append(cell);
+      }
+    }
+    button('ready').textContent = action;
+    button('ready').onclick = () => {
+      dismiss();
+      accept();
+    };
+    button('back').hidden = !back;
+    button('back').textContent = back;
+    button('back').onclick = () => {
+      dismiss();
+      if (match?.finished) {
+        match = undefined;
+        load(soloIndex, soloLesson);
+      }
+    };
+    panel.tabIndex = -1;
+    panel.focus();
+  }
+  function startMatch() {
+    match = new MoonbeamMatch();
+    load(0, -1);
+  }
+  button('mode').onclick = () => {
+    soloIndex = index;
+    soloLesson = lesson;
+    promptTurn(
+      'Pass the tablet',
+      'Both players play each hole. Player 1 goes first. After eight shots, the turn ends. Lowest total wins. Your solo scores are kept, but the current hole will restart.',
+      'Start with Player 1',
+      startMatch,
+      'Back',
+    );
+  };
+  function finishTurn() {
+    if (!match) return;
+    const player = match.player + 1;
+    match.record(strokes);
+    if (match.finished) {
+      promptTurn(
+        match.result,
+        'Six holes complete! The lowest total wins.',
+        'Play again',
+        startMatch,
+        'Back to solo',
+      );
+      return;
+    }
+    const next = match.player + 1;
+    const note = won
+      ? strokes === 1
+        ? 'Hole in one!'
+        : strokes + ' strokes.'
+      : 'Eight shots reached.';
+    promptTurn(
+      'Pass to Player ' + next,
+      'Player ' +
+        player +
+        ' · ' +
+        note +
+        ' Next up, hole ' +
+        (match.hole + 1) +
+        ' · ' +
+        STARLIGHT_GOLF_HOLES[match.hole].title,
+      'Player ' + next + ' ready',
+      () => load(match?.hole ?? 0, -1),
+    );
+  }
   const velocity = () => ({
     x: power * 1000 * Math.cos(angle),
     y: power * 1000 * Math.sin(angle),
@@ -148,7 +271,16 @@ button{min-height:33px}output{font-size:12px}
       tab.setAttribute('aria-current', String(i === index));
       tab.disabled = rolling;
     });
-    button('lesson').hidden = index !== 0;
+    button('lesson').hidden = !!match || index !== 0;
+    button('mode').hidden = !!match;
+    button('mode').disabled = rolling;
+    button('reset').hidden = !!match;
+    const turn = root.querySelector<HTMLElement>('#turn')!;
+    turn.hidden = !match;
+    if (match) {
+      turn.textContent = 'Player ' + (match.player + 1) + ' · Your turn';
+      turn.style.color = match.player ? '#ffbcde' : '#83f6df';
+    }
     button('lesson').textContent = lesson >= 0 ? 'Skip tutorial' : 'Tutorial';
     button('reset').textContent = lesson >= 0 ? 'Retry step' : 'Retry hole';
     const teaching = lesson >= 0;
@@ -156,7 +288,7 @@ button{min-height:33px}output{font-size:12px}
     root.querySelector('strong')!.textContent = teaching
       ? 'Mini Golf Tutorial'
       : 'Moonbeam Mini Golf';
-    root.querySelector('nav')!.hidden = teaching;
+    root.querySelector('nav')!.hidden = teaching || !!match;
     root.querySelector('aside')!.hidden = !teaching;
     root.querySelectorAll('i').forEach((marker, i) => {
       const done = i < lesson || (i === lesson && won);
@@ -172,6 +304,9 @@ button{min-height:33px}output{font-size:12px}
     root.querySelector('span')!.textContent = teaching
       ? 'Practice only · No score'
       : `Par ${g.par}　 Strokes ${strokes}　 Best total ${total}${complete ? ' / 20' : ''}`;
+    if (match)
+      root.querySelector('span')!.textContent =
+        `Par ${g.par} · Shots ${strokes}/${strokeLimit} · P1 ${match.total(0)} · P2 ${match.total(1)}`;
     button('next').textContent = won
       ? teaching
         ? lesson === lessons.length - 1
@@ -192,6 +327,7 @@ button{min-height:33px}output{font-size:12px}
     if (i === 0) offered = true;
     canvas.focus({ preventScroll: true });
     lesson = step;
+    if (match) time = 0;
     index = i;
     g = lessons[lesson] ?? greens[i];
     b = ballAt(g.tee);
@@ -203,7 +339,7 @@ button{min-height:33px}output{font-size:12px}
     update();
   }
   function putt() {
-    if (rolling) return;
+    if (rolling || !panel.hidden) return;
     if (won) {
       if (lesson >= 0) {
         load(0, lesson + 1 < lessons.length ? lesson + 1 : -1);
@@ -228,6 +364,11 @@ button{min-height:33px}output{font-size:12px}
     update();
   }
   function draw(now: number) {
+    if (!panel.hidden) {
+      last = now;
+      frame = requestAnimationFrame(draw);
+      return;
+    }
     carry += Math.min(0.08, (now - last) / 1000);
     last = now;
     while (carry >= tick) {
@@ -238,6 +379,10 @@ button{min-height:33px}output{font-size:12px}
       if (event === 'roll' || event === 'warp') continue;
       rolling = false;
       won = event === 'cup';
+      if (match && (won || strokes >= strokeLimit)) {
+        finishTurn();
+        break;
+      }
       if (won && lesson >= 0) {
         output.textContent = [
           'Great first putt! Tap Next step to learn how to aim.',
@@ -296,8 +441,34 @@ button{min-height:33px}output{font-size:12px}
   button('next').onclick = putt;
   button('lesson').onclick = () => load(0, lesson >= 0 ? -1 : 0);
   button('reset').onclick = () => load(index, lesson);
-  button('exit').onclick = () => dialog.close();
+  function exitGolf() {
+    if (!match) {
+      dialog.close();
+      return;
+    }
+    promptTurn(
+      'End this match?',
+      'The two-player scores will be cleared.',
+      'End match',
+      () => {
+        match = undefined;
+        load(soloIndex, soloLesson);
+      },
+      'Keep playing',
+    );
+  }
+  button('exit').onclick = exitGolf;
+  dialog.oncancel = (e) => {
+    e.preventDefault();
+    if (panel.hidden) exitGolf();
+    else if (!button('back').hidden) button('back').click();
+  };
+
   function key(e: KeyboardEvent) {
+    if (!panel.hidden) {
+      if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+      return;
+    }
     const k = e.key.toLowerCase();
     if (
       (k === ' ' || k === 'enter') &&
