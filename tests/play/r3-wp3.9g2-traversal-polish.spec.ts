@@ -1,3 +1,4 @@
+import { seedIntroducedPip } from '../support/gladeMovement';
 import { expect, test, type Page } from '@playwright/test';
 
 interface DiagnosticObjectSnapshot {
@@ -18,57 +19,6 @@ interface DiagnosticSceneSnapshot {
 interface BrowserDiagnosticSnapshot {
   activeScenes: string[];
   scenes: DiagnosticSceneSnapshot[];
-}
-
-async function seedIntroducedPip(page: Page): Promise<void> {
-  await page.addInitScript(() => {
-    localStorage.clear();
-    const timestamp = new Date().toISOString();
-    const save = {
-      schemaVersion: 2,
-      createdAt: timestamp,
-      lastSavedAt: timestamp,
-      profile: {
-        name: null,
-        appearance: {},
-        currentLocationId: 'location:moonflower-glade',
-        unlockedAbilityIds: [],
-      },
-      inventory: {
-        itemQuantities: {},
-        ownedCosmeticIds: [],
-        ownedDecorationIds: [],
-        specialItemIds: [],
-      },
-      relationships: { byCharacterId: {} },
-      quests: { byQuestId: {} },
-      world: {
-        flags: {
-          'flag:pip-intro-appeared': true,
-          'flag:pip-welcome-complete': true,
-        },
-        discoveredZoneIds: [],
-        changedObjectIds: [],
-        uniqueDiscoveryIds: [],
-      },
-      home: {
-        ownedFurnitureIds: [],
-        furnitureBySlot: {},
-        gardenFlags: {},
-      },
-      activities: {
-        racesById: {},
-        miniGameRecords: {},
-      },
-      collections: {
-        discoveryIds: [],
-        memoryIds: [],
-      },
-    };
-    const serialised = JSON.stringify(save);
-    localStorage.setItem('unicorn-valley.save', serialised);
-    localStorage.setItem('unicorn-valley.save.schema.2', serialised);
-  });
 }
 
 async function getSnapshot(page: Page): Promise<BrowserDiagnosticSnapshot> {
@@ -100,14 +50,29 @@ async function holdUntilScene(
   page: Page,
   key: 'ArrowLeft' | 'ArrowRight',
   sceneKey: string,
-): Promise<void> {
+): Promise<DiagnosticObjectSnapshot> {
+  // Capture the entry position when the destination appears. Keeping the
+  // arrow held through a settling delay measures walking beyond the gateway.
   await page.keyboard.down(key);
   try {
-    await waitForScene(page, sceneKey);
+    const arrival = await page.waitForFunction((expectedScene) => {
+      const api = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const snapshot = api?.snapshot();
+      if (!snapshot?.activeScenes.includes(expectedScene)) return null;
+      return snapshot.scenes
+        .find((scene) => scene.key === expectedScene)
+        ?.objects.find((object) => object.name === 'world-player-unicorn' && object.visible);
+    }, sceneKey);
+    return await arrival.jsonValue();
   } finally {
     await page.keyboard.up(key);
+    await page.waitForTimeout(180);
+    expect((await getSnapshot(page)).activeScenes).toContain(sceneKey);
   }
-  await page.waitForTimeout(180);
 }
 
 for (const [alias, sceneKey, minimumDetails] of [
@@ -174,11 +139,7 @@ test('walking through the Village west gateway travels to the Glade and back wit
   await waitForScene(page, 'SunbeamVillageScene');
 
   await holdUntilScene(page, 'ArrowLeft', 'MoonflowerGladeScene');
-  await holdUntilScene(page, 'ArrowRight', 'SunbeamVillageScene');
-
-  const snapshot = await getSnapshot(page);
-  const village = snapshot.scenes.find((scene) => scene.key === 'SunbeamVillageScene');
-  const player = village?.objects.find((object) => object.name === 'world-player-unicorn');
+  const player = await holdUntilScene(page, 'ArrowRight', 'SunbeamVillageScene');
   expect(player).toBeTruthy();
   expect(player?.x).toBeGreaterThan(250);
   expect(player?.x).toBeLessThan(450);
@@ -191,11 +152,7 @@ test('walking through the Meadow west gateway travels to the Village and back wi
   await waitForScene(page, 'RainbowMeadowScene');
 
   await holdUntilScene(page, 'ArrowLeft', 'SunbeamVillageScene');
-  await holdUntilScene(page, 'ArrowRight', 'RainbowMeadowScene');
-
-  const snapshot = await getSnapshot(page);
-  const meadow = snapshot.scenes.find((scene) => scene.key === 'RainbowMeadowScene');
-  const player = meadow?.objects.find((object) => object.name === 'world-player-unicorn');
+  const player = await holdUntilScene(page, 'ArrowRight', 'RainbowMeadowScene');
   expect(player).toBeTruthy();
   expect(player?.x).toBeGreaterThan(250);
   expect(player?.x).toBeLessThan(450);

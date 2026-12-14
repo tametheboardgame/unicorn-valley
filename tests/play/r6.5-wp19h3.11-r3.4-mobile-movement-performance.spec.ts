@@ -1,4 +1,5 @@
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
+import { AUDIO_SETTINGS_STORAGE_KEY } from '../../src/game/audio/AudioSettings';
 import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface FramePerformanceSnapshot {
@@ -499,7 +500,20 @@ for (const profile of profiles) {
 
 // Hold the game clock at 30 Hz for this regression only. Real elapsed frame budgets
 // above stay on the native clock. A speed reading alone misses lost simulation time.
-test('Continue moves the expected distance during the first second at 30 Hz', async ({ page }) => {
+test('Continue moves the expected distance during the first second at 30 Hz', async ({
+  page,
+  browserName,
+  headless,
+}) => {
+  // As in WP19 global fullscreen, Linux headless WebKit blocks in native
+  // pause() at the title crossfade, even without the frame clock. Use a real
+  // muted profile for this movement check only. Keep the full Continue route.
+  if (browserName === 'webkit' && headless !== false && process.platform === 'linux') {
+    await page.addInitScript(
+      (key) => localStorage.setItem(key, JSON.stringify({ muted: true })),
+      AUDIO_SETTINGS_STORAGE_KEY,
+    );
+  }
   await seedIntroducedPip(page, 'Nova');
   await page.goto('/?diagnostics=1');
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
