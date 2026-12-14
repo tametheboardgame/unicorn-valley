@@ -1,0 +1,60 @@
+name: Crystalarium shadow comparison
+on:
+  push:
+    branches: [agent/eng-wp4-crystal-shadow]
+    paths: [.github/workflows/crystal-shadow.yml]
+permissions:
+  contents: read
+jobs:
+  sample:
+    name: Shadow ${{ matrix.slot }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [discover, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.23.2
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - if: matrix.slot != 'discover'
+        run: npx playwright install --with-deps chromium
+      - run: node scripts/verification/crystalShadow.mjs ${{ matrix.slot }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-${{ matrix.slot }}
+          path: |
+            manifest.json
+            slot-*.json
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: diagnostics-${{ matrix.slot }}-${{ github.run_attempt }}
+          path: playtest-artifacts/
+  compare:
+    if: always()
+    needs: sample
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shadow-*
+          path: reports
+          merge-multiple: true
+      - run: |
+          cp reports/manifest.json .
+          node --test scripts/verification/crystalShadow.test.mjs
+          node scripts/verification/crystalShadow.mjs compare
+          test "${{ needs.sample.result }}" = success
