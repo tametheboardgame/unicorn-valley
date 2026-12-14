@@ -50,3 +50,7 @@ Tested a complete 12-turn draw and rematch with an accelerated clock in isolated
 Multiplayer replaces the fixed two-player button. A fresh setup starts at two and offers every group size up to ten. Each player completes the same hole in number order. The scorecard highlights the incoming player and scrolls on short screens. Joint winners share first place. Play again keeps the group size and clears every score.
 
 Verified all nine sizes in unit tests, including a partial tie. An accelerated Chromium run completed all 60 turns with ten players and reset the scores for a rematch. Touch checks covered the default count, ten-player selection, handover, exit and fresh setup.
+
+## Pier playtest shortcut
+
+Open /?scene=beach&diagnostics=1&golf=pier to start at the Arcade entrance with three disposable sparkles. The shortcut uses an in-memory Adventure save from boot. Refreshing resets this playtest. Remove the shortcut with the other temporary golf diagnostics before release.

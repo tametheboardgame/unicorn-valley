@@ -21,7 +21,8 @@ import {
   canBoardGrandFinalExpress,
   getGrandFinalQualification,
 } from '../racing/GrandFinalProgression';
-import { getBrowserSaveService } from '../save/browserSaveService';
+import { applyShimmerEarnToSave } from '../economy/ShimmerEconomyService';
+import { arcadePierPreview, getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
@@ -81,6 +82,10 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.ensureCollisionTexture();
 
     const saveService = getBrowserSaveService();
+    const startAtArcade = arcadePierPreview && !saveService.load();
+    if (startAtArcade) {
+      saveService.save(applyShimmerEarnToSave(saveService.createNewGame(), 3));
+    }
     const save = saveLocationCheckpoint(saveService, STARLIGHT_BEACH_LOCATION_ID);
     const loaded = saveService.loadWithResult({ repairStorage: false });
     const invitation =
@@ -109,7 +114,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     const appearance = parseUnicornAppearance(save.profile.appearance);
     createUnicornAppearanceTexture(this, STARLIGHT_PLAYER_TEXTURE_KEY, appearance);
     const map = STARLIGHT_BEACH_MAP;
-    const spawn = data.fromArcade ? BEACH_ARCADE_DOOR.outside : map.playerSpawn;
+    const spawn = data.fromArcade || startAtArcade ? BEACH_ARCADE_DOOR.outside : map.playerSpawn;
     this.physics.world.setBounds(
       map.margin,
       map.margin,
@@ -144,7 +149,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.audio.enterScene(BEACH_AUDIO_SCENE_KEY);
     this.input.once('pointerdown', () => void this.audio.unlock());
     this.input.keyboard?.once('keydown', () => void this.audio.unlock());
-    if (firstVisit) {
+    if (firstVisit && !startAtArcade) {
       this.showFeedback('New place discovered!\nStarlight Beach 🏖️✨');
     }
 
