@@ -3,16 +3,16 @@
   "template_initialised": true,
   "project_id": "unicorn-valley",
   "display_name": "Unicorn Valley",
-  "phase": "R6.5 - Existing-game completion; all four Cups and Valley Grand Final released",
+  "phase": "R6.5 - Moonbeam Mini Golf and shared controls pilot released. ENG-WP4 test balancing and wider audit in progress before WP07A",
   "current_work_package": "R6.5-WP19-PROGRESSION-AUDIT",
   "current_work_package_path": "docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md",
   "status": "in_progress",
   "autonomy_state": "green",
   "agent_state": "active",
   "branch": "main",
-  "latest_commit": "5a2afd2ad406e28099c4506fb07f830d75334029",
+  "latest_commit": "452c7622dbf5bee0f252723e0f254dee08d0290d",
   "ci_state": "running",
-  "technical_validation_state": "passing",
+  "technical_validation_state": "running",
   "human_acceptance_state": "pending",
   "next_work_package": "R6.5-WP19I",
   "next_work_package_path": "docs/work-packages/R6.5-WP19I-INTEGRATED-QUALIFICATION.md",
@@ -21,6 +21,6 @@
   "night_shift_state": "not_configured",
   "chat_disposition": "keep",
   "delivery_mode": "pr_required",
-  "last_activity_at": "2026-12-10",
-  "updated_at": "2026-12-10"
+  "last_activity_at": "2026-12-14",
+  "updated_at": "2026-12-14"
 }
