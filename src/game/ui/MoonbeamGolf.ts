@@ -1,10 +1,15 @@
+import { MoonbeamRoundService, golfPrice } from '../economy/MoonbeamRoundService';
+import type { SaveService } from '../save/SaveService';
+import type { GolfReceipt } from '../save/saveSchema';
 import { MoonbeamMatch, playerCounts, strokeLimit } from '../minigames/MoonbeamMatch';
 import { greens, lessons } from '../minigames/MoonbeamCourse';
 import { advance, ballAt, tick } from '../minigames/MoonbeamPhysics';
 import { STARLIGHT_GOLF_HOLES } from '../world/StarlightArcadeMap';
 import { paintGreen } from './MoonbeamGreen';
 
-export function openGolf(first: number, onExit: () => void) {
+export function openGolf(first: number, onExit: () => void, saves?: SaveService) {
+  const shop = saves ? new MoonbeamRoundService(saves) : null;
+  let receipt: GolfReceipt | null = null;
   const dialog = document.createElement('dialog');
   dialog.style.cssText =
     'margin:auto;border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:radial-gradient(ellipse at top,#523885,#181437 80%);color:white;overflow:auto';
@@ -118,7 +123,7 @@ button{min-height:33px}output{font-size:12px}
 <output aria-live="polite"></output>
 <canvas width="1920" height="1000" aria-label="Drag towards your target. Use arrows or WASD to aim and set power, Space to putt."></canvas>
 <footer><button id="reset">Retry hole</button><label>Power <meter max="1"></meter></label><button id="next">Putt</button></footer></main>
-<div id="panel" hidden><div id="card" role="dialog" aria-labelledby="headline"><small id="subtitle">Moonbeam Mini Golf</small><h2 id="headline"></h2><p></p><div id="counts" role="group" aria-label="Number of players"></div><div id="board"></div><button id="back"></button><button id="ready"></button></div></div>
+<div id="panel" hidden><div id="card" role="dialog" aria-labelledby="headline"><small id="subtitle">Moonbeam Mini Golf</small><h2 id="headline"></h2><p></p><div id="counts" role="group" aria-label="Number of players"></div><div id="board"></div><button id="back"></button><button id="ready"></button><button id="other" hidden></button></div></div>
 `;
   document.body.append(dialog);
   // A modal makes siblings inert. Slot the existing controls above the course
@@ -175,7 +180,7 @@ button{min-height:33px}output{font-size:12px}
     count = n;
     for (const choice of counts.querySelectorAll('button'))
       choice.setAttribute('aria-pressed', String(choice.value === String(n)));
-    button('ready').textContent = 'Start · ' + n + ' players';
+    button('ready').textContent = (shop ? 'Confirm · ' : 'Start · ') + n + ' players';
   }
   for (const n of playerCounts) {
     const choice = document.createElement('button');
@@ -203,6 +208,8 @@ button{min-height:33px}output{font-size:12px}
     drag = null;
     main.inert = true;
     panel.hidden = false;
+    button('other').hidden = true;
+    button('ready').disabled = false;
     root.querySelector('#headline')!.textContent = title;
     root.querySelector('p')!.textContent = message;
     const board = root.querySelector<HTMLElement>('#board')!;
@@ -241,6 +248,10 @@ button{min-height:33px}output{font-size:12px}
     button('back').textContent = back;
     button('back').onclick = () => {
       dismiss();
+      if (shop && match?.finished) {
+        dialog.close();
+        return;
+      }
       if (match?.finished) {
         match = undefined;
         load(soloIndex, soloLesson);
@@ -256,11 +267,121 @@ button{min-height:33px}output{font-size:12px}
         active.offsetHeight -
         6;
   }
+  function extra(text: string, action: () => void) {
+    button('other').hidden = false;
+    button('other').textContent = text;
+    button('other').onclick = action;
+  }
+  function menu(
+    title: string,
+    description: string,
+    action: string,
+    accept: () => void,
+    back = () => dialog.close(),
+  ) {
+    promptTurn(title, description, action, accept, 'Back');
+    counts.hidden = true;
+    subtitle.textContent = 'Moonbeam Mini Golf';
+    button('back').onclick = back;
+  }
+  function retry() {
+    menu(
+      'Could not save',
+      'Check your save before continuing. Any completed turns already saved are safe.',
+      'Check round',
+      lobby,
+    );
+  }
+  function playPaid(round: GolfReceipt) {
+    receipt = round;
+    scores.length = 0;
+    if (round.players === 1) {
+      scores.push(...round.results);
+      load(scores.length, scores.length === 0 ? 0 : -1);
+    } else {
+      count = round.players;
+      match = new MoonbeamMatch(count);
+      for (const result of round.results) match.record(result);
+      load(match.hole, -1);
+    }
+  }
+  function confirmPrice(players: number) {
+    const entry = shop?.entry();
+    if (!entry || entry.resume) {
+      lobby();
+      return;
+    }
+    const group = players === 1 ? 'Solo' : players + ' players';
+    menu(
+      group + ' · 6 holes',
+      `Your balance is ${entry.balance}. One sparkle covers the whole round for everyone. Start at hole 1. No arcade tickets are awarded.`,
+      entry.balance < golfPrice ? 'Need 1 sparkle' : 'Pay 1 sparkle and play',
+      () => {
+        const paid = shop?.start(players);
+        if (paid) playPaid(paid);
+        else retry();
+      },
+      lobby,
+    );
+    button('ready').disabled = entry.balance < golfPrice;
+  }
+  function lobby() {
+    match = undefined;
+    receipt = null;
+    const entry = shop?.entry();
+    if (!entry) {
+      retry();
+      return;
+    }
+    const previous = entry.resume;
+    if (previous) {
+      const hole = Math.floor(previous.results.length / previous.players) + 1;
+      const who =
+        previous.players === 1
+          ? 'Solo'
+          : `Player ${(previous.results.length % previous.players) + 1} of ${previous.players}`;
+      menu(
+        'Your round is saved',
+        `${who} · Hole ${hole} of 6. Already paid. Resume at the start of this turn.`,
+        'Resume for free',
+        () => playPaid(previous),
+      );
+      extra('New round', () => {
+        menu(
+          'End saved round?',
+          'Your saved scores will be cleared. A new round costs 1 sparkle.',
+          'End saved round',
+          () => {
+            if (shop?.advance(previous, null)) lobby();
+            else retry();
+          },
+          lobby,
+        );
+      });
+      return;
+    }
+    menu(
+      'How would you like to play?',
+      `1 sparkle for all 6 holes, shared by up to 10 players. You have ${entry.balance}. Solo includes a tutorial. In Multiplayer, pass the tablet after each turn.`,
+      'Solo',
+      () => confirmPrice(1),
+    );
+    button('back').textContent = 'Exit';
+    extra('Multiplayer · 2–10', () => {
+      choosePlayers();
+      button('back').onclick = lobby;
+    });
+  }
   function startMatch() {
+    if (shop) {
+      confirmPrice(count);
+      return;
+    }
     match = new MoonbeamMatch(count);
     load(0, -1);
   }
-  button('mode').onclick = () => {
+  button('mode').onclick = choosePlayers;
+  function choosePlayers() {
     soloIndex = index;
     soloLesson = lesson;
     promptTurn(
@@ -271,7 +392,7 @@ button{min-height:33px}output{font-size:12px}
       'Back',
     );
     selectCount(2);
-  };
+  }
   function finishTurn() {
     if (!match) return;
     const player = match.player + 1;
@@ -284,9 +405,9 @@ button{min-height:33px}output{font-size:12px}
           : match.winners.length > 1
             ? 'Joint winners · Players ' + match.winners.join(', ')
             : 'Six holes complete! The lowest total wins.',
-        'Play again',
-        startMatch,
-        'Back to solo',
+        shop ? 'New round · 1 sparkle' : 'Play again',
+        shop ? lobby : startMatch,
+        shop ? 'Exit' : 'Back to solo',
       );
       return;
     }
@@ -309,6 +430,7 @@ button{min-height:33px}output{font-size:12px}
       'Player ' + next + ' ready',
       () => load(match?.hole ?? 0, -1),
     );
+    if (shop) extra('Save and exit', () => dialog.close());
   }
   const velocity = () => ({
     x: power * 1000 * Math.cos(angle),
@@ -329,10 +451,10 @@ button{min-height:33px}output{font-size:12px}
       tab.setAttribute('aria-current', String(i === index));
       tab.disabled = rolling;
     });
-    button('lesson').hidden = !!match || index !== 0;
-    button('mode').hidden = !!match;
+    button('lesson').hidden = !!match || index !== 0 || !!(shop && won && lesson < 0);
+    button('mode').hidden = !!match || !!shop;
     button('mode').disabled = rolling;
-    button('reset').hidden = !!match;
+    button('reset').hidden = !!match || !!(shop && won);
     const turn = root.querySelector<HTMLElement>('#turn')!;
     turn.hidden = !match;
     if (match) {
@@ -346,7 +468,7 @@ button{min-height:33px}output{font-size:12px}
     root.querySelector('strong')!.textContent = teaching
       ? 'Mini Golf Tutorial'
       : 'Moonbeam Mini Golf';
-    root.querySelector('nav')!.hidden = teaching || !!match;
+    root.querySelector('nav')!.hidden = teaching || !!match || !!shop;
     root.querySelector('aside')!.hidden = !teaching;
     root.querySelectorAll('i').forEach((marker, i) => {
       const done = i < lesson || (i === lesson && won);
@@ -371,7 +493,9 @@ button{min-height:33px}output{font-size:12px}
           ? 'Play hole 1'
           : 'Next step'
         : complete
-          ? 'New round'
+          ? shop
+            ? 'Finish round'
+            : 'New round'
           : 'Next hole'
       : 'Putt';
     button('next').disabled = rolling;
@@ -404,6 +528,10 @@ button{min-height:33px}output{font-size:12px}
         return;
       }
       const next = greens.findIndex((_, i) => !scores[i]);
+      if (next < 0 && shop) {
+        lobby();
+        return;
+      }
       if (next < 0) scores.length = 0;
       load(next < 0 ? 0 : next);
       return;
@@ -437,6 +565,14 @@ button{min-height:33px}output{font-size:12px}
       if (event === 'roll' || event === 'warp') continue;
       rolling = false;
       won = event === 'cup';
+      if (shop && receipt && lesson < 0 && (won || (match && strokes >= strokeLimit))) {
+        const saved = shop.advance(receipt, strokes);
+        if (!saved) {
+          retry();
+          break;
+        }
+        receipt = saved;
+      }
       if (match && (won || strokes >= strokeLimit)) {
         finishTurn();
         break;
@@ -500,7 +636,19 @@ button{min-height:33px}output{font-size:12px}
   button('lesson').onclick = () => load(0, lesson >= 0 ? -1 : 0);
   button('reset').onclick = () => load(index, lesson);
   function exitGolf() {
-    if (!match) {
+    if (shop && receipt && !receipt.closed) {
+      promptTurn(
+        'Leave the course?',
+        'Completed turns are saved. Return to any tee to restart the current turn for free.',
+        'Save and exit',
+        () => dialog.close(),
+        'Keep playing',
+      );
+      counts.hidden = true;
+      subtitle.textContent = 'Moonbeam Mini Golf';
+      return;
+    }
+    if (!match || shop) {
       dialog.close();
       return;
     }
@@ -575,7 +723,8 @@ button{min-height:33px}output{font-size:12px}
   canvas.tabIndex = -1;
   dialog.showModal();
 
-  load(first);
+  load(shop ? 0 : first);
+  if (shop) lobby();
   frame = requestAnimationFrame(draw);
   return () => dialog.close();
 }

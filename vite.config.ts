@@ -30,11 +30,11 @@ export default defineConfig({
               test: /node_modules[\\/]phaser/,
               priority: 20,
             },
-            // These three UI presentation helpers already participate in the initial
+            // These four UI presentation helpers already participate in the initial
             // graph. Co-locate them without pulling in deferred scenes.
             {
               name: 'shared-ui-presentation',
-              test: /src[\\/]game[\\/]ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme)\.ts$/,
+              test: /src[\\/]game[\\/]ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme|CharacterNameTag)\.ts$/,
               priority: 10,
             },
             // All these map modules are already referenced by the initial world or

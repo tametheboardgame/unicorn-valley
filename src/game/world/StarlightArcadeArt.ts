@@ -19,7 +19,6 @@ import {
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_MAZE_CHART,
-  STARLIGHT_MINI_GOLF_OPEN,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINETS,
 } from './StarlightArcadeMap';
@@ -471,19 +470,16 @@ function drawStairs(scene: Phaser.Scene, floor: ArcadeFloor): void {
     art.lineStyle(4, STONE_CAP).lineBetween(post, nearY - 29, side * 79, farY - 15);
     art.fillStyle(GOLD).fillCircle(post, nearY - 28, 8);
   }
-  if (!downstairs && !STARLIGHT_MINI_GOLF_OPEN) {
-    art.fillStyle(WALNUT).fillRoundedRect(-127, -29, 254, 48, 10);
-    art.fillStyle(STONE_CAP).fillRoundedRect(-121, -24, 242, 37, 7);
-    art.fillStyle(WALNUT).fillCircle(-110, -5, 3).fillCircle(110, -5, 3);
-    label(scene, x, y - 5, 'Mini Golf opening soon', 18, '#533448')
-      .setName('starlight-mini-golf-opening-soon')
-      .setDepth(art.depth + 1);
-  }
 }
 
 export function createStarlightGolfArt(scene: Phaser.Scene): void {
   createFloorBackdrop(scene, 'upper', drawGolfPlanters);
   drawStairs(scene, 'upper');
+  const guide = scene.add.graphics().setName('moonbeam-start-guide');
+  guide.fillStyle(INK).fillRoundedRect(1150, 1110, 420, 84, 24);
+  guide.lineStyle(3, GOLD).strokeRoundedRect(1150, 1110, 420, 84, 24);
+  label(scene, 1360, 1135, 'Tap a numbered tee to play', 22, '#fff6d9');
+  label(scene, 1360, 1167, '1 sparkle · 6 holes · 1–10 players', 18, '#ffdb99');
   for (const course of STARLIGHT_GOLF_HOLES) {
     const { id, kind, number, x, y, width, height, side } = course;
     const trail = scene.add.graphics({ x, y }).setName(`starlight-golf-hole:${id}`);

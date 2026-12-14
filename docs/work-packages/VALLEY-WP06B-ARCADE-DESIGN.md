@@ -25,14 +25,14 @@ flowchart TD
     Aisle --- West["West · Skill cabinets"]
     Aisle --- East["East · Reel gallery"]
     Aisle --- Lobby["South · Lobby and pier door"]
-    East -->|"Closed staircase"| Golf["Mini Golf opening soon"]
+    East -->|"Stairs"| Golf["Moonbeam Mini Golf"]
 ```
 
 - South. The pier entrance leads into a clear foyer. Tap the threshold to return to the pier.
 - West. Skill Alley houses Cloud Claw and Pearl Pitch. Rhythm & Darts has Pier Pulse and Lantern Darts. Moonlight Maze shares its nook with a constellation display and a viewing bench.
 - East. Pier Puck and Tidepool Billiards stand side by side with matching 148 × 226 footprints oriented north–south. Three Starlight Reels cabinets fill the Reel Gallery. Pier Fizz and Moon Snacks flank the broad staircase to mini golf from the north-east. Tap either vending machine to see six treats priced at 3–5 arcade tickets. Enter the two-digit shelf number and press OK on the keypad or keyboard. The selected coil turns and drops the treat into the collection tray, and the ticket debit and Bag item are saved together after the drop. About one in ten valid attempts jams the machine for 15 seconds without charging. The other machine remains available.
 - North. Starling's counter fronts the main walkway. Talk to Starling to claim prizes or ask about the arcade.
-- Upstairs. Holes 1–3 go up the left side through Practice Green, Shell Bend and Tide Gate. Holes 4–6 come down the right through Driftwood Run, Star Bridge and Moonbeam Finish. Every tee has its hole number, and each bay opens onto the central walkway. The course layout stays available for development. For the downstairs release, the staircase has a Mini Golf opening soon sign, a solid barrier and no ascent interaction.
+- Upstairs. Holes 1–3 go up the left side through Practice Green, Shell Bend and Tide Gate. Holes 4–6 come down the right through Driftwood Run, Star Bridge and Moonbeam Finish. Every tee has its hole number, and each bay opens onto the central walkway. Tap any tee for Solo or Multiplayer. One sparkle covers all six holes for 1–10 players. See [Moonbeam Mini Golf](VALLEY-WP06C-MOONBEAM-MINI-GOLF.md) for resuming a round.
 
 All cabinets, benches and barriers have shared traversal geometry for walking, touch navigation and companion following. Approach markers are outside fixtures. Cabinet names and prices are fitted to the machines. Render children at smaller scale with readable name tags and short lines about what they are doing. Every active control must work on a landscape tablet.
 

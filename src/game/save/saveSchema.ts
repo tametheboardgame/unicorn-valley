@@ -78,7 +78,14 @@ export interface RaceRecord {
   ribbonIds: string[];
 }
 
+export interface GolfReceipt {
+  id: number;
+  players: number;
+  results: number[];
+  closed: boolean;
+}
 export interface StarlightArcadeProgress {
+  golf?: GolfReceipt;
   tickets: number;
   rounds?: Partial<
     Record<

@@ -29,7 +29,6 @@ import {
   STARLIGHT_ARCADE_UPPER_MAP,
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_ARCADE_VISITORS,
-  STARLIGHT_MINI_GOLF_OPEN,
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
 } from '../world/StarlightArcadeMap';
@@ -92,7 +91,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
     const scope = bindSceneLifecycle(this.events);
     const registry = getSceneInteractionRegistry(this);
     const audio = getVerticalSliceAudio();
-    const floor = STARLIGHT_MINI_GOLF_OPEN && data.floor === 'upper' ? 'upper' : 'ground';
+    const floor = data.floor === 'upper' ? 'upper' : 'ground';
     const map = floor === 'upper' ? STARLIGHT_ARCADE_UPPER_MAP : STARLIGHT_ARCADE_MAP;
     const takeStairs = () =>
       this.scene.restart({
@@ -111,18 +110,16 @@ export class StarlightArcadeScene extends Phaser.Scene {
     };
     this.data.set(EXPLORATION_ARCADE_TICKET_BALANCE_DATA, formatArcadeTicketBalance(loaded.save));
     this.events.on(Phaser.Scenes.Events.RESUME, refreshTickets);
-    const stairs = STARLIGHT_MINI_GOLF_OPEN
-      ? createWalkInDoorTargets(
-          `interaction:starlight-arcade:${floor}:stairs`,
-          'Stairs',
-          floor === 'upper' ? 'Go downstairs' : 'Go upstairs',
-          STARLIGHT_ARCADE_STAIRS[floor],
-          floor === 'upper'
-            ? { width: 246, height: 100, offsetY: 35 }
-            : { width: 264, height: 166, offsetY: -67 },
-          takeStairs,
-        )
-      : [];
+    const stairs = createWalkInDoorTargets(
+      `interaction:starlight-arcade:${floor}:stairs`,
+      floor === 'upper' ? 'Stairs' : 'Moonbeam Mini Golf',
+      floor === 'upper' ? 'Go downstairs' : 'Go upstairs',
+      STARLIGHT_ARCADE_STAIRS[floor],
+      floor === 'upper'
+        ? { width: 246, height: 100, offsetY: 35 }
+        : { width: 264, height: 166, offsetY: -67 },
+      takeStairs,
+    );
     const leave = () => this.scene.start('StarlightBeachScene', { fromArcade: true });
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: STARLIGHT_PLAYER_TEXTURE_KEY,
@@ -151,7 +148,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
           return {
             id: 'interaction:golf:' + hole.id,
             label: hole.title,
-            actionLabel: 'Play',
+            actionLabel: 'Mini Golf',
             actionKind: 'start' as const,
             position,
             approachPosition: position,
@@ -163,10 +160,14 @@ export class StarlightArcadeScene extends Phaser.Scene {
               activate: () => {
                 if (closeGolf) return;
                 this.scene.pause();
-                closeGolf = openGolf(index, () => {
-                  closeGolf = undefined;
-                  if (this.scene.isPaused()) this.scene.resume();
-                });
+                closeGolf = openGolf(
+                  index,
+                  () => {
+                    closeGolf = undefined;
+                    if (this.scene.isPaused()) this.scene.resume();
+                  },
+                  saveService,
+                );
               },
             },
           };

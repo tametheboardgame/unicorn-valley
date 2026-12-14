@@ -60,7 +60,7 @@ describe('Starlight Arcade', () => {
     }
   });
 
-  it('blocks the closed staircase while keeping the sign and upstairs layout reachable', () => {
+  it('keeps both stair thresholds and all six tee approaches reachable', () => {
     for (const floor of ['ground', 'upper'] as const) {
       const map = floor === 'ground' ? STARLIGHT_ARCADE_MAP : STARLIGHT_ARCADE_UPPER_MAP;
       const spawn = arcadeLanding(floor);
@@ -68,8 +68,8 @@ describe('Starlight Arcade', () => {
       const well = { x: stairs.x, y: stairs.y + (floor === 'upper' ? 60 : -75) };
       expect(isPointBlocked(spawn, map.colliders, 38)).toBe(false);
       expect(isPointBlocked(well, map.colliders)).toBe(true);
-      const destination = floor === 'ground' ? spawn : stairs;
-      expect(isPointBlocked(stairs, map.colliders)).toBe(floor === 'ground');
+      const destination = stairs;
+      expect(isPointBlocked(stairs, map.colliders)).toBe(false);
       expect(findClickNavigationPath(map, map.playerSpawn, destination).at(-1)).toEqual(
         destination,
       );
@@ -79,6 +79,12 @@ describe('Starlight Arcade', () => {
         isPointBlocked(bay, STARLIGHT_ARCADE_MAP.colliders),
       ),
     ).toBe(true);
+    for (const hole of STARLIGHT_GOLF_HOLES) {
+      const tee = { x: hole.x + (hole.side === 'left' ? 342 : -342), y: hole.y };
+      expect(
+        findClickNavigationPath(STARLIGHT_ARCADE_UPPER_MAP, arcadeLanding('upper'), tee).at(-1),
+      ).toEqual(tee);
+    }
     expect(
       STARLIGHT_GOLF_HOLES.every((hole) =>
         isPointBlocked(hole, STARLIGHT_ARCADE_UPPER_MAP.colliders),
