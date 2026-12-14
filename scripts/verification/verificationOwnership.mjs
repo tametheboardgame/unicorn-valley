@@ -56,8 +56,9 @@ export const BROWSER_GROUPS = Object.freeze({
   racing: [
     'tests/play/r6-wp6.18e-crystal-cascade-balance.spec.ts',
     'tests/play/r6-wp6.18h-mobile-race-controls.spec.ts',
-    'tests/play/r6.5-wp12-race-expansion.spec.ts',
+    'tests/play/cup-race-expansion.spec.ts',
     'tests/play/r6.5-wp9-starlight-beach-core.spec.ts',
+    'tests/play/progression-grand-final.spec.ts',
     'tests/play/r6.5-wp19-starlight-arcade.spec.ts',
     'tests/play/race-rider-trial-preview.spec.ts',
   ],
@@ -67,7 +68,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/mg-wp3-resonance-garden.spec.ts',
     'tests/play/mg-wp4-mini-game-launch-return-contract.spec.ts',
     'tests/play/r6.5-wp14-repeatable-activities.spec.ts',
-    'tests/play/r6.5-wp12-race-expansion.spec.ts',
+    'tests/play/cup-race-expansion.spec.ts',
     'tests/play/race-rider-trial-preview.spec.ts',
   ],
   'activities-economy': [

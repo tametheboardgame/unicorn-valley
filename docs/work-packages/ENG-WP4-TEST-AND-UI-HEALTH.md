@@ -7,11 +7,11 @@ depends_on: [VALLEY-WP06C]
 parallel_safe: false
 human_gate: none
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Preserve every Chromium case and static six assignment policy across spec moves
 ---
 
-# ENG-WP4 A and B · Measurement and first experiment
+# ENG-WP4 A and B · Measurement and six-shard experiments
 
 14 December 2026. [Roadmap #390](https://github.com/tametheboardgame/unicorn-valley/pull/390), [health record #320](https://github.com/tametheboardgame/unicorn-valley/issues/320). Draft against main 7b07d511. Reconcile the integration record with #384 before finalisation. This slice changes test organisation only. UI and gameplay work will have separate review.
 
@@ -44,3 +44,20 @@ Run Playwright with --list --reporter=list on the base, then on each candidate -
 Replay by joining each passing case in the two #389 logs to that inventory and summing the displayed test times in its new shard. All 542 passed cases matched in each run. PR estimate 27.9, 23.9, 20.5, 25.8, 23.0, 24.8 minutes versus 39.1 slowest. Main estimate 27.3, 24.1, 15.3, 34.6, 30.2, 33.4 versus 41.7 slowest. Display rounding, machine variance, job setup and file overhead limit these estimates. Shard 4 warrants further measurement. Balancing alone does not cut total work.
 
 All 106 verification policy checks passed. Inventory has zero hard errors and unchanged legacy debt (81 browser and 20 unit). Local Chromium 131 passed board entry, lesson cue, potion refund, golf payment/return, Pier Puck, Café wall and finalist Continue. Require pinned browser qualification, coverage reconciliation, performance comparison and normal Merge Gate before acceptance. Next measure repeated boot costs separately from input and animation. Keep the entire fresh-entry route protected.
+
+## Second experiment, 14 December 2026
+
+The first split on [#391](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49318176710) passed all six shards and compatibility, but took 37.1 minutes to gate and 158.3 approximate runner-minutes. Shard 4 took 35.2 minutes, including 493 seconds of regional race cases. Shard 6 took 32.9 minutes, including 884 seconds in the remaining Beach file. This single run missed the target.
+
+The [#392 qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49358726977) passed in 34.3 minutes with 150.5 approximate runner-minutes. The pilot merged at 452c7622dbf5bee0f252723e0f254dee08d0290d. [Deployment smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49369257147) passed. Track [main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49369257059) separately. This is a pilot handoff, not completion of the wider controls audit.
+
+Keep the original two mappings above. Map cup-race-expansion back to r6.5-wp12-race-expansion (identical file), and progression-grand-final back to r6.5-wp9-starlight-beach-core. The latter separates Express travel, Championship Village and Grand Final from the Beach. Concatenating the non-import statements of Beach and Grand Final reproduces the original source in order. Racing and mini-game ownership follow the files. The scheduler is unchanged.
+
+The six discovery lists contain 99, 85, 118, 64, 89 and 91 cases. After mapping, their combined multiset equals all 546 cases on merged main. The extra case since the first experiment is the separate Grotto Glow failed-write journey introduced by #392. The aim is to balance time rather than case counts.
+
+Replaying displayed passing durations on this inventory gives these estimates in minutes, excluding setup and reporting.
+
+- #391, all 542 passing identities matched. The shard estimates are 23.9, 16.1, 22.5, 22.7, 20.3 and 28.0. This older sample lacks the separate Grotto case.
+- #392, all 543 passing identities matched. The estimates are 22.9, 19.4, 18.1, 18.6, 22.5 and 23.0.
+
+Use actual qualification to check for regressions. Compare five clean runs as they accrue before claiming a saving. Roll back this second experiment by restoring the race filename, rejoining the Grand Final group to Beach and reverting the matching ownership edits together. Keep the #392 tests intact. #384 owns the root checkpoint and #390 owns the engineering roadmap. This branch does not edit their shared roadmap file.

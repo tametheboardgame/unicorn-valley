@@ -176,12 +176,18 @@ async function currentOpenLane(page: Page): Promise<number> {
 }
 
 async function defendTelegraphedLane(page: Page, chooseCorrectly = true): Promise<void> {
-  // Observe the rendered route AND the moment a player can make a defence
-  // choice in one browser wait. A separate "cue was seen" wait followed by an
-  // "input unlocked" wait can cross the short defence lifecycle under CI load.
+  // Recheck the rendered route and unlocked input together before choosing.
   // Never derive the correct lane from the hidden opposition attack state.
   let telegraphedLane: number;
   try {
+    // Wait for the throw/turnover animation separately. The rendered lane
+    // persists after the cue ends, so this also works if we miss the animation.
+    await expect
+      .poll(async () => (await matchState(page)).defenceCueRenderedLane, {
+        timeout: 12_000,
+        message: 'The defence route should render after possession changes',
+      })
+      .not.toBeNull();
     const actionableLane = await page.waitForFunction(
       () => {
         const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
