@@ -170,7 +170,8 @@ export const STARLIGHT_ARCADE_STAIRS = {
   upper: { x: CENTRE, y: 1490 },
 } as const satisfies Record<ArcadeFloor, MapPoint>;
 
-export const STARLIGHT_MINI_GOLF_OPEN = false;
+const preview = new URLSearchParams(globalThis.location?.search);
+export const STARLIGHT_MINI_GOLF_OPEN = preview.get('diagnostics') === '1' && preview.has('golf');
 
 export function arcadeLanding(floor: ArcadeFloor): MapPoint {
   const stairs = STARLIGHT_ARCADE_STAIRS[floor];

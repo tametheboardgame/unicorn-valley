@@ -1,0 +1,26 @@
+---
+id: VALLEY-WP06C
+title: Moonbeam Mini Golf
+status: in_progress
+autonomy: amber
+depends_on: [VALLEY-WP06B]
+parallel_safe: false
+human_gate: tablet_playtest
+mini_game_platform_impact: new - world-first course preview
+test_impact_stage: provisional
+test_impact_scope: Six greens, fixed-step putting, scorecard, upstairs interactions and preview route
+---
+
+# Moonbeam Mini Golf
+
+PR #386 landed at eb1b6eb. Production smoke 49240437449 passed. The previous [arcade design](VALLEY-WP06B-ARCADE-DESIGN.md) sets the layout and release gate.
+
+## Practice preview
+
+Use /?diagnostics=1&golf=1 through 6 for direct play. Use /?diagnostics=1&golf=walk for the upstairs route from the arcade. Normal play keeps the stairs closed. Select any tee or complete the six in order. Drag towards the target or adjust aim and power with arrows or WASD and press Space. Each hole records the best completed attempt while the panel is open. No charge, persistent scores, rewards or save changes.
+
+Practice Green teaches distance. Shell Bend teaches banking. Tide Gate rewards timing. Driftwood Run has spring drums. Star Bridge has offset crossings and a gentle downhill slope. Moonbeam Finish has a crescent and a vortex shortcut.
+
+## Before release
+
+Review visibility, tablet controls, difficulty and costs with David. Check walking to all tees, stair return, Luma, HUD and pier Continue. Finalise the round and reward policy, catalogue assessment, course art and browser tests before opening the staircase. Remove the temporary direct preview when finalising. Keep the existing loading limits.

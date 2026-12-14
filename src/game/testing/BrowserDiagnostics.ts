@@ -426,6 +426,11 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   if (existing) {
     return existing;
   }
+  const golfPreview = new URLSearchParams(location.search).get('golf');
+  if (golfPreview && /^[1-6]$/.test(golfPreview))
+    void import('../ui/MoonbeamGolf').then(({ openGolf }) =>
+      openGolf(Number(golfPreview) - 1, () => {}),
+    );
 
   const frameDurations: number[] = [];
   const events: BrowserDiagnosticEvent[] = [];

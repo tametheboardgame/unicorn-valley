@@ -1,3 +1,4 @@
+import { openGolf } from '../ui/MoonbeamGolf';
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -29,6 +30,7 @@ import {
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_MINI_GOLF_OPEN,
+  STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
 } from '../world/StarlightArcadeMap';
 import { STARLIGHT_PLAYER_TEXTURE_KEY } from '../world/StarlightBeachLocation';
@@ -93,7 +95,10 @@ export class StarlightArcadeScene extends Phaser.Scene {
     const floor = STARLIGHT_MINI_GOLF_OPEN && data.floor === 'upper' ? 'upper' : 'ground';
     const map = floor === 'upper' ? STARLIGHT_ARCADE_UPPER_MAP : STARLIGHT_ARCADE_MAP;
     const takeStairs = () =>
-      this.scene.restart({ floor: floor === 'upper' ? 'ground' : 'upper', throughStairs: true });
+      this.scene.restart({
+        floor: floor === 'upper' ? 'ground' : 'upper',
+        throughStairs: true,
+      });
     this.data.set(
       EXPLORATION_LOCATION_TITLE_DATA,
       floor === 'upper' ? 'Moonbeam Mini Golf' : 'Starlight Arcade',
@@ -136,7 +141,37 @@ export class StarlightArcadeScene extends Phaser.Scene {
     });
     if (floor === 'upper') {
       createStarlightGolfArt(this);
-      registry.replaceOwnerTargets(OWNER, stairs);
+      let closeGolf: (() => void) | undefined;
+      scope.own(() => closeGolf?.());
+      registry.replaceOwnerTargets(OWNER, [
+        ...stairs,
+        ...STARLIGHT_GOLF_HOLES.map((hole, index) => {
+          const direction = hole.side === 'left' ? 1 : -1;
+          const position = { x: hole.x + direction * 342, y: hole.y };
+          return {
+            id: 'interaction:golf:' + hole.id,
+            label: hole.title,
+            actionLabel: 'Play',
+            actionKind: 'start' as const,
+            position,
+            approachPosition: position,
+            interactionRadius: 80,
+            priority: 24,
+            directArea: { width: 240, height: 165, offsetX: -direction * 115 },
+            result: {
+              type: 'callback' as const,
+              activate: () => {
+                if (closeGolf) return;
+                this.scene.pause();
+                closeGolf = openGolf(index, () => {
+                  closeGolf = undefined;
+                  if (this.scene.isPaused()) this.scene.resume();
+                });
+              },
+            },
+          };
+        }),
+      ]);
       return;
     }
     const arcade = new StarlightArcadeService(saveService);
@@ -229,7 +264,10 @@ export class StarlightArcadeScene extends Phaser.Scene {
           height: Math.max(166, cabinet.display.height + 37),
           offsetY: cabinet.display.y - cabinet.approach.y + 10,
         },
-        result: { type: 'callback' as const, activate: () => void this.play(cabinet) },
+        result: {
+          type: 'callback' as const,
+          activate: () => void this.play(cabinet),
+        },
       })),
       ...STARLIGHT_ARCADE_VENDING.map((machine) => {
         const approach = arcadeVendingApproach(machine);
@@ -247,7 +285,10 @@ export class StarlightArcadeScene extends Phaser.Scene {
             height: machine.height + 10,
             offsetY: machine.y - approach.y,
           },
-          result: { type: 'callback' as const, activate: () => vending.open(machine) },
+          result: {
+            type: 'callback' as const,
+            activate: () => vending.open(machine),
+          },
         };
       }),
       {

@@ -9,6 +9,12 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            // Keep the two tiny purchase helpers together, outside startup.
+            {
+              name: 'shop-helpers',
+              test: /src[\\/]game[\\/]economy[\\/](?:ShopPurchaseTapGuard|ArcadeTicketBalance)\.ts$/,
+              priority: 15,
+            },
             // These dependency-free compatibility entrypoints only re-export
             // StartupSharedRuntime. Keep their otherwise separate empty output
             // chunks together as the catalogue gains genuine new lazy scenes.
@@ -38,7 +44,7 @@ export default defineConfig({
             // separate chunks. Neither module imports any deferred gameplay.
             {
               name: 'game-core-shared',
-              test: /src[\\/](?:content[\\/]r5RaceIds|game[\\/](?:config[\\/]gameConstants|scenes[\\/]SceneCompositionContract|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
+              test: /src[\\/](?:content[\\/]r5RaceIds|game[\\/](?:minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/]SceneCompositionContract|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
               priority: 10,
             },
           ],

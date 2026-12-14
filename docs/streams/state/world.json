@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "VALLEY-WP06B",
-  "workPackagePath": "docs/work-packages/VALLEY-WP06B-STARLIGHT-ARCADE.md",
-  "branch": "agent/world-valley-wp06b-starlight-arcade",
-  "prNumber": 386,
-  "baseMainSha": "1bfd25bdf5e60add9776f38e677d62a61553558e",
-  "updatedOn": "2026-12-13",
-  "note": "David accepted the downstairs arcade and authorised production on 13 December. Mini Golf opening soon marks the solid, closed staircase. WP06A PR #385 is merged and this branch includes the resulting main commit. Qualify and deploy the downstairs release, then start Moonbeam Mini Golf separately after production verification. Deeper Moonlight Maze remains deferred until after the Valley Lights section."
+  "workPackage": "VALLEY-WP06C",
+  "workPackagePath": "docs/work-packages/VALLEY-WP06C-MOONBEAM-MINI-GOLF.md",
+  "branch": "agent/world-moonbeam-mini-golf",
+  "prNumber": null,
+  "baseMainSha": "eb1b6eb763929d7bc1056e1768765b09a934dc05",
+  "updatedOn": "2026-12-14",
+  "note": "Downstairs released in #386 at eb1b6eb. Moonbeam practice preview in progress. Review on tablet before opening the stairs."
 }
