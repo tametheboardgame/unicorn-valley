@@ -148,6 +148,8 @@ function isActivityState(value: unknown): boolean {
         typeof value.starlightArcade.tickets === 'number' &&
         Number.isSafeInteger(value.starlightArcade.tickets) &&
         value.starlightArcade.tickets >= 0 &&
+        (value.starlightArcade.golf === undefined ||
+          validGolfReceipt(value.starlightArcade.golf)) &&
         (value.starlightArcade.rounds === undefined ||
           isRecordOf(
             value.starlightArcade.rounds,
@@ -256,5 +258,27 @@ export function isSaveGame(value: unknown): value is SaveGame {
     isCollectionState(value.collections) &&
     isShopState(value.shops) &&
     isStoryReadingState(value.storyReading)
+  );
+}
+
+function validGolfReceipt(v: unknown) {
+  if (
+    !isRecord(v) ||
+    typeof v.players !== 'number' ||
+    !Number.isInteger(v.players) ||
+    v.players < 1 ||
+    v.players > 10
+  )
+    return false;
+  const limit = v.players === 1 ? Number.MAX_SAFE_INTEGER : 8;
+  return (
+    typeof v.id === 'number' &&
+    Number.isSafeInteger(v.id) &&
+    v.id > 0 &&
+    typeof v.closed === 'boolean' &&
+    Array.isArray(v.results) &&
+    v.results.length <= 6 * v.players &&
+    (v.closed || v.results.length < 6 * v.players) &&
+    v.results.every((n) => Number.isSafeInteger(n) && n > 0 && n <= limit)
   );
 }

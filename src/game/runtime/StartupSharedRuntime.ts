@@ -64,6 +64,7 @@ export const SCENE_KEYS = [
   'PierPulseScene',
   'LanternDartsScene',
   'MoonlightMazeScene',
+  'MoonbeamGolfScene',
   'GrandFinalExpressScene',
   'GrandFinalVenueScene',
   'GrandFinalRoomScene',

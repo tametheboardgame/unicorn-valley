@@ -47,6 +47,7 @@ import {
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_STAIRS,
+  STARLIGHT_GOLF_HOLES,
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINET,
@@ -1594,7 +1595,7 @@ test.describe('Starlight Arcade touch play', () => {
     }
   });
 
-  test('keeps mini golf closed to touch and keyboard and preserves the Beach save', async ({
+  test('opens mini golf by touch, charges the group once and returns downstairs with Luma', async ({
     page,
   }) => {
     test.setTimeout(65_000);
@@ -1602,6 +1603,7 @@ test.describe('Starlight Arcade touch play', () => {
     const overlay = 'ExplorationHudOverlayScene';
     const save = createDefaultSave();
     save.profile.name = 'Arcade staircase review';
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 3;
     save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
     save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
     save.activities.starlightArcade = { tickets: 25 };
@@ -1619,30 +1621,51 @@ test.describe('Starlight Arcade touch play', () => {
     expect(balance?.text).toBe('25 arcade tickets');
     const shimmer = await visibleObject(page, overlay, 'exploration-hud-overlay-shimmer-label');
     expect(balance?.y).toBeGreaterThan(shimmer?.y ?? Infinity);
-    expect((await visibleObject(page, arcade, 'starlight-mini-golf-opening-soon'))?.text).toBe(
-      'Mini Golf opening soon',
-    );
     const ground = STARLIGHT_ARCADE_STAIRS.ground;
     await movePlayer(page, arcade, ground.x, ground.y + 100);
     await tapArcadePoint(page, { x: ground.x, y: ground.y - 5 });
-    await page.keyboard.press('Enter');
-    const scene = async () =>
-      (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === arcade);
-    const playerY = async () =>
-      (await scene())?.objects.find(({ name }) => name === 'world-player-unicorn')?.y ?? Infinity;
-    await page.keyboard.down('ArrowUp');
-    try {
-      await expect.poll(playerY).toBeLessThan(ground.y + 65);
-      await page.keyboard.press('e');
-      expect(await playerY()).toBeGreaterThan(ground.y);
-    } finally {
-      await page.keyboard.up('ArrowUp');
-    }
-    expect((await scene())?.objects.some(({ name }) => name === 'starlight-arcade-upper')).toBe(
-      false,
-    );
+    await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
+    await waitForNamedObject(page, arcade, 'moonbeam-start-guide');
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
+    const tee = STARLIGHT_GOLF_HOLES[0];
+    await movePlayer(page, arcade, tee.x + 342, tee.y);
+    const open = async () => tapArcadePoint(page, { x: tee.x + 214, y: tee.y });
+    const tap = async (name: string) => page.getByRole('button', { name, exact: true }).tap();
+    await open();
+    await tap('Solo');
+    await tap('Back');
+    await tap('Multiplayer · 2–10');
+    await tap('10 players');
+    await tap('Confirm · 10 players');
     expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
+    await tap('Pay 1 sparkle and play');
+    await tap('Putt');
+    await tap('Save and exit');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await open();
+    await tap('Resume for free');
+    await expect(page.locator('dialog #turn')).toHaveText('Player 2 · Your turn');
+    await tap('Exit');
+    await tap('Save and exit');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    const upper = STARLIGHT_ARCADE_STAIRS.upper;
+    await movePlayer(page, arcade, upper.x, upper.y - 85);
+    await page.keyboard.down('ArrowDown');
+    try {
+      await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
+    } finally {
+      await page.keyboard.up('ArrowDown');
+    }
+    await waitForNamedObject(page, arcade, 'luma-valley-companion');
+    const after = JSON.parse(
+      await page.evaluate((key) => localStorage.getItem(key) ?? '{}', SAVE_STORAGE_KEY),
+    );
+    expect(after.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(2);
+    expect(after.activities.starlightArcade).toMatchObject({
+      tickets: 25,
+      golf: { players: 10, results: [1], closed: false },
+    });
+    expect(after.profile.currentLocationId).toBe(STARLIGHT_BEACH_LOCATION_ID);
   });
 
   test('shows tickets in the portrait arcade HUD and in the Bag outside', async ({ page }) => {

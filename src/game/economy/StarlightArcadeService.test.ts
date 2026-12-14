@@ -1,3 +1,4 @@
+import { MoonbeamRoundService } from './MoonbeamRoundService';
 import { describe, expect, it } from 'vitest';
 import { getDailyArcadePrizes, STARLIGHT_ARCADE_PRIZES } from '../../content/starlightArcadePrizes';
 import {
@@ -64,6 +65,7 @@ function setup(sparkles = 4, previousArcade?: object) {
   if (previousArcade) Object.assign(initial.activities, { starlightArcade: previousArcade });
   service.save(sparkles ? applyShimmerEarnToSave(initial, sparkles) : initial);
   return {
+    golf: new MoonbeamRoundService(service),
     arcade: new StarlightArcadeService(service, () => now),
     setDate: (date: Date) => {
       now = date;
@@ -317,5 +319,45 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
     expect(arcade.redeem(prize)).toBe('owned');
     expect(read().inventory.itemQuantities[prize]).toBe(1);
     expect(getStarlightArcadeProgress(read()).tickets).toBe(4);
+  });
+});
+
+describe('Moonbeam admission', () => {
+  it.each([1, 2, 10])(
+    'charges one sparkle for %i players and resumes each completed turn',
+    (players) => {
+      const { golf, read } = setup(2, { tickets: 25 });
+      const paid = golf.start(players)!;
+      expect(paid.players).toBe(players);
+      expect(golf.start(players)).toBeNull();
+      expect(golf.entry()?.balance).toBe(1);
+      let turn = paid;
+      for (let i = 0; i < players * 6; i++) {
+        expect(golf.entry()?.resume).toEqual(turn);
+        const next = golf.advance(turn, 3)!;
+        expect(golf.advance(turn, 3)).toBeNull();
+        turn = next;
+      }
+      expect(golf.entry()).toEqual({ balance: 1, resume: null });
+      expect(read().activities.starlightArcade?.tickets).toBe(25);
+      expect(golf.start(players)?.id).toBe(2);
+      expect(golf.entry()?.balance).toBe(0);
+      expect(golf.advance(paid, 1)).toBeNull();
+    },
+  );
+  it('protects the wallet and unfinished round on failed writes', () => {
+    expect(setup(0).golf.start(1)).toBeNull();
+    const { golf, setWritable } = setup(1);
+    setWritable(false);
+    expect(golf.start(10)).toBeNull();
+    expect(golf.entry()?.balance).toBe(1);
+    setWritable(true);
+    const round = golf.start(2)!;
+    setWritable(false);
+    expect(golf.advance(round, 1)).toBeNull();
+    expect(golf.entry()?.resume).toEqual(round);
+    setWritable(true);
+    expect(golf.advance(round, null)?.closed).toBe(true);
+    expect(golf.entry()).toEqual({ balance: 0, resume: null });
   });
 });
