@@ -13,12 +13,15 @@ describe('Moonbeam golf', () => {
       [200, 310],
       [440, -30],
     ],
-    [[420, -360]],
+    [
+      [420, 420],
+      [100, -285],
+    ],
   ];
-  greens.forEach((g, i) =>
+  greens.forEach((g, i) => {
     it('has a playable route within par on hole ' + (i + 1), () => {
       const b = ballAt(g.tee);
-      let result,
+      let result: ReturnType<typeof advance> | undefined,
         warped = false;
       for (const [vx, vy] of shots[i]) {
         const start = { ...b };
@@ -29,11 +32,11 @@ describe('Moonbeam golf', () => {
           if (result !== 'roll' && result !== 'warp') break;
         }
       }
-      if (g.portal) expect(warped).toBe(true);
+      if (g.portals) expect(warped).toBe(true);
       expect(shots[i].length).toBeLessThanOrEqual(g.par);
       expect(result).toBe('cup');
-    }),
-  );
+    });
+  });
   it('lets a fast ball pass and catches a gentle one', () => {
     const g = greens[0],
       b = ballAt(g.cup);
@@ -53,4 +56,21 @@ describe('Moonbeam golf', () => {
     expect(advance(greens[4], b, tick, start)).toBe('splash');
     expect(b).toEqual(ballAt(start));
   });
+});
+
+it('routes all three portals to distinct exits without sinking the ball', () => {
+  const g = greens[5],
+    routes = g.portals ?? [];
+  expect(new Set(routes.map((p) => JSON.stringify(p.exit))).size).toBe(3);
+  for (const { entry, exit } of routes) {
+    const b = ballAt(entry);
+    expect(advance(g, b, 0, entry)).toBe('warp');
+    expect(b).toMatchObject(exit);
+    let result: ReturnType<typeof advance> | undefined;
+    for (let i = 1; i < 720; i++) {
+      result = advance(g, b, i * tick, entry);
+      if (result !== 'roll') break;
+    }
+    expect(result).toBe('stop');
+  }
 });

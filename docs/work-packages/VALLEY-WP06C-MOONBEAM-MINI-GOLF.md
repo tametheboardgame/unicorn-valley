@@ -19,8 +19,14 @@ PR #386 landed at eb1b6eb. Production smoke 49240437449 passed. The previous [ar
 
 Use /?diagnostics=1&golf=1 through 6 for direct play. Use /?diagnostics=1&golf=walk for the upstairs route from the arcade. Normal play keeps the stairs closed. Select any tee or complete the six in order. Drag towards the target or adjust aim and power with arrows or WASD and press Space. Each hole records the best completed attempt while the panel is open. No charge, persistent scores, rewards or save changes.
 
-Practice Green teaches distance. Shell Bend teaches banking. Tide Gate rewards timing. Driftwood Run has spring drums. Star Bridge has offset crossings and a gentle downhill slope. Moonbeam Finish has a crescent and a vortex shortcut.
+Practice Green teaches distance. Shell Bend teaches banking. Tide Gate rewards timing. Driftwood Run has spring drums. Star Bridge has offset crossings and a gentle downhill slope. Moonbeam Finish has a crescent, three lettered one-way warp pairs and a guarded cup.
 
 ## Before release
 
 Review visibility, tablet controls, difficulty and costs with David. Check walking to all tees, stair return, Luma, HUD and pier Continue. Finalise the round and reward policy, catalogue assessment, course art and browser tests before opening the staircase. Remove the temporary direct preview when finalising. Keep the existing loading limits.
+
+## Preview iteration 2
+
+The first visit to hole one offers three unscored practice steps covering putting, angled shots and a shell obstacle. Skip at any time or replay from hole one. The dialog temporarily hosts the existing fullscreen and mute buttons. On exit they return to their original location. Each final-hole entrance matches its exit by letter and colour. Exit arrows indicate launch direction. No warp directly sinks the ball.
+
+Local Chromium checks covered both controls, skip, replay, all three lessons, starting at zero strokes, the former winning portal shot and control restoration. Check physical tablet sizing and the difficulty of the three routes before acceptance.

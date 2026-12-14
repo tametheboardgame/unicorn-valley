@@ -47,10 +47,9 @@ export function advance(g: Green, b: Ball, t: number, start: Point) {
     Object.assign(b, ballAt(start));
     return 'splash';
   }
-  if (g.portal) {
-    const [entry, exit] = g.portal;
-    if (Math.hypot(b.x - entry.x, b.y - entry.y) < 37) {
-      Object.assign(b, exit, { vx: 444, vy: 0 });
+  for (const { entry, exit, velocity } of g.portals ?? []) {
+    if (Math.hypot(b.x - entry.x, b.y - entry.y) < 33) {
+      Object.assign(b, exit, { vx: velocity.x, vy: velocity.y });
       return 'warp';
     }
   }

@@ -7,7 +7,7 @@ export interface Green {
   cup: Point;
   pins: Pin[];
   bridges?: { x: number; y: number }[];
-  portal?: [Point, Point];
+  portals?: { entry: Point; exit: Point; velocity: Point; colour: string }[];
   slope?: number;
 }
 const tee = { x: 90, y: 220 },
@@ -64,7 +64,7 @@ export const greens: Green[] = [
   },
   {
     par: 4,
-    hint: 'Aim into the violet vortex to skip the moon, or bank around it.',
+    hint: 'Match the letters. Swirls take you in, arrows show where you come out.',
     tee,
     cup,
     pins: [
@@ -78,10 +78,48 @@ export const greens: Green[] = [
       }),
       { x: 655, y: 96, r: 46, spring: true },
       { x: 655, y: 344, r: 46, spring: true },
+      { x: 673, y: 220, r: 38 },
     ],
-    portal: [
-      { x: 227, y: 103 },
-      { x: 548, y: 220 },
+    portals: [
+      {
+        entry: { x: 218, y: 90 },
+        exit: { x: 519, y: 220 },
+        velocity: { x: 150, y: -165 },
+        colour: '#dfa3ff',
+      },
+      {
+        entry: { x: 218, y: 350 },
+        exit: { x: 813, y: 370 },
+        velocity: { x: -170, y: -60 },
+        colour: '#ffca63',
+      },
+      {
+        entry: { x: 303, y: 220 },
+        exit: { x: 335, y: 382 },
+        velocity: { x: -135, y: -165 },
+        colour: '#72ecff',
+      },
     ],
+  },
+];
+export const lessons: Green[] = [
+  {
+    ...greens[0],
+    tee: { x: 270, y: 220 },
+    cup: { x: 630, y: 220 },
+    hint: 'Tap Putt for your first shot. Watch the dots point towards the flag.',
+  },
+  {
+    ...greens[0],
+    tee: { x: 190, y: 320 },
+    cup: { x: 685, y: 110 },
+    hint: 'Drag from the ball towards the flag. A longer drag hits harder. Release to putt.',
+  },
+  {
+    ...greens[0],
+    tee: { x: 150, y: 250 },
+    cup: { x: 750, y: 250 },
+    pins: [{ x: 450, y: 265, r: 87 }],
+    hint: 'A shell blocks the way! Try a short shot above it, then aim for the flag.',
   },
 ];

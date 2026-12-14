@@ -93,15 +93,41 @@ export function paintGreen(
       }
     }
   }
-  g.portal?.forEach((p, i) => {
-    disc(p.x, p.y, 44, ink);
-    for (let j = 0; j < 5; j++)
-      disc(p.x, p.y, 40 - j * 7, ['#feaaff', '#7a4ad6', '#db91ff', '#552196', ink][j]);
-    for (let j = 0; j < 4; j++) {
-      const a = t * 2 + (j * Math.PI) / 2;
-      star(p.x + 36 * Math.cos(a), p.y + 36 * Math.sin(a), 9, white);
+  g.portals?.forEach(({ entry, exit, velocity, colour }, i) => {
+    for (const p of [entry, exit]) {
+      c.save();
+      c.translate(p.x, p.y);
+      disc(0, 0, 38, ink);
+      disc(0, 0, 35, colour);
+      disc(0, 0, 30, ink);
+      if (p === entry) {
+        for (let j = 0; j < 3; j++) {
+          c.strokeStyle = colour;
+          c.lineWidth = 4;
+          c.beginPath();
+          const a = t * 2 + (j * Math.PI * 2) / 3;
+          c.arc(0, 0, 23, a, a + 1.45);
+          c.stroke();
+        }
+      } else {
+        c.save();
+        c.rotate(Math.atan2(velocity.y, velocity.x));
+        c.beginPath();
+        c.moveTo(17, -10);
+        c.lineTo(30, 0);
+        c.lineTo(17, 10);
+        c.strokeStyle = colour;
+        c.lineWidth = 4;
+        c.stroke();
+        c.restore();
+      }
+      c.font = 'bold 24px system-ui';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = white;
+      c.fillText('ABC'[i], 0, 1);
+      c.restore();
     }
-    if (i) box(p.x + 42, p.y - 3, 30, 6, 3, white);
   });
   const { x, y } = g.cup;
   disc(x, y, 27, white);
