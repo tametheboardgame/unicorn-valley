@@ -23,6 +23,6 @@ export class MoonbeamGolfScene extends Phaser.Scene {
       },
       session.source === 'world' ? getBrowserSaveService() : undefined,
     );
-    scope.own(close);
+    if (close) scope.own(close);
   }
 }

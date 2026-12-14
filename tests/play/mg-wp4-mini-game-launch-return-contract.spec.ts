@@ -206,6 +206,91 @@ test('Moonbeam Mini Golf offers free practice without touching Adventure', async
   expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
 });
 
+test('Moonbeam Mini Golf releases controls on Escape, re-entry and forced shutdown', async ({
+  page,
+}) => {
+  await openJustGames(page);
+  for (let i = 0; i < 2; i++)
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-catalogue-next');
+  await clickNamedObject(page, 'JustGamesScene', 'just-games-card:moonbeam-golf');
+  const group = page.locator('.global-game-controls');
+  const original = await group.elementHandle();
+  const play = () => clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+  const lobby = page.getByText(/Free practice · Six holes/);
+  const checkHome = async () => {
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await expect(group).toHaveCount(1);
+    expect(
+      await group.evaluate(
+        (node, before) => node === before && node.parentElement?.id === 'game-shell',
+        original,
+      ),
+    ).toBe(true);
+  };
+  // Fail one native open, then exercise the same launch again.
+  await page.evaluate(() => {
+    const originalShow = HTMLDialogElement.prototype.showModal;
+    HTMLDialogElement.prototype.showModal = () => {
+      HTMLDialogElement.prototype.showModal = originalShow;
+      document.body.dataset.golfOpenFailed = 'true';
+      throw new DOMException('Cannot open dialog', 'InvalidStateError');
+    };
+  });
+  await play();
+  await expect(page.locator('body')).toHaveAttribute('data-golf-open-failed', 'true');
+  await waitForScene(page, 'JustGamesScene');
+  await checkHome();
+
+  await play();
+  await expect(lobby).toBeVisible();
+  await expect(page.locator('dialog #panel')).toBeFocused();
+  const fullscreen = group.locator('.global-fullscreen-button');
+  if (await page.evaluate(() => document.fullscreenEnabled)) {
+    await page.evaluate(() => {
+      document.documentElement.requestFullscreen = async () => {
+        document.body.dataset.fullscreenDenied = 'true';
+        throw new DOMException('Fullscreen denied', 'NotAllowedError');
+      };
+    });
+    await fullscreen.click();
+    await expect(page.locator('body')).toHaveAttribute('data-fullscreen-denied', 'true');
+    await expect(fullscreen).toHaveAttribute('aria-pressed', 'false');
+    await expect(lobby).toBeVisible();
+  } else {
+    await expect(fullscreen).toBeHidden();
+  }
+  await page.keyboard.press('Escape');
+  await waitForScene(page, 'JustGamesScene');
+  await checkHome();
+
+  await play();
+  await expect(lobby).toBeVisible();
+  await page.getByRole('button', { name: 'Solo', exact: true }).click();
+  await page.getByRole('button', { name: 'Skip tutorial' }).click();
+  // Inspect in the same task as scene disposal, before queued native close.
+  const released = await page.evaluate(async () => {
+    const diagnostics = (
+      window as Window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__?: { startScene(key: string): Promise<void> };
+      }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    if (!diagnostics) throw new Error('No diagnostics');
+    await diagnostics.startScene('TitleScene');
+    return {
+      restored: !!document.querySelector('#game-shell > .global-game-controls'),
+      removed: !document.querySelector('dialog'),
+      arrowFree: window.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowLeft', cancelable: true }),
+      ),
+    };
+  });
+  expect(released).toEqual({ restored: true, removed: true, arrowFree: true });
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  await checkHome();
+  await original?.dispose();
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+});
+
 test.describe('Arcade keyboard and touch controls', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 

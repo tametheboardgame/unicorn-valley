@@ -5,10 +5,14 @@ ENG-WP4 C/D pilot, 14 December 2026. Scope is the native dialog used by Moonbeam
 ## Adding a screen
 
 1. Keep the existing control group from index.html. AudioWorldManager and GlobalFullscreenControl own settings, browser support, keyboard isolation and pressed state. Never clone the buttons or write a second settings store.
-2. For a native modal, attach the dialog and call showGameDialog from src/game/ui/GameDialog.ts instead of calling showModal directly. Pass the dialog alone for ordinary DOM content. When using a shadow root, also pass its host inside the dialog and provide a default slot. The helper opens the modal before moving the real controls so a failed open leaves them in place.
-3. Register the scene's close listener after opening. Route Escape, explicit exit and shutdown through the same dialog.close path. Native close restores the controls before scene return. Keep one game modal open at a time. For confirmations within it use the existing panel.
+2. Attach the native dialog, then call `showGameDialog(dialog, onExit, host)` in `src/game/ui/GameDialog.ts`. Omit the host for ordinary DOM content. A shadow host inside the dialog needs a default slot. The helper opens before moving the real controls. On a browser exception it removes the failed dialog and schedules the return after the launch completes. Stop setup if the result is null.
+3. Register frame cancellation and input cleanup with the returned `scope.own`. Bind `() => scope.close()` to scene shutdown. Use `dialog.close()` for normal exits, including Escape after any confirmation. The native close event restores the live group before calling the return action. Forced shutdown cleans up immediately and suppresses that queued navigation. Keep one game modal open at a time. Use an inner panel for confirmations.
 4. Reserve the live group's measured rectangle including safe areas. Leave hidden fullscreen controls hidden on unsupported browsers. Ignore keyboard game shortcuts when the event originated from a control. Test mouse, touch, keyboard and viewport rotation.
 5. Pause animation callbacks while a blocking menu is visible. Resume once with a fresh clock. Verify a second handover cannot start another loop and that forced exit cancels pending work.
+
+## Modal lifecycle regression
+
+On the original golf pilot, forcing a scene change during practice left the dialog connected and the live controls outside the shell. The old game still consumed Arrow Left during that task. Native close runs asynchronously. The launch and return contract now checks all three conditions inside the same task as shutdown. It also exercises a refused modal open, another launch, initial panel focus, fullscreen refusal, Escape and re-entry. The ordinary Exit and paid ten-player journeys remain separate. After a keyboard launch, check that focus returns to the original element when it is still present and the destination has not already taken focus.
 
 ## Pilot evidence and follow-up
 
