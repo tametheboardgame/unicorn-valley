@@ -8,6 +8,9 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
   backgroundColor: '#49376f',
+  // Phaser caps each recovery frame at 1/60 s. Keep the first two frames guarded
+  // after boot or refocus, then let smoothing and the long-stall filter handle real time.
+  fps: { panicMax: 2 },
   input: {
     activePointers: 2,
   },
