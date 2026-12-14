@@ -5,6 +5,7 @@ import { MoonbeamMatch, playerCounts, strokeLimit } from '../minigames/MoonbeamM
 import { greens, lessons } from '../minigames/MoonbeamCourse';
 import { advance, ballAt, tick } from '../minigames/MoonbeamPhysics';
 import { STARLIGHT_GOLF_HOLES } from '../world/StarlightArcadeMap';
+import { showGameDialog } from './GameDialog';
 import { paintGreen } from './MoonbeamGreen';
 
 export function openGolf(onExit: () => void, saves?: SaveService) {
@@ -118,16 +119,6 @@ button{min-height:33px}output{font-size:12px}
 <div id="panel" hidden><div id="card" role="dialog" aria-labelledby="headline"><small id="subtitle">Moonbeam Mini Golf</small><h2 id="headline"></h2><p></p><div id="counts" role="group" aria-label="Number of players"></div><div id="board"></div><button id="back"></button><button id="ready"></button><button id="other" hidden></button></div></div>
 `;
   document.body.append(dialog);
-  // A modal makes siblings inert. Slot the existing controls above the course
-  // so the game's audio settings and fullscreen listeners remain authoritative.
-  const controls = document.querySelector<HTMLElement>('.global-game-controls');
-  const anchor = document.createComment('golf controls');
-  const position = controls?.style.position;
-  if (controls) {
-    controls.before(anchor);
-    controls.style.position = 'fixed';
-    host.append(controls);
-  }
   const canvas = root.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
   ctx.scale(2, 2);
@@ -185,6 +176,9 @@ button{min-height:33px}output{font-size:12px}
   const main = root.querySelector('main')!;
   function dismiss() {
     panel.hidden = true;
+    // Reset the clock so a long handover cannot advance the next shot.
+    last = performance.now();
+    frame = requestAnimationFrame(draw);
     main.inert = false;
     canvas.focus({ preventScroll: true });
   }
@@ -198,6 +192,7 @@ button{min-height:33px}output{font-size:12px}
     drag = null;
     main.inert = true;
     panel.hidden = false;
+    cancelAnimationFrame(frame);
     button('other').hidden = true;
     button('ready').disabled = false;
     root.querySelector('#headline')!.textContent = title;
@@ -523,11 +518,6 @@ button{min-height:33px}output{font-size:12px}
     update();
   }
   function draw(now: number) {
-    if (!panel.hidden) {
-      last = now;
-      frame = requestAnimationFrame(draw);
-      return;
-    }
     carry += Math.min(0.08, (now - last) / 1000);
     last = now;
     while (carry >= tick) {
@@ -574,7 +564,7 @@ button{min-height:33px}output{font-size:12px}
       update();
     }
     paintGreen(ctx, g, b, time, rolling || won ? null : velocity(), won);
-    frame = requestAnimationFrame(draw);
+    if (panel.hidden) frame = requestAnimationFrame(draw);
   }
   function aim(e: PointerEvent) {
     const rect = canvas.getBoundingClientRect();
@@ -669,22 +659,17 @@ button{min-height:33px}output{font-size:12px}
     if (k === 's' || k === 'arrowdown') power = Math.max(0.04, power - 0.025);
     meter.value = power;
   }
+  const controls = showGameDialog(dialog, host);
   window.addEventListener('keydown', key, true);
   dialog.onclose = () => {
     cancelAnimationFrame(frame);
     window.removeEventListener('keydown', key, true);
-    if (controls) {
-      controls.style.position = position ?? '';
-      anchor.replaceWith(controls);
-    }
     dialog.remove();
     onExit();
   };
   canvas.tabIndex = -1;
-  dialog.showModal();
 
   load(0);
   lobby();
-  frame = requestAnimationFrame(draw);
   return () => dialog.close();
 }
