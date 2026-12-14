@@ -40,3 +40,9 @@ Keep the shared audio and fullscreen controls at their normal top-right inset an
 Select 2 players to start a local match from hole one. Each player plays the same green before advancing. Player 1 starts each hole. A ready screen protects the handover. Each turn ends at the cup or eight strokes. Both scorecards show actual strokes, with no retries or hole selection. Lowest total wins, equal totals draw. Play again resets both cards. Leaving a match restores solo best scores and restarts the previous hole or lesson. Match state lasts only while the golf panel is open. No save or economy changes.
 
 Tested a complete 12-turn draw and rematch with an accelerated clock in isolated Chromium, plus touch handovers, controls, exit confirmation and solo return in the built preview. Verify on a physical tablet before release and review the eight-stroke limit with David.
+
+## Preview iteration 5
+
+Multiplayer replaces the fixed two-player button. A fresh setup starts at two and offers every group size up to ten. Each player completes the same hole in number order. The scorecard highlights the incoming player and scrolls on short screens. Joint winners share first place. Play again keeps the group size and clears every score.
+
+Verified all nine sizes in unit tests, including a partial tie. An accelerated Chromium run completed all 60 turns with ten players and reset the scores for a rematch. Touch checks covered the default count, ten-player selection, handover, exit and fresh setup.

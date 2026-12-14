@@ -1,4 +1,4 @@
-import { MoonbeamMatch, strokeLimit } from '../minigames/MoonbeamMatch';
+import { MoonbeamMatch, playerCounts, strokeLimit } from '../minigames/MoonbeamMatch';
 import { greens, lessons } from '../minigames/MoonbeamCourse';
 import { advance, ballAt, tick } from '../minigames/MoonbeamPhysics';
 import { STARLIGHT_GOLF_HOLES } from '../world/StarlightArcadeMap';
@@ -96,20 +96,29 @@ button{min-height:33px}output{font-size:12px}
 #board{display:grid;grid-template-columns:auto repeat(6,1fr) auto;align-items:center;gap:3px;margin:16px 0;font-size:.9em}
 #board em{font-style:normal;background:#22183b;padding:6px 3px;border-radius:6px}
 #board em:nth-child(8n+1),#board em:nth-child(8n){color:#83f6df}
-#board em:nth-child(n+17){color:#ffbcde}
+#board{max-height:max(85px,calc(100dvh - 375px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;grid-auto-rows:max-content}
+#board em:nth-child(-n+8){position:sticky;top:0;background:#372458;color:#ffdf89;z-index:1}
+#board em.current{background:#205667;color:white}
+#counts{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:16px auto}
+#counts button{padding:0;margin:0;min-height:46px;border-radius:15px}
+#counts [aria-pressed=true]{background:#83f6df;border-color:white;color:#143645}
+#card small{color:#ffdf89}
+@media(max-width:510px){#counts{grid-template-columns:repeat(3,1fr);max-width:245px}}
+@media(max-height:480px){#counts{margin:6px auto}#board{max-height:max(66px,calc(100dvh - 248px))}#board em{padding:3px}}
+
 #turn{color:#83f6df;padding:7px 14px;background:#171029;border-radius:18px}
-@media(min-width:971px){#mode{position:absolute;top:14px;left:100px}}
+@media(min-width:740px){#mode{position:absolute;top:14px;left:100px}}
 @media(max-width:970px){#mode{min-height:36px}}
 @media(max-height:480px){#panel{padding-top:60px}#card{padding:9px}#card p,#board{margin:5px auto}#card h2{font-size:1.2em}}
 </style>
 <slot></slot>
 <main>
 <header><button id="exit">Exit</button><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3a21 21 0 1 0 17 29A19 19 0 0 1 27 3"/><path d="m35 6 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff7cf"/></svg><strong>Moonbeam Mini Golf</strong></header>
-<section><article><small></small><b></b></article><nav aria-label="Choose a hole"></nav><aside aria-label="Tutorial progress"><i>1</i><i>2</i><i>3</i></aside><div id="turn" hidden></div><span></span><button id="mode">2 players</button><button id="lesson">Tutorial</button></section>
+<section><article><small></small><b></b></article><nav aria-label="Choose a hole"></nav><aside aria-label="Tutorial progress"><i>1</i><i>2</i><i>3</i></aside><div id="turn" hidden></div><span></span><button id="mode">Multiplayer</button><button id="lesson">Tutorial</button></section>
 <output aria-live="polite"></output>
 <canvas width="1920" height="1000" aria-label="Drag towards your target. Use arrows or WASD to aim and set power, Space to putt."></canvas>
 <footer><button id="reset">Retry hole</button><label>Power <meter max="1"></meter></label><button id="next">Putt</button></footer></main>
-<div id="panel" hidden><div id="card" role="dialog" aria-labelledby="headline"><small>Moonbeam Mini Golf · 2 players</small><h2 id="headline"></h2><p></p><div id="board"></div><button id="back"></button><button id="ready"></button></div></div>
+<div id="panel" hidden><div id="card" role="dialog" aria-labelledby="headline"><small id="subtitle">Moonbeam Mini Golf</small><h2 id="headline"></h2><p></p><div id="counts" role="group" aria-label="Number of players"></div><div id="board"></div><button id="back"></button><button id="ready"></button></div></div>
 `;
   document.body.append(dialog);
   // A modal makes siblings inert. Slot the existing controls above the course
@@ -147,6 +156,34 @@ button{min-height:33px}output{font-size:12px}
     carry = 0;
   let drag: number | null = null;
   let match: MoonbeamMatch | undefined;
+  let count = 2;
+  const counts = root.querySelector<HTMLElement>('#counts')!;
+  const subtitle = root.querySelector<HTMLElement>('#subtitle')!;
+  const colours = [
+    '#83f6df',
+    '#ffbcde',
+    '#ffdf89',
+    '#b2d8ff',
+    '#edbbff',
+    '#ffc49a',
+    '#cdf494',
+    '#ffacac',
+    '#a3eafa',
+    '#e4deff',
+  ];
+  function selectCount(n: number) {
+    count = n;
+    for (const choice of counts.querySelectorAll('button'))
+      choice.setAttribute('aria-pressed', String(choice.value === String(n)));
+    button('ready').textContent = 'Start · ' + n + ' players';
+  }
+  for (const n of playerCounts) {
+    const choice = document.createElement('button');
+    choice.textContent = choice.value = String(n);
+    choice.setAttribute('aria-label', n + ' players');
+    choice.onclick = () => selectCount(n);
+    counts.append(choice);
+  }
   const panel = root.querySelector<HTMLElement>('#panel')!;
   const main = root.querySelector('main')!;
   let soloIndex = first,
@@ -171,18 +208,27 @@ button{min-height:33px}output{font-size:12px}
     const board = root.querySelector<HTMLElement>('#board')!;
     board.replaceChildren();
     board.hidden = !match;
+    counts.hidden = !!match;
+    subtitle.textContent = match
+      ? 'Moonbeam Mini Golf · ' + match.count + ' players'
+      : 'Moonbeam Mini Golf · Multiplayer';
+    board.scrollTop = 0;
     if (match) {
       const cells = ['Hole', ...greens.map((_, i) => String(i + 1)), 'Total'];
-      for (const player of [0, 1] as const) {
+      for (const player of match.cards.keys()) {
         cells.push(
           'Player ' + (player + 1),
           ...greens.map((_, i) => String(match?.cards[player][i] ?? '·')),
           String(match.total(player)),
         );
       }
-      for (const text of cells) {
+      const highlighted = match.finished ? match.winners : [match.player + 1];
+      for (const [i, text] of cells.entries()) {
+        const row = Math.floor(i / 8);
         const cell = document.createElement('em');
         cell.textContent = text;
+        if (highlighted.includes(row)) cell.className = 'current';
+        if (row > 0 && i % 8 === 0) cell.style.color = colours[row - 1];
         board.append(cell);
       }
     }
@@ -202,21 +248,29 @@ button{min-height:33px}output{font-size:12px}
     };
     panel.tabIndex = -1;
     panel.focus();
+    const active = board.querySelector<HTMLElement>('.current');
+    if (active)
+      board.scrollTop =
+        active.getBoundingClientRect().top -
+        board.getBoundingClientRect().top -
+        active.offsetHeight -
+        6;
   }
   function startMatch() {
-    match = new MoonbeamMatch();
+    match = new MoonbeamMatch(count);
     load(0, -1);
   }
   button('mode').onclick = () => {
     soloIndex = index;
     soloLesson = lesson;
     promptTurn(
-      'Pass the tablet',
-      'Both players play each hole. Player 1 goes first. After eight shots, the turn ends. Lowest total wins. Your solo scores are kept, but the current hole will restart.',
-      'Start with Player 1',
+      'How many players?',
+      'Pass the tablet after each turn. Everyone plays each hole, up to eight shots. Lowest total wins.',
+      'Start',
       startMatch,
       'Back',
     );
+    selectCount(2);
   };
   function finishTurn() {
     if (!match) return;
@@ -225,7 +279,11 @@ button{min-height:33px}output{font-size:12px}
     if (match.finished) {
       promptTurn(
         match.result,
-        'Six holes complete! The lowest total wins.',
+        match.winners.length === match.count
+          ? 'Everyone finished level!'
+          : match.winners.length > 1
+            ? 'Joint winners · Players ' + match.winners.join(', ')
+            : 'Six holes complete! The lowest total wins.',
         'Play again',
         startMatch,
         'Back to solo',
@@ -279,7 +337,7 @@ button{min-height:33px}output{font-size:12px}
     turn.hidden = !match;
     if (match) {
       turn.textContent = 'Player ' + (match.player + 1) + ' · Your turn';
-      turn.style.color = match.player ? '#ffbcde' : '#83f6df';
+      turn.style.color = colours[match.player];
     }
     button('lesson').textContent = lesson >= 0 ? 'Skip tutorial' : 'Tutorial';
     button('reset').textContent = lesson >= 0 ? 'Retry step' : 'Retry hole';
@@ -306,7 +364,7 @@ button{min-height:33px}output{font-size:12px}
       : `Par ${g.par}　 Strokes ${strokes}　 Best total ${total}${complete ? ' / 20' : ''}`;
     if (match)
       root.querySelector('span')!.textContent =
-        `Par ${g.par} · Shots ${strokes}/${strokeLimit} · P1 ${match.total(0)} · P2 ${match.total(1)}`;
+        `Par ${g.par} · Shots ${strokes}/${strokeLimit} · Your total ${match.total(match.player)}`;
     button('next').textContent = won
       ? teaching
         ? lesson === lessons.length - 1
@@ -448,7 +506,7 @@ button{min-height:33px}output{font-size:12px}
     }
     promptTurn(
       'End this match?',
-      'The two-player scores will be cleared.',
+      'All match scores will be cleared.',
       'End match',
       () => {
         match = undefined;
