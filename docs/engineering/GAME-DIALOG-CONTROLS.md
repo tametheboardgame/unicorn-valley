@@ -23,3 +23,15 @@ Next compare Grand Final timer and pause placement with the measured control rec
 Local headless Chromium passed the Just Games practice and paid ten-player Arcade journeys. A separate rotation probe checked that mute remained reachable at 390×844, 844×390, 768×1024, 1024×768 and 1280×720. The captured course layouts kept the controls clear of Exit, Tutorial and Putt. Physical tablet acceptance remains open.
 
 Run 49317594264 also exposed two browser timeouts. The Crystal Cup unlock and return checks now run separately from the full Grotto Glow failed-write race. Rainbow Disc waits for the recorded visible route before checking that the cue has gone and input is unlocked. Both scenarios passed locally. No game timing, global timeout or retry policy changed.
+
+## Grand Final control placement
+
+The race renders a canvas Pause button for desktop and uses the mobile control deck on touch devices. The mobile manager only loads on touch-capable browsers. Keep the desktop position in the scene and use the same measured clearance for both renderers.
+
+At 1024×600 the original Pause rectangle started at y=36 while fullscreen extended down to y=60. At 1280×720 the desktop Pause target started at y=21. The timer's Graphics container also reported zero native bounds, making a comparison with its right edge unreliable. The named timer now reports the dimensions of the plate itself.
+
+- Use the bottom of the live control group relative to the canvas, plus eight CSS pixels. Account for letterboxing. Convert this distance to logical canvas units for the desktop plate, label and input rectangle.
+- For portrait touch controls reserve the group height above the canvas. Clear the reservation on exit or rotation. Preserve the separate portrait controls below the game.
+- To review, enter the Grand Final with a qualifying save. Check Pause, fullscreen and mute separately. Restart, pause again, then leave. Rotate through 1024×600, 844×390, 768×1024, 390×844 and 1280×720 and back. Check that the clock remains readable and the menu actions remain reachable.
+
+The Grand Final browser journey moves from Beach to the progression spec in #391. Keep the geometry checks with that journey when the test move lands. The unit test covers CSS clearance, including the case where letterboxing already provides enough room.
