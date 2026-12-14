@@ -79,6 +79,29 @@ const outdoorScenes = [
   ['woods', 'WhisperingWoodsScene'],
 ] as const;
 
+async function cycleAndRead(
+  page: Page,
+  sceneKey: string,
+  key: 't' | 'y',
+  objectName: string,
+  expected: string,
+): Promise<void> {
+  // A release clears Phaser's JustDown flag. Let POST_STEP consume the real key-down
+  // and verify its result before releasing, even if the browser renders slowly.
+  await page.keyboard.down(key);
+  try {
+    await expect
+      .poll(
+        async () =>
+          sceneFrom(await snapshot(page), sceneKey).objects.find(({ name }) => name === objectName)
+            ?.text,
+      )
+      .toBe(expected);
+  } finally {
+    await page.keyboard.up(key);
+  }
+}
+
 test.describe('R5-WP5.9C global atmosphere and weather', () => {
   for (const [alias, sceneKey] of outdoorScenes) {
     test(`${sceneKey} receives shared atmosphere and weather controls`, async ({ page }) => {
@@ -103,28 +126,10 @@ test.describe('R5-WP5.9C global atmosphere and weather', () => {
     await waitForScene(page, 'MoonflowerGladeScene');
 
     const gladeKey = 'MoonflowerGladeScene';
-    const cycleAndRead = async (key: 't' | 'y', objectName: string, expected: string) => {
-      // A release clears Phaser's JustDown flag. Let POST_STEP consume the real key-down
-      // and verify its result before releasing, even if the browser renders slowly.
-      await page.keyboard.down(key);
-      try {
-        await expect
-          .poll(
-            async () =>
-              sceneFrom(await snapshot(page), gladeKey).objects.find(
-                ({ name }) => name === objectName,
-              )?.text,
-          )
-          .toBe(expected);
-      } finally {
-        await page.keyboard.up(key);
-      }
-    };
-
-    await cycleAndRead('t', 'atmospheric-time-control', '🌤️ Morning');
-    await cycleAndRead('t', 'atmospheric-time-control', '☀️ Afternoon');
-    await cycleAndRead('y', 'magical-weather-control', '🌤️ Clear');
-    await cycleAndRead('y', 'magical-weather-control', '🌧️ Gentle Rain');
+    await cycleAndRead(page, gladeKey, 't', 'atmospheric-time-control', '🌤️ Morning');
+    await cycleAndRead(page, gladeKey, 't', 'atmospheric-time-control', '☀️ Afternoon');
+    await cycleAndRead(page, gladeKey, 'y', 'magical-weather-control', '🌤️ Clear');
+    await cycleAndRead(page, gladeKey, 'y', 'magical-weather-control', '🌧️ Gentle Rain');
 
     await page.evaluate(() => {
       const diagnostics = (
@@ -152,16 +157,8 @@ test.describe('R5-WP5.9C global atmosphere and weather', () => {
     await page.goto('/?scene=woods&diagnostics=1');
     await waitForScene(page, 'WhisperingWoodsScene');
 
-    // Y is edge-triggered by Phaser. Confirm each mode is actually selected
-    // before pressing again, rather than losing rapid presses between frames.
     for (const label of ['🌤️ Clear', '🌧️ Gentle Rain', '✨ Sparkle Shower']) {
-      await page.keyboard.press('y');
-      await expect
-        .poll(async () => {
-          const woods = sceneFrom(await snapshot(page), 'WhisperingWoodsScene');
-          return woods.objects.find(({ name }) => name === 'magical-weather-control')?.text;
-        })
-        .toBe(label);
+      await cycleAndRead(page, 'WhisperingWoodsScene', 'y', 'magical-weather-control', label);
     }
     await waitForObject(page, 'WhisperingWoodsScene', 'magical-weather-sparkle-world');
 

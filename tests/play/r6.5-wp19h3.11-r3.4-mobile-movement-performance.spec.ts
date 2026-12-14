@@ -115,23 +115,41 @@ async function installThirtyFpsFrameConstraint(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const nativeRequestAnimationFrame = window.requestAnimationFrame.bind(window);
     const frameIntervalMs = 1000 / 30;
-    let lastCallbackAt = 0;
-
-    window.requestAnimationFrame = (callback: FrameRequestCallback): number =>
-      nativeRequestAnimationFrame((time) => {
-        const waitMs = Math.max(0, frameIntervalMs - (time - lastCallbackAt));
-        if (waitMs <= 1) {
-          lastCallbackAt = time;
-          callback(time);
-          return;
+    // Limit frames, not individual callbacks. Phaser and the test observer must
+    // receive the same timestamp for a given frame, just as they do in a browser.
+    let lastFrame = -Infinity;
+    let nextId = 0;
+    const pending = new Map<number, FrameRequestCallback>();
+    let scheduled = false;
+    function deliver(time: number) {
+      if (time - lastFrame < frameIntervalMs - 1 && pending.size) {
+        nativeRequestAnimationFrame(deliver);
+        return;
+      }
+      scheduled = false;
+      lastFrame = time;
+      for (const id of [...pending.keys()]) {
+        const callback = pending.get(id);
+        pending.delete(id);
+        try {
+          callback?.(time);
+        } catch (error) {
+          window.reportError(error);
         }
-
-        window.setTimeout(() => {
-          const now = performance.now();
-          lastCallbackAt = now;
-          callback(now);
-        }, waitMs);
-      });
+      }
+    }
+    window.requestAnimationFrame = (callback) => {
+      const id = ++nextId;
+      pending.set(id, callback);
+      if (!scheduled) {
+        scheduled = true;
+        nativeRequestAnimationFrame(deliver);
+      }
+      return id;
+    };
+    window.cancelAnimationFrame = (id) => {
+      pending.delete(id);
+    };
   });
 }
 
@@ -343,31 +361,32 @@ async function measureMovement(
   }
 }
 
-test('R3.4 phone/tablet walking and Gallop stay consistent under slower frame timing', async ({
-  browser,
-  baseURL,
-}) => {
-  test.setTimeout(180_000);
+// Compare both frame rates in the same device context, with independent results per device.
+const profiles = [
+  {
+    name: 'chromium-tablet-touch',
+    viewport: { width: 1024, height: 768 },
+  },
+  {
+    name: 'chromium-mobile-touch',
+    viewport: { width: 390, height: 844 },
+  },
+] as const;
 
-  const projectName = test.info().project.name;
-  const runHarnessHere = projectName === '' || projectName === 'chromium-desktop';
-  test.skip(
-    !runHarnessHere,
-    'R3.4 owns its Chromium tablet and phone contexts and runs once per CI invocation.',
-  );
+for (const profile of profiles) {
+  test(`R3.4 ${profile.name} walking and Gallop stay consistent under slower frame timing`, async ({
+    browser,
+    baseURL,
+  }) => {
+    test.setTimeout(180_000);
 
-  const profiles = [
-    {
-      name: 'chromium-tablet-touch',
-      viewport: { width: 1024, height: 768 },
-    },
-    {
-      name: 'chromium-mobile-touch',
-      viewport: { width: 390, height: 844 },
-    },
-  ] as const;
+    const projectName = test.info().project.name;
+    const runHarnessHere = projectName === '' || projectName === 'chromium-desktop';
+    test.skip(
+      !runHarnessHere,
+      'R3.4 owns its Chromium tablet and phone contexts and runs once per device per CI invocation.',
+    );
 
-  for (const profile of profiles) {
     const context = await browser.newContext({
       baseURL: baseURL ?? 'http://127.0.0.1:4173',
       viewport: profile.viewport,
@@ -406,10 +425,27 @@ test('R3.4 phone/tablet walking and Gallop stay consistent under slower frame ti
 
       await installThirtyFpsFrameConstraint(page);
       await loadGlade(page);
+      const frameProbe = await page.evaluate(async () => {
+        let cancelledRan = false;
+        const id = requestAnimationFrame(() => {
+          cancelledRan = true;
+        });
+        cancelAnimationFrame(id);
+        const next = () => new Promise<number>((resolve) => requestAnimationFrame(resolve));
+        const [first, sameFrame] = await Promise.all([next(), next()]);
+        return { first, sameFrame, following: await next(), cancelledRan };
+      });
+      expect(frameProbe.cancelledRan).toBe(false);
+      expect(frameProbe.sameFrame).toBe(frameProbe.first);
+      expect(frameProbe.following - frameProbe.first).toBeGreaterThanOrEqual(1000 / 30 - 1);
       const constrainedHealthBefore = await sceneHealthAtStart(page);
       const constrainedWalk = await measureMovement(page, cdp, profile.name, false);
       const constrainedGallop = await measureMovement(page, cdp, profile.name, true);
       const constrainedHealthAfter = await sceneHealthAtStart(page);
+      await test.info().attach(`movement-${profile.name}`, {
+        contentType: 'application/json',
+        body: JSON.stringify({ normalWalk, normalGallop, constrainedWalk, constrainedGallop }),
+      });
 
       expect(
         constrainedWalk.speed,
@@ -457,5 +493,5 @@ test('R3.4 phone/tablet walking and Gallop stay consistent under slower frame ti
     } finally {
       await context.close();
     }
-  }
-});
+  });
+}
