@@ -175,13 +175,34 @@ test('Moonbeam Mini Golf offers free practice without touching Adventure', async
   await openJustGames(page);
   for (let i = 0; i < 2; i++)
     await clickNamedObject(page, 'JustGamesScene', 'just-games-catalogue-next');
+  const group = page.locator('.global-game-controls');
+  const original = await group.elementHandle();
+  const home = await group.boundingBox();
   await clickNamedObject(page, 'JustGamesScene', 'just-games-card:moonbeam-golf');
   await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
   await expect(page.getByText(/Free practice · Six holes/)).toBeVisible();
   await page.getByRole('button', { name: 'Solo', exact: true }).click();
   await page.getByRole('button', { name: 'Skip tutorial' }).click();
+  await expect(group).toHaveCount(1);
+  expect(await group.boundingBox()).toEqual(home);
+  const mute = group.locator('.global-mute-button');
+  const fullscreen = group.locator('.global-fullscreen-button');
+  const initial = await mute.getAttribute('aria-pressed');
+  await mute.click();
+  await expect(mute).toHaveAttribute('aria-pressed', String(initial !== 'true'));
+  await mute.press('Enter');
+  await expect(page.locator('dialog span').filter({ hasText: /Strokes 0/ })).toBeVisible();
+  await expect(mute).toHaveAttribute('aria-pressed', String(initial));
+  if (await page.evaluate(() => document.fullscreenEnabled)) {
+    await fullscreen.click({ trial: true });
+  } else {
+    await expect(fullscreen).toBeHidden();
+  }
   await page.getByRole('button', { name: 'Exit', exact: true }).click();
   await waitForScene(page, 'JustGamesScene');
+  await expect(page.locator('#game-shell > .global-game-controls')).toHaveCount(1);
+  expect(await group.evaluate((node, before) => node === before, original)).toBe(true);
+  await original?.dispose();
   expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
 });
 

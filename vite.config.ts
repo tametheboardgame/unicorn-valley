@@ -9,6 +9,14 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            // These modules already load together before first play.
+            // Keep their shared story logic together without pulling in scenes.
+            {
+              name: 'valley-progression',
+              includeDependenciesRecursively: false,
+              test: /src[\\/]game[\\/](?:home[\\/]FriendVisitService|quests[\\/]QuestEngine|world[\\/]CoreNpcPresenceService|story[\\/](?:PipEggArc|ValleyLightsProgress|MarigoldPicnicStory)|minigames[\\/]crystalarium[\\/]CrystalariumGrottoGate)\.ts$/,
+              priority: 15,
+            },
             // Keep golf separate from the downstairs arcade presentation.
             {
               name: 'moonbeam-golf',
