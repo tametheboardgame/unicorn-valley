@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { DEFAULT_UNICORN_APPEARANCE, type UnicornAppearance } from '../player/UnicornAppearance';
 import { createNovaPresentationSprite } from './NovaPresentation';
@@ -658,15 +659,17 @@ export function addCoreNpcIdleTween(
     lumi: 1260,
     marigold: 900,
   };
-  return scene.tweens.add({
-    targets: sprite,
-    y: sprite.y - amplitude,
-    angle: id === 'nova' ? -1.8 : id === 'pip' ? 1.4 : 0,
-    duration: durations[id],
-    yoyo: true,
-    repeat: -1,
-    ease: 'Sine.InOut',
-  });
+  return scene.tweens
+    .add({
+      targets: sprite,
+      y: sprite.y - amplitude,
+      angle: id === 'nova' ? -1.8 : id === 'pip' ? 1.4 : 0,
+      duration: durations[id],
+      yoyo: true,
+      repeat: -1,
+      ease: 'Sine.InOut',
+    })
+    .setTimeScale(isReducedMotionEnabled() ? 0 : 1);
 }
 
 export function playCoreNpcReaction(

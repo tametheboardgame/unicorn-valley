@@ -1,8 +1,9 @@
-import { WOODS_CUP_HUB_TITLE } from '../world/WhisperingWoodsMap';
 import Phaser from 'phaser';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { WOODS_CUP_HUB_TITLE } from '../world/WhisperingWoodsMap';
+import { resolveArcadeTicketBalance, resolveLocationTitle } from './ExplorationShellConfig';
 
 const LOCATION_TITLES: Readonly<Record<string, string>> = {
   MoonflowerGladeScene: 'Moonflower Glade',
@@ -20,6 +21,7 @@ const LOCATION_TITLES: Readonly<Record<string, string>> = {
   WhisperingWoodsScene: 'Whispering Woods',
   FireflyGroveScene: 'Firefly Grove',
   StarlightBeachScene: 'Starlight Beach',
+  StarlightArcadeScene: 'Starlight Arcade',
 };
 
 const LEGACY_NAMES = new Set([
@@ -46,6 +48,7 @@ interface PortraitDock {
   root: HTMLDivElement;
   location: HTMLDivElement;
   shimmer: HTMLDivElement;
+  tickets: HTMLDivElement;
 }
 
 function usesPortraitConceptPresentation(): boolean {
@@ -146,7 +149,11 @@ export class PortraitConceptPresentationManager {
     const shimmer = globalThis.document.createElement('div');
     shimmer.className = 'mobile-exploration-pill mobile-exploration-shimmer';
     shimmer.setAttribute('aria-label', 'Shimmer balance');
-    meta.append(location, shimmer);
+    const tickets = globalThis.document.createElement('div');
+    tickets.className = 'mobile-exploration-pill mobile-exploration-tickets';
+    tickets.setAttribute('aria-label', 'Arcade ticket balance');
+    tickets.hidden = true;
+    meta.append(location, shimmer, tickets);
 
     const nav = globalThis.document.createElement('div');
     nav.className = 'mobile-exploration-nav';
@@ -163,7 +170,7 @@ export class PortraitConceptPresentationManager {
       '--portrait-exploration-dock-offset',
       '142px',
     );
-    return { scene, root, location, shimmer };
+    return { scene, root, location, shimmer, tickets };
   }
 
   private createButton(icon: string, label: string, action: () => void): HTMLButtonElement {
@@ -200,8 +207,20 @@ export class PortraitConceptPresentationManager {
     if (!this.dock || this.dock.scene !== scene) {
       return;
     }
-    this.dock.location.textContent = `⌖ ${LOCATION_TITLES[scene.scene.key]}`;
+    this.dock.location.textContent = `⌖ ${resolveLocationTitle(scene) ?? LOCATION_TITLES[scene.scene.key]}`;
     this.dock.shimmer.textContent = `✦ ${this.economy.getBalance()} Shimmer`;
+    const tickets = resolveArcadeTicketBalance(scene);
+    const hideTickets = tickets === null;
+    if (this.dock.tickets.hidden !== hideTickets) {
+      this.dock.tickets.hidden = hideTickets;
+      globalThis.document.documentElement.style.setProperty(
+        '--portrait-exploration-dock-offset',
+        hideTickets ? '142px' : '183px',
+      );
+    }
+    if (tickets !== null && this.dock.tickets.textContent !== tickets) {
+      this.dock.tickets.textContent = tickets;
+    }
   }
 
   private suppressLegacyIfNeeded(scene: Phaser.Scene): void {

@@ -33,6 +33,7 @@ export type SupportingResidentId =
   | 'resident:splash'
   | 'resident:sundae'
   | 'resident:seaglass'
+  | 'resident:starling'
   | 'resident:shellby';
 
 export type ResidentBehaviourMode =

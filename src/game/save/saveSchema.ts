@@ -1,6 +1,6 @@
+import type { CrystalariumChamberState } from '../minigames/crystalarium/CrystalariumChamberRules';
 import type { CrystalariumFullState } from '../minigames/crystalarium/CrystalariumFullRules';
 import type { CrystalariumQueueState } from '../minigames/crystalarium/CrystalariumMultiOrderRules';
-import type { CrystalariumChamberState } from '../minigames/crystalarium/CrystalariumChamberRules';
 import type { CrystalariumPotionState } from '../minigames/crystalarium/CrystalariumPotionRules';
 
 export const CURRENT_SAVE_SCHEMA_VERSION = 13;
@@ -13,6 +13,7 @@ export interface PlayerProfile {
   appearance: Record<string, string>;
   currentLocationId: string;
   unlockedAbilityIds: string[];
+  unicart?: { paint: string; accessory: string };
 }
 
 export interface InventoryState {
@@ -77,9 +78,36 @@ export interface RaceRecord {
   ribbonIds: string[];
 }
 
+export interface GolfReceipt {
+  id: number;
+  players: number;
+  results: number[];
+  closed: boolean;
+}
+export interface StarlightArcadeProgress {
+  golf?: GolfReceipt;
+  tickets: number;
+  rounds?: Partial<
+    Record<
+      | 'pearl-pitch'
+      | 'starlight-reels'
+      | 'starlight-reels-medium'
+      | 'starlight-reels-hard'
+      | 'cloud-claw'
+      | 'pier-puck'
+      | 'tidepool-billiards'
+      | 'pier-pulse'
+      | 'lantern-darts'
+      | 'moonlight-maze',
+      { id: number; settled: boolean }
+    >
+  >;
+}
+
 export interface ActivityState {
   racesById: Record<string, RaceRecord>;
   miniGameRecords: Record<string, number>;
+  starlightArcade?: StarlightArcadeProgress;
   crystalarium?:
     | CrystalariumFullState
     | CrystalariumQueueState

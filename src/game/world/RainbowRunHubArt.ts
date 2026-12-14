@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { createRaceCourseGate } from '../racing/RaceCourseGateArt';
 import { createRacePlate } from '../racing/RaceInterface';
-import { createRainbowTrophy } from '../racing/RainbowTrophyArt';
+import { createRegionalCupTrophy } from '../racing/RainbowTrophyArt';
 import { createUiText } from '../ui/UiPrimitives';
 import { RAINBOW_RUN_HUB_LAYOUT as layout } from './RainbowRunHubMap';
 import { worldDepthForY } from './WorldDepth';
@@ -176,7 +176,9 @@ export function createRainbowRunClubhouseArt(scene: Phaser.Scene): void {
       art.fillTriangle(pin - 6, 151, pin + 6, 151, pin, 177);
     });
   }
-  createRainbowTrophy(scene, 640, 222, 0.8).setName('rainbow-run-clubhouse:trophy').setDepth(4);
+  createRegionalCupTrophy(scene, 'meadow', 640, 222, 0.8)
+    .setName('rainbow-run-clubhouse:trophy')
+    .setDepth(4);
   sign(scene, 640, 143, 268, 'Racer Clubhouse').setDepth(5);
   sign(scene, 640, 635, 167, '‹ Race plaza').setDepth(5);
 }

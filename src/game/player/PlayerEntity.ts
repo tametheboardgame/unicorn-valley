@@ -3,6 +3,7 @@ import { explorationSpeedMultiplier, isExplorationGallopHeld } from '../input/Ex
 import { isExplorationMovementBlocked } from '../input/ExplorationMovementBlocker';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
+import type { TraversalMapDefinition } from '../world/MapTraversal';
 import { consumeWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
 import { getPaintedUnicornArt } from './PaintedUnicornRuntime';
@@ -29,6 +30,7 @@ const PLAYER_ENTITIES = new WeakMap<Phaser.Physics.Arcade.Sprite, PlayerEntity>(
 
 export class PlayerEntity {
   public readonly sprite: Phaser.Physics.Arcade.Sprite;
+  public readonly traversalMap: TraversalMapDefinition | null;
 
   private facing: PlayerFacing = 'down';
   private motionState: PlayerMotionState = 'idle';
@@ -42,7 +44,27 @@ export class PlayerEntity {
     x: number,
     y: number,
     private readonly textureKey: string,
+    map: TraversalMapDefinition | 'diagnostic',
   ) {
+    if (
+      map === 'diagnostic' &&
+      !['MovementTestScene', 'DialogueTestScene'].includes(scene.scene.key)
+    ) {
+      throw new Error(`Walkable player in ${scene.scene.key} requires a traversal map.`);
+    }
+    const bounds = scene.physics.world.bounds;
+    this.traversalMap =
+      map === 'diagnostic'
+        ? null
+        : {
+            ...map,
+            walkableBounds: {
+              x: bounds.x,
+              y: bounds.y,
+              width: bounds.width,
+              height: bounds.height,
+            },
+          };
     this.sprite = scene.physics.add.sprite(x, y, textureKey);
     PLAYER_ENTITIES.set(this.sprite, this);
     this.sprite.setName(WORLD_PLAYER_NAME);
@@ -255,4 +277,12 @@ export function bindPlayerEntityNavigation(
   resolve: NavigationMovementResolver | null,
 ): void {
   PLAYER_ENTITIES.get(sprite)?.setNavigationResolver(resolve);
+}
+
+/** One on-foot player and its actual traversal geometry, shared by walking and companions. */
+export function getWalkableWorldPlayer(scene: Phaser.Scene): PlayerEntity | undefined {
+  const sprite = scene.children.getByName(WORLD_PLAYER_NAME);
+  const player =
+    sprite instanceof Phaser.Physics.Arcade.Sprite ? PLAYER_ENTITIES.get(sprite) : undefined;
+  return player?.traversalMap ? player : undefined;
 }

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "VALLEY-WP05T",
-  "workPackagePath": "docs/work-packages/VALLEY-WP05T-PLAYTEST-FIXES.md",
-  "branch": "agent/world-valley-wp05-home",
-  "prNumber": 383,
-  "baseMainSha": "8e996d266a89904ae5791e1a41cd735c7dafbe36",
-  "updatedOn": "2026-12-11",
-  "note": "WP00–WP05T playtest acceptance and review are recorded on joined PR #383. Exact-head merge qualification precedes integration and WP06A. Crystalarium C24 Brook Wash confirmation remains a follow-up under issue #355."
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
+  "updatedOn": "2026-12-14",
+  "note": "VALLEY-WP06C implementation complete in PR #389. Moonbeam Mini Golf shares one course across paid Arcade rounds and free Just Games. Record merge and deployment evidence at the next integration checkpoint with #384."
 }

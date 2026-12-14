@@ -2,7 +2,6 @@ import Phaser from 'phaser';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
-import { CLICK_NAVIGATION_MAP_DATA_KEY } from '../input/ClickNavigationSceneClassification';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -84,7 +83,6 @@ export class CrystalCupEntryScene extends Phaser.Scene {
     this.hostTalkCount = 0;
     this.data.set(CRYSTAL_CUP_CLUBHOUSE_DATA, this.inClubhouse);
     const map = this.inClubhouse ? CRYSTAL_CUP_CLUBHOUSE_MAP : CRYSTAL_CUP_HUB_MAP;
-    this.data.set(CLICK_NAVIGATION_MAP_DATA_KEY, map);
     if (this.inClubhouse) {
       createCrystalRacewayClubhouse(this);
     } else {
@@ -111,7 +109,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
       ? CRYSTAL_CUP_HUB_LAYOUT.clubhouse.returnPoint
       : { ...map.playerSpawn };
     if (!this.inClubhouse) resetCrystalCupHubPlayerSpawn();
-    this.player = new PlayerEntity(this, spawn.x, spawn.y, PLAYER_TEXTURE_KEY);
+    this.player = new PlayerEntity(this, spawn.x, spawn.y, PLAYER_TEXTURE_KEY, map);
     this.player.setDisplaySize(112, 92);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     const obstacles = map.colliders.map(({ id, x, y, width, height }) =>

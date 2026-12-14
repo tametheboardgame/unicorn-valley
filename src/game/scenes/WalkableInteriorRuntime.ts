@@ -58,6 +58,7 @@ export class WalkableInteriorRuntime {
       map.playerSpawn.x,
       map.playerSpawn.y,
       this.options.playerTextureKey,
+      map,
     );
     const size = this.options.playerDisplaySize ?? { width: 112, height: 92 };
     this.player.setDisplaySize(size.width, size.height);

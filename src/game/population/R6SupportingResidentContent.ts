@@ -22,7 +22,32 @@ import { R6_CRYSTAL_BROOK_RESIDENT_PLACEMENTS } from './R6CrystalBrookPopulation
 import { R6_MEADOW_RESIDENT_PLACEMENTS } from './R6MeadowPopulationContent';
 import { BEACH_CUP_HOST, R6_RACE_HUB_RESIDENTS } from './R6RaceHubResidents';
 
+export const STARLING: SupportingResidentDefinition = {
+  id: 'resident:starling',
+  name: 'Starling',
+  role: 'Starlight Arcade prize keeper',
+  appearance: {
+    bodyColour: 'lavender',
+    eyeColour: 'violet',
+    maneStyle: 'braid',
+    maneColour: 'gold',
+    tailStyle: 'braid',
+    tailColour: 'gold',
+    hornStyle: 'star',
+    marking: 'star',
+    accessory: 'ribbon',
+  },
+  talk: {
+    lines: [
+      'The prize shelf has one keepsake from each tier and changes each day.',
+      'I put a fresh roll of tickets in the machines before the pier opens.',
+      'The little plush clouds make me smile every time the claw scoops one up.',
+    ],
+  },
+};
+
 export const R6_SUPPORTING_RESIDENTS = [
+  STARLING,
   {
     id: 'resident:clover',
     name: 'Clover',

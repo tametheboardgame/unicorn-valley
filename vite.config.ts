@@ -9,6 +9,27 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            // These modules already load together before first play.
+            // Keep their shared story logic together without pulling in scenes.
+            {
+              name: 'valley-progression',
+              includeDependenciesRecursively: false,
+              test: /src[\\/]game[\\/](?:home[\\/]FriendVisitService|quests[\\/]QuestEngine|world[\\/]CoreNpcPresenceService|story[\\/](?:PipEggArc|ValleyLightsProgress|MarigoldPicnicStory)|minigames[\\/]crystalarium[\\/]CrystalariumGrottoGate)\.ts$/,
+              priority: 15,
+            },
+            // Keep golf separate from the downstairs arcade presentation.
+            {
+              name: 'moonbeam-golf',
+              includeDependenciesRecursively: false,
+              test: /src[\\/]game[\\/](?:(?:ui|economy|minigames)[\\/]Moonbeam[^/]+|world[\\/]StarlightArcadeMap)\.ts$/,
+              priority: 15,
+            },
+            // Keep the two tiny purchase helpers together, outside startup.
+            {
+              name: 'shop-helpers',
+              test: /src[\\/]game[\\/]economy[\\/](?:ShopPurchaseTapGuard|ArcadeTicketBalance)\.ts$/,
+              priority: 15,
+            },
             // These dependency-free compatibility entrypoints only re-export
             // StartupSharedRuntime. Keep their otherwise separate empty output
             // chunks together as the catalogue gains genuine new lazy scenes.
@@ -24,11 +45,11 @@ export default defineConfig({
               test: /node_modules[\\/]phaser/,
               priority: 20,
             },
-            // These three UI presentation helpers already participate in the initial
+            // These four UI presentation helpers already participate in the initial
             // graph. Co-locate them without pulling in deferred scenes.
             {
               name: 'shared-ui-presentation',
-              test: /src[\\/]game[\\/]ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme)\.ts$/,
+              test: /src[\\/]game[\\/]ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme|CharacterNameTag)\.ts$/,
               priority: 10,
             },
             // All these map modules are already referenced by the initial world or
@@ -38,7 +59,7 @@ export default defineConfig({
             // separate chunks. Neither module imports any deferred gameplay.
             {
               name: 'game-core-shared',
-              test: /src[\\/](?:content[\\/]r5RaceIds|game[\\/](?:config[\\/]gameConstants|scenes[\\/]SceneCompositionContract|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
+              test: /src[\\/](?:content[\\/]r5RaceIds|game[\\/](?:minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/]SceneCompositionContract|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
               priority: 10,
             },
           ],

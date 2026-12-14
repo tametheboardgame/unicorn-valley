@@ -852,11 +852,10 @@ function createArcade(scene: Phaser.Scene): void {
     g.lineStyle(3, 0xd7ece1, 0.7).lineBetween(x + 10, 2370, x + 50, 2349);
   }
   g.fillStyle(0x725477).fillRoundedRect(906, 2336, 148, 140, 12);
-  g.fillStyle(0x997790).fillRoundedRect(915, 2344, 130, 121, 9);
-  for (let y = 2355; y < 2463; y += 13) {
-    g.lineStyle(2, 0x765d79).lineBetween(917, y, 1043, y);
-  }
-  g.fillStyle(0xf1d2a1).fillRoundedRect(956, 2447, 48, 8, 4);
+  g.fillStyle(0xffe5a6).fillRoundedRect(915, 2344, 130, 132, 9);
+  g.fillStyle(0x503853).fillTriangle(919, 2350, 1033, 2474, 919, 2474);
+  g.fillStyle(0xe3b46e).fillRect(907, 2471, 146, 12);
+  g.fillStyle(0xffe7a3, 0.45).fillTriangle(925, 2478, 1034, 2478, 980, 2534);
   for (const x of [714, 1246]) {
     g.fillStyle(0xf6ce8f).fillCircle(x, 2390, 9);
     g.fillStyle(0xf6ce8f).fillTriangle(x - 16, 2390, x, 2364, x + 16, 2390);
@@ -867,7 +866,7 @@ function createArcade(scene: Phaser.Scene): void {
     colour: 0x526c8f,
     fontSize: '29px',
   });
-  sign(scene, arcade.position.x, 2412, 'OPENING SOON', {
+  sign(scene, arcade.position.x, 2350, 'FREE PLAY', {
     frontY: 2480,
     colour: 0x975d90,
     fontSize: '15px',
