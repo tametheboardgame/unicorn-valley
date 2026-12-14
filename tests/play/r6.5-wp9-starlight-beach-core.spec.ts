@@ -1732,6 +1732,9 @@ test.describe('Starlight Arcade touch play', () => {
     // Advance the match a few frames per input so the keeper cannot finish
     // the live match while the test runner is inspecting the controls.
     await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+    // Flush the clock jump through Phaser's ten-frame history before starting
+    // the round. The four 64 ms input windows then run on consecutive frames.
+    await page.clock.runFor(12 * 16);
     await tap(640, 658);
     await page.clock.runFor(48);
     await expect
@@ -1818,8 +1821,24 @@ test.describe('Starlight Arcade touch play', () => {
       settled: true,
     });
     expect(settled.activities.starlightArcade.tickets).toBe(0);
-    await tap(787, 518);
+    // The result panel is created in update. Phaser admits its hit targets
+    // to the input list in the next pre-update, after the labels are visible.
+    await waitForNamedObject(page, game, 'pier-puck-result-back');
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        }),
+    );
+    const back = (await getDiagnosticSnapshot(page)).scenes
+      .find((scene) => scene.key === game)
+      ?.objects.find(
+        (object) => object.name === 'pier-puck-result-back' && object.visible && object.interactive,
+      );
+    if (!back) throw new Error('Missing interactive Pier Puck return button');
+    await tap(back.x, back.y);
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    expect(await readSave()).toEqual(settled);
   });
 
   test('plays all three paid cabinets, talks to Starling and redeems a daily prize', async ({
