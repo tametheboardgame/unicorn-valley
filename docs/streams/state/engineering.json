@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "engineering",
-  "status": "unclaimed",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-10-12",
-  "note": "Initial integrated stream record; draft work remains in its own PR until the stream claims this record."
+  "status": "in_progress",
+  "workPackage": "ENG-WP4",
+  "workPackagePath": "docs/work-packages/ENG-WP4-TEST-AND-UI-HEALTH.md",
+  "branch": "agent/eng-wp4-test-balance",
+  "prNumber": 391,
+  "baseMainSha": "7b07d511fdb5282d8b5e660b13e2acf43787dd03",
+  "updatedOn": "2026-12-14",
+  "note": "Baseline and six-shard split under review. Coordinate #390 and #384 before final qualification. No scheduler change."
 }
