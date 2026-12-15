@@ -15,6 +15,7 @@ import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
@@ -108,8 +109,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     this.createHud();
     this.cameras.main.setBackgroundColor('#294f48');
     this.cameras.main.setBounds(0, 0, map.width, map.height);
-    this.cameras.main.startFollow(this.player.sprite, true, 0.11, 0.11);
-    this.cameras.main.setDeadzone(260, 150);
+    followExplorationPlayer(this, this.player.sprite);
 
     this.audio.enterScene(this.scene.key);
     this.input.once('pointerdown', () => void this.audio.unlock());
@@ -143,12 +143,6 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     this.player.updatePresentation(time);
     const { sprite } = this.player;
     sprite.setDepth(worldDepthForY(sprite.y, 0.5));
-    const door = WOODS_CUP_DOOR.position;
-    // Keep the sign below the HUD even when approaching from the south edge of the camera dead zone.
-    const distanceToDoor = Phaser.Math.Distance.Between(sprite.x, sprite.y, door.x, door.y);
-    const doorFraming = Phaser.Math.Clamp((395 - distanceToDoor) / 170, 0, 1);
-    const lift = Phaser.Math.Clamp(sprite.y - door.y + 105, 0, 220);
-    this.cameras.main.setFollowOffset(0, doorFraming * lift);
     this.tryUnlockDiscoveries();
   }
 

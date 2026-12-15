@@ -12,6 +12,7 @@ import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
@@ -164,8 +165,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       .setBounds(0, 0, map.width, map.height)
       .setZoom(this.inClubhouse ? 1 : PLAZA_ZOOM);
     if (!this.inClubhouse) {
-      this.cameras.main.startFollow(this.player.sprite, true, 0.12, 0.12, 0, 275);
-      this.cameras.main.setDeadzone(190, 105);
+      followExplorationPlayer(this, this.player.sprite);
     }
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

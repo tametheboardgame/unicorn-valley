@@ -12,6 +12,7 @@ import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { selectInteractionTarget } from '../interaction/InteractionTargeting';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
@@ -223,8 +224,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.setBackgroundColor('#9fdf8e');
     camera.setBounds(0, 0, map.width, map.height);
-    camera.startFollow(this.player.sprite, true, 0.11, 0.11);
-    camera.setDeadzone(260, 150);
+    followExplorationPlayer(this, this.player.sprite);
 
     this.createHud();
     if (firstVisit) {

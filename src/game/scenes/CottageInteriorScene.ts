@@ -31,6 +31,7 @@ import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
@@ -189,8 +190,7 @@ export class CottageInteriorScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.setBackgroundColor('#f5dfcb');
     camera.setBounds(0, 0, map.width, map.height);
-    camera.startFollow(this.player.sprite, true, 0.11, 0.11);
-    camera.setDeadzone(250, 145);
+    followExplorationPlayer(this, this.player.sprite);
 
     this.createHud();
     this.refreshDecorateModePresentation();

@@ -10,6 +10,7 @@ import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegi
 import { registerSunbeamVillageInteractions } from '../interaction/SunbeamVillageInteractions';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
@@ -90,8 +91,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.setBackgroundColor('#f3d98e');
     camera.setBounds(0, 0, map.width, map.height);
-    camera.startFollow(this.player.sprite, true, 0.11, 0.11);
-    camera.setDeadzone(260, 150);
+    followExplorationPlayer(this, this.player.sprite);
 
     this.createHud();
     registerSunbeamVillageInteractions(this);
