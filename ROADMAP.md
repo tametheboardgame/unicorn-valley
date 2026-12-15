@@ -1,5 +1,17 @@
 # Operating Roadmap
 
+## Eleanor’s playtest feedback · 15 December 2026
+
+[Delivery checklist EF1.1 to EF3.4](docs/work-packages/ELEANOR-FEEDBACK.md) from [#393](https://github.com/tametheboardgame/unicorn-valley/issues/393) is the immediate sequence within the existing Valley. Retain the progression audit and section exit gates below.
+
+1. Verify first movement after #405, then fix entrances, vending, the Woods exit and Shimmer naming.
+2. Add black and custom colours, refresh moonflowers, shells and the Shimmer icon, rebalance race payouts and equip the Bag.
+3. Rework Arcade layouts before artwork, then introduce wildlife and the rescue quest, Bag customisation and shop selling with wider economy balancing.
+
+## Future player-owned businesses
+
+Deferred by David on 15 December. Revisit running a business after EF3.4 provides evidence on earnings, prices and selling. Shop sales remain in scope now. Business ownership, management and passive income have no current delivery commitment.
+
 ## Finish the existing game before expansion
 
 David approved this delivery order on 6 December 2026. The baseline includes the released painted unicorns, all four regional Cups, the Valley Grand Final and Crystalarium C23C, plus the fullscreen/click movement correction (#369). The Grand Final was merged and deployed through [PR #374](https://github.com/tametheboardgame/unicorn-valley/pull/374) on 10 December 2026. This order governs the detailed and historical roadmaps below. [Decision UV-D032](DECISIONS.md#uv-d032---complete-the-valley-and-its-four-cups).
