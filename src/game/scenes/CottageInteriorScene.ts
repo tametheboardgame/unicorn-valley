@@ -157,7 +157,8 @@ export class CottageInteriorScene extends Phaser.Scene {
     this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
     this.updatePlayerDepth();
-    this.finishDecoratingDoorLatch = this.decorateModeActive && this.decorateDoorwayState().inside;
+    this.finishDecoratingDoorLatch =
+      this.decorateModeActive && !this.decorateDoorwayState().clearlyAway;
     this.sleepController = new CottageSleepController(
       this,
       this.player,
@@ -537,7 +538,7 @@ export class CottageInteriorScene extends Phaser.Scene {
     }
 
     // Starting to decorate at the arrival threshold is not an attempt to leave.
-    this.finishDecoratingDoorLatch = active && this.decorateDoorwayState().inside;
+    this.finishDecoratingDoorLatch = active && !this.decorateDoorwayState().clearlyAway;
     this.decorateModeActive = active;
     this.data.set(COTTAGE_DECORATE_MODE_DATA_KEY, active);
     this.refreshDecorateModePresentation();
@@ -547,8 +548,10 @@ export class CottageInteriorScene extends Phaser.Scene {
   private decorateDoorwayState(): { inside: boolean; clearlyAway: boolean } {
     if (!this.player) return { inside: false, clearlyAway: true };
     const door = COTTAGE_INTERIOR_MAP.furnitureLayout.door;
-    const body = this.player.sprite.body as Phaser.Physics.Arcade.Body | null;
-    const feetY = body?.bottom ?? this.player.sprite.y + 22;
+    // The collision footprint is centred on the sprite (44 px high). Use its
+    // authored centre here: the physics body can still be at its pre-sync
+    // coordinates during scene creation or a restored editor position.
+    const feetY = this.player.sprite.y + 22;
     const horizontalDistance = Math.abs(this.player.sprite.x - door.x);
     const triggerHalfWidth = door.width / 2 - 16;
     const triggerFeetY = COTTAGE_INTERIOR_MAP.roomShell.bottom - 52;
