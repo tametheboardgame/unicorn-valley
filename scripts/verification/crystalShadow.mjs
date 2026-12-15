@@ -31,13 +31,32 @@ const mobile = [
     'portrait exploration presents Talk to Pip as a large explicit action button',
   ],
 ];
+// Reconciliation accounts for the identity strings. Bind the fields used
+// for routing and skip approval to that same identity before trusting them.
+function checkLocation({ identity, file, project, line, column, titlePath }) {
+  assert.equal(
+    identity,
+    JSON.stringify([file, project, line, column, titlePath]),
+    'Inconsistent test location',
+  );
+}
+
 export function validate(manifest, parts) {
+  assert.equal(manifest.mode, 'discovery');
+  assert.equal(manifest.provenance.shard, 'all/6');
+  for (const entry of manifest.tests) {
+    assert.equal(entry.status, 'discovered');
+    checkLocation(entry);
+  }
   const summary = reconcilePlaywrightEvidence(manifest, parts);
   assert.equal(summary.shards, 7);
   const skipped = [];
   const board = new Set();
-  for (const part of parts) {
+  for (const [index, part] of parts.entries()) {
+    // compare reads the files in slot order, regardless of job finish time.
+    assert.equal(part.provenance.shard, slots[index] + '/7', 'Wrong report for shadow slot');
     for (const test of part.tests) {
+      checkLocation(test);
       assert.equal(boardFiles.includes(test.file), part.provenance.shard === '7/7', test.identity);
       if (boardFiles.includes(test.file)) board.add(test.file);
       if (test.status === 'skipped') {
