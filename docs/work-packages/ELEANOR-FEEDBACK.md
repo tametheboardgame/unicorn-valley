@@ -19,19 +19,21 @@ Start with a saved unicorn and a new player on the released build. Work down the
 
 ## 1. Fixes and verification
 
-- [ ] **EF1.1 · First steps.** #405 includes the movement repair. Verify cold start, Continue and warm reload on production. Compare distance over equal held-input intervals with steady walking on the same surface. Check touch and keyboard for sluggish starts or sudden acceleration.
-- [ ] **EF1.2 · Beach arrival.** Walk from Whispering Woods to Starlight Beach. Arrive at the Woods path. Leave the Arcade separately and confirm its exit still returns to the Arcade doorstep. Test both routes twice in one save.
-- [ ] **EF1.3 · Home arrival.** Spawn just inside the front door, clear of the exit trigger. Release movement, turn and leave again without a bounce or an involuntary walk into the room.
-- [ ] **EF1.4 · Vending labels.** Keep Rainbow Glaze Doughnut and its selection number fully readable side by side. Check the longest labels in both tablet orientations.
-- [ ] **EF1.5 · Vending payments.** Establish the advertised price and currency. Record both balances and inventory before and after purchase and reload. A successful vend charges once and delivers once. Check insufficient funds, jams, retry and double taps for lost money or duplicate items.
-- [ ] **EF1.6 · Woods Cup exit.** Approach the door from either side by touch and keyboard. Exit must take priority at the door. Keep View Cup available beside the pedestal.
-- [ ] **EF1.7 · Shimmer naming.** Share one formatter for 0 Shimmers, 1 Shimmer and 2 Shimmers across prices, balances, rewards, dialogue and accessible labels. Add CI fixtures that fail on currency aliases and formatter bypasses while allowing visual sparkles and separate Arcade tickets.
+EF1 is technically qualified and released in [#407](https://github.com/tametheboardgame/unicorn-valley/pull/407); see [verified closeout](EF1-PLAYTEST-FIXES.md). Items below distinguish automated/owner acceptance from still-outstanding physical-tablet replay.
 
-**Block review.** Replay the complete Woods, Beach, Arcade and home route on tablet. Attach the results and balance evidence to #393. Resolve any remaining reproducible failures before signing off.
+- [ ] **EF1.1 · First steps.** #405 includes the movement repair. Verify cold start, Continue and warm reload on production. Compare distance over equal held-input intervals with steady walking on the same surface. Check touch and keyboard for sluggish starts or sudden acceleration.
+- [x] **EF1.2 · Beach arrival.** Walk from Whispering Woods to Starlight Beach. Arrive at the Woods path. Leave the Arcade separately and confirm its exit still returns to the Arcade doorstep. Test both routes twice in one save.
+- [x] **EF1.3 · Home arrival.** Spawn just inside the front door, clear of the exit trigger. Release movement, turn and leave again without a bounce or an involuntary walk into the room.
+- [x] **EF1.4 · Vending labels.** Keep Rainbow Glaze Doughnut and its selection number fully readable side by side. Check the longest labels in both tablet orientations.
+- [x] **EF1.5 · Vending payments.** Establish the advertised price and currency. Record both balances and inventory before and after purchase and reload. A successful vend charges once and delivers once. Check insufficient funds, jams, retry and double taps for lost money or duplicate items.
+- [x] **EF1.6 · Woods Cup exit.** Approach the door from either side by touch and keyboard. Exit must take priority at the door. Keep View Cup available beside the pedestal.
+- [x] **EF1.7 · Shimmer naming.** Share one formatter for 0 Shimmers, 1 Shimmer and 2 Shimmers across prices, balances, rewards, dialogue and accessible labels. Add CI fixtures that fail on currency aliases and formatter bypasses while allowing visual sparkles and separate Arcade tickets.
+
+**Remaining physical-device review.** Replay the complete Woods, Beach, Arcade and home route on tablet. Attach the results and balance evidence to #393. Resolve any remaining reproducible failures before signing off.
 
 ## 2. Smaller improvements and artwork
 
-- [ ] **EF2.1 · Black coat.** Add black to the shared presets. Check eyes, outline, mane and accessories against light and dark scenery.
+- [ ] **[EF2.1 · Black coat](EF2.1-BLACK-COAT.md).** Add black to the shared presets. Check eyes, outline, mane and accessories against light and dark scenery.
 - [ ] **EF2.2 · Custom colours.** Keep presets alongside touch-friendly pickers. Verify preview, cancel, save, reload, older saves and the player’s appearance in races.
 - [ ] **EF2.3 · Moonflower Glade.** Use Eleanor’s moonflower sketch. Check that the lunar shape reads at normal play size, including against foliage.
 - [ ] **EF2.4 · Shell Cove.** Adapt her shell silhouettes and details. Compare them on sand and in inventory without changing collection behaviour.
