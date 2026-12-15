@@ -13,6 +13,7 @@ import {
   MARKINGS,
   MARKING_COLOURS,
   colourValue,
+  isCustomColour,
   TAIL_STYLES,
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
@@ -151,6 +152,7 @@ export class CreatorPortraitControlsManager {
   private readonly sectionButtons = new Map<SectionKey, HTMLButtonElement>();
   private readonly sectionPanels = new Map<SectionKey, HTMLElement>();
   private readonly colourChoices: DomColourChoice[] = [];
+  private readonly customColours: { definition: ColourDefinition; input: HTMLInputElement }[] = [];
   private markingPalette?: HTMLFieldSetElement;
   private readonly cycleRows: DomCycleRow[] = [];
   private readonly actions: DomAction[] = [];
@@ -277,6 +279,17 @@ export class CreatorPortraitControlsManager {
       this.colourChoices.push({ definition, choiceId: choice.id, button });
     }
     row.append(choices);
+    const custom = document.createElement('label');
+    custom.className = 'creator-portrait-custom-colour';
+    custom.textContent = 'Custom colour';
+    const input = document.createElement('input');
+    input.type = 'color';
+    input.dataset.creatorCustomColour = definition.key;
+    input.setAttribute('aria-label', `Custom ${definition.label.toLowerCase()}`);
+    input.addEventListener('change', () => this.selectChoice(definition.key, input.value));
+    custom.append(input);
+    row.append(custom);
+    this.customColours.push({ definition, input });
     panel.append(row);
   }
 
@@ -358,6 +371,16 @@ export class CreatorPortraitControlsManager {
       button.setAttribute('aria-pressed', String(selected));
       button.classList.toggle('is-selected', selected);
       button.disabled = false;
+    }
+
+    for (const { definition, input } of this.customColours) {
+      const value = (
+        scene as Phaser.Scene & { creatorValue?: (key: ColourKey) => string }
+      ).creatorValue?.(definition.key);
+      if (document.activeElement !== input) {
+        input.value = colourCss(colourValue(definition.choices, value));
+      }
+      input.classList.toggle('is-selected', isCustomColour(value));
     }
 
     for (const row of this.cycleRows) {

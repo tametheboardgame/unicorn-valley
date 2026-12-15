@@ -10,6 +10,8 @@ import {
   MANE_STYLES,
   MARKINGS,
   MARKING_COLOURS,
+  colourValue,
+  isCustomColour,
   TAIL_STYLES,
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
@@ -19,6 +21,7 @@ import {
   unicornComponentBounds,
   type UnicornComponent,
 } from '../player/UnicornAppearanceRenderer';
+import { CanvasDomOverlayBridge } from './CanvasDomOverlayBridge';
 import { CREATOR_CATEGORIES, type CreatorCategoryId } from './CreatorProgressiveModel';
 import { drawEnamel, ENAMEL_INK } from './UiEnamel';
 import { createUiActionHitTarget } from './UiPrimitives';
@@ -78,8 +81,13 @@ export class LandscapeCreatorProgressiveManager {
   >();
   private readonly content: Phaser.GameObjects.GameObject[] = [];
   private active: CreatorCategoryId = 'colours';
+  private readonly colourOverlay: CanvasDomOverlayBridge | null;
+  private readonly colourDisposers: (() => void)[] = [];
 
   public constructor(private readonly scene: CreatorOwner) {
+    const host = document.getElementById('game-container');
+    this.colourOverlay = host ? new CanvasDomOverlayBridge(scene.game, host) : null;
+    this.scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.colourOverlay?.destroy());
     this.createCategoryNavigation();
     this.refresh();
   }
@@ -121,6 +129,7 @@ export class LandscapeCreatorProgressiveManager {
 
   private showCategory(category: CreatorCategoryId): void {
     this.active = category;
+    for (const dispose of this.colourDisposers.splice(0)) dispose();
     for (const object of this.content) object.destroy();
     this.content.length = 0;
     this.applyCategoryStyles();
@@ -163,7 +172,7 @@ export class LandscapeCreatorProgressiveManager {
       if (component === 'marking' && painter && choice.id !== 'none') {
         surface
           .fillStyle(
-            BODY_COLOURS.find(({ id }) => id === base.bodyColour)?.value ?? UI_COLOURS.cream,
+            colourValue(BODY_COLOURS, base.bodyColour),
           )
           .fillRoundedRect(x - 29, y - 34, 58, 44, 14);
       }
@@ -225,7 +234,8 @@ export class LandscapeCreatorProgressiveManager {
     choices: readonly Choice[],
     y: number,
   ): void {
-    this.addText(660, y, title, '17px');
+    this.addText(660, y - 31, title, '17px');
+    this.renderCustomColour(key, title, choices, y);
     // The ninth coat swatch fits inside the options panel without shrinking the touch targets.
     const startX = choices.length > 8 ? 795 : 837;
     choices.forEach((choice, index) => {
@@ -253,6 +263,40 @@ export class LandscapeCreatorProgressiveManager {
         this.content.push(check);
       }
     });
+  }
+
+  private renderCustomColour(
+    key: keyof UnicornAppearance,
+    title: string,
+    choices: readonly Choice[],
+    y: number,
+  ): void {
+    if (!this.colourOverlay) return;
+    const current = this.scene.creatorValue(key);
+    const palette = choices.filter(
+      (choice): choice is Choice & { value: number } => choice.value !== undefined,
+    );
+    const input = document.createElement('input');
+    input.type = 'color';
+    input.className = 'creator-landscape-custom-colour';
+    input.dataset.creatorCustomColour = key;
+    input.setAttribute('aria-label', `Custom ${title.toLowerCase()}`);
+    input.title = `Custom ${title.toLowerCase()}`;
+    input.value = `#${colourValue(palette, current).toString(16).padStart(6, '0')}`;
+    input.classList.toggle('is-selected', isCustomColour(current));
+    input.addEventListener('keydown', (event) => event.stopPropagation());
+    input.addEventListener('keyup', (event) => event.stopPropagation());
+    input.addEventListener('change', () => this.scene.creatorSelect(key, input.value));
+    this.colourDisposers.push(
+      this.colourOverlay.register(input, () => ({
+        x: 660,
+        y: y - 14,
+        width: 108,
+        height: 43,
+        minCssWidth: 44,
+        minCssHeight: 40,
+      })),
+    );
   }
 
   private addText(x: number, y: number, value: string, size: string): void {

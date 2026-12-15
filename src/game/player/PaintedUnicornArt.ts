@@ -207,7 +207,7 @@ function createTintedPart(
     (channel, index) => (channel - [255, 244, 223][index]) * 0.89,
   );
   const side = part in SIDE ? SIDE[part as SidePose] : null;
-  const blackCoat = layer === 'body' && colour === colourValue(BODY_COLOURS, 'black');
+  const darkCoat = layer === 'body' && colourChannels.every((channel) => channel < 100);
   for (let offset = 0; offset < pixels.length; offset += 4) {
     if (!pixels[offset + 3]) continue;
     const r = pixels[offset];
@@ -239,7 +239,7 @@ function createTintedPart(
     }
     // Gold hooves belong to the painting. Keep their colour as fur is recoloured.
     if (side && py > height * 0.8 && r > g * 1.28 && g > b * 1.37) continue;
-    if (blackCoat) {
+    if (darkCoat) {
       // Keep neutral eye catchlights and pupils distinct from the dark fur.
       if (nearEye && Math.min(r, g, b) > 220 && Math.max(r, g, b) - Math.min(r, g, b) < 20)
         continue;
@@ -248,7 +248,7 @@ function createTintedPart(
       const light = (r * 0.32 + g * 0.52 + b * 0.16) / 255;
       const sheen = Math.max(0, light - 0.82) * 110;
       for (let channel = 0; channel < 3; channel += 1) {
-        pixels[offset + channel] = colourChannels[channel] * (0.22 + light * 0.95) + sheen;
+        pixels[offset + channel] = Math.max(12, colourChannels[channel]) * (0.22 + light * 0.95) + sheen;
       }
       continue;
     }

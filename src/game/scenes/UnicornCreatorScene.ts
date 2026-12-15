@@ -540,7 +540,8 @@ export class UnicornCreatorScene extends Phaser.Scene {
   }
 
   public creatorSelect(key: CreatorAppearanceKey, value: string): void {
-    this.draft.set(key, value as UnicornAppearance[typeof key]);
+    const next = parseUnicornAppearance({ ...this.draft.appearance, [key]: value });
+    this.draft.set(key, next[key]);
     this.redraw();
     this.events.emit('creator-choice-selected');
   }

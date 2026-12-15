@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ACCESSORIES,
   BODY_COLOURS,
+  colourValue,
   DEFAULT_UNICORN_APPEARANCE,
   DEFAULT_UNICORN_NAME,
   EYE_COLOURS,
@@ -48,6 +49,49 @@ describe('unicorn appearance', () => {
     const appearance = { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'black' as const };
     expect(parseUnicornAppearance(serialiseUnicornAppearance(appearance))).toEqual(appearance);
     expect(parseUnicornAppearance({}).bodyColour).toBe('cream');
+  });
+
+  it('offers Black in every colour palette', () => {
+    for (const choices of [BODY_COLOURS, EYE_COLOURS, HAIR_COLOURS, MARKING_COLOURS]) {
+      expect(choices).toContainEqual({ id: 'black', label: 'Black', value: 0x302b36 });
+    }
+    const appearance = parseUnicornAppearance({
+      bodyColour: 'black',
+      eyeColour: 'black',
+      maneColour: 'black',
+      tailColour: 'black',
+      markingColour: 'black',
+    });
+    expect(appearance).toMatchObject({
+      bodyColour: 'black',
+      eyeColour: 'black',
+      maneColour: 'black',
+      tailColour: 'black',
+      markingColour: 'black',
+    });
+  });
+
+  it('preserves independently chosen custom colours and rejects malformed values', () => {
+    const appearance = parseUnicornAppearance({
+      bodyColour: '#000000',
+      eyeColour: '#ABCDEF',
+      maneColour: '#173568',
+      tailColour: '#ef819a',
+      markingColour: '#ffffff',
+    });
+    expect(appearance).toMatchObject({
+      bodyColour: '#000000',
+      eyeColour: '#abcdef',
+      maneColour: '#173568',
+      tailColour: '#ef819a',
+      markingColour: '#ffffff',
+    });
+    expect(parseUnicornAppearance(serialiseUnicornAppearance(appearance))).toEqual(appearance);
+    expect(colourValue(BODY_COLOURS, appearance.bodyColour)).toBe(0);
+    expect(colourValue(HAIR_COLOURS, appearance.maneColour)).toBe(0x173568);
+    expect(parseUnicornAppearance({ bodyColour: '#123', eyeColour: '#zzzzzz' })).toEqual(
+      DEFAULT_UNICORN_APPEARANCE,
+    );
   });
 
   it('keeps the classic colour on older saved markings and on unknown colours', () => {

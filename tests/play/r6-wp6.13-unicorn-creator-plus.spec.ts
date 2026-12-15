@@ -242,6 +242,10 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
     await tapObject(page, 'UnicornCreatorScene', choice);
   }
 
+  await tapObject(page, 'UnicornCreatorScene', 'creator-category-mane');
+  await page.locator('[data-creator-custom-colour="maneColour"]').fill('#123456');
+  await tapObject(page, 'UnicornCreatorScene', 'creator-category-tail');
+  await tapObject(page, 'UnicornCreatorScene', 'creator-card-tailColour-black');
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new');
   await waitForScene(page, 'MoonflowerGladeScene');
   await page.reload();
@@ -256,6 +260,8 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
   expect(stored.profile.appearance).toMatchObject({
     bodyColour: 'black',
     maneStyle: 'cascade',
+    maneColour: '#123456',
+    tailColour: 'black',
     tailStyle: 'plume',
     hornStyle: 'moon',
     accessory: 'glasses',
