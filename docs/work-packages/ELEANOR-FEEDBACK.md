@@ -1,3 +1,16 @@
+---
+id: EF1.1
+title: Eleanor playtest roadmap starting with first movement
+status: in_progress
+autonomy: green
+depends_on: []
+parallel_safe: true
+human_gate: none
+mini_game_platform_impact: none
+test_impact_stage: reviewed
+test_impact_scope: Documentation only, sequencing and acceptance evidence for #393
+---
+
 # Eleanor’s playtest roadmap
 
 Approved order · 15 December 2026 · [Original observations #393](https://github.com/tametheboardgame/unicorn-valley/issues/393) · [Engineering release #405](https://github.com/tametheboardgame/unicorn-valley/pull/405)
