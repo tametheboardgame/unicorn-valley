@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import {
   ARCADE_ROUND_PRICE,
   getArcadeCabinet,
@@ -23,15 +24,15 @@ export class ArcadeCabinetRound {
   public get entry() {
     const entry = this.arcade?.getEntry(this.session);
     return {
-      label: entry?.resume ? 'Resume round' : `Start · ${ARCADE_ROUND_PRICE} sparkle`,
-      balance: entry ? `Your sparkles: ${entry.balance}` : 'Sparkle balance unavailable',
+      label: entry?.resume ? 'Resume round' : `Start · ${formatShimmers(ARCADE_ROUND_PRICE)}`,
+      balance: entry ? `Balance: ${formatShimmers(entry.balance)}` : 'Shimmer balance unavailable',
     };
   }
 
   public start(): string | null {
     if (!this.arcade) return null;
     const result = this.arcade.start(this.session);
-    if (result === 'insufficient') return 'You need 1 sparkle to play.';
+    if (result === 'insufficient') return `You need ${formatShimmers(ARCADE_ROUND_PRICE)} to play.`;
     if (result === 'retry') return 'Could not save your round. Try again.';
     this.receipt = result;
     return null;

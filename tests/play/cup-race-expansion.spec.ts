@@ -266,7 +266,8 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
     await page.keyboard.up('ArrowUp');
   }
 
-  await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.exit, 'Whispering Woods');
+  const exit = WOODS_CUP_LAYOUT.exit;
+  await activateAt(page, WOODS_HUB, { x: exit.x, y: exit.y - 85 }, 'Whispering Woods');
   await waitForNamedObject(page, WOODS, 'world-player-unicorn');
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
   const returned = (await sceneSnapshot(page, WOODS)).objects;

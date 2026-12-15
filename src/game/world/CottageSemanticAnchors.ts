@@ -62,7 +62,7 @@ export const COTTAGE_SEMANTIC_ANCHORS = {
   [COTTAGE_SEMANTIC_ANCHOR_IDS.door]: {
     id: COTTAGE_SEMANTIC_ANCHOR_IDS.door,
     position: { x: 750, y: 955 },
-    interactionPosition: { x: 750, y: 875 },
+    interactionPosition: { x: 750, y: 910 },
     purpose: 'navigation',
   },
   [COTTAGE_SEMANTIC_ANCHOR_IDS.wonderbook]: {

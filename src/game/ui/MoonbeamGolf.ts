@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import { MoonbeamRoundService, golfPrice } from '../economy/MoonbeamRoundService';
 import type { SaveService } from '../save/SaveService';
 import type { GolfReceipt } from '../save/saveSchema';
@@ -297,8 +298,10 @@ button{min-height:33px}output{font-size:12px}
     const group = players === 1 ? 'Solo' : players + ' players';
     menu(
       group + ' · 6 holes',
-      `Your balance is ${entry.balance}. One sparkle covers the whole round for everyone. Start at hole 1. No arcade tickets are awarded.`,
-      entry.balance < golfPrice ? 'Need 1 sparkle' : 'Pay 1 sparkle and play',
+      `Your balance is ${formatShimmers(entry.balance)}. ${formatShimmers(golfPrice)} covers the whole round for everyone. Start at hole 1. No arcade tickets are awarded.`,
+      entry.balance < golfPrice
+        ? `Need ${formatShimmers(golfPrice)}`
+        : `Pay ${formatShimmers(golfPrice)} and play`,
       () => {
         const paid = shop.start(players);
         if (paid) playPaid(paid);
@@ -346,7 +349,7 @@ button{min-height:33px}output{font-size:12px}
       extra('New round', () => {
         menu(
           'End saved round?',
-          'Your saved scores will be cleared. A new round costs 1 sparkle.',
+          `Your saved scores will be cleared. A new round costs ${formatShimmers(golfPrice)}.`,
           'End saved round',
           () => {
             if (shop.advance(previous, null)) lobby();
@@ -359,7 +362,7 @@ button{min-height:33px}output{font-size:12px}
     }
     menu(
       'How would you like to play?',
-      `1 sparkle for all 6 holes, shared by up to 10 players. You have ${entry.balance}. Solo includes a tutorial. In Multiplayer, pass the tablet after each turn.`,
+      `${formatShimmers(golfPrice)} for all 6 holes, shared by up to 10 players. You have ${formatShimmers(entry.balance)}. Solo includes a tutorial. In Multiplayer, pass the tablet after each turn.`,
       'Solo',
       () => confirmPrice(1),
     );
@@ -391,7 +394,7 @@ button{min-height:33px}output{font-size:12px}
           : match.winners.length > 1
             ? 'Joint winners · Players ' + match.winners.join(', ')
             : 'Six holes complete! The lowest total wins.',
-        shop ? 'New round · 1 sparkle' : 'New round',
+        shop ? `New round · ${formatShimmers(golfPrice)}` : 'New round',
         lobby,
         'Exit',
       );

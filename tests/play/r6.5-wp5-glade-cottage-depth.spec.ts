@@ -120,6 +120,20 @@ test('Hollow Tree Nook is a real usable micro-location and Cottage has tactile h
   expect(current.objects.some(({ name }) => name === 'cottage-furniture:bed-rear')).toBe(true);
   expect(current.objects.some(({ name }) => name === 'cottage-furniture:sofa')).toBe(true);
   expect(current.objects.some(({ name }) => name === 'cottage-furniture:tea-table')).toBe(true);
+  await expect
+    .poll(async () => {
+      const value = await getDiagnosticSnapshot(page);
+      const cottage = value.scenes.find(({ key }) => key === 'CottageInteriorScene');
+      const player = cottage?.objects.find(({ name }) => name === 'world-player-unicorn');
+      return {
+        inside: value.activeScenes.includes('CottageInteriorScene'),
+        atThreshold: !!player && Math.abs(player.x - 750) <= 5 && Math.abs(player.y - 945) <= 5,
+        exitPrompt: cottage?.objects.find(
+          ({ name }) => name === 'exploration-interaction-prompt-label',
+        )?.text,
+      };
+    })
+    .toEqual({ inside: true, atThreshold: true, exitPrompt: 'Go outside' });
 });
 
 test('A fresh Pip and egg trail leads through the bridge and Nook and on to Sunbeam', async ({

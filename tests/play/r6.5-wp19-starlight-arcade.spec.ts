@@ -86,11 +86,63 @@ test.describe('Starlight Arcade touch play', () => {
     );
   }
 
+  test('an Arcade return cannot override the next Woods arrival', async ({ page }) => {
+    const beach = 'StarlightBeachScene';
+    const woods = 'WhisperingWoodsScene';
+    const arcade = 'StarlightArcadeScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Beach arrivals';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    await movePlayer(page, arcade, STARLIGHT_ARCADE_EXIT.x, STARLIGHT_ARCADE_EXIT.y - 134);
+    await tapArcadePoint(page, STARLIGHT_ARCADE_EXIT);
+    const player = async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find((s) => s.key === beach)
+        ?.objects.find((o) => o.name === 'world-player-unicorn');
+    await expect.poll(player).toMatchObject(BEACH_ARCADE_DOOR.outside);
+    for (let visit = 0; visit < 2; visit++) {
+      await movePlayer(page, beach, 300, 1140);
+      await page.keyboard.down('ArrowLeft');
+      try {
+        await waitForNamedObject(page, woods, 'woods-beach-passage-boardwalk');
+      } finally {
+        await page.keyboard.up('ArrowLeft');
+      }
+      await movePlayer(page, woods, 2940, 1690);
+      // Observe the first active Beach frame in the browser, before the
+      // held ArrowRight can carry the unicorn further along the path.
+      const firstArrival = page.waitForFunction((key) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        if (!api?.snapshot().activeScenes.includes(key)) return null;
+        return api.arcadeSpriteMotion(key, 'world-player-unicorn');
+      }, beach);
+      await page.keyboard.down('ArrowRight');
+      try {
+        const handle = await firstArrival;
+        const arrival = await handle.jsonValue();
+        await handle.dispose();
+        expect(arrival?.y).toBeCloseTo(STARLIGHT_BEACH_MAP.playerSpawn.y, 0);
+        expect(Math.abs((arrival?.x ?? 0) - STARLIGHT_BEACH_MAP.playerSpawn.x)).toBeLessThan(100);
+      } finally {
+        await page.keyboard.up('ArrowRight');
+      }
+    }
+  });
+
   test('uses both vending keypads and recovers from a jam without charging', async ({ page }) => {
     test.setTimeout(85_000);
     const scene = 'StarlightArcadeScene';
     const save = createDefaultSave();
     save.profile.name = 'Vending playtest';
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 12;
     save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
     save.activities.starlightArcade = { tickets: 7 };
     await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
@@ -151,22 +203,39 @@ test.describe('Starlight Arcade touch play', () => {
     await press('3');
     await press('ok');
     expect((await stored()).activities.starlightArcade.tickets).toBe(7);
-    await expect.poll(feedback).toBe('Apple Pop added to your Bag.');
+    await expect.poll(feedback).toBe('Apple Pop added to your Bag. Spent 3 tickets.');
     const drinks = await stored();
     expect(drinks.inventory.itemQuantities['item:arcade-apple-pop']).toBe(1);
     expect(drinks.activities.starlightArcade.tickets).toBe(4);
     await touchArcadeControl(page, scene, 'starlight-vending-close');
 
     await open(STARLIGHT_ARCADE_VENDING[1]);
+    const slots = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === scene)?.objects;
+    const code = slots?.find((o) => o.name === 'vending-code-26');
+    const label = slots?.find((o) => o.name === 'vending-name-26');
+    expect(label?.text).toBe('Rainbow Glaze Doughnut');
+    expect(label?.displayWidth).toBeLessThanOrEqual(237);
+    expect(code?.text).toBe('26');
+    expect((code?.boundsY ?? 0) + (code?.boundsHeight ?? 0)).toBeLessThan(label?.boundsY ?? 0);
     await page.keyboard.press('2');
     await page.keyboard.press('2');
+    await expect
+      .poll(async () => (await visibleObject(page, scene, 'starlight-vending-display'))?.text)
+      .toBe('22');
     await page.keyboard.press('Enter');
-    await expect.poll(feedback).toBe('Berry Bun added to your Bag.');
+    await expect.poll(feedback).toBe('Berry Bun added to your Bag. Spent 4 tickets.');
     const snacks = await stored();
     expect(snacks.inventory.itemQuantities['item:berry-bun']).toBe(1);
     expect(snacks.activities.starlightArcade.tickets).toBe(0);
+    expect(snacks.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(12);
+    expect((await visibleObject(page, scene, 'starlight-vending-balance'))?.text).toBe(
+      '0 arcade tickets',
+    );
     await page.keyboard.press('2');
     await page.keyboard.press('1');
+    await expect
+      .poll(async () => (await visibleObject(page, scene, 'starlight-vending-display'))?.text)
+      .toBe('21');
     await page.keyboard.press('Enter');
     await expect.poll(feedback).toContain('You need more arcade tickets');
     expect(await stored()).toEqual(snacks);
@@ -202,7 +271,7 @@ test.describe('Starlight Arcade touch play', () => {
       await movePlayer(page, arcade, cabinet.approach.x, cabinet.approach.y);
       await tapArcadePoint(page, cabinet.display);
       const action = async () => (await visibleObject(page, scene, `${id}-action-label`))?.text;
-      expect(await action()).toBe('Start · 1 sparkle');
+      expect(await action()).toBe('Start · 1 Shimmer');
       if (id === 'pier-pulse') {
         const activePads = async () =>
           (await getDiagnosticSnapshot(page)).scenes
@@ -296,7 +365,7 @@ test.describe('Starlight Arcade touch play', () => {
     await tap('10 players');
     await tap('Confirm · 10 players');
     expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
-    await tap('Pay 1 sparkle and play');
+    await tap('Pay 1 Shimmer and play');
     await tap('Putt');
     await tap('Save and exit');
     await expect(page.locator('dialog')).toHaveCount(0);
@@ -373,7 +442,7 @@ test.describe('Starlight Arcade touch play', () => {
     await movePlayer(page, arcade, 1620, 1155);
     await tapArcadePoint(page, PIER_PUCK_CABINET.display);
     expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe(
-      'Start · 1 sparkle',
+      'Start · 1 Shimmer',
     );
     const before = await readSave();
     expect(before.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
@@ -589,7 +658,7 @@ test.describe('Starlight Arcade touch play', () => {
         ?.objects.find((object) => object.name === name)?.text;
 
     expect(await readSave()).toBe(originalSave);
-    await expect.poll(() => sceneText(pearl, 'pearl-pitch-throw-label')).toBe('Start · 1 sparkle');
+    await expect.poll(() => sceneText(pearl, 'pearl-pitch-throw-label')).toBe('Start · 1 Shimmer');
     await touchControl(pearl, 'pearl-pitch-throw');
     await expect.poll(() => sceneText(pearl, 'pearl-pitch-throw-label')).toBe('Pitch');
     const canvas = await page.locator('#game-container canvas').boundingBox();
@@ -629,13 +698,13 @@ test.describe('Starlight Arcade touch play', () => {
     expect(tickets).toBeGreaterThan(25);
     expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(2);
     await touchControl(pearl, 'pearl-pitch-replay');
-    await expect.poll(() => sceneText(pearl, 'pearl-pitch-tally')).toBe('Your sparkles: 2');
+    await expect.poll(() => sceneText(pearl, 'pearl-pitch-tally')).toBe('Balance: 2 Shimmers');
     await touchControl(pearl, 'pearl-pitch-back');
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
     await assertPosition(arcade, PEARL_PITCH_CABINET.approach, 72);
 
     await tapArcadePoint(page, CLOUD_CLAW_CABINET.display);
-    await expect.poll(() => sceneText(claw, 'cloud-claw-action-label')).toBe('Start · 1 sparkle');
+    await expect.poll(() => sceneText(claw, 'cloud-claw-action-label')).toBe('Start · 1 Shimmer');
     await touchControl(claw, 'cloud-claw-action');
     const gantryX = async () =>
       (await getDiagnosticSnapshot(page)).scenes
@@ -692,7 +761,7 @@ test.describe('Starlight Arcade touch play', () => {
     await tapArcadePoint(page, STARLIGHT_REELS_CABINET.display);
     await expect
       .poll(() => sceneText(reels, 'starlight-reels-action-label'))
-      .toBe('Start · 1 sparkle');
+      .toBe('Start · 1 Shimmer');
     await touchControl(reels, 'starlight-reels-action');
     const reelY = async () =>
       (await getDiagnosticSnapshot(page)).scenes
@@ -737,7 +806,7 @@ test.describe('Starlight Arcade touch play', () => {
     await touchControl(reels, 'starlight-reels-action');
     await expect
       .poll(() => sceneText(reels, 'starlight-reels-tally'))
-      .toBe('You need 1 sparkle to play.');
+      .toBe('You need 1 Shimmer to play.');
     expect(JSON.parse((await readSave()) ?? '{}')).toEqual(afterReels);
     await touchControl(reels, 'starlight-reels-back');
     await assertPosition(arcade, STARLIGHT_REELS_CABINET.approach, 72);
@@ -746,11 +815,11 @@ test.describe('Starlight Arcade touch play', () => {
       await expect.poll(() => sceneText(reels, 'starlight-reels-title')).toBe(cabinet.title);
       await expect
         .poll(() => sceneText(reels, 'starlight-reels-action-label'))
-        .toBe('Start · 1 sparkle');
+        .toBe('Start · 1 Shimmer');
       await touchControl(reels, 'starlight-reels-action');
       await expect
         .poll(() => sceneText(reels, 'starlight-reels-tally'))
-        .toBe('You need 1 sparkle to play.');
+        .toBe('You need 1 Shimmer to play.');
       expect(JSON.parse((await readSave()) ?? '{}')).toEqual(afterReels);
       await touchControl(reels, 'starlight-reels-back');
       await assertPosition(arcade, cabinet.approach, 72);

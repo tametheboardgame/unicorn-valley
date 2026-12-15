@@ -31,8 +31,11 @@ import {
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
 } from '../world/StarlightArcadeMap';
-import { STARLIGHT_PLAYER_TEXTURE_KEY } from '../world/StarlightBeachLocation';
-import { STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
+import {
+  setStarlightBeachPlayerSpawn,
+  STARLIGHT_PLAYER_TEXTURE_KEY,
+} from '../world/StarlightBeachLocation';
+import { BEACH_ARCADE_DOOR, STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
 import { defineSceneContract } from './SceneCompositionContract';
 import { bindSceneLifecycle } from './SceneLifecycleScope';
 import { createVillageInteriorResidentPresentation } from './VillageInteriorResidentPresentation';
@@ -119,7 +122,11 @@ export class StarlightArcadeScene extends Phaser.Scene {
         : { width: 264, height: 166, offsetY: -67 },
       takeStairs,
     );
-    const leave = () => this.scene.start('StarlightBeachScene', { fromArcade: true });
+    const leave = () => {
+      // Phaser retains scene data across starts. Use the same arrival point as other Beach routes.
+      setStarlightBeachPlayerSpawn(BEACH_ARCADE_DOOR.outside);
+      this.scene.start('StarlightBeachScene');
+    };
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: STARLIGHT_PLAYER_TEXTURE_KEY,
       map: data.throughStairs ? { ...map, playerSpawn: arcadeLanding(floor) } : map,

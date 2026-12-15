@@ -628,6 +628,17 @@ test.describe('forward trail touch controls', () => {
     });
   }
 
+  test('returns home by tapping Back during an active trail', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto('/?scene=rider-trial&diagnostics=1');
+    await page.locator('[data-rider-action="rider-start"]').tap();
+    await page.locator('[data-rider-action="rider-home"]').tap();
+    await expect(page.getByRole('region', { name: 'Trail controls' })).toHaveCount(0);
+    await expect
+      .poll(async () => (await getDiagnosticSnapshot(page)).activeScenes)
+      .toContain('TitleScene');
+  });
+
   test('steers on touch-down while the other thumb holds Duck', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto('/?scene=rider-trial&diagnostics=1');
@@ -665,7 +676,9 @@ test.describe('forward trail touch controls', () => {
     await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(false);
     await control('rider-left').tap();
     await expect.poll(riderX).toBeCloseTo(640, 0);
-    await control('rider-home').tap();
+    // The live trail may reach its first obstacle during the multi-touch
+    // checks. Both the riding and result controls offer the same return action.
+    await page.getByRole('button', { name: 'Back to Home', exact: true }).tap();
     await expect(page.getByRole('region', { name: 'Trail controls' })).toHaveCount(0);
   });
 });

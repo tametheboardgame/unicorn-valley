@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import type Phaser from 'phaser';
 import {
   UNICART_ACCESSORIES,
@@ -97,7 +98,7 @@ export class ChampionshipVillageShopPanel {
     this.text(
       centre,
       155,
-      `${getShimmerBalanceFromSave(save)} Shimmer`,
+      `${formatShimmers(getShimmerBalanceFromSave(save))}`,
       21,
       'championship-shop-balance',
     );
@@ -122,10 +123,16 @@ export class ChampionshipVillageShopPanel {
         `${save.inventory.itemQuantities[item.id] ?? 0} in your Bag`,
         18,
       ).setOrigin(0, 0.5);
-      this.button(928, y, `Buy for ${stock.price} Shimmer`, `victory-cafe-buy:${item.id}`, () => {
-        if (!this.taps.tryBegin(item.id, this.scene.time.now)) return;
-        this.refresh(this.shop.buyTreat(item.id), `${item.name} added to your Bag.`, stock.price);
-      });
+      this.button(
+        928,
+        y,
+        `Buy for ${formatShimmers(stock.price)}`,
+        `victory-cafe-buy:${item.id}`,
+        () => {
+          if (!this.taps.tryBegin(item.id, this.scene.time.now)) return;
+          this.refresh(this.shop.buyTreat(item.id), `${item.name} added to your Bag.`, stock.price);
+        },
+      );
     }
   }
 
@@ -159,7 +166,7 @@ export class ChampionshipVillageShopPanel {
           ? 'Fitted'
           : owned
             ? 'Fit for free'
-            : `Buy for ${option.price} Shimmer`;
+            : `Buy for ${formatShimmers(option.price)}`;
         this.button(
           left + 341,
           y,
@@ -198,7 +205,7 @@ export class ChampionshipVillageShopPanel {
       result === 'purchased' || result === 'fitted'
         ? success
         : result === 'insufficient'
-          ? `You need ${Math.max(0, price - getShimmerBalanceFromSave(save))} more Shimmer.`
+          ? `You need ${formatShimmers(Math.max(0, price - getShimmerBalanceFromSave(save)), 'more')}.`
           : result === 'locked'
             ? 'Win the Grand Final to customise your Unicart.'
             : result === 'already-fitted'

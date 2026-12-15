@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import type { ItemId, QuestId } from '../../content/contentTypes';
@@ -2303,7 +2304,7 @@ export class VillageInteriorScene extends Phaser.Scene {
           ? 'Owned ✓'
           : item.isSoldOut
             ? 'Sold out • back tomorrow'
-            : `${item.price} Shimmer • ${item.remainingStock}/${item.maxDailyStock} left`;
+            : `${formatShimmers(item.price)} • ${item.remainingStock}/${item.maxDailyStock} left`;
       const detail = this.add
         .text(x - 67, y, status, {
           color: item.isSoldOut ? '#8d6f7b' : '#806985',
@@ -2324,7 +2325,7 @@ export class VillageInteriorScene extends Phaser.Scene {
             ? 'Locked'
             : item.isSoldOut
               ? 'Sold out'
-              : `Buy • ${item.price} ✨`,
+              : `Buy • ${formatShimmers(item.price)}`,
         () => this.buyBakeryItem(item.definition.id),
         item.isUnlocked && !item.isOwned && !item.isSoldOut,
         220,
@@ -2458,10 +2459,10 @@ export class VillageInteriorScene extends Phaser.Scene {
 
     const result = new BakeryService(getBrowserSaveService()).purchase(itemId);
     if (result.type === 'purchased') {
-      this.bakeryShopFeedback = `✨ ${result.item.name} added to your bag. ${result.balance} Shimmer left.`;
+      this.bakeryShopFeedback = `✨ ${result.item.name} added to your bag. ${formatShimmers(result.balance)} left.`;
       this.cameras.main.flash(90, 255, 236, 178, false);
     } else if (result.type === 'insufficient-funds') {
-      this.bakeryShopFeedback = `You need ${result.shortfall} more Shimmer for ${result.item.name}.`;
+      this.bakeryShopFeedback = `You need ${formatShimmers(result.shortfall, 'more')} for ${result.item.name}.`;
     } else if (result.type === 'locked') {
       this.bakeryShopFeedback = result.unlockHint;
     } else if (result.type === 'sold-out') {
@@ -2568,7 +2569,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       .text(
         GAME_WIDTH / 2,
         310,
-        `Pay ${MAPLE_REPEAT_BAKE_COST} Shimmer for fresh ingredients?\nThe Bakery will buy your finished cake for 1–3 Shimmer depending on its Wobble Score.`,
+        `Pay ${formatShimmers(MAPLE_REPEAT_BAKE_COST)} for fresh ingredients?\nThe Bakery will buy your finished cake for 1–${formatShimmers(3)} depending on its Wobble Score.`,
         {
           color: UI_COLOURS.softInk,
           fontFamily: UI_FONT,
@@ -2587,8 +2588,8 @@ export class VillageInteriorScene extends Phaser.Scene {
         GAME_WIDTH / 2,
         405,
         canAfford
-          ? `You have ${balance} Shimmer ✨`
-          : `You have ${balance} Shimmer ✨ — you need ${MAPLE_REPEAT_BAKE_COST} to bake again.`,
+          ? `You have ${formatShimmers(balance)} ✨`
+          : `You have ${formatShimmers(balance)} ✨ — you need ${formatShimmers(MAPLE_REPEAT_BAKE_COST)} to bake again.`,
         {
           color: canAfford ? UI_COLOURS.ink : '#9a6474',
           fontFamily: UI_FONT,
@@ -2605,7 +2606,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     this.createOverlayButton(
       GAME_WIDTH / 2 - 165,
       525,
-      canAfford ? `Yes • Pay ${MAPLE_REPEAT_BAKE_COST} ✨` : 'Not enough Shimmer',
+      canAfford ? `Yes • Pay ${formatShimmers(MAPLE_REPEAT_BAKE_COST)}` : 'Not enough Shimmer',
       () => {
         this.closeOverlay();
         void this.launchMapleBakingActivity('repeatable');
@@ -3112,7 +3113,11 @@ export class VillageInteriorScene extends Phaser.Scene {
       this.createOverlayButton(
         x + 69,
         y + 39,
-        !item.isUnlocked ? 'Locked' : item.isUniqueOwned ? 'Yours' : `Buy • ${item.price} ✨`,
+        !item.isUnlocked
+          ? 'Locked'
+          : item.isUniqueOwned
+            ? 'Yours'
+            : `Buy • ${formatShimmers(item.price)}`,
         () => this.buyThreadItem(item.definition.id),
         item.isUnlocked && !item.isUniqueOwned,
         122,
@@ -3155,11 +3160,11 @@ export class VillageInteriorScene extends Phaser.Scene {
     if (result.type === 'purchased') {
       this.threadShopFeedback =
         result.ownedQuantity === 1
-          ? `✨ ${result.item.name} added to your collection. ${result.balance} Shimmer left.`
-          : `✨ Another ${result.item.name} added. You now own ${result.ownedQuantity}. ${result.balance} Shimmer left.`;
+          ? `✨ ${result.item.name} added to your collection. ${formatShimmers(result.balance)} left.`
+          : `✨ Another ${result.item.name} added. You now own ${result.ownedQuantity}. ${formatShimmers(result.balance)} left.`;
       this.cameras.main.flash(90, 255, 236, 190, false);
     } else if (result.type === 'insufficient-funds') {
-      this.threadShopFeedback = `You need ${result.shortfall} more Shimmer for ${result.item.name}.`;
+      this.threadShopFeedback = `You need ${formatShimmers(result.shortfall, 'more')} for ${result.item.name}.`;
     } else if (result.type === 'locked') {
       this.threadShopFeedback = result.unlockHint;
     } else if (result.type === 'persistence-failed') {
@@ -3187,7 +3192,7 @@ export class VillageInteriorScene extends Phaser.Scene {
 
   private refreshBalance(): void {
     const balance = new ShimmerEconomyService(getBrowserSaveService()).getBalance();
-    this.balanceText?.setText(`✨ ${balance}`);
+    this.balanceText?.setText(`✨ ${formatShimmers(balance)}`);
   }
 
   private showFeedback(message: string, anchor: { x: number; y: number }): void {

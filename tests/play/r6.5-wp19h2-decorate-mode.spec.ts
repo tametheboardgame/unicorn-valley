@@ -170,6 +170,12 @@ test('H2.5 keeps normal play clean, replaces Gallop with Decorate, and confirms 
     })
     .toBe(9);
 
+  // Entering Decorate at the normal doorway spawn must not open the exit confirmation.
+  expect(
+    scene(await snapshot(page), 'CottageInteriorScene').objects.some(
+      ({ name, visible }) => name === 'cottage-finish-decorating-title' && visible,
+    ),
+  ).toBe(false);
   await tapNamedObject(
     page,
     'CottageInteriorScene',

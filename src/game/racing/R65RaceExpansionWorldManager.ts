@@ -181,7 +181,7 @@ const ENTRIES: readonly RaceEntryDefinition[] = [
     icon: '🏆',
     position: WOODS_CUP_LAYOUT.board,
     approachPosition: WOODS_CUP_LAYOUT.boardApproach,
-    radius: 126,
+    radius: 84,
     cup: 'woods',
   },
   {

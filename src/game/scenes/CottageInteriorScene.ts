@@ -46,6 +46,7 @@ import { PAINTED_PIP_TEXTURE_KEY } from '../visual/PipSpriteAsset';
 import { renderWonderbookWorldProp } from '../wonderbook/WonderbookWorldProp';
 import {
   COTTAGE_INTERIOR_LOCATION_ID,
+  COTTAGE_EXIT_RADIUS,
   COTTAGE_INTERIOR_MAP,
   type CottageDecorationSlot,
 } from '../world/CottageInteriorMap';
@@ -156,6 +157,8 @@ export class CottageInteriorScene extends Phaser.Scene {
     this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
     this.updatePlayerDepth();
+    this.finishDecoratingDoorLatch =
+      this.decorateModeActive && !this.decorateDoorwayState().clearlyAway;
     this.sleepController = new CottageSleepController(
       this,
       this.player,
@@ -313,7 +316,7 @@ export class CottageInteriorScene extends Phaser.Scene {
         actionLabel: 'Go outside',
         actionKind: 'enter',
         position: doorAnchor.interactionPosition ?? doorAnchor.position,
-        interactionRadius: 150,
+        interactionRadius: COTTAGE_EXIT_RADIUS,
         priority: 30,
         result: { type: 'callback', activate: () => this.goOutside() },
       },
@@ -532,13 +535,30 @@ export class CottageInteriorScene extends Phaser.Scene {
 
     if (!active) {
       this.closeFinishDecoratingPrompt();
-      this.finishDecoratingDoorLatch = false;
     }
 
+    // Starting to decorate at the arrival threshold is not an attempt to leave.
+    this.finishDecoratingDoorLatch = active && !this.decorateDoorwayState().clearlyAway;
     this.decorateModeActive = active;
     this.data.set(COTTAGE_DECORATE_MODE_DATA_KEY, active);
     this.refreshDecorateModePresentation();
     this.syncInteractionRegistry();
+  }
+
+  private decorateDoorwayState(): { inside: boolean; clearlyAway: boolean } {
+    if (!this.player) return { inside: false, clearlyAway: true };
+    const door = COTTAGE_INTERIOR_MAP.furnitureLayout.door;
+    // The collision footprint is centred on the sprite (44 px high). Use its
+    // authored centre here: the physics body can still be at its pre-sync
+    // coordinates during scene creation or a restored editor position.
+    const feetY = this.player.sprite.y + 22;
+    const horizontalDistance = Math.abs(this.player.sprite.x - door.x);
+    const triggerHalfWidth = door.width / 2 - 16;
+    const triggerFeetY = COTTAGE_INTERIOR_MAP.roomShell.bottom - 52;
+    return {
+      inside: horizontalDistance <= triggerHalfWidth && feetY >= triggerFeetY,
+      clearlyAway: horizontalDistance > triggerHalfWidth + 54 || feetY < triggerFeetY - 92,
+    };
   }
 
   private updateDecorateDoorwayPrompt(): void {
@@ -546,18 +566,9 @@ export class CottageInteriorScene extends Phaser.Scene {
       return;
     }
 
-    const door = COTTAGE_INTERIOR_MAP.furnitureLayout.door;
-    const body = this.player.sprite.body as Phaser.Physics.Arcade.Body | null;
-    const feetY = body?.bottom ?? this.player.sprite.y + 22;
-    const horizontalDistance = Math.abs(this.player.sprite.x - door.x);
-    const triggerHalfWidth = door.width / 2 - 16;
-    const triggerFeetY = COTTAGE_INTERIOR_MAP.roomShell.bottom - 52;
-    const insideDoorway = horizontalDistance <= triggerHalfWidth && feetY >= triggerFeetY;
-
-    if (!insideDoorway) {
-      const clearlyAwayFromDoor =
-        horizontalDistance > triggerHalfWidth + 54 || feetY < triggerFeetY - 92;
-      if (clearlyAwayFromDoor) {
+    const { inside, clearlyAway } = this.decorateDoorwayState();
+    if (!inside) {
+      if (clearlyAway) {
         this.finishDecoratingDoorLatch = false;
       }
       return;

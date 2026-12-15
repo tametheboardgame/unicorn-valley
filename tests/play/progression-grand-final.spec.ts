@@ -352,7 +352,7 @@ test.describe('Championship Village Café and Showroom', () => {
     await resume();
     await enterShop('cafe');
     await clickNamedObject(page, room, 'victory-cafe-buy:item:victory-star-biscuit');
-    await expect.poll(() => textFor('championship-shop-balance')).toBe('14 Shimmer');
+    await expect.poll(() => textFor('championship-shop-balance')).toBe('14 Shimmers');
     expect((await readSave()).inventory.itemQuantities['item:victory-star-biscuit']).toBe(1);
     await clickNamedObject(page, room, 'championship-shop-close');
     await tapWorldPoint(page, room, GRAND_FINAL_ROOM_EXIT);
@@ -360,11 +360,11 @@ test.describe('Championship Village Café and Showroom', () => {
 
     await enterShop('showroom');
     await clickNamedObject(page, room, 'unicart-paint:crystal-blue');
-    await expect.poll(() => textFor('championship-shop-balance')).toBe('6 Shimmer');
+    await expect.poll(() => textFor('championship-shop-balance')).toBe('6 Shimmers');
     await clickNamedObject(page, room, 'unicart-accessory:star');
     await expect.poll(() => textFor('championship-shop-balance')).toBe('1 Shimmer');
     await clickNamedObject(page, room, 'unicart-paint:sunset-coral');
-    await expect.poll(() => textFor('championship-shop-feedback')).toContain('7 more Shimmer');
+    await expect.poll(() => textFor('championship-shop-feedback')).toContain('7 more Shimmers');
     await clickNamedObject(page, room, 'unicart-paint:royal-purple');
     await expect.poll(() => textFor('unicart-paint:crystal-blue-label')).toBe('Fit for free');
     await clickNamedObject(page, room, 'unicart-paint:crystal-blue');

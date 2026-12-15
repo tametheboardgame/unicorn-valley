@@ -75,7 +75,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     preloadPaintedUnicornArt(this);
   }
 
-  public create(data: { fromArcade?: boolean } = {}): void {
+  public create(): void {
     this.openingExpress = false;
     this.openingArcade = false;
     this.ensureCollisionTexture();
@@ -109,7 +109,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     const appearance = parseUnicornAppearance(save.profile.appearance);
     createUnicornAppearanceTexture(this, STARLIGHT_PLAYER_TEXTURE_KEY, appearance);
     const map = STARLIGHT_BEACH_MAP;
-    const spawn = data.fromArcade ? BEACH_ARCADE_DOOR.outside : map.playerSpawn;
+    const spawn = map.playerSpawn;
     this.physics.world.setBounds(
       map.margin,
       map.margin,

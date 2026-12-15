@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
@@ -208,7 +209,9 @@ export class PortraitConceptPresentationManager {
       return;
     }
     this.dock.location.textContent = `⌖ ${resolveLocationTitle(scene) ?? LOCATION_TITLES[scene.scene.key]}`;
-    this.dock.shimmer.textContent = `✦ ${this.economy.getBalance()} Shimmer`;
+    const amount = formatShimmers(this.economy.getBalance());
+    this.dock.shimmer.textContent = `✦ ${amount}`;
+    this.dock.shimmer.setAttribute('aria-label', `Balance: ${amount}`);
     const tickets = resolveArcadeTicketBalance(scene);
     const hideTickets = tickets === null;
     if (this.dock.tickets.hidden !== hideTickets) {

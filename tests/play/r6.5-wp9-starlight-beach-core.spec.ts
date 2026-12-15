@@ -212,7 +212,7 @@ test('Beach residents, closed transport and optional ferry advance ticket persis
   await expect.poll(body).toMatch(/No trains are running/);
   await clickNamedObject(page, beach, 'dialogue-production-continue');
   await talkToMarina();
-  await expect.poll(body).toMatch(/boat is not ready.*5 sparkles/);
+  await expect.poll(body).toMatch(/boat is not ready.*5 Shimmers/);
   expect(await body()).not.toContain('50');
   await page.keyboard.press('Enter');
   await expect.poll(body).toBeUndefined();
