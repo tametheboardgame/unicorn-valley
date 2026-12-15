@@ -14,6 +14,14 @@ ENG-WP4 C/D pilot, 14 December 2026. Scope is the native dialog used by Moonbeam
 
 On the original golf pilot, forcing a scene change during practice left the dialog connected and the live controls outside the shell. The old game still consumed Arrow Left during that task. Native close runs asynchronously. The launch and return contract now checks all three conditions inside the same task as shutdown. It also exercises a refused modal open, another launch, initial panel focus, fullscreen refusal, Escape and re-entry. The ordinary Exit and paid ten-player journeys remain separate. After a keyboard launch, check that focus returns to the original element when it is still present and the destination has not already taken focus.
 
+## Input and animation checks, 15 December 2026
+
+Only the active pointer may cancel a drag. A normal release commits the putt before the browser reports lost capture. If capture ends early, abandon the aim and allow the next input. In the regression, transferring capture away during a drag and releasing outside used to leave Space stuck at zero strokes. The test now checks zero after cancellation and exactly one after Space.
+
+The free practice journey checks the live buttons and their bounds against Exit, heading, tutorial and Putt after rotation at 768×1024, 1024×768, 390×844, 844×390 and 1280×720. The same check covers lobby actions. These are Chromium viewport changes. Physical device, zoom and browser chrome review remain separate.
+
+In a local 1280×720 Chromium probe on d160d169, count calls to the course canvas context's clearRect over 13 animation callbacks per sample. Start free two-player golf, putt on the first hole for each player, pause at each handover, then leave and reopen solo. Active samples gave 13, 13 and 13 paints, against zero at both handovers. Each sample spanned about 200 ms between first and last callback. This checks for idle painting and duplicate draw loops over short samples. It does not measure heap retention or native tablet performance.
+
 ## Pilot evidence and follow-up
 
 The Just Games launch test checks position, one live group, mute toggle, keyboard activation without a stroke, fullscreen reachability subject to support, original node restoration and Adventure save isolation. The paid Arcade journey covers ten-player purchase, save and resume. A local Chromium probe exercised 390×844, 844×390, 768×1024 and 1024×768, switching between lobby, play and return.

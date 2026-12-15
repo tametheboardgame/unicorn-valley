@@ -590,11 +590,17 @@ button{min-height:33px}output{font-size:12px}
       putt();
     }
   };
-  canvas.onpointercancel = () => {
+  // Capture can end before pointerup (for example, when another surface
+  // takes over). Only the current pointer may abandon its shot. On a normal
+  // release, pointerup has already cleared drag before capture is lost.
+  function cancelAim(event: PointerEvent) {
+    if (event.pointerId !== drag) return;
     drag = null;
     target();
     update();
-  };
+  }
+  canvas.onpointercancel = cancelAim;
+  canvas.onlostpointercapture = cancelAim;
   button('next').onclick = putt;
   button('lesson').onclick = () => load(0, lesson >= 0 ? -1 : 0);
   button('reset').onclick = () => load(index, lesson);

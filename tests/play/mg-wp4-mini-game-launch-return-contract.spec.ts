@@ -171,6 +171,38 @@ test.describe('MG-WP4 reusable Just Games launch/return contract', () => {
   }
 });
 
+async function checkShellControls(page: Page, neighbours: string[]) {
+  const group = page.locator('.global-game-controls');
+  await expect(group).toHaveCount(1);
+  const mute = group.locator('.global-mute-button');
+  const fullscreen = group.locator('.global-fullscreen-button');
+  await expect(mute).toHaveCount(1);
+  await expect(fullscreen).toHaveCount(1);
+  await mute.click({ trial: true });
+  const supported = await page.evaluate(
+    () =>
+      document.fullscreenEnabled &&
+      typeof document.documentElement.requestFullscreen === 'function' &&
+      typeof document.exitFullscreen === 'function',
+  );
+  if (supported) await fullscreen.click({ trial: true });
+  else await expect(fullscreen).toBeHidden();
+
+  const controls = await group.boundingBox();
+  if (!controls) throw new Error('Missing live controls');
+  for (const selector of neighbours) {
+    const box = await page.locator(selector).boundingBox();
+    if (!box) throw new Error('Missing ' + selector);
+    expect(
+      box.x + box.width <= controls.x ||
+        box.y + box.height <= controls.y ||
+        box.x >= controls.x + controls.width ||
+        box.y >= controls.y + controls.height,
+      selector + ' overlaps shell controls at ' + JSON.stringify(page.viewportSize()),
+    ).toBe(true);
+  }
+}
+
 test('Moonbeam Mini Golf offers free practice without touching Adventure', async ({ page }) => {
   await openJustGames(page);
   for (let i = 0; i < 2; i++)
@@ -186,18 +218,57 @@ test('Moonbeam Mini Golf offers free practice without touching Adventure', async
   await expect(group).toHaveCount(1);
   expect(await group.boundingBox()).toEqual(home);
   const mute = group.locator('.global-mute-button');
-  const fullscreen = group.locator('.global-fullscreen-button');
   const initial = await mute.getAttribute('aria-pressed');
   await mute.click();
   await expect(mute).toHaveAttribute('aria-pressed', String(initial !== 'true'));
   await mute.press('Enter');
   await expect(page.locator('dialog span').filter({ hasText: /Strokes 0/ })).toBeVisible();
   await expect(mute).toHaveAttribute('aria-pressed', String(initial));
-  if (await page.evaluate(() => document.fullscreenEnabled)) {
-    await fullscreen.click({ trial: true });
-  } else {
-    await expect(fullscreen).toBeHidden();
+  for (const [width, height] of [
+    [768, 1024],
+    [1024, 768],
+    [390, 844],
+    [844, 390],
+    [1280, 720],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await checkShellControls(page, [
+      'dialog #exit',
+      'dialog header strong',
+      'dialog #lesson',
+      'dialog #next',
+    ]);
   }
+  // Lose native capture while aiming, then release outside the course. The
+  // aborted drag must neither strike the ball nor swallow the next key press.
+  const course = page.locator('dialog canvas');
+  const box = await course.boundingBox();
+  if (!box) throw new Error('Missing golf course');
+  await course.evaluate((node) => {
+    node.addEventListener(
+      'gotpointercapture',
+      (event) => node.releasePointerCapture((event as PointerEvent).pointerId),
+      { once: true },
+    );
+    node.addEventListener(
+      'lostpointercapture',
+      () => node.setAttribute('data-capture-lost', 'true'),
+      { once: true },
+    );
+  });
+  await page.mouse.move(box.x + 60, box.y + 60);
+  await page.mouse.down();
+  try {
+    await page.mouse.move(box.x + 64, box.y + 64);
+    await page.mouse.move(3, 3);
+  } finally {
+    await page.mouse.up();
+  }
+  await expect(course).toHaveAttribute('data-capture-lost', 'true');
+  const score = page.locator('dialog section span');
+  await expect(score).toContainText('Strokes 0');
+  await page.keyboard.press('Space');
+  await expect(score).toContainText('Strokes 1');
   await page.getByRole('button', { name: 'Exit', exact: true }).click();
   await waitForScene(page, 'JustGamesScene');
   await expect(page.locator('#game-shell > .global-game-controls')).toHaveCount(1);
@@ -244,6 +315,7 @@ test('Moonbeam Mini Golf releases controls on Escape, re-entry and forced shutdo
   await play();
   await expect(lobby).toBeVisible();
   await expect(page.locator('dialog #panel')).toBeFocused();
+  await checkShellControls(page, ['dialog #back', 'dialog #ready']);
   const fullscreen = group.locator('.global-fullscreen-button');
   if (await page.evaluate(() => document.fullscreenEnabled)) {
     await page.evaluate(() => {
