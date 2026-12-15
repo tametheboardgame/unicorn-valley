@@ -158,23 +158,34 @@ export function isCustomColour(value: string | undefined): value is CustomColour
 function validColourId<T extends readonly { id: string }[]>(
   choices: T,
   value: string | undefined,
-  fallback: T[number]['id'],
+  fallback: T[number]['id'] | CustomColourId,
 ): T[number]['id'] | CustomColourId {
-  return isCustomColour(value)
-    ? (value.toLowerCase() as CustomColourId)
-    : validId(choices, value, fallback);
+  if (isCustomColour(value)) return value.toLowerCase() as CustomColourId;
+  return choices.some((choice) => choice.id === value) ? (value as T[number]['id']) : fallback;
 }
 
 export function parseUnicornAppearance(
   values: Readonly<Record<string, string>>,
 ): Required<UnicornAppearance> {
   return {
-    bodyColour: validColourId(BODY_COLOURS, values.bodyColour, DEFAULT_UNICORN_APPEARANCE.bodyColour),
+    bodyColour: validColourId(
+      BODY_COLOURS,
+      values.bodyColour,
+      DEFAULT_UNICORN_APPEARANCE.bodyColour,
+    ),
     eyeColour: validColourId(EYE_COLOURS, values.eyeColour, DEFAULT_UNICORN_APPEARANCE.eyeColour),
     maneStyle: validId(MANE_STYLES, values.maneStyle, DEFAULT_UNICORN_APPEARANCE.maneStyle),
-    maneColour: validColourId(HAIR_COLOURS, values.maneColour, DEFAULT_UNICORN_APPEARANCE.maneColour),
+    maneColour: validColourId(
+      HAIR_COLOURS,
+      values.maneColour,
+      DEFAULT_UNICORN_APPEARANCE.maneColour,
+    ),
     tailStyle: validId(TAIL_STYLES, values.tailStyle, DEFAULT_UNICORN_APPEARANCE.tailStyle),
-    tailColour: validColourId(HAIR_COLOURS, values.tailColour, DEFAULT_UNICORN_APPEARANCE.tailColour),
+    tailColour: validColourId(
+      HAIR_COLOURS,
+      values.tailColour,
+      DEFAULT_UNICORN_APPEARANCE.tailColour,
+    ),
     hornStyle: validId(HORN_STYLES, values.hornStyle, DEFAULT_UNICORN_APPEARANCE.hornStyle),
     marking: validId(MARKINGS, values.marking, DEFAULT_UNICORN_APPEARANCE.marking),
     markingColour: validColourId(

@@ -171,9 +171,7 @@ export class LandscapeCreatorProgressiveManager {
       drawEnamel(surface, x, y, width, 96, selected ? 'gold' : 'pearl', 18, selected);
       if (component === 'marking' && painter && choice.id !== 'none') {
         surface
-          .fillStyle(
-            colourValue(BODY_COLOURS, base.bodyColour),
-          )
+          .fillStyle(colourValue(BODY_COLOURS, base.bodyColour))
           .fillRoundedRect(x - 29, y - 34, 58, 44, 14);
       }
       const card = createUiActionHitTarget(

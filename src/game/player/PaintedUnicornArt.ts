@@ -248,7 +248,8 @@ function createTintedPart(
       const light = (r * 0.32 + g * 0.52 + b * 0.16) / 255;
       const sheen = Math.max(0, light - 0.82) * 110;
       for (let channel = 0; channel < 3; channel += 1) {
-        pixels[offset + channel] = Math.max(12, colourChannels[channel]) * (0.22 + light * 0.95) + sheen;
+        pixels[offset + channel] =
+          Math.max(12, colourChannels[channel]) * (0.22 + light * 0.95) + sheen;
       }
       continue;
     }
