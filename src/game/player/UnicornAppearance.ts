@@ -7,6 +7,7 @@ export const BODY_COLOURS = [
   { id: 'peach', label: 'Peach', value: 0xf5c7ad },
   { id: 'buttercup', label: 'Buttercup', value: 0xf4df8f },
   { id: 'pearl', label: 'Pearl', value: 0xe9e8f3 },
+  { id: 'black', label: 'Black', value: 0x302b36 },
 ] as const;
 
 export const EYE_COLOURS = [

@@ -232,6 +232,7 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
   await waitForScene(page, 'UnicornCreatorScene');
 
   for (const [category, choice] of [
+    ['colours', 'creator-card-bodyColour-black'],
     ['mane', 'creator-card-maneStyle-cascade'],
     ['tail', 'creator-card-tailStyle-plume'],
     ['horn', 'creator-card-hornStyle-moon'],
@@ -253,6 +254,7 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
     SAVE_KEY,
   );
   expect(stored.profile.appearance).toMatchObject({
+    bodyColour: 'black',
     maneStyle: 'cascade',
     tailStyle: 'plume',
     hornStyle: 'moon',

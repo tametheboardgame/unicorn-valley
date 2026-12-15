@@ -43,6 +43,13 @@ describe('unicorn appearance', () => {
     expect(parseUnicornAppearance(serialiseUnicornAppearance(appearance))).toEqual(appearance);
   });
 
+  it('offers Black as a shared preset and round-trips it without changing defaults', () => {
+    expect(BODY_COLOURS).toContainEqual({ id: 'black', label: 'Black', value: 0x302b36 });
+    const appearance = { ...DEFAULT_UNICORN_APPEARANCE, bodyColour: 'black' as const };
+    expect(parseUnicornAppearance(serialiseUnicornAppearance(appearance))).toEqual(appearance);
+    expect(parseUnicornAppearance({}).bodyColour).toBe('cream');
+  });
+
   it('keeps the classic colour on older saved markings and on unknown colours', () => {
     expect(parseUnicornAppearance({ marking: 'heart' })).toMatchObject({
       marking: 'heart',

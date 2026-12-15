@@ -226,8 +226,10 @@ export class LandscapeCreatorProgressiveManager {
     y: number,
   ): void {
     this.addText(660, y, title, '17px');
+    // The ninth coat swatch fits inside the options panel without shrinking the touch targets.
+    const startX = choices.length > 8 ? 795 : 837;
     choices.forEach((choice, index) => {
-      const x = 837 + index * 51;
+      const x = startX + index * 51;
       const selected = this.scene.creatorValue(key) === choice.id;
       const swatch = this.scene.add
         .circle(x, y, 24, choice.value ?? 0x9b65b5, 1)

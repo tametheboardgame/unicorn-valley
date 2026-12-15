@@ -126,6 +126,13 @@ test('portrait creator uses large grouped controls without changing creator save
   expect(peachBox?.height ?? 0).toBeGreaterThanOrEqual(50);
   await peach.click();
   await expect(peach).toHaveAttribute('aria-pressed', 'true');
+  const black = page.locator('[data-creator-choice="bodyColour:black"]');
+  await expect(black).toBeVisible();
+  const blackBox = await black.boundingBox();
+  expect(blackBox?.height ?? 0).toBeGreaterThanOrEqual(50);
+  await black.click();
+  await expect(black).toHaveAttribute('aria-pressed', 'true');
+  await expect(peach).toHaveAttribute('aria-pressed', 'false');
 
   await hairTab.click();
   await expect(hairTab).toHaveAttribute('aria-pressed', 'true');
@@ -167,7 +174,7 @@ test('portrait creator uses large grouped controls without changing creator save
     SAVE_KEY,
   );
   expect(stored.profile.name).toBe('Rosie Spark');
-  expect(stored.profile.appearance.bodyColour).toBe('peach');
+  expect(stored.profile.appearance.bodyColour).toBe('black');
   expect(stored.profile.appearance.maneStyle).toBe('fluffy');
   expect(stored.profile.appearance.marking).toBe('heart');
   expect(stored.profile.appearance.markingColour).toBe('rose');
