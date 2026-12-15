@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { raceHudClearance } from '../ui/RaceHudClearance';
 import { GRAND_FINAL_RACE_ID } from '../../content/r65RaceExpansion';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getChampionUnicartStyle } from '../economy/ChampionshipVillageShopService';
@@ -231,7 +232,16 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(41)
       .setName('grand-final-place');
-    createRacePlate(this, 930, 51, 150, 66, 'plum').setDepth(40).setName('grand-final-timer-plate');
+    // A Graphics-only container has empty native bounds in Phaser.
+    const timer = createRacePlate(this, 930, 51, 150, 66, 'plum')
+      .setDepth(40)
+      .setName('grand-final-timer-plate');
+    timer.setData('art-rendered-bounds', {
+      x: timer.x - timer.width / 2,
+      y: timer.y - timer.height / 2,
+      width: timer.width,
+      height: timer.height,
+    });
     this.timeText = createUiText(this, 930, 51, '0:00', {
       color: '#fff4d9',
       fontSize: '26px',
@@ -335,6 +345,8 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     };
     window.addEventListener('blur', blur);
     document.addEventListener('visibilitychange', visibility);
+    this.positionCanvasPause();
+    this.scale.on('resize', this.positionCanvasPause, this);
     this.scale.on('resize', this.clearInput, this);
     scope.own(() => {
       keyboard?.off('keydown-SPACE', jump);
@@ -346,6 +358,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       this.input.off('pointerupoutside', release);
       window.removeEventListener('blur', blur);
       document.removeEventListener('visibilitychange', visibility);
+      this.scale.off('resize', this.positionCanvasPause, this);
       this.scale.off('resize', this.clearInput, this);
       this.clearInput();
       this.keys = [];
@@ -489,6 +502,16 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       ),
       tricks: surf?.trickCount ?? 0,
     };
+  }
+
+  private positionCanvasPause(): void {
+    const canvas = this.game.canvas.getBoundingClientRect();
+    if (canvas.height <= 0) return;
+    const controls = document.querySelector<HTMLElement>('.global-game-controls');
+    const clearance = raceHudClearance(canvas.top, controls?.getBoundingClientRect().bottom);
+    const top = (clearance * this.scale.gameSize.height) / canvas.height;
+    // Plate, label and hit target move together. Restore the original row when clear.
+    for (const part of this.deck) part.setY(Math.max(51, top + 30));
   }
 
   public setMobileControlsActive(active: boolean): void {

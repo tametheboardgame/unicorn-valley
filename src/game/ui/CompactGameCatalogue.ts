@@ -22,6 +22,7 @@ export class CompactGameCatalogue {
   private readonly heading = document.createElement('h1');
   private readonly navigation = document.createElement('button');
   private readonly content = document.createElement('div');
+  private readonly controlObserver?: ResizeObserver;
   private hasGameOpen = false;
   private view: CatalogueView | null = null;
 
@@ -37,7 +38,21 @@ export class CompactGameCatalogue {
     header.append(this.navigation, this.heading);
     this.content.className = 'compact-game-content';
     this.root.append(header, this.content);
-    (document.getElementById('game-shell') ?? document.body).append(this.root);
+    const shell = document.getElementById('game-shell') ?? document.body;
+    shell.append(this.root);
+    const controls = shell.querySelector('.global-game-controls');
+    if (controls) {
+      // Fullscreen availability changes the live width. Include the safe-area
+      // inset and remeasure on rotation, without doing layout work each frame.
+      const reserve = () => {
+        const inset = shell.getBoundingClientRect().right - controls.getBoundingClientRect().left;
+        this.root.style.setProperty('--controls-inset', Math.max(0, Math.ceil(inset)) + 'px');
+      };
+      reserve();
+      this.controlObserver = new ResizeObserver(reserve);
+      this.controlObserver.observe(shell);
+      this.controlObserver.observe(controls);
+    }
   }
 
   public render(view: CatalogueView): void {
@@ -54,10 +69,17 @@ export class CompactGameCatalogue {
       return false;
     this.hasGameOpen = false;
     this.renderCurrent();
+    // The variant buttons were removed. Leaving focus on the body would let
+    // the scene interpret the next Enter as Play instead of opening details.
+    if (this.view) {
+      const card = CSS.escape(`just-games-card:${this.view.game.id}`);
+      this.content.querySelector<HTMLButtonElement>(`[data-just-games-action="${card}"]`)?.focus();
+    }
     return true;
   }
 
   public destroy(): void {
+    this.controlObserver?.disconnect();
     this.root.remove();
   }
 

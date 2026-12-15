@@ -1,3 +1,4 @@
+import { seedIntroducedPip } from '../support/gladeMovement';
 import { expect, test, type Page } from '@playwright/test';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
@@ -103,6 +104,7 @@ test.describe('R6-WP6.1 player production art', () => {
   test('the player gallops only while holding Shift and returns to walking on release', async ({
     page,
   }) => {
+    await seedIntroducedPip(page);
     await page.goto('/?scene=glade&diagnostics=1');
     await waitForScene(page, 'MoonflowerGladeScene');
     await page.waitForTimeout(450);

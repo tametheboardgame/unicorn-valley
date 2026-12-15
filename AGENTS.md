@@ -242,3 +242,7 @@ Before claiming work complete:
 ## ENG-WP2.2 — PR-local test-impact contract
 
 All new PRs from #307 onwards carry the PR template's TEST_IMPACT_V1 JSON evidence. The draft stage may be provisional and intentionally incomplete; no completed review is needed merely to get a working preview. At finalisation, after human approval where required and code/documentation tidy-up, the author moves the PR-local assessment to stage reviewed, lists all relevant diff areas, affected test contract paths, and a reasoned test disposition with evidence and reviewer. Only then mark Ready for review. CI validates the cumulative PR file list, including modified tests and newly introduced work packages. This rule is stream-local; do not mutate shared PROJECT_STATE.json on every small visual/content change. Prior open PRs are grandfathered. The existing risk-based tests and exact-head full qualification remain mandatory.
+
+## Engineering review preflight
+
+For a non-draft `agent/eng-wp*` PR that changes an engineering work-package file, the existing integration check requires all three root records even at an intermediate checkpoint. Reconcile AGENTS.md, PROJECT_STATE.json and STATUS.md with the integration owner before marking the PR ready. Keep unfinished work marked in progress. Run both evaluateCloseout and evaluateTestImpact against the cumulative file inventory. A passing test-impact assessment alone does not check the integration records.

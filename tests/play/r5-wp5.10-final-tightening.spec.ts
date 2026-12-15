@@ -1,3 +1,4 @@
+import { seedIntroducedPip } from '../support/gladeMovement';
 import { expect, type Page, test } from '@playwright/test';
 
 interface DiagnosticObject {
@@ -76,6 +77,7 @@ async function waitForNamedObject(page: Page, sceneKey: string, objectName: stri
 
 test.describe('R5-WP5.10 final tightening', () => {
   test('Wonderbook closes back to the exact paused world position', async ({ page }) => {
+    await seedIntroducedPip(page);
     await page.goto('/?scene=glade&diagnostics=1');
     await waitForScene(page, 'MoonflowerGladeScene');
 

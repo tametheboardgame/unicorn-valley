@@ -7,6 +7,8 @@ import { createResidentAppearanceSprite } from '../population/SupportingResident
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { readMiniGameSession, type MiniGameSession } from '../minigames/MiniGameSession';
+import { createLabelledUiAction, drawUiPanel } from '../ui/UiPrimitives';
+import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
 import {
   RAINBOW_DISC_PASSING_DRILL_ROUNDS,
@@ -2157,34 +2159,29 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
 
     const draw = (fill: number, stroke: number): void => {
       visual.clear();
-      visual.fillStyle(fill, 1);
-      visual.lineStyle(3, stroke, 1);
-      visual.fillRoundedRect(x - width / 2, y - 25, width, 50, 18);
-      visual.strokeRoundedRect(x - width / 2, y - 25, width, 50, 18);
+      drawUiPanel(visual, x, y, width, 50, {
+        fill,
+        stroke,
+        radius: 18,
+        alpha: 1,
+        lineWidth: UI_DESIGN_TOKENS.border.controlPx,
+      });
     };
     draw(UI_COLOURS.mint, 0x6aa996);
 
-    const button = this.add
-      .rectangle(x, y, width, 50, 0xffffff, 0.001)
-      .setInteractive({ useHandCursor: true })
-      .setName(`rainbow-disc-activity:${name}`);
-    const label = this.add
-      .text(x, y, labelText, {
-        color: UI_COLOURS.ink,
-        fontFamily: UI_FONT,
-        fontSize: '14px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true });
-
-    for (const target of [button, label]) {
-      target.on('pointerover', () => draw(UI_COLOURS.gold, 0xc29a4c));
-      target.on('pointerout', () => draw(UI_COLOURS.mint, 0x6aa996));
-      target.on('pointerdown', onPress);
-    }
-
-    parent?.add([visual, button, label]);
+    const { label, hit } = createLabelledUiAction(
+      this,
+      x,
+      y,
+      width,
+      50,
+      labelText,
+      onPress,
+      `rainbow-disc-activity:${name}`,
+    );
+    hit.on('pointerover', () => draw(UI_COLOURS.gold, 0xc29a4c));
+    hit.on('pointerout', () => draw(UI_COLOURS.mint, 0x6aa996));
+    parent?.add([visual, label, hit]);
   }
 
   private leaveActivity(): void {

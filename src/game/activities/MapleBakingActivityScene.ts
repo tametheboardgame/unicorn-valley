@@ -16,6 +16,8 @@ import {
 } from '../minigames/MiniGameOutcomeGateway';
 import { readMiniGameSession, type MiniGameSession } from '../minigames/MiniGameSession';
 import { PortraitModalCompanion, type PortraitModalAction } from '../ui/PortraitModalCompanion';
+import { createLabelledUiAction, drawUiPanel } from '../ui/UiPrimitives';
+import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
 import {
   completeMapleQuestCake,
@@ -1609,25 +1611,17 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     shadow.fillStyle(0x4c3446, 0.18);
     shadow.fillRoundedRect(x - width / 2 + 4, y - height / 2 + 5, width, height, height / 2);
     const surface = this.add.graphics();
-    surface.fillStyle(UI_COLOURS.gold, 1);
-    surface.lineStyle(3, UI_COLOURS.goldStrong, 1);
-    surface.fillRoundedRect(x - width / 2, y - height / 2, width, height, height / 2);
-    surface.strokeRoundedRect(x - width / 2, y - height / 2, width, height, height / 2);
-    const label = this.add
-      .text(x, y, labelText, {
-        color: UI_COLOURS.ink,
-        fontFamily: UI_FONT,
-        fontSize: '14px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-    const hit = this.add
-      .rectangle(x, y, width, height, 0xffffff, 0.001)
-      .setAlpha(0.001)
-      .setInteractive({ useHandCursor: true });
+    drawUiPanel(surface, x, y, width, height, {
+      fill: UI_COLOURS.gold,
+      stroke: UI_COLOURS.goldStrong,
+      radius: height / 2,
+      lineWidth: UI_DESIGN_TOKENS.border.controlPx,
+      alpha: 1,
+    });
+    const { label, hit } = createLabelledUiAction(this, x, y, width, height, labelText, onPress);
+    hit.setAlpha(0.001);
     hit.on('pointerover', () => surface.setAlpha(0.82));
     hit.on('pointerout', () => surface.setAlpha(1));
-    hit.on('pointerdown', onPress);
     if (depth !== undefined) {
       shadow.setDepth(depth);
       surface.setDepth(depth + 0.01);

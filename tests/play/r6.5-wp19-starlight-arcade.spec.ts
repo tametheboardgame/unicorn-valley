@@ -1,0 +1,823 @@
+import { expect, type Page, test } from '@playwright/test';
+import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
+import { getDailyArcadePrizes } from '../../src/content/starlightArcadePrizes';
+import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import {
+  arcadeBayEntrance,
+  arcadeVendingApproach,
+  CLOUD_CLAW_CABINET,
+  PEARL_PITCH_CABINET,
+  PIER_PUCK_CABINET,
+  STARLIGHT_ARCADE_BAYS,
+  STARLIGHT_ARCADE_CABINETS,
+  STARLIGHT_ARCADE_EXIT,
+  STARLIGHT_ARCADE_STAIRS,
+  STARLIGHT_GOLF_HOLES,
+  STARLIGHT_ARCADE_VENDING,
+  STARLIGHT_PRIZE_COUNTER,
+  STARLIGHT_REELS_CABINET,
+  STARLIGHT_REELS_CABINETS,
+} from '../../src/game/world/StarlightArcadeMap';
+import {
+  BEACH_ARCADE_DOOR,
+  STARLIGHT_BEACH_LOCATION_ID,
+  STARLIGHT_BEACH_MAP,
+} from '../../src/game/world/StarlightBeachMap';
+import {
+  clickNamedObject,
+  getDiagnosticSnapshot,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
+
+import { type BrowserDiagnosticsApi, movePlayer, tapWorldPoint } from '../support/starlightWorld';
+
+test.describe('Starlight Arcade touch play', () => {
+  test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
+
+  async function visibleObject(page: Page, scene: string, name: string) {
+    const object = await page.waitForFunction(
+      ({ key, name }) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api
+          ?.snapshot()
+          .scenes.find((scene) => scene.key === key)
+          ?.objects.find((object) => object.name === name && object.visible);
+      },
+      { key: scene, name },
+    );
+    const result = await object.jsonValue();
+    await object.dispose();
+    return result;
+  }
+
+  async function enterArcadeFromBeach(page: Page, portrait = false): Promise<void> {
+    const beach = 'StarlightBeachScene';
+    if (portrait) {
+      await page.getByRole('button', { name: /^Continue\b/ }).tap();
+    } else {
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+    }
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    await movePlayer(page, beach, BEACH_ARCADE_DOOR.outside.x, BEACH_ARCADE_DOOR.outside.y);
+    await page.keyboard.down('ArrowUp');
+    try {
+      await waitForNamedObject(page, 'StarlightArcadeScene', 'starlight-arcade-interior');
+    } finally {
+      await page.keyboard.up('ArrowUp');
+    }
+  }
+
+  async function tapArcadePoint(page: Page, point: { x: number; y: number }): Promise<void> {
+    await tapWorldPoint(page, 'StarlightArcadeScene', point, true);
+  }
+
+  async function touchArcadeControl(page: Page, scene: string, name: string): Promise<void> {
+    const object = await visibleObject(page, scene, name);
+    const canvas = await page.locator('#game-container canvas').boundingBox();
+    if (!object || !canvas) throw new Error(`Missing ${name}`);
+    await page.touchscreen.tap(
+      canvas.x + (object.x / 1280) * canvas.width,
+      canvas.y + (object.y / 720) * canvas.height,
+    );
+  }
+
+  test('uses both vending keypads and recovers from a jam without charging', async ({ page }) => {
+    test.setTimeout(85_000);
+    const scene = 'StarlightArcadeScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Vending playtest';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.activities.starlightArcade = { tickets: 7 };
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    const stored = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    const feedback = async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === scene)
+        ?.objects.find(({ name }) => name === 'starlight-vending-feedback')?.text;
+    const random = await page.evaluateHandle(() => Math.random);
+    const forceJam = (jam: boolean) =>
+      page.evaluate(
+        ({ random, jam }) => {
+          Math.random = () => (jam ? random() * 0.095 : 0.12 + random() * 0.88);
+        },
+        { random, jam },
+      );
+    const press = (key: string) => touchArcadeControl(page, scene, `starlight-vending-key-${key}`);
+    const open = async (machine: (typeof STARLIGHT_ARCADE_VENDING)[number]) => {
+      const approach = arcadeVendingApproach(machine);
+      await movePlayer(page, scene, approach.x, approach.y);
+      await tapArcadePoint(page, machine);
+      expect((await visibleObject(page, scene, 'starlight-vending-title'))?.text).toBe(
+        machine.title,
+      );
+    };
+
+    await open(STARLIGHT_ARCADE_VENDING[0]);
+    await press('9');
+    await press('9');
+    await press('ok');
+    await expect.poll(feedback).toContain('Choose one of the numbers');
+    // Keep Phaser's randomly generated texture keys distinct while forcing each outcome.
+    await forceJam(true);
+    await press('1');
+    await press('1');
+    await press('ok');
+    await expect.poll(feedback).toContain('Dispensing');
+    await expect.poll(feedback).toContain('No tickets spent');
+    expect((await visibleObject(page, scene, 'starlight-vending-display'))?.text).toBe(
+      'OUT OF SERVICE',
+    );
+    await forceJam(false);
+    await press('1');
+    await press('2');
+    await press('ok');
+    const jammed = await stored();
+    expect(jammed.activities.starlightArcade.tickets).toBe(7);
+    expect(jammed.inventory.itemQuantities['item:pier-fizz']).toBeUndefined();
+    await expect.poll(feedback, { timeout: 20_000 }).toContain('Back in service');
+
+    await press('1');
+    await press('3');
+    await press('ok');
+    expect((await stored()).activities.starlightArcade.tickets).toBe(7);
+    await expect.poll(feedback).toBe('Apple Pop added to your Bag.');
+    const drinks = await stored();
+    expect(drinks.inventory.itemQuantities['item:arcade-apple-pop']).toBe(1);
+    expect(drinks.activities.starlightArcade.tickets).toBe(4);
+    await touchArcadeControl(page, scene, 'starlight-vending-close');
+
+    await open(STARLIGHT_ARCADE_VENDING[1]);
+    await page.keyboard.press('2');
+    await page.keyboard.press('2');
+    await page.keyboard.press('Enter');
+    await expect.poll(feedback).toBe('Berry Bun added to your Bag.');
+    const snacks = await stored();
+    expect(snacks.inventory.itemQuantities['item:berry-bun']).toBe(1);
+    expect(snacks.activities.starlightArcade.tickets).toBe(0);
+    await page.keyboard.press('2');
+    await page.keyboard.press('1');
+    await page.keyboard.press('Enter');
+    await expect.poll(feedback).toContain('You need more arcade tickets');
+    expect(await stored()).toEqual(snacks);
+    await touchArcadeControl(page, scene, 'starlight-vending-close');
+  });
+
+  test('opens all four new downstairs games by touch and pays only once per cabinet', async ({
+    page,
+  }) => {
+    test.setTimeout(210_000);
+    const arcade = 'StarlightArcadeScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Downstairs cabinet tour';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 4;
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    const wallet = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    let sparkles = 4;
+    for (const [id, scene, firstAction] of [
+      ['tidepool-billiards', 'TidepoolBilliardsScene', 'Shoot'],
+      ['pier-pulse', 'PierPulseScene', 'Pause'],
+      ['moonlight-maze', 'MoonlightMazeScene', 'Pause'],
+      ['lantern-darts', 'LanternDartsScene', 'Set angle'],
+    ] as const) {
+      const cabinet = STARLIGHT_ARCADE_CABINETS.find((candidate) => candidate.id === id);
+      if (!cabinet) throw new Error(`Missing ${id} cabinet`);
+      await movePlayer(page, arcade, cabinet.approach.x, cabinet.approach.y);
+      await tapArcadePoint(page, cabinet.display);
+      const action = async () => (await visibleObject(page, scene, `${id}-action-label`))?.text;
+      expect(await action()).toBe('Start · 1 sparkle');
+      if (id === 'pier-pulse') {
+        const activePads = async () =>
+          (await getDiagnosticSnapshot(page)).scenes
+            .find(({ key }) => key === scene)
+            ?.objects.filter(({ name, visible }) => visible && name.startsWith('pier-pulse-pad:'))
+            .map(({ name }) => name.split(':')[1]);
+        expect(await activePads()).toEqual(['A', 'D']);
+        await touchArcadeControl(page, scene, 'pier-pulse-buttons-3');
+        expect(await activePads()).toEqual(['A', 'S', 'D']);
+        await touchArcadeControl(page, scene, 'pier-pulse-buttons-4');
+        expect(await activePads()).toEqual(['A', 'S', 'W', 'D']);
+        await touchArcadeControl(page, scene, 'pier-pulse-speed-fast');
+        expect(await activePads()).toEqual(['A', 'S', 'W', 'D']);
+        await touchArcadeControl(page, scene, 'pier-pulse-speed-slow');
+      }
+      expect((await wallet()).inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(sparkles);
+      await touchArcadeControl(page, scene, `${id}-action`);
+      await expect.poll(action).toBe(firstAction);
+      sparkles--;
+      const paid = await wallet();
+      expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID] ?? 0).toBe(sparkles);
+      expect(paid.activities.starlightArcade.rounds[id]).toEqual({ id: 1, settled: false });
+      await touchArcadeControl(page, scene, `${id}-back`);
+      await waitForNamedObject(page, arcade, 'world-player-unicorn');
+      await tapArcadePoint(page, cabinet.display);
+      expect(await action()).toBe('Resume round');
+      await touchArcadeControl(page, scene, `${id}-action`);
+      await expect.poll(action).toBe(firstAction);
+      expect(await wallet()).toEqual(paid);
+      if (id === 'lantern-darts') {
+        for (let toss = 0; toss < 5; toss++) {
+          await expect.poll(action).toBe('Set angle');
+          await touchArcadeControl(page, scene, `${id}-action`);
+          await expect.poll(action).toBe('Throw');
+          await touchArcadeControl(page, scene, `${id}-action`);
+        }
+        const result = await visibleObject(page, scene, `${id}-result-score`);
+        const earned = Number(result?.text?.match(/^\d+/)?.[0]);
+        const settled = await wallet();
+        expect(earned).toBeGreaterThanOrEqual(0);
+        expect(settled.activities.starlightArcade.tickets).toBe(earned);
+        expect(settled.activities.starlightArcade.rounds[id]).toEqual({ id: 1, settled: true });
+        await touchArcadeControl(page, scene, `${id}-result-back`);
+      } else {
+        await touchArcadeControl(page, scene, `${id}-back`);
+      }
+      await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    }
+  });
+
+  test('opens mini golf by touch, charges the group once and returns downstairs with Luma', async ({
+    page,
+  }) => {
+    test.setTimeout(65_000);
+    const arcade = 'StarlightArcadeScene';
+    const overlay = 'ExplorationHudOverlayScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Arcade staircase review';
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 3;
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+    save.activities.starlightArcade = { tickets: 25 };
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
+    await waitForNamedObject(page, arcade, 'luma-valley-companion');
+    const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+
+    const balance = await visibleObject(page, overlay, 'exploration-hud-overlay-tickets-label');
+    expect(balance?.text).toBe('25 arcade tickets');
+    const shimmer = await visibleObject(page, overlay, 'exploration-hud-overlay-shimmer-label');
+    expect(balance?.y).toBeGreaterThan(shimmer?.y ?? Infinity);
+    const ground = STARLIGHT_ARCADE_STAIRS.ground;
+    await movePlayer(page, arcade, ground.x, ground.y + 100);
+    await tapArcadePoint(page, { x: ground.x, y: ground.y - 5 });
+    await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
+    await waitForNamedObject(page, arcade, 'moonbeam-start-guide');
+    await waitForNamedObject(page, arcade, 'luma-valley-companion');
+    const tee = STARLIGHT_GOLF_HOLES[0];
+    await movePlayer(page, arcade, tee.x + 342, tee.y);
+    const open = async () => tapArcadePoint(page, { x: tee.x + 214, y: tee.y });
+    const tap = async (name: string) => page.getByRole('button', { name, exact: true }).tap();
+    await open();
+    await tap('Solo');
+    await tap('Back');
+    await tap('Multiplayer · 2–10');
+    await tap('10 players');
+    await tap('Confirm · 10 players');
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
+    await tap('Pay 1 sparkle and play');
+    await tap('Putt');
+    await tap('Save and exit');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await open();
+    await tap('Resume for free');
+    await expect(page.locator('dialog #turn')).toHaveText('Player 2 · Your turn');
+    await tap('Exit');
+    await tap('Save and exit');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    const upper = STARLIGHT_ARCADE_STAIRS.upper;
+    await movePlayer(page, arcade, upper.x, upper.y - 85);
+    await page.keyboard.down('ArrowDown');
+    try {
+      await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
+    } finally {
+      await page.keyboard.up('ArrowDown');
+    }
+    await waitForNamedObject(page, arcade, 'luma-valley-companion');
+    const after = JSON.parse(
+      await page.evaluate((key) => localStorage.getItem(key) ?? '{}', SAVE_STORAGE_KEY),
+    );
+    expect(after.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(2);
+    expect(after.activities.starlightArcade).toMatchObject({
+      tickets: 25,
+      golf: { players: 10, results: [1], closed: false },
+    });
+    expect(after.profile.currentLocationId).toBe(STARLIGHT_BEACH_LOCATION_ID);
+  });
+
+  test('shows tickets in the portrait arcade HUD and in the Bag outside', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const beach = 'StarlightBeachScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Arcade portrait';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.activities.starlightArcade = { tickets: 1000 };
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page, true);
+    const liveBalance = page.locator('.mobile-exploration-tickets');
+    await expect(liveBalance).toHaveText('1,000 arcade tickets');
+    await expect(liveBalance).toBeVisible();
+    expect(await liveBalance.evaluate((pill) => pill.scrollWidth <= pill.clientWidth)).toBe(true);
+    await page.keyboard.press('Escape');
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    await expect(page.locator('.mobile-exploration-tickets')).toBeHidden();
+    await page.getByRole('button', { name: 'Bag', exact: true }).tap();
+    const balance = await visibleObject(page, 'InventoryScene', 'bag-arcade-ticket-balance');
+    expect(balance?.text).toBe('1,000 arcade tickets');
+  });
+
+  test('drags the Pier Puck mallet and reopens the paid match on the same receipt', async ({
+    page,
+  }) => {
+    test.setTimeout(65_000);
+    const arcade = 'StarlightArcadeScene';
+    const game = 'PierPuckScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Pier Puck player';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 1;
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    const readSave = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    await page.clock.install();
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    await movePlayer(page, arcade, 1620, 1155);
+    await tapArcadePoint(page, PIER_PUCK_CABINET.display);
+    expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe(
+      'Start · 1 sparkle',
+    );
+    const before = await readSave();
+    expect(before.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
+    const canvas = await page.locator('#game-container canvas').boundingBox();
+    if (!canvas) throw new Error('Missing Pier Puck canvas');
+    const point = (x: number, y: number) => ({
+      x: canvas.x + (x * canvas.width) / 1280,
+      y: canvas.y + (y * canvas.height) / 720,
+    });
+    const tap = (x: number, y: number) => {
+      const position = point(x, y);
+      return page.touchscreen.tap(position.x, position.y);
+    };
+    // Advance the match a few frames per input so the keeper cannot finish
+    // the live match while the test runner is inspecting the controls.
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+    // Flush the clock jump through Phaser's ten-frame history before starting
+    // the round. The four 64 ms input windows then run on consecutive frames.
+    await page.clock.runFor(12 * 16);
+    await tap(640, 658);
+    await page.clock.runFor(48);
+    await expect
+      .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text)
+      .toBe('Pause');
+    const paid = await readSave();
+    expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
+    expect(paid.activities.starlightArcade.rounds['pier-puck']).toEqual({ id: 1, settled: false });
+
+    for (const [key, axis, direction] of [
+      ['a', 'x', -1],
+      ['ArrowRight', 'x', 1],
+      ['w', 'y', -1],
+      ['s', 'y', 1],
+    ] as const) {
+      const before = (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? 0;
+      await page.keyboard.down(key);
+      try {
+        await page.clock.runFor(64);
+        await expect
+          .poll(async () => {
+            const position =
+              (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
+            return (position - before) * direction;
+          })
+          .toBeGreaterThan(10);
+      } finally {
+        await page.keyboard.up(key);
+      }
+    }
+
+    const touch = await page.context().newCDPSession(page);
+    try {
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [point(640, 500)],
+      });
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [point(850, 400)],
+      });
+      await page.clock.runFor(340);
+      await expect
+        .poll(async () => (await visibleObject(page, game, 'pier-puck-player'))?.x)
+        .toBeGreaterThan(800);
+    } finally {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await touch.detach();
+    }
+    await tap(640, 658);
+    await page.clock.runFor(48);
+    await expect
+      .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text)
+      .toBe('Paused');
+    await page.clock.resume();
+    await tap(1122, 59);
+    await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    await tapArcadePoint(page, PIER_PUCK_CABINET.display);
+    expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe('Resume round');
+    await tap(640, 658);
+    expect(await readSave()).toEqual(paid);
+    await tap(870, 523);
+    await expect
+      .poll(
+        async () => {
+          const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === game);
+          return scene?.objects.find(({ name }) => name === 'pier-puck-result-action-label')?.text;
+        },
+        { timeout: 30_000 },
+      )
+      .toBe('Play again');
+    expect((await visibleObject(page, game, 'pier-puck-result-title'))?.text).toBe(
+      'The Harbour Keeper wins!',
+    );
+    expect((await visibleObject(page, game, 'pier-puck-result-score'))?.text).toBe(
+      'You  0  –  3  Harbour Keeper',
+    );
+    expect((await visibleObject(page, game, 'pier-puck-result-tally'))?.text).toBe(
+      '0 tickets earned',
+    );
+    const settled = await readSave();
+    expect(settled.activities.starlightArcade.rounds['pier-puck']).toEqual({
+      id: 1,
+      settled: true,
+    });
+    expect(settled.activities.starlightArcade.tickets).toBe(0);
+    // The result panel is created in update. Phaser admits its hit targets
+    // to the input list in the next pre-update, after the labels are visible.
+    await waitForNamedObject(page, game, 'pier-puck-result-back');
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        }),
+    );
+    const back = (await getDiagnosticSnapshot(page)).scenes
+      .find((scene) => scene.key === game)
+      ?.objects.find(
+        (object) => object.name === 'pier-puck-result-back' && object.visible && object.interactive,
+      );
+    if (!back) throw new Error('Missing interactive Pier Puck return button');
+    await tap(back.x, back.y);
+    await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    expect(await readSave()).toEqual(settled);
+  });
+
+  test('plays all three paid cabinets, talks to Starling and redeems a daily prize', async ({
+    page,
+  }) => {
+    // This route finances and plays each cabinet before redeeming and reloading the save.
+    // Allow for its real travel and cabinet animations under the software renderer.
+    test.setTimeout(300_000);
+    const beach = 'StarlightBeachScene';
+    const arcade = 'StarlightArcadeScene';
+    const pearl = 'PearlPitchScene';
+    const reels = 'StarlightReelsScene';
+    const claw = 'CloudClawScene';
+    const prizes = getDailyArcadePrizes();
+    const save = createDefaultSave();
+    save.profile.name = 'Arcade player';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 3;
+    save.activities.starlightArcade = { tickets: 25 };
+    save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+    await page.addInitScript(
+      ({ key, seed }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(seed));
+      },
+      { key: SAVE_STORAGE_KEY, seed: save },
+    );
+    const readSave = () => page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+    const resume = async () => {
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await waitForNamedObject(page, beach, 'world-player-unicorn');
+    };
+    const touchControl = async (scene: string, name: string) => {
+      await waitForNamedObject(page, scene, name);
+      const snapshot = await getDiagnosticSnapshot(page);
+      const button = snapshot.scenes
+        .find(({ key }) => key === scene)
+        ?.objects.find((object) => object.name === name && object.interactive);
+      const bounds = await page.locator('#game-container canvas').boundingBox();
+      if (!bounds || !button) throw new Error(`Touch control ${name} was missing.`);
+      await page.touchscreen.tap(
+        bounds.x + (button.x / snapshot.width) * bounds.width,
+        bounds.y + (button.y / snapshot.height) * bounds.height,
+      );
+    };
+    const assertPosition = async (
+      scene: string,
+      point: { x: number; y: number },
+      radius: number,
+    ) => {
+      await expect
+        .poll(
+          () =>
+            page.evaluate(
+              ({ key, x, y }) => {
+                const api = (
+                  window as typeof window & {
+                    __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+                  }
+                ).__UNICORN_VALLEY_DIAGNOSTICS__;
+                const player = api?.arcadeSpriteMotion(key, 'world-player-unicorn');
+                return player ? Math.hypot(player.x - x, player.y - y) : Infinity;
+              },
+              { key: scene, ...point },
+            ),
+          { timeout: 15_000 },
+        )
+        .toBeLessThan(radius);
+    };
+
+    await page.goto('/?diagnostics=1');
+    await resume();
+    await assertPosition(beach, STARLIGHT_BEACH_MAP.playerSpawn, 4);
+    const originalSave = await readSave();
+    await movePlayer(page, beach, BEACH_ARCADE_DOOR.outside.x, BEACH_ARCADE_DOOR.outside.y);
+    await assertPosition(beach, BEACH_ARCADE_DOOR.outside, 4);
+    await page.keyboard.down('ArrowUp');
+    try {
+      await waitForNamedObject(page, arcade, 'starlight-arcade-interior');
+    } finally {
+      await page.keyboard.up('ArrowUp');
+    }
+    await waitForNamedObject(page, arcade, 'luma-valley-companion');
+
+    await tapArcadePoint(page, PEARL_PITCH_CABINET.display);
+    await waitForNamedObject(page, pearl, 'pearl-pitch-ring');
+    const sceneText = async (scene: string, name: string) =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === scene)
+        ?.objects.find((object) => object.name === name)?.text;
+
+    expect(await readSave()).toBe(originalSave);
+    await expect.poll(() => sceneText(pearl, 'pearl-pitch-throw-label')).toBe('Start · 1 sparkle');
+    await touchControl(pearl, 'pearl-pitch-throw');
+    await expect.poll(() => sceneText(pearl, 'pearl-pitch-throw-label')).toBe('Pitch');
+    const canvas = await page.locator('#game-container canvas').boundingBox();
+    if (!canvas) throw new Error('Missing Pearl Pitch canvas');
+    const tapPitch = (x: number, y: number) =>
+      page.touchscreen.tap(
+        canvas.x + (x * canvas.width) / 1280,
+        canvas.y + (y * canvas.height) / 720,
+      );
+    for (let shot = 0; shot < 5; shot++) {
+      const aim = shot % 2 === 0 ? 990 : 290;
+      await tapPitch(aim, 464);
+      const peak = await page.waitForFunction(
+        ({ key, target }) => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          const ring = api
+            ?.snapshot()
+            .scenes.find((scene) => scene.key === key)
+            ?.objects.find((object) => object.name === 'pearl-pitch-ring') as
+            | { x?: number }
+            | undefined;
+          return Math.abs((ring?.x ?? 640) - target) < 16;
+        },
+        { key: pearl, target: aim },
+      );
+      await tapPitch(640, 653);
+      await peak.dispose();
+      await expect
+        .poll(() => sceneText(pearl, 'pearl-pitch-tally'))
+        .toContain(`${4 - shot} pearls left`);
+    }
+    await waitForNamedObject(page, pearl, 'pearl-pitch-result');
+    const paid = JSON.parse((await readSave()) ?? '{}');
+    const tickets = paid.activities.starlightArcade.tickets;
+    expect(tickets).toBeGreaterThan(25);
+    expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(2);
+    await touchControl(pearl, 'pearl-pitch-replay');
+    await expect.poll(() => sceneText(pearl, 'pearl-pitch-tally')).toBe('Your sparkles: 2');
+    await touchControl(pearl, 'pearl-pitch-back');
+    await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    await assertPosition(arcade, PEARL_PITCH_CABINET.approach, 72);
+
+    await tapArcadePoint(page, CLOUD_CLAW_CABINET.display);
+    await expect.poll(() => sceneText(claw, 'cloud-claw-action-label')).toBe('Start · 1 sparkle');
+    await touchControl(claw, 'cloud-claw-action');
+    const gantryX = async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === claw)
+        ?.objects.find(({ name }) => name === 'cloud-claw-gantry')?.x ?? 0;
+    await tapPitch(338, 470);
+    expect(await gantryX()).toBe(650);
+
+    const touchscreen = await page.context().newCDPSession(page);
+    const leverPoint = (x: number) => ({
+      x: canvas.x + (x * canvas.width) / 1280,
+      y: canvas.y + (634 * canvas.height) / 720,
+    });
+    try {
+      await touchscreen.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [leverPoint(398)],
+      });
+      await touchscreen.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [leverPoint(380)],
+      });
+      await expect.poll(gantryX).toBeLessThan(636);
+    } finally {
+      await touchscreen.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await touchscreen.detach();
+    }
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await expect.poll(() => sceneText(claw, 'cloud-claw-action-label')).toBe('Drop claw');
+      await touchControl(claw, 'cloud-claw-action');
+      await expect.poll(() => sceneText(claw, 'cloud-claw-action-label')).not.toBe('Grabbing…');
+    }
+    const plushies = (await sceneText(claw, 'cloud-claw-tally'))?.match(
+      /Plushies caught: (\d) of 3/,
+    );
+    expect(plushies).not.toBeNull();
+    const clawTickets = Number(plushies?.[1]) * 2;
+    expect(await sceneText(claw, 'cloud-claw-status')).toBe(`${clawTickets} tickets earned`);
+    expect(JSON.parse((await readSave()) ?? '{}').activities.starlightArcade.tickets).toBe(
+      tickets + clawTickets,
+    );
+    await touchControl(claw, 'cloud-claw-back');
+    await assertPosition(arcade, CLOUD_CLAW_CABINET.approach, 72);
+    for (const aisle of [
+      { x: 902, y: 1240 },
+      { x: 1250, y: 1151 },
+      { x: 1360, y: 1000 },
+      { x: 1518, y: 862 },
+      { x: 1760, y: 750 },
+    ]) {
+      await tapArcadePoint(page, aisle);
+      await assertPosition(arcade, aisle, 34);
+    }
+    await tapArcadePoint(page, STARLIGHT_REELS_CABINET.display);
+    await expect
+      .poll(() => sceneText(reels, 'starlight-reels-action-label'))
+      .toBe('Start · 1 sparkle');
+    await touchControl(reels, 'starlight-reels-action');
+    const reelY = async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === reels)
+        ?.objects.find(({ name }) => name === 'starlight-reel:0')?.y ?? 363;
+    await expect.poll(async () => Math.abs((await reelY()) - 363)).toBeGreaterThan(8);
+    for (let reel = 0; reel < 3; reel++) {
+      await expect
+        .poll(() => sceneText(reels, 'starlight-reels-action-label'))
+        .toBe(`Stop reel ${reel + 1}`);
+      await page.waitForFunction(
+        ({ key, name }) => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          return api
+            ?.snapshot()
+            .scenes.find((scene) => scene.key === key)
+            ?.objects.some(
+              (object) => object.name === name && 'text' in object && object.text === 'Star',
+            );
+        },
+        { key: reels, name: `starlight-reel:${reel}` },
+      );
+      await tapPitch(640, 654);
+    }
+    await expect.poll(() => sceneText(reels, 'starlight-reels-action-label')).toBe('Play again');
+    const rows = await Promise.all(
+      [':0', '', ':2'].map((suffix) =>
+        Promise.all([0, 1, 2].map((reel) => sceneText(reels, `starlight-reel:${reel}${suffix}`))),
+      ),
+    );
+    expect(rows.flat()).not.toContain(undefined);
+    const matched = rows.filter(([first, second, third]) => first === second && second === third);
+    const afterReels = JSON.parse((await readSave()) ?? '{}');
+    const total = afterReels.activities.starlightArcade.tickets;
+    expect(total).toBe(tickets + clawTickets + matched.length * 2);
+    expect(await reelY()).toBe(363);
+    expect(total).toBeGreaterThanOrEqual(3);
+    expect(afterReels.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
+    await touchControl(reels, 'starlight-reels-action');
+    await touchControl(reels, 'starlight-reels-action');
+    await expect
+      .poll(() => sceneText(reels, 'starlight-reels-tally'))
+      .toBe('You need 1 sparkle to play.');
+    expect(JSON.parse((await readSave()) ?? '{}')).toEqual(afterReels);
+    await touchControl(reels, 'starlight-reels-back');
+    await assertPosition(arcade, STARLIGHT_REELS_CABINET.approach, 72);
+    for (const cabinet of STARLIGHT_REELS_CABINETS.slice(1)) {
+      await tapArcadePoint(page, cabinet.display);
+      await expect.poll(() => sceneText(reels, 'starlight-reels-title')).toBe(cabinet.title);
+      await expect
+        .poll(() => sceneText(reels, 'starlight-reels-action-label'))
+        .toBe('Start · 1 sparkle');
+      await touchControl(reels, 'starlight-reels-action');
+      await expect
+        .poll(() => sceneText(reels, 'starlight-reels-tally'))
+        .toBe('You need 1 sparkle to play.');
+      expect(JSON.parse((await readSave()) ?? '{}')).toEqual(afterReels);
+      await touchControl(reels, 'starlight-reels-back');
+      await assertPosition(arcade, cabinet.approach, 72);
+    }
+
+    const gallery = STARLIGHT_ARCADE_BAYS.ground.find(({ id }) => id === 'reels');
+    if (!gallery) throw new Error('Missing Reel Gallery');
+    const entrance = arcadeBayEntrance(gallery);
+    const galleryExit = { x: entrance.x - 110, y: entrance.y };
+    await tapArcadePoint(page, galleryExit);
+    await assertPosition(arcade, galleryExit, 34);
+    await tapArcadePoint(page, { x: 1360, y: 676 });
+    await assertPosition(arcade, { x: 1360, y: 676 }, 34);
+    await tapArcadePoint(page, { x: 1360, y: 523 });
+    await assertPosition(arcade, { x: 1360, y: 523 }, 34);
+    await tapArcadePoint(page, STARLIGHT_PRIZE_COUNTER.display);
+    await waitForNamedObject(page, arcade, 'dialogue-production-choice-2');
+    await expect.poll(() => sceneText(arcade, 'dialogue-production-speaker-name')).toBe('Starling');
+    await waitForNamedObject(page, arcade, 'dialogue-production-portrait-resident:starling');
+    await touchControl(arcade, 'dialogue-production-choice-2');
+    await expect
+      .poll(() => sceneText(arcade, 'dialogue-production-body'))
+      .toContain('changes each day');
+    await touchControl(arcade, 'dialogue-production-continue');
+    await tapArcadePoint(page, STARLIGHT_PRIZE_COUNTER.display);
+    await touchControl(arcade, 'dialogue-production-choice-1');
+    for (const { id } of prizes) {
+      await waitForNamedObject(page, arcade, `starlight-prize-redeem:${id}`);
+    }
+    await expect
+      .poll(() => sceneText(arcade, 'starlight-prize-balance'))
+      .toBe(`${total} arcade tickets`);
+    await touchControl(arcade, `starlight-prize-redeem:${prizes[0].id}`);
+    await expect
+      .poll(() => sceneText(arcade, 'starlight-prize-feedback'))
+      .toContain('added to your Bag');
+    await touchControl(arcade, 'starlight-prize-close');
+    const newBalance = total - 25;
+    const ticketLabel = `${newBalance} arcade ${newBalance === 1 ? 'ticket' : 'tickets'}`;
+    await expect
+      .poll(() => sceneText('ExplorationHudOverlayScene', 'exploration-hud-overlay-tickets-label'))
+      .toBe(ticketLabel);
+    const redeemed = JSON.parse((await readSave()) ?? '{}');
+    const original = JSON.parse(originalSave ?? '{}');
+    expect(redeemed.inventory.itemQuantities).toEqual({
+      ...afterReels.inventory.itemQuantities,
+      [prizes[0].id]: 1,
+    });
+    expect(redeemed.activities.starlightArcade).toEqual({
+      tickets: total - 25,
+      rounds: {
+        'pearl-pitch': { id: 1, settled: true },
+        'starlight-reels': { id: 1, settled: true },
+        'cloud-claw': { id: 1, settled: true },
+      },
+    });
+    expect(redeemed.quests).toEqual(original.quests);
+
+    await movePlayer(page, arcade, STARLIGHT_ARCADE_EXIT.x, STARLIGHT_ARCADE_EXIT.y - 134);
+    await tapArcadePoint(page, STARLIGHT_ARCADE_EXIT);
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    await assertPosition(beach, BEACH_ARCADE_DOOR.outside, 4);
+    await page.reload();
+    await resume();
+    await assertPosition(beach, STARLIGHT_BEACH_MAP.playerSpawn, 4);
+    const reloaded = JSON.parse((await readSave()) ?? '{}');
+    expect(reloaded.activities.starlightArcade).toEqual(redeemed.activities.starlightArcade);
+    expect(reloaded.inventory.itemQuantities).toEqual(redeemed.inventory.itemQuantities);
+  });
+});

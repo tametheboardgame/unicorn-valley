@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "engineering",
-  "status": "unclaimed",
+  "status": "complete",
   "workPackage": null,
   "workPackagePath": null,
   "branch": null,
   "prNumber": null,
   "baseMainSha": null,
-  "updatedOn": "2026-10-12",
-  "note": "Initial integrated stream record; draft work remains in its own PR until the stream claims this record."
+  "updatedOn": "2026-12-15",
+  "note": "ENG-WP4 implementation and evaluation complete in this candidate. Retain protected static six. Record qualification, merge and production smoke at integration. Device acceptance and timing follow-up remain open."
 }

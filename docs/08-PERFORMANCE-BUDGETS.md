@@ -2,13 +2,49 @@
 
 This note records the concrete guardrails introduced by R6-WP6.7 and the approved R6.5 breadth-phase recalibration. `docs/07-WORK-PACKAGES.md` remains authoritative for package scope.
 
-## Asset and preload review
+## ENG-WP4 startup trial · 15 December 2026
 
-The production presentation currently generates the playable art as Phaser vector/texture work and the production audio through the browser-safe Web Audio layer. The only file in `public/` is the small SVG favicon, so there is no image or audio payload that benefits from lossy compression in the current build.
+The current policy in [performancePolicy.mjs](../scripts/performance/performancePolicy.mjs) supersedes the historical R6 and WP15 limits below. It caps entry JavaScript at 520 KiB raw, the initial graph at 560 KiB gzip, any lazy chunk at 32 KiB gzip and total JavaScript chunks at 112. Keep diagnostics on demand and material duplicate checks enabled.
 
-That makes JavaScript parse/execution and repeated presentation synchronisation the dominant load concerns rather than network-heavy region assets.
+The game selects Arcade physics in [gameConfig.ts](../src/game/config/gameConfig.ts). No game source calls Matter. Resolve bare Phaser imports to the packaged Arcade build supplied by the same pinned Phaser 4.2.1 installation. Keep the existing named vendor chunk and the same eager and deferred scenes. No feature has moved onto the first interaction. Recheck the distribution path, physics requirements, default import and browser matrix on engine upgrades. If Matter becomes necessary or a platform regresses, revert the Vite configuration and remove the adapter, rebuild, then check all budgets again.
 
-If later work adds external image or audio assets, they should be loaded by the smallest owning scene/region rather than added to one global preload dump. Large raster art should use an appropriate compressed browser format and audio should be encoded for browser delivery before the budgets below are raised.
+Measured using the same dependency installation, production manifest build and `npm run perf:budget` on main `452c7622` and the candidate.
+
+| Metric | Main | Arcade build |
+| --- | ---: | ---: |
+| Phaser gzip, bytes | 355,968 | 322,417 |
+| Initial gzip, bytes | 572,012 | 538,743 |
+| Entry raw, bytes | 491,599 | 491,613 |
+| Largest deferred gzip, bytes | 31,218 | 31,217 |
+| Initial / total JS chunks | 10 / 108 | 10 / 108 |
+| Total JS gzip, KiB | 990.6 | 958.1 |
+
+Both manifests have the same ten initial chunk names and 60 dynamic entries. StarlightArcadeScene stays outside the initial graph.
+
+A direct alias converted the CommonJS export in individual scenes. The [adapter](../phaser-arcade.mjs) converts it once inside the vendor chunk. Comparing built JavaScript after removing eight-character JS and CSS fingerprints, 46 of 108 files matched main with the direct alias and 101 matched with the adapter, including the Arcade scene.
+
+The direct alias had a 114 ms longer median cold door-to-interior time in four local pairs. A six-pair recheck with ports reversed and an in-page player-ready marker measured a 40 ms gap. Neither observation establishes a cause. The direct alias was discarded. Confirm a single fingerprinted Phaser vendor URL on the Glade journey in `r6-wp6.9-browser-deployment.spec.ts`. Keep the full browser matrix for release.
+
+### Local tablet measurements
+
+Run both builds through Vite preview with the immutable cache header from `public/_headers` for /assets/. Alternate which build runs first over four pairs. Use pinned headless Chromium on Linux with software WebGL, 1024 × 768 touch, one fresh context per build per pair, then navigate again in the same context. Seed an existing Beach profile on each navigation. Use diagnostics to find the Continue control, click it, wait for the Beach player and position the player outside the Arcade door. Hold Up to enter. Measure time from Left keydown to the first animation frame with over one pixel of leftward movement. Take the 95th percentile over the next 24 frame intervals. The input measurement uses a keyboard on a touch profile. For Arcade entry, time Up keydown to the first animation frame with an active Arcade player body. This includes travel from the door and scene activation.
+
+Medians in milliseconds. Title covers navigation start to the visible Continue target. Continue ends at the Beach player. Those columns include automation overhead. Arcade entry and motion use in-page timestamps.
+
+| Build and cache | Title | Continue | Arcade | First motion | Frame p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Main, cold | 756 | 942 | 1,254 | 62.0 | 50.1 |
+| Arcade build, cold | 797 | 955 | 1,210 | 56.3 | 50.1 |
+| Main, warm | 641 | 913 | 1,027 | 50.8 | 50.1 |
+| Arcade build, warm | 619 | 929 | 1,013 | 50.9 | 50.1 |
+
+Every cold navigation reported 83 JavaScript resources and no cached scripts. All 82 repeat requests had zero transfer size on each warm navigation. Both builds requested one Phaser URL. Four local pairs cannot establish a latency improvement on a physical tablet. The measured saving is 33,269 bytes of initial gzip. Keep the existing frame budgets, Continue and transition checks. Repeat on a physical tablet before acceptance.
+
+A separate trace of main and the discarded direct alias under ordinary Vite cache revalidation recorded eleven Chromium `Decode Image` events per visit. Median summed decode time was 82.3 and 86.8 ms cold, 75.7 and 74.7 ms on repeat visits, respectively. Events may overlap. No image changes or decode savings are claimed.
+
+## Historical R6 asset and preload review
+
+At the original R6 review, the favicon was the only public file. The project now includes artwork, audio and Story House media. Check the request waterfall and decoding work as well as JavaScript when investigating slow entry. Keep large media with the smallest owning scene or region.
 
 ## Build strategy
 
@@ -29,7 +65,7 @@ The original all-JavaScript ceilings were:
 
 Those values remain the R6 reference baseline. CI should continue to report when the current production build exceeds them so growth remains visible.
 
-## R6.5 breadth-phase recalibration
+## Historical R6.5 breadth-phase recalibration
 
 R6.5 deliberately adds substantial production content across existing regions before its final performance/load reconciliation in R6.5-WP16. WP6 still fitted the R6 total-JavaScript ceiling; WP7 first crossed the raw ceiling by approximately 1.9 KiB, and the WP5-WP8 stack measured approximately 2,075.8 KiB raw / 565.7 KiB gzip. Entry and largest-chunk limits remained healthy.
 

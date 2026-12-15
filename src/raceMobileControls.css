@@ -162,8 +162,9 @@
 @media (orientation: portrait) {
   #game-shell.race-mobile-controls-active #game-container {
     width: 100vw;
-    height: min(56.25vw, calc(100dvh - 260px));
-    flex: 0 0 min(56.25vw, calc(100dvh - 260px));
+    margin-top: var(--final-header-space, 0px);
+    height: min(56.25vw, calc(100dvh - 260px - var(--final-header-space, 0px)));
+    flex: 0 0 min(56.25vw, calc(100dvh - 260px - var(--final-header-space, 0px)));
     place-items: start center;
   }
 
@@ -651,6 +652,7 @@
 }
 
 .race-mobile-controls.is-grand-final.is-landscape-tablet .race-mobile-pause {
+  top: max(18px, env(safe-area-inset-top), var(--final-pause-clearance, 0px));
   right: max(5%, env(safe-area-inset-right));
   width: 13%;
   min-height: clamp(35px, 7.5vh, 54px);
