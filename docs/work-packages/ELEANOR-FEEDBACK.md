@@ -31,6 +31,8 @@ EF1 is technically qualified and released in [#407](https://github.com/tamethebo
 
 **Remaining physical-device review.** Replay the complete Woods, Beach, Arcade and home route on tablet. Attach the results and balance evidence to #393. Resolve any remaining reproducible failures before signing off.
 
+- [ ] **[EF1.8 · Exploration camera follow](EF1.8-EXPLORATION-CAMERA.md).** New owner-reported defect: the unicorn can run off the screen. Prioritise a separate bounded repair; keep the player close to the centre while walking, allow only a slight bounded offset during galloping, and never let the controllable unicorn leave the visible gameplay viewport. Verify across regions, interiors, scene transitions, orientation/resize, click and touch movement, gallop, stop and reversal. Preserve camera bounds and deliberate cutscene/race framing. Do not modify movement speeds or race physics to compensate. Coordinate shared code with the existing EF2 draft.
+
 ## 2. Smaller improvements and artwork
 
 - [ ] **[EF2.1 · Initial creator and permanent identity](EF2.1-BLACK-COAT.md).** Replace visible fixed colour presets with custom colour pickers only for body, eyes, mane, tail and marking. Support pure black and retain painted contrast. Preserve legacy preset IDs when loading existing saves. Warn and explicitly confirm that the chosen marking (including its colour or no marking) is permanent on creation.
@@ -80,6 +82,10 @@ Deliver these as separate work packages. Review each design before broad impleme
 
 - [ ] Use EF2.6 and EF2.7 as the baseline. Define saleable items, buyback values and additional earning routes. Protect quest items, unique rewards and equipped items.
 - [ ] Show quantity and proceeds before confirming a sale. Check cancellation, repeat input, save recovery and buy/sell loops. Compare time to afford ordinary and premium items for new and returning players.
+
+## 4. Final Valley review before section qualification
+
+The owner added explicit review requirements on 15 December. Deliver them in the [Valley completion programme](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence), not as duplicated EF3 implementations. WP08A: rebuild Windmill Lookout interior and bring the three Sunbeam Village homes (Rosehip, Bluebell and Sunpetal) to life. WP08B: full Whispering Woods art pass, targeted Crystal Brook and other remaining weak areas. WP08C: complete end-to-end quest and unlock audit, fix regressions; WP08D: Bag usability and small visual uplift building on EF2.8/EF3.3. WP07A/B/C: review every playable mini-game and existing Story House title, including Arcade, golf, race/trail and Crystalarium. WP08T integrates the core Valley review. WP09A–T completes Candyland. WP09M completely redesigns the Map and reconciles Wonderbook after the final places, quests, and routes are complete. WP19I/WP18H/WP17 remain mandatory.
 
 ## Completion
 
