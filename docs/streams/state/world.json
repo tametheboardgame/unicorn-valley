@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "active",
+  "status": "in_progress",
   "workPackage": "EF1.8",
   "workPackagePath": "docs/work-packages/EF1.8-EXPLORATION-CAMERA.md",
   "branch": "agent/world-ef1-8-exploration-camera",
