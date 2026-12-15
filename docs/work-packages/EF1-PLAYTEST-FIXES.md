@@ -30,3 +30,6 @@ Based on #405 at `bce758ec59a7e74267af8fa51c65318391e2839c`. Review this preview
 ## Release review
 
 Pre-correction local checks included the production build, performance budget, static smoke, architecture checks and 1,093 unit tests. Keep final CI, exact-head deployment smoke and human playtest acceptance separate. No schema migration or economy rebalance. Revert the EF1 change set together if a regression is found. EF2.1 (black coat) follows EF1 qualified release. The post-correction draft run 49499231361 failed only on formatting of the cottage unit test; apply its emitted formatter patch unchanged. AGENTS.md and TESTING.md operating rules remain applicable without amendment.
+
+
+Qualification 49517090440 exposed a doorway/Decorate interaction: enabling Decorate or returning from an editor at the accepted threshold opened the finish prompt immediately. Initialise its existing latch to the current doorway state; walking away and returning still opens the confirmation. Preserve the accepted arrival and exit interaction. The existing Decorate journey now explicitly checks that activating Decorate at arrival does not show the confirmation. Qualification also reported Arcade arrival displacement, a vending timeout and a race touch Back timeout; these remain under investigation. Main qualification 49516970542 passed.
