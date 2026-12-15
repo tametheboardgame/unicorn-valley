@@ -66,6 +66,7 @@ function setup(sparkles = 4, previousArcade?: object) {
   service.save(sparkles ? applyShimmerEarnToSave(initial, sparkles) : initial);
   return {
     golf: new MoonbeamRoundService(service),
+    reloadGolf: () => new MoonbeamRoundService(new SaveService(repository)),
     arcade: new StarlightArcadeService(service, () => now),
     setDate: (date: Date) => {
       now = date;
@@ -323,17 +324,17 @@ describe('Pearl Pitch and Starlight Arcade prizes', () => {
 });
 
 describe('Moonbeam admission', () => {
-  it.each([1, 2, 10])(
+  it.each([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])(
     'charges one sparkle for %i players and resumes each completed turn',
     (players) => {
-      const { golf, read } = setup(2, { tickets: 25 });
+      const { golf, read, reloadGolf } = setup(2, { tickets: 25 });
       const paid = golf.start(players)!;
       expect(paid.players).toBe(players);
       expect(golf.start(players)).toBeNull();
       expect(golf.entry()?.balance).toBe(1);
       let turn = paid;
       for (let i = 0; i < players * 6; i++) {
-        expect(golf.entry()?.resume).toEqual(turn);
+        expect(reloadGolf().entry()?.resume).toEqual(turn);
         const next = golf.advance(turn, 3)!;
         expect(golf.advance(turn, 3)).toBeNull();
         turn = next;
@@ -345,6 +346,44 @@ describe('Moonbeam admission', () => {
       expect(golf.advance(paid, 1)).toBeNull();
     },
   );
+  it.each([
+    { players: 3, results: [2], closed: false },
+    { players: 2, results: [4], closed: false },
+    { players: 2, results: [2], closed: true },
+  ])('rejects a conflicting scorecard even at the same round and turn: %j', (conflict) => {
+    const { golf, read } = setup(1);
+    const current = golf.advance(golf.start(2)!, 2)!;
+    const before = read();
+    const stale = { ...current, ...conflict };
+    expect(golf.advance(stale, 3)).toBeNull();
+    expect(golf.advance(stale, null)).toBeNull();
+    expect(read()).toEqual(before);
+    expect(golf.advance(current, 3)?.results).toEqual([2, 3]);
+  });
+
+  it('recovers the last turn after a failed save and keeps intervening cabinet and prize receipts', () => {
+    const { golf, arcade, setWritable, reloadGolf, read } = setup(2, { tickets: 24 });
+    let turn = golf.start(1)!;
+    for (let i = 0; i < 5; i++) turn = golf.advance(turn, 2)!;
+    setWritable(false);
+    expect(golf.advance(turn, 1)).toBeNull();
+    expect(reloadGolf().entry()?.resume).toEqual(turn);
+    setWritable(true);
+    expect(arcade.start(cabinet)).toBe(1);
+    expect(arcade.award(cabinet, 1, 5)).toBe('saved');
+    const prize = arcade.stock()[0].id;
+    expect(arcade.redeem(prize)).toBe('redeemed');
+    const resumed = reloadGolf();
+    expect(resumed.entry()).toEqual({ balance: 0, resume: turn });
+    expect(resumed.advance(turn, 1)).toMatchObject({ closed: true, results: [2, 2, 2, 2, 2, 1] });
+    expect(golf.advance(turn, 1)).toBeNull();
+    expect(arcade.award(cabinet, 1, 5)).toBe('already-saved');
+    expect(arcade.redeem(prize)).toBe('owned');
+    expect(read().inventory.itemQuantities[prize]).toBe(1);
+    expect(getStarlightArcadeProgress(read()).tickets).toBe(4);
+    expect(reloadGolf().entry()).toEqual({ balance: 0, resume: null });
+  });
+
   it('protects the wallet and unfinished round on failed writes', () => {
     expect(setup(0).golf.start(1)).toBeNull();
     const { golf, setWritable } = setup(1);

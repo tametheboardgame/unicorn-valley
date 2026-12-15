@@ -50,8 +50,11 @@ export class MoonbeamRoundService {
       !save ||
       !current ||
       current.closed ||
+      receipt.closed ||
       current.id !== receipt.id ||
-      current.results.length !== receipt.results.length
+      current.players !== receipt.players ||
+      current.results.length !== receipt.results.length ||
+      current.results.some((strokes, index) => strokes !== receipt.results[index])
     )
       return null;
     if (
