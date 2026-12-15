@@ -1,4 +1,6 @@
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
+import { AUDIO_SETTINGS_STORAGE_KEY } from '../../src/game/audio/AudioSettings';
+import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface FramePerformanceSnapshot {
   sampleCount: number;
@@ -60,15 +62,15 @@ const WALK_SPEED_TARGET = 300;
 const GALLOP_SPEED_TARGET = WALK_SPEED_TARGET * 1.6;
 const SETTLED_SPEED_FRACTION = 0.95;
 
-async function seedIntroducedPip(page: Page): Promise<void> {
-  await page.addInitScript(() => {
+async function seedIntroducedPip(page: Page, name: string | null = null): Promise<void> {
+  await page.addInitScript((profileName) => {
     const timestamp = new Date().toISOString();
     const save = {
       schemaVersion: 2,
       createdAt: timestamp,
       lastSavedAt: timestamp,
       profile: {
-        name: null,
+        name: profileName,
         appearance: {},
         currentLocationId: 'location:moonflower-glade',
         unlockedAbilityIds: [],
@@ -108,7 +110,7 @@ async function seedIntroducedPip(page: Page): Promise<void> {
     const serialisedSave = JSON.stringify(save);
     window.localStorage.setItem('unicorn-valley.save', serialisedSave);
     window.localStorage.setItem('unicorn-valley.save.schema.2', serialisedSave);
-  });
+  }, name);
 }
 
 async function installThirtyFpsFrameConstraint(page: Page): Promise<void> {
@@ -495,3 +497,68 @@ for (const profile of profiles) {
     }
   });
 }
+
+// Hold the game clock at 30 Hz for this regression only. Real elapsed frame budgets
+// above stay on the native clock. A speed reading alone misses lost simulation time.
+test('Continue moves the expected distance during the first second at 30 Hz', async ({
+  page,
+  browserName,
+  headless,
+}) => {
+  // As in WP19 global fullscreen, Linux headless WebKit blocks in native
+  // pause() at the title crossfade, even without the frame clock. Use a real
+  // muted profile for this movement check only. Keep the full Continue route.
+  if (browserName === 'webkit' && headless !== false && process.platform === 'linux') {
+    await page.addInitScript(
+      (key) => localStorage.setItem(key, JSON.stringify({ muted: true })),
+      AUDIO_SETTINGS_STORAGE_KEY,
+    );
+  }
+  await seedIntroducedPip(page, 'Nova');
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForScene(page);
+  await setPlayerStart(page);
+  await page.evaluate(() => {
+    const native = window.requestAnimationFrame.bind(window);
+    let last = -1;
+    let clock = performance.now();
+    window.requestAnimationFrame = (callback) =>
+      native((now) => {
+        if (now !== last) {
+          last = now;
+          clock += 1000 / 30;
+        }
+        callback(clock);
+      });
+  });
+  await page.keyboard.down('ArrowLeft');
+  try {
+    const travel = await page.evaluate(
+      async ({ scene, player }) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const next = () => new Promise<number>((resolve) => requestAnimationFrame(resolve));
+        const position = () => {
+          const motion = api?.arcadeSpriteMotion(scene, player);
+          if (!motion) throw new Error('Glade player missing during Continue');
+          return motion.x;
+        };
+        // Fill the ten-frame smoothing window and allow input acceleration.
+        for (let frame = 0; frame < 12; frame++) await next();
+        const start = position();
+        for (let frame = 0; frame < 18; frame++) await next();
+        return start - position();
+      },
+      { scene: SCENE_KEY, player: PLAYER_NAME },
+    );
+    // One 60 Hz physics step either side for fractional accumulator boundaries.
+    expect(Math.abs(travel - (WALK_SPEED_TARGET * 18) / 30)).toBeLessThanOrEqual(
+      WALK_SPEED_TARGET / 60 + 1,
+    );
+  } finally {
+    await page.keyboard.up('ArrowLeft');
+  }
+});

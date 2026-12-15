@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { raceHudClearance } from './RaceHudClearance';
 import '../../raceMobileControls.css';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import {
@@ -219,6 +220,7 @@ export class RaceMobileControlsManager {
       globalThis.removeEventListener('pagehide', this.releaseHeldControls);
       document.removeEventListener('visibilitychange', this.handleVisibilityChange);
       this.shell.classList.remove('race-mobile-controls-active');
+      this.shell.style.removeProperty('--final-header-space');
       this.root.remove();
     });
     this.pointerQuery?.addEventListener('change', () => this.sync());
@@ -261,6 +263,25 @@ export class RaceMobileControlsManager {
     this.restartButton.hidden = !final || !final.mobileControlState().paused;
     this.shell.classList.toggle('race-mobile-controls-active', active && !tabletMode);
     this.syncTabletBounds(tabletMode);
+    if (
+      this.shell.style.getPropertyValue('--final-header-space') &&
+      (!final || !active || tabletMode)
+    ) {
+      this.shell.style.removeProperty('--final-header-space');
+    }
+    if (final && active) {
+      const controls = this.shell.querySelector<HTMLElement>('.global-game-controls');
+      const origin = tabletMode ? this.game.canvas : this.shell;
+      const clearance = raceHudClearance(
+        origin.getBoundingClientRect().top,
+        controls?.getBoundingClientRect().bottom,
+      );
+      if (tabletMode) {
+        this.root.style.setProperty('--final-pause-clearance', `${clearance}px`);
+      } else {
+        this.shell.style.setProperty('--final-header-space', `${clearance}px`);
+      }
+    }
 
     if (!scene) {
       this.releaseHeldControls();

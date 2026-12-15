@@ -235,6 +235,7 @@ for (const trail of ['meadow', 'crystal']) {
   test(`the ${trail} rider gallops in close view and fills the frame during a jump`, async ({
     page,
   }) => {
+    await page.clock.install();
     await seedAdventure(page, createDefaultSave());
     await page.goto(`/?scene=rider-trial&trail=${trail}&diagnostics=1`);
     await waitForNamedObject(page, RIDER, 'rider-notice');
@@ -248,7 +249,12 @@ for (const trail of ['meadow', 'crystal']) {
       if (!rider || !body || !mane || !tag) throw new Error('Missing trail rider presentation');
       return { height, rider, body, mane, tag, objects };
     };
+    // The notice exists before the first update positions the name tag.
+    // Settle the clock jump before taking the ground reference.
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+    await page.clock.runFor(12 * 16);
     const ground = await snapshot();
+    expect(ground.tag.y).toBeGreaterThan(0);
     expect(ground.body.textureKey).toBe('painted-trail-player');
     expect((ground.body.boundsY ?? 0) + (ground.body.boundsHeight ?? 0)).toBeGreaterThan(
       ground.height,
@@ -261,6 +267,7 @@ for (const trail of ['meadow', 'crystal']) {
     await expect
       .poll(
         async () => {
+          await page.clock.runFor(32);
           const run = await snapshot();
           return (
             Math.abs(run.rider.y - ground.rider.y) > 4 &&
@@ -271,20 +278,12 @@ for (const trail of ['meadow', 'crystal']) {
       )
       .toBe(true);
     await page.keyboard.press('Space');
-    await expect
-      .poll(
-        async () => {
-          const air = await snapshot();
-          return {
-            nearPeak: air.rider.y < ground.rider.y - 83,
-            torsoReachesBottom:
-              (air.body.boundsY ?? 0) + (air.body.boundsHeight ?? 0) > air.height + 15,
-            tagFollows: air.tag.y < ground.tag.y - 77,
-          };
-        },
-        { intervals: [25, 50] },
-      )
-      .toEqual({ nearPeak: true, torsoReachesBottom: true, tagFollows: true });
+    // Measure all three parts together near the peak of the 900 ms jump.
+    await page.clock.runFor(28 * 16);
+    const air = await snapshot();
+    expect(air.rider.y).toBeLessThan(ground.rider.y - 83);
+    expect((air.body.boundsY ?? 0) + (air.body.boundsHeight ?? 0)).toBeGreaterThan(air.height + 15);
+    expect(air.tag.y).toBeLessThan(ground.tag.y - 77);
   });
 }
 

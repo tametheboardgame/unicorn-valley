@@ -1,0 +1,623 @@
+import { expect, type Page, test } from '@playwright/test';
+import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
+import {
+  GRAND_FINAL_COMPLETED_FLAG,
+  GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
+  GRAND_FINAL_RACE_ID,
+  GRAND_FINAL_TROPHY_ITEM_ID,
+  GRAND_FINAL_UNICART_ITEM_ID,
+} from '../../src/content/r65RaceExpansion';
+import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
+import { applyGrandFinalInvitation } from '../../src/game/racing/GrandFinalProgression';
+import { getRiderTrailKey, RACE_HUB_CUPS } from '../../src/game/racing/RaceHubCups';
+import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import { LUMA_STAYS_HOME_FLAG } from '../../src/game/story/LumaCompanionState';
+import {
+  GRAND_FINAL_BUILDING_FOOTPRINTS,
+  GRAND_FINAL_PLATFORM_BOARD_POINT,
+  GRAND_FINAL_VENUE_LAYOUT,
+  GRAND_FINAL_VENUE_LOCATION_ID,
+} from '../../src/game/world/GrandFinalLocation';
+import {
+  GRAND_FINAL_ROOM_EXHIBIT,
+  GRAND_FINAL_ROOM_EXIT,
+  GRAND_FINAL_ROOM_RESIDENT,
+  GRAND_FINAL_ROOMS,
+} from '../../src/game/world/GrandFinalRooms';
+import { STARLIGHT_BEACH_LOCATION_ID } from '../../src/game/world/StarlightBeachMap';
+import {
+  clickNamedObject,
+  getDiagnosticSnapshot,
+  startScene as startDiagnosticScene,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
+
+import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
+
+function createQualifiedGrandFinalSave(location: string, name: string) {
+  let save = createDefaultSave();
+  save.profile.name = name;
+  save.profile.currentLocationId = location;
+  for (const cup of Object.values(RACE_HUB_CUPS)) {
+    for (const courseId of cup.courseIds) {
+      const trail = getRiderTrailKey(courseId);
+      if (trail) {
+        save = recordCupTrail(save, trail, 0).save;
+      } else {
+        save.activities.racesById[courseId] = { bestTimeMs: 20_000, ribbonIds: [] };
+      }
+    }
+  }
+  return applyGrandFinalInvitation(save, 'world').save;
+}
+
+test('Grand Final Express grants a return ticket and preserves both travel checkpoints', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const beach = 'StarlightBeachScene';
+  const express = 'GrandFinalExpressScene';
+  const venue = 'GrandFinalVenueScene';
+  const save = createQualifiedGrandFinalSave(STARLIGHT_BEACH_LOCATION_ID, 'Grand Final traveller');
+  save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  const objects = async (scene: string) =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === scene)?.objects ?? [];
+  const interactAt = async (scene: string, point: { x: number; y: number }, label: string) => {
+    await movePlayer(page, scene, point.x, point.y);
+    await expect
+      .poll(
+        async () =>
+          (await objects(scene)).find(
+            ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
+          )?.text,
+        { timeout: 12_000 },
+      )
+      .toBe(label);
+    await page.keyboard.press('KeyE', { delay: 120 });
+  };
+  const readTravel = () =>
+    page.evaluate(
+      ({ key, ticket }) => {
+        const stored = JSON.parse(localStorage.getItem(key) ?? '{}');
+        return {
+          location: stored.profile?.currentLocationId,
+          tickets: stored.inventory?.itemQuantities?.[ticket] ?? 0,
+          activities: stored.activities,
+        };
+      },
+      { key: SAVE_STORAGE_KEY, ticket: GRAND_FINAL_EXPRESS_TICKET_ITEM_ID },
+    );
+
+  await waitForNamedObject(page, beach, 'grand-final-express-train');
+  expect(
+    (await objects(beach)).find(({ name }) => name === 'beach-departures-service')?.text,
+  ).toContain('GRAND FINAL EXPRESS');
+  const departure = await readTravel();
+  expect(departure).toMatchObject({ location: STARLIGHT_BEACH_LOCATION_ID, tickets: 1 });
+  await interactAt(beach, GRAND_FINAL_PLATFORM_BOARD_POINT, 'Grand Final Express');
+  await waitForNamedObject(page, express, 'grand-final-train-luma');
+  expect(await readTravel()).toEqual(departure);
+  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  expect(await readTravel()).toEqual({
+    ...departure,
+    location: GRAND_FINAL_VENUE_LOCATION_ID,
+  });
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, venue, 'luma-valley-companion');
+  await interactAt(venue, GRAND_FINAL_VENUE_LAYOUT.returnTrain, 'Return Express');
+  await waitForNamedObject(page, express, 'grand-final-train-skip');
+  await waitForNamedObject(page, express, 'grand-final-train-luma');
+  await clickNamedObject(page, express, 'grand-final-train-skip');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  expect(await readTravel()).toEqual(departure);
+});
+
+test('Grand Final Express leaves the seat empty when Luma is home', async ({ page }) => {
+  const express = 'GrandFinalExpressScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Returning finalist');
+  save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+  save.world.flags[LUMA_STAYS_HOME_FLAG] = true;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await startDiagnosticScene(page, express, { direction: 'return' });
+  await waitForNamedObject(page, express, 'grand-final-train-status');
+  const carriage = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === express);
+  expect(carriage?.objects.some(({ name }) => name === 'grand-final-train-luma')).toBe(false);
+});
+
+test('Maple cannot push the player through the Victory Café wall', async ({ page }) => {
+  const venue = 'GrandFinalVenueScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Café visitor');
+  await page.addInitScript(
+    ({ key, value }) => {
+      localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await startDiagnosticScene(page, venue);
+  await waitForNamedObject(page, venue, 'grand-final-visitor:maple');
+  const objects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === venue)?.objects ?? [];
+  const maple = (await objects()).find(({ name }) => name === 'grand-final-visitor:maple');
+  if (!maple) throw new Error('Maple is missing outside Victory Café.');
+  const facade = GRAND_FINAL_BUILDING_FOOTPRINTS.cafe;
+  const front = facade.y + facade.height / 2;
+
+  // This used to reset the player north of Maple inside the collision rectangle.
+  await movePlayer(page, venue, maple.x, maple.y - 24);
+  await expect
+    .poll(async () => {
+      const player = (await objects()).find(({ name }) => name === 'world-player-unicorn');
+      if (!player) return null;
+      return {
+        separated: Math.hypot(player.x - maple.x, player.y - maple.y) > 63,
+        outside: player.y > front,
+      };
+    })
+    .toEqual({ separated: true, outside: true });
+
+  await movePlayer(page, venue, facade.x + 130, front + 38);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await page.waitForTimeout(750);
+    const player = (await objects()).find(({ name }) => name === 'world-player-unicorn');
+    expect(player?.y).toBeGreaterThanOrEqual(front);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+});
+
+test.describe('Championship Village first rooms', () => {
+  test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
+
+  for (const outcome of ['finalist', 'finisher', 'champion'] as const) {
+    test(`opens the walk-in rooms for a ${outcome} and keeps Continue safe`, async ({ page }) => {
+      test.setTimeout(65_000);
+      const venue = 'GrandFinalVenueScene';
+      const room = 'GrandFinalRoomScene';
+      const overlay = 'ExplorationHudOverlayScene';
+      let save = createDefaultSave();
+      save.profile.name = 'Village visitor';
+      save.profile.currentLocationId = GRAND_FINAL_VENUE_LOCATION_ID;
+      for (const cup of Object.values(RACE_HUB_CUPS)) {
+        for (const courseId of cup.courseIds) {
+          const trail = getRiderTrailKey(courseId);
+          if (trail) save = recordCupTrail(save, trail, 0).save;
+          else save.activities.racesById[courseId] = { bestTimeMs: 20_000, ribbonIds: [] };
+        }
+      }
+      save = applyGrandFinalInvitation(save, 'world').save;
+      if (outcome !== 'finalist') {
+        save.world.flags[GRAND_FINAL_COMPLETED_FLAG] = true;
+        save.activities.racesById[GRAND_FINAL_RACE_ID] = { bestTimeMs: 100_000, ribbonIds: [] };
+      }
+      if (outcome === 'champion') save.inventory.itemQuantities[GRAND_FINAL_TROPHY_ITEM_ID] = 1;
+      await page.addInitScript(
+        ({ key, value }) => {
+          if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+        },
+        { key: SAVE_STORAGE_KEY, value: save },
+      );
+
+      const resume = async () => {
+        await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+        await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+        await waitForNamedObject(page, venue, 'world-player-unicorn');
+      };
+      const player = async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === venue)
+          ?.objects.find(({ name }) => name === 'world-player-unicorn');
+      const dialogue = async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === room)
+          ?.objects.find(({ name }) => name === 'dialogue-production-body')?.text ?? '';
+      const readSave = () =>
+        page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+
+      await page.goto('/?diagnostics=1');
+      await resume();
+      const arrival = await readSave();
+      const welcome = GRAND_FINAL_ROOMS.welcome;
+      await movePlayer(page, venue, welcome.entrance.x, welcome.entrance.y + 105);
+      await page.keyboard.down('ArrowUp');
+      try {
+        await waitForNamedObject(page, room, 'grand-final-room:welcome');
+      } finally {
+        await page.keyboard.up('ArrowUp');
+      }
+      if (outcome === 'finalist') {
+        await expect
+          .poll(async () => {
+            const scenes = (await getDiagnosticSnapshot(page)).scenes;
+            return {
+              fixedTitle: scenes
+                .find(({ key }) => key === overlay)
+                ?.objects.find(
+                  ({ name, visible }) =>
+                    name === 'exploration-hud-overlay-location-label' && visible,
+                )?.text,
+              sourceHidden:
+                (scenes
+                  .find(({ key }) => key === room)
+                  ?.objects.find(({ name }) => name === 'exploration-shell-nav-group')?.alpha ??
+                  1) <= 0.01,
+            };
+          })
+          .toEqual({ fixedTitle: 'Champions Welcome', sourceHidden: true });
+      }
+      await tapWorldPoint(page, room, { x: GRAND_FINAL_ROOM_EXHIBIT.x, y: 252 });
+      await expect.poll(dialogue, { timeout: 12_000 }).toContain('The stadium is north');
+      await page.keyboard.press('Escape');
+      await expect.poll(dialogue).toBe('');
+      await tapWorldPoint(page, room, GRAND_FINAL_ROOM_EXIT);
+      await waitForNamedObject(page, venue, 'world-player-unicorn');
+      await expect.poll(async () => (await player())?.x).toBeCloseTo(welcome.outside.x);
+
+      // Use the normal exterior spawn to stage the touch entry at the opposite door.
+      // A long diagnostic warp across the village would also move the camera.
+      const club = GRAND_FINAL_ROOMS.clubhouse;
+      await startDiagnosticScene(page, venue, { fromRoom: 'clubhouse' });
+      await expect.poll(async () => (await player())?.x).toBeCloseTo(club.outside.x);
+      await expect.poll(async () => (await player())?.y).toBeCloseTo(club.outside.y);
+      await tapWorldPoint(page, venue, club.entrance);
+      await waitForNamedObject(page, room, 'grand-final-room:clubhouse');
+      if (outcome === 'finalist') {
+        for (const cup of ['meadow', 'crystal', 'woods', 'beach']) {
+          await waitForNamedObject(page, room, `grand-final-exhibit-trophy:${cup}`);
+        }
+        const title = (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === room)
+          ?.objects.find(({ name }) => name === 'exploration-location-title');
+        expect(title?.text).toBe('Athletes Clubhouse');
+      }
+      await tapWorldPoint(page, room, GRAND_FINAL_ROOM_RESIDENT);
+      const expected = {
+        finalist: 'Hello, finalist!',
+        finisher: 'You finished the Grand Final!',
+        champion: 'Welcome back, Champion of the Valley!',
+      }[outcome];
+      await expect.poll(dialogue, { timeout: 12_000 }).toContain(expected);
+      expect(await readSave()).toEqual(arrival);
+
+      await page.reload();
+      await resume();
+      await expect
+        .poll(async () => (await player())?.x)
+        .toBeCloseTo(GRAND_FINAL_VENUE_LAYOUT.spawn.x);
+      await expect
+        .poll(async () => (await player())?.y)
+        .toBeCloseTo(GRAND_FINAL_VENUE_LAYOUT.spawn.y);
+      expect(await readSave()).toEqual(arrival);
+    });
+  }
+});
+
+test.describe('Championship Village Café and Showroom', () => {
+  test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
+
+  test('buys café treats and fits owned Unicart styles without paying twice', async ({ page }) => {
+    test.setTimeout(75_000);
+    const venue = 'GrandFinalVenueScene';
+    const room = 'GrandFinalRoomScene';
+    const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Champion shopper');
+    save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] = 1;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 16;
+    await page.addInitScript(
+      ({ key, value }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+      },
+      { key: SAVE_STORAGE_KEY, value: save },
+    );
+    const resume = async () => {
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await waitForNamedObject(page, venue, 'world-player-unicorn');
+    };
+    const enterShop = async (id: 'cafe' | 'showroom') => {
+      await startDiagnosticScene(page, venue, { fromRoom: id });
+      await tapWorldPoint(page, venue, GRAND_FINAL_ROOMS[id].entrance);
+      await waitForNamedObject(page, room, `grand-final-room:${id}`);
+      await tapWorldPoint(page, room, GRAND_FINAL_ROOM_RESIDENT);
+      await waitForNamedObject(page, room, 'championship-shop-title');
+    };
+    const textFor = async (name: string) =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === room)
+        ?.objects.find((object) => object.name === name)?.text;
+    const readSave = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+
+    await page.goto('/?diagnostics=1');
+    await resume();
+    await enterShop('cafe');
+    await clickNamedObject(page, room, 'victory-cafe-buy:item:victory-star-biscuit');
+    await expect.poll(() => textFor('championship-shop-balance')).toBe('14 Shimmer');
+    expect((await readSave()).inventory.itemQuantities['item:victory-star-biscuit']).toBe(1);
+    await clickNamedObject(page, room, 'championship-shop-close');
+    await tapWorldPoint(page, room, GRAND_FINAL_ROOM_EXIT);
+    await waitForNamedObject(page, venue, 'world-player-unicorn');
+
+    await enterShop('showroom');
+    await clickNamedObject(page, room, 'unicart-paint:crystal-blue');
+    await expect.poll(() => textFor('championship-shop-balance')).toBe('6 Shimmer');
+    await clickNamedObject(page, room, 'unicart-accessory:star');
+    await expect.poll(() => textFor('championship-shop-balance')).toBe('1 Shimmer');
+    await clickNamedObject(page, room, 'unicart-paint:sunset-coral');
+    await expect.poll(() => textFor('championship-shop-feedback')).toContain('7 more Shimmer');
+    await clickNamedObject(page, room, 'unicart-paint:royal-purple');
+    await expect.poll(() => textFor('unicart-paint:crystal-blue-label')).toBe('Fit for free');
+    await clickNamedObject(page, room, 'unicart-paint:crystal-blue');
+    await expect.poll(() => textFor('unicart-paint:crystal-blue-label')).toBe('Fitted');
+
+    await page.reload();
+    await resume();
+    const after = await readSave();
+    expect(after.profile.currentLocationId).toBe(GRAND_FINAL_VENUE_LOCATION_ID);
+    expect(after.profile.unicart).toEqual({ paint: 'crystal-blue', accessory: 'star' });
+    expect(after.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
+    expect(after.inventory.itemQuantities['item:unicart-crystal-blue']).toBe(1);
+    await enterShop('showroom');
+    expect(await textFor('unicart-paint:crystal-blue-label')).toBe('Fitted');
+    expect(await textFor('unicart-accessory:star-label')).toBe('Fitted');
+  });
+
+  for (const outcome of ['finalist', 'champion'] as const) {
+    test(`opens both new doors and reads the ${outcome} save without changing it`, async ({
+      page,
+    }) => {
+      test.setTimeout(70_000);
+      const venue = 'GrandFinalVenueScene';
+      const room = 'GrandFinalRoomScene';
+      const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Festival visitor');
+      const champion = outcome === 'champion';
+      save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+      if (champion) {
+        save.world.flags[GRAND_FINAL_COMPLETED_FLAG] = true;
+        save.inventory.itemQuantities[GRAND_FINAL_TROPHY_ITEM_ID] = 1;
+        save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID] = 1;
+        save.activities.racesById[GRAND_FINAL_RACE_ID] = { bestTimeMs: 100_000, ribbonIds: [] };
+      }
+      await page.addInitScript(
+        ({ key, value }) => {
+          if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+        },
+        { key: SAVE_STORAGE_KEY, value: save },
+      );
+      const resume = async () => {
+        await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+        await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+        await waitForNamedObject(page, venue, 'world-player-unicorn');
+      };
+      const readSave = () => page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+      const objects = async (key: string) =>
+        (await getDiagnosticSnapshot(page)).scenes.find((entry) => entry.key === key)?.objects ??
+        [];
+      const dialogue = async () =>
+        (await objects(room)).find(({ name }) => name === 'dialogue-production-body')?.text ?? '';
+      const assertAtVenue = async ({ x, y }: { x: number; y: number }) => {
+        await waitForNamedObject(page, venue, 'world-player-unicorn');
+        await expect
+          .poll(async () => {
+            const player = (await objects(venue)).find(
+              ({ name }) => name === 'world-player-unicorn',
+            );
+            return player ? Math.hypot(player.x - x, player.y - y) : Infinity;
+          })
+          .toBeLessThan(4);
+      };
+
+      await page.goto('/?diagnostics=1');
+      await resume();
+      const original = await readSave();
+      for (const id of ['cafe', 'showroom'] as const) {
+        const definition = GRAND_FINAL_ROOMS[id];
+        await startDiagnosticScene(page, venue, { fromRoom: id });
+        await assertAtVenue(definition.outside);
+        if (id === 'cafe') {
+          await tapWorldPoint(page, venue, definition.entrance);
+          await waitForNamedObject(page, room, 'grand-final-cafe-treats');
+        } else {
+          await page.keyboard.down('ArrowUp');
+          try {
+            await waitForNamedObject(page, room, 'grand-final-room:showroom');
+          } finally {
+            await page.keyboard.up('ArrowUp');
+          }
+          await waitForNamedObject(
+            page,
+            room,
+            champion ? 'grand-final-owned-unicart' : 'grand-final-unicart-vacant-bay',
+          );
+        }
+        await waitForNamedObject(page, room, 'luma-valley-companion');
+        await tapWorldPoint(page, room, { x: GRAND_FINAL_ROOM_EXHIBIT.x, y: 252 });
+        const expected =
+          id === 'cafe'
+            ? 'Berry buns'
+            : champion
+              ? 'already in your Bag'
+              : 'Win the Valley Grand Final';
+        await expect.poll(dialogue, { timeout: 12_000 }).toContain(expected);
+        await page.keyboard.press('Escape');
+        await expect.poll(dialogue).toBe('');
+        expect(await readSave()).toBe(original);
+        if (id === 'showroom' && champion) {
+          await page.reload();
+          await resume();
+          await assertAtVenue(GRAND_FINAL_VENUE_LAYOUT.spawn);
+        } else {
+          await tapWorldPoint(page, room, GRAND_FINAL_ROOM_EXIT);
+          await assertAtVenue(definition.outside);
+        }
+      }
+      expect(await readSave()).toBe(original);
+    });
+  }
+});
+
+async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promise<void> {
+  const venue = 'GrandFinalVenueScene';
+  const race = 'GrandFinalRaceScene';
+  let save = createDefaultSave();
+  save.profile.name = 'Finalist';
+  save.profile.currentLocationId = GRAND_FINAL_VENUE_LOCATION_ID;
+  for (const cup of Object.values(RACE_HUB_CUPS)) {
+    for (const courseId of cup.courseIds) {
+      const trail = getRiderTrailKey(courseId);
+      if (trail) save = recordCupTrail(save, trail, 0).save;
+      else save.activities.racesById[courseId] = { bestTimeMs: 20_000, ribbonIds: [] };
+    }
+  }
+  save = applyGrandFinalInvitation(save, 'world').save;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  const gate = GRAND_FINAL_VENUE_LAYOUT.startGate;
+  await movePlayer(page, venue, gate.x, gate.y);
+  await expect
+    .poll(async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === venue)
+        ?.objects.some(
+          ({ name, visible, text }) =>
+            visible &&
+            (name === 'exploration-tablet-hint' ||
+              name === 'exploration-interaction-prompt-label') &&
+            text === 'Valley Grand Final',
+        ),
+    )
+    .toBe(true);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForNamedObject(page, race, 'grand-final-discipline');
+  const raceText = async (objectName: string) =>
+    (await getDiagnosticSnapshot(page)).scenes
+      .find(({ key }) => key === race)
+      ?.objects.find(({ name }) => name === objectName)?.text;
+  expect(await raceText('grand-final-discipline')).toContain('Valley Gallop');
+  const raceObjects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === race)?.objects ?? [];
+  expect((await raceObjects()).some(({ name }) => name === 'grand-final-changeover')).toBe(false);
+  expect(
+    (await raceObjects()).some(({ name, visible }) => name === 'grand-final-grandstand' && visible),
+  ).toBe(true);
+  await waitForNamedObject(page, race, 'grand-final-start-line');
+  await waitForNamedObject(page, race, 'grand-final-name-tag:player');
+
+  const mobilePause = page.locator('[data-race-action="pause"]');
+  const mobileResume = page.locator('[data-race-action="resume"]');
+  const mobileRestart = page.locator('[data-race-action="restart"]');
+  const mobileLeave = page.locator('[data-race-action="leave"]');
+  if (requireTouch) {
+    await expect(mobilePause).toBeVisible();
+    await expect(page.locator('.race-mobile-copy p')).toContainText('Ready');
+    expect(
+      (await raceObjects()).find(({ name }) => name === 'grand-final-instruction')?.visible,
+    ).toBe(false);
+    const snapshot = await getDiagnosticSnapshot(page);
+    const timer = snapshot.scenes
+      .find(({ key }) => key === race)
+      ?.objects.find(({ name }) => name === 'grand-final-timer-plate');
+    const canvas = await page.locator('#game-container canvas').boundingBox();
+    const pause = await mobilePause.boundingBox();
+    if (
+      !timer ||
+      !canvas ||
+      !pause ||
+      timer.boundsX === undefined ||
+      timer.boundsWidth === undefined
+    ) {
+      throw new Error('Missing HUD geometry');
+    }
+    const timerRight =
+      canvas.x + ((timer.boundsX + timer.boundsWidth) * canvas.width) / snapshot.width;
+    expect(pause.x).toBeGreaterThan(timerRight + 3);
+  }
+
+  await expect.poll(() => raceText('grand-final-time'), { timeout: 15_000 }).not.toBe('0:00');
+  await page.keyboard.down('ArrowRight');
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(1500);
+  await page.keyboard.up('ArrowRight');
+  if (await mobilePause.isVisible()) await mobilePause.click();
+  else await page.keyboard.press('Escape');
+  await expect.poll(() => raceText('grand-final-instruction')).toBe('Paused');
+  if (requireTouch) {
+    await expect(mobileResume).toBeVisible();
+    await expect(mobileRestart).toBeVisible();
+    await expect(mobileLeave).toBeVisible();
+    await expect(page.locator('[data-race-action="help"]')).toBeHidden();
+    const boxes = await Promise.all(
+      [mobileResume, mobileRestart, mobileLeave].map((button) => button.boundingBox()),
+    );
+    const [resume, restart, leave] = boxes;
+    if (!resume || !restart || !leave) throw new Error('Missing pause menu geometry');
+    expect(restart.y).toBeGreaterThan(resume.y + resume.height);
+    expect(leave.y).toBeGreaterThan(restart.y + restart.height);
+    expect(Math.abs(resume.x + resume.width / 2 - (restart.x + restart.width / 2))).toBeLessThan(2);
+    expect(Math.abs(resume.x + resume.width / 2 - (leave.x + leave.width / 2))).toBeLessThan(2);
+  }
+  if (await mobileRestart.isVisible()) await mobileRestart.click();
+  else await clickNamedObject(page, race, 'grand-final-restart');
+  await expect.poll(() => raceText('grand-final-time')).toBe('0:00');
+  await waitForNamedObject(page, race, 'grand-final-start-line');
+  await expect.poll(() => raceText('grand-final-instruction')).toContain('Ready');
+  await expect(mobileRestart).toBeHidden();
+  if (await mobilePause.isVisible()) await mobilePause.click();
+  else await page.keyboard.press('Escape');
+  await expect.poll(() => raceText('grand-final-instruction')).toBe('Paused');
+  if (await mobileLeave.isVisible()) await mobileLeave.click();
+  else await clickNamedObject(page, race, 'grand-final-leave');
+  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  const record = await page.evaluate(
+    ({ key, raceId }) =>
+      JSON.parse(localStorage.getItem(key) ?? '{}').activities?.racesById?.[raceId] ?? null,
+    { key: SAVE_STORAGE_KEY, raceId: GRAND_FINAL_RACE_ID },
+  );
+  expect(record).toBeNull();
+}
+
+test('qualified Grand Final gate starts the real race, accepts movement, restarts and safely aborts', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await exerciseGrandFinalPause(page, false);
+});
+
+test.describe('Grand Final tablet pause layout', () => {
+  test.use({ viewport: { width: 1024, height: 600 }, hasTouch: true });
+
+  test('reserves the timer and stacks Resume, Restart and Leave without overlap', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await exerciseGrandFinalPause(page, true);
+  });
+});

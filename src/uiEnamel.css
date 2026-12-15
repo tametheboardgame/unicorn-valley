@@ -115,12 +115,16 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: max(12px, env(safe-area-inset-top)) max(70px, calc(env(safe-area-inset-right) + 64px))
-      10px max(12px, env(safe-area-inset-left));
+    flex-wrap: wrap;
+    padding: max(12px, env(safe-area-inset-top)) calc(var(--controls-inset, 0px) + 12px) 10px
+      max(12px, env(safe-area-inset-left));
     border-bottom: 1px solid var(--enamel-edge);
   }
 
   .compact-game-catalogue h1 {
+    flex: 1 1 min-content;
+    min-width: 0;
+    overflow-wrap: break-word;
     margin: 0;
     font-size: clamp(20px, 4vw, 30px);
     line-height: 1.12;

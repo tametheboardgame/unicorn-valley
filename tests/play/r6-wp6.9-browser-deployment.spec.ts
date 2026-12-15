@@ -90,6 +90,11 @@ test('production build boots cleanly, uses fingerprinted local assets and surviv
 
   const firstBundlePaths = firstLoadBundles.map((asset) => new URL(asset.url).pathname).sort();
 
+  // A browser may report a preload and an import for the same URL.
+  // Keep one cacheable engine shared by startup and the playable world.
+  const engines = new Set(firstBundlePaths.filter((path) => path.startsWith('/assets/phaser-')));
+  expect(engines.size, 'distinct Phaser vendor bundles').toBe(1);
+
   if (browserName !== 'webkit') {
     // Chromium and Firefox exercise a literal reload and verify the same fingerprinted
     // production bundle is reused. Authored static media can be satisfied from cache and

@@ -328,3 +328,9 @@ See [ENG-WP3.7 pre-Beach Cup baseline tidy](docs/work-packages/ENG-WP3.7-PRE-BEA
 ### Automatic immutable smoke
 
 The resolver's dependency-free Node tests run before deployment resolution in the smoke workflow. They cover exact SHA and app binding, the newest check, rejection of aliases and hostile or mismatched URLs, and bounded polling. The existing deployed Playwright test and all its assertions remain unchanged. On a new candidate, an earlier successful smoke is not sufficient. See [ENG-WP3.8](docs/work-packages/ENG-WP3.8-AUTOMATIC-DEPLOYMENT-SMOKE.md).
+
+## ENG-WP4 release checks
+
+Use Node 22.23.2 from .node-version. Node 24 reported transformed locations in local discovery. Compare file, project, source line, column and full title path using the same runtime. Retain the independent discovery and six execution reports.
+
+Run `npx playwright test --config=playwright.board-entry.config.ts` separately for the returning-player comparison. It does not cover first entry, guide, reload or return. Do not substitute it for the normal suite. See the [release checks and hardware routes](docs/engineering/ENG-WP4-REVIEW.md).

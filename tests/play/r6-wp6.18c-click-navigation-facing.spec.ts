@@ -1,3 +1,4 @@
+import { seedIntroducedPip } from '../support/gladeMovement';
 import { expect, test, type Page } from '@playwright/test';
 import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
 import { CLICK_NAVIGATION_SCENE_CLASSIFICATION } from '../../src/game/input/ClickNavigationSceneClassification';
@@ -110,6 +111,7 @@ async function logicalClick(page: Page, logicalX: number, logicalY: number): Pro
 test('backwards click navigation keeps authoritative facing stable until direction changes', async ({
   page,
 }) => {
+  await seedIntroducedPip(page);
   await page.goto('/?scene=glade&diagnostics=1');
   await waitForScene(page, 'MoonflowerGladeScene');
 

@@ -1,6 +1,22 @@
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
+// Use the Arcade build shipped alongside the pinned Phaser entry point.
+// gameConfig enables Arcade physics only. Keep one engine for all scenes.
+const phaserDist = dirname(createRequire(import.meta.url).resolve('phaser'));
+
 export default defineConfig({
+  resolve: {
+    alias: [
+      {
+        find: /^phaser$/,
+        replacement: fileURLToPath(new URL('./phaser-arcade.mjs', import.meta.url)),
+      },
+      { find: /^phaser-arcade-vendor$/, replacement: join(phaserDist, 'phaser-arcade-physics.js') },
+    ],
+  },
   base: '/',
   build: {
     outDir: 'dist',
@@ -42,7 +58,7 @@ export default defineConfig({
             },
             {
               name: 'phaser',
-              test: /node_modules[\\/]phaser/,
+              test: /phaser-arcade\.mjs$|node_modules[\\/]phaser/,
               priority: 20,
             },
             // These four UI presentation helpers already participate in the initial

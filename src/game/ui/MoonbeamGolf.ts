@@ -590,11 +590,17 @@ button{min-height:33px}output{font-size:12px}
       putt();
     }
   };
-  canvas.onpointercancel = () => {
+  // Capture can end before pointerup (for example, when another surface
+  // takes over). Only the current pointer may abandon its shot. On a normal
+  // release, pointerup has already cleared drag before capture is lost.
+  function cancelAim(event: PointerEvent) {
+    if (event.pointerId !== drag) return;
     drag = null;
     target();
     update();
-  };
+  }
+  canvas.onpointercancel = cancelAim;
+  canvas.onlostpointercapture = cancelAim;
   button('next').onclick = putt;
   button('lesson').onclick = () => load(0, lesson >= 0 ? -1 : 0);
   button('reset').onclick = () => load(index, lesson);
@@ -659,17 +665,17 @@ button{min-height:33px}output{font-size:12px}
     if (k === 's' || k === 'arrowdown') power = Math.max(0.04, power - 0.025);
     meter.value = power;
   }
-  const controls = showGameDialog(dialog, host);
+  const modal = showGameDialog(dialog, onExit, host);
+  if (!modal) return;
+  const { controls, scope } = modal;
   window.addEventListener('keydown', key, true);
-  dialog.onclose = () => {
+  scope.own(() => {
     cancelAnimationFrame(frame);
     window.removeEventListener('keydown', key, true);
-    dialog.remove();
-    onExit();
-  };
+  });
   canvas.tabIndex = -1;
 
   load(0);
   lobby();
-  return () => dialog.close();
+  return () => scope.close();
 }
