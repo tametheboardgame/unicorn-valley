@@ -193,6 +193,51 @@ test.describe('compact Just Games catalogue', () => {
     await expect(menu.getByRole('button', { name: 'Coral Beachcombing' })).toBeVisible();
     await race.tap();
     await expect(menu.getByRole('heading', { name: 'Rainbow Run Racing' })).toBeVisible();
+    // The control group can contain one or two buttons. Check the rendered
+    // bounds after rotation, including a long title on a narrow phone.
+    for (const [width, height] of [
+      [390, 844],
+      [844, 390],
+      [768, 1024],
+      [320, 700],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
+      // Sample together on one frame after layout and ResizeObserver delivery.
+      const problems = await menu.evaluate(async (root) => {
+        await new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        );
+        const groups = document.querySelectorAll('.global-game-controls');
+        if (groups.length !== 1) return ['Expected one live control group'];
+        const group = groups[0].getBoundingClientRect();
+        const errors: string[] = [];
+        for (const selector of ['header h1', 'header button']) {
+          const item = root.querySelector<HTMLElement>(selector);
+          if (!item?.clientWidth) throw new Error('Missing ' + selector);
+          const rect = item.getBoundingClientRect();
+          if (rect.right > group.left && rect.top < group.bottom)
+            errors.push(selector + ' overlaps controls');
+          if (item.scrollWidth > item.clientWidth) errors.push(selector + ' overflows');
+        }
+        for (const button of [
+          root.querySelector('header button'),
+          groups[0].querySelector('.global-mute-button'),
+          ...groups[0].querySelectorAll('.global-fullscreen-button:not([hidden])'),
+        ]) {
+          if (!button) throw new Error('Missing button');
+          const box = button.getBoundingClientRect();
+          if (
+            !button.contains(
+              document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2),
+            )
+          )
+            errors.push(button.outerHTML.slice(0, 100) + ' obscured');
+        }
+        return errors;
+      });
+      expect(problems, 'Catalogue at ' + width).toEqual([]);
+    }
     await expect(race).toBeHidden();
     const trail = menu.getByRole('button', { name: 'Crystal Lantern Trail' });
     await trail.tap();
