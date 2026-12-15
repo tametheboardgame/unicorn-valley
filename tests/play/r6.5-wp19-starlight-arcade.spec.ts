@@ -117,16 +117,13 @@ test.describe('Starlight Arcade touch play', () => {
       await movePlayer(page, woods, 2940, 1690);
       // Observe the first active Beach frame in the browser, before the
       // held ArrowRight can carry the unicorn further along the path.
-      const firstArrival = page.waitForFunction(
-        (key) => {
-          const api = (
-            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-          ).__UNICORN_VALLEY_DIAGNOSTICS__;
-          if (!api?.snapshot().activeScenes.includes(key)) return null;
-          return api.arcadeSpriteMotion(key, 'world-player-unicorn');
-        },
-        beach,
-      );
+      const firstArrival = page.waitForFunction((key) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        if (!api?.snapshot().activeScenes.includes(key)) return null;
+        return api.arcadeSpriteMotion(key, 'world-player-unicorn');
+      }, beach);
       await page.keyboard.down('ArrowRight');
       try {
         const handle = await firstArrival;
