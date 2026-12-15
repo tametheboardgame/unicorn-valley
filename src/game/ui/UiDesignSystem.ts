@@ -42,6 +42,7 @@ export const UI_DESIGN_TOKENS = {
     family: 'Trebuchet MS, Segoe UI, system-ui, sans-serif',
     bodyPx: 18,
     captionPx: 17,
+    compactActionPx: 14,
     weightStrong: 700,
   },
   radius: {
