@@ -228,7 +228,8 @@ export const COTTAGE_INTERIOR_MAP = {
   width: 1500,
   height: 1080,
   margin: 64,
-  playerSpawn: { x: 750, y: 810 },
+  // Arrive on the inner threshold, close enough to offer Go outside immediately.
+  playerSpawn: { x: doorAnchor.position.x, y: doorAnchor.position.y - 10 },
   roomShell: COTTAGE_ROOM_SHELL,
   furnitureLayout: COTTAGE_FURNITURE_LAYOUT,
   furnitureDepthAnchors: COTTAGE_FURNITURE_DEPTH_ANCHORS,
