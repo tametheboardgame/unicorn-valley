@@ -422,9 +422,10 @@ async function verifyClickGait(
       expect(framing.outsideViewport, 'player remains inside the viewport').toBe(false);
       if (followBounds) {
         // 48 logical pixels of deliberate gallop lead, plus one rendered frame of tolerance.
-        expect(framing.maxFollowError, 'camera follows the clamped player centre').toBeLessThanOrEqual(
-          gait === 'gallop' ? 76 : 28,
-        );
+        expect(
+          framing.maxFollowError,
+          'camera follows the clamped player centre',
+        ).toBeLessThanOrEqual(gait === 'gallop' ? 76 : 28);
       }
     } finally {
       await observation.evaluate(({ frame }) => cancelAnimationFrame(frame));
@@ -490,7 +491,9 @@ for (const location of LOCATION_ROUTES) {
     await waitForNamedObject(page, location.scene, 'world-player-unicorn');
     await waitForNamedObject(page, location.scene, 'luma-valley-companion');
     await positionPlayer(page, location.scene, location.from);
-    const followBounds = location.name.includes('clubhouse') ? undefined : FOLLOW_BOUNDS[location.scene];
+    const followBounds = location.name.includes('clubhouse')
+      ? undefined
+      : FOLLOW_BOUNDS[location.scene];
     await verifyClickGait(page, location.scene, location.to, 'walk', followBounds);
 
     if (location.gallop) {
