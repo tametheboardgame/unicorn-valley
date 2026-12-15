@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-12-14",
-  "note": "VALLEY-WP06C implementation complete in PR #389. Moonbeam Mini Golf shares one course across paid Arcade rounds and free Just Games. Record merge and deployment evidence at the next integration checkpoint with #384."
+  "status": "in_progress",
+  "workPackage": "EF1-PLAYTEST-FIXES",
+  "workPackagePath": "docs/work-packages/EF1-PLAYTEST-FIXES.md",
+  "branch": "agent/world-ef1",
+  "prNumber": 407,
+  "baseMainSha": "bce758ec59a7e74267af8fa51c65318391e2839c",
+  "updatedOn": "2026-12-15",
+  "note": "EF1 addresses #393 after ENG-WP4. Preview and physical tablet review remain open on #407."
 }

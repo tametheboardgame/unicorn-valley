@@ -1,0 +1,32 @@
+---
+id: EF1-PLAYTEST-FIXES
+title: Eleanor playtest fixes
+status: in_progress
+autonomy: green
+depends_on: []
+parallel_safe: true
+human_gate: none
+mini_game_platform_impact: none
+test_impact_stage: reviewed
+test_impact_scope: World arrivals, exit prompts, vending input and player-facing Shimmer amounts
+---
+
+# EF1 · Playtest fixes
+
+World stream · [#407](https://github.com/tametheboardgame/unicorn-valley/pull/407) · [Observations #393](https://github.com/tametheboardgame/unicorn-valley/issues/393) · [Roadmap #406](https://github.com/tametheboardgame/unicorn-valley/pull/406)
+
+Based on #405 at `bce758ec59a7e74267af8fa51c65318391e2839c`. Review this preview before integration. Keep shared state and the existing gameplay release gates under integration ownership.
+
+## Changes and checks
+
+1. **First movement.** No additional physics change. The production build passed Chromium Continue displacement at 30 Hz and the phone and tablet touch walking and Gallop profiles. These are emulations. Compare immediate and sustained walking on a real tablet after a cold load and Continue.
+2. **Beach arrival.** Use the shared Beach spawn setter on Arcade exit. A retained Phaser scene payload could otherwise override the next gateway selection. The browser regression leaves the Arcade and makes two Woods round trips without reloading.
+3. **Cottage.** Enter at (750, 810), 100 units from the door interaction at (750, 910). The 80-unit radius gives a short clear approach. Verify saved positions, furniture reachability and decorating.
+4. **Vending layout.** Put the code and price above the product name and reserve a full line for it. The browser check compares the doughnut and code bounds. Inspect tablet portrait and landscape.
+5. **Vending payments.** The existing service deducts tickets. Keep the original prices, show the amount spent and ignore repeated dispatch of the same keyboard event. Distinct presses of the same digit must work. Exercise a jam, recovery, 7 to 4 to 0 tickets, 12 unchanged Shimmers and an unaffordable purchase.
+6. **Woods Cup.** Keep the board reachable from its approach while separating its radius from the exit. Test Return to Woods 85 units inside the door as well as the Cup board itself.
+7. **Currency.** Use formatShimmers for pricing, balances, shortfalls and rewards. The normal unit suite checks source patterns and positive and negative fixtures. Keep ticket balances, trail counts, sparkle effects and save identifiers separate. Check the short labels on shop buttons in both orientations.
+
+## Release review
+
+Local checks include the production build, performance budget, static smoke, architecture checks and 1,093 unit tests. Keep final CI, exact-head deployment smoke and human playtest acceptance separate. No schema migration or economy rebalance. Revert the EF1 change set together if a regression is found. EF2.1 (black coat) follows EF1 acceptance.

@@ -40,6 +40,7 @@ export class StarlightVending {
   private readonly jams = new Map<StarlightVendingMachine, { code: string; until: number }>();
   private machine?: Machine;
   private slots: Slot[] = [];
+  private readonly handledKeys = new WeakSet<KeyboardEvent>();
   private code = '';
   private motion?: Phaser.Tweens.Tween;
   private repair?: Phaser.Time.TimerEvent;
@@ -126,6 +127,10 @@ export class StarlightVending {
   }
 
   private onKeyDown(event: KeyboardEvent): void {
+    // Phaser can revisit queued events before the next frame. Count each physical
+    // press once while still allowing two distinct presses of the same digit.
+    if (this.handledKeys.has(event)) return;
+    this.handledKeys.add(event);
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === 'Escape') this.close();
     else if (/^\d$/.test(event.key)) this.useKey(event.key);
