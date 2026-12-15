@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import type { ItemId } from '../../content/contentTypes';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -256,12 +257,12 @@ export class ShopScene extends Phaser.Scene {
           ? `${result.item.name} added to your collection.`
           : `Another ${result.item.name} added. Owned now: ${result.ownedQuantity}.`;
       this.feedbackText?.setText(
-        `✨ ${ownershipMessage} ${result.price} Shimmer spent, ${result.balance} left.`,
+        `✨ ${ownershipMessage} ${formatShimmers(result.price)} spent, ${formatShimmers(result.balance)} left.`,
       );
       this.cameras.main.flash(120, 255, 235, 164, false);
     } else if (result.type === 'insufficient-funds') {
       this.feedbackText?.setText(
-        `Almost! You need ${result.shortfall} more Shimmer for ${result.item.name}.`,
+        `Almost! You need ${formatShimmers(result.shortfall, 'more')} for ${result.item.name}.`,
       );
     } else if (result.type === 'locked') {
       this.feedbackText?.setText(`🔒 ${result.item.name}: ${result.unlockHint}`);
@@ -278,7 +279,7 @@ export class ShopScene extends Phaser.Scene {
       return;
     }
 
-    this.balanceText?.setText(`✨ ${this.economyService.getBalance()} Shimmer`);
+    this.balanceText?.setText(`✨ ${formatShimmers(this.economyService.getBalance())}`);
     for (const entry of this.shopService.listStock()) {
       const controls = this.stockControls.get(entry.definition.id);
       if (!controls) {
@@ -303,7 +304,7 @@ export class ShopScene extends Phaser.Scene {
               ? 'Accessory'
               : 'Cottage decoration',
         );
-        controls.buyLabel.setText(`Buy • ${entry.price} ✨`);
+        controls.buyLabel.setText(`Buy • ${formatShimmers(entry.price)}`);
         controls.buyButton.setFillStyle(UI_COLOURS.gold, 1).setInteractive({ useHandCursor: true });
         controls.buyLabel.setInteractive({ useHandCursor: true });
       }

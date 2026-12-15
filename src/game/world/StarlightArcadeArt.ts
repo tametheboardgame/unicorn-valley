@@ -1,3 +1,5 @@
+import { formatShimmers } from '../economy/formatShimmers';
+import { golfPrice } from '../economy/MoonbeamRoundService';
 import type Phaser from 'phaser';
 import { ARCADE_ROUND_PRICE } from '../economy/StarlightArcadeService';
 import { createUiText } from '../ui/UiPrimitives';
@@ -279,7 +281,7 @@ function drawPricePlate(
   y: number,
 ) {
   drawSignFace(art, 0, 70, 124, 24);
-  label(scene, x, y + 70, `${ARCADE_ROUND_PRICE} sparkle`, 15, '#462e3b');
+  label(scene, x, y + 70, `${formatShimmers(ARCADE_ROUND_PRICE)}`, 15, '#462e3b');
 }
 
 function drawPrizeCounter(scene: Phaser.Scene): void {
@@ -432,7 +434,7 @@ function drawGameBays(scene: Phaser.Scene): void {
     const signWidth = kind === 'hockey' || kind === 'pool' ? 176 : width - 12;
     drawSignFace(art, 0, halfH + 12, signWidth, 44);
     label(scene, x, y + halfH + 4, name, 17, '#462e3b');
-    label(scene, x, y + halfH + 21, `${ARCADE_ROUND_PRICE} sparkle`, 13, '#623f4f');
+    label(scene, x, y + halfH + 21, `${formatShimmers(ARCADE_ROUND_PRICE)}`, 13, '#623f4f');
   }
 }
 
@@ -479,7 +481,7 @@ export function createStarlightGolfArt(scene: Phaser.Scene): void {
   guide.fillStyle(INK).fillRoundedRect(1150, 1110, 420, 84, 24);
   guide.lineStyle(3, GOLD).strokeRoundedRect(1150, 1110, 420, 84, 24);
   label(scene, 1360, 1135, 'Tap a numbered tee to play', 22, '#fff6d9');
-  label(scene, 1360, 1167, '1 sparkle · 6 holes · 1–10 players', 18, '#ffdb99');
+  label(scene, 1360, 1167, `${formatShimmers(golfPrice)} · 6 holes · 1–10 players`, 18, '#ffdb99');
   for (const course of STARLIGHT_GOLF_HOLES) {
     const { id, kind, number, x, y, width, height, side } = course;
     const trail = scene.add.graphics({ x, y }).setName(`starlight-golf-hole:${id}`);

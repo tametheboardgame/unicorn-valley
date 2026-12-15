@@ -212,6 +212,7 @@ export const COTTAGE_DEFERRED_DECORATION_SLOTS = [
   },
 ] as const satisfies readonly CottageDecorationSlot[];
 
+export const COTTAGE_EXIT_RADIUS = 80;
 const doorAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.door);
 const wonderbookAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.wonderbook);
 const exitCollisionGapWidth = COTTAGE_FURNITURE_LAYOUT.door.width + 40;
@@ -227,7 +228,7 @@ export const COTTAGE_INTERIOR_MAP = {
   width: 1500,
   height: 1080,
   margin: 64,
-  playerSpawn: { x: 750, y: 700 },
+  playerSpawn: { x: 750, y: 810 },
   roomShell: COTTAGE_ROOM_SHELL,
   furnitureLayout: COTTAGE_FURNITURE_LAYOUT,
   furnitureDepthAnchors: COTTAGE_FURNITURE_DEPTH_ANCHORS,

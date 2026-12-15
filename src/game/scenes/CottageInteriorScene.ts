@@ -46,6 +46,7 @@ import { PAINTED_PIP_TEXTURE_KEY } from '../visual/PipSpriteAsset';
 import { renderWonderbookWorldProp } from '../wonderbook/WonderbookWorldProp';
 import {
   COTTAGE_INTERIOR_LOCATION_ID,
+  COTTAGE_EXIT_RADIUS,
   COTTAGE_INTERIOR_MAP,
   type CottageDecorationSlot,
 } from '../world/CottageInteriorMap';
@@ -313,7 +314,7 @@ export class CottageInteriorScene extends Phaser.Scene {
         actionLabel: 'Go outside',
         actionKind: 'enter',
         position: doorAnchor.interactionPosition ?? doorAnchor.position,
-        interactionRadius: 150,
+        interactionRadius: COTTAGE_EXIT_RADIUS,
         priority: 30,
         result: { type: 'callback', activate: () => this.goOutside() },
       },

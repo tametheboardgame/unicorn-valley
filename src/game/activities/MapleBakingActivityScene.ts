@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import {
   BAKERY_OUTCOMES,
@@ -298,7 +299,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
           ? 'First cake is on Maple. Make it wonderfully wobbly.'
           : this.isSandboxSession()
             ? 'Practice bake — no Shimmer is spent and your adventure progress stays unchanged.'
-            : 'Ingredients cost 1 Shimmer. Better cakes earn more back.',
+            : `Ingredients cost ${formatShimmers(MAPLE_REPEAT_BAKE_COST)}. Better cakes earn more back.`,
         {
           color: UI_COLOURS.softInk,
           fontFamily: UI_FONT,
@@ -1365,9 +1366,9 @@ export class MapleBakingActivityScene extends Phaser.Scene {
         : null;
     const economyLine =
       this.mode === 'repeatable'
-        ? sandbox
+        ? balance === null
           ? 'Practice bake complete — no Shimmer was spent or earned, and your recipe notebook is unchanged.'
-          : `Cinnamon buys it for ${this.shimmerPayout} Shimmer. Ingredients cost 1, so this bake made +${this.shimmerPayout - MAPLE_REPEAT_BAKE_COST}. Balance: ${balance} ✨`
+          : `Cinnamon buys it for ${formatShimmers(this.shimmerPayout)}. Ingredients cost ${formatShimmers(MAPLE_REPEAT_BAKE_COST)}, so this bake made +${this.shimmerPayout - MAPLE_REPEAT_BAKE_COST}. Balance: ${formatShimmers(balance)}`
         : 'Maple’s first Wobbly Cake is ready. Take it outside and show her.';
     const detail = this.add
       .text(

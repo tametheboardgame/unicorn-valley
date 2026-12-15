@@ -5,6 +5,7 @@ import {
   isPointInsideWalkableBounds,
 } from './MapTraversal';
 import {
+  COTTAGE_EXIT_RADIUS,
   COTTAGE_INTERIOR_MAP,
   isCottagePointInsideDecorationProtectedZone,
 } from './CottageInteriorMap';
@@ -14,7 +15,6 @@ import {
 } from './CottageSemanticAnchors';
 
 const PLAYER_CLEARANCE = 42;
-const EXIT_INTERACTION_RADIUS = 155;
 
 describe('Moonflower Cottage interior map', () => {
   it('keeps the spawn, exit, Wonderbook, treasure shelf and decoration interactions reachable', () => {
@@ -52,7 +52,8 @@ describe('Moonflower Cottage interior map', () => {
       COTTAGE_INTERIOR_MAP.playerSpawn.y - COTTAGE_INTERIOR_MAP.exit.approach.y,
     );
 
-    expect(distanceFromExit).toBeGreaterThan(EXIT_INTERACTION_RADIUS);
+    expect(distanceFromExit).toBeGreaterThan(COTTAGE_EXIT_RADIUS);
+    expect(distanceFromExit).toBeLessThanOrEqual(COTTAGE_EXIT_RADIUS + 30);
   });
 
   it('blocks the room edges while leaving the approved lower exit opening clear', () => {

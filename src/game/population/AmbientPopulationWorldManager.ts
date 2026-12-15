@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { PICNIC_READY_FLAG } from '../../content/r4PicnicEvent';
 import { STARLIGHT_FERRY_ADVANCE_FARE } from '../../content/r65StarlightBeach';
@@ -539,10 +540,13 @@ export class AmbientPopulationWorldManager {
       state.scene,
       runtime.resident.id,
       runtime.resident.name,
-      `The boat is not ready to go yet, but you can buy one advance ticket for ${STARLIGHT_FERRY_ADVANCE_FARE} sparkles. Keep it until we sail!`,
+      `The boat is not ready to go yet, but you can buy one advance ticket for ${formatShimmers(STARLIGHT_FERRY_ADVANCE_FARE)}. Keep it until we sail!`,
       [
         { id: 'not-now', label: 'Not now' },
-        { id: 'buy-advance-ticket', label: `Buy for ${STARLIGHT_FERRY_ADVANCE_FARE} sparkles` },
+        {
+          id: 'buy-advance-ticket',
+          label: `Buy for ${formatShimmers(STARLIGHT_FERRY_ADVANCE_FARE)}`,
+        },
       ],
       {
         onClose: () => this.closeResidentConversation(state),
@@ -556,9 +560,9 @@ export class AmbientPopulationWorldManager {
           const messages = {
             purchased: 'Here is your ticket! It is safe in your bag. See you when the ferry opens!',
             'already-owned': 'You already have your advance ticket. You only need one!',
-            'insufficient-funds': `You need ${STARLIGHT_FERRY_ADVANCE_FARE} sparkles for a ticket. No worries, enjoy the beach!`,
+            'insufficient-funds': `You need ${formatShimmers(STARLIGHT_FERRY_ADVANCE_FARE)} for a ticket. No worries, enjoy the beach!`,
             'persistence-failed':
-              'I could not save your ticket. No sparkles were spent. Try again later.',
+              'I could not save your ticket. No Shimmers were spent. Try again later.',
           } as const;
           this.showResidentConversation(state, runtime, messages[result]);
         },

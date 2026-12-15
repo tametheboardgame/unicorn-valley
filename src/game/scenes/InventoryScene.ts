@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import type { ItemId } from '../../content/contentTypes';
 import { itemRegistry } from '../../content/registries';
@@ -190,7 +191,7 @@ export class InventoryScene extends Phaser.Scene {
 
     this.track(
       this.add
-        .text(1040, 155, `✨ ${economy.getBalance()} Shimmer`, {
+        .text(1040, 155, `✨ ${formatShimmers(economy.getBalance())}`, {
           color: '#69435d',
           fontFamily: 'system-ui, sans-serif',
           fontSize: '15px',

@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { getExplorationSnackBoostRemainingSeconds } from '../input/ExplorationGallop';
@@ -201,8 +202,8 @@ export class ExplorationShell {
     const snackSeconds = getExplorationSnackBoostRemainingSeconds();
     const shimmerText =
       snackSeconds > 0
-        ? `${this.economy.getBalance()}  •  Boost ${snackSeconds}s`
-        : `${this.economy.getBalance()} Shimmer`;
+        ? `${formatShimmers(this.economy.getBalance())}  •  Boost ${snackSeconds}s`
+        : `${formatShimmers(this.economy.getBalance())}`;
 
     // Phaser rebuilds a Text object's canvas texture on setText. Avoid doing that every 300 ms
     // when the value has not changed, as repeated re-rasterisation can look like a tiny HUD wobble.

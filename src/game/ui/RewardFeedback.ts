@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -46,7 +47,7 @@ export class RewardFeedback {
       }),
       gameEventBus.on('SHIMMER_REWARDED', ({ amount, balance }) => {
         getVerticalSliceAudio().playSfx('collect');
-        this.show(`+${amount} Shimmer earned! Balance: ${balance}`, '✨');
+        this.show(`+${formatShimmers(amount)} earned! Balance: ${formatShimmers(balance)}`, '✨');
       }),
     );
   }

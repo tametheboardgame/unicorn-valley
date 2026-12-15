@@ -216,7 +216,7 @@ export class StarlightVending {
         }
         this.feedback.setText(
           {
-            purchased: `${item.name} added to your Bag.`,
+            purchased: `${item.name} added to your Bag. Spent ${slot.stock.tickets} tickets.`,
             insufficient: 'You need more arcade tickets for this treat.',
             'off-shelf': 'Choose a treat from this machine.',
             retry: 'The purchase could not be saved. Please try again.',
@@ -266,12 +266,15 @@ export class StarlightVending {
     const item = itemRegistry.get(stock.id);
     body.fillStyle(0x334458).fillRoundedRect(x - 129, y - 37, 258, 83, 9);
     body.fillStyle(0xa5c3c7, 0.55).fillRect(x - 123, y + 35, 246, 3);
-    body.fillStyle(0xf7d397).fillRoundedRect(x - 119, y + 11, 42, 25, 6);
+    body.fillStyle(0xf7d397).fillRoundedRect(x - 119, y - 30, 42, 25, 6);
     const icon = this.text(x, y - 10, item.icon ?? '', 32);
     this.drawCoil(body, x, y, 0, 0.53);
-    this.text(x - 98, y + 23, stock.code, 18);
-    this.text(x + 8, y + 23, item.name, 16).setColor('#fff1d7');
-    this.text(x + 102, y + 23, `${stock.tickets} tix`, 14).setColor('#ffdc91');
+    this.text(x - 98, y - 18, stock.code, 18, `vending-code-${stock.code}`);
+    const label = this.text(x, y + 23, item.name, 16, `vending-name-${stock.code}`).setColor(
+      '#fff1d7',
+    );
+    label.setScale(Math.min(1, 236 / label.width));
+    this.text(x + 98, y - 18, `${stock.tickets} tix`, 14).setColor('#ffdc91');
     return { stock, x, y, icon };
   }
 
