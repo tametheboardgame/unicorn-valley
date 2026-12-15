@@ -69,6 +69,12 @@ export class CompactGameCatalogue {
       return false;
     this.hasGameOpen = false;
     this.renderCurrent();
+    // The variant buttons were removed. Leaving focus on the body would let
+    // the scene interpret the next Enter as Play instead of opening details.
+    if (this.view) {
+      const card = CSS.escape(`just-games-card:${this.view.game.id}`);
+      this.content.querySelector<HTMLButtonElement>(`[data-just-games-action="${card}"]`)?.focus();
+    }
     return true;
   }
 

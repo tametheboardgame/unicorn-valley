@@ -245,7 +245,13 @@ test.describe('compact Just Games catalogue', () => {
     const play = menu.getByRole('button', { name: 'Play', exact: true });
     await expect(play).toBeInViewport();
     expect((await play.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(48);
+    await trail.focus();
+    await page.keyboard.press('Escape');
+    await expect(race).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(menu.getByRole('heading', { name: 'Rainbow Run Racing' })).toBeVisible();
     await menu.getByRole('button', { name: '← Games' }).tap();
     await expect(race).toBeVisible();
+    await expect(race).toBeFocused();
   });
 });
