@@ -51,8 +51,9 @@ describe('Moonflower Cottage interior map', () => {
     expect(playerSpawn.x).toBe(exit.position.x);
     expect(exit.position.y - playerSpawn.y).toBeGreaterThan(0);
     expect(exit.position.y - playerSpawn.y).toBeLessThanOrEqual(20);
-    expect(Math.hypot(playerSpawn.x - exit.approach.x, playerSpawn.y - exit.approach.y))
-      .toBeLessThanOrEqual(COTTAGE_EXIT_RADIUS);
+    expect(
+      Math.hypot(playerSpawn.x - exit.approach.x, playerSpawn.y - exit.approach.y),
+    ).toBeLessThanOrEqual(COTTAGE_EXIT_RADIUS);
   });
 
   it('blocks the room edges while leaving the approved lower exit opening clear', () => {
