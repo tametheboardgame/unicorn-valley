@@ -33,8 +33,19 @@ EF1 is technically qualified and released in [#407](https://github.com/tamethebo
 
 ## 2. Smaller improvements and artwork
 
-- [ ] **[EF2.1 · Black coat](EF2.1-BLACK-COAT.md).** Add black to the shared presets. Check eyes, outline, mane and accessories against light and dark scenery.
-- [ ] **EF2.2 · Custom colours.** Keep presets alongside touch-friendly pickers. Verify preview, cancel, save, reload, older saves and the player’s appearance in races.
+- [ ] **[EF2.1 · Initial creator and permanent identity](EF2.1-BLACK-COAT.md).** Replace visible fixed colour presets with custom colour pickers only for body, eyes, mane, tail and marking. Support pure black and retain painted contrast. Preserve legacy preset IDs when loading existing saves. Warn and explicitly confirm that the chosen marking (including its colour or no marking) is permanent on creation.
+- [ ] **EF2.2 · In-world customisation services.** Deliver as one coordinated release with EF2.1; complete the following ordered substeps before removing My Unicorn from the title menu. [Design and acceptance details](EF2.1-BLACK-COAT.md). Preserve the numbering of EF2.3–EF3.4.
+
+### EF2.2 delivery substeps (approved 15 December)
+
+- [ ] **EF2.2a · The Mane Attraction.** Add a hairdresser in Rainbow Meadow, immediately above the Sunbeam Village direction sign in the open grassy area to the left of the windmill (owner screenshot, 15 December). Leave Sunbeam Village itself unchanged. Approve footprint, path and interior before final artwork. Provide coat and eye colour, mane style/colour and tail style/colour.
+- [ ] **EF2.2b · Hornsmith.** Expand the Crystal Grotto (Crystal Cavern) with a crystal artisan's workshop. Owner preference is a dwarf or other non-unicorn craftsperson; dwarf-style character is the initial design direction. Unlock horn services when the existing three-crystal song puzzle is complete, including already-completed saves. Preserve Echo, the pool, all three crystal interactions, the Crystalarium table and safe entrance/exit routes. Review the new layout and NPC visually.
+- [ ] **EF2.2c · Bag accessories.** Keep accessory purchases in the existing Sunbeam Village shop. Equip, remove or swap owned accessories from the Bag outside active races/activities. Preserve existing equipment and ownership; allow renaming from the Bag profile.
+- [ ] **EF2.2d · Menu and identity enforcement.** Remove My Unicorn only once the replacement services are reachable. Use the shared creator renderer and draft state, restrict each service to its permitted fields, and prevent any post-creation marking changes in the underlying save/update path, not just the interface. Preview, confirm, cancel and reload safely.
+- [ ] **EF2.2e · Integrated acceptance.** Verify new and existing saves, correct permanent marking and legacy colour retention, all service restrictions, ownership, puzzle persistence, touch layouts, races and navigation. Agree salon/horn treatment prices against the economy review; do not make an unapproved price or progression change. Qualify the exact release head and obtain owner approval before merging/deploying.
+
+### Remaining EF2 improvements (unchanged)
+
 - [ ] **EF2.3 · Moonflower Glade.** Use Eleanor’s moonflower sketch. Check that the lunar shape reads at normal play size, including against foliage.
 - [ ] **EF2.4 · Shell Cove.** Adapt her shell silhouettes and details. Compare them on sand and in inventory without changing collection behaviour.
 - [ ] **EF2.5 · Shimmer icon.** Adapt her sketch into one reusable icon. Compare the smallest price and balance displays beside tickets. Keep text labels accessible.

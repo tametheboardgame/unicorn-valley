@@ -2,7 +2,7 @@
 
 ## Eleanor’s playtest feedback · 15 December 2026
 
-[Delivery checklist EF1.1 to EF3.4](docs/work-packages/ELEANOR-FEEDBACK.md) from [#393](https://github.com/tametheboardgame/unicorn-valley/issues/393) is the immediate sequence within the existing Valley. EF1 qualified and shipped in #407; [EF2.1 Black coat](docs/work-packages/EF2.1-BLACK-COAT.md) is next. Retain the progression audit and section exit gates below.
+[Delivery checklist EF1.1 to EF3.4](docs/work-packages/ELEANOR-FEEDBACK.md) from [#393](https://github.com/tametheboardgame/unicorn-valley/issues/393) is the immediate sequence within the existing Valley. EF1 qualified and shipped in #407; [EF2.1 / EF2.2 Unicorn customisation services](docs/work-packages/EF2.1-BLACK-COAT.md) is next: custom-only colours, permanent markings, The Mane Attraction in Rainbow Meadow above the Sunbeam Village sign, the Crystal Grotto Hornsmith unlocked by the existing crystal song, Bag accessories and eventual removal of My Unicorn. EF2.3–EF3.4 remain unchanged. Retain the progression audit and section exit gates below.
 
 1. Verify first movement after #405, then fix entrances, vending, the Woods exit and Shimmer naming.
 2. Add black and custom colours, refresh moonflowers, shells and the Shimmer icon, rebalance race payouts and equip the Bag.
