@@ -220,7 +220,8 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
   // Stay on the western boardwalk, clear of Coral's moving interaction at Shell Cove.
   route('Starlight Beach', 'StarlightBeachScene', 660, 1140, 360, 1140, true),
   route('Starlight Arcade', 'StarlightArcadeScene', 1515, 1437, 1160, 1437, false),
-  route('Rainbow Run plaza', 'RainbowRunEntryScene', 1450, 1110, 1800, 1110, true),
+  // At plaza zoom, y=1110 puts the second click on Luma's Talk button after the walk.
+  route('Rainbow Run plaza', 'RainbowRunEntryScene', 1450, 990, 1800, 990, true),
   route('Crystal Cup plaza', 'CrystalCupEntryScene', 900, 840, 550, 840, true),
   route('Woods Cup hub', 'WoodsCupEntryScene', 210, 535, 520, 535, true),
   // Use the clear southern aisle, below the solid Beach records board.
