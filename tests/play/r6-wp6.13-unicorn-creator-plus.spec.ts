@@ -312,6 +312,8 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     await waitForScene(page, 'TitleScene');
     await startScene(page, scene);
     await waitForNamedObject(page, scene, 'world-player-unicorn');
+    const target = salon ? 'mane-attraction' : 'hornsmith';
+    await waitForNamedObject(page, scene, `interaction-direct-zone:interaction:${target}`);
     await setArcadeSpritePosition(
       page,
       scene,
