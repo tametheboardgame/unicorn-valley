@@ -1,3 +1,4 @@
+import { drawHornsmith } from '../world/UnicornServiceArt';
 import type Phaser from 'phaser';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -70,14 +71,15 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     super('CrystalGrottoScene');
   }
 
-  public create(): void {
+  public create(data: { fromHornsmith?: boolean } = {}): void {
     const saveService = getBrowserSaveService();
     this.story = new CrystalGrottoStoryService(saveService, getBrowserQuestEngine());
     this.createEnvironment(this.story.isGrottoGlowing());
+    drawHornsmith(this);
     this.initialiseMicroLocation({
       playerTextureKey: PLAYER_TEXTURE_KEY,
       worldBounds: { x: 70, y: 115, width: GAME_WIDTH - 140, height: GAME_HEIGHT - 185 },
-      playerSpawn: CRYSTAL_GROTTO_MAP.playerSpawn,
+      playerSpawn: data.fromHornsmith ? { x: 155, y: 334 } : CRYSTAL_GROTTO_MAP.playerSpawn,
       colliders: CRYSTAL_GROTTO_MAP.colliders,
     });
     if (this.story.isGrottoOpen()) this.createEcho();
@@ -88,6 +90,18 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
 
   protected getMicroLocationInteractions(): readonly InteractionTarget[] {
     return [
+      {
+        id: 'interaction:hornsmith',
+        label: 'The Hornsmith',
+        actionLabel: 'Visit',
+        actionKind: 'talk',
+        position: { x: 155, y: 255 },
+        approachPosition: { x: 155, y: 334 },
+        directArea: { width: 145, height: 120, offsetY: -44 },
+        interactionRadius: 120,
+        priority: 24,
+        result: { type: 'message', title: 'Hornsmith', message: '' },
+      },
       {
         id: 'interaction:grotto-echo',
         label: 'Echo',
@@ -143,6 +157,14 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   }
 
   protected activateMicroLocationInteraction(id: string): void {
+    if (id === 'interaction:hornsmith') {
+      if (this.story?.hasPlayedSong()) {
+        this.scene.start('UnicornCreatorScene', { service: 'hornsmith' });
+      } else {
+        this.showMicroLocationFeedback('Play all three crystal notes with Echo to wake my tools!');
+      }
+      return;
+    }
     if (id === 'interaction:grotto-echo') {
       const message = this.story?.isStoryComplete()
         ? (getValleyLightsEggClue(getBrowserSaveService().load()) ??

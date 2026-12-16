@@ -319,6 +319,19 @@ export class CreatorPortraitControlsManager {
     if (!this.root.isConnected) {
       (document.querySelector('#game-shell') ?? document.body).append(this.root);
     }
+    const owner = scene as Phaser.Scene & {
+      service?: string;
+      allowsCategory: (id: SectionKey) => boolean;
+    };
+    for (const [key, button] of this.sectionButtons) {
+      button.hidden = !owner.allowsCategory(key);
+    }
+    const nameGroup = this.nameInput.parentElement;
+    if (nameGroup) nameGroup.hidden = Boolean(owner.service);
+    if (!owner.allowsCategory(this.activeSection)) {
+      this.showSection('horn');
+      return;
+    }
     this.refreshPreview(scene);
     if (this.markingPalette) {
       this.markingPalette.hidden = this.choiceSelected(scene, 'marking', 'none');

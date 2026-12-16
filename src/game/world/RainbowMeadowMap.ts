@@ -664,6 +664,7 @@ export const RAINBOW_MEADOW_MAP = {
     },
   ] satisfies readonly MeadowDiscoverySpot[],
   colliders: [
+    { id: 'collision:mane-attraction', x: 350, y: 597, width: 230, height: 106 },
     ...RAINBOW_MEADOW_LAYOUT.natureFeatures.pond.collisionSlices.map((slice) => ({
       id: `collision:rainbow-pond:${slice.id}`,
       x: RAINBOW_MEADOW_LAYOUT.natureFeatures.pond.position.x,

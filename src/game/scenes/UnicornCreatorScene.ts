@@ -16,7 +16,12 @@ import {
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { applyProfileRedesign, hasNamedUnicorn } from '../save/profileRedesign';
 import type { SaveGame } from '../save/saveSchema';
-import { CreatorDraft, type CreatorAppearanceKey } from '../ui/CreatorProgressiveModel';
+import {
+  CreatorDraft,
+  type CreatorAppearanceKey,
+  type CreatorCategoryId,
+  type CreatorService,
+} from '../ui/CreatorProgressiveModel';
 import { LandscapeCreatorProgressiveManager } from '../ui/LandscapeCreatorProgressiveManager';
 import { drawEnamel, ENAMEL_INK } from '../ui/UiEnamel';
 import { createUiActionHitTarget } from '../ui/UiPrimitives';
@@ -61,7 +66,16 @@ export class UnicornCreatorScene extends Phaser.Scene {
     preloadPaintedUnicornArt(this);
   }
 
-  public create(): void {
+  public service?: CreatorService;
+
+  public allowsCategory(id: CreatorCategoryId): boolean {
+    if (this.service === 'salon') return id === 'colours' || id === 'mane' || id === 'tail';
+    if (this.service === 'hornsmith') return id === 'horn';
+    return true;
+  }
+
+  public create(data: { service?: CreatorService } = {}): void {
+    this.service = data.service;
     const saveService = getBrowserSaveService();
     if (saveService.hasUnsupportedSaveVersion()) {
       this.scene.start('TitleScene');
@@ -73,6 +87,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
     this.draft = new CreatorDraft(
       parseUnicornAppearance(this.save.profile.appearance),
       this.editMode,
+      this.service,
     );
 
     this.input.keyboard?.disableGlobalCapture();
@@ -106,8 +121,10 @@ export class UnicornCreatorScene extends Phaser.Scene {
     }
 
     const unicornName = this.save.profile.name ?? DEFAULT_UNICORN_NAME;
+    const title = this.editMode ? `Redesign ${unicornName}` : 'Make Your Unicorn';
+    const shop = this.service === 'salon' ? 'The Mane Attraction' : 'The Hornsmith';
     this.add
-      .text(GAME_WIDTH / 2, 28, this.editMode ? `Redesign ${unicornName}` : 'Make Your Unicorn', {
+      .text(GAME_WIDTH / 2, 28, this.service ? shop : title, {
         color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '43px',
@@ -139,6 +156,23 @@ export class UnicornCreatorScene extends Phaser.Scene {
       .strokeEllipse(325, 375, 370, 325)
       .fillStyle(0x76558d, 0.11)
       .fillEllipse(325, 524, 236, 24);
+    if (this.service === 'salon') {
+      const station = this.add.graphics().setDepth(3).setName('salon-styling-station');
+      station.lineStyle(6, 0xdfab69).strokeRoundedRect(116, 197, 418, 346, 96);
+      station.lineStyle(3, 0xffefc7).strokeRoundedRect(123, 204, 404, 332, 91);
+      station.fillStyle(0x975673).fillRoundedRect(223, 506, 204, 44, 19);
+      station.fillStyle(0xe899b0).fillRoundedRect(229, 504, 192, 23, 11);
+      for (const x of [95, 555]) {
+        station.fillStyle(0x89516e).fillRoundedRect(x - 35, 463, 70, 68, 10);
+        station.fillStyle(0xffcb91).fillRoundedRect(x - 37, 455, 74, 12, 6);
+        for (const side of [-1, 1]) {
+          const cx = x + side * 15;
+          station.fillStyle(0x9c6481).fillRect(cx - 5, 421, 10, 17);
+          station.fillStyle(side < 0 ? 0x5ecac9 : 0xc583dd).fillCircle(cx, 445, 12);
+          station.fillStyle(0xffffff, 0.8).fillCircle(cx - 3, 441, 3);
+        }
+      }
+    }
     this.profileLabel = this.add
       .text(325, 153, unicornName, {
         color: ENAMEL_INK,
@@ -168,8 +202,10 @@ export class UnicornCreatorScene extends Phaser.Scene {
     } else {
       this.preview = this.add.graphics().setDepth(6);
     }
-    this.createNameInput(unicornName);
-    this.createRenameButton();
+    if (!this.service) {
+      this.createNameInput(unicornName);
+      this.createRenameButton();
+    }
 
     if (this.editMode) {
       this.createActionButton(
@@ -486,7 +522,17 @@ export class UnicornCreatorScene extends Phaser.Scene {
     if (!this.editMode) {
       return;
     }
-    this.scene.start('TitleScene');
+    this.leaveCreator();
+  }
+
+  private leaveCreator(): void {
+    if (this.service === 'salon') {
+      this.scene.start('RainbowMeadowScene', { fromSalon: true });
+    } else if (this.service === 'hornsmith') {
+      this.scene.start('CrystalGrottoScene', { fromHornsmith: true });
+    } else {
+      this.scene.start(this.editMode ? 'TitleScene' : 'MoonflowerGladeScene');
+    }
   }
 
   private setStatus(message: string, error = false): void {
@@ -563,7 +609,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
     const service = getBrowserSaveService();
     const nextSave = applyProfileRedesign(
       this.save,
-      this.nameInput?.value ?? '',
+      this.nameInput?.value ?? this.save.profile.name ?? '',
       this.draft.appearance,
     );
     const result = service.saveWithResult(nextSave);
@@ -578,6 +624,6 @@ export class UnicornCreatorScene extends Phaser.Scene {
     }
 
     this.save = result.save;
-    this.scene.start(this.editMode ? 'TitleScene' : 'MoonflowerGladeScene');
+    this.leaveCreator();
   }
 }

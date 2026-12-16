@@ -165,6 +165,14 @@ export class CrystalGrottoStoryService {
     );
   }
 
+  public hasPlayedSong(): boolean {
+    return (
+      this.discoveries.hasDiscovery(CRYSTAL_GROTTO_SONG_DISCOVERY_ID) ||
+      this.isGrottoGlowing() ||
+      this.isStoryComplete()
+    );
+  }
+
   public isGrottoGlowing(): boolean {
     return this.saveService.load()?.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG] === true;
   }

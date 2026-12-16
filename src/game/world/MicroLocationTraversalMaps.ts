@@ -25,6 +25,7 @@ export const CRYSTAL_GROTTO_MAP = {
     { id: 'grotto-bright-crystal', x: 650, y: 245, width: 76, height: 175 },
     { id: 'grotto-bell-crystal', x: 955, y: 390, width: 70, height: 135 },
     { id: 'grotto-pool', x: 640, y: 470, width: 610, height: 120 },
+    { id: 'grotto-hornsmith', x: 155, y: 210, width: 145, height: 124 },
     CRYSTALARIUM_TABLE,
   ],
 } satisfies TraversalMapDefinition;

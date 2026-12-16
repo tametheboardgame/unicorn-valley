@@ -40,12 +40,25 @@ export const CREATOR_CONTROL_DESCRIPTORS: readonly CreatorControlDescriptor[] = 
 ] as const;
 
 /** Unsaved creator state. It is deliberately detached from the loaded SaveGame. */
+export type CreatorService = 'salon' | 'hornsmith';
+
+export function serviceAppearance(
+  original: UnicornAppearance,
+  candidate: UnicornAppearance,
+  service: CreatorService,
+): UnicornAppearance {
+  if (service === 'hornsmith') return { ...original, hornStyle: candidate.hornStyle };
+  const { bodyColour, eyeColour, maneStyle, maneColour, tailStyle, tailColour } = candidate;
+  return { ...original, bodyColour, eyeColour, maneStyle, maneColour, tailStyle, tailColour };
+}
+
 export class CreatorDraft {
   private current: UnicornAppearance;
 
   public constructor(
     private readonly original: UnicornAppearance,
     public readonly editMode: boolean,
+    private readonly service?: CreatorService,
   ) {
     this.current = { ...original };
   }
@@ -63,6 +76,10 @@ export class CreatorDraft {
   }
 
   public replace(appearance: UnicornAppearance): void {
+    if (this.service) {
+      this.current = serviceAppearance(this.original, appearance, this.service);
+      return;
+    }
     const { marking, markingColour } = this.original;
     this.current = this.editMode ? { ...appearance, marking, markingColour } : { ...appearance };
   }

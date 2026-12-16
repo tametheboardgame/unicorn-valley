@@ -28,6 +28,7 @@ import { createUiActionHitTarget } from './UiPrimitives';
 import { UI_COLOURS, UI_FONT } from './uiTheme';
 
 interface CreatorOwner extends Phaser.Scene {
+  allowsCategory(id: CreatorCategoryId): boolean;
   creatorValue(key: keyof UnicornAppearance): string;
   creatorSelect(key: keyof UnicornAppearance, value: string): void;
   creatorAppearance(): UnicornAppearance;
@@ -88,6 +89,7 @@ export class LandscapeCreatorProgressiveManager {
     const host = document.getElementById('game-container');
     this.colourOverlay = host ? new CanvasDomOverlayBridge(scene.game, host) : null;
     this.scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.colourOverlay?.destroy());
+    if (!scene.allowsCategory('colours')) this.active = 'horn';
     this.createCategoryNavigation();
     this.refresh();
   }
@@ -97,7 +99,8 @@ export class LandscapeCreatorProgressiveManager {
   }
 
   private createCategoryNavigation(): void {
-    CREATOR_CATEGORIES.forEach((definition, index) => {
+    const categories = CREATOR_CATEGORIES.filter(({ id }) => this.scene.allowsCategory(id));
+    categories.forEach((definition, index) => {
       // The options panel's inner rectangle is x=650..1230. Keep the complete
       // group centred on x=940 rather than centring its first two columns.
       const x = 752 + (index % 3) * 188;
