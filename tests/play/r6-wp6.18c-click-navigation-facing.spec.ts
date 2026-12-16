@@ -8,7 +8,17 @@ import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { GRAND_FINAL_VENUE_LOCATION_ID } from '../../src/game/world/GrandFinalLocation';
-import { STARLIGHT_BEACH_LOCATION_ID } from '../../src/game/world/StarlightBeachMap';
+import { CRYSTAL_BROOK_MAP } from '../../src/game/world/CrystalBrookMap';
+import { CRYSTAL_CUP_HUB_MAP } from '../../src/game/world/CrystalCupHubMap';
+import { MOONFLOWER_GLADE_MAP } from '../../src/game/world/MoonflowerGladeMap';
+import { RAINBOW_MEADOW_MAP } from '../../src/game/world/RainbowMeadowMap';
+import { RAINBOW_RUN_HUB_MAP } from '../../src/game/world/RainbowRunHubMap';
+import {
+  STARLIGHT_BEACH_LOCATION_ID,
+  STARLIGHT_BEACH_MAP,
+} from '../../src/game/world/StarlightBeachMap';
+import { SUNBEAM_VILLAGE_MAP } from '../../src/game/world/SunbeamVillageMap';
+import { WHISPERING_WOODS_MAP } from '../../src/game/world/WhisperingWoodsMap';
 import { startScene, waitForNamedObject } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
@@ -210,7 +220,8 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
   // Stay on the western boardwalk, clear of Coral's moving interaction at Shell Cove.
   route('Starlight Beach', 'StarlightBeachScene', 660, 1140, 360, 1140, true),
   route('Starlight Arcade', 'StarlightArcadeScene', 1515, 1437, 1160, 1437, false),
-  route('Rainbow Run plaza', 'RainbowRunEntryScene', 1450, 1110, 1800, 1110, true),
+  // At plaza zoom, y=1110 puts the second click on Luma's Talk button after the walk.
+  route('Rainbow Run plaza', 'RainbowRunEntryScene', 1450, 990, 1800, 990, true),
   route('Crystal Cup plaza', 'CrystalCupEntryScene', 900, 840, 550, 840, true),
   route('Woods Cup hub', 'WoodsCupEntryScene', 210, 535, 520, 535, true),
   // Use the clear southern aisle, below the solid Beach records board.
@@ -298,11 +309,24 @@ async function positionPlayer(page: Page, sceneKey: string, point: Point): Promi
     .toBe(true);
 }
 
+// Only scrolling areas use the centred-follow contract. Fixed rooms keep their authored framing.
+const FOLLOW_BOUNDS: Readonly<Record<string, { width: number; height: number }>> = {
+  MoonflowerGladeScene: MOONFLOWER_GLADE_MAP,
+  SunbeamVillageScene: SUNBEAM_VILLAGE_MAP,
+  RainbowMeadowScene: RAINBOW_MEADOW_MAP,
+  CrystalBrookScene: CRYSTAL_BROOK_MAP,
+  WhisperingWoodsScene: WHISPERING_WOODS_MAP,
+  StarlightBeachScene: STARLIGHT_BEACH_MAP,
+  RainbowRunEntryScene: RAINBOW_RUN_HUB_MAP,
+  CrystalCupEntryScene: CRYSTAL_CUP_HUB_MAP,
+};
+
 async function verifyClickGait(
   page: Page,
   sceneKey: string,
   target: Point,
   gait: 'walk' | 'gallop',
+  followBounds?: { width: number; height: number },
 ): Promise<void> {
   const initial = await readMotion(page, sceneKey);
   const idleTexture = initial.textureKey;
@@ -321,19 +345,49 @@ async function verifyClickGait(
   if (gait === 'gallop') await page.keyboard.down('Shift');
   try {
     const observation = await page.evaluateHandle(
-      ({ key, start }) => {
+      ({ key, start, followBounds, width, height }) => {
         const diagnostics = (
           window as Window & {
             __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
           }
         ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        const result = { keys: [] as string[], fastest: 0, distance: 0, frame: 0 };
+        const result = {
+          keys: [] as string[],
+          fastest: 0,
+          distance: 0,
+          frame: 0,
+          outsideViewport: false,
+          maxFollowError: 0,
+        };
         const sample = () => {
           const sprite = diagnostics?.arcadeSpriteMotion(key, 'world-player-unicorn');
           if (sprite) {
             const distance = Math.hypot(sprite.x - start.x, sprite.y - start.y);
             result.distance = Math.max(result.distance, distance);
             result.fastest = Math.max(result.fastest, sprite.speed);
+            const { worldX, worldY, worldWidth, worldHeight } = sprite.camera;
+            const screenX = ((sprite.x - worldX) / worldWidth) * width;
+            const screenY = ((sprite.y - worldY) / worldHeight) * height;
+            if (screenX < 0 || screenX > width || screenY < 0 || screenY > height) {
+              result.outsideViewport = true;
+            }
+            if (followBounds) {
+              const expectedX = Math.max(
+                0,
+                Math.min(followBounds.width - worldWidth, sprite.x - worldWidth / 2),
+              );
+              const expectedY = Math.max(
+                0,
+                Math.min(followBounds.height - worldHeight, sprite.y - worldHeight / 2),
+              );
+              result.maxFollowError = Math.max(
+                result.maxFollowError,
+                Math.hypot(
+                  ((worldX - expectedX) / worldWidth) * width,
+                  ((worldY - expectedY) / worldHeight) * height,
+                ),
+              );
+            }
             if (distance > 4 && !result.keys.includes(sprite.textureKey)) {
               result.keys.push(sprite.textureKey);
             }
@@ -343,7 +397,7 @@ async function verifyClickGait(
         result.frame = requestAnimationFrame(sample);
         return result;
       },
-      { key: sceneKey, start: initial },
+      { key: sceneKey, start: initial, followBounds, width, height },
     );
     try {
       await page.mouse.click(
@@ -365,6 +419,15 @@ async function verifyClickGait(
           { intervals: [100], timeout: 8_000 },
         )
         .toEqual({ frames: ['a', 'b'], travelled: true, speedCorrect: true });
+      const framing = await observation.jsonValue();
+      expect(framing.outsideViewport, 'player remains inside the viewport').toBe(false);
+      if (followBounds) {
+        // 48 logical pixels of deliberate gallop lead, plus one rendered frame of tolerance.
+        expect(
+          framing.maxFollowError,
+          'camera follows the clamped player centre',
+        ).toBeLessThanOrEqual(gait === 'gallop' ? 76 : 28);
+      }
     } finally {
       await observation.evaluate(({ frame }) => cancelAnimationFrame(frame));
       await observation.dispose();
@@ -429,12 +492,15 @@ for (const location of LOCATION_ROUTES) {
     await waitForNamedObject(page, location.scene, 'world-player-unicorn');
     await waitForNamedObject(page, location.scene, 'luma-valley-companion');
     await positionPlayer(page, location.scene, location.from);
-    await verifyClickGait(page, location.scene, location.to, 'walk');
+    const followBounds = location.name.includes('clubhouse')
+      ? undefined
+      : FOLLOW_BOUNDS[location.scene];
+    await verifyClickGait(page, location.scene, location.to, 'walk', followBounds);
 
     if (location.gallop) {
       // Reuse the independently checked ground route, not a potentially interactive return point.
       await positionPlayer(page, location.scene, location.from);
-      await verifyClickGait(page, location.scene, location.to, 'gallop');
+      await verifyClickGait(page, location.scene, location.to, 'gallop', followBounds);
     }
   });
 }

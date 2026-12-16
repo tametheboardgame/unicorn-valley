@@ -65,6 +65,22 @@ describe('profile redesign', () => {
     }).toEqual(beforeAdventure);
   });
 
+  it('locks the first marking and colour even when no marking was chosen', () => {
+    const fresh = createDefaultSave();
+    const named = applyProfileRedesign(fresh, 'Nova', {
+      ...DEFAULT_UNICORN_APPEARANCE,
+      marking: 'none',
+      markingColour: '#000000',
+    });
+    const edited = applyProfileRedesign(named, 'Sky', {
+      ...DEFAULT_UNICORN_APPEARANCE,
+      marking: 'heart',
+      markingColour: '#ffffff',
+    });
+    expect(edited.profile.appearance.marking).toBe('none');
+    expect(edited.profile.appearance.markingColour).toBe('#000000');
+  });
+
   it('uses the same named-profile predicate as the title menu', () => {
     const fresh = createDefaultSave('2026-08-27T08:00:00.000Z');
     expect(hasNamedUnicorn(fresh)).toBe(false);

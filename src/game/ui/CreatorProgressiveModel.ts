@@ -59,11 +59,12 @@ export class CreatorDraft {
   }
 
   public set<Key extends CreatorAppearanceKey>(key: Key, value: UnicornAppearance[Key]): void {
-    this.current = { ...this.current, [key]: value };
+    this.replace({ ...this.current, [key]: value });
   }
 
   public replace(appearance: UnicornAppearance): void {
-    this.current = { ...appearance };
+    const { marking, markingColour } = this.original;
+    this.current = this.editMode ? { ...appearance, marking, markingColour } : { ...appearance };
   }
 
   public randomise(random: () => number = Math.random): void {

@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "EF1-PLAYTEST-FIXES",
-  "workPackagePath": "docs/work-packages/EF1-PLAYTEST-FIXES.md",
-  "branch": "agent/world-ef1",
-  "prNumber": 407,
-  "baseMainSha": "bce758ec59a7e74267af8fa51c65318391e2839c",
-  "updatedOn": "2026-12-15",
-  "note": "EF1 owner accepted corrected cottage arrival and authorised merge/deploy on 2026-12-15. Final exact-head qualification and production smoke remain pending; EF2.1 follows qualified release. Physical tablet performance replay remains a separate engineering acceptance item."
+  "workPackage": "EF2.1",
+  "workPackagePath": "docs/work-packages/EF2.1-BLACK-COAT.md",
+  "branch": "agent/world-ef2-1-black-coat",
+  "prNumber": 409,
+  "baseMainSha": "ad6f1bc5d9de15ec84bcbbd19732c2fe5617fe03",
+  "updatedOn": "2026-12-16",
+  "note": "EF1.8 released at ad6f1bc5. Custom colours and permanent markings in draft. EF2.2 service work and device checks pending."
 }

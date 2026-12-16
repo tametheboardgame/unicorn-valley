@@ -540,6 +540,10 @@ export class UnicornCreatorScene extends Phaser.Scene {
   }
 
   public creatorSelect(key: CreatorAppearanceKey, value: string): void {
+    if (this.editMode && (key === 'marking' || key === 'markingColour')) {
+      this.setStatus('Your marking stays with you throughout your adventure.');
+      return;
+    }
     const next = parseUnicornAppearance({ ...this.draft.appearance, [key]: value });
     this.draft.set(key, next[key]);
     this.redraw();
@@ -551,6 +555,11 @@ export class UnicornCreatorScene extends Phaser.Scene {
       return;
     }
 
+    if (!this.editMode) {
+      const warning =
+        'Your marking is part of what makes your unicorn unique. Choose carefully, because it will stay with you throughout your adventure!';
+      if (!window.confirm(warning)) return;
+    }
     const service = getBrowserSaveService();
     const nextSave = applyProfileRedesign(
       this.save,

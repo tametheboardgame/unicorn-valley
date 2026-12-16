@@ -13,6 +13,7 @@ import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
@@ -94,8 +95,7 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.setBackgroundColor('#a8ddba');
     camera.setBounds(0, 0, map.width, map.height);
-    camera.startFollow(this.player.sprite, true, 0.11, 0.11);
-    camera.setDeadzone(260, 150);
+    followExplorationPlayer(this, this.player.sprite);
 
     if (data.returningFromNook && hasHollowTreeLight(save)) {
       getWorldFeedbackPresenter(this).showGuidance(getHollowTreeReturnClue(save));

@@ -41,12 +41,6 @@ interface CycleDefinition {
   colourKey?: ColourKey;
 }
 
-interface DomColourChoice {
-  definition: ColourDefinition;
-  choiceId: string;
-  button: HTMLButtonElement;
-}
-
 interface DomCycleRow {
   definition: CycleDefinition;
   choices: { id: string; button: HTMLButtonElement; art: HTMLElement }[];
@@ -151,7 +145,6 @@ export class CreatorPortraitControlsManager {
   private readonly nameInput: HTMLInputElement;
   private readonly sectionButtons = new Map<SectionKey, HTMLButtonElement>();
   private readonly sectionPanels = new Map<SectionKey, HTMLElement>();
-  private readonly colourChoices: DomColourChoice[] = [];
   private readonly customColours: { definition: ColourDefinition; input: HTMLInputElement }[] = [];
   private markingPalette?: HTMLFieldSetElement;
   private readonly cycleRows: DomCycleRow[] = [];
@@ -259,26 +252,6 @@ export class CreatorPortraitControlsManager {
     legend.textContent = definition.label;
     row.append(legend);
 
-    const choices = document.createElement('div');
-    choices.className = 'creator-portrait-swatches';
-    for (const choice of definition.choices) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'creator-portrait-swatch';
-      button.dataset.creatorChoice = `${definition.key}:${choice.id}`;
-      button.setAttribute('aria-label', `${definition.label}: ${choice.label}`);
-      button.style.setProperty('--creator-swatch', colourCss(choice.value));
-
-      const dot = document.createElement('span');
-      dot.className = 'creator-portrait-swatch-dot';
-      const text = document.createElement('span');
-      text.textContent = choice.label;
-      button.append(dot, text);
-      button.addEventListener('click', () => this.selectChoice(definition.key, choice.id));
-      choices.append(button);
-      this.colourChoices.push({ definition, choiceId: choice.id, button });
-    }
-    row.append(choices);
     const custom = document.createElement('label');
     custom.className = 'creator-portrait-custom-colour';
     custom.textContent = 'Custom colour';
@@ -364,13 +337,6 @@ export class CreatorPortraitControlsManager {
     const sceneNameInput = this.sceneNameInput();
     if (sceneNameInput && document.activeElement !== this.nameInput) {
       this.nameInput.value = sceneNameInput.value;
-    }
-
-    for (const { definition, choiceId, button } of this.colourChoices) {
-      const selected = this.choiceSelected(scene, definition.key, choiceId);
-      button.setAttribute('aria-pressed', String(selected));
-      button.classList.toggle('is-selected', selected);
-      button.disabled = false;
     }
 
     for (const { definition, input } of this.customColours) {

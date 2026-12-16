@@ -157,7 +157,7 @@ test('Creator Plus exposes richer categories and accepts gameplay-key letters in
   expect(text).toContain('Accessories');
 
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-colours');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-card-bodyColour-peach');
+  await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#ffc099');
   const renameButton = page.locator('.creator-landscape-rename-button');
   await renameButton.focus();
   await page.keyboard.press('Enter');
@@ -166,6 +166,7 @@ test('Creator Plus exposes richer categories and accepts gameplay-key letters in
   await nameInput.fill('Essie Star');
   await expect(nameInput).toHaveValue('Essie Star');
 
+  page.once('dialog', (dialog) => dialog.accept());
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new');
   await waitForScene(page, 'MoonflowerGladeScene');
   const stored = await page.evaluate(
@@ -173,7 +174,7 @@ test('Creator Plus exposes richer categories and accepts gameplay-key letters in
     SAVE_KEY,
   );
   expect(stored.profile.name).toBe('Essie Star');
-  expect(stored.profile.appearance.bodyColour).toBe('peach');
+  expect(stored.profile.appearance.bodyColour).toBe('#ffc099');
 });
 
 test('existing unicorn can save new Creator Plus styles without resetting adventure state', async ({
@@ -187,7 +188,7 @@ test('existing unicorn can save new Creator Plus styles without resetting advent
   await waitForScene(page, 'UnicornCreatorScene');
 
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-colours');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-card-bodyColour-buttercup');
+  await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#ffdc60');
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-mane');
   await tapObject(page, 'UnicornCreatorScene', 'creator-card-maneStyle-braid');
   await tapObject(page, 'UnicornCreatorScene', 'creator-card-maneStyle-braid');
@@ -212,11 +213,11 @@ test('existing unicorn can save new Creator Plus styles without resetting advent
     SAVE_KEY,
   );
   expect(stored.profile.appearance).toMatchObject({
-    bodyColour: 'buttercup',
+    bodyColour: '#ffdc60',
     maneStyle: 'braid',
     tailStyle: 'braid',
     hornStyle: 'crystal',
-    marking: 'sparkles',
+    marking: 'heart',
     accessory: 'crown',
   });
   expect(stored.profile.currentLocationId).toBe('location:moonflower-cottage-interior');
@@ -231,8 +232,9 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
   await tapTitleText(page, 'New Game');
   await waitForScene(page, 'UnicornCreatorScene');
 
+  await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#000000');
   for (const [category, choice] of [
-    ['colours', 'creator-card-bodyColour-black'],
+
     ['mane', 'creator-card-maneStyle-cascade'],
     ['tail', 'creator-card-tailStyle-plume'],
     ['horn', 'creator-card-hornStyle-moon'],
@@ -245,7 +247,8 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-mane');
   await page.locator('[data-creator-custom-colour="maneColour"]').fill('#123456');
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-tail');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-card-tailColour-black');
+  await page.locator('[data-creator-custom-colour="tailColour"]').fill('#000000');
+  page.once('dialog', (dialog) => dialog.accept());
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new');
   await waitForScene(page, 'MoonflowerGladeScene');
   await page.reload();
@@ -258,10 +261,10 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
     SAVE_KEY,
   );
   expect(stored.profile.appearance).toMatchObject({
-    bodyColour: 'black',
+    bodyColour: '#000000',
     maneStyle: 'cascade',
     maneColour: '#123456',
-    tailColour: 'black',
+    tailColour: '#000000',
     tailStyle: 'plume',
     hornStyle: 'moon',
     accessory: 'glasses',

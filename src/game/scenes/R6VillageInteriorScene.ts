@@ -193,7 +193,6 @@ export class VillageInteriorScene extends Phaser.Scene {
       map,
       colliderNamePrefix: `village-interior-collider:${this.interiorId}`,
       onBack: () => this.leaveInterior(),
-      ...(this.interiorId === 'bakery' ? { cameraDeadzone: { width: 220, height: 80 } } : {}),
     });
     this.runtime.create();
     this.renderInteriorOccupant();

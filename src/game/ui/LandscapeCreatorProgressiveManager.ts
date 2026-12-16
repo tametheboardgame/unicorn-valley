@@ -150,7 +150,7 @@ export class LandscapeCreatorProgressiveManager {
   private renderColourGroups(groups: CategoryConfig[]): void {
     // Treat Body and Eye as one balanced group between the tabs and footer.
     groups.forEach((group, index) => {
-      this.renderSwatches(group.key, group.title, group.choices, 350 + index * 120);
+      this.renderColourPicker(group.key, group.title, group.choices, 350 + index * 120);
     });
   }
 
@@ -203,7 +203,7 @@ export class LandscapeCreatorProgressiveManager {
       this.content.push(surface, card, art, label);
     });
     if (group.colours && (component !== 'marking' || base.marking !== 'none')) {
-      this.renderSwatches(group.colours.key, group.colours.title, group.colours.choices, 548);
+      this.renderColourPicker(group.colours.key, group.colours.title, group.colours.choices, 548);
     }
   }
 
@@ -226,7 +226,7 @@ export class LandscapeCreatorProgressiveManager {
     return graphics;
   }
 
-  private renderSwatches(
+  private renderColourPicker(
     key: keyof UnicornAppearance,
     title: string,
     choices: readonly Choice[],
@@ -234,33 +234,6 @@ export class LandscapeCreatorProgressiveManager {
   ): void {
     this.addText(660, y - 31, title, '17px');
     this.renderCustomColour(key, title, choices, y);
-    // The ninth coat swatch fits inside the options panel without shrinking the touch targets.
-    const startX = choices.length > 8 ? 795 : 837;
-    choices.forEach((choice, index) => {
-      const x = startX + index * 51;
-      const selected = this.scene.creatorValue(key) === choice.id;
-      const swatch = this.scene.add
-        .circle(x, y, 24, choice.value ?? 0x9b65b5, 1)
-        .setName(`creator-card-${String(key)}-${choice.id}`)
-        .setStrokeStyle(selected ? 6 : 3, selected ? 0xffdc8b : 0xe4cfee, 1)
-        .setInteractive({ useHandCursor: true })
-        .setDepth(33);
-      swatch.on('pointerdown', () => {
-        this.scene.creatorSelect(key, choice.id);
-      });
-      this.content.push(swatch);
-      if (selected) {
-        const check = this.scene.add.graphics().setDepth(34);
-        check.fillStyle(0xffe4a8).fillCircle(x + 17, y + 17, 9);
-        check.lineStyle(2, 0x432b58).beginPath();
-        check
-          .moveTo(x + 13, y + 17)
-          .lineTo(x + 16, y + 20)
-          .lineTo(x + 21, y + 14)
-          .strokePath();
-        this.content.push(check);
-      }
-    });
   }
 
   private renderCustomColour(
@@ -287,10 +260,10 @@ export class LandscapeCreatorProgressiveManager {
     input.addEventListener('change', () => this.scene.creatorSelect(key, input.value));
     this.colourDisposers.push(
       this.colourOverlay.register(input, () => ({
-        x: 660,
+        x: 824,
         y: y - 14,
-        width: 108,
-        height: 43,
+        width: 260,
+        height: 50,
         minCssWidth: 44,
         minCssHeight: 40,
       })),
