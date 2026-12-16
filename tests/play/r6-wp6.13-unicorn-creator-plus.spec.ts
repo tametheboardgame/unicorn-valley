@@ -234,7 +234,6 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
 
   await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#000000');
   for (const [category, choice] of [
-
     ['mane', 'creator-card-maneStyle-cascade'],
     ['tail', 'creator-card-tailStyle-plume'],
     ['horn', 'creator-card-hornStyle-moon'],
