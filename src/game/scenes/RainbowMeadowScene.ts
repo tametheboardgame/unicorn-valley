@@ -1,3 +1,4 @@
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { drawSalon } from '../world/UnicornServiceArt';
 import Phaser from 'phaser';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
@@ -70,22 +71,6 @@ function createMeadowInteractions(scene: Phaser.Scene): readonly InteractionTarg
   const presenceService = new CoreNpcPresenceService(getBrowserSaveService());
 
   return [
-    {
-      id: 'interaction:mane-attraction',
-      label: 'The Mane Attraction',
-      actionLabel: 'Style',
-      actionKind: 'enter',
-      position: { x: 350, y: 640 },
-      approachPosition: { x: 350, y: 722 },
-      directArea: { width: 220, height: 160, offsetY: -70 },
-      interactionRadius: 125,
-      priority: 24,
-      result: {
-        type: 'scene-transition',
-        sceneKey: 'UnicornCreatorScene',
-        payload: { service: 'salon' },
-      },
-    },
     {
       id: 'interaction:meadow-village-gate',
       label: 'Sunbeam Village',
@@ -191,6 +176,25 @@ export class RainbowMeadowScene extends Phaser.Scene {
     this.boundaryTransitionStarted = false;
     this.meadowInteractions = createMeadowInteractions(this);
     this.createEnvironment();
+    const registry = getSceneInteractionRegistry(this);
+    registry.replaceOwnerTargets('salon', [
+      {
+        id: 'interaction:mane-attraction',
+        label: 'The Mane Attraction',
+        actionLabel: 'Style',
+        actionKind: 'enter',
+        position: { x: 350, y: 640 },
+        approachPosition: { x: 350, y: 722 },
+        directArea: { width: 220, height: 160, offsetY: -70 },
+        interactionRadius: 125,
+        priority: 24,
+        result: {
+          type: 'scene-transition',
+          sceneKey: 'UnicornCreatorScene',
+          payload: { service: 'salon' },
+        },
+      },
+    ]);
     this.ensureCollisionTexture();
 
     const saveService = getBrowserSaveService();
@@ -249,6 +253,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
     }
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      registry.clearOwner('salon');
       this.feedbackTimer?.destroy();
       this.feedbackTimer = null;
       this.touchMovementPad?.destroy();
