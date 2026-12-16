@@ -10,6 +10,7 @@ import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
@@ -140,8 +141,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
 
     this.cameras.main.setBackgroundColor('#9edfe6');
     this.cameras.main.setBounds(0, 0, map.width, map.height);
-    this.cameras.main.startFollow(this.player.sprite, true, 0.11, 0.11);
-    this.cameras.main.setDeadzone(260, 150);
+    followExplorationPlayer(this, this.player.sprite);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.touchMovementPad?.destroy();

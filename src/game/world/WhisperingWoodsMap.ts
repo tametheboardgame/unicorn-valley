@@ -19,7 +19,8 @@ export const WOODS_BEACH_PASSAGE = {
 export const WOODS_CUP_DOOR = {
   position: { x: 1180, y: 470 },
   returnPoint: { x: 1180, y: 525 },
-  signHeight: 177,
+  // A centred camera keeps the door sign just below the HUD at the approach.
+  signHeight: 171,
 } as const;
 
 export const WOODS_CUP_PATH = {

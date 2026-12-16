@@ -8,6 +8,7 @@ import {
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import { PlayerEntity } from '../player/PlayerEntity';
+import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
@@ -21,7 +22,6 @@ export interface WalkableInteriorRuntimeOptions {
   colliderNamePrefix: string;
   onBack: () => void;
   playerDisplaySize?: { width: number; height: number };
-  cameraDeadzone?: { width: number; height: number };
 }
 
 export class WalkableInteriorRuntime {
@@ -80,10 +80,8 @@ export class WalkableInteriorRuntime {
     }
 
     const camera = this.scene.cameras.main;
-    const deadzone = this.options.cameraDeadzone ?? { width: 250, height: 145 };
     camera.setBounds(0, 0, map.width, map.height);
-    camera.startFollow(this.player.sprite, true, 0.11, 0.11);
-    camera.setDeadzone(deadzone.width, deadzone.height);
+    followExplorationPlayer(this.scene, this.player.sprite);
   }
 
   public refreshPlayerAppearance(): void {

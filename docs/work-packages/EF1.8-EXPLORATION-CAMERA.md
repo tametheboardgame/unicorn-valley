@@ -1,14 +1,14 @@
 ---
 id: EF1.8
 title: Exploration camera follow and visible player
-status: approved
+status: in_progress
 autonomy: amber
 depends_on: [EF1-PLAYTEST-FIXES]
 parallel_safe: false
 human_gate: playtest
 mini_game_platform_impact: none
 test_impact_stage: reviewed
-test_impact_scope: Documentation-only owner-reported camera defect and planned exploration regression coverage
+test_impact_scope: Shared exploration follow, bounded gallop lead and viewport regression coverage
 ---
 
 # EF1.8 · Exploration camera follow
@@ -26,3 +26,15 @@ Reported by David on 15 December 2026: during exploration it is possible for the
 ## Planning review boundary
 
 This integration commit records the approved reported defect and planned coverage only. Implementation PR must independently assess the actual source/test diff and finalise the test-impact review, including any shared camera owner and affected scene contracts. No release acceptance is implied.
+
+## Implementation and owner acceptance
+
+World PR [#410](https://github.com/tametheboardgame/unicorn-valley/pull/410). The previous preview `52a1486` was accepted by David on 15 December: “ok this is looking good! I can't outrun the camera which is great”. Formatting-only `54560e4` retains the same gameplay. Static checks and production build passed on that head; targeted browser validation was running when acceptance was recorded. This is owner acceptance of the camera behaviour, not full device coverage or production release authority. Source inspection found several large dead zones, slow follow and approach offsets; no independent reproduction of the original defect is claimed. Implementation uses immediate bounded Phaser follow and a 48 logical-pixel maximum smoothed gallop lead, leaves movement/physics and fixed-room/race framing unchanged, and lowers the Woods Cup sign six pixels. Added pure policy tests and viewport-relative assertions to existing click-navigation routes.
+
+## Final review, 16 December 2026
+
+The implementation follows the plan merged in #408. David authorised merge and deployment subject to successful checks. Reviewed scene bounds, zoom, shutdown cleanup, gait input, fixed rooms, race framing and the existing Woods sign contract. No changes to saves or movement rules.
+
+The [failed trace](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49608434150/job/152785987184) showed the second Rainbow Run click opening Luma's dialogue. Moving both 350-unit routes from y=1110 to y=990 clears the Talk control. All gait, arrival, visibility and follow assertions remain. [Targeted CI on ba3733e](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49784413017) passed all 31 browser checks, static checks and build.
+
+Require full CI and immutable preview smoke on the reviewed commit before merging. Verify the resulting main commit and production smoke before resuming #409. Physical tablet replay and sustained low-frame-rate play remain outstanding. The 30/60 Hz unit comparison covers the camera policy only.
