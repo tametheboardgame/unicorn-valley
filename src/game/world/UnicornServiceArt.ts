@@ -14,7 +14,9 @@ export function drawSalon(scene: Phaser.Scene, depth: number): void {
   for (const x of [-72, 72]) {
     g.fillStyle(0x6e426f).fillRoundedRect(x - 25, -75, 50, 52, 15);
     g.fillStyle(0xa2e6ed).fillRoundedRect(x - 21, -71, 42, 43, 12);
-    g.fillStyle(0xfff6d4).fillRect(x - 2, -71, 4, 44).fillRect(x - 21, -53, 42, 4);
+    g.fillStyle(0xfff6d4)
+      .fillRect(x - 2, -71, 4, 44)
+      .fillRect(x - 21, -53, 42, 4);
     g.fillStyle(0x6da976).fillEllipse(x, -21, 62, 17);
     for (const dx of [-17, 0, 17]) g.fillStyle(0xed79a7).fillCircle(x + dx, -23, 7);
   }
