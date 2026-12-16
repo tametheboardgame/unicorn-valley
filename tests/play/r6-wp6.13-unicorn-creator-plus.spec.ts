@@ -1,3 +1,8 @@
+import {
+  setArcadeSpritePosition,
+  startScene,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
 import { expect, test, type Page } from '@playwright/test';
 
 const SAVE_KEY = 'unicorn-valley.save';
@@ -85,7 +90,7 @@ async function tapTitleText(page: Page, text: string): Promise<void> {
   );
 }
 
-async function seedSave(page: Page): Promise<void> {
+async function seedSave(page: Page, glowing = false): Promise<void> {
   const timestamp = '2026-08-27T14:00:00.000Z';
   const save = {
     schemaVersion: 2,
@@ -116,7 +121,7 @@ async function seedSave(page: Page): Promise<void> {
     relationships: { byCharacterId: {} },
     quests: { byQuestId: {} },
     world: {
-      flags: {},
+      flags: glowing ? { 'flag:r6-crystal-grotto-glowing': true } : {},
       discoveredZoneIds: [],
       changedObjectIds: [],
       uniqueDiscoveryIds: [],
@@ -297,3 +302,48 @@ test('Reset changes appearance only and Back preserves the saved profile', async
   expect(stored.profile.name).toBe('Starlight');
   expect(stored.profile.appearance.maneStyle).toBe('fluffy');
 });
+
+for (const shop of ['salon', 'hornsmith'] as const) {
+  test(`the ${shop} only saves its own styles and returns to the world`, async ({ page }) => {
+    const salon = shop === 'salon';
+    const scene = salon ? 'RainbowMeadowScene' : 'CrystalGrottoScene';
+    await seedSave(page, !salon);
+    await page.goto('/?diagnostics=1');
+    await waitForScene(page, 'TitleScene');
+    await startScene(page, scene);
+    await waitForNamedObject(page, scene, 'world-player-unicorn');
+    await setArcadeSpritePosition(
+      page,
+      scene,
+      'world-player-unicorn',
+      salon ? 350 : 155,
+      salon ? 722 : 334,
+    );
+    await page.keyboard.press('e', { delay: 350 });
+    await waitForScene(page, 'UnicornCreatorScene');
+    const creator = (await getSnapshot(page)).scenes.find((s) => s.key === 'UnicornCreatorScene');
+    const tabs = creator?.objects
+      .filter((o) => o.interactive && o.visible && o.name.startsWith('creator-category-'))
+      .map((o) => o.name.slice('creator-category-'.length))
+      .sort();
+    expect(tabs).toEqual(salon ? ['colours', 'mane', 'tail'] : ['horn']);
+    if (salon) {
+      await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#102030');
+    } else {
+      await tapObject(page, 'UnicornCreatorScene', 'creator-card-hornStyle-moon');
+    }
+    await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
+    await waitForScene(page, scene);
+    const profile = await page.evaluate(
+      (key) => JSON.parse(window.localStorage.getItem(key) ?? '{}').profile,
+      SAVE_KEY,
+    );
+    expect(profile.name).toBe('Starlight');
+    expect(profile.appearance).toMatchObject({
+      bodyColour: salon ? '#102030' : 'mint',
+      hornStyle: salon ? 'spiral' : 'moon',
+      marking: 'heart',
+      accessory: 'bow',
+    });
+  });
+}
