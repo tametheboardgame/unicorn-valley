@@ -13,6 +13,8 @@ test_impact_scope: Documentation only, sequencing and acceptance evidence for #3
 
 # Eleanor’s playtest roadmap
 
+[Approved art, 18 sprites and bloom preview](../art/eleanor/README.md) for EF2.3–EF2.5 and EF3.2. Staged for later implementation. Keep the existing delivery order.
+
 Approved order · 15 December 2026 · [Original observations #393](https://github.com/tametheboardgame/unicorn-valley/issues/393) · [Engineering release #405](https://github.com/tametheboardgame/unicorn-valley/pull/405)
 
 Start with a saved unicorn and a new player on the released build. Work down the list in order. A tick means the result has been checked and linked to evidence. A report still needs reproduction. Keep a before/after capture for artwork and record device, orientation, save state and route for defects. If a sketch is missing, leave that item open and continue independent work in order.

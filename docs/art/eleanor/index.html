@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moonflower Glade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff8ec;background:#11132a;font:16px system-ui;text-align:center}main{max-width:1040px;margin:auto;padding:26px 12px}small{letter-spacing:3px;color:#ffd78f;font-weight:700}h1{font: bold clamp(32px,6vw,58px) Georgia;margin:9px}p{color:#d8ceef;margin:8px 0 19px}canvas{display:block;width:100%;border-radius:24px;background:radial-gradient(ellipse at 50% 100%,#27655f,transparent 75%),linear-gradient(#29245b,#3c4970 38%,#193e4c 39%,#142c3a);border:1px solid #787292}nav{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:16px 0}button{border:1px solid #8f80bd;color:white;background:#322956;font:inherit;border-radius:22px;padding:9px 17px;cursor:pointer}button[aria-pressed=true]{background:#ffd591;color:#302047}input{accent-color:#ffd591;width:min(340px,70vw)}output{font-variant-numeric:tabular-nums}section{background:#272743;border-radius:22px;padding:14px}img{width:15%;max-width:115px}h2{font: bold 23px Georgia;margin:3px 0 10px}
+</style><main><small>UNICORN VALLEY</small><h1>Moonflower Glade</h1><p>Designed by Eleanor</p>
+<canvas width="1600" height="740" aria-label="Moonflowers opening in a wave from left to right"></canvas>
+<nav><button id="pause">Pause</button><button id="rate" aria-pressed="true">6× speed</button><input type="range" min="0" max="90" step=".1" aria-label="Cycle time"><output></output></nav>
+<p>Full moon → Crescent petals → Moon cup → Full moon</p>
+<section><h2>Shell Cove, Shimmers &amp; friends</h2><div></div></section></main>
+<script>
+</script><script src="bloom.js"></script><script>
+const png=Object.fromEntries("bunny-idle bunny-jump frost-A frost-B frost-C lilac-A lilac-B lilac-C mint-idle mint-jump pouch rose-A rose-B rose-C shell shimmer worm-idle worm-jump".split(" ").map(k=>[k,"sprites/"+k+".png"]));
+const images={}, q=s=>document.querySelector(s);
+for(const key in png){const im=new Image;im.src=png[key];images[key]=im}
+const ctx=q('canvas').getContext('2d'), bar=q('input');
+let t=28,fast=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,last=0;
+const plants=[];
+for(let i=0;i<19;i++){
+ const row=i<10?0:1,j=row?i-10:i;
+ const x=83+j*159+row*77+11*Math.sin(i*41);
+ plants.push({x,y:(row?676:437)+24*Math.sin(i*7.6),size:(row?247:198)+18*Math.cos(i*77),v:['lilac','rose','frost'][[0,2,1,0,1,2,2,0,1,0,1,0,2,1,2,0,1,2,0][i]],i});
+}
+function oval(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,7);ctx.fill()}
+function paint(){
+ ctx.clearRect(0,0,1600,740);
+ for(let i=0;i<120;i++)oval(i*739%1600,i*i*23%240,1+i%3,1+i%3,'#fff0ac98');
+ for(let i=0;i<30;i++)oval(i*57,288,102,40+50*(1+Math.cos(i*5)),'#203a50');
+ for(let i=0;i<480;i++)oval(i*379%1600,345+i*43%399,2+i%7,2,i%6?'#96ebbe35':'#fdd28090');
+ for(const {x,y,size,v,i} of plants){
+ const {from,to,blend}=bloom(t,(x-83)/1431,i);
+ oval(x,y,78,14,'#07193377');
+ ctx.save();ctx.translate(x,y);ctx.scale(i%4===1?-1:1,1);
+ for(const [s,a] of [[from,1-blend],[to,blend]])if(a){ctx.globalAlpha=a;ctx.drawImage(images[v+'-'+s],-size/2,-size*.98,size,size)}
+ ctx.restore()}
+ bar.value=t;q('output').value=Math.floor(t)+' / 90 s';
+ for(const k of ['bunny','mint','worm']){let im=q('#'+k),pose=(t+k.length*3)%12<2?'jump':'idle';if(im.dataset.pose!==pose){im.src=png[k+'-'+pose];im.dataset.pose=pose}}
+}
+function frame(now){if(!paused)t=(t+(now-last)/1000*(fast?6:1))%90;last=now;paint();if(!paused)requestAnimationFrame(frame)}
+function toggle(){paused=!paused;q('#pause').textContent=paused?'Play':'Pause';if(!paused){last=performance.now();requestAnimationFrame(frame)}}
+q('#pause').onclick=toggle;q('#rate').onclick=()=>{fast=!fast;q('#rate').setAttribute('aria-pressed',fast)};
+bar.oninput=()=>{if(!paused)toggle();t=+bar.value;paint()};
+for(const k of ['shell','shimmer','pouch','mint','worm','bunny']){const im=new Image;im.id=k;im.alt=k;im.src=png[k]||png[k+'-idle'];q('div').append(im)}
+Promise.all(Object.values(images).map(i=>i.decode())).then(()=>{q('#pause').textContent=paused?'Play':'Pause';last=performance.now();frame(last)})
+</script></html>
