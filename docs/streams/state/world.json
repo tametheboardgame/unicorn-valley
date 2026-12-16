@@ -7,6 +7,6 @@
   "branch": "agent/world-ef1-8-exploration-camera",
   "prNumber": 410,
   "baseMainSha": "73cca16e03844a3486c3a47ac2b92112ddfce27b",
-  "updatedOn": "2026-12-15",
-  "note": "Owner accepted camera preview 52a1486; static/build passed on formatting-only 54560e4. Targeted and final full checks remain. EF2 draft #409 paused until EF1.8 release."
+  "updatedOn": "2026-12-16",
+  "note": "David accepted the camera preview 52a1486. All 31 targeted browser checks passed on ba3733e. Code, documentation and test impact reviewed. Verify full CI and immutable smoke before merge, then confirm production and refresh EF2 #409. Physical tablet replay remains open."
 }
