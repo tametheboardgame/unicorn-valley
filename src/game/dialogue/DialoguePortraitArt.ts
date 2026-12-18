@@ -4,7 +4,8 @@ import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 const HEAD_TEXTURE_PREFIX = 'dialogue-head:';
 const HEAD_TEXTURE_SIZE = 192;
 
-const LEGACY_HEAD_BOUNDS = {
+const HEAD_BOUNDS = {
+  hornsmith: { x: 20, y: 0, size: 164 },
   resident: { x: 102, y: 8, size: 91 },
   core: { x: 79, y: -4, size: 92 },
   pip: { x: 36, y: -4, size: 110 },
@@ -14,14 +15,14 @@ const LEGACY_HEAD_BOUNDS = {
 export function fitDialoguePortrait(
   sprite: Phaser.GameObjects.Sprite,
   frame: Phaser.GameObjects.Arc,
-  kind: keyof typeof LEGACY_HEAD_BOUNDS,
+  kind: keyof typeof HEAD_BOUNDS,
 ): void {
   const { scene, texture } = sprite;
   if (!texture.key.startsWith(HEAD_TEXTURE_PREFIX)) {
     const key = HEAD_TEXTURE_PREFIX + texture.key;
     const source = texture.getSourceImage();
     const painted = getPaintedUnicornArt(scene);
-    const bounds = painted?.getPaintedUnicornHeadBounds(texture) ?? LEGACY_HEAD_BOUNDS[kind];
+    const bounds = painted?.getPaintedUnicornHeadBounds(texture) ?? HEAD_BOUNDS[kind];
     if (scene.textures.exists(key) || createHeadTexture(scene, key, source, bounds)) {
       sprite.setTexture(key);
     }

@@ -1,3 +1,5 @@
+import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
+import { drawSalon } from '../world/UnicornServiceArt';
 import Phaser from 'phaser';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import type { DiscoveryId } from '../../content/contentTypes';
@@ -170,10 +172,31 @@ export class RainbowMeadowScene extends Phaser.Scene {
     preloadPaintedUnicornArt(this);
   }
 
-  public create(): void {
+  public create(data: { fromSalon?: boolean } = {}): void {
+    // A later visit from another district must use its own arrival point.
+    if (data.fromSalon) this.sys.settings.data = {};
     this.boundaryTransitionStarted = false;
     this.meadowInteractions = createMeadowInteractions(this);
     this.createEnvironment();
+    const registry = getSceneInteractionRegistry(this);
+    registry.replaceOwnerTargets('salon', [
+      {
+        id: 'interaction:mane-attraction',
+        label: 'The Mane Attraction',
+        actionLabel: 'Enter',
+        actionKind: 'enter',
+        position: { x: 425, y: 576 },
+        approachPosition: { x: 425, y: 669 },
+        directArea: { width: 220, height: 160, offsetY: -70 },
+        interactionRadius: 125,
+        priority: 24,
+        result: {
+          type: 'scene-transition',
+          sceneKey: 'VillageInteriorScene',
+          payload: { service: 'salon' },
+        },
+      },
+    ]);
     this.ensureCollisionTexture();
 
     const saveService = getBrowserSaveService();
@@ -198,8 +221,8 @@ export class RainbowMeadowScene extends Phaser.Scene {
     this.collisionGroup = this.createCollisionMap();
     this.player = new PlayerEntity(
       this,
-      map.playerSpawn.x,
-      map.playerSpawn.y,
+      data.fromSalon ? 425 : map.playerSpawn.x,
+      data.fromSalon ? 669 : map.playerSpawn.y,
       SAVED_PLAYER_TEXTURE_KEY,
       map,
     );
@@ -232,6 +255,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
     }
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      registry.clearOwner('salon');
       this.feedbackTimer?.destroy();
       this.feedbackTimer = null;
       this.touchMovementPad?.destroy();
@@ -494,6 +518,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
     createRainbowMeadowTraversalPresentation(this);
     this.createPond();
     this.createGroves();
+    drawSalon(this, worldDepthForY(585, 0.15));
     this.createSunbeamVillageSign();
     this.createRainbowRunHubGateway();
     createRainbowDiscMeadowPresentation(this);

@@ -4,7 +4,7 @@ import {
   isPointBlocked,
   isPointInsideWalkableBounds,
 } from './MapTraversal';
-import { RAINBOW_MEADOW_MAP } from './RainbowMeadowMap';
+import { RAINBOW_MEADOW_LAYOUT, RAINBOW_MEADOW_MAP } from './RainbowMeadowMap';
 
 const PLAYER_CLEARANCE = 42;
 
@@ -41,6 +41,19 @@ describe('Rainbow Meadow map', () => {
     ];
 
     expect(findUnreachableTargets(RAINBOW_MEADOW_MAP, targets)).toEqual([]);
+  });
+
+  it('connects the salon to the shared road with a clear approach', () => {
+    const paths = RAINBOW_MEADOW_LAYOUT.structuralPaths;
+    const spur = paths.find((path) => path.id === 'mane-attraction-spur');
+    const road = paths.find((path) => path.id === 'main-route');
+    if (!spur || !road) throw new Error('Missing salon path or main road');
+    const junction = spur.points[0];
+    expect(road.points).toContainEqual(junction);
+    expect(spur.points).toContainEqual({ x: 425, y: 669 });
+    for (const point of spur.points) {
+      expect(isPointBlocked(point, RAINBOW_MEADOW_MAP.colliders, PLAYER_CLEARANCE)).toBe(false);
+    }
   });
 
   it('does not add collision for Crystal Brook water', () => {

@@ -286,7 +286,11 @@ test('landscape Creator progressively reveals one approved category at a time', 
   await startScene(page, 'UnicornCreatorScene');
 
   await waitForObject(page, 'UnicornCreatorScene', 'creator-category-colours');
-  await waitForObject(page, 'UnicornCreatorScene', 'creator-card-bodyColour-cream');
+  const coat = page.locator('[data-creator-custom-colour="bodyColour"]');
+  const eyes = page.locator('[data-creator-custom-colour="eyeColour"]');
+  await expect(coat).toBeVisible();
+  await expect(eyes).toBeVisible();
+  await coat.fill('#ffeecc');
   await waitForObject(page, 'UnicornCreatorScene', 'creator-action-back');
   await expect(page.locator('.unicorn-name-input')).toBeHidden();
   await page.locator('.creator-landscape-rename-button').focus();
@@ -297,6 +301,9 @@ test('landscape Creator progressively reveals one approved category at a time', 
 
   await clickNamedObject(page, 'UnicornCreatorScene', 'creator-category-mane');
   await waitForObject(page, 'UnicornCreatorScene', 'creator-card-maneStyle-soft');
+  await expect(coat).toBeHidden();
+  await expect(eyes).toBeHidden();
+  await expect(page.locator('[data-creator-custom-colour="maneColour"]')).toBeVisible();
   await expectCardArtworkContained(page, 'maneStyle', [
     'soft',
     'fluffy',
@@ -357,7 +364,9 @@ test('landscape Creator progressively reveals one approved category at a time', 
   expect(await objectVisible(page, 'UnicornCreatorScene', 'creator-marking-next')).toBe(false);
 
   await clickNamedObject(page, 'UnicornCreatorScene', 'creator-category-colours');
-  await waitForObject(page, 'UnicornCreatorScene', 'creator-card-bodyColour-cream');
+  await expect(coat).toBeVisible();
+  await expect(coat).toHaveValue('#ffeecc');
+  await expect(eyes).toBeVisible();
   expect(await objectVisible(page, 'UnicornCreatorScene', 'creator-card-accessory-none')).toBe(
     false,
   );

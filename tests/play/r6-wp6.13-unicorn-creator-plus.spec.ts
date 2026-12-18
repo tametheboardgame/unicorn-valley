@@ -1,3 +1,15 @@
+import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
+import {
+  CRYSTAL_GROTTO_MAP,
+  GROTTO_ECHO,
+  GROTTO_WORKSHOP,
+} from '../../src/game/world/MicroLocationTraversalMaps';
+import {
+  setArcadeSpritePosition,
+  startScene,
+  waitForNamedObject,
+  waitForReadySceneSnapshot,
+} from '../support/browserDiagnostics';
 import { expect, test, type Page } from '@playwright/test';
 
 const SAVE_KEY = 'unicorn-valley.save';
@@ -85,7 +97,7 @@ async function tapTitleText(page: Page, text: string): Promise<void> {
   );
 }
 
-async function seedSave(page: Page): Promise<void> {
+async function seedSave(page: Page, glowing = false): Promise<void> {
   const timestamp = '2026-08-27T14:00:00.000Z';
   const save = {
     schemaVersion: 2,
@@ -108,7 +120,7 @@ async function seedSave(page: Page): Promise<void> {
       unlockedAbilityIds: ['ability:rainbow-jump'],
     },
     inventory: {
-      itemQuantities: { 'currency:shimmer': 42 },
+      itemQuantities: { 'currency:shimmer': 42, 'item:rainbow-run-sparkle': 12 },
       ownedCosmeticIds: [],
       ownedDecorationIds: [],
       specialItemIds: [],
@@ -116,7 +128,7 @@ async function seedSave(page: Page): Promise<void> {
     relationships: { byCharacterId: {} },
     quests: { byQuestId: {} },
     world: {
-      flags: {},
+      flags: glowing ? { 'flag:r6-crystal-grotto-glowing': true } : {},
       discoveredZoneIds: [],
       changedObjectIds: [],
       uniqueDiscoveryIds: [],
@@ -157,7 +169,7 @@ test('Creator Plus exposes richer categories and accepts gameplay-key letters in
   expect(text).toContain('Accessories');
 
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-colours');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-card-bodyColour-peach');
+  await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#ffc099');
   const renameButton = page.locator('.creator-landscape-rename-button');
   await renameButton.focus();
   await page.keyboard.press('Enter');
@@ -166,6 +178,7 @@ test('Creator Plus exposes richer categories and accepts gameplay-key letters in
   await nameInput.fill('Essie Star');
   await expect(nameInput).toHaveValue('Essie Star');
 
+  page.once('dialog', (dialog) => dialog.accept());
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new');
   await waitForScene(page, 'MoonflowerGladeScene');
   const stored = await page.evaluate(
@@ -173,7 +186,7 @@ test('Creator Plus exposes richer categories and accepts gameplay-key letters in
     SAVE_KEY,
   );
   expect(stored.profile.name).toBe('Essie Star');
-  expect(stored.profile.appearance.bodyColour).toBe('peach');
+  expect(stored.profile.appearance.bodyColour).toBe('#ffc099');
 });
 
 test('existing unicorn can save new Creator Plus styles without resetting adventure state', async ({
@@ -187,7 +200,7 @@ test('existing unicorn can save new Creator Plus styles without resetting advent
   await waitForScene(page, 'UnicornCreatorScene');
 
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-colours');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-card-bodyColour-buttercup');
+  await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#ffdc60');
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-mane');
   await tapObject(page, 'UnicornCreatorScene', 'creator-card-maneStyle-braid');
   await tapObject(page, 'UnicornCreatorScene', 'creator-card-maneStyle-braid');
@@ -212,11 +225,11 @@ test('existing unicorn can save new Creator Plus styles without resetting advent
     SAVE_KEY,
   );
   expect(stored.profile.appearance).toMatchObject({
-    bodyColour: 'buttercup',
+    bodyColour: '#ffdc60',
     maneStyle: 'braid',
     tailStyle: 'braid',
     hornStyle: 'crystal',
-    marking: 'sparkles',
+    marking: 'heart',
     accessory: 'crown',
   });
   expect(stored.profile.currentLocationId).toBe('location:moonflower-cottage-interior');
@@ -231,6 +244,7 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
   await tapTitleText(page, 'New Game');
   await waitForScene(page, 'UnicornCreatorScene');
 
+  await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#000000');
   for (const [category, choice] of [
     ['mane', 'creator-card-maneStyle-cascade'],
     ['tail', 'creator-card-tailStyle-plume'],
@@ -241,6 +255,11 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
     await tapObject(page, 'UnicornCreatorScene', choice);
   }
 
+  await tapObject(page, 'UnicornCreatorScene', 'creator-category-mane');
+  await page.locator('[data-creator-custom-colour="maneColour"]').fill('#123456');
+  await tapObject(page, 'UnicornCreatorScene', 'creator-category-tail');
+  await page.locator('[data-creator-custom-colour="tailColour"]').fill('#000000');
+  page.once('dialog', (dialog) => dialog.accept());
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new');
   await waitForScene(page, 'MoonflowerGladeScene');
   await page.reload();
@@ -253,7 +272,10 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
     SAVE_KEY,
   );
   expect(stored.profile.appearance).toMatchObject({
+    bodyColour: '#000000',
     maneStyle: 'cascade',
+    maneColour: '#123456',
+    tailColour: '#000000',
     tailStyle: 'plume',
     hornStyle: 'moon',
     accessory: 'glasses',
@@ -287,3 +309,168 @@ test('Reset changes appearance only and Back preserves the saved profile', async
   expect(stored.profile.name).toBe('Starlight');
   expect(stored.profile.appearance.maneStyle).toBe('fluffy');
 });
+
+test('Echo stays clear of the player on all sides and can still be tapped', async ({ page }) => {
+  const scene = 'CrystalGrottoScene';
+  const player = 'world-player-unicorn';
+  await seedSave(page, true);
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  await startScene(page, scene);
+  await waitForNamedObject(page, scene, 'supporting-resident:resident:echo');
+  const { x, y } = GROTTO_ECHO.position;
+  const centreY = y - 21;
+  for (const [key, dx, dy] of [
+    ['ArrowRight', -1, 0],
+    ['ArrowLeft', 1, 0],
+    ['ArrowDown', 0, -1],
+    ['ArrowUp', 0, 1],
+  ] as const) {
+    await setArcadeSpritePosition(page, scene, player, x + dx * 140, centreY + dy * 140);
+    await page.keyboard.press(key, { delay: 750 });
+    const room = await waitForReadySceneSnapshot(page, scene, player);
+    const rider = room.objects.find((o) => o.name === player);
+    if (!rider) throw new Error('Missing player after walking towards Echo.');
+    const separation = (rider.x - x) * dx + (rider.y - centreY) * dy;
+    expect(separation, key).toBeLessThan(130);
+    expect(separation, key).toBeGreaterThan(dx ? 95 : 108);
+  }
+
+  const spawn = CRYSTAL_GROTTO_MAP.playerSpawn;
+  await setArcadeSpritePosition(page, scene, player, spawn.x, spawn.y);
+  await tapObject(page, scene, 'interaction-direct-zone:interaction:grotto-echo');
+  await waitForNamedObject(page, scene, 'dialogue-production-portrait-resident:echo');
+});
+
+for (const shop of ['salon', 'hornsmith'] as const) {
+  test(`the ${shop} only saves its own styles and returns to the world`, async ({ page }) => {
+    const salon = shop === 'salon';
+    const scene = salon ? 'RainbowMeadowScene' : 'CrystalGrottoScene';
+    await seedSave(page, !salon);
+    await page.goto('/?diagnostics=1');
+    await waitForScene(page, 'TitleScene');
+    await startScene(page, scene);
+    await waitForNamedObject(page, scene, 'world-player-unicorn');
+    const target = salon ? 'mane-attraction' : 'hornsmith';
+    await waitForNamedObject(page, scene, `interaction-direct-zone:interaction:${target}`);
+    await setArcadeSpritePosition(
+      page,
+      scene,
+      'world-player-unicorn',
+      salon ? 425 : 155,
+      salon ? 669 : 334,
+    );
+    await page.keyboard.press('e', { delay: 350 });
+    if (!salon) {
+      const portrait = 'dialogue-production-portrait-hornsmith';
+      const speech = await waitForReadySceneSnapshot(page, scene, portrait);
+      expect(speech.objects.find((o) => o.name === portrait)?.textureKey).toBe(
+        'dialogue-head:painted-hornsmith',
+      );
+      expect(speech.objects.some((o) => o.name === 'hornsmith-door-open')).toBe(false);
+      await page.keyboard.press('Enter', { delay: 350 });
+      await waitForNamedObject(page, scene, 'hornsmith-door-open');
+      await page.keyboard.press('e', { delay: 350 });
+    }
+    const room = await waitForReadySceneSnapshot(page, 'VillageInteriorScene', 'service-interior');
+    const player = room.objects.find((o) => o.name === 'world-player-unicorn');
+    expect(room.objects.some((o) => o.visible && o.text === 'Outside')).toBe(false);
+    expect(player).toMatchObject({ flipX: true });
+    const resident = salon ? 'salon-stylist' : 'hornsmith-artisan';
+    const host = room.objects.find((o) => o.name === resident);
+    expect(host?.x).toBeLessThan(player?.x ?? 0);
+    if (salon) {
+      expect(host?.displayHeight).toBeGreaterThan(150);
+      const difference = (host?.displayHeight ?? 0) - (player?.displayHeight ?? 0);
+      expect(Math.abs(difference)).toBeLessThan(8);
+    } else {
+      expect(host?.textureKey).toBe('painted-hornsmith');
+      expect(host?.displayHeight).toBeLessThan(player?.displayHeight ?? 0);
+    }
+    await page.keyboard.press('e', { delay: 350 });
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.getByText('Maybe later').click();
+    const balance = () =>
+      page.evaluate(
+        (key) =>
+          JSON.parse(localStorage.getItem(key) ?? '{}').inventory.itemQuantities[
+            'item:rainbow-run-sparkle'
+          ],
+        SAVE_KEY,
+      );
+    expect(await balance()).toBe(12);
+    // The game suppresses interaction for 160 ms after dismissing a modal.
+    const afterDismissal = async () => {
+      const start = await page.evaluate(() => Date.now());
+      await page.waitForFunction((since) => Date.now() - since > 160, start);
+    };
+    await afterDismissal();
+    await page.keyboard.press('e', { delay: 350 });
+    if (salon) {
+      await dialog.getByText('Try hairstyles').click();
+      await waitForScene(page, 'UnicornCreatorScene');
+      const creator = (await getSnapshot(page)).scenes.find((s) => s.key === 'UnicornCreatorScene');
+      const tabs = creator?.objects
+        .filter((o) => o.interactive && o.visible && o.name.startsWith('creator-category-'))
+        .map((o) => o.name.slice('creator-category-'.length))
+        .sort();
+      expect(tabs).toEqual(['mane', 'tail']);
+      await page.locator('[data-creator-custom-colour="maneColour"]').fill('#102030');
+      await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
+      await waitForScene(page, 'VillageInteriorScene');
+    } else {
+      for (const name of ['Next Enamel', 'Next Bands', 'Next Jewel']) {
+        await dialog.getByRole('button', { name }).click();
+      }
+      await dialog.getByText('Forge for 5 Shimmers').click();
+      await expect(dialog).toHaveCount(0);
+      await afterDismissal();
+    }
+    expect(await balance()).toBe(salon ? 10 : 7);
+    const profile = await page.evaluate(
+      (key) => JSON.parse(window.localStorage.getItem(key) ?? '{}').profile,
+      SAVE_KEY,
+    );
+    expect(profile.name).toBe('Starlight');
+    expect(profile.appearance).toMatchObject({
+      bodyColour: 'mint',
+      maneColour: salon ? '#102030' : 'aqua',
+      hornStyle: 'spiral',
+      marking: 'heart',
+      accessory: 'bow',
+    });
+    if (!salon) expect(profile.appearance.hornWork).toBe('111');
+    await page.keyboard.press('Escape', { delay: 350 });
+    await waitForScene(page, scene);
+    if (salon) {
+      await startScene(page, 'UnicornCreatorScene');
+      await waitForNamedObject(page, 'UnicornCreatorScene', 'creator-category-colours');
+    } else {
+      const outside = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
+      expect(outside.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
+        GROTTO_WORKSHOP.approachPosition,
+      );
+
+      // Re-enter through the real Brook arch without reloading or resetting Phaser's scene data.
+      const exit = 'interaction-direct-zone:interaction:grotto-exit';
+      await waitForNamedObject(page, scene, exit);
+      await tapObject(page, scene, exit);
+      const brook = 'CrystalBrookScene';
+      await waitForNamedObject(page, brook, 'brook-depth:crystal-grotto-entrance');
+      const { x, y } = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
+      await setArcadeSpritePosition(page, brook, 'world-player-unicorn', x, y - 65);
+      await expect
+        .poll(async () => {
+          const area = (await getSnapshot(page)).scenes.find((s) => s.key === brook);
+          return area?.objects.find((o) => o.name === 'exploration-interaction-prompt-label')?.text;
+        })
+        .toBe('Go inside');
+      await page.keyboard.press('e', { delay: 350 });
+      const back = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
+      expect(back.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
+        CRYSTAL_GROTTO_MAP.playerSpawn,
+      );
+    }
+  });
+}

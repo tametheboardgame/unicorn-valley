@@ -111,6 +111,21 @@ test('Crystal Grotto is a real movable micro-location with three authored notes'
   expect(grotto.objects.some(({ name }) => name === 'crystal-grotto:bright-crystal')).toBe(true);
   expect(grotto.objects.some(({ name }) => name === 'crystal-grotto:bell-crystal')).toBe(true);
   expect(grotto.objects.some(({ name }) => name === 'crystal-grotto:exit')).toBe(true);
+
+  const scene = 'CrystalGrottoScene';
+  const smith = 'interaction-direct-zone:interaction:hornsmith';
+  await waitForNamedObject(page, scene, smith);
+  await clickNamedObject(page, scene, smith);
+  await waitForNamedObject(page, scene, 'dialogue-production-portrait-hornsmith');
+  const speech = await sceneSnapshot(page, scene);
+  expect(speech.objects.find((o) => o.name === 'dialogue-production-speaker-name')?.text).toBe(
+    'The Hornsmith',
+  );
+  await clickNamedObject(page, scene, 'dialogue-production-continue');
+  await expect
+    .poll(() => isNamedObjectVisible(page, scene, 'dialogue-production-panel'))
+    .toBe(false);
+  expect(await isNamedObjectVisible(page, scene, 'hornsmith-door')).toBe(true);
 });
 
 test('Echo’s song opens the Grotto, awards the chime and stays complete after reload', async ({
@@ -246,12 +261,45 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   const glow = 'crystal-grotto:completed-glow';
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(false);
 
-  for (const [x, y, discovery] of [
-    [315, 365, CRYSTAL_GROTTO_LOW_NOTE_DISCOVERY_ID],
-    [650, 245, CRYSTAL_GROTTO_BRIGHT_NOTE_DISCOVERY_ID],
-    [955, 390, CRYSTAL_GROTTO_BELL_NOTE_DISCOVERY_ID],
+  // Walk around the pool to the floor that used to be cut off by the aqua crystal.
+  const floor = await page.locator('#game-container canvas').boundingBox();
+  if (!floor) throw new Error('Grotto canvas unavailable.');
+  const game = await getDiagnosticSnapshot(page);
+  await page.mouse.click(
+    floor.x + (640 / game.width) * floor.width,
+    floor.y + (337 / game.height) * floor.height,
+  );
+  await expect
+    .poll(
+      async () => {
+        const player = (await sceneSnapshot(page, grotto)).objects.find(
+          ({ name }) => name === 'world-player-unicorn',
+        );
+        return player ? Math.hypot(player.x - 640, player.y - 337) : Infinity;
+      },
+      { timeout: 12000 },
+    )
+    .toBeLessThan(30);
+
+  for (const [note, discovery] of [
+    ['low', CRYSTAL_GROTTO_LOW_NOTE_DISCOVERY_ID],
+    ['bright', CRYSTAL_GROTTO_BRIGHT_NOTE_DISCOVERY_ID],
+    ['bell', CRYSTAL_GROTTO_BELL_NOTE_DISCOVERY_ID],
   ] as const) {
-    await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', x, y);
+    await clickNamedObject(page, grotto, `interaction-direct-zone:interaction:grotto-note-${note}`);
+    await expect
+      .poll(
+        () =>
+          page.evaluate(
+            (id) =>
+              JSON.parse(
+                localStorage.getItem('unicorn-valley.save') ?? '{}',
+              ).collections?.discoveryIds.includes(id),
+            discovery,
+          ),
+        { timeout: 12000 },
+      )
+      .toBe(true);
     await expect
       .poll(
         async () =>
@@ -260,19 +308,6 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
           )?.text,
       )
       .toBe('Tap gently');
-    await holdKeyUntil('KeyE', async () => {
-      await expect
-        .poll(() =>
-          page.evaluate(
-            (id) =>
-              JSON.parse(
-                localStorage.getItem('unicorn-valley.save') ?? '{}',
-              ).collections?.discoveryIds.includes(id),
-            discovery,
-          ),
-        )
-        .toBe(true);
-    });
   }
   await expect.poll(getStoryState).toEqual({ open: true, progress: 'completed', chimes: 1 });
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(true);

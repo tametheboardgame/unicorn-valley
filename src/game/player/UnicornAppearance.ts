@@ -7,6 +7,7 @@ export const BODY_COLOURS = [
   { id: 'peach', label: 'Peach', value: 0xf5c7ad },
   { id: 'buttercup', label: 'Buttercup', value: 0xf4df8f },
   { id: 'pearl', label: 'Pearl', value: 0xe9e8f3 },
+  { id: 'black', label: 'Black', value: 0x302b36 },
 ] as const;
 
 export const EYE_COLOURS = [
@@ -16,6 +17,7 @@ export const EYE_COLOURS = [
   { id: 'amber', label: 'Amber', value: 0x9a713d },
   { id: 'rose', label: 'Rose', value: 0xa95778 },
   { id: 'aqua', label: 'Aqua', value: 0x2f8f96 },
+  { id: 'black', label: 'Black', value: 0x302b36 },
 ] as const;
 
 export const HAIR_COLOURS = [
@@ -27,6 +29,7 @@ export const HAIR_COLOURS = [
   { id: 'lilac', label: 'Lilac', value: 0xb69ad9 },
   { id: 'coral', label: 'Coral', value: 0xee8d86 },
   { id: 'ice', label: 'Ice', value: 0xaedee7 },
+  { id: 'black', label: 'Black', value: 0x302b36 },
 ] as const;
 
 export const MANE_STYLES = [
@@ -74,6 +77,7 @@ export const MARKING_COLOURS = [
   { id: 'mint', label: 'Mint', value: 0x86d5a5 },
   { id: 'sky', label: 'Sky', value: 0x72b8eb },
   { id: 'pearl', label: 'Pearl', value: 0xf4edff },
+  { id: 'black', label: 'Black', value: 0x302b36 },
 ] as const;
 
 export const ACCESSORIES = [
@@ -87,14 +91,15 @@ export const ACCESSORIES = [
   { id: 'glasses', label: 'Star Glasses' },
 ] as const;
 
-export type BodyColourId = (typeof BODY_COLOURS)[number]['id'];
-export type EyeColourId = (typeof EYE_COLOURS)[number]['id'];
-export type HairColourId = (typeof HAIR_COLOURS)[number]['id'];
+export type CustomColourId = `#${string}`;
+export type BodyColourId = (typeof BODY_COLOURS)[number]['id'] | CustomColourId;
+export type EyeColourId = (typeof EYE_COLOURS)[number]['id'] | CustomColourId;
+export type HairColourId = (typeof HAIR_COLOURS)[number]['id'] | CustomColourId;
 export type ManeStyleId = (typeof MANE_STYLES)[number]['id'];
 export type TailStyleId = (typeof TAIL_STYLES)[number]['id'];
 export type HornStyleId = (typeof HORN_STYLES)[number]['id'];
 export type MarkingId = (typeof MARKINGS)[number]['id'];
-export type MarkingColourId = (typeof MARKING_COLOURS)[number]['id'];
+export type MarkingColourId = (typeof MARKING_COLOURS)[number]['id'] | CustomColourId;
 export type AccessoryId = (typeof ACCESSORIES)[number]['id'];
 
 export interface UnicornAppearance {
@@ -146,19 +151,50 @@ function validId<T extends readonly { id: string }[]>(
   return choices.some((choice) => choice.id === value) ? (value as T[number]['id']) : fallback;
 }
 
+export function isCustomColour(value: string | undefined): value is CustomColourId {
+  return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+}
+
+function validColourId<T extends readonly { id: string }[]>(
+  choices: T,
+  value: string | undefined,
+  fallback: T[number]['id'] | CustomColourId,
+): T[number]['id'] | CustomColourId {
+  if (isCustomColour(value)) return value.toLowerCase() as CustomColourId;
+  return choices.some((choice) => choice.id === value) ? (value as T[number]['id']) : fallback;
+}
+
+export function hornWork(look: UnicornAppearance | Record<string, string>): string {
+  const code = 'hornWork' in look ? look.hornWork : '';
+  return typeof code === 'string' && /^[0-4][0-3][0-4]$/.test(code) ? code : '000';
+}
+
 export function parseUnicornAppearance(
   values: Readonly<Record<string, string>>,
 ): Required<UnicornAppearance> {
   return {
-    bodyColour: validId(BODY_COLOURS, values.bodyColour, DEFAULT_UNICORN_APPEARANCE.bodyColour),
-    eyeColour: validId(EYE_COLOURS, values.eyeColour, DEFAULT_UNICORN_APPEARANCE.eyeColour),
+    ...(hornWork(values) === '000' ? {} : { hornWork: hornWork(values) }),
+    bodyColour: validColourId(
+      BODY_COLOURS,
+      values.bodyColour,
+      DEFAULT_UNICORN_APPEARANCE.bodyColour,
+    ),
+    eyeColour: validColourId(EYE_COLOURS, values.eyeColour, DEFAULT_UNICORN_APPEARANCE.eyeColour),
     maneStyle: validId(MANE_STYLES, values.maneStyle, DEFAULT_UNICORN_APPEARANCE.maneStyle),
-    maneColour: validId(HAIR_COLOURS, values.maneColour, DEFAULT_UNICORN_APPEARANCE.maneColour),
+    maneColour: validColourId(
+      HAIR_COLOURS,
+      values.maneColour,
+      DEFAULT_UNICORN_APPEARANCE.maneColour,
+    ),
     tailStyle: validId(TAIL_STYLES, values.tailStyle, DEFAULT_UNICORN_APPEARANCE.tailStyle),
-    tailColour: validId(HAIR_COLOURS, values.tailColour, DEFAULT_UNICORN_APPEARANCE.tailColour),
+    tailColour: validColourId(
+      HAIR_COLOURS,
+      values.tailColour,
+      DEFAULT_UNICORN_APPEARANCE.tailColour,
+    ),
     hornStyle: validId(HORN_STYLES, values.hornStyle, DEFAULT_UNICORN_APPEARANCE.hornStyle),
     marking: validId(MARKINGS, values.marking, DEFAULT_UNICORN_APPEARANCE.marking),
-    markingColour: validId(
+    markingColour: validColourId(
       MARKING_COLOURS,
       values.markingColour,
       DEFAULT_UNICORN_APPEARANCE.markingColour,
@@ -225,5 +261,6 @@ export function colourValue(
   choices: readonly { id: string; value: number }[],
   id: string | undefined,
 ): number {
+  if (isCustomColour(id)) return Number.parseInt(id.slice(1), 16);
   return choices.find((choice) => choice.id === id)?.value ?? choices[0].value;
 }

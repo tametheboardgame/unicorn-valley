@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { FULL_COLUMNS, FULL_ROWS } from '../minigames/crystalarium/CrystalariumFullRules';
 import { crystalShard } from './CrystalBrookDistrictPresentation';
-import { CRYSTALARIUM_TABLE } from './MicroLocationTraversalMaps';
+import { CRYSTALARIUM_TABLE, GROTTO_POOL, GROTTO_WORKSHOP } from './MicroLocationTraversalMaps';
 
 type Point = readonly [number, number];
 
@@ -18,301 +18,283 @@ function contour(
   );
 }
 
-const SHORE: readonly Point[] = [
-  [282, 475],
-  [310, 436],
-  [373, 410],
-  [497, 401],
-  [575, 413],
-  [649, 393],
-  [745, 399],
-  [844, 420],
-  [931, 440],
-  [979, 477],
-  [960, 511],
-  [890, 530],
-  [782, 546],
-  [668, 540],
-  [557, 551],
-  [459, 543],
-  [359, 534],
-  [304, 512],
-];
+type Art = Phaser.GameObjects.Graphics;
 
-export function drawCrystalGrottoChamber(scene: Phaser.Scene): void {
-  const room = scene.add.graphics().setName('crystal-grotto:room');
-  room
-    .fillGradientStyle(0x141b31, 0x203745, 0x5e4c5b, 0x3c5863)
-    .fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+function glint(art: Art, x: number, y: number, size: number, colour: number): void {
+  art.fillStyle(colour, 0.85);
+  art.fillTriangle(x - size, y, x, y - size * 0.4, x + size, y);
+  art.fillTriangle(x - size, y, x, y + size * 0.4, x + size, y);
+  art.fillTriangle(x, y - size * 1.6, x - size * 0.38, y, x + size * 0.38, y);
+  art.fillTriangle(x, y + size * 1.6, x - size * 0.38, y, x + size * 0.38, y);
+}
 
-  // Warm sandstone surrounds the cool water, tracing the walkable ring.
-  contour(room, 0x827580, [
-    [95, 465],
-    [191, 333],
-    [346, 278],
-    [523, 288],
-    [656, 265],
-    [821, 276],
-    [1038, 239],
-    [1155, 268],
-    [1203, 402],
-    [1183, 557],
-    [1099, 627],
-    [853, 674],
-    [445, 692],
-    [218, 635],
-    [122, 560],
-  ]);
-  contour(room, 0x6b6576, [
-    [87, 513],
-    [228, 536],
-    [448, 601],
-    [617, 609],
-    [766, 596],
-    [948, 561],
-    [1126, 521],
-    [1216, 495],
-    [1183, 582],
-    [1034, 645],
-    [838, 675],
-    [635, 691],
-    [404, 682],
-    [215, 635],
-    [111, 569],
-  ]);
-  contour(
-    room,
-    0xa3918d,
-    [
-      [113, 488],
-      [216, 382],
-      [381, 319],
-      [578, 315],
-      [697, 296],
-      [907, 314],
-      [1066, 276],
-      [1144, 301],
-      [1177, 380],
-      [1146, 455],
-      [1061, 518],
-      [978, 542],
-      [832, 556],
-      [670, 590],
-      [468, 568],
-      [304, 567],
-      [174, 532],
-    ],
-    0.46,
-  );
-  for (let i = 0; i < 130; i += 1) {
-    const x = 122 + ((i * 167) % 1050);
-    const y = 277 + ((i * 73) % 375);
-    const size = 5 + ((i * 19) % 26);
-    room.fillStyle(i % 3 === 0 ? 0xe1b6a1 : 0x544d65, 0.18).fillEllipse(x, y, size, 2 + (i % 4));
+function lantern(art: Art, x: number, y: number): void {
+  for (const radius of [36, 24, 15]) {
+    art.fillStyle(0xffbe59, 0.13).fillCircle(x, y, radius);
   }
+  art.fillStyle(0x513243).fillRoundedRect(x - 8, y - 15, 16, 30, 5);
+  art.fillStyle(0xffb24c).fillRoundedRect(x - 6, y - 11, 12, 22, 4);
+  art.fillStyle(0xfff5ae).fillEllipse(x, y, 8, 18);
+  art.fillStyle(0xe1934d).fillTriangle(x - 11, y - 11, x, y - 19, x + 11, y - 11);
+}
 
-  const vault = scene.add.graphics().setName('crystal-grotto:cavern-walls');
-  contour(vault, 0x24233b, [
-    [0, 0],
-    [1280, 0],
-    [1280, 187],
-    [1138, 122],
-    [1024, 158],
-    [938, 169],
-    [791, 120],
-    [680, 158],
-    [525, 184],
-    [422, 157],
-    [312, 205],
-    [210, 292],
-    [93, 448],
-    [0, 500],
-  ]);
-  contour(vault, 0x34314e, [
-    [0, 71],
-    [196, 60],
-    [381, 24],
-    [535, 71],
-    [688, 40],
-    [778, 53],
-    [700, 125],
-    [537, 156],
-    [431, 135],
-    [309, 181],
-    [230, 250],
-    [119, 337],
-    [43, 409],
-    [0, 429],
-  ]);
-  contour(vault, 0x32495b, [
-    [827, 0],
-    [1028, 0],
-    [1091, 46],
-    [1192, 40],
-    [1280, 106],
-    [1280, 577],
-    [1215, 530],
-    [1197, 450],
-    [1211, 330],
-    [1138, 256],
-    [1141, 161],
-    [1077, 111],
-    [994, 98],
-    [917, 140],
-    [804, 128],
-  ]);
-  contour(vault, 0x23283e, [
-    [0, 180],
-    [112, 207],
-    [158, 289],
-    [125, 388],
-    [95, 474],
-    [111, 582],
-    [177, 651],
-    [278, 720],
-    [0, 720],
-  ]);
-  contour(vault, 0x484259, [
-    [0, 240],
-    [87, 256],
-    [113, 302],
-    [81, 399],
-    [45, 471],
-    [64, 566],
-    [125, 654],
-    [0, 687],
-  ]);
-  contour(vault, 0x20283d, [
-    [1213, 320],
-    [1280, 280],
-    [1280, 720],
-    [969, 720],
-    [1094, 668],
-    [1177, 599],
-    [1207, 512],
-    [1187, 435],
-  ]);
+function drawVault(art: Art): void {
+  // Faceted ribs frame the three resonators. The centre of the vault is lit from above.
+  art.fillStyle(0x191b3c).fillRect(0, 0, GAME_WIDTH, 225);
+  for (const side of [-1, 1]) {
+    const at = (x: number, y: number): Point => [640 + side * x, y];
+    contour(art, 0x24365c, [at(0, 0), at(620, 0), at(640, 238), at(0, 230)]);
+    contour(art, 0x305274, [at(0, 0), at(99, 0), at(173, 180), at(0, 225)]);
+    contour(art, 0x203050, [at(100, 0), at(260, 0), at(313, 219), at(177, 199)]);
+    contour(art, 0x393562, [at(90, 0), at(580, 0), at(398, 131), at(223, 153)]);
+    contour(art, 0x272448, [at(40, 0), at(640, 0), at(640, 166), at(380, 89), at(161, 117)]);
+    contour(art, 0x87eefe, [at(0, 0), at(44, 0), at(142, 245), at(0, 267)], 0.08);
+    for (const [offset, bottom, width] of [
+      [120, 199, 44],
+      [154, 174, 32],
+      [329, 170, 42],
+      [363, 192, 27],
+    ]) {
+      const x = 640 + side * offset;
+      art.fillStyle(0x396087).fillTriangle(x - width, 42, x + width, 42, x, bottom);
+      art.fillStyle(0x72b7cd, 0.56).fillTriangle(x - width, 42, x - 8, 42, x, bottom);
+      glint(art, x - 5, bottom - 30, 3, 0xcdfaff);
+    }
+    for (const distance of [175, 322]) {
+      const x = 640 + distance * side;
+      const y = distance === 175 ? 154 : 124;
+      art.lineStyle(2, 0xd39260).lineBetween(x, 0, x, y);
+      lantern(art, x, y);
+    }
+    // Natural shelves behind the floor, with a low highlight along the seam.
+    contour(art, 0x242843, [
+      at(0, 218),
+      at(185, 185),
+      at(329, 207),
+      at(505, 185),
+      at(640, 199),
+      at(640, 252),
+      at(280, 234),
+      at(0, 228),
+    ]);
+    contour(art, 0x696588, [
+      at(0, 225),
+      at(348, 224),
+      at(610, 209),
+      at(640, 275),
+      at(285, 250),
+      at(0, 236),
+    ]);
+    contour(art, 0x38395b, [
+      at(640, 172),
+      at(577, 228),
+      at(557, 345),
+      at(578, 466),
+      at(555, 579),
+      at(640, 685),
+    ]);
+    contour(art, 0x242442, [at(640, 270), at(597, 330), at(614, 471), at(571, 580), at(640, 660)]);
+    contour(art, 0x41415c, [
+      at(640, 511),
+      at(506, 635),
+      at(355, 652),
+      at(100, 640),
+      at(72, 720),
+      at(640, 720),
+    ]);
+    contour(art, 0x23203d, [
+      at(640, 605),
+      at(462, 658),
+      at(339, 683),
+      at(164, 663),
+      at(92, 720),
+      at(640, 720),
+    ]);
+    for (const [offset, foot, height] of [
+      [603, 428, 118],
+      [581, 441, 67],
+      [574, 612, 99],
+      [602, 628, 167],
+      [523, 645, 54],
+    ]) {
+      crystalShard(art, 640 + offset * side, foot, height * 0.45, height, -side * 11, {
+        face: 0x51578e,
+        light: 0x9faeda,
+        shadow: 0x2c335f,
+        glimmer: 0x88bfde,
+      });
+    }
+  }
+}
 
-  // A fractured skylight and banks of hollow quartz make the cave feel like a resonant chamber.
-  contour(
-    vault,
-    0x90d0d6,
-    [
-      [717, 0],
-      [867, 0],
-      [816, 64],
-      [770, 89],
-      [736, 68],
-    ],
-    0.64,
-  );
-  contour(
-    vault,
-    0xd3eee2,
-    [
-      [744, 0],
-      [832, 0],
-      [792, 49],
-      [759, 59],
-    ],
-    0.87,
-  );
-  contour(
-    vault,
-    0x88b9c2,
-    [
-      [737, 14],
-      [815, 12],
-      [971, 438],
-      [709, 403],
-    ],
-    0.1,
-  );
-  contour(
-    vault,
-    0xbacfd1,
-    [
-      [769, 10],
-      [798, 12],
-      [880, 425],
-      [755, 418],
-    ],
-    0.11,
-  );
-  const palette = { face: 0x527e9a, light: 0xaed6d2, shadow: 0x283e58, glimmer: 0xa4a3d2 };
-  for (const [x, y, width, height, lean] of [
-    [152, 329, 56, 187, -32],
-    [199, 250, 62, 194, -26],
-    [255, 204, 57, 173, -16],
-    [298, 178, 41, 133, -13],
-    [350, 160, 47, 122, -8],
-    [400, 146, 33, 99, 12],
-    [855, 223, 47, 115, -16],
-    [895, 195, 65, 157, -6],
-    [946, 175, 51, 142, 9],
-    [1011, 141, 44, 129, 20],
-    [1165, 310, 50, 154, 22],
-    [1178, 371, 44, 111, 17],
-    [135, 588, 63, 121, -15],
-    [165, 604, 40, 73, 15],
-    [1104, 559, 40, 80, 16],
-    [1129, 563, 54, 136, 11],
-    [1161, 550, 34, 65, 13],
+function drawSingingPool(scene: Phaser.Scene): void {
+  const water = scene.add.graphics(GROTTO_POOL.position).setName('crystal-grotto:pool');
+  const rim = (index: number, width: number, height: number): Point => {
+    const angle = (index * Math.PI) / 12;
+    return [width * Math.cos(angle), height * Math.sin(angle)];
+  };
+  water.fillStyle(0x302441, 0.36).fillEllipse(0, 7, 383, 119);
+  water.fillStyle(0x353354).fillEllipse(0, 2, 370, 112);
+  for (let i = 0; i < 24; i++) {
+    contour(water, [0x8c8cac, 0x787497, 0xa095ac][i % 3], [
+      rim(i, 184, 54),
+      rim(i + 0.96, 184, 54),
+      rim(i + 0.96, 164, 43),
+      rim(i, 164, 43),
+    ]);
+  }
+  water.fillStyle(0x82e9db).fillEllipse(0, 0, 337, 88);
+  water.fillStyle(0x278697).fillEllipse(0, 1, 324, 82);
+  water.fillStyle(0x164969).fillEllipse(0, -4, 301, 68);
+  water.fillStyle(0x153655).fillEllipse(0, -10, 244, 49);
+  for (const [x, colour] of [
+    [-96, 0x65caff],
+    [0, 0x5ff3d6],
+    [96, 0xd1a2ff],
   ]) {
-    crystalShard(vault, x, y, width, height, lean, palette);
+    for (let i = 0; i < 7; i++) {
+      const width = 43 - i * 5;
+      water
+        .fillStyle(colour, 0.48 - i * 0.045)
+        .fillEllipse(x + Math.sin(i * 4) * 6, -22 + i * 6, width, 4);
+    }
+    glint(water, x + 12, -12, 4, 0xe0ffff);
   }
-
-  const water = scene.add.graphics().setName('crystal-grotto:pool');
-  contour(
-    water,
-    0x3d5962,
-    SHORE.map(([x, y]) => [640 + (x - 640) * 1.035, 474 + (y - 474) * 1.13]),
-  );
-  contour(water, 0x77b8ae, SHORE);
-  contour(
-    water,
-    0x327f88,
-    SHORE.map(([x, y]) => [640 + (x - 640) * 0.985, 474 + (y - 474) * 0.91]),
-  );
-  contour(
-    water,
-    0x245a73,
-    SHORE.map(([x, y]) => [640 + (x - 640) * 0.91, 471 + (y - 474) * 0.71]),
-  );
-  contour(
-    water,
-    0x619caa,
-    [
-      [558, 465],
-      [635, 426],
-      [714, 409],
-      [767, 410],
-      [829, 439],
-      [764, 476],
-      [670, 504],
-      [633, 488],
-    ],
-    0.6,
-  );
-  for (let i = 0; i < 29; i += 1) {
-    const x = 396 + ((i * 137) % 495);
-    const y = 443 + ((i * 47) % 74);
-    water
-      .fillStyle(i % 3 === 0 ? 0xc6eee1 : 0x98d4d1, 0.27)
-      .fillEllipse(x, y, 15 + (i % 5) * 10, 1 + (i % 3));
-  }
-  const ripples = scene.add.graphics({ x: 686, y: 451 }).setName('crystal-grotto:pool-reflections');
-  for (let i = 0; i < 4; i += 1) {
-    ripples.lineStyle(2, 0xd3f7e8, 0.48 - i * 0.07).strokeEllipse(0, 0, 34 + i * 40, 9 + i * 12);
+  const ripples = scene.add
+    .graphics(GROTTO_POOL.position)
+    .setName('crystal-grotto:pool-reflections');
+  for (const size of [38, 84, 134]) {
+    ripples.lineStyle(1.6, 0xabffff, 0.67).strokeEllipse(0, 0, size, size * 0.32);
   }
   scene.tweens.add({
     targets: ripples,
-    scale: 1.29,
-    alpha: 0.38,
-    duration: 2500,
-    yoyo: true,
+    scale: 1.55,
+    alpha: 0,
+    duration: 2400,
     repeat: -1,
+    ease: 'Sine.Out',
   });
+}
+
+export function drawCrystalGrottoChamber(scene: Phaser.Scene): void {
+  const room = scene.add.graphics().setName('crystal-grotto:room');
+  room.fillStyle(0x756887).fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+  room.fillStyle(0x92859c).fillEllipse(640, 391, 1380, 536);
+  room.fillStyle(0xa798a7).fillEllipse(640, 421, 1088, 406);
+  for (let i = 0; i < 160; i++) {
+    const x = 50 + ((i * 277) % 1180);
+    const y = 245 + ((i * i * 11 + 89 * i) % 390);
+    room.fillStyle(i % 2 ? 0xe8cbba : 0x534966, 0.14).fillEllipse(x, y, 5 + (i % 18), 3);
+  }
+  // Brass inlays follow the water on the open, walkable stone floor.
+  for (const radius of [232, 239, 271]) {
+    room.lineStyle(2, 0xfde2b7, 0.38).strokeEllipse(640, 460, radius * 2, radius * 0.78);
+  }
+  for (let i = 0; i < 16; i++) {
+    const angle = (i * Math.PI) / 8;
+    glint(room, 640 + 255 * Math.cos(angle), 460 + 99 * Math.sin(angle), 5, 0xffe6bd);
+  }
+  drawVault(scene.add.graphics().setName('crystal-grotto:cavern-walls'));
+  drawSingingPool(scene);
+}
+
+export function drawWorkshopDoor(scene: Phaser.Scene, open: boolean): void {
+  const { x, y } = GROTTO_WORKSHOP.position;
+  const art = scene.add
+    .graphics({ x, y: y - 14 })
+    .setName(open ? 'hornsmith-door-open' : 'hornsmith-door');
+  // Stone voussoirs climb out of the adjoining wall. Each jamb ends on the top step.
+  contour(art, 0x23233e, [
+    [-145, 10],
+    [-99, -121],
+    [-35, -148],
+    [41, -140],
+    [112, -84],
+    [131, -5],
+    [68, 13],
+  ]);
+  contour(art, 0x434468, [
+    [-130, -32],
+    [-99, -121],
+    [-35, -148],
+    [-76, -36],
+  ]);
+  contour(art, 0x383857, [
+    [81, -42],
+    [41, -140],
+    [112, -84],
+    [131, -5],
+  ]);
+  art.fillStyle(0x191327).fillCircle(0, -56, 62).fillRect(-62, -56, 124, 64);
+  for (let i = 0; i < 3; i++) {
+    const w = 65 + i * 8;
+    art.fillStyle(0x413452).fillRoundedRect(-w, i * 10, 2 * w, 14, 4);
+    art.fillStyle(open ? 0xd69666 : 0x888299).fillRoundedRect(-w, i * 10, 2 * w, 8, 3);
+  }
+  if (open) {
+    // Receding treads and the reflected light of the furnace lead into the passage.
+    art.fillStyle(0x653040).fillCircle(0, -52, 44).fillRect(-44, -52, 88, 53);
+    art.fillStyle(0xc45635).fillCircle(0, -46, 29).fillRect(-29, -46, 58, 47);
+    art.fillStyle(0xffbc58).fillCircle(0, -42, 19).fillRect(-19, -42, 38, 42);
+    art.fillStyle(0xffedaa).fillTriangle(-15, -24, 4, -54, 14, -24);
+    for (let i = 0; i < 4; i++) {
+      const half = 24 + i * 11;
+      art.fillStyle(0x733945).fillRect(-half, i * 7 - 27, half * 2, 7);
+      art.fillStyle(0xffb454).fillRect(-half, i * 7 - 27, half * 2, 2);
+    }
+    contour(
+      art,
+      0xffce65,
+      [
+        [-38, -2],
+        [38, -2],
+        [98, 68],
+        [-98, 68],
+      ],
+      0.17,
+    );
+    art.fillStyle(0xffb75b, 0.12).fillEllipse(0, 31, 205, 81);
+  } else {
+    for (let i = -5; i < 5; i++) {
+      const top = -56 - Math.sqrt(56 ** 2 - (i * 11 + 5.5) ** 2);
+      art.fillStyle(i % 2 ? 0x88494a : 0x703c47).fillRect(i * 11 + 1, top, 10, -top);
+    }
+    for (const side of [-1, 1]) {
+      for (const h of [-65, -18]) {
+        art.fillStyle(0x39283b).fillRect(29 * side - 25, h, 50, 9);
+        for (const dx of [10, 46]) art.fillStyle(0xffc66c).fillCircle(dx * side, h + 4, 2);
+      }
+      art.lineStyle(3, 0xf4bf66).strokeCircle(25 * side, -41, 6);
+    }
+  }
+  const arch = (angle: number, r: number): Point => [
+    Math.cos(angle) * r,
+    -56 - Math.sin(angle) * r,
+  ];
+  for (let i = 0; i < 11; i++) {
+    const start = (i * Math.PI) / 11;
+    const end = ((i + 0.96) * Math.PI) / 11;
+    const r = i === 5 ? 88 : 80;
+    contour(art, i % 2 ? 0x666185 : 0x807695, [
+      arch(start, 60),
+      arch(end, 60),
+      arch(end, r),
+      arch(start, r),
+    ]);
+    contour(art, 0xd5b993, [arch(start, 59), arch(end, 59), arch(end, 62), arch(start, 62)]);
+  }
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 3; i++) {
+      art.fillStyle(i === 1 ? 0x686281 : 0x8c8297).fillRect(side * 70 - 11, i * 19 - 56, 22, 18);
+    }
+    art.fillStyle(0x484361).fillRect(side * 70 - 15, -5, 30, 10);
+    lantern(art, side * 79, -55);
+  }
+  // The tools above the door identify the workshop even when the smith has gone inside.
+  art.fillStyle(0x342339).fillCircle(0, -111, 21);
+  art.lineStyle(2, 0xffc165).strokeCircle(0, -111, 19);
+  art.lineStyle(4, 0xffcb79).lineBetween(-9, -101, 7, -119).lineBetween(0, -124, 13, -113);
+  art.fillStyle(0xffe8a4).fillTriangle(-10, -117, -5, -121, 9, -100);
 }
 
 export function drawResonancePlinth(

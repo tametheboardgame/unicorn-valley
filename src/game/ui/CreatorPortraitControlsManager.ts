@@ -13,6 +13,7 @@ import {
   MARKINGS,
   MARKING_COLOURS,
   colourValue,
+  isCustomColour,
   TAIL_STYLES,
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
@@ -38,12 +39,6 @@ interface CycleDefinition {
   section: SectionKey;
   choices: readonly { id: string; label: string }[];
   colourKey?: ColourKey;
-}
-
-interface DomColourChoice {
-  definition: ColourDefinition;
-  choiceId: string;
-  button: HTMLButtonElement;
 }
 
 interface DomCycleRow {
@@ -150,7 +145,7 @@ export class CreatorPortraitControlsManager {
   private readonly nameInput: HTMLInputElement;
   private readonly sectionButtons = new Map<SectionKey, HTMLButtonElement>();
   private readonly sectionPanels = new Map<SectionKey, HTMLElement>();
-  private readonly colourChoices: DomColourChoice[] = [];
+  private readonly customColours: { definition: ColourDefinition; input: HTMLInputElement }[] = [];
   private markingPalette?: HTMLFieldSetElement;
   private readonly cycleRows: DomCycleRow[] = [];
   private readonly actions: DomAction[] = [];
@@ -257,26 +252,17 @@ export class CreatorPortraitControlsManager {
     legend.textContent = definition.label;
     row.append(legend);
 
-    const choices = document.createElement('div');
-    choices.className = 'creator-portrait-swatches';
-    for (const choice of definition.choices) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'creator-portrait-swatch';
-      button.dataset.creatorChoice = `${definition.key}:${choice.id}`;
-      button.setAttribute('aria-label', `${definition.label}: ${choice.label}`);
-      button.style.setProperty('--creator-swatch', colourCss(choice.value));
-
-      const dot = document.createElement('span');
-      dot.className = 'creator-portrait-swatch-dot';
-      const text = document.createElement('span');
-      text.textContent = choice.label;
-      button.append(dot, text);
-      button.addEventListener('click', () => this.selectChoice(definition.key, choice.id));
-      choices.append(button);
-      this.colourChoices.push({ definition, choiceId: choice.id, button });
-    }
-    row.append(choices);
+    const custom = document.createElement('label');
+    custom.className = 'creator-portrait-custom-colour';
+    custom.textContent = 'Pick colour';
+    const input = document.createElement('input');
+    input.type = 'color';
+    input.dataset.creatorCustomColour = definition.key;
+    input.setAttribute('aria-label', `Custom ${definition.label.toLowerCase()}`);
+    input.addEventListener('change', () => this.selectChoice(definition.key, input.value));
+    custom.append(input);
+    row.append(custom);
+    this.customColours.push({ definition, input });
     panel.append(row);
   }
 
@@ -333,6 +319,19 @@ export class CreatorPortraitControlsManager {
     if (!this.root.isConnected) {
       (document.querySelector('#game-shell') ?? document.body).append(this.root);
     }
+    const owner = scene as Phaser.Scene & {
+      service?: string;
+      allowsCategory: (id: SectionKey) => boolean;
+    };
+    for (const [key, button] of this.sectionButtons) {
+      button.hidden = !owner.allowsCategory(key);
+    }
+    const nameGroup = this.nameInput.parentElement;
+    if (nameGroup) nameGroup.hidden = Boolean(owner.service);
+    if (!owner.allowsCategory(this.activeSection)) {
+      this.showSection('mane');
+      return;
+    }
     this.refreshPreview(scene);
     if (this.markingPalette) {
       this.markingPalette.hidden = this.choiceSelected(scene, 'marking', 'none');
@@ -353,11 +352,14 @@ export class CreatorPortraitControlsManager {
       this.nameInput.value = sceneNameInput.value;
     }
 
-    for (const { definition, choiceId, button } of this.colourChoices) {
-      const selected = this.choiceSelected(scene, definition.key, choiceId);
-      button.setAttribute('aria-pressed', String(selected));
-      button.classList.toggle('is-selected', selected);
-      button.disabled = false;
+    for (const { definition, input } of this.customColours) {
+      const value = (
+        scene as Phaser.Scene & { creatorValue?: (key: ColourKey) => string }
+      ).creatorValue?.(definition.key);
+      if (document.activeElement !== input) {
+        input.value = colourCss(colourValue(definition.choices, value));
+      }
+      input.classList.toggle('is-selected', isCustomColour(value));
     }
 
     for (const row of this.cycleRows) {

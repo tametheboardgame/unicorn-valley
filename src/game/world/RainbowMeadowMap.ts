@@ -322,7 +322,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
       { id: 'sports-east-frame', x: 1260, y: 1980, scale: 1 },
     ],
     flowerClusters: [
-      { x: 360, y: 540 },
+      { x: 244, y: 597 },
       { x: 690, y: 520 },
       { x: 905, y: 610 },
       { x: 1375, y: 720 },
@@ -536,6 +536,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
         { x: -180, y: 1050 },
         { x: 120, y: 1050 },
         { x: 330, y: 1050 },
+        { x: 570, y: 1050 },
         { x: 760, y: 1050 },
         { x: 1180, y: 1085 },
         { x: 1500, y: 1100 },
@@ -544,6 +545,19 @@ export const RAINBOW_MEADOW_LAYOUT = {
       ],
       outerWidth: 150,
       innerWidth: 108,
+    },
+    {
+      id: 'mane-attraction-spur',
+      points: [
+        { x: 570, y: 1050 },
+        { x: 565, y: 938 },
+        { x: 540, y: 835 },
+        { x: 466, y: 749 },
+        { x: 425, y: 669 },
+        { x: 425, y: 632 },
+      ],
+      outerWidth: 76,
+      innerWidth: 56,
     },
     {
       id: 'windmill-spur',
@@ -664,6 +678,7 @@ export const RAINBOW_MEADOW_MAP = {
     },
   ] satisfies readonly MeadowDiscoverySpot[],
   colliders: [
+    { id: 'collision:mane-attraction', x: 425, y: 530, width: 248, height: 110 },
     ...RAINBOW_MEADOW_LAYOUT.natureFeatures.pond.collisionSlices.map((slice) => ({
       id: `collision:rainbow-pond:${slice.id}`,
       x: RAINBOW_MEADOW_LAYOUT.natureFeatures.pond.position.x,

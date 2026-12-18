@@ -121,11 +121,14 @@ test('portrait creator uses large grouped controls without changing creator save
   await expect(magicTab).toHaveAttribute('aria-pressed', 'false');
 
   await coloursTab.click();
-  const peach = page.locator('[data-creator-choice="bodyColour:peach"]');
-  const peachBox = await peach.boundingBox();
-  expect(peachBox?.height ?? 0).toBeGreaterThanOrEqual(50);
-  await peach.click();
-  await expect(peach).toHaveAttribute('aria-pressed', 'true');
+  await expect(root.locator('.creator-portrait-swatch')).toHaveCount(0);
+  const black = root.locator('[data-creator-custom-colour="bodyColour"]');
+  await expect(black).toBeVisible();
+  const blackBox = await black.boundingBox();
+  expect(blackBox?.height ?? 0).toBeGreaterThanOrEqual(50);
+  await black.fill('#000000');
+  await expect(black).toHaveValue('#000000');
+  await root.locator('[data-creator-custom-colour="eyeColour"]').fill('#123456');
 
   await hairTab.click();
   await expect(hairTab).toHaveAttribute('aria-pressed', 'true');
@@ -141,14 +144,14 @@ test('portrait creator uses large grouped controls without changing creator save
 
   await root.getByRole('button', { name: 'Markings', exact: true }).click();
   await root.getByRole('button', { name: 'Heart', exact: true }).click();
-  const rose = root.getByRole('button', { name: 'Marking colour: Rose' });
-  await rose.click();
-  await expect(rose).toHaveAttribute('aria-pressed', 'true');
+  const rose = root.locator('[data-creator-custom-colour="markingColour"]');
+  await rose.fill('#dd6688');
+  await expect(rose).toHaveValue('#dd6688');
   expect(await portrait.boundingBox()).toEqual(previewBox);
   await root.getByRole('button', { name: 'No Marking' }).click();
   await expect(rose).toBeHidden();
   await root.getByRole('button', { name: 'Heart', exact: true }).click();
-  await expect(rose).toHaveAttribute('aria-pressed', 'true');
+  await expect(rose).toHaveValue('#dd6688');
 
   const save = page.locator('[data-creator-action="creator-action-confirm-new"]');
   await expect(save).toBeVisible();
@@ -159,6 +162,7 @@ test('portrait creator uses large grouped controls without changing creator save
   // even after it reports this DOM button visible, enabled and stable. Invoking the DOM
   // button preserves the real click handler and lets this compatibility check validate
   // the save/scene-transition semantics without depending on that automation primitive.
+  page.once('dialog', (dialog) => dialog.accept());
   await save.evaluate((element) => (element as HTMLButtonElement).click());
   await waitForScene(page, 'MoonflowerGladeScene');
 
@@ -167,10 +171,11 @@ test('portrait creator uses large grouped controls without changing creator save
     SAVE_KEY,
   );
   expect(stored.profile.name).toBe('Rosie Spark');
-  expect(stored.profile.appearance.bodyColour).toBe('peach');
+  expect(stored.profile.appearance.bodyColour).toBe('#000000');
+  expect(stored.profile.appearance.eyeColour).toBe('#123456');
   expect(stored.profile.appearance.maneStyle).toBe('fluffy');
   expect(stored.profile.appearance.marking).toBe('heart');
-  expect(stored.profile.appearance.markingColour).toBe('rose');
+  expect(stored.profile.appearance.markingColour).toBe('#dd6688');
 });
 
 test('portrait exploration presents Talk to Pip as a large explicit action button', async ({

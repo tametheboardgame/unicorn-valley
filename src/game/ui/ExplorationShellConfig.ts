@@ -37,6 +37,8 @@ export function resolveLocationTitle(scene: Phaser.Scene): string | null {
   if (typeof title === 'string' && title.length > 0) return title;
   if (scene.scene.key === 'VillageInteriorScene') {
     const interiorId = scene.data.get(VILLAGE_INTERIOR_SCENE_DATA_KEY);
+    if (interiorId === 'salon') return 'The Mane Attraction';
+    if (interiorId === 'hornsmith') return 'Hornsmith’s Workshop';
     if (interiorId === 'bakery') return 'Sunbeam Bakery';
     if (interiorId === 'accessory-shop') return 'Twinkle & Thread';
     if (interiorId === 'library') return 'Story House';

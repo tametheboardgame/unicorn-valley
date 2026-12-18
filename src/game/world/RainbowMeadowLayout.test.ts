@@ -265,6 +265,7 @@ describe('Rainbow Meadow canonical layout', () => {
   it('owns one current structural path network for traversal presentation', () => {
     expect(RAINBOW_MEADOW_LAYOUT.structuralPaths.map(({ id }) => id)).toEqual([
       'main-route',
+      'mane-attraction-spur',
       'windmill-spur',
       'nature-spur',
       'picnic-spur',

@@ -230,7 +230,7 @@ test('Cottage bed sleep sequence uses the touch action directly, shows the sleep
 });
 
 for (const [key, blocked, open] of [
-  ['CrystalGrottoScene', { x: 640, y: 470 }, { x: 1080, y: 300 }],
+  ['CrystalGrottoScene', { x: 640, y: 470 }, { x: 1080, y: 420 }],
   ['FireflyGroveScene', { x: 620, y: 470 }, { x: 1080, y: 300 }],
 ] as const) {
   test(`${key} uses collider-aware touch navigation and recovers after a blocked tap`, async ({

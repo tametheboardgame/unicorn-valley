@@ -1,3 +1,5 @@
+import { preloadHornsmith } from '../world/UnicornServiceArt';
+import { createServiceRoom } from './UnicornServiceRoom';
 import { formatShimmers } from '../economy/formatShimmers';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
@@ -54,6 +56,7 @@ import { WalkableInteriorRuntime } from './WalkableInteriorRuntime';
 import { createVillageInteriorResidentPresentation } from './VillageInteriorResidentPresentation';
 
 interface VillageInteriorSceneData {
+  service?: 'salon' | 'hornsmith';
   interiorId?: VillageInteriorId;
   returnScene?: string;
 }
@@ -169,9 +172,20 @@ export class VillageInteriorScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    preloadHornsmith(this);
   }
 
   public create(data: VillageInteriorSceneData = {}): void {
+    if (data.service) {
+      this.sys.settings.data = {};
+      this.data.set(VILLAGE_INTERIOR_SCENE_DATA_KEY, data.service);
+      this.runtime = createServiceRoom(this, data.service);
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+        this.runtime?.destroy();
+        this.runtime = null;
+      });
+      return;
+    }
     this.interiorId = isVillageInteriorId(data.interiorId) ? data.interiorId : 'accessory-shop';
     this.returnScene = data.returnScene ?? 'SunbeamVillageScene';
     this.closing = false;
