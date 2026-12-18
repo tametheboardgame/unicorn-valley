@@ -1,0 +1,35 @@
+---
+id: EF2.2C
+title: Bag accessories and profile
+status: in_progress
+autonomy: amber
+depends_on: [EF2.1]
+parallel_safe: true
+human_gate: visual
+mini_game_platform_impact: none
+test_impact_stage: provisional
+test_impact_scope: Bag profile, accessory ownership, shop handoff, exploration appearance and persistence
+---
+
+# EF2.2C · Bag accessories and profile
+
+This World package follows [EF2.1 and EF2.2 A/B](EF2.1-BLACK-COAT.md). [PR #409](https://github.com/tametheboardgame/unicorn-valley/pull/409) landed at `2dfe84a9a262da7caab66a466551cda3dd4d9308`. Its qualification ran in 50317267888, deployment smoke in 50324891436 and the post-merge check in 50324891341.
+
+## Playtest
+
+- Open the Bag while exploring. Check the four pockets, both balances, item details, scrolling and food. Use Name & accessories to preview a different look, try a new name and cancel. Reopen and confirm that nothing changed.
+- Swap between the two shop ribbons, choose No accessory and put the starting accessory back on. Check that the unicorn and name above it update on returning to play and that the shop still recognises the right item. Check the next race too.
+- On a preview hostname, `/?diagnostics=1&scene=meadow&visit=bag` gives Starlight a crown and four owned shop items in memory for that page load. Refresh resets this sample. Use an ordinary preview adventure for persistence checks.
+
+## Save and navigation contract
+
+- Keep ownership in the existing inventory. The shop item ID distinguishes the two ribbons sharing one art style. Preserve an existing free choice on the first swap or removal in either the Bag or the shop. A named legacy save with no accessory field uses its existing default flower.
+- Store remembered creator styles in the optional appearance string `creatorAccessories`. Keep the existing `shopAccessoryItemId` only for a worn purchase. Neither field grants purchases. Retain the existing save schema and painted player renderer.
+- Allow a named profile in paused exploration only. Recheck context and ownership at confirmation. One save updates the normalised name and accessory together. Leave markings, hair, horn work, balances and progression alone. Cancel, Escape and failed writes leave the player unchanged.
+- Keep the title menu and initial creator for this review. My Unicorn retirement belongs to EF2.2D. A wearable, decoratable bag belongs to EF2.8.
+
+## Validation
+
+- Targeted local Vitest run across BagProfile, TwinkleWardrobeService, profileRedesign and SaveService passed 26 tests. Biome formatting and lint passed for the touched source and test files.
+- Browser coverage in `tests/play/r6.5-wp18e-bag-map-food.spec.ts` exercises touch preview, cancellation, portrait confirmation, reload, removal and Escape. Recheck the existing Bag, Map, food, shop and race contracts before release.
+- Pending owner review and physical tablet feedback. Require final code, documentation and test review, exact-head qualification and release approval before merge.
