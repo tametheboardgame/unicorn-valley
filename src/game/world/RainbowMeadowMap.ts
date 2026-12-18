@@ -554,7 +554,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
         { x: 540, y: 835 },
         { x: 466, y: 749 },
         { x: 425, y: 669 },
-        { x: 425, y: 585 },
+        { x: 425, y: 632 },
       ],
       outerWidth: 76,
       innerWidth: 56,

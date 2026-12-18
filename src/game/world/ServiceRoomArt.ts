@@ -5,7 +5,7 @@ import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRende
 import { DEFAULT_UNICORN_APPEARANCE } from '../player/UnicornAppearance';
 
 export const SALON_HOST = { x: 535, y: 434 };
-export const WORKSHOP_HOST = { x: 565, y: 448 };
+export const WORKSHOP_HOST = { x: 565, y: 482 };
 
 export function furnishServiceRoom(scene: Phaser.Scene, salon: boolean): void {
   const g = scene.add.graphics().setName('service-interior');
@@ -97,7 +97,7 @@ export function furnishServiceRoom(scene: Phaser.Scene, salon: boolean): void {
       g.fillStyle(0x9869e1).fillTriangle(x - 40, 365, x + 15, 191, x + 40, 365);
       g.fillStyle(0xd4bdff).fillTriangle(x - 20, 342, x + 15, 191, x, 313);
     }
-    drawHornsmith(scene, WORKSHOP_HOST.x, WORKSHOP_HOST.y, 0.42);
+    drawHornsmith(scene, WORKSHOP_HOST.x, WORKSHOP_HOST.y, 0.46);
   }
   for (const x of [80, 1200]) {
     box(x - 61, 116, 122, 229, wood);

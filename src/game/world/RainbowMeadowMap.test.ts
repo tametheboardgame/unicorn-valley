@@ -51,7 +51,7 @@ describe('Rainbow Meadow map', () => {
     const junction = spur.points[0];
     expect(road.points).toContainEqual(junction);
     expect(spur.points).toContainEqual({ x: 425, y: 669 });
-    for (const point of spur.points.slice(0, -1)) {
+    for (const point of spur.points) {
       expect(isPointBlocked(point, RAINBOW_MEADOW_MAP.colliders, PLAYER_CLEARANCE)).toBe(false);
     }
   });
