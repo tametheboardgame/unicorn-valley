@@ -319,7 +319,7 @@ test('Echo stays clear of the player on all sides and can still be tapped', asyn
   await startScene(page, scene);
   await waitForNamedObject(page, scene, 'supporting-resident:resident:echo');
   const { x, y } = GROTTO_ECHO.position;
-  const centreY = y - 30;
+  const centreY = y - 21;
   for (const [key, dx, dy] of [
     ['ArrowRight', -1, 0],
     ['ArrowLeft', 1, 0],
@@ -333,7 +333,7 @@ test('Echo stays clear of the player on all sides and can still be tapped', asyn
     if (!rider) throw new Error('Missing player after walking towards Echo.');
     const separation = (rider.x - x) * dx + (rider.y - centreY) * dy;
     expect(separation, key).toBeLessThan(130);
-    expect(separation, key).toBeGreaterThan(dx ? 95 : 80);
+    expect(separation, key).toBeGreaterThan(dx ? 95 : 108);
   }
 
   const spawn = CRYSTAL_GROTTO_MAP.playerSpawn;

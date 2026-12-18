@@ -24,7 +24,7 @@ export const GROTTO_NOTES = {
 
 export const GROTTO_WORKSHOP = {
   position: { x: 155, y: 258 },
-  approachPosition: { x: 205, y: 350 },
+  approachPosition: { x: 205, y: 335 },
 } as const;
 export const GROTTO_ECHO = {
   position: { x: 262, y: 500 },
@@ -43,7 +43,7 @@ export const CRYSTAL_GROTTO_MAP = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
   margin: 70,
-  walkableBounds: { x: 70, y: 225, width: 1140, height: 425 },
+  walkableBounds: { x: 70, y: 225, width: 1140, height: 440 },
   playerSpawn: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 155 },
   colliders: [
     ...Object.entries(GROTTO_NOTES).map(([note, { position }]) => ({
@@ -57,14 +57,14 @@ export const CRYSTAL_GROTTO_MAP = {
     { id: 'grotto-pool-rim', ...GROTTO_POOL.position, width: 294, height: 86 },
     { id: 'grotto-pool-centre', ...GROTTO_POOL.position, width: 184, height: 104 },
     { id: 'grotto-hornsmith', x: GROTTO_WORKSHOP.position.x, y: 226, width: 158, height: 78 },
-    // Echo is anchored at her hooves. Centre the shared walking and physics
-    // obstacle on the painted body, with room for Starlight's head and tail.
+    // Leave room for both name tags as well as the painted unicorns. The
+    // 36-unit tap grid still has clear lanes above (335) and below (623).
     {
       id: 'grotto-echo',
       x: GROTTO_ECHO.position.x,
-      y: GROTTO_ECHO.position.y - 30,
+      y: GROTTO_ECHO.position.y - 21,
       width: 180,
-      height: 156,
+      height: 210,
     },
     CRYSTALARIUM_TABLE,
   ],
