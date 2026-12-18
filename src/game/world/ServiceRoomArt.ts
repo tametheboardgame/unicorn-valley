@@ -44,7 +44,9 @@ export function furnishServiceRoom(scene: Phaser.Scene, salon: boolean): void {
         g.fillStyle(gold).fillRect(x + dx - 6, 227, 12, 16);
         box(x + dx - 9, 239, 18, 25, dx < -80 ? 0xbf82ff : 0x67c7bc);
       }
-      g.fillStyle(gold).fillEllipse(x, 375, 97, 22).fillRect(x - 10, 326, 20, 50);
+      g.fillStyle(gold)
+        .fillEllipse(x, 375, 97, 22)
+        .fillRect(x - 10, 326, 20, 50);
       box(x - 56, 279, 112, 70, 0xd6477e, 22);
       box(x - 65, 328, 130, 25, 0xff94a7, 11);
       g.fillStyle(gold).fillCircle(x, 306, 6);

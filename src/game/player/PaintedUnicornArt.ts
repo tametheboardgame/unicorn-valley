@@ -6,7 +6,6 @@ import {
   HAIR_COLOURS,
   MARKING_COLOURS,
   colourValue,
-  hornWork,
   type UnicornAppearance,
 } from './UnicornAppearance';
 import { PAINTED_PROFILE_ATLAS_KEY, PAINTED_UNICORN_ATLAS_KEY } from './PaintedUnicornRuntime';

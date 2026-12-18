@@ -292,7 +292,9 @@
   border-radius: 14px;
   color: #452255;
   box-shadow: 0 3px #673762;
-  font: bold clamp(10px, 1.45vw, 24px) system-ui, sans-serif;
+  font:
+    bold clamp(10px, 1.45vw, 24px) system-ui,
+    sans-serif;
   cursor: pointer;
 }
 

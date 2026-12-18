@@ -81,7 +81,9 @@ export class CreatorDraft {
       return;
     }
     const { marking, markingColour } = this.original;
-    this.current = this.editMode ? { ...appearance, marking, markingColour } : { ...appearance };
+    this.current = this.editMode
+      ? { ...this.original, ...appearance, marking, markingColour }
+      : { ...appearance };
   }
 
   public randomise(random: () => number = Math.random): void {

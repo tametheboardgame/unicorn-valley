@@ -40,13 +40,19 @@ export function createServiceRoom(
   furnishServiceRoom(scene, salon);
   runtime.create();
   const host = salon ? 'Rosie' : 'The Hornsmith';
-  for (const [caption, y] of [[host, 272], ['Outside', 650]] as const) {
-    scene.add.text(640, y, caption, {
-      fontFamily: 'Trebuchet MS, sans-serif',
-      fontSize: '21px',
-      backgroundColor: '#522e66',
-      padding: { x: 12, y: 5 },
-    }).setOrigin(0.5).setDepth(1200);
+  for (const [caption, y] of [
+    [host, 272],
+    ['Outside', 650],
+  ] as const) {
+    scene.add
+      .text(640, y, caption, {
+        fontFamily: 'Trebuchet MS, sans-serif',
+        fontSize: '21px',
+        backgroundColor: '#522e66',
+        padding: { x: 12, y: 5 },
+      })
+      .setOrigin(0.5)
+      .setDepth(1200);
   }
   const registry = getSceneInteractionRegistry(scene);
   let dialog: HTMLDialogElement | undefined;
@@ -77,31 +83,39 @@ export function createServiceRoom(
     };
     const title = add(salon ? 'The Mane Attraction' : 'The Hornsmith’s workshop');
     title.style.cssText = 'color:#ffe8ac;font-size:1.4em';
-    add(salon ? 'Rosie here! Shall we try a new mane and tail?' :
-      'Pick a shape, then layer on colour, metal and a jewel.');
+    add(
+      salon
+        ? 'Rosie here! Shall we try a new mane and tail?'
+        : 'Pick a shape, then layer on colour, metal and a jewel.',
+    );
     const price = salon ? SALON_COST : HORNSMITH_COST;
     const balance = getShimmerBalanceFromSave(save);
     add(`You have ${balance} Shimmers  ·  ${price} to keep your changes`);
     const button = (parent: HTMLElement, label: string, action: () => void) => {
       const control = document.createElement('button');
       control.textContent = label;
-      control.style.cssText = 'background:#fff1da;color:#432344;font:inherit;border:2px solid #ffce71;border-radius:14px;min-height:44px;padding:5px 14px;margin:3px;cursor:pointer';
+      control.style.cssText =
+        'background:#fff1da;color:#432344;font:inherit;border:2px solid #ffce71;border-radius:14px;min-height:44px;padding:5px 14px;margin:3px;cursor:pointer';
       control.onclick = action;
       parent.append(control);
       return control;
     };
     const look = parseUnicornAppearance(save.profile.appearance);
-    const indices = [HORN_STYLES.findIndex((s) => s.id === look.hornStyle),
-      ...hornWork(look).split('').map(Number)];
+    const indices = [
+      HORN_STYLES.findIndex((s) => s.id === look.hornStyle),
+      ...hornWork(look).split('').map(Number),
+    ];
     const design = () => ({
       hornStyle: HORN_STYLES[indices[0]].id,
       hornWork: indices.slice(1).join(''),
     });
     if (!salon) {
       const bench = add('');
-      bench.style.cssText = 'display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1vw';
+      bench.style.cssText =
+        'display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1vw';
       const preview = document.createElement('canvas');
-      preview.style.cssText = 'width:min(32vw,260px);background:radial-gradient(#fff6dc,#c9a6e8);border-radius:45%';
+      preview.style.cssText =
+        'width:min(32vw,260px);background:radial-gradient(#fff6dc,#c9a6e8);border-radius:45%';
       const tools = document.createElement('div');
       bench.append(preview, tools);
       const paint = () => {

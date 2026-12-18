@@ -89,7 +89,10 @@ export function drawHornsmith(scene: Phaser.Scene, x: number, y: number, scale =
 }
 
 export function drawWorkshopDoor(scene: Phaser.Scene, open: boolean): void {
-  const g = scene.add.graphics({ x: 151, y: 246 }).setName(open ? 'hornsmith-door-open' : 'hornsmith-door').setDepth(2);
+  const g = scene.add
+    .graphics({ x: 151, y: 246 })
+    .setName(open ? 'hornsmith-door-open' : 'hornsmith-door')
+    .setDepth(2);
   g.fillStyle(0x492f67).fillRoundedRect(-76, -118, 152, 135, 52);
   g.fillStyle(open ? 0xffcf72 : 0x78569b).fillRoundedRect(-62, -106, 124, 122, 48);
   g.fillStyle(open ? 0x352046 : 0x554081).fillRoundedRect(-53, -96, 106, 112, 40);

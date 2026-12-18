@@ -334,7 +334,10 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     await dialog.getByText('Maybe later').click();
     const balance = () =>
       page.evaluate(
-        (key) => JSON.parse(localStorage.getItem(key) ?? '{}').inventory.itemQuantities['item:rainbow-run-sparkle'],
+        (key) =>
+          JSON.parse(localStorage.getItem(key) ?? '{}').inventory.itemQuantities[
+            'item:rainbow-run-sparkle'
+          ],
         SAVE_KEY,
       );
     expect(await balance()).toBe(12);
@@ -372,7 +375,7 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       accessory: 'bow',
     });
     if (!salon) expect(profile.appearance.hornWork).toBe('111');
-    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape', { delay: 350 });
     await waitForScene(page, scene);
   });
 }
