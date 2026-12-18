@@ -73,14 +73,20 @@ describe('R1 first playable persistence chain', () => {
 
     service.save({
       ...oldGame,
-      profile: { ...oldGame.profile, name: 'Old Unicorn' },
+      profile: {
+        ...oldGame.profile,
+        name: 'Old Unicorn',
+        appearance: { marking: 'moon', markingColour: '#8844aa' },
+      },
       world: { ...oldGame.world, flags: { 'flag:old-progress': true } },
     });
 
-    service.save(service.createNewGame());
+    // Match the confirmed start-over action in TitleScene. Ordinary writes preserve identity.
+    expect(service.resetToNewGameWithResult().status).toBe('saved');
     const reloaded = new SaveService(repository).load();
 
     expect(reloaded?.profile.name).toBeNull();
+    expect(reloaded?.profile.appearance).toEqual({});
     expect(reloaded?.world.flags).toEqual({});
     expect(reloaded?.collections.discoveryIds).toEqual([]);
   });
