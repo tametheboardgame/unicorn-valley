@@ -1,3 +1,4 @@
+import { waitForNamedObject } from '../support/browserDiagnostics';
 import { expect, test, type Page } from '@playwright/test';
 
 const SAVE_KEY = 'unicorn-valley.save';
@@ -224,7 +225,7 @@ test('a corrupted profile record recovers from backup and keeps Continue usable'
   expectBrowserFailureAuditClean(failureAudit);
 });
 
-test('malformed settings and optional cosmetics cannot block Settings, Redesign or Continue', async ({
+test('malformed settings and optional cosmetics cannot block Settings, Continue or the Bag', async ({
   page,
 }) => {
   const failureAudit = installBrowserFailureAudit(page);
@@ -251,7 +252,7 @@ test('malformed settings and optional cosmetics cannot block Settings, Redesign 
   await page.goto('/?diagnostics=1');
   await waitForScene(page, 'TitleScene');
   const titleText = sceneText(await snapshot(page), 'TitleScene');
-  expect(titleText).toEqual(expect.arrayContaining(['Continue', 'My Unicorn', 'Settings']));
+  expect(titleText).toEqual(expect.arrayContaining(['Continue', 'New Game', 'Settings']));
 
   await tapTitleText(page, 'Settings');
   await waitForScene(page, 'SettingsScene');
@@ -266,28 +267,17 @@ test('malformed settings and optional cosmetics cannot block Settings, Redesign 
   await tapObject(page, 'SettingsScene', 'settings-done');
   await waitForScene(page, 'TitleScene');
 
-  await tapTitleText(page, 'My Unicorn');
-  await waitForScene(page, 'UnicornCreatorScene');
-  const selectedDefaults = [
-    ['mane', 'maneStyle-soft', 'Soft Waves'],
-    ['horn', 'hornStyle-classic', 'Classic'],
-    ['accessories', 'accessory-flower', 'Flower Clip'],
-  ] as const;
-  for (const [tab, id, label] of selectedDefaults) {
-    await tapObject(page, 'UnicornCreatorScene', `creator-category-${tab}`);
-    const creator = (await snapshot(page)).scenes.find(
-      (scene) => scene.key === 'UnicornCreatorScene',
-    );
-    expect(
-      creator?.objects.find((object) => object.name === `creator-card-label-${id}`)?.text,
-    ).toBe(`✓ ${label}`);
-  }
-
-  await tapObject(page, 'UnicornCreatorScene', 'creator-action-cancel');
-  await waitForScene(page, 'TitleScene');
-
   await tapTitleText(page, 'Continue');
   await waitForScene(page, 'CottageInteriorScene');
+  await waitForNamedObject(page, 'CottageInteriorScene', 'exploration-shell-bag-button');
+  await tapObject(page, 'CottageInteriorScene', 'exploration-shell-bag-button');
+  await page.getByRole('button', { name: /name and accessories/i }).click();
+  const dialog = page.getByRole('dialog', { name: 'My unicorn' });
+  await expect(dialog.getByRole('button', { name: 'Flower Clip' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
   expectBrowserFailureAuditClean(failureAudit);
 });
 

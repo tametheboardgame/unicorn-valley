@@ -1,4 +1,3 @@
-import { withAccessory } from '../player/AccessoryOwnership';
 import {
   normaliseUnicornName,
   parseUnicornAppearance,
@@ -11,25 +10,36 @@ export function hasNamedUnicorn(save: SaveGame): boolean {
   return Boolean(save.profile.name);
 }
 
-export function applyProfileRedesign(
+/** The full maker can initialise an adventure only once, after New Game. */
+export function createUnicornProfile(
   save: SaveGame,
   rawName: string,
   appearance: UnicornAppearance,
 ): SaveGame {
-  const original = parseUnicornAppearance(save.profile.appearance);
-  const { marking, markingColour } = original;
-  const next = hasNamedUnicorn(save) ? { ...appearance, marking, markingColour } : appearance;
-  const before = save.profile.appearance;
-  const shopItem = original.accessory === next.accessory ? before.shopAccessoryItemId : undefined;
-  const look = serialiseUnicornAppearance(next);
+  if (hasNamedUnicorn(save)) return save;
   return {
     ...save,
     profile: {
       ...save.profile,
       name: normaliseUnicornName(rawName),
-      appearance: hasNamedUnicorn(save)
-        ? withAccessory(before, next.accessory, shopItem, look)
-        : look,
+      appearance: serialiseUnicornAppearance(appearance),
     },
+  };
+}
+
+/** Only copy changed hair fields. Leave legacy colours and shop metadata byte-for-byte intact. */
+export function applySalonStyle(save: SaveGame, draft: UnicornAppearance): SaveGame {
+  if (!hasNamedUnicorn(save)) return save;
+  const before = save.profile.appearance;
+  const original = parseUnicornAppearance(before);
+  const values = parseUnicornAppearance(serialiseUnicornAppearance(draft));
+  const changes: Record<string, string> = {};
+  for (const key of ['maneStyle', 'maneColour', 'tailStyle', 'tailColour'] as const) {
+    if (values[key] !== original[key]) changes[key] = values[key];
+  }
+  if (!Object.keys(changes).length) return save;
+  return {
+    ...save,
+    profile: { ...save.profile, appearance: { ...before, ...changes } },
   };
 }

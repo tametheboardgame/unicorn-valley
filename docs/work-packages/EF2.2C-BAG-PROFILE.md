@@ -1,7 +1,7 @@
 ---
 id: EF2.2C
 title: Bag accessories and profile
-status: in_progress
+status: approved
 autonomy: amber
 depends_on: [EF2.1]
 parallel_safe: true
@@ -33,4 +33,4 @@ This World package follows [EF2.1 and EF2.2 A/B](EF2.1-BLACK-COAT.md). [PR #409]
 - Targeted local Vitest run across BagProfile, TwinkleWardrobeService, profileRedesign, SaveService and formatShimmers passed 29 tests. Biome formatting and lint passed for the touched source and test files.
 - Browser coverage in `tests/play/r6.5-wp18e-bag-map-food.spec.ts` exercises touch preview, cancellation, portrait confirmation, meadow and race name tags, reload, removal and Escape. Recheck the existing Bag, Map, food, shop and race contracts before release.
 - Desktop preview 13bd61e confirmed live bow preview, Cancel restoring the original name and crown, fitting the Moonflower Clip, the updated name tag on the meadow player, Escape returning to the Bag and the sample resetting on reload. The shared currency check flagged an interpolated balance variable. The badge now calls the shared formatter inline.
-- Pending owner review and physical tablet feedback. Require final code, documentation and test review, exact-head qualification and release approval before merge.
+- David approved the Bag at `f667603` on 18 December. This preview confirmed a fresh adventure, removal and re-equipping of the starter crown, Continue after reload and the updated name and crown in a race. [EF2.2D](EF2.2D-MENU-AND-IDENTITY.md) follows in the same draft. Physical tablet feedback remains outstanding. Require final code, documentation and test review, exact-head qualification and release approval before merge.

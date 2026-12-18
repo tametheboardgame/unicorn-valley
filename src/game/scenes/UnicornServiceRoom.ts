@@ -158,12 +158,17 @@ export function createServiceRoom(
         return;
       }
       const work = design();
-      if (work.hornStyle === look.hornStyle && work.hornWork === hornWork(look)) {
+      const current = store.load();
+      if (!current?.profile.name || current.createdAt !== save.createdAt) {
+        feedback.textContent = 'Your adventure has changed. Please visit again.';
+        return;
+      }
+      const worn = parseUnicornAppearance(current.profile.appearance);
+      if (work.hornStyle === worn.hornStyle && work.hornWork === hornWork(worn)) {
         feedback.textContent = 'Try a different design first.';
         return;
       }
-      const current = store.load();
-      const paid = current && applyShimmerSpendToSave(current, price);
+      const paid = applyShimmerSpendToSave(current, price);
       if (!paid) {
         feedback.textContent = 'You need more Shimmers.';
         return;

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { SHIMMER_ITEM_ID } from '../economy/ShimmerEconomyService';
 import { TwinkleWardrobeService } from '../economy/TwinkleWardrobeService';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
-import { applyProfileRedesign } from '../save/profileRedesign';
+import { applySalonStyle } from '../save/profileRedesign';
 import { SaveService } from '../save/SaveService';
 import { bagWardrobe, saveBagProfile } from './BagProfile';
 
@@ -34,7 +35,7 @@ function openBag(owned: string[] = []) {
     hornStyle: 'star',
   };
   save.inventory.ownedCosmeticIds = owned;
-  save.inventory.itemQuantities['currency:shimmer'] = 14;
+  save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 14;
   store.save(save);
   function reload() {
     const saved = new SaveService(repository).load();
@@ -59,7 +60,7 @@ describe('Bag profile', () => {
     expect(shop.equip(rainbow).status).toBe('equipped');
     const saved = reload();
     store.save(
-      applyProfileRedesign(saved, 'Starlight', {
+      applySalonStyle(saved, {
         ...parseUnicornAppearance(saved.profile.appearance),
         maneStyle: 'braid',
       }),

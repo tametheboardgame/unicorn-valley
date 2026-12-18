@@ -214,10 +214,15 @@ export class InventoryScene extends Phaser.Scene {
     BAG_POCKETS.forEach((pocket, index) => {
       const x = 263 + index * 251;
       const selected = pocket.id === this.activePocket;
-      const tab = this.add.graphics().setName(`bag-pocket-visual:${pocket.id}`);
-      drawEnamel(tab, x, 155, 237, 60, selected ? 'gold' : 'plum', 18);
+      const width = 227;
+      const surface = this.add.graphics();
+      drawEnamel(surface, 0, 0, width, 60, selected ? 'gold' : 'plum', 18);
+      const tab = this.add
+        .container(x, 155, [surface])
+        .setSize(width, 60)
+        .setName(`bag-pocket-visual:${pocket.id}`);
       const tabHit = this.add
-        .rectangle(x, 155, 243, 72, 0xffffff, 0.001)
+        .rectangle(x, 155, width, 72, 0xffffff, 0.001)
         .setInteractive({ useHandCursor: true })
         .setName(`bag-pocket:${pocket.id}`);
       const label = this.add

@@ -1,3 +1,4 @@
+import { waitForNamedObject } from '../support/browserDiagnostics';
 import { COTTAGE_STARTER_HOME_STYLE_IDS } from '../../src/content/cottageHomeStyleEntitlements';
 import { CURRENT_SAVE_SCHEMA_VERSION } from '../../src/game/save/saveSchema';
 import { expect, test, type Page } from '@playwright/test';
@@ -208,83 +209,59 @@ async function seedSave(page: Page, save: Record<string, unknown>): Promise<void
   );
 }
 
-function creatorText(snapshot: DiagnosticSnapshot): string[] {
-  return (
-    snapshot.scenes
-      .find((scene) => scene.key === 'UnicornCreatorScene')
-      ?.objects.filter((object) => object.visible && object.text)
-      .map((object) => object.text as string) ?? []
-  );
+const readSave = (page: Page) => page.evaluate((key) => localStorage.getItem(key), SAVE_KEY);
+
+async function openBagProfile(page: Page) {
+  await tapTitleText(page, 'Continue');
+  await waitForNamedObject(page, 'CottageInteriorScene', 'exploration-shell-bag-button');
+  await tapObject(page, 'CottageInteriorScene', 'exploration-shell-bag-button');
+  await page.getByRole('button', { name: /name and accessories/i }).click();
+  const dialog = page.getByRole('dialog', { name: 'My unicorn' });
+  await expect(dialog).toBeVisible();
+  return dialog;
 }
 
-test('My Unicorn edits only profile fields and preserves the whole adventure', async ({ page }) => {
-  const original = createRichSave();
-  await seedSave(page, original);
-  await page.goto('/?diagnostics=1');
-  await waitForScene(page, 'TitleScene');
-
-  await tapTitleText(page, 'My Unicorn');
-  await waitForScene(page, 'UnicornCreatorScene');
-  expect(creatorText(await getSnapshot(page))).toContain('Redesign Starlight');
-  await expect(page.locator('.unicorn-name-input')).toHaveValue('Starlight');
-
-  await page.locator('.creator-landscape-rename-button').click();
-  await page.locator('.unicorn-name-input').fill('Moonlight Star');
-  const coat = page.locator('[data-creator-custom-colour="bodyColour"]');
-  await coat.fill('#ff91b8');
-  await expect(coat).toHaveValue('#ff91b8');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
-  await waitForScene(page, 'TitleScene');
-
-  const stored = await page.evaluate(
-    (key) => JSON.parse(window.localStorage.getItem(key) ?? '{}'),
-    SAVE_KEY,
-  );
-  const originalProfile = original.profile as Record<string, unknown>;
-  expect(stored.profile.name).toBe('Moonlight Star');
-  expect(stored.profile.appearance.bodyColour).toBe('#ff91b8');
-  expect(stored.profile.appearance.marking).toBe('heart');
-  expect(stored.profile.currentLocationId).toBe(originalProfile.currentLocationId);
-  expect(stored.profile.unlockedAbilityIds).toEqual(originalProfile.unlockedAbilityIds);
-  for (const key of [
-    'inventory',
-    'relationships',
-    'quests',
-    'world',
-    'home',
-    'activities',
-    'collections',
-    'shops',
-    'storyReading',
-  ]) {
-    expect(stored[key], `${key} changed during profile redesign`).toEqual(original[key]);
-  }
-});
-
-test('Cancel leaves the persisted profile and adventure byte-for-byte untouched', async ({
+test('the Bag can rename without altering the appearance or the rest of the adventure', async ({
   page,
 }) => {
-  const original = createRichSave();
-  const originalSerialised = JSON.stringify(original);
-  await seedSave(page, original);
+  await seedSave(page, createRichSave({ markingColour: '#bb1458', hornWork: '123' }));
   await page.goto('/?diagnostics=1');
   await waitForScene(page, 'TitleScene');
-
-  await tapTitleText(page, 'My Unicorn');
-  await waitForScene(page, 'UnicornCreatorScene');
-  await page.locator('.creator-landscape-rename-button').click();
-  await page.locator('.unicorn-name-input').fill('Changed Locally');
-  const coat = page.locator('[data-creator-custom-colour="bodyColour"]');
-  await coat.fill('#ff91b8');
-  await expect(coat).toHaveValue('#ff91b8');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-action-cancel');
-  await waitForScene(page, 'TitleScene');
-
-  const stored = await page.evaluate((key) => window.localStorage.getItem(key), SAVE_KEY);
-  expect(stored).toBe(originalSerialised);
+  const dialog = await openBagProfile(page);
+  const original = JSON.parse((await readSave(page)) ?? '{}');
+  const name = dialog.getByRole('textbox', { name: 'Name' });
+  await expect(name).toHaveValue('Starlight');
+  await expect(dialog.getByRole('button', { name: 'Little Bow' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await name.fill('Moonlight Star');
+  await dialog.getByRole('button', { name: 'Save changes' }).click();
+  await expect(dialog).toHaveCount(0);
+  const stored = JSON.parse((await readSave(page)) ?? '{}');
+  expect(stored).toEqual({
+    ...original,
+    lastSavedAt: stored.lastSavedAt,
+    profile: { ...original.profile, name: 'Moonlight Star' },
+  });
 });
 
-test('invalid cosmetic IDs fall back safely and never block My Unicorn or Continue', async ({
+test('cancelling a name and accessory preview leaves the whole save untouched', async ({
+  page,
+}) => {
+  await seedSave(page, createRichSave());
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  const dialog = await openBagProfile(page);
+  const original = await readSave(page);
+  await dialog.getByRole('textbox').fill('Changed Locally');
+  await dialog.getByRole('button', { name: 'No accessory' }).click();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(await readSave(page)).toBe(original);
+});
+
+test('a direct creator link cannot edit an existing adventure, even with legacy cosmetics', async ({
   page,
 }) => {
   const save = createRichSave({
@@ -293,35 +270,21 @@ test('invalid cosmetic IDs fall back safely and never block My Unicorn or Contin
     accessory: 'missing-accessory',
   });
   await seedSave(page, save);
-  await page.goto('/?diagnostics=1');
+  await page.goto('/?diagnostics=1&scene=creator');
   await waitForScene(page, 'TitleScene');
-
-  await tapTitleText(page, 'My Unicorn');
-  await waitForScene(page, 'UnicornCreatorScene');
-  expect(creatorText(await getSnapshot(page))).toContain('Redesign Starlight');
-  const selectedDefaults = [
-    ['mane', 'maneStyle-soft', 'Soft Waves'],
-    ['accessories', 'accessory-flower', 'Flower Clip'],
-  ] as const;
-  for (const [tab, id, label] of selectedDefaults) {
-    await tapObject(page, 'UnicornCreatorScene', `creator-category-${tab}`);
-    const creator = (await getSnapshot(page)).scenes.find(
-      (scene) => scene.key === 'UnicornCreatorScene',
-    );
-    expect(
-      creator?.objects.find((object) => object.name === `creator-card-label-${id}`)?.text,
-    ).toBe(`✓ ${label}`);
-  }
-
-  await tapObject(page, 'UnicornCreatorScene', 'creator-action-cancel');
-  await waitForScene(page, 'TitleScene');
-  await tapTitleText(page, 'Continue');
-  await waitForScene(page, 'CottageInteriorScene');
+  expect((await getSnapshot(page)).activeScenes).not.toContain('UnicornCreatorScene');
+  await expect(page.locator('.unicorn-name-input')).toHaveCount(0);
+  await expect(page.locator('[data-title-action="title-menu-my-unicorn"]')).toHaveCount(0);
+  expect(await readSave(page)).toBe(JSON.stringify(save));
+  const dialog = await openBagProfile(page);
+  await expect(dialog.getByRole('button', { name: 'Flower Clip' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
 });
 
-test('New Game remains visibly destructive while My Unicorn is non-destructive', async ({
-  page,
-}) => {
+test('New Game still needs two presses and only then opens the full maker', async ({ page }) => {
   await seedSave(page, createRichSave());
   await page.goto('/?diagnostics=1');
   await waitForScene(page, 'TitleScene');
@@ -335,5 +298,10 @@ test('New Game remains visibly destructive while My Unicorn is non-destructive',
     .map((object) => object.text as string);
   expect(titleText).toContain('Tap again to start over');
   expect(titleText).toContain('This replaces your current adventure. Tap again to be sure.');
-  expect(titleText).toContain('My Unicorn');
+  expect(titleText).not.toContain('My Unicorn');
+  expect(JSON.parse((await readSave(page)) ?? '{}').profile.name).toBe('Starlight');
+  await tapObject(page, 'TitleScene', 'title-menu-new-game');
+  await waitForScene(page, 'UnicornCreatorScene');
+  expect(JSON.parse((await readSave(page)) ?? '{}').profile.name).toBeNull();
+  await waitForNamedObject(page, 'UnicornCreatorScene', 'creator-category-markings');
 });

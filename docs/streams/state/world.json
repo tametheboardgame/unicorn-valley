@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "EF2.2C",
-  "workPackagePath": "docs/work-packages/EF2.2C-BAG-PROFILE.md",
+  "workPackage": "EF2.2D",
+  "workPackagePath": "docs/work-packages/EF2.2D-MENU-AND-IDENTITY.md",
   "branch": "agent/world-ef2-2c-bag-profile",
   "prNumber": 412,
   "baseMainSha": "2dfe84a9a262da7caab66a466551cda3dd4d9308",
   "updatedOn": "2026-12-18",
-  "note": "World #409 landed at 2dfe84a9 with EF2.1 and EF2.2 A/B. Draft #412 adds Bag profile editing, accessory swaps and ownership preservation. Await visual acceptance and final qualification. Keep My Unicorn until EF2.2D."
+  "note": "David approved EF2.2C at f667603 on 18 December. EF2.2D in draft #412 retires the title editor, protects markings and preserves New Game. Pending visual review, then EF2.2E integrated acceptance. No release approval."
 }

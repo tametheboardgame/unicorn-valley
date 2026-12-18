@@ -17,7 +17,7 @@ import {
   unicornAppearanceBounds,
 } from '../player/UnicornAppearanceRenderer';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { applyProfileRedesign, hasNamedUnicorn } from '../save/profileRedesign';
+import { applySalonStyle, createUnicornProfile, hasNamedUnicorn } from '../save/profileRedesign';
 import type { SaveGame } from '../save/saveSchema';
 import {
   CreatorDraft,
@@ -50,6 +50,7 @@ const NAME_INPUT_HEIGHT = 48;
 
 export class UnicornCreatorScene extends Phaser.Scene {
   private save: SaveGame | null = null;
+  private startedWithoutSave = false;
   private draft = new CreatorDraft(DEFAULT_UNICORN_APPEARANCE, false);
   private preview: Phaser.GameObjects.Graphics | null = null;
   private paintedPreview: Phaser.GameObjects.Image | null = null;
@@ -57,7 +58,6 @@ export class UnicornCreatorScene extends Phaser.Scene {
   private nameInput: HTMLInputElement | null = null;
   private statusText: Phaser.GameObjects.Text | null = null;
   private profileLabel: Phaser.GameObjects.Text | null = null;
-  private editMode = false;
   private landscapeControls: LandscapeCreatorProgressiveManager | null = null;
   private renameButton: HTMLButtonElement | null = null;
 
@@ -69,11 +69,10 @@ export class UnicornCreatorScene extends Phaser.Scene {
     preloadPaintedUnicornArt(this);
   }
 
-  public service?: CreatorService;
+  public service?: 'salon';
 
   public allowsCategory(id: CreatorCategoryId): boolean {
     if (this.service === 'salon') return id === 'mane' || id === 'tail';
-    if (this.service === 'hornsmith') return id === 'horn';
     return true;
   }
 
@@ -81,16 +80,21 @@ export class UnicornCreatorScene extends Phaser.Scene {
     this.service = data.service === 'salon' ? data.service : undefined;
     if (data.service) this.sys.settings.data = {};
     const saveService = getBrowserSaveService();
-    if (saveService.hasUnsupportedSaveVersion()) {
+    const loaded = saveService.loadWithResult();
+    if (loaded.status !== 'loaded' && loaded.status !== 'empty') {
       this.scene.start('TitleScene');
       return;
     }
-
-    this.save = saveService.load() ?? saveService.createNewGame();
-    this.editMode = Boolean(this.service) || hasNamedUnicorn(this.save);
+    this.startedWithoutSave = loaded.status === 'empty';
+    this.save = loaded.save ?? saveService.createNewGame();
+    // A direct link or stale scene launch must never reopen the full maker for a saved player.
+    if (hasNamedUnicorn(this.save) !== Boolean(this.service) || (data.service && !this.service)) {
+      this.scene.start('TitleScene');
+      return;
+    }
     this.draft = new CreatorDraft(
       parseUnicornAppearance(this.save.profile.appearance),
-      this.editMode,
+      Boolean(this.service),
       this.service,
     );
 
@@ -125,10 +129,9 @@ export class UnicornCreatorScene extends Phaser.Scene {
     }
 
     const unicornName = this.save.profile.name ?? DEFAULT_UNICORN_NAME;
-    const title = this.editMode ? `Redesign ${unicornName}` : 'Make Your Unicorn';
-    const shop = this.service === 'salon' ? 'The Mane Attraction' : 'The Hornsmith';
+    const title = this.service ? 'The Mane Attraction' : 'Make Your Unicorn';
     this.add
-      .text(GAME_WIDTH / 2, 28, this.service ? shop : title, {
+      .text(GAME_WIDTH / 2, 28, title, {
         color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '43px',
@@ -211,7 +214,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
       this.createRenameButton();
     }
 
-    if (this.editMode) {
+    if (this.service) {
       this.createActionButton(
         174,
         607,
@@ -244,7 +247,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
         1080,
         612,
         275,
-        this.service ? `Pay ${formatShimmers(SALON_COST)}` : 'Save Changes ✨',
+        `Pay ${formatShimmers(SALON_COST)}`,
         () => this.saveAndEnter(),
         true,
         'save-changes',
@@ -481,14 +484,14 @@ export class UnicornCreatorScene extends Phaser.Scene {
 
   private randomise(): void {
     this.draft.randomise();
-    if (this.nameInput && !this.editMode) {
+    if (this.nameInput && !this.service) {
       this.nameInput.value = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
       this.syncDisplayedName(this.nameInput.value);
     }
     this.redraw();
     this.setStatus(
-      this.editMode
-        ? 'A surprise look! Your saved name stays put unless you change it yourself.'
+      this.service
+        ? 'Try this mane and tail together!'
         : 'A surprise look! Save it only if it feels right.',
     );
   }
@@ -506,7 +509,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
   private useDefaultLook(): void {
     this.draft.resetToDefault();
     this.redraw();
-    this.setStatus('Classic colours and style restored. Your name is unchanged.');
+    this.setStatus('Classic mane and tail restored.');
   }
 
   private restoreSavedProfile(): void {
@@ -523,7 +526,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
   }
 
   private cancelEdit(): void {
-    if (!this.editMode) {
+    if (!this.service) {
       return;
     }
     this.leaveCreator();
@@ -532,10 +535,8 @@ export class UnicornCreatorScene extends Phaser.Scene {
   private leaveCreator(): void {
     if (this.service === 'salon') {
       this.scene.start('VillageInteriorScene', { service: 'salon' });
-    } else if (this.service === 'hornsmith') {
-      this.scene.start('CrystalGrottoScene', { fromHornsmith: true });
     } else {
-      this.scene.start(this.editMode ? 'TitleScene' : 'MoonflowerGladeScene');
+      this.scene.start('MoonflowerGladeScene');
     }
   }
 
@@ -590,7 +591,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
   }
 
   public creatorSelect(key: CreatorAppearanceKey, value: string): void {
-    if (this.editMode && (key === 'marking' || key === 'markingColour')) {
+    if (this.service && (key === 'marking' || key === 'markingColour')) {
       this.setStatus('Your marking stays with you throughout your adventure.');
       return;
     }
@@ -605,23 +606,29 @@ export class UnicornCreatorScene extends Phaser.Scene {
       return;
     }
 
-    if (!this.editMode) {
+    if (!this.service) {
       const warning =
         'Your marking is part of what makes your unicorn unique. Choose carefully, because it will stay with you throughout your adventure!';
       if (!window.confirm(warning)) return;
     }
     const service = getBrowserSaveService();
-    const nextSave = applyProfileRedesign(
-      this.save,
-      this.nameInput?.value ?? this.save.profile.name ?? '',
-      this.draft.appearance,
-    );
-    if (this.service) {
-      const original = parseUnicornAppearance(this.save.profile.appearance);
-      if (JSON.stringify(original) === JSON.stringify(this.draft.appearance)) {
-        this.setStatus('Choose a new style or go back for free.');
-        return;
-      }
+    // Use the latest balance and profile, and reject an editor left open across a reset.
+    const loaded = service.loadWithResult();
+    const current = loaded.status === 'empty' && this.startedWithoutSave ? this.save : loaded.save;
+    if (
+      !current ||
+      current.createdAt !== this.save.createdAt ||
+      hasNamedUnicorn(current) !== Boolean(this.service)
+    ) {
+      this.setStatus('Your adventure has changed. Please go back and try again.', true);
+      return;
+    }
+    const nextSave = this.service
+      ? applySalonStyle(current, this.draft.appearance)
+      : createUnicornProfile(current, this.nameInput?.value ?? '', this.draft.appearance);
+    if (nextSave === current) {
+      this.setStatus('Choose a new style or go back for free.', true);
+      return;
     }
     const paid = this.service ? applyShimmerSpendToSave(nextSave, SALON_COST) : nextSave;
     if (!paid) {
@@ -631,7 +638,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
     const result = service.saveWithResult(paid);
     if (result.status !== 'saved') {
       this.setStatus(
-        this.editMode
+        this.service
           ? 'Could not save changes. Your previous unicorn and adventure are still safe.'
           : 'Could not save your unicorn yet. Try again before entering the valley.',
         true,

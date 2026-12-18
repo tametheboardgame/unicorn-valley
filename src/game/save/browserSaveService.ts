@@ -21,7 +21,8 @@ function createService(): SaveService {
   ) {
     const query = new URLSearchParams(location.search);
     const grotto = query.get('visit') === 'grotto' && !query.has('scene');
-    const bag = query.get('visit') === 'bag' && query.get('scene') === 'meadow';
+    const bag =
+      query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
     if (query.get('diagnostics') === '1' && (grotto || bag)) {
       let data: string | null = null;
       const service = new BrowserSaveService({
