@@ -58,7 +58,9 @@ export function mountBagProfile(scene: Phaser.Scene, returnScene: string) {
     if (scene.textures.exists(PREVIEW)) scene.textures.remove(PREVIEW);
   };
 
-  entry.onkeydown = entry.onkeyup = (event) => event.stopPropagation();
+  entry.onkeydown = entry.onkeyup = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+  };
   entry.onclick = () => {
     const save = store.load();
     if (panel || !save?.profile.name || !canEdit()) return;

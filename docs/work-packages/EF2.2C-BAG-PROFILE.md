@@ -26,10 +26,11 @@ This World package follows [EF2.1 and EF2.2 A/B](EF2.1-BLACK-COAT.md). [PR #409]
 - Keep ownership in the existing inventory. The shop item ID distinguishes the two ribbons sharing one art style. Preserve an existing free choice on the first swap or removal in either the Bag or the shop. A named legacy save with no accessory field uses its existing default flower.
 - Store remembered creator styles in the optional appearance string `creatorAccessories`. Keep the existing `shopAccessoryItemId` only for a worn purchase. Neither field grants purchases. Retain the existing save schema and painted player renderer.
 - Allow a named profile in paused exploration only. Recheck context and ownership at confirmation. One save updates the normalised name and accessory together. Leave markings, hair, horn work, balances and progression alone. Cancel, Escape and failed writes leave the player unchanged.
-- Keep the title menu and initial creator for this review. My Unicorn retirement belongs to EF2.2D. A wearable, decoratable bag belongs to EF2.8.
+- Keep the title menu and initial creator for this review. My Unicorn retirement belongs to EF2.2D. Wearing the bag belongs to EF2.8 and decorating it to EF3.3.
 
 ## Validation
 
-- Targeted local Vitest run across BagProfile, TwinkleWardrobeService, profileRedesign and SaveService passed 26 tests. Biome formatting and lint passed for the touched source and test files.
-- Browser coverage in `tests/play/r6.5-wp18e-bag-map-food.spec.ts` exercises touch preview, cancellation, portrait confirmation, reload, removal and Escape. Recheck the existing Bag, Map, food, shop and race contracts before release.
+- Targeted local Vitest run across BagProfile, TwinkleWardrobeService, profileRedesign, SaveService and formatShimmers passed 29 tests. Biome formatting and lint passed for the touched source and test files.
+- Browser coverage in `tests/play/r6.5-wp18e-bag-map-food.spec.ts` exercises touch preview, cancellation, portrait confirmation, meadow and race name tags, reload, removal and Escape. Recheck the existing Bag, Map, food, shop and race contracts before release.
+- Desktop preview 13bd61e confirmed live bow preview, Cancel restoring the original name and crown, fitting the Moonflower Clip, the updated name tag on the meadow player, Escape returning to the Bag and the sample resetting on reload. The shared currency check flagged an interpolated balance variable. The badge now calls the shared formatter inline.
 - Pending owner review and physical tablet feedback. Require final code, documentation and test review, exact-head qualification and release approval before merge.

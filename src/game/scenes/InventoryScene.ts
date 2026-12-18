@@ -193,7 +193,6 @@ export class InventoryScene extends Phaser.Scene {
 
     const satchel = this.add.graphics().setName('bag-themed-satchel');
     this.track(satchel);
-    const balance = formatShimmers(economy.getBalance());
     const tickets = formatArcadeTicketBalance(saveService.load());
     const badge = (x: number, label: string, name: string) => {
       drawEnamel(satchel, x, 70, 250, 50, 'plum', 23);
@@ -209,7 +208,7 @@ export class InventoryScene extends Phaser.Scene {
       if (text.width > 228) text.setScale(228 / text.width);
       this.track(text);
     };
-    badge(704, `✨ ${balance}`, 'bag-shimmer-balance');
+    badge(704, `✨ ${formatShimmers(economy.getBalance())}`, 'bag-shimmer-balance');
     badge(976, tickets, 'bag-arcade-ticket-balance');
 
     BAG_POCKETS.forEach((pocket, index) => {

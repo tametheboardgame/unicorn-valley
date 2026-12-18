@@ -12,6 +12,7 @@ interface DiagnosticObject {
   boundsWidth: number;
   boundsHeight: number;
   textureKey: string | null;
+  text: string | null;
 }
 
 interface DiagnosticScene {
@@ -289,6 +290,20 @@ test('Bag previews owned accessories, cancels safely and keeps a confirmed chang
     await entry.tap();
     await expect(dialog).toBeVisible();
   }
+  async function checkPlayerTag(sceneKey: string) {
+    await page.waitForFunction((key) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api
+        ?.snapshot()
+        .scenes.find((scene) => scene.key === key)
+        ?.objects.some(
+          (object) =>
+            object.name === 'unicorn-name-tag-label' && object.visible && object.text === 'Moon',
+        );
+    }, sceneKey);
+  }
   await page.goto('/?diagnostics=1&scene=meadow');
   await openBag();
   await expect(dialog.getByRole('button', { name: 'Tiny Crown' })).toHaveAttribute(
@@ -311,8 +326,12 @@ test('Bag previews owned accessories, cancels safely and keeps a confirmed chang
   await bow.tap();
   await dialog.getByRole('button', { name: 'Save changes' }).tap();
   await expect(entry).toContainText('Moon');
+  await page.keyboard.press('Escape');
+  await expect(entry).toHaveCount(0);
+  await checkPlayerTag('RainbowMeadowScene');
   await page.setViewportSize({ width: 1280, height: 720 });
-  await clickNamedObject(page, 'InventoryScene', 'bag-close-button');
+  await startScene(page, 'RaceScene');
+  await checkPlayerTag('RaceScene');
   await expect(entry).toHaveCount(0);
   await page.reload();
   await openBag();
