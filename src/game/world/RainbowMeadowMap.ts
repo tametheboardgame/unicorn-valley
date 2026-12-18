@@ -536,6 +536,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
         { x: -180, y: 1050 },
         { x: 120, y: 1050 },
         { x: 330, y: 1050 },
+        { x: 570, y: 1050 },
         { x: 760, y: 1050 },
         { x: 1180, y: 1085 },
         { x: 1500, y: 1100 },
@@ -544,6 +545,19 @@ export const RAINBOW_MEADOW_LAYOUT = {
       ],
       outerWidth: 150,
       innerWidth: 108,
+    },
+    {
+      id: 'mane-attraction-spur',
+      points: [
+        { x: 570, y: 1050 },
+        { x: 565, y: 938 },
+        { x: 540, y: 835 },
+        { x: 466, y: 749 },
+        { x: 425, y: 669 },
+        { x: 425, y: 585 },
+      ],
+      outerWidth: 76,
+      innerWidth: 56,
     },
     {
       id: 'windmill-spur',

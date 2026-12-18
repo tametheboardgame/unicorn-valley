@@ -4,6 +4,9 @@ import { drawHornsmith } from './UnicornServiceArt';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { DEFAULT_UNICORN_APPEARANCE } from '../player/UnicornAppearance';
 
+export const SALON_HOST = { x: 535, y: 434 };
+export const WORKSHOP_HOST = { x: 565, y: 448 };
+
 export function furnishServiceRoom(scene: Phaser.Scene, salon: boolean): void {
   const g = scene.add.graphics().setName('service-interior');
   const gold = 0xffda80;
@@ -64,9 +67,10 @@ export function furnishServiceRoom(scene: Phaser.Scene, salon: boolean): void {
       accessory: 'bow',
     });
     scene.add
-      .image(640, 394, 'salon-stylist')
-      .setDisplaySize(155, 128)
-      .setDepth(worldDepthForY(394, 0.5));
+      .image(SALON_HOST.x, SALON_HOST.y, 'salon-stylist')
+      .setName('salon-stylist')
+      .setDisplaySize(212, 175)
+      .setDepth(worldDepthForY(SALON_HOST.y, 0.5));
   } else {
     box(260, 367, 760, 176, 0x153f5d, 40);
     g.lineStyle(4, gold).strokeRoundedRect(275, 379, 730, 151, 35);
@@ -93,7 +97,7 @@ export function furnishServiceRoom(scene: Phaser.Scene, salon: boolean): void {
       g.fillStyle(0x9869e1).fillTriangle(x - 40, 365, x + 15, 191, x + 40, 365);
       g.fillStyle(0xd4bdff).fillTriangle(x - 20, 342, x + 15, 191, x, 313);
     }
-    drawHornsmith(scene, 640, 432, 1.13);
+    drawHornsmith(scene, WORKSHOP_HOST.x, WORKSHOP_HOST.y, 0.42);
   }
   for (const x of [80, 1200]) {
     box(x - 61, 116, 122, 229, wood);
@@ -112,5 +116,8 @@ export function furnishServiceRoom(scene: Phaser.Scene, salon: boolean): void {
     box(x - 18, 105, 36, 48, gold, 14);
     g.fillStyle(0xfff7c5).fillEllipse(x, 129, 26, 37);
   }
-  box(543, 620, 194, 60, wood, 20);
+  // Keep the threshold visible above the contextual action banner.
+  box(561, 584, 158, 52, wood, 17);
+  g.lineStyle(3, gold).strokeRoundedRect(568, 591, 144, 38, 12);
+  g.lineStyle(6, 0xfff3d0).lineBetween(623, 604, 641, 617).lineBetween(639, 617, 657, 604);
 }

@@ -12,6 +12,8 @@ interface DiagnosticObject {
   text: string | null;
   visible: boolean;
   interactive: boolean;
+  displayHeight: number;
+  flipX: boolean;
   x: number;
   y: number;
 }
@@ -328,6 +330,16 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     }
     await waitForScene(page, 'VillageInteriorScene');
     await waitForNamedObject(page, 'VillageInteriorScene', 'service-interior');
+    const room = (await getSnapshot(page)).scenes.find((s) => s.key === 'VillageInteriorScene');
+    const player = room?.objects.find((o) => o.name === 'world-player-unicorn');
+    expect(room?.objects.some((o) => o.visible && o.text === 'Outside')).toBe(false);
+    expect(player?.flipX).toBe(true);
+    if (salon) {
+      const stylist = room?.objects.find((o) => o.name === 'salon-stylist');
+      expect(stylist?.displayHeight).toBeGreaterThan(150);
+      const difference = (stylist?.displayHeight ?? 0) - (player?.displayHeight ?? 0);
+      expect(Math.abs(difference)).toBeLessThan(8);
+    }
     await page.keyboard.press('e', { delay: 350 });
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();

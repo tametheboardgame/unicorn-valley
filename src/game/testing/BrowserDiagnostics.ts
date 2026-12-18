@@ -693,6 +693,23 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   };
   diagnosticsGlobal.__UNICORN_VALLEY_DIAGNOSTICS__ = api;
 
+  // Preview links start once from the title. Never grant the door flag or change the wallet.
+  const query = new URLSearchParams(globalThis.location.search);
+  const visit = query.get('visit');
+  const previewHost = globalThis.location.hostname.endsWith('.unicorn-valley.pages.dev');
+  if (
+    (import.meta.env.DEV || previewHost) &&
+    !query.has('scene') &&
+    (visit === 'salon' || visit === 'hornsmith')
+  ) {
+    const enterShop = () => {
+      if (!game.scene.isActive('TitleScene')) return;
+      game.events.off(Phaser.Core.Events.POST_STEP, enterShop);
+      api.startScene('VillageInteriorScene', { service: visit }, true);
+    };
+    game.events.on(Phaser.Core.Events.POST_STEP, enterShop);
+  }
+
   game.events.once(Phaser.Core.Events.DESTROY, () => {
     game.events.off(Phaser.Core.Events.POST_STEP, recordFrame);
     globalThis.removeEventListener('pointerdown', recordPointer);

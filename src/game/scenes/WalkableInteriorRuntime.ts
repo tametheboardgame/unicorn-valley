@@ -21,6 +21,7 @@ export interface WalkableInteriorRuntimeOptions {
   map: TraversalMapDefinition;
   colliderNamePrefix: string;
   onBack: () => void;
+  playerPresentationScale?: number;
   playerDisplaySize?: { width: number; height: number };
 }
 
@@ -61,7 +62,7 @@ export class WalkableInteriorRuntime {
       map,
     );
     const size = this.options.playerDisplaySize ?? { width: 112, height: 92 };
-    this.player.setDisplaySize(size.width, size.height);
+    this.player.setDisplaySize(size.width, size.height, this.options.playerPresentationScale);
     this.scene.physics.add.collider(this.player.sprite, this.collisionGroup);
     this.updatePlayerDepth();
 

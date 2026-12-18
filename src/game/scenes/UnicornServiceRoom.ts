@@ -11,7 +11,9 @@ import { BANDS, FINISHES, JEWELS } from '../player/OrnateHorn';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { HORN_STYLES, hornWork, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { furnishServiceRoom } from '../world/ServiceRoomArt';
+import { createCharacterNameTag } from '../ui/CharacterNameTag';
+import { furnishServiceRoom, SALON_HOST, WORKSHOP_HOST } from '../world/ServiceRoomArt';
+import { setWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WalkableInteriorRuntime } from './WalkableInteriorRuntime';
 
 export function createServiceRoom(
@@ -19,6 +21,8 @@ export function createServiceRoom(
   service: 'salon' | 'hornsmith',
 ): WalkableInteriorRuntime {
   const salon = service === 'salon';
+  const resident = salon ? SALON_HOST : WORKSHOP_HOST;
+  const approach = { x: salon ? 735 : 715, y: 485 };
   const leave = () => {
     if (salon) scene.scene.start('RainbowMeadowScene', { fromSalon: true });
     else scene.scene.start('CrystalGrottoScene', { fromHornsmith: true });
@@ -26,35 +30,30 @@ export function createServiceRoom(
   const runtime = new WalkableInteriorRuntime(scene, {
     playerTextureKey: 'service-player',
     colliderNamePrefix: 'service',
+    playerPresentationScale: salon ? 1.6 : 1.25,
     map: {
       width: 1280,
       height: 720,
       margin: 46,
-      playerSpawn: { x: 640, y: 520 },
+      playerSpawn: approach,
       colliders: [
         { id: 'wall', x: 640, y: 180, width: 1280, height: 360 },
-        { id: 'host', x: 640, y: 391, width: 124, height: 80 },
+        {
+          id: 'host',
+          x: resident.x,
+          y: resident.y - (salon ? 0 : 16),
+          width: salon ? 146 : 44,
+          height: salon ? 70 : 32,
+        },
       ],
     },
     onBack: leave,
   });
   furnishServiceRoom(scene, salon);
+  setWorldArrivalFacing(scene.scene.key, 'left');
   runtime.create();
   const host = salon ? 'Rosie' : 'The Hornsmith';
-  for (const [caption, y] of [
-    [host, 272],
-    ['Outside', 650],
-  ] as const) {
-    scene.add
-      .text(640, y, caption, {
-        fontFamily: 'Trebuchet MS, sans-serif',
-        fontSize: '21px',
-        backgroundColor: '#522e66',
-        padding: { x: 12, y: 5 },
-      })
-      .setOrigin(0.5)
-      .setDepth(1200);
-  }
+  createCharacterNameTag(scene, resident.x, resident.y - (salon ? 92 : 74), host, 0xffdb84, 99);
   const registry = getSceneInteractionRegistry(scene);
   let dialog: HTMLDialogElement | undefined;
   const close = () => {
@@ -187,9 +186,10 @@ export function createServiceRoom(
     {
       id: 'interaction:service-host',
       label: host,
-      position: { x: 640, y: 406 },
-      interactionRadius: 145,
-      approachPosition: { x: 640, y: 520 },
+      position: resident,
+      directArea: salon ? { width: 184, height: 144 } : { width: 86, height: 90, offsetY: -30 },
+      interactionRadius: salon ? 225 : 175,
+      approachPosition: approach,
       priority: 26,
       actionKind: 'talk',
       actionLabel: 'Talk',
@@ -198,8 +198,9 @@ export function createServiceRoom(
     {
       id: 'interaction:service-exit',
       label: 'Outside',
-      position: { x: 640, y: 648 },
-      interactionRadius: 92,
+      position: { x: 640, y: 610 },
+      directArea: { width: 162, height: 58 },
+      interactionRadius: 80,
       priority: 30,
       actionKind: 'enter',
       actionLabel: 'Leave',

@@ -17,7 +17,7 @@ The [approved service plan](EF2.1-BLACK-COAT.md) supersedes the earlier palette 
 
 ## EF2.1 creator preview
 
-Use custom colour inputs on landscape and portrait. Keep legacy colour IDs loadable. Initial creation asks for confirmation including when no marking is chosen. Preserve both marking and colour on named profiles at the draft and save boundaries. Local Node checks exercised pure black, named redesign, randomise, reset, none and legacy styles. Browser acceptance is outstanding.
+Use custom colour inputs on landscape and portrait. Keep legacy colour IDs loadable. Initial creation asks for confirmation including when no marking is chosen. Preserve both marking and colour on named profiles at the draft and save boundaries. Local Node checks exercised pure black, named redesign, randomise, reset, none and legacy styles. David approved the creator on 18 December after playtesting 7973f10. Keep the creator unchanged during the room review. Approval covers the creator only. Both services share this draft PR.
 
 ## EF2.2 A and B preview
 
@@ -26,6 +26,12 @@ The Mane Attraction stands at (425, 585) with an approach at (425, 669). Walk in
 In the north-west grotto, play Echo’s three notes or use a glowing or completed save. Talk to the dwarf near (155, 334). The first conversation saves flag:hornsmith-door. Enter the opened door and speak to the smith again. Combine shape, enamel, bands and a jewel for 5 Shimmers. The optional hornWork string records enamel, bands and jewel indices. Missing or invalid values render as 000. Keep these option orders stable for existing saves.
 
 Both interiors use the walkable village runtime and native game art. Cancelling is free. Review both prices, entrances, tablet layouts, rendered decorations after reload and exits before release. Bag ownership, profile editing and title retirement remain open.
+
+## Room scale review · 18 December
+
+Use the shared meadow path network at (570, 1050). The salon path passes to the right of the village sign. Rosie and the player face one another at the same scale. The Hornsmith stands below the height of the unicorn in the grotto and the workshop. Both rooms use resident name tags and a downward chevron for the exit. Check tapping the threshold, walking out using Leave, and returning to each host.
+
+On a Cloudflare branch preview or a development server, use `?diagnostics=1&visit=salon` and `?diagnostics=1&visit=hornsmith` for direct room checks. These links do not grant currency, puzzle progress or door access. Verify the normal entrances separately from `?scene=meadow` and `?scene=brook`.
 
 ## Release boundary
 

@@ -2,14 +2,6 @@ import type Phaser from 'phaser';
 import { worldDepthForY } from './WorldDepth';
 
 export function drawSalon(scene: Phaser.Scene, depth: number): void {
-  const path = scene.add.graphics().setDepth(worldDepthForY(1, 0));
-  for (const width of [94, 80]) {
-    path.fillStyle(width === 94 ? 0xd6c197 : 0xf1e2bf);
-    for (let i = 0; i <= 90; i++) {
-      const x = 425 + 66 * (1 - Math.cos((i / 90) * Math.PI));
-      path.fillCircle(x, 583 + i * 5, width / 2);
-    }
-  }
   const g = scene.add.graphics({ x: 425, y: 585 }).setName('mane-attraction').setDepth(depth);
   g.fillStyle(0x413355, 0.2).fillEllipse(0, 0, 292, 54);
   g.fillStyle(0x854568).fillRoundedRect(-126, -138, 252, 143, 18);
@@ -54,7 +46,7 @@ export function drawSalon(scene: Phaser.Scene, depth: number): void {
     .setDepth(depth + 0.01);
 }
 
-export function drawHornsmith(scene: Phaser.Scene, x: number, y: number, scale = 1): void {
+export function drawHornsmith(scene: Phaser.Scene, x: number, y: number, scale: number): void {
   const g = scene.add.graphics({ x, y }).setName('hornsmith-artisan').setScale(scale);
   g.setDepth(worldDepthForY(y, 0.5));
   g.fillStyle(0x1b1641, 0.34).fillEllipse(0, 0, 94, 20);
@@ -98,7 +90,7 @@ export function drawWorkshopDoor(scene: Phaser.Scene, open: boolean): void {
   g.fillStyle(0x492f67).fillRoundedRect(-76, -118, 152, 135, 52);
   g.fillStyle(open ? 0xffcf72 : 0x78569b).fillRoundedRect(-62, -106, 124, 122, 48);
   g.fillStyle(open ? 0x352046 : 0x554081).fillRoundedRect(-53, -96, 106, 112, 40);
-  if (!open) drawHornsmith(scene, 166, 277, 0.92);
+  if (!open) drawHornsmith(scene, 155, 277, 0.34);
   else {
     g.fillStyle(0xffdf8a, 0.4).fillTriangle(-38, -3, -72, 70, 65, 70);
     scene.add.text(151, 183, 'Workshop', { color: '#ffedc7' }).setOrigin(0.5).setDepth(6);
