@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "EF2.1",
-  "workPackagePath": "docs/work-packages/EF2.1-BLACK-COAT.md",
-  "branch": "agent/world-ef2-1-black-coat",
-  "prNumber": 409,
-  "baseMainSha": "ad6f1bc5d9de15ec84bcbbd19732c2fe5617fe03",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-18",
-  "note": "EF2.1 creator approved by David at 7973f10. EF2.2 Mane Attraction and workshop interior approved at 42a3c8a. Grotto layout welcomed at e56f4ec. Brook return, table position and Hornsmith portrait dialogue in review. Bag, title retirement and full qualification pending."
+  "note": "World PR #409 implements EF2.1 and EF2.2 A/B. David accepted the creator, salon, workshop and grotto, requesting Echo collision before release. Require green checks and deployment verification. Next is EF2.2 C for Bag equipment and profile editing, then D for My Unicorn retirement."
 }

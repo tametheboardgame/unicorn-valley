@@ -79,6 +79,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
 
   public create(data: { service?: CreatorService } = {}): void {
     this.service = data.service === 'salon' ? data.service : undefined;
+    if (data.service) this.sys.settings.data = {};
     const saveService = getBrowserSaveService();
     if (saveService.hasUnsupportedSaveVersion()) {
       this.scene.start('TitleScene');

@@ -131,7 +131,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         directArea: { width: 148, height: 128, offsetY: -25 },
         // Her footprint is part of the walking map. Avoid a second stop mid-route.
         blocksMovement: false,
-        interactionRadius: 150,
+        interactionRadius: 165,
         priority: 23,
         visible: () => this.story?.isGrottoOpen() === true,
         result: { type: 'message', title: 'Echo', message: '' },

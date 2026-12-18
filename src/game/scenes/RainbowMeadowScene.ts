@@ -173,6 +173,8 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   public create(data: { fromSalon?: boolean } = {}): void {
+    // A later visit from another district must use its own arrival point.
+    if (data.fromSalon) this.sys.settings.data = {};
     this.boundaryTransitionStarted = false;
     this.meadowInteractions = createMeadowInteractions(this);
     this.createEnvironment();

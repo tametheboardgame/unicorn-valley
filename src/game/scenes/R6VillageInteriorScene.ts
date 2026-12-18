@@ -177,6 +177,7 @@ export class VillageInteriorScene extends Phaser.Scene {
 
   public create(data: VillageInteriorSceneData = {}): void {
     if (data.service) {
+      this.sys.settings.data = {};
       this.data.set(VILLAGE_INTERIOR_SCENE_DATA_KEY, data.service);
       this.runtime = createServiceRoom(this, data.service);
       this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

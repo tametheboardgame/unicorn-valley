@@ -37,6 +37,10 @@ it('connects every grotto approach and the floor directly below the aqua crystal
   const stops = [
     map.playerSpawn,
     { x: 640, y: 337 },
+    // Keep routes behind, below and to the left of Echo as well as the pool side.
+    { x: 264, y: 335 },
+    { x: 264, y: 587 },
+    { x: 108, y: 470 },
     ...Object.values(GROTTO_NOTES).map((note) => note.approachPosition),
     GROTTO_WORKSHOP.approachPosition,
     GROTTO_ECHO.approachPosition,

@@ -24,11 +24,11 @@ export const GROTTO_NOTES = {
 
 export const GROTTO_WORKSHOP = {
   position: { x: 155, y: 258 },
-  approachPosition: { x: 205, y: 365 },
+  approachPosition: { x: 205, y: 350 },
 } as const;
 export const GROTTO_ECHO = {
-  position: { x: 272, y: 515 },
-  approachPosition: { x: 390, y: 550 },
+  position: { x: 262, y: 500 },
+  approachPosition: { x: 396, y: 518 },
 } as const;
 export const GROTTO_POOL = {
   position: { x: 640, y: 460 },
@@ -57,7 +57,15 @@ export const CRYSTAL_GROTTO_MAP = {
     { id: 'grotto-pool-rim', ...GROTTO_POOL.position, width: 294, height: 86 },
     { id: 'grotto-pool-centre', ...GROTTO_POOL.position, width: 184, height: 104 },
     { id: 'grotto-hornsmith', x: GROTTO_WORKSHOP.position.x, y: 226, width: 158, height: 78 },
-    { id: 'grotto-echo', ...GROTTO_ECHO.position, width: 82, height: 44 },
+    // Echo is anchored at her hooves. Centre the shared walking and physics
+    // obstacle on the painted body, with room for Starlight's head and tail.
+    {
+      id: 'grotto-echo',
+      x: GROTTO_ECHO.position.x,
+      y: GROTTO_ECHO.position.y - 30,
+      width: 180,
+      height: 156,
+    },
     CRYSTALARIUM_TABLE,
   ],
 } satisfies TraversalMapDefinition;

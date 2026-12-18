@@ -1,6 +1,7 @@
 import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
 import {
   CRYSTAL_GROTTO_MAP,
+  GROTTO_ECHO,
   GROTTO_WORKSHOP,
 } from '../../src/game/world/MicroLocationTraversalMaps';
 import {
@@ -309,6 +310,38 @@ test('Reset changes appearance only and Back preserves the saved profile', async
   expect(stored.profile.appearance.maneStyle).toBe('fluffy');
 });
 
+test('Echo stays clear of the player on all sides and can still be tapped', async ({ page }) => {
+  const scene = 'CrystalGrottoScene';
+  const player = 'world-player-unicorn';
+  await seedSave(page, true);
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  await startScene(page, scene);
+  await waitForNamedObject(page, scene, 'supporting-resident:resident:echo');
+  const { x, y } = GROTTO_ECHO.position;
+  const centreY = y - 30;
+  for (const [key, dx, dy] of [
+    ['ArrowRight', -1, 0],
+    ['ArrowLeft', 1, 0],
+    ['ArrowDown', 0, -1],
+    ['ArrowUp', 0, 1],
+  ] as const) {
+    await setArcadeSpritePosition(page, scene, player, x + dx * 140, centreY + dy * 140);
+    await page.keyboard.press(key, { delay: 750 });
+    const room = await waitForReadySceneSnapshot(page, scene, player);
+    const rider = room.objects.find((o) => o.name === player);
+    if (!rider) throw new Error('Missing player after walking towards Echo.');
+    const separation = (rider.x - x) * dx + (rider.y - centreY) * dy;
+    expect(separation, key).toBeLessThan(130);
+    expect(separation, key).toBeGreaterThan(dx ? 95 : 80);
+  }
+
+  const spawn = CRYSTAL_GROTTO_MAP.playerSpawn;
+  await setArcadeSpritePosition(page, scene, player, spawn.x, spawn.y);
+  await tapObject(page, scene, 'interaction-direct-zone:interaction:grotto-echo');
+  await waitForNamedObject(page, scene, 'dialogue-production-portrait-resident:echo');
+});
+
 for (const shop of ['salon', 'hornsmith'] as const) {
   test(`the ${shop} only saves its own styles and returns to the world`, async ({ page }) => {
     const salon = shop === 'salon';
@@ -410,7 +443,10 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     if (!salon) expect(profile.appearance.hornWork).toBe('111');
     await page.keyboard.press('Escape', { delay: 350 });
     await waitForScene(page, scene);
-    if (!salon) {
+    if (salon) {
+      await startScene(page, 'UnicornCreatorScene');
+      await waitForNamedObject(page, 'UnicornCreatorScene', 'creator-category-colours');
+    } else {
       const outside = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
       expect(outside.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
         GROTTO_WORKSHOP.approachPosition,
