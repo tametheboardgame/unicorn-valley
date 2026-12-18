@@ -201,6 +201,7 @@ test('target-tablet touch completes creator, exploration and Book flow', async (
     ).toBeGreaterThanOrEqual(48);
   }
 
+  page.once('dialog', (dialog) => dialog.accept());
   await logicalTapNamedObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new');
   await waitForScene(page, 'MoonflowerGladeScene');
 

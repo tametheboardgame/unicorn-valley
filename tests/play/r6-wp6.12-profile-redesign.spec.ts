@@ -230,7 +230,9 @@ test('My Unicorn edits only profile fields and preserves the whole adventure', a
 
   await page.locator('.creator-landscape-rename-button').click();
   await page.locator('.unicorn-name-input').fill('Moonlight Star');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-card-bodyColour-pink');
+  const coat = page.locator('[data-creator-custom-colour="bodyColour"]');
+  await coat.fill('#ff91b8');
+  await expect(coat).toHaveValue('#ff91b8');
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
   await waitForScene(page, 'TitleScene');
 
@@ -240,7 +242,8 @@ test('My Unicorn edits only profile fields and preserves the whole adventure', a
   );
   const originalProfile = original.profile as Record<string, unknown>;
   expect(stored.profile.name).toBe('Moonlight Star');
-  expect(stored.profile.appearance.bodyColour).toBe('pink');
+  expect(stored.profile.appearance.bodyColour).toBe('#ff91b8');
+  expect(stored.profile.appearance.marking).toBe('heart');
   expect(stored.profile.currentLocationId).toBe(originalProfile.currentLocationId);
   expect(stored.profile.unlockedAbilityIds).toEqual(originalProfile.unlockedAbilityIds);
   for (const key of [
@@ -271,7 +274,9 @@ test('Cancel leaves the persisted profile and adventure byte-for-byte untouched'
   await waitForScene(page, 'UnicornCreatorScene');
   await page.locator('.creator-landscape-rename-button').click();
   await page.locator('.unicorn-name-input').fill('Changed Locally');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-card-bodyColour-pink');
+  const coat = page.locator('[data-creator-custom-colour="bodyColour"]');
+  await coat.fill('#ff91b8');
+  await expect(coat).toHaveValue('#ff91b8');
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-cancel');
   await waitForScene(page, 'TitleScene');
 

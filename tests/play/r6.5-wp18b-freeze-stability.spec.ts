@@ -66,7 +66,18 @@ async function snapshot(page: Page): Promise<BrowserDiagnosticSnapshot> {
     if (!api) {
       throw new Error('Browser diagnostics are unavailable.');
     }
-    return api.snapshot();
+    // Transfer only the fields used by these lifecycle checks on each modal transition.
+    const { width, height, activeScenes, health, scenes } = api.snapshot();
+    return {
+      width,
+      height,
+      activeScenes,
+      health,
+      scenes: scenes.map(({ key, objects }) => ({
+        key,
+        objects: objects.map(({ name, textureKey, x, y }) => ({ name, textureKey, x, y })),
+      })),
+    };
   });
 }
 
@@ -138,8 +149,12 @@ async function waitForRegisteredScene(page: Page, sceneKey: string): Promise<voi
   }, sceneKey);
 }
 
-async function logicalClick(page: Page, logicalX: number, logicalY: number): Promise<void> {
-  const current = await snapshot(page);
+async function logicalClick(
+  page: Page,
+  current: BrowserDiagnosticSnapshot,
+  logicalX: number,
+  logicalY: number,
+): Promise<void> {
   const canvas = page.locator('canvas');
   const bounds = await canvas.boundingBox();
   if (!bounds) {
@@ -158,7 +173,8 @@ async function clickNamedObject(page: Page, sceneKey: string, objectName: string
   if (!object) {
     throw new Error(`Could not find ${objectName} in ${sceneKey}.`);
   }
-  await logicalClick(page, object.x, object.y);
+  expect(current.activeScenes).toContain(sceneKey);
+  await logicalClick(page, current, object.x, object.y);
 }
 
 async function playerPosition(page: Page, sceneKey: string): Promise<{ x: number; y: number }> {
@@ -173,8 +189,11 @@ async function playerPosition(page: Page, sceneKey: string): Promise<{ x: number
   return { x: player.x, y: player.y };
 }
 
-async function sceneHealth(page: Page, sceneKey: string): Promise<DiagnosticSceneHealthSnapshot> {
-  const health = (await snapshot(page)).health.scenes.find((scene) => scene.key === sceneKey);
+function sceneHealth(
+  current: BrowserDiagnosticSnapshot,
+  sceneKey: string,
+): DiagnosticSceneHealthSnapshot {
+  const health = current.health.scenes.find((scene) => scene.key === sceneKey);
   if (!health) {
     throw new Error(`No lifecycle health snapshot is available for ${sceneKey}.`);
   }
@@ -246,7 +265,6 @@ async function returnToNookExitRange(page: Page): Promise<void> {
 async function openAndCloseBag(page: Page, returnScene: string): Promise<void> {
   await clickNamedObject(page, returnScene, 'exploration-shell-bag-button');
   await waitForScene(page, 'InventoryScene');
-  expect((await snapshot(page)).activeScenes).toContain('InventoryScene');
   await clickNamedObject(page, 'InventoryScene', 'bag-close-button');
   await waitForScene(page, returnScene);
 }
@@ -304,7 +322,7 @@ test.describe
         const current = await snapshot(page);
         expect(current.activeScenes).toContain('StarlightBeachScene');
         expect(current.activeScenes).not.toContain('InventoryScene');
-        healthSamples.push(await sceneHealth(page, 'StarlightBeachScene'));
+        healthSamples.push(sceneHealth(current, 'StarlightBeachScene'));
       }
 
       await assertResponsiveMovement(page, 'StarlightBeachScene');
@@ -357,7 +375,7 @@ test.describe
         await waitForScene(page, 'HollowTreeNookScene');
         await openAndCloseBag(page, 'HollowTreeNookScene');
         await assertResponsiveMovement(page, 'HollowTreeNookScene');
-        healthSamples.push(await sceneHealth(page, 'HollowTreeNookScene'));
+        healthSamples.push(sceneHealth(await snapshot(page), 'HollowTreeNookScene'));
 
         await returnToNookExitRange(page);
         await clickNamedObject(page, 'HollowTreeNookScene', 'exploration-interaction-prompt');
@@ -417,7 +435,7 @@ test.describe
           );
         });
 
-        await logicalClick(page, 640, 660);
+        await logicalClick(page, await snapshot(page), 640, 660);
         await clickNamedObject(page, 'VillageInteriorScene', 'exploration-shell-bag-button');
         await waitForScene(page, 'InventoryScene');
         await clickNamedObject(page, 'InventoryScene', 'bag-close-button');
@@ -426,7 +444,7 @@ test.describe
         const current = await snapshot(page);
         expect(current.activeScenes).toContain('VillageInteriorScene');
         expect(current.activeScenes).not.toContain('InventoryScene');
-        healthSamples.push(await sceneHealth(page, 'VillageInteriorScene'));
+        healthSamples.push(sceneHealth(current, 'VillageInteriorScene'));
       }
 
       assertStableCounts(healthSamples, 'VillageInteriorScene');
