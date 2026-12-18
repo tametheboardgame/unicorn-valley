@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
+  "status": "in_progress",
+  "workPackage": "EF2.2C",
+  "workPackagePath": "docs/work-packages/EF2.2C-BAG-PROFILE.md",
+  "branch": "agent/world-ef2-2c-bag-profile",
+  "prNumber": 412,
+  "baseMainSha": "2dfe84a9a262da7caab66a466551cda3dd4d9308",
   "updatedOn": "2026-12-18",
-  "note": "World PR #409 implements EF2.1 and EF2.2 A/B. David accepted the creator, salon, workshop and grotto, requesting Echo collision before release. Require green checks and deployment verification. Next is EF2.2 C for Bag equipment and profile editing, then D for My Unicorn retirement."
+  "note": "World #409 landed at 2dfe84a9 with EF2.1 and EF2.2 A/B. Draft #412 adds Bag profile editing, accessory swaps and ownership preservation. Await visual acceptance and final qualification. Keep My Unicorn until EF2.2D."
 }

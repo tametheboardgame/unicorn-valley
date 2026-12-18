@@ -7,7 +7,8 @@ import type { TraversalMapDefinition } from '../world/MapTraversal';
 import { consumeWorldArrivalFacing } from '../world/WorldArrivalState';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
 import { getPaintedUnicornArt } from './PaintedUnicornRuntime';
-import { normaliseUnicornName } from './UnicornAppearance';
+import { normaliseUnicornName, parseUnicornAppearance } from './UnicornAppearance';
+import { createUnicornAppearanceTexture } from './UnicornAppearanceRenderer';
 import {
   frameRateAdjustedMovementResponse,
   type PlayerFacing,
@@ -32,6 +33,7 @@ export class PlayerEntity {
   public readonly sprite: Phaser.Physics.Arcade.Sprite;
   public readonly traversalMap: TraversalMapDefinition | null;
 
+  private readonly renameTag: ReturnType<typeof followUnicornNameTag>;
   private facing: PlayerFacing = 'down';
   private motionState: PlayerMotionState = 'idle';
   private lastStepEffectAt = -1000;
@@ -78,7 +80,7 @@ export class PlayerEntity {
 
     this.setFacing(consumeWorldArrivalFacing(scene.scene.key) ?? 'down');
     const name = normaliseUnicornName(getBrowserSaveService().load()?.profile.name ?? '');
-    followUnicornNameTag(this.sprite, name, 0xffdb84);
+    this.renameTag = followUnicornNameTag(this.sprite, name, 0xffdb84);
   }
 
   public setDisplaySize(width: number, height: number, presentationScale = 1): void {
@@ -161,6 +163,12 @@ export class PlayerEntity {
     }
 
     this.sprite.setAngle(Math.sin(time * 0.004) * 0.28);
+  }
+
+  public refreshProfile(name: string, appearance: Record<string, string>): void {
+    createUnicornAppearanceTexture(this.scene, this.textureKey, parseUnicornAppearance(appearance));
+    this.refreshTexture();
+    this.renameTag?.(name);
   }
 
   public refreshTexture(): void {
