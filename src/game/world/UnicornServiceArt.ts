@@ -53,7 +53,8 @@ export function drawSalon(scene: Phaser.Scene, depth: number): void {
     .setDepth(depth + 0.01);
 }
 
-const HORNSMITH_TEXTURE = 'painted-hornsmith';
+export const HORNSMITH_SPEAKER = 'resident:hornsmith';
+export const HORNSMITH_TEXTURE = 'painted-hornsmith';
 
 export function preloadHornsmith(scene: Phaser.Scene): void {
   if (!scene.textures.exists(HORNSMITH_TEXTURE)) {

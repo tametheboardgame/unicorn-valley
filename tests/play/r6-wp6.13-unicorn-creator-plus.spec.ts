@@ -1,3 +1,8 @@
+import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
+import {
+  CRYSTAL_GROTTO_MAP,
+  GROTTO_WORKSHOP,
+} from '../../src/game/world/MicroLocationTraversalMaps';
 import {
   setArcadeSpritePosition,
   startScene,
@@ -324,6 +329,13 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     );
     await page.keyboard.press('e', { delay: 350 });
     if (!salon) {
+      const portrait = 'dialogue-production-portrait-hornsmith';
+      const speech = await waitForReadySceneSnapshot(page, scene, portrait);
+      expect(speech.objects.find((o) => o.name === portrait)?.textureKey).toBe(
+        'dialogue-head:painted-hornsmith',
+      );
+      expect(speech.objects.some((o) => o.name === 'hornsmith-door-open')).toBe(false);
+      await page.keyboard.press('Enter', { delay: 350 });
       await waitForNamedObject(page, scene, 'hornsmith-door-open');
       await page.keyboard.press('e', { delay: 350 });
     }
@@ -398,5 +410,31 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     if (!salon) expect(profile.appearance.hornWork).toBe('111');
     await page.keyboard.press('Escape', { delay: 350 });
     await waitForScene(page, scene);
+    if (!salon) {
+      const outside = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
+      expect(outside.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
+        GROTTO_WORKSHOP.approachPosition,
+      );
+
+      // Re-enter through the real Brook arch without reloading or resetting Phaser's scene data.
+      const exit = 'interaction-direct-zone:interaction:grotto-exit';
+      await waitForNamedObject(page, scene, exit);
+      await tapObject(page, scene, exit);
+      const brook = 'CrystalBrookScene';
+      await waitForNamedObject(page, brook, 'brook-depth:crystal-grotto-entrance');
+      const { x, y } = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
+      await setArcadeSpritePosition(page, brook, 'world-player-unicorn', x, y - 65);
+      await expect
+        .poll(async () => {
+          const area = (await getSnapshot(page)).scenes.find((s) => s.key === brook);
+          return area?.objects.find((o) => o.name === 'exploration-interaction-prompt-label')?.text;
+        })
+        .toBe('Go inside');
+      await page.keyboard.press('e', { delay: 350 });
+      const back = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
+      expect(back.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
+        CRYSTAL_GROTTO_MAP.playerSpawn,
+      );
+    }
   });
 }

@@ -7,6 +7,7 @@ import {
   createSupportingResidentSprite,
 } from '../population/SupportingResidentArt';
 import { LUMA_SPRITE_TEXTURE_KEY } from '../story/LumaSpriteAsset';
+import { HORNSMITH_SPEAKER, HORNSMITH_TEXTURE } from '../world/UnicornServiceArt';
 import { fitDialoguePortrait } from './DialoguePortraitArt';
 
 function latestVisibleNamedObject<T extends Phaser.GameObjects.GameObject & { visible: boolean }>(
@@ -34,11 +35,15 @@ export function createSupportingDialoguePortrait(
   if (!frame) return null;
 
   let sprite: Phaser.GameObjects.Sprite;
-  let kind: 'luma' | 'resident';
+  let kind: 'luma' | 'resident' | 'hornsmith';
   if (speakerId === LUMA_CHARACTER_ID && scene.textures.exists(LUMA_SPRITE_TEXTURE_KEY)) {
     sprite = scene.add.sprite(0, 0, LUMA_SPRITE_TEXTURE_KEY);
     sprite.setName('dialogue-production-portrait-luma');
     kind = 'luma';
+  } else if (speakerId === HORNSMITH_SPEAKER && scene.textures.exists(HORNSMITH_TEXTURE)) {
+    sprite = scene.add.sprite(0, 0, HORNSMITH_TEXTURE);
+    sprite.setName('dialogue-production-portrait-hornsmith');
+    kind = 'hornsmith';
   } else {
     const residents: readonly SupportingResidentDefinition[] = R6_SUPPORTING_RESIDENTS;
     const resident = residents.find(

@@ -111,6 +111,21 @@ test('Crystal Grotto is a real movable micro-location with three authored notes'
   expect(grotto.objects.some(({ name }) => name === 'crystal-grotto:bright-crystal')).toBe(true);
   expect(grotto.objects.some(({ name }) => name === 'crystal-grotto:bell-crystal')).toBe(true);
   expect(grotto.objects.some(({ name }) => name === 'crystal-grotto:exit')).toBe(true);
+
+  const scene = 'CrystalGrottoScene';
+  const smith = 'interaction-direct-zone:interaction:hornsmith';
+  await waitForNamedObject(page, scene, smith);
+  await clickNamedObject(page, scene, smith);
+  await waitForNamedObject(page, scene, 'dialogue-production-portrait-hornsmith');
+  const speech = await sceneSnapshot(page, scene);
+  expect(speech.objects.find((o) => o.name === 'dialogue-production-speaker-name')?.text).toBe(
+    'The Hornsmith',
+  );
+  await clickNamedObject(page, scene, 'dialogue-production-continue');
+  await expect
+    .poll(() => isNamedObjectVisible(page, scene, 'dialogue-production-panel'))
+    .toBe(false);
+  expect(await isNamedObjectVisible(page, scene, 'hornsmith-door')).toBe(true);
 });
 
 test('Echo’s song opens the Grotto, awards the chime and stays complete after reload', async ({

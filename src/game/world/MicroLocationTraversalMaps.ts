@@ -4,7 +4,7 @@ import type { TraversalMapDefinition } from './MapTraversal';
 export const CRYSTALARIUM_TABLE = {
   id: 'grotto-crystalarium-table',
   x: 1090,
-  y: 215,
+  y: 271,
   width: 188,
   height: 104,
 } as const;

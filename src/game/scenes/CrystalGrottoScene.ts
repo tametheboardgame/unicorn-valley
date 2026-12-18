@@ -1,4 +1,4 @@
-import { drawHornsmith, preloadHornsmith } from '../world/UnicornServiceArt';
+import { drawHornsmith, HORNSMITH_SPEAKER, preloadHornsmith } from '../world/UnicornServiceArt';
 import type Phaser from 'phaser';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
@@ -93,13 +93,14 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       drawHornsmith(this, x, y, 0.38);
     }
     const echoPresent = this.story.isGrottoOpen();
-    const { colliders } = CRYSTAL_GROTTO_MAP;
+    const { colliders, playerSpawn } = CRYSTAL_GROTTO_MAP;
+    const arrival = data.fromHornsmith ? GROTTO_WORKSHOP.approachPosition : playerSpawn;
+    // Phaser keeps the last start data when the Brook starts this scene without a payload.
+    if (data.fromHornsmith) this.sys.settings.data = { ...data, fromHornsmith: false };
     this.initialiseMicroLocation({
       playerTextureKey: PLAYER_TEXTURE_KEY,
       worldBounds: CRYSTAL_GROTTO_MAP.walkableBounds,
-      playerSpawn: data.fromHornsmith
-        ? GROTTO_WORKSHOP.approachPosition
-        : CRYSTAL_GROTTO_MAP.playerSpawn,
+      playerSpawn: arrival,
       colliders: echoPresent ? colliders : colliders.filter(({ id }) => id !== 'grotto-echo'),
     });
     if (echoPresent) this.createEcho();
@@ -185,24 +186,15 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
 
   protected activateMicroLocationInteraction(id: string): void {
     if (id === 'interaction:hornsmith') {
-      if (this.story?.hasPlayedSong()) {
-        if (this.doorOpen) {
-          this.scene.start('VillageInteriorScene', { service: 'hornsmith' });
-          return;
-        }
-        const store = getBrowserSaveService();
-        const save = store.load();
-        if (!save) return;
-        const flags = { ...save.world.flags, 'flag:hornsmith-door': true };
-        const result = store.saveWithResult({ ...save, world: { ...save.world, flags } });
-        if (result.status !== 'saved') {
-          this.showMicroLocationFeedback('The door is stuck. Please try again.');
-          return;
-        }
-        this.showMicroLocationFeedback('You played the song! Follow me through this door.');
-        this.time.delayedCall(950, () => this.scene.restart({ fromHornsmith: true }));
+      if (!this.story?.hasPlayedSong()) {
+        this.speakAsHornsmith('My tools are asleep! Play all three notes with Echo to wake them.');
+      } else if (this.doorOpen) {
+        this.scene.start('VillageInteriorScene', { service: 'hornsmith' });
       } else {
-        this.showMicroLocationFeedback('Play all three crystal notes with Echo to wake my tools!');
+        this.speakAsHornsmith(
+          'Hear that ringing? You woke my hammer! Come inside and pick a design for your horn.',
+          () => this.openWorkshop(),
+        );
       }
       return;
     }
@@ -285,6 +277,26 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         ? `${messages[note]} The grotto already knows where this note belongs.`
         : (this.noteInstruction() ?? 'Talk to Echo on the near bank before playing the song.'),
     );
+  }
+
+  private speakAsHornsmith(message: string, onComplete?: () => void): void {
+    getWorldConversationPresenter().startShort(this, HORNSMITH_SPEAKER, 'The Hornsmith', message, {
+      onComplete,
+    });
+  }
+
+  private openWorkshop(): void {
+    const store = getBrowserSaveService();
+    const save = store.load();
+    if (save) {
+      const flags = { ...save.world.flags, 'flag:hornsmith-door': true };
+      const result = store.saveWithResult({ ...save, world: { ...save.world, flags } });
+      if (result.status === 'saved') {
+        this.scene.restart({ fromHornsmith: true });
+        return;
+      }
+    }
+    this.speakAsHornsmith('The door is stuck. Please try again.');
   }
 
   private createEcho(): void {

@@ -41,6 +41,12 @@ On a branch preview or development server use `?diagnostics=1&visit=grotto` for 
 
 The back-wall plinths, pool rim and their approach points are defined in MicroLocationTraversalMaps. Keep a continuous walking lane between them with room for the click grid clearance on both sides. The route test covers each pair of stops. The Brook story test uses pointer input from the near bank through all three notes.
 
+## Grotto follow-up · 18 December
+
+David liked the layout at e56f4ec. The Crystalarium table now sits 56 game units further forward, with its art, collision and approach still using the same anchor. Check that walking to it from the workshop launches the board.
+
+Talk to the Hornsmith before the song to see his portrait and hint. Once the song is complete, choose Done on his invitation to open the door. Dismissing the invitation with Escape leaves the door closed for another conversation. The door stays unlocked after a successful save. Returning from the workshop places the player at the west arch for that visit only. Leave via the stairs, then re-enter from Crystal Brook without reloading and check that the player starts beside the stairs.
+
 ## Release boundary
 
 Keep My Unicorn during preview. No release without visual approval and qualification.
