@@ -3,10 +3,12 @@ import { worldDepthForY } from './WorldDepth';
 
 export function drawSalon(scene: Phaser.Scene, depth: number): void {
   const path = scene.add.graphics().setDepth(worldDepthForY(1, 0));
-  for (let i = 0; i <= 28; i++) {
-    const x = 425 + 64 * Math.sin((i / 28) * Math.PI);
-    path.fillStyle(0xe4be8e).fillEllipse(x, 583 + i * 12, 92, 54);
-    path.fillStyle(0xffdfac).fillEllipse(x, 583 + i * 12, 80, 40);
+  for (const width of [94, 80]) {
+    path.fillStyle(width === 94 ? 0xd6c197 : 0xf1e2bf);
+    for (let i = 0; i <= 90; i++) {
+      const x = 425 + 66 * (1 - Math.cos((i / 90) * Math.PI));
+      path.fillCircle(x, 583 + i * 5, width / 2);
+    }
   }
   const g = scene.add.graphics({ x: 425, y: 585 }).setName('mane-attraction').setDepth(depth);
   g.fillStyle(0x413355, 0.2).fillEllipse(0, 0, 292, 54);

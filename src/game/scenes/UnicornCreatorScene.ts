@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import { applyShimmerSpendToSave } from '../economy/ShimmerEconomyService';
 import { SALON_COST } from '../economy/ServicePrices';
 import Phaser from 'phaser';
@@ -242,7 +243,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
         1080,
         612,
         275,
-        this.service ? `Pay ${SALON_COST} Shimmers` : 'Save Changes ✨',
+        this.service ? `Pay ${formatShimmers(SALON_COST)}` : 'Save Changes ✨',
         () => this.saveAndEnter(),
         true,
         'save-changes',

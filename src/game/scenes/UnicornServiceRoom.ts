@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import type Phaser from 'phaser';
 import { HORNSMITH_COST, SALON_COST } from '../economy/ServicePrices';
 import {
@@ -90,7 +91,7 @@ export function createServiceRoom(
     );
     const price = salon ? SALON_COST : HORNSMITH_COST;
     const balance = getShimmerBalanceFromSave(save);
-    add(`You have ${balance} Shimmers  ·  ${price} to keep your changes`);
+    add(`You have ${formatShimmers(balance)}  ·  ${price} to keep your changes`);
     const button = (parent: HTMLElement, label: string, action: () => void) => {
       const control = document.createElement('button');
       control.textContent = label;
@@ -150,7 +151,8 @@ export function createServiceRoom(
     const feedback = add(balance < price ? 'Collect more Shimmers first.' : '');
     feedback.setAttribute('role', 'status');
     button(panel, 'Maybe later', close);
-    const confirm = button(panel, salon ? 'Try hairstyles' : `Forge for ${price} Shimmers`, () => {
+    const offer = salon ? 'Try hairstyles' : `Forge for ${formatShimmers(price)}`;
+    const confirm = button(panel, offer, () => {
       if (salon) {
         close();
         scene.scene.start('UnicornCreatorScene', { service });
