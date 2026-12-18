@@ -322,7 +322,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
       { id: 'sports-east-frame', x: 1260, y: 1980, scale: 1 },
     ],
     flowerClusters: [
-      { x: 360, y: 540 },
+      { x: 244, y: 597 },
       { x: 690, y: 520 },
       { x: 905, y: 610 },
       { x: 1375, y: 720 },
@@ -664,7 +664,7 @@ export const RAINBOW_MEADOW_MAP = {
     },
   ] satisfies readonly MeadowDiscoverySpot[],
   colliders: [
-    { id: 'collision:mane-attraction', x: 350, y: 597, width: 230, height: 106 },
+    { id: 'collision:mane-attraction', x: 425, y: 530, width: 248, height: 110 },
     ...RAINBOW_MEADOW_LAYOUT.natureFeatures.pond.collisionSlices.map((slice) => ({
       id: `collision:rainbow-pond:${slice.id}`,
       x: RAINBOW_MEADOW_LAYOUT.natureFeatures.pond.position.x,

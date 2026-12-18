@@ -89,7 +89,7 @@ export class LandscapeCreatorProgressiveManager {
     const host = document.getElementById('game-container');
     this.colourOverlay = host ? new CanvasDomOverlayBridge(scene.game, host) : null;
     this.scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.colourOverlay?.destroy());
-    if (!scene.allowsCategory('colours')) this.active = 'horn';
+    if (!scene.allowsCategory('colours')) this.active = 'mane';
     this.createCategoryNavigation();
     this.refresh();
   }
@@ -235,7 +235,7 @@ export class LandscapeCreatorProgressiveManager {
     choices: readonly Choice[],
     y: number,
   ): void {
-    this.addText(660, y - 31, title, '17px');
+    this.addText(666, y - 11, title, '17px');
     this.renderCustomColour(key, title, choices, y);
   }
 
@@ -261,14 +261,17 @@ export class LandscapeCreatorProgressiveManager {
     input.addEventListener('keydown', (event) => event.stopPropagation());
     input.addEventListener('keyup', (event) => event.stopPropagation());
     input.addEventListener('change', () => this.scene.creatorSelect(key, input.value));
+    const button = document.createElement('label');
+    button.className = 'creator-pick';
+    button.append(input, 'Pick colour');
     this.colourDisposers.push(
-      this.colourOverlay.register(input, () => ({
-        x: 824,
-        y: y - 14,
-        width: 260,
-        height: 50,
-        minCssWidth: 44,
-        minCssHeight: 40,
+      this.colourOverlay.register(button, () => ({
+        x: 895,
+        y: y - 34,
+        width: 304,
+        height: 48,
+        minCssWidth: 0,
+        minCssHeight: 0,
       })),
     );
   }

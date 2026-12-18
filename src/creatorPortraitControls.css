@@ -282,7 +282,27 @@
   }
 }
 
+.creator-pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+  background: linear-gradient(#fff8dc, #f2c57a);
+  border: 2px solid #fff2ce;
+  border-radius: 14px;
+  color: #452255;
+  box-shadow: 0 3px #673762;
+  font: bold clamp(10px, 1.45vw, 24px) system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.creator-pick:focus-within {
+  outline: 3px solid white;
+}
+
 .creator-landscape-custom-colour {
+  width: 35%;
+  height: 78%;
   border: 2px solid var(--enamel-edge);
   border-radius: 10px;
   padding: 3px;
@@ -297,7 +317,7 @@
 }
 
 @media (pointer: coarse) and (max-width: 1199px) and (orientation: portrait) {
-  .creator-landscape-custom-colour {
+  .creator-pick {
     display: none;
   }
 

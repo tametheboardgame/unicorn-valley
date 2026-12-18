@@ -164,10 +164,16 @@ function validColourId<T extends readonly { id: string }[]>(
   return choices.some((choice) => choice.id === value) ? (value as T[number]['id']) : fallback;
 }
 
+export function hornWork(look: UnicornAppearance | Record<string, string>): string {
+  const code = 'hornWork' in look ? look.hornWork : '';
+  return typeof code === 'string' && /^[0-4][0-3][0-4]$/.test(code) ? code : '000';
+}
+
 export function parseUnicornAppearance(
   values: Readonly<Record<string, string>>,
 ): Required<UnicornAppearance> {
   return {
+    ...(hornWork(values) === '000' ? {} : { hornWork: hornWork(values) }),
     bodyColour: validColourId(
       BODY_COLOURS,
       values.bodyColour,

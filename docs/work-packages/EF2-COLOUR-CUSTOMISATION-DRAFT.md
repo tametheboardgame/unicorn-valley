@@ -21,10 +21,12 @@ Use custom colour inputs on landscape and portrait. Keep legacy colour IDs loada
 
 ## EF2.2 A and B preview
 
-The Mane Attraction occupies a new cottage above the Sunbeam sign at (350, 650). Its dedicated styling view reuses the creator with a mirror, stool and potions. It returns to (350, 722). The Hornsmith works in the north-west of the grotto, away from the Crystalarium table. Return to (155, 334). Check the three-note discovery, with the existing glow or completed story as legacy evidence. Both views restrict their categories, draft changes and randomisation. Cancelling discards edits. Local isolated checks verified the service field restrictions and restore behaviour.
+The Mane Attraction stands at (425, 585) with an approach at (425, 669). Walk inside and talk to Rosie to try mane and tail changes. The creator uses labelled colour controls. Confirming a changed hairstyle costs 2 Shimmers.
 
-Review the cottage footprint, portrait layout, styling station, artisan, clue and paths on a deployed preview. Bag ownership, profile editing and title retirement remain open. The preview does not change the economy.
+In the north-west grotto, play Echo’s three notes or use a glowing or completed save. Talk to the dwarf near (155, 334). The first conversation saves flag:hornsmith-door. Enter the opened door and speak to the smith again. Combine shape, enamel, bands and a jewel for 5 Shimmers. The optional hornWork string records enamel, bands and jewel indices. Missing or invalid values render as 000. Keep these option orders stable for existing saves.
+
+Both interiors use the walkable village runtime and native game art. Cancelling is free. Review both prices, entrances, tablet layouts, rendered decorations after reload and exits before release. Bag ownership, profile editing and title retirement remain open.
 
 ## Release boundary
 
-Keep My Unicorn while the salon, Hornsmith and Bag replacements are under development. No new charges. No release without visual approval and qualification.
+Keep My Unicorn during preview. No release without visual approval and qualification.

@@ -1,3 +1,4 @@
+import { ornateHorn } from './OrnateHorn';
 import type Phaser from 'phaser';
 import {
   BODY_COLOURS,
@@ -5,6 +6,7 @@ import {
   HAIR_COLOURS,
   MARKING_COLOURS,
   colourValue,
+  hornWork,
   type UnicornAppearance,
 } from './UnicornAppearance';
 import { PAINTED_PROFILE_ATLAS_KEY, PAINTED_UNICORN_ATLAS_KEY } from './PaintedUnicornRuntime';
@@ -307,8 +309,9 @@ function paint(
   const hornWidth = (rect(horn)[2] * hornHeight) / rect(horn)[3];
 
   const part = (key: Part, x: number, y: number, w: number, h: number): void => {
-    if (key in HORN_HEIGHT) ctx.drawImage(getHornCutout(source, key), x, y, w, h);
-    else ctx.drawImage(source, ...rect(key), x, y, w, h);
+    if (key in HORN_HEIGHT) {
+      ctx.drawImage(ornateHorn(getHornCutout(source, key), appearance), x, y, w, h);
+    } else ctx.drawImage(source, ...rect(key), x, y, w, h);
   };
 
   const left = (ctx.canvas.width - WIDTH * scale) / 2;

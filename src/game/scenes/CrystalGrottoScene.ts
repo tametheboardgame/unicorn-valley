@@ -1,4 +1,4 @@
-import { drawHornsmith } from '../world/UnicornServiceArt';
+import { drawWorkshopDoor } from '../world/UnicornServiceArt';
 import type Phaser from 'phaser';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -71,11 +71,14 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     super('CrystalGrottoScene');
   }
 
+  private doorOpen = false;
+
   public create(data: { fromHornsmith?: boolean } = {}): void {
     const saveService = getBrowserSaveService();
     this.story = new CrystalGrottoStoryService(saveService, getBrowserQuestEngine());
     this.createEnvironment(this.story.isGrottoGlowing());
-    drawHornsmith(this);
+    this.doorOpen = saveService.load()?.world.flags['flag:hornsmith-door'] === true;
+    drawWorkshopDoor(this, this.doorOpen);
     this.initialiseMicroLocation({
       playerTextureKey: PLAYER_TEXTURE_KEY,
       worldBounds: { x: 70, y: 115, width: GAME_WIDTH - 140, height: GAME_HEIGHT - 185 },
@@ -92,9 +95,9 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     return [
       {
         id: 'interaction:hornsmith',
-        label: 'The Hornsmith',
-        actionLabel: 'Visit',
-        actionKind: 'talk',
+        label: this.doorOpen ? 'Workshop' : 'The Hornsmith',
+        actionLabel: this.doorOpen ? 'Enter' : 'Talk',
+        actionKind: this.doorOpen ? 'enter' : 'talk',
         position: { x: 155, y: 255 },
         approachPosition: { x: 155, y: 334 },
         directArea: { width: 145, height: 120, offsetY: -44 },
@@ -159,7 +162,21 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   protected activateMicroLocationInteraction(id: string): void {
     if (id === 'interaction:hornsmith') {
       if (this.story?.hasPlayedSong()) {
-        this.scene.start('UnicornCreatorScene', { service: 'hornsmith' });
+        if (this.doorOpen) {
+          this.scene.start('VillageInteriorScene', { service: 'hornsmith' });
+          return;
+        }
+        const store = getBrowserSaveService();
+        const save = store.load();
+        if (!save) return;
+        const flags = { ...save.world.flags, 'flag:hornsmith-door': true };
+        const result = store.saveWithResult({ ...save, world: { ...save.world, flags } });
+        if (result.status !== 'saved') {
+          this.showMicroLocationFeedback('The door is stuck. Please try again.');
+          return;
+        }
+        this.showMicroLocationFeedback('You played the song! Follow me through this door.');
+        this.time.delayedCall(950, () => this.scene.restart({ fromHornsmith: true }));
       } else {
         this.showMicroLocationFeedback('Play all three crystal notes with Echo to wake my tools!');
       }

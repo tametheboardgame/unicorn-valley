@@ -1,3 +1,5 @@
+import { applyShimmerSpendToSave } from '../economy/ShimmerEconomyService';
+import { SALON_COST } from '../economy/ServicePrices';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
@@ -69,13 +71,13 @@ export class UnicornCreatorScene extends Phaser.Scene {
   public service?: CreatorService;
 
   public allowsCategory(id: CreatorCategoryId): boolean {
-    if (this.service === 'salon') return id === 'colours' || id === 'mane' || id === 'tail';
+    if (this.service === 'salon') return id === 'mane' || id === 'tail';
     if (this.service === 'hornsmith') return id === 'horn';
     return true;
   }
 
   public create(data: { service?: CreatorService } = {}): void {
-    this.service = data.service;
+    this.service = data.service === 'salon' ? data.service : undefined;
     const saveService = getBrowserSaveService();
     if (saveService.hasUnsupportedSaveVersion()) {
       this.scene.start('TitleScene');
@@ -83,7 +85,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
     }
 
     this.save = saveService.load() ?? saveService.createNewGame();
-    this.editMode = hasNamedUnicorn(this.save);
+    this.editMode = Boolean(this.service) || hasNamedUnicorn(this.save);
     this.draft = new CreatorDraft(
       parseUnicornAppearance(this.save.profile.appearance),
       this.editMode,
@@ -240,7 +242,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
         1080,
         612,
         275,
-        'Save Changes ✨',
+        this.service ? `Pay ${SALON_COST} Shimmers` : 'Save Changes ✨',
         () => this.saveAndEnter(),
         true,
         'save-changes',
@@ -527,7 +529,7 @@ export class UnicornCreatorScene extends Phaser.Scene {
 
   private leaveCreator(): void {
     if (this.service === 'salon') {
-      this.scene.start('RainbowMeadowScene', { fromSalon: true });
+      this.scene.start('VillageInteriorScene', { service: 'salon' });
     } else if (this.service === 'hornsmith') {
       this.scene.start('CrystalGrottoScene', { fromHornsmith: true });
     } else {
@@ -612,7 +614,19 @@ export class UnicornCreatorScene extends Phaser.Scene {
       this.nameInput?.value ?? this.save.profile.name ?? '',
       this.draft.appearance,
     );
-    const result = service.saveWithResult(nextSave);
+    if (this.service) {
+      const original = parseUnicornAppearance(this.save.profile.appearance);
+      if (JSON.stringify(original) === JSON.stringify(this.draft.appearance)) {
+        this.setStatus('Choose a new style or go back for free.');
+        return;
+      }
+    }
+    const paid = this.service ? applyShimmerSpendToSave(nextSave, SALON_COST) : nextSave;
+    if (!paid) {
+      this.setStatus('You need more Shimmers.', true);
+      return;
+    }
+    const result = service.saveWithResult(paid);
     if (result.status !== 'saved') {
       this.setStatus(
         this.editMode

@@ -1,3 +1,4 @@
+import { ENAMEL, METAL, STONES } from './OrnateHorn';
 import type Phaser from 'phaser';
 import { getPaintedUnicornArt } from './PaintedUnicornRuntime';
 import {
@@ -6,6 +7,7 @@ import {
   HAIR_COLOURS,
   MARKING_COLOURS,
   colourValue,
+  hornWork,
   type UnicornAppearance,
 } from './UnicornAppearance';
 import {
@@ -482,7 +484,9 @@ function drawHorn(
         : appearance.hornStyle === 'crystal' || appearance.hornStyle === 'moon'
           ? -85
           : -88;
-  graphics.fillStyle(appearance.hornStyle === 'crystal' ? 0xd9f6ff : 0xf3d47c, 1);
+  const [finish, band, jewel] = hornWork(appearance).split('').map(Number);
+  const base = appearance.hornStyle === 'crystal' ? 0xd9f6ff : 0xf3d47c;
+  graphics.fillStyle(finish ? Number.parseInt(ENAMEL[finish].slice(1), 16) : base, 1);
   graphics.lineStyle(2.8 * scale, appearance.hornStyle === 'crystal' ? 0x77a8bb : 0xb8894a, 0.92);
   graphics.fillTriangle(
     x + 67 * scale,
@@ -530,6 +534,17 @@ function drawHorn(
       x + 84 * scale,
       y - 82 * scale,
     );
+  }
+  if (band) {
+    graphics.lineStyle(3 * scale, Number.parseInt(METAL[band].slice(1), 16));
+    for (const offset of [63, 69]) {
+      const line = y - offset * scale;
+      graphics.lineBetween(x + 71 * scale, line, x + 81 * scale, line - 2 * scale);
+    }
+  }
+  if (jewel) {
+    graphics.fillStyle(Number.parseInt(STONES[jewel].slice(1), 16));
+    graphics.fillCircle(x + 76 * scale, y - 67 * scale, 4 * scale);
   }
 }
 

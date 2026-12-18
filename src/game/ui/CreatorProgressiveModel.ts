@@ -48,8 +48,8 @@ export function serviceAppearance(
   service: CreatorService,
 ): UnicornAppearance {
   if (service === 'hornsmith') return { ...original, hornStyle: candidate.hornStyle };
-  const { bodyColour, eyeColour, maneStyle, maneColour, tailStyle, tailColour } = candidate;
-  return { ...original, bodyColour, eyeColour, maneStyle, maneColour, tailStyle, tailColour };
+  const { maneStyle, maneColour, tailStyle, tailColour } = candidate;
+  return { ...original, maneStyle, maneColour, tailStyle, tailColour };
 }
 
 export class CreatorDraft {

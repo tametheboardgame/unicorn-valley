@@ -1,32 +1,48 @@
 import type Phaser from 'phaser';
+import { worldDepthForY } from './WorldDepth';
 
 export function drawSalon(scene: Phaser.Scene, depth: number): void {
-  const g = scene.add.graphics({ x: 350, y: 650 }).setName('mane-attraction').setDepth(depth);
-  g.fillStyle(0x413355, 0.2).fillEllipse(0, 0, 275, 54);
-  g.fillStyle(0xe6c391).fillRoundedRect(-40, -12, 80, 110, 24);
-  for (const y of [20, 47, 74]) {
-    g.fillStyle(0xf7deb4).fillRoundedRect(-34, y - 10, 68, 20, 8);
+  const path = scene.add.graphics().setDepth(worldDepthForY(1, 0));
+  for (let i = 0; i <= 28; i++) {
+    const x = 425 + 64 * Math.sin((i / 28) * Math.PI);
+    path.fillStyle(0xe4be8e).fillEllipse(x, 583 + i * 12, 92, 54);
+    path.fillStyle(0xffdfac).fillEllipse(x, 583 + i * 12, 80, 40);
   }
-  g.fillStyle(0x854568).fillRoundedRect(-115, -126, 230, 132, 18);
-  g.fillStyle(0xffe6cd).fillRoundedRect(-109, -124, 218, 122, 15);
-  g.fillStyle(0x874063).fillTriangle(-139, -104, 0, -209, 139, -104);
-  g.fillStyle(0xe77498).fillTriangle(-122, -111, 0, -200, 122, -111);
-  for (const x of [-72, 72]) {
-    g.fillStyle(0x6e426f).fillRoundedRect(x - 25, -75, 50, 52, 15);
-    g.fillStyle(0xa2e6ed).fillRoundedRect(x - 21, -71, 42, 43, 12);
-    g.fillStyle(0xfff6d4)
-      .fillRect(x - 2, -71, 4, 44)
-      .fillRect(x - 21, -53, 42, 4);
-    g.fillStyle(0x6da976).fillEllipse(x, -21, 62, 17);
-    for (const dx of [-17, 0, 17]) g.fillStyle(0xed79a7).fillCircle(x + dx, -23, 7);
+  const g = scene.add.graphics({ x: 425, y: 585 }).setName('mane-attraction').setDepth(depth);
+  g.fillStyle(0x413355, 0.2).fillEllipse(0, 0, 292, 54);
+  g.fillStyle(0x854568).fillRoundedRect(-126, -138, 252, 143, 18);
+  g.fillStyle(0xffe6cd).fillRoundedRect(-120, -131, 240, 130, 15);
+  for (const x of [-80, 80]) {
+    g.fillStyle(0x854568).fillRoundedRect(x - 32, -90, 64, 72, 28);
+    g.fillStyle(0x96e3df).fillRoundedRect(x - 27, -85, 54, 64, 25);
+    g.fillStyle(0xfff6cf).fillRect(x - 2, -85, 4, 62);
+    g.fillRect(x - 26, -56, 52, 4);
+    g.fillStyle(0x4a977a).fillEllipse(x, -17, 75, 23);
+    for (const dx of [-23, -8, 8, 23]) g.fillStyle(0xef7ca5).fillCircle(x + dx, -23, 8);
   }
-  g.fillStyle(0x774562).fillRoundedRect(-31, -79, 62, 81, 18);
-  g.fillStyle(0xaf78bd).fillRoundedRect(-26, -74, 52, 75, 15);
-  g.fillStyle(0xffdf78).fillCircle(16, -30, 5);
-  g.fillStyle(0x613657).fillRoundedRect(-122, -130, 244, 42, 20);
-  g.lineStyle(3, 0xffd898).strokeRoundedRect(-122, -130, 244, 42, 20);
+  g.fillStyle(0x82435d).fillRoundedRect(-38, -97, 76, 101, 34);
+  g.fillStyle(0xd85087).fillRoundedRect(-32, -91, 64, 91, 30);
+  g.fillStyle(0xffdf78).fillCircle(19, -33, 5);
+  g.fillStyle(0x8b376e).fillTriangle(-151, -113, 0, -232, 151, -113);
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 24; i++) {
+      const x = side * (124 - i * 5);
+      const y = -140 - 0.12 * i * i;
+      g.fillStyle(0x843667).fillCircle(x, y, 36);
+      g.fillStyle(0xdb518d).fillCircle(x, y - 3, 31);
+      g.fillStyle(0xff96b3).fillCircle(x, y - 16, 14);
+    }
+    const curl = 123 * side;
+    g.fillStyle(0x8d346e).fillCircle(curl, -153, 21);
+    g.fillStyle(0xf874a8).fillCircle(curl + side * 4, -156, 14);
+    g.lineStyle(6, 0xffda77).strokeCircle(side * 17, -174, 12);
+    g.lineBetween(side * 10, -182, -side * 25, -221);
+  }
+  g.fillStyle(0xffeba1).fillCircle(0, -194, 6);
+  g.fillStyle(0x613657).fillRoundedRect(-122, -144, 244, 42, 20);
+  g.lineStyle(3, 0xffd898).strokeRoundedRect(-122, -144, 244, 42, 20);
   scene.add
-    .text(350, 541, 'The Mane Attraction', {
+    .text(425, 462, 'The Mane Attraction', {
       fontFamily: 'system-ui',
       fontStyle: 'bold',
       fontSize: '19px',
@@ -36,28 +52,50 @@ export function drawSalon(scene: Phaser.Scene, depth: number): void {
     .setDepth(depth + 0.01);
 }
 
-export function drawHornsmith(scene: Phaser.Scene): void {
-  const g = scene.add.graphics({ x: 155, y: 240 }).setName('hornsmith-workshop').setDepth(3);
-  g.fillStyle(0x342b59).fillRoundedRect(-78, -100, 156, 134, 36);
-  g.lineStyle(4, 0x917cc9).strokeRoundedRect(-78, -100, 156, 134, 36);
-  g.fillStyle(0x316a81).fillRoundedRect(-30, -28, 60, 55, 18);
-  g.fillStyle(0xe6c6a6).fillTriangle(-27, -45, 27, -45, 0, 12);
-  g.fillStyle(0xb97251).fillCircle(0, -48, 25);
-  g.fillStyle(0x489eac).fillTriangle(-29, -56, 13, -94, 29, -56);
-  g.fillStyle(0xf2bb65).fillRoundedRect(-28, -63, 56, 10, 5);
-  for (const x of [-10, 10]) {
-    g.fillStyle(0x302239).fillCircle(x, -46, 3);
-    g.lineStyle(2, 0xffd583).strokeCircle(x, -46, 8);
+export function drawHornsmith(scene: Phaser.Scene, x: number, y: number, scale = 1): void {
+  const g = scene.add.graphics({ x, y }).setName('hornsmith-artisan').setScale(scale);
+  g.setDepth(worldDepthForY(y, 0.5));
+  g.fillStyle(0x1b1641, 0.34).fillEllipse(0, 0, 94, 20);
+  for (const side of [-1, 1]) {
+    g.fillStyle(0x422a42).fillRoundedRect(19 * side - 16, -25, 32, 27, 9);
+    g.fillStyle(0x82452e).fillEllipse(21 * side, -8, 32, 14);
+    g.fillStyle(0x287887).fillCircle(31 * side, -52, 17);
+    g.fillStyle(0xffb87c).fillCircle(38 * side, -41, 11);
+    g.fillStyle(0xe88d58).fillCircle(34 * side, -87, 10);
   }
-  g.fillStyle(0xffad82).fillEllipse(0, -37, 16, 11);
-  g.fillStyle(0x955e59).fillRoundedRect(-72, 1, 144, 31, 8);
-  g.fillStyle(0xe8aa70).fillRoundedRect(-74, -2, 148, 10, 4);
-  for (const x of [-48, 48]) {
-    g.fillStyle(x < 0 ? 0xffce86 : 0xa8eaff).fillTriangle(x - 10, 0, x, -41, x + 10, 0);
-    g.lineStyle(2, 0xad79c6).lineBetween(x - 6, -12, x + 4, -19);
+  g.fillStyle(0x583035).fillRoundedRect(-32, -69, 64, 49, 10);
+  g.fillStyle(0xa05533).fillRoundedRect(-28, -66, 56, 40, 8);
+  g.fillStyle(0xffcf72).fillRect(-28, -34, 56, 4);
+  g.fillStyle(0x803521).fillEllipse(0, -77, 77, 82);
+  g.fillStyle(0xffbf84).fillEllipse(0, -90, 68, 55);
+  g.fillStyle(0x134a61).fillTriangle(-39, -101, 17, -149, 38, -101);
+  g.fillStyle(0x3ca29f).fillRoundedRect(-39, -114, 78, 15, 7);
+  g.fillStyle(0xffce69).fillCircle(5, -108, 10);
+  g.fillStyle(0xb37aff).fillCircle(5, -108, 7);
+  for (const side of [-1, 1]) {
+    const eye = side * 15;
+    g.fillStyle(0x522534).fillEllipse(eye, -88, 9, 13);
+    g.fillStyle(0xffffff).fillCircle(eye - 2, -91, 2);
+    g.lineStyle(2, 0xbd6b29).strokeCircle(eye, -88, 12);
+    for (let i = 0; i < 4; i++) {
+      g.fillStyle(i % 2 ? 0xc4551f : 0xe57a2b).fillCircle(side * (22 - i * 5), -70 + i * 8, 13);
+    }
+    g.fillStyle(0xffa448).fillEllipse(eye, -72, 34, 13);
   }
-  scene.add
-    .text(155, 256, 'Hornsmith', { fontFamily: 'system-ui', fontStyle: 'bold' })
-    .setOrigin(0.5)
-    .setDepth(4);
+  g.fillStyle(0xff9559).fillEllipse(0, -79, 22, 14);
+  g.fillStyle(0xffda78).fillRoundedRect(-10, -42, 20, 8, 3);
+  g.fillStyle(0xa75cf4).fillTriangle(32, -48, 51, -87, 56, -53);
+  g.fillStyle(0xe3caff).fillTriangle(41, -51, 51, -87, 48, -51);
+}
+
+export function drawWorkshopDoor(scene: Phaser.Scene, open: boolean): void {
+  const g = scene.add.graphics({ x: 151, y: 246 }).setName(open ? 'hornsmith-door-open' : 'hornsmith-door').setDepth(2);
+  g.fillStyle(0x492f67).fillRoundedRect(-76, -118, 152, 135, 52);
+  g.fillStyle(open ? 0xffcf72 : 0x78569b).fillRoundedRect(-62, -106, 124, 122, 48);
+  g.fillStyle(open ? 0x352046 : 0x554081).fillRoundedRect(-53, -96, 106, 112, 40);
+  if (!open) drawHornsmith(scene, 166, 277, 0.92);
+  else {
+    g.fillStyle(0xffdf8a, 0.4).fillTriangle(-38, -3, -72, 70, 65, 70);
+    scene.add.text(151, 183, 'Workshop', { color: '#ffedc7' }).setOrigin(0.5).setDepth(6);
+  }
 }

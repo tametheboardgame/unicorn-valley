@@ -15,13 +15,14 @@ describe('CreatorProgressiveModel', () => {
     for (const draft of [salon, smith]) {
       draft.replace({
         ...original,
-        bodyColour: '#000000',
+        bodyColour: '#123456',
+        maneColour: '#000000',
         marking: 'none',
         hornStyle: 'moon',
         accessory: 'bow',
       });
     }
-    expect(salon.appearance).toEqual({ ...original, bodyColour: '#000000' });
+    expect(salon.appearance).toEqual({ ...original, maneColour: '#000000' });
     expect(smith.appearance).toEqual({ ...original, hornStyle: 'moon' });
     salon.restoreOriginal();
     expect(salon.appearance).toEqual(original);

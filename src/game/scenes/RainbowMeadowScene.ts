@@ -181,16 +181,16 @@ export class RainbowMeadowScene extends Phaser.Scene {
       {
         id: 'interaction:mane-attraction',
         label: 'The Mane Attraction',
-        actionLabel: 'Style',
+        actionLabel: 'Enter',
         actionKind: 'enter',
-        position: { x: 350, y: 640 },
-        approachPosition: { x: 350, y: 722 },
+        position: { x: 425, y: 576 },
+        approachPosition: { x: 425, y: 669 },
         directArea: { width: 220, height: 160, offsetY: -70 },
         interactionRadius: 125,
         priority: 24,
         result: {
           type: 'scene-transition',
-          sceneKey: 'UnicornCreatorScene',
+          sceneKey: 'VillageInteriorScene',
           payload: { service: 'salon' },
         },
       },
@@ -219,8 +219,8 @@ export class RainbowMeadowScene extends Phaser.Scene {
     this.collisionGroup = this.createCollisionMap();
     this.player = new PlayerEntity(
       this,
-      data.fromSalon ? 350 : map.playerSpawn.x,
-      data.fromSalon ? 722 : map.playerSpawn.y,
+      data.fromSalon ? 425 : map.playerSpawn.x,
+      data.fromSalon ? 669 : map.playerSpawn.y,
       SAVED_PLAYER_TEXTURE_KEY,
       map,
     );
@@ -516,7 +516,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
     createRainbowMeadowTraversalPresentation(this);
     this.createPond();
     this.createGroves();
-    drawSalon(this, worldDepthForY(650, 0.15));
+    drawSalon(this, worldDepthForY(585, 0.15));
     this.createSunbeamVillageSign();
     this.createRainbowRunHubGateway();
     createRainbowDiscMeadowPresentation(this);

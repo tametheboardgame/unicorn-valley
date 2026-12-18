@@ -113,7 +113,7 @@ async function seedSave(page: Page, glowing = false): Promise<void> {
       unlockedAbilityIds: ['ability:rainbow-jump'],
     },
     inventory: {
-      itemQuantities: { 'currency:shimmer': 42 },
+      itemQuantities: { 'currency:shimmer': 42, 'item:rainbow-run-sparkle': 12 },
       ownedCosmeticIds: [],
       ownedDecorationIds: [],
       specialItemIds: [],
@@ -318,34 +318,61 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       page,
       scene,
       'world-player-unicorn',
-      salon ? 350 : 155,
-      salon ? 722 : 334,
+      salon ? 425 : 155,
+      salon ? 669 : 334,
     );
     await page.keyboard.press('e', { delay: 350 });
-    await waitForScene(page, 'UnicornCreatorScene');
-    const creator = (await getSnapshot(page)).scenes.find((s) => s.key === 'UnicornCreatorScene');
-    const tabs = creator?.objects
-      .filter((o) => o.interactive && o.visible && o.name.startsWith('creator-category-'))
-      .map((o) => o.name.slice('creator-category-'.length))
-      .sort();
-    expect(tabs).toEqual(salon ? ['colours', 'mane', 'tail'] : ['horn']);
-    if (salon) {
-      await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#102030');
-    } else {
-      await tapObject(page, 'UnicornCreatorScene', 'creator-card-hornStyle-moon');
+    if (!salon) {
+      await waitForNamedObject(page, scene, 'hornsmith-door-open');
+      await page.keyboard.press('e', { delay: 350 });
     }
-    await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
-    await waitForScene(page, scene);
+    await waitForScene(page, 'VillageInteriorScene');
+    await waitForNamedObject(page, 'VillageInteriorScene', 'service-interior');
+    await page.keyboard.press('e', { delay: 350 });
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.getByText('Maybe later').click();
+    const balance = () =>
+      page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) ?? '{}').inventory.itemQuantities['item:rainbow-run-sparkle'],
+        SAVE_KEY,
+      );
+    expect(await balance()).toBe(12);
+    await page.keyboard.press('e', { delay: 350 });
+    if (salon) {
+      await dialog.getByText('Try hairstyles').click();
+      await waitForScene(page, 'UnicornCreatorScene');
+      const creator = (await getSnapshot(page)).scenes.find((s) => s.key === 'UnicornCreatorScene');
+      const tabs = creator?.objects
+        .filter((o) => o.interactive && o.visible && o.name.startsWith('creator-category-'))
+        .map((o) => o.name.slice('creator-category-'.length))
+        .sort();
+      expect(tabs).toEqual(['mane', 'tail']);
+      await page.locator('[data-creator-custom-colour="maneColour"]').fill('#102030');
+      await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
+      await waitForScene(page, 'VillageInteriorScene');
+    } else {
+      for (const name of ['Next Enamel', 'Next Bands', 'Next Jewel']) {
+        await dialog.getByRole('button', { name }).click();
+      }
+      await dialog.getByText('Forge for 5 Shimmers').click();
+      await expect(dialog).toHaveCount(0);
+    }
+    expect(await balance()).toBe(salon ? 10 : 7);
     const profile = await page.evaluate(
       (key) => JSON.parse(window.localStorage.getItem(key) ?? '{}').profile,
       SAVE_KEY,
     );
     expect(profile.name).toBe('Starlight');
     expect(profile.appearance).toMatchObject({
-      bodyColour: salon ? '#102030' : 'mint',
-      hornStyle: salon ? 'spiral' : 'moon',
+      bodyColour: 'mint',
+      maneColour: salon ? '#102030' : 'aqua',
+      hornStyle: 'spiral',
       marking: 'heart',
       accessory: 'bow',
     });
+    if (!salon) expect(profile.appearance.hornWork).toBe('111');
+    await page.keyboard.press('Escape');
+    await waitForScene(page, scene);
   });
 }

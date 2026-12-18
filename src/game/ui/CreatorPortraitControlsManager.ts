@@ -254,7 +254,7 @@ export class CreatorPortraitControlsManager {
 
     const custom = document.createElement('label');
     custom.className = 'creator-portrait-custom-colour';
-    custom.textContent = 'Custom colour';
+    custom.textContent = 'Pick colour';
     const input = document.createElement('input');
     input.type = 'color';
     input.dataset.creatorCustomColour = definition.key;
@@ -329,7 +329,7 @@ export class CreatorPortraitControlsManager {
     const nameGroup = this.nameInput.parentElement;
     if (nameGroup) nameGroup.hidden = Boolean(owner.service);
     if (!owner.allowsCategory(this.activeSection)) {
-      this.showSection('horn');
+      this.showSection('mane');
       return;
     }
     this.refreshPreview(scene);
