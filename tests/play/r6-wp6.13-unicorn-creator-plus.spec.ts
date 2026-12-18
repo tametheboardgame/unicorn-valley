@@ -341,6 +341,12 @@ for (const shop of ['salon', 'hornsmith'] as const) {
         SAVE_KEY,
       );
     expect(await balance()).toBe(12);
+    // The game suppresses interaction for 160 ms after dismissing a modal.
+    const afterDismissal = async () => {
+      const start = await page.evaluate(() => Date.now());
+      await page.waitForFunction((since) => Date.now() - since > 160, start);
+    };
+    await afterDismissal();
     await page.keyboard.press('e', { delay: 350 });
     if (salon) {
       await dialog.getByText('Try hairstyles').click();
@@ -360,6 +366,7 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       }
       await dialog.getByText('Forge for 5 Shimmers').click();
       await expect(dialog).toHaveCount(0);
+      await afterDismissal();
     }
     expect(await balance()).toBe(salon ? 10 : 7);
     const profile = await page.evaluate(
