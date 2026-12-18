@@ -73,7 +73,15 @@ test('immutable deployment starts, saves, reloads and Continues in isolated stor
   const nameInput = page.locator('.unicorn-name-input');
   await expect(nameInput).toBeFocused();
   await nameInput.fill('Actions Smoke');
-  await tapNamedObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new');
+  const markingWarning = page.waitForEvent('dialog').then(async (dialog) => {
+    await dialog.accept();
+    expect(dialog.type()).toBe('confirm');
+    expect(dialog.message()).toContain('stay with you throughout your adventure');
+  });
+  await Promise.all([
+    markingWarning,
+    tapNamedObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new'),
+  ]);
   await waitForScene(page, 'MoonflowerGladeScene');
 
   const saved = await page.evaluate(() => window.localStorage.getItem('unicorn-valley.save'));
