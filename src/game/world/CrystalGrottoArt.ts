@@ -49,28 +49,79 @@ function drawVault(art: Art): void {
     contour(art, 0x393562, [at(90, 0), at(580, 0), at(398, 131), at(223, 153)]);
     contour(art, 0x272448, [at(40, 0), at(640, 0), at(640, 166), at(380, 89), at(161, 117)]);
     contour(art, 0x87eefe, [at(0, 0), at(44, 0), at(142, 245), at(0, 267)], 0.08);
-    for (const [offset, bottom, width] of [[120, 199, 44], [154, 174, 32], [329, 170, 42], [363, 192, 27]]) {
+    for (const [offset, bottom, width] of [
+      [120, 199, 44],
+      [154, 174, 32],
+      [329, 170, 42],
+      [363, 192, 27],
+    ]) {
       const x = 640 + side * offset;
       art.fillStyle(0x396087).fillTriangle(x - width, 42, x + width, 42, x, bottom);
       art.fillStyle(0x72b7cd, 0.56).fillTriangle(x - width, 42, x - 8, 42, x, bottom);
       glint(art, x - 5, bottom - 30, 3, 0xcdfaff);
     }
-    for (const distance of [175, 368]) {
+    for (const distance of [175, 322]) {
       const x = 640 + distance * side;
-      const y = distance === 175 ? 154 : 182;
+      const y = distance === 175 ? 154 : 124;
       art.lineStyle(2, 0xd39260).lineBetween(x, 0, x, y);
       lantern(art, x, y);
     }
     // Natural shelves behind the floor, with a low highlight along the seam.
-    contour(art, 0x242843, [at(0, 218), at(185, 185), at(329, 207), at(505, 185), at(640, 199), at(640, 252), at(280, 234), at(0, 228)]);
-    contour(art, 0x696588, [at(0, 225), at(348, 224), at(610, 209), at(640, 275), at(285, 250), at(0, 236)]);
-    contour(art, 0x38395b, [at(640, 172), at(577, 228), at(557, 345), at(578, 466), at(555, 579), at(640, 685)]);
+    contour(art, 0x242843, [
+      at(0, 218),
+      at(185, 185),
+      at(329, 207),
+      at(505, 185),
+      at(640, 199),
+      at(640, 252),
+      at(280, 234),
+      at(0, 228),
+    ]);
+    contour(art, 0x696588, [
+      at(0, 225),
+      at(348, 224),
+      at(610, 209),
+      at(640, 275),
+      at(285, 250),
+      at(0, 236),
+    ]);
+    contour(art, 0x38395b, [
+      at(640, 172),
+      at(577, 228),
+      at(557, 345),
+      at(578, 466),
+      at(555, 579),
+      at(640, 685),
+    ]);
     contour(art, 0x242442, [at(640, 270), at(597, 330), at(614, 471), at(571, 580), at(640, 660)]);
-    contour(art, 0x41415c, [at(640, 511), at(506, 635), at(355, 652), at(100, 640), at(72, 720), at(640, 720)]);
-    contour(art, 0x23203d, [at(640, 605), at(462, 658), at(339, 683), at(164, 663), at(92, 720), at(640, 720)]);
-    for (const [offset, foot, height] of [[603, 428, 118], [581, 441, 67], [574, 612, 99], [602, 628, 167], [523, 645, 54]]) {
+    contour(art, 0x41415c, [
+      at(640, 511),
+      at(506, 635),
+      at(355, 652),
+      at(100, 640),
+      at(72, 720),
+      at(640, 720),
+    ]);
+    contour(art, 0x23203d, [
+      at(640, 605),
+      at(462, 658),
+      at(339, 683),
+      at(164, 663),
+      at(92, 720),
+      at(640, 720),
+    ]);
+    for (const [offset, foot, height] of [
+      [603, 428, 118],
+      [581, 441, 67],
+      [574, 612, 99],
+      [602, 628, 167],
+      [523, 645, 54],
+    ]) {
       crystalShard(art, 640 + offset * side, foot, height * 0.45, height, -side * 11, {
-        face: 0x51578e, light: 0x9faeda, shadow: 0x2c335f, glimmer: 0x88bfde,
+        face: 0x51578e,
+        light: 0x9faeda,
+        shadow: 0x2c335f,
+        glimmer: 0x88bfde,
       });
     }
   }
@@ -79,34 +130,49 @@ function drawVault(art: Art): void {
 function drawSingingPool(scene: Phaser.Scene): void {
   const water = scene.add.graphics(GROTTO_POOL.position).setName('crystal-grotto:pool');
   const rim = (index: number, width: number, height: number): Point => {
-    const angle = index * Math.PI / 12;
+    const angle = (index * Math.PI) / 12;
     return [width * Math.cos(angle), height * Math.sin(angle)];
   };
   water.fillStyle(0x302441, 0.36).fillEllipse(0, 7, 383, 119);
   water.fillStyle(0x353354).fillEllipse(0, 2, 370, 112);
   for (let i = 0; i < 24; i++) {
     contour(water, [0x8c8cac, 0x787497, 0xa095ac][i % 3], [
-      rim(i, 184, 54), rim(i + 0.96, 184, 54),
-      rim(i + 0.96, 164, 43), rim(i, 164, 43),
+      rim(i, 184, 54),
+      rim(i + 0.96, 184, 54),
+      rim(i + 0.96, 164, 43),
+      rim(i, 164, 43),
     ]);
   }
   water.fillStyle(0x82e9db).fillEllipse(0, 0, 337, 88);
   water.fillStyle(0x278697).fillEllipse(0, 1, 324, 82);
   water.fillStyle(0x164969).fillEllipse(0, -4, 301, 68);
   water.fillStyle(0x153655).fillEllipse(0, -10, 244, 49);
-  for (const [x, colour] of [[-96, 0x65caff], [0, 0x5ff3d6], [96, 0xd1a2ff]]) {
+  for (const [x, colour] of [
+    [-96, 0x65caff],
+    [0, 0x5ff3d6],
+    [96, 0xd1a2ff],
+  ]) {
     for (let i = 0; i < 7; i++) {
       const width = 43 - i * 5;
-      water.fillStyle(colour, 0.48 - i * 0.045).fillEllipse(x + Math.sin(i * 4) * 6, -22 + i * 6, width, 4);
+      water
+        .fillStyle(colour, 0.48 - i * 0.045)
+        .fillEllipse(x + Math.sin(i * 4) * 6, -22 + i * 6, width, 4);
     }
     glint(water, x + 12, -12, 4, 0xe0ffff);
   }
-  const ripples = scene.add.graphics(GROTTO_POOL.position).setName('crystal-grotto:pool-reflections');
+  const ripples = scene.add
+    .graphics(GROTTO_POOL.position)
+    .setName('crystal-grotto:pool-reflections');
   for (const size of [38, 84, 134]) {
     ripples.lineStyle(1.6, 0xabffff, 0.67).strokeEllipse(0, 0, size, size * 0.32);
   }
   scene.tweens.add({
-    targets: ripples, scale: 1.55, alpha: 0, duration: 2400, repeat: -1, ease: 'Sine.Out',
+    targets: ripples,
+    scale: 1.55,
+    alpha: 0,
+    duration: 2400,
+    repeat: -1,
+    ease: 'Sine.Out',
   });
 }
 
@@ -116,16 +182,16 @@ export function drawCrystalGrottoChamber(scene: Phaser.Scene): void {
   room.fillStyle(0x92859c).fillEllipse(640, 391, 1380, 536);
   room.fillStyle(0xa798a7).fillEllipse(640, 421, 1088, 406);
   for (let i = 0; i < 160; i++) {
-    const x = 50 + (i * 277) % 1180;
-    const y = 245 + (i * i * 11 + 89 * i) % 390;
-    room.fillStyle(i % 2 ? 0xe8cbba : 0x534966, 0.14).fillEllipse(x, y, 5 + i % 18, 3);
+    const x = 50 + ((i * 277) % 1180);
+    const y = 245 + ((i * i * 11 + 89 * i) % 390);
+    room.fillStyle(i % 2 ? 0xe8cbba : 0x534966, 0.14).fillEllipse(x, y, 5 + (i % 18), 3);
   }
   // Brass inlays follow the water on the open, walkable stone floor.
   for (const radius of [232, 239, 271]) {
     room.lineStyle(2, 0xfde2b7, 0.38).strokeEllipse(640, 460, radius * 2, radius * 0.78);
   }
   for (let i = 0; i < 16; i++) {
-    const angle = i * Math.PI / 8;
+    const angle = (i * Math.PI) / 8;
     glint(room, 640 + 255 * Math.cos(angle), 460 + 99 * Math.sin(angle), 5, 0xffe6bd);
   }
   drawVault(scene.add.graphics().setName('crystal-grotto:cavern-walls'));
@@ -134,11 +200,31 @@ export function drawCrystalGrottoChamber(scene: Phaser.Scene): void {
 
 export function drawWorkshopDoor(scene: Phaser.Scene, open: boolean): void {
   const { x, y } = GROTTO_WORKSHOP.position;
-  const art = scene.add.graphics({ x, y: y - 14 }).setName(open ? 'hornsmith-door-open' : 'hornsmith-door');
+  const art = scene.add
+    .graphics({ x, y: y - 14 })
+    .setName(open ? 'hornsmith-door-open' : 'hornsmith-door');
   // Stone voussoirs climb out of the adjoining wall. Each jamb ends on the top step.
-  contour(art, 0x23233e, [[-145, 10], [-99, -121], [-35, -148], [41, -140], [112, -84], [131, -5], [68, 13]]);
-  contour(art, 0x434468, [[-130, -32], [-99, -121], [-35, -148], [-76, -36]]);
-  contour(art, 0x383857, [[81, -42], [41, -140], [112, -84], [131, -5]]);
+  contour(art, 0x23233e, [
+    [-145, 10],
+    [-99, -121],
+    [-35, -148],
+    [41, -140],
+    [112, -84],
+    [131, -5],
+    [68, 13],
+  ]);
+  contour(art, 0x434468, [
+    [-130, -32],
+    [-99, -121],
+    [-35, -148],
+    [-76, -36],
+  ]);
+  contour(art, 0x383857, [
+    [81, -42],
+    [41, -140],
+    [112, -84],
+    [131, -5],
+  ]);
   art.fillStyle(0x191327).fillCircle(0, -56, 62).fillRect(-62, -56, 124, 64);
   for (let i = 0; i < 3; i++) {
     const w = 65 + i * 8;
@@ -156,7 +242,17 @@ export function drawWorkshopDoor(scene: Phaser.Scene, open: boolean): void {
       art.fillStyle(0x733945).fillRect(-half, i * 7 - 27, half * 2, 7);
       art.fillStyle(0xffb454).fillRect(-half, i * 7 - 27, half * 2, 2);
     }
-    contour(art, 0xffce65, [[-38, -2], [38, -2], [98, 68], [-98, 68]], 0.17);
+    contour(
+      art,
+      0xffce65,
+      [
+        [-38, -2],
+        [38, -2],
+        [98, 68],
+        [-98, 68],
+      ],
+      0.17,
+    );
     art.fillStyle(0xffb75b, 0.12).fillEllipse(0, 31, 205, 81);
   } else {
     for (let i = -5; i < 5; i++) {
@@ -171,12 +267,20 @@ export function drawWorkshopDoor(scene: Phaser.Scene, open: boolean): void {
       art.lineStyle(3, 0xf4bf66).strokeCircle(25 * side, -41, 6);
     }
   }
-  const arch = (angle: number, r: number): Point => [Math.cos(angle) * r, -56 - Math.sin(angle) * r];
+  const arch = (angle: number, r: number): Point => [
+    Math.cos(angle) * r,
+    -56 - Math.sin(angle) * r,
+  ];
   for (let i = 0; i < 11; i++) {
-    const start = i * Math.PI / 11;
-    const end = (i + 0.96) * Math.PI / 11;
+    const start = (i * Math.PI) / 11;
+    const end = ((i + 0.96) * Math.PI) / 11;
     const r = i === 5 ? 88 : 80;
-    contour(art, i % 2 ? 0x666185 : 0x807695, [arch(start, 60), arch(end, 60), arch(end, r), arch(start, r)]);
+    contour(art, i % 2 ? 0x666185 : 0x807695, [
+      arch(start, 60),
+      arch(end, 60),
+      arch(end, r),
+      arch(start, r),
+    ]);
     contour(art, 0xd5b993, [arch(start, 59), arch(end, 59), arch(end, 62), arch(start, 62)]);
   }
   for (const side of [-1, 1]) {

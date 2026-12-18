@@ -17,9 +17,9 @@ export const CRYSTALARIUM_TABLE_APPROACH = {
 // Only the plinths occupy floor space. Keep the tall artwork and its tap area
 // independent of the short footprint used for walking and Arcade collisions.
 export const GROTTO_NOTES = {
-  low: { position: { x: 390, y: 276 }, approachPosition: { x: 462, y: 361 } },
-  bright: { position: { x: 640, y: 248 }, approachPosition: { x: 710, y: 337 } },
-  bell: { position: { x: 890, y: 276 }, approachPosition: { x: 814, y: 361 } },
+  low: { position: { x: 390, y: 276 }, approachPosition: { x: 480, y: 361 } },
+  bright: { position: { x: 640, y: 248 }, approachPosition: { x: 731, y: 332 } },
+  bell: { position: { x: 890, y: 276 }, approachPosition: { x: 801, y: 361 } },
 } as const;
 
 export const GROTTO_WORKSHOP = {
@@ -27,8 +27,8 @@ export const GROTTO_WORKSHOP = {
   approachPosition: { x: 205, y: 365 },
 } as const;
 export const GROTTO_ECHO = {
-  position: { x: 340, y: 515 },
-  approachPosition: { x: 240, y: 555 },
+  position: { x: 272, y: 515 },
+  approachPosition: { x: 390, y: 550 },
 } as const;
 export const GROTTO_POOL = {
   position: { x: 640, y: 460 },
@@ -57,6 +57,7 @@ export const CRYSTAL_GROTTO_MAP = {
     { id: 'grotto-pool-rim', ...GROTTO_POOL.position, width: 294, height: 86 },
     { id: 'grotto-pool-centre', ...GROTTO_POOL.position, width: 184, height: 104 },
     { id: 'grotto-hornsmith', x: GROTTO_WORKSHOP.position.x, y: 226, width: 158, height: 78 },
+    { id: 'grotto-echo', ...GROTTO_ECHO.position, width: 82, height: 44 },
     CRYSTALARIUM_TABLE,
   ],
 } satisfies TraversalMapDefinition;

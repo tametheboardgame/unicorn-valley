@@ -46,7 +46,7 @@ const NOTE_INTERACTIONS = [
     label: '1 · Broad blue crystal',
     actionLabel: 'Tap gently',
     ...GROTTO_NOTES.low,
-    interactionRadius: 145,
+    interactionRadius: 150,
   },
   {
     id: 'interaction:grotto-note-bright',
@@ -54,7 +54,7 @@ const NOTE_INTERACTIONS = [
     label: '2 · Tall aqua crystal',
     actionLabel: 'Tap gently',
     ...GROTTO_NOTES.bright,
-    interactionRadius: 145,
+    interactionRadius: 150,
   },
   {
     id: 'interaction:grotto-note-bell',
@@ -62,7 +62,7 @@ const NOTE_INTERACTIONS = [
     label: '3 · Little lavender crystal',
     actionLabel: 'Tap gently',
     ...GROTTO_NOTES.bell,
-    interactionRadius: 145,
+    interactionRadius: 150,
   },
 ] as const;
 
@@ -92,15 +92,17 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       const { x, y } = GROTTO_WORKSHOP.position;
       drawHornsmith(this, x, y, 0.38);
     }
+    const echoPresent = this.story.isGrottoOpen();
+    const { colliders } = CRYSTAL_GROTTO_MAP;
     this.initialiseMicroLocation({
       playerTextureKey: PLAYER_TEXTURE_KEY,
       worldBounds: CRYSTAL_GROTTO_MAP.walkableBounds,
       playerSpawn: data.fromHornsmith
         ? GROTTO_WORKSHOP.approachPosition
         : CRYSTAL_GROTTO_MAP.playerSpawn,
-      colliders: CRYSTAL_GROTTO_MAP.colliders,
+      colliders: echoPresent ? colliders : colliders.filter(({ id }) => id !== 'grotto-echo'),
     });
-    if (this.story.isGrottoOpen()) this.createEcho();
+    if (echoPresent) this.createEcho();
     this.refreshNoteBeacons();
     const instruction = this.noteInstruction();
     if (instruction) this.showMicroLocationFeedback(instruction);
@@ -126,7 +128,9 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         actionKind: 'talk',
         ...GROTTO_ECHO,
         directArea: { width: 148, height: 128, offsetY: -25 },
-        interactionRadius: 135,
+        // Her footprint is part of the walking map. Avoid a second stop mid-route.
+        blocksMovement: false,
+        interactionRadius: 150,
         priority: 23,
         visible: () => this.story?.isGrottoOpen() === true,
         result: { type: 'message', title: 'Echo', message: '' },
@@ -286,7 +290,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   private createEcho(): void {
     const echo = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === 'resident:echo');
     if (!echo) return;
-    const size = resolveSupportingResidentDisplaySize(1.08);
+    const size = resolveSupportingResidentDisplaySize(0.96);
     const sprite = createSupportingResidentSprite(this, echo)
       .setPosition(GROTTO_ECHO.position.x, GROTTO_ECHO.position.y)
       .setDisplaySize(size.width, size.height)
@@ -374,7 +378,14 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       beacon.lineStyle(2, 0xffeeb8, 0.58).strokeEllipse(0, 5, crystal.width + 81, 45);
       beacon.fillStyle(0xfff7c4).fillCircle(24, -crystal.height + 2, 5);
       beacon.fillRect(27, -crystal.height - 14, 2, 16);
-      beacon.fillTriangle(28, -crystal.height - 14, 38, -crystal.height - 9, 28, -crystal.height - 6);
+      beacon.fillTriangle(
+        28,
+        -crystal.height - 14,
+        38,
+        -crystal.height - 9,
+        28,
+        -crystal.height - 6,
+      );
       this.tweens.add({
         targets: beacon,
         alpha: 0.48,
@@ -418,9 +429,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         .strokeEllipse(note.position.x, note.position.y + 6, 125, 26);
     }
     this.completedGlow.setVisible(glowing);
-    const exit = this.add
-      .graphics(GROTTO_EXIT.position)
-      .setName('crystal-grotto:exit');
+    const exit = this.add.graphics(GROTTO_EXIT.position).setName('crystal-grotto:exit');
     for (let step = 0; step < 4; step += 1) {
       const width = 164 + step * 21;
       exit.fillStyle(0x4a4058).fillRoundedRect(-width / 2, step * 11 - 18, width, 17, 6);

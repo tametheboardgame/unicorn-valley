@@ -16,9 +16,16 @@ let browserSaveService: SaveService | null = null;
 // the real quest, rewards and door without reading or writing a player's save.
 function createService(): SaveService {
   const location = globalThis.location;
-  if (location && (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'))) {
+  if (
+    location &&
+    (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'))
+  ) {
     const query = new URLSearchParams(location.search);
-    if (query.get('diagnostics') === '1' && query.get('visit') === 'grotto' && !query.has('scene')) {
+    if (
+      query.get('diagnostics') === '1' &&
+      query.get('visit') === 'grotto' &&
+      !query.has('scene')
+    ) {
       let data: string | null = null;
       const service = new BrowserSaveService({
         read: () => data,

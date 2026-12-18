@@ -255,12 +255,15 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
     floor.y + (337 / game.height) * floor.height,
   );
   await expect
-    .poll(async () => {
-      const player = (await sceneSnapshot(page, grotto)).objects.find(
-        ({ name }) => name === 'world-player-unicorn',
-      );
-      return player ? Math.hypot(player.x - 640, player.y - 337) : Infinity;
-    }, { timeout: 12000 })
+    .poll(
+      async () => {
+        const player = (await sceneSnapshot(page, grotto)).objects.find(
+          ({ name }) => name === 'world-player-unicorn',
+        );
+        return player ? Math.hypot(player.x - 640, player.y - 337) : Infinity;
+      },
+      { timeout: 12000 },
+    )
     .toBeLessThan(30);
 
   for (const [note, discovery] of [

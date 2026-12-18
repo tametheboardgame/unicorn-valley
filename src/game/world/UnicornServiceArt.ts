@@ -66,5 +66,8 @@ export function drawHornsmith(scene: Phaser.Scene, x: number, y: number, scale: 
   const depth = worldDepthForY(y, 0.5);
   scene.add.ellipse(x, y, height * 0.65, height * 0.12, 0x1b1641, 0.34).setDepth(depth - 0.01);
   const smith = scene.add.image(x, y, HORNSMITH_TEXTURE).setName('hornsmith-artisan');
-  smith.setOrigin(0.5, 1).setScale(height / smith.height).setDepth(depth);
+  smith
+    .setOrigin(0.5, 1)
+    .setScale(height / smith.height)
+    .setDepth(depth);
 }
