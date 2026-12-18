@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { findClickNavigationPath } from '../input/ClickNavigationPath';
-import { CRYSTAL_GROTTO_MAP, FIREFLY_GROVE_MAP } from './MicroLocationTraversalMaps';
+import {
+  CRYSTAL_GROTTO_MAP,
+  CRYSTALARIUM_TABLE_APPROACH,
+  FIREFLY_GROVE_MAP,
+  GROTTO_ECHO,
+  GROTTO_EXIT,
+  GROTTO_NOTES,
+  GROTTO_POOL,
+  GROTTO_WORKSHOP,
+} from './MicroLocationTraversalMaps';
 
 describe.each([
   ['Crystal Grotto', CRYSTAL_GROTTO_MAP],
@@ -21,4 +30,24 @@ describe.each([
     expect(recoveredPath.length).toBeGreaterThan(0);
     expect(recoveredPath.at(-1)).not.toEqual({ x: blocked?.x, y: blocked?.y });
   });
+});
+
+it('connects every grotto approach and the floor directly below the aqua crystal', () => {
+  const map = CRYSTAL_GROTTO_MAP;
+  const stops = [
+    map.playerSpawn,
+    { x: 640, y: 337 },
+    ...Object.values(GROTTO_NOTES).map((note) => note.approachPosition),
+    GROTTO_WORKSHOP.approachPosition,
+    GROTTO_ECHO.approachPosition,
+    GROTTO_POOL.approachPosition,
+    GROTTO_EXIT.approachPosition,
+    CRYSTALARIUM_TABLE_APPROACH,
+  ];
+  for (const from of stops) {
+    for (const to of stops) {
+      if (from === to) continue;
+      expect(findClickNavigationPath(map, from, to).at(-1)).toEqual(to);
+    }
+  }
 });

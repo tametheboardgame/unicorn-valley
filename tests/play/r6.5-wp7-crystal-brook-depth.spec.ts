@@ -246,12 +246,42 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   const glow = 'crystal-grotto:completed-glow';
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(false);
 
-  for (const [x, y, discovery] of [
-    [315, 365, CRYSTAL_GROTTO_LOW_NOTE_DISCOVERY_ID],
-    [650, 245, CRYSTAL_GROTTO_BRIGHT_NOTE_DISCOVERY_ID],
-    [955, 390, CRYSTAL_GROTTO_BELL_NOTE_DISCOVERY_ID],
+  // Walk around the pool to the floor that used to be cut off by the aqua crystal.
+  const floor = await page.locator('#game-container canvas').boundingBox();
+  if (!floor) throw new Error('Grotto canvas unavailable.');
+  const game = await getDiagnosticSnapshot(page);
+  await page.mouse.click(
+    floor.x + (640 / game.width) * floor.width,
+    floor.y + (337 / game.height) * floor.height,
+  );
+  await expect
+    .poll(async () => {
+      const player = (await sceneSnapshot(page, grotto)).objects.find(
+        ({ name }) => name === 'world-player-unicorn',
+      );
+      return player ? Math.hypot(player.x - 640, player.y - 337) : Infinity;
+    }, { timeout: 12000 })
+    .toBeLessThan(30);
+
+  for (const [note, discovery] of [
+    ['low', CRYSTAL_GROTTO_LOW_NOTE_DISCOVERY_ID],
+    ['bright', CRYSTAL_GROTTO_BRIGHT_NOTE_DISCOVERY_ID],
+    ['bell', CRYSTAL_GROTTO_BELL_NOTE_DISCOVERY_ID],
   ] as const) {
-    await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', x, y);
+    await clickNamedObject(page, grotto, `interaction-direct-zone:interaction:grotto-note-${note}`);
+    await expect
+      .poll(
+        () =>
+          page.evaluate(
+            (id) =>
+              JSON.parse(
+                localStorage.getItem('unicorn-valley.save') ?? '{}',
+              ).collections?.discoveryIds.includes(id),
+            discovery,
+          ),
+        { timeout: 12000 },
+      )
+      .toBe(true);
     await expect
       .poll(
         async () =>
@@ -260,19 +290,6 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
           )?.text,
       )
       .toBe('Tap gently');
-    await holdKeyUntil('KeyE', async () => {
-      await expect
-        .poll(() =>
-          page.evaluate(
-            (id) =>
-              JSON.parse(
-                localStorage.getItem('unicorn-valley.save') ?? '{}',
-              ).collections?.discoveryIds.includes(id),
-            discovery,
-          ),
-        )
-        .toBe(true);
-    });
   }
   await expect.poll(getStoryState).toEqual({ open: true, progress: 'completed', chimes: 1 });
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(true);

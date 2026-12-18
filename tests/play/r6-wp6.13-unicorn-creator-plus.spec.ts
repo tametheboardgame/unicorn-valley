@@ -338,6 +338,9 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       expect(host?.displayHeight).toBeGreaterThan(150);
       const difference = (host?.displayHeight ?? 0) - (player?.displayHeight ?? 0);
       expect(Math.abs(difference)).toBeLessThan(8);
+    } else {
+      expect(host?.textureKey).toBe('painted-hornsmith');
+      expect(host?.displayHeight).toBeLessThan(player?.displayHeight ?? 0);
     }
     await page.keyboard.press('e', { delay: 350 });
     const dialog = page.getByRole('dialog');

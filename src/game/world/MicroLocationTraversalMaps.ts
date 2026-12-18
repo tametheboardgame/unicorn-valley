@@ -14,18 +14,49 @@ export const CRYSTALARIUM_TABLE_APPROACH = {
   y: CRYSTALARIUM_TABLE.y + CRYSTALARIUM_TABLE.height / 2 + 55,
 } as const;
 
+// Only the plinths occupy floor space. Keep the tall artwork and its tap area
+// independent of the short footprint used for walking and Arcade collisions.
+export const GROTTO_NOTES = {
+  low: { position: { x: 390, y: 276 }, approachPosition: { x: 462, y: 361 } },
+  bright: { position: { x: 640, y: 248 }, approachPosition: { x: 710, y: 337 } },
+  bell: { position: { x: 890, y: 276 }, approachPosition: { x: 814, y: 361 } },
+} as const;
+
+export const GROTTO_WORKSHOP = {
+  position: { x: 155, y: 258 },
+  approachPosition: { x: 205, y: 365 },
+} as const;
+export const GROTTO_ECHO = {
+  position: { x: 340, y: 515 },
+  approachPosition: { x: 240, y: 555 },
+} as const;
+export const GROTTO_POOL = {
+  position: { x: 640, y: 460 },
+  approachPosition: { x: 640, y: 556 },
+} as const;
+export const GROTTO_EXIT = {
+  position: { x: 640, y: 628 },
+  approachPosition: { x: 640, y: 590 },
+} as const;
+
 export const CRYSTAL_GROTTO_MAP = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
   margin: 70,
+  walkableBounds: { x: 70, y: 225, width: 1140, height: 425 },
   playerSpawn: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 155 },
   colliders: [
-    { id: 'grotto-upper-edge', x: GAME_WIDTH / 2, y: 92, width: GAME_WIDTH, height: 46 },
-    { id: 'grotto-low-crystal', x: 315, y: 365, width: 96, height: 220 },
-    { id: 'grotto-bright-crystal', x: 650, y: 245, width: 76, height: 175 },
-    { id: 'grotto-bell-crystal', x: 955, y: 390, width: 70, height: 135 },
-    { id: 'grotto-pool', x: 640, y: 470, width: 610, height: 120 },
-    { id: 'grotto-hornsmith', x: 155, y: 210, width: 145, height: 124 },
+    ...Object.entries(GROTTO_NOTES).map(([note, { position }]) => ({
+      id: `grotto-${note}-crystal`,
+      x: position.x,
+      y: position.y - 18,
+      width: note === 'low' ? 116 : 98,
+      height: 72,
+    })),
+    { id: 'grotto-pool', ...GROTTO_POOL.position, width: 356, height: 54 },
+    { id: 'grotto-pool-rim', ...GROTTO_POOL.position, width: 294, height: 86 },
+    { id: 'grotto-pool-centre', ...GROTTO_POOL.position, width: 184, height: 104 },
+    { id: 'grotto-hornsmith', x: GROTTO_WORKSHOP.position.x, y: 226, width: 158, height: 78 },
     CRYSTALARIUM_TABLE,
   ],
 } satisfies TraversalMapDefinition;

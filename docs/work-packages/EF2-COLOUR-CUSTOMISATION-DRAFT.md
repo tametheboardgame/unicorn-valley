@@ -33,6 +33,14 @@ Use the shared meadow path network at (570, 1050). The salon path passes to the 
 
 On a Cloudflare branch preview or a development server, use `?diagnostics=1&visit=salon` and `?diagnostics=1&visit=hornsmith` for direct room checks. These links do not grant currency, puzzle progress or door access. Verify the normal entrances separately from `?scene=meadow` and `?scene=brook`.
 
+## Crystal Grotto playtest · 18 December
+
+David approved Mane Attraction and the workshop interior at 42a3c8a. Keep the creator, salon, workshop layout and Crystalarium table art unchanged. Both Hornsmith appearances now use the painted character cutout in public/assets/unicorn/hornsmith.webp.
+
+On a branch preview or development server use `?diagnostics=1&visit=grotto` for a temporary game with the arch open. Reload to start again. The ordinary save is separate. Talk to Echo, tap the open stone below the middle crystal from the near bank, then tap the numbered blue, aqua and lavender crystals in order. Each tap should walk into range and sound its note. Check the chime, glow, smith conversation, lit arch, workshop return and Brook stairs. Repeat with keyboard controls and check the normal Brook opening and save reload separately.
+
+The back-wall plinths, pool rim and their approach points are defined in MicroLocationTraversalMaps. Keep a continuous walking lane between them with room for the click grid clearance on both sides. The route test covers each pair of stops. The Brook story test uses pointer input from the near bank through all three notes.
+
 ## Release boundary
 
 Keep My Unicorn during preview. No release without visual approval and qualification.

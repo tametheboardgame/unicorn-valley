@@ -1,3 +1,4 @@
+import { preloadHornsmith } from '../world/UnicornServiceArt';
 import { createServiceRoom } from './UnicornServiceRoom';
 import { formatShimmers } from '../economy/formatShimmers';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
@@ -171,6 +172,7 @@ export class VillageInteriorScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    preloadHornsmith(this);
   }
 
   public create(data: VillageInteriorSceneData = {}): void {
