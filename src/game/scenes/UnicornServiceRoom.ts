@@ -91,7 +91,7 @@ export function createServiceRoom(
     );
     const price = salon ? SALON_COST : HORNSMITH_COST;
     const balance = getShimmerBalanceFromSave(save);
-    add(`You have ${formatShimmers(balance)}  ·  ${price} to keep your changes`);
+    add(`You have ${formatShimmers(balance)} · ${formatShimmers(price)} to save`);
     const button = (parent: HTMLElement, label: string, action: () => void) => {
       const control = document.createElement('button');
       control.textContent = label;
