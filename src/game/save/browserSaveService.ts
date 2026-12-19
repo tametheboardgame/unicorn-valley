@@ -20,10 +20,11 @@ function createService(): SaveService {
     (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'))
   ) {
     const query = new URLSearchParams(location.search);
+    const flowers = query.get('visit') === 'moonflowers' && query.get('scene') === 'glade';
     const grotto = query.get('visit') === 'grotto' && !query.has('scene');
     const bag =
       query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
-    if (query.get('diagnostics') === '1' && (grotto || bag)) {
+    if (query.get('diagnostics') === '1' && (grotto || bag || flowers)) {
       let data: string | null = null;
       const service = new BrowserSaveService({
         read: () => data,
@@ -35,6 +36,11 @@ function createService(): SaveService {
         },
       });
       const save = service.createNewGame();
+      if (flowers) {
+        save.profile.name = 'Starlight';
+        data = JSON.stringify(save);
+        return service;
+      }
       if (bag) {
         save.profile.name = 'Starlight';
         save.profile.appearance = { accessory: 'crown', marking: 'star', bodyColour: 'peach' };

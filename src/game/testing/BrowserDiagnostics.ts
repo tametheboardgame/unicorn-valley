@@ -699,6 +699,22 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   const previewHost = globalThis.location.hostname.endsWith('.unicorn-valley.pages.dev');
   if (
     (import.meta.env.DEV || previewHost) &&
+    visit === 'moonflowers' &&
+    query.get('diagnostics') === '1' &&
+    query.get('scene') === 'glade'
+  ) {
+    const visitField = () => {
+      if (!game.scene.isActive('MoonflowerGladeScene')) return;
+      game.events.off(Phaser.Core.Events.POST_STEP, visitField);
+      api.setArcadeSpritePosition('MoonflowerGladeScene', 'world-player-unicorn', 2200, 1390);
+    };
+    game.events.on(Phaser.Core.Events.POST_STEP, visitField);
+    game.events.once(Phaser.Core.Events.DESTROY, () =>
+      game.events.off(Phaser.Core.Events.POST_STEP, visitField),
+    );
+  }
+  if (
+    (import.meta.env.DEV || previewHost) &&
     !query.has('scene') &&
     (visit === 'salon' || visit === 'hornsmith' || visit === 'grotto')
   ) {

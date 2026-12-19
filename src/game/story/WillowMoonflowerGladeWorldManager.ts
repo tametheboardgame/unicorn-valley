@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { moonflowerArt } from '../world/MoonflowerArt';
 import { WILLOW_MOONFLOWERS_QUEST_ID } from '../../content/r2Quests';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
@@ -163,23 +164,12 @@ export class WillowMoonflowerGladeWorldManager {
     x: number,
     y: number,
   ): CollectibleMoonflower {
-    const halo = scene.add.circle(0, -4, 40, 0xe8dcff, 0.1);
-    const stem = scene.add.rectangle(0, 31, 7, 62, 0x589566, 1);
-    const leafLeft = scene.add.ellipse(-12, 30, 21, 9, 0x78b979, 1).setAngle(-30);
-    const leafRight = scene.add.ellipse(12, 40, 21, 9, 0x78b979, 1).setAngle(30);
-
-    // The blossom is deliberately a crescent moon rather than an ordinary petalled flower.
-    const crescent = scene.add
-      .text(0, -10, '☾', {
-        color: '#eee2ff',
-        fontFamily: 'Georgia, serif',
-        fontSize: '64px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-    const moonHeart = scene.add.circle(5, -9, 6, 0xffecae, 0.95);
-    const lowerPetalLeft = scene.add.ellipse(-10, 13, 14, 24, 0xd8c9ff, 0.95).setAngle(-30);
-    const lowerPetalRight = scene.add.ellipse(10, 13, 14, 24, 0xc8dcff, 0.95).setAngle(30);
+    const halo = scene.add.circle(0, -25, 47, 0xffec95, 0.24).setStrokeStyle(3, 0xffed99, 1);
+    const [plantId, variety] = (
+      { west: [31, 'rose'], middle: [32, 'frost'], east: [33, 'lilac'] } as const
+    )[id];
+    const flowerParts = moonflowerArt(scene, x, plantId, variety, 118);
+    for (const layer of flowerParts) layer.setY(60);
     const glintA = scene.add
       .text(28, -38, '✦', {
         color: '#ffffff',
@@ -197,15 +187,6 @@ export class WillowMoonflowerGladeWorldManager {
       })
       .setOrigin(0.5);
 
-    const flowerParts = [
-      stem,
-      leafLeft,
-      leafRight,
-      lowerPetalLeft,
-      lowerPetalRight,
-      crescent,
-      moonHeart,
-    ];
     const container = scene.add
       .container(x, y, [halo, ...flowerParts, glintA, glintB])
       .setName(`willow-moonflower:${id}`)
@@ -213,17 +194,8 @@ export class WillowMoonflowerGladeWorldManager {
 
     if (!isReducedMotionEnabled()) {
       scene.tweens.add({
-        targets: [crescent, moonHeart, lowerPetalLeft, lowerPetalRight],
-        scaleX: { from: 0.94, to: 1.07 },
-        scaleY: { from: 0.94, to: 1.07 },
-        duration: 920,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.InOut',
-      });
-      scene.tweens.add({
         targets: halo,
-        alpha: { from: 0.06, to: 0.18 },
+        fillAlpha: { from: 0.14, to: 0.32 },
         scale: { from: 0.92, to: 1.08 },
         duration: 1100,
         yoyo: true,
