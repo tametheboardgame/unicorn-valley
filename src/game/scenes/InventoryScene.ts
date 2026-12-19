@@ -1,5 +1,7 @@
 import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
+import { SUNRISE_SPIRAL_SHELL_ITEM_ID } from '../../content/r65StarlightBeach';
+import { preloadSunriseSpiral, sunriseSpiral } from '../visual/SunriseSpiralArt';
 import type { ItemId } from '../../content/contentTypes';
 import { itemRegistry } from '../../content/registries';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -65,6 +67,13 @@ export class InventoryScene extends Phaser.Scene {
 
   public constructor() {
     super('InventoryScene');
+  }
+
+  public preload(): void {
+    const save = getBrowserSaveService().load();
+    if ((save?.inventory.itemQuantities[SUNRISE_SPIRAL_SHELL_ITEM_ID] ?? 0) > 0) {
+      preloadSunriseSpiral(this);
+    }
   }
 
   public create(data: InventorySceneData = {}): void {
@@ -327,12 +336,15 @@ export class InventoryScene extends Phaser.Scene {
     const iconWell = this.add
       .circle(x - 116, y, 30, selected ? 0xe7b5a4 : 0xf0d7cf, 1)
       .setStrokeStyle(3, selected ? 0xa86978 : 0xc995a4, 0.9);
-    const icon = this.add
-      .text(x - 116, y, presentation.icon, {
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '32px',
-      })
-      .setOrigin(0.5);
+    const icon =
+      item.definition.id === SUNRISE_SPIRAL_SHELL_ITEM_ID
+        ? sunriseSpiral(this, x - 116, y, 52).setName('bag-sunrise-spiral-tile')
+        : this.add
+            .text(x - 116, y, presentation.icon, {
+              fontFamily: 'system-ui, sans-serif',
+              fontSize: '32px',
+            })
+            .setOrigin(0.5);
     const name = this.add
       .text(x - 76, y, item.definition.name, {
         color: '#5b4662',
@@ -475,12 +487,14 @@ export class InventoryScene extends Phaser.Scene {
     const presentation = getItemPresentation(selected.definition);
     this.track(
       this.add.circle(1005, 277, 39, 0xf1cdbd, 1).setStrokeStyle(4, 0xb8788f, 0.92),
-      this.add
-        .text(1005, 277, presentation.icon, {
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '43px',
-        })
-        .setOrigin(0.5),
+      selected.definition.id === SUNRISE_SPIRAL_SHELL_ITEM_ID
+        ? sunriseSpiral(this, 1005, 277, 70).setName('bag-sunrise-spiral-detail')
+        : this.add
+            .text(1005, 277, presentation.icon, {
+              fontFamily: 'system-ui, sans-serif',
+              fontSize: '43px',
+            })
+            .setOrigin(0.5),
       this.add
         .text(1005, 347, selected.definition.name, {
           color: '#59445f',
