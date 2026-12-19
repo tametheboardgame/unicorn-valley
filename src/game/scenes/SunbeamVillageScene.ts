@@ -1,4 +1,8 @@
 import Phaser from 'phaser';
+import { WILLOW_GARDEN_PLANTED_FLAG } from '../../content/r2Quests';
+import { gameEventBus } from '../events/GameEventBus';
+import { moonflowerArt, preloadMoonflowers } from '../world/MoonflowerArt';
+import { varieties } from '../world/MoonflowerCycle';
 import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -48,10 +52,17 @@ export class SunbeamVillageScene extends Phaser.Scene {
   public preload(): void {
     preloadPaintedUnicornArt(this);
     preloadPaintedPipArt(this);
+    preloadMoonflowers(this);
   }
 
   public create(): void {
     this.createEnvironment();
+    const stopWatchingGarden = gameEventBus.on('WORLD_FLAG_CHANGED', ({ flagId, value }) => {
+      if (flagId !== WILLOW_GARDEN_PLANTED_FLAG || !value) return;
+      this.children.getByName('sunbeam-composition:willow-garden')?.destroy();
+      this.createWillowGarden();
+    });
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, stopWatchingGarden);
     this.ensureCollisionTexture();
 
     const saveService = getBrowserSaveService();
@@ -1017,7 +1028,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
         .setStrokeStyle(4, 0x7da06a, 0.38),
     ];
 
-    for (const bed of beds) {
+    for (const [row, bed] of beds.entries()) {
       objects.push(
         this.add
           .rectangle(bed.x, bed.y, bed.width, bed.height, planted ? 0x7e5e45 : 0x8d6d50, 0.98)
@@ -1026,20 +1037,18 @@ export class SunbeamVillageScene extends Phaser.Scene {
         this.add.rectangle(bed.x, bed.y + bed.height / 2 - 7, bed.width - 16, 8, 0xb58d62, 0.8),
       );
 
-      for (const offsetX of [-42, 0, 42]) {
+      for (const [column, offsetX] of [-46, 0, 46].entries()) {
         if (planted) {
-          objects.push(
-            this.add.circle(bed.x + offsetX, bed.y + 4, 20, 0xffefab, 0.15),
-            this.add
-              .text(bed.x + offsetX, bed.y, '☾', {
-                color: '#fff1a8',
-                fontFamily: 'Georgia, serif',
-                fontSize: '30px',
-                fontStyle: 'bold',
-              })
-              .setOrigin(0.5),
-            this.add.rectangle(bed.x + offsetX, bed.y + 23, 4, 24, 0x6d985f, 0.88),
+          const variety = varieties[(column + row) % varieties.length];
+          const layers = moonflowerArt(
+            this,
+            x + bed.x + offsetX,
+            40 + row * 3 + column,
+            variety,
+            column === 1 ? 72 : 62,
           );
+          for (const layer of layers) layer.setPosition(bed.x + offsetX, bed.y + 27);
+          objects.push(...layers);
         } else {
           objects.push(
             this.add.rectangle(bed.x + offsetX, bed.y + 10, 4, 26, 0x6d985f, 0.88),

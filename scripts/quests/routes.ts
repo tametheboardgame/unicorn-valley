@@ -63,8 +63,9 @@ export const questRoutes: readonly QuestRoute[] = [
   {
     id: 'quest:willows-moonflowers',
     areas: ['Sunbeam Village', 'Moonflower Glade'],
-    start: 'Talk to Willow by the village garden, then look for moonflowers in the Glade.',
-    outcome: 'Return the flowers, plant Willow’s garden and receive the Moonflower Lantern.',
+    start:
+      'Talk to Willow by the village garden, then look for three glowing crescent seeds in Moonflower Field.',
+    outcome: 'Return the seeds, plant Willow’s garden and receive the Moonflower Lantern.',
     sources: [conversations, 'src/game/story/WillowMoonflowersStory.ts'],
   },
   {

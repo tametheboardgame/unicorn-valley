@@ -20,10 +20,12 @@ function createService(): SaveService {
     (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'))
   ) {
     const query = new URLSearchParams(location.search);
+    const flowers = query.get('visit') === 'moonflowers' && query.get('scene') === 'glade';
+    const garden = query.get('visit') === 'willow-garden' && query.get('scene') === 'village';
     const grotto = query.get('visit') === 'grotto' && !query.has('scene');
     const bag =
       query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
-    if (query.get('diagnostics') === '1' && (grotto || bag)) {
+    if (query.get('diagnostics') === '1' && (grotto || bag || flowers || garden)) {
       let data: string | null = null;
       const service = new BrowserSaveService({
         read: () => data,
@@ -35,6 +37,17 @@ function createService(): SaveService {
         },
       });
       const save = service.createNewGame();
+      if (flowers || garden) {
+        if (garden) {
+          if (query.has('prepared')) save.inventory.itemQuantities['item:willow-moonflower'] = 3;
+          else save.world.flags['flag:willow-garden-planted'] = true;
+        }
+        save.world.flags['flag:pip-intro-appeared'] = true;
+        save.world.flags['flag:pip-welcome-complete'] = true;
+        save.profile.name = 'Starlight';
+        data = JSON.stringify(save);
+        return service;
+      }
       if (bag) {
         save.profile.name = 'Starlight';
         save.profile.appearance = { accessory: 'crown', marking: 'star', bodyColour: 'peach' };

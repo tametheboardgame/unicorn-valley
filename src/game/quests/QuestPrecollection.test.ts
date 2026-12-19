@@ -59,7 +59,7 @@ describe('QuestEngine pre-collected items', () => {
     quests.notifyCharacterTalked('character:willow');
 
     expect(quests.getCurrentObjective(WILLOW_MOONFLOWERS_QUEST_ID)?.label).toBe(
-      'Find 3 Moonflowers',
+      'Find 3 Moonflower seeds',
     );
 
     inventory.addItem('item:willow-moonflower');

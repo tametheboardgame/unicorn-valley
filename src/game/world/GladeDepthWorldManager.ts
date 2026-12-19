@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { moonflowerArt } from './MoonflowerArt';
+import { varieties } from './MoonflowerCycle';
 import { WILLOW_GARDEN_PLANTED_FLAG } from '../../content/r2Quests';
 import type { SecretDiscoveryDefinition } from '../../content/r4Secrets';
 import {
@@ -371,17 +373,11 @@ export class GladeDepthWorldManager {
     this.publishTargets(state);
 
     if (save.world.flags[WILLOW_GARDEN_PLANTED_FLAG] === true) {
-      for (const [x, y] of [
-        [830, 630],
-        [885, 645],
-        [940, 625],
-      ] as const) {
-        objects.push(
-          state.scene.add
-            .text(x, y, '🌸', { fontFamily: 'system-ui, sans-serif', fontSize: '23px' })
-            .setOrigin(0.5)
-            .setDepth(9),
-        );
+      for (const [index, variety] of varieties.entries()) {
+        const x = 819 + index * 71;
+        const layers = moonflowerArt(state.scene, x, 34 + index, variety, 76);
+        for (const layer of layers) layer.setPosition(x, 680);
+        objects.push(...layers);
       }
     }
 

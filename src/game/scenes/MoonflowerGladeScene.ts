@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { seedPlants } from '../world/MoonflowerCycle';
+import { moonflowerArt, preloadMoonflowers } from '../world/MoonflowerArt';
 import { ensureMoonflowerStreamLife } from '../atmosphere/MoonflowerStreamLife';
 import { DiscoveryService } from '../discovery/DiscoveryService';
 import { renderCottageExterior } from '../home/CottageExteriorPresentation';
@@ -47,6 +49,7 @@ export class MoonflowerGladeScene extends Phaser.Scene {
   public preload(): void {
     preloadPaintedUnicornArt(this);
     preloadPaintedPipArt(this);
+    preloadMoonflowers(this);
   }
 
   public create(data: { returningFromNook?: boolean } = {}): void {
@@ -363,12 +366,6 @@ export class MoonflowerGladeScene extends Phaser.Scene {
   }
 
   private createMoonflowerField(): void {
-    const lavender = 0xe0b3ff;
-    const blush = 0xffb4d6;
-    const sky = 0xb9d9ff;
-    const pearl = 0xffefd1;
-    const violet = 0xc8b0ff;
-
     const fieldGround = this.add.graphics().setDepth(2.28);
     fieldGround.fillStyle(0x76b77d, 0.13);
     fieldGround.fillEllipse(2240, 1320, 760, 520);
@@ -376,45 +373,49 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     fieldGround.fillEllipse(2390, 1370, 490, 390);
 
     const flowers = [
-      [1985, 1095, 0.88, pearl],
-      [2075, 1080, 1.08, lavender],
-      [2170, 1120, 0.94, blush],
-      [2285, 1088, 1.12, sky],
-      [2400, 1110, 0.9, violet],
-      [2495, 1145, 1.02, lavender],
-      [1960, 1195, 1.04, blush],
-      [2055, 1170, 0.86, sky],
-      [2145, 1210, 1.18, violet],
-      [2245, 1180, 0.98, pearl],
-      [2350, 1220, 1.08, lavender],
-      [2440, 1190, 0.9, blush],
-      [1995, 1285, 0.92, violet],
-      [2085, 1320, 1.12, pearl],
-      [2185, 1275, 0.84, blush],
-      [2280, 1325, 1.2, lavender],
-      [2385, 1288, 0.96, sky],
-      [2475, 1340, 1.08, violet],
-      [1950, 1390, 1.06, sky],
-      [2050, 1370, 0.9, lavender],
-      [2140, 1425, 1.16, blush],
-      [2240, 1385, 0.88, pearl],
-      [2345, 1435, 1.06, violet],
-      [2450, 1400, 0.96, lavender],
-      [2030, 1490, 0.9, pearl],
-      [2125, 1515, 1.08, sky],
-      [2225, 1480, 0.96, lavender],
-      [2325, 1525, 1.12, blush],
-      [2425, 1495, 0.9, violet],
-      [2490, 1535, 0.82, pearl],
+      [1985, 1095, 0.88, 'lilac'],
+      [2075, 1080, 1.08, 'lilac'],
+      [2170, 1120, 0.94, 'rose'],
+      [2285, 1088, 1.12, 'rose'],
+      [2400, 1110, 0.9, 'frost'],
+      [2495, 1145, 1.02, 'frost'],
+      [1935, 1195, 1.04, 'lilac'],
+      [2092, 1160, 0.86, 'lilac'],
+      [2170, 1197, 1.03, 'rose'],
+      [2245, 1180, 0.98, 'rose'],
+      [2350, 1220, 1.08, 'frost'],
+      [2440, 1190, 0.9, 'frost'],
+      [1995, 1285, 0.92, 'rose'],
+      [2115, 1325, 1.12, 'rose'],
+      [2185, 1275, 0.84, 'lilac'],
+      [2322, 1325, 1.2, 'lilac'],
+      [2405, 1285, 0.96, 'frost'],
+      [2490, 1340, 1.08, 'frost'],
+      [1945, 1390, 1.06, 'rose'],
+      [2035, 1400, 0.9, 'rose'],
+      [2140, 1425, 1.16, 'lilac'],
+      [2255, 1420, 0.88, 'lilac'],
+      [2345, 1435, 1.06, 'frost'],
+      [2515, 1410, 0.96, 'frost'],
+      [2030, 1490, 0.9, 'frost'],
+      [2125, 1515, 1.08, 'frost'],
+      [2225, 1480, 0.96, 'lilac'],
+      [2315, 1530, 1.12, 'lilac'],
+      [2400, 1533, 0.9, 'rose'],
+      [2485, 1520, 0.82, 'rose'],
+      [2520, 1245, 1, 'frost'],
+      ...seedPlants.map(({ x, y, variety }) => [x, y, 1.16, variety] as const),
     ] as const;
 
-    for (const [x, y, scale, colour] of flowers) {
-      this.addMoonflower(x, y, scale, colour);
+    for (const [id, [x, y, scale, variety]] of flowers.entries()) {
+      const root = y + 52 * scale;
+      const shadow = this.add.ellipse(0, 0, 54 * scale, 14 * scale, 0x4d8358, 0.16);
+      const layers = moonflowerArt(this, x, id, variety, 100 * scale);
+      this.add
+        .container(x, root, [shadow, ...layers])
+        .setName(`moonflower-field:${id}`)
+        .setDepth(worldDepthForY(root, 0.08));
     }
-
-    // The reviewed far-right blue bloom is drawn as one ordered blossom so its centre can never
-    // sort beneath a petal. The overlapping lower-right pink bloom is intentionally absent.
-    this.addOrderedMoonflower(2520, 1245, 1, sky);
   }
 
   private createBoundaryFoliage(): void {
@@ -426,8 +427,6 @@ export class MoonflowerGladeScene extends Phaser.Scene {
       [1980, 150],
       [2520, 170],
       [2660, 330],
-      [2500, 1560],
-      [2280, 1650],
       [1570, 1670],
       [1120, 1650],
       [620, 1630],
@@ -484,76 +483,6 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     }
 
     this.add.circle(1110, 1045, 18, 0xffe5a2, 1).setDepth(33);
-  }
-
-  private addMoonflower(x: number, y: number, scale: number, petalColour: number): void {
-    const baseDepth = worldDepthForY(y + 52 * scale, 0.08);
-
-    this.add
-      .ellipse(x, y + 51 * scale, 54 * scale, 14 * scale, 0x4d8358, 0.16)
-      .setDepth(baseDepth - 0.34);
-    this.add
-      .rectangle(x, y + 25 * scale, 7 * scale, 58 * scale, 0x5f9b67, 0.95)
-      .setDepth(baseDepth - 0.22);
-    this.add
-      .ellipse(x - 10 * scale, y + 31 * scale, 20 * scale, 9 * scale, 0x72a970, 0.84)
-      .setAngle(-28)
-      .setDepth(baseDepth - 0.18);
-    this.add
-      .ellipse(x + 10 * scale, y + 38 * scale, 18 * scale, 8 * scale, 0x6ca56d, 0.8)
-      .setAngle(28)
-      .setDepth(baseDepth - 0.17);
-
-    const petalOffsets = [
-      [0, -18],
-      [18, -5],
-      [12, 14],
-      [-12, 14],
-      [-18, -5],
-    ] as const;
-
-    for (const [offsetX, offsetY] of petalOffsets) {
-      this.add
-        .ellipse(
-          x + offsetX * scale,
-          y + offsetY * scale,
-          28 * scale,
-          38 * scale,
-          petalColour,
-          0.94,
-        )
-        .setDepth(baseDepth);
-    }
-
-    this.add.circle(x, y, 12 * scale, 0xffdca1, 1).setDepth(baseDepth + 0.04);
-  }
-
-  private addOrderedMoonflower(x: number, y: number, scale: number, petalColour: number): void {
-    const baseDepth = worldDepthForY(y + 52 * scale, 0.08);
-    const groundParts: Phaser.GameObjects.GameObject[] = [
-      this.add.ellipse(0, 51 * scale, 54 * scale, 14 * scale, 0x4d8358, 0.16),
-      this.add.rectangle(0, 25 * scale, 7 * scale, 58 * scale, 0x5f9b67, 0.95),
-      this.add
-        .ellipse(-10 * scale, 31 * scale, 20 * scale, 9 * scale, 0x72a970, 0.84)
-        .setAngle(-28),
-      this.add.ellipse(10 * scale, 38 * scale, 18 * scale, 8 * scale, 0x6ca56d, 0.8).setAngle(28),
-    ];
-    this.add.container(x, y, groundParts).setDepth(baseDepth - 0.2);
-
-    const blossom = this.add.graphics();
-    blossom.fillStyle(petalColour, 0.96);
-    for (const [offsetX, offsetY] of [
-      [0, -18],
-      [18, -5],
-      [12, 14],
-      [-12, 14],
-      [-18, -5],
-    ] as const) {
-      blossom.fillEllipse(offsetX * scale, offsetY * scale, 28 * scale, 38 * scale);
-    }
-    blossom.fillStyle(0xffdca1, 1);
-    blossom.fillCircle(0, 0, 12 * scale);
-    this.add.container(x, y, [blossom]).setDepth(baseDepth + 0.16);
   }
 
   private createCollisionMap(): Phaser.Physics.Arcade.StaticGroup {

@@ -92,8 +92,8 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 ### Willow's Moonflowers
 
 - `quest:willows-moonflowers` · Quest · Sunbeam Village, Moonflower Glade
-- **Start.** Talk to Willow by the village garden, then look for moonflowers in the Glade.
-- **Outcome.** Return the flowers, plant Willow’s garden and receive the Moonflower Lantern.
+- **Start.** Talk to Willow by the village garden, then look for three glowing crescent seeds in Moonflower Field.
+- **Outcome.** Return the seeds, plant Willow’s garden and receive the Moonflower Lantern.
 - **Leads to** [Willow and the Moonflowers After Dark](#quest-willow-moonflowers-after-dark)
 - **Evidence.** Source mapped. In-game route verification is open.
 - **Source** [WorldStoryConversations.ts](../../src/game/story/WorldStoryConversations.ts) · [WillowMoonflowersStory.ts](../../src/game/story/WillowMoonflowersStory.ts)
@@ -101,9 +101,9 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 **Engine steps in order**
 
 1. Talk to Willow
-2. Collect 3 × Moonflower
+2. Collect 3 × Moonflower seed
 3. Talk to Willow
-4. Use 3 × Moonflower
+4. Use 3 × Moonflower seed
 5. Award 1 × Moonflower Lantern
 6. Award 5 friendship with Willow
 7. Set `flag:willow-garden-planted` to `true`
