@@ -722,12 +722,21 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   if (
     (import.meta.env.DEV || previewHost) &&
     !query.has('scene') &&
-    (visit === 'salon' || visit === 'hornsmith' || visit === 'grotto')
+    ((visit === 'finale' && query.get('diagnostics') === '1') ||
+      visit === 'salon' ||
+      visit === 'hornsmith' ||
+      visit === 'grotto')
   ) {
     const enterPreview = () => {
       if (!game.scene.isActive('TitleScene')) return;
       game.events.off(Phaser.Core.Events.POST_STEP, enterPreview);
-      if (visit === 'grotto') {
+      if (visit === 'finale') {
+        const place = Number(query.get('place') ?? 1);
+        if ([1, 2, 3, 4].includes(place))
+          void import('./GrandFinalPreview').then(({ grandFinalPreview }) =>
+            api.startScene('GrandFinalRaceScene', grandFinalPreview(place)),
+          );
+      } else if (visit === 'grotto') {
         api.startScene('CrystalGrottoScene', {}, true);
       } else {
         api.startScene('VillageInteriorScene', { service: visit }, true);
