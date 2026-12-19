@@ -1,3 +1,4 @@
+import { shimmerIcon } from '../visual/ShimmerArt';
 import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { SUNRISE_SPIRAL_SHELL_ITEM_ID } from '../../content/r65StarlightBeach';
@@ -214,10 +215,17 @@ export class InventoryScene extends Phaser.Scene {
         })
         .setOrigin(0.5)
         .setName(name);
-      if (text.width > 228) text.setScale(228 / text.width);
+      if (name === 'bag-shimmer-balance') {
+        text.setScale(Math.min(1, 166 / text.width)).setX(x + 23);
+        this.track(
+          shimmerIcon(this, x - 5 - text.displayWidth / 2, 70, 44, 'pouch').setName(
+            'bag-shimmer-pouch',
+          ),
+        );
+      } else if (text.width > 228) text.setScale(228 / text.width);
       this.track(text);
     };
-    badge(704, `✨ ${formatShimmers(economy.getBalance())}`, 'bag-shimmer-balance');
+    badge(704, formatShimmers(economy.getBalance()), 'bag-shimmer-balance');
     badge(976, tickets, 'bag-arcade-ticket-balance');
 
     BAG_POCKETS.forEach((pocket, index) => {

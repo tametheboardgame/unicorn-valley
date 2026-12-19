@@ -1,3 +1,4 @@
+import { shimmerIcon } from '../visual/ShimmerArt';
 import Phaser from 'phaser';
 import {
   EXPLORATION_MODAL_SCENE_KEYS,
@@ -96,6 +97,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
   private suppressedSourceLocation: Phaser.GameObjects.Text | null = null;
   private suppressedSourceShimmer: Phaser.GameObjects.Text | null = null;
   private hudVisible = true;
+  private coinCreated = false;
 
   public constructor() {
     super(SCENE_KEY);
@@ -118,6 +120,9 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.syncTimer?.destroy();
       this.syncTimer = null;
+      this.coinCreated = false;
+      this.hudObjects.length = 0;
+      this.hudVisible = true;
     });
     this.sync();
   }
@@ -206,14 +211,12 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
     const { x, y, width, height } = EXPLORATION_HUD_SHIMMER;
     const surface = createFixedGraphics(this, 'exploration-hud-overlay-shimmer-surface', 11);
     drawEnamel(surface, x, y, width, height, 'plum', 28);
-    const icon = createFixedGraphics(this, 'exploration-hud-overlay-shimmer-icon', 14);
-    drawConceptIcon(icon, 'shimmer', x - 72, y, 0.82, CONCEPT_UI.goldLight);
     const panel = this.add
       .rectangle(x, y, width, height, CONCEPT_UI.white, 0.001)
       .setName('exploration-hud-overlay-shimmer-panel')
       .setDepth(13);
     this.shimmerLabel = this.add
-      .text(x + 12, y, '', {
+      .text(x + 18, y, '', {
         color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '18px',
@@ -222,7 +225,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       .setName('exploration-hud-overlay-shimmer-label')
       .setOrigin(0.5)
       .setDepth(15);
-    this.hudObjects.push(surface, icon, panel, this.shimmerLabel);
+    this.hudObjects.push(surface, panel, this.shimmerLabel);
   }
 
   private createLocation(): void {
@@ -305,12 +308,21 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       this.suppressedSourceShimmer = sourceShimmer;
     }
 
+    // The overlay starts before PreloadScene. Wait for the first world HUD to load its art.
+    if (!this.coinCreated) {
+      const icon = shimmerIcon(this, EXPLORATION_HUD_SHIMMER.x - 76, EXPLORATION_HUD_SHIMMER.y, 46)
+        .setName('exploration-hud-overlay-shimmer-icon')
+        .setScrollFactor(0)
+        .setDepth(14);
+      this.hudObjects.push(icon);
+      this.coinCreated = true;
+    }
     this.currentWorld = world;
     if (this.locationLabel?.text !== sourceLocation.text) {
       this.locationLabel?.setText(sourceLocation.text);
     }
     if (this.shimmerLabel?.text !== sourceShimmer.text) {
-      this.shimmerLabel?.setText(sourceShimmer.text);
+      this.shimmerLabel?.setText(sourceShimmer.text).setScale(sourceShimmer.scaleX);
     }
     this.setHudVisible(true);
     this.syncArcadeTickets(resolveArcadeTicketBalance(world));

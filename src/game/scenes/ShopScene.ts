@@ -1,3 +1,4 @@
+import { shimmerIcon } from '../visual/ShimmerArt';
 import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import type { ItemId } from '../../content/contentTypes';
@@ -17,6 +18,7 @@ interface ShopSceneData {
 }
 
 interface StockControls {
+  coin: ReturnType<typeof shimmerIcon>;
   ownedLabel: Phaser.GameObjects.Text;
   buyButton: Phaser.GameObjects.Rectangle;
   buyLabel: Phaser.GameObjects.Text;
@@ -77,6 +79,7 @@ export class ShopScene extends Phaser.Scene {
     const saveService = getBrowserSaveService();
     this.shopService = new ShopService(saveService);
     this.economyService = new ShimmerEconomyService(saveService);
+    shimmerIcon(this, GAME_WIDTH / 2 - 121, 122, 46).setDepth(5);
     this.balanceText = this.add
       .text(GAME_WIDTH / 2, 122, '', {
         color: '#76518a',
@@ -238,7 +241,8 @@ export class ShopScene extends Phaser.Scene {
     buyButton.on('pointerdown', () => this.purchase(itemId));
     buyLabel.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.purchase(itemId));
 
-    this.stockControls.set(itemId, { ownedLabel, buyButton, buyLabel });
+    const coin = shimmerIcon(this, x + 132, y + 25, 26).setDepth(5);
+    this.stockControls.set(itemId, { coin, ownedLabel, buyButton, buyLabel });
   }
 
   private purchase(itemId: ItemId): void {
@@ -279,13 +283,15 @@ export class ShopScene extends Phaser.Scene {
       return;
     }
 
-    this.balanceText?.setText(`✨ ${formatShimmers(this.economyService.getBalance())}`);
+    this.balanceText?.setText(formatShimmers(this.economyService.getBalance()));
     for (const entry of this.shopService.listStock()) {
       const controls = this.stockControls.get(entry.definition.id);
       if (!controls) {
         continue;
       }
 
+      controls.coin.setVisible(entry.isUnlocked && !entry.isUniqueOwned);
+      controls.buyLabel.setX(controls.buyButton.x).setScale(1);
       if (!entry.isUnlocked) {
         controls.ownedLabel.setText(entry.unlockHint ?? 'Keep exploring to unlock this.');
         controls.buyLabel.setText('Locked');
@@ -305,6 +311,9 @@ export class ShopScene extends Phaser.Scene {
               : 'Cottage decoration',
         );
         controls.buyLabel.setText(`Buy • ${formatShimmers(entry.price)}`);
+        controls.buyLabel
+          .setX(controls.buyButton.x + 13)
+          .setScale(Math.min(1, 90 / controls.buyLabel.width));
         controls.buyButton.setFillStyle(UI_COLOURS.gold, 1).setInteractive({ useHandCursor: true });
         controls.buyLabel.setInteractive({ useHandCursor: true });
       }
