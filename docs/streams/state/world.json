@@ -8,5 +8,5 @@
   "prNumber": 417,
   "baseMainSha": "dd568acf7ad7bd4f5125b362f6f03453655f1ff3",
   "updatedOn": "2026-12-19",
-  "note": "EF2.6 merged at dd568acf and passed production smoke. EF2.7 race earnings are in playtest."
+  "note": "EF2.6 merged at dd568acf and passed production smoke. David approved EF2.7 on #417. Verify full CI, merge and production smoke before EF2.8."
 }

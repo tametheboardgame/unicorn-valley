@@ -7,7 +7,7 @@ depends_on: [EF2.6]
 parallel_safe: true
 human_gate: playtest
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Race and trail earnings, result labels, existing saves and replay
 ---
 
@@ -25,4 +25,4 @@ Existing wins use saved Cup scores, the Nova win flag or best trail score. A fin
 
 On the preview host open /?diagnostics=1&scene=race&visit=earnings&place=1 for an accelerated Sunrise Sprint finish. Use won=1 to simulate a recorded win or set place to 2, 3 or 4. Race Again starts a full run. Reload resets the temporary save.
 
-69 local tests passed across RaceResults, RainbowCupPoints, GrandFinalProgression, SaveService and formatShimmers. Check the results, Cup celebration, replay, restart and wallet after reload before qualification. EF2.8 covers the wearable Bag.
+69 local tests passed across RaceResults, RainbowCupPoints, GrandFinalProgression, SaveService and formatShimmers. David approved the preview on 19 December 2026. Review covered the payout and save paths, replay flags, trail rankings and temporary preview isolation. The draft browser job reached its 25-minute limit after 56 passes. Full qualification runs the sharded suite and cross-browser checks. EF2.8 covers the wearable Bag.
