@@ -60,9 +60,7 @@ const GLADE_BOUNDARY_TREE_POINTS = [
   [2650, 1290],
   [2600, 1470],
   [2660, 1660],
-  [2500, 1560],
   [2380, 1680],
-  [2280, 1650],
   [2100, 1660],
   [1850, 1680],
   [1570, 1670],
@@ -419,6 +417,13 @@ export class WorldOcclusionManager {
         continue;
       }
       if (object.x < minX || object.x > maxX || object.y < minY || object.y > maxY) {
+        continue;
+      }
+      // Field plants and their seeds already sort by their roots, even inside a canopy box.
+      if (
+        object.name.startsWith('moonflower-field:') ||
+        object.name.startsWith('willow-moonflower:')
+      ) {
         continue;
       }
       object.setDepth(depth);
