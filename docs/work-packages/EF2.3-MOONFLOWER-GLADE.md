@@ -1,3 +1,16 @@
+---
+id: EF2.3
+title: Moonflower Glade
+status: in_progress
+autonomy: amber
+depends_on: [EF2.2E]
+parallel_safe: true
+human_gate: visual
+mini_game_platform_impact: none
+test_impact_stage: provisional
+test_impact_scope: Moonflower field rendering, the shared bloom clock, Willow pickups and preview isolation
+---
+
 # EF2.3 · Moonflower Glade
 
 World draft based on #412, merged at 65e8ecf. [Deployment smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50480712687) passed startup, save, reload and Continue.

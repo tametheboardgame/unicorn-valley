@@ -37,6 +37,8 @@ function createService(): SaveService {
       });
       const save = service.createNewGame();
       if (flowers) {
+        save.world.flags['flag:pip-intro-appeared'] = true;
+        save.world.flags['flag:pip-welcome-complete'] = true;
         save.profile.name = 'Starlight';
         data = JSON.stringify(save);
         return service;

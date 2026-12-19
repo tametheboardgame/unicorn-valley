@@ -706,7 +706,7 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
     const visitField = () => {
       if (!game.scene.isActive('MoonflowerGladeScene')) return;
       game.events.off(Phaser.Core.Events.POST_STEP, visitField);
-      api.setArcadeSpritePosition('MoonflowerGladeScene', 'world-player-unicorn', 2200, 1390);
+      api.setArcadeSpritePosition('MoonflowerGladeScene', 'world-player-unicorn', 2115, 1260);
     };
     game.events.on(Phaser.Core.Events.POST_STEP, visitField);
     game.events.once(Phaser.Core.Events.DESTROY, () =>
