@@ -120,7 +120,7 @@ export function mountBagProfile(scene: Phaser.Scene, returnScene: string) {
     const confirm = element('button', actions, 'Save changes');
     cancel.onclick = close;
     confirm.onclick = () => {
-      const result = saveBagProfile(store, input.value, selected, canEdit);
+      const result = saveBagProfile(store, input.value, selected, canEdit, save.createdAt);
       if ('error' in result) {
         feedback.textContent = result.error ?? 'Please try again.';
         return;

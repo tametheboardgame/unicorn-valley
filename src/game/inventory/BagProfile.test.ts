@@ -72,7 +72,7 @@ describe('Bag profile', () => {
       shell,
       'none',
     ]);
-    saveBagProfile(store, '  Bright   Star ', shell, exploring);
+    saveBagProfile(store, '  Bright   Star ', shell, exploring, reload().createdAt);
     expect(reload().profile).toMatchObject({
       name: 'Bright Star',
       appearance: {
@@ -90,10 +90,10 @@ describe('Bag profile', () => {
         .filter(({ isEquipped }) => isEquipped)
         .map(({ itemId }) => itemId),
     ).toEqual([shell]);
-    saveBagProfile(store, 'Bright Star', 'none', exploring);
+    saveBagProfile(store, 'Bright Star', 'none', exploring, reload().createdAt);
     expect(reload().profile.appearance.shopAccessoryItemId).toBeUndefined();
     expect(parseUnicornAppearance(reload().profile.appearance).accessory).toBe('none');
-    saveBagProfile(store, 'Bright Star', 'crown', exploring);
+    saveBagProfile(store, 'Bright Star', 'crown', exploring, reload().createdAt);
     expect(bagWardrobe(reload()).equipped).toBe('crown');
     expect(reload().inventory).toEqual(inventory);
   });
@@ -104,7 +104,7 @@ describe('Bag profile', () => {
     save.profile.appearance = {};
     store.save(save);
     expect(bagWardrobe(reload()).equipped).toBe('flower');
-    saveBagProfile(store, 'Starlight', 'none', exploring);
+    saveBagProfile(store, 'Starlight', 'none', exploring, reload().createdAt);
     expect(bagWardrobe(reload()).choices.map(({ key }) => key)).toEqual(['flower', 'none']);
     expect(reload().inventory.ownedCosmeticIds).toEqual([]);
   });
@@ -117,10 +117,19 @@ describe('Bag profile', () => {
     store.save(save);
     const before = writes();
     for (const id of [rainbow, shell, 'ribbon', 'item:berry-bun']) {
-      expect(saveBagProfile(store, 'Moon', id, exploring)).toHaveProperty('error');
+      expect(saveBagProfile(store, 'Moon', id, exploring, reload().createdAt)).toHaveProperty(
+        'error',
+      );
     }
-    expect(saveBagProfile(store, 'Moon', 'none', () => false)).toHaveProperty('error');
-    expect(saveBagProfile(store, '   ', 'none', exploring)).toHaveProperty('error');
+    expect(saveBagProfile(store, 'Moon', 'none', () => false, reload().createdAt)).toHaveProperty(
+      'error',
+    );
+    expect(saveBagProfile(store, '   ', 'none', exploring, reload().createdAt)).toHaveProperty(
+      'error',
+    );
+    expect(
+      saveBagProfile(store, 'Moon', 'none', exploring, '2025-12-01T12:00:00.000Z'),
+    ).toHaveProperty('error');
     expect(writes()).toBe(before);
   });
 
@@ -128,7 +137,8 @@ describe('Bag profile', () => {
     const { store, writes, reload } = openBag();
     const original = reload();
     const before = writes();
-    for (let i = 0; i < 2; i++) saveBagProfile(store, 'abcdefghijklmnopq', 'crown', exploring);
+    for (let i = 0; i < 2; i++)
+      saveBagProfile(store, 'abcdefghijklmnopq', 'crown', exploring, reload().createdAt);
     expect(writes()).toBe(before + 1);
     expect(reload().profile).toEqual({ ...original.profile, name: 'abcdefghijklmnop' });
     expect(reload().inventory).toEqual(original.inventory);
@@ -138,7 +148,9 @@ describe('Bag profile', () => {
     const { store, block, reload } = openBag([rainbow]);
     const before = reload();
     block();
-    expect(saveBagProfile(store, 'Moon', rainbow, exploring)).toHaveProperty('error');
+    expect(saveBagProfile(store, 'Moon', rainbow, exploring, reload().createdAt)).toHaveProperty(
+      'error',
+    );
     expect(reload()).toEqual(before);
   });
 });

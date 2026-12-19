@@ -7,7 +7,7 @@ depends_on: [EF2.1]
 parallel_safe: true
 human_gate: visual
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Bag profile, accessory ownership, shop handoff, exploration appearance and persistence
 ---
 
@@ -25,12 +25,12 @@ This World package follows [EF2.1 and EF2.2 A/B](EF2.1-BLACK-COAT.md). [PR #409]
 
 - Keep ownership in the existing inventory. The shop item ID distinguishes the two ribbons sharing one art style. Preserve an existing free choice on the first swap or removal in either the Bag or the shop. A named legacy save with no accessory field uses its existing default flower.
 - Store remembered creator styles in the optional appearance string `creatorAccessories`. Keep the existing `shopAccessoryItemId` only for a worn purchase. Neither field grants purchases. Retain the existing save schema and painted player renderer.
-- Allow a named profile in paused exploration only. Recheck context and ownership at confirmation. One save updates the normalised name and accessory together. Leave markings, hair, horn work, balances and progression alone. Cancel, Escape and failed writes leave the player unchanged.
-- Keep the title menu and initial creator for this review. My Unicorn retirement belongs to EF2.2D. Wearing the bag belongs to EF2.8 and decorating it to EF3.3.
+- Allow a named profile in paused exploration only. Recheck context, adventure creation time and ownership at confirmation. One save updates the normalised name and accessory together. Leave markings, hair, horn work, balances and progression alone. Cancel, Escape and failed writes leave the player unchanged.
+- The initial creator remains available for New Game. [EF2.2D](EF2.2D-MENU-AND-IDENTITY.md) retired the returning player’s full editor. Wearing the bag belongs to EF2.8 and decorating it to EF3.3.
 
 ## Validation
 
 - Targeted local Vitest run across BagProfile, TwinkleWardrobeService, profileRedesign, SaveService and formatShimmers passed 29 tests. Biome formatting and lint passed for the touched source and test files.
 - Browser coverage in `tests/play/r6.5-wp18e-bag-map-food.spec.ts` exercises touch preview, cancellation, portrait confirmation, meadow and race name tags, reload, removal and Escape. Recheck the existing Bag, Map, food, shop and race contracts before release.
 - Desktop preview 13bd61e confirmed live bow preview, Cancel restoring the original name and crown, fitting the Moonflower Clip, the updated name tag on the meadow player, Escape returning to the Bag and the sample resetting on reload. The shared currency check flagged an interpolated balance variable. The badge now calls the shared formatter inline.
-- David approved the Bag at `f667603` on 18 December. This preview confirmed a fresh adventure, removal and re-equipping of the starter crown, Continue after reload and the updated name and crown in a race. [EF2.2D](EF2.2D-MENU-AND-IDENTITY.md) follows in the same draft. Physical tablet feedback remains outstanding. Require final code, documentation and test review, exact-head qualification and release approval before merge.
+- David approved the Bag at `f667603` on 18 December. This preview confirmed a fresh adventure, removal and re-equipping of the starter crown, Continue after reload and the updated name and crown in a race. [EF2.2D](EF2.2D-MENU-AND-IDENTITY.md) follows in the same draft. Physical tablet feedback remains outstanding. [EF2.2E](EF2.2E-INTEGRATED-ACCEPTANCE.md) records the integrated review and remaining release gates.

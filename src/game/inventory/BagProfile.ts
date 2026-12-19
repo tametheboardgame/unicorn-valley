@@ -36,13 +36,19 @@ export function saveBagProfile(
   rawName: string,
   key: string,
   canEdit: () => boolean,
+  adventureCreatedAt: string,
 ) {
   if (!canEdit()) return { error: 'Finish playing before changing your unicorn.' };
   if (!rawName.trim()) return { error: 'Give your unicorn a name.' };
 
   // Re-read at confirmation. The preview cannot supply styles, prices or ownership.
-  const save = service.load();
+  const resultBefore = service.loadWithResult();
+  if (resultBefore.status === 'storage-failed')
+    return { error: 'Could not read your Bag. Please try again.' };
+  const save = resultBefore.save;
   if (!save?.profile.name) return { error: 'Open your adventure to change your unicorn.' };
+  if (save.createdAt !== adventureCreatedAt)
+    return { error: 'Your adventure has changed. Please reopen your Bag.' };
   const { choices, equipped } = bagWardrobe(save);
   const choice = choices.find((entry) => entry.key === key);
   if (!choice) return { error: 'That accessory is no longer in your Bag.' };

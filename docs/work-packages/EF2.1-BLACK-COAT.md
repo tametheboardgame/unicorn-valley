@@ -13,7 +13,7 @@ test_impact_scope: Documentation-only handoff and agreed EF2.1/EF2.2 customisati
 
 # EF2.1 / EF2.2 · Unicorn customisation services
 
-Approved by David and Eleanor on 15 December 2026. Replaces the earlier Black preset / combined preset and picker plan. Preserve the remaining EF2.3–EF3.4 roadmap identifiers, the existing-game scope, and the current completion gates. [Feedback roadmap](ELEANOR-FEEDBACK.md). [World draft #409](https://github.com/tametheboardgame/unicorn-valley/pull/409) is a validated earlier preview, not the final design or a production release.
+Approved by David and Eleanor on 15 December 2026. Replaces the earlier Black preset / combined preset and picker plan. Preserve the remaining EF2.3–EF3.4 roadmap identifiers, the existing-game scope, and the current completion gates. [Feedback roadmap](ELEANOR-FEEDBACK.md). [World PR #409](https://github.com/tametheboardgame/unicorn-valley/pull/409) merged into main at `2dfe84a9`. The [integrated review](EF2.2E-INTEGRATED-ACCEPTANCE.md) records the accepted service boundaries.
 
 ## EF2.1 · Initial creator and identity
 
@@ -27,7 +27,7 @@ Approved by David and Eleanor on 15 December 2026. Replaces the earlier Black pr
 
 - Confirmed name and location: immediately above the Sunbeam Village direction sign in the open grass on the western side of Rainbow Meadow, left of the windmill, from the owner screenshot supplied 15 December. Exact authored coordinates and footprint are to be established against the existing map; do not move the sign, windmill or other landmarks unnecessarily.
 - A small welcoming salon cottage with an entrance path and interior featuring mirrors, styling stations, colour potions and seating. Review exterior positioning and interior before final visual acceptance. Preserve existing NPC routes, nearby vegetation, gateway access, map bounds, and movement/collision contracts.
-- Services: coat colour, eyes, mane style/colour and tail style/colour only. Reuse the shared creator preview and a service-scoped draft, with confirm and cancel; return to the salon entrance safely. No marking or horn changes.
+- David’s final salon design limits Rosie to mane and tail style and colour. Coat and eye colour remain part of initial creation. Reuse the shared creator preview and a service-scoped draft, with confirm and cancel; return to the salon entrance safely. No marking or horn changes.
 
 ### B. The Hornsmith, Crystal Grotto
 
@@ -49,6 +49,6 @@ Approved by David and Eleanor on 15 December 2026. Replaces the earlier Black pr
 
 Salon and horn treatment pricing will be agreed against the forthcoming earnings/economy work; no unapproved charges, currency changes or arbitrary new progression requirements. Deliver the approved customisation functionality before moving onto EF2.3. Retain physical-tablet EF1 replay as separate evidence. Check creator and each service on desktop, tablet portrait and landscape, touch and keyboard; verify old/new save parsing, independent colours (including black), permanent marking enforcement, save/reload, ownership, navigation, quest completion and race appearance. Review before/after captures and owner feedback for salon, cavern and artisan, then reconcile test impact, architecture, and stream evidence. No merge or deployment before the exact-head full qualification and explicit owner release approval.
 
-## Integration review boundary
+## Integration record
 
-This integration PR records the approved roadmap only, not implementation acceptance. World draft #409 must be updated to this scope, refreshed to the integrated main, and requalified after visual approval. The existing preview still contains fixed presets. Do not present it as implementing the revised plan.
+[PR #409](https://github.com/tametheboardgame/unicorn-valley/pull/409) shipped the creator, salon, Hornsmith and grotto. [PR #412](https://github.com/tametheboardgame/unicorn-valley/pull/412) covers Bag, menu and identity changes. See [EF2.2E](EF2.2E-INTEGRATED-ACCEPTANCE.md) for the reviewed prices, evidence and outstanding release checks.

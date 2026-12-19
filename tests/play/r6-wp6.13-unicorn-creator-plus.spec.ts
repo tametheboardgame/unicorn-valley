@@ -445,8 +445,25 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     await page.keyboard.press('Escape', { delay: 350 });
     await waitForScene(page, scene);
     if (salon) {
-      await startScene(page, 'UnicornCreatorScene');
-      await waitForNamedObject(page, 'UnicornCreatorScene', 'creator-category-colours');
+      // The diagnostic helper awaits the requested scene. A named player is redirected
+      // immediately, so observe the destination instead of waiting on a transient editor.
+      await page.evaluate(() => {
+        const game = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__: { startScene(scene: string): void };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        game.startScene('UnicornCreatorScene');
+      });
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      expect((await getSnapshot(page)).activeScenes).not.toContain('UnicornCreatorScene');
+      expect(await balance()).toBe(10);
+      expect(
+        await page.evaluate(
+          (key) => JSON.parse(localStorage.getItem(key) ?? '{}').profile.appearance,
+          SAVE_KEY,
+        ),
+      ).toEqual(profile.appearance);
     } else {
       const outside = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
       expect(outside.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(

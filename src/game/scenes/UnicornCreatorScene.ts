@@ -1,5 +1,5 @@
 import { formatShimmers } from '../economy/formatShimmers';
-import { applyShimmerSpendToSave } from '../economy/ShimmerEconomyService';
+import { saveUnicornTreatment } from '../economy/UnicornTreatment';
 import { SALON_COST } from '../economy/ServicePrices';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -17,7 +17,7 @@ import {
   unicornAppearanceBounds,
 } from '../player/UnicornAppearanceRenderer';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { applySalonStyle, createUnicornProfile, hasNamedUnicorn } from '../save/profileRedesign';
+import { createUnicornProfile, hasNamedUnicorn } from '../save/profileRedesign';
 import type { SaveGame } from '../save/saveSchema';
 import {
   CreatorDraft,
@@ -606,46 +606,43 @@ export class UnicornCreatorScene extends Phaser.Scene {
       return;
     }
 
-    if (!this.service) {
-      const warning =
-        'Your marking is part of what makes your unicorn unique. Choose carefully, because it will stay with you throughout your adventure!';
-      if (!window.confirm(warning)) return;
-    }
     const service = getBrowserSaveService();
-    // Use the latest balance and profile, and reject an editor left open across a reset.
+    if (this.service) {
+      const result = saveUnicornTreatment(service, this.save, {
+        service: this.service,
+        draft: this.draft.appearance,
+      });
+      if ('error' in result) {
+        this.setStatus(result.error, true);
+        return;
+      }
+      this.save = result.save;
+      this.leaveCreator();
+      return;
+    }
+
+    const warning =
+      'Your marking is part of what makes your unicorn unique. Choose carefully, because it will stay with you throughout your adventure!';
+    if (!window.confirm(warning)) return;
     const loaded = service.loadWithResult();
     const current = loaded.status === 'empty' && this.startedWithoutSave ? this.save : loaded.save;
-    if (
-      !current ||
-      current.createdAt !== this.save.createdAt ||
-      hasNamedUnicorn(current) !== Boolean(this.service)
-    ) {
+    if (!current || current.createdAt !== this.save.createdAt || hasNamedUnicorn(current)) {
       this.setStatus('Your adventure has changed. Please go back and try again.', true);
       return;
     }
-    const nextSave = this.service
-      ? applySalonStyle(current, this.draft.appearance)
-      : createUnicornProfile(current, this.nameInput?.value ?? '', this.draft.appearance);
-    if (nextSave === current) {
-      this.setStatus('Choose a new style or go back for free.', true);
-      return;
-    }
-    const paid = this.service ? applyShimmerSpendToSave(nextSave, SALON_COST) : nextSave;
-    if (!paid) {
-      this.setStatus('You need more Shimmers.', true);
-      return;
-    }
-    const result = service.saveWithResult(paid);
+    const nextSave = createUnicornProfile(
+      current,
+      this.nameInput?.value ?? '',
+      this.draft.appearance,
+    );
+    const result = service.saveWithResult(nextSave);
     if (result.status !== 'saved') {
       this.setStatus(
-        this.service
-          ? 'Could not save changes. Your previous unicorn and adventure are still safe.'
-          : 'Could not save your unicorn yet. Try again before entering the valley.',
+        'Could not save your unicorn yet. Try again before entering the valley.',
         true,
       );
       return;
     }
-
     this.save = result.save;
     this.leaveCreator();
   }

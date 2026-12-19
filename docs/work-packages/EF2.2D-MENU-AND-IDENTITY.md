@@ -1,13 +1,13 @@
 ---
 id: EF2.2D
 title: Title menu and permanent unicorn identity
-status: in_progress
+status: approved
 autonomy: amber
 depends_on: [EF2.2C]
 parallel_safe: true
 human_gate: visual
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Returning title, New Game and Continue, salon and horn changes, Bag, save protection and touch navigation
 ---
 
@@ -29,4 +29,4 @@ David accepted [EF2.2C](EF2.2C-BAG-PROFILE.md) at `f667603` on 18 December. Cont
 - Run 50353555151 exposed missing Bag tab bounds and a gap below 24 pixels. Each tab now has a centred 227-pixel surface at a 251-pixel pitch. Header assertions verify both balances on the approved title row and clearance from the pockets and close target. The WebKit mobile trace also showed a Continue click with no transition. Avoid replacing button text nodes during an active press and retain the timed movement test.
 - Desktop preview [4e39fd9a](https://4e39fd9a.unicorn-valley.pages.dev/?diagnostics=1&visit=bag) at `82c2e01` showed all five actions, the start-over safeguard, Continue and both Bag balances. In an ordinary new game, cancelling kept the chosen Moon editable. After confirmation a direct creator link returned to the title. Renaming to Moonbeam and removing the clip survived reload and Continue with the Moon intact.
 - CI run 50358619898 found an old persistence test using an ordinary save to simulate start-over. Exercise the title's confirmed reset method and check the old appearance is cleared alongside its name and progress. All 51 targeted tests across eight files and Biome checks passed locally.
-- Await owner review of D. Carry final tablet, cross-service and release checks into EF2.2E. No production release is authorised by this draft.
+- David approved D at `87a02dc` and asked to start [EF2.2E](EF2.2E-INTEGRATED-ACCEPTANCE.md). Integrated checks and release approval are separate.
