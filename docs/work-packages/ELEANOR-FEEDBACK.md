@@ -48,7 +48,7 @@ EF1 is technically qualified and released in [#407](https://github.com/tamethebo
 
 ### Remaining EF2 improvements (unchanged)
 
-- [ ] **[EF2.3 · Moonflower Glade](EF2.3-MOONFLOWER-GLADE.md).** In visual review. Use Eleanor’s moonflower sketch. Check that the lunar shape reads at normal play size, including against foliage.
+- [x] **[EF2.3 · Moonflower Glade](EF2.3-MOONFLOWER-GLADE.md).** Approved 19 December 2026 on #413. Eleanor’s three varieties cycle through lunar stages. Collect glowing seeds without removing the plants. Willow’s garden and the cottage use the same artwork.
 - [ ] **EF2.4 · Shell Cove.** Adapt her shell silhouettes and details. Compare them on sand and in inventory without changing collection behaviour.
 - [ ] **EF2.5 · Shimmer icon.** Adapt her sketch into one reusable icon. Compare the smallest price and balance displays beside tickets. Keep text labels accessible.
 - [ ] **EF2.6 · Grand Finale.** Give first place a substantial Shimmer payout, second less and third a smaller positive amount. Agree values against shop prices. Check podium, wallet and reload for exactly one award.

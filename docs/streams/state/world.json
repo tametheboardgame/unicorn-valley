@@ -8,5 +8,5 @@
   "prNumber": 413,
   "baseMainSha": "65e8ecf2908c7dcab9438eac6d840efef30fc924",
   "updatedOn": "2026-12-19",
-  "note": "EF2.2E merged in #412 at 65e8ecf. Deployment smoke passed. EF2.3 is in visual review. EF2.4 Shell Cove follows acceptance and release."
+  "note": "David approved EF2.3 at 95b0622 on 19 December. Merge and deployment authorised after full checks. Verify main deployment before starting EF2.4 Shell Cove."
 }

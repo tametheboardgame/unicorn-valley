@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { bloomAt, bloomDelay } from './MoonflowerCycle';
+import { bloomAt, bloomDelay, seedPlants, varieties } from './MoonflowerCycle';
 
 describe('Moonflower Glade', () => {
+  it('keeps the saved seed identities in west-to-east order with one plant per variety', () => {
+    expect(seedPlants.map(({ id }) => id)).toEqual(['west', 'middle', 'east']);
+    expect(seedPlants.map(({ variety }) => variety).sort()).toEqual([...varieties].sort());
+    for (const [index, plant] of seedPlants.entries()) {
+      if (index > 0) expect(plant.x).toBeGreaterThan(seedPlants[index - 1].x);
+    }
+  });
+
   it('holds each shape for 24 seconds, then blends into the next over six', () => {
     for (const [i, from] of ['A', 'B', 'C'].entries()) {
       const to = ['B', 'C', 'A'][i];
