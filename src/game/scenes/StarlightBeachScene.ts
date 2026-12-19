@@ -1,6 +1,10 @@
 import Phaser from 'phaser';
 import type { DiscoveryId } from '../../content/contentTypes';
-import { STARLIGHT_BEACH_REGION_DISCOVERY_ID } from '../../content/r65StarlightBeach';
+import { preloadSunriseSpiral, sunriseSpiral } from '../visual/SunriseSpiralArt';
+import {
+  STARLIGHT_BEACH_REGION_DISCOVERY_ID,
+  SUNRISE_SPIRAL_SHELL_ITEM_ID,
+} from '../../content/r65StarlightBeach';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { DiscoveryService } from '../discovery/DiscoveryService';
@@ -74,6 +78,7 @@ export class StarlightBeachScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    preloadSunriseSpiral(this);
   }
 
   public create(): void {
@@ -209,15 +214,14 @@ export class StarlightBeachScene extends Phaser.Scene {
     ] as const) {
       this.add.ellipse(x, y, 150, 105, colour, 1).setDepth(worldDepthForY(y, 0.1));
     }
-    for (const [x, y, symbol] of [
-      [730, 820, '🐚'],
-      [910, 735, '🐚'],
-      [1040, 910, '✦'],
+    // Small empty shells sit on the shore. The full-size discovery has its own marker.
+    for (const [x, y, size, angle] of [
+      [590, 890, 35, -38],
+      [705, 975, 31, 33],
+      [1125, 950, 38, 24],
     ] as const) {
-      this.add
-        .text(x, y, symbol, { fontFamily: 'system-ui, sans-serif', fontSize: '28px' })
-        .setOrigin(0.5)
-        .setDepth(worldDepthForY(y, 0.2));
+      this.add.ellipse(x, y + size * 0.37, size * 0.75, 7, 0xa95d43, 0.19).setDepth(2.5);
+      sunriseSpiral(this, x, y, size).setAngle(angle).setDepth(2.55);
     }
   }
 
@@ -482,13 +486,25 @@ export class StarlightBeachScene extends Phaser.Scene {
       if (this.discoveryService.hasDiscovery(spot.discoveryId)) {
         continue;
       }
-      const glow = this.add.circle(0, 0, 38, 0xfff2ad, 0.2);
-      const icon = this.add
-        .text(0, 0, spot.icon, { fontFamily: 'system-ui, sans-serif', fontSize: '34px' })
-        .setOrigin(0.5);
+      const spiral = spot.itemId === SUNRISE_SPIRAL_SHELL_ITEM_ID;
+      const glow = this.add.circle(0, 0, 38, 0xfff2ad, spiral ? 0.48 : 0.2);
+      const icon = spiral
+        ? sunriseSpiral(this, 0, 0, 72)
+        : spot.id === 'shell-cove'
+          ? sunriseSpiral(this, 0, 0, 44)
+          : this.add
+              .text(0, 0, spot.icon, { fontFamily: 'system-ui, sans-serif', fontSize: '34px' })
+              .setOrigin(0.5);
       const marker = this.add
         .container(spot.position.x, spot.position.y, [glow, icon])
         .setDepth(worldDepthForY(spot.position.y, 0.5));
+      if (spiral) {
+        marker.setName('shell-cove:sunrise-spiral');
+        marker.add([
+          this.add.star(-29, -17, 4, 3, 10, 0xfffcea).setStrokeStyle(1.5, 0xffb82e),
+          this.add.star(28, -26, 4, 2, 7, 0xffffff).setStrokeStyle(1.5, 0xffc03d),
+        ]);
+      }
       this.tweens.add({
         targets: marker,
         scale: { from: 0.94, to: 1.08 },

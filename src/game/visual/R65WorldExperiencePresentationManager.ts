@@ -28,18 +28,6 @@ function enhanceShellCove(scene: Phaser.Scene): void {
       .setStrokeStyle(4, 0x80676c, 0.66)
       .setDepth(worldDepthForY(y, 0.08));
   }
-
-  for (const [x, y, rotation] of [
-    [660, 810, -18],
-    [995, 800, 17],
-    [775, 690, 8],
-  ] as const) {
-    scene.add
-      .text(x, y, '🐚', { fontFamily: 'system-ui, sans-serif', fontSize: '30px' })
-      .setOrigin(0.5)
-      .setAngle(rotation)
-      .setDepth(worldDepthForY(y, 0.25));
-  }
 }
 
 function enhanceWhisperingWoods(scene: Phaser.Scene): void {

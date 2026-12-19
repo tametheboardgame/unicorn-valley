@@ -697,22 +697,22 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   const query = new URLSearchParams(globalThis.location.search);
   const visit = query.get('visit');
   const previewHost = globalThis.location.hostname.endsWith('.unicorn-valley.pages.dev');
+  const cove = visit === 'shell-cove' && query.get('scene') === 'beach';
   const garden = visit === 'willow-garden' && query.get('scene') === 'village';
   if (
     (import.meta.env.DEV || previewHost) &&
     query.get('diagnostics') === '1' &&
-    (garden || (visit === 'moonflowers' && query.get('scene') === 'glade'))
+    (cove || garden || (visit === 'moonflowers' && query.get('scene') === 'glade'))
   ) {
-    const sceneKey = garden ? 'SunbeamVillageScene' : 'MoonflowerGladeScene';
+    const [sceneKey, x, y] = cove
+      ? (['StarlightBeachScene', 855, 925] as const)
+      : garden
+        ? (['SunbeamVillageScene', 625, 1420] as const)
+        : (['MoonflowerGladeScene', 2115, 1260] as const);
     const visitField = () => {
       if (!game.scene.isActive(sceneKey)) return;
       game.events.off(Phaser.Core.Events.POST_STEP, visitField);
-      api.setArcadeSpritePosition(
-        sceneKey,
-        'world-player-unicorn',
-        garden ? 625 : 2115,
-        garden ? 1420 : 1260,
-      );
+      api.setArcadeSpritePosition(sceneKey, 'world-player-unicorn', x, y);
     };
     game.events.on(Phaser.Core.Events.POST_STEP, visitField);
     game.events.once(Phaser.Core.Events.DESTROY, () =>

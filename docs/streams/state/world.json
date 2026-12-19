@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "EF2.3",
-  "workPackagePath": "docs/work-packages/EF2.3-MOONFLOWER-GLADE.md",
-  "branch": "agent/world-ef2-3-moonflowers",
-  "prNumber": 413,
-  "baseMainSha": "65e8ecf2908c7dcab9438eac6d840efef30fc924",
+  "workPackage": "EF2.4",
+  "workPackagePath": "docs/work-packages/EF2.4-SHELL-COVE.md",
+  "branch": "agent/world-ef2-4-shell-cove",
+  "prNumber": 414,
+  "baseMainSha": "43c7ebaed80cb24636b03f64bfa292adf0133098",
   "updatedOn": "2026-12-19",
-  "note": "David approved EF2.3 at 95b0622 on 19 December. Merge and deployment authorised after full checks. Verify main deployment before starting EF2.4 Shell Cove."
+  "note": "EF2.3 merged at 43c7ebae and passed production smoke. EF2.4 Sunrise Spiral on sand and in the Bag was approved on #414. Full qualification and production verification precede EF2.5."
 }
