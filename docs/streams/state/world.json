@@ -8,5 +8,5 @@
   "prNumber": 414,
   "baseMainSha": "43c7ebaed80cb24636b03f64bfa292adf0133098",
   "updatedOn": "2026-12-19",
-  "note": "EF2.3 merged at 43c7ebae and passed production smoke. EF2.4 Sunrise Spiral on sand and in the Bag is in visual review."
+  "note": "EF2.3 merged at 43c7ebae and passed production smoke. EF2.4 Sunrise Spiral on sand and in the Bag was approved on #414. Full qualification and production verification precede EF2.5."
 }

@@ -7,7 +7,7 @@ depends_on: [EF2.3]
 parallel_safe: true
 human_gate: visual
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Shell Cove art, beach discovery, saved Bag item tile and detail view
 ---
 
@@ -24,4 +24,4 @@ Use Eleanor’s [approved star spiral](https://github.com/tametheboardgame/unico
 - Compare the star, pearl and coil in the Bag tile and selected detail, on desktop and tablet. Check contrast against sand and distinguish smaller static shells from the pickup.
 - Check Moon-speckle, Wave-fan and Coral’s collection still work, then reload an ordinary save to check the icon away from the beach.
 
-The beach map, quest and economy suites passed locally (18 tests). Visual approval and full release qualification remain open. EF2.5 covers Shimmers.
+The beach map, quest and economy suites passed locally (18 tests). David approved #414 at 45f46cac on 19 December 2026. Browser review confirmed the sparkling pickup disappeared and one Sunrise Spiral appeared with matching artwork in both Keepsakes views. Draft CI passed in run 50491061063. Existing beach and Bag contracts remain applicable because the interaction, inventory and reward logic is unchanged. Require full qualification and immutable smoke before merging, then verify production before EF2.5.
