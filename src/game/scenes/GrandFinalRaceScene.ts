@@ -1,3 +1,4 @@
+import { grandFinalPreview } from '../testing/GrandFinalPreview';
 import { formatShimmers } from '../economy/formatShimmers';
 import { getShimmerBalanceFromSave } from '../economy/ShimmerEconomyService';
 import type { SaveService } from '../save/SaveService';
@@ -134,7 +135,15 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   }
 
   public create(data: unknown): void {
-    const session = readMiniGameSession(data);
+    const place = (data as { previewPlace?: number } | null)?.previewPlace;
+    const preview =
+      place &&
+      [1, 2, 3, 4].includes(place) &&
+      (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev')) &&
+      new URLSearchParams(location.search).get('diagnostics') === '1'
+        ? grandFinalPreview(place)
+        : undefined;
+    const session = readMiniGameSession(preview?.data ?? data);
     if (
       !session ||
       session.gameId !== MINI_GAME_IDS.rainbowRunRacing ||
@@ -144,11 +153,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       return;
     }
     this.session = session;
-    const preview =
-      (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev')) &&
-      new URLSearchParams(location.search).get('visit') === 'finale'
-        ? (data as { preview?: { service: SaveService; run: GrandFinalRun } }).preview
-        : undefined;
+
     this.service = preview?.service ?? getBrowserSaveService();
     const loaded = this.service.loadWithResult({ repairStorage: false });
     if (

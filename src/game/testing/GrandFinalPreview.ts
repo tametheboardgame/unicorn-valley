@@ -49,13 +49,16 @@ export function grandFinalPreview(place: number) {
       },
     })),
   };
-  return miniGameSceneData(
-    createMiniGameSession({
-      gameId: MINI_GAME_IDS.rainbowRunRacing,
-      variantId: GRAND_FINAL_RACE_ID,
-      source: 'world',
-      returnTarget: { sceneKey: 'TitleScene', mode: 'start' },
-    }),
-    { preview: { service, run } },
-  );
+  return {
+    service,
+    run,
+    data: miniGameSceneData(
+      createMiniGameSession({
+        gameId: MINI_GAME_IDS.rainbowRunRacing,
+        variantId: GRAND_FINAL_RACE_ID,
+        source: 'world',
+        returnTarget: { sceneKey: 'TitleScene', mode: 'start' },
+      }),
+    ),
+  };
 }

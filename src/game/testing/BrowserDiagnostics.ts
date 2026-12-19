@@ -733,9 +733,7 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
       if (visit === 'finale') {
         const place = Number(query.get('place') ?? 1);
         if ([1, 2, 3, 4].includes(place))
-          void import('./GrandFinalPreview').then(({ grandFinalPreview }) =>
-            api.startScene('GrandFinalRaceScene', grandFinalPreview(place)),
-          );
+          void api.startScene('GrandFinalRaceScene', { previewPlace: place });
       } else if (visit === 'grotto') {
         api.startScene('CrystalGrottoScene', {}, true);
       } else {
