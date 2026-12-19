@@ -29,6 +29,12 @@ test_impact_scope: New Game and Continue, save protection, both shops, Bag, race
 - [Run 50359483529](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50359483529) on the approved D revision passed static, unit, build, whole-game smoke, cross-browser and five Chromium groups. Chromium 3 failed at the final salon assertion. The test was waiting for the full maker to reopen for a named player. It now requires the returning title screen, the absence of the maker, the saved hair and the exact remaining balance. Keep the normal timeout and full suite.
 - Earlier desktop checks and previews are recorded in C and D. Physical tablet replay remains unverified. The final revision still needs full GitHub qualification and a current main check.
 
+## Roadmap ownership
+
+[CI run 50474268903](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50474268903) stopped at the ownership check because [the artwork draft](https://github.com/tametheboardgame/unicorn-valley/pull/411) also edits the shared Eleanor roadmap. Leave that file to #411. The World state and this record track #412. The repository ownership checks passed locally against the other five open PRs after removing the shared edit.
+
+When reconciling the roadmap, mark EF2.1 and EF2.2 A/B as shipped in #409, and C/D as approved in #412. Keep E open until qualification and release are verified. Preserve Eleanor’s artwork references, the hair-only salon and the existing treatment prices.
+
 ## Release checks
 
 1. Try New Game, cancel then confirm the marking warning, reload and Continue. Check legacy colours and no marking on a returning profile.
