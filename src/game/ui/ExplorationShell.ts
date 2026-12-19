@@ -1,3 +1,4 @@
+import { shimmerIcon as currencyIcon } from '../visual/ShimmerArt';
 import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
@@ -145,8 +146,10 @@ export class ExplorationShell {
     } = EXPLORATION_HUD_SHIMMER;
     const shimmerSurface = createFixedGraphics(scene, 'exploration-shell-shimmer-surface', 119);
     drawEnamel(shimmerSurface, shimmerX, shimmerY, shimmerWidth, shimmerHeight, 'plum', 28);
-    const shimmerIcon = createFixedGraphics(scene, 'exploration-shell-shimmer-icon', 121);
-    drawConceptIcon(shimmerIcon, 'shimmer', shimmerX - 72, shimmerY, 0.82, CONCEPT_UI.goldLight);
+    const shimmerIcon = currencyIcon(scene, shimmerX - 76, shimmerY, 46)
+      .setName('exploration-shell-shimmer-icon')
+      .setScrollFactor(0)
+      .setDepth(121);
     this.decorations.push(shimmerSurface, shimmerIcon);
 
     this.shimmerPanel = scene.add
@@ -155,7 +158,7 @@ export class ExplorationShell {
       .setScrollFactor(0)
       .setDepth(120);
     this.shimmerLabel = scene.add
-      .text(shimmerX + 12, shimmerY, '', {
+      .text(shimmerX + 18, shimmerY, '', {
         color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '18px',
@@ -209,6 +212,9 @@ export class ExplorationShell {
     // when the value has not changed, as repeated re-rasterisation can look like a tiny HUD wobble.
     if (this.shimmerLabel.text !== shimmerText) {
       this.shimmerLabel.setText(shimmerText);
+      this.shimmerLabel.setScale(
+        Math.min(1, (EXPLORATION_HUD_SHIMMER.width - 68) / this.shimmerLabel.width),
+      );
     }
   }
 

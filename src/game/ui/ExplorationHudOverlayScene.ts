@@ -1,3 +1,4 @@
+import { shimmerIcon } from '../visual/ShimmerArt';
 import Phaser from 'phaser';
 import {
   EXPLORATION_MODAL_SCENE_KEYS,
@@ -206,14 +207,16 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
     const { x, y, width, height } = EXPLORATION_HUD_SHIMMER;
     const surface = createFixedGraphics(this, 'exploration-hud-overlay-shimmer-surface', 11);
     drawEnamel(surface, x, y, width, height, 'plum', 28);
-    const icon = createFixedGraphics(this, 'exploration-hud-overlay-shimmer-icon', 14);
-    drawConceptIcon(icon, 'shimmer', x - 72, y, 0.82, CONCEPT_UI.goldLight);
+    const icon = shimmerIcon(this, x - 76, y, 46)
+      .setName('exploration-hud-overlay-shimmer-icon')
+      .setScrollFactor(0)
+      .setDepth(14);
     const panel = this.add
       .rectangle(x, y, width, height, CONCEPT_UI.white, 0.001)
       .setName('exploration-hud-overlay-shimmer-panel')
       .setDepth(13);
     this.shimmerLabel = this.add
-      .text(x + 12, y, '', {
+      .text(x + 18, y, '', {
         color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '18px',
@@ -310,7 +313,7 @@ export class ExplorationHudOverlayScene extends Phaser.Scene {
       this.locationLabel?.setText(sourceLocation.text);
     }
     if (this.shimmerLabel?.text !== sourceShimmer.text) {
-      this.shimmerLabel?.setText(sourceShimmer.text);
+      this.shimmerLabel?.setText(sourceShimmer.text).setScale(sourceShimmer.scaleX);
     }
     this.setHudVisible(true);
     this.syncArcadeTickets(resolveArcadeTicketBalance(world));

@@ -1,3 +1,4 @@
+import { preloadShimmers } from '../visual/ShimmerArt';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 
@@ -8,6 +9,7 @@ export class PreloadScene extends Phaser.Scene {
 
   public preload(): void {
     this.cameras.main.setBackgroundColor('#49376f');
+    preloadShimmers(this);
     this.load.image('title-generated-logo', '/assets/title/unicorn-valley-logo.webp');
 
     const title = this.add
