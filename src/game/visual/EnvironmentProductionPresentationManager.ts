@@ -163,35 +163,11 @@ function createMoonflowerGladeProduction(scene: Phaser.Scene): void {
   background.fillEllipse(2250, 430, 820, 470);
 
   const signature = nameObject(scene.add.container(0, 0), environment, 'signature');
-  for (const [x, y, scale] of [
-    [1870, 1510, 0.9],
-    [1980, 1560, 1.05],
-    [2100, 1518, 0.82],
-    [2210, 1580, 1],
-    [2320, 1515, 0.88],
-  ] as const) {
-    const stem = scene.add.rectangle(x, y, 7 * scale, 58 * scale, 0x5b966e, 0.92);
-    const glow = scene.add.circle(x, y - 38 * scale, 32 * scale, 0xe0b4ff, 0.1);
-    const petals = [0, 1, 2, 3, 4].map((index) => {
-      const angle = (Math.PI * 2 * index) / 5 - Math.PI / 2;
-      return scene.add.ellipse(
-        x + Math.cos(angle) * 15 * scale,
-        y - 38 * scale + Math.sin(angle) * 15 * scale,
-        20 * scale,
-        30 * scale,
-        index % 2 === 0 ? 0xd6a6f1 : 0xf0b9e1,
-        0.9,
-      );
-    });
-    const centre = scene.add.circle(x, y - 38 * scale, 8 * scale, 0xffed9e, 0.96);
-    signature.add([stem, glow, ...petals, centre]);
-  }
   addStorybookFlower(scene, signature, 1180, 1285, 1.05, [0xcfa1ef, 0xf2b8df]);
   addStorybookFlower(scene, signature, 1090, 1320, 0.72, [0xddaaf4, 0xf3c4e7]);
   signature.setDepth(8.4);
 
   createLeafCluster(scene, environment, 260, 1660, [0x4f8b67, 0x6ba978, 0x6d5b45]);
-  createLeafCluster(scene, environment, 2540, 1645, [0x4b8464, 0x77b77f, 0x6b5942], true);
 
   addAmbientMotes(
     scene,

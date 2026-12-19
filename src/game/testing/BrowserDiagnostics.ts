@@ -697,16 +697,22 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   const query = new URLSearchParams(globalThis.location.search);
   const visit = query.get('visit');
   const previewHost = globalThis.location.hostname.endsWith('.unicorn-valley.pages.dev');
+  const garden = visit === 'willow-garden' && query.get('scene') === 'village';
   if (
     (import.meta.env.DEV || previewHost) &&
-    visit === 'moonflowers' &&
     query.get('diagnostics') === '1' &&
-    query.get('scene') === 'glade'
+    (garden || (visit === 'moonflowers' && query.get('scene') === 'glade'))
   ) {
+    const sceneKey = garden ? 'SunbeamVillageScene' : 'MoonflowerGladeScene';
     const visitField = () => {
-      if (!game.scene.isActive('MoonflowerGladeScene')) return;
+      if (!game.scene.isActive(sceneKey)) return;
       game.events.off(Phaser.Core.Events.POST_STEP, visitField);
-      api.setArcadeSpritePosition('MoonflowerGladeScene', 'world-player-unicorn', 2115, 1260);
+      api.setArcadeSpritePosition(
+        sceneKey,
+        'world-player-unicorn',
+        garden ? 625 : 2115,
+        garden ? 1420 : 1260,
+      );
     };
     game.events.on(Phaser.Core.Events.POST_STEP, visitField);
     game.events.once(Phaser.Core.Events.DESTROY, () =>

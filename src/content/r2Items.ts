@@ -3,8 +3,8 @@ import type { ItemDefinition } from './contentTypes';
 export const R2_ITEMS = [
   {
     id: 'item:willow-moonflower',
-    name: 'Moonflower',
-    description: 'A soft glowing flower that Willow is trying to grow in the village.',
+    name: 'Moonflower seed',
+    description: 'A glowing crescent seed for Willow’s garden in Sunbeam Village.',
     category: 'quest',
     icon: '🌙',
     questCritical: true,

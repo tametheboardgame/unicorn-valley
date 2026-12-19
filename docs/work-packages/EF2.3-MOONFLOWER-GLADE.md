@@ -21,9 +21,11 @@ Eleanor and David approved the flower concepts. The nine transparent PNGs come f
 
 Append `/?diagnostics=1&scene=glade&visit=moonflowers` to the Cloudflare branch preview. This starts Starlight at the field with a temporary save. Reloading the preview resets it.
 
-- Check the full disc, half moon and gold crescent at normal desktop and tablet zoom against foliage. Look for three varieties, stable roots, varied silhouettes and good separation around Willow’s three gold rings.
+- Check the full disc, half moon and gold crescent at normal desktop and tablet zoom against foliage. Look for three varieties, stable roots, varied silhouettes and good separation around the three glowing crescent seeds.
 - Watch 90 seconds. Each phase holds for 24 seconds and blends for six. The west leads the east by about 32 seconds. Check that pausing stops the sweep, leaving and returning preserves elapsed play, and reduced motion holds the picture still.
-- Pick up each highlighted flower using touch or keyboard. Check the counter and Willow’s quest. Use an ordinary save for reload persistence. Check movement, sorting behind the blooms and access from the west.
+- Collect each seed and confirm the parent plant stays rooted using touch or keyboard. Check the counter and Willow’s quest. Use an ordinary save for reload persistence. Check movement, sorting behind the blooms and access from the west.
 - Keep the existing item, interaction IDs, coordinates, radius and quest flags. No new save fields. The shared clock lasts one game session.
+- Visit `/?diagnostics=1&scene=village&visit=willow-garden` for the planted village beds. Add `&prepared=1` for a temporary save with three seeds to give Willow. Check that planting appears immediately, then inspect the cottage garden in the Glade.
+- Inspect the southern field edge for stray flowers or trunks. The field owns all 34 permanent plants. The quest owns only the three seeds.
 
 Timing coverage lives in MoonflowerCycle.test.ts. Human visual review and final qualification are pending. EF2.4 covers Shell Cove.

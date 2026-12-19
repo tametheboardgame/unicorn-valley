@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { moonflowerArt } from '../world/MoonflowerArt';
+import { seedPlants as COLLECTIBLES } from '../world/MoonflowerCycle';
 import { WILLOW_MOONFLOWERS_QUEST_ID } from '../../content/r2Quests';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
@@ -18,12 +18,6 @@ const COLLECTION_RADIUS = 132;
 const LEGACY_THRESHOLD_GLIMMER_NAME = 'moonflower-field-threshold-glimmer';
 const COLLECTION_FLAG_PREFIX = 'h1:willow-moonflower-collected:';
 const INTERACTION_OWNER = 'h1:willow-moonflower-collectibles';
-
-const COLLECTIBLES = [
-  { id: 'west', x: 2020, y: 1190 },
-  { id: 'middle', x: 2240, y: 1335 },
-  { id: 'east', x: 2440, y: 1450 },
-] as const;
 
 type CollectibleId = (typeof COLLECTIBLES)[number]['id'];
 
@@ -164,53 +158,52 @@ export class WillowMoonflowerGladeWorldManager {
     x: number,
     y: number,
   ): CollectibleMoonflower {
-    const halo = scene.add.circle(0, -25, 47, 0xffec95, 0.24).setStrokeStyle(3, 0xffed99, 1);
-    const [plantId, variety] = (
-      { west: [31, 'rose'], middle: [32, 'frost'], east: [33, 'lilac'] } as const
-    )[id];
-    const flowerParts = moonflowerArt(scene, x, plantId, variety, 118);
-    for (const layer of flowerParts) layer.setY(60);
-    const glintA = scene.add
-      .text(28, -38, '✦', {
-        color: '#ffffff',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-    const glintB = scene.add
-      .text(-30, -15, '✧', {
-        color: '#efe4ff',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '13px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-
+    // The plant stays in the scene. Only this small glowing crescent belongs to the pickup.
+    const glow = scene.add.graphics();
+    for (const [radius, opacity] of [
+      [28, 0.12],
+      [22, 0.22],
+      [17, 0.38],
+    ] as const) {
+      glow.fillStyle(0xfff4ac, opacity).fillCircle(0, 0, radius);
+    }
+    const seed = scene.add.graphics();
+    const crescent = (radius: number, colour: number) => {
+      seed.fillStyle(colour);
+      seed.beginPath();
+      seed.arc(0, 0, radius, Math.PI * 0.32, Math.PI * 1.68);
+      // Close the lit rim with a concave inner edge and a transparent centre.
+      for (let i = 0; i <= 32; i++) {
+        const a = Math.PI * (1.5 - i / 32);
+        seed.lineTo(radius * (0.536 + 0.66 * Math.cos(a)), radius * 0.844 * Math.sin(a));
+      }
+      seed.closePath();
+      seed.fillPath();
+    };
+    crescent(16, 0x663a78);
+    crescent(14, 0xffbc42);
+    crescent(12, 0xfffee1);
+    seed.setAngle(-28);
+    const glint = scene.add.star(9, -5, 4, 2, 6, 0xffffff).setStrokeStyle(1, 0xffcf56);
     const container = scene.add
-      .container(x, y, [halo, ...flowerParts, glintA, glintB])
+      .container(x, y, [glow, seed, glint])
       .setName(`willow-moonflower:${id}`)
-      .setDepth(worldDepthForY(y + 60, 0.3));
-
+      .setDepth(worldDepthForY(y + 61, 0.3));
+    for (const part of [glow, seed, glint]) {
+      part.x += 23;
+      part.y += 28;
+    }
     if (!isReducedMotionEnabled()) {
-      scene.tweens.add({
-        targets: halo,
-        fillAlpha: { from: 0.14, to: 0.32 },
-        scale: { from: 0.92, to: 1.08 },
-        duration: 1100,
+      const pulse = scene.tweens.add({
+        targets: [glow, glint],
+        scale: { from: 0.86, to: 1.18 },
+        alpha: { from: 0.65, to: 1 },
+        duration: 920,
         yoyo: true,
         repeat: -1,
         ease: 'Sine.InOut',
       });
-      scene.tweens.add({
-        targets: [glintA, glintB],
-        alpha: { from: 0.2, to: 1 },
-        scale: { from: 0.8, to: 1.15 },
-        duration: 720,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.InOut',
-      });
+      container.once(Phaser.GameObjects.Events.DESTROY, () => pulse.stop());
     }
 
     return { id, container, x, y };
@@ -219,7 +212,7 @@ export class WillowMoonflowerGladeWorldManager {
   private syncInteractions(state: GladeCollectionState): void {
     const targets = state.flowers.map((flower) => ({
       id: `interaction:willow-moonflower:${flower.id}`,
-      label: 'Moonflower',
+      label: 'Moonflower seed',
       actionLabel: 'Pick up',
       actionKind: 'pick-up' as const,
       position: { x: flower.x, y: flower.y },
@@ -263,12 +256,12 @@ export class WillowMoonflowerGladeWorldManager {
     if (quantity >= WILLOW_MOONFLOWER_REQUIRED_QUANTITY) {
       const hint =
         phase === 'collecting' || phase === 'return-to-willow' || phase === 'resolving'
-          ? 'You have all three Moonflowers. Take them back to Willow in Sunbeam Village.'
-          : 'You have all three Moonflowers. Someone in Sunbeam Village might want these.';
-      feedback.showGuidance(`Moonflower collected! 3 / 3\n${hint}`, 5200);
+          ? 'You have all three Moonflower seeds. Take them to Willow in Sunbeam Village.'
+          : 'You have all three Moonflower seeds. Someone in Sunbeam Village might want these.';
+      feedback.showGuidance(`Moonflower seed collected! 3 / 3\n${hint}`, 5200);
     } else {
       feedback.showGuidance(
-        `Moonflower collected! ${quantity} / ${WILLOW_MOONFLOWER_REQUIRED_QUANTITY}`,
+        `Moonflower seed collected! ${quantity} / ${WILLOW_MOONFLOWER_REQUIRED_QUANTITY}`,
         2600,
       );
     }

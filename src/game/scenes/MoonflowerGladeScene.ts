@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { seedPlants } from '../world/MoonflowerCycle';
 import { moonflowerArt, preloadMoonflowers } from '../world/MoonflowerArt';
 import { ensureMoonflowerStreamLife } from '../atmosphere/MoonflowerStreamLife';
 import { DiscoveryService } from '../discovery/DiscoveryService';
@@ -400,9 +401,10 @@ export class MoonflowerGladeScene extends Phaser.Scene {
       [2125, 1515, 1.08, 'frost'],
       [2225, 1480, 0.96, 'lilac'],
       [2315, 1530, 1.12, 'lilac'],
-      [2410, 1550, 0.9, 'rose'],
-      [2500, 1535, 0.82, 'rose'],
+      [2400, 1533, 0.9, 'rose'],
+      [2485, 1520, 0.82, 'rose'],
       [2520, 1245, 1, 'frost'],
+      ...seedPlants.map(({ x, y, variety }) => [x, y, 1.16, variety] as const),
     ] as const;
 
     for (const [id, [x, y, scale, variety]] of flowers.entries()) {
@@ -425,8 +427,6 @@ export class MoonflowerGladeScene extends Phaser.Scene {
       [1980, 150],
       [2520, 170],
       [2660, 330],
-      [2500, 1560],
-      [2280, 1650],
       [1570, 1670],
       [1120, 1650],
       [620, 1630],
