@@ -7,7 +7,7 @@ depends_on: [EF2.4]
 parallel_safe: true
 human_gate: visual
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Currency icons in exploration, mobile, Bag and shop displays
 ---
 
@@ -23,3 +23,7 @@ Use the approved [art pack](https://github.com/tametheboardgame/unicorn-valley/t
 - Check portrait and landscape, including during a snack boost. Check zero, one and larger balances.
 - Check salon and Hornsmith offers, shop prices and locked or owned items. Confirm legible labels with and without cached art.
 - Run formatter, treatment and beach economy tests. Review remaining currency surfaces and complete visual approval before qualification.
+
+## Acceptance
+
+David approved #415 at 81497628 on 19 December 2026. Browser review verified the gold HUD coin, the Bag pouch beside the ticket count and the coin after returning from the Bag. Draft CI passed in run 50496041054. All 17 focused tests passed again. The change preserves the currency formatter, save schema and purchase logic. Require full CI, Merge Gate and immutable smoke before merging and verify production afterwards.

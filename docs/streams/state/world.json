@@ -8,5 +8,5 @@
   "prNumber": 415,
   "baseMainSha": "17f9d4d2adf9d8a1f976c750f57d3548dfeeb9f1",
   "updatedOn": "2026-12-19",
-  "note": "EF2.4 merged at 17f9d4d2 and passed production smoke. EF2.5 coin and pouch are in visual review."
+  "note": "EF2.4 merged at 17f9d4d2 and passed production smoke. EF2.5 coin and pouch approved on #415. Verify full CI and production before EF2.6."
 }
