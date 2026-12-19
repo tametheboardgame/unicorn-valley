@@ -1,3 +1,4 @@
+import { shimmerCoinElement } from '../visual/ShimmerArt';
 import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
@@ -49,6 +50,7 @@ interface PortraitDock {
   root: HTMLDivElement;
   location: HTMLDivElement;
   shimmer: HTMLDivElement;
+  amountLabel: HTMLSpanElement;
   tickets: HTMLDivElement;
 }
 
@@ -149,7 +151,8 @@ export class PortraitConceptPresentationManager {
 
     const shimmer = globalThis.document.createElement('div');
     shimmer.className = 'mobile-exploration-pill mobile-exploration-shimmer';
-    shimmer.setAttribute('aria-label', 'Shimmer balance');
+    const amountLabel = document.createElement('span');
+    shimmer.append(shimmerCoinElement(), amountLabel);
     const tickets = globalThis.document.createElement('div');
     tickets.className = 'mobile-exploration-pill mobile-exploration-tickets';
     tickets.setAttribute('aria-label', 'Arcade ticket balance');
@@ -171,7 +174,7 @@ export class PortraitConceptPresentationManager {
       '--portrait-exploration-dock-offset',
       '142px',
     );
-    return { scene, root, location, shimmer, tickets };
+    return { scene, root, location, shimmer, amountLabel, tickets };
   }
 
   private createButton(icon: string, label: string, action: () => void): HTMLButtonElement {
@@ -210,7 +213,7 @@ export class PortraitConceptPresentationManager {
     }
     this.dock.location.textContent = `⌖ ${resolveLocationTitle(scene) ?? LOCATION_TITLES[scene.scene.key]}`;
     const amount = formatShimmers(this.economy.getBalance());
-    this.dock.shimmer.textContent = `✦ ${amount}`;
+    this.dock.amountLabel.textContent = amount;
     this.dock.shimmer.setAttribute('aria-label', `Balance: ${amount}`);
     const tickets = resolveArcadeTicketBalance(scene);
     const hideTickets = tickets === null;

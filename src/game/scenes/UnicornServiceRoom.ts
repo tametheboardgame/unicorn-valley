@@ -1,3 +1,4 @@
+import { shimmerCoinElement } from '../visual/ShimmerArt';
 import { formatShimmers } from '../economy/formatShimmers';
 import type Phaser from 'phaser';
 import { HORNSMITH_COST, SALON_COST } from '../economy/ServicePrices';
@@ -89,7 +90,9 @@ export function createServiceRoom(
     );
     const price = salon ? SALON_COST : HORNSMITH_COST;
     const balance = getShimmerBalanceFromSave(save);
-    add(`You have ${formatShimmers(balance)} · ${formatShimmers(price)} to save`);
+    add(`You have ${formatShimmers(balance)} · ${formatShimmers(price)} to save`).prepend(
+      shimmerCoinElement(),
+    );
     const button = (parent: HTMLElement, label: string, action: () => void) => {
       const control = document.createElement('button');
       control.textContent = label;
