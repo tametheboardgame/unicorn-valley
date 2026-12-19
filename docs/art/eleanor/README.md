@@ -32,4 +32,6 @@ Mint, worm and bunny are internal file keys, not final names. Each has an idle a
 
 ## Handoff
 
+[The World roadmap](../../work-packages/ELEANOR-FEEDBACK.md) owns the delivery order for EF2.3–EF2.5 and EF3.2. Keep this source pack independent of release checklists.
+
 All 18 [sprites](sprites/) are individual 256 × 256 transparent PNGs. Use bottom centre (0.5, 0.98) for plants and centre for inventory icons. Derive runtime copies only in their assigned work packages. The preview is a timing study. It does not represent actual map placement. The simulation and mock canvas checks do not establish browser or hardware acceptance.
