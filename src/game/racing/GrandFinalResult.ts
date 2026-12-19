@@ -1,3 +1,4 @@
+import { applyShimmerEarnToSave } from '../economy/ShimmerEconomyService';
 import {
   GRAND_FINAL_COMPLETED_FLAG,
   GRAND_FINAL_RACE_ID,
@@ -29,11 +30,20 @@ export function isGrandFinalChampion(run: GrandFinalRun): boolean {
   );
 }
 
+const finishKey = 'record:grand-final-finishes';
+const podium = [30, 15, 8] as const;
+
+// Capture the sequence once per finish so a retried write cannot pay twice.
+export function nextGrandFinalFinish(save: SaveGame) {
+  return (save.activities.miniGameRecords[finishKey] ?? 0) + 1;
+}
+
 export function applyGrandFinalResult(
   save: SaveGame,
   run: GrandFinalRun,
   policy: MiniGameSideEffectPolicy,
-): { place: number; awarded: boolean; save: SaveGame } | null {
+  finishNumber: number,
+): { place: number; shimmers: number; awarded: boolean; save: SaveGame } | null {
   const player = run.racers.find((racer) => racer.id === 'player');
   if (
     policy !== 'world' ||
@@ -51,10 +61,15 @@ export function applyGrandFinalResult(
 
   const place = getGrandFinalStandings(run).find(({ racer }) => racer.id === 'player')?.place;
   if (!place) return null;
+  const next = nextGrandFinalFinish(save);
+  if (finishNumber < next) return { place, shimmers: 0, awarded: false, save };
+  if (finishNumber !== next) return null;
+  const shimmers = podium[place - 1] ?? 0;
+  const wallet = shimmers ? applyShimmerEarnToSave(save, shimmers) : save;
   const time = Math.round(player.finishTimeSeconds * 1000);
   const previous = save.activities.racesById[GRAND_FINAL_RACE_ID];
   const bestTimeMs = Math.min(previous?.bestTimeMs ?? Infinity, time);
-  const inventory = { ...save.inventory.itemQuantities };
+  const inventory = { ...wallet.inventory.itemQuantities };
   const awarded = place === 1 && !(inventory[GRAND_FINAL_TROPHY_ITEM_ID] > 0);
   if (place === 1) {
     inventory[GRAND_FINAL_TROPHY_ITEM_ID] = 1;
@@ -65,6 +80,7 @@ export function applyGrandFinalResult(
   return {
     place,
     awarded,
+    shimmers,
     save: {
       ...save,
       world: { ...save.world, flags: { ...save.world.flags, [GRAND_FINAL_COMPLETED_FLAG]: true } },
@@ -77,6 +93,7 @@ export function applyGrandFinalResult(
         },
         miniGameRecords: {
           ...save.activities.miniGameRecords,
+          [finishKey]: finishNumber,
           [placeKey]: Math.min(existingPlace, place),
         },
       },

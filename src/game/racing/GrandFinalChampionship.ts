@@ -1,3 +1,4 @@
+import { formatShimmers } from '../economy/formatShimmers';
 import type Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
@@ -105,6 +106,7 @@ export function showGrandFinalChampionship(
   scene: Phaser.Scene,
   run: GrandFinalRun,
   worldRewards: boolean,
+  shimmers: number,
   onComplete: () => void,
 ): Phaser.GameObjects.Container {
   const reducedMotion = isReducedMotionEnabled();
@@ -230,7 +232,7 @@ export function showGrandFinalChampionship(
       640,
       596,
       worldRewards
-        ? 'Your Grand Champion Trophy and Champion Unicart are in your Bag!'
+        ? `Grand Champion Trophy  ·  Champion Unicart${shimmers ? `  ·  +${formatShimmers(shimmers)}` : ''}`
         : 'Practice championship won! Adventure rewards are unchanged.',
       { color: '#fff1cd', fontSize: '21px', fontStyle: 'bold', align: 'center' },
     ).setOrigin(0.5),

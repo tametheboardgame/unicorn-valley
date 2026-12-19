@@ -1,3 +1,7 @@
+import { grandFinalPreview } from '../testing/GrandFinalPreview';
+import { formatShimmers } from '../economy/formatShimmers';
+import { getShimmerBalanceFromSave } from '../economy/ShimmerEconomyService';
+import type { SaveService } from '../save/SaveService';
 import Phaser from 'phaser';
 import { raceHudClearance } from '../ui/RaceHudClearance';
 import { GRAND_FINAL_RACE_ID } from '../../content/r65RaceExpansion';
@@ -21,7 +25,11 @@ import {
   GrandFinalCrowd,
   GRAND_PRIX_KART_ORIGIN_Y,
 } from '../racing/GrandFinalRaceArt';
-import { applyGrandFinalResult, isGrandFinalChampion } from '../racing/GrandFinalResult';
+import {
+  nextGrandFinalFinish,
+  applyGrandFinalResult,
+  isGrandFinalChampion,
+} from '../racing/GrandFinalResult';
 import {
   canGrandFinalCrestJump,
   createGrandFinalRun,
@@ -107,6 +115,10 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private jumpQueued = false;
   private trickQueued = false;
   private resultSaved = false;
+  private finishNumber: number | null = null;
+  private prize = 0;
+  private wallet = 0;
+  private service!: SaveService;
   private saveFailed = false;
   private resultShown = false;
   private resultPanel: Phaser.GameObjects.Container | null = null;
@@ -123,7 +135,15 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   }
 
   public create(data: unknown): void {
-    const session = readMiniGameSession(data);
+    const place = (data as { previewPlace?: number } | null)?.previewPlace;
+    const preview =
+      place &&
+      [1, 2, 3, 4].includes(place) &&
+      (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev')) &&
+      new URLSearchParams(location.search).get('diagnostics') === '1'
+        ? grandFinalPreview(place)
+        : undefined;
+    const session = readMiniGameSession(preview?.data ?? data);
     if (
       !session ||
       session.gameId !== MINI_GAME_IDS.rainbowRunRacing ||
@@ -133,7 +153,9 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       return;
     }
     this.session = session;
-    const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
+
+    this.service = preview?.service ?? getBrowserSaveService();
+    const loaded = this.service.loadWithResult({ repairStorage: false });
     if (
       session.sideEffectPolicy === 'world' &&
       (loaded.status !== 'loaded' ||
@@ -151,12 +173,15 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     );
     this.playerName = loaded.status === 'loaded' ? (loaded.save.profile.name ?? 'You') : 'You';
     this.tint = colourValue(BODY_COLOURS, appearance.bodyColour);
-    this.run = createGrandFinalRun(this.playerName, this.tint, this.kartOnly);
+    this.run = preview?.run ?? createGrandFinalRun(this.playerName, this.tint, this.kartOnly);
     this.stage = this.run.racers[0].discipline;
     this.paused = false;
     this.countdown = 3;
     this.accumulator = 0;
     this.resultSaved = false;
+    this.finishNumber = null;
+    this.prize = 0;
+    this.wallet = 0;
     this.saveFailed = false;
     this.resultShown = false;
     this.resultPanel = null;
@@ -793,11 +818,16 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       this.resultSaved = true;
       return;
     }
-    const service = getBrowserSaveService();
+    const service = this.service;
     const loaded = service.loadWithResult({ repairStorage: false });
-    const result =
-      loaded.status === 'loaded' ? applyGrandFinalResult(loaded.save, this.run, 'world') : null;
+    let result: ReturnType<typeof applyGrandFinalResult> = null;
+    if (loaded.status === 'loaded') {
+      this.finishNumber ??= nextGrandFinalFinish(loaded.save);
+      result = applyGrandFinalResult(loaded.save, this.run, 'world', this.finishNumber);
+    }
     if (result && service.saveWithResult(result.save).status === 'saved') {
+      this.prize = result.shimmers;
+      this.wallet = getShimmerBalanceFromSave(result.save);
       this.resultSaved = true;
     } else {
       this.paused = true;
@@ -818,6 +848,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         this,
         this.run,
         this.session?.sideEffectPolicy === 'world',
+        this.prize,
         () => this.showRaceResultsPanel(),
       );
       return;
@@ -873,8 +904,8 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         640,
         514,
         this.session?.sideEffectPolicy === 'world'
-          ? winner
-            ? 'Grand Champion Trophy and your own Unicart earned!'
+          ? this.prize
+            ? `+${formatShimmers(this.prize)} earned   ·   In your Bag: ${formatShimmers(this.wallet)}`
             : 'Your Grand Final result is saved. Race again any time.'
           : 'Practice complete · no Adventure rewards granted',
         { color: '#fff2ce', fontSize: '23px', align: 'center' },
@@ -910,6 +941,9 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.paused = false;
     this.accumulator = 0;
     this.resultSaved = false;
+    this.finishNumber = null;
+    this.prize = 0;
+    this.wallet = 0;
     this.saveFailed = false;
     this.resultShown = false;
     this.pauseText.setText('Resume');

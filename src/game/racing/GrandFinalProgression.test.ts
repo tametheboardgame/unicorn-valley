@@ -1,3 +1,8 @@
+import { SaveService } from '../save/SaveService';
+import {
+  applyShimmerEarnToSave,
+  getShimmerBalanceFromSave,
+} from '../economy/ShimmerEconomyService';
 import { describe, expect, it } from 'vitest';
 import {
   GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
@@ -215,17 +220,53 @@ describe('Grand Final championship result', () => {
 
   it('rejects an unfinished race, sandbox run, or unqualified save', () => {
     const save = venueSave();
-    expect(applyGrandFinalResult(save, createGrandFinalRun(), 'world')).toBeNull();
-    expect(applyGrandFinalResult(save, finishedRun(1), 'sandbox')).toBeNull();
-    expect(applyGrandFinalResult(createDefaultSave(), finishedRun(1), 'world')).toBeNull();
+    expect(applyGrandFinalResult(save, createGrandFinalRun(), 'world', 1)).toBeNull();
+    expect(applyGrandFinalResult(save, finishedRun(1), 'sandbox', 1)).toBeNull();
+    expect(applyGrandFinalResult(createDefaultSave(), finishedRun(1), 'world', 1)).toBeNull();
     expect(
-      applyGrandFinalResult(save, { ...finishedRun(1), practiceKartOnly: true }, 'world'),
+      applyGrandFinalResult(save, { ...finishedRun(1), practiceKartOnly: true }, 'world', 1),
     ).toBeNull();
+  });
+
+  it.each([
+    [1, 30],
+    [2, 15],
+    [3, 8],
+    [4, 0],
+  ])('pays place %i once, including after a reload and save retry', (place, amount) => {
+    const save = applyShimmerEarnToSave(venueSave(), 7);
+    const start = getShimmerBalanceFromSave(save);
+    const run = finishedRun(place);
+    const result = applyGrandFinalResult(save, run, 'world', 1);
+    if (!result) throw new Error('Missing finish');
+    expect(result.shimmers).toBe(amount);
+    expect(getShimmerBalanceFromSave(save)).toBe(start);
+    let data: string | null = null;
+    const repository = {
+      read: () => data,
+      write: (value: string) => {
+        data = value;
+      },
+      remove: () => {
+        data = null;
+      },
+    };
+    expect(new SaveService(repository).saveWithResult(result.save).status).toBe('saved');
+    const restored = new SaveService(repository).load();
+    if (!restored) throw new Error('Missing save');
+    expect(getShimmerBalanceFromSave(restored)).toBe(start + amount);
+    const retry = applyGrandFinalResult(restored, run, 'world', 1);
+    expect(retry?.shimmers).toBe(0);
+    expect(retry?.save).toBe(restored);
+    const replay = applyGrandFinalResult(restored, finishedRun(place), 'world', 2);
+    if (!replay) throw new Error('Missing replay');
+    expect(getShimmerBalanceFromSave(replay.save)).toBe(start + amount * 2);
+    expect(replay.awarded).toBe(false);
   });
 
   it.each([2, 3, 4])('records a %s-place finish without granting championship prizes', (place) => {
     const save = venueSave();
-    const result = applyGrandFinalResult(save, finishedRun(place), 'world');
+    const result = applyGrandFinalResult(save, finishedRun(place), 'world', 1);
     expect(result?.place).toBe(place);
     expect(result?.save.world.flags[GRAND_FINAL_COMPLETED_FLAG]).toBe(true);
     expect(result?.save.activities.racesById[GRAND_FINAL_RACE_ID].bestTimeMs).toBe(210_000);
@@ -261,8 +302,8 @@ describe('Grand Final championship result', () => {
     expect(settled.racers[0]).toBe(player);
     const place = getGrandFinalStandings(settled).find(({ racer }) => racer.id === 'player')?.place;
     const save = venueSave();
-    expect(applyGrandFinalResult(save, settled, 'sandbox')).toBeNull();
-    const result = applyGrandFinalResult(save, settled, 'world');
+    expect(applyGrandFinalResult(save, settled, 'sandbox', 1)).toBeNull();
+    const result = applyGrandFinalResult(save, settled, 'world', 1);
     expect(result?.place).toBe(place);
     expect(result?.awarded).toBe(place === 1);
     expect(isGrandFinalChampion(settled)).toBe(place === 1);
@@ -274,10 +315,10 @@ describe('Grand Final championship result', () => {
 
   it('awards exactly one trophy and Unicart, preserves prior records and improves best time', () => {
     const save = venueSave();
-    const won = applyGrandFinalResult(save, finishedRun(1), 'world');
+    const won = applyGrandFinalResult(save, finishedRun(1), 'world', 1);
     expect(won?.awarded).toBe(true);
     if (!won) throw new Error('Expected champion result');
-    const replay = applyGrandFinalResult(won.save, finishedRun(1, 200), 'world');
+    const replay = applyGrandFinalResult(won.save, finishedRun(1, 200), 'world', 2);
     expect(replay?.awarded).toBe(false);
     expect(replay?.save.inventory.itemQuantities[GRAND_FINAL_TROPHY_ITEM_ID]).toBe(1);
     expect(replay?.save.inventory.itemQuantities[GRAND_FINAL_UNICART_ITEM_ID]).toBe(1);

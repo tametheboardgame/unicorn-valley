@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "EF2.5",
-  "workPackagePath": "docs/work-packages/EF2.5-SHIMMERS.md",
-  "branch": "agent/world-ef2-5-shimmers",
-  "prNumber": 415,
-  "baseMainSha": "17f9d4d2adf9d8a1f976c750f57d3548dfeeb9f1",
+  "workPackage": "EF2.6",
+  "workPackagePath": "docs/work-packages/EF2.6-GRAND-FINALE.md",
+  "branch": "agent/world-ef2-6-grand-finale",
+  "prNumber": 416,
+  "baseMainSha": "12465ae9d6e32361eae4291d212eb2e3a8720005",
   "updatedOn": "2026-12-19",
-  "note": "EF2.4 merged at 17f9d4d2 and passed production smoke. EF2.5 coin and pouch approved on #415. Verify full CI and production before EF2.6."
+  "note": "EF2.5 merged at 12465ae9 and passed production smoke. EF2.6 podium payouts approved on #416. Verify full CI and production before EF2.7."
 }
