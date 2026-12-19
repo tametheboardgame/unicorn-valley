@@ -23,6 +23,8 @@ import {
   type OwnedInventoryItem,
 } from '../inventory/InventoryService';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { mountBagProfile } from '../ui/BagProfilePanel';
+import { drawEnamel } from '../ui/UiEnamel';
 import {
   getHomewardNextNode,
   getValleyMapNode,
@@ -52,6 +54,7 @@ export class InventoryScene extends Phaser.Scene {
   private readonly viewObjects: Phaser.GameObjects.GameObject[] = [];
   private returnScene = 'SunbeamVillageScene';
   private closing = false;
+  private profile?: ReturnType<typeof mountBagProfile>;
   private activeView: InventoryView = 'items';
   private activePocket: BagPocketId = 'food';
   private selectedItemId: ItemId | null = null;
@@ -76,22 +79,28 @@ export class InventoryScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor('rgba(55, 37, 64, 0.94)');
 
     const shell = this.add.graphics().setName('inventory-modal-panel');
-    shell.fillStyle(0x211827, 0.24);
-    shell.fillRoundedRect(49, 42, 1200, 660, 34);
-    shell.fillStyle(this.activeView === 'map' ? 0x8f7153 : 0x875671, 1);
-    shell.fillRoundedRect(40, 30, 1200, 660, 34);
-    shell.lineStyle(5, this.activeView === 'map' ? 0xd7b878 : 0xc98eb7, 1);
-    shell.strokeRoundedRect(40, 30, 1200, 660, 34);
-    shell.fillStyle(0xfff5df, 1);
-    shell.fillRoundedRect(54, 44, 1172, 632, 26);
-    shell.fillStyle(this.activeView === 'map' ? 0xead5a8 : 0xead4ee, 0.24);
-    shell.fillRoundedRect(68, 48, 1144, 58, 18);
-    shell.lineStyle(2, this.activeView === 'map' ? 0xc8a66c : 0xddbdcf, 0.48);
-    shell.lineBetween(72, 108, 1208, 108);
+    if (this.activeView === 'map') {
+      shell.fillStyle(0x211827, 0.24);
+      shell.fillRoundedRect(49, 42, 1200, 660, 34);
+      shell.fillStyle(0x8f7153, 1);
+      shell.fillRoundedRect(40, 30, 1200, 660, 34);
+      shell.lineStyle(5, 0xd7b878, 1);
+      shell.strokeRoundedRect(40, 30, 1200, 660, 34);
+      shell.fillStyle(0xfff5df, 1);
+      shell.fillRoundedRect(54, 44, 1172, 632, 26);
+      shell.fillStyle(0xead5a8, 0.24);
+      shell.fillRoundedRect(68, 48, 1144, 58, 18);
+      shell.lineStyle(2, 0xc8a66c, 0.48);
+      shell.lineBetween(72, 108, 1208, 108);
+    } else {
+      drawEnamel(shell, 640, 360, 1200, 662, 'panel', 34);
+      shell.fillStyle(0xfff6e8).fillRoundedRect(70, 111, 1140, 563, 27);
+      shell.lineStyle(2, 0xf4cb82, 0.65).lineBetween(105, 105, 1175, 105);
+    }
 
     this.titleText = this.add
-      .text(GAME_WIDTH / 2, 70, this.activeView === 'map' ? 'Valley Map' : 'My Magical Bag', {
-        color: this.activeView === 'map' ? '#634a35' : '#5a4265',
+      .text(this.activeView === 'map' ? GAME_WIDTH / 2 : 298, 70, '', {
+        color: this.activeView === 'map' ? '#634a35' : '#fff3cf',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '38px',
         fontStyle: 'bold',
@@ -106,7 +115,7 @@ export class InventoryScene extends Phaser.Scene {
       .setName('bag-close-button');
     this.add
       .text(1172, 76, '×', {
-        color: this.activeView === 'map' ? '#5d4936' : '#5d4369',
+        color: this.activeView === 'map' ? '#5d4936' : '#fff3cf',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '38px',
         fontStyle: 'bold',
@@ -122,10 +131,13 @@ export class InventoryScene extends Phaser.Scene {
     this.input.on('pointerup', this.handleBagSwipe, this);
 
     this.renderView();
+    if (this.activeView === 'items') this.profile = mountBagProfile(this, this.returnScene);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.off('wheel', this.handleBagWheel, this);
       this.input.off('pointerup', this.handleBagSwipe, this);
+      this.profile?.destroy();
+      this.profile = undefined;
       this.inputController?.destroy();
       this.inputController = null;
       this.pointerInput = null;
@@ -136,6 +148,7 @@ export class InventoryScene extends Phaser.Scene {
 
   public update(): void {
     this.inputController?.update();
+    if (this.profile?.isOpen()) return;
     if (
       this.inputController?.justPressed('INTERACT') ||
       this.inputController?.justPressed('BACK') ||
@@ -179,71 +192,49 @@ export class InventoryScene extends Phaser.Scene {
     }
 
     const satchel = this.add.graphics().setName('bag-themed-satchel');
-    satchel.fillStyle(0x4b3045, 0.13);
-    satchel.fillRoundedRect(123, 123, 1033, 472, 26);
-    satchel.fillStyle(0xb77b8f, 0.19);
-    satchel.fillRoundedRect(116, 116, 1037, 472, 26);
-    satchel.lineStyle(2, 0x925971, 0.58);
-    satchel.strokeRoundedRect(116, 116, 1037, 472, 26);
-    satchel.fillStyle(0xe4bbc6, 0.2);
-    satchel.fillRoundedRect(132, 124, 1005, 54, 15);
     this.track(satchel);
-
-    this.track(
-      this.add
-        .text(1040, 155, `✨ ${formatShimmers(economy.getBalance())}`, {
-          color: '#69435d',
+    const tickets = formatArcadeTicketBalance(saveService.load());
+    const badge = (x: number, label: string, name: string) => {
+      drawEnamel(satchel, x, 70, 250, 50, 'plum', 23);
+      const text = this.add
+        .text(x, 70, label, {
+          color: '#ffedba',
           fontFamily: 'system-ui, sans-serif',
-          fontSize: '15px',
+          fontSize: '21px',
           fontStyle: 'bold',
-          backgroundColor: '#f4d9df',
-          padding: { x: 12, y: 2 },
         })
         .setOrigin(0.5)
-        .setName('bag-shimmer-balance'),
-    );
-    this.track(
-      this.add
-        .text(1040, 180, formatArcadeTicketBalance(saveService.load()), {
-          color: '#69435d',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '15px',
-          fontStyle: 'bold',
-          backgroundColor: '#f4dfba',
-          padding: { x: 12, y: 2 },
-        })
-        .setOrigin(0.5)
-        .setName('bag-arcade-ticket-balance'),
-    );
+        .setName(name);
+      if (text.width > 228) text.setScale(228 / text.width);
+      this.track(text);
+    };
+    badge(704, `✨ ${formatShimmers(economy.getBalance())}`, 'bag-shimmer-balance');
+    badge(976, tickets, 'bag-arcade-ticket-balance');
 
     BAG_POCKETS.forEach((pocket, index) => {
-      const x = 230 + index * 185;
+      const x = 263 + index * 251;
       const selected = pocket.id === this.activePocket;
-      const tabShadow = this.add
-        .rectangle(x + 3, 159, 158, 60, 0x4d3243, 0.13)
-        .setName(`bag-pocket-shadow:${pocket.id}`);
+      const width = 227;
+      const surface = this.add.graphics();
+      drawEnamel(surface, 0, 0, width, 60, selected ? 'gold' : 'plum', 18);
       const tab = this.add
-        .rectangle(x, 155, 156, 60, selected ? 0xf3d9a4 : 0xd8a8b8, 1)
-        .setStrokeStyle(3, selected ? 0xb7834e : 0x9a6479, 1)
+        .container(x, 155, [surface])
+        .setSize(width, 60)
         .setName(`bag-pocket-visual:${pocket.id}`);
       const tabHit = this.add
-        .rectangle(x, 155, 168, 84, 0xffffff, 0.001)
-        .setAlpha(0.001)
+        .rectangle(x, 155, width, 72, 0xffffff, 0.001)
         .setInteractive({ useHandCursor: true })
         .setName(`bag-pocket:${pocket.id}`);
-      const hole = this.add
-        .circle(x - 66, 155, 6, 0x8c5c70, 0.82)
-        .setStrokeStyle(2, 0xf4d7df, 0.68);
       const label = this.add
-        .text(x + 5, 155, `${pocket.icon} ${pocket.label}  ${grouped[pocket.id].length}`, {
-          color: selected ? '#664631' : '#5d4360',
+        .text(x, 155, `${pocket.icon}  ${pocket.label}  ${grouped[pocket.id].length}`, {
+          color: selected ? '#502d51' : '#fff6e4',
           fontFamily: 'system-ui, sans-serif',
-          fontSize: '16px',
+          fontSize: '20px',
           fontStyle: 'bold',
         })
         .setOrigin(0.5);
       tabHit.on('pointerdown', () => this.selectPocket(pocket.id));
-      this.track(tabShadow, tab, tabHit, hole, label);
+      this.track(tab, tabHit, label);
     });
 
     const listPanel = this.add.graphics().setName('bag-list-panel');
@@ -322,42 +313,37 @@ export class InventoryScene extends Phaser.Scene {
   private renderBagItemTile(item: OwnedInventoryItem, index: number): void {
     const column = index % 2;
     const row = Math.floor(index / 2);
-    const x = 315 + column * 350;
+    const x = 306 + column * 318;
     const y = 268 + row * 104;
     const selected = item.definition.id === this.selectedItemId;
     const presentation = getItemPresentation(item.definition);
 
-    if (selected) {
-      this.track(
-        this.add.rectangle(x + 3, y + 4, 324, 88, 0xd09a66, 0.2).setStrokeStyle(6, 0xe4b85f, 0.32),
-      );
-    }
-
+    const surface = this.add.graphics();
+    drawEnamel(surface, x, y, 304, 86, selected ? 'gold' : 'pearl', 18);
     const tile = this.add
-      .rectangle(x, y, 316, 82, selected ? 0xffe6b7 : 0xfffbef, 1)
-      .setStrokeStyle(4, selected ? 0xb67873 : 0xd1a4ad, 1)
+      .rectangle(x, y, 304, 86, 0xffffff, 0.001)
       .setInteractive({ useHandCursor: true })
       .setName(`bag-item-tile:${item.definition.id}`);
     const iconWell = this.add
-      .circle(x - 124, y, 30, selected ? 0xe7b5a4 : 0xf0d7cf, 1)
+      .circle(x - 116, y, 30, selected ? 0xe7b5a4 : 0xf0d7cf, 1)
       .setStrokeStyle(3, selected ? 0xa86978 : 0xc995a4, 0.9);
     const icon = this.add
-      .text(x - 124, y, presentation.icon, {
+      .text(x - 116, y, presentation.icon, {
         fontFamily: 'system-ui, sans-serif',
         fontSize: '32px',
       })
       .setOrigin(0.5);
     const name = this.add
-      .text(x - 82, y - 14, item.definition.name, {
+      .text(x - 76, y, item.definition.name, {
         color: '#5b4662',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '17px',
         fontStyle: 'bold',
-        wordWrap: { width: 174 },
+        wordWrap: { width: 155 },
       })
       .setOrigin(0, 0.5);
     const quantity = this.add
-      .text(x + 118, y + 20, `×${item.quantity}`, {
+      .text(x + 113, y + 16, `×${item.quantity}`, {
         color: '#714d65',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '15px',
@@ -367,14 +353,21 @@ export class InventoryScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    const objects: Phaser.GameObjects.GameObject[] = [tile, iconWell, icon, name, quantity];
+    const objects: Phaser.GameObjects.GameObject[] = [
+      surface,
+      tile,
+      iconWell,
+      icon,
+      name,
+      quantity,
+    ];
     if (selected) {
       objects.push(
         this.add
-          .text(x + 102, y - 24, 'SELECTED ✦', {
-            color: '#8a5961',
+          .text(x + 111, y - 20, '✓', {
+            color: '#633e71',
             fontFamily: 'system-ui, sans-serif',
-            fontSize: '10px',
+            fontSize: '21px',
             fontStyle: 'bold',
           })
           .setOrigin(0.5),
@@ -481,15 +474,15 @@ export class InventoryScene extends Phaser.Scene {
 
     const presentation = getItemPresentation(selected.definition);
     this.track(
-      this.add.circle(1005, 286, 52, 0xf1cdbd, 1).setStrokeStyle(4, 0xb8788f, 0.92),
+      this.add.circle(1005, 277, 39, 0xf1cdbd, 1).setStrokeStyle(4, 0xb8788f, 0.92),
       this.add
-        .text(1005, 286, presentation.icon, {
+        .text(1005, 277, presentation.icon, {
           fontFamily: 'system-ui, sans-serif',
-          fontSize: '52px',
+          fontSize: '43px',
         })
         .setOrigin(0.5),
       this.add
-        .text(1005, 353, selected.definition.name, {
+        .text(1005, 347, selected.definition.name, {
           color: '#59445f',
           fontFamily: 'system-ui, sans-serif',
           fontSize: '22px',
@@ -499,7 +492,7 @@ export class InventoryScene extends Phaser.Scene {
         })
         .setOrigin(0.5),
       this.add
-        .text(1005, 386, `In your bag: ×${selected.quantity}`, {
+        .text(1005, 390, `In your bag: ×${selected.quantity}`, {
           color: '#76518a',
           fontFamily: 'system-ui, sans-serif',
           fontSize: '14px',
@@ -993,7 +986,7 @@ export class InventoryScene extends Phaser.Scene {
   }
 
   private closeBag(): void {
-    if (this.closing) {
+    if (this.closing || this.profile?.isOpen()) {
       return;
     }
 

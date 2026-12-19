@@ -189,17 +189,14 @@ test('Creator Plus exposes richer categories and accepts gameplay-key letters in
   expect(stored.profile.appearance.bodyColour).toBe('#ffc099');
 });
 
-test('existing unicorn can save new Creator Plus styles without resetting adventure state', async ({
+test('only initial creation offers all styles and a permanent marking confirmation', async ({
   page,
 }) => {
   test.setTimeout(150_000);
-  await seedSave(page);
   await page.goto('/?diagnostics=1');
   await waitForScene(page, 'TitleScene');
-  await tapTitleText(page, 'My Unicorn');
+  await tapTitleText(page, 'New Game');
   await waitForScene(page, 'UnicornCreatorScene');
-
-  await tapObject(page, 'UnicornCreatorScene', 'creator-category-colours');
   await page.locator('[data-creator-custom-colour="bodyColour"]').fill('#ffdc60');
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-mane');
   await tapObject(page, 'UnicornCreatorScene', 'creator-card-maneStyle-braid');
@@ -217,24 +214,23 @@ test('existing unicorn can save new Creator Plus styles without resetting advent
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-accessories');
   await tapObject(page, 'UnicornCreatorScene', 'creator-card-accessory-crown');
   await tapObject(page, 'UnicornCreatorScene', 'creator-card-accessory-crown');
-  await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
-  await waitForScene(page, 'TitleScene');
-
-  const stored = await page.evaluate(
-    (key) => JSON.parse(window.localStorage.getItem(key) ?? '{}'),
-    SAVE_KEY,
-  );
-  expect(stored.profile.appearance).toMatchObject({
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await tapObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new');
+  await waitForScene(page, 'UnicornCreatorScene');
+  const profile = () =>
+    page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').profile, SAVE_KEY);
+  expect((await profile()).name).toBeNull();
+  page.once('dialog', (dialog) => dialog.accept());
+  await tapObject(page, 'UnicornCreatorScene', 'creator-action-confirm-new');
+  await waitForScene(page, 'MoonflowerGladeScene');
+  expect((await profile()).appearance).toMatchObject({
     bodyColour: '#ffdc60',
     maneStyle: 'braid',
     tailStyle: 'braid',
     hornStyle: 'crystal',
-    marking: 'heart',
+    marking: 'sparkles',
     accessory: 'crown',
   });
-  expect(stored.profile.currentLocationId).toBe('location:moonflower-cottage-interior');
-  expect(stored.profile.unlockedAbilityIds).toEqual(['ability:rainbow-jump']);
-  expect(stored.inventory.itemQuantities['currency:shimmer']).toBe(42);
 });
 
 test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
@@ -282,32 +278,37 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
   });
 });
 
-test('Reset changes appearance only and Back preserves the saved profile', async ({ page }) => {
+test('salon Reset, Surprise and Back never change an existing identity or spend Shimmers', async ({
+  page,
+}) => {
   test.setTimeout(75_000);
   await seedSave(page);
   await page.goto('/?diagnostics=1');
   await waitForScene(page, 'TitleScene');
-  await tapTitleText(page, 'My Unicorn');
-  await waitForScene(page, 'UnicornCreatorScene');
-
-  const renameButton = page.locator('.creator-landscape-rename-button');
-  await renameButton.focus();
-  await page.keyboard.press('Enter');
-  const input = page.locator('.unicorn-name-input');
-  await expect(input).toBeFocused();
-  await input.fill('Moonlight');
+  await startScene(page, 'UnicornCreatorScene', { service: 'salon' });
+  await waitForNamedObject(page, 'UnicornCreatorScene', 'creator-action-default');
+  await expect(page.locator('.unicorn-name-input')).toHaveCount(0);
+  const readProfile = () =>
+    page.evaluate((key) => {
+      const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+      return {
+        name: saved.profile.name,
+        appearance: saved.profile.appearance,
+        inventory: saved.inventory,
+      };
+    }, SAVE_KEY);
+  const before = await readProfile();
+  await tapObject(page, 'UnicornCreatorScene', 'creator-action-surprise');
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-default');
-  await expect(input).toHaveValue('Moonlight');
   await tapObject(page, 'UnicornCreatorScene', 'creator-category-mane');
   expect(creatorText(await getSnapshot(page))).toContain('✓ Soft Waves');
+  await tapObject(page, 'UnicornCreatorScene', 'creator-action-restore-saved');
+  await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
+  await waitForScene(page, 'UnicornCreatorScene');
+  expect(await readProfile()).toEqual(before);
   await tapObject(page, 'UnicornCreatorScene', 'creator-action-cancel');
-  await waitForScene(page, 'TitleScene');
-  const stored = await page.evaluate(
-    (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
-    SAVE_KEY,
-  );
-  expect(stored.profile.name).toBe('Starlight');
-  expect(stored.profile.appearance.maneStyle).toBe('fluffy');
+  await waitForScene(page, 'VillageInteriorScene');
+  expect(await readProfile()).toEqual(before);
 });
 
 test('Echo stays clear of the player on all sides and can still be tapped', async ({ page }) => {
@@ -444,8 +445,25 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     await page.keyboard.press('Escape', { delay: 350 });
     await waitForScene(page, scene);
     if (salon) {
-      await startScene(page, 'UnicornCreatorScene');
-      await waitForNamedObject(page, 'UnicornCreatorScene', 'creator-category-colours');
+      // The diagnostic helper awaits the requested scene. A named player is redirected
+      // immediately, so observe the destination instead of waiting on a transient editor.
+      await page.evaluate(() => {
+        const game = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__: { startScene(scene: string): void };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        game.startScene('UnicornCreatorScene');
+      });
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      expect((await getSnapshot(page)).activeScenes).not.toContain('UnicornCreatorScene');
+      expect(await balance()).toBe(10);
+      expect(
+        await page.evaluate(
+          (key) => JSON.parse(localStorage.getItem(key) ?? '{}').profile.appearance,
+          SAVE_KEY,
+        ),
+      ).toEqual(profile.appearance);
     } else {
       const outside = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
       expect(outside.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(

@@ -76,7 +76,7 @@ export class SaveService {
   }
 
   public resetToNewGameWithResult(): SaveWriteResult {
-    const result = this.saveWithResult(this.createNewGame());
+    const result = this.commitSave(this.createNewGame(), true);
     if (result.status !== 'saved') {
       return result;
     }
@@ -160,9 +160,13 @@ export class SaveService {
   }
 
   public saveWithResult(save: SaveGame): SaveWriteResult {
+    return this.commitSave(save, false);
+  }
+
+  private commitSave(save: SaveGame, reset: boolean): SaveWriteResult {
     let result: SaveWriteResult;
     try {
-      result = this.saveToRepository(save);
+      result = this.saveToRepository(save, reset);
     } catch {
       return { status: 'storage-failed', save };
     }
@@ -182,7 +186,7 @@ export class SaveService {
     return result;
   }
 
-  private saveToRepository(save: SaveGame): SaveWriteResult {
+  private saveToRepository(save: SaveGame, reset: boolean): SaveWriteResult {
     const savedAt = this.now();
     const reconciledSave = reconcileSaveGame(save);
     const nextSave: SaveGame = {
@@ -201,6 +205,19 @@ export class SaveService {
     }
 
     const previous = this.readPreferredCurrentRecord(currentPrimary);
+    // Only the explicit New Game reset may clear a named unicorn's identity.
+    // Use the same authoritative checkpoint as recovery, including absent legacy fields.
+    const prior = previous?.decoded.save.profile;
+    if (!reset && prior?.name) {
+      const profile = nextSave.profile;
+      if (!profile.name) profile.name = prior.name;
+      const appearance = { ...profile.appearance };
+      for (const key of ['marking', 'markingColour'] as const) {
+        if (prior.appearance[key] === undefined) delete appearance[key];
+        else appearance[key] = prior.appearance[key];
+      }
+      profile.appearance = appearance;
+    }
     const backupStored = previous === null || this.tryWriteBackup(previous.serialised);
     const serialisedNext = JSON.stringify(nextSave);
     const supportsCheckpoints = this.repository.writeSchemaCheckpoint !== undefined;

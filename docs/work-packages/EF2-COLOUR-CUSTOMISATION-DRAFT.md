@@ -1,7 +1,7 @@
 ---
 id: EF2-COLOUR-CUSTOMISATION-DRAFT
 title: EF2.1 and EF2.2 unicorn customisation services
-status: in_progress
+status: approved
 autonomy: amber
 depends_on: [EF1-PLAYTEST-FIXES]
 parallel_safe: true
@@ -25,7 +25,7 @@ The Mane Attraction stands at (425, 585) with an approach at (425, 669). Walk in
 
 In the north-west grotto, play Echo’s three notes or use a glowing or completed save. Talk to the dwarf by the west arch. The first conversation saves flag:hornsmith-door. Enter the opened door and speak to the smith again. Combine shape, enamel, bands and a jewel for 5 Shimmers. The optional hornWork string records enamel, bands and jewel indices. Missing or invalid values render as 000. Keep these option orders stable for existing saves.
 
-Both interiors use the walkable village runtime and native game art. Cancelling is free. Check both prices, entrances, tablet layouts, rendered decorations after reload and exits. Returning to the meadow from the salon is a single visit. Starting the creator later from the title must restore all categories.
+Both interiors use the walkable village runtime and native game art. Cancelling is free. Check both prices, entrances, tablet layouts, rendered decorations after reload and exits. Returning to the meadow from the salon is a single visit. Only a confirmed New Game can reopen all categories for a returning player.
 
 ## Room scale review · 18 December
 
@@ -53,6 +53,4 @@ David accepted the grotto follow-up at 6270766 and requested a final fix for sta
 
 Walk towards Echo from all four directions. Check that the unicorns stop apart and tapping Echo from the Brook entrance still opens her dialogue. The navigation test covers 156 ordered routes between 13 stops, including both sides of the pool approach and the ground around Echo. The creator and services browser tests cover physical separation, tap-to-talk, service restrictions, charging, leaving, re-entry and the workshop unlock.
 
-PR #409 covers EF2.1 and EF2.2 A/B. The accepted preview passed CI 50280836699. Local route checks passed with the collision fix. Require the final revision to pass merge qualification and immutable preview smoke, then verify the main deployment. Record the merge and deployment references at the next integration checkpoint. Physical tablet replay remains separate.
-
-EF2.2 C is next for Bag equipment and profile editing. Keep My Unicorn available until its replacements are ready in D. Eleanor's asset archive is separate in #411.
+[PR #409](https://github.com/tametheboardgame/unicorn-valley/pull/409) shipped EF2.1 and EF2.2 A/B at `2dfe84a9`. [EF2.2E](EF2.2E-INTEGRATED-ACCEPTANCE.md) brings together the approved services, Bag and revised title screen in #412. The Hornsmith can only charge after the song and door conversation, including on preview links. Eleanor’s separate asset work remains in #411.

@@ -94,7 +94,9 @@ describe('Crystal Grotto story service', () => {
     expect(quests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID).currentStepId).toBe(
       getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 5),
     );
+    expect(story.hasPlayedSong()).toBe(false);
     expect(story.playCrystalNote('bell')).toBe(true);
+    expect(story.hasPlayedSong()).toBe(true);
 
     expect(quests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID).status).toBe('completed');
     expect(saveService.load()?.world.flags[ECHO_CRYSTAL_SONG_COMPLETE_FLAG]).toBe(true);
@@ -106,8 +108,7 @@ describe('Crystal Grotto story service', () => {
   });
 
   it('retains the first opening, quest step and access after a persisted save reload', () => {
-    const { repository, saveService, quests, story, completeOpening, saveOffering } =
-      createHarness();
+    const { repository, quests, story, completeOpening, saveOffering } = createHarness();
     expect(story.talkToEcho().state).toBe('started');
     saveOffering();
     expect(completeOpening()).toBe(true);

@@ -1,3 +1,4 @@
+import { HORNSMITH_DOOR_FLAG } from '../story/CrystalSongProgress';
 import { drawHornsmith, HORNSMITH_SPEAKER, preloadHornsmith } from '../world/UnicornServiceArt';
 import type Phaser from 'phaser';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -86,7 +87,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     const saveService = getBrowserSaveService();
     this.story = new CrystalGrottoStoryService(saveService, getBrowserQuestEngine());
     this.createEnvironment(this.story.isGrottoGlowing());
-    this.doorOpen = saveService.load()?.world.flags['flag:hornsmith-door'] === true;
+    this.doorOpen = saveService.load()?.world.flags[HORNSMITH_DOOR_FLAG] === true;
     drawWorkshopDoor(this, this.doorOpen);
     if (!this.doorOpen) {
       const { x, y } = GROTTO_WORKSHOP.position;
@@ -289,7 +290,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     const store = getBrowserSaveService();
     const save = store.load();
     if (save) {
-      const flags = { ...save.world.flags, 'flag:hornsmith-door': true };
+      const flags = { ...save.world.flags, [HORNSMITH_DOOR_FLAG]: true };
       const result = store.saveWithResult({ ...save, world: { ...save.world, flags } });
       if (result.status === 'saved') {
         this.scene.restart({ fromHornsmith: true });

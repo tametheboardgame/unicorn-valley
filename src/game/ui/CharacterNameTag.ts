@@ -52,10 +52,10 @@ export function followUnicornNameTag(
   sprite: Phaser.GameObjects.Sprite,
   name: string,
   accent?: number,
-): void {
+): ((newName: string) => void) | undefined {
   if (!name.trim()) return;
   const scene = sprite.scene;
-  const tag = createResidentNameTag(scene, name, 0, accent);
+  let tag = createResidentNameTag(scene, name, 0, accent);
   const update = () => {
     tag.setPosition(sprite.x, sprite.y - sprite.displayOriginY * Math.abs(sprite.scaleY) - 3);
     tag.setDepth(sprite.depth + 0.01).setVisible(sprite.visible && sprite.alpha > 0);
@@ -66,4 +66,11 @@ export function followUnicornNameTag(
     scene.events.off('postupdate', update);
     tag.destroy();
   });
+  return (newName) => {
+    if (name === newName) return;
+    name = newName;
+    tag.destroy();
+    tag = createResidentNameTag(scene, name, 0, accent);
+    update();
+  };
 }

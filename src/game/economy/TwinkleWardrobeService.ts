@@ -1,9 +1,11 @@
 import type { ItemId } from '../../content/contentTypes';
 import { itemRegistry } from '../../content/registries';
+import { TWINKLE_EQUIPPED_ITEM_APPEARANCE_KEY, withAccessory } from '../player/AccessoryOwnership';
 import type { AccessoryId } from '../player/UnicornAppearance';
 import type { SaveService } from '../save/SaveService';
+import type { SaveGame } from '../save/saveSchema';
 
-export const TWINKLE_EQUIPPED_ITEM_APPEARANCE_KEY = 'shopAccessoryItemId';
+export { TWINKLE_EQUIPPED_ITEM_APPEARANCE_KEY };
 
 interface TwinkleWearableDefinition {
   itemId: ItemId;
@@ -37,26 +39,30 @@ function getWearable(itemId: ItemId): TwinkleWearableDefinition | null {
   return TWINKLE_WEARABLES.find((candidate) => candidate.itemId === itemId) ?? null;
 }
 
+export function ownedTwinkleWearables(save: SaveGame): readonly TwinkleWardrobeOption[] {
+  const equippedItemId = save.profile.appearance[TWINKLE_EQUIPPED_ITEM_APPEARANCE_KEY];
+
+  return TWINKLE_WEARABLES.filter(({ itemId }) =>
+    save.inventory.ownedCosmeticIds.includes(itemId),
+  ).map(({ itemId, accessoryId }) => {
+    const definition = itemRegistry.get(itemId);
+    return {
+      itemId,
+      name: definition.name,
+      description: definition.description ?? 'A Twinkle & Thread wearable.',
+      icon: definition.icon ?? '✨',
+      accessoryId,
+      isEquipped: equippedItemId === itemId,
+    };
+  });
+}
+
 export class TwinkleWardrobeService {
   public constructor(private readonly saveService: SaveService) {}
 
   public listOwnedWearables(): readonly TwinkleWardrobeOption[] {
     const save = this.saveService.load() ?? this.saveService.createNewGame();
-    const equippedItemId = save.profile.appearance[TWINKLE_EQUIPPED_ITEM_APPEARANCE_KEY];
-
-    return TWINKLE_WEARABLES.filter(({ itemId }) =>
-      save.inventory.ownedCosmeticIds.includes(itemId),
-    ).map(({ itemId, accessoryId }) => {
-      const definition = itemRegistry.get(itemId);
-      return {
-        itemId,
-        name: definition.name,
-        description: definition.description ?? 'A Twinkle & Thread wearable.',
-        icon: definition.icon ?? '✨',
-        accessoryId,
-        isEquipped: equippedItemId === itemId,
-      };
-    });
+    return ownedTwinkleWearables(save);
   }
 
   public equip(itemId: ItemId): TwinkleWardrobeEquipResult {
@@ -74,11 +80,7 @@ export class TwinkleWardrobeService {
       ...save,
       profile: {
         ...save.profile,
-        appearance: {
-          ...save.profile.appearance,
-          accessory: wearable.accessoryId,
-          [TWINKLE_EQUIPPED_ITEM_APPEARANCE_KEY]: itemId,
-        },
+        appearance: withAccessory(save.profile.appearance, wearable.accessoryId, itemId),
       },
     });
     if (result.status !== 'saved') {
@@ -94,9 +96,7 @@ export class TwinkleWardrobeService {
 
   public removeAccessory(): TwinkleWardrobeEquipResult {
     const save = this.saveService.load() ?? this.saveService.createNewGame();
-    const appearance = { ...save.profile.appearance };
-    delete appearance[TWINKLE_EQUIPPED_ITEM_APPEARANCE_KEY];
-    appearance.accessory = 'none';
+    const appearance = withAccessory(save.profile.appearance, 'none');
 
     const result = this.saveService.saveWithResult({
       ...save,

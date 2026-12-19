@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-12-18",
-  "note": "World PR #409 implements EF2.1 and EF2.2 A/B. David accepted the creator, salon, workshop and grotto, requesting Echo collision before release. Require green checks and deployment verification. Next is EF2.2 C for Bag equipment and profile editing, then D for My Unicorn retirement."
+  "status": "in_progress",
+  "workPackage": "EF2.2E",
+  "workPackagePath": "docs/work-packages/EF2.2E-INTEGRATED-ACCEPTANCE.md",
+  "branch": "agent/world-ef2-2c-bag-profile",
+  "prNumber": 412,
+  "baseMainSha": "2dfe84a9a262da7caab66a466551cda3dd4d9308",
+  "updatedOn": "2026-12-19",
+  "note": "David approved C at f667603 and D at 87a02dc. World #412 is in integrated acceptance. 65 local tests passed. The old salon test expected the retired editor. Qualify the corrected revision, then obtain separate merge and deployment approval."
 }

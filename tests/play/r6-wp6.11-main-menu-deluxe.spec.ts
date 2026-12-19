@@ -177,7 +177,8 @@ test('returning players get the expanded card, one-tap Continue and protected Ne
   expect(visibleText).toContain('Continue');
   expect(visibleText).toContain('New Game');
   expect(visibleText).toContain('Just Games');
-  expect(visibleText).toContain('My Unicorn');
+  expect(visibleText).not.toContain('My Unicorn');
+  expect(visibleText).toContain('Story House');
   expect(visibleText).toContain('Settings');
   expectCompactTitleActions(
     snapshot,
@@ -186,10 +187,9 @@ test('returning players get the expanded card, one-tap Continue and protected Ne
       'title-menu-new-game',
       'title-menu-story-house',
       'title-menu-just-games',
-      'title-menu-my-unicorn',
       'title-menu-settings',
     ],
-    370,
+    300,
   );
 
   await tapTitleText(page, 'Continue');

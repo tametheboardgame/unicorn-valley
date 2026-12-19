@@ -159,7 +159,7 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
     });
   });
 
-  test('desktop returning-player card expands only as much as its four actions require', async ({
+  test('desktop returning-player card expands only as much as its five actions require', async ({
     page,
   }) => {
     await seedReturningSave(page);
@@ -168,11 +168,12 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
 
     const current = await snapshot(page);
     expect(titleObject(current, 'title-menu-panel')).toBeDefined();
+    expect(titleObject(current, 'title-menu-my-unicorn')).toBeUndefined();
     const actionNames = [
       'title-menu-continue',
       'title-menu-new-game',
       'title-menu-story-house',
-      'title-menu-my-unicorn',
+      'title-menu-just-games',
       'title-menu-settings',
     ] as const;
     expectNonOverlappingActionStack(current, actionNames);
@@ -327,6 +328,7 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
         clientHeight: element.clientHeight,
         scrollHeight: element.scrollHeight,
       }));
+      await expect(controls.locator('[data-title-action="title-menu-my-unicorn"]')).toHaveCount(0);
       const cardBottom =
         (cardBounds?.y ?? 0) - (controlsBounds?.y ?? 0) + (cardBounds?.height ?? 0);
       expect(cardBottom).toBeLessThanOrEqual(scrollMetrics.scrollHeight + 1);
@@ -336,7 +338,7 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
         'title-menu-continue',
         'title-menu-new-game',
         'title-menu-story-house',
-        'title-menu-my-unicorn',
+        'title-menu-just-games',
         'title-menu-settings',
       ]) {
         const button = page.locator(`[data-title-action="${action}"]`);

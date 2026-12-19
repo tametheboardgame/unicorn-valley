@@ -53,11 +53,6 @@ const MAIN_ACTIONS: readonly ActionDefinition[] = [
     className: 'title-portrait-mint',
   },
   {
-    objectName: 'title-menu-my-unicorn',
-    labelName: 'title-menu-my-unicorn-label',
-    className: 'title-portrait-blush',
-  },
-  {
     objectName: 'title-menu-settings',
     labelName: 'title-menu-settings-label',
   },
@@ -214,17 +209,20 @@ export class TitlePortraitControlsManager {
     this.root.toggleAttribute('data-reduced-motion', this.accessibility.load().reducedMotion);
 
     const heading = scene.children.getByName('title-menu-heading');
-    if (heading instanceof Phaser.GameObjects.Text) {
+    if (heading instanceof Phaser.GameObjects.Text && this.heading.textContent !== heading.text) {
       this.heading.textContent = heading.text;
     }
 
     const subtitle = scene.children.getByName('title-menu-subtitle');
-    if (subtitle instanceof Phaser.GameObjects.Text) {
+    if (
+      subtitle instanceof Phaser.GameObjects.Text &&
+      this.subtitle.textContent !== subtitle.text
+    ) {
       this.subtitle.textContent = subtitle.text;
     }
 
     const status = scene.children.getByName('title-menu-status');
-    if (status instanceof Phaser.GameObjects.Text) {
+    if (status instanceof Phaser.GameObjects.Text && this.status.textContent !== status.text) {
       this.status.textContent = status.text;
     }
 
@@ -401,10 +399,13 @@ export class TitlePortraitControlsManager {
     for (const { definition, button } of this.mainActions) {
       const target = scene.children.getByName(definition.objectName);
       const label = scene.children.getByName(definition.labelName);
-      button.hidden = !isVisible(target);
-      button.disabled = !isEnabled(target);
+      // Keep the same text node and hit target throughout a press, even on slow frames.
+      const hidden = !isVisible(target);
+      const disabled = !isEnabled(target);
+      if (button.hidden !== hidden) button.hidden = hidden;
+      if (button.disabled !== disabled) button.disabled = disabled;
 
-      if (label instanceof Phaser.GameObjects.Text) {
+      if (label instanceof Phaser.GameObjects.Text && button.textContent !== label.text) {
         button.textContent = label.text;
       }
     }

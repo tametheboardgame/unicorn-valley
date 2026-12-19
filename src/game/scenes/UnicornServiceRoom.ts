@@ -1,10 +1,9 @@
 import { formatShimmers } from '../economy/formatShimmers';
 import type Phaser from 'phaser';
 import { HORNSMITH_COST, SALON_COST } from '../economy/ServicePrices';
-import {
-  applyShimmerSpendToSave,
-  getShimmerBalanceFromSave,
-} from '../economy/ShimmerEconomyService';
+import { getShimmerBalanceFromSave } from '../economy/ShimmerEconomyService';
+import { saveUnicornTreatment, WORKSHOP_LOCKED } from '../economy/UnicornTreatment';
+import { canUseWorkshop } from '../story/CrystalSongProgress';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { BANDS, FINISHES, JEWELS } from '../player/OrnateHorn';
@@ -147,7 +146,10 @@ export function createServiceRoom(
       });
       paint();
     }
-    const feedback = add(balance < price ? 'Collect more Shimmers first.' : '');
+    const locked = !salon && !canUseWorkshop(save);
+    const feedback = add(
+      locked ? WORKSHOP_LOCKED : balance < price ? 'Collect more Shimmers first.' : '',
+    );
     feedback.setAttribute('role', 'status');
     button(panel, 'Maybe later', close);
     const offer = salon ? 'Try hairstyles' : `Forge for ${formatShimmers(price)}`;
@@ -157,27 +159,16 @@ export function createServiceRoom(
         scene.scene.start('UnicornCreatorScene', { service });
         return;
       }
-      const work = design();
-      if (work.hornStyle === look.hornStyle && work.hornWork === hornWork(look)) {
-        feedback.textContent = 'Try a different design first.';
-        return;
-      }
-      const current = store.load();
-      const paid = current && applyShimmerSpendToSave(current, price);
-      if (!paid) {
-        feedback.textContent = 'You need more Shimmers.';
-        return;
-      }
-      const profile = { ...paid.profile, appearance: { ...paid.profile.appearance, ...work } };
-      if (store.saveWithResult({ ...paid, profile }).status !== 'saved') {
-        feedback.textContent = 'Could not save your design. Please try again.';
+      const result = saveUnicornTreatment(store, save, { service: 'hornsmith', ...design() });
+      if ('error' in result) {
+        feedback.textContent = result.error;
         return;
       }
       close();
       runtime.refreshPlayerAppearance();
     });
     confirm.style.background = '#ffce71';
-    confirm.disabled = balance < price;
+    confirm.disabled = locked || balance < price;
     panel.oncancel = close;
     (document.fullscreenElement ?? document.body).append(panel);
     panel.showModal();

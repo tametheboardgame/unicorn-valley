@@ -1,0 +1,243 @@
+.bag-profile-entry,
+.bag-profile button {
+  color: var(--enamel-ink);
+  background: var(--enamel-plum);
+  border: 2px solid var(--enamel-edge);
+  border-radius: 16px;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow:
+    var(--enamel-inset),
+    0 3px 0 #21122d52;
+  touch-action: manipulation;
+}
+
+.bag-profile-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 min(2vw, 3vh);
+  font-size: clamp(14px, min(2vw, 3.55vh), 32px);
+}
+
+.bag-profile-entry span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bag-profile-entry strong {
+  flex: none;
+  color: #ffe8a6;
+}
+
+.bag-profile {
+  width: min(92vw, 940px);
+  max-width: none;
+  max-height: 94dvh;
+  padding: clamp(12px, 2.7vmin, 30px);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 3px solid var(--enamel-edge);
+  border-radius: 30px;
+  color: var(--enamel-ink);
+  background: var(--enamel-panel);
+  box-shadow: var(--enamel-inset), var(--enamel-depth);
+  font:
+    700 clamp(16px, 2.5vmin, 21px) system-ui,
+    sans-serif;
+  text-align: center;
+}
+
+.bag-profile::backdrop {
+  background: #1d112dcc;
+}
+
+.bag-profile h2 {
+  margin: 0 0 0.5em;
+  color: #ffedbc;
+  font-size: 1.6em;
+}
+
+.bag-profile-body {
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+  gap: clamp(12px, 2.4vmin, 24px);
+}
+
+.bag-profile-mirror {
+  background: radial-gradient(ellipse, #fff8e7 0 36%, #faedf7 37% 55%, #e6cef1 56%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #ffe8b8;
+  border-radius: 24px;
+  overflow: hidden;
+  gap: 6px;
+  padding: 10px;
+}
+
+.bag-profile-mirror canvas {
+  width: 100%;
+  height: auto;
+  max-height: 39dvh;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 3px #592b6f35);
+}
+
+.bag-profile-mirror strong {
+  border-radius: 20px;
+  background: var(--enamel-panel);
+  padding: 5px 16px;
+  font-size: 0.86em;
+}
+
+.bag-profile-controls {
+  text-align: left;
+  min-width: 0;
+}
+
+.bag-profile label,
+.bag-profile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.bag-profile input {
+  flex: 1;
+  font: inherit;
+  min-width: 0;
+  min-height: 46px;
+  padding: 6px 12px;
+  border: 2px solid #cf9cdc;
+  border-radius: 14px;
+  background: #fff9f2;
+  color: #462859;
+}
+
+.bag-profile h3 {
+  margin: 0.6em 0 0.4em;
+  font-size: 1em;
+}
+
+.bag-profile-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(118px, 46%), 1fr));
+  gap: 9px;
+  max-height: 36dvh;
+  padding: 5px;
+  overflow: auto;
+  touch-action: pan-y;
+}
+
+.bag-profile-choices button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  background: linear-gradient(#fff9fc, #e7d3f4);
+  min-height: 72px;
+  font-size: 0.78em;
+  line-height: 1.15;
+  color: #472855;
+  border-color: #ecd2f9;
+  padding: 6px;
+  position: relative;
+}
+
+.bag-profile-choices canvas {
+  width: clamp(36px, 7vmin, 58px);
+  height: auto;
+  touch-action: pan-y;
+}
+
+.bag-profile-choices button[aria-pressed="true"],
+.bag-profile-actions button:last-child {
+  color: #502d51;
+  background: var(--enamel-gold);
+  border-color: #fff0af;
+}
+
+.bag-profile-choices button[aria-pressed="true"]::before {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  color: white;
+  background: #59336b;
+  border-radius: 50%;
+  width: 1.4em;
+  line-height: 1.4;
+}
+
+.bag-profile p {
+  font-size: 0.76em;
+  font-weight: 550;
+  margin: 0.65em 0 0;
+  color: var(--enamel-soft-ink);
+}
+
+.bag-profile-feedback:not(:empty) {
+  margin-top: 0.7em;
+  color: #ffe4a8;
+}
+
+.bag-profile-actions {
+  margin-top: 1em;
+}
+
+.bag-profile-actions button {
+  flex: 1;
+  max-width: 360px;
+  min-height: 48px;
+  padding: 9px;
+}
+
+.bag-profile button:focus-visible,
+.bag-profile input:focus-visible,
+.bag-profile-entry:focus-visible {
+  outline: 3px solid #82fff1;
+  outline-offset: 1px;
+}
+
+@media (orientation: portrait) {
+  .bag-profile-body {
+    grid-template-columns: 1fr;
+  }
+
+  .bag-profile-mirror canvas {
+    max-height: 23dvh;
+  }
+
+  .bag-profile-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: 27dvh;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .bag-profile {
+    width: 96vw;
+    padding: 10px;
+  }
+
+  .bag-profile h2 {
+    margin-bottom: 6px;
+    font-size: 1.1em;
+  }
+
+  .bag-profile-actions {
+    margin-top: 8px;
+  }
+
+  .bag-profile-choices button {
+    min-height: 60px;
+    font-size: 12px;
+  }
+}

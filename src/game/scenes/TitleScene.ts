@@ -223,14 +223,6 @@ export class TitleScene extends Phaser.Scene {
     this.createMenuButton(nextY, 'Just Games', 'just-games', false, () => this.openJustGames());
     nextY += MENU_BUTTON_STEP;
 
-    if (canPlayAdventure && this.hasCreatedUnicorn) {
-      this.createMenuButton(nextY, 'My Unicorn', 'my-unicorn', false, () => {
-        this.audio.playSfx('ui');
-        this.scene.start('UnicornCreatorScene');
-      });
-      nextY += MENU_BUTTON_STEP;
-    }
-
     this.createMenuButton(nextY, 'Settings', 'settings', false, () => {
       void this.settingsPanel?.openSettings();
     });
@@ -259,7 +251,7 @@ export class TitleScene extends Phaser.Scene {
     if (this.storageUnavailable || this.unsupportedSaveVersion) {
       return 3;
     }
-    return this.hasCreatedUnicorn ? 6 : 4;
+    return this.hasCreatedUnicorn ? 5 : 4;
   }
 
   private defaultStatus(): string {

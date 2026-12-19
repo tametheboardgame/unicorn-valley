@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 
 interface DiagnosticObject {
   name: string;
@@ -11,6 +12,7 @@ interface DiagnosticObject {
   boundsWidth: number;
   boundsHeight: number;
   textureKey: string | null;
+  text: string | null;
 }
 
 interface DiagnosticScene {
@@ -262,6 +264,90 @@ test('Bag exposes categories, safely scrolls past six items and consumes Food ex
     return JSON.parse(raw).inventory?.itemQuantities?.['item:berry-bun'] ?? 0;
   });
   expect(berryBuns).toBe(1);
+});
+
+test('Bag previews owned accessories, cancels safely and keeps a confirmed change on reload', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const save = createDefaultSave();
+  save.profile.name = 'Starlight';
+  save.profile.appearance = { accessory: 'crown', marking: 'heart' };
+  save.inventory.ownedCosmeticIds.push('item:starlight-bow');
+  await page.addInitScript((initial) => {
+    if (!localStorage.getItem('unicorn-valley.save')) {
+      localStorage.setItem('unicorn-valley.save', JSON.stringify(initial));
+    }
+  }, save);
+
+  const entry = page.getByRole('button', { name: /name and accessories/i });
+  const dialog = page.getByRole('dialog', { name: 'My unicorn' });
+  const name = dialog.getByRole('textbox', { name: 'Name' });
+  const bow = dialog.getByRole('button', { name: 'Starlight Bow' });
+  async function openBag() {
+    await waitForObject(page, 'RainbowMeadowScene', 'exploration-shell-bag-button');
+    await clickNamedObject(page, 'RainbowMeadowScene', 'exploration-shell-bag-button');
+    await entry.tap();
+    await expect(dialog).toBeVisible();
+  }
+  async function checkPlayerTag(sceneKey: string) {
+    await page.waitForFunction((key) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api
+        ?.snapshot()
+        .scenes.find((scene) => scene.key === key)
+        ?.objects.some(
+          (object) =>
+            object.name === 'unicorn-name-tag-label' && object.visible && object.text === 'Moon',
+        );
+    }, sceneKey);
+  }
+  await page.goto('/?diagnostics=1&scene=meadow');
+  await openBag();
+  await expect(dialog.getByRole('button', { name: 'Tiny Crown' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(dialog.getByRole('button', { name: /ribbon/i })).toHaveCount(0);
+  const preview = dialog.locator('.bag-profile-mirror canvas');
+  const pixels = () => preview.evaluate((node: HTMLCanvasElement) => node.toDataURL());
+  const before = await pixels();
+  await bow.tap();
+  expect(await pixels()).not.toBe(before);
+  await name.fill('Moon');
+  await dialog.getByRole('button', { name: 'Cancel' }).tap();
+  await entry.tap();
+  await expect(name).toHaveValue('Starlight');
+  await expect(bow).toHaveAttribute('aria-pressed', 'false');
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await name.fill('Moon');
+  await bow.tap();
+  await dialog.getByRole('button', { name: 'Save changes' }).tap();
+  await expect(entry).toContainText('Moon');
+  await page.keyboard.press('Escape');
+  await expect(entry).toHaveCount(0);
+  await checkPlayerTag('RainbowMeadowScene');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await startScene(page, 'RaceScene');
+  await checkPlayerTag('RaceScene');
+  await expect(entry).toHaveCount(0);
+  await page.reload();
+  await openBag();
+  await expect(name).toHaveValue('Moon');
+  await expect(bow).toHaveAttribute('aria-pressed', 'true');
+  await dialog.getByRole('button', { name: 'No accessory' }).tap();
+  await dialog.getByRole('button', { name: 'Save changes' }).tap();
+  await entry.tap();
+  await expect(dialog.getByRole('button', { name: 'No accessory' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(bow).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(entry).toBeVisible();
 });
 
 test('the landscape exploration Map action opens a distinct Map surface rather than a Bag tab', async ({

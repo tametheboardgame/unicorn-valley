@@ -12,8 +12,7 @@ class BrowserSaveService extends SaveService {
 
 let browserSaveService: SaveService | null = null;
 
-// The direct grotto playtest lives only for this page load. It can exercise
-// the real quest, rewards and door without reading or writing a player's save.
+// Preview fixtures live only for this page load, separate from the real save.
 function createService(): SaveService {
   const location = globalThis.location;
   if (
@@ -21,11 +20,10 @@ function createService(): SaveService {
     (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'))
   ) {
     const query = new URLSearchParams(location.search);
-    if (
-      query.get('diagnostics') === '1' &&
-      query.get('visit') === 'grotto' &&
-      !query.has('scene')
-    ) {
+    const grotto = query.get('visit') === 'grotto' && !query.has('scene');
+    const bag =
+      query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
+    if (query.get('diagnostics') === '1' && (grotto || bag)) {
       let data: string | null = null;
       const service = new BrowserSaveService({
         read: () => data,
@@ -37,6 +35,19 @@ function createService(): SaveService {
         },
       });
       const save = service.createNewGame();
+      if (bag) {
+        save.profile.name = 'Starlight';
+        save.profile.appearance = { accessory: 'crown', marking: 'star', bodyColour: 'peach' };
+        save.inventory.ownedCosmeticIds = [
+          'item:starlight-bow',
+          'item:moonflower-hair-clip',
+          'item:rainbow-neck-ribbon',
+          'item:starlight-shell-ribbon',
+        ];
+        save.inventory.itemQuantities['item:berry-bun'] = 2;
+        data = JSON.stringify(save);
+        return service;
+      }
       data = JSON.stringify({
         ...save,
         world: { ...save.world, flags: { ...save.world.flags, [CRYSTAL_GROTTO_OPEN_FLAG]: true } },

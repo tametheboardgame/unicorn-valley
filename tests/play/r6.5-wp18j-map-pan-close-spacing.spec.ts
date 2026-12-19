@@ -92,7 +92,9 @@ async function dragCanvasLogical(
 
 test.use({ viewport: { width: 1280, height: 720 }, hasTouch: true });
 
-test('Bag uses a glyph-only close control and a lower aligned pocket row', async ({ page }) => {
+test('Bag aligns both balances above the pockets and keeps a glyph-only close control', async ({
+  page,
+}) => {
   await openDiagnostics(page);
   await startScene(page, 'InventoryScene', { returnScene: 'TitleScene', initialTab: 'items' });
   await waitForObject(page, 'InventoryScene', 'wp18j-inventory-close-icon');
@@ -119,7 +121,26 @@ test('Bag uses a glyph-only close control and a lower aligned pocket row', async
     ),
   ).toBe(false);
   expect(foodTab?.y ?? 0).toBeGreaterThanOrEqual(153);
-  expect(shimmer?.y ?? 0).toBeGreaterThanOrEqual(153);
+  const title = objects.find(({ name }) => name === 'inventory-modal-title');
+  const tickets = objects.find(({ name }) => name === 'bag-arcade-ticket-balance');
+  if (!title || !shimmer || !tickets || !closeHitArea || !foodTab)
+    throw new Error('Incomplete Bag header');
+  expect(shimmer.text).toMatch(/Shimmers?$/);
+  expect(tickets.text).toMatch(/tickets?$/i);
+  const header = [title, shimmer, tickets, closeHitArea];
+  for (const [index, item] of header.entries()) {
+    if (item !== closeHitArea) {
+      expect(item.visible).toBe(true);
+      expect(item.y).toBe(title.y);
+    }
+    expect(item.y + item.displayHeight / 2).toBeLessThan(foodTab.y - foodTab.displayHeight / 2);
+    if (index > 0) {
+      const previous = header[index - 1];
+      expect(
+        item.x - item.displayWidth / 2 - (previous.x + previous.displayWidth / 2),
+      ).toBeGreaterThanOrEqual(12);
+    }
+  }
 });
 
 test('Map keeps a glyph-only close target and can be dragged inside its clipped viewport', async ({

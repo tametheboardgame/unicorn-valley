@@ -69,6 +69,42 @@ class MemorySaveRepository implements SaveRepository {
 }
 
 describe('SaveService', () => {
+  it('protects the original marking even during raw profile writes until an explicit reset', () => {
+    const repository = new MemorySaveRepository();
+    const service = new SaveService(repository);
+    const original = service.createNewGame();
+    original.profile.name = 'Sky';
+    original.profile.appearance = { marking: 'none', markingColour: '#AACCEE' };
+    service.save(original);
+    const stale = structuredClone(original);
+    stale.profile.name = 'Dawn';
+    stale.profile.appearance = { marking: 'heart', markingColour: '#fff000', maneStyle: 'braid' };
+    const stored = service.save(stale);
+    expect(stored.profile.name).toBe('Dawn');
+    expect(stored.profile.appearance).toEqual({
+      ...original.profile.appearance,
+      maneStyle: 'braid',
+    });
+    expect(stale.profile.appearance.marking).toBe('heart');
+    expect(new SaveService(repository).load()?.profile).toEqual(stored.profile);
+    expect(service.resetToNewGameWithResult().status).toBe('saved');
+    expect(service.load()?.profile.name).toBeNull();
+    expect(service.save(stale).profile.appearance.marking).toBe('heart');
+  });
+
+  it('retains missing fields in a named legacy profile and prevents clearing its identity', () => {
+    const repository = new MemorySaveRepository();
+    const service = new SaveService(repository);
+    const legacy = service.createNewGame();
+    legacy.profile.name = 'Star';
+    service.save(legacy);
+    const invalid = service.createNewGame();
+    invalid.profile.appearance = { marking: 'moon', markingColour: '#000000' };
+    const saved = service.save(invalid);
+    expect(saved.profile.name).toBe('Star');
+    expect(saved.profile.appearance).toEqual({});
+  });
+
   it('creates, stores and reloads a new save', () => {
     const repository = new MemorySaveRepository();
     const events = new TypedEventBus<GameEventMap>();

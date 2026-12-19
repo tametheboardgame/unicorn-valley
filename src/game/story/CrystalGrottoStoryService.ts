@@ -1,3 +1,4 @@
+import { hasPlayedCrystalSong } from './CrystalSongProgress';
 import {
   BROOK_REFLECTION_POOL_DISCOVERY_ID,
   BROOK_STEPPING_CHIME_DISCOVERY_ID,
@@ -166,11 +167,7 @@ export class CrystalGrottoStoryService {
   }
 
   public hasPlayedSong(): boolean {
-    return (
-      this.discoveries.hasDiscovery(CRYSTAL_GROTTO_SONG_DISCOVERY_ID) ||
-      this.isGrottoGlowing() ||
-      this.isStoryComplete()
-    );
+    return hasPlayedCrystalSong(this.saveService.load());
   }
 
   public isGrottoGlowing(): boolean {
