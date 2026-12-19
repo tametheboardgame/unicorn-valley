@@ -75,6 +75,14 @@ export function getRainbowCupPoints(
   };
 }
 
+export function hasCupRaceWin(save: SaveGame, series: RaceHubCup, courseId: string): boolean {
+  return readStage(save, series, courseId)?.[0] === POINTS_BY_PLACE[0];
+}
+
+export function trailPlace(trail: RiderTrailKey, collected: number): number {
+  return 1 + TRAIL_RIVAL_POINTS[trail].filter((score) => score > collected).length;
+}
+
 export function getCupTrailBestScore(save: SaveGame, trail: RiderTrailKey): number | null {
   return readStage(save, trail, RIDER_CUP_EVENT_IDS[trail])?.[0] ?? null;
 }

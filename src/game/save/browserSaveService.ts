@@ -12,6 +12,13 @@ class BrowserSaveService extends SaveService {
 
 let browserSaveService: SaveService | null = null;
 
+let racePreview: number | null = null;
+export function takeRacePreviewPlace() {
+  const place = racePreview;
+  racePreview = null;
+  return place;
+}
+
 // Preview fixtures live only for this page load, separate from the real save.
 function createService(): SaveService {
   const location = globalThis.location;
@@ -20,13 +27,17 @@ function createService(): SaveService {
     (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'))
   ) {
     const query = new URLSearchParams(location.search);
+    const earnings = query.get('visit') === 'earnings' && query.get('scene') === 'race';
     const flowers = query.get('visit') === 'moonflowers' && query.get('scene') === 'glade';
     const cove = query.get('visit') === 'shell-cove' && query.get('scene') === 'beach';
     const garden = query.get('visit') === 'willow-garden' && query.get('scene') === 'village';
     const grotto = query.get('visit') === 'grotto' && !query.has('scene');
     const bag =
       query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
-    if (query.get('diagnostics') === '1' && (grotto || bag || flowers || garden || cove)) {
+    if (
+      query.get('diagnostics') === '1' &&
+      (earnings || grotto || bag || flowers || garden || cove)
+    ) {
       let data: string | null = null;
       const service = new BrowserSaveService({
         read: () => data,
@@ -38,7 +49,13 @@ function createService(): SaveService {
         },
       });
       const save = service.createNewGame();
-      if (flowers || garden || cove) {
+      if (earnings) {
+        const place = Number(query.get('place'));
+        if ([1, 2, 3, 4].includes(place)) racePreview = place;
+        if (query.get('won') === '1')
+          save.world.flags['flag:race-win:race-course:rainbow-run-sunrise-sprint'] = true;
+      }
+      if (earnings || flowers || garden || cove) {
         if (garden) {
           if (query.has('prepared')) save.inventory.itemQuantities['item:willow-moonflower'] = 3;
           else save.world.flags['flag:willow-garden-planted'] = true;

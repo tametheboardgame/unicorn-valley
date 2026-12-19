@@ -1,3 +1,5 @@
+import { earningsLabel, finishRiderTrail } from '../racing/RaceEarnings';
+import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
@@ -19,7 +21,7 @@ import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { getRiderTrailKey, RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
 import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
-import { getRainbowCupPoints, recordCupTrail } from '../racing/RainbowCupPoints';
+import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
 import {
   createRiderTrialRun,
   RIDER_TRAILS,
@@ -374,7 +376,7 @@ export class RiderTrialScene extends Phaser.Scene {
   }
 
   private showTrailFinish(trail: RiderTrail): void {
-    let result: ReturnType<typeof recordCupTrail> | null = null;
+    let result: ReturnType<typeof finishRiderTrail> | null = null;
     let ticketIssuedNow = false;
     if (this.session?.sideEffectPolicy === 'world') {
       const service = getBrowserSaveService();
@@ -384,7 +386,7 @@ export class RiderTrialScene extends Phaser.Scene {
         return;
       }
       const save = previous.save ?? service.createNewGame();
-      result = recordCupTrail(save, this.trailKey, this.run.collected.length);
+      result = finishRiderTrail(save, this.trailKey, this.run.collected.length);
       const invitation = applyGrandFinalInvitation(result.save, 'world');
       ticketIssuedNow = invitation.ticketIssuedNow;
       result = { ...result, save: invitation.save };
@@ -401,7 +403,14 @@ export class RiderTrialScene extends Phaser.Scene {
       this.notice = null;
       this.noticeAction = null;
       this.touchControls?.show([]);
-      showRaceCupVictory(this, result.save, this.trailKey, () => this.leave(), ticketIssuedNow);
+      showRaceCupVictory(
+        this,
+        result.save,
+        this.trailKey,
+        () => this.leave(),
+        ticketIssuedNow,
+        earningsLabel(result.amount, result.firstWin),
+      );
       return;
     }
     const cupMessage = ticketIssuedNow
@@ -412,8 +421,8 @@ export class RiderTrialScene extends Phaser.Scene {
     const retry = { name: 'rider-result-retry', label: 'Race again', press: () => this.start() };
     const back = this.returnAction;
     this.showNotice(
-      'Trail cleared!',
-      `${this.run.collected.length} of ${trail.sparkles.length} sparkles collected. ${this.isPerfectFinish() ? 'Perfect trail!' : 'Race again to try for them all.'}${cupMessage}`,
+      result ? `Trail cleared!  +${formatShimmers(result.amount)}` : 'Trail cleared!',
+      `${this.run.collected.length} of ${trail.sparkles.length} sparkles collected. ${this.isPerfectFinish() ? 'Perfect trail!' : result?.firstWin ? 'First win!' : 'Try for them all!'}${cupMessage}`,
       this.isPerfectFinish() ? [back, retry] : [retry, back],
       'rider-clear',
     );

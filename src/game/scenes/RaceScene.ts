@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
-import { GRAND_FINAL_EXPRESS_TICKET_ITEM_ID } from '../../content/r65RaceExpansion';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
+import { GRAND_FINAL_EXPRESS_TICKET_ITEM_ID } from '../../content/r65RaceExpansion';
 import { itemRegistry } from '../../content/registries';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -23,6 +23,7 @@ import {
 } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getUnicornProductionTextureKey } from '../player/UnicornProductionArt';
+import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import {
   applyPaintedRacePlayerPose,
   ensurePaintedRacerFrames,
@@ -53,13 +54,13 @@ import {
   type RaceObstacleDefinition,
   selectRaceCourse,
 } from '../racing/RaceCourse';
-import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import {
   MEADOW_RACE_DIFFICULTY,
   resolveRacePlayerTuning,
   STANDARD_RACE_DIFFICULTY,
 } from '../racing/RaceDifficulty';
+import { earningsLabel } from '../racing/RaceEarnings';
 import { getRaceCupForCourse, RACE_HUB_CUPS, type RaceHubCup } from '../racing/RaceHubCups';
 import {
   addRaceBackControl,
@@ -99,6 +100,7 @@ import {
   stepRaceRun,
 } from '../racing/RaceRun';
 import { getRaceScenery } from '../racing/RaceScenery';
+import { recordCupRace } from '../racing/RainbowCupPoints';
 import {
   createSurfBoard,
   createSurfTerrain,
@@ -108,12 +110,11 @@ import {
   type SurfTerrainVisual,
 } from '../racing/SurfRaceArt';
 import { sampleSurfSurface } from '../racing/SurfWave';
-import { recordCupRace } from '../racing/RainbowCupPoints';
-import { followUnicornNameTag } from '../ui/CharacterNameTag';
-import { getBrowserSaveService } from '../save/browserSaveService';
+import { getBrowserSaveService, takeRacePreviewPlace } from '../save/browserSaveService';
 import type { SaveWriteStatus } from '../save/SaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
+import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { ensureNovaRaceTexture } from '../visual/NovaPresentation';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
@@ -143,6 +144,7 @@ export class RaceScene extends Phaser.Scene {
   private assistanceControl: RaceAssistanceControl | null = null;
   private player: Phaser.GameObjects.Sprite | null = null;
   private playerShadow: Phaser.GameObjects.Ellipse | null = null;
+  private previewFinish = false;
   private runState: RaceRunState = createRaceRunState();
   private competitionState: RaceCompetitionState = createRaceCompetitionState();
   private elapsedMs = 0;
@@ -214,6 +216,18 @@ export class RaceScene extends Phaser.Scene {
     this.createCourse();
 
     const saveService = getBrowserSaveService();
+    // Only the temporary earnings save primes a finish. Race again runs the full course.
+    const previewPlace = takeRacePreviewPlace();
+    this.previewFinish = Boolean(previewPlace && !this.miniGameSession);
+    if (previewPlace && this.previewFinish) {
+      this.elapsedMs = 20000;
+      this.runState.movement.progress = COURSE.length - 80;
+      for (const [index, npc] of this.competitionState.npcRacers.entries()) {
+        npc.elapsedSeconds = 20;
+        npc.run.movement.progress =
+          index < previewPlace - 1 ? COURSE.length - 1 : COURSE.length - 400;
+      }
+    }
     const { save } = saveService.loadWithResult({ repairStorage: !this.isSandboxSession() });
     const appearance = save
       ? parseUnicornAppearance(save.profile.appearance)
@@ -336,6 +350,8 @@ export class RaceScene extends Phaser.Scene {
       this.difficulty,
       this.assistanceControl?.getMode() ?? 'standard',
     );
+    // The preview must cross the line even if no one holds Run during the countdown.
+    if (this.previewFinish) this.runState.forwardControlMultiplier = 1;
     const result = stepRaceRun(
       this.runState,
       COURSE,
@@ -399,6 +415,7 @@ export class RaceScene extends Phaser.Scene {
           result.wonCup,
           () => void this.returnFromCupVictory(),
           result.ticketIssuedNow,
+          earningsLabel(result.summary.shimmersEarned, result.summary.firstWin),
         );
       } else {
         playRaceFinishBurst(this);
@@ -1192,10 +1209,7 @@ export class RaceScene extends Phaser.Scene {
         ? [RACE_SAVE_FAILURE_MESSAGES[this.raceSaveFailure]]
         : reward
           ? [
-              `✨ +${reward.participationSparkles} Rainbow Sparkles for finishing`,
-              ...(reward.podiumBonusSparkles > 0
-                ? [`🏆 +${reward.podiumBonusSparkles} Rainbow Sparkles for a podium finish`]
-                : []),
+              earningsLabel(reward.shimmersEarned, reward.firstWin),
               ...reward.newRewardItemIds.map((itemId) => `New: ${itemRegistry.get(itemId).name}`),
               ...(reward.rainbowCupRewardItemId
                 ? ['🏆 Valley Racing Pennant earned for your Cottage!']

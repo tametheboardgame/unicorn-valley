@@ -1,3 +1,9 @@
+import { finishRiderTrail } from './RaceEarnings';
+import { applyRaceResultToSave } from './RaceResults';
+import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
+import { getShimmerBalanceFromSave } from '../economy/ShimmerEconomyService';
+import { getRiderTrailKey } from './RaceHubCups';
+import { RIDER_TRAILS } from './RiderTrialRun';
 import { describe, expect, it } from 'vitest';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import {
@@ -224,5 +230,55 @@ describe('Hub Cup standings', () => {
     expect(isMeadowCupQualified(save)).toBe(false);
     save.activities.racesById[PETAL_PARADE_RACE_ID] = { bestTimeMs: 27_000, ribbonIds: [] };
     expect(isMeadowCupQualified(save)).toBe(true);
+  });
+});
+
+describe('EF2.7 race earnings', () => {
+  for (const [key, cup] of Object.entries(RACE_HUB_CUPS)) {
+    for (const raceId of cup.courseIds) {
+      const trail = getRiderTrailKey(raceId);
+      if (trail) {
+        it(`pays ${trail} only after a clear, including a tied first and a saved win`, () => {
+          const save = createDefaultSave();
+          const max = RIDER_TRAILS[trail].sparkles.length;
+          const clear = finishRiderTrail(save, trail, 0);
+          expect(clear.amount).toBe(3);
+          const tied = finishRiderTrail(clear.save, trail, trail === 'meadow' ? 2 : 4);
+          expect(tied.amount).toBe(12);
+          const old = recordCupTrail(save, trail, max).save;
+          expect(getShimmerBalanceFromSave(old)).toBe(0);
+          expect(finishRiderTrail(old, trail, max).amount).toBe(8);
+          const replay = finishRiderTrail(JSON.parse(JSON.stringify(tied.save)), trail, max);
+          expect(getShimmerBalanceFromSave(replay.save)).toBe(23);
+          expect(() => finishRiderTrail(save, trail, max + 1)).toThrow();
+        });
+        continue;
+      }
+      it(`pays ${raceId} for a first win, then preserves it across losses and reloads`, () => {
+        const save = createDefaultSave();
+        const run = (state: typeof save, place: number) =>
+          applyRaceResultToSave(state, { raceId, place, finishTimeMs: 24000, participantCount: 4 });
+        const fourth = run(save, 4);
+        const third = run(fourth.save, 3);
+        const second = run(third.save, 2);
+        const first = run(second.save, 1);
+        expect([fourth, third, second, first].map((r) => r.summary.shimmersEarned)).toEqual([
+          3, 5, 5, 12,
+        ]);
+        expect(first.summary.firstWin).toBe(true);
+        const replay = run(JSON.parse(JSON.stringify(run(first.save, 4).save)), 1);
+        expect(replay.summary.firstWin).toBe(false);
+        expect(getShimmerBalanceFromSave(replay.save)).toBe(36);
+        expect(getShimmerBalanceFromSave(save)).toBe(0);
+        const old =
+          raceId === NOVA_TUTORIAL_RACE_ID
+            ? recordNovaFirstRaceResult(save, 1)
+            : recordCupRace(save, key as keyof typeof RACE_HUB_CUPS, raceId, finishOrder(1)).save;
+        expect(run(old, 1).summary.shimmersEarned).toBe(8);
+      });
+    }
+  }
+  it('keeps ordinary trail podiums distinct from wins', () => {
+    expect(finishRiderTrail(createDefaultSave(), 'crystal', 3).amount).toBe(5);
   });
 });

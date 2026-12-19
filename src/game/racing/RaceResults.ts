@@ -1,3 +1,4 @@
+import { FINISH_SHIMMERS, PODIUM_BONUS, payRaceFinish } from './RaceEarnings';
 import type { DiscoveryId, ItemId } from '../../content/contentTypes';
 import {
   BROOK_BRIDGE_RUN_RACE_ID,
@@ -57,8 +58,8 @@ export const MOONCAP_TRAIL_PODIUM_ROSETTE_ID = 'ribbon:mooncap-trail-podium';
 export const SHORELINE_SURGE_FINISHER_RIBBON_ID = 'ribbon:shoreline-surge-finisher';
 export const SHORELINE_SURGE_PODIUM_ROSETTE_ID = 'ribbon:shoreline-surge-podium';
 
-export const RACE_PARTICIPATION_SPARKLES = 2;
-export const RACE_PODIUM_BONUS_SPARKLES = 2;
+export const RACE_PARTICIPATION_SPARKLES = FINISH_SHIMMERS;
+export const RACE_PODIUM_BONUS_SPARKLES = PODIUM_BONUS;
 
 interface RaceRewardProfile {
   finisherRibbonId: string;
@@ -151,6 +152,8 @@ export interface RaceRewardSummary {
   previousBestTimeMs: number | null;
   bestTimeMs: number;
   isPersonalBest: boolean;
+  shimmersEarned: number;
+  firstWin: boolean;
   participationSparkles: number;
   podiumBonusSparkles: number;
   newRibbonIds: readonly string[];
@@ -192,10 +195,6 @@ function rewardProfileForRace(raceId: string): RaceRewardProfile {
 
 function appendUnique(values: readonly string[], value: string): string[] {
   return values.includes(value) ? [...values] : [...values, value];
-}
-
-function incrementItem(quantities: Record<string, number>, itemId: ItemId, quantity: number): void {
-  quantities[itemId] = (quantities[itemId] ?? 0) + quantity;
 }
 
 function assertValidResult(input: RaceResultInput): void {
@@ -254,12 +253,8 @@ export function applyRaceResultToSave(save: SaveGame, input: RaceResultInput): A
   }
 
   const podiumBonusSparkles = isPodium ? RACE_PODIUM_BONUS_SPARKLES : 0;
-  const itemQuantities = { ...save.inventory.itemQuantities };
-  incrementItem(
-    itemQuantities,
-    RAINBOW_RUN_SPARKLE_ITEM_ID,
-    RACE_PARTICIPATION_SPARKLES + podiumBonusSparkles,
-  );
+  const paid = payRaceFinish(save, input.raceId, input.place);
+  const itemQuantities = paid.save.inventory.itemQuantities;
 
   for (const itemId of newRewardItemIds) {
     if ((itemQuantities[itemId] ?? 0) < 1) {
@@ -291,7 +286,7 @@ export function applyRaceResultToSave(save: SaveGame, input: RaceResultInput): A
       discoveryIds,
     },
     world: {
-      ...save.world,
+      ...paid.save.world,
       uniqueDiscoveryIds,
     },
   };
@@ -303,6 +298,8 @@ export function applyRaceResultToSave(save: SaveGame, input: RaceResultInput): A
       previousBestTimeMs,
       bestTimeMs,
       isPersonalBest,
+      shimmersEarned: paid.amount,
+      firstWin: paid.firstWin,
       participationSparkles: RACE_PARTICIPATION_SPARKLES,
       podiumBonusSparkles,
       newRibbonIds,
