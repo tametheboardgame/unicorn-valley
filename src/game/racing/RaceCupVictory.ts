@@ -30,6 +30,7 @@ export function showRaceCupVictory(
   cup: RaceHubCup,
   onComplete: () => void,
   ticketIssuedNow = false,
+  prize = '',
 ): void {
   const reducedMotion = isReducedMotionEnabled();
   const { title } = RACE_HUB_CUPS[cup];
@@ -46,9 +47,14 @@ export function showRaceCupVictory(
     scene,
     CENTRE,
     146,
-    ticketIssuedNow
-      ? 'All 16 events complete! Your trophy and Express Ticket are in your Bag.'
-      : 'Your trophy is in your Bag.',
+    [
+      ticketIssuedNow
+        ? 'All 16 events complete! Your trophy and Express Ticket are in your Bag.'
+        : 'Your trophy is in your Bag.',
+      prize,
+    ]
+      .filter(Boolean)
+      .join('   ·   '),
     { color: '#f0dafb', fontSize: '21px' },
   ).setOrigin(0.5);
 

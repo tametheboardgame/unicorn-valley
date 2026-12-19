@@ -1,3 +1,4 @@
+import { earningsLabel } from '../racing/RaceEarnings';
 import Phaser from 'phaser';
 import { GRAND_FINAL_EXPRESS_TICKET_ITEM_ID } from '../../content/r65RaceExpansion';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
@@ -110,7 +111,7 @@ import {
 import { sampleSurfSurface } from '../racing/SurfWave';
 import { recordCupRace } from '../racing/RainbowCupPoints';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
-import { getBrowserSaveService } from '../save/browserSaveService';
+import { getBrowserSaveService, takeRacePreviewPlace } from '../save/browserSaveService';
 import type { SaveWriteStatus } from '../save/SaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
@@ -214,6 +215,17 @@ export class RaceScene extends Phaser.Scene {
     this.createCourse();
 
     const saveService = getBrowserSaveService();
+    // Only the temporary earnings save primes a finish. Race again runs the full course.
+    const previewPlace = takeRacePreviewPlace();
+    if (previewPlace && !this.miniGameSession) {
+      this.elapsedMs = 20000;
+      this.runState.movement.progress = COURSE.length - 80;
+      for (const [index, npc] of this.competitionState.npcRacers.entries()) {
+        npc.elapsedSeconds = 20;
+        npc.run.movement.progress =
+          index < previewPlace - 1 ? COURSE.length - 1 : COURSE.length - 400;
+      }
+    }
     const { save } = saveService.loadWithResult({ repairStorage: !this.isSandboxSession() });
     const appearance = save
       ? parseUnicornAppearance(save.profile.appearance)
@@ -399,6 +411,7 @@ export class RaceScene extends Phaser.Scene {
           result.wonCup,
           () => void this.returnFromCupVictory(),
           result.ticketIssuedNow,
+          earningsLabel(result.summary.shimmersEarned, result.summary.firstWin),
         );
       } else {
         playRaceFinishBurst(this);
@@ -1192,10 +1205,7 @@ export class RaceScene extends Phaser.Scene {
         ? [RACE_SAVE_FAILURE_MESSAGES[this.raceSaveFailure]]
         : reward
           ? [
-              `✨ +${reward.participationSparkles} Rainbow Sparkles for finishing`,
-              ...(reward.podiumBonusSparkles > 0
-                ? [`🏆 +${reward.podiumBonusSparkles} Rainbow Sparkles for a podium finish`]
-                : []),
+              earningsLabel(reward.shimmersEarned, reward.firstWin),
               ...reward.newRewardItemIds.map((itemId) => `New: ${itemRegistry.get(itemId).name}`),
               ...(reward.rainbowCupRewardItemId
                 ? ['🏆 Valley Racing Pennant earned for your Cottage!']

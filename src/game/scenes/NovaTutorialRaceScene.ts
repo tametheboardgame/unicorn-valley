@@ -1,3 +1,4 @@
+import { earningsLabel } from '../racing/RaceEarnings';
 import Phaser from 'phaser';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
@@ -740,7 +741,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       .text(
         GAME_WIDTH / 2,
         GAME_HEIGHT / 2 + 28,
-        `✨ +${reward?.participationSparkles ?? 0} Rainbow Sparkles for finishing${reward?.podiumBonusSparkles ? ` • +${reward.podiumBonusSparkles} podium bonus` : ''}`,
+        reward ? earningsLabel(reward.shimmersEarned, reward.firstWin) : '',
         {
           color: '#735b80',
           fontFamily: 'system-ui, sans-serif',

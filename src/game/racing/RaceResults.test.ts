@@ -46,9 +46,9 @@ describe('Rainbow Run race results', () => {
     const record = result.save.activities.racesById[RACE_ID];
 
     expect(result.summary.isPersonalBest).toBe(true);
-    expect(result.summary.participationSparkles).toBe(2);
+    expect(result.summary.participationSparkles).toBe(3);
     expect(result.summary.podiumBonusSparkles).toBe(0);
-    expect(result.save.inventory.itemQuantities[RAINBOW_RUN_SPARKLE_ITEM_ID]).toBe(2);
+    expect(result.save.inventory.itemQuantities[RAINBOW_RUN_SPARKLE_ITEM_ID]).toBe(3);
     expect(result.save.inventory.itemQuantities[RAINBOW_RUN_FINISHER_RIBBON_ITEM_ID]).toBe(1);
     expect(result.save.inventory.itemQuantities[RAINBOW_RUN_PODIUM_ROSETTE_ITEM_ID] ?? 0).toBe(0);
     expect(record).toEqual({
@@ -64,7 +64,7 @@ describe('Rainbow Run race results', () => {
     const record = result.save.activities.racesById[RACE_ID];
 
     expect(result.summary.podiumBonusSparkles).toBe(2);
-    expect(result.save.inventory.itemQuantities[RAINBOW_RUN_SPARKLE_ITEM_ID]).toBe(4);
+    expect(result.save.inventory.itemQuantities[RAINBOW_RUN_SPARKLE_ITEM_ID]).toBe(5);
     expect(result.save.inventory.itemQuantities[RAINBOW_RUN_FINISHER_RIBBON_ITEM_ID]).toBe(1);
     expect(result.save.inventory.itemQuantities[RAINBOW_RUN_PODIUM_ROSETTE_ITEM_ID]).toBe(1);
     expect(record.ribbonIds).toEqual([
@@ -78,10 +78,12 @@ describe('Rainbow Run race results', () => {
     const second = apply(1, 10_300, first.save);
     const record = second.save.activities.racesById[RACE_ID];
 
+    expect(first.summary.shimmersEarned).toBe(12);
+    expect(second.summary.shimmersEarned).toBe(8);
     expect(second.summary.isPersonalBest).toBe(false);
     expect(second.summary.newRibbonIds).toHaveLength(0);
     expect(second.summary.newRewardItemIds).toHaveLength(0);
-    expect(second.save.inventory.itemQuantities[RAINBOW_RUN_SPARKLE_ITEM_ID]).toBe(8);
+    expect(second.save.inventory.itemQuantities[RAINBOW_RUN_SPARKLE_ITEM_ID]).toBe(20);
     expect(second.save.inventory.itemQuantities[RAINBOW_RUN_FINISHER_RIBBON_ITEM_ID]).toBe(1);
     expect(second.save.inventory.itemQuantities[RAINBOW_RUN_PODIUM_ROSETTE_ITEM_ID]).toBe(1);
     expect(record.bestTimeMs).toBe(9_800);
