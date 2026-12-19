@@ -52,7 +52,7 @@ EF1 is technically qualified and released in [#407](https://github.com/tamethebo
 - [x] **[EF2.4 · Shell Cove](EF2.4-SHELL-COVE.md).** Approved 19 December 2026 on #414. Eleanor’s Sunrise Spiral appears on the shore and in both Bag views. Collection behaviour is unchanged.
 - [x] **[EF2.5 · Shimmer icon](EF2.5-SHIMMERS.md).** Approved 19 December 2026 on #415. Eleanor’s coin appears on the HUD and shop prices. Her pouch sits beside the Shimmer balance in the Bag. Ticket counts remain separate.
 - [x] **[EF2.6 · Grand Finale](EF2.6-GRAND-FINALE.md).** Approved 19 December 2026 on #416. Each Adventure podium pays 30, 15 or 8 Shimmers once. Save retries preserve the balance.
-- [ ] **EF2.7 · Race earnings.** Model all events against the cost of a typical shop purchase. Separate first wins, repeats, other finishes and pickups. Decide participation amounts from playtesting. Check replays, restarts and saved wins for duplicate bonuses.
+- [ ] **[EF2.7 · Race earnings](EF2.7-RACE-EARNINGS.md).** Playtest 12 / 8 / 5 / 3 Shimmers on #417 across the 16 Cup events. Check replays, restarts and saved wins for duplicate bonuses.
 - [ ] **EF2.8 · Wearable Bag.** Show the existing Bag on the moving unicorn in both directions. Check layering and inventory access. Keep decoration for EF3.3.
 
 **Block review.** Compare the three designs with Eleanor’s references before final art approval. Test an existing save through customisation, a race, purchase and reload. Record the agreed reward schedule for EF3.4.
