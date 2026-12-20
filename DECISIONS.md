@@ -352,3 +352,25 @@ The approved scope and unlock rules remain unchanged. The 30 November racing-pri
 Accepted direction, 10 December 2026. David approved *The Valley Lights* as the main story for this section of Unicorn Valley. Finish and polish the existing Valley and its planned close-out, including the companion, area and subarea work, Championship Village interiors, Starlight Arcade, the released mini-games and Story House checks. Deliver Candyland as the last playable destination in this section, then qualify and sign off the entire section together. Candyland has its own Sunbeam gate quest, theme-park design and product acceptance, with exact attractions and unlock timing agreed in its design package.
 
 This changes the Candyland deferral in UV-D031 and UV-D032. The Glade's Old Garden Gate beyond the existing world, the ferry destinations and additional train destinations belong to later sections, after this section is signed off. Other deferred projects remain in their existing backlog. The [work-package sequence](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) preserves WP19I technical qualification, WP18H physical-tablet replay and David's explicit WP17 section sign-off.
+
+## UV-D034 - Everhorn game and world naming
+
+Accepted 19 December 2026 by David. This records the naming decision and rollout plan, not a shipped rename.
+
+| Layer | Approved name |
+| --- | --- |
+| Game title | Everhorn |
+| World | Everhorn |
+| Starting region | Unicorn Valley |
+| Future region | TBD |
+| Space within Unicorn Valley | Candylane |
+
+**Candylane** is a space inside Unicorn Valley, not a separate region. Use Candylane in new player-facing work for the destination previously called Candyland in planning (UV-D033). The spelling and placement change does not alter the park's scope, unlock, delivery order or acceptance gates. The existing Valley places, Cups and Valley Grand Final keep their local identity.
+
+### Rollout plan
+
+1. Inventory what the player sees: title and logo, browser and install metadata, onboarding, map and Wonderbook, signs, and public project copy. Use **Everhorn** for the game or whole world, **Unicorn Valley** for the starting region, and **Candylane** for the space within it. Do not do a global find-and-replace or name an unapproved future region.
+2. Apply player-facing changes in a separate branding pass. Keep the existing repository name, deployed URL, scene and content IDs, and save keys/origin unchanged unless a separate migration is approved. Preserve existing saves, progress and deep links.
+3. Preview the wording and geography on desktop and tablet. Check that a new adventure and an existing save both work, the map distinguishes world from starting region, and local Valley names still read correctly. Coordinate any release with the existing work packages and use normal checks.
+
+This decision authorises recording the plan. It does not rename the repository, change the live game, or begin expansion work.
