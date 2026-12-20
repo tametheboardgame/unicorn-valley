@@ -1,3 +1,5 @@
+import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
+import { applyRaceResultToSave } from '../racing/RaceResults';
 import { describe, expect, it } from 'vitest';
 import {
   CRYSTAL_GROTTO_GLOWING_FLAG,
@@ -114,6 +116,38 @@ describe('An adventure across unicorn services', () => {
     expect(bagWardrobe(restored).equipped).toBe('crown');
     expect(restored.profile.appearance.hornWork).toBe('234');
     expect(restored.inventory).toEqual(after.inventory);
+  });
+
+  it('carries a returning unicorn through a haircut, Sunrise Sprint, purchase and reload', () => {
+    const { store, reload } = adventure(2);
+    const returning = reload();
+    expect(saveUnicornTreatment(store, returning, salon)).toHaveProperty('save');
+    expect(getShimmerBalanceFromSave(reload())).toBe(0);
+
+    const finish = {
+      raceId: SUNRISE_SPRINT_RACE_ID,
+      finishTimeMs: 25100,
+      place: 1,
+      participantCount: 4,
+    };
+    store.save(applyRaceResultToSave(reload(), finish).save);
+    expect(getShimmerBalanceFromSave(reload())).toBe(12);
+    const bow = 'item:starlight-bow';
+    expect(new ShopService(store).purchase(bow).type).toBe('purchased');
+    expect(saveBagProfile(store, 'Dawn', bow, () => true, returning.createdAt)).toHaveProperty(
+      'name',
+    );
+    const after = reload();
+    expect(getShimmerBalanceFromSave(after)).toBe(10);
+    expect(after.profile.appearance).toMatchObject({
+      bodyColour: 'mint',
+      marking: 'moon',
+      markingColour: '#000000',
+      maneColour: '#000000',
+      shopAccessoryItemId: bow,
+    });
+    expect(after.activities.racesById[SUNRISE_SPRINT_RACE_ID].bestTimeMs).toBe(finish.finishTimeMs);
+    expect(applyRaceResultToSave(after, finish).summary.shimmersEarned).toBe(8);
   });
 
   it('does not change an adventure when its save becomes unreadable during a preview', () => {

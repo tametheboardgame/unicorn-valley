@@ -1,7 +1,7 @@
 ---
 id: EF2.2E
 title: Integrated unicorn customisation acceptance
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [EF2.2C, EF2.2D]
 parallel_safe: true
@@ -27,13 +27,13 @@ test_impact_scope: New Game and Continue, save protection, both shops, Bag, race
 
 - 65 local Vitest checks across ten files passed. Biome formatting and lint passed for all twelve touched code and test files. The integrated test uses one adventure across creation, a real shop purchase, Bag rename, salon, workshop and reloading. It seeds completed quest and door progress. The Crystal Grotto story tests separately play the notes and check completion. Other tests cover old discovery records, cancellation, stale previews, repeated purchases, insufficient funds and storage failures.
 - [Run 50359483529](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50359483529) on the approved D revision passed static, unit, build, whole-game smoke, cross-browser and five Chromium groups. Chromium 3 failed at the final salon assertion. The test was waiting for the full maker to reopen for a named player. It now requires the returning title screen, the absence of the maker, the saved hair and the exact remaining balance. Keep the normal timeout and full suite.
-- Earlier desktop checks and previews are recorded in C and D. Physical tablet replay remains unverified. The final revision still needs full GitHub qualification and a current main check.
+- Earlier desktop checks and previews are recorded in C and D. Physical tablet replay remains unverified. The final PR subsequently qualified. See the release record below.
 
 ## Roadmap ownership
 
 [CI run 50474268903](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50474268903) stopped at the ownership check because [the artwork draft](https://github.com/tametheboardgame/unicorn-valley/pull/411) also edits the shared Eleanor roadmap. Leave that file to #411. The World state and this record track #412. The repository ownership checks passed locally against the other five open PRs after removing the shared edit.
 
-When reconciling the roadmap, mark EF2.1 and EF2.2 A/B as shipped in #409, and C/D as approved in #412. Keep E open until qualification and release are verified. Preserve Eleanor’s artwork references, the hair-only salon and the existing treatment prices.
+EF2.1 and EF2.2 A/B shipped in #409, C through E in #412. Preserve Eleanor’s artwork references, the hair-only salon and the existing treatment prices.
 
 ## Release checks
 
@@ -41,3 +41,5 @@ When reconciling the roadmap, mark EF2.1 and EF2.2 A/B as shipped in #409, and C
 2. In both tablet orientations use the Bag to rename, preview, cancel and restore an owned item. Check the name and appearance in a race. Confirm the Bag editor is unavailable during activities.
 3. Visit Rosie and cancel, then pay once for a change. In the grotto check the locked clue, three notes, door conversation and re-entry via the Brook. Revisit the workshop after reloading and check that a changed design costs exactly 5 Shimmers. Check keyboard and touch controls.
 4. Require a green Merge Gate for the current commit, fresh main and the required preview smoke. Confirm owner release authority before merging. Verify main deployment and post-merge smoke afterwards. The next design package is EF2.3, Moonflower Glade.
+
+[EF2 release record](EF2-ACCEPTANCE.md#release-evidence) · Merged and deployed. Physical tablet replay remains separate.

@@ -1,7 +1,7 @@
 ---
 id: EF2.6
 title: Grand Finale podium prizes
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [EF2.5]
 parallel_safe: true
@@ -23,4 +23,6 @@ Each completed full Adventure race can pay once. Fourth place and practice pay n
 
 Use /?diagnostics=1&visit=finale&place=1 on the branch preview. Substitute 2, 3 or 4 for other finishes. These links use an in-memory save and a staged finish. Check the first-place celebration, then Continue, and compare the prize with the wallet. Race again starts a fresh race. Reload resets the preview.
 
-38 focused tests passed locally across GrandFinalProgression, SaveService and formatShimmers. They include persisted balance checks, duplicate submissions and fresh replays for each finish. David approved #416 at 14794474 on 19 December 2026. The deployed previews showed the correct prizes for all three podium positions. The 38 tests passed again at final review. Require full CI, Merge Gate and immutable smoke before merging, then verify production.
+38 focused tests passed locally across GrandFinalProgression, SaveService and formatShimmers. They include persisted balance checks, duplicate submissions and fresh replays for each finish. David approved #416 at 14794474 on 19 December 2026. The deployed previews showed the correct prizes for all three podium positions. The 38 tests passed again at final review.
+
+[EF2 release record](EF2-ACCEPTANCE.md#release-evidence) · Merged and deployed. Physical tablet replay remains separate.

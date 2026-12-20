@@ -1,14 +1,14 @@
 # Operating Roadmap
 
-## Eleanor’s playtest feedback · 15 December 2026
+## Eleanor’s playtest feedback · 20 December 2026
 
-[Delivery checklist EF1.1 to EF3.4](docs/work-packages/ELEANOR-FEEDBACK.md) from [#393](https://github.com/tametheboardgame/unicorn-valley/issues/393) is the immediate sequence within the existing Valley. EF1 qualified and shipped in #407; [EF2.1 / EF2.2 Unicorn customisation services](docs/work-packages/EF2.1-BLACK-COAT.md) is next: custom-only colours, permanent markings, The Mane Attraction in Rainbow Meadow above the Sunbeam Village sign, the Crystal Grotto Hornsmith unlocked by the existing crystal song, Bag accessories and eventual removal of My Unicorn. EF2.3–EF3.4 retain their numbering. The camera defect and final content/presentation review are now explicit prerequisites for the section exit gates below.
+[Delivery checklist](docs/work-packages/ELEANOR-FEEDBACK.md) from [#393](https://github.com/tametheboardgame/unicorn-valley/issues/393) governs the next steps within Unicorn Valley.
 
-1. EF1.1–EF1.7 have shipped, with physical-tablet replay outstanding. Prioritise the new [EF1.8 exploration camera repair](docs/work-packages/EF1.8-EXPLORATION-CAMERA.md) as a bounded defect before further broad World changes; retain the active EF2 draft and coordinate shared files.
-2. Complete custom-only creator, permanent markings and in-world customisation; refresh moonflowers, shells and the Shimmer icon, rebalance race payouts and equip the Bag.
-3. Rework Arcade layouts before artwork, then introduce wildlife and the rescue quest, Bag customisation and shop selling with wider economy balancing.
+1. EF1 including the camera repair shipped. Physical-tablet replay remains open.
+2. [EF2](docs/work-packages/EF2-ACCEPTANCE.md) shipped through #419, including customisation, Eleanor’s artwork, race earnings and the summoned Bag.
+3. [EF3.1](docs/work-packages/EF3.1-ARCADE-PLAN.md) starts with the Arcade audit and one playable redesign for review. Follow with wildlife and rescue (EF3.2), then selling and the economy (EF3.4). Bag decoration (EF3.3) was retired.
 4. Finish the existing Valley under the [expanded WP07–WP08 programme](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence): every released mini-game, Windmill Lookout, the three Sunbeam homes, a full Whispering Woods graphics pass, targeted Crystal Brook and other area art, all quests and a final Bag usability/graphics check.
-5. Complete Candyland. After all places, quests and routes are settled, complete the full Map redesign and Wonderbook cross-check (WP09M), then proceed to WP19I, WP18H and WP17. No premature section sign-off.
+5. Complete Candylane (formerly Candyland, UV-D034). After all places, quests and routes are settled, complete the full Map redesign and Wonderbook cross-check (WP09M), then proceed to WP19I, WP18H and WP17. No premature section sign-off.
 
 ## Future player-owned businesses
 

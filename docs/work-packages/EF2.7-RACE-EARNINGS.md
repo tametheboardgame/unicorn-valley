@@ -1,7 +1,7 @@
 ---
 id: EF2.7
 title: Race earnings
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [EF2.6]
 parallel_safe: true
@@ -25,4 +25,6 @@ Existing wins use saved Cup scores, the Nova win flag or best trail score. A fin
 
 On the preview host open /?diagnostics=1&scene=race&visit=earnings&place=1 for an accelerated Sunrise Sprint finish. Use won=1 to simulate a recorded win or set place to 2, 3 or 4. Race Again starts a full run. Reload resets the temporary save.
 
-69 local tests passed across RaceResults, RainbowCupPoints, GrandFinalProgression, SaveService and formatShimmers. David approved the preview on 19 December 2026. Review covered the payout and save paths, replay flags, trail rankings and temporary preview isolation. The draft browser job reached its 25-minute limit after 56 passes. Full qualification runs the sharded suite and cross-browser checks. EF2.8 covers the wearable Bag.
+69 local tests passed across RaceResults, RainbowCupPoints, GrandFinalProgression, SaveService and formatShimmers. David approved the preview on 19 December 2026. Review covered the payout and save paths, replay flags, trail rankings and temporary preview isolation. The draft browser job reached its 25-minute limit after 56 passes. Full qualification runs the sharded suite and cross-browser checks. EF2.8 covers the summoned Bag.
+
+[EF2 release record](EF2-ACCEPTANCE.md#release-evidence) · Merged and deployed. Physical tablet replay remains separate.

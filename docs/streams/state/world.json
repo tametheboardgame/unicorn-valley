@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "EF2.8",
-  "workPackagePath": "docs/work-packages/EF2.8-SUMMONED-BAG.md",
-  "branch": "agent/world-ef2-8-bag",
-  "prNumber": 419,
-  "baseMainSha": "514a695e4876b77949308dbdf0c4160af72d5dc5",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-20",
-  "note": "EF2.8 approved on #419. Full CI, merge and production smoke pending. EF3.3 Bag decoration retired."
+  "note": "EF2 released through #419 at 582d77c4. Main CI and deployment smoke passed. EF3.1 starts with an Arcade audit and a Just Games playtest."
 }
