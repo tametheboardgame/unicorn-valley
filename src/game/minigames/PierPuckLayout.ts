@@ -10,15 +10,22 @@ export interface PuckSurface {
 
 /** Keep one unmodified physics table. Only the camera-facing artwork and input mapping scale. */
 export function pierPuckLayout(viewWidth: number, viewHeight: number) {
-  const unit = 1280 / Math.max(viewWidth, viewHeight);
-  const width = Math.round(viewWidth * unit);
-  const height = Math.round(viewHeight * unit);
+  // Use the same pixel budget as the 16:9 game even when the tablet is nearly square.
+  const unit = Math.min(
+    1280 / Math.max(viewWidth, viewHeight),
+    Math.sqrt((1280 * 720) / (viewWidth * viewHeight)),
+  );
+  const width = Math.floor(viewWidth * unit);
+  const height = Math.floor(viewHeight * unit);
   const tall = height > width * 1.03;
   const compact = height < 660;
-  const touch = Math.max(56, Math.ceil(44 * unit));
-  const header = tall ? Math.max(207, touch * 2 + 48) : Math.max(84, touch + 26);
-  const footer = tall ? Math.max(185, touch + 105) : Math.max(92, touch + 22);
-  const gap = tall ? 32 : compact ? 19 : 26;
+  const ratio = Math.max(width, height) / 1280;
+  const touch = Math.max(Math.round(56 * ratio), Math.ceil(44 * unit));
+  const header = tall
+    ? Math.max(207 * ratio, touch * 2 + 48)
+    : Math.max(84 * ratio, touch + 26 * ratio);
+  const footer = tall ? Math.max(185 * ratio, touch + 105) : Math.max(92 * ratio, touch + 22);
+  const gap = (tall ? 32 : compact ? 19 : 26) * ratio;
   const scale = Math.min(
     (width - 2 * gap) / PIER_PUCK_TABLE.width,
     (height - header - footer - 2 * gap) / PIER_PUCK_TABLE.height,
@@ -37,7 +44,7 @@ export function pierPuckLayout(viewWidth: number, viewHeight: number) {
   const pad = padHeight
     ? { x: gap, y: rink.y + rinkHeight + 69, width: width - 2 * gap, height: padHeight }
     : null;
-  return { width, height, scale, rink, pad, header, footer, tall, touch, unit };
+  return { width, height, scale, rink, pad, header, footer, tall, touch, unit, ratio };
 }
 
 export type PierPuckLayout = ReturnType<typeof pierPuckLayout>;

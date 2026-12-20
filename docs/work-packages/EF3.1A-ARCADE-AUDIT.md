@@ -63,3 +63,13 @@ The first build exceeded the 32 KiB compressed lazy chunk limit. Grouping the ta
 ## Checks and remaining work
 
 The layout tests cover eight viewport sizes and off-pad limits. Browser coverage includes the paid receipt, keyboard and drag, two catalogue returns, portrait input, rotation and sandbox persistence. Review the actual preview on a physical tablet before broad rollout. Full release qualification, merge and production publication remain separate.
+
+### Preview evidence, 20 December 2026
+
+- [Draft #421](https://github.com/tametheboardgame/unicorn-valley/pull/421) is independent of the [EF2 review](https://github.com/tametheboardgame/unicorn-valley/pull/420). The first hosted build at `e097c2b3` opened straight into free practice. A browser touch test used the lower pad, rotated, resumed and returned to Games with no local storage changes or page errors.
+- The first preview drew 1,228,800 pixels at 4:3. On a software-rendered browser the 95th percentile frame interval reached 50 ms in each orientation. The revised layout keeps the full-size rink and renders 1,108 × 831 pixels or its transpose. The backing surface never exceeds the original 1,280 × 720 pixel budget.
+- For the repeat comparison, run the two production builds in the same headless Chromium with SwiftShader. Start free practice, press Space and sample six seconds of animation frames. Test main first in landscape, then the preview first in portrait. Both builds measured a 33.4 ms 95th percentile in each orientation, with median intervals of 33.2–33.3 ms. These short samples help detect regressions on this runner. They do not predict a physical tablet’s frame rate.
+- The revised preview passed 1,155 unit tests across 204 files, TypeScript, build, static smoke, performance budgets and architecture checks. An additional local touch run reached the results, rotated into a phone layout, retried, exited and reopened. The canvas returned to 1,280 × 720 and practice created no save.
+- All five targeted Chromium cases passed locally across the initial run and the paid-match rerun. During earlier failures with the test clock paused, the tap changed the button label but the first serve never appeared in the sampled frames. The revised paid-match test waits for the visible serve on the running game clock. It checks all four key directions, touch drag, pause, the same receipt on re-entry, the exact 0–3 result, settlement and return.
+
+For the tablet playtest, try a direct shot in landscape and a bank shot in portrait. Check whether the pad makes the puck easier to see. Rotate mid-rally, resume and check whether the star stays under your control. These are the decisions needed before repeating this layout in Tidepool Billiards.

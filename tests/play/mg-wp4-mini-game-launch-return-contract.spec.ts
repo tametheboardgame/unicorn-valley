@@ -185,7 +185,12 @@ test.describe('Pier Puck on a rotating tablet', () => {
     await assertJustGamesLaunchReturnContract(page, game, async () => {
       await page.setViewportSize({ width: 768, height: 1024 });
       await expect.poll(async () => (await piece('pad'))?.interactive).toBe(true);
-      await expect(canvas).toHaveAttribute('height', '1280');
+      const pixels = await canvas.evaluate((el: HTMLCanvasElement) => ({
+        width: el.width,
+        height: el.height,
+      }));
+      expect(pixels.width / pixels.height).toBeCloseTo(3 / 4, 2);
+      expect(pixels.width * pixels.height).toBeLessThanOrEqual(1280 * 720);
       const drag = await piece('pad');
       const action = await piece('action');
       const bounds = await canvas.boundingBox();
@@ -194,13 +199,15 @@ test.describe('Pier Puck on a rotating tablet', () => {
       expect(drag.boundsY + drag.boundsHeight).toBeLessThan(action.boundsY);
       const tap = (x: number, y: number) =>
         page.touchscreen.tap(
-          bounds.x + (x * bounds.width) / 960,
-          bounds.y + (y * bounds.height) / 1280,
+          bounds.x + (x * bounds.width) / pixels.width,
+          bounds.y + (y * bounds.height) / pixels.height,
         );
       await tap(action.x, action.y);
       await expect.poll(async () => (await piece('action-label'))?.text).toBe('Pause');
       await tap(drag.x + drag.boundsWidth * 0.32, drag.y);
-      await expect.poll(async () => (await piece('player'))?.x).toBeGreaterThan(700);
+      await expect
+        .poll(async () => (await piece('player'))?.x)
+        .toBeGreaterThan(pixels.width * 0.73);
       await page.setViewportSize({ width: 1024, height: 768 });
       await expect.poll(async () => (await piece('serve'))?.text).toBe('Paused');
       expect(await piece('pad')).toBeUndefined();

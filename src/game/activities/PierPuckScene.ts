@@ -294,14 +294,18 @@ export class PierPuckScene extends Phaser.Scene {
     };
     this.playerScore = score(true);
     this.keeperScore = score(false);
-    const backWidth = Math.min(w * 0.235, Math.max(170, 115 * unit));
+    const backWidth = Math.min(w * 0.18, Math.max(170 * this.layout.ratio, 115 * unit));
     this.button(
       'pier-puck-back',
       backWidth / 2 + 18,
       tall ? header * 0.3 : header / 2,
       backWidth,
       touch,
-      w < 750 || unit > 1.7 ? 'Back' : this.cabinet.isPaid ? 'Back to Arcade' : 'Back to Games',
+      w < 750 || unit / this.layout.ratio > 1.7
+        ? 'Back'
+        : this.cabinet.isPaid
+          ? 'Back to Arcade'
+          : 'Back to Games',
       false,
       () => this.leave(),
     );
@@ -372,12 +376,12 @@ export class PierPuckScene extends Phaser.Scene {
   }
 
   private scorePosition(player: boolean) {
-    const { width: w, header, tall } = this.layout;
+    const { width: w, header, tall, ratio } = this.layout;
     return {
       x: w * (0.5 + (player ? -1 : 1) * (tall ? 0.225 : 0.207)),
       y: header * (tall ? 0.76 : 0.5),
-      width: tall ? Math.min(w * 0.41, 310) : 204,
-      height: tall ? Math.min(84, header * 0.37) : 60,
+      width: tall ? Math.min(w * 0.41, 310) : 204 * ratio,
+      height: tall ? Math.min(84, header * 0.37) : 60 * ratio,
     };
   }
 

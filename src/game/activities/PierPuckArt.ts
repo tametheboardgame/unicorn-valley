@@ -402,13 +402,15 @@ export function paintPier(c: Brush, layout: PierPuckLayout) {
   }
   c.save();
   c.translate(w / 2, tall ? header * 0.3 : header / 2);
-  const size = Math.min(tall ? 65 : 48, tall ? (w - 250 * layout.unit) * 0.17 : 48);
+  const size = Math.min(tall ? 65 : 48, tall ? (w - 250 * layout.unit) * 0.17 : 48 * layout.ratio);
   c.font = `italic 1000 ${Math.max(size, 23)}px ${UI_DESIGN_TOKENS.typography.family}`;
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   c.lineJoin = 'round';
   const word = 'PIER PUCK';
-  const maxWidth = tall ? Math.max(82, Math.min(w - 380, w - 275 * layout.unit)) : 270;
+  const maxWidth = tall
+    ? Math.max(82, Math.min(w - 380, w - 275 * layout.unit))
+    : 270 * layout.ratio;
   c.lineWidth = 9;
   c.strokeStyle = '#1a133c';
   c.strokeText(word, 0, 2, maxWidth);
@@ -419,6 +421,6 @@ export function paintPier(c: Brush, layout: PierPuckLayout) {
   c.fillText(word, 0, -1, maxWidth);
   const edge = Math.min(c.measureText(word).width, maxWidth) / 2;
   if (!tall || (w > 750 && w - maxWidth > 315 * layout.unit))
-    for (const s of [-1, 1]) star(c, s * (edge + 17), 0, 10, gold);
+    for (const s of [-1, 1]) star(c, s * (edge + 17 * layout.ratio), 0, 10 * layout.ratio, gold);
   c.restore();
 }

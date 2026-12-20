@@ -436,7 +436,6 @@ test.describe('Starlight Arcade touch play', () => {
     });
     const readSave = () =>
       page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
-    await page.clock.install();
     await page.goto('/?diagnostics=1');
     await enterArcadeFromBeach(page);
     await movePlayer(page, arcade, 1620, 1155);
@@ -476,17 +475,17 @@ test.describe('Starlight Arcade touch play', () => {
       if (!target) throw new Error(`Missing ${name}`);
       await tap(target.x, target.y);
     };
-    // Advance the match a few frames per input so the keeper cannot finish
-    // the live match while the test runner is inspecting the controls.
-    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
-    // Flush the clock jump through Phaser's ten-frame history before starting
-    // the round. The four 64 ms input windows then run on consecutive frames.
-    await page.clock.runFor(12 * 16);
+    // The tap changes the label immediately. Wait for the first serve from the game loop.
+    // The game and the browser need to advance together during each key press.
     await button('action');
-    await page.clock.runFor(48);
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text)
       .toBe('Pause');
+    await expect
+      .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text, {
+        intervals: [16, 32],
+      })
+      .toBe('Puck incoming!');
     const paid = await readSave();
     expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
     expect(paid.activities.starlightArcade.rounds['pier-puck']).toEqual({ id: 1, settled: false });
@@ -500,13 +499,15 @@ test.describe('Starlight Arcade touch play', () => {
       const before = (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? 0;
       await page.keyboard.down(key);
       try {
-        await page.clock.runFor(64);
         await expect
-          .poll(async () => {
-            const position =
-              (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
-            return (position - before) * direction;
-          })
+          .poll(
+            async () => {
+              const position =
+                (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
+              return (position - before) * direction;
+            },
+            { message: `Mallet movement for ${key}`, intervals: [16, 32] },
+          )
           .toBeGreaterThan(10);
       } finally {
         await page.keyboard.up(key);
@@ -523,7 +524,6 @@ test.describe('Starlight Arcade touch play', () => {
         type: 'touchMove',
         touchPoints: [onTable(570, 238)],
       });
-      await page.clock.runFor(340);
       await expect
         .poll(async () => (await visibleObject(page, game, 'pier-puck-player'))?.x)
         .toBeGreaterThan(surface.boundsX + (surface.boundsWidth * 520) / 720);
@@ -532,11 +532,9 @@ test.describe('Starlight Arcade touch play', () => {
       await touch.detach();
     }
     await button('action');
-    await page.clock.runFor(48);
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text)
       .toBe('Paused');
-    await page.clock.resume();
     await button('back');
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
     await tapArcadePoint(page, PIER_PUCK_CABINET.display);

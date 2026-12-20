@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "just-games",
-  "status": "unclaimed",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-10-12",
-  "note": "Initial integrated stream record; draft work remains in its own PR until the stream claims this record."
+  "status": "waiting_human",
+  "workPackage": "EF3.1A",
+  "workPackagePath": "docs/work-packages/EF3.1A-ARCADE-AUDIT.md",
+  "branch": "agent/mg-ef3-1-pier-puck",
+  "prNumber": 421,
+  "baseMainSha": "4253050491226fa2f2e716a3f0c7eab5f7ef47a0",
+  "updatedOn": "2026-12-20",
+  "note": "Arcade audit and Pier Puck preview on #421. Awaiting tablet playtest and layout review before extending the changes to more cabinets."
 }

@@ -15,6 +15,7 @@ describe('Pier Puck play area', () => {
   ])('keeps the rink, controls and pointer aligned at %i by %i', (width, height) => {
     const view = pierPuckLayout(width, height);
     const { rink, pad, unit } = view;
+    expect(view.width * view.height).toBeLessThanOrEqual(1280 * 720);
     expect(rink.width / rink.height).toBeCloseTo(PIER_PUCK_TABLE.width / PIER_PUCK_TABLE.height, 6);
     expect(rink.x).toBeGreaterThanOrEqual(14 * view.scale);
     expect(rink.y).toBeGreaterThanOrEqual(view.header + 14 * view.scale);
