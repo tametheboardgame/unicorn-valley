@@ -32,7 +32,7 @@ test('Settings sections keep their controls and Done inside the panel without sc
     ['sound', ['muted', 'master-volume']],
     ['music', ['music', 'music-volume']],
     ['effects', ['ambience', 'ambience-volume', 'sfx', 'sfx-volume']],
-    ['accessibility', ['reduced-motion', 'high-visibility']],
+    ['accessibility', ['reduced-motion', 'high-visibility', 'bag-animation']],
     ['world', ['fullscreen', 'time-of-day', 'weather']],
   ] as const;
 

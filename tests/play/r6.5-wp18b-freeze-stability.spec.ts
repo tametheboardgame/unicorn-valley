@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { waitForNamedObject } from '../support/browserDiagnostics';
 
 interface DiagnosticObjectSnapshot {
   name: string;
@@ -263,8 +264,18 @@ async function returnToNookExitRange(page: Page): Promise<void> {
 }
 
 async function openAndCloseBag(page: Page, returnScene: string): Promise<void> {
+  // A preceding interaction (e.g. shop close) suppresses click-through for 160 ms.
+  await page.waitForTimeout(180);
   await clickNamedObject(page, returnScene, 'exploration-shell-bag-button');
-  await waitForScene(page, 'InventoryScene');
+  // The scene starts before the summoned Bag has finished opening.
+  await waitForNamedObject(page, 'InventoryScene', 'bag-close-button');
+  // Phaser queues newly created hit targets until its next input pre-update.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }),
+  );
   await clickNamedObject(page, 'InventoryScene', 'bag-close-button');
   await waitForScene(page, returnScene);
 }
@@ -319,7 +330,22 @@ test.describe
 
       for (let cycle = 0; cycle < 10; cycle += 1) {
         await openAndCloseBag(page, 'StarlightBeachScene');
-        const current = await snapshot(page);
+        // Resident, content and ambient hit zones are rebuilt in separate updates.
+        // Sample the full scene, never the short-lived gap between registrations.
+        let current!: BrowserDiagnosticSnapshot;
+        await expect
+          .poll(async () => {
+            current = await snapshot(page);
+            const beach = current.scenes.find((s) => s.key === 'StarlightBeachScene');
+            return [
+              'resident:resident:coral',
+              'beach-content:coral-story-table',
+              'ambient:world-interaction:r6-5:beach-moonlit-seat',
+            ].every((id) =>
+              beach?.objects.some((o) => o.name === `interaction-direct-zone:interaction:${id}`),
+            );
+          })
+          .toBe(true);
         expect(current.activeScenes).toContain('StarlightBeachScene');
         expect(current.activeScenes).not.toContain('InventoryScene');
         healthSamples.push(sceneHealth(current, 'StarlightBeachScene'));
@@ -436,10 +462,7 @@ test.describe
         });
 
         await logicalClick(page, await snapshot(page), 640, 660);
-        await clickNamedObject(page, 'VillageInteriorScene', 'exploration-shell-bag-button');
-        await waitForScene(page, 'InventoryScene');
-        await clickNamedObject(page, 'InventoryScene', 'bag-close-button');
-        await waitForScene(page, 'VillageInteriorScene');
+        await openAndCloseBag(page, 'VillageInteriorScene');
 
         const current = await snapshot(page);
         expect(current.activeScenes).toContain('VillageInteriorScene');
