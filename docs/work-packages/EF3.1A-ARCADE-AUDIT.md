@@ -1,7 +1,7 @@
 ---
 id: EF3.1A
 title: Starlight Arcade audit and Pier Puck preview
-status: waiting_human
+status: approved
 autonomy: amber
 depends_on: [EF2.8]
 parallel_safe: true
@@ -15,7 +15,7 @@ test_impact_scope: Pier Puck practice and paid play, table loading, input, resiz
 
 [Play Pier Puck in free practice](https://agent-mg-ef3-1-pier-puck.unicorn-valley.pages.dev/?diagnostics=1&scene=pier-puck) on the branch preview. Try a bank shot with the pink star. In portrait you can also slide on the pad below the rink. Turn the tablet during a match, resume, finish a round and return to Games.
 
-**Review decision** · Does the larger rink feel right, and is the extra control pad useful? The [Eleanor roadmap](ELEANOR-FEEDBACK.md#ef31--arcade-overhaul) calls for review of one representative game before changing the rest. This preview changes only Pier Puck gameplay presentation.
+**Direction approved** on 20 December 2026. David reviewed the Pier Puck pilot and asked for Tidepool Billiards followed by the other machines. The [EF3.1B playtest](EF3.1B-ARCADE.md) now covers the full arcade on the same draft. This audit preserves the original baseline and pilot measurements.
 
 ## Compare the same tablet sizes
 
@@ -48,7 +48,7 @@ The original downstairs canvas is 1024 × 576 or 768 × 432, leaving 25% or 58% 
 13. **Moon Snacks** · Same shell, six snacks. Retest long names including Rainbow Glaze Doughnut and keep each code separate. Retain keyboard input, recovery and the Bag delivery check.
 14. **Starling’s prize counter** · 930 × 576 panel. Four daily choices at 25, 100, 350 and 1,000 tickets. Some prize glyphs appeared as empty boxes on this runner. Check actual tablet fonts and prefer explicit item artwork. Keep stock, ownership and ticket checks intact.
 
-## Proposed sequence after review
+## Sequence agreed at the pilot review
 
 - Start with Billiards. It shares table physics and aiming risks with the pilot. Compare the same layouts and check every pocket and shot strength.
 - Pair Cloud Claw with Pearl Pitch for mechanical animation, then take Pulse, Darts and Maze individually. Treat the three Reels cabinets as one family.
@@ -72,4 +72,4 @@ The layout tests cover eight viewport sizes and off-pad limits. Browser coverage
 - The revised preview passed 1,155 unit tests across 204 files, TypeScript, build, static smoke, performance budgets and architecture checks. An additional local touch run reached the results, rotated into a phone layout, retried, exited and reopened. The canvas returned to 1,280 × 720 and practice created no save.
 - All five targeted Chromium cases passed locally across the initial run and the paid-match rerun. During earlier failures with the test clock paused, the tap changed the button label but the first serve never appeared in the sampled frames. The revised paid-match test waits for the visible serve on the running game clock. It checks all four key directions, touch drag, pause, the same receipt on re-entry, the exact 0–3 result, settlement and return.
 
-For the tablet playtest, try a direct shot in landscape and a bank shot in portrait. Check whether the pad makes the puck easier to see. Rotate mid-rally, resume and check whether the star stays under your control. These are the decisions needed before repeating this layout in Tidepool Billiards.
+For the tablet playtest, try a direct shot in landscape and a bank shot in portrait. Check whether the pad makes the puck easier to see. Rotate mid-rally, resume and check whether the star stays under your control. The follow-up playtest checks the same gestures in Tidepool Billiards.

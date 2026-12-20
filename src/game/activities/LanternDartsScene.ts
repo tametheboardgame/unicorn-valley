@@ -1,4 +1,5 @@
-import Phaser from 'phaser';
+import { type Brush, box, dot, line, star, tau, gradient, halo, night } from './ArcadeArt';
+import type Phaser from 'phaser';
 import type { TablePoint } from '../minigames/ArcadeTablePhysics';
 import {
   LANTERN_DART_BOARD,
@@ -15,7 +16,7 @@ import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallenge
 
 export const LANTERN_DARTS_CONTRACT = arcadeChallengeContract('LanternDartsScene');
 const BOARD = LANTERN_DART_BOARD;
-const METER = { x: 794, angleY: 310, powerY: 420, width: 288 };
+
 const FLIGHT_MS = 375;
 
 export class LanternDartsScene extends ArcadeChallengeScene {
@@ -33,60 +34,119 @@ export class LanternDartsScene extends ArcadeChallengeScene {
       title: 'Lantern Darts',
       instructions:
         'Lock your angle first, then set the force. Tap the buttons or press Space or Enter.',
-      introduction:
-        'Five darts. A bullseye needs both markers near the centre of their green zones.',
+      introduction: 'Five darts. Stop both markers in the green.',
       accent: 0xda9b65,
     });
   }
 
-  protected createBoard(): void {
-    const art = this.add.graphics().setName('lantern-darts-board');
-    art.fillStyle(0x241c38).fillRoundedRect(244, 166, 906, 410, 32);
-    art.fillStyle(0x574368).fillRoundedRect(256, 175, 884, 390, 28);
-    art.fillStyle(0xdfaa77).fillCircle(BOARD.x, BOARD.y + 2, 188);
-    for (const [radius, colour] of [
-      [176, 0x557987],
-      [132, 0x765589],
-      [89, 0xc88891],
-      [BOARD.bull, 0xfbe1a1],
-    ]) {
-      art.fillStyle(colour).fillCircle(BOARD.x, BOARD.y, radius);
-      art.lineStyle(3, 0xffe2ae, 0.75).strokeCircle(BOARD.x, BOARD.y, radius);
+  private get boardLayout() {
+    const { bh, bw, cx, cy, tall, font } = this.view;
+    const strip = tall ? Math.min(238, bh * 0.32) : 0;
+    const width = tall ? bw : Math.min(bw * 0.38, bh * 0.91);
+    const r = Math.min((tall ? bw : bw - width - 45) / 2.36, (bh - strip) / 2.37);
+    const x = tall ? cx : cx - width * 0.52,
+      y = cy - strip / 2 - 11;
+    const meterX = tall ? cx : cx + r * 1.05,
+      mid = tall ? cy + bh / 2 - strip * 0.47 : cy;
+    const meterWidth = tall ? bw * 0.8 : width * 0.82;
+    const gap = tall ? strip * 0.46 : Math.min(bh * 0.34, 132);
+    return { x, y, r, meterX, mid, meterWidth, gap, font };
+  }
+  protected override backdrop(c: Brush) {
+    const { x, y, r, meterX, mid, meterWidth, gap } = this.boardLayout;
+    night(c, this.view, '#963863');
+    c.save();
+    c.translate(x, y);
+    c.scale(r / 176, r / 176);
+    halo(c, 0, 0, 227, '#ff935783');
+    dot(c, 0, 0, 200, '#210e32');
+    dot(c, 0, 0, 195, gradient(c, -195, 390, '#fff4bb', '#ed9c47', '#9d3b46', '#ffd26b'));
+    dot(c, 0, 0, 190, '#481e43');
+    for (let i = 0; i < 48; i++)
+      dot(
+        c,
+        184 * Math.cos((i * tau) / 48),
+        184 * Math.sin((i * tau) / 48),
+        2.8,
+        i % 2 ? '#fff3ba' : '#ff9c93',
+      );
+    for (const [size, a, b] of [
+      [176, '#26526e', '#497b8e'],
+      [137, '#852c68', '#b74477'],
+      [119, '#482462', '#744286'],
+      [80, '#21556d', '#378786'],
+      [61, '#922b5a', '#d34f72'],
+    ] as const) {
+      for (let i = 0; i < 16; i++) {
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.arc(0, 0, size, ((i - 0.5) * tau) / 16, ((i + 0.5) * tau) / 16);
+        c.closePath();
+        c.fillStyle = i % 2 ? a : b;
+        c.fill();
+        c.strokeStyle = '#ffdda77a';
+        c.lineWidth = 1.4;
+        c.stroke();
+      }
     }
-    for (let index = 0; index < 8; index++) {
-      const angle = (index * Math.PI) / 4;
-      art
-        .lineStyle(2, 0xffe4c3, 0.45)
-        .lineBetween(
-          BOARD.x + Math.cos(angle) * BOARD.bull,
-          BOARD.y + Math.sin(angle) * BOARD.bull,
-          BOARD.x + Math.cos(angle) * 176,
-          BOARD.y + Math.sin(angle) * 176,
-        );
+    for (let i = 0; i < 16; i++)
+      star(
+        c,
+        155 * Math.cos((i * tau) / 16),
+        155 * Math.sin((i * tau) / 16),
+        i % 2 ? 7 : 11,
+        '#fff7ba',
+      );
+    dot(c, 0, 0, BOARD.bull, '#ffdd81');
+    dot(c, 0, 0, 21, '#f25159');
+    star(c, 0, 0, 17, '#fff49f', 5);
+    c.restore();
+    for (const side of [-1, 1]) {
+      const my = mid + (side * gap) / 2,
+        ideal = side === -1 ? 0.5 : LANTERN_IDEAL_FORCE;
+      box(
+        c,
+        meterX - meterWidth / 2 - 18,
+        my - gap * 0.46,
+        meterWidth + 36,
+        gap * 0.92,
+        20,
+        '#160e33f2',
+        '#cf80a8',
+        2,
+      );
+      const my2 = my + gap * 0.16;
+      box(
+        c,
+        meterX - meterWidth / 2,
+        my2 - 11,
+        meterWidth,
+        22,
+        11,
+        gradient(c, my2 - 11, 22, '#a84a69', '#562444'),
+      );
+      box(c, meterX + meterWidth * (ideal - 0.565), my2 - 12, meterWidth * 0.13, 24, 5, '#77efaf');
+      const goal = meterX + meterWidth * (ideal - 0.5);
+      line(c, goal, my2 - 10, goal, my2 + 10, '#20655c', 2);
     }
-    art.fillStyle(0xfff0b8).fillCircle(BOARD.x, BOARD.y, 13);
-    art.fillStyle(0x312341).fillRoundedRect(748, 218, 377, 286, 24);
-    this.text(936, 265, '1. Angle', 25);
-    this.text(936, 376, '2. Force', 25);
-    for (const [y, ideal] of [
-      [METER.angleY, 0.5],
-      [METER.powerY, LANTERN_IDEAL_FORCE],
-    ]) {
-      art.fillStyle(0xa47a9e).fillRoundedRect(METER.x, y - 13, METER.width, 26, 11);
-      art
-        .fillStyle(0xa7d8bc)
-        .fillRoundedRect(
-          METER.x + METER.width * (ideal - 0.065),
-          y - 13,
-          METER.width * 0.13,
-          26,
-          4,
-        );
-    }
-    this.text(936, 465, 'Aim for both green zones', 18);
+  }
+  private labels: Phaser.GameObjects.Text[] = [];
+  protected createBoard() {
+    const { x, y, r, mid, gap, meterX, meterWidth, font } = this.boardLayout;
+    this.add.circle(x, y, r, 0, 0).setName('lantern-darts-board');
+    this.labels = ['1. Angle', '2. Force'].map((label, i) =>
+      this.fitLabel(
+        this.text(
+          meterX,
+          mid + (i - 0.5) * gap - gap * 0.19,
+          label,
+          Math.min(gap * 0.29, font * 1.4),
+        ),
+        meterWidth,
+      ),
+    );
     this.marker = this.add.graphics().setDepth(2).setName('lantern-darts-aim-marker');
   }
-
   protected resetGame(): void {
     this.score = 0;
     this.elapsed = 0;
@@ -94,11 +154,11 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     this.flying = null;
     this.angle = null;
     this.force = null;
-    this.paint();
+    this.repaint();
   }
 
   protected startGame(): void {
-    this.beginThrow('Lock the angle when the first marker crosses the green zone.');
+    this.beginThrow('Set the angle in the green zone.');
     this.showTally();
   }
 
@@ -108,7 +168,7 @@ export class LanternDartsScene extends ArcadeChallengeScene {
       this.angle = this.sweepingAngle();
       this.elapsed = 0;
       this.action.label.setText('Throw');
-      this.status.setText('Angle locked. Throw when the force marker reaches the green zone.');
+      this.status.setText('Now stop the force marker in the green.');
       return;
     }
     this.force = this.sweepingForce();
@@ -125,7 +185,7 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     } else {
       this.elapsed += step;
     }
-    this.paint();
+    this.repaint();
   }
 
   private sweepingAngle(): number {
@@ -175,49 +235,55 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     );
   }
 
-  private paint(): void {
-    const art = this.marker.clear();
-    for (const point of this.tosses) {
-      if (scoreLanternDart(point) > 0) this.drawDart(art, point.x, point.y, 1);
+  protected repaint() {
+    const { x, y, r, meterX, mid, meterWidth, gap } = this.boardLayout;
+    const a = this.marker.clear(),
+      s = r / 176;
+    const draw = (target: TablePoint, t: number, latest: boolean) => {
+      const px = x + (target.x - BOARD.x) * s * t,
+        py =
+          y +
+          (target.y - BOARD.y) * s * t +
+          r * 0.96 * (1 - t) -
+          (this.reduced ? 0 : Math.sin(Math.PI * t) * r * 0.34);
+      const q = s * (1.55 - 0.55 * t);
+      if (latest) a.lineStyle(2, 0xfff6ba).strokeCircle(px, py, 10 * s);
+      a.lineStyle(7 * q, 0x32173f).lineBetween(px, py, px + 23 * q, py + 30 * q);
+      a.lineStyle(3 * q, 0xffeca4).lineBetween(px, py, px + 23 * q, py + 30 * q);
+      a.fillStyle(latest ? 0x64ffdb : 0xff87a2)
+        .fillTriangle(px + 11 * q, py + 18 * q, px + 34 * q, py + 23 * q, px + 20 * q, py + 38 * q)
+        .fillCircle(px, py, 4 * q);
+    };
+    for (const [i, point] of this.tosses.entries()) draw(point, 1, i === this.tosses.length - 1);
+    const angle = this.angle ?? this.sweepingAngle();
+    if (this.flying) draw(this.flying.target, this.flying.elapsed / FLIGHT_MS, true);
+    else {
+      const guide = x + (lanternDartLanding(angle, LANTERN_IDEAL_FORCE).x - BOARD.x) * s;
+      a.lineStyle(3, 0xfff7bf)
+        .lineBetween(guide, y - 23 * s, guide, y + 23 * s)
+        .strokeCircle(guide, y, 7 * s);
     }
-    if (this.flying) {
-      const t = Math.min(this.flying.elapsed / FLIGHT_MS, 1);
-      this.drawDart(
-        art,
-        Phaser.Math.Linear(718, this.flying.target.x, t),
-        Phaser.Math.Linear(514, this.flying.target.y, t) - Math.sin(t * Math.PI) * 70,
-        1.6 - 0.6 * t,
-      );
-    } else {
-      const angle = this.angle ?? this.sweepingAngle();
-      const { x } = lanternDartLanding(angle, LANTERN_IDEAL_FORCE);
-      const guideX = Phaser.Math.Clamp(x, BOARD.x - BOARD.radius - 22, BOARD.x + BOARD.radius + 22);
-      art.lineStyle(3, 0xfff2c9, 0.92).lineBetween(guideX, BOARD.y - 24, guideX, BOARD.y + 24);
-      art.fillStyle(0xffd691).fillCircle(guideX, BOARD.y, 5);
-    }
-    const direction = this.angle ?? this.sweepingAngle();
-    const angleX = METER.x + (direction / LANTERN_MAX_ANGLE + 1) * 0.5 * METER.width;
-    art
-      .fillStyle(this.angle === null ? 0xffedbc : 0xa5e3bc)
-      .fillRoundedRect(angleX - 4, METER.angleY - 19, 8, 38, 4);
-    if (this.angle !== null) {
-      const powerX = METER.x + (this.force ?? this.sweepingForce()) * METER.width;
-      art.fillStyle(0xffedbc).fillRoundedRect(powerX - 4, METER.powerY - 19, 8, 38, 4);
-    }
-  }
-
-  private drawDart(art: Phaser.GameObjects.Graphics, x: number, y: number, scale: number): void {
-    art.lineStyle(4 * scale, 0x392e48).lineBetween(x, y, x + 15 * scale, y + 15 * scale);
-    art.fillStyle(0x9ae0d0).fillCircle(x, y, 6 * scale);
-    art
-      .fillStyle(0xffb4c1)
-      .fillTriangle(
-        x + 11 * scale,
-        y + 8 * scale,
-        x + 23 * scale,
-        y + 12 * scale,
-        x + 14 * scale,
-        y + 22 * scale,
-      );
+    this.labels.forEach((label, i) => {
+      const active = (i === 0) === (this.angle === null);
+      label.setColor(active ? '#ffe191' : '#dfbbdf');
+      const yy = mid + (i - 0.5) * gap;
+      if (active)
+        a.lineStyle(3, 0xffda82).strokeRoundedRect(
+          meterX - meterWidth / 2 - 18,
+          yy - gap * 0.46,
+          meterWidth + 36,
+          gap * 0.92,
+          20,
+        );
+      if (i === 1 && this.angle === null) return;
+      const u =
+        i === 0 ? (angle / LANTERN_MAX_ANGLE + 1) * 0.5 : (this.force ?? this.sweepingForce());
+      const px = meterX + (u - 0.5) * meterWidth,
+        py = yy + gap * 0.16;
+      a.fillStyle(0x160e39)
+        .fillRoundedRect(px - 7, py - 19, 14, 38, 6)
+        .fillStyle(active ? 0xffeead : 0x70e8b4)
+        .fillRoundedRect(px - 5, py - 17, 10, 34, 4);
+    });
   }
 }

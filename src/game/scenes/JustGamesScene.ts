@@ -3,7 +3,6 @@ import { GAME_WIDTH } from '../config/gameConstants';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import {
   getJustGamesDefinitions,
-  MINI_GAME_IDS,
   type MiniGameDefinition,
   type MiniGameGroup,
   type MiniGameVariantDefinition,
@@ -139,11 +138,17 @@ export class JustGamesScene extends Phaser.Scene {
       this.variantButtons = [];
       this.statusText = null;
     });
-    if (this.registry.get('previewPierPuck')) {
-      this.registry.remove('previewPierPuck');
-      const index = this.definitions.findIndex(({ id }) => id === MINI_GAME_IDS.pierPuck);
+    const preview = this.registry.get('arcadePreview');
+    if (preview) {
+      this.registry.remove('arcadePreview');
+      const index = this.definitions.findIndex(({ id }) => id === preview);
       if (index >= 0) {
         this.selectGame(index);
+        const requested = new URLSearchParams(location.search).get('variant');
+        const variant = this.visibleVariants(this.currentDefinition()).findIndex(
+          ({ id }) => id === requested,
+        );
+        if (variant >= 0) this.selectVariant(variant);
         void this.playSelectedGame();
       }
     }

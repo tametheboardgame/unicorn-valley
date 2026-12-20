@@ -84,12 +84,23 @@ export class BootScene extends Phaser.Scene {
     const query = new URLSearchParams(globalThis.location.search);
     const requestedScene = query.get('scene');
     // A one-shot practice deep link on development and branch previews only.
-    const puckPreview =
-      requestedScene === 'pier-puck' &&
+    const arcadePreview =
+      requestedScene &&
+      [
+        'pier-puck',
+        'tidepool-billiards',
+        'pier-pulse',
+        'lantern-darts',
+        'moonlight-maze',
+        'pearl-pitch',
+        'cloud-claw',
+        'starlight-reels',
+        'moonbeam-golf',
+      ].includes(requestedScene) &&
       query.get('diagnostics') === '1' &&
       (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'));
-    if (puckPreview) this.registry.set('previewPierPuck', true);
-    const previewScene = puckPreview
+    if (arcadePreview) this.registry.set('arcadePreview', requestedScene);
+    const previewScene = arcadePreview
       ? 'JustGamesScene'
       : requestedScene === 'rider-trial'
         ? 'RiderTrialScene'

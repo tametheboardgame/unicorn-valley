@@ -3,13 +3,12 @@ import type { ItemId } from '../../content/contentTypes';
 import { formatArcadeTicketBalance } from '../economy/ArcadeTicketBalance';
 import type { StarlightArcadeService } from '../economy/StarlightArcadeService';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
-import { createConfirmationButton, createConfirmationPanel } from './ConfirmationModalStyle';
-import { createUiText } from './UiPrimitives';
-
-const DEPTH = 20_500;
+import { ArcadeShopView } from './ArcadeShopView';
+import { keepsake } from './ArcadeShopArt';
 
 export class StarlightPrizeCounter {
-  private readonly objects: Phaser.GameObjects.GameObject[] = [];
+  private readonly view: ArcadeShopView;
+  private feedback = '';
   private opened = false;
   private rotationCheck?: Phaser.Time.TimerEvent;
   private shelf = '';
@@ -18,14 +17,17 @@ export class StarlightPrizeCounter {
     private readonly scene: Phaser.Scene,
     private readonly arcade: StarlightArcadeService,
     private readonly onChange: () => void,
-  ) {}
+  ) {
+    this.view = new ArcadeShopView(scene, 'starlight-prize');
+  }
 
   public open(): void {
     if (this.opened) return;
     this.opened = true;
     setInteractionModalActive(this.scene, true);
     this.scene.input.keyboard?.on('keydown-ESC', this.close, this);
-    this.render('');
+    this.feedback = '';
+    this.view.open(() => this.render(this.feedback));
     this.rotationCheck = this.scene.time.addEvent({
       delay: 1000,
       repeat: -1,
@@ -44,71 +46,52 @@ export class StarlightPrizeCounter {
     this.opened = false;
     this.rotationCheck?.remove();
     this.rotationCheck = undefined;
-    this.clear();
+    this.view.close();
     this.scene.input.keyboard?.off('keydown-ESC', this.close, this);
     setInteractionModalActive(this.scene, false);
   }
 
-  private clear(): void {
-    for (const object of this.objects.splice(0)) object.destroy();
-  }
-
-  private render(feedback: string): void {
-    this.clear();
+  private render(feedback: string) {
+    this.feedback = feedback;
     const save = this.arcade.read();
-    this.objects.push(
-      this.scene.add
-        .rectangle(640, 360, 1280, 720, 0x2d213f, 0.75)
-        .setScrollFactor(0)
-        .setDepth(DEPTH - 1)
-        .setInteractive(),
-      ...createConfirmationPanel(this.scene, {
-        name: 'starlight-prize-panel',
-        x: 640,
-        y: 360,
-        width: 930,
-        height: 576,
-        depth: DEPTH,
-      }),
-    );
-    this.text(640, 120, 'Today’s Prizes', 38, 'starlight-prize-title');
-    this.text(
-      640,
-      168,
-      save ? formatArcadeTicketBalance(save) : 'Ticket balance unavailable',
-      23,
-      'starlight-prize-balance',
-    );
-
+    const ui = this.view;
+    const { width: w, touch, unit, tall } = ui.layout;
+    const { top, area, balance } = ui.panel('Today’s Prizes', '#6a3b80');
+    balance.setText(save ? formatArcadeTicketBalance(save) : 'Ticket balance unavailable');
     const stock = this.arcade.stock();
     this.shelf = stock.map(({ id }) => id).join(',');
-    for (const [index, prize] of stock.entries()) {
-      const y = 237 + index * 78;
+    const body = ui.graphics(2);
+    const step = area / stock.length;
+    const size = Math.min(step * 0.81, w * 0.16);
+    const left = 64 + size;
+    const narrow = w / unit < 570;
+    const bw = narrow ? w - left - 72 : Math.min(w * 0.32, 289);
+    const room = w - left - 67 - (narrow ? 0 : bw + 10);
+    for (const [i, prize] of stock.entries()) {
+      const y = top + step * (i + 0.5);
       const owned = (save?.inventory.itemQuantities[prize.id] ?? 0) > 0;
-      this.text(237, y, prize.icon, 29);
-      this.text(282, y - 13, prize.name, 25).setOrigin(0, 0.5);
-      this.text(282, y + 16, prize.tier, 17).setOrigin(0, 0.5);
-      const button = this.button(
-        876,
-        y,
+      body.fillStyle(0x191434, 0.89).fillRoundedRect(45, y - step / 2 + 6, w - 90, step - 12, 23);
+      const tint = [0x8be8d7, 0x98dfff, 0xf9aaff, 0xffdb83][i];
+      body.lineStyle(2, tint, 0.85).strokeRoundedRect(45, y - step / 2 + 6, w - 90, step - 12, 23);
+      ui.icon('motif-' + i, 56 + size / 2, y, size, (c) => keepsake(c, prize.name));
+      const nameY = y - (narrow ? step * 0.3 : Math.min(step * 0.14, 20));
+      ui.fitLabel(ui.text(left, nameY, prize.name, tall ? 30 : 31).setOrigin(0, 0.5), room);
+      ui.text(left, nameY + Math.min(42, step * 0.32), prize.tier, 21)
+        .setOrigin(0, 0.5)
+        .setColor('#' + tint.toString(16));
+      const button = ui.button(
+        narrow ? left + bw / 2 : w - 63 - bw / 2,
+        narrow ? y + step * 0.17 : y,
+        bw,
+        Math.max(58, touch),
         owned ? 'In your Bag' : `Redeem for ${prize.tickets.toLocaleString('en-GB')}`,
-        `starlight-prize-redeem:${prize.id}`,
+        'redeem:' + prize.id,
         () => this.redeem(prize.id, prize.name),
-        owned || !save,
+        !owned && !!save,
       );
-      this.objects.push(...button.objects);
+      if (owned || !save) button.hitTarget.disableInteractive();
     }
-    this.text(
-      640,
-      543,
-      feedback || 'The prize shelf changes every day.',
-      20,
-      'starlight-prize-feedback',
-    );
-    this.objects.push(
-      ...this.button(640, 599, 'Back to Arcade', 'starlight-prize-close', () => this.close())
-        .objects,
-    );
+    ui.footer(feedback || 'The prize shelf changes every day.', () => this.close());
   }
 
   private redeem(id: ItemId, name: string): void {
@@ -123,48 +106,5 @@ export class StarlightPrizeCounter {
         retry: 'The prize could not be saved. Please try again.',
       }[result],
     );
-  }
-
-  private text(
-    x: number,
-    y: number,
-    value: string,
-    size: number,
-    name = '',
-  ): Phaser.GameObjects.Text {
-    const text = createUiText(this.scene, x, y, value, {
-      color: '#533c65',
-      fontSize: `${size}px`,
-      fontStyle: 'bold',
-    })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(DEPTH + 3)
-      .setName(name);
-    this.objects.push(text);
-    return text;
-  }
-
-  private button(
-    x: number,
-    y: number,
-    label: string,
-    name: string,
-    onActivate: () => void,
-    disabled = false,
-  ) {
-    const button = createConfirmationButton(this.scene, {
-      x,
-      y,
-      width: 236,
-      height: 57,
-      label,
-      name,
-      depth: DEPTH + 4,
-      onActivate,
-      variant: disabled ? 'secondary' : 'primary',
-    });
-    if (disabled) button.hitTarget.disableInteractive();
-    return button;
   }
 }

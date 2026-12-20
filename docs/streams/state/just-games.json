@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "just-games",
   "status": "waiting_human",
-  "workPackage": "EF3.1A",
-  "workPackagePath": "docs/work-packages/EF3.1A-ARCADE-AUDIT.md",
+  "workPackage": "EF3.1B",
+  "workPackagePath": "docs/work-packages/EF3.1B-ARCADE.md",
   "branch": "agent/mg-ef3-1-pier-puck",
   "prNumber": 421,
   "baseMainSha": "4253050491226fa2f2e716a3f0c7eab5f7ef47a0",
   "updatedOn": "2026-12-20",
-  "note": "Arcade audit and Pier Puck preview on #421. Awaiting tablet playtest and layout review before extending the changes to more cabinets."
+  "note": "Pier Puck direction approved. Draft #421 now covers Tidepool Billiards, the remaining cabinets, six golf greens, both vending menus and Starling’s prize shelf. Awaiting playtest, World coordination and final qualification."
 }

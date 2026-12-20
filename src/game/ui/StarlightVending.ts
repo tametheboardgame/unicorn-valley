@@ -10,13 +10,12 @@ import {
   type StarlightArcadeService,
 } from '../economy/StarlightArcadeService';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
-import { createConfirmationButton, createConfirmationPanel } from './ConfirmationModalStyle';
-import { createUiText } from './UiPrimitives';
+import { ArcadeShopView } from './ArcadeShopView';
+import { treat } from './ArcadeShopArt';
 
-const DEPTH = 20_500;
 const JAM_CHANCE = 0.1;
 const OUTAGE_MS = 15_000;
-const HATCH_Y = 521;
+
 const START_MESSAGE = 'Enter a two-digit number and press OK.';
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Clear', '0', 'OK'];
 
@@ -26,7 +25,7 @@ interface Slot {
   stock: Stock;
   x: number;
   y: number;
-  icon: Phaser.GameObjects.Text;
+  icon: Phaser.GameObjects.Image;
 }
 
 interface Machine {
@@ -36,7 +35,12 @@ interface Machine {
 }
 
 export class StarlightVending {
-  private readonly objects: Phaser.GameObjects.GameObject[] = [];
+  private readonly view: ArcadeShopView;
+  private selection!: Phaser.GameObjects.Graphics;
+  private slotWidth = 0;
+  private slotHeight = 0;
+  private hatch = 0;
+  private reflow = false;
   private readonly jams = new Map<StarlightVendingMachine, { code: string; until: number }>();
   private machine?: Machine;
   private slots: Slot[] = [];
@@ -45,7 +49,7 @@ export class StarlightVending {
   private motion?: Phaser.Tweens.Tween;
   private repair?: Phaser.Time.TimerEvent;
   private animation!: Phaser.GameObjects.Graphics;
-  private parcel!: Phaser.GameObjects.Text;
+  private parcel!: Phaser.GameObjects.Image;
   private display!: Phaser.GameObjects.Text;
   private balance!: Phaser.GameObjects.Text;
   private feedback!: Phaser.GameObjects.Text;
@@ -54,7 +58,9 @@ export class StarlightVending {
     private readonly scene: Phaser.Scene,
     private readonly arcade: StarlightArcadeService,
     private readonly onChange: () => void,
-  ) {}
+  ) {
+    this.view = new ArcadeShopView(scene, 'starlight-vending');
+  }
 
   public open(machine: Machine): void {
     if (this.machine) return;
@@ -62,53 +68,87 @@ export class StarlightVending {
     this.code = '';
     setInteractionModalActive(this.scene, true);
     this.scene.input.keyboard?.on('keydown', this.onKeyDown, this);
-    this.objects.push(
-      this.scene.add
-        .rectangle(640, 360, 1280, 720, 0x2d213f, 0.78)
-        .setScrollFactor(0)
-        .setDepth(DEPTH - 1)
-        .setInteractive(),
-      ...createConfirmationPanel(this.scene, {
-        x: 640,
-        y: 360,
-        width: 996,
-        height: 606,
-        name: 'starlight-vending-panel',
-        accent: machine.colour,
-        depth: DEPTH,
-      }),
+    this.view.open(() => this.render());
+  }
+
+  private render() {
+    if (!this.machine) return;
+    // The single live dispense owns the payment callback. Finish it before replacing its sprite.
+    if (this.motion) {
+      this.reflow = true;
+      return;
+    }
+    this.reflow = false;
+    this.repair?.remove();
+    this.repair = undefined;
+    const ui = this.view;
+    const { width: w, tall, touch } = ui.layout;
+    const machine = this.machine;
+    const tone = machine.id === 'pier-fizz' ? '#156579' : '#87386e';
+    const { top, area, balance } = ui.panel(machine.title, tone);
+    this.balance = balance;
+    const body = ui.graphics(2);
+    const width = w - 90;
+    const keyW = tall ? width : width * 0.314;
+    const shelfW = tall ? width : width - keyW - 17;
+    const shelfH = tall ? area - Math.max(area * 0.36, 4 * (touch + 9) + 66) : area;
+    const keyX = tall ? w / 2 : w - 45 - keyW / 2;
+    const keyY = tall ? top + shelfH + 10 : top;
+    const keyH = tall ? area - shelfH - 10 : area;
+    const tray = Math.min(76, shelfH * 0.147);
+    this.hatch = top + shelfH - tray / 2;
+    body.fillStyle(0x170f31).fillRoundedRect(45, top + shelfH - tray + 3, shelfW, tray - 6, 16);
+    body
+      .lineStyle(2, 0x926ab1)
+      .strokeRoundedRect(45, top + shelfH - tray + 3, shelfW, tray - 6, 16);
+    this.view
+      .text(45 + shelfW / 2, this.hatch, 'Collection tray', Math.min(21, tray * 0.32))
+      .setColor('#cdaddb');
+    this.slotWidth = shelfW / 2;
+    this.slotHeight = (shelfH - tray) / 3;
+    this.slots = STARLIGHT_VENDING_STOCK[machine.id].map((stock, i) =>
+      this.drawSlot(
+        body,
+        stock,
+        45 + ((i % 2) + 0.5) * this.slotWidth,
+        top + (Math.floor(i / 2) + 0.5) * this.slotHeight,
+      ),
     );
-    this.text(640, 103, machine.title, 38, 'starlight-vending-title');
-    this.balance = this.text(640, 142, '', 22, 'starlight-vending-balance');
-    const body = this.graphics(2);
-    body.fillStyle(0x382c49).fillRoundedRect(175, 172, 587, 311, 18);
-    body.fillStyle(0x4a5c71).fillRoundedRect(185, 182, 567, 291, 12);
-    body.fillStyle(0x382c49).fillRoundedRect(792, 172, 306, 325, 16);
-    body.fillStyle(0x252335).fillRoundedRect(815, 187, 260, 60, 10);
-    body.fillStyle(0x614f69).fillRoundedRect(175, 489, 587, 58, 14);
-    body.fillStyle(0x252335).fillRoundedRect(186, 499, 565, 37, 10);
-    this.text(469, 558, 'Collection tray', 15);
-    this.slots = STARLIGHT_VENDING_STOCK[machine.id].map((stock, index) =>
-      this.drawSlot(body, stock, 327 + (index % 2) * 283, 226 + Math.floor(index / 2) * 96),
+    this.selection = ui.graphics(4);
+    const displayH = Math.min(keyH * 0.2, 72);
+    body
+      .fillStyle(0x0b2031)
+      .fillRoundedRect(keyX - keyW / 2 + 6, keyY + 3, keyW - 12, displayH - 6, 14);
+    body
+      .lineStyle(2, 0x6bd2ca)
+      .strokeRoundedRect(keyX - keyW / 2 + 6, keyY + 3, keyW - 12, displayH - 6, 14);
+    this.display = ui.text(
+      keyX,
+      keyY + displayH / 2,
+      '',
+      Math.min(34, displayH * 0.57),
+      'starlight-vending-display',
     );
-    this.display = this.text(945, 217, '', 28, 'starlight-vending-display').setColor('#b2edd4');
+    const step = (keyH - displayH) / 4;
     KEYS.forEach((key, index) => {
-      this.button(
-        858 + (index % 3) * 87,
-        281 + Math.floor(index / 3) * 57,
+      ui.button(
+        keyX + (((index % 3) - 1) * keyW) / 3,
+        keyY + displayH + (Math.floor(index / 3) + 0.5) * step,
+        keyW / 3 - 12,
+        step - 9,
         key,
-        `key-${key.toLowerCase()}`,
+        'key-' + key.toLowerCase(),
         () => this.useKey(key),
-        77,
         key === 'OK',
       );
     });
-    this.animation = this.graphics(4, 'starlight-vending-coil');
-    this.parcel = this.text(0, 0, '', 36, 'starlight-vending-parcel')
-      .setDepth(DEPTH + 5)
+    this.animation = ui.graphics(4, 'starlight-vending-coil');
+    this.parcel = ui
+      .image(0, 0, this.slots[0].icon.texture.key)
+      .setName('starlight-vending-parcel')
+      .setDepth(this.animation.depth + 1)
       .setVisible(false);
-    this.feedback = this.text(640, 583, START_MESSAGE, 22, 'starlight-vending-feedback');
-    this.button(640, 624, 'Back to Arcade', 'close', () => this.close(), 238);
+    this.feedback = ui.footer(START_MESSAGE, () => this.close());
     this.refreshBalance();
     this.refreshDisplay();
   }
@@ -121,7 +161,7 @@ export class StarlightVending {
     this.repair?.remove();
     this.repair = undefined;
     this.scene.input.keyboard?.off('keydown', this.onKeyDown, this);
-    for (const object of this.objects.splice(0)) object.destroy();
+    this.view.close();
     this.slots = [];
     setInteractionModalActive(this.scene, false);
   }
@@ -147,7 +187,7 @@ export class StarlightVending {
       if (key === 'Clear') this.code = '';
       else if (this.code.length < 2) this.code += key;
       this.parcel.setVisible(false);
-      this.feedback.setText(START_MESSAGE);
+      this.view.fitLabel(this.feedback.setText(START_MESSAGE), this.view.layout.width - 30);
       this.refreshDisplay();
       return;
     }
@@ -176,8 +216,9 @@ export class StarlightVending {
     this.display.setText(slot.stock.code);
     slot.icon.setVisible(false);
     this.parcel
-      .setText(item.icon ?? '')
-      .setPosition(slot.x, slot.y - 10)
+      .setTexture(slot.icon.texture.key)
+      .setScale(slot.icon.scaleX)
+      .setPosition(slot.x, slot.y)
       .setAngle(0)
       .setVisible(true);
     this.motion = this.scene.tweens.addCounter({
@@ -189,15 +230,12 @@ export class StarlightVending {
         const turn = Math.min(1, time / 0.58);
         this.drawCoil(this.animation.clear(), slot.x, slot.y, turn * 3);
         if (jammed) {
-          this.parcel.setPosition(
-            slot.x + turn * 13 + Math.sin(time * 42) * 3,
-            slot.y - 10 + turn * 9,
-          );
+          this.parcel.setPosition(slot.x + turn * 13 + Math.sin(time * 42) * 3, slot.y + turn * 9);
           this.parcel.setAngle(turn * 24);
         } else {
           const fall = Math.max(0, (time - 0.49) / 0.51);
           this.parcel
-            .setPosition(slot.x + 12 * turn, slot.y - 10 + (HATCH_Y - slot.y + 10) * fall ** 2)
+            .setPosition(slot.x + 12 * turn, slot.y + (this.hatch - slot.y) * fall ** 2)
             .setAngle(320 * fall);
         }
       },
@@ -206,7 +244,8 @@ export class StarlightVending {
         this.animation.clear();
         if (jammed) {
           this.jams.set(machine, { code: slot.stock.code, until: this.scene.time.now + OUTAGE_MS });
-          this.refreshDisplay();
+          if (this.reflow) this.render();
+          else this.refreshDisplay();
           return;
         }
         slot.icon.setVisible(true);
@@ -219,6 +258,7 @@ export class StarlightVending {
         } else {
           this.parcel.setVisible(false);
         }
+        if (this.reflow) this.render();
         this.feedback.setText(
           {
             purchased: `${item.name} added to your Bag. Spent ${slot.stock.tickets} tickets.`,
@@ -227,6 +267,7 @@ export class StarlightVending {
             retry: 'The purchase could not be saved. Please try again.',
           }[result],
         );
+        this.view.fitLabel(this.feedback, this.view.layout.width - 30);
       },
     });
   }
@@ -235,15 +276,33 @@ export class StarlightVending {
     if (!this.machine) return;
     const id = this.machine.id;
     const jam = this.jams.get(id);
+    this.selection.clear();
+    const slot = this.slots.find((s) => s.stock.code === this.code);
+    if (slot)
+      this.selection
+        .lineStyle(5, 0xffdf85)
+        .strokeRoundedRect(
+          slot.x - this.slotWidth / 2 + 5,
+          slot.y - this.slotHeight / 2 + 5,
+          this.slotWidth - 10,
+          this.slotHeight - 10,
+          17,
+        );
     const remaining = jam ? jam.until - this.scene.time.now : 0;
     if (jam && remaining > 0) {
       this.display.setText('OUT OF SERVICE').setColor('#ffc397');
+      this.view.fitLabel(
+        this.display,
+        this.view.layout.width * (this.view.layout.tall ? 0.7 : 0.24),
+      );
       this.feedback.setText('It got stuck! No tickets spent. Try again in a moment.');
+      this.view.fitLabel(this.feedback, this.view.layout.width - 30);
       const slot = this.slots.find(({ stock }) => stock.code === jam.code);
       if (slot) {
         slot.icon.setVisible(false);
         this.parcel
-          .setText(slot.icon.text)
+          .setTexture(slot.icon.texture.key)
+          .setScale(slot.icon.scaleX)
           .setPosition(slot.x + 13, slot.y)
           .setAngle(24)
           .setVisible(true);
@@ -259,7 +318,7 @@ export class StarlightVending {
       return;
     }
     this.jams.delete(id);
-    this.display.setText(this.code.padEnd(2, '–')).setColor('#b2edd4');
+    this.display.setScale(1).setText(this.code.padEnd(2, '–')).setColor('#b2edd4');
   }
 
   private refreshBalance(): void {
@@ -269,17 +328,28 @@ export class StarlightVending {
 
   private drawSlot(body: Phaser.GameObjects.Graphics, stock: Stock, x: number, y: number): Slot {
     const item = itemRegistry.get(stock.id);
-    body.fillStyle(0x334458).fillRoundedRect(x - 129, y - 37, 258, 83, 9);
-    body.fillStyle(0xa5c3c7, 0.55).fillRect(x - 123, y + 35, 246, 3);
-    body.fillStyle(0xf7d397).fillRoundedRect(x - 119, y - 30, 42, 25, 6);
-    const icon = this.text(x, y - 10, item.icon ?? '', 32);
-    this.drawCoil(body, x, y, 0, 0.53);
-    this.text(x - 98, y - 18, stock.code, 18, `vending-code-${stock.code}`);
-    const label = this.text(x, y + 23, item.name, 16, `vending-name-${stock.code}`).setColor(
-      '#fff1d7',
+    const w = this.slotWidth,
+      h = this.slotHeight,
+      ui = this.view;
+    const size = Math.min(h * 0.75, w * 0.33);
+    body.fillStyle(0x191939).fillRoundedRect(x - w / 2 + 5, y - h / 2 + 5, w - 10, h - 10, 17);
+    body.fillStyle(0x3a315b).fillRoundedRect(x - w / 2 + 10, y - h / 2 + 10, w - 20, h * 0.6, 13);
+    body.fillStyle(0xa2fbfb, 0.82).fillRoundedRect(x - w / 2 + 16, y + h * 0.14, w - 32, 3, 2);
+    const tag = Math.min(54, w * 0.19);
+    const tagY = y - h * 0.2;
+    body.fillStyle(0xffda8b).fillRoundedRect(x - w / 2 + 16, tagY - 16, tag, 32, 9);
+    const icon = ui.icon(stock.code, x, y - h * 0.135, size, (c) => treat(c, stock.code));
+    this.drawCoil(body, x, y, 0, 0.48);
+    ui.text(x - w / 2 + 16 + tag / 2, tagY, stock.code, 22, `vending-code-${stock.code}`).setColor(
+      '#3d174a',
     );
-    label.setScale(Math.min(1, 236 / label.width));
-    this.text(x + 98, y - 18, `${stock.tickets} tix`, 14).setColor('#ffdc91');
+    ui.fitLabel(
+      ui.text(x, y + h * 0.3, item.name, Math.min(22, h * 0.185), `vending-name-${stock.code}`),
+      Math.min(236, w - 28),
+    );
+    ui.text(x + w / 2 - 17, tagY, `${stock.tickets} tix`, Math.min(21, w * 0.065))
+      .setOrigin(1, 0.5)
+      .setColor('#ffda8b');
     return { stock, x, y, icon };
   }
 
@@ -300,53 +370,5 @@ export class StarlightVending {
       else art.lineTo(sx, sy);
     }
     art.strokePath();
-  }
-
-  private text(x: number, y: number, text: string, size: number, name = '') {
-    const object = createUiText(this.scene, x, y, text, {
-      color: '#533c65',
-      fontSize: `${size}px`,
-      fontStyle: 'bold',
-    })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(DEPTH + 3)
-      .setName(name);
-    this.objects.push(object);
-    return object;
-  }
-
-  private graphics(layer: number, name = '') {
-    const object = this.scene.add
-      .graphics()
-      .setScrollFactor(0)
-      .setDepth(DEPTH + layer)
-      .setName(name);
-    this.objects.push(object);
-    return object;
-  }
-
-  private button(
-    x: number,
-    y: number,
-    label: string,
-    name: string,
-    onActivate: () => void,
-    width: number,
-    primary = false,
-  ) {
-    this.objects.push(
-      ...createConfirmationButton(this.scene, {
-        x,
-        y,
-        width,
-        height: 49,
-        label,
-        name: `starlight-vending-${name}`,
-        depth: DEPTH + 6,
-        onActivate,
-        variant: primary ? 'primary' : 'secondary',
-      }).objects,
-    );
   }
 }

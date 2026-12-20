@@ -2,69 +2,10 @@ import type { PierPuckLayout } from '../minigames/PierPuckLayout';
 import { PIER_PUCK_TABLE } from '../minigames/PierPuckRules';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 
-type Brush = CanvasRenderingContext2D;
-const tau = Math.PI * 2;
+import { type Brush, tau, gradient, box, dot, halo, line, star } from './ArcadeArt';
 const pink = '#ff73be';
 const ice = '#6cfaff';
 const gold = '#ffdd87';
-
-function gradient(c: Brush, y: number, h: number, ...colours: string[]) {
-  const fill = c.createLinearGradient(0, y, 0, y + h);
-  for (const [i, colour] of colours.entries()) fill.addColorStop(i / (colours.length - 1), colour);
-  return fill;
-}
-function box(
-  c: Brush,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-  fill: string | CanvasGradient,
-  stroke?: string,
-  line = 1,
-) {
-  c.beginPath();
-  c.roundRect(x, y, w, h, r);
-  c.fillStyle = fill;
-  c.fill();
-  if (stroke) {
-    c.strokeStyle = stroke;
-    c.lineWidth = line;
-    c.stroke();
-  }
-}
-function dot(c: Brush, x: number, y: number, r: number, fill: string | CanvasGradient) {
-  c.beginPath();
-  c.arc(x, y, r, 0, tau);
-  c.fillStyle = fill;
-  c.fill();
-}
-function halo(c: Brush, x: number, y: number, r: number, colour: string) {
-  const glow = c.createRadialGradient(x, y, 0, x, y, r);
-  glow.addColorStop(0, colour);
-  glow.addColorStop(1, `${colour.slice(0, 7)}00`);
-  dot(c, x, y, r, glow);
-}
-function line(c: Brush, x: number, y: number, u: number, v: number, colour: string, size: number) {
-  c.strokeStyle = colour;
-  c.lineWidth = size;
-  c.beginPath();
-  c.moveTo(x, y);
-  c.lineTo(u, v);
-  c.stroke();
-}
-function star(c: Brush, x: number, y: number, r: number, colour: string, points = 4) {
-  c.beginPath();
-  for (let i = 0; i < points * 2; i++) {
-    const a = (i * Math.PI) / points;
-    const d = i % 2 ? r * (points === 4 ? 0.28 : 0.5) : r;
-    c.lineTo(x + Math.sin(a) * d, y - Math.cos(a) * d);
-  }
-  c.closePath();
-  c.fillStyle = colour;
-  c.fill();
-}
 
 /** Distant fairground on the water. Draw once for each viewport, never once per frame. */
 function harbour(c: Brush, layout: PierPuckLayout) {

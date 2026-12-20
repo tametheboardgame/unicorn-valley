@@ -1,3 +1,4 @@
+import { arcadeViewport } from './ArcadeLayout';
 import type { TablePoint } from './ArcadeTablePhysics';
 import { PIER_PUCK_TABLE } from './PierPuckRules';
 
@@ -10,17 +11,8 @@ export interface PuckSurface {
 
 /** Keep one unmodified physics table. Only the camera-facing artwork and input mapping scale. */
 export function pierPuckLayout(viewWidth: number, viewHeight: number) {
-  // Use the same pixel budget as the 16:9 game even when the tablet is nearly square.
-  const unit = Math.min(
-    1280 / Math.max(viewWidth, viewHeight),
-    Math.sqrt((1280 * 720) / (viewWidth * viewHeight)),
-  );
-  const width = Math.floor(viewWidth * unit);
-  const height = Math.floor(viewHeight * unit);
-  const tall = height > width * 1.03;
+  const { width, height, unit, ratio, tall, touch } = arcadeViewport(viewWidth, viewHeight);
   const compact = height < 660;
-  const ratio = Math.max(width, height) / 1280;
-  const touch = Math.max(Math.round(56 * ratio), Math.ceil(44 * unit));
   const header = tall
     ? Math.max(207 * ratio, touch * 2 + 48)
     : Math.max(84 * ratio, touch + 26 * ratio);
