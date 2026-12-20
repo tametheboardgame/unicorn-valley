@@ -53,7 +53,7 @@ EF1 is technically qualified and released in [#407](https://github.com/tamethebo
 - [x] **[EF2.5 · Shimmer icon](EF2.5-SHIMMERS.md).** Approved 19 December 2026 on #415. Eleanor’s coin appears on the HUD and shop prices. Her pouch sits beside the Shimmer balance in the Bag. Ticket counts remain separate.
 - [x] **[EF2.6 · Grand Finale](EF2.6-GRAND-FINALE.md).** Approved 19 December 2026 on #416. Each Adventure podium pays 30, 15 or 8 Shimmers once. Save retries preserve the balance.
 - [x] **[EF2.7 · Race earnings](EF2.7-RACE-EARNINGS.md).** Approved 19 December 2026 on #417. All 16 events pay 12 / 8 / 5 / 3 Shimmers for first wins, repeat wins, other podiums and remaining finishes.
-- [ ] **[EF2.8 · Summoned Bag](EF2.8-SUMMONED-BAG.md).** Flash in, look inside, then show the inventory. Reverse on close. Allow instant access in Settings.
+- [x] **[EF2.8 · Summoned Bag](EF2.8-SUMMONED-BAG.md).** Approved on #419 on 20 December 2026. Flash in, look inside, then show the inventory. Reverse on close. Allow instant access in Settings.
 
 **Block review.** Compare the three designs with Eleanor’s references before final art approval. Test an existing save through customisation, a race, purchase and reload. Record the agreed reward schedule for EF3.4.
 
