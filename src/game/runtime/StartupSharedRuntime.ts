@@ -8,9 +8,9 @@ import type {
   ItemId,
 } from '../../content/contentTypes';
 import { characterRegistry, itemRegistry } from '../../content/registries';
-import { type GameEventMap, type TypedEventBus, gameEventBus } from '../events/GameEventBus';
-import type { InputAdapter } from '../input/InputAdapter';
+import { type GameEventMap, gameEventBus, type TypedEventBus } from '../events/GameEventBus';
 import type { AxisInputAction, ButtonInputAction } from '../input/InputAction';
+import type { InputAdapter } from '../input/InputAdapter';
 import type { InteractionCondition, InteractionTarget } from '../interaction/InteractionTarget';
 import type { SaveService } from '../save/SaveService';
 import type { RelationshipProgress, SaveGame } from '../save/saveSchema';
@@ -748,6 +748,7 @@ export function selectAutomaticInteractionTarget(
 
 // accessibility settings
 export interface AccessibilitySettings {
+  instantBag?: boolean;
   reducedMotion: boolean;
   highVisibilityInteractions: boolean;
 }
@@ -773,6 +774,7 @@ export function normaliseAccessibilitySettings(value: unknown): AccessibilitySet
 
   const candidate = value as Partial<AccessibilitySettings>;
   return {
+    ...(candidate.instantBag === true ? { instantBag: true } : {}),
     reducedMotion:
       typeof candidate.reducedMotion === 'boolean'
         ? candidate.reducedMotion

@@ -1,12 +1,10 @@
-import { shimmerIcon } from '../visual/ShimmerArt';
-import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
-import { SUNRISE_SPIRAL_SHELL_ITEM_ID } from '../../content/r65StarlightBeach';
-import { preloadSunriseSpiral, sunriseSpiral } from '../visual/SunriseSpiralArt';
 import type { ItemId } from '../../content/contentTypes';
+import { SUNRISE_SPIRAL_SHELL_ITEM_ID } from '../../content/r65StarlightBeach';
 import { itemRegistry } from '../../content/registries';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { formatArcadeTicketBalance } from '../economy/ArcadeTicketBalance';
+import { formatShimmers } from '../economy/formatShimmers';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
@@ -27,7 +25,10 @@ import {
 } from '../inventory/InventoryService';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { mountBagProfile } from '../ui/BagProfilePanel';
+import { playBagSummon } from '../ui/BagSummon';
 import { drawEnamel } from '../ui/UiEnamel';
+import { shimmerIcon } from '../visual/ShimmerArt';
+import { preloadSunriseSpiral, sunriseSpiral } from '../visual/SunriseSpiralArt';
 import {
   getHomewardNextNode,
   getValleyMapNode,
@@ -86,6 +87,17 @@ export class InventoryScene extends Phaser.Scene {
     this.bagScrollOffset = 0;
     this.bagInitialised = false;
     this.bagFeedback = '';
+    this.cameras.main.setBackgroundColor('rgba(0,0,0,0)');
+    this.input.enabled = true;
+    if (
+      this.activeView === 'items' &&
+      playBagSummon(this, this.returnScene, false, () => this.showInventory())
+    )
+      return;
+    this.showInventory();
+  }
+
+  private showInventory(): void {
     this.cameras.main.setBackgroundColor('rgba(55, 37, 64, 0.94)');
 
     const shell = this.add.graphics().setName('inventory-modal-panel');
@@ -1013,6 +1025,17 @@ export class InventoryScene extends Phaser.Scene {
     }
 
     this.closing = true;
-    closeExplorationModal(this, this.returnScene);
+    const finish = () => closeExplorationModal(this, this.returnScene);
+    if (this.activeView === 'items') {
+      this.input.enabled = false;
+      this.profile?.destroy();
+      this.profile = undefined;
+      for (const child of this.children.list) {
+        if ('setVisible' in child) (child as Phaser.GameObjects.Image).setVisible(false);
+      }
+      this.cameras.main.setBackgroundColor('rgba(0,0,0,0)');
+      if (playBagSummon(this, this.returnScene, true, finish)) return;
+    }
+    finish();
   }
 }
