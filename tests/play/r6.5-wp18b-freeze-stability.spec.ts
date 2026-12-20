@@ -263,12 +263,7 @@ async function returnToNookExitRange(page: Page): Promise<void> {
   await page.waitForTimeout(80);
 }
 
-async function openAndCloseBag(page: Page, returnScene: string): Promise<void> {
-  // A preceding interaction (e.g. shop close) suppresses click-through for 160 ms.
-  await page.waitForTimeout(180);
-  await clickNamedObject(page, returnScene, 'exploration-shell-bag-button');
-  // The scene starts before the summoned Bag has finished opening.
-  await waitForNamedObject(page, 'InventoryScene', 'bag-close-button');
+async function waitForInputRegistration(page: Page): Promise<void> {
   // Phaser queues newly created hit targets until its next input pre-update.
   await page.evaluate(
     () =>
@@ -276,6 +271,15 @@ async function openAndCloseBag(page: Page, returnScene: string): Promise<void> {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
       }),
   );
+}
+
+async function openAndCloseBag(page: Page, returnScene: string): Promise<void> {
+  // A preceding interaction (e.g. shop close) suppresses click-through for 160 ms.
+  await page.waitForTimeout(180);
+  await clickNamedObject(page, returnScene, 'exploration-shell-bag-button');
+  // The scene starts before the summoned Bag has finished opening.
+  await waitForNamedObject(page, 'InventoryScene', 'bag-close-button');
+  await waitForInputRegistration(page);
   await clickNamedObject(page, 'InventoryScene', 'bag-close-button');
   await waitForScene(page, returnScene);
 }
@@ -404,6 +408,8 @@ test.describe
         healthSamples.push(sceneHealth(await snapshot(page), 'HollowTreeNookScene'));
 
         await returnToNookExitRange(page);
+        await waitForNamedObject(page, 'HollowTreeNookScene', 'exploration-interaction-prompt');
+        await waitForInputRegistration(page);
         await clickNamedObject(page, 'HollowTreeNookScene', 'exploration-interaction-prompt');
         await waitForScene(page, 'MoonflowerGladeScene');
       }
@@ -461,7 +467,15 @@ test.describe
           );
         });
 
+        await waitForInputRegistration(page);
         await logicalClick(page, await snapshot(page), 640, 660);
+        await expect
+          .poll(async () =>
+            (await snapshot(page)).scenes
+              .find(({ key }) => key === 'VillageInteriorScene')
+              ?.objects.some(({ name }) => name === 'twinkle-shop-title'),
+          )
+          .toBe(false);
         await openAndCloseBag(page, 'VillageInteriorScene');
 
         const current = await snapshot(page);
