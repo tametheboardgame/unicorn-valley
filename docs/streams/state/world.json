@@ -5,7 +5,7 @@
   "workPackage": "EF2.8",
   "workPackagePath": "docs/work-packages/EF2.8-SUMMONED-BAG.md",
   "branch": "agent/world-ef2-8-bag",
-  "prNumber": null,
+  "prNumber": 419,
   "baseMainSha": "514a695e4876b77949308dbdf0c4160af72d5dc5",
   "updatedOn": "2026-12-20",
   "note": "EF2.7 merged in #417 at 514a695e. Deployment smoke passed. EF2.8 summoned Bag is awaiting playtest."
