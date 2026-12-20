@@ -3,6 +3,7 @@ import { GAME_WIDTH } from '../config/gameConstants';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import {
   getJustGamesDefinitions,
+  MINI_GAME_IDS,
   type MiniGameDefinition,
   type MiniGameGroup,
   type MiniGameVariantDefinition,
@@ -138,6 +139,14 @@ export class JustGamesScene extends Phaser.Scene {
       this.variantButtons = [];
       this.statusText = null;
     });
+    if (this.registry.get('previewPierPuck')) {
+      this.registry.remove('previewPierPuck');
+      const index = this.definitions.findIndex(({ id }) => id === MINI_GAME_IDS.pierPuck);
+      if (index >= 0) {
+        this.selectGame(index);
+        void this.playSelectedGame();
+      }
+    }
   }
 
   private createBackdrop(): void {

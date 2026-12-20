@@ -171,6 +171,47 @@ test.describe('MG-WP4 reusable Just Games launch/return contract', () => {
   }
 });
 
+test.describe('Pier Puck on a rotating tablet', () => {
+  test.use({ hasTouch: true, viewport: { width: 1280, height: 720 } });
+  test('steers from below the rink and pauses on rotation without a save', async ({ page }) => {
+    await openJustGames(page);
+    const game = JUST_GAMES_LAUNCH_RETURN_CASES.find(({ gameId }) => gameId === 'pier-puck');
+    if (!game) throw new Error('Missing practice game');
+    const canvas = page.locator('#game-container canvas');
+    const piece = async (name: string) =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find((s) => s.key === 'PierPuckScene')
+        ?.objects.find((o) => o.name === `pier-puck-${name}` && o.visible);
+    await assertJustGamesLaunchReturnContract(page, game, async () => {
+      await page.setViewportSize({ width: 768, height: 1024 });
+      await expect.poll(async () => (await piece('pad'))?.interactive).toBe(true);
+      await expect(canvas).toHaveAttribute('height', '1280');
+      const drag = await piece('pad');
+      const action = await piece('action');
+      const bounds = await canvas.boundingBox();
+      if (!drag || !action || !bounds) throw new Error('Missing tablet controls');
+      expect(bounds.height).toBeCloseTo(1024, 0);
+      expect(drag.boundsY + drag.boundsHeight).toBeLessThan(action.boundsY);
+      const tap = (x: number, y: number) =>
+        page.touchscreen.tap(
+          bounds.x + (x * bounds.width) / 960,
+          bounds.y + (y * bounds.height) / 1280,
+        );
+      await tap(action.x, action.y);
+      await expect.poll(async () => (await piece('action-label'))?.text).toBe('Pause');
+      await tap(drag.x + drag.boundsWidth * 0.32, drag.y);
+      await expect.poll(async () => (await piece('player'))?.x).toBeGreaterThan(700);
+      await page.setViewportSize({ width: 1024, height: 768 });
+      await expect.poll(async () => (await piece('serve'))?.text).toBe('Paused');
+      expect(await piece('pad')).toBeUndefined();
+      await page.keyboard.press('Space');
+      await expect.poll(async () => (await piece('action-label'))?.text).toBe('Pause');
+    });
+    await expect(canvas).toHaveAttribute('width', '1280');
+    await expect(canvas).toHaveAttribute('height', '720');
+  });
+});
+
 async function checkShellControls(page: Page, neighbours: string[]) {
   const group = page.locator('.global-game-controls');
   await expect(group).toHaveCount(1);

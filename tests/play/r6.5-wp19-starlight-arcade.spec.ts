@@ -446,15 +446,35 @@ test.describe('Starlight Arcade touch play', () => {
     );
     const before = await readSave();
     expect(before.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
-    const canvas = await page.locator('#game-container canvas').boundingBox();
-    if (!canvas) throw new Error('Missing Pier Puck canvas');
+    const canvas = page.locator('#game-container canvas');
+    const bounds = await canvas.boundingBox();
+    if (!bounds) throw new Error('Missing Pier Puck canvas');
+    expect(bounds.width).toBeCloseTo(1024, 0);
+    expect(bounds.height).toBeCloseTo(768, 0);
+    const pixels = await canvas.evaluate((el: HTMLCanvasElement) => ({
+      width: el.width,
+      height: el.height,
+    }));
     const point = (x: number, y: number) => ({
-      x: canvas.x + (x * canvas.width) / 1280,
-      y: canvas.y + (y * canvas.height) / 720,
+      x: bounds.x + (x * bounds.width) / pixels.width,
+      y: bounds.y + (y * bounds.height) / pixels.height,
     });
-    const tap = (x: number, y: number) => {
+    const surface = await visibleObject(page, game, 'pier-puck-drag');
+    if (!surface) throw new Error('Missing playable half');
+    expect(surface.displayWidth).toBeGreaterThan(pixels.width * 0.9);
+    const onTable = (x: number, y: number) =>
+      point(
+        surface.boundsX + (x * surface.boundsWidth) / 720,
+        surface.boundsY + ((y - 203) * surface.boundsHeight) / 203,
+      );
+    const tap = async (x: number, y: number) => {
       const position = point(x, y);
-      return page.touchscreen.tap(position.x, position.y);
+      await page.touchscreen.tap(position.x, position.y);
+    };
+    const button = async (name: string) => {
+      const target = await visibleObject(page, game, `pier-puck-${name}`);
+      if (!target) throw new Error(`Missing ${name}`);
+      await tap(target.x, target.y);
     };
     // Advance the match a few frames per input so the keeper cannot finish
     // the live match while the test runner is inspecting the controls.
@@ -462,7 +482,7 @@ test.describe('Starlight Arcade touch play', () => {
     // Flush the clock jump through Phaser's ten-frame history before starting
     // the round. The four 64 ms input windows then run on consecutive frames.
     await page.clock.runFor(12 * 16);
-    await tap(640, 658);
+    await button('action');
     await page.clock.runFor(48);
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text)
@@ -497,33 +517,34 @@ test.describe('Starlight Arcade touch play', () => {
     try {
       await touch.send('Input.dispatchTouchEvent', {
         type: 'touchStart',
-        touchPoints: [point(640, 500)],
+        touchPoints: [onTable(360, 338)],
       });
       await touch.send('Input.dispatchTouchEvent', {
         type: 'touchMove',
-        touchPoints: [point(850, 400)],
+        touchPoints: [onTable(570, 238)],
       });
       await page.clock.runFor(340);
       await expect
         .poll(async () => (await visibleObject(page, game, 'pier-puck-player'))?.x)
-        .toBeGreaterThan(800);
+        .toBeGreaterThan(surface.boundsX + (surface.boundsWidth * 520) / 720);
     } finally {
       await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await touch.detach();
     }
-    await tap(640, 658);
+    await button('action');
     await page.clock.runFor(48);
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text)
       .toBe('Paused');
     await page.clock.resume();
-    await tap(1122, 59);
+    await button('back');
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
     await tapArcadePoint(page, PIER_PUCK_CABINET.display);
     expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe('Resume round');
-    await tap(640, 658);
+    await button('action');
     expect(await readSave()).toEqual(paid);
-    await tap(870, 523);
+    const away = onTable(590, 361);
+    await page.touchscreen.tap(away.x, away.y);
     await expect
       .poll(
         async () => {
