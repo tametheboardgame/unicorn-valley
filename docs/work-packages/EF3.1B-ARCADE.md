@@ -49,14 +49,22 @@ Starling shows four prizes a day with artwork for the fifteen themes. The name i
 
 ## Matched views
 
-The same fourteen surfaces appear in [landscape before](../evidence/ef3-1/baseline-1024.webp), [landscape after](../evidence/ef3-1/arcade-1024.webp), [portrait before](../evidence/ef3-1/baseline-768.webp) and [portrait after](../evidence/ef3-1/arcade-768.webp). Read across each row, starting with Pier Puck and Billiards. The [audit](EF3.1A-ARCADE-AUDIT.md#cabinet-inventory) gives the order, original bounds, payouts and controls. Captures are local production builds in touch-enabled Chromium. Animation positions can differ.
+The same fourteen surfaces appear in [landscape before](../evidence/ef3-1/baseline-1024.webp), [landscape after](../evidence/ef3-1/arcade-1024.webp), [portrait before](../evidence/ef3-1/baseline-768.webp) and [portrait after](../evidence/ef3-1/arcade-768.webp). Read across each row, starting with Pier Puck and Billiards. The [audit](EF3.1A-ARCADE-AUDIT.md#cabinet-inventory) gives the order, original bounds, payouts and controls. Captures are local production builds in touch-enabled Chromium at the first full preview (before the rendering optimisation below). Animation positions can differ.
+
+## Rendering check
+
+The first full preview at `891ec416` passed all 22 targeted Chromium cases locally. Its hosted preview opened each of the eleven practice links, including the three reel speeds. The browser returned to the original canvas with no page errors or local storage entries. Golf advanced from hole one to two. The paid group test saved a ten-player turn, resumed for free on Player 2 and returned downstairs with Luma.
+
+A short comparison with `42530504` in headless Chromium using SwiftShader found longer frames on the portrait rhythm track and maze. Their static lanes and walls now render into the existing background texture when the layout, options or level change. Sprites, note timing, effects and inputs remain live. This avoids another full-size texture.
+
+The repeat check used 4.2 seconds of animation frames after starting each game. Main ran first at 1024 × 768 and the preview first at 768 × 1024. The revised 95th percentile interval was 33.4 ms for both games in both orientations. Main measured 33.4 ms except for the portrait maze at 50 ms. Pier Pulse still drew fewer frames in portrait (163 against 186) and landscape (170 against 209). Check the feel of the hit line on the physical tablet, especially with four pads on Fast. These short software-rendered samples cannot establish device frame rates.
 
 ## Review and handover
 
 The shared Phaser scene separates a fresh round from a redraw. Rotation pauses live challenges and rebuilds the view from the current round. Resizing a result never pays it again. The shop view borrows the arcade canvas only while its modal is open, uses the existing interaction lock and confirmation buttons, then restores the previous game size. Its separate layout keeps the keypad, tray and daily shelf usable without changing the exploration camera or scene registry.
 
 - TypeScript, formatting, lint, catalogue checks, architecture and verification policies, 1,175 unit tests across 205 files, production bundling, static smoke and the performance budget passed locally. The ten viewport cases check table geometry, all six pockets, power conversion and the 1,280 × 720 backing-pixel limit.
-- The initial graph is 533.4 KiB compressed against 560 KiB. The largest lazy chunk is 31.7 KiB against 32 KiB. All 112 JavaScript chunks are in use. Preserve the limits and check grouping before adding more presentation code.
+- The initial graph is 533.4 KiB compressed against 560 KiB. The largest lazy chunk is 31.8 KiB against 32 KiB. All 112 JavaScript chunks are in use. Preserve the limits and check grouping before adding more presentation code.
 - Local touch checks include a rolling shot interrupted by rotation, keyboard aliases, receipt re-entry, the two keypads, a forced jam, gift delivery, all three reel levels and Starling’s redemption. The reel test compares its final resting position to its own starting row. A fixed pixel coordinate from the original canvas failed on the adaptive layout.
 - The previous draft CI run at `169a5322` hit the serial browser job’s time limit. Check the replacement run on the new commit. Draft preview checks do not constitute merge qualification.
 - Physical tablet performance, family feedback, the final code and documentation review, cumulative test-impact review, full qualification, merge and release remain separate. Confirm the cue size, the claw grip, the rhythm hit line and the portrait maze controls with Eleanor. The next planned package after arcade acceptance is EF3.2, the wildlife quest.

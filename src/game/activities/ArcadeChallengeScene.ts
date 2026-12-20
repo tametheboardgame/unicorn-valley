@@ -183,6 +183,14 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
   protected backdrop(c: Brush) {
     night(c, this.view, this.accent);
   }
+  /** Flatten a static playfield into the existing sky when its layout changes.
+   * Keep moving tokens, effects and touch targets on the live display list. */
+  protected paintPlayfield(art: Phaser.GameObjects.Graphics) {
+    const key = `${this.id}-art-background`;
+    const surface = this.textures.get(key) as Phaser.Textures.CanvasTexture;
+    this.backdrop(surface.context);
+    art.generateTexture(key, this.view.width, this.view.height).clear();
+  }
   private build() {
     const {
       width: w,

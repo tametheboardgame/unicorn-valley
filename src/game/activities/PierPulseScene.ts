@@ -199,6 +199,7 @@ export class PierPulseScene extends ArcadeChallengeScene {
       .lineStyle(4, 0xffe28b)
       .lineBetween(left, hit, cx + width / 2, hit);
     this.cue.setPosition(cx, top + 18);
+    this.paintPlayfield(this.frame);
     this.paint();
   }
   private xFor(i: number) {

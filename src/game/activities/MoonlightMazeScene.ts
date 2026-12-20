@@ -178,6 +178,7 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
       this.view.tall ? this.view.bw - 24 : controls - 30,
     );
     this.drawBoard();
+    this.paintPlayfield(this.board);
     this.paint();
   }
 
