@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "EF2.7",
-  "workPackagePath": "docs/work-packages/EF2.7-RACE-EARNINGS.md",
-  "branch": "agent/world-ef2-7-race-pay",
-  "prNumber": 417,
-  "baseMainSha": "dd568acf7ad7bd4f5125b362f6f03453655f1ff3",
-  "updatedOn": "2026-12-19",
-  "note": "EF2.6 merged at dd568acf and passed production smoke. David approved EF2.7 on #417. Verify full CI, merge and production smoke before EF2.8."
+  "workPackage": "EF2.8",
+  "workPackagePath": "docs/work-packages/EF2.8-SUMMONED-BAG.md",
+  "branch": "agent/world-ef2-8-bag",
+  "prNumber": null,
+  "baseMainSha": "514a695e4876b77949308dbdf0c4160af72d5dc5",
+  "updatedOn": "2026-12-20",
+  "note": "EF2.7 merged in #417 at 514a695e. Deployment smoke passed. EF2.8 summoned Bag is awaiting playtest."
 }

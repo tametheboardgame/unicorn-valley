@@ -11,9 +11,9 @@ import { closeExplorationModal } from '../interaction/InteractionModalState';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { describeGameSetting, type GameSettingKind } from '../settings/GameSettingsModel';
 import { TouchSettingsPanel, usesTouchSettings } from '../ui/TouchSettingsPanel';
-import { UI_FONT } from '../ui/uiTheme';
 import { drawEnamel, ENAMEL_INK, ENAMEL_SOFT_INK } from '../ui/UiEnamel';
 import { createUiActionHitTarget } from '../ui/UiPrimitives';
+import { UI_FONT } from '../ui/uiTheme';
 
 interface SettingsSceneData {
   returnScene?: string;
@@ -26,7 +26,12 @@ type AudioControlKind =
   | 'ambience-volume'
   | 'sfx-volume';
 
-type SettingsRowKind = GameSettingKind | AudioControlKind | 'time-of-day' | 'weather';
+type SettingsRowKind =
+  | GameSettingKind
+  | AudioControlKind
+  | 'bag-animation'
+  | 'time-of-day'
+  | 'weather';
 
 const SECTIONS: readonly { id: string; title: string; kinds: readonly SettingsRowKind[] }[] = [
   { id: 'sound', title: 'Sound', kinds: ['muted', 'master-volume'] },
@@ -36,7 +41,11 @@ const SECTIONS: readonly { id: string; title: string; kinds: readonly SettingsRo
     title: 'Ambience & Effects',
     kinds: ['ambience', 'ambience-volume', 'sfx', 'sfx-volume'],
   },
-  { id: 'accessibility', title: 'Accessibility', kinds: ['reduced-motion', 'high-visibility'] },
+  {
+    id: 'accessibility',
+    title: 'Accessibility',
+    kinds: ['reduced-motion', 'high-visibility', 'bag-animation'],
+  },
   { id: 'world', title: 'Display & World', kinds: ['fullscreen', 'time-of-day', 'weather'] },
 ];
 const CX = GAME_WIDTH / 2;
@@ -309,6 +318,19 @@ export class SettingsScene extends Phaser.Scene {
   }
 
   private getRowPresentation(kind: SettingsRowKind) {
+    if (kind === 'bag-animation') {
+      const settings = this.accessibility.load();
+      const enabled = !settings.instantBag && !settings.reducedMotion;
+      return {
+        label: settings.reducedMotion
+          ? 'Bag animation: Off (reduced motion)'
+          : enabled
+            ? 'Bag animation: On'
+            : 'Bag animation: Off',
+        enabled,
+        available: !settings.reducedMotion,
+      };
+    }
     const audio = this.audio.getSettings();
     if (kind === 'master-volume') return { label: 'All sound level', enabled: !audio.muted };
     if (kind === 'music-track') return { label: 'Chosen track', enabled: true };
@@ -369,7 +391,9 @@ export class SettingsScene extends Phaser.Scene {
     }
 
     const audioSettings = this.audio.getSettings();
-    if (kind === 'muted') {
+    if (kind === 'bag-animation') {
+      this.accessibility.update({ instantBag: !this.accessibility.load().instantBag });
+    } else if (kind === 'muted') {
       this.audio.updateSettings({ muted: !audioSettings.muted });
     } else if (kind === 'music') {
       this.audio.updateSettings({ musicEnabled: !audioSettings.musicEnabled });
