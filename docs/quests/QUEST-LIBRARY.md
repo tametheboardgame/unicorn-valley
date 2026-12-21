@@ -2,7 +2,7 @@
 
 Generated with `npm run quest:library` from the live [quest registry](../../src/content/registries.ts) and [route notes](../../scripts/quests/routes.ts). Search on this page by name, area or ID.
 
-23 registry definitions and 19 additional routes. Source mapping describes the implemented rules. Each route records the evidence available for actual play.
+24 registry definitions and 19 additional routes. Source mapping describes the implemented rules. Each route records the evidence available for actual play.
 
 ## Find by area
 
@@ -15,7 +15,7 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 - **Mooncap Grove** · [Whispering Woods Cup](#unlock-woods-cup)
 - **Moonflower Cottage** · [Pip's Mysterious Trail](#quest-pips-strange-egg)
 - **Moonflower Glade** · [Pip’s welcome and the Moonflower Sparkle](#story-moonflower-sparkle) · [Pip's Mysterious Trail](#quest-pips-strange-egg) · [Willow's Moonflowers](#quest-willows-moonflowers) · [Willow and the Moonflowers After Dark](#quest-willow-moonflowers-after-dark) · [Pip and the Hollow Tree Whispers](#quest-pip-hollow-tree-whispers) · [Pebble's Peculiar Pieces](#quest-pebble-curious-pieces) · [Old Garden Gate](#future-old-garden-gate)
-- **Rainbow Meadow** · [Marigold's Picnic Problem](#quest-marigold-picnic) · [Maple’s Perfect Picnic Spot](#quest-maple-perfect-picnic-spot) · [Pebble's Peculiar Pieces](#quest-pebble-curious-pieces) · [Juniper’s Butterfly Count](#quest-juniper-butterfly-count) · [Breeze and the View From Up There](#quest-breeze-windmill-view) · [Nova's First Race](#quest-nova-first-race) · [Nova, Clover and a Race With No Finish Line](#quest-nova-race-with-no-finish-line) · [Petal Parade](#unlock-petal-parade) · [Rainbow Meadow Cup](#unlock-meadow-cup)
+- **Rainbow Meadow** · [Marigold's Picnic Problem](#quest-marigold-picnic) · [Maple’s Perfect Picnic Spot](#quest-maple-perfect-picnic-spot) · [Pebble's Peculiar Pieces](#quest-pebble-curious-pieces) · [A Hop from Home](#quest-dottie-home) · [Juniper’s Butterfly Count](#quest-juniper-butterfly-count) · [Breeze and the View From Up There](#quest-breeze-windmill-view) · [Nova's First Race](#quest-nova-first-race) · [Nova, Clover and a Race With No Finish Line](#quest-nova-race-with-no-finish-line) · [Petal Parade](#unlock-petal-parade) · [Rainbow Meadow Cup](#unlock-meadow-cup)
 - **Rainbow Run** · [Nova's First Race](#quest-nova-first-race) · [Sunrise Sprint](#unlock-sunrise-sprint) · [Petal Parade](#unlock-petal-parade) · [Valley Racing Pennant](#unlock-valley-racing-pennant) · [Rainbow Meadow Cup](#unlock-meadow-cup)
 - **Starlight Beach** · [Coral and the Shells With Stories](#quest-coral-shells-with-stories) · [Coral Beachcombing in Adventure](#unlock-coral-beachcombing) · [Skipper and Follow the Wind](#quest-skipper-follow-the-wind) · [Lumi, Coral and the Light That Found the Sea](#quest-lumi-coral-light-found-sea) · [Shoreline Surge](#unlock-shoreline-surge) · [Starlight Beach Cup](#unlock-beach-cup) · [Grand Final Express](#unlock-grand-final-express)
 - **Sunbeam Village** · [Willow's Moonflowers](#quest-willows-moonflowers) · [Willow and the Moonflowers After Dark](#quest-willow-moonflowers-after-dark) · [Maple and the Wobbly Cake Plan](#quest-maple-wobbly-cake-plan) · [Marigold's Picnic Problem](#quest-marigold-picnic) · [Tansy and the Lost Map Corners](#quest-tansy-lost-map-corners) · [Pebble's Peculiar Pieces](#quest-pebble-curious-pieces) · [Pebble and the Stone That Does Not Match](#quest-pebble-stone-that-doesnt-match) · [Candyland gate](#future-candyland)
@@ -259,6 +259,20 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 6. Award 1 × Odd Stone Bookend
 7. Award 8 friendship with Pebble
 8. Set `flag:r6-wp11-pebble-odd-stone-complete` to `true`
+
+<a name="quest-dottie-home"></a>
+### A Hop from Home
+
+- `quest:dottie-home` · Quest · Rainbow Meadow
+- **Start.** Look in the spotted den near the butterflies or greet Dottie beside Rainbow Pond.
+- **Outcome.** Guide Dottie to the den and help her home. She stays there on later visits.
+- **Evidence.** Source mapped. In-game route verification is open.
+- **Source** [meadowCritter.ts](../../src/content/meadowCritter.ts) · [MeadowCritterQuest.ts](../../src/game/quests/MeadowCritterQuest.ts) · [MeadowCritter.ts](../../src/game/world/MeadowCritter.ts)
+
+**Engine steps in order**
+
+1. Discover Dottie by Rainbow Pond
+2. Discover Dottie’s little den
 
 <a name="quest-juniper-butterfly-count"></a>
 ### Juniper’s Butterfly Count

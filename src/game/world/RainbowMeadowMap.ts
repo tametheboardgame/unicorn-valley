@@ -92,6 +92,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
       groundAlpha: 0.18,
     },
   ],
+  critter: { den: { x: 984, y: 958 }, pond: { x: 1880, y: 702 } },
   natureFeatures: {
     windmill: {
       position: { x: 1190, y: 300 },
@@ -678,6 +679,13 @@ export const RAINBOW_MEADOW_MAP = {
     },
   ] satisfies readonly MeadowDiscoverySpot[],
   colliders: [
+    {
+      id: 'collision:dottie-den',
+      x: RAINBOW_MEADOW_LAYOUT.critter.den.x,
+      y: RAINBOW_MEADOW_LAYOUT.critter.den.y - 34,
+      width: 135,
+      height: 62,
+    },
     { id: 'collision:mane-attraction', x: 425, y: 530, width: 248, height: 110 },
     ...RAINBOW_MEADOW_LAYOUT.natureFeatures.pond.collisionSlices.map((slice) => ({
       id: `collision:rainbow-pond:${slice.id}`,

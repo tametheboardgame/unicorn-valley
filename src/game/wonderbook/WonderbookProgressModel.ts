@@ -1,3 +1,5 @@
+import { DOTTIE_QUEST, dottieQuest } from '../../content/meadowCritter';
+import { dottieStage, dottieHints } from '../quests/MeadowCritterQuest';
 import type { DiscoveryDefinition } from '../../content/contentTypes';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { R5_CRYSTAL_BROOK_DISCOVERIES } from '../../content/r5CrystalBrook';
@@ -304,7 +306,28 @@ export function buildWonderbookGoalEntries(
     })
     .join(' · ');
 
+  const stage = dottieStage(save.quests.byQuestId[DOTTIE_QUEST]);
+  const critters: WonderbookGoalEntry[] = [];
+  if (stage !== 'unseen') {
+    critters.push({
+      id: 'goal:dottie-home',
+      name: dottieQuest.name,
+      icon: '♥',
+      description: 'Rainbow Meadow.',
+      hint: dottieHints[stage],
+      current: stage === 'home' ? 1 : 0,
+      target: 1,
+      complete: stage === 'home',
+      progressText:
+        stage === 'home'
+          ? 'Dottie is home'
+          : stage === 'following'
+            ? 'Dottie is with you'
+            : 'Find Dottie',
+    });
+  }
   return [
+    ...critters,
     {
       id: 'goal:valley-explorer',
       name: 'Valley Explorer',

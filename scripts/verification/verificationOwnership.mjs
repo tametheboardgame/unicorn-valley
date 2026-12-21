@@ -47,6 +47,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/automated-playtest.spec.ts',
     'tests/play/r6.5-world-state-continue.spec.ts',
     'tests/play/r6.5-wp19b-world-navigation.spec.ts',
+    'tests/play/ef3-2-meadow-critter.spec.ts',
   ],
   'interaction-dialogue': [
     'tests/play/automated-playtest.spec.ts',

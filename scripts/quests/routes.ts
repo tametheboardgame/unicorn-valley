@@ -148,6 +148,17 @@ export const questRoutes: readonly QuestRoute[] = [
       'Browser check found the odd-stone hook on a fresh save. The complete hand-off still needs replay.',
   },
   {
+    id: 'quest:dottie-home',
+    areas: ['Rainbow Meadow'],
+    start: 'Look in the spotted den near the butterflies or greet Dottie beside Rainbow Pond.',
+    outcome: 'Guide Dottie to the den and help her home. She stays there on later visits.',
+    sources: [
+      'src/content/meadowCritter.ts',
+      'src/game/quests/MeadowCritterQuest.ts',
+      'src/game/world/MeadowCritter.ts',
+    ],
+  },
+  {
     id: 'quest:juniper-butterfly-count',
     areas: ['Rainbow Meadow'],
     start: 'Try Juniper’s butterfly count in the Meadow.',
