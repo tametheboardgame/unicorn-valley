@@ -1,13 +1,13 @@
 ---
 id: EF3.2A
 title: Three missing critters
-status: waiting_human
+status: approved
 autonomy: amber
 depends_on: [EF3.1B]
 parallel_safe: true
 human_gate: playtest
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Meadow, Brook and Woods navigation, discovery steps, saved quest progress and Wonderbook goals
 ---
 

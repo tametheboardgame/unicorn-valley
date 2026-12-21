@@ -1,13 +1,13 @@
 ---
 id: EF3.2C
 title: Critter Crossing
-status: waiting_human
+status: approved
 autonomy: amber
 depends_on: [EF3.2A]
 parallel_safe: true
 human_gate: playtest
 mini_game_platform_impact: new - critter-crossing - world-first
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Rescue unlock, cabinet access, catalogue practice, paid rounds and ticket settlement
 ---
 
@@ -38,4 +38,4 @@ The three saved quest completions are the permanent unlock. This includes saves 
 
 The scene shares the Arcade shell, catalogue and session contract. Its artwork loads on demand. The existing Arcade art bundle also contains the room art to keep the largest scene within budget.
 
-Contracts cover the six rescue orders, old saves, solvable routes, resume and duplicate settlement, catalogue visibility, cabinet navigation and a complete paid touch round. The previous Chromium shard timed out on vending input. The keypad uses the layout snapshot change from #422, refreshing it on rotation. Human playtest, final CI and merge approval remain outstanding.
+Contracts cover the six rescue orders, old saves, solvable routes, resume and duplicate settlement, catalogue visibility, cabinet navigation and a complete paid touch round. The previous Chromium shard timed out on vending input. The keypad uses the layout snapshot change from #422, refreshing it on rotation. David approved the ten-level preview at 76fb42b4 on 21 December 2026 and authorised merge after qualification. Local validation passed 1,200 tests, build, performance and static smoke. A paid touch round awarded 12 tickets for one Shimmer. Draft CI failed the Pier Puck drag after keyboard input. The test now checks that the mallet reaches the initial touch before dragging, keeping the original end threshold. Final CI and integration remain pending.
