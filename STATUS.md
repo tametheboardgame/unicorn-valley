@@ -1,16 +1,18 @@
 # Project Status
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Current direction: finish the existing game
 
-- [EF2 acceptance and release evidence](docs/work-packages/EF2-ACCEPTANCE.md) covers the shipped customisation, artwork, rewards and Bag. EF1.8 shipped in #410. Next is [EF3.1](docs/work-packages/EF3.1-ARCADE-PLAN.md), the Starlight Arcade audit and a single playable example for review. The [completion programme](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) and physical-tablet replay remain open.
+- [EF2 acceptance and release evidence](docs/work-packages/EF2-ACCEPTANCE.md) covers the shipped customisation, artwork, rewards and Bag. EF1.8 shipped in #410. The Arcade overhaul and Critter Crossing have shipped. Next is [EF3.4A, the economy review](docs/work-packages/ELEANOR-FEEDBACK.md#ef34--expanded-economy). The [completion programme](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) and physical-tablet replay remain open.
 
 - Continue the [progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) and refresh the [quest library draft #350](https://github.com/tametheboardgame/unicorn-valley/pull/350) and route repairs against current main. Crystalarium C24 remains tracked in [#355](https://github.com/tametheboardgame/unicorn-valley/issues/355). Story House expansion [#329](https://github.com/tametheboardgame/unicorn-valley/pull/329) and Pond Leap expansion [#289](https://github.com/tametheboardgame/unicorn-valley/pull/289) remain deferred. WP19I, WP18H and WP17 remain the current-game exit gates.
 
 ## Current integrated main
 
-- The last gameplay merge was #419 at `582d77c4`. [Full main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50641487544) and [deployed smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50641487567) passed. #418 added the Everhorn naming plan at `42530504` with [passing deployment smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50647396497). Player-facing branding remains separate.
+- The [Arcade overhaul](docs/work-packages/EF3.1B-ARCADE.md) shipped in #421 at `5577aca0`. [Critter Crossing](docs/work-packages/EF3.2C-CRITTER-CROSSING.md) shipped in #423 at `c4703663`. [Qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50860174987) and [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50867535773) passed. [Main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50867535738) is tracked separately.
+
+- EF2 ended with #419 at `582d77c4`. [Full main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50641487544) and [deployed smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50641487567) passed. #418 added the Everhorn naming plan at `42530504` with [passing deployment smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50647396497). Player-facing branding remains separate.
 
 - **EF1 playtest fixes** · [#407](https://github.com/tametheboardgame/unicorn-valley/pull/407) merged at `11061a576d3ec03fbf434bfc5756e0f0503b28d6`. [Final exact-head CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49543087804), [candidate smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49543088010), [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49556025702) and [post-merge CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49556025911) passed. The latter passed on attempt 2 after the Nova Picnic Hill whole-game smoke timeout; all six shards passed on main. David accepted the EF1 preview and cottage threshold. Independent physical-tablet replay remains outstanding; see [EF1 closeout](docs/work-packages/EF1-PLAYTEST-FIXES.md). CI health follow-up [#320](https://github.com/tametheboardgame/unicorn-valley/issues/320#issuecomment-7739398912).
 

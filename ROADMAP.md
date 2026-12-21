@@ -6,7 +6,7 @@
 
 1. EF1 including the camera repair shipped. Physical-tablet replay remains open.
 2. [EF2](docs/work-packages/EF2-ACCEPTANCE.md) shipped through #419, including customisation, Eleanor’s artwork, race earnings and the summoned Bag.
-3. [EF3.1](docs/work-packages/EF3.1-ARCADE-PLAN.md) starts with the Arcade audit and one playable redesign for review. Follow with wildlife and rescue (EF3.2), then selling and the economy (EF3.4). Bag decoration (EF3.3) was retired.
+3. The Arcade (#421) and rescue quest with Critter Crossing (#423) shipped. Bag decoration was retired. Next, [EF3.4](docs/work-packages/ELEANOR-FEEDBACK.md#ef34--expanded-economy) reviews earnings, prices and safe resale before introducing selling.
 4. Finish the existing Valley under the [expanded WP07–WP08 programme](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence): every released mini-game, Windmill Lookout, the three Sunbeam homes, a full Whispering Woods graphics pass, targeted Crystal Brook and other area art, all quests and a final Bag usability/graphics check.
 5. Complete Candylane (formerly Candyland, UV-D034). After all places, quests and routes are settled, complete the full Map redesign and Wonderbook cross-check (WP09M), then proceed to WP19I, WP18H and WP17. No premature section sign-off.
 

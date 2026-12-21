@@ -1,3 +1,4 @@
+import { wiggle } from '../../content/valleyCritters';
 import type { DiscoveryId, ItemId } from '../../content/contentTypes';
 import type { CollisionRectangle, MapPoint } from './MapTraversal';
 
@@ -1354,6 +1355,7 @@ export const CRYSTAL_BROOK_MAP = {
     },
   ] satisfies readonly CrystalBrookSecretRoute[],
   colliders: [
+    { id: 'collision:wiggle-den', x: wiggle.den.x, y: wiggle.den.y - 34, width: 135, height: 62 },
     { id: 'collision:brook-upper-deep-water', x: 1370, y: 540, width: 230, height: 82 },
     { id: 'collision:brook-lower-deep-water', x: 2740, y: 1280, width: 180, height: 76 },
     { id: 'collision:brook-upstream-cascade', x: 3320, y: 790, width: 120, height: 170 },

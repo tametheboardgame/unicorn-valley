@@ -10,17 +10,17 @@
   "autonomy_state": "green",
   "agent_state": "active",
   "branch": "main",
-  "latest_commit": "582d77c4320feb8b7db53c7e6d2c40ef6382122e",
-  "ci_state": "passing",
+  "latest_commit": "c4703663aa1699f53900f4e5a584396392ea116e",
+  "ci_state": "running",
   "technical_validation_state": "passing",
   "human_acceptance_state": "pending",
-  "next_work_package": "EF3.1",
-  "next_work_package_path": "docs/work-packages/EF3.1-ARCADE-PLAN.md",
+  "next_work_package": "EF3.4A",
+  "next_work_package_path": "docs/work-packages/EF3.4A-ECONOMY.md",
   "human_input_required": false,
   "blocker_reason": null,
   "night_shift_state": "not_configured",
   "chat_disposition": "keep",
   "delivery_mode": "pr_required",
-  "last_activity_at": "2026-12-20",
-  "updated_at": "2026-12-20"
+  "last_activity_at": "2026-12-21",
+  "updated_at": "2026-12-21"
 }

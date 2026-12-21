@@ -7,6 +7,6 @@
   "branch": null,
   "prNumber": null,
   "baseMainSha": null,
-  "updatedOn": "2026-12-20",
-  "note": "EF2 released through #419 at 582d77c4. Main CI and deployment smoke passed. EF3.1 starts with an Arcade audit and a Just Games playtest."
+  "updatedOn": "2026-12-21",
+  "note": "EF3.2 shipped in #423 at c4703663. All three rescues and ten Critter Crossing levels approved. Production smoke 50867535773 passed. Next is EF3.4A, the economy review."
 }

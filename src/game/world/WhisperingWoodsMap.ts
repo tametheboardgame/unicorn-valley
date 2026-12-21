@@ -1,3 +1,4 @@
+import { pipkin } from '../../content/valleyCritters';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { DiscoveryId } from '../../content/contentTypes';
 import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './MapTraversal';
@@ -99,6 +100,7 @@ export const WHISPERING_WOODS_MAP = {
     },
   ] satisfies readonly WoodsDiscoverySpot[],
   colliders: [
+    { id: 'collision:pipkin-den', x: pipkin.den.x, y: pipkin.den.y - 34, width: 135, height: 62 },
     {
       id: 'collision:mooncap-race-hub-door',
       x: WOODS_CUP_DOOR.position.x,

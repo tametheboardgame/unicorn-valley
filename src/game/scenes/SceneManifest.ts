@@ -234,6 +234,13 @@ export const SCENE_MANIFEST = [
     async () => (await import('./StarlightArcadeScene')).TidepoolBilliardsScene,
   ),
   runtime(
+    'CritterCrossingScene',
+    'activity',
+    'on-demand',
+    'feature',
+    async () => (await import('./StarlightArcadeScene')).CritterCrossingScene,
+  ),
+  runtime(
     'PierPulseScene',
     'activity',
     'on-demand',

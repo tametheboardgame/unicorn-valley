@@ -16,16 +16,13 @@ import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallenge
 
 export const PIER_PULSE_CONTRACT = arcadeChallengeContract('PierPulseScene');
 const PADS = [
-  { direction: 'left', mark: '←', key: 'A', colour: 0xd897df },
-  { direction: 'down', mark: '↓', key: 'S', colour: 0x82cbd9 },
-  { direction: 'up', mark: '↑', key: 'W', colour: 0xf5a898 },
-  { direction: 'right', mark: '→', key: 'D', colour: 0xa1d6a9 },
+  { direction: 'left', mark: '←', key: 'A', colour: 0xff79c7 },
+  { direction: 'down', mark: '↓', key: 'S', colour: 0x65efff },
+  { direction: 'up', mark: '↑', key: 'W', colour: 0xffb856 },
+  { direction: 'right', mark: '→', key: 'D', colour: 0x72f5b5 },
 ] as const;
 const MODES = { 2: [0, 3], 3: [0, 1, 3], 4: [0, 1, 2, 3] } as const;
 const SPEEDS = ['Slow', 'Normal', 'Fast'] as const satisfies readonly PierPulseSpeed[];
-const TOP = 203;
-const HIT_LINE = 461;
-const PAD_Y = 523;
 
 export class PierPulseScene extends ArcadeChallengeScene {
   private elapsed = 0;
@@ -52,6 +49,7 @@ export class PierPulseScene extends ArcadeChallengeScene {
         'Tap the matching pad or press its key when the note lights up at the gold line.',
       introduction: 'Choose your buttons and speed, then follow the notes.',
       accent: 0xc384b1,
+      pauseAction: true,
     });
   }
 
@@ -63,35 +61,47 @@ export class PierPulseScene extends ArcadeChallengeScene {
     return this.timing.window + (4 - this.buttons) * 35 + (this.isPaid ? 0 : 45);
   }
 
-  private get laneWidth(): number {
-    return Math.min(272, 672 / this.buttons);
-  }
-
-  protected createBoard(): void {
+  protected override prepare() {
     this.buttons = 2;
     this.speed = 'Slow';
+  }
+  private get track() {
+    const { header, bw, bh, cx, touch, tall } = this.view;
+    const ready = this.phase === 'ready',
+      optionHeight = Math.max(touch, 52) + 12;
+    const sessions = ready ? optionHeight * (tall ? 2 : 1) : 0;
+    const width = Math.min(bw - 50, Math.max(670, bh * 1.6));
+    const top = header + sessions + 28,
+      base = header + bh - 20;
+    const padHeight = Math.max(touch, Math.min(100, bh * 0.16));
+    const pad = base - padHeight / 2,
+      hit = base - padHeight - 32;
+    return { width, top, base, pad, padHeight, hit, lane: width / this.buttons, cx, optionHeight };
+  }
+  private get laneWidth() {
+    return this.track.lane;
+  }
+  protected createBoard() {
     this.frame = this.add.graphics().setName('pier-pulse-board');
     this.options = this.add.container().setDepth(5);
     this.padTargets = PADS.map((pad, index) =>
       this.add
-        .rectangle(0, PAD_Y, 150, 74, 0, 0)
+        .rectangle(0, 0, 150, 74, 0, 0)
         .setDepth(3)
         .setName(`pier-pulse-pad:${pad.key}`)
         .setInteractive({ useHandCursor: true })
-        .on('pointerdown', () =>
-          this.playPad(MODES[this.buttons].findIndex((value) => value === index)),
-        ),
+        .on('pointerdown', () => this.playPad(MODES[this.buttons].findIndex((v) => v === index))),
     );
-    this.padLabels = PADS.map((pad) =>
-      this.text(0, PAD_Y, `${pad.mark}  ${pad.key}`, 32).setDepth(2),
-    );
+    this.padLabels = PADS.map((pad) => this.text(0, 0, `${pad.mark}  ${pad.key}`, 32).setDepth(2));
     this.art = this.add.graphics().setDepth(1).setName('pier-pulse-lights');
-    this.cue = this.text(1120, 300, '', 26).setName('pier-pulse-cue');
+    this.cue = this.text(0, 0, '', 24)
+      .setStroke('#160c37', 6)
+      .setDepth(4)
+      .setName('pier-pulse-cue');
     this.tokens = Array.from({ length: PIER_PULSE_MAX_SCORE * 2 }, () =>
-      this.text(0, 0, '', 30, '#32253d').setDepth(2).setVisible(false),
+      this.text(0, 0, '', 30, '#231932').setDepth(2).setVisible(false),
     );
   }
-
   protected resetGame(): void {
     this.notes = createPierPulseChart(this.buttons, this.speed);
     this.elapsed = -this.timing.lead;
@@ -100,88 +110,103 @@ export class PierPulseScene extends ArcadeChallengeScene {
     this.best = 0;
     this.flash.fill(0);
     this.cue.setText('');
-    this.drawOptions();
-    this.drawLanes();
+    this.repaint();
+  }
+
+  protected repaint() {
+    this.options.removeAll(true).setVisible(this.phase === 'ready');
+    const { width, top, base, hit, pad, padHeight, cx, lane, optionHeight } = this.track;
+    const { header, bw, tall } = this.view;
+    if (this.phase === 'ready') {
+      const span = (bw - 16) / (tall ? 3 : 6),
+        y = header + optionHeight / 2;
+      const start = cx - bw / 2 + 8 + span / 2;
+      PIER_PULSE_BUTTONS.forEach((n, i) => {
+        this.options.add(
+          this.button(
+            start + span * i,
+            y,
+            `buttons-${n}`,
+            `${n} pads`,
+            () => {
+              if (this.phase === 'ready') {
+                this.buttons = n;
+                this.resetGame();
+              }
+            },
+            this.buttons === n ? 'primary' : 'secondary',
+            0,
+            span - 10,
+            optionHeight - 12,
+          ).objects,
+        );
+      });
+      SPEEDS.forEach((speed, i) => {
+        this.options.add(
+          this.button(
+            start + span * (i + (tall ? 0 : 3)),
+            y + (tall ? optionHeight : 0),
+            `speed-${speed.toLowerCase()}`,
+            speed,
+            () => {
+              if (this.phase === 'ready') {
+                this.speed = speed;
+                this.resetGame();
+              }
+            },
+            this.speed === speed ? 'primary' : 'secondary',
+            0,
+            span - 10,
+            optionHeight - 12,
+          ).objects,
+        );
+      });
+    }
+    const art = this.frame.clear(),
+      left = cx - width / 2;
+    art
+      .fillStyle(0x120d31)
+      .fillRoundedRect(left - 14, top - 19, width + 28, base - top + 31, 20)
+      .lineStyle(3, 0xdc92fa)
+      .strokeRoundedRect(left - 14, top - 19, width + 28, base - top + 31, 20);
+    const active = MODES[this.buttons];
+    PADS.forEach((p, index) => {
+      const i = active.findIndex((v) => v === index),
+        target = this.padTargets[index].setVisible(i >= 0),
+        label = this.padLabels[index].setVisible(i >= 0);
+      if (i < 0) return;
+      const x = this.xFor(i);
+      target.setPosition(x, pad).setDisplaySize(lane - 10, padHeight);
+      label.setPosition(x, pad).setFontSize(Math.min(lane * 0.23, padHeight * 0.47));
+      art
+        .fillStyle(p.colour, 0.14)
+        .fillRoundedRect(x - lane / 2 + 5, top - 10, lane - 10, hit - top + 35, 13);
+      for (const edge of [-1, 1])
+        art
+          .lineStyle(3, p.colour, 0.7)
+          .lineBetween(x + edge * (lane / 2 - 6), top, x + edge * (lane / 2 - 6), hit + 19);
+      for (let y = top + 12; y < hit - 20; y += 36) {
+        art.lineStyle(1, p.colour, 0.19).lineBetween(x - lane * 0.46, y, x + lane * 0.46, y);
+        for (const d of [-1, 1])
+          art.fillStyle(p.colour, 0.6).fillCircle(x + d * (lane * 0.5 - 13), y, 2);
+      }
+    });
+    const zone = (this.hitWindow * (hit - top)) / this.timing.lead;
+    art.fillStyle(0xffdf8e, 0.18).fillRect(left, hit - zone, width, zone + 19);
+    art
+      .lineStyle(10, 0xffb452, 0.3)
+      .lineBetween(left, hit, cx + width / 2, hit)
+      .lineStyle(4, 0xffe28b)
+      .lineBetween(left, hit, cx + width / 2, hit);
+    this.cue.setPosition(cx, top + 18);
+    this.paintPlayfield(this.frame);
     this.paint();
   }
-
-  private drawOptions(): void {
-    this.options.removeAll(true).setVisible(true);
-    this.options.add([this.text(137, 198, 'Buttons', 22), this.text(137, 331, 'Speed', 22)]);
-    PIER_PULSE_BUTTONS.forEach((buttons, index) => {
-      this.options.add(
-        this.button(
-          57 + index * 80,
-          253,
-          `buttons-${buttons}`,
-          String(buttons),
-          () => {
-            if (this.phase !== 'ready') return;
-            this.buttons = buttons;
-            this.resetGame();
-          },
-          this.buttons === buttons ? 'primary' : 'secondary',
-          0,
-          66,
-          62,
-        ).objects,
-      );
-    });
-    SPEEDS.forEach((speed, index) => {
-      this.options.add(
-        this.button(
-          137,
-          378 + index * 57,
-          `speed-${speed.toLowerCase()}`,
-          speed,
-          () => {
-            if (this.phase !== 'ready') return;
-            this.speed = speed;
-            this.resetGame();
-          },
-          this.speed === speed ? 'primary' : 'secondary',
-          0,
-          188,
-          50,
-        ).objects,
-      );
-    });
+  private xFor(i: number) {
+    return this.view.cx + (i - (this.buttons - 1) / 2) * this.laneWidth;
   }
-
-  private xFor(lane: number): number {
-    return 640 + (lane - (this.buttons - 1) / 2) * this.laneWidth;
-  }
-
-  private drawLanes(): void {
-    const art = this.frame.clear();
-    const span = this.laneWidth * this.buttons;
-    const half = this.laneWidth / 2 - 6;
-    const width = span + 34;
-    art.fillStyle(0x261d39).fillRoundedRect(640 - width / 2, 170, width, 408, 24);
-    art.fillStyle(0x514063).fillRoundedRect(648 - width / 2, 178, width - 16, 389, 21);
-    const active = MODES[this.buttons];
-    for (const [index, pad] of PADS.entries()) {
-      const lane = active.findIndex((value) => value === index);
-      const target = this.padTargets[index];
-      const label = this.padLabels[index];
-      target.setVisible(lane >= 0);
-      label.setVisible(lane >= 0);
-      if (lane < 0) continue;
-      const x = this.xFor(lane);
-      target.setX(x).setDisplaySize(this.laneWidth - 10, 74);
-      label.setX(x);
-      art
-        .fillStyle(lane % 2 ? 0x332b4c : 0x3c3053)
-        .fillRoundedRect(x - half, TOP - 8, half * 2, HIT_LINE - TOP + 44, 10);
-      art.lineStyle(2, pad.colour, 0.5).lineBetween(x - half, TOP, x - half, HIT_LINE + 22);
-    }
-    const zone = (this.hitWindow * (HIT_LINE - TOP)) / this.timing.lead;
-    art.fillStyle(0xffdc91, 0.16).fillRect(644 - span / 2, HIT_LINE - zone, span - 8, zone + 22);
-    art.lineStyle(5, 0xffdc91).lineBetween(644 - span / 2, HIT_LINE, 636 + span / 2, HIT_LINE);
-  }
-
   protected startGame(): void {
-    this.options.setVisible(false);
+    this.repaint();
     this.cue.setText('Ready…');
     this.action.label.setText('Pause');
     this.status.setText('Press when the pad lights up.');
@@ -192,7 +217,8 @@ export class PierPulseScene extends ArcadeChallengeScene {
     this.pause();
   }
 
-  protected override onDirection(direction: ArcadeDirection): void {
+  protected override onDirection(direction: ArcadeDirection, repeat: boolean): void {
+    if (repeat) return;
     this.playPad(MODES[this.buttons].findIndex((index) => PADS[index].direction === direction));
   }
 
@@ -245,6 +271,7 @@ export class PierPulseScene extends ArcadeChallengeScene {
   }
 
   private paint(): void {
+    const { pad: PAD_Y, top: TOP, hit: HIT_LINE, padHeight } = this.track;
     const art = this.art.clear();
     const active = MODES[this.buttons];
     const width = this.laneWidth - 18;
@@ -260,20 +287,32 @@ export class PierPulseScene extends ArcadeChallengeScene {
       const glow =
         this.phase === 'playing' &&
         (approach || (this.flash[lane] !== 0 && this.flash[lane] > this.elapsed));
-      art.fillStyle(glow ? pad.colour : 0x5b496d).fillRoundedRect(x, PAD_Y - 32, width, 64, 13);
-      art.lineStyle(3, pad.colour, glow ? 1 : 0.7).strokeRoundedRect(x, PAD_Y - 32, width, 64, 13);
+      art
+        .fillStyle(glow ? pad.colour : 0x352d57)
+        .fillRoundedRect(x, PAD_Y - padHeight / 2, width, padHeight, 13);
+      art
+        .lineStyle(3, pad.colour, glow ? 1 : 0.7)
+        .strokeRoundedRect(x, PAD_Y - padHeight / 2, width, padHeight, 13);
       this.padLabels[index].setColor(glow ? '#32253d' : '#fff1d7');
     }
     for (const [index, note] of this.notes.entries()) {
       const progress = (note.at - this.elapsed) / this.timing.lead;
-      const y = Math.min(HIT_LINE + 18, HIT_LINE - progress * (HIT_LINE - TOP));
-      const visible = this.phase !== 'ready' && note.state === 'waiting' && y >= TOP;
+      const y =
+        this.phase === 'ready'
+          ? index < this.buttons
+            ? TOP + (HIT_LINE - TOP) * (0.22 + index * 0.16)
+            : -1
+          : Math.min(HIT_LINE + 9, HIT_LINE - progress * (HIT_LINE - TOP));
+      const visible = note.state === 'waiting' && y >= TOP;
       this.tokens[index].setVisible(visible);
       if (!visible) continue;
-      const x = this.xFor(note.lane);
-      const pad = PADS[active[note.lane]];
-      art.fillStyle(pad.colour).fillRoundedRect(x - 38, y - 17, 76, 34, 11);
-      art.lineStyle(2, 0xffefcb, 0.7).strokeRoundedRect(x - 38, y - 17, 76, 34, 11);
+      const lane = this.phase === 'ready' ? index : note.lane;
+      const x = this.xFor(lane);
+      const pad = PADS[active[lane]];
+      const half = Math.min(78, width * 0.36);
+      art.fillStyle(pad.colour, 0.23).fillRoundedRect(x - half - 5, y - 23, half * 2 + 10, 46, 20);
+      art.fillStyle(pad.colour).fillRoundedRect(x - half, y - 19, half * 2, 38, 16);
+      art.lineStyle(2, 0xffefcb, 0.7).strokeRoundedRect(x - half, y - 19, half * 2, 38, 16);
       this.tokens[index].setPosition(x, y).setText(pad.mark);
     }
   }

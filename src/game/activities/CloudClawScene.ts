@@ -1,6 +1,4 @@
 import Phaser from 'phaser';
-import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
-import { ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
 import {
   CLAW_RAIL,
   CLAW_TOYS,
@@ -12,257 +10,247 @@ import {
   findClawToy,
 } from '../minigames/CloudClawRules';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
-import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
-import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
-import { defineSceneContract } from '../scenes/SceneCompositionContract';
-import {
-  type ConfirmationButtonPresentation,
-  createConfirmationButton,
-} from '../ui/ConfirmationModalStyle';
-import { createUiText } from '../ui/UiPrimitives';
 
-export const CLOUD_CLAW_CONTRACT = defineSceneContract({
-  key: 'CloudClawScene',
-  category: 'activity',
-  loadBoundary: 'on-demand',
-  audioContext: 'activity',
-  persistence: 'none',
-  spawnReturn: 'return-payload',
-  shell: 'none',
-  interaction: 'scene-owned',
-  responsive: 'touch-adaptive',
-  teardown: 'scene-lifecycle-scope',
-  testTags: ['mini-game', 'touch'],
-});
+import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
+import { type Brush, box, dot, gradient, star, line, night } from './ArcadeArt';
+import { border, plush } from './CabinetArt';
 
-const LEVER = { x: 398, y: 634, travel: 78 } as const;
-const CHUTE = { x: 1000, y: 462 } as const;
-const START_X = 650;
-const REST_Y = 264;
+export const CLOUD_CLAW_CONTRACT = arcadeChallengeContract('CloudClawScene');
+const CHUTE = { x: 1000, y: 462 };
+const START_X = 650,
+  REST_Y = 264;
+type Toy = { x: number; y: number; angle: number };
 
-export class CloudClawScene extends Phaser.Scene {
-  private session!: MiniGameSession;
-  private cabinet!: ArcadeCabinetRound;
-  private state: 'ready' | 'aiming' | 'grabbing' | 'result' | 'save-retry' = 'ready';
-  private readonly caught = new Set<number>();
-  private toys: Phaser.GameObjects.Container[] = [];
-  private tries = 0;
-  private claw!: Phaser.GameObjects.Graphics;
-  private hardware!: Phaser.GameObjects.Graphics;
-  private leverArt!: Phaser.GameObjects.Graphics;
+export class CloudClawScene extends ArcadeChallengeScene {
   private motion: ClawMotion = { x: START_X, velocity: 0 };
+  private claw = { x: START_X, y: REST_Y };
+  private caught = new Set<number>();
+  private toys: Toy[] = [];
+  private sprites: Phaser.GameObjects.Image[] = [];
+  private hardware!: Phaser.GameObjects.Graphics;
+  private grip!: Phaser.GameObjects.Graphics;
+  private lever!: Phaser.GameObjects.Graphics;
+  private tries = 0;
+  private grabbing = false;
+  private heldToy: Toy | null = null;
   private jawsClosed = false;
-  private heldToy: Phaser.GameObjects.Container | null = null;
-  private grabStatus = '';
-  private leverPointer: number | null = null;
-  private leverDeflection = 0;
-  private controls!: ArcadeKeyboardControls;
-  private action!: ConfirmationButtonPresentation;
-  private status!: Phaser.GameObjects.Text;
-  private tally!: Phaser.GameObjects.Text;
+  private leverDeflection: number | null = null;
 
   public constructor() {
-    super(CLOUD_CLAW_CONTRACT.key);
-  }
-
-  public create(data: unknown): void {
-    const session = readMiniGameSession(data);
-    if (!session || session.gameId !== MINI_GAME_IDS.cloudClaw) {
-      this.scene.start('TitleScene');
-      return;
-    }
-    this.session = session;
-    this.cabinet = new ArcadeCabinetRound(session);
-    this.controls = new ArcadeKeyboardControls(this, {
-      action: () => this.activate(),
-      back: () => returnFromMiniGame(this, this.session),
+    super(CLOUD_CLAW_CONTRACT.key, {
+      id: MINI_GAME_IDS.cloudClaw,
+      title: 'Cloud Claw',
+      introduction: 'Three grabs. Let the claw settle before you drop.',
+      instructions: 'Slide the lever or hold A / D to move.',
+      startLabel: 'Start grabbing',
+      accent: 0x7748aa,
       primaryDirection: 'down',
-    });
-    this.makeBoard();
-    this.reset();
-    this.input.on('pointermove', this.moveLever, this);
-    this.input.on('pointerup', this.releaseLever, this);
-    this.input.on('pointerupoutside', this.releaseLever, this);
-    this.game.events.on(Phaser.Core.Events.BLUR, this.releaseControls, this);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.input.off('pointermove', this.moveLever, this);
-      this.input.off('pointerup', this.releaseLever, this);
-      this.input.off('pointerupoutside', this.releaseLever, this);
-      this.game.events.off(Phaser.Core.Events.BLUR, this.releaseControls, this);
+      inlineResult: true,
     });
   }
-
-  public update(_time: number, delta: number): void {
-    if (this.state === 'aiming') {
-      this.motion = driveClaw(
-        this.motion,
-        this.leverPointer === null ? this.controls.horizontal : this.leverDeflection,
-        delta,
-      );
-      this.claw.x = clawGripX(this.motion);
-    }
-    if (this.heldToy) this.heldToy.setPosition(this.claw.x, this.claw.y + 29);
-    this.drawControls();
+  private get frame() {
+    const { cx, cy, bw, bh, touch, tall } = this.view;
+    const lh = Math.max(touch * 1.35, 82),
+      space = bh - lh - 58;
+    const sx = Math.min((bw - 38) / 836, space / 280),
+      sy = Math.min(space / 332, sx * (tall ? 2.25 : 1.35));
+    const centre = cy - lh / 2 - 6;
+    const x = (u: number) => cx + (u - 640) * sx,
+      y = (v: number) => centre + (v - 355) * sy;
+    return { x, y, sx, sy, leverY: cy + bh / 2 - lh / 2 - 5, lh, travel: Math.min(bw * 0.24, 185) };
   }
-
-  private makeBoard(): void {
-    this.cameras.main.setBackgroundColor('#332846');
-    this.text(640, 53, 'Cloud Claw', 46);
-    this.text(640, 105, 'Aim with the lever, A / D or ← / →. Tap Drop or press S / ↓.', 23);
-    const board = this.add.graphics();
-    board.fillStyle(0xa483a5).fillRoundedRect(184, 155, 912, 409, 39);
-    board.fillStyle(0xffd998).fillRoundedRect(197, 165, 886, 389, 33);
-    board.fillStyle(0x586b90).fillRoundedRect(211, 179, 858, 351, 24);
-    board.fillStyle(0x829db5).fillRoundedRect(246, 207, 794, 283, 16);
-    board.fillStyle(0x627b91).fillRect(246, 404, 794, 86);
-    board.fillStyle(0xe4bb92).fillRoundedRect(246, 493, 794, 24, 7);
-    board.lineStyle(6, 0x47405f).lineBetween(269, CLAW_RAIL.y, 1002, CLAW_RAIL.y);
-    board.lineStyle(3, 0xebebda, 0.33).lineBetween(250, 235, 330, 221);
-    board.lineBetween(868, 404, 1004, 302);
-    board.fillStyle(0x36314e).fillRoundedRect(965, 449, 70, 62, 8);
-    board.fillStyle(0xcdacc2).fillRoundedRect(969, 503, 61, 13, 4);
-    this.text(CHUTE.x, 540, 'Chute', 18);
-
-    this.toys = CLAW_TOYS.map((toy, index) => {
-      const plush = this.add.graphics();
-      plush.fillStyle(toy.colour);
-      if (toy.shape === 'star') {
-        plush.fillTriangle(0, -37, -30, 19, 30, 19).fillTriangle(0, 31, -31, -11, 31, -11);
-        plush.fillCircle(0, 0, 24);
-      } else {
-        plush.fillEllipse(0, 0, 76, 55);
-        if (toy.shape === 'bear') plush.fillCircle(-23, -22, 14).fillCircle(23, -22, 14);
-        else plush.fillEllipse(-14, -25, 16, 42).fillEllipse(14, -25, 16, 42);
-        plush.lineStyle(2, 0xffffff, 0.48).strokeEllipse(0, 0, 57, 34);
+  protected override backdrop(c: Brush) {
+    const v = this.view;
+    night(c, v, '#a74895');
+    const { x, y, sx, sy, leverY, lh, travel } = this.frame;
+    border(c, x(222), y(189), 836 * sx, 332 * sy, '#a74da0');
+    c.save();
+    c.translate(x(0), y(0));
+    c.scale(sx, sy);
+    box(c, 233, 199, 814, 310, 13, gradient(c, 200, 310, '#404187', '#c18ad7', '#ffceca'));
+    for (let i = 0; i < 42; i++)
+      star(c, 260 + ((i * 132) % 765), 238 + ((i * 83) % 155), i % 3 ? 3 : 7, '#fff2b1');
+    for (const [a, b] of [
+      [305, 345],
+      [593, 315],
+      [879, 351],
+    ]) {
+      c.save();
+      c.translate(a, b);
+      c.scale(1, sx / sy);
+      c.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const r = [17, 24, 29, 21, 15][i];
+        c.moveTo(i * 21 + r, 0);
+        c.arc(i * 21, -r + 17, r, 0, 2 * Math.PI);
       }
-      const mark = this.text(0, 0, toy.symbol, 26).setColor('#443758');
-      return this.add.container(toy.x, toy.y, [plush, mark]).setName(`cloud-claw-toy:${index}`);
-    });
-
+      c.fillStyle = gradient(c, -37, 60, '#fff5e5bb', '#e7c7ff72');
+      c.fill();
+      c.restore();
+    }
+    for (let row = 0; row < 3; row++)
+      for (let i = 0; i < 25; i++)
+        dot(
+          c,
+          250 + 29 * i,
+          418 + row * 34 + 9 * Math.sin(i),
+          22,
+          ['#7863ac', '#8d72c0', '#a481ce'][row],
+        );
+    box(c, 238, 205, 801, 18, 8, '#341b53');
+    line(c, 250, 210, 1020, 210, '#d4f9ff', 4);
+    box(c, 960, 416, 80, 85, 12, '#381a51', '#ffcf7e', 4);
+    box(c, 967, 449, 66, 45, 7, '#0f1334');
+    for (const d of [-1, 1]) line(c, 1000, 439, 1000 + d * 12, 427, '#9dfff1', 5);
+    for (const offset of [0, 30]) line(c, 269 + offset, 312, 318 + offset, 241, '#fffaff40', 9);
+    c.restore();
+    box(
+      c,
+      v.cx - travel - 66,
+      leverY - lh * 0.38,
+      2 * travel + 132,
+      lh * 0.76,
+      lh * 0.36,
+      '#211438',
+      '#ffb7b3',
+      3,
+    );
+    box(c, v.cx - travel - 8, leverY - 6, travel * 2 + 16, 12, 6, '#a971bd');
+    for (const d of [-1, 1])
+      for (const e of [-1, 1])
+        line(
+          c,
+          v.cx + d * (travel + 48),
+          leverY,
+          v.cx + d * (travel + 33),
+          leverY + e * 12,
+          '#fff1c3',
+          5,
+        );
+  }
+  protected createBoard() {
+    const { sx, leverY, lh, travel } = this.frame;
+    const sheet = this.atlas('toys', CLAW_TOYS.length, (c, i) =>
+      plush(c, CLAW_TOYS[i].shape, '#' + CLAW_TOYS[i].colour.toString(16)),
+    );
+    this.sprites = CLAW_TOYS.map((_, i) =>
+      this.add
+        .image(0, 0, sheet, String(i))
+        .setScale(sx * 0.79)
+        .setName(`cloud-claw-toy:${i}`),
+    );
     this.hardware = this.add.graphics().setDepth(2);
-    this.claw = this.add.graphics().setDepth(4).setName('cloud-claw-gantry');
-    this.leverArt = this.add.graphics().setDepth(3).setName('cloud-claw-lever-handle');
-    board.fillStyle(0x76577d).fillRoundedRect(LEVER.x - 135, LEVER.y - 40, 270, 93, 24);
-    board.fillStyle(0x493952).fillRoundedRect(LEVER.x - 101, LEVER.y - 11, 202, 37, 18);
-    this.text(LEVER.x - 103, LEVER.y + 10, '←', 24);
-    this.text(LEVER.x + 103, LEVER.y + 10, '→', 24);
-    this.add
-      .rectangle(LEVER.x, LEVER.y + 3, 252, 93, 0, 0)
-      .setName('cloud-claw-lever')
-      .setInteractive({ useHandCursor: true })
-      .on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-        if (this.state !== 'aiming' || this.leverPointer !== null) return;
-        this.leverPointer = pointer.id;
-        this.moveLever(pointer);
-      });
-
-    this.status = this.text(640, 580, '', 22).setName('cloud-claw-status');
-    this.tally = this.text(640, 139, '', 19).setName('cloud-claw-tally');
-    this.action = this.button(827, 642, 'cloud-claw-action', '', () => this.activate());
-    this.button(
-      1117,
-      65,
-      'cloud-claw-back',
-      this.cabinet.isPaid ? 'Back to Arcade' : 'Back to Games',
-      () => returnFromMiniGame(this, this.session),
+    this.grip = this.add.graphics().setDepth(4).setName('cloud-claw-gantry');
+    this.lever = this.add.graphics().setDepth(3);
+    this.dragArea(
+      'lever',
+      this.view.cx,
+      leverY,
+      travel * 2 + 128,
+      lh,
+      (p) => {
+        if (!this.grabbing)
+          this.leverDeflection = Phaser.Math.Clamp((p.x - this.view.cx) / travel, -1, 1);
+      },
+      () => {
+        this.leverDeflection = null;
+      },
     );
   }
-
-  private drawControls(): void {
-    this.hardware.clear();
-    const railX = this.state === 'grabbing' ? this.claw.x : this.motion.x;
-    this.hardware.fillStyle(0x987993).fillRoundedRect(railX - 24, CLAW_RAIL.y - 9, 48, 22, 6);
-    this.hardware
-      .lineStyle(5, 0x473b56)
-      .lineBetween(railX, CLAW_RAIL.y + 9, this.claw.x, this.claw.y - 12);
-    this.claw.clear();
-    this.claw.fillStyle(0xffdb96).fillRoundedRect(-14, -15, 28, 24, 5);
-    const clawWidth = this.jawsClosed ? 12 : 28;
-    this.claw.lineStyle(6, 0xffe7b5);
-    this.claw.lineBetween(-9, 7, -clawWidth, 19).lineBetween(-clawWidth, 19, -12, 35);
-    this.claw.lineBetween(9, 7, clawWidth, 19).lineBetween(clawWidth, 19, 12, 35);
-    this.leverArt.clear();
-    const handleX = LEVER.x + this.leverDeflection * LEVER.travel;
-    this.leverArt.lineStyle(10, 0xffe3ae).lineBetween(LEVER.x, LEVER.y + 23, handleX, LEVER.y - 3);
-    this.leverArt.fillStyle(0x462e50).fillCircle(handleX, LEVER.y - 7, 26);
-    this.leverArt.fillStyle(0xd493ad).fillCircle(handleX, LEVER.y - 8, 20);
-    this.leverArt.fillStyle(0xffe4d6, 0.62).fillCircle(handleX - 6, LEVER.y - 15, 6);
-  }
-
-  private reset(): void {
-    this.state = 'ready';
-    this.caught.clear();
+  protected resetGame() {
     this.tries = 0;
     this.motion = { x: START_X, velocity: 0 };
-    this.claw.setPosition(this.motion.x, REST_Y);
+    this.claw = { x: START_X, y: REST_Y };
     this.jawsClosed = false;
+    this.grabbing = false;
     this.heldToy = null;
-    this.grabStatus = '';
-    this.releaseControls();
-    this.toys.forEach((object, index) => {
-      const toy = CLAW_TOYS[index];
-      object
-        .setPosition(toy.x, toy.y)
-        .setAngle(toy.turn)
-        .setDepth(index / 10)
-        .setVisible(true);
-    });
-    const entry = this.cabinet.entry;
-    this.tally.setText(this.cabinet.isPaid ? entry.balance : 'Practice round');
-    this.action.label.setText(this.cabinet.isPaid ? entry.label : 'Start grabbing');
-    this.status.setText('Three grabs. Centre the claw and let it settle for a better grip.');
+    this.leverDeflection = null;
+    this.toys = CLAW_TOYS.map((t) => ({ x: t.x, y: t.y, angle: t.turn }));
+    this.caught.clear();
+    this.repaint();
   }
-
-  private moveLever(pointer: Phaser.Input.Pointer): void {
-    if (this.leverPointer !== pointer.id) return;
-    this.leverDeflection = Phaser.Math.Clamp((pointer.x - LEVER.x) / LEVER.travel, -1, 1);
-  }
-
-  private releaseLever(pointer: Phaser.Input.Pointer): void {
-    if (this.leverPointer !== pointer.id) return;
-    this.leverPointer = null;
-    this.leverDeflection = 0;
-  }
-
-  private releaseControls(): void {
-    this.leverPointer = null;
-    this.leverDeflection = 0;
-    this.controls.clear();
-  }
-
-  private activate(): void {
-    switch (this.state) {
-      case 'ready': {
-        const error = this.cabinet.start();
-        if (error) {
-          this.tally.setText(error);
-          return;
-        }
-        this.prepareGrab();
-        return;
-      }
-      case 'aiming':
-        this.grab();
-        return;
-      case 'result':
-        this.reset();
-        return;
-      case 'save-retry':
-        this.finish();
-    }
-  }
-
-  private prepareGrab(): void {
-    this.state = 'aiming';
+  protected startGame() {
     this.tally.setText(
       `Grabs left: ${CLAW_TRIES - this.tries}   ·   Plushies caught: ${this.caught.size}`,
     );
     this.action.label.setText('Drop claw');
   }
-
-  private grab(): void {
-    this.state = 'grabbing';
-    this.releaseControls();
+  public update(_time: number, delta: number) {
+    if (this.phase !== 'playing') return;
+    if (!this.grabbing) {
+      this.motion = driveClaw(this.motion, this.leverDeflection ?? this.controls.horizontal, delta);
+      this.claw.x = clawGripX(this.motion);
+    }
+    if (this.heldToy) {
+      this.heldToy.x = this.claw.x;
+      this.heldToy.y = this.claw.y + 29;
+    }
+    this.repaint();
+  }
+  protected repaint() {
+    const { x, y, sx, leverY, travel, lh } = this.frame;
+    const gx = x(this.claw.x),
+      gy = y(this.claw.y),
+      rx = this.grabbing ? gx : x(this.motion.x),
+      ry = y(CLAW_RAIL.y);
+    this.sprites.forEach((s, i) => {
+      const t = this.toys[i];
+      s.setPosition(x(t.x), y(t.y))
+        .setAngle(t.angle)
+        .setVisible(!this.caught.has(i))
+        .setDepth(t === this.heldToy ? 3 : i / 10);
+    });
+    this.hardware
+      .clear()
+      .lineStyle(6 * sx, 0x312445)
+      .lineBetween(rx, ry, gx, gy)
+      .lineStyle(2 * sx, 0xbce4ff)
+      .lineBetween(rx, ry, gx, gy)
+      .fillStyle(0x402155)
+      .fillRoundedRect(rx - 28 * sx, ry - 11 * sx, 56 * sx, 23 * sx, 6)
+      .fillStyle(0xffbc65)
+      .fillRoundedRect(rx - 23 * sx, ry - 8 * sx, 46 * sx, 15 * sx, 6);
+    const grip = this.grip.clear().setPosition(gx, gy).setScale(sx),
+      jaw = this.jawsClosed ? 13 : 29;
+    for (const side of [-1, 1])
+      for (const [width, col] of [
+        [10, 0x301b40],
+        [6, 0xffd997],
+      ]) {
+        grip
+          .lineStyle(width, col)
+          .lineBetween(0, 0, jaw * side, 19)
+          .lineBetween(jaw * side, 19, 12 * side, 35);
+      }
+    grip
+      .fillStyle(0x46235a)
+      .fillRoundedRect(-21, -18, 42, 35, 9)
+      .fillStyle(0xf2619b)
+      .fillRoundedRect(-18, -15, 36, 28, 8)
+      .fillStyle(0xffeb9f)
+      .fillCircle(0, -1, 7);
+    const handle =
+        this.view.cx +
+        (this.grabbing ? 0 : (this.leverDeflection ?? this.controls.horizontal)) * travel,
+      r = lh * 0.34;
+    this.lever
+      .clear()
+      .lineStyle(10, 0xffbe6c)
+      .lineBetween(this.view.cx, leverY + 12, handle, leverY)
+      .fillStyle(0x261733)
+      .fillCircle(handle, leverY + 3, r + 3)
+      .fillStyle(0xd94189)
+      .fillCircle(handle, leverY, r)
+      .fillStyle(0xff7aab)
+      .fillCircle(handle, leverY - r * 0.15, r * 0.82)
+      .fillStyle(0xffefd5)
+      .fillCircle(handle - r * 0.25, leverY - r * 0.5, r * 0.23);
+  }
+  protected onAction() {
+    if (this.grabbing) return;
+    this.grabbing = true;
+    this.leverDeflection = null;
+    this.controls.clear();
     this.action.label.setText('Grabbing…');
     const targets = this.toys.map(({ x }, index) => ({ x, radius: CLAW_TOYS[index].radius }));
     const picked = findClawToy(this.claw.x, this.caught, targets);
@@ -272,7 +260,7 @@ export class CloudClawScene extends Phaser.Scene {
     const reachY = plush ? plush.y - 29 : 441;
     this.moveClaw(this.claw.x, reachY, 460, () => {
       this.jawsClosed = true;
-      if (plush) this.heldToy = plush.setDepth(3);
+      if (plush) this.heldToy = plush;
       this.moveClaw(this.claw.x, REST_Y, 370, () => {
         if (!plush) {
           this.afterGrab('The claw missed. Aim above the middle of a plush.');
@@ -302,10 +290,8 @@ export class CloudClawScene extends Phaser.Scene {
       duration: 340,
       ease: inChute ? 'Quad.In' : 'Bounce.Out',
       onComplete: () => {
-        plush.setDepth(index / 10);
         if (inChute) {
           this.caught.add(index);
-          plush.setVisible(false);
         }
         this.afterGrab(inChute ? 'Plush caught! +2' : 'It slipped back into the pile!');
       },
@@ -317,7 +303,7 @@ export class CloudClawScene extends Phaser.Scene {
   }
 
   private afterGrab(message: string): void {
-    this.grabStatus = message;
+    this.grabbing = false;
     this.status.setText(message);
     this.tries++;
     this.jawsClosed = false;
@@ -325,45 +311,16 @@ export class CloudClawScene extends Phaser.Scene {
       x: Phaser.Math.Clamp(this.claw.x, CLAW_RAIL.left, CLAW_RAIL.right),
       velocity: 0,
     };
-    this.claw.setPosition(this.motion.x, REST_Y);
-    if (this.tries >= CLAW_TRIES) this.finish();
-    else this.prepareGrab();
-  }
-
-  private finish(): void {
-    const score = this.caught.size * 2;
-    const saved = this.cabinet.settle(score);
-    this.state = saved ? 'result' : 'save-retry';
-    this.status.setText(
-      saved
-        ? `${score} ${this.cabinet.isPaid ? 'tickets' : 'points'} earned`
-        : 'Tickets could not be saved.',
-    );
-    this.tally.setText(
-      `${this.grabStatus}   ·   Plushies caught: ${this.caught.size} of ${CLAW_TRIES}`,
-    );
-    this.action.label.setText(saved ? 'Play again' : 'Save tickets');
-  }
-
-  private text(x: number, y: number, value: string, size: number): Phaser.GameObjects.Text {
-    return createUiText(this, x, y, value, {
-      color: '#fff1d5',
-      fontSize: `${size}px`,
-      fontStyle: 'bold',
-    }).setOrigin(0.5);
-  }
-
-  private button(x: number, y: number, name: string, label: string, onActivate: () => void) {
-    return createConfirmationButton(this, {
-      x,
-      y,
-      name,
-      label,
-      width: 269,
-      height: 55,
-      depth: 3,
-      variant: 'primary',
-      onActivate,
-    });
+    this.claw = { x: this.motion.x, y: REST_Y };
+    this.repaint();
+    if (this.tries < CLAW_TRIES) this.startGame();
+    else {
+      const score = this.caught.size * 2;
+      this.finish(
+        score,
+        `${score} ${this.isPaid ? 'tickets' : 'points'} earned`,
+        `${message}   ·   Plushies caught: ${this.caught.size} of ${CLAW_TRIES}`,
+      );
+    }
   }
 }

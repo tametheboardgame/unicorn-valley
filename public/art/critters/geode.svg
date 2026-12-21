@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 300 190">
+<title>Wiggle’s honey crystal den</title>
+<defs>
+<linearGradient id="honey" x2=".2" y2="1"><stop stop-color="#fffac1"/><stop offset=".45" stop-color="#ffcf38"/><stop offset="1" stop-color="#ed6957"/></linearGradient>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#eaffff"/><stop offset=".5" stop-color="#87e4ff"/><stop offset="1" stop-color="#7976e2"/></linearGradient>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#362459"/><stop offset="1" stop-color="#ae5d89"/></linearGradient>
+<g id="gem" stroke-linejoin="round">
+<path d="M0 0L-22 -77L0 -112L24 -80L17 -6Z" fill="url(#ice)" stroke="#485890" stroke-width="3"/>
+<path d="M-20 -76L-6 -69L0 -109L-9 -83L0 -6Z" fill="#fff" opacity=".77"/>
+<path d="M0 -108L7 -70L22 -79L15 -9L5 -6L7 -70Z" fill="#6c66bd" opacity=".5"/>
+<path d="M-19 -76L7 -70L21 -79" fill="none" stroke="#fff" stroke-width="2"/>
+</g>
+<path id="shine" d="M0 -10L3 -3L10 0L3 3L0 10L-3 3L-10 0L-3 -3Z" fill="#fff9cd"/>
+<g id="bank">
+<use href="#gem" transform="translate(74 159) rotate(-33) scale(.85)"/>
+<use href="#gem" transform="translate(85 142) rotate(-10)"/>
+<use href="#gem" transform="translate(53 158) rotate(-56) scale(.45)"/>
+<use href="#shine" transform="translate(42 104)"/>
+<use href="#shine" transform="translate(70 62) scale(.6)"/>
+</g>
+<g id="lantern" stroke="#784163" stroke-width="3"><path d="M0-18L13-8V9L0 18L-13 9V-8Z" fill="#ffcf52"/><use href="#shine" stroke="none"/></g>
+</defs>
+<ellipse cx="150" cy="161" rx="122" ry="18" fill="#374979" opacity=".28"/>
+<use href="#bank"/><use href="#bank" transform="translate(300 0) scale(-1 1)"/>
+<g stroke="#7b415c" stroke-width="4" stroke-linejoin="round">
+<path d="M62 147L78 76L150 36L222 76L238 147L210 164H90Z" fill="url(#ice)"/>
+<path d="M60 92L79 51L115 46L150 8L185 46L221 51L240 92L197 85L150 65L103 85Z" fill="url(#honey)"/>
+<path d="M62 90L104 66L150 10L196 66L238 90L186 74L150 62L114 74Z" fill="#ffae40" stroke="#be6262" stroke-width="2"/>
+<path d="M104 66L115 47L150 10L132 51Z M196 66L220 53L237 89Z" fill="#fff3a9" stroke="none"/>
+<path d="M106 160V113L121 88L150 75L179 88L194 113V160Z" fill="url(#honey)"/>
+<path d="M117 159V116L129 96L150 86L171 96L183 116V159Z" fill="url(#night)"/>
+<path d="M114 156Q132 138 146 149Q169 137 185 156" stroke-width="2" fill="#ffcd72"/>
+<path d="M103 164L114 155H186L197 164L185 170H115Z" fill="#fff0b4" stroke-width="3"/>
+</g>
+<use href="#lantern" x="90" y="120"/><use href="#lantern" x="210" y="120"/>
+<use href="#shine" transform="translate(150 45) scale(1.9)"/><use href="#shine" x="144" y="118"/><use href="#shine" transform="translate(162 129) scale(.47)"/>
+<use href="#gem" transform="translate(75 164) rotate(-28) scale(.35)"/><use href="#gem" transform="translate(223 164) rotate(24) scale(.36)"/>
+<ellipse cx="150" cy="180" rx="17" ry="5" fill="#ffe692" stroke="#bd715f" stroke-width="2"/>
+</svg>

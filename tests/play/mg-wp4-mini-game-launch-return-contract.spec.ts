@@ -1,3 +1,4 @@
+import { arcadeCanvas } from '../support/arcadeCanvas';
 import { expect, type Page, test } from '@playwright/test';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
 import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
@@ -169,6 +170,54 @@ test.describe('MG-WP4 reusable Just Games launch/return contract', () => {
       await assertJustGamesLaunchReturnContract(page, entry);
     });
   }
+});
+
+test.describe('Pier Puck on a rotating tablet', () => {
+  test.use({ hasTouch: true, viewport: { width: 1280, height: 720 } });
+  test('steers from below the rink and pauses on rotation without a save', async ({ page }) => {
+    await openJustGames(page);
+    const game = JUST_GAMES_LAUNCH_RETURN_CASES.find(({ gameId }) => gameId === 'pier-puck');
+    if (!game) throw new Error('Missing practice game');
+    const canvas = page.locator('#game-container canvas');
+    const piece = async (name: string) =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find((s) => s.key === 'PierPuckScene')
+        ?.objects.find((o) => o.name === `pier-puck-${name}` && o.visible);
+    await assertJustGamesLaunchReturnContract(page, game, async () => {
+      await page.setViewportSize({ width: 768, height: 1024 });
+      await expect.poll(async () => (await piece('pad'))?.interactive).toBe(true);
+      const pixels = await canvas.evaluate((el: HTMLCanvasElement) => ({
+        width: el.width,
+        height: el.height,
+      }));
+      expect(pixels.width / pixels.height).toBeCloseTo(3 / 4, 2);
+      expect(pixels.width * pixels.height).toBeLessThanOrEqual(1280 * 720);
+      const drag = await piece('pad');
+      const action = await piece('action');
+      const bounds = await canvas.boundingBox();
+      if (!drag || !action || !bounds) throw new Error('Missing tablet controls');
+      expect(bounds.height).toBeCloseTo(1024, 0);
+      expect(drag.boundsY + drag.boundsHeight).toBeLessThan(action.boundsY);
+      const tap = (x: number, y: number) =>
+        page.touchscreen.tap(
+          bounds.x + (x * bounds.width) / pixels.width,
+          bounds.y + (y * bounds.height) / pixels.height,
+        );
+      await tap(action.x, action.y);
+      await expect.poll(async () => (await piece('action-label'))?.text).toBe('Pause');
+      await tap(drag.x + drag.boundsWidth * 0.32, drag.y);
+      await expect
+        .poll(async () => (await piece('player'))?.x)
+        .toBeGreaterThan(pixels.width * 0.73);
+      await page.setViewportSize({ width: 1024, height: 768 });
+      await expect.poll(async () => (await piece('serve'))?.text).toBe('Paused');
+      expect(await piece('pad')).toBeUndefined();
+      await page.keyboard.press('Space');
+      await expect.poll(async () => (await piece('action-label'))?.text).toBe('Pause');
+    });
+    await expect(canvas).toHaveAttribute('width', '1280');
+    await expect(canvas).toHaveAttribute('height', '720');
+  });
 });
 
 async function checkShellControls(page: Page, neighbours: string[]) {
@@ -372,9 +421,7 @@ test.describe('Arcade keyboard and touch controls', () => {
       ?.objects.find((object) => object.name === name);
 
   async function touchPoint(page: Page, x: number, y: number) {
-    const canvas = await page.locator('#game-container canvas').boundingBox();
-    if (!canvas) throw new Error('The game canvas is missing.');
-    return { x: canvas.x + (x * canvas.width) / 1280, y: canvas.y + (y * canvas.height) / 720 };
+    return (await arcadeCanvas(page)).point(x, y);
   }
 
   async function tap(page: Page, scene: string, name: string) {
@@ -403,17 +450,53 @@ test.describe('Arcade keyboard and touch controls', () => {
   }
 
   const scenarios: Record<string, (page: Page, scene: string) => Promise<void>> = {
+    'tidepool-billiards': async (page, scene) => {
+      const field = await read(page, scene, 'tidepool-billiards-aim');
+      const slider = await read(page, scene, 'tidepool-billiards-power');
+      if (!field?.displayWidth || !slider?.displayWidth) throw new Error('Missing table controls');
+      const label = async (name: string) =>
+        (await read(page, scene, `tidepool-billiards-${name}`))?.text;
+      await tap(page, scene, 'tidepool-billiards-action');
+      await page.keyboard.down('ArrowUp');
+      try {
+        await expect.poll(() => label('power-value')).not.toBe('Power 57%');
+      } finally {
+        await page.keyboard.up('ArrowUp');
+      }
+      await drag(
+        page,
+        [slider.x, slider.y],
+        [slider.x + (slider.displayWidth - 34) * 0.3, slider.y],
+      );
+      await expect.poll(() => label('power-value')).toBe('Power 80%');
+      await drag(page, [field.x, field.y], [field.x + field.displayWidth * 0.25, field.y + 40]);
+      await tap(page, scene, 'tidepool-billiards-action');
+      await expect.poll(() => label('tally')).toContain('7 shots left');
+      await page.setViewportSize({ width: 768, height: 1024 });
+      await expect.poll(() => label('action-label')).toBe('Resume');
+      const turned = await read(page, scene, 'tidepool-billiards-aim');
+      expect(turned?.displayHeight).toBeGreaterThan(turned?.displayWidth ?? Infinity);
+      expect(await label('power-value')).toBe('Power 80%');
+      await tap(page, scene, 'tidepool-billiards-action');
+      await expect.poll(() => label('action-label'), { timeout: 14000 }).toBe('Shoot');
+      expect(await label('tally')).toContain('7 shots left');
+    },
     'pearl-pitch': async (page, scene) => {
+      const field = await read(page, scene, 'pearl-pitch-aim');
+      if (!field?.displayWidth) throw new Error('Missing pitch controls');
+      const step = field.displayWidth / 9.6;
       await page.keyboard.press('d');
       await expect
         .poll(async () => (await read(page, scene, 'pearl-pitch-pearl'))?.x)
-        .toBeGreaterThan(640);
+        .toBeGreaterThan(field.x);
       await page.keyboard.press('ArrowLeft');
-      await expect.poll(async () => (await read(page, scene, 'pearl-pitch-pearl'))?.x).toBe(640);
-      await drag(page, [540, 505], [740, 507]);
       await expect
         .poll(async () => (await read(page, scene, 'pearl-pitch-pearl'))?.x)
-        .toBeGreaterThan(715);
+        .toBeCloseTo(field.x);
+      await drag(page, [field.x - step, field.y], [field.x + step, field.y]);
+      await expect
+        .poll(async () => (await read(page, scene, 'pearl-pitch-pearl'))?.x)
+        .toBeGreaterThan(field.x + step * 0.75);
       await page.keyboard.press('w');
       await expect
         .poll(async () => (await read(page, scene, 'pearl-pitch-tally'))?.text)
@@ -426,15 +509,18 @@ test.describe('Arcade keyboard and touch controls', () => {
     'cloud-claw': async (page, scene) => {
       await tap(page, scene, 'cloud-claw-action');
       const gantryX = async () => (await read(page, scene, 'cloud-claw-gantry'))?.x ?? 0;
+      const centre = await gantryX();
+      const lever = await read(page, scene, 'cloud-claw-lever');
+      if (!lever?.displayWidth) throw new Error('Missing claw lever');
       await page.keyboard.down('d');
       try {
-        await expect.poll(gantryX).toBeGreaterThan(670);
+        await expect.poll(gantryX).toBeGreaterThan(centre + 20);
       } finally {
         await page.keyboard.up('d');
       }
       await page.keyboard.down('ArrowLeft');
       try {
-        await expect.poll(gantryX).toBeLessThan(650);
+        await expect.poll(gantryX).toBeLessThan(centre);
       } finally {
         await page.keyboard.up('ArrowLeft');
       }
@@ -443,11 +529,11 @@ test.describe('Arcade keyboard and touch controls', () => {
       try {
         await touch.send('Input.dispatchTouchEvent', {
           type: 'touchStart',
-          touchPoints: [await touchPoint(page, 398, 634)],
+          touchPoints: [await touchPoint(page, lever.x, lever.y)],
         });
         await touch.send('Input.dispatchTouchEvent', {
           type: 'touchMove',
-          touchPoints: [await touchPoint(page, 447, 634)],
+          touchPoints: [await touchPoint(page, lever.x + lever.displayWidth * 0.2, lever.y)],
         });
         await expect.poll(gantryX).toBeGreaterThan(beforeDrag + 20);
       } finally {

@@ -40,4 +40,4 @@ Four earlier main runs failed after successful PR qualification. #412 and #416 f
 
 All 16 Cup events pay 12 Shimmers for a first win, 8 for another win, 5 for second or third and 3 for another finish. Grand Finale pays 30, 15, 8 or 0 in finishing order. A retry of the same save must never grant another award. Practice pays nothing. Keep tickets separate from Shimmers.
 
-Next is [EF3.1](EF3.1-ARCADE-PLAN.md). WP19I, WP18H and WP17 remain open. No physical-device or whole-Valley sign-off is implied.
+EF2 handed over to [EF3.1](EF3.1-ARCADE-PLAN.md). WP19I, WP18H and WP17 remain open. No physical-device or whole-Valley sign-off is implied.

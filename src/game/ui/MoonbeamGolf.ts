@@ -1,3 +1,4 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { formatShimmers } from '../economy/formatShimmers';
 import { MoonbeamRoundService, golfPrice } from '../economy/MoonbeamRoundService';
 import type { SaveService } from '../save/SaveService';
@@ -10,6 +11,7 @@ import { showGameDialog } from './GameDialog';
 import { paintGreen } from './MoonbeamGreen';
 
 export function openGolf(onExit: () => void, saves?: SaveService) {
+  const reduced = isReducedMotionEnabled();
   const shop = saves ? new MoonbeamRoundService(saves) : null;
   let receipt: GolfReceipt | null = null;
   const dialog = document.createElement('dialog');
@@ -48,6 +50,18 @@ output{display:block;max-width:96%;background:#271c49ea;border-radius:16px;paddi
 .training output{background:#fff3d4;color:#402758;border:2px solid #ffda83;box-shadow:0 3px #c18a57}
 canvas{display:block;outline:none;width:min(100%,max(280px,calc((100dvh - 305px)*1.92)),1100px);height:auto;touch-action:none;cursor:crosshair}
 footer{padding:10px 14px}
+#round-strip{display:none}
+@media (orientation:portrait) and (min-height:790px){
+#round-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(3px,1vw,12px);width:min(94%,760px);margin-top:1.3vh}
+#round-strip div{padding:9px 0;border:1px solid #9373c4;border-radius:14px;background:#161430ad;font-size:.76em;color:#ddd7f6}
+#round-strip strong{display:block;margin-top:4px;font-size:1.6em;color:var(--gold)}
+#round-strip [aria-current=true]{background:#174659;color:#fff;border-color:var(--mint)}
+}
+@media(min-width:971px) and (min-height:680px){
+main{padding:69px 0 8px;gap:6px}
+section,footer{padding:7px 16px}
+canvas{width:min(100%,calc((100dvh - 267px)*1.92),1230px)}
+}
 label{display:flex;align-items:center;justify-content:center;flex:1;gap:12px}
 meter{appearance:none;width:min(100%,320px);height:18px;background:#100d2c;border-radius:20px;overflow:hidden;border:2px solid #8875b3}
 meter::-webkit-meter-inner-element{display:block;height:100%}
@@ -116,7 +130,7 @@ button{min-height:33px}output{font-size:12px}
 <section><article><small></small><b></b></article><aside aria-label="Tutorial progress"><i>1</i><i>2</i><i>3</i></aside><div id="turn" hidden></div><span></span><button id="lesson">Tutorial</button></section>
 <output aria-live="polite"></output>
 <canvas width="1920" height="1000" aria-label="Drag towards your target. Use arrows or WASD to aim and set power, Space to putt."></canvas>
-<footer><button id="reset">Retry hole</button><label>Power <meter max="1"></meter></label><button id="next">Putt</button></footer></main>
+<footer><button id="reset">Retry hole</button><label>Power <meter max="1"></meter></label><button id="next">Putt</button></footer><div id="round-strip" role="group" aria-label="Six-hole scorecard"></div></main>
 <div id="panel" hidden><div id="card" role="dialog" aria-labelledby="headline"><small id="subtitle">Moonbeam Mini Golf</small><h2 id="headline"></h2><p></p><div id="counts" role="group" aria-label="Number of players"></div><div id="board"></div><button id="back"></button><button id="ready"></button><button id="other" hidden></button></div></div>
 `;
   document.body.append(dialog);
@@ -439,6 +453,19 @@ button{min-height:33px}output{font-size:12px}
     button('lesson').textContent = lesson >= 0 ? 'Skip tutorial' : 'Tutorial';
     button('reset').textContent = lesson >= 0 ? 'Retry step' : 'Retry hole';
     const teaching = lesson >= 0;
+    const strip = root.querySelector<HTMLElement>('#round-strip')!;
+    strip.replaceChildren(
+      ...greens.map((green, i) => {
+        const tile = document.createElement('div');
+        tile.setAttribute('aria-current', String(i === index));
+        const best = match ? match.cards[match.player]?.[i] : scores[i];
+        tile.textContent = 'Hole ' + (i + 1);
+        const value = document.createElement('strong');
+        value.textContent = best ? String(best) : 'Par ' + green.par;
+        tile.append(value);
+        return tile;
+      }),
+    );
     root.querySelector('main')!.classList.toggle('training', teaching);
     root.querySelector('strong')!.textContent = teaching
       ? 'Mini Golf Tutorial'
@@ -566,7 +593,7 @@ button{min-height:33px}output{font-size:12px}
       }
       update();
     }
-    paintGreen(ctx, g, b, time, rolling || won ? null : velocity(), won);
+    paintGreen(ctx, g, b, time, rolling || won ? null : velocity(), won, reduced);
     if (panel.hidden) frame = requestAnimationFrame(draw);
   }
   function aim(e: PointerEvent) {

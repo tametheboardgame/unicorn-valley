@@ -1,3 +1,4 @@
+import { dottie } from '../../content/valleyCritters';
 import type { DiscoveryId } from '../../content/contentTypes';
 import type { CollisionRectangle, MapPoint } from './MapTraversal';
 import { setWorldArrivalFacing } from './WorldArrivalState';
@@ -92,6 +93,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
       groundAlpha: 0.18,
     },
   ],
+
   natureFeatures: {
     windmill: {
       position: { x: 1190, y: 300 },
@@ -678,6 +680,13 @@ export const RAINBOW_MEADOW_MAP = {
     },
   ] satisfies readonly MeadowDiscoverySpot[],
   colliders: [
+    {
+      id: 'collision:dottie-den',
+      x: dottie.den.x,
+      y: dottie.den.y - 34,
+      width: 135,
+      height: 62,
+    },
     { id: 'collision:mane-attraction', x: 425, y: 530, width: 248, height: 110 },
     ...RAINBOW_MEADOW_LAYOUT.natureFeatures.pond.collisionSlices.map((slice) => ({
       id: `collision:rainbow-pond:${slice.id}`,

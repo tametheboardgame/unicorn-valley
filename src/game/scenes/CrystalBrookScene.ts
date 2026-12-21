@@ -1,3 +1,5 @@
+import { wiggle } from '../../content/valleyCritters';
+import { preloadCritter, visitCritter } from '../world/ValleyCritter';
 import Phaser from 'phaser';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
@@ -188,6 +190,7 @@ export class CrystalBrookScene extends Phaser.Scene {
   }
 
   public preload(): void {
+    preloadCritter(this, wiggle);
     preloadPaintedUnicornArt(this);
   }
 
@@ -226,6 +229,7 @@ export class CrystalBrookScene extends Phaser.Scene {
     this.player.setDisplaySize(112, 92);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
+    visitCritter(this, this.player.sprite, this.discoveryService, wiggle);
 
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);

@@ -5,6 +5,7 @@ export interface DiagnosticObjectSnapshot {
   text?: string | null;
   textureKey?: string | null;
   visible: boolean;
+  alpha?: number;
   interactive: boolean;
   x: number;
   y: number;

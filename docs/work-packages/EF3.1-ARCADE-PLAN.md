@@ -7,11 +7,13 @@ depends_on: [EF2.8]
 parallel_safe: true
 human_gate: playtest
 mini_game_platform_impact: changed - pier-puck
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Audit all machines and preview Pier Puck before changing other games.
 ---
 
 # EF3.1 · Starlight Arcade
+
+Released in #421. See the [audit](EF3.1A-ARCADE-AUDIT.md) and [delivery record](EF3.1B-ARCADE.md) for results. The original plan follows.
 
 The [feedback roadmap](ELEANOR-FEEDBACK.md#ef31--arcade-overhaul) sets the review order. Capture matching landscape and portrait baselines, record play space, controls, feedback and wasted space, then preview Pier Puck. Its direct drag, moving opponent, paid receipt and free practice exercise both layout and input.
 
