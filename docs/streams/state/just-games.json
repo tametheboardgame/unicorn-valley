@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "just-games",
-  "status": "waiting_human",
+  "status": "in_progress",
   "workPackage": "EF3.1B",
   "workPackagePath": "docs/work-packages/EF3.1B-ARCADE.md",
   "branch": "agent/mg-ef3-1-pier-puck",
   "prNumber": 421,
   "baseMainSha": "4253050491226fa2f2e716a3f0c7eab5f7ef47a0",
-  "updatedOn": "2026-12-20",
-  "note": "Pier Puck direction approved. Draft #421 now covers Tidepool Billiards, the remaining cabinets, six golf greens, both vending menus and Starling’s prize shelf. Awaiting playtest, World coordination and final qualification."
+  "updatedOn": "2026-12-21",
+  "note": "David accepted EF3.1A/B and authorised testing, merge and deployment. PR #421 tracks full qualification, merge and release. Pier Pulse timing on a physical tablet remains a follow-up."
 }

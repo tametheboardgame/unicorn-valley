@@ -1,19 +1,19 @@
 ---
 id: EF3.1B
 title: Starlight Arcade games, Moonbeam Mini Golf and prize counter
-status: waiting_human
+status: approved
 autonomy: amber
 depends_on: [EF3.1A]
 parallel_safe: true
 human_gate: playtest
 mini_game_platform_impact: changed - platform
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Downstairs cabinets, six golf greens, vending, daily prizes, launch, receipt, input, resize and return
 ---
 
 # EF3.1B · Starlight Arcade playtest
 
-David approved the [Pier Puck direction](EF3.1A-ARCADE-AUDIT.md) on 20 December 2026 and asked for Tidepool Billiards first, then the rest of the arcade. This is the next review on [draft #421](https://github.com/tametheboardgame/unicorn-valley/pull/421). The pilot can be revisited at commit `169a5322`. The [EF2 documentation review](https://github.com/tametheboardgame/unicorn-valley/pull/420) remains independent.
+David approved the [Pier Puck direction](EF3.1A-ARCADE-AUDIT.md) on 20 December 2026 and asked for Tidepool Billiards first, then the rest of the arcade. On 21 December 2026 David accepted the arcade changes and authorised testing, merge and production deployment of [PR #421](https://github.com/tametheboardgame/unicorn-valley/pull/421). The pilot can be revisited at commit `169a5322`. The [EF2 documentation review](https://github.com/tametheboardgame/unicorn-valley/pull/420) remains independent.
 
 ## Start with Tidepool Billiards
 
@@ -66,5 +66,7 @@ The shared Phaser scene separates a fresh round from a redraw. Rotation pauses l
 - TypeScript, formatting, lint, catalogue checks, architecture and verification policies, 1,175 unit tests across 205 files, production bundling, static smoke and the performance budget passed locally. The ten viewport cases check table geometry, all six pockets, power conversion and the 1,280 × 720 backing-pixel limit.
 - The initial graph is 533.4 KiB compressed against 560 KiB. The largest lazy chunk is 31.8 KiB against 32 KiB. All 112 JavaScript chunks are in use. Preserve the limits and check grouping before adding more presentation code.
 - Local touch checks include a rolling shot interrupted by rotation, keyboard aliases, receipt re-entry, the two keypads, a forced jam, gift delivery, all three reel levels and Starling’s redemption. The reel test compares its final resting position to its own starting row. A fixed pixel coordinate from the original canvas failed on the adaptive layout.
-- The previous draft CI run at `169a5322` hit the serial browser job’s time limit. Check the replacement run on the new commit. Draft preview checks do not constitute merge qualification.
-- Physical tablet performance, family feedback, the final code and documentation review, cumulative test-impact review, full qualification, merge and release remain separate. Confirm the cue size, the claw grip, the rhythm hit line and the portrait maze controls with Eleanor. The next planned package after arcade acceptance is EF3.2, the wildlife quest.
+- The serial browser job timed out on the pilot. The [replacement draft run](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50663105861) passed at `0febbc89`. All eleven hosted practice links opened and returned to Games without a save or page error. The local browser run covered 22 cases, with three relevant cases repeated after the rendering optimisation.
+- The release review covered the cumulative diff, documentation and test impact, including the shared loading path, shop interaction lock, resize handling and receipt settlement. The branch includes `42530504` from main. The separate World documentation change in #420 has no files in common with #421.
+- [PR #421](https://github.com/tametheboardgame/unicorn-valley/pull/421) tracks the full browser suite, whole-game smoke, Merge Gate and deployment checks. A successful draft only qualifies the preview.
+- A physical tablet check remains useful for Pier Pulse timing, the cue size, claw grip and portrait maze controls. Headless browser results cannot establish device performance. The next planned package is EF3.2, the wildlife quest.

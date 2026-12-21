@@ -7,7 +7,7 @@ depends_on: [EF2.8]
 parallel_safe: true
 human_gate: playtest
 mini_game_platform_impact: changed - pier-puck
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Pier Puck practice and paid play, table loading, input, resize, results and return
 ---
 
@@ -15,7 +15,7 @@ test_impact_scope: Pier Puck practice and paid play, table loading, input, resiz
 
 [Play Pier Puck in free practice](https://agent-mg-ef3-1-pier-puck.unicorn-valley.pages.dev/?diagnostics=1&scene=pier-puck) on the branch preview. Try a bank shot with the pink star. In portrait you can also slide on the pad below the rink. Turn the tablet during a match, resume, finish a round and return to Games.
 
-**Direction approved** on 20 December 2026. David reviewed the Pier Puck pilot and asked for Tidepool Billiards followed by the other machines. The [EF3.1B playtest](EF3.1B-ARCADE.md) now covers the full arcade on the same draft. This audit preserves the original baseline and pilot measurements.
+**Direction approved** on 20 December 2026. David reviewed the Pier Puck pilot and asked for Tidepool Billiards followed by the other machines. The [EF3.1B playtest](EF3.1B-ARCADE.md) now covers the full arcade on the same branch. This audit preserves the original baseline and pilot measurements.
 
 ## Compare the same tablet sizes
 
