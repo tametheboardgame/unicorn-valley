@@ -1,5 +1,5 @@
-import { DOTTIE_QUEST, dottieQuest } from '../../content/meadowCritter';
-import { dottieStage, dottieHints } from '../quests/MeadowCritterQuest';
+import { critters } from '../../content/valleyCritters';
+import { critterStage } from '../quests/CritterQuest';
 import type { DiscoveryDefinition } from '../../content/contentTypes';
 import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { R5_CRYSTAL_BROOK_DISCOVERIES } from '../../content/r5CrystalBrook';
@@ -306,28 +306,32 @@ export function buildWonderbookGoalEntries(
     })
     .join(' · ');
 
-  const stage = dottieStage(save.quests.byQuestId[DOTTIE_QUEST]);
-  const critters: WonderbookGoalEntry[] = [];
-  if (stage !== 'unseen') {
-    critters.push({
-      id: 'goal:dottie-home',
-      name: dottieQuest.name,
-      icon: '♥',
-      description: 'Rainbow Meadow.',
-      hint: dottieHints[stage],
-      current: stage === 'home' ? 1 : 0,
+  const rescues: WonderbookGoalEntry[] = [];
+  const total = critters.filter(
+    (c) => save.quests.byQuestId[c.quest]?.status === 'completed',
+  ).length;
+  for (const c of critters) {
+    const stage = critterStage(c, save.quests.byQuestId[c.quest]);
+    if (stage === 'unseen') continue;
+    const home = stage === 'home';
+    rescues.push({
+      id: 'goal:' + c.id + '-home',
+      name: c.title,
+      icon: c.icon,
+      description: c.area + ' · ' + total + ' of ' + critters.length + ' home.',
+      hint: home ? 'Visit ' + c.name + ' at the den to play again!' : c[stage],
+      current: home ? 1 : 0,
       target: 1,
-      complete: stage === 'home',
-      progressText:
-        stage === 'home'
-          ? 'Dottie is home'
-          : stage === 'following'
-            ? 'Dottie is with you'
-            : 'Find Dottie',
+      complete: home,
+      progressText: home
+        ? c.name + ' is home'
+        : stage === 'following'
+          ? c.name + ' is with you'
+          : 'Find ' + c.name,
     });
   }
   return [
-    ...critters,
+    ...rescues,
     {
       id: 'goal:valley-explorer',
       name: 'Valley Explorer',

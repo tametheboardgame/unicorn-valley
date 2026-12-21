@@ -1,32 +1,42 @@
 import { expect, it } from 'vitest';
-import { DOTTIE_FOUND, DOTTIE_HOME, DOTTIE_QUEST } from '../../content/meadowCritter';
+import {
+  critters,
+  dottie,
+  DOTTIE_FOUND,
+  DOTTIE_HOME,
+  DOTTIE_QUEST,
+} from '../../content/valleyCritters';
 import { DiscoveryService } from '../discovery/DiscoveryService';
 import { type GameEventMap, TypedEventBus } from '../events/GameEventBus';
 import { SaveService } from '../save/SaveService';
 import { buildWonderbookGoalEntries } from '../wonderbook/WonderbookProgressModel';
-import { MeadowCritterQuest } from './MeadowCritterQuest';
+import { CritterQuest } from './CritterQuest';
 import { QuestEngine } from './QuestEngine';
 
-for (const start of ['pond', 'den'] as const) {
-  it('rescues Dottie once starting at the ' + start, () => {
-    let data: string | null = null;
-    const bus = new TypedEventBus<GameEventMap>();
-    const saves = new SaveService(
-      {
-        read: () => data,
-        write: (v) => {
-          data = v;
-        },
-        remove: () => {
-          data = null;
-        },
+function fixture() {
+  let data: string | null = null;
+  const bus = new TypedEventBus<GameEventMap>();
+  const saves = new SaveService(
+    {
+      read: () => data,
+      write: (v) => {
+        data = v;
       },
-      bus,
-    );
-    saves.save(saves.createNewGame());
+      remove: () => {
+        data = null;
+      },
+    },
+    bus,
+  );
+  saves.save(saves.createNewGame());
+  return { saves, bus };
+}
+for (const start of ['spot', 'den'] as const) {
+  it('rescues Dottie once starting at the ' + start, () => {
+    const { saves, bus } = fixture();
     const engine = new QuestEngine(saves, bus);
     const discoveries = new DiscoveryService(saves, bus);
-    const quest = new MeadowCritterQuest(engine, discoveries);
+    const quest = new CritterQuest(dottie, engine, discoveries);
     const goal = () =>
       buildWonderbookGoalEntries(saves.load()!, { knownFriends: 0, totalFriends: 1 }).find(
         (g) => g.id === 'goal:dottie-home',
@@ -40,8 +50,8 @@ for (const start of ['pond', 'den'] as const) {
       expect(quest.visit('den')).toBe('searching');
       expect(goal()?.hint).toContain('Rainbow Pond');
     }
-    expect(quest.visit('pond')).toBe('following');
-    expect(quest.visit('pond')).toBe('following');
+    expect(quest.visit('spot')).toBe('following');
+    expect(quest.visit('spot')).toBe('following');
     expect(goal()?.hint).toContain('spotted roof');
     expect(quest.visit('den')).toBe('home');
     expect(quest.visit('den')).toBe('home');
@@ -54,4 +64,41 @@ for (const start of ['pond', 'den'] as const) {
     ]);
     engine.destroy();
   });
+}
+
+for (const first of critters) {
+  for (const second of critters.filter((c) => c !== first)) {
+    const last = critters.find((c) => c !== first && c !== second)!;
+    it('keeps separate progress for ' + [first, second, last].map((c) => c.name).join(', '), () => {
+      const { bus, saves } = fixture();
+      const events: string[] = [];
+      bus.on('QUEST_COMPLETED', ({ questId }) => {
+        events.push(questId);
+      });
+      const order = [first, second, last];
+      const discoveries = new DiscoveryService(saves, bus);
+      const initial = new QuestEngine(saves, bus);
+      for (const c of order)
+        expect(new CritterQuest(c, initial, discoveries).visit('den')).toBe('searching');
+      initial.destroy();
+      for (const [index, c] of order.entries()) {
+        const active = new QuestEngine(saves, bus);
+        expect(new CritterQuest(c, active, discoveries).visit('spot')).toBe('following');
+        active.destroy();
+        const resumed = new QuestEngine(saves, bus);
+        const quest = new CritterQuest(c, resumed, discoveries);
+        expect(quest.stage()).toBe('following');
+        expect(quest.visit('den')).toBe('home');
+        expect(quest.visit('den')).toBe('home');
+        const goals = buildWonderbookGoalEntries(saves.load()!, {
+          knownFriends: 0,
+          totalFriends: 1,
+        }).filter((g) => g.id.endsWith('-home'));
+        expect(goals.filter((g) => g.complete)).toHaveLength(index + 1);
+        expect(goals.every((g) => g.description.includes(index + 1 + ' of 3 home'))).toBe(true);
+        resumed.destroy();
+      }
+      expect(events).toEqual(order.map((c) => c.quest));
+    });
+  }
 }

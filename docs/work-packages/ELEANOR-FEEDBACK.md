@@ -70,7 +70,8 @@ Deliver these as separate work packages. Review each design before broad impleme
 ### EF3.2 · Valley wildlife and the missing critters
 
 - [ ] Review Eleanor’s creatures and agree habitats, behaviours and one Arcade game as the quest reward. Preserve access to the rest of the Arcade and existing unlocks.
-- [ ] Prototype one creature from discovery to safe return. Expand across the Valley with distinctive movement and clues. Track each critter once and show progress in the quest log.
+- [x] Prototype one creature from discovery to safe return. David accepted Dottie’s rescue and the revised den.
+- [ ] Playtest [the three rescues](EF3.2A-MEADOW-CRITTER.md) across the Valley. Check the clues, movement, individual progress and total in Goals.
 - [ ] Test interrupted searches, revisiting areas, reload, the final return and a single permanent unlock. Check older saves and ensure the reward cannot block the route needed to finish the quest. Consider a Wonderbook collection page during design.
 
 ### EF3.3 · Retired

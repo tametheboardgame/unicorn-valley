@@ -1,3 +1,4 @@
+import { dottie } from '../../content/valleyCritters';
 import type { DiscoveryId } from '../../content/contentTypes';
 import type { CollisionRectangle, MapPoint } from './MapTraversal';
 import { setWorldArrivalFacing } from './WorldArrivalState';
@@ -92,7 +93,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
       groundAlpha: 0.18,
     },
   ],
-  critter: { den: { x: 984, y: 958 }, pond: { x: 1880, y: 702 } },
+
   natureFeatures: {
     windmill: {
       position: { x: 1190, y: 300 },
@@ -681,8 +682,8 @@ export const RAINBOW_MEADOW_MAP = {
   colliders: [
     {
       id: 'collision:dottie-den',
-      x: RAINBOW_MEADOW_LAYOUT.critter.den.x,
-      y: RAINBOW_MEADOW_LAYOUT.critter.den.y - 34,
+      x: dottie.den.x,
+      y: dottie.den.y - 34,
       width: 135,
       height: 62,
     },

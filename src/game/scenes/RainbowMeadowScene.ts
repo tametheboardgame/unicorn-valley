@@ -1,4 +1,5 @@
-import { preloadCritter, visitMeadowCritter } from '../world/MeadowCritter';
+import { dottie } from '../../content/valleyCritters';
+import { preloadCritter, visitCritter } from '../world/ValleyCritter';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { drawSalon } from '../world/UnicornServiceArt';
 import Phaser from 'phaser';
@@ -170,8 +171,8 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   public preload(): void {
+    preloadCritter(this, dottie);
     preloadPaintedUnicornArt(this);
-    preloadCritter(this);
   }
 
   public create(data: { fromSalon?: boolean } = {}): void {
@@ -231,6 +232,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
     this.player.setDisplaySize(112, 92);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
     this.physics.add.collider(this.player.sprite, this.collisionGroup);
+    visitCritter(this, this.player.sprite, this.discoveryService, dottie);
 
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
@@ -244,7 +246,6 @@ export class RainbowMeadowScene extends Phaser.Scene {
     }
     this.interactionPrompt = new InteractionPrompt(this, this.pointerInput);
 
-    visitMeadowCritter(this, this.player.sprite, this.discoveryService);
     this.createDiscoveryPickups();
 
     const camera = this.cameras.main;

@@ -1,4 +1,4 @@
-import { dottieDiscoveries, dottieQuest } from './meadowCritter';
+import { critterDiscoveries, critterQuests } from './valleyCritters';
 import { ContentRegistry } from './ContentRegistry';
 import { COTTAGE_STARTER_DECORATIONS } from './cottageStarterDecorations';
 import {
@@ -164,7 +164,7 @@ const ALL_QUESTS = [
   ...R6_EXISTING_VALLEY_QUESTS,
   ...R65_STARLIGHT_BEACH_QUESTS,
   ...R65_CROSS_REGION_FOLLOW_UP_QUESTS,
-  dottieQuest,
+  ...critterQuests,
 ] satisfies readonly QuestDefinition[];
 const ALL_DISCOVERIES = [
   ...DISCOVERIES,
@@ -189,7 +189,7 @@ const ALL_DISCOVERIES = [
   ...R65_RACE_EXPANSION_DISCOVERIES,
   ...R65_CROSS_REGION_FOLLOW_UP_DISCOVERIES,
   ...R65_REPEATABLE_ACTIVITY_DISCOVERIES,
-  ...dottieDiscoveries,
+  ...critterDiscoveries,
 ] satisfies readonly DiscoveryDefinition[];
 const ALL_DIALOGUES = [
   ...DIALOGUES,
