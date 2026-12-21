@@ -451,13 +451,15 @@ test.describe('Starlight Arcade touch play', () => {
     await page.goto('/?diagnostics=1');
     await enterArcadeFromBeach(page);
     await movePlayer(page, arcade, 1620, 1155);
+    const canvas = page.locator('#game-container canvas');
+    const canvasSize = () => canvas.evaluate((el: HTMLCanvasElement) => [el.width, el.height]);
+    const roomSize = await canvasSize();
     await tapArcadePoint(page, PIER_PUCK_CABINET.display);
     expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe(
       'Start · 1 Shimmer',
     );
     const before = await readSave();
     expect(before.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
-    const canvas = page.locator('#game-container canvas');
     const bounds = await canvas.boundingBox();
     if (!bounds) throw new Error('Missing Pier Puck canvas');
     expect(bounds.width).toBeCloseTo(1024, 0);
@@ -558,6 +560,15 @@ test.describe('Starlight Arcade touch play', () => {
       .toBe('Paused');
     await button('back');
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    // The player is retained while the Arcade is paused. Wait for the room
+    // canvas and the cabinet prompt to return before sending a single tap.
+    await expect.poll(canvasSize).toEqual(roomSize);
+    await expect
+      .poll(async () => {
+        const room = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === arcade);
+        return room?.objects.find((o) => o.name === 'exploration-tablet-hint' && o.visible)?.text;
+      })
+      .toBe(PIER_PUCK_CABINET.title);
     await tapArcadePoint(page, PIER_PUCK_CABINET.display);
     expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe('Resume round');
     await button('action');
