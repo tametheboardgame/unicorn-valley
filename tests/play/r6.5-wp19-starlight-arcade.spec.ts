@@ -30,6 +30,7 @@ import {
   clickNamedObject,
   getDiagnosticSnapshot,
   waitForNamedObject,
+  waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
 
 import { type BrowserDiagnosticsApi, movePlayer, tapWorldPoint } from '../support/starlightWorld';
@@ -164,7 +165,19 @@ test.describe('Starlight Arcade touch play', () => {
         },
         { random, jam },
       );
-    const press = (key: string) => touchArcadeControl(page, scene, `starlight-vending-key-${key}`);
+    // Key positions are fixed within a layout. Re-read them after rotation.
+    // Keep the jammed-key check inside the actual repair interval.
+    const keypad = async () => {
+      const canvas = await arcadeCanvas(page);
+      const frame = await waitForReadySceneSnapshot(page, scene, 'starlight-vending-key-ok');
+      return (key: string) => {
+        const target = frame.objects.find(
+          (o) => o.name === `starlight-vending-key-${key}` && o.visible && o.interactive,
+        );
+        if (!target) throw new Error(`Missing vending key ${key}`);
+        return canvas.tap(target.x, target.y);
+      };
+    };
     const open = async (machine: (typeof STARLIGHT_ARCADE_VENDING)[number]) => {
       const approach = arcadeVendingApproach(machine);
       await movePlayer(page, scene, approach.x, approach.y);
@@ -175,6 +188,7 @@ test.describe('Starlight Arcade touch play', () => {
     };
 
     await open(STARLIGHT_ARCADE_VENDING[0]);
+    let press = await keypad();
     await press('9');
     await press('9');
     await press('ok');
@@ -201,6 +215,7 @@ test.describe('Starlight Arcade touch play', () => {
     await press('1');
     await page.setViewportSize({ width: 768, height: 1024 });
     await expect.poll(async () => (await arcadeCanvas(page)).width).toBe(831);
+    press = await keypad();
     await press('3');
     await press('ok');
     expect((await stored()).activities.starlightArcade.tickets).toBe(7);

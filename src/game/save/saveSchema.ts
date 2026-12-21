@@ -96,6 +96,7 @@ export interface StarlightArcadeProgress {
       | 'cloud-claw'
       | 'pier-puck'
       | 'tidepool-billiards'
+      | 'critter-crossing'
       | 'pier-pulse'
       | 'lantern-darts'
       | 'moonlight-maze',

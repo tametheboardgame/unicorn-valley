@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import {
   critters,
+  crossingProgress,
   dottie,
   DOTTIE_FOUND,
   DOTTIE_HOME,
@@ -88,12 +89,14 @@ for (const first of critters) {
         const resumed = new QuestEngine(saves, bus);
         const quest = new CritterQuest(c, resumed, discoveries);
         expect(quest.stage()).toBe('following');
+        expect(crossingProgress(saves.load()).open).toBe(false);
         expect(quest.visit('den')).toBe('home');
         expect(quest.visit('den')).toBe('home');
         const goals = buildWonderbookGoalEntries(saves.load()!, {
           knownFriends: 0,
           totalFriends: 1,
         }).filter((g) => g.id.endsWith('-home'));
+        expect(crossingProgress(saves.load()).open).toBe(index === order.length - 1);
         expect(goals.filter((g) => g.complete)).toHaveLength(index + 1);
         expect(goals.every((g) => g.description.includes(index + 1 + ' of 3 home'))).toBe(true);
         resumed.destroy();

@@ -1,3 +1,5 @@
+import { CROSSING_MAX_TICKETS } from '../minigames/CritterCrossingRules';
+import { crossingProgress } from '../../content/valleyCritters';
 import type { ItemId } from '../../content/contentTypes';
 import { getDailyArcadePrizes } from '../../content/starlightArcadePrizes';
 import {
@@ -28,6 +30,7 @@ const MAX_TICKETS: Readonly<Record<CabinetId, number>> = {
   'cloud-claw': CLAW_TRIES * 2,
   'pier-puck': PIER_PUCK_MAX_TICKETS,
   'tidepool-billiards': BILLIARD_TARGETS * BILLIARD_TICKETS_PER_BALL,
+  'critter-crossing': CROSSING_MAX_TICKETS,
   'pier-pulse': PIER_PULSE_MAX_SCORE,
   'lantern-darts': LANTERN_TOSSES * LANTERN_MAX_PER_TOSS,
   'moonlight-maze': MOONLIGHT_MAX_SCORE,
@@ -74,6 +77,7 @@ export class StarlightArcadeService {
     const gameId = getArcadeCabinet(session);
     const save = this.read();
     if (!gameId || save?.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return null;
+    if (gameId === 'critter-crossing' && !crossingProgress(save).open) return null;
     const round = getStarlightArcadeProgress(save).rounds?.[gameId];
     return { balance: getShimmerBalanceFromSave(save), resume: round?.settled === false };
   }
@@ -83,6 +87,7 @@ export class StarlightArcadeService {
     const save = this.read();
     if (!gameId || save?.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return 'retry';
     const progress = getStarlightArcadeProgress(save);
+    if (gameId === 'critter-crossing' && !crossingProgress(save).open) return 'retry';
     const previous = progress.rounds?.[gameId];
     if (previous?.settled === false) return previous.id;
     const paid = applyShimmerSpendToSave(save, ARCADE_ROUND_PRICE);
@@ -120,6 +125,7 @@ export class StarlightArcadeService {
     }
     const save = this.read();
     if (!save || save.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return 'retry';
+    if (gameId === 'critter-crossing' && !crossingProgress(save).open) return 'retry';
     const progress = getStarlightArcadeProgress(save);
     const entry = progress.rounds?.[gameId];
     if (entry?.id !== round) return 'retry';

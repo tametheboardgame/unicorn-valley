@@ -121,7 +121,7 @@ export function visitCritter(
         ).length;
         feedback.showGuidance(
           count === critters.length
-            ? 'All three friends are safely home!'
+            ? 'Critter Crossing unlocked! Play at Starlight Arcade.'
             : c.name + ' is safely home! ' + count + ' of ' + critters.length + ' friends rescued.',
         );
       }

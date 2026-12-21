@@ -319,7 +319,12 @@ export function buildWonderbookGoalEntries(
       name: c.title,
       icon: c.icon,
       description: c.area + ' · ' + total + ' of ' + critters.length + ' home.',
-      hint: home ? 'Visit ' + c.name + ' at the den to play again!' : c[stage],
+      hint:
+        total === critters.length
+          ? 'Critter Crossing is open at Starlight Arcade!'
+          : home
+            ? 'Visit ' + c.name + ' at the den to play again!'
+            : c[stage],
       current: home ? 1 : 0,
       target: 1,
       complete: home,

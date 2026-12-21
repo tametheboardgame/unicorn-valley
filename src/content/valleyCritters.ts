@@ -125,3 +125,11 @@ export const critterDiscoveries = critters.flatMap((c): DiscoveryDefinition[] =>
     undiscoveredHint: c.following,
   },
 ]);
+
+// The existing quest completions are durable. No second write, migration or claim button.
+export function crossingProgress(
+  save: { quests: { byQuestId: Partial<Record<Critter['quest'], { status: string }>> } } | null,
+) {
+  const missing = critters.filter((c) => save?.quests.byQuestId[c.quest]?.status !== 'completed');
+  return { open: !missing.length, remaining: missing.length, next: missing[0] };
+}

@@ -37,7 +37,7 @@ export default defineConfig({
             {
               name: 'arcade-art-and-rules',
               includeDependenciesRecursively: false,
-              test: /src[\\/]game[\\/](?:activities|minigames|ui)[\\/](?:ArcadeArt|ArcadeShopArt|ArcadeShopView|CloudClawRules|PierPulseRules|PearlPitchRules|MoonlightMazeRules|LanternDartsRules|ArcadeLayout|TidepoolArt|CabinetArt|PierPuckArt|PierPuckLayout|PierPuckRules|TidepoolBilliardsRules|ArcadeTablePhysics)\.ts$/,
+              test: /src[\\/]game[\\/](?:activities|minigames|ui|world)[\\/](?:StarlightArcadeArt|ArcadeArt|CritterCrossingArt|ArcadeShopArt|ArcadeShopView|CloudClawRules|PierPulseRules|PearlPitchRules|MoonlightMazeRules|LanternDartsRules|ArcadeLayout|TidepoolArt|CabinetArt|PierPuckArt|PierPuckLayout|PierPuckRules|TidepoolBilliardsRules|ArcadeTablePhysics)\.ts$/,
               priority: 15,
             },
             // Keep golf separate from the downstairs arcade presentation.

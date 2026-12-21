@@ -41,6 +41,6 @@ Check the trail in both directions. Meet a friend first or inspect the empty den
 
 Unit coverage includes all six orders with a fresh quest engine between steps. Touch tests cover the three rescues with reloads. The quest library records each route. Goals are the collection view for this playtest.
 
-## Next · Arcade reward
+## Arcade reward
 
-David selected a brand-new Arcade cabinet with its own critter game. Unlock it permanently once all three are home. This pilot leaves all Arcade access and currency unchanged. Before release, test older saves, area changes, rescues in any order, interrupted saves and exactly one permanent unlock. No rescue may require access to the new cabinet.
+David accepted both additional rescues at 98e1546. [EF3.2C](EF3.2C-CRITTER-CROSSING.md) adds the cabinet, with no change to access for existing games.

@@ -92,3 +92,85 @@ for (const [scene, key, c] of [
       .toEqual([c.den.x + 89]);
   });
 }
+
+import { critters } from '../../src/content/valleyCritters';
+import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { CROSSING_CABINET } from '../../src/game/world/StarlightArcadeMap';
+import {
+  BEACH_ARCADE_DOOR,
+  STARLIGHT_BEACH_LOCATION_ID,
+} from '../../src/game/world/StarlightBeachMap';
+import { clickNamedObject } from '../support/browserDiagnostics';
+import { arcadeCanvas } from '../support/arcadeCanvas';
+
+test('a returning rescuer can play six crossings for one Shimmer and collect one reward', async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  const save = createDefaultSave();
+  save.profile.name = 'River';
+  save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+  save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 5;
+  for (const c of critters)
+    save.quests.byQuestId[c.quest] = {
+      status: 'completed',
+      completedAt: '2026-12-21T12:00:00.000Z',
+      currentStepId: null,
+    };
+  await page.addInitScript(
+    ({ key, seed }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(seed));
+    },
+    { key: SAVE_STORAGE_KEY, seed: save },
+  );
+  const wallet = () =>
+    page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+  const beach = 'StarlightBeachScene',
+    hall = 'StarlightArcadeScene',
+    game = 'CritterCrossingScene';
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
+  await movePlayer(page, beach, BEACH_ARCADE_DOOR.outside.x, BEACH_ARCADE_DOOR.outside.y);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForNamedObject(page, hall, 'crossing-cabinet');
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await movePlayer(page, hall, CROSSING_CABINET.approach.x, CROSSING_CABINET.approach.y);
+  await tapWorldPoint(page, hall, CROSSING_CABINET.display, true);
+  const find = async (name: string) =>
+    (await getDiagnosticSnapshot(page)).scenes
+      .find((s) => s.key === game)
+      ?.objects.find((o) => o.name === name && o.visible);
+  const action = 'critter-crossing-action-label';
+  await waitForNamedObject(page, game, action);
+  expect((await wallet()).inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(5);
+  const canvas = await arcadeCanvas(page);
+  const targets = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === game)?.objects;
+  const tap = async (name: string) => {
+    const o = targets?.find((t) => t.name === name);
+    if (!o) throw new Error('Missing ' + name);
+    await canvas.tap(o.x, o.y);
+  };
+  await tap(action);
+  const moves = [['0-0'], ['0-1'], ['2-1'], ['0-1', '1-0'], ['2-1'], ['0-0']];
+  for (const [i, bridges] of moves.entries()) {
+    await expect
+      .poll(async () => (await find('critter-crossing-tally'))?.text, { timeout: 16000 })
+      .toContain('Trip ' + (i + 1));
+    for (const bridge of bridges) await tap('crossing-bridge-' + bridge);
+    await tap(action);
+  }
+  await waitForNamedObject(page, game, 'critter-crossing-result-score');
+  const back = await find('critter-crossing-result-back-label');
+  if (!back) throw new Error('Missing return button');
+  await canvas.tap(back.x, back.y);
+  await waitForNamedObject(page, hall, 'world-player-unicorn');
+  const paid = await wallet();
+  expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(4);
+  expect(paid.activities.starlightArcade.tickets).toBe(12);
+});

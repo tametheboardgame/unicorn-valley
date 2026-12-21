@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "waiting_human",
-  "workPackage": "EF3.2A",
-  "workPackagePath": "docs/work-packages/EF3.2A-MEADOW-CRITTER.md",
+  "workPackage": "EF3.2C",
+  "workPackagePath": "docs/work-packages/EF3.2C-CRITTER-CROSSING.md",
   "branch": "agent/world-ef3-2-missing-critters",
   "prNumber": 423,
   "baseMainSha": "5577aca076131bdfd7a11a35387a8b0abcfa0d50",
   "updatedOn": "2026-12-21",
-  "note": "EF3.1B merged in #421. Dottie approved at 49591cf. EF3.2B adds Wiggle and Pipkin for playtest in #423. New Arcade cabinet follows acceptance."
+  "note": "Three rescues approved through 98e1546. Critter Crossing is awaiting playtest on #423. Full qualification and release pending."
 }
