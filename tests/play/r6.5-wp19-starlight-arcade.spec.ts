@@ -447,6 +447,7 @@ test.describe('Starlight Arcade touch play', () => {
     });
     const readSave = () =>
       page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    await page.clock.install();
     await page.goto('/?diagnostics=1');
     await enterArcadeFromBeach(page);
     await movePlayer(page, arcade, 1620, 1155);
@@ -486,17 +487,13 @@ test.describe('Starlight Arcade touch play', () => {
       if (!target) throw new Error(`Missing ${name}`);
       await tap(target.x, target.y);
     };
-    // The tap changes the label immediately. Wait for the first serve from the game loop.
-    // The game and the browser need to advance together during each key press.
+    // Step the real input handlers during the first serve. A slow runner must
+    // not turn a single key press into a long hold or finish before the drag.
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
     await button('action');
-    await expect
-      .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text)
-      .toBe('Pause');
-    await expect
-      .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text, {
-        intervals: [16, 32],
-      })
-      .toBe('Puck incoming!');
+    await page.clock.runFor(64);
+    expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe('Pause');
+    expect((await visibleObject(page, game, 'pier-puck-serve'))?.text).toBe('Puck incoming!');
     const paid = await readSave();
     expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
     expect(paid.activities.starlightArcade.rounds['pier-puck']).toEqual({ id: 1, settled: false });
@@ -510,52 +507,42 @@ test.describe('Starlight Arcade touch play', () => {
       const before = (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? 0;
       await page.keyboard.down(key);
       try {
-        await expect
-          .poll(
-            async () => {
-              const position =
-                (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
-              return (position - before) * direction;
-            },
-            { message: `Mallet movement for ${key}`, intervals: [16, 32] },
-          )
-          .toBeGreaterThan(10);
+        await page.clock.runFor(64);
+        const position = (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
+        expect((position - before) * direction, `Mallet movement for ${key}`).toBeGreaterThan(10);
       } finally {
         await page.keyboard.up(key);
       }
     }
 
+    await page.clock.runFor(32);
     const touch = await page.context().newCDPSession(page);
     try {
       await touch.send('Input.dispatchTouchEvent', {
         type: 'touchStart',
         touchPoints: [onTable(360, 338)],
       });
-      // Let the game process the final key release and the initial touch before dragging.
-      await expect
-        .poll(
-          async () => {
-            const mallet = await visibleObject(page, game, 'pier-puck-player');
-            if (!mallet) return Infinity;
-            const x = ((mallet.x - surface.boundsX) * 720) / surface.boundsWidth;
-            const y = 203 + ((mallet.y - surface.boundsY) * 203) / surface.boundsHeight;
-            return Math.hypot(x - 360, y - 338);
-          },
-          { intervals: [16, 32] },
-        )
-        .toBeLessThan(8);
+      await page.clock.runFor(160);
+      const mallet = await visibleObject(page, game, 'pier-puck-player');
+      if (!mallet) throw new Error('Missing Pier Puck mallet');
+      const x = ((mallet.x - surface.boundsX) * 720) / surface.boundsWidth;
+      const y = 203 + ((mallet.y - surface.boundsY) * 203) / surface.boundsHeight;
+      expect(Math.hypot(x - 360, y - 338)).toBeLessThan(8);
       await touch.send('Input.dispatchTouchEvent', {
         type: 'touchMove',
         touchPoints: [onTable(570, 238)],
       });
-      await expect
-        .poll(async () => (await visibleObject(page, game, 'pier-puck-player'))?.x)
-        .toBeGreaterThan(surface.boundsX + (surface.boundsWidth * 520) / 720);
+      await page.clock.runFor(400);
+      expect((await visibleObject(page, game, 'pier-puck-player'))?.x).toBeGreaterThan(
+        surface.boundsX + (surface.boundsWidth * 520) / 720,
+      );
     } finally {
       await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await touch.detach();
     }
     await button('action');
+    await page.clock.runFor(32);
+    await page.clock.resume();
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text)
       .toBe('Paused');

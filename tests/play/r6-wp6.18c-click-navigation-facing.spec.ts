@@ -33,10 +33,6 @@ interface DiagnosticObject {
 
 interface DiagnosticScene {
   key: string;
-  camera: {
-    scrollX: number;
-    scrollY: number;
-  };
   objects: DiagnosticObject[];
 }
 
@@ -106,15 +102,14 @@ function getPlayer(scene: DiagnosticScene): DiagnosticObject {
   return player;
 }
 
-async function logicalClick(page: Page, logicalX: number, logicalY: number): Promise<void> {
-  const value = await snapshot(page);
+async function clickLeftOfPlayer(page: Page, sceneKey: string): Promise<void> {
   const bounds = await page.locator('canvas').boundingBox();
-  if (!bounds) {
-    throw new Error('Game canvas has no browser bounds.');
-  }
+  if (!bounds) throw new Error('Game canvas has no browser bounds.');
+  const { x, y, camera } = await readMotion(page, sceneKey);
+  // Raw camera scroll omits zoom. Keep the destination on the player's world Y.
   await page.mouse.click(
-    bounds.x + (logicalX / value.width) * bounds.width,
-    bounds.y + (logicalY / value.height) * bounds.height,
+    bounds.x + ((x - 280 - camera.worldX) / camera.worldWidth) * bounds.width,
+    bounds.y + ((y - camera.worldY) / camera.worldHeight) * bounds.height,
   );
 }
 
@@ -125,22 +120,31 @@ test('backwards click navigation keeps authoritative facing stable until directi
   await page.goto('/?scene=glade&diagnostics=1');
   await waitForScene(page, 'MoonflowerGladeScene');
 
-  await page.keyboard.down('ArrowRight');
-  await page.waitForTimeout(260);
-  await page.keyboard.up('ArrowRight');
-  await page.waitForTimeout(100);
-
-  let value = await snapshot(page);
-  let scene = getScene(value);
-  let player = getPlayer(scene);
+  // Use the same unobstructed lane as the Glade gait check. Settle the
+  // camera before projecting a horizontal destination onto the canvas.
+  const key = 'MoonflowerGladeScene';
+  await positionPlayer(page, key, { x: 600, y: 1100 });
+  const walkRight = async () => {
+    const start = await readMotion(page, key);
+    await page.keyboard.down('ArrowRight');
+    try {
+      await expect
+        .poll(async () => (await readMotion(page, key)).x, { intervals: [32] })
+        .toBeGreaterThan(start.x + 15);
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+    await expect.poll(async () => (await readMotion(page, key)).speed).toBeLessThan(4);
+  };
+  await walkRight();
+  const scene = getScene(await snapshot(page));
+  const player = getPlayer(scene);
   expect(player.playerFacing).toBe('right');
   expect(player.authoritativeFacing).toBe('right');
   expect(player.flipX).toBe(false);
 
   const startingX = player.x;
-  const screenX = player.x - scene.camera.scrollX;
-  const screenY = player.y - scene.camera.scrollY;
-  await logicalClick(page, Math.max(120, screenX - 280), screenY);
+  await clickLeftOfPlayer(page, key);
 
   await page.waitForFunction(() => {
     const diagnosticWindow = window as typeof window & {
@@ -153,13 +157,26 @@ test('backwards click navigation keeps authoritative facing stable until directi
     return currentPlayer?.playerFacing === 'left' && currentPlayer.authoritativeFacing === 'left';
   });
 
-  const samples: DiagnosticObject[] = [];
-  for (let index = 0; index < 8; index += 1) {
-    await page.waitForTimeout(55);
-    value = await snapshot(page);
-    scene = getScene(value);
-    samples.push(getPlayer(scene));
-  }
+  // Keep the eight samples inside the browser so transport delays cannot
+  // stretch the observation window beyond the walk into the idle pose.
+  const samples = await page.evaluate(async () => {
+    const api = (
+      window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+      }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    const frames: DiagnosticObject[] = [];
+    for (let i = 0; i < 8; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 55));
+      const frame = api
+        ?.snapshot()
+        .scenes.find((s) => s.key === 'MoonflowerGladeScene')
+        ?.objects.find((o) => o.name === 'world-player-unicorn');
+      if (!frame) throw new Error('Missing Glade player during reverse walk');
+      frames.push(frame);
+    }
+    return frames;
+  });
 
   expect(samples.at(-1)?.x ?? startingX).toBeLessThan(startingX - 70);
   for (const sample of samples) {
@@ -168,16 +185,11 @@ test('backwards click navigation keeps authoritative facing stable until directi
     expect(sample.flipX).toBe(true);
   }
 
-  await page.keyboard.down('ArrowRight');
-  await page.waitForTimeout(220);
-  await page.keyboard.up('ArrowRight');
-  await page.waitForTimeout(80);
-
-  value = await snapshot(page);
-  player = getPlayer(getScene(value));
-  expect(player.playerFacing).toBe('right');
-  expect(player.authoritativeFacing).toBe('right');
-  expect(player.flipX).toBe(false);
+  await walkRight();
+  const reversed = getPlayer(getScene(await snapshot(page)));
+  expect(reversed.playerFacing).toBe('right');
+  expect(reversed.authoritativeFacing).toBe('right');
+  expect(reversed.flipX).toBe(false);
 });
 
 type Point = { x: number; y: number };
