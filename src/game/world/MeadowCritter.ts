@@ -25,10 +25,10 @@ export function visitMeadowCritter(
   const quest = new MeadowCritterQuest(getBrowserQuestEngine(), discoveries);
   let stage = quest.stage();
   const { den, pond } = RAINBOW_MEADOW_LAYOUT.critter;
-  const house = scene.add
+  scene.add
     .image(den.x, den.y + 12, 'critter-den')
     .setOrigin(0.5, 1)
-    .setDisplaySize(208, 152)
+    .setDisplaySize(240, 152)
     .setDepth(worldDepthForY(den.y))
     .setName('dottie-den');
   const home = { x: den.x + 89, y: den.y + 22 };
@@ -149,11 +149,6 @@ export function visitMeadowCritter(
       .setScale(1 - jump * 0.32)
       .setDepth(worldDepthForY(y, 0.62));
     trail.setVisible(stage === 'searching' || following);
-    house.setAlpha(
-      player.y < den.y - 28 && Math.abs(player.x - den.x) < 115 && player.y > den.y - 148
-        ? 0.55
-        : 1,
-    );
   }
   tick(0, 0);
   scene.events.on(Phaser.Scenes.Events.POST_UPDATE, tick);

@@ -26,6 +26,10 @@ test_impact_scope: Rainbow Meadow navigation, discovery steps, saved quest progr
 
 Dottie is a working name. Both mint poses come from Eleanor’s approved artwork in #411 at 8eadef62. The new den and trail are specific to Rainbow Meadow. The two discoveries use the existing quest save format. Only explicitly opted-in steps can recognise an earlier discovery.
 
+## Playtest feedback, 21 December
+
+David confirmed the rescue works. Widened the artwork bounds to show both leaf tips at the original building scale. Removed the den-only fade pending the [Valley-wide building review](ELEANOR-FEEDBACK.md#future-building-visibility-pass).
+
 ## After acceptance
 
 Prototype the golden critter at Crystal Brook and the pink one in Whispering Woods with different movement and clues. Confirm habitats during review. Consider a Wonderbook collection page alongside Goals.

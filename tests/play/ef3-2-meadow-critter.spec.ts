@@ -26,6 +26,15 @@ test('Dottie follows after reload and has one home after the rescue', async ({ p
   };
   await page.goto('/?scene=meadow&diagnostics=1');
   await ready();
+  await movePlayer(page, key, den.x, den.y - 115);
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  );
+  const building = (await getDiagnosticSnapshot(page)).scenes
+    .find((s) => s.key === key)
+    ?.objects.find((o) => o.name === 'dottie-den');
+  expect(building?.alpha).toBe(1);
   await visit(den);
   await expect
     .poll(progress)
