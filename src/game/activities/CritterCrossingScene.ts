@@ -2,10 +2,10 @@ import type Phaser from 'phaser';
 import { critters } from '../../content/valleyCritters';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
-import { type Bridge, crossings, crossingRoute } from '../minigames/CritterCrossingRules';
+import { type Bridge, crossingRoute, crossings } from '../minigames/CritterCrossingRules';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
-import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
 import type { Brush } from './ArcadeArt';
+import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
 import { crossingLayout, loadCrossingArt, paintGarden } from './CritterCrossingArt';
 
 export const CROSSING_CONTRACT = arcadeChallengeContract('CritterCrossingScene');
@@ -81,15 +81,9 @@ export class CritterCrossingScene extends ArcadeChallengeScene {
   }
   private guide() {
     const name = critters[this.puzzle.friend].name;
-    this.tally.setText(
-      'Trip ' +
-        (this.index + 1) +
-        ' / 6   ·   ' +
-        name +
-        '   ·   ' +
-        this.points +
-        (this.isPaid ? ' tickets' : ' points'),
-    );
+    const unit = this.isPaid ? 'ticket' : 'point';
+    const score = `${this.points} ${unit}${this.points === 1 ? '' : 's'}`;
+    this.tally.setText(`Trip ${this.index + 1} / ${crossings.length}   ·   ${name}   ·   ${score}`);
     this.status.setText(
       this.tried
         ? 'Try another route! Tap a bridge to remove it.'
