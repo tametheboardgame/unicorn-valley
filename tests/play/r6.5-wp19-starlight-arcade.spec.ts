@@ -490,10 +490,20 @@ test.describe('Starlight Arcade touch play', () => {
     // Step the real input handlers during the first serve. A slow runner must
     // not turn a single key press into a long hold or finish before the drag.
     await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+    // Let Phaser settle after pauseAt's clock jump before starting the paid match.
+    await page.clock.runFor(12 * 16);
     await button('action');
-    await page.clock.runFor(64);
+    // The tap changes the button immediately. Only the game loop paints the serve.
+    await expect
+      .poll(
+        async () => {
+          await page.clock.runFor(32);
+          return (await visibleObject(page, game, 'pier-puck-serve'))?.text;
+        },
+        { intervals: [16, 32] },
+      )
+      .toBe('Puck incoming!');
     expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe('Pause');
-    expect((await visibleObject(page, game, 'pier-puck-serve'))?.text).toBe('Puck incoming!');
     const paid = await readSave();
     expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
     expect(paid.activities.starlightArcade.rounds['pier-puck']).toEqual({ id: 1, settled: false });

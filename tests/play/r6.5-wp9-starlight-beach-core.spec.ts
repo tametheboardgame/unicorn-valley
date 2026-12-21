@@ -196,21 +196,27 @@ test('Beach residents, closed transport and optional ferry advance ticket persis
           )?.text,
       )
       .toBe(name);
-    await page.keyboard.press('KeyE', { delay: 120 });
-    await expect
-      .poll(
-        async () =>
-          (await objects()).find(
-            (object) => object.name === 'dialogue-production-speaker-name' && object.visible,
-          )?.text,
-      )
-      .toBe(name);
+    // Keep the interaction down until a game update opens this resident's dialogue.
+    await page.keyboard.down('KeyE');
+    try {
+      await expect
+        .poll(
+          async () =>
+            (await objects()).find(
+              (object) => object.name === 'dialogue-production-speaker-name' && object.visible,
+            )?.text,
+        )
+        .toBe(name);
+    } finally {
+      await page.keyboard.up('KeyE');
+    }
   };
   const talkToMarina = () => talk('marina', 'Captain Marina', -96);
 
   await talk('copper', 'Conductor Copper', 96);
   await expect.poll(body).toMatch(/No trains are running/);
   await clickNamedObject(page, beach, 'dialogue-production-continue');
+  await expect.poll(body).toBeUndefined();
   await talkToMarina();
   await expect.poll(body).toMatch(/boat is not ready.*5 Shimmers/);
   expect(await body()).not.toContain('50');
