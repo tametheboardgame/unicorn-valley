@@ -17,7 +17,7 @@ test_impact_scope: Rainbow Meadow navigation, discovery steps, saved quest progr
 
 ## Playtest
 
-[Start in Rainbow Meadow](https://agent-world-ef3-2-missing-critters.unicorn-valley.pages.dev/?diagnostics=1&scene=meadow). Find the mint spotted roof near the butterflies. Follow the little purple flowers to the right of Rainbow Pond. Say hello to Dottie and take her back to the den. Try returning to play with her.
+[Start in Rainbow Meadow](https://agent-world-ef3-2-missing-cr.unicorn-valley.pages.dev/?diagnostics=1&scene=meadow). Find the mint spotted roof near the butterflies. Follow the little purple flowers to the right of Rainbow Pond. Say hello to Dottie and take her back to the den. Try returning to play with her.
 
 - Can a child find her using the clue and the flower trail? Check Book > Goals for the current hint.
 - Try meeting her at the pond first. She should follow without a trip to the empty den.
