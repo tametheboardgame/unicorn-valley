@@ -531,6 +531,19 @@ test.describe('Starlight Arcade touch play', () => {
         type: 'touchStart',
         touchPoints: [onTable(360, 338)],
       });
+      // Let the game process the final key release and the initial touch before dragging.
+      await expect
+        .poll(
+          async () => {
+            const mallet = await visibleObject(page, game, 'pier-puck-player');
+            if (!mallet) return Infinity;
+            const x = ((mallet.x - surface.boundsX) * 720) / surface.boundsWidth;
+            const y = 203 + ((mallet.y - surface.boundsY) * 203) / surface.boundsHeight;
+            return Math.hypot(x - 360, y - 338);
+          },
+          { intervals: [16, 32] },
+        )
+        .toBeLessThan(8);
       await touch.send('Input.dispatchTouchEvent', {
         type: 'touchMove',
         touchPoints: [onTable(570, 238)],

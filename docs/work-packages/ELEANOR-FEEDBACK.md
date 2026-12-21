@@ -69,9 +69,10 @@ Deliver these as separate work packages. Review each design before broad impleme
 
 ### EF3.2 · Valley wildlife and the missing critters
 
-- [ ] Review Eleanor’s creatures and agree habitats, behaviours and one Arcade game as the quest reward. Preserve access to the rest of the Arcade and existing unlocks.
-- [ ] Prototype one creature from discovery to safe return. Expand across the Valley with distinctive movement and clues. Track each critter once and show progress in the quest log.
-- [ ] Test interrupted searches, revisiting areas, reload, the final return and a single permanent unlock. Check older saves and ensure the reward cannot block the route needed to finish the quest. Consider a Wonderbook collection page during design.
+- [x] Review [Critter Crossing](EF3.2C-CRITTER-CROSSING.md) as the reward for returning all three friends. Preserve access to the rest of the Arcade and existing unlocks.
+- [x] Prototype one creature from discovery to safe return. David accepted Dottie’s rescue and the revised den.
+- [x] Playtest [the three rescues](EF3.2A-MEADOW-CRITTER.md) across the Valley. Check the clues, movement, individual progress and total in Goals.
+- [x] Test interrupted searches, revisiting areas, reload, the final return and a single permanent unlock. Check older saves and ensure the reward cannot block the route needed to finish the quest. Consider a Wonderbook collection page during design.
 
 ### EF3.3 · Retired
 
@@ -85,6 +86,10 @@ David and Eleanor dropped Bag decoration when they chose the summoned Bag. Unico
 ## 4. Final Valley review before section qualification
 
 The owner added explicit review requirements on 15 December. Deliver them in the [Valley completion programme](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence), not as duplicated EF3 implementations. WP08A: rebuild Windmill Lookout interior and bring the three Sunbeam Village homes (Rosehip, Bluebell and Sunpetal) to life. WP08B: full Whispering Woods art pass, targeted Crystal Brook and other remaining weak areas. WP08C: complete end-to-end quest and unlock audit, fix regressions; WP08D: Bag usability and small visual uplift building on EF2.8. WP07A/B/C: review every playable mini-game and existing Story House title, including Arcade, golf, race/trail and Crystalarium. WP08T integrates the core Valley review. WP09A–T completes Candyland. WP09M completely redesigns the Map and reconciles Wonderbook after the final places, quests, and routes are complete. WP19I/WP18H/WP17 remain mandatory.
+
+## Future building visibility pass
+
+- [ ] Give every building in the Valley the same behaviour when it hides the unicorn. Fade only the overlapping building while the unicorn walks behind it, then restore full opacity on exit. Check overlapping roofs, doors, collisions, touch targets and scene changes. Keep Dottie’s den opaque until this shared behaviour is ready.
 
 ## Completion
 

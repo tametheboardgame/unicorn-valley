@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 300 190">
+<title>Pipkin’s rose acorn hollow</title>
+<defs>
+<linearGradient id="nut"><stop stop-color="#98485d"/><stop offset=".4" stop-color="#ffcd8d"/><stop offset=".76" stop-color="#f79e71"/><stop offset="1" stop-color="#9f425d"/></linearGradient>
+<linearGradient id="cap" x2=".12" y2="1"><stop stop-color="#ffd2ae"/><stop offset=".36" stop-color="#fa879f"/><stop offset="1" stop-color="#a53575"/></linearGradient>
+<linearGradient id="leaf" x2=".6" y2="1"><stop stop-color="#e9fb99"/><stop offset="1" stop-color="#3d9d80"/></linearGradient>
+<linearGradient id="hole" x2="0" y2="1"><stop stop-color="#321f50"/><stop offset="1" stop-color="#914c67"/></linearGradient>
+<g id="leaves" stroke="#32575b" stroke-width="2.5" fill="url(#leaf)">
+<path d="M0 0Q-30 -35 -16 -61Q8 -47 0 0M0 0Q-43 -8 -45 -46Q-7 -43 0 0M0 0Q-42 7 -58 -20Q-29 -34 0 0"/>
+<path d="M-36 -36L0 0L-42 -16" stroke="#60955c" fill="none"/>
+</g>
+<g id="toad" stroke="#613c60" stroke-width="2.5">
+<rect x="-6" y="-23" width="12" height="24" rx="5" fill="#ffefb9"/>
+<path d="M-21 -20Q0 -57 21 -20Q19 -11 0 -16Q-18 -11 -21 -20Z" fill="url(#cap)"/>
+<g fill="#fff3c9" stroke="none"><circle cx="-4" cy="-29" r="4"/><circle cx="10" cy="-23" r="3"/><circle cx="-12" cy="-22" r="2"/></g></g>
+<g id="side"><use href="#leaves" transform="translate(82 156) rotate(6)"/><use href="#toad" transform="translate(69 167) rotate(-9)"/><use href="#toad" transform="translate(44 165) rotate(-18) scale(.6)"/></g>
+<g id="pane" stroke="#783b59" stroke-width="3"><circle r="13" fill="#ffe67a"/><path d="M-13 0H13M0-13V13"/></g>
+</defs>
+<ellipse cx="150" cy="164" rx="121" ry="17" fill="#202442" opacity=".35"/>
+<g stroke="#5a3652" stroke-width="4" stroke-linejoin="round">
+<path d="M66 71Q54 182 150 165Q246 182 234 71Z" fill="url(#nut)"/>
+<path d="M79 93Q80 135 97 147M221 93Q220 135 203 147" fill="none" stroke="#a25254" stroke-width="3"/>
+<path d="M140 41Q158 32 147 8Q161 4 165 10L158 39Z" fill="#b2764b"/>
+<path d="M156 31Q180 -1 217 17Q201 48 156 31Z" fill="url(#leaf)" stroke="#375b50" stroke-width="3"/>
+<path d="M50 78Q59 26 150 26Q241 26 250 78Q247 102 215 89Q204 98 183 85Q150 99 117 85Q96 98 85 89Q53 102 50 78Z" fill="url(#cap)"/>
+<path d="M60 65Q73 79 89 69Q104 82 124 68Q149 81 174 68Q195 82 211 69Q227 79 240 65M84 44Q98 60 113 49Q131 65 150 48Q169 65 187 49Q202 60 216 44" stroke="#ba4669" stroke-width="3" fill="none"/>
+<path d="M72 58Q87 39 123 36" stroke="#fff2d1" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M109 160V131A41 41 0 0 1 191 131V160Z" fill="#ffb776"/>
+<path d="M118 160V132A32 32 0 0 1 182 132V160Z" fill="url(#hole)"/>
+<path d="M119 155Q133 137 150 149Q165 137 181 155" fill="#f49bbe" stroke-width="2"/>
+<rect x="105" y="155" width="90" height="12" rx="6" fill="#f7c78e"/>
+<path d="M150 92C110 67 141 51 150 69C159 51 190 67 150 92Z" fill="#ffeca0" stroke-width="3"/>
+</g>
+<use href="#pane" x="91" y="116"/><use href="#pane" x="209" y="116"/>
+<use href="#side"/><use href="#side" transform="translate(300 0) scale(-1 1)"/>
+<g fill="#fff5ac"><circle cx="138" cy="128" r="2"/><circle cx="151" cy="115" r="3"/><circle cx="165" cy="132" r="2"/></g>
+<ellipse cx="142" cy="177" rx="21" ry="5" fill="#ffd3b3" stroke="#955557" stroke-width="2"/>
+</svg>

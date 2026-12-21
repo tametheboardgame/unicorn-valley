@@ -1,3 +1,5 @@
+import { crossingProgress } from '../../content/valleyCritters';
+import { getBrowserSaveService } from '../save/browserSaveService';
 import Phaser from 'phaser';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
@@ -67,7 +69,7 @@ const GROUP_ICONS: Readonly<Record<MiniGameGroup, string>> = {
 };
 
 export class JustGamesScene extends Phaser.Scene {
-  private readonly definitions = getJustGamesDefinitions();
+  private definitions: MiniGameDefinition[] = [];
   private selectedGameIndex = 0;
   private hoveredGameIndex: number | null = null;
   private selectedVariantIndex = 0;
@@ -88,6 +90,14 @@ export class JustGamesScene extends Phaser.Scene {
   }
 
   public create(): void {
+    const previewGame = this.registry.get('arcadePreview');
+    const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    const unlocked = loaded.status === 'loaded' && crossingProgress(loaded.save).open;
+    this.definitions = getJustGamesDefinitions().filter(
+      (d) =>
+        d.justGames.availability === 'always' ||
+        (d.id === 'critter-crossing' && (unlocked || previewGame === d.id)),
+    );
     this.selectedGameIndex = 0;
     this.hoveredGameIndex = null;
     this.selectedVariantIndex = 0;

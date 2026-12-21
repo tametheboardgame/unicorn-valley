@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "EF2.8",
-  "workPackagePath": "docs/work-packages/EF2.8-SUMMONED-BAG.md",
-  "branch": "agent/world-ef2-8-bag",
-  "prNumber": 419,
-  "baseMainSha": "514a695e4876b77949308dbdf0c4160af72d5dc5",
-  "updatedOn": "2026-12-20",
-  "note": "EF2.8 approved on #419. Full CI, merge and production smoke pending. EF3.3 Bag decoration retired."
+  "workPackage": "EF3.2C",
+  "workPackagePath": "docs/work-packages/EF3.2C-CRITTER-CROSSING.md",
+  "branch": "agent/world-ef3-2-missing-critters",
+  "prNumber": 423,
+  "baseMainSha": "5577aca076131bdfd7a11a35387a8b0abcfa0d50",
+  "updatedOn": "2026-12-21",
+  "note": "Three rescues approved through 98e1546. Original Critter Crossing approved at c5920b20. David approved all ten levels at 76fb42b4 on #423. Full qualification and release pending."
 }

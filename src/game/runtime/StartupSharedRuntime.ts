@@ -61,6 +61,7 @@ export const SCENE_KEYS = [
   'CloudClawScene',
   'PierPuckScene',
   'TidepoolBilliardsScene',
+  'CritterCrossingScene',
   'PierPulseScene',
   'LanternDartsScene',
   'MoonlightMazeScene',

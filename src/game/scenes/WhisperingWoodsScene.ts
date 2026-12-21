@@ -1,3 +1,5 @@
+import { pipkin } from '../../content/valleyCritters';
+import { preloadCritter, visitCritter } from '../world/ValleyCritter';
 import Phaser from 'phaser';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import {
@@ -54,6 +56,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
   }
 
   public preload(): void {
+    preloadCritter(this, pipkin);
     preloadPaintedUnicornArt(this);
   }
 
@@ -92,6 +95,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     );
     this.player.setDisplaySize(112, 92);
     this.physics.add.collider(this.player.sprite, blockers);
+    visitCritter(this, this.player.sprite, this.discoveryService, pipkin);
 
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);

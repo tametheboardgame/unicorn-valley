@@ -148,6 +148,39 @@ export const questRoutes: readonly QuestRoute[] = [
       'Browser check found the odd-stone hook on a fresh save. The complete hand-off still needs replay.',
   },
   {
+    id: 'quest:pipkin-home',
+    areas: ['Whispering Woods'],
+    start: 'Follow the pink pawprints from the acorn den to the log or greet Pipkin first.',
+    outcome: 'Bring Pipkin home. Visit again to play.',
+    sources: [
+      'src/content/valleyCritters.ts',
+      'src/game/quests/CritterQuest.ts',
+      'src/game/world/ValleyCritter.ts',
+    ],
+  },
+  {
+    id: 'quest:wiggle-home',
+    areas: ['Crystal Brook'],
+    start: 'Follow the gold stars from the crystal den to the pool or greet Wiggle first.',
+    outcome: 'Bring Wiggle home. Visit again to play.',
+    sources: [
+      'src/content/valleyCritters.ts',
+      'src/game/quests/CritterQuest.ts',
+      'src/game/world/ValleyCritter.ts',
+    ],
+  },
+  {
+    id: 'quest:dottie-home',
+    areas: ['Rainbow Meadow'],
+    start: 'Look in the spotted den near the butterflies or greet Dottie beside Rainbow Pond.',
+    outcome: 'Guide Dottie to the den and help her home. She stays there on later visits.',
+    sources: [
+      'src/content/valleyCritters.ts',
+      'src/game/quests/CritterQuest.ts',
+      'src/game/world/ValleyCritter.ts',
+    ],
+  },
+  {
     id: 'quest:juniper-butterfly-count',
     areas: ['Rainbow Meadow'],
     start: 'Try Juniper’s butterfly count in the Meadow.',

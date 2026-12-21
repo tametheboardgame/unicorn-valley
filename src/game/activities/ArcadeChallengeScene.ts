@@ -53,7 +53,7 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
   protected session!: MiniGameSession;
   protected view!: ArcadeLayout;
   protected reduced = false;
-  private cabinet!: ArcadeCabinetRound;
+  protected cabinet!: ArcadeCabinetRound;
   private result: { score: number; title: string; detail: string; saved: boolean } | null = null;
   private readonly resultObjects: Phaser.GameObjects.GameObject[] = [];
   private readonly texturesOwned: string[] = [];
@@ -87,6 +87,22 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
   protected onDirection(_direction: ArcadeDirection, _repeat: boolean): void {}
   protected onPause(): void {}
   protected prepare(): void {}
+  protected get roundLevel() {
+    return 1;
+  }
+  protected get replayLabel() {
+    return 'Play again';
+  }
+  protected onReadyDirection(_direction: ArcadeDirection): void {}
+  protected replay() {
+    this.ready();
+  }
+  protected refreshReady() {
+    this.phase = 'ready';
+    this.clearDisplay();
+    this.build();
+    this.ready();
+  }
 
   public create(data: unknown) {
     const session = readMiniGameSession(data);
@@ -104,6 +120,7 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
       action: () => this.activate(),
       primaryDirection: this.presentation.primaryDirection,
       direction: (d, repeat) => {
+        if (this.phase === 'ready' && !repeat) this.onReadyDirection(d);
         if (this.phase === 'playing') this.onDirection(d, repeat);
       },
     });
@@ -394,7 +411,7 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
     const { score, title, detail, saved } = this.result;
     const units = (this.isPaid ? 'ticket' : 'point') + (score === 1 ? '' : 's');
     const reward = saved ? `${score} ${units} earned` : 'Could not save your tickets. Try again.';
-    const action = saved ? 'Play again' : 'Save tickets';
+    const action = saved ? this.replayLabel : 'Save tickets';
     if (this.presentation.inlineResult) {
       this.status.setText(saved ? title : reward);
       this.tally.setText(detail);
@@ -477,11 +494,11 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
       return;
     }
     if (this.phase === 'result' && this.result) {
-      if (this.result.saved) this.ready();
+      if (this.result.saved) this.replay();
       else this.finish(this.result.score, this.result.title, this.result.detail);
       return;
     }
-    const error = this.cabinet.start();
+    const error = this.cabinet.start(this.roundLevel);
     if (error) {
       this.status.setText(error);
       return;
