@@ -2,12 +2,12 @@
 
 Generated with `npm run quest:library` from the live [quest registry](../../src/content/registries.ts) and [route notes](../../scripts/quests/routes.ts). Search on this page by name, area or ID.
 
-23 registry definitions and 19 additional routes. Source mapping describes the implemented rules. Each route records the evidence available for actual play.
+26 registry definitions and 19 additional routes. Source mapping describes the implemented rules. Each route records the evidence available for actual play.
 
 ## Find by area
 
 - **Championship Village** · [Grand Final Express](#unlock-grand-final-express) · [Valley Grand Final](#unlock-valley-grand-final)
-- **Crystal Brook** · [Pebble and the Stone That Does Not Match](#quest-pebble-stone-that-doesnt-match) · [Ripple's Brook Song](#quest-ripple-brook-song) · [Echo and the Crystal Song](#quest-echo-crystal-song) · [Crystal Grotto door](#unlock-crystal-grotto) · [Crystal Cascade](#unlock-crystal-cascade) · [Crystal Cup](#unlock-crystal-cup)
+- **Crystal Brook** · [Pebble and the Stone That Does Not Match](#quest-pebble-stone-that-doesnt-match) · [A Trail of Gold](#quest-wiggle-home) · [Ripple's Brook Song](#quest-ripple-brook-song) · [Echo and the Crystal Song](#quest-echo-crystal-song) · [Crystal Grotto door](#unlock-crystal-grotto) · [Crystal Cascade](#unlock-crystal-cascade) · [Crystal Cup](#unlock-crystal-cup)
 - **Crystal Cup Race Hub** · [Crystal Cascade](#unlock-crystal-cascade) · [Crystal Cup](#unlock-crystal-cup)
 - **Crystal Grotto** · [Echo and the Crystal Song](#quest-echo-crystal-song) · [Crystal Grotto door](#unlock-crystal-grotto)
 - **Firefly Grove** · [Fern: Fireflies Know the Way](#quest-fern-fireflies-know-the-way)
@@ -15,12 +15,12 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 - **Mooncap Grove** · [Whispering Woods Cup](#unlock-woods-cup)
 - **Moonflower Cottage** · [Pip's Mysterious Trail](#quest-pips-strange-egg)
 - **Moonflower Glade** · [Pip’s welcome and the Moonflower Sparkle](#story-moonflower-sparkle) · [Pip's Mysterious Trail](#quest-pips-strange-egg) · [Willow's Moonflowers](#quest-willows-moonflowers) · [Willow and the Moonflowers After Dark](#quest-willow-moonflowers-after-dark) · [Pip and the Hollow Tree Whispers](#quest-pip-hollow-tree-whispers) · [Pebble's Peculiar Pieces](#quest-pebble-curious-pieces) · [Old Garden Gate](#future-old-garden-gate)
-- **Rainbow Meadow** · [Marigold's Picnic Problem](#quest-marigold-picnic) · [Maple’s Perfect Picnic Spot](#quest-maple-perfect-picnic-spot) · [Pebble's Peculiar Pieces](#quest-pebble-curious-pieces) · [Juniper’s Butterfly Count](#quest-juniper-butterfly-count) · [Breeze and the View From Up There](#quest-breeze-windmill-view) · [Nova's First Race](#quest-nova-first-race) · [Nova, Clover and a Race With No Finish Line](#quest-nova-race-with-no-finish-line) · [Petal Parade](#unlock-petal-parade) · [Rainbow Meadow Cup](#unlock-meadow-cup)
+- **Rainbow Meadow** · [Marigold's Picnic Problem](#quest-marigold-picnic) · [Maple’s Perfect Picnic Spot](#quest-maple-perfect-picnic-spot) · [Pebble's Peculiar Pieces](#quest-pebble-curious-pieces) · [A Hop from Home](#quest-dottie-home) · [Juniper’s Butterfly Count](#quest-juniper-butterfly-count) · [Breeze and the View From Up There](#quest-breeze-windmill-view) · [Nova's First Race](#quest-nova-first-race) · [Nova, Clover and a Race With No Finish Line](#quest-nova-race-with-no-finish-line) · [Petal Parade](#unlock-petal-parade) · [Rainbow Meadow Cup](#unlock-meadow-cup)
 - **Rainbow Run** · [Nova's First Race](#quest-nova-first-race) · [Sunrise Sprint](#unlock-sunrise-sprint) · [Petal Parade](#unlock-petal-parade) · [Valley Racing Pennant](#unlock-valley-racing-pennant) · [Rainbow Meadow Cup](#unlock-meadow-cup)
 - **Starlight Beach** · [Coral and the Shells With Stories](#quest-coral-shells-with-stories) · [Coral Beachcombing in Adventure](#unlock-coral-beachcombing) · [Skipper and Follow the Wind](#quest-skipper-follow-the-wind) · [Lumi, Coral and the Light That Found the Sea](#quest-lumi-coral-light-found-sea) · [Shoreline Surge](#unlock-shoreline-surge) · [Starlight Beach Cup](#unlock-beach-cup) · [Grand Final Express](#unlock-grand-final-express)
 - **Sunbeam Village** · [Willow's Moonflowers](#quest-willows-moonflowers) · [Willow and the Moonflowers After Dark](#quest-willow-moonflowers-after-dark) · [Maple and the Wobbly Cake Plan](#quest-maple-wobbly-cake-plan) · [Marigold's Picnic Problem](#quest-marigold-picnic) · [Tansy and the Lost Map Corners](#quest-tansy-lost-map-corners) · [Pebble's Peculiar Pieces](#quest-pebble-curious-pieces) · [Pebble and the Stone That Does Not Match](#quest-pebble-stone-that-doesnt-match) · [Candyland gate](#future-candyland)
 - **Valley map** · [Unrevealed paths on the valley map](#future-unrevealed-map-paths)
-- **Whispering Woods** · [Fern: Fireflies Know the Way](#quest-fern-fireflies-know-the-way) · [Who Left These Tiny Tracks?](#quest-woods-tiny-tracks) · [Lumi and the Starwell](#story-lumi-and-the-starwell) · [Lumi, Coral and the Light That Found the Sea](#quest-lumi-coral-light-found-sea) · [Mooncap Trail](#unlock-mooncap-trail) · [Whispering Woods Cup](#unlock-woods-cup)
+- **Whispering Woods** · [Two Ears in the Dark](#quest-pipkin-home) · [Fern: Fireflies Know the Way](#quest-fern-fireflies-know-the-way) · [Who Left These Tiny Tracks?](#quest-woods-tiny-tracks) · [Lumi and the Starwell](#story-lumi-and-the-starwell) · [Lumi, Coral and the Light That Found the Sea](#quest-lumi-coral-light-found-sea) · [Mooncap Trail](#unlock-mooncap-trail) · [Whispering Woods Cup](#unlock-woods-cup)
 - **Windmill Lookout** · [Breeze and the View From Up There](#quest-breeze-windmill-view)
 
 ## Routes
@@ -259,6 +259,48 @@ Generated with `npm run quest:library` from the live [quest registry](../../src/
 6. Award 1 × Odd Stone Bookend
 7. Award 8 friendship with Pebble
 8. Set `flag:r6-wp11-pebble-odd-stone-complete` to `true`
+
+<a name="quest-pipkin-home"></a>
+### Two Ears in the Dark
+
+- `quest:pipkin-home` · Quest · Whispering Woods
+- **Start.** Follow the pink pawprints from the acorn den to the log or greet Pipkin first.
+- **Outcome.** Bring Pipkin home. Visit again to play.
+- **Evidence.** Source mapped. In-game route verification is open.
+- **Source** [valleyCritters.ts](../../src/content/valleyCritters.ts) · [CritterQuest.ts](../../src/game/quests/CritterQuest.ts) · [ValleyCritter.ts](../../src/game/world/ValleyCritter.ts)
+
+**Engine steps in order**
+
+1. Discover Pipkin by the log
+2. Discover Pipkin’s little den
+
+<a name="quest-wiggle-home"></a>
+### A Trail of Gold
+
+- `quest:wiggle-home` · Quest · Crystal Brook
+- **Start.** Follow the gold stars from the crystal den to the pool or greet Wiggle first.
+- **Outcome.** Bring Wiggle home. Visit again to play.
+- **Evidence.** Source mapped. In-game route verification is open.
+- **Source** [valleyCritters.ts](../../src/content/valleyCritters.ts) · [CritterQuest.ts](../../src/game/quests/CritterQuest.ts) · [ValleyCritter.ts](../../src/game/world/ValleyCritter.ts)
+
+**Engine steps in order**
+
+1. Discover Wiggle by the pool
+2. Discover Wiggle’s little den
+
+<a name="quest-dottie-home"></a>
+### A Hop from Home
+
+- `quest:dottie-home` · Quest · Rainbow Meadow
+- **Start.** Look in the spotted den near the butterflies or greet Dottie beside Rainbow Pond.
+- **Outcome.** Guide Dottie to the den and help her home. She stays there on later visits.
+- **Evidence.** Source mapped. In-game route verification is open.
+- **Source** [valleyCritters.ts](../../src/content/valleyCritters.ts) · [CritterQuest.ts](../../src/game/quests/CritterQuest.ts) · [ValleyCritter.ts](../../src/game/world/ValleyCritter.ts)
+
+**Engine steps in order**
+
+1. Discover Dottie by Rainbow Pond
+2. Discover Dottie’s little den
 
 <a name="quest-juniper-butterfly-count"></a>
 ### Juniper’s Butterfly Count

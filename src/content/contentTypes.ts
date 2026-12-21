@@ -125,6 +125,8 @@ export type QuestStep =
   | {
       type: 'unlock-discovery';
       discoveryId: DiscoveryId;
+      /** Only steps that explicitly accept an earlier find may resume from the collection. */
+      recogniseEarlierDiscovery?: boolean;
     }
   | {
       type: 'finish-race';

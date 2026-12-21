@@ -311,7 +311,14 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
   },
 ] as const;
 
+export const CROSSING_CABINET = {
+  id: 'critter-crossing',
+  title: 'Critter Crossing',
+  display: { x: 1140, y: 920, width: 190, height: 112 },
+  approach: { x: 1140, y: 1076 },
+} as const;
 export const STARLIGHT_ARCADE_CABINETS = [
+  CROSSING_CABINET,
   CLOUD_CLAW_CABINET,
   PEARL_PITCH_CABINET,
   ...STARLIGHT_REELS_CABINETS,

@@ -270,6 +270,17 @@ export class QuestEngine {
         return;
       }
 
+      if (step.type === 'unlock-discovery' && step.recogniseEarlierDiscovery) {
+        const save = this.saveService.load();
+        if (
+          !save?.collections.discoveryIds.includes(step.discoveryId) &&
+          !save?.world.uniqueDiscoveryIds.includes(step.discoveryId)
+        )
+          return;
+        this.advanceQuest(quest);
+        continue;
+      }
+
       if (step.type === 'collect-item') {
         if (!this.inventory.hasItem(step.itemId, step.quantity)) {
           return;

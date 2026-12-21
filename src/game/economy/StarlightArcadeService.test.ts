@@ -65,6 +65,7 @@ function setup(sparkles = 4, previousArcade?: object) {
   if (previousArcade) Object.assign(initial.activities, { starlightArcade: previousArcade });
   service.save(sparkles ? applyShimmerEarnToSave(initial, sparkles) : initial);
   return {
+    service,
     golf: new MoonbeamRoundService(service),
     reloadGolf: () => new MoonbeamRoundService(new SaveService(repository)),
     arcade: new StarlightArcadeService(service, () => now),
@@ -399,4 +400,72 @@ describe('Moonbeam admission', () => {
     expect(golf.advance(round, null)?.closed).toBe(true);
     expect(golf.entry()).toEqual({ balance: 0, resume: null });
   });
+});
+
+import { critters } from '../../content/valleyCritters';
+it('protects the rescue cabinet on existing saves and settles a resumed game once', () => {
+  const { service, arcade, read } = setup(4);
+  const crossing = { ...cabinet, gameId: MINI_GAME_IDS.critterCrossing };
+  const before = read();
+  expect(arcade.getEntry(cabinet)?.balance).toBe(4);
+  for (const c of critters) {
+    expect(arcade.getEntry(crossing)).toBeNull();
+    expect(arcade.start(crossing)).toBe('retry');
+    expect(getShimmerBalanceFromSave(read())).toBe(4);
+    const save = read();
+    save.quests.byQuestId[c.quest] = {
+      status: 'completed',
+      currentStepId: null,
+      completedAt: '2026-12-21T12:00:00.000Z',
+    };
+    service.save(save);
+  }
+  expect(arcade.start(crossing)).toBe(1);
+  const resumed = new StarlightArcadeService(service);
+  expect(resumed.start(crossing)).toBe(1);
+  expect(resumed.award(crossing, 1, 13)).toBe('retry');
+  expect(resumed.award(crossing, 1, 12)).toBe('saved');
+  expect(resumed.award(crossing, 1, 12)).toBe('already-saved');
+  expect(getStarlightArcadeProgress(read()).tickets).toBe(12);
+  expect(getShimmerBalanceFromSave(read())).toBe(getShimmerBalanceFromSave(before) - 1);
+});
+it('keeps the paid level across reloads, retries and replays without skipping ahead', () => {
+  const { service, arcade, read, setWritable } = setup(15);
+  const crossing = { ...cabinet, gameId: MINI_GAME_IDS.critterCrossing };
+  const save = read();
+  for (const c of critters)
+    save.quests.byQuestId[c.quest] = {
+      status: 'completed',
+      currentStepId: null,
+      completedAt: '2026-12-21T12:00:00.000Z',
+    };
+  service.save(save);
+  for (let level = 1; level <= 10; level++) {
+    expect(arcade.start(crossing, level + 1)).toBe('retry');
+    expect(arcade.start(crossing, level)).toBe(level);
+    const reloaded = new StarlightArcadeService(service);
+    expect(reloaded.crossingSelection()).toEqual({ cleared: level - 1, resume: level });
+    if (level > 1) expect(reloaded.start(crossing, 1)).toBe('retry');
+    expect(reloaded.start(crossing, level)).toBe(level);
+    setWritable(false);
+    expect(reloaded.award(crossing, level, 9)).toBe('retry');
+    expect(reloaded.crossingSelection().cleared).toBe(level - 1);
+    setWritable(true);
+    expect(reloaded.award(crossing, level, 9)).toBe('saved');
+    expect(arcade.crossingSelection()).toEqual({ cleared: level, resume: null });
+  }
+  expect(arcade.start(crossing, 1)).toBe(11);
+  expect(arcade.award(crossing, 11, 11)).toBe('saved');
+  expect(arcade.crossingSelection().cleared).toBe(10);
+  expect(getShimmerBalanceFromSave(read())).toBe(4);
+  expect(getStarlightArcadeProgress(read()).tickets).toBe(101);
+});
+
+it('recognises a finished or unfinished original six-trip receipt without new fields', () => {
+  for (const settled of [true, false]) {
+    const { arcade } = setup(2, { tickets: 6, rounds: { 'critter-crossing': { id: 1, settled } } });
+    expect(arcade.crossingSelection()).toEqual(
+      settled ? { cleared: 1, resume: null } : { cleared: 0, resume: 1 },
+    );
+  }
 });

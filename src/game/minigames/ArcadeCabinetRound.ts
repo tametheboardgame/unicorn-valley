@@ -29,9 +29,12 @@ export class ArcadeCabinetRound {
     };
   }
 
-  public start(): string | null {
+  public get crossingSelection() {
+    return this.arcade?.crossingSelection();
+  }
+  public start(level = 1): string | null {
     if (!this.arcade) return null;
-    const result = this.arcade.start(this.session);
+    const result = this.arcade.start(this.session, level);
     if (result === 'insufficient') return `You need ${formatShimmers(ARCADE_ROUND_PRICE)} to play.`;
     if (result === 'retry') return 'Could not save your round. Try again.';
     this.receipt = result;

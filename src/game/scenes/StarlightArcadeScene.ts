@@ -1,3 +1,6 @@
+import { crossingProgress } from '../../content/valleyCritters';
+import { loadCrossingArt, drawCrossingCabinet } from '../activities/CritterCrossingArt';
+export { CritterCrossingScene } from '../activities/CritterCrossingScene';
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -77,6 +80,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    loadCrossingArt(this);
   }
 
   public create(data: { floor?: ArcadeFloor; throughStairs?: boolean } = {}): void {
@@ -170,6 +174,8 @@ export class StarlightArcadeScene extends Phaser.Scene {
     }
     const arcade = new StarlightArcadeService(saveService);
     createStarlightArcadeArt(this);
+    const rescue = crossingProgress(loaded.save);
+    drawCrossingCabinet(this, rescue.remaining);
     const counter = new StarlightPrizeCounter(this, arcade, refreshTickets);
     const vending = new StarlightVending(this, arcade, refreshTickets);
     const conversations = getWorldConversationPresenter();
@@ -247,7 +253,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
       ...STARLIGHT_ARCADE_CABINETS.map((cabinet) => ({
         id: `interaction:starlight-cabinet:${cabinet.id}`,
         label: cabinet.title,
-        actionLabel: 'Play',
+        actionLabel: cabinet.id === 'critter-crossing' && !rescue.open ? 'Look' : 'Play',
         actionKind: 'start' as const,
         position: cabinet.approach,
         approachPosition: cabinet.approach,
@@ -322,6 +328,15 @@ export class StarlightArcadeScene extends Phaser.Scene {
     cabinet: (typeof STARLIGHT_ARCADE_CABINETS)[number] | { id: 'moonbeam-golf' },
   ): Promise<void> {
     if (this.launching) return;
+    if (cabinet.id === 'critter-crossing') {
+      const { next } = crossingProgress(getBrowserSaveService().load());
+      if (next) {
+        getWorldFeedbackPresenter(this).showGuidance(
+          'Bring all three friends home. Look for ' + next.name + ' in ' + next.area + '!',
+        );
+        return;
+      }
+    }
     this.launching = true;
     try {
       await launchMiniGame(this, {

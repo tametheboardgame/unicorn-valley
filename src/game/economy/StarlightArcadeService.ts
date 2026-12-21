@@ -1,3 +1,5 @@
+import { CROSSING_MAX_TICKETS, LEVEL_COUNT } from '../minigames/CritterCrossingRules';
+import { crossingProgress } from '../../content/valleyCritters';
 import type { ItemId } from '../../content/contentTypes';
 import { getDailyArcadePrizes } from '../../content/starlightArcadePrizes';
 import {
@@ -28,6 +30,7 @@ const MAX_TICKETS: Readonly<Record<CabinetId, number>> = {
   'cloud-claw': CLAW_TRIES * 2,
   'pier-puck': PIER_PUCK_MAX_TICKETS,
   'tidepool-billiards': BILLIARD_TARGETS * BILLIARD_TICKETS_PER_BALL,
+  'critter-crossing': CROSSING_MAX_TICKETS,
   'pier-pulse': PIER_PULSE_MAX_SCORE,
   'lantern-darts': LANTERN_TOSSES * LANTERN_MAX_PER_TOSS,
   'moonlight-maze': MOONLIGHT_MAX_SCORE,
@@ -74,16 +77,33 @@ export class StarlightArcadeService {
     const gameId = getArcadeCabinet(session);
     const save = this.read();
     if (!gameId || save?.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return null;
+    if (gameId === 'critter-crossing' && !crossingProgress(save).open) return null;
     const round = getStarlightArcadeProgress(save).rounds?.[gameId];
     return { balance: getShimmerBalanceFromSave(save), resume: round?.settled === false };
   }
 
-  public start(session: MiniGameSession): number | 'insufficient' | 'retry' {
+  public crossingSelection() {
+    const save = this.read();
+    const progress = save ? getStarlightArcadeProgress(save) : undefined;
+    const round = progress?.rounds?.['critter-crossing'];
+    const cleared = progress?.crossingCleared ?? (round?.settled ? 1 : 0);
+    return { cleared, resume: round?.settled === false ? (round.level ?? 1) : null };
+  }
+  public start(session: MiniGameSession, level = 1): number | 'insufficient' | 'retry' {
     const gameId = getArcadeCabinet(session);
     const save = this.read();
     if (!gameId || save?.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return 'retry';
     const progress = getStarlightArcadeProgress(save);
+    if (gameId === 'critter-crossing' && !crossingProgress(save).open) return 'retry';
     const previous = progress.rounds?.[gameId];
+    if (gameId === 'critter-crossing') {
+      const limit = Math.min(
+        LEVEL_COUNT,
+        1 + (progress.crossingCleared ?? (previous?.settled ? 1 : 0)),
+      );
+      if (!Number.isInteger(level) || level < 1 || level > limit) return 'retry';
+      if (previous?.settled === false && (previous.level ?? 1) !== level) return 'retry';
+    }
     if (previous?.settled === false) return previous.id;
     const paid = applyShimmerSpendToSave(save, ARCADE_ROUND_PRICE);
     if (!paid) return 'insufficient';
@@ -95,7 +115,13 @@ export class StarlightArcadeService {
         ...paid.activities,
         starlightArcade: {
           ...progress,
-          rounds: { ...progress.rounds, [gameId]: { id, settled: false } },
+          ...(gameId === 'critter-crossing'
+            ? { crossingCleared: progress.crossingCleared ?? (previous?.settled ? 1 : 0) }
+            : {}),
+          rounds: {
+            ...progress.rounds,
+            [gameId]: { id, settled: false, ...(gameId === 'critter-crossing' ? { level } : {}) },
+          },
         },
       },
     });
@@ -120,6 +146,7 @@ export class StarlightArcadeService {
     }
     const save = this.read();
     if (!save || save.profile.currentLocationId !== STARLIGHT_BEACH_LOCATION_ID) return 'retry';
+    if (gameId === 'critter-crossing' && !crossingProgress(save).open) return 'retry';
     const progress = getStarlightArcadeProgress(save);
     const entry = progress.rounds?.[gameId];
     if (entry?.id !== round) return 'retry';
@@ -133,6 +160,9 @@ export class StarlightArcadeService {
         starlightArcade: {
           ...progress,
           tickets,
+          ...(gameId === 'critter-crossing'
+            ? { crossingCleared: Math.max(progress.crossingCleared ?? 0, entry.level ?? 1) }
+            : {}),
           rounds: { ...progress.rounds, [gameId]: { id: round, settled: true } },
         },
       },

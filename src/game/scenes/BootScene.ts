@@ -89,6 +89,7 @@ export class BootScene extends Phaser.Scene {
       [
         'pier-puck',
         'tidepool-billiards',
+        'critter-crossing',
         'pier-pulse',
         'lantern-darts',
         'moonlight-maze',
