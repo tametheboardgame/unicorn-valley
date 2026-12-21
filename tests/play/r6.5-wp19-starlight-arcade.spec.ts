@@ -1,4 +1,3 @@
-import { arcadeCanvas } from '../support/arcadeCanvas';
 import { expect, type Page, test } from '@playwright/test';
 import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
 import { getDailyArcadePrizes } from '../../src/content/starlightArcadePrizes';
@@ -15,8 +14,8 @@ import {
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_STAIRS,
-  STARLIGHT_GOLF_HOLES,
   STARLIGHT_ARCADE_VENDING,
+  STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINET,
   STARLIGHT_REELS_CABINETS,
@@ -26,10 +25,13 @@ import {
   STARLIGHT_BEACH_LOCATION_ID,
   STARLIGHT_BEACH_MAP,
 } from '../../src/game/world/StarlightBeachMap';
+import { arcadeCanvas } from '../support/arcadeCanvas';
 import {
   clickNamedObject,
+  type DiagnosticSceneSnapshot,
   getDiagnosticSnapshot,
   waitForNamedObject,
+  waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
 
 import { type BrowserDiagnosticsApi, movePlayer, tapWorldPoint } from '../support/starlightWorld';
@@ -38,23 +40,13 @@ test.describe('Starlight Arcade touch play', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
   async function visibleObject(page: Page, scene: string, name: string) {
-    const object = await page.waitForFunction(
-      ({ key, name }) => {
-        const api = (
-          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        return api
-          ?.snapshot()
-          .scenes.find((scene) => scene.key === key)
-          ?.objects.find((object) => object.name === name && object.visible);
-      },
-      { key: scene, name },
-    );
-    const result = await object.jsonValue();
-    await object.dispose();
-    return result as
-      | (typeof result & { x: number; y: number; displayWidth: number; text?: string })
-      | undefined;
+    // The puck keeps moving between browser calls. Read a live frame by value
+    // instead of creating, serialising and disposing a handle for every key.
+    const read = (frame: DiagnosticSceneSnapshot) =>
+      frame.objects.find((object) => object.name === name && object.visible);
+    const frame = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === scene);
+    const current = frame && read(frame);
+    return current ?? read(await waitForReadySceneSnapshot(page, scene, name));
   }
 
   async function enterArcadeFromBeach(page: Page, portrait = false): Promise<void> {
@@ -164,7 +156,19 @@ test.describe('Starlight Arcade touch play', () => {
         },
         { random, jam },
       );
-    const press = (key: string) => touchArcadeControl(page, scene, `starlight-vending-key-${key}`);
+    // Key positions are fixed within a layout. Re-read them after rotation.
+    // Keep the jammed-key check inside the actual repair interval.
+    const keypad = async () => {
+      const canvas = await arcadeCanvas(page);
+      const frame = await waitForReadySceneSnapshot(page, scene, 'starlight-vending-key-ok');
+      return (key: string) => {
+        const target = frame.objects.find(
+          (o) => o.name === `starlight-vending-key-${key}` && o.visible && o.interactive,
+        );
+        if (!target) throw new Error(`Missing vending key ${key}`);
+        return canvas.tap(target.x, target.y);
+      };
+    };
     const open = async (machine: (typeof STARLIGHT_ARCADE_VENDING)[number]) => {
       const approach = arcadeVendingApproach(machine);
       await movePlayer(page, scene, approach.x, approach.y);
@@ -175,6 +179,7 @@ test.describe('Starlight Arcade touch play', () => {
     };
 
     await open(STARLIGHT_ARCADE_VENDING[0]);
+    let press = await keypad();
     await press('9');
     await press('9');
     await press('ok');
@@ -201,6 +206,7 @@ test.describe('Starlight Arcade touch play', () => {
     await press('1');
     await page.setViewportSize({ width: 768, height: 1024 });
     await expect.poll(async () => (await arcadeCanvas(page)).width).toBe(831);
+    press = await keypad();
     await press('3');
     await press('ok');
     expect((await stored()).activities.starlightArcade.tickets).toBe(7);
