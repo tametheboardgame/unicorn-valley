@@ -1,3 +1,4 @@
+import { plush } from './CabinetArt';
 import type Phaser from 'phaser';
 import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import type { TablePoint } from '../minigames/ArcadeTablePhysics';
@@ -14,11 +15,6 @@ import {
 import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
 
 export const MOONLIGHT_MAZE_CONTRACT = arcadeChallengeContract('MoonlightMazeScene');
-const TOP = 176;
-const BOARD_CENTRE = 549;
-const BOARD_WIDTH = 748;
-const BOARD_HEIGHT = 396;
-const CONTROL_X = 1094;
 const POWER_DISPLAY: Readonly<
   Record<MazePower, { mark: string; colour: number; message: string }>
 > = {
@@ -55,51 +51,108 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
         'Swipe or use the arrows or WASD to collect critters and guide them to the lit stable.',
       introduction: 'Three mazes. Collect power-ups along the way.',
       accent: 0xac9bdd,
+      pauseAction: true,
     });
   }
 
-  protected createBoard(): void {
+  private top = 0;
+  private friends: Phaser.GameObjects.Image[] = [];
+  private get grid() {
+    const { tall, bw, bh, cx, cy, header, touch, margin, font } = this.view;
+    const size = Math.min(Math.max(tall ? 82 : 64, touch + 4), bw / 4);
+    const controls = tall
+      ? Math.min(bh * 0.42, Math.max(size * 2 + 95, bh * 0.32))
+      : Math.max(size * 3 + 40, bw * 0.218);
+    const w = bw - (tall ? 0 : controls) - 36;
+    const h = bh - (tall ? controls : 0) - 38;
+    return {
+      x: margin + 18 + w / 2,
+      y: header + 19 + h / 2,
+      w,
+      h,
+      size,
+      controls,
+      px: tall ? cx : margin + bw - controls / 2,
+      py: tall ? header + bh - controls / 2 : cy,
+      font,
+    };
+  }
+  protected createBoard() {
+    const { x, y, w, h, px, py, size, controls, font } = this.grid;
+    const { tall, bw, bh } = this.view;
     this.board = this.add.graphics().setName('moonlight-maze-board');
     this.pieces = this.add.graphics().setDepth(2).setName('moonlight-maze-pieces');
-    this.levelName = this.text(CONTROL_X, 214, '', 20).setName('moonlight-maze-level');
-    this.effects = this.text(CONTROL_X, 530, '', 17).setName('moonlight-maze-power');
-    this.pickupMarks = Array.from(
-      { length: Math.max(...MOONLIGHT_LEVELS.map(({ pickups }) => pickups.length)) },
-      () => this.text(0, 0, '', 20, '#342743').setDepth(3),
+    const sheet = this.atlas('friends', 3, (c, i) =>
+      plush(c, ['bear', 'bunny', 'star'][i], ['#ffbb61', '#ff9dc9', '#ffe462'][i]),
     );
-    for (const [label, y, color] of [
-      ['+  Extra time', 423, '#f8d483'],
-      ['◇  Moon Shield', 450, '#dba2e4'],
-      ['✦  Freeze clouds', 477, '#8bdbe4'],
-    ] as const) {
-      this.text(CONTROL_X, y, label, 18, color);
+    this.friends = Array.from(
+      { length: Math.max(...MOONLIGHT_LEVELS.map((l) => l.critters.length)) },
+      (_, i) => this.add.image(0, 0, sheet, String(i % 3)).setDepth(1),
+    );
+    this.pickupMarks = Array.from(
+      { length: Math.max(...MOONLIGHT_LEVELS.map((l) => l.pickups.length)) },
+      () => this.text(0, 0, '', 20, '#292344').setDepth(3),
+    );
+    const area = tall ? controls : Math.min(bh - 20, 420),
+      across = tall ? bw : controls - 4;
+    const low = py + area * 0.5;
+    this.add
+      .graphics()
+      .fillStyle(0x140e34, 0.86)
+      .fillRoundedRect(px - across / 2 + 6, py - area / 2 + 4, across - 12, area - 8, 22);
+    this.levelName = this.text(px, py - area * 0.39, '', font * 1.13, '#ffdf85').setName(
+      'moonlight-maze-level',
+    );
+    this.effects = this.text(px, low - 22, '', font, '#ffecab').setName('moonlight-maze-power');
+    const step = Math.min(size + 7, area * 0.275, across / 3.4),
+      row = py - area * 0.05;
+    for (const [direction, ax, ay, arrow] of [
+      ['up', px, row - step * 0.52, '↑'],
+      ['left', px - step, row + step * 0.52, '←'],
+      ['down', px, row + step * 0.52, '↓'],
+      ['right', px + step, row + step * 0.52, '→'],
+    ] as const)
+      this.button(
+        ax,
+        ay,
+        direction,
+        arrow,
+        () => this.queue(direction),
+        'secondary',
+        5,
+        step - 5,
+        step - 5,
+      );
+    const labels = ['+ Time', '◇ Shield', '✦ Freeze'];
+    for (let i = 0; i < 3; i++) {
+      const lx = tall ? px + (i - 1) * across * 0.29 : px;
+      const ly = tall ? py + area * 0.265 : py + area * (0.21 + i * 0.084);
+      const name = this.text(
+        lx,
+        ly,
+        labels[i],
+        Math.min(font, area * 0.079),
+        ['#ffe590', '#fface9', '#8effff'][i],
+      );
+      this.fitLabel(name, across * (tall ? 0.26 : 0.8));
     }
     this.add
-      .rectangle(BOARD_CENTRE, TOP + BOARD_HEIGHT / 2, BOARD_WIDTH, BOARD_HEIGHT, 0, 0)
+      .rectangle(x, y, w, h, 0, 0)
       .setName('moonlight-maze-swipe')
       .setDepth(3)
       .setInteractive()
-      .on('pointerup', (pointer: Phaser.Input.Pointer) => {
-        const dx = pointer.x - pointer.downX;
-        const dy = pointer.y - pointer.downY;
+      .on('pointerup', (p: Phaser.Input.Pointer) => {
+        const dx = p.x - p.downX,
+          dy = p.y - p.downY;
         if (Math.hypot(dx, dy) > 16) {
           this.queue(directionFrom(dx, dy));
           return;
         }
         const player = this.cell(this.round.player);
-        const tx = pointer.x - player.x;
-        const ty = pointer.y - player.y;
-        if (Math.hypot(tx, ty) > this.tile / 2) this.queue(directionFrom(tx, ty));
+        if (Math.hypot(p.x - player.x, p.y - player.y) > this.tile / 2)
+          this.queue(directionFrom(p.x - player.x, p.y - player.y));
       });
-    for (const [direction, x, y, arrow] of [
-      ['up', CONTROL_X, 280, '↑'],
-      ['left', CONTROL_X - 65, 344, '←'],
-      ['down', CONTROL_X, 344, '↓'],
-      ['right', CONTROL_X + 65, 344, '→'],
-    ] as const)
-      this.button(x, y, direction, arrow, () => this.queue(direction), 'secondary', 5, 58);
   }
-
   protected resetGame(): void {
     this.levelIndex = 0;
     this.carriedScore = 0;
@@ -112,17 +165,25 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
     const { level } = this.round;
     this.remainingMs = (level.seconds + (this.isPaid ? 0 : 12)) * 1000;
     this.stepMs = 0;
-    this.tile = Math.floor(
-      Math.min(BOARD_WIDTH / level.board[0].length, BOARD_HEIGHT / level.board.length),
+    this.repaint();
+  }
+  protected repaint() {
+    const { x, y, w, h, controls } = this.grid;
+    const { level } = this.round;
+    this.tile = Math.min(w / level.board[0].length, h / level.board.length);
+    this.left = x - (this.tile * level.board[0].length) / 2;
+    this.top = y - (this.tile * level.board.length) / 2;
+    this.fitLabel(
+      this.levelName.setText(level.name),
+      this.view.tall ? this.view.bw - 24 : controls - 30,
     );
-    this.left = BOARD_CENTRE - (this.tile * level.board[0].length) / 2;
-    this.levelName.setText(level.name);
     this.drawBoard();
+    this.paintPlayfield(this.board);
     this.paint();
   }
 
   protected startGame(): void {
-    this.status.setText('Find every critter and return home. Watch the drifting clouds.');
+    this.status.setText('Collect critters, dodge clouds, return home.');
     this.action.label.setText('Pause');
     this.showTally();
   }
@@ -211,7 +272,7 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
   }
 
   private cell({ x, y }: TablePoint): TablePoint {
-    return { x: this.left + (x + 0.5) * this.tile, y: TOP + (y + 0.5) * this.tile };
+    return { x: this.left + (x + 0.5) * this.tile, y: this.top + (y + 0.5) * this.tile };
   }
 
   private drawBoard(): void {
@@ -219,43 +280,56 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
     const { board, stable } = this.round.level;
     const width = board[0].length * this.tile;
     const height = board.length * this.tile;
-    art.fillStyle(0x211939).fillRoundedRect(this.left - 20, TOP - 15, width + 40, height + 32, 24);
-    art.fillStyle(0x8979b1).fillRoundedRect(this.left - 11, TOP - 8, width + 22, height + 19, 18);
-    board.forEach((row, y) => {
-      [...row].forEach((letter, x) => {
-        const px = this.left + x * this.tile;
-        const py = TOP + y * this.tile;
-        if (letter === '#') {
-          art.fillStyle(0x58527e).fillRoundedRect(px + 1, py + 1, this.tile - 2, this.tile - 2, 5);
-          art.fillStyle(0x746a9e).fillRoundedRect(px + 3, py + 3, this.tile - 6, 6, 3);
-        } else {
-          art.fillStyle((x + y) % 2 ? 0x353258 : 0x3b385d).fillRect(px, py, this.tile, this.tile);
-        }
-      });
-    });
-    const { x, y } = this.cell(stable);
-    art.fillStyle(0xf3cb8d).fillRoundedRect(x - 14, y - 7, 28, 21, 5);
-    art.fillTriangle(x - 16, y - 6, x, y - 16, x + 16, y - 6);
-    art.fillStyle(0x8f5c73).fillRoundedRect(x - 5, y + 1, 10, 12, 3);
-  }
 
-  private paint(): void {
-    const art = this.pieces.clear();
-    const { level } = this.round;
-    for (const [index, critter] of level.critters.entries()) {
-      if (this.round.collected.has(index)) continue;
-      const { x, y } = this.cell(critter);
-      art.fillStyle(0xffd387, 0.24).fillCircle(x, y, 15);
-      art
-        .fillStyle(0xffdca2)
-        .fillEllipse(x, y + 2, 23, 16)
-        .fillCircle(x - 6, y - 5, 4)
-        .fillCircle(x + 6, y - 5, 4);
-      art
-        .fillStyle(0x6e5273)
-        .fillCircle(x - 4, y, 1.8)
-        .fillCircle(x + 4, y, 1.8);
+    const t = this.tile;
+    art
+      .fillStyle(0x151436)
+      .fillRoundedRect(this.left - 13, this.top - 13, width + 26, height + 26, 19)
+      .lineStyle(3, 0xffcc89)
+      .strokeRoundedRect(this.left - 13, this.top - 13, width + 26, height + 26, 19);
+    const colour = [0x544fbc, 0x256b87, 0x853d8f][this.levelIndex];
+    for (const [j, row] of board.entries()) {
+      [...row].forEach((ch, i) => {
+        const px = this.left + i * t,
+          py = this.top + j * t;
+        if (ch === '#') {
+          const wall = (dx: number, dy: number) => board[j + dy]?.[i + dx] === '#';
+          art.fillStyle(colour).fillRect(px, py, t + 0.5, t + 0.5);
+          const edge = (x: number, y: number, u: number, v: number, col: number) =>
+            art
+              .lineStyle(t * 0.09, col)
+              .lineBetween(px + x * t, py + y * t, px + u * t, py + v * t);
+          if (!wall(0, -1)) edge(0, 0.08, 1, 0.08, 0xa8e1ff);
+          if (!wall(0, 1)) edge(0, 0.92, 1, 0.92, 0xad95ff);
+          if (!wall(-1, 0)) edge(0.08, 0, 0.08, 1, 0x82dffb);
+          if (!wall(1, 0)) edge(0.92, 0, 0.92, 1, 0xc5aaff);
+          if ((i + j * 3) % 5 === 0)
+            art.fillStyle(0xece1ff, 0.57).fillCircle(px + t * 0.5, py + t * 0.5, t * 0.055);
+        } else if (ch === '.')
+          art.fillStyle(0xc7bbfa, 0.35).fillCircle(px + t / 2, py + t / 2, t * 0.065);
+      });
     }
+    const { x, y } = this.cell(stable);
+    art.fillStyle(0xffc65c, 0.24).fillCircle(x, y, 0.57 * t);
+    art.fillStyle(0xffd087).fillRoundedRect(x - 0.38 * t, y - 0.2 * t, 0.76 * t, 0.62 * t, 4);
+    art
+      .fillStyle(0xf8598e)
+      .fillTriangle(x - 0.49 * t, y - 0.12 * t, x, y - 0.5 * t, x + 0.49 * t, y - 0.12 * t);
+    art.fillStyle(0x683454).fillRoundedRect(x - 0.15 * t, y, 0.3 * t, 0.42 * t, 4);
+  }
+  private paint() {
+    const art = this.pieces.clear(),
+      { level } = this.round;
+    this.friends.forEach((f, i) => {
+      const critter = level.critters[i];
+      f.setVisible(!!critter && !this.round.collected.has(i));
+      if (critter) {
+        const p = this.cell(critter);
+        f.setPosition(p.x, p.y).setDisplaySize(this.tile * 1.21, this.tile * 1.21);
+      }
+    });
+    const size = this.tile / 38;
+    art.setScale(size);
     this.pickupMarks.forEach((mark, index) => {
       const pickup = level.pickups[index];
       if (!pickup || this.round.usedPickups.has(index)) {
@@ -264,12 +338,18 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
       }
       const { x, y } = this.cell(pickup);
       const power = POWER_DISPLAY[pickup.kind];
-      art.fillStyle(power.colour).fillCircle(x, y, 12);
-      mark.setPosition(x, y).setText(power.mark).setVisible(true);
+      art.fillStyle(power.colour).fillCircle(x / size, y / size, 14);
+      mark
+        .setFontSize(21 * size)
+        .setPosition(x, y)
+        .setText(power.mark)
+        .setVisible(true);
     });
     const frozen = this.round.freezeTicks > 0;
     for (const cloud of mazeClouds(level, this.round.patrolTick)) {
-      const { x, y } = this.cell(cloud);
+      const p = this.cell(cloud),
+        x = p.x / size,
+        y = p.y / size;
       art
         .fillStyle(frozen ? 0x9ad3ef : 0x9b91bc)
         .fillCircle(x - 8, y + 2, 8)
@@ -280,7 +360,10 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
         .fillCircle(x - 4, y + 1, 2)
         .fillCircle(x + 4, y + 1, 2);
     }
-    const { x, y } = this.cell(this.round.player);
+    const pos = this.cell(this.round.player),
+      x = pos.x / size,
+      y = pos.y / size;
+    art.fillStyle(0x7dffec, 0.22).fillCircle(x, y, 19);
     if (this.round.shield) art.lineStyle(2, 0xdba2e4).strokeCircle(x, y, 16);
     art.fillStyle(0xffe7d2).fillEllipse(x + 1, y + 4, 23, 17);
     art.fillStyle(0xd398ca).fillEllipse(x - 7, y + 2, 8, 17);
@@ -293,6 +376,10 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
     ]
       .filter(Boolean)
       .join(' · ');
-    if (this.effects.text !== effects) this.effects.setText(effects);
+    if (this.effects.text !== effects)
+      this.fitLabel(
+        this.effects.setText(effects),
+        this.view.tall ? this.view.bw - 26 : this.grid.controls - 25,
+      );
   }
 }

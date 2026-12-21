@@ -1,352 +1,226 @@
 import Phaser from 'phaser';
-import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
-import { ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
-import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
-import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
 import { PEARLS_PER_ROUND, pearlRingX, scorePearlPitch } from '../minigames/PearlPitchRules';
-import { defineSceneContract } from '../scenes/SceneCompositionContract';
-import {
-  type ConfirmationButtonPresentation,
-  createConfirmationButton,
-  createConfirmationPanel,
-} from '../ui/ConfirmationModalStyle';
-import { createUiText } from '../ui/UiPrimitives';
+import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
+import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
+import { type Brush, dot, box, jewel, line, shell, gradient, halo, star } from './ArcadeArt';
+import { reef, border } from './CabinetArt';
 
-export const PEARL_PITCH_CONTRACT = defineSceneContract({
-  key: 'PearlPitchScene',
-  category: 'activity',
-  loadBoundary: 'on-demand',
-  audioContext: 'activity',
-  persistence: 'none',
-  spawnReturn: 'return-payload',
-  shell: 'none',
-  interaction: 'scene-owned',
-  responsive: 'touch-adaptive',
-  teardown: 'scene-lifecycle-scope',
-  testTags: ['mini-game', 'touch'],
-});
-
-const RING_Y = 250;
-const START_Y = 522;
-const CENTRE = 640;
-const AIM_MIN = 222;
-const AIM_MAX = 1058;
-
-export class PearlPitchScene extends Phaser.Scene {
-  private session: MiniGameSession | null = null;
-  private cabinet!: ArcadeCabinetRound;
-  private readonly result: Phaser.GameObjects.GameObject[] = [];
-  private ring!: Phaser.GameObjects.Graphics;
-  private aimGuide!: Phaser.GameObjects.Graphics;
-  private pearl!: Phaser.GameObjects.Graphics;
-  private status!: Phaser.GameObjects.Text;
-  private tally!: Phaser.GameObjects.Text;
-  private pitchButton!: ConfirmationButtonPresentation;
+export const PEARL_PITCH_CONTRACT = arcadeChallengeContract('PearlPitchScene');
+export class PearlPitchScene extends ArcadeChallengeScene {
   private elapsed = 0;
-  private aim = CENTRE;
+  private flight = 0;
+  private splash = 0;
+  private aim = 640;
   private score = 0;
   private pitches = 0;
-  private pitching = false;
-  private playing = false;
-  private aimPointer: number | null = null;
-
+  private ring!: Phaser.GameObjects.Image;
+  private pearl!: Phaser.GameObjects.Image;
+  private trail!: Phaser.GameObjects.Graphics;
+  private stock: Phaser.GameObjects.Image[] = [];
   public constructor() {
-    super(PEARL_PITCH_CONTRACT.key);
-  }
-
-  public create(data: unknown): void {
-    const session = readMiniGameSession(data);
-    if (!session || session.gameId !== MINI_GAME_IDS.pearlPitch) {
-      this.scene.start('TitleScene');
-      return;
-    }
-    this.session = session;
-    this.cabinet = new ArcadeCabinetRound(session);
-    this.createBoard();
-    this.resetRound();
-    new ArcadeKeyboardControls(this, {
-      action: () => this.playOrPitch(),
-      back: () => this.leave(),
+    super(PEARL_PITCH_CONTRACT.key, {
+      id: MINI_GAME_IDS.pearlPitch,
+      title: 'Pearl Pitch',
+      introduction: 'Five pearls. Land in the ring for 1, the centre for 2.',
+      instructions: 'Drag to aim or use A / D. Pitch with W or tap.',
+      accent: 0x64d2f4,
+      actionName: 'throw',
       primaryDirection: 'up',
-      direction: (direction) => {
-        if (direction === 'left') this.setAim(this.aim - 28);
-        if (direction === 'right') this.setAim(this.aim + 28);
-      },
-    });
-    this.input.on('pointermove', this.moveAimPointer, this);
-    this.input.on('pointerup', this.releaseAimPointer, this);
-    this.input.on('pointerupoutside', this.releaseAimPointer, this);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.input.off('pointermove', this.moveAimPointer, this);
-      this.input.off('pointerup', this.releaseAimPointer, this);
-      this.input.off('pointerupoutside', this.releaseAimPointer, this);
-      this.aimPointer = null;
-      this.result.length = 0;
-      this.session = null;
+      autoPractice: true,
     });
   }
-
-  public update(_time: number, delta: number): void {
-    if (!this.playing || this.pitching || this.pitches >= PEARLS_PER_ROUND) return;
-    this.elapsed += delta;
-    this.ring.setX(pearlRingX(this.elapsed));
+  private get frame() {
+    const { cx, cy, bw, bh } = this.view;
+    const width = Math.min(bw - 36, bh * 2.58),
+      height = bh - 40,
+      s = width / 960;
+    return {
+      width,
+      height,
+      s,
+      x: (u: number) => cx + (u - 640) * s,
+      ringY: cy - height * 0.29,
+      base: cy + height * 0.32,
+    };
   }
-
-  private createBoard(): void {
-    this.cameras.main.setBackgroundColor('#332846');
-    const board = this.add.graphics();
-    board.fillStyle(0xc69b8b).fillRoundedRect(100, 152, 1080, 429, 33);
-    board.fillStyle(0xffdcaa).fillRoundedRect(110, 161, 1060, 410, 27);
-    board.fillStyle(0x315e79).fillRoundedRect(129, 177, 1022, 375, 22);
-    for (let lane = 0; lane < 10; lane++) {
-      const y = 182 + lane * 36;
-      board.fillStyle(lane % 2 ? 0x357389 : 0x3d8294).fillRect(146, y, 988, 36);
-      board.lineStyle(2, 0xa1d9d4, 0.28);
-      for (let x = 167; x < 1060; x += 150) {
-        board.lineBetween(x, y + 17, x + 61, y + 17);
+  protected override backdrop(c: Brush) {
+    const v = this.view;
+    reef(c, v);
+    const { width: w, height: h, s, ringY, base } = this.frame;
+    const left = v.cx - w / 2,
+      top = v.cy - h / 2;
+    border(c, left, top, w, h, '#197eab');
+    c.save();
+    c.beginPath();
+    c.roundRect(left, top, w, h, 18);
+    c.clip();
+    c.fillStyle = gradient(c, top, h, '#084888', '#1096ac', '#4acfbe', '#176195');
+    c.fillRect(left, top, w, h);
+    for (let i = 0; i < 18; i++) {
+      const x = left + (w * i) / 17;
+      line(c, x, top, x - 86 * s, top + h, '#94fff214', 27 * s);
+    }
+    for (let i = 0; i < 140; i++) {
+      const x = left + ((i * 103.6) % w),
+        y = top + ((i * i * 5.4) % h);
+      line(c, x, y, x + 29 * s, y - 1, '#cbffff50', 2 * s);
+      if (i % 4 === 0) {
+        dot(c, x, y, 6 * s, '#9ef9ff52');
+        dot(c, x - 2 * s, y - 2 * s, 2 * s, '#ffffffaa');
       }
     }
-    board.fillStyle(0x244e6c, 0.78).fillRoundedRect(203, 222, 874, 56, 28);
-    board.lineStyle(2, 0xbbd9c1, 0.8).lineBetween(227, RING_Y, 1053, RING_Y);
-    board.fillStyle(0xe4ac80).fillRoundedRect(169, 504, 942, 43, 17);
-    for (let x = AIM_MIN; x <= AIM_MAX; x += 76)
-      board.fillStyle(0xffe5b4).fillCircle(x, START_Y, 3);
-
-    this.text(CENTRE, 59, 'Pearl Pitch', 43);
-    this.text(CENTRE, 103, 'Drag to aim or use A / D or ← / →. Tap Pitch or press W / ↑.', 23);
-    this.tally = this.text(CENTRE, 135, '', 19).setName('pearl-pitch-tally');
-    this.status = this.text(CENTRE, 600, '', 22).setName('pearl-pitch-status');
-    this.button(
-      1120,
-      65,
-      255,
-      this.cabinet.isPaid ? 'Back to Arcade' : 'Back to Games',
-      'pearl-pitch-back',
-      () => this.leave(),
+    for (const d of [-1, 1]) {
+      const x = v.cx + d * w * 0.43;
+      c.save();
+      c.translate(x, top + h * 0.72);
+      c.scale(-d * s, s);
+      c.globalAlpha = 0.68;
+      for (let j = 0; j < 5; j++) {
+        const xj = 7 * j - 21,
+          peak = 38 + ((j * 37) % 64);
+        c.beginPath();
+        c.moveTo(xj, 9);
+        c.bezierCurveTo(xj - 32, -24, xj + 21, -peak * 0.7, xj, -peak);
+        c.quadraticCurveTo(xj - 5, -peak * 0.43, xj + 23, 8);
+        c.fillStyle = gradient(c, -peak, peak, '#79ffd9', '#12659c');
+        c.fill();
+      }
+      shell(c, 28, 10, 54, '#e69ccf');
+      jewel(c, 28, -6, 13, '#fff6cf', '#f9e7f9', '#7a71c2');
+      shell(c, 91, 6, 35, '#ffc09e');
+      star(c, 127, -17, 22, '#ffc95f', 5);
+      star(c, 127, -17, 13, '#fff1a9', 5);
+      for (let j = 0; j < 5; j++) {
+        const r = 6 + (j % 3) * 3,
+          xj = 33 + Math.sin(j * 3.9) * 12,
+          yj = -42 - j * 19;
+        dot(c, xj, yj, r, '#ffffff44');
+        dot(c, xj - 2, yj - 2, 2.7, '#fffbea');
+      }
+      c.restore();
+    }
+    c.restore();
+    box(c, v.cx - w * 0.46, ringY - 25 * s, w * 0.92, 50 * s, 23 * s, '#102b6580', '#a8ffff69', 2);
+    box(c, v.cx - w * 0.47, base - 12 * s, w * 0.94, 24 * s, 12 * s, '#0d2755', '#ffd09a', 3);
+    for (let i = 0; i < 20; i++) dot(c, v.cx + (i - 9.5) * 43 * s, base, 2.5 * s, '#ffe8a7');
+  }
+  protected createBoard() {
+    const { cx, cy } = this.view,
+      { width, height, s } = this.frame;
+    this.ring = this.add
+      .image(
+        0,
+        0,
+        this.texture('target', 180, 116, (c) => {
+          c.translate(90, 58);
+          c.scale(1, 0.58);
+          for (const [r, col] of [
+            [78, '#172044'],
+            [76, '#ffad57'],
+            [68, '#fff3b1'],
+            [58, '#075576'],
+            [27, '#fff3b1'],
+            [24, '#ed4884'],
+          ] as const)
+            dot(c, 0, 0, r, col);
+          for (let i = 0; i < 10; i++)
+            dot(c, 67 * Math.cos(i * 0.628), 67 * Math.sin(i * 0.628), 5, '#ff8a61');
+          star(c, 0, 0, 18, '#fffbb1', 5);
+        }),
+      )
+      .setScale(s)
+      .setName('pearl-pitch-ring');
+    const key = this.texture('pearl', 64, 64, (c) => {
+      halo(c, 32, 32, 32, '#fff4cf99');
+      jewel(c, 32, 32, 23, 'white', '#fff5df', '#b583ca');
+    });
+    this.pearl = this.add.image(0, 0, key).setDepth(3).setName('pearl-pitch-pearl');
+    this.stock = Array.from({ length: PEARLS_PER_ROUND }, (_, i) =>
+      this.add.image(cx + (i - 2) * 38 * s, cy + height * 0.438, key).setScale(0.57 * s),
     );
-    this.pitchButton = createConfirmationButton(this, {
-      x: CENTRE,
-      y: 653,
-      width: 260,
-      height: 55,
-      label: 'Pitch',
-      name: 'pearl-pitch-throw',
-      depth: 3,
-      variant: 'primary',
-      onActivate: () => this.playOrPitch(),
-    });
-    this.add
-      .rectangle(CENTRE, 365, 992, 350, 0, 0)
-      .setInteractive({ useHandCursor: true })
-      .on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-        if (!this.playing || this.pitching || this.aimPointer !== null) return;
-        this.aimPointer = pointer.id;
-        this.setAim(pointer.x);
-      });
-
-    this.ring = this.add.graphics({ x: CENTRE, y: RING_Y }).setName('pearl-pitch-ring');
-    this.ring.fillStyle(0x194a65).fillEllipse(0, 6, 160, 80);
-    this.ring.fillStyle(0xffd18b).fillEllipse(0, 0, 152, 74);
-    this.ring.fillStyle(0x476d7e).fillEllipse(0, 0, 132, 55);
-    this.ring.lineStyle(3, 0xffe2b1).strokeEllipse(0, 0, 55, 40);
-    this.ring.fillStyle(0xffe2b1).fillCircle(0, 0, 5);
-    this.aimGuide = this.add.graphics().setDepth(1);
-    this.pearl = this.add
-      .graphics()
-      .setDepth(2)
-      .setPosition(CENTRE, START_Y)
-      .setName('pearl-pitch-pearl');
-    this.pearl.fillStyle(0xbcb0dd).fillCircle(0, 1, 16);
-    this.pearl.fillStyle(0xfff0d6).fillCircle(-2, -2, 13);
-    this.pearl.fillStyle(0xffffff).fillCircle(-6, -6, 5);
+    this.trail = this.add.graphics().setDepth(2);
+    this.dragArea('aim', cx, cy, width, height, (p) => this.setAim(640 + (p.x - cx) / s));
   }
-
-  private setAim(x: number): void {
-    if (!this.playing || this.pitching || this.pitches >= PEARLS_PER_ROUND) return;
-    this.aim = Phaser.Math.Clamp(x, AIM_MIN, AIM_MAX);
-    this.pearl.setPosition(this.aim, START_Y);
-    this.aimGuide
-      .clear()
-      .lineStyle(3, 0xfff2c9, 0.7)
-      .lineBetween(this.aim, RING_Y + 45, this.aim, START_Y - 17);
-  }
-
-  private moveAimPointer(pointer: Phaser.Input.Pointer): void {
-    if (pointer.id === this.aimPointer) this.setAim(pointer.x);
-  }
-  private releaseAimPointer(pointer: Phaser.Input.Pointer): void {
-    if (pointer.id === this.aimPointer) this.aimPointer = null;
-  }
-
-  private playOrPitch(): void {
-    if (!this.playing) {
-      const error = this.cabinet.start();
-      if (error) {
-        this.status.setText(error);
-        return;
-      }
-      this.playing = true;
-      this.pitchButton.label.setText('Pitch');
-      this.refreshTally();
-      this.setAim(CENTRE);
-      this.status.setText('Ring +1 ticket. Bullseye +2 tickets.');
-      return;
+  private setAim(x: number) {
+    if (!this.flight) {
+      this.aim = Phaser.Math.Clamp(x, 222, 1058);
+      this.repaint();
     }
-    if (this.pitching || this.pitches >= PEARLS_PER_ROUND) return;
-    this.pitching = true;
-    this.aimPointer = null;
-    this.aimGuide.clear();
-    const points = scorePearlPitch(this.aim, this.ring.x);
-    this.tweens.add({
-      targets: this.pearl,
-      y: RING_Y,
-      scale: 0.65,
-      duration: 360,
-      ease: 'Sine.InOut',
-      onComplete: () => {
-        this.pitches++;
+  }
+  protected override onDirection(d: ArcadeDirection) {
+    if (d === 'left' || d === 'right') this.setAim(this.aim + (d === 'left' ? -28 : 28));
+  }
+  protected resetGame() {
+    this.pitches = this.score = this.elapsed = this.flight = this.splash = 0;
+    this.aim = 640;
+    this.repaint();
+  }
+  protected startGame() {
+    this.action.label.setText('Pitch');
+    this.totals();
+  }
+  private totals() {
+    this.tally.setText(
+      `${PEARLS_PER_ROUND - this.pitches} pearls left   ·   ${this.score} ${this.isPaid ? 'tickets' : 'points'}`,
+    );
+  }
+  protected onAction() {
+    if (!this.flight) this.flight = 360;
+  }
+  public update(_time: number, delta: number) {
+    if (this.phase !== 'playing') return;
+    this.splash = Math.max(0, this.splash - delta);
+    if (!this.flight) this.elapsed += delta;
+    else {
+      this.flight = Math.max(0, this.flight - delta);
+      if (this.flight === 0) {
+        const points = scorePearlPitch(this.aim, pearlRingX(this.elapsed));
+        this.splash = 370;
         this.score += points;
-        this.pitching = false;
-        this.pearl.setPosition(this.aim, START_Y).setScale(1);
-        this.refreshTally();
+        this.pitches++;
+        this.totals();
         this.status.setText(
           points === 2
             ? 'Bullseye! +2'
-            : points === 1
+            : points
               ? 'In the ring! +1'
               : 'Splash! Try lining up the next pearl.',
         );
-        if (this.pitches === PEARLS_PER_ROUND) this.showResult();
-        else this.setAim(this.aim);
-      },
-    });
+        if (this.pitches === PEARLS_PER_ROUND)
+          this.finish(
+            this.score,
+            'Round complete',
+            this.isPaid ? 'Spend your tickets at the prize counter.' : 'A bullseye is worth two.',
+          );
+      }
+    }
+    this.repaint();
   }
-
-  private resetRound(): void {
-    for (const object of this.result.splice(0)) object.destroy();
-    this.pitches = 0;
-    this.score = 0;
-    this.pitching = false;
-    this.elapsed = 0;
-    this.ring.setX(CENTRE);
-    this.playing = !this.cabinet.isPaid;
-    const entry = this.cabinet.entry;
-    this.pearl.setPosition(CENTRE, START_Y).setScale(1);
-    this.aimGuide.clear();
-    this.pitchButton.label.setText(this.playing ? 'Pitch' : entry.label);
-    this.setAim(CENTRE);
-    if (this.playing) this.refreshTally();
-    else this.tally.setText(entry.balance);
-    this.status.setText(
-      this.cabinet.isPaid
-        ? 'Ring +1 ticket. Bullseye +2 tickets.'
-        : 'Ring +1 point. Bullseye +2 points.',
-    );
-  }
-
-  private refreshTally(): void {
-    this.tally.setText(
-      `${PEARLS_PER_ROUND - this.pitches} pearls left   ·   ${this.score} ${this.cabinet.isPaid ? 'tickets' : 'points'}`,
-    );
-  }
-
-  private showResult(): void {
-    for (const object of this.result.splice(0)) object.destroy();
-    const retry = !this.cabinet.settle(this.score);
-    this.result.push(
-      this.add.rectangle(CENTRE, 360, 1280, 720, 0x211c38, 0.7).setDepth(9).setInteractive(),
-      ...createConfirmationPanel(this, {
-        name: 'pearl-pitch-result',
-        x: CENTRE,
-        y: 360,
-        width: 690,
-        height: 352,
-        depth: 10,
-      }),
-      this.text(CENTRE, 244, 'Round complete', 38, '#456078').setDepth(14),
-      this.text(
-        CENTRE,
-        311,
-        retry
-          ? 'Tickets could not be saved.'
-          : this.cabinet.isPaid
-            ? `${this.score} arcade tickets won`
-            : `${this.score} practice points`,
-        27,
-        '#533c65',
-      )
-        .setName('pearl-pitch-result-score')
-        .setDepth(14),
-      this.text(
-        CENTRE,
-        359,
-        retry
-          ? 'Try saving your tickets again.'
-          : this.cabinet.isPaid && this.score > 0
-            ? 'Spend your tickets at the prize counter.'
-            : 'A bullseye is worth two.',
-        20,
-        '#533c65',
-      ).setDepth(14),
-      ...this.button(
-        492,
-        448,
-        206,
-        retry ? 'Save tickets' : 'Play again',
-        retry ? 'pearl-pitch-retry-save' : 'pearl-pitch-replay',
-        () => (retry ? this.showResult() : this.resetRound()),
-        15,
-      ),
-      ...this.button(
-        788,
-        448,
-        222,
-        this.cabinet.isPaid ? 'Back to Arcade' : 'Back to Games',
-        'pearl-pitch-result-back',
-        () => this.leave(),
-        15,
-      ),
-    );
-  }
-
-  private leave(): void {
-    if (this.session) returnFromMiniGame(this, this.session);
-  }
-
-  private text(
-    x: number,
-    y: number,
-    value: string,
-    size: number,
-    color = '#ffefd7',
-  ): Phaser.GameObjects.Text {
-    return createUiText(this, x, y, value, {
-      color,
-      fontSize: `${size}px`,
-      fontStyle: 'bold',
-    }).setOrigin(0.5);
-  }
-
-  private button(
-    x: number,
-    y: number,
-    width: number,
-    label: string,
-    name: string,
-    onActivate: () => void,
-    depth = 3,
-  ) {
-    return createConfirmationButton(this, {
-      x,
-      y,
-      width,
-      height: 55,
-      label,
-      name,
-      depth,
-      onActivate,
-      variant: 'primary',
-    }).objects;
+  protected repaint() {
+    const { s, x, base, ringY } = this.frame;
+    const pos = x(this.aim),
+      t = this.flight ? 1 - this.flight / 360 : 0,
+      arc = this.reduced ? 0 : Math.sin(Math.PI * t);
+    this.ring.setPosition(x(pearlRingX(this.elapsed)), ringY);
+    this.pearl
+      .setPosition(pos, base + (ringY - base) * t - 45 * s * arc)
+      .setScale(s * (1 + 0.55 * arc - 0.3 * t));
+    for (const [i, p] of this.stock.entries())
+      p.setAlpha(i < PEARLS_PER_ROUND - this.pitches ? 1 : 0.15);
+    const a = this.trail.clear();
+    if (!this.flight)
+      for (let y = base - 28 * s; y > ringY + 42 * s; y -= 16 * s)
+        a.fillStyle(0xfff8d0, 0.95).fillCircle(pos, y, 3 * s);
+    if (this.splash && !this.reduced) {
+      const k = 1 - this.splash / 370;
+      a.lineStyle(4 * s, 0xcaffff, 1 - k).strokeEllipse(pos, ringY, 112 * s * k, 44 * s * k);
+      for (let i = 0; i < 7; i++)
+        a.fillStyle(0xd7ffff, 1 - k).fillCircle(
+          pos + (i - 3) * 25 * k * s,
+          ringY - (30 + 11 * (i % 3)) * Math.sin(k * Math.PI) * s,
+          4 * s,
+        );
+    }
   }
 }

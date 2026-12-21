@@ -1,3 +1,4 @@
+import { arcadeCanvas } from '../support/arcadeCanvas';
 import { expect, type Page, test } from '@playwright/test';
 import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
 import { getDailyArcadePrizes } from '../../src/content/starlightArcadePrizes';
@@ -51,7 +52,9 @@ test.describe('Starlight Arcade touch play', () => {
     );
     const result = await object.jsonValue();
     await object.dispose();
-    return result;
+    return result as
+      | (typeof result & { x: number; y: number; displayWidth: number; text?: string })
+      | undefined;
   }
 
   async function enterArcadeFromBeach(page: Page, portrait = false): Promise<void> {
@@ -78,12 +81,8 @@ test.describe('Starlight Arcade touch play', () => {
 
   async function touchArcadeControl(page: Page, scene: string, name: string): Promise<void> {
     const object = await visibleObject(page, scene, name);
-    const canvas = await page.locator('#game-container canvas').boundingBox();
-    if (!object || !canvas) throw new Error(`Missing ${name}`);
-    await page.touchscreen.tap(
-      canvas.x + (object.x / 1280) * canvas.width,
-      canvas.y + (object.y / 720) * canvas.height,
-    );
+    if (!object) throw new Error(`Missing ${name}`);
+    await (await arcadeCanvas(page)).tap(object.x, object.y);
   }
 
   test('an Arcade return cannot override the next Woods arrival', async ({ page }) => {
@@ -200,6 +199,8 @@ test.describe('Starlight Arcade touch play', () => {
     await expect.poll(feedback, { timeout: 20_000 }).toContain('Back in service');
 
     await press('1');
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await expect.poll(async () => (await arcadeCanvas(page)).width).toBe(831);
     await press('3');
     await press('ok');
     expect((await stored()).activities.starlightArcade.tickets).toBe(7);
@@ -208,7 +209,11 @@ test.describe('Starlight Arcade touch play', () => {
     expect(drinks.inventory.itemQuantities['item:arcade-apple-pop']).toBe(1);
     expect(drinks.activities.starlightArcade.tickets).toBe(4);
     await touchArcadeControl(page, scene, 'starlight-vending-close');
-
+    await expect.poll(async () => (await arcadeCanvas(page)).width).toBe(1280);
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await expect
+      .poll(async () => (await page.locator('#game-container canvas').boundingBox())?.width)
+      .toBe(1024);
     await open(STARLIGHT_ARCADE_VENDING[1]);
     const slots = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === scene)?.objects;
     const code = slots?.find((o) => o.name === 'vending-code-26');
@@ -436,7 +441,6 @@ test.describe('Starlight Arcade touch play', () => {
     });
     const readSave = () =>
       page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
-    await page.clock.install();
     await page.goto('/?diagnostics=1');
     await enterArcadeFromBeach(page);
     await movePlayer(page, arcade, 1620, 1155);
@@ -446,27 +450,47 @@ test.describe('Starlight Arcade touch play', () => {
     );
     const before = await readSave();
     expect(before.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
-    const canvas = await page.locator('#game-container canvas').boundingBox();
-    if (!canvas) throw new Error('Missing Pier Puck canvas');
+    const canvas = page.locator('#game-container canvas');
+    const bounds = await canvas.boundingBox();
+    if (!bounds) throw new Error('Missing Pier Puck canvas');
+    expect(bounds.width).toBeCloseTo(1024, 0);
+    expect(bounds.height).toBeCloseTo(768, 0);
+    const pixels = await canvas.evaluate((el: HTMLCanvasElement) => ({
+      width: el.width,
+      height: el.height,
+    }));
     const point = (x: number, y: number) => ({
-      x: canvas.x + (x * canvas.width) / 1280,
-      y: canvas.y + (y * canvas.height) / 720,
+      x: bounds.x + (x * bounds.width) / pixels.width,
+      y: bounds.y + (y * bounds.height) / pixels.height,
     });
-    const tap = (x: number, y: number) => {
+    const surface = await visibleObject(page, game, 'pier-puck-drag');
+    if (!surface) throw new Error('Missing playable half');
+    expect(surface.displayWidth).toBeGreaterThan(pixels.width * 0.9);
+    const onTable = (x: number, y: number) =>
+      point(
+        surface.boundsX + (x * surface.boundsWidth) / 720,
+        surface.boundsY + ((y - 203) * surface.boundsHeight) / 203,
+      );
+    const tap = async (x: number, y: number) => {
       const position = point(x, y);
-      return page.touchscreen.tap(position.x, position.y);
+      await page.touchscreen.tap(position.x, position.y);
     };
-    // Advance the match a few frames per input so the keeper cannot finish
-    // the live match while the test runner is inspecting the controls.
-    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
-    // Flush the clock jump through Phaser's ten-frame history before starting
-    // the round. The four 64 ms input windows then run on consecutive frames.
-    await page.clock.runFor(12 * 16);
-    await tap(640, 658);
-    await page.clock.runFor(48);
+    const button = async (name: string) => {
+      const target = await visibleObject(page, game, `pier-puck-${name}`);
+      if (!target) throw new Error(`Missing ${name}`);
+      await tap(target.x, target.y);
+    };
+    // The tap changes the label immediately. Wait for the first serve from the game loop.
+    // The game and the browser need to advance together during each key press.
+    await button('action');
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text)
       .toBe('Pause');
+    await expect
+      .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text, {
+        intervals: [16, 32],
+      })
+      .toBe('Puck incoming!');
     const paid = await readSave();
     expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
     expect(paid.activities.starlightArcade.rounds['pier-puck']).toEqual({ id: 1, settled: false });
@@ -480,13 +504,15 @@ test.describe('Starlight Arcade touch play', () => {
       const before = (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? 0;
       await page.keyboard.down(key);
       try {
-        await page.clock.runFor(64);
         await expect
-          .poll(async () => {
-            const position =
-              (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
-            return (position - before) * direction;
-          })
+          .poll(
+            async () => {
+              const position =
+                (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
+              return (position - before) * direction;
+            },
+            { message: `Mallet movement for ${key}`, intervals: [16, 32] },
+          )
           .toBeGreaterThan(10);
       } finally {
         await page.keyboard.up(key);
@@ -497,33 +523,31 @@ test.describe('Starlight Arcade touch play', () => {
     try {
       await touch.send('Input.dispatchTouchEvent', {
         type: 'touchStart',
-        touchPoints: [point(640, 500)],
+        touchPoints: [onTable(360, 338)],
       });
       await touch.send('Input.dispatchTouchEvent', {
         type: 'touchMove',
-        touchPoints: [point(850, 400)],
+        touchPoints: [onTable(570, 238)],
       });
-      await page.clock.runFor(340);
       await expect
         .poll(async () => (await visibleObject(page, game, 'pier-puck-player'))?.x)
-        .toBeGreaterThan(800);
+        .toBeGreaterThan(surface.boundsX + (surface.boundsWidth * 520) / 720);
     } finally {
       await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await touch.detach();
     }
-    await tap(640, 658);
-    await page.clock.runFor(48);
+    await button('action');
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text)
       .toBe('Paused');
-    await page.clock.resume();
-    await tap(1122, 59);
+    await button('back');
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
     await tapArcadePoint(page, PIER_PUCK_CABINET.display);
     expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe('Resume round');
-    await tap(640, 658);
+    await button('action');
     expect(await readSave()).toEqual(paid);
-    await tap(870, 523);
+    const away = onTable(590, 361);
+    await page.touchscreen.tap(away.x, away.y);
     await expect
       .poll(
         async () => {
@@ -604,12 +628,8 @@ test.describe('Starlight Arcade touch play', () => {
       const button = snapshot.scenes
         .find(({ key }) => key === scene)
         ?.objects.find((object) => object.name === name && object.interactive);
-      const bounds = await page.locator('#game-container canvas').boundingBox();
-      if (!bounds || !button) throw new Error(`Touch control ${name} was missing.`);
-      await page.touchscreen.tap(
-        bounds.x + (button.x / snapshot.width) * bounds.width,
-        bounds.y + (button.y / snapshot.height) * bounds.height,
-      );
+      if (!button) throw new Error(`Touch control ${name} was missing.`);
+      await (await arcadeCanvas(page)).tap(button.x, button.y);
     };
     const assertPosition = async (
       scene: string,
@@ -661,18 +681,16 @@ test.describe('Starlight Arcade touch play', () => {
     await expect.poll(() => sceneText(pearl, 'pearl-pitch-throw-label')).toBe('Start · 1 Shimmer');
     await touchControl(pearl, 'pearl-pitch-throw');
     await expect.poll(() => sceneText(pearl, 'pearl-pitch-throw-label')).toBe('Pitch');
-    const canvas = await page.locator('#game-container canvas').boundingBox();
-    if (!canvas) throw new Error('Missing Pearl Pitch canvas');
-    const tapPitch = (x: number, y: number) =>
-      page.touchscreen.tap(
-        canvas.x + (x * canvas.width) / 1280,
-        canvas.y + (y * canvas.height) / 720,
-      );
+    const pitchScreen = await arcadeCanvas(page);
+    const field = await visibleObject(page, pearl, 'pearl-pitch-aim');
+    const pitchButton = await visibleObject(page, pearl, 'pearl-pitch-throw');
+    if (!field || !pitchButton) throw new Error('Missing pitch controls');
+    const scale = field.displayWidth / 960;
     for (let shot = 0; shot < 5; shot++) {
-      const aim = shot % 2 === 0 ? 990 : 290;
-      await tapPitch(aim, 464);
+      const aim = field.x + (shot % 2 === 0 ? 350 : -350) * scale;
+      await pitchScreen.tap(aim, field.y);
       const peak = await page.waitForFunction(
-        ({ key, target }) => {
+        ({ key, target, tolerance }) => {
           const api = (
             window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
           ).__UNICORN_VALLEY_DIAGNOSTICS__;
@@ -682,11 +700,11 @@ test.describe('Starlight Arcade touch play', () => {
             ?.objects.find((object) => object.name === 'pearl-pitch-ring') as
             | { x?: number }
             | undefined;
-          return Math.abs((ring?.x ?? 640) - target) < 16;
+          return Math.abs((ring?.x ?? Infinity) - target) < tolerance;
         },
-        { key: pearl, target: aim },
+        { key: pearl, target: aim, tolerance: 16 * scale },
       );
-      await tapPitch(640, 653);
+      await pitchScreen.tap(pitchButton.x, pitchButton.y);
       await peak.dispose();
       await expect
         .poll(() => sceneText(pearl, 'pearl-pitch-tally'))
@@ -710,24 +728,25 @@ test.describe('Starlight Arcade touch play', () => {
       (await getDiagnosticSnapshot(page)).scenes
         .find(({ key }) => key === claw)
         ?.objects.find(({ name }) => name === 'cloud-claw-gantry')?.x ?? 0;
-    await tapPitch(338, 470);
-    expect(await gantryX()).toBe(650);
-
+    const centre = await gantryX();
+    const screen = await arcadeCanvas(page);
+    await screen.tap(screen.width * 0.26, screen.height * 0.56);
+    expect(await gantryX()).toBe(centre);
+    const lever = await visibleObject(page, claw, 'cloud-claw-lever');
+    if (!lever) throw new Error('Missing claw lever');
     const touchscreen = await page.context().newCDPSession(page);
-    const leverPoint = (x: number) => ({
-      x: canvas.x + (x * canvas.width) / 1280,
-      y: canvas.y + (634 * canvas.height) / 720,
-    });
+    const leverPoint = (fraction: number) =>
+      screen.point(lever.x + lever.displayWidth * fraction, lever.y);
     try {
       await touchscreen.send('Input.dispatchTouchEvent', {
         type: 'touchStart',
-        touchPoints: [leverPoint(398)],
+        touchPoints: [leverPoint(0)],
       });
       await touchscreen.send('Input.dispatchTouchEvent', {
         type: 'touchMove',
-        touchPoints: [leverPoint(380)],
+        touchPoints: [leverPoint(-0.1)],
       });
-      await expect.poll(gantryX).toBeLessThan(636);
+      await expect.poll(gantryX).toBeLessThan(centre - 14);
     } finally {
       await touchscreen.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await touchscreen.detach();
@@ -762,12 +781,16 @@ test.describe('Starlight Arcade touch play', () => {
     await expect
       .poll(() => sceneText(reels, 'starlight-reels-action-label'))
       .toBe('Start · 1 Shimmer');
+    const reelsAction = await visibleObject(page, reels, 'starlight-reels-action');
+    const reel = await visibleObject(page, reels, 'starlight-reel:0');
+    if (!reel || !reelsAction) throw new Error('Missing first reel');
+    const reelScreen = await arcadeCanvas(page);
     await touchControl(reels, 'starlight-reels-action');
     const reelY = async () =>
       (await getDiagnosticSnapshot(page)).scenes
         .find(({ key }) => key === reels)
-        ?.objects.find(({ name }) => name === 'starlight-reel:0')?.y ?? 363;
-    await expect.poll(async () => Math.abs((await reelY()) - 363)).toBeGreaterThan(8);
+        ?.objects.find(({ name }) => name === 'starlight-reel:0')?.y ?? reel.y;
+    await expect.poll(async () => Math.abs((await reelY()) - reel.y)).toBeGreaterThan(8);
     for (let reel = 0; reel < 3; reel++) {
       await expect
         .poll(() => sceneText(reels, 'starlight-reels-action-label'))
@@ -786,7 +809,7 @@ test.describe('Starlight Arcade touch play', () => {
         },
         { key: reels, name: `starlight-reel:${reel}` },
       );
-      await tapPitch(640, 654);
+      await reelScreen.tap(reelsAction.x, reelsAction.y);
     }
     await expect.poll(() => sceneText(reels, 'starlight-reels-action-label')).toBe('Play again');
     const rows = await Promise.all(
@@ -799,13 +822,13 @@ test.describe('Starlight Arcade touch play', () => {
     const afterReels = JSON.parse((await readSave()) ?? '{}');
     const total = afterReels.activities.starlightArcade.tickets;
     expect(total).toBe(tickets + clawTickets + matched.length * 2);
-    expect(await reelY()).toBe(363);
+    expect(await reelY()).toBeCloseTo(reel.y);
     expect(total).toBeGreaterThanOrEqual(3);
     expect(afterReels.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
     await touchControl(reels, 'starlight-reels-action');
     await touchControl(reels, 'starlight-reels-action');
     await expect
-      .poll(() => sceneText(reels, 'starlight-reels-tally'))
+      .poll(() => sceneText(reels, 'starlight-reels-status'))
       .toBe('You need 1 Shimmer to play.');
     expect(JSON.parse((await readSave()) ?? '{}')).toEqual(afterReels);
     await touchControl(reels, 'starlight-reels-back');
@@ -818,7 +841,7 @@ test.describe('Starlight Arcade touch play', () => {
         .toBe('Start · 1 Shimmer');
       await touchControl(reels, 'starlight-reels-action');
       await expect
-        .poll(() => sceneText(reels, 'starlight-reels-tally'))
+        .poll(() => sceneText(reels, 'starlight-reels-status'))
         .toBe('You need 1 Shimmer to play.');
       expect(JSON.parse((await readSave()) ?? '{}')).toEqual(afterReels);
       await touchControl(reels, 'starlight-reels-back');

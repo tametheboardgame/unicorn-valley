@@ -33,6 +33,13 @@ export default defineConfig({
               test: /src[\\/]game[\\/](?:home[\\/]FriendVisitService|quests[\\/]QuestEngine|world[\\/]CoreNpcPresenceService|story[\\/](?:PipEggArc|ValleyLightsProgress|MarigoldPicnicStory)|minigames[\\/]crystalarium[\\/]CrystalariumGrottoGate)\.ts$/,
               priority: 15,
             },
+            // Group arcade art and rules without pulling scene constructors into a dependency cycle.
+            {
+              name: 'arcade-art-and-rules',
+              includeDependenciesRecursively: false,
+              test: /src[\\/]game[\\/](?:activities|minigames|ui)[\\/](?:ArcadeArt|ArcadeShopArt|ArcadeShopView|CloudClawRules|PierPulseRules|PearlPitchRules|MoonlightMazeRules|LanternDartsRules|ArcadeLayout|TidepoolArt|CabinetArt|PierPuckArt|PierPuckLayout|PierPuckRules|TidepoolBilliardsRules|ArcadeTablePhysics)\.ts$/,
+              priority: 15,
+            },
             // Keep golf separate from the downstairs arcade presentation.
             {
               name: 'moonbeam-golf',
