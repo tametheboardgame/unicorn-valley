@@ -145,6 +145,11 @@ function isActivityState(value: unknown): boolean {
     isRecordOf(value.miniGameRecords, (entry) => typeof entry === 'number' && entry >= 0) &&
     (value.starlightArcade === undefined ||
       (isRecord(value.starlightArcade) &&
+        (value.starlightArcade.crossingCleared === undefined ||
+          (typeof value.starlightArcade.crossingCleared === 'number' &&
+            Number.isSafeInteger(value.starlightArcade.crossingCleared) &&
+            value.starlightArcade.crossingCleared >= 0 &&
+            value.starlightArcade.crossingCleared <= 10)) &&
         typeof value.starlightArcade.tickets === 'number' &&
         Number.isSafeInteger(value.starlightArcade.tickets) &&
         value.starlightArcade.tickets >= 0 &&
@@ -158,6 +163,11 @@ function isActivityState(value: unknown): boolean {
               typeof round.id === 'number' &&
               Number.isSafeInteger(round.id) &&
               round.id > 0 &&
+              (round.level === undefined ||
+                (typeof round.level === 'number' &&
+                  Number.isSafeInteger(round.level) &&
+                  round.level >= 1 &&
+                  round.level <= 10)) &&
               typeof round.settled === 'boolean',
           )))) &&
     (value.crystalarium === undefined ||

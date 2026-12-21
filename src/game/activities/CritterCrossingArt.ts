@@ -68,22 +68,30 @@ export function drawCrossingCabinet(scene: Phaser.Scene, remaining: number) {
     );
 }
 
-export function crossingLayout(v: ArcadeLayout) {
-  const gap = Math.min(v.bw * 0.333, v.bh * 0.76),
-    step = v.bh * 0.187;
-  const lane = (i: number) => v.cx + (i - 1) * gap;
-  const row = (i: number) => v.header + v.bh * 0.11 + i * step;
-  return { gap, step, lane, row };
+export function crossingLayout(v: ArcadeLayout, rows: number) {
+  // Use the long axis on a short landscape screen. Keep sprites and text upright.
+  const across = v.bw > v.bh && v.bh / (rows + 2.34) < v.touch * 1.06;
+  const bh = across ? v.bw : v.bh,
+    bw = across ? v.bh : v.bw;
+  const header = across ? v.margin : v.header,
+    margin = across ? v.header : v.margin;
+  const gap = Math.min(bw * 0.333, bh * 0.76),
+    step = bh / (rows + 2.34);
+  const lane = (i: number) => margin + bw / 2 + (i - 1) * gap;
+  const row = (i: number) => header + (0.59 + i) * step;
+  const point = (i: number, j: number): [number, number] =>
+    across ? [row(j), lane(i)] : [lane(i), row(j)];
+  return { gap, step, lane, row, point, across, bh, bw, header, margin };
 }
 
-export function paintGarden(c: Brush, v: ArcadeLayout) {
-  const { header, bh, bw, margin } = v;
-  const { lane, row, step, gap } = crossingLayout(v);
-  const water = c.createLinearGradient(0, header, 0, header + bh);
-  water.addColorStop(0, '#123459');
-  water.addColorStop(0.54, '#216d83');
-  water.addColorStop(1, '#124865');
+export function paintGarden(c: Brush, v: ArcadeLayout, rows: number, level: number) {
+  const { lane, row, step, gap, across, bh, bw, header, margin } = crossingLayout(v, rows);
   c.save();
+  if (across) c.transform(0, 1, 1, 0, 0, 0);
+  const water = c.createLinearGradient(0, header, 0, header + bh);
+  water.addColorStop(0, level === 1 ? '#123459' : `hsl(${172 + level * 9},55%,21%)`);
+  water.addColorStop(0.54, level === 1 ? '#216d83' : `hsl(${161 + level * 10},48%,33%)`);
+  water.addColorStop(1, '#124865');
   c.beginPath();
   c.roundRect(margin, header, bw, bh, 30);
   c.fillStyle = water;
@@ -92,7 +100,7 @@ export function paintGarden(c: Brush, v: ArcadeLayout) {
   c.lineWidth = 4;
   c.stroke();
   c.clip();
-  let seed = 17;
+  let seed = 17 * level;
   const random = () => {
     seed = (seed * 16807) % 2147483647;
     return seed / 2147483647;
@@ -108,7 +116,7 @@ export function paintGarden(c: Brush, v: ArcadeLayout) {
   const radius = Math.min(step * 0.47, gap * 0.21);
   for (let i = 0; i < 3; i++) {
     const x = lane(i);
-    for (let k = 0; k < 4; k++) {
+    for (let k = 0; k <= rows; k++) {
       const y = row(k);
       c.fillStyle = '#082f49';
       c.fillRect(x - 5, y, 10, step);
@@ -118,9 +126,9 @@ export function paintGarden(c: Brush, v: ArcadeLayout) {
         oval(x, py, radius * 0.37, step * 0.063, '#bce3ce');
       }
     }
-    for (let k = 0; k < 5; k++) {
+    for (let k = 0; k <= rows + 1; k++) {
       const y = row(k),
-        w = radius * (k === 4 ? 1.95 : 1);
+        w = radius * (k === rows + 1 ? 1.95 : 1);
       oval(x, y + 7, w + 6, radius * 0.67 + 4, '#0b3b51');
       oval(x, y + 3, w + 4, radius * 0.67 + 3, '#488867');
       oval(x, y, w + 3, radius * 0.67, '#afdb81');

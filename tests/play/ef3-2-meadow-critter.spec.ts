@@ -166,11 +166,18 @@ test('a returning rescuer can play six crossings for one Shimmer and collect one
     await tap(action);
   }
   await waitForNamedObject(page, game, 'critter-crossing-result-score');
-  const back = await find('critter-crossing-result-back-label');
+  const next = await find('critter-crossing-result-action-label');
+  if (!next) throw new Error('Missing next level');
+  expect(next.text).toBe('Next level');
+  await canvas.tap(next.x, next.y);
+  await expect.poll(async () => (await find('crossing-level'))?.text).toContain('Level 2');
+  expect((await find('critter-crossing-level-3'))?.interactive).toBe(false);
+  const back = await find('critter-crossing-back-label');
   if (!back) throw new Error('Missing return button');
   await canvas.tap(back.x, back.y);
   await waitForNamedObject(page, hall, 'world-player-unicorn');
   const paid = await wallet();
   expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(4);
   expect(paid.activities.starlightArcade.tickets).toBe(12);
+  expect(paid.activities.starlightArcade.crossingCleared).toBe(1);
 });

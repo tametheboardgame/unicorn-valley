@@ -15,17 +15,26 @@ test_impact_scope: Rescue unlock, cabinet access, catalogue practice, paid round
 
 [Try free practice](https://agent-world-ef3-2-missing-cr.unicorn-valley.pages.dev/?diagnostics=1&scene=critter-crossing). The diagnostic shortcut works on development and branch previews only. It does not complete a rescue.
 
+## Ten levels
+
+David approved the original cabinet at c5920b20. Lily Pond keeps those six puzzles. The other nine levels add 54 new trips. Each friend makes two crossings per level.
+
+- Start with Lily Pond, then try First Starlight to learn how to collect stars. A friend must collect every star on the way to the correct den. A missed star stays lit.
+- Starfall Summit has eight bridge rows and six stars per trip. Each trip needs at least six bridge changes. The puzzle tests check every possible arrangement across all 60 trips.
+- In the Arcade each six-trip level costs one Shimmer. Finish the level to unlock the next. The next level button only opens the selector. Starting another level is a separate action. You can replay earlier levels.
+- Free practice offers all ten levels after the cabinet unlock. Practice ticks last for the visit and never affect paid progress.
+
 ## Playtest
 
-- Tap a plus sign to lay a bridge. Tap an existing bridge to remove it. Each row holds one bridge. Every friend travels downwards and crosses every bridge they meet.
-- Guide each friend to the glowing den. Press Go to watch the route. With a keyboard use up and down to choose a row, left and right to toggle its bridges and Space or Enter to go.
-- Try a wrong turn and retry. The six crossings have no timer. A first attempt earns two points, a corrected trip earns one. Check rotation, pause, reduced motion and returning to the calling screen.
+- Tap a plus sign to lay a bridge. Tap an existing bridge to remove it. Each row holds one bridge. Friends cross every bridge they meet. On short landscape screens the longer boards run left to right to keep touch targets large.
+- Guide each friend to the glowing den. Press Go to watch the route. With a keyboard use up and down to choose a row, left and right to toggle its bridges and Space or Enter to go. On a sideways board, choose the column with left and right, then toggle bridges with up and down.
+- Try a wrong turn and retry. Each level has six trips with no timer. A first attempt earns two points, a corrected trip earns one. Check rotation, pause, reduced motion and returning to the calling screen.
 - On an older save, visit the cabinet beside the central carpet, just above Skill Alley. It should suggest a missing friend. No payment or change to access for any other game.
 - Complete [the three rescues](EF3.2A-MEADOW-CRITTER.md) in any order. Check Book > Goals and revisit the cabinet after reloading. Just Games should now offer the same game in free practice.
 
 ## Implementation and checks
 
-The three saved quest completions are the permanent unlock. This includes saves with existing rescues. There is no separate reward write or claim action. The world session uses the existing one-Shimmer price and a maximum of 12 tickets. Leaving mid-round retains the receipt for a fresh attempt without charging again. Just Games cannot spend or award anything.
+The three saved quest completions are the permanent unlock. This includes saves with existing rescues. There is no separate reward write or claim action. The world session uses the existing one-Shimmer price and a maximum of 12 tickets. Leaving mid-round retains the level on the receipt for a fresh attempt from trip one without charging again. The highest cleared level saves alongside the tickets. A settled receipt from the original preview counts as Level 1. Just Games cannot spend or award anything.
 
 The scene shares the Arcade shell, catalogue and session contract. Its artwork loads on demand. The existing Arcade art bundle also contains the room art to keep the largest scene within budget.
 

@@ -320,7 +320,7 @@ export const MINI_GAME_CATALOGUE = [
     id: MINI_GAME_IDS.critterCrossing,
     sceneKey: 'CritterCrossingScene',
     title: 'Critter Crossing',
-    description: 'Switch the little bridges and guide three friends to their dens.',
+    description: 'Switch bridges and collect stars across ten levels with three friends.',
     group: 'puzzle',
     order: 84,
     variants: [],
