@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "EF3.2C",
-  "workPackagePath": "docs/work-packages/EF3.2C-CRITTER-CROSSING.md",
-  "branch": "agent/world-ef3-2-missing-critters",
-  "prNumber": 423,
-  "baseMainSha": "5577aca076131bdfd7a11a35387a8b0abcfa0d50",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-21",
-  "note": "Three rescues approved through 98e1546. Original Critter Crossing approved at c5920b20. David approved all ten levels at 76fb42b4 on #423. Full qualification and release pending."
+  "note": "EF3.2 shipped in #423 at c4703663. All three rescues and ten Critter Crossing levels approved. Production smoke 50867535773 passed. Next is EF3.4A, the economy review."
 }

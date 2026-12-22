@@ -1,7 +1,7 @@
 ---
 id: EF2.1
 title: Unicorn customisation services and permanent identity
-status: approved
+status: complete
 autonomy: amber
 depends_on: [EF1-PLAYTEST-FIXES]
 parallel_safe: true
@@ -47,8 +47,10 @@ Approved by David and Eleanor on 15 December 2026. Replaces the earlier Black pr
 
 ## Economy and validation
 
-Salon and horn treatment pricing will be agreed against the forthcoming earnings/economy work; no unapproved charges, currency changes or arbitrary new progression requirements. Deliver the approved customisation functionality before moving onto EF2.3. Retain physical-tablet EF1 replay as separate evidence. Check creator and each service on desktop, tablet portrait and landscape, touch and keyboard; verify old/new save parsing, independent colours (including black), permanent marking enforcement, save/reload, ownership, navigation, quest completion and race appearance. Review before/after captures and owner feedback for salon, cavern and artisan, then reconcile test impact, architecture, and stream evidence. No merge or deployment before the exact-head full qualification and explicit owner release approval.
+Rosie charges 2 Shimmers and the Hornsmith charges 5. Keep these prices for the economy review with no unapproved charges, currency changes or arbitrary new progression requirements. Deliver the approved customisation functionality before moving onto EF2.3. Retain physical-tablet EF1 replay as separate evidence. Check creator and each service on desktop, tablet portrait and landscape, touch and keyboard; verify old/new save parsing, independent colours (including black), permanent marking enforcement, save/reload, ownership, navigation, quest completion and race appearance. Review before/after captures and owner feedback for salon, cavern and artisan, then reconcile test impact, architecture, and stream evidence. No merge or deployment before the exact-head full qualification and explicit owner release approval.
 
 ## Integration record
 
-[PR #409](https://github.com/tametheboardgame/unicorn-valley/pull/409) shipped the creator, salon, Hornsmith and grotto. [PR #412](https://github.com/tametheboardgame/unicorn-valley/pull/412) covers Bag, menu and identity changes. See [EF2.2E](EF2.2E-INTEGRATED-ACCEPTANCE.md) for the reviewed prices, evidence and outstanding release checks.
+[PR #409](https://github.com/tametheboardgame/unicorn-valley/pull/409) shipped the creator, salon, Hornsmith and grotto. [PR #412](https://github.com/tametheboardgame/unicorn-valley/pull/412) covers Bag, menu and identity changes. See [EF2.2E](EF2.2E-INTEGRATED-ACCEPTANCE.md) for the reviewed prices, evidence and release checks.
+
+[EF2 release record](EF2-ACCEPTANCE.md#release-evidence) · Merged and deployed. Physical tablet replay remains separate.

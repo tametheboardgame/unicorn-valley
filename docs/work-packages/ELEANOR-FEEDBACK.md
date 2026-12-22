@@ -40,13 +40,13 @@ EF1 is technically qualified and released in [#407](https://github.com/tamethebo
 
 ### EF2.2 delivery substeps (approved 15 December)
 
-- [x] **EF2.2a · The Mane Attraction.** Add a hairdresser in Rainbow Meadow, immediately above the Sunbeam Village direction sign in the open grassy area to the left of the windmill (owner screenshot, 15 December). Leave Sunbeam Village itself unchanged. Approve footprint, path and interior before final artwork. Provide coat and eye colour, mane style/colour and tail style/colour.
+- [x] **EF2.2a · The Mane Attraction.** Add a hairdresser in Rainbow Meadow, immediately above the Sunbeam Village direction sign in the open grassy area to the left of the windmill (owner screenshot, 15 December). Leave Sunbeam Village itself unchanged. Approve footprint, path and interior before final artwork. Rosie changes only mane and tail styles and colours. Coat and eyes are set at creation.
 - [x] **EF2.2b · Hornsmith.** Expand the Crystal Grotto (Crystal Cavern) with a crystal artisan's workshop. Owner preference is a dwarf or other non-unicorn craftsperson; dwarf-style character is the initial design direction. Unlock horn services when the existing three-crystal song puzzle is complete, including already-completed saves. Preserve Echo, the pool, all three crystal interactions, the Crystalarium table and safe entrance/exit routes. Review the new layout and NPC visually.
 - [x] **EF2.2c · Bag accessories.** Keep accessory purchases in the existing Sunbeam Village shop. Equip, remove or swap owned accessories from the Bag outside active races/activities. Preserve existing equipment and ownership; allow renaming from the Bag profile.
 - [x] **EF2.2d · Menu and identity enforcement.** Remove My Unicorn only once the replacement services are reachable. Use the shared creator renderer and draft state, restrict each service to its permitted fields, and prevent any post-creation marking changes in the underlying save/update path, not just the interface. Preview, confirm, cancel and reload safely.
 - [x] **EF2.2e · Integrated acceptance.** Verify new and existing saves, correct permanent marking and legacy colour retention, all service restrictions, ownership, puzzle persistence, touch layouts, races and navigation. Agree salon/horn treatment prices against the economy review; do not make an unapproved price or progression change. Qualify the exact release head and obtain owner approval before merging/deploying.
 
-### Remaining EF2 improvements (unchanged)
+### Released artwork, rewards and Bag
 
 - [x] **[EF2.3 · Moonflower Glade](EF2.3-MOONFLOWER-GLADE.md).** Approved 19 December 2026 on #413. Eleanor’s three varieties cycle through lunar stages. Collect glowing seeds without removing the plants. Willow’s garden and the cottage use the same artwork.
 - [x] **[EF2.4 · Shell Cove](EF2.4-SHELL-COVE.md).** Approved 19 December 2026 on #414. Eleanor’s Sunrise Spiral appears on the shore and in both Bag views. Collection behaviour is unchanged.
@@ -55,7 +55,7 @@ EF1 is technically qualified and released in [#407](https://github.com/tamethebo
 - [x] **[EF2.7 · Race earnings](EF2.7-RACE-EARNINGS.md).** Approved 19 December 2026 on #417. All 16 events pay 12 / 8 / 5 / 3 Shimmers for first wins, repeat wins, other podiums and remaining finishes.
 - [x] **[EF2.8 · Summoned Bag](EF2.8-SUMMONED-BAG.md).** Approved on #419 on 20 December 2026. Flash in, look inside, then show the inventory. Reverse on close. Allow instant access in Settings.
 
-**Block review.** Compare the three designs with Eleanor’s references before final art approval. Test an existing save through customisation, a race, purchase and reload. Record the agreed reward schedule for EF3.4.
+**[Block review complete](EF2-ACCEPTANCE.md).** Artwork matched the approved source, the returning-player journey passed and EF3.4 has a recorded reward baseline.
 
 ## 3. Larger passes
 
@@ -63,9 +63,11 @@ Deliver these as separate work packages. Review each design before broad impleme
 
 ### EF3.1 · Arcade overhaul
 
-- [ ] Inventory every playable game and machine. Capture each at matching tablet portrait and landscape sizes. Record playable bounds, controls, scores and unused framing.
-- [ ] Expand the play area first. Keep controls reachable and targets aligned without cropping or stretching. Review one representative game before rolling out the layout.
-- [ ] Replace basic graphics game by game with bespoke backgrounds, pieces, feedback and animations. Preserve physics, difficulty, scoring and payouts. Compare matched screenshots, performance, pause, exit and return for every game.
+[Audit](EF3.1A-ARCADE-AUDIT.md) and [release evidence](EF3.1B-ARCADE.md) for #421. Physical tablet timing remains a separate check.
+
+- [x] Inventory every playable game and machine. Capture each at matching tablet portrait and landscape sizes. Record playable bounds, controls, scores and unused framing.
+- [x] Expand the play area first. Keep controls reachable and targets aligned without cropping or stretching. Review one representative game before rolling out the layout.
+- [x] Replace basic graphics game by game with bespoke backgrounds, pieces, feedback and animations. Preserve physics, difficulty, scoring and payouts. Compare matched screenshots, performance, pause, exit and return for every game.
 
 ### EF3.2 · Valley wildlife and the missing critters
 
@@ -79,6 +81,8 @@ Deliver these as separate work packages. Review each design before broad impleme
 David and Eleanor dropped Bag decoration when they chose the summoned Bag. Unicorn accessories remain available.
 
 ### EF3.4 · Expanded economy
+
+[EF3.4A review](EF3.4A-ECONOMY.md) records current prices, rewards and proposals awaiting acceptance.
 
 - [ ] Use EF2.6 and EF2.7 as the baseline. Define saleable items, buyback values and additional earning routes. Protect quest items, unique rewards and equipped items.
 - [ ] Show quantity and proceeds before confirming a sale. Check cancellation, repeat input, save recovery and buy/sell loops. Compare time to afford ordinary and premium items for new and returning players.

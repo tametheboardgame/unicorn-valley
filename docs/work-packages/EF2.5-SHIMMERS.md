@@ -1,7 +1,7 @@
 ---
 id: EF2.5
 title: Shimmer icon
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [EF2.4]
 parallel_safe: true
@@ -26,4 +26,6 @@ Use the approved [art pack](https://github.com/tametheboardgame/unicorn-valley/t
 
 ## Acceptance
 
-David approved #415 at 81497628 on 19 December 2026. Browser review verified the gold HUD coin, the Bag pouch beside the ticket count and the coin after returning from the Bag. Draft CI passed in run 50496041054. All 17 focused tests passed again. The change preserves the currency formatter, save schema and purchase logic. Require full CI, Merge Gate and immutable smoke before merging and verify production afterwards.
+David approved #415 at 81497628 on 19 December 2026. Browser review verified the gold HUD coin, the Bag pouch beside the ticket count and the coin after returning from the Bag. Draft CI passed in run 50496041054. All 17 focused tests passed again. The change preserves the currency formatter, save schema and purchase logic.
+
+[EF2 release record](EF2-ACCEPTANCE.md#release-evidence) · Merged and deployed. Physical tablet replay remains separate.

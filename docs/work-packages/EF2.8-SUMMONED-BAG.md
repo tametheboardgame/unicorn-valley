@@ -1,7 +1,7 @@
 ---
 id: EF2.8
 title: Summoned Bag
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [EF2.7]
 parallel_safe: true
@@ -24,3 +24,5 @@ David and Eleanor selected D. No wearable or decorative Bag. Keep unicorn access
 - Try long manes, hats, camera edges, interiors, rapid taps and changing accessories. Check movement and wallet after closing. If painted art is unavailable, access stays instant.
 
 David approved the preview on 20 December 2026. Review covered the modal lifecycle, player visibility, Map isolation and preferences. All 76 focused tests passed including 7 Bag tests. EF3.3 decoration is retired.
+
+[EF2 release record](EF2-ACCEPTANCE.md#release-evidence) · Merged and deployed. Physical tablet replay remains separate.

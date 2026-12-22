@@ -1,7 +1,7 @@
 ---
 id: EF1.8
 title: Exploration camera follow and visible player
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [EF1-PLAYTEST-FIXES]
 parallel_safe: false
@@ -37,4 +37,4 @@ The implementation follows the plan merged in #408. David authorised merge and d
 
 The [failed trace](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49608434150/job/152785987184) showed the second Rainbow Run click opening Luma's dialogue. Moving both 350-unit routes from y=1110 to y=990 clears the Talk control. All gait, arrival, visibility and follow assertions remain. [Targeted CI on ba3733e](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49784413017) passed all 31 browser checks, static checks and build.
 
-Require full CI and immutable preview smoke on the reviewed commit before merging. Verify the resulting main commit and production smoke before resuming #409. Physical tablet replay and sustained low-frame-rate play remain outstanding. The 30/60 Hz unit comparison covers the camera policy only.
+Released in #410 at `ad6f1bc`. [Main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49791636688) and [deployment smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/49791636337) passed. Physical tablet replay remains open.

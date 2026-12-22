@@ -1,7 +1,7 @@
 ---
 id: EF2.3
 title: Moonflower Glade
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [EF2.2E]
 parallel_safe: true
@@ -13,9 +13,9 @@ test_impact_scope: Moonflower field rendering, the shared bloom clock, Willow pi
 
 # EF2.3 · Moonflower Glade
 
-World PR #413 based on #412, merged at 65e8ecf. [Deployment smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50480712687) passed startup, save, reload and Continue.
+The base for World PR #413 was #412 at 65e8ecf. [Deployment smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50480712687) passed startup, save, reload and Continue.
 
-Eleanor and David approved the flower concepts. The nine transparent PNGs come from [the source pack at a92c5be](https://github.com/tametheboardgame/unicorn-valley/tree/a92c5be8691d631021b9873101f37511de6dd5d7/docs/art/eleanor). Leave the other assets on #411 for later packages.
+Eleanor and David approved the flower concepts. The nine transparent PNGs come from [the source pack at a92c5be](https://github.com/tametheboardgame/unicorn-valley/tree/a92c5be8691d631021b9873101f37511de6dd5d7/docs/art/eleanor). The approved shell and currency artwork shipped in EF2.4 and EF2.5.
 
 ## Preview and acceptance
 
@@ -32,4 +32,6 @@ Append `/?diagnostics=1&scene=glade&visit=moonflowers` to the Cloudflare branch 
 
 David approved the visual result at 95b0622 on 19 December 2026 and authorised merge and deployment after qualification. The preview confirmed 3/3 seed collection with plants intact, the immediate change in all four village beds after speaking to Willow, and the eastern canopy covering the blue bloom. The scene keeps plant lifetimes separate from saved seed flags. Preview progress stays in memory on development and preview hosts.
 
-MoonflowerCycle.test.ts covers stage timing, drift and seed identities. Local checks also exercised pause, reduced motion, scene changes, disposal and the eastern canopy regression. The draft checks passed in run 50484603179. Require the final PR head to pass full CI, the Merge Gate and immutable deployment smoke. Verify the merged main deployment separately before EF2.4 Shell Cove.
+MoonflowerCycle.test.ts covers stage timing, drift and seed identities. Local checks also exercised pause, reduced motion, scene changes, disposal and the eastern canopy regression. The draft checks passed in run 50484603179.
+
+[EF2 release record](EF2-ACCEPTANCE.md#release-evidence) · Merged and deployed. Physical tablet replay remains separate.
