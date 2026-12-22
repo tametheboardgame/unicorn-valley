@@ -1,7 +1,7 @@
 ---
 id: EF3.4B
 title: Sunbeam Bakery mixed sales
-status: waiting_human
+status: complete
 autonomy: amber
 depends_on: [EF3.4A]
 parallel_safe: true
@@ -13,7 +13,7 @@ test_impact_scope: Mixed sales, protected inventory, Shimmers, old saves and tou
 
 # EF3.4B · Sell spare treats to Cinnamon
 
-[EF3.4A](EF3.4A-ECONOMY.md) shipped in [#420](https://github.com/tametheboardgame/unicorn-valley/pull/420) at 0b373a0d. [Production smoke passed](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51015698448). David accepted the bread trial on 22 December and asked to bundle the selling system into one release. Keep [#424](https://github.com/tametheboardgame/unicorn-valley/pull/424) in draft for the expanded playtest. EF3.4C repeat beachcombing is a separate earning proposal.
+[EF3.4A](EF3.4A-ECONOMY.md) shipped in [#420](https://github.com/tametheboardgame/unicorn-valley/pull/420) at 0b373a0d. [Production smoke passed](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51015698448). David accepted the bread trial on 22 December and asked to bundle the selling system into one release. The expanded counter was accepted on 22 December. [#424](https://github.com/tametheboardgame/unicorn-valley/pull/424) also includes [EF3.4C](EF3.4C-CORAL.md) and [EF3.4D](EF3.4D-ACCEPTANCE.md).
 
 ## What Cinnamon buys
 
@@ -34,4 +34,4 @@ Open the branch preview with `?diagnostics=1&visit=bakery`. This temporary Bag r
 
 [Unit tests](../../src/game/economy/BakeryResale.test.ts) cover all eight buy/sell cycles, a single write on a version 12 save, daily rollover, stock, protected items, invalid quantities, repeat submissions, failed writes and changes between review and confirmation. The [touch test](../../tests/play/ef3-4b-bakery-sales.spec.ts) checks the normal dialogue, selection, editing, cancellation, payment and reload. No save format changes.
 
-Review the expanded counter with David before final qualification. Keep the release together. The wider earning-time comparison remains in EF3.4D.
+Keep all three stages together for final qualification. See EF3.4D for the timed comparison and the CI correction.

@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "waiting_human",
-  "workPackage": "EF3.4B",
-  "workPackagePath": "docs/work-packages/EF3.4B-BAKERY-SALES.md",
+  "workPackage": "EF3.4D",
+  "workPackagePath": "docs/work-packages/EF3.4D-ACCEPTANCE.md",
   "branch": "agent/world-ef3-4b-bakery-sales",
   "prNumber": 424,
   "baseMainSha": "0b373a0d5e905bfb8ab9cf4d008d98632e3f866f",
   "updatedOn": "2026-12-22",
-  "note": "EF3.4A merged in #420 at 0b373a0d. Production smoke passed. Bread trial accepted. EF3.4B mixed sales await playtest in #424. Keep selling in one release."
+  "note": "EF3.4B mixed Bakery sales accepted. Coral repeat trial and EF3.4D economy evidence await review in #424. One combined release after playtest and qualification."
 }

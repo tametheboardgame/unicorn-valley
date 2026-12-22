@@ -27,6 +27,7 @@ function createService(): SaveService {
     (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'))
   ) {
     const query = new URLSearchParams(location.search);
+    const coral = query.get('visit') === 'coral' && !query.has('scene');
     const bakery = query.get('visit') === 'bakery' && !query.has('scene');
     const earnings = query.get('visit') === 'earnings' && query.get('scene') === 'race';
     const flowers = query.get('visit') === 'moonflowers' && query.get('scene') === 'glade';
@@ -37,7 +38,7 @@ function createService(): SaveService {
       query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
     if (
       query.get('diagnostics') === '1' &&
-      (bakery || earnings || grotto || bag || flowers || garden || cove)
+      (coral || bakery || earnings || grotto || bag || flowers || garden || cove)
     ) {
       let data: string | null = null;
       const service = new BrowserSaveService({
@@ -56,6 +57,19 @@ function createService(): SaveService {
         if (query.get('won') === '1')
           save.world.flags['flag:race-win:race-course:rainbow-run-sunrise-sprint'] = true;
       }
+      if (coral) {
+        delete save.inventory.itemQuantities['item:rainbow-run-sparkle'];
+        save.world.flags['flag:beachcombing-ready'] = true;
+        save.world.flags['flag:coral-shell-stories-complete'] = true;
+        save.quests.byQuestId['quest:coral-shells-with-stories'] = {
+          status: 'completed',
+          currentStepId: null,
+          completedAt: save.createdAt,
+        };
+        save.collections.memoryIds.push(
+          'memory:economy-reward:completed:quest:coral-shells-with-stories',
+        );
+      }
       if (bakery) {
         save.inventory.itemQuantities['item:honey-oat-loaf'] = 3;
         save.inventory.itemQuantities['item:moonrise-baguette'] = 1;
@@ -66,7 +80,7 @@ function createService(): SaveService {
         save.inventory.itemQuantities['item:berry-bun'] = 3;
         save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 6;
       }
-      if (bakery || earnings || flowers || garden || cove) {
+      if (coral || bakery || earnings || flowers || garden || cove) {
         if (garden) {
           if (query.has('prepared')) save.inventory.itemQuantities['item:willow-moonflower'] = 3;
           else save.world.flags['flag:willow-garden-planted'] = true;

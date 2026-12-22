@@ -4,14 +4,16 @@ import {
   type BeachcombingTrail,
 } from '../../content/r65RepeatableActivities';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { formatShimmers } from '../economy/formatShimmers';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { runMiniGameAdventureEffect } from '../minigames/MiniGameOutcomeGateway';
 import { readMiniGameSession, type MiniGameSession } from '../minigames/MiniGameSession';
 import { PortraitModalCompanion } from '../ui/PortraitModalCompanion';
-import { UI_COLOURS, UI_FONT, applyButtonHover, createUiShadow } from '../ui/uiTheme';
+import { UI_COLOURS, UI_FONT, applyButtonHover } from '../ui/uiTheme';
 import {
-  getCoralBeachcombingProgress,
+  FIRST_PAGE_REWARD,
+  REPEAT_PAGE_REWARD,
   getNextBeachcombingTrail,
   getNextSandboxBeachcombingTrail,
   recordCoralBeachcombingTrail,
@@ -89,6 +91,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
   private body: Phaser.GameObjects.Container | null = null;
   private noteText: Phaser.GameObjects.Text | null = null;
   private finished = false;
+  private receipt: ReturnType<typeof recordCoralBeachcombingTrail> | null = null;
   private portraitCompanion: PortraitModalCompanion | null = null;
 
   public constructor() {
@@ -102,6 +105,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     this.trail = this.isSandboxSession()
       ? getNextSandboxBeachcombingTrail()
       : getNextBeachcombingTrail(getBrowserSaveService());
+    this.receipt = null;
     this.observed.clear();
     this.finished = false;
 
@@ -114,14 +118,13 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     this.renderRun();
 
     this.input.keyboard?.on('keydown-ESC', this.leaveActivity, this);
-    for (let index = 0; index < 5; index += 1) {
-      this.input.keyboard?.on(`keydown-${index + 1}`, () => this.observe(index));
-    }
+    const chooseSpot = (event: KeyboardEvent) => {
+      if (!event.repeat && /^[1-5]$/.test(event.key)) this.observe(Number(event.key) - 1);
+    };
+    this.input.keyboard?.on('keydown', chooseSpot);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.keyboard?.off('keydown-ESC', this.leaveActivity, this);
-      for (let index = 0; index < 5; index += 1) {
-        this.input.keyboard?.removeAllListeners(`keydown-${index + 1}`);
-      }
+      this.input.keyboard?.off('keydown', chooseSpot);
       this.portraitCompanion?.destroy();
       this.portraitCompanion = null;
       this.body?.destroy(true);
@@ -131,14 +134,25 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
   }
 
   private createBackdrop(): void {
-    this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x49778d, 1);
-    createUiShadow(this, GAME_WIDTH / 2, GAME_HEIGHT / 2 + 8, 1100, 650, 1, 0.26);
+    const paper = this.add.graphics().setName('wp14-beachcombing-panel');
+    paper.fillStyle(0x447d94).fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+    for (let y = 0; y < 800; y += 68) {
+      for (let x = -60; x < 1400; x += 120)
+        paper.fillStyle(0x94dcd5, 0.16).fillEllipse(x + (y % 136 ? 60 : 0), y, 130, 45);
+    }
+    paper.fillStyle(0x302949, 0.32).fillRoundedRect(79, 43, 1128, 646, 32);
+    paper.fillStyle(0x9edbd6).fillRoundedRect(76, 31, 1128, 646, 32);
+    paper.fillStyle(0xfffaed).fillRoundedRect(86, 36, 1108, 627, 26);
+    for (let i = 0; i < 14; i++) {
+      const x = 146 + i * 76;
+      paper.fillStyle(0x947264).fillCircle(x, 48, 9);
+      paper.fillStyle(0xf6bc7e).fillRoundedRect(x - 5, 16, 10, 35, 5);
+      paper.fillStyle(0xffebba).fillRoundedRect(x - 3, 17, 4, 30, 2);
+    }
+    for (let y = 468; y <= 588; y += 40)
+      paper.lineStyle(2, 0x94c8d6, 0.35).lineBetween(140, y, 1140, y);
     this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 8, 1100, 650, 0xeaf8f7, 1)
-      .setStrokeStyle(8, 0x71b7c4, 1)
-      .setName('wp14-beachcombing-panel');
-    this.add
-      .text(GAME_WIDTH / 2, 54, '🔎 Coral’s Beachcombing Notebook', {
+      .text(GAME_WIDTH / 2, 87, '🔎 Coral’s Beachcombing Notebook', {
         color: UI_COLOURS.ink,
         fontFamily: UI_FONT,
         fontSize: '34px',
@@ -148,8 +162,8 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     this.add
       .text(
         GAME_WIDTH / 2,
-        96,
-        'Look closely at four things. Living creatures stay exactly where they belong. There is no timer and nothing to fail.',
+        124,
+        'Spot four different clues. Take your time and leave every creature where it belongs.',
         {
           color: UI_COLOURS.softInk,
           fontFamily: UI_FONT,
@@ -160,7 +174,6 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
         },
       )
       .setOrigin(0.5);
-    this.createButton(155, GAME_HEIGHT - 48, 240, this.exitLabel(), () => this.leaveActivity());
   }
 
   private renderRun(): void {
@@ -174,41 +187,82 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
 
     const outcome = BEACHCOMBING_OUTCOMES.find(({ trail }) => trail === this.trail);
     const heading = this.add
-      .text(GAME_WIDTH / 2, 148, `${outcome?.icon ?? '🔎'} Follow today’s little clue`, {
-        color: UI_COLOURS.ink,
-        fontFamily: UI_FONT,
-        fontSize: '24px',
-        fontStyle: 'bold',
-      })
+      .text(
+        GAME_WIDTH / 2,
+        165,
+        `${outcome?.icon ?? '🔎'} ${outcome?.name ?? 'Follow today’s little clue'}`,
+        {
+          color: UI_COLOURS.ink,
+          fontFamily: UI_FONT,
+          fontSize: '24px',
+          fontStyle: 'bold',
+        },
+      )
       .setOrigin(0.5)
       .setName(`wp14-beachcombing-trail:${this.trail}`);
     this.body.add(heading);
 
+    if (!this.isSandboxSession()) {
+      this.body.add(
+        this.add
+          .text(
+            640,
+            207,
+            'Free to play  ·  Finish a page to earn ' + formatShimmers(REPEAT_PAGE_REWARD),
+            {
+              fontFamily: UI_FONT,
+              fontSize: '20px',
+              fontStyle: 'bold',
+              color: '#175c54',
+              backgroundColor: '#e1f7e8',
+              padding: { x: 18, y: 7 },
+            },
+          )
+          .setOrigin(0.5)
+          .setName('coral-page-offer'),
+      );
+    }
+    this.createButton(
+      245,
+      GAME_HEIGHT - 106,
+      238,
+      this.exitLabel(),
+      () => this.leaveActivity(),
+      this.body,
+    );
     const spots = OBSERVATIONS[this.trail];
     spots.forEach((spot, index) => {
       const x = 220 + index * 210;
       const selected = this.observed.has(index);
+      const frame = this.add.graphics();
+      frame.fillStyle(0x554257, 0.14).fillRoundedRect(x - 90, 250, 186, 182, 22);
+      frame
+        .fillStyle(selected ? 0xdcf6da : 0xffffff)
+        .lineStyle(4, selected ? 0x539875 : 0x83bcc7)
+        .fillRoundedRect(x - 93, 244, 186, 182, 22)
+        .strokeRoundedRect(x - 93, 244, 186, 182, 22);
+      frame.fillStyle(selected ? 0xb5e6b8 : 0xffebcd).fillCircle(x, 310, 44);
+      this.body?.add(frame);
       const card = this.add
-        .rectangle(x, 330, 180, 180, selected ? 0xd9f0dd : 0xfffbef, 1)
-        .setStrokeStyle(4, selected ? 0x79ad82 : 0x78b8c5, 0.95)
+        .rectangle(x, 335, 186, 182, 0xffffff, 0.001)
         .setInteractive({ useHandCursor: true })
         .setName(`wp14-beachcombing-spot:${index + 1}`);
       const icon = this.add
-        .text(x, 295, spot.icon, { fontFamily: UI_FONT, fontSize: '44px' })
+        .text(x, 310, spot.icon, { fontFamily: UI_FONT, fontSize: '44px' })
         .setOrigin(0.5)
         .setInteractive({ useHandCursor: true });
       const label = this.add
-        .text(x, 360, `${index + 1}. ${spot.label}${selected ? ' ✓' : ''}`, {
+        .text(x, 385, `${index + 1}. ${spot.label}${selected ? ' ✓' : ''}`, {
           color: UI_COLOURS.ink,
           fontFamily: UI_FONT,
-          fontSize: '15px',
+          fontSize: '17px',
           fontStyle: 'bold',
           align: 'center',
           wordWrap: { width: 155 },
         })
         .setOrigin(0.5)
         .setInteractive({ useHandCursor: true });
-      applyButtonHover(card, selected ? 0xd9f0dd : 0xfffbef, 0xdff4f2);
+
       const inspect = () => this.observe(index);
       card.on('pointerdown', inspect);
       icon.on('pointerdown', inspect);
@@ -216,6 +270,14 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       this.body?.add([card, icon, label]);
     });
 
+    const progress = this.add.graphics();
+    for (let i = 0; i < REQUIRED_OBSERVATIONS; i++) {
+      const x = 544 + i * 64;
+      progress
+        .fillStyle(i < this.observed.size ? 0x4b9c87 : 0xd8e8e5)
+        .fillRoundedRect(x - 27, 449, 54, 10, 5);
+    }
+    this.body.add(progress);
     this.noteText = this.add
       .text(
         GAME_WIDTH / 2,
@@ -224,7 +286,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
         {
           color: '#4e6571',
           fontFamily: UI_FONT,
-          fontSize: '17px',
+          fontSize: '20px',
           fontStyle: 'bold',
           align: 'center',
           backgroundColor: '#ffffffd8',
@@ -246,7 +308,11 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     const progressLine = `${this.observed.size}/${REQUIRED_OBSERVATIONS} observations recorded. Pick any four.`;
     this.portraitCompanion.setHeader(
       `${outcome?.icon ?? '🔎'} Coral’s Beachcombing Notebook`,
-      'Look closely at four things. Nothing living is collected, there is no timer and nothing to fail.',
+      this.isSandboxSession()
+        ? 'Practise spotting four things. Your adventure Bag stays unchanged.'
+        : 'Spot four different things to earn ' +
+            formatShimmers(REPEAT_PAGE_REWARD) +
+            '. No timer, no entry fee.',
     );
     this.portraitCompanion.setCards([
       {
@@ -279,15 +345,24 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       return;
     }
     const spot = OBSERVATIONS[this.trail][index];
-    if (!spot) {
+    if (!spot || this.observed.has(index)) {
       return;
     }
     this.observed.add(index);
     if (this.observed.size >= REQUIRED_OBSERVATIONS) {
-      runMiniGameAdventureEffect(this.miniGameSession, 'collection', () =>
-        recordCoralBeachcombingTrail(getBrowserSaveService(), this.trail),
-      );
       this.finished = true;
+      try {
+        runMiniGameAdventureEffect(this.miniGameSession, 'collection', () => {
+          this.receipt = recordCoralBeachcombingTrail(getBrowserSaveService(), this.trail);
+        });
+      } catch {
+        this.finished = false;
+        this.observed.delete(index);
+        const retry = 'Could not save this page. Tap the last clue to try again.';
+        this.noteText?.setText(retry);
+        this.refreshPortraitCompanion({ ...spot, note: retry });
+        return;
+      }
       this.cameras.main.flash(110, 195, 237, 231, false);
       this.renderRun();
       return;
@@ -301,7 +376,10 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
 
   private renderResult(): void {
     const sandbox = this.isSandboxSession();
-    const progress = sandbox ? null : getCoralBeachcombingProgress(getBrowserSaveService());
+    const progress = this.receipt;
+    const reward = progress?.firstCompletion
+      ? 'First page bonus  +' + formatShimmers(FIRST_PAGE_REWARD)
+      : 'Page complete  +' + formatShimmers(REPEAT_PAGE_REWARD);
     const outcome = BEACHCOMBING_OUTCOMES.find(({ trail }) => trail === this.trail);
     if (!outcome) {
       return;
@@ -317,12 +395,14 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       .setName('wp14-beachcombing-result');
     const summaryText = sandbox
       ? 'Practice note complete. Nothing living was taken, and your adventure notebook stays unchanged.'
-      : 'Coral adds your careful observations to the notebook. Nothing living was taken from the beach.';
+      : progress?.newOutcome
+        ? 'Coral adds a new trail to your notebook.'
+        : 'Coral adds your latest observations to this trail.';
     const summary = this.add
       .text(
         GAME_WIDTH / 2,
         285,
-        `${summaryText}${sandbox ? '' : `\\n\\nNotebook: ${progress?.completedOutcomeCount ?? 0}/${progress?.totalOutcomeCount ?? 0} pages discovered.`}`,
+        `${summaryText}${sandbox ? '' : `\n\nNotebook: ${progress?.completedOutcomeCount ?? 0}/${progress?.totalOutcomeCount ?? 0} pages discovered.`}`,
         {
           color: UI_COLOURS.softInk,
           fontFamily: UI_FONT,
@@ -336,12 +416,34 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       )
       .setOrigin(0.5);
     this.body?.add([title, summary]);
-    this.createButton(500, 465, 260, '🔎 Beachcomb again', () => this.restartRun(), this.body);
-    this.createButton(780, 465, 260, this.resultExitLabel(), () => this.leaveActivity(), this.body);
+    if (progress)
+      this.body?.add(
+        this.add
+          .text(640, 380, reward, {
+            fontFamily: UI_FONT,
+            fontSize: '24px',
+            fontStyle: 'bold',
+            color: '#175c54',
+            backgroundColor: '#e1f7e8',
+            padding: { x: 22, y: 12 },
+          })
+          .setOrigin(0.5)
+          .setName('coral-page-receipt'),
+      );
+    this.createButton(
+      500,
+      520,
+      260,
+      '🔎 Beachcomb again',
+      () => this.restartRun(),
+      this.body,
+      'coral-next-page',
+    );
+    this.createButton(780, 520, 260, this.resultExitLabel(), () => this.leaveActivity(), this.body);
 
     this.portraitCompanion?.setHeader(
       `${outcome.icon} ${outcome.name}`,
-      sandbox ? 'Practice note complete.' : 'Notebook page complete.',
+      sandbox ? 'Practice note complete.' : reward,
     );
     this.portraitCompanion?.setCards([
       {
@@ -367,7 +469,8 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
   private restartRun(): void {
     this.trail = this.isSandboxSession()
       ? getNextSandboxBeachcombingTrail(this.trail)
-      : getNextBeachcombingTrail(getBrowserSaveService());
+      : getNextBeachcombingTrail(getBrowserSaveService(), this.trail);
+    this.receipt = null;
     this.observed.clear();
     this.finished = false;
     this.renderRun();
@@ -392,6 +495,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     labelText: string,
     onPress: () => void,
     parent: Phaser.GameObjects.Container | null = null,
+    name?: string,
   ): void {
     const button = this.add
       .rectangle(x, y, width, 58, UI_COLOURS.mint, 1)
@@ -406,6 +510,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
+    if (name) button.setName(name);
     applyButtonHover(button, UI_COLOURS.mint, UI_COLOURS.blush);
     button.on('pointerdown', onPress);
     label.on('pointerdown', onPress);

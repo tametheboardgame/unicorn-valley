@@ -1,4 +1,5 @@
 import type { DiscoveryId } from '../../content/contentTypes';
+import type { SaveGame } from '../save/saveSchema';
 import type { SaveService } from '../save/SaveService';
 
 export interface RepeatableActivityProgressConfig {
@@ -48,12 +49,17 @@ export function recordRepeatableActivityOutcome(
   saveService: SaveService,
   config: RepeatableActivityProgressConfig,
   outcomeDiscoveryId: DiscoveryId,
+  settle?: (save: SaveGame, firstCompletion: boolean) => SaveGame,
 ): RepeatableActivityResult {
   if (!config.outcomeDiscoveryIds.includes(outcomeDiscoveryId)) {
     throw new Error(`Activity ${config.activityId} does not own outcome ${outcomeDiscoveryId}`);
   }
 
-  const save = saveService.load() ?? saveService.createNewGame();
+  // A paid completion must never replace a missing or unreadable Adventure save.
+  const save = settle
+    ? saveService.loadWithResult({ repairStorage: false }).save
+    : (saveService.load() ?? saveService.createNewGame());
+  if (!save) throw new Error('Cannot settle an activity without its Adventure save.');
   const firstCompletion = !save.collections.memoryIds.includes(config.firstCompletionMemoryId);
   const newOutcome = !save.collections.discoveryIds.includes(outcomeDiscoveryId);
   const memoryIds = firstCompletion
@@ -71,7 +77,7 @@ export function recordRepeatableActivityOutcome(
     completedOutcomeCount,
   );
 
-  saveService.save({
+  const next = {
     ...save,
     activities: {
       ...save.activities,
@@ -89,7 +95,8 @@ export function recordRepeatableActivityOutcome(
       ...save.world,
       uniqueDiscoveryIds,
     },
-  });
+  };
+  saveService.save(settle ? settle(next, firstCompletion) : next);
 
   return {
     bestProgress,

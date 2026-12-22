@@ -32,6 +32,7 @@ interface SavedActivityState {
 
 async function seedActivityPrerequisites(page: Page, initialShimmer = 0): Promise<void> {
   await page.addInitScript((seedShimmer) => {
+    if (localStorage.getItem('unicorn-valley.save')) return;
     const timestamp = '2026-09-04T20:30:00.000Z';
     localStorage.setItem(
       'unicorn-valley.save',
@@ -322,4 +323,87 @@ test('Coral’s three-shell story unlocks Adventure beachcombing and keeps the c
   for (const id of [...shells.map(({ id }) => id), SHELL_STORY_CARD_ITEM_ID]) {
     expect(saved.inventory.itemQuantities[id]).toBe(1);
   }
+});
+
+test('Coral pays only for four different observations on a fresh Adventure page', async ({
+  page,
+}) => {
+  await seedActivityPrerequisites(page);
+  await openDiagnostics(page);
+  const room = 'CoralBeachcombingActivityScene';
+  const balance = async () =>
+    (await readSave(page)).inventory.itemQuantities['item:rainbow-run-sparkle'] ?? 0;
+  await startScene(page, room);
+  for (const key of ['1', '2', '2', '3']) await page.keyboard.press(key);
+  expect(await balance()).toBe(0);
+  await page.keyboard.press('4');
+  await waitForNamedObject(page, room, 'coral-page-receipt');
+  await page.keyboard.press('5');
+  expect(await balance()).toBe(2);
+  await clickNamedObject(page, room, 'coral-next-page');
+  await waitForNamedObject(page, room, 'wp14-beachcombing-trail:tidepool-star');
+  expect(await balance()).toBe(2);
+  for (const key of ['5', '2', '1', '4', '4']) await page.keyboard.press(key);
+  await waitForNamedObject(page, room, 'coral-page-receipt');
+  expect(await balance()).toBe(4);
+  expect((await readSave(page)).activities.miniGameRecords['minigame:coral-beachcombing']).toBe(2);
+});
+
+test('Coral practice pages never change the Adventure notebook or wallet', async ({ page }) => {
+  await seedActivityPrerequisites(page, 6);
+  await openDiagnostics(page);
+  const room = 'CoralBeachcombingActivityScene';
+  await startScene(page, room, {
+    miniGameSession: {
+      gameId: 'coral-beachcombing',
+      source: 'just-games',
+      sideEffectPolicy: 'sandbox',
+      returnTarget: { sceneKey: 'JustGamesScene', mode: 'start' },
+    },
+  });
+  const before = await readSave(page);
+  for (const key of ['1', '2', '3', '4']) await page.keyboard.press(key);
+  await waitForNamedObject(page, room, 'wp14-beachcombing-result');
+  const after = await readSave(page);
+  expect(after.inventory).toEqual(before.inventory);
+  expect(after.collections).toEqual(before.collections);
+  expect(after.activities).toEqual(before.activities);
+});
+
+test('Coral retries a failed fourth clue and cannot pay again on reload', async ({ page }) => {
+  const room = 'CoralBeachcombingActivityScene';
+  await seedActivityPrerequisites(page);
+  await openDiagnostics(page);
+  await startScene(page, room);
+  await waitForNamedObject(page, room, 'coral-page-offer');
+  for (const key of ['1', '2', '3']) await page.keyboard.press(key);
+  const before = await readSave(page);
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('unicorn-valley.save.schema.')) {
+        Storage.prototype.setItem = original;
+        throw new DOMException('Full', 'QuotaExceededError');
+      }
+      return original.call(this, key, value);
+    };
+  });
+  await page.keyboard.press('4');
+  await expect
+    .poll(async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find((scene) => scene.key === room)
+        ?.objects.some((o) => o.text?.includes('Could not save this page')),
+    )
+    .toBe(true);
+  expect(await readSave(page)).toEqual(before);
+  await page.keyboard.press('4');
+  await waitForNamedObject(page, room, 'coral-page-receipt');
+  const saved = await readSave(page);
+  expect(saved.inventory.itemQuantities['item:rainbow-run-sparkle']).toBe(2);
+  await page.reload();
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await startScene(page, room);
+  await waitForNamedObject(page, room, 'wp14-beachcombing-trail:tidepool-star');
+  expect((await readSave(page)).inventory).toEqual(saved.inventory);
 });

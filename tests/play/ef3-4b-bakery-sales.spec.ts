@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
@@ -7,14 +7,14 @@ import {
   LEMON_SPARKLE_CUPCAKE_ITEM_ID,
 } from '../../src/content/r6VillageContent';
 import {
-  getDiagnosticSnapshot,
+  type BrowserDiagnosticSnapshot,
   startScene,
   waitForNamedObject,
 } from '../support/browserDiagnostics';
 import { movePlayer } from '../support/starlightWorld';
 
 test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
-test('Cinnamon previews a mixed sale, cancels and settles once on touch', async ({ page }) => {
+async function reviewBasket(page: Page) {
   const room = 'VillageInteriorScene';
   const save = createDefaultSave();
   save.profile.name = 'Baker';
@@ -37,17 +37,40 @@ test('Cinnamon previews a mixed sale, cancels and settles once on touch', async 
   await startScene(page, room, { interiorId: 'bakery' });
   await waitForNamedObject(page, room, 'world-player-unicorn');
   await movePlayer(page, room, 750, 545);
+  const bounds = await page.locator('#game-container canvas').boundingBox();
+  if (!bounds) throw new Error('Missing game canvas');
+  const lookup = (name: string) =>
+    page.evaluate(
+      ({ room, name }) => {
+        const api = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__: { snapshot(): BrowserDiagnosticSnapshot };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const state = api.snapshot();
+        const target = state.scenes
+          .find((s) => s.key === room)
+          ?.objects.find((o) => o.name === name && o.visible);
+        if (target)
+          return {
+            x: target.x / state.width,
+            y: target.y / state.height,
+            text: target.text,
+            interactive: target.interactive,
+          };
+      },
+      { room, name },
+    );
   const tap = async (name: string) => {
-    await waitForNamedObject(page, room, name);
-    const state = await getDiagnosticSnapshot(page);
-    const target = state.scenes
-      .find((s) => s.key === room)
-      ?.objects.find((o) => o.name === name && o.visible && o.interactive);
-    const bounds = await page.locator('#game-container canvas').boundingBox();
-    if (!target || !bounds) throw new Error('Missing touch target ' + name);
+    let target = await lookup(name);
+    if (!target?.interactive) {
+      await waitForNamedObject(page, room, name);
+      target = await lookup(name);
+    }
+    if (!target?.interactive) throw new Error('Missing touch target ' + name);
     await page.touchscreen.tap(
-      bounds.x + (target.x * bounds.width) / state.width,
-      bounds.y + (target.y * bounds.height) / state.height,
+      bounds.x + target.x * bounds.width,
+      bounds.y + target.y * bounds.height,
     );
   };
   await waitForNamedObject(page, room, 'exploration-tablet-hint');
@@ -58,12 +81,13 @@ test('Cinnamon previews a mixed sale, cancels and settles once on touch', async 
   await tap('bakery-plus-0');
   await tap('bakery-all-5');
   await tap('bakery-review');
-  const label = async (name: string) =>
-    (await getDiagnosticSnapshot(page)).scenes
-      .find((s) => s.key === room)
-      ?.objects.find((o) => o.name === name)?.text;
+  const label = async (name: string) => (await lookup(name))?.text;
   await expect.poll(() => label('bakery-proceeds')).toBe('You get 3 Shimmers');
   expect(await label('bakery-new-balance')).toBe('New balance  ·  9 Shimmers');
+  return { tap, label, bag };
+}
+test('Cinnamon edits and cancels a mixed sale on touch', async ({ page }) => {
+  const { tap, label, bag } = await reviewBasket(page);
   await tap('bakery-edit');
   await expect.poll(() => label('bakery-quantity-5')).toBe('2');
   await tap('bakery-minus-5');
@@ -76,9 +100,9 @@ test('Cinnamon previews a mixed sale, cancels and settles once on touch', async 
     [LEMON_SPARKLE_CUPCAKE_ITEM_ID]: 2,
     [SHIMMER_ITEM_ID]: 6,
   });
-  await tap('bakery-plus-0');
-  await tap('bakery-all-5');
-  await tap('bakery-review');
+});
+test('Cinnamon settles a mixed sale once and preserves it on reload', async ({ page }) => {
+  const { tap, label, bag } = await reviewBasket(page);
   await tap('bakery-confirm');
   await expect.poll(() => label('bakery-wallet')).toBe('You have 9 Shimmers');
   await page.reload();

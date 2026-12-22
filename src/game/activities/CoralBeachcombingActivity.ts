@@ -4,6 +4,9 @@ import {
   CORAL_BEACHCOMBING_FIRST_COMPLETION_MEMORY,
   type BeachcombingTrail,
 } from '../../content/r65RepeatableActivities';
+import { applyShimmerEarnToSave } from '../economy/ShimmerEconomyService';
+import { CORAL_FIRST_PAGE_REWARD } from '../economy/EconomyRewardPolicy';
+import { applyAvailableEconomyRewards } from '../economy/EconomyRewardService';
 import type { SaveService } from '../save/SaveService';
 import {
   getRepeatableActivityProgress,
@@ -11,6 +14,9 @@ import {
   type RepeatableActivityProgress,
   type RepeatableActivityResult,
 } from './RepeatableActivityProgress';
+
+export const REPEAT_PAGE_REWARD = 2;
+export const FIRST_PAGE_REWARD = CORAL_FIRST_PAGE_REWARD.amount;
 
 const CONFIG = {
   activityId: CORAL_BEACHCOMBING_ACTIVITY_ID,
@@ -22,12 +28,15 @@ export function getCoralBeachcombingProgress(saveService: SaveService): Repeatab
   return getRepeatableActivityProgress(saveService, CONFIG);
 }
 
-export function getNextBeachcombingTrail(saveService: SaveService): BeachcombingTrail {
+export function getNextBeachcombingTrail(
+  saveService: SaveService,
+  previous?: BeachcombingTrail,
+): BeachcombingTrail {
   const save = saveService.load() ?? saveService.createNewGame();
   const undiscovered = BEACHCOMBING_OUTCOMES.find(
     ({ discoveryId }) => !save.collections.discoveryIds.includes(discoveryId),
   );
-  return undiscovered?.trail ?? 'crab-tracks';
+  return undiscovered?.trail ?? getNextSandboxBeachcombingTrail(previous);
 }
 
 export function getNextSandboxBeachcombingTrail(
@@ -50,5 +59,11 @@ export function recordCoralBeachcombingTrail(
   if (!outcome) {
     throw new Error(`Unknown Coral beachcombing trail: ${trail}`);
   }
-  return recordRepeatableActivityOutcome(saveService, CONFIG, outcome.discoveryId);
+  // Commit the notebook and its payment together. The milestone receipt prevents
+  // the world reward listener from paying the first page a second time.
+  return recordRepeatableActivityOutcome(saveService, CONFIG, outcome.discoveryId, (save, first) =>
+    first
+      ? applyAvailableEconomyRewards(save, [CORAL_FIRST_PAGE_REWARD]).save
+      : applyShimmerEarnToSave(save, REPEAT_PAGE_REWARD),
+  );
 }
