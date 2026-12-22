@@ -17,11 +17,13 @@ test_impact_scope: Mixed sale persistence, repeat rewards, progression, Arcade i
 
 ## Balance finding
 
-Coral gives a player with an empty purse a way to play two Arcade rounds after the shell quest. A fast player can also earn the cost of premium cart paint and trim in seven pages. The former four-tap shortcut has been removed. The count rises from four to eight targets across ten shuffled scenes. Visiting landmarks fills a separate checklist. The collection stops growing after three distinct discoveries, but completing another page is still paid. The cart shop still checks Champion status.
+Coral gives a player with an empty purse a way to play two Arcade rounds after the shell quest. A fast player can also earn the cost of premium cart paint and trim in seven pages. The former four-tap shortcut has been removed. The count rises from four to eight targets across ten illustrated scenes with shuffled clues. Visiting landmarks fills a separate checklist. The collection stops growing after three distinct discoveries, but completing another page is still paid. The cart shop still checks Champion status.
 
 Keep the trial at 2 Shimmers for playtesting. Before release, check the new hunt with a player who has to search for each target. Do not change unrelated prices to compensate.
 
 ## Measured time to net 2, 5 and 14 Shimmers
+
+Coral’s measurements below predate the illustrated panoramas. They describe the earlier input speed and exclude image loading and visual search.
 
 The three numbers on each line are elapsed seconds to reach those thresholds, including every completed round needed to cross them. Each profile started with the activity unlocked. The first profile had no prior activity award. The returning profile had claimed it. Baking began with the required 1 Shimmer, excluded from net earnings. Racing and beachcombing began at zero.
 

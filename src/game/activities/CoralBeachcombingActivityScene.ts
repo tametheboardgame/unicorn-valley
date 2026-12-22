@@ -8,9 +8,10 @@ import {
   makePicture,
   paintPicture,
   PICTURES,
-  COLS,
-  ROWS,
-  CELL,
+  WIDTH,
+  HEIGHT,
+  BOARD_HEIGHT,
+  hitSize,
   type Picture,
 } from './CoralPictureHunt';
 import Phaser from 'phaser';
@@ -56,6 +57,9 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
   private picture: Picture | null = null;
   private level = 0;
   private focus = -1;
+  private art: HTMLImageElement | null = null;
+  private phoneBoard: HTMLCanvasElement | null = null;
+  private phoneList: HTMLCanvasElement | null = null;
   private targetLine: Phaser.GameObjects.Text | null = null;
   private observed = new Set<number>();
   private body: Phaser.GameObjects.Container | null = null;
@@ -107,18 +111,32 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
         return;
       }
       if (event.key === 'Enter' || event.key === ' ') {
-        this.inspect(this.focus);
+        if (this.focus >= 0) {
+          const x = this.focus % WIDTH,
+            y = Math.floor(this.focus / WIDTH);
+          this.inspect(
+            this.picture.targets.findIndex(
+              (item) =>
+                Math.abs(item.x - x) <= hitSize(item.size) / 2 &&
+                Math.abs(item.y - y) <= hitSize(item.size) / 2,
+            ),
+          );
+        }
         return;
       }
-      const steps: Record<string, number> = {
-        ArrowRight: 1,
-        ArrowLeft: -1,
-        ArrowDown: COLS,
-        ArrowUp: -COLS,
+      const steps: Record<string, [number, number]> = {
+        ArrowRight: [36, 0],
+        ArrowLeft: [-36, 0],
+        ArrowDown: [0, 36],
+        ArrowUp: [0, -36],
       };
       if (!Object.hasOwn(steps, event.key)) return;
+      const [dx, dy] = steps[event.key];
+      const x = this.focus < 0 ? WIDTH / 2 : this.focus % WIDTH,
+        y = this.focus < 0 ? HEIGHT / 2 : Math.floor(this.focus / WIDTH);
       this.focus =
-        this.focus < 0 ? 0 : (this.focus + steps[event.key] + COLS * ROWS) % (COLS * ROWS);
+        Math.max(0, Math.min(WIDTH - 1, x + dx)) +
+        WIDTH * Math.max(0, Math.min(HEIGHT - 1, y + dy));
       this.repaint();
     };
     this.input.keyboard?.on('keydown', chooseSpot);
@@ -129,13 +147,11 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       this.portraitCompanion = null;
       this.body?.destroy(true);
       this.body = null;
-      if (this.textures.exists(ART)) {
-        const canvas = (this.textures.get(ART) as Phaser.Textures.CanvasTexture).canvas;
-        canvas.remove();
-        canvas.removeAttribute('style');
-        this.textures.remove(ART);
-      }
+      if (this.textures.exists(ART)) this.textures.remove(ART);
       this.picture = null;
+      this.art = null;
+      this.phoneBoard = null;
+      this.phoneList = null;
       this.targetLine = null;
       this.noteText = null;
     });
@@ -229,7 +245,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
         ).setName('coral-visit:' + LANDMARKS[i][0]);
       });
     } else {
-      this.caption(640, 299, '🦀    🏖️    🐠    🐚    🪁', 64);
+      this.caption(640, 299, 'Can you spot every little detail?', 34);
       this.caption(640, 390, 'Ten scenes, from a quiet morning to a midnight festival.', 24);
     }
     drawEnamel(panel, 640, 504, 1000, 110, 'panel', 54);
@@ -269,96 +285,159 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
   private startHunt(): void {
     if (this.picture) return;
     this.focus = -1;
+    this.art = null;
+    this.phoneBoard = null;
+    this.phoneList = null;
     this.observed.clear();
-    this.picture = makePicture(this.level);
+    const picture = makePicture(this.level);
+    this.picture = picture;
     this.body?.destroy(true);
     this.body = this.add.container(0, 0).setDepth(10);
-    const frame = this.add.graphics();
-    this.body.add(frame);
-    drawEnamel(frame, 640, 332, 1140, 420, 'pearl', 42);
-    const texture = this.textures.exists(ART)
-      ? (this.textures.get(ART) as Phaser.Textures.CanvasTexture)
-      : this.textures.createCanvas(ART, COLS * CELL, ROWS * CELL);
-    if (!texture) throw Error('Could not create Coral’s picture');
-    this.body.add(this.add.image(640, 332, ART));
-    drawEnamel(frame, 640, 581, 860, 64, 'panel', 32);
-    this.targetLine = this.caption(640, 581, '', 31, ENAMEL_INK);
-    this.createButton(182, 654, 218, '← Notebook', () => this.openBook(), 'coral-book');
-    this.noteText = this.caption(
-      736,
-      654,
-      'Tap each hidden object or use the arrows and Enter.',
-      21,
-    );
-    const title = `${this.level + 1} / ${PICTURES.length}   ${PICTURES[this.level]}`;
-    drawEnamel(frame, 640, 110, 504, 42, 'gold', 21);
-    this.caption(640, 109, title, 21).setName('coral-level');
     this.portraitCompanion?.setCards([]);
+    this.portraitCompanion?.setHeader('Opening the picture…', '');
     this.portraitCompanion?.setActionGroups([
       {
         id: 'game',
         actions: [{ id: 'book', label: 'Back to notebook', onPress: () => this.openBook() }],
       },
     ]);
-    const strip = document.createElement('div');
-    strip.style.cssText =
-      'overflow-x:auto;border-radius:20px;max-width:100%;touch-action:pan-x pan-y';
-    const zoom = document.createElement('div');
-    zoom.style.cssText = 'position:relative;width:840px;height:300px';
-    strip.append(zoom);
-    this.portraitCompanion?.appendCardContent(strip);
+    this.createButton(163, 663, 218, '← Notebook', () => this.openBook(), 'coral-book');
+    const loading = this.caption(640, 328, 'Opening the picture…', 29);
+    const image = new Image();
+    image.src = picture.src;
+    void image.decode().then(
+      () => {
+        if (this.picture !== picture) return;
+        loading.destroy();
+        this.art = image;
+        this.drawHunt(picture);
+      },
+      () => {
+        if (this.picture !== picture) return;
+        loading.setText('Could not load the picture. Return to the notebook and try again.');
+        this.portraitCompanion?.setHeader(
+          'Picture unavailable',
+          'Return to the notebook and try again.',
+        );
+      },
+    );
+  }
+
+  private drawHunt(picture: Picture): void {
+    if (!this.body) return;
+    const frame = this.add.graphics();
+    this.body.add(frame);
+    drawEnamel(frame, 640, 319, 1236, 422, 'pearl', 36);
+    drawEnamel(frame, 640, 571, 1146, 94, 'panel', 43);
+    const texture = this.textures.exists(ART)
+      ? (this.textures.get(ART) as Phaser.Textures.CanvasTexture)
+      : this.textures.createCanvas(ART, WIDTH, BOARD_HEIGHT);
+    if (!texture) throw Error('Could not create Coral’s picture');
+    const scale = 1216 / WIDTH;
+    this.body.add(this.add.image(32, 117, ART).setOrigin(0).setScale(scale));
+    this.caption(151, 571, 'Find', 26, ENAMEL_INK);
+    this.targetLine = this.caption(1129, 571, '', 27, ENAMEL_INK);
+    this.noteText = this.caption(
+      755,
+      663,
+      'Find these details in the picture. Tap or use arrows and Enter.',
+      21,
+    );
+    const title = `${this.level + 1} / ${PICTURES.length}   ${PICTURES[this.level]}`;
+    drawEnamel(frame, 640, 102, 510, 40, 'gold', 20);
+    this.caption(640, 101, title, 21).setName('coral-level');
+    const field = this.add
+      .zone(32, 117, 1216, HEIGHT * scale)
+      .setOrigin(0)
+      .setInteractive({ useHandCursor: true });
+    field.on('pointerdown', () => this.inspect(-1));
+    this.body.add(field);
+    let zoom: HTMLDivElement | undefined;
     if (this.portraitCompanion) {
-      texture.canvas.style.cssText = 'width:100%;height:100%;display:block';
-      zoom.append(texture.canvas);
+      const strip = document.createElement('div');
+      strip.style.cssText =
+        'overflow-x:auto;border-radius:18px;max-width:100%;touch-action:pan-x pan-y';
+      zoom = document.createElement('div');
+      zoom.style.cssText = 'position:relative;width:1075px;height:357px';
+      strip.append(zoom);
+      this.phoneList = document.createElement('canvas');
+      this.phoneList.style.cssText =
+        'display:block;width:100%;background:#48305e;border-radius:22px';
+      this.phoneList.width = picture.targets.length * 134;
+      this.phoneList.height = BOARD_HEIGHT - HEIGHT;
+      this.phoneBoard = document.createElement('canvas');
+      this.phoneBoard.width = WIDTH;
+      this.phoneBoard.height = HEIGHT;
+      this.phoneBoard.style.cssText =
+        'width:100%;height:100%;max-width:none;margin:0;display:block;pointer-events:none';
+      zoom.append(this.phoneBoard);
+      this.portraitCompanion.appendCardContent(this.phoneList);
+      this.portraitCompanion.appendCardContent(strip);
     }
-    for (let cell = 0; cell < COLS * ROWS; cell++) {
-      const item = this.picture.items.find((o) => o.cell === cell);
-      const x = cell % COLS,
-        y = Math.floor(cell / COLS);
+    // Install decoys first so the correct find takes precedence near a shared edge.
+    picture.items.forEach((_, offset) => {
+      const index = picture.items.length - 1 - offset;
+      const { x, y, size, label } = picture.items[index];
+      const hit = hitSize(size);
       const name =
-        item && item.target >= 0
-          ? 'wp14-beachcombing-spot:' + (item.target + 1)
-          : 'coral-cell:' + cell;
+        index < picture.targets.length
+          ? 'wp14-beachcombing-spot:' + (index + 1)
+          : 'coral-cell:' + index;
       const zone = this.add
-        .zone(120 + CELL * x, 172 + CELL * y, CELL, CELL)
+        .zone(32 + x * scale, 117 + y * scale, hit * scale, hit * scale)
         .setInteractive({ useHandCursor: true })
         .setName(name);
-      zone.on('pointerdown', () => this.inspect(cell));
-      this.body.add(zone);
-      if (this.portraitCompanion && item) {
+      zone.on('pointerdown', () => this.inspect(index));
+      this.body?.add(zone);
+      if (zoom) {
         const button = document.createElement('button');
-        button.style.cssText = `position:absolute;background:transparent;border:0;width:60px;height:60px;left:${x * 60}px;top:${y * 60}px`;
-        button.setAttribute('aria-label', item.icon);
-        button.dataset.mobileModalAction = 'cell-' + cell;
-        button.onclick = () => this.inspect(cell);
+        button.style.cssText = `position:absolute;background:transparent;border:0;width:${hit * 0.7}px;height:${hit * 0.7}px;left:${(x - hit / 2) * 0.7}px;top:${(y - hit / 2) * 0.7}px`;
+        button.setAttribute('aria-label', label);
+        button.onclick = () => this.inspect(index);
         zoom.append(button);
       }
-    }
+    });
     this.repaint();
   }
 
   private openBook(): void {
+    this.art = null;
+    this.phoneBoard = null;
+    this.phoneList = null;
     this.picture = null;
     this.renderRun();
   }
 
   private repaint(): void {
-    if (!this.picture) return;
+    if (!this.picture || !this.art) return;
     const texture = this.textures.get(ART) as Phaser.Textures.CanvasTexture;
-    paintPicture(texture.context, this.picture, this.observed, this.focus);
+    paintPicture(texture.context, this.art, this.picture, this.observed, this.focus);
     texture.refresh();
-    const list = this.picture.targets
-      .map((icon, i) => (this.observed.has(i) ? '✓' : icon))
-      .join('  ');
-    const prompt = `Find   ${list}    ${this.observed.size}/${this.picture.targets.length}`;
-    this.targetLine?.setText(prompt).setName('coral-targets');
-    this.portraitCompanion?.setHeader(prompt, 'Swipe across the picture and tap each find.');
+    const count = `${this.observed.size}/${this.picture.targets.length}`;
+    this.targetLine?.setText(count).setName('coral-targets');
+    if (this.phoneBoard && this.phoneList) {
+      this.phoneBoard.getContext('2d')?.drawImage(texture.canvas, 0, 0);
+      this.phoneList
+        .getContext('2d')
+        ?.drawImage(texture.canvas, (this.phoneList.width - WIDTH) / 2, -HEIGHT);
+      this.phoneList.setAttribute(
+        'aria-label',
+        this.picture.targets
+          .filter((_, index) => !this.observed.has(index))
+          .map((item) => item.label)
+          .join(', '),
+      );
+      this.portraitCompanion?.setHeader(
+        'Find the details   ' + count,
+        'Swipe across the picture and tap each find.',
+      );
+    }
   }
 
-  private inspect(cell: number): void {
+  private inspect(index: number): void {
     const picture = this.picture;
-    if (!picture || this.finished || cell < 0) return;
-    const index = picture.items.find((o) => o.cell === cell)?.target ?? -1;
+    if (!picture || this.finished || !this.art) return;
+    if (index >= picture.targets.length) index = -1;
     if (index < 0 || this.observed.has(index)) {
       this.noteText?.setText(
         index < 0 ? 'Keep looking! Match the pictures on the list.' : 'You already found that one!',
@@ -408,7 +487,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     this.body?.add(panel);
     drawEnamel(panel, 640, 358, 856, 462, 'pearl', 86);
     drawEnamel(panel, 640, 194, 124, 124, 'gold', 62);
-    this.caption(640, 194, outcome.icon, 74);
+    this.caption(640, 194, '✦', 74);
     for (const x of [502, 778]) this.caption(x, 200, '✦', 46, '#995aac');
     this.caption(640, 292, headline, 34).setName('wp14-beachcombing-result');
     const summaryText = sandbox

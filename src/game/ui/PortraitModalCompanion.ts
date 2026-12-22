@@ -108,6 +108,7 @@ export class PortraitModalCompanion {
   }
 
   public appendCardContent(element: HTMLElement): void {
+    this.cards.hidden = false;
     this.cards.append(element);
   }
 

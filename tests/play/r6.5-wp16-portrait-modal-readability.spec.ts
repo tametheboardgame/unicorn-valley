@@ -180,8 +180,19 @@ test('portrait phone can read and complete Coral beachcombing through large comp
 
   const root = page.locator('[data-mobile-modal-companion="coral-beachcombing"]');
   await root.locator('[data-mobile-modal-action="play"]').tap();
-  const list = await root.locator('.mobile-modal-heading').innerText();
-  const targets = list.replace('Find', '').replace('0/4', '').trim().split(/\s+/);
+  const clues = root.locator('canvas[aria-label]');
+  const list = await clues.getAttribute('aria-label');
+  // The full panorama must span its scrollable tap layer, even on a narrow viewport.
+  const aligned = await root.locator('canvas:not([aria-label])').evaluate((canvas) => {
+    const layer = canvas.parentElement!;
+    return (
+      canvas.clientWidth === layer.clientWidth &&
+      canvas.clientHeight === layer.clientHeight &&
+      layer.clientWidth > layer.parentElement!.clientWidth
+    );
+  });
+  expect(aligned).toBe(true);
+  const targets = list!.split(', ');
   expect(targets).toHaveLength(4);
   for (const target of targets) {
     await root.getByRole('button', { name: target, exact: true }).tap();
