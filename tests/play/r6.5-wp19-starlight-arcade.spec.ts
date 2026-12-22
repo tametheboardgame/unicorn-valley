@@ -1,4 +1,3 @@
-import { arcadeCanvas } from '../support/arcadeCanvas';
 import { expect, type Page, test } from '@playwright/test';
 import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
 import { getDailyArcadePrizes } from '../../src/content/starlightArcadePrizes';
@@ -15,8 +14,8 @@ import {
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_STAIRS,
-  STARLIGHT_GOLF_HOLES,
   STARLIGHT_ARCADE_VENDING,
+  STARLIGHT_GOLF_HOLES,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINET,
   STARLIGHT_REELS_CABINETS,
@@ -26,8 +25,10 @@ import {
   STARLIGHT_BEACH_LOCATION_ID,
   STARLIGHT_BEACH_MAP,
 } from '../../src/game/world/StarlightBeachMap';
+import { arcadeCanvas } from '../support/arcadeCanvas';
 import {
   clickNamedObject,
+  type DiagnosticSceneSnapshot,
   getDiagnosticSnapshot,
   waitForNamedObject,
   waitForReadySceneSnapshot,
@@ -39,23 +40,13 @@ test.describe('Starlight Arcade touch play', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
   async function visibleObject(page: Page, scene: string, name: string) {
-    const object = await page.waitForFunction(
-      ({ key, name }) => {
-        const api = (
-          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        return api
-          ?.snapshot()
-          .scenes.find((scene) => scene.key === key)
-          ?.objects.find((object) => object.name === name && object.visible);
-      },
-      { key: scene, name },
-    );
-    const result = await object.jsonValue();
-    await object.dispose();
-    return result as
-      | (typeof result & { x: number; y: number; displayWidth: number; text?: string })
-      | undefined;
+    // The puck keeps moving between browser calls. Read a live frame by value
+    // instead of creating, serialising and disposing a handle for every key.
+    const read = (frame: DiagnosticSceneSnapshot) =>
+      frame.objects.find((object) => object.name === name && object.visible);
+    const frame = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === scene);
+    const current = frame && read(frame);
+    return current ?? read(await waitForReadySceneSnapshot(page, scene, name));
   }
 
   async function enterArcadeFromBeach(page: Page, portrait = false): Promise<void> {
@@ -456,16 +447,19 @@ test.describe('Starlight Arcade touch play', () => {
     });
     const readSave = () =>
       page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    await page.clock.install();
     await page.goto('/?diagnostics=1');
     await enterArcadeFromBeach(page);
     await movePlayer(page, arcade, 1620, 1155);
+    const canvas = page.locator('#game-container canvas');
+    const canvasSize = () => canvas.evaluate((el: HTMLCanvasElement) => [el.width, el.height]);
+    const roomSize = await canvasSize();
     await tapArcadePoint(page, PIER_PUCK_CABINET.display);
     expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe(
       'Start · 1 Shimmer',
     );
     const before = await readSave();
     expect(before.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(1);
-    const canvas = page.locator('#game-container canvas');
     const bounds = await canvas.boundingBox();
     if (!bounds) throw new Error('Missing Pier Puck canvas');
     expect(bounds.width).toBeCloseTo(1024, 0);
@@ -495,17 +489,23 @@ test.describe('Starlight Arcade touch play', () => {
       if (!target) throw new Error(`Missing ${name}`);
       await tap(target.x, target.y);
     };
-    // The tap changes the label immediately. Wait for the first serve from the game loop.
-    // The game and the browser need to advance together during each key press.
+    // Step the real input handlers during the first serve. A slow runner must
+    // not turn a single key press into a long hold or finish before the drag.
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+    // Let Phaser settle after pauseAt's clock jump before starting the paid match.
+    await page.clock.runFor(12 * 16);
     await button('action');
+    // The tap changes the button immediately. Only the game loop paints the serve.
     await expect
-      .poll(async () => (await visibleObject(page, game, 'pier-puck-action-label'))?.text)
-      .toBe('Pause');
-    await expect
-      .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text, {
-        intervals: [16, 32],
-      })
+      .poll(
+        async () => {
+          await page.clock.runFor(32);
+          return (await visibleObject(page, game, 'pier-puck-serve'))?.text;
+        },
+        { intervals: [16, 32] },
+      )
       .toBe('Puck incoming!');
+    expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe('Pause');
     const paid = await readSave();
     expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBeUndefined();
     expect(paid.activities.starlightArcade.rounds['pier-puck']).toEqual({ id: 1, settled: false });
@@ -519,57 +519,56 @@ test.describe('Starlight Arcade touch play', () => {
       const before = (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? 0;
       await page.keyboard.down(key);
       try {
-        await expect
-          .poll(
-            async () => {
-              const position =
-                (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
-              return (position - before) * direction;
-            },
-            { message: `Mallet movement for ${key}`, intervals: [16, 32] },
-          )
-          .toBeGreaterThan(10);
+        await page.clock.runFor(64);
+        const position = (await visibleObject(page, game, 'pier-puck-player'))?.[axis] ?? before;
+        expect((position - before) * direction, `Mallet movement for ${key}`).toBeGreaterThan(10);
       } finally {
         await page.keyboard.up(key);
       }
     }
 
+    await page.clock.runFor(32);
     const touch = await page.context().newCDPSession(page);
     try {
       await touch.send('Input.dispatchTouchEvent', {
         type: 'touchStart',
         touchPoints: [onTable(360, 338)],
       });
-      // Let the game process the final key release and the initial touch before dragging.
-      await expect
-        .poll(
-          async () => {
-            const mallet = await visibleObject(page, game, 'pier-puck-player');
-            if (!mallet) return Infinity;
-            const x = ((mallet.x - surface.boundsX) * 720) / surface.boundsWidth;
-            const y = 203 + ((mallet.y - surface.boundsY) * 203) / surface.boundsHeight;
-            return Math.hypot(x - 360, y - 338);
-          },
-          { intervals: [16, 32] },
-        )
-        .toBeLessThan(8);
+      await page.clock.runFor(160);
+      const mallet = await visibleObject(page, game, 'pier-puck-player');
+      if (!mallet) throw new Error('Missing Pier Puck mallet');
+      const x = ((mallet.x - surface.boundsX) * 720) / surface.boundsWidth;
+      const y = 203 + ((mallet.y - surface.boundsY) * 203) / surface.boundsHeight;
+      expect(Math.hypot(x - 360, y - 338)).toBeLessThan(8);
       await touch.send('Input.dispatchTouchEvent', {
         type: 'touchMove',
         touchPoints: [onTable(570, 238)],
       });
-      await expect
-        .poll(async () => (await visibleObject(page, game, 'pier-puck-player'))?.x)
-        .toBeGreaterThan(surface.boundsX + (surface.boundsWidth * 520) / 720);
+      await page.clock.runFor(400);
+      expect((await visibleObject(page, game, 'pier-puck-player'))?.x).toBeGreaterThan(
+        surface.boundsX + (surface.boundsWidth * 520) / 720,
+      );
     } finally {
       await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await touch.detach();
     }
     await button('action');
+    await page.clock.runFor(32);
+    await page.clock.resume();
     await expect
       .poll(async () => (await visibleObject(page, game, 'pier-puck-serve'))?.text)
       .toBe('Paused');
     await button('back');
     await waitForNamedObject(page, arcade, 'world-player-unicorn');
+    // The player is retained while the Arcade is paused. Wait for the room
+    // canvas and the cabinet prompt to return before sending a single tap.
+    await expect.poll(canvasSize).toEqual(roomSize);
+    await expect
+      .poll(async () => {
+        const room = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === arcade);
+        return room?.objects.find((o) => o.name === 'exploration-tablet-hint' && o.visible)?.text;
+      })
+      .toBe(PIER_PUCK_CABINET.title);
     await tapArcadePoint(page, PIER_PUCK_CABINET.display);
     expect((await visibleObject(page, game, 'pier-puck-action-label'))?.text).toBe('Resume round');
     await button('action');

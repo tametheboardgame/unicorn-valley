@@ -72,33 +72,28 @@ test('Sunrise Sprint finish controls remain clickable after the result panel app
   await page.goto('/?scene=race&diagnostics=1');
   await waitForScene(page, 'RaceScene');
 
-  await page.waitForFunction(
-    () => {
-      const diagnosticWindow = window as typeof window & {
-        __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
-      };
-      return diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__
-        ?.snapshot()
-        .scenes.find((scene) => scene.key === 'RaceScene')?.state.raceStarted;
-    },
-    undefined,
-    { timeout: 30_000 },
-  );
+  // Observe the race flags directly. Serialising the whole track every frame
+  // competes with the physics updates needed to reach the finish.
+  const waitForRace = (flag: 'raceStarted' | 'raceFinished', timeout: number) =>
+    page.waitForFunction(
+      (key) => {
+        const api = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: {
+              sceneState(scene: string): DiagnosticSceneSnapshot['state'] | null;
+            };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api?.sceneState('RaceScene')?.[key] === true;
+      },
+      flag,
+      { polling: 100, timeout },
+    );
 
+  await waitForRace('raceStarted', 30_000);
   await page.keyboard.down('d');
   try {
-    await page.waitForFunction(
-      () => {
-        const diagnosticWindow = window as typeof window & {
-          __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
-        };
-        return diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__
-          ?.snapshot()
-          .scenes.find((scene) => scene.key === 'RaceScene')?.state.raceFinished;
-      },
-      undefined,
-      { timeout: 35_000 },
-    );
+    await waitForRace('raceFinished', 35_000);
   } finally {
     await page.keyboard.up('d');
   }

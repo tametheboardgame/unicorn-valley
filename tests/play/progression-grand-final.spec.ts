@@ -167,10 +167,13 @@ test('Maple cannot push the player through the Victory Café wall', async ({ pag
   await movePlayer(page, venue, maple.x, maple.y - 24);
   await expect
     .poll(async () => {
-      const player = (await objects()).find(({ name }) => name === 'world-player-unicorn');
-      if (!player) return null;
+      // Maple patrols the café frontage. Compare both positions from the same frame.
+      const frame = await objects();
+      const player = frame.find(({ name }) => name === 'world-player-unicorn');
+      const visitor = frame.find(({ name }) => name === 'grand-final-visitor:maple');
+      if (!player || !visitor) return null;
       return {
-        separated: Math.hypot(player.x - maple.x, player.y - maple.y) > 63,
+        separated: Math.hypot(player.x - visitor.x, player.y - visitor.y) > 63,
         outside: player.y > front,
       };
     })

@@ -1,7 +1,7 @@
 ---
 id: EF3.1A
 title: Starlight Arcade audit and Pier Puck preview
-status: approved
+status: complete
 autonomy: amber
 depends_on: [EF2.8]
 parallel_safe: true
