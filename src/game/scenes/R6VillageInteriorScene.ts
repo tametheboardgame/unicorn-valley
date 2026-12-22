@@ -20,7 +20,7 @@ import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeS
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { DiscoveryService } from '../discovery/DiscoveryService';
 import { StoryHouseService } from '../discovery/StoryHouseService';
-import { bakeryOffers, type BakeryOffer } from '../economy/BakeryResale';
+import { bakeryOffers, type BakeryOffers, type BakeryQuote } from '../economy/BakeryResale';
 import { BakeryService } from '../economy/BakeryService';
 import { ShopPurchaseTapGuard } from '../economy/ShopPurchaseTapGuard';
 import { ShopService } from '../economy/ShopService';
@@ -2216,6 +2216,7 @@ export class VillageInteriorScene extends Phaser.Scene {
   private openBakeryCounter(
     section: BakerySectionId | 'sell' = this.bakerySection,
     message = '',
+    basket?: { offers: BakeryOffers; amounts: number[] },
   ): void {
     if (section !== 'sell') this.bakerySection = section;
     this.bakeryShopFeedback = message;
@@ -2242,14 +2243,15 @@ export class VillageInteriorScene extends Phaser.Scene {
         GAME_WIDTH / 2,
         158,
         section === 'sell'
-          ? 'Cinnamon buys spare bread for ' +
-              formatShimmers(1) +
-              ' each. Choose what to sell from your Bag.'
+          ? message ||
+              'Use + or All to choose treats. Each earns ' +
+                formatShimmers(1) +
+                '. Quest and Arcade items stay safe.'
           : 'Fresh batches arrive every morning.',
         {
           color: '#806985',
           fontFamily: UI_FONT,
-          fontSize: '12px',
+          fontSize: section === 'sell' ? '17px' : '12px',
           fontStyle: 'bold',
         },
       )
@@ -2290,7 +2292,11 @@ export class VillageInteriorScene extends Phaser.Scene {
       this.overlay?.add([surface, hit, label]);
     });
 
-    if (section === 'sell') this.drawBreadOffers();
+    if (section === 'sell') {
+      const offers = basket?.offers ?? bakeryOffers(getBrowserSaveService());
+      this.drawSaleBasket(offers, basket?.amounts ?? offers?.items.map(() => 0) ?? []);
+      if (offers) return;
+    }
     visibleStock.forEach((item, index) => {
       const column = index % 3;
       const row = Math.floor(index / 3);
@@ -2410,8 +2416,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     this.overlay?.add(label);
   }
 
-  private drawBreadOffers(): void {
-    const offers = bakeryOffers(getBrowserSaveService());
+  private drawSaleBasket(offers: BakeryOffers | null, amounts: number[]): void {
     if (!offers) {
       this.saleText(
         640,
@@ -2422,125 +2427,186 @@ export class VillageInteriorScene extends Phaser.Scene {
       );
       return;
     }
-    offers.forEach((offer, index) => {
-      const x = 310 + index * 330;
+    const quote = offers.quote(amounts);
+    offers.items.forEach(({ item, owned, unlockHint }, i) => {
+      const x = i < 4 ? 116 : 648;
+      const y = 290 + (i % 4) * 80;
+      const selected = amounts[i];
       const card = this.add.graphics().setScrollFactor(0);
-      card.fillStyle(0x583655, 0.1).fillRoundedRect(x - 146, 279, 300, 228, 24);
       card
-        .fillStyle(offer.owned ? 0xfffcf5 : 0xf4edef)
-        .lineStyle(3, offer.owned ? 0xd7a4ac : 0xcab9cc)
-        .fillRoundedRect(x - 150, 272, 300, 228, 24)
-        .strokeRoundedRect(x - 150, 272, 300, 228, 24);
-      card.fillStyle(0xfae4c6).fillCircle(x, 320, 33);
+        .fillStyle(selected ? 0xe1f5df : owned ? 0xfffcf5 : 0xf3edef)
+        .lineStyle(2, selected ? 0x67ad92 : owned ? 0xd7a4ac : 0xd8c9d8)
+        .fillRoundedRect(x, y - 35, 516, 70, 17)
+        .strokeRoundedRect(x, y - 35, 516, 70, 17);
+      card.fillStyle(owned ? 0xfae4c6 : 0xe6dbe6).fillCircle(x + 35, y, 25);
       this.overlay?.add(card);
-      this.saleText(x, 320, offer.item.icon ?? '🍞', 36, 'bakery-icon-' + index);
-      this.saleText(x, 373, offer.item.name, 21, 'bakery-bread-' + index);
-      this.saleText(x, 405, offer.owned + ' in your Bag', 17, 'bakery-owned-' + index, '#795976');
-      this.createOverlayButton(
-        x,
-        456,
-        offer.owned ? 'Choose quantity' : 'None in Bag',
-        () => this.reviewBreadSale(offer, 1),
-        offer.owned > 0,
-        230,
-        52,
-        'bakery-choose-' + index,
-      );
-    });
-    this.saleText(640, 549, 'You have ' + formatShimmers(offers[0].balance), 21, 'bakery-wallet');
-    if (!offers.some((o) => o.owned))
+      this.saleText(x + 35, y, item.icon ?? '🍞', 27, 'bakery-icon-' + i);
+      this.saleText(x + 177, y - 12, item.name, 16, 'bakery-item-' + i);
       this.saleText(
-        640,
-        579,
-        'No spare bread today. Other items stay safe in your Bag.',
-        16,
-        'bakery-empty',
+        x + 177,
+        y + 13,
+        owned ? owned + ' in Bag · ' + (owned - selected) + ' left' : unlockHint || 'None to sell',
+        15,
+        'bakery-owned-' + i,
+        selected ? '#23654f' : '#795976',
       );
+      const change = (amount: number) => {
+        const next = amounts.slice();
+        next[i] = amount;
+        this.openBakeryCounter('sell', '', { offers, amounts: next });
+      };
+      this.createOverlayButton(
+        x + 323,
+        y,
+        '−',
+        () => change(selected - 1),
+        selected > 0,
+        52,
+        50,
+        'bakery-minus-' + i,
+      );
+      this.saleText(x + 378, y, String(selected), 21, 'bakery-quantity-' + i);
+      this.createOverlayButton(
+        x + 432,
+        y,
+        '+',
+        () => change(selected + 1),
+        selected < owned,
+        52,
+        50,
+        'bakery-plus-' + i,
+      );
+      if (owned > 0)
+        this.createOverlayButton(
+          x + 489,
+          y,
+          selected === owned ? 'Undo' : 'All',
+          () => change(selected === owned ? 0 : owned),
+          true,
+          42,
+          50,
+          'bakery-all-' + i,
+        );
+    });
+    this.saleText(640, 600, 'You have ' + formatShimmers(offers.balance), 19, 'bakery-wallet');
+    this.createOverlayButton(
+      271,
+      648,
+      'Back to the bakery',
+      () => this.closeOverlay(),
+      true,
+      268,
+      54,
+      'bakery-exit',
+    );
+    this.createOverlayButton(
+      640,
+      648,
+      'Clear selection',
+      () => this.openBakeryCounter('sell'),
+      !!quote,
+      250,
+      54,
+      'bakery-clear',
+    );
+    this.createOverlayButton(
+      1000,
+      648,
+      quote
+        ? 'Review · ' + formatShimmers(quote.proceeds)
+        : offers.items.some((item) => item.owned)
+          ? 'Choose items above'
+          : 'No spare treats today',
+      () => {
+        if (quote) this.reviewSale(offers, amounts, quote);
+      },
+      !!quote,
+      300,
+      54,
+      'bakery-review',
+    );
   }
 
-  private reviewBreadSale(offer: BakeryOffer, quantity: number): void {
+  private reviewSale(offers: BakeryOffers, amounts: number[], quote: BakeryQuote): void {
     this.openOverlay();
-    const redraw = (next: number) => this.reviewBreadSale(offer, next);
-    this.saleText(640, 125, 'Sell to Cinnamon?', 30, 'bakery-sale-review');
-    this.saleText(640, 204, offer.item.icon ?? '🍞', 48, 'bakery-review-icon');
-    this.saleText(640, 260, offer.item.name, 26, 'bakery-sale-name');
+    this.saleText(640, 119, 'Sell to Cinnamon?', 30, 'bakery-sale-review');
+    this.saleText(640, 156, 'Only the treats below will leave your Bag.', 18, 'bakery-sale-note');
+    const columns = quote.lines.length > 4 ? 2 : 1;
+    const rows = Math.ceil(quote.lines.length / columns);
+    quote.lines.forEach(({ item, owned, quantity }, index) => {
+      const x = columns === 1 ? 640 : index < rows ? 375 : 905;
+      const y = 322 + ((index % rows) - (rows - 1) / 2) * 68;
+      const row = this.add.graphics().setScrollFactor(0);
+      row
+        .fillStyle(0xfffcf5)
+        .lineStyle(2, 0xe2bdad)
+        .fillRoundedRect(x - 254, y - 30, 508, 60, 16)
+        .strokeRoundedRect(x - 254, y - 30, 508, 60, 16);
+      this.overlay?.add(row);
+      this.saleText(x - 216, y, item.icon ?? '🍞', 28, 'bakery-review-icon-' + index);
+      this.saleText(x - 44, y - 11, quantity + ' × ' + item.name, 18, 'bakery-line-' + index);
+      this.saleText(
+        x - 44,
+        y + 13,
+        owned - quantity + ' left in your Bag',
+        15,
+        'bakery-left-' + index,
+      );
+      this.saleText(x + 178, y, formatShimmers(quantity), 17, 'bakery-value-' + index, '#23654f');
+    });
     this.saleText(
       640,
-      300,
-      offer.owned + ' in your Bag  ·  ' + formatShimmers(1) + ' each',
-      19,
-      'bakery-sale-owned',
-    );
-    this.createOverlayButton(
-      490,
-      370,
-      '−',
-      () => redraw(quantity - 1),
-      quantity > 1,
-      84,
-      62,
-      'bakery-minus',
-    );
-    this.saleText(640, 370, String(quantity), 32, 'bakery-quantity');
-    this.createOverlayButton(
-      790,
-      370,
-      '+',
-      () => redraw(quantity + 1),
-      quantity < offer.owned,
-      84,
-      62,
-      'bakery-plus',
-    );
-    this.saleText(
-      640,
-      444,
-      'You get ' + formatShimmers(quantity),
+      491,
+      'You get ' + formatShimmers(quote.proceeds),
       26,
       'bakery-proceeds',
       '#23654f',
     );
     this.saleText(
       640,
-      488,
-      'New balance  ·  ' + formatShimmers(offer.balance + quantity),
-      20,
+      534,
+      'New balance  ·  ' + formatShimmers(quote.after),
+      21,
       'bakery-new-balance',
     );
-    this.saleText(640, 527, offer.owned - quantity + ' left in your Bag', 17, 'bakery-left');
     this.createOverlayButton(
-      475,
-      607,
+      294,
+      612,
       'Cancel',
       () => this.openBakeryCounter('sell'),
       true,
-      260,
+      238,
       62,
       'bakery-cancel',
     );
     this.createOverlayButton(
-      805,
-      607,
-      'Sell for ' + formatShimmers(quantity),
+      984,
+      612,
+      'Edit selection',
+      () => this.openBakeryCounter('sell', '', { offers, amounts }),
+      true,
+      250,
+      62,
+      'bakery-edit',
+    );
+    this.createOverlayButton(
+      640,
+      612,
+      'Sell for ' + formatShimmers(quote.proceeds),
       () => {
-        const result = offer.confirm(quantity);
-        const message =
+        const result = quote.confirm();
+        if (result === 'sold') this.refreshBalance();
+        this.openBakeryCounter(
+          'sell',
           result === 'sold'
-            ? 'Sold ' +
-              quantity +
-              ' × ' +
-              offer.item.name +
-              '. You earned ' +
-              formatShimmers(quantity) +
-              '!'
+            ? 'Thank you! You earned ' + formatShimmers(quote.proceeds) + '!'
             : result === 'failed'
               ? 'Could not save the sale. Please try again.'
-              : 'Your Bag changed. Please choose again.';
-        if (result === 'sold') this.refreshBalance();
-        this.openBakeryCounter('sell', message);
+              : 'Your Bag changed. Please choose again.',
+        );
       },
       true,
-      280,
+      286,
       62,
       'bakery-confirm',
     );

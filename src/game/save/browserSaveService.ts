@@ -59,6 +59,11 @@ function createService(): SaveService {
       if (bakery) {
         save.inventory.itemQuantities['item:honey-oat-loaf'] = 3;
         save.inventory.itemQuantities['item:moonrise-baguette'] = 1;
+        save.inventory.itemQuantities['item:sunbeam-swirl'] = 2;
+        save.inventory.itemQuantities['item:strawberry-star-doughnut'] = 4;
+        save.inventory.itemQuantities['item:lemon-sparkle-cupcake'] = 2;
+        save.inventory.itemQuantities['item:moonflower-cupcake'] = 1;
+        save.inventory.itemQuantities['item:berry-bun'] = 3;
         save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 6;
       }
       if (bakery || earnings || flowers || garden || cove) {
