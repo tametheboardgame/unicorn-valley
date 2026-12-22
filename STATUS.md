@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 ## Current direction: finish the existing game
 
@@ -10,7 +10,9 @@ Last updated: 2026-12-21
 
 ## Current integrated main
 
-- The [Arcade overhaul](docs/work-packages/EF3.1B-ARCADE.md) shipped in #421 at `5577aca0`. [Critter Crossing](docs/work-packages/EF3.2C-CRITTER-CROSSING.md) shipped in #423 at `c4703663`. [Qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50860174987) and [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50867535773) passed. [Main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50867535738) is tracked separately.
+- [Arcade and browser test follow-up #422](https://github.com/tametheboardgame/unicorn-valley/pull/422) merged at `e97fc2e9`. [Qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50893562378) passed after the failed-job retry. [Production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51006763399) passed. [Main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51006763397) is tracked separately.
+
+- The [Arcade overhaul](docs/work-packages/EF3.1B-ARCADE.md) shipped in #421 at `5577aca0`. [Critter Crossing](docs/work-packages/EF3.2C-CRITTER-CROSSING.md) shipped in #423 at `c4703663`. [Qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50860174987) and [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50867535773) passed. [Main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50867535738) passed.
 
 - EF2 ended with #419 at `582d77c4`. [Full main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50641487544) and [deployed smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50641487567) passed. #418 added the Everhorn naming plan at `42530504` with [passing deployment smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50647396497). Player-facing branding remains separate.
 

@@ -1,7 +1,7 @@
 ---
 id: EF3.1B
 title: Starlight Arcade games, Moonbeam Mini Golf and prize counter
-status: approved
+status: complete
 autonomy: amber
 depends_on: [EF3.1A]
 parallel_safe: true
@@ -70,3 +70,9 @@ The shared Phaser scene separates a fresh round from a redraw. Rotation pauses l
 - The release review covered the cumulative diff, documentation and test impact, including the shared loading path, shop interaction lock, resize handling and receipt settlement. The branch includes `42530504` from main. The separate World documentation change in #420 has no files in common with #421.
 - [PR #421](https://github.com/tametheboardgame/unicorn-valley/pull/421) tracks the full browser suite, whole-game smoke, Merge Gate and deployment checks. A successful draft only qualifies the preview.
 - A physical tablet check remains useful for Pier Pulse timing, the cue size, claw grip and portrait maze controls. Headless browser results cannot establish device performance. The next planned package is EF3.2, the wildlife quest.
+
+## Release record · 21 December 2026
+
+[PR #421](https://github.com/tametheboardgame/unicorn-valley/pull/421) passed [full qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50770561471) and merged at `5577aca076131bdfd7a11a35387a8b0abcfa0d50`. [Production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50775864001) passed for the [immutable build](https://9bd1ddb4.unicorn-valley.pages.dev/). The live site passed startup, save, reload, Continue, Pier Puck, Tidepool Billiards and Moonbeam Mini Golf.
+
+[Main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/50775864390) passed after retrying failed jobs on the same commit. The first attempt recorded a 185.4 ms frame baseline against 180 ms, plus timeouts for Maple, vending and Pier Puck. Locally the game could finish before the test tapped Pause. The separate test follow-up reads live controls with fewer browser calls and reuses keypad coordinates only until rotation. The time limits, touch events, checks and game rules are unchanged. Three pairs of repeat tests and all nine cases in the local regression run passed.
