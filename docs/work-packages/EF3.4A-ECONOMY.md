@@ -1,7 +1,7 @@
 ---
 id: EF3.4A
 title: Shimmer earnings, prices and resale review
-status: waiting_human
+status: complete
 autonomy: amber
 depends_on: [EF3.2C]
 parallel_safe: true
@@ -13,7 +13,7 @@ test_impact_scope: Read-only review of earnings and inventory at c4703663. Exist
 
 # EF3.4A · How far does a Shimmer go?
 
-Reviewed 21 December 2026 at [c4703663](https://github.com/tametheboardgame/unicorn-valley/commit/c4703663). Preserve EF2.6 and EF2.7 prices and awards for the first playtest. No selling is live.
+Reviewed 21 December 2026 at [c4703663](https://github.com/tametheboardgame/unicorn-valley/commit/c4703663). Preserve EF2.6 and EF2.7 prices and awards for the first playtest. The bread trial was approved on 22 December. See [EF3.4B](EF3.4B-BAKERY-SALES.md).
 
 ## Playing from an empty purse
 
@@ -34,7 +34,7 @@ Reviewed 21 December 2026 at [c4703663](https://github.com/tametheboardgame/unic
 
 **EF3.4B · Selling.** Start with a Sell tab at Sunbeam Bakery. Offer 1 Shimmer each for Honey Oat Loaf, Moonrise Baguette and Starseed Rolls. All three cost 2, stack, have finite daily stock and carry no temporary effect. Show the available quantity, proposed quantity, proceeds and resulting balance before confirmation. Selling two loaves for 2 after paying 4 loses 2. Do not replenish daily stock on resale.
 
-Only these three IDs qualify initially. Reject unknown items, currencies, tickets, receipts, keys, quest resources, unique rewards, cosmetics, placed furniture, equipped items and active effects. Recheck against the latest save at confirmation. Reject stale quotes, invalid quantities and repeat submissions. Debit the stack and credit the wallet in one save using [ShimmerEconomyService](../../src/game/economy/ShimmerEconomyService.ts). Check that a zero stack disappears and a failed save leaves both values unchanged.
+Only these three IDs qualified for the first trial. The [expanded counter](EF3.4B-BAKERY-SALES.md) explains which additional treats qualify and why. Reject unknown items, currencies, tickets, receipts, keys, quest resources, unique rewards, cosmetics, placed furniture, equipped items and active effects. Recheck against the latest save at confirmation. Reject stale quotes, invalid quantities and repeat submissions. Debit the stack and credit the wallet in one save using [ShimmerEconomyService](../../src/game/economy/ShimmerEconomyService.ts). Check that a zero stack disappears and a failed save leaves both values unchanged.
 
 **EF3.4C · Earning without racing.** Trial a free repeat beachcombing challenge with a 2-Shimmer reward for completing a fresh page. Keep the first-page bonus separate. Require a new completion, never a reopened notebook. Confirm the repeat loop and receipt design before implementation. This gives a player with zero Shimmers a route back to two Arcade games.
 

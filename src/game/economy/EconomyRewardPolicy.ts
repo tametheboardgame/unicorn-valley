@@ -76,6 +76,15 @@ function uniqueDiscoveryCount(save: SaveGame): number {
   return new Set([...save.collections.discoveryIds, ...save.world.uniqueDiscoveryIds]).size;
 }
 
+export const CORAL_FIRST_PAGE_REWARD: EconomyRewardDefinition = {
+  id: 'activity:coral-beachcombing:first-complete',
+  source: 'activity',
+  amount: ECONOMY_BALANCE_BANDS.firstActivityReward,
+  label: "Coral's beachcombing first notebook page",
+  isEarned: (save) =>
+    save.collections.memoryIds.includes(CORAL_BEACHCOMBING_FIRST_COMPLETION_MEMORY),
+};
+
 export const R6_ECONOMY_REWARD_DEFINITIONS: readonly EconomyRewardDefinition[] = [
   ...SUBSTANTIVE_QUEST_REWARDS.map(
     ([questId, label]): EconomyRewardDefinition => ({
@@ -111,14 +120,7 @@ export const R6_ECONOMY_REWARD_DEFINITIONS: readonly EconomyRewardDefinition[] =
     label: "Maple's baking table first cake",
     isEarned: (save) => save.collections.memoryIds.includes(MAPLE_BAKING_FIRST_COMPLETION_MEMORY),
   },
-  {
-    id: 'activity:coral-beachcombing:first-complete',
-    source: 'activity',
-    amount: ECONOMY_BALANCE_BANDS.firstActivityReward,
-    label: "Coral's beachcombing first notebook page",
-    isEarned: (save) =>
-      save.collections.memoryIds.includes(CORAL_BEACHCOMBING_FIRST_COMPLETION_MEMORY),
-  },
+  CORAL_FIRST_PAGE_REWARD,
 ];
 
 export function getEconomyRewardMemoryId(rewardId: string): string {

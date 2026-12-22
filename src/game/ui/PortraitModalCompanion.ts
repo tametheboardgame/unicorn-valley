@@ -107,6 +107,11 @@ export class PortraitModalCompanion {
     }
   }
 
+  public appendCardContent(element: HTMLElement): void {
+    this.cards.hidden = false;
+    this.cards.append(element);
+  }
+
   public setActionGroups(groups: readonly PortraitModalActionGroup[]): void {
     this.actions.replaceChildren();
 

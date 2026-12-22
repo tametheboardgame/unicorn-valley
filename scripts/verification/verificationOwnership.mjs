@@ -77,6 +77,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6.5-wp14-repeatable-activities.spec.ts',
     'tests/play/r6.5-wp18e-bag-map-food.spec.ts',
     'tests/play/r6-wp6.18d1-sunbeam-shops.spec.ts',
+    'tests/play/ef3-4b-bakery-sales.spec.ts',
   ],
   'progression-story': [
     'tests/play/r6.5-wp11-existing-valley-quest-pack.spec.ts',

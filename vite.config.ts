@@ -47,6 +47,14 @@ export default defineConfig({
               test: /src[\\/]game[\\/](?:(?:ui|economy|minigames)[\\/]Moonbeam[^/]+|world[\\/]StarlightArcadeMap)\.ts$/,
               priority: 15,
             },
+            // The world listener loads these together. Coral also settles the
+            // first-page reward during the notebook save.
+            {
+              name: 'economy-rewards',
+              includeDependenciesRecursively: false,
+              test: /src[\\/]game[\\/]economy[\\/]EconomyReward(?:Policy|Service|WorldManager)\.ts$/,
+              priority: 15,
+            },
             // Keep the two tiny purchase helpers together, outside startup.
             {
               name: 'shop-helpers',

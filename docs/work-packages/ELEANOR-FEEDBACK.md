@@ -82,14 +82,16 @@ David and Eleanor dropped Bag decoration when they chose the summoned Bag. Unico
 
 ### EF3.4 · Expanded economy
 
-[EF3.4A review](EF3.4A-ECONOMY.md) records current prices, rewards and proposals awaiting acceptance.
+[EF3.4A review](EF3.4A-ECONOMY.md) records current prices and rewards. [EF3.4B mixed Bakery sales](EF3.4B-BAKERY-SALES.md) extends the accepted bread trial to eight eligible treats in the combined release. [EF3.4C](EF3.4C-CORAL.md) adds automatic beach discoveries and ten shuffled picture hunts for Coral. [EF3.4D](EF3.4D-ACCEPTANCE.md) retains 1 Shimmer per eligible treat and 2 per completed picture after the combined review.
 
-- [ ] Use EF2.6 and EF2.7 as the baseline. Define saleable items, buyback values and additional earning routes. Protect quest items, unique rewards and equipped items.
-- [ ] Show quantity and proceeds before confirming a sale. Check cancellation, repeat input, save recovery and buy/sell loops. Compare time to afford ordinary and premium items for new and returning players.
+- [x] Use EF2.6 and EF2.7 as the baseline. Define saleable items, buyback values and additional earning routes. Protect quest items, unique rewards and equipped items.
+- [x] Show quantity and proceeds before confirming a sale. Check cancellation, repeat input, save recovery and buy/sell loops. Compare time to afford ordinary and premium items for new and returning players.
 
 ## 4. Final Valley review before section qualification
 
 The owner added explicit review requirements on 15 December. Deliver them in the [Valley completion programme](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence), not as duplicated EF3 implementations. WP08A: rebuild Windmill Lookout interior and bring the three Sunbeam Village homes (Rosehip, Bluebell and Sunpetal) to life. WP08B: full Whispering Woods art pass, targeted Crystal Brook and other remaining weak areas. WP08C: complete end-to-end quest and unlock audit, fix regressions; WP08D: Bag usability and small visual uplift building on EF2.8. WP07A/B/C: review every playable mini-game and existing Story House title, including Arcade, golf, race/trail and Crystalarium. WP08T integrates the core Valley review. WP09A–T completes Candyland. WP09M completely redesigns the Map and reconciles Wonderbook after the final places, quests, and routes are complete. WP19I/WP18H/WP17 remain mandatory.
+
+- [ ] **WP08B · Coral’s Picture Hunt, second artwork pass.** Review all ten panoramas at full resolution and at play size. Start with the pudding-carrying unicorn on the pirate ship, the rearing unicorn and the unicorn partly hidden behind the raccoon in David’s 22 December examples. Correct extra, missing or fused legs, misplaced hooves and awkward overlaps with props and neighbouring characters. Preserve natural occlusion. Compare before and after on tablet and portrait phone. Recheck the clue crops, tap areas and found circles wherever a subject moves. [Current release approval](EF3.4C-CORAL.md#picture-hunt-approval).
 
 ## Future building visibility pass
 

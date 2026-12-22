@@ -6,7 +6,7 @@ import {
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { getPlayerEntityFacing } from '../player/PlayerEntity';
 import { selectRaceCourse } from '../racing/RaceCourse';
-import { SCENE_MANIFEST } from '../scenes/SceneManifest';
+import { SCENE_MANIFEST, ensureSceneRegistered } from '../scenes/SceneManifest';
 
 const MAX_EVENTS = 240;
 const MAX_FRAME_SAMPLES = 180;
@@ -722,7 +722,8 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   if (
     (import.meta.env.DEV || previewHost) &&
     !query.has('scene') &&
-    ((visit === 'finale' && query.get('diagnostics') === '1') ||
+    (((visit === 'finale' || visit === 'bakery' || visit === 'coral') &&
+      query.get('diagnostics') === '1') ||
       visit === 'salon' ||
       visit === 'hornsmith' ||
       visit === 'grotto')
@@ -734,6 +735,16 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
         const place = Number(query.get('place') ?? 1);
         if ([1, 2, 3, 4].includes(place))
           void api.startScene('GrandFinalRaceScene', { previewPlace: place });
+      } else if (visit === 'coral') {
+        void ensureSceneRegistered(game, 'StarlightBeachScene').then(() =>
+          api.startScene(
+            'CoralBeachcombingActivityScene',
+            { previewPicture: Number(query.get('picture')) },
+            true,
+          ),
+        );
+      } else if (visit === 'bakery') {
+        api.startScene('VillageInteriorScene', { interiorId: 'bakery', previewSale: true }, true);
       } else if (visit === 'grotto') {
         api.startScene('CrystalGrottoScene', {}, true);
       } else {
