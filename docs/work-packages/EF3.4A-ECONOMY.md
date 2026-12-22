@@ -1,7 +1,7 @@
 ---
 id: EF3.4A
 title: Shimmer earnings, prices and resale review
-status: waiting_human
+status: complete
 autonomy: amber
 depends_on: [EF3.2C]
 parallel_safe: true
@@ -13,7 +13,7 @@ test_impact_scope: Read-only review of earnings and inventory at c4703663. Exist
 
 # EF3.4A · How far does a Shimmer go?
 
-Reviewed 21 December 2026 at [c4703663](https://github.com/tametheboardgame/unicorn-valley/commit/c4703663). Preserve EF2.6 and EF2.7 prices and awards for the first playtest. No selling is live.
+Reviewed 21 December 2026 at [c4703663](https://github.com/tametheboardgame/unicorn-valley/commit/c4703663). Preserve EF2.6 and EF2.7 prices and awards for the first playtest. The bread trial was approved on 22 December. See [EF3.4B](EF3.4B-BAKERY-SALES.md).
 
 ## Playing from an empty purse
 

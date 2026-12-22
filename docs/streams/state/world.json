@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-12-21",
-  "note": "EF3.2 shipped in #423 at c4703663. All three rescues and ten Critter Crossing levels approved. Production smoke 50867535773 passed. Next is EF3.4A, the economy review."
+  "status": "waiting_human",
+  "workPackage": "EF3.4B",
+  "workPackagePath": "docs/work-packages/EF3.4B-BAKERY-SALES.md",
+  "branch": "agent/world-ef3-4b-bakery-sales",
+  "prNumber": 424,
+  "baseMainSha": "0b373a0d5e905bfb8ab9cf4d008d98632e3f866f",
+  "updatedOn": "2026-12-22",
+  "note": "EF3.4A merged in #420 at 0b373a0d. Production smoke passed. EF3.4B Sunbeam Bakery bread sales await playtest before qualification."
 }

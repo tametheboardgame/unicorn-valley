@@ -82,7 +82,7 @@ David and Eleanor dropped Bag decoration when they chose the summoned Bag. Unico
 
 ### EF3.4 · Expanded economy
 
-[EF3.4A review](EF3.4A-ECONOMY.md) records current prices, rewards and proposals awaiting acceptance.
+[EF3.4A review](EF3.4A-ECONOMY.md) records current prices and rewards. [EF3.4B Bakery sales](EF3.4B-BAKERY-SALES.md) is in playtest. The beachcombing proposal remains open.
 
 - [ ] Use EF2.6 and EF2.7 as the baseline. Define saleable items, buyback values and additional earning routes. Protect quest items, unique rewards and equipped items.
 - [ ] Show quantity and proceeds before confirming a sale. Check cancellation, repeat input, save recovery and buy/sell loops. Compare time to afford ordinary and premium items for new and returning players.

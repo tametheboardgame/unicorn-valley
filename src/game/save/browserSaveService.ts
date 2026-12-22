@@ -27,6 +27,7 @@ function createService(): SaveService {
     (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'))
   ) {
     const query = new URLSearchParams(location.search);
+    const bakery = query.get('visit') === 'bakery' && !query.has('scene');
     const earnings = query.get('visit') === 'earnings' && query.get('scene') === 'race';
     const flowers = query.get('visit') === 'moonflowers' && query.get('scene') === 'glade';
     const cove = query.get('visit') === 'shell-cove' && query.get('scene') === 'beach';
@@ -36,7 +37,7 @@ function createService(): SaveService {
       query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
     if (
       query.get('diagnostics') === '1' &&
-      (earnings || grotto || bag || flowers || garden || cove)
+      (bakery || earnings || grotto || bag || flowers || garden || cove)
     ) {
       let data: string | null = null;
       const service = new BrowserSaveService({
@@ -55,7 +56,12 @@ function createService(): SaveService {
         if (query.get('won') === '1')
           save.world.flags['flag:race-win:race-course:rainbow-run-sunrise-sprint'] = true;
       }
-      if (earnings || flowers || garden || cove) {
+      if (bakery) {
+        save.inventory.itemQuantities['item:honey-oat-loaf'] = 3;
+        save.inventory.itemQuantities['item:moonrise-baguette'] = 1;
+        save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 6;
+      }
+      if (bakery || earnings || flowers || garden || cove) {
         if (garden) {
           if (query.has('prepared')) save.inventory.itemQuantities['item:willow-moonflower'] = 3;
           else save.world.flags['flag:willow-garden-planted'] = true;
