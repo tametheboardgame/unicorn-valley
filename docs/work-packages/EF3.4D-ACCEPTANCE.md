@@ -53,4 +53,4 @@ Local validation passed, including 1,223 unit tests, type checking, the build an
 
 ## Release decision
 
-Mixed Bakery sales accepted. Coral’s playtest and the earning rate await review. Keep the combined PR in draft until acceptance. Then refresh against main, complete final review and qualification, and verify the combined merge and production smoke before closing this package.
+David accepted mixed Bakery sales and Coral’s Picture Hunt. WP08B will address the remaining artwork defects. The 2-Shimmer repeat rate still awaits review. Keep the combined PR in draft until acceptance. Then refresh against main, complete final review and qualification, and verify the combined merge and production smoke before closing this package.

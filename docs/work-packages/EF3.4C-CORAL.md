@@ -1,7 +1,7 @@
 ---
 id: EF3.4C
 title: Coral’s repeatable beachcombing reward
-status: waiting_human
+status: complete
 autonomy: amber
 depends_on: [EF3.4B]
 parallel_safe: true
@@ -14,6 +14,10 @@ test_impact_scope: First and repeat awards, notebook, sandbox, input, storage an
 # EF3.4C · Coral’s notebook
 
 David approved the mixed Bakery counter and the proposed repeat trial on 22 December. [PR #424](https://github.com/tametheboardgame/unicorn-valley/pull/424) carries [selling](EF3.4B-BAKERY-SALES.md), beachcombing and the [economy review](EF3.4D-ACCEPTANCE.md) together.
+
+## Picture Hunt approval
+
+David approved all ten scenes for the combined release on 22 December 2026 at [6326ee2](https://github.com/tametheboardgame/unicorn-valley/commit/6326ee27b8be50e2b77ef5c5482bbd96555a7d39). Keep the current art, clue framing and level banner for this release. The [WP08B artwork follow-up](ELEANOR-FEEDBACK.md#4-final-valley-review-before-section-qualification) is non-blocking. The separate earning-rate decision remains in EF3.4D.
 
 ## My beach walk
 
