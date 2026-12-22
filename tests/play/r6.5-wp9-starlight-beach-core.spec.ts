@@ -196,6 +196,10 @@ test('Beach residents, closed transport and optional ferry advance ticket persis
           )?.text,
       )
       .toBe(name);
+    // Closing a dialogue suppresses background interaction for 160 ms to prevent click-through.
+    // Wait for that intentional guard before creating the key-down edge; holding E during the
+    // guard would remain suppressed after it expires because JustDown only fires once.
+    await page.waitForTimeout(200);
     // Keep the interaction down until a game update opens this resident's dialogue.
     await page.keyboard.down('KeyE');
     try {
