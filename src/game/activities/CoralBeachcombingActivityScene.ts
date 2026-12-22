@@ -344,8 +344,10 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       21,
     );
     const title = `${this.level + 1} / ${PICTURES.length}   ${PICTURES[this.level]}`;
-    drawEnamel(frame, 640, 102, 510, 40, 'gold', 20);
-    this.caption(640, 101, title, 21).setName('coral-level');
+    const levelBadge = this.add.graphics();
+    this.body.add(levelBadge);
+    drawEnamel(levelBadge, 640, 105, 510, 40, 'gold', 20);
+    this.caption(640, 104, title, 21).setName('coral-level');
     const field = this.add
       .zone(32, 117, 1216, HEIGHT * scale)
       .setOrigin(0)
