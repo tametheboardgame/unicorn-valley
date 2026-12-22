@@ -15,17 +15,22 @@ test_impact_scope: First and repeat awards, notebook, sandbox, input, storage an
 
 David approved the mixed Bakery counter and the proposed repeat trial on 22 December. [PR #424](https://github.com/tametheboardgame/unicorn-valley/pull/424) carries [selling](EF3.4B-BAKERY-SALES.md), beachcombing and the [economy review](EF3.4D-ACCEPTANCE.md) together.
 
-## Adventure
+## My beach walk
 
-After Coral’s shell story, open the notebook on Starlight Beach. There is no entry fee or timer. Notice four different things on the page. The first completed page gives the existing 2-Shimmer milestone. Each fresh repeat gives 2 Shimmers, including visits to trails already in the collection. Reading the notebook, returning early or pressing a selected clue again pays nothing. Just Games stays free of Adventure progress and payments.
+After Coral’s three-shell story, open the notebook on Starlight Beach. Shell Cove, Starlight Tide Pools, Star Dunes and Moonlit Point tick themselves off when the player discovers them. The notebook reads the same discoveries as the world, including earlier visits. Tapping an illustration cannot mark a place as visited. The existing discovery milestones still apply. Reading the checklist pays nothing.
 
-Crab Tracks, Tidepool Star and Moon Shell appear before the cycle repeats. The collection still has three pages. Identical discoveries never accumulate. The result distinguishes a new discovery from a return to a familiar trail. The first reward receipt and notebook save together so the world reward listener cannot claim the milestone twice. Failed saves leave the last clue available to try again. No new save fields are required.
+## Picture hunt
+
+The separate game is available immediately inside the notebook. There is no timer, entry fee or requirement to finish the walk first. Find each listed object once in a shuffled scene. Ten levels progress from a quiet morning with 16 objects and four targets to a midnight festival with 70 objects and eight targets. A new attempt changes the layout. The festival leads back to a fresh first picture.
+
+The first completed picture pays the existing 2-Shimmer milestone. Each further completion pays 2 Shimmers. Completing pictures unlocks the three original trail discoveries in order, then revisits them. The existing collection record still counts distinct pages. The separate `minigame:coral-picture-hunt` record tracks the last completed picture in the cycle. Adventure saves that record, the collection and the payment together. An incomplete picture has no effect on the save. Failed writes leave the final target available to retry. Just Games starts a separate practice run and never changes Adventure.
 
 ## Playtest
 
-Open the branch preview with `?diagnostics=1&visit=coral`. This temporary profile starts with an empty purse after Coral’s quest. Refresh to reset it.
+Use `?diagnostics=1&visit=coral` on the branch preview. The temporary profile starts with an empty purse after Coral’s quest. Refresh to reset it. Append `&picture=10` to jump straight to the festival, or choose any picture from 1 to 10.
 
-1. Tap three clues and repeat one. Check that progress stays at three.
-2. Finish the page and check the first bonus. Choose Beachcomb again and complete the next page. Check that only one repeat payment appears.
-3. Finish all three trails and try the fourth page. Leave for the beach and check the wallet. Repeat on a portrait phone or with the number keys.
-4. In Just Games, complete a practice page. The Adventure notebook and wallet should stay unchanged.
+1. Choose Back to Beach. Walk to the marked places, then return to the notebook south of Coral. Check that only visited places have ticks.
+2. Choose Play picture hunt. Find the objects shown below the scene. Try a wrong object and a repeated find. Neither should advance the count.
+3. Finish a picture and check the first payment. Choose Next picture and check the second payment. Close and reopen the notebook to check the next level.
+4. On a portrait phone, swipe across the enlarged picture. With a keyboard, use Enter to begin, arrow keys to move, Enter or Space to select and Escape to leave.
+5. In Just Games, complete a practice picture and check the Adventure notebook and wallet remain unchanged.

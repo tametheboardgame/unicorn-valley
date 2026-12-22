@@ -82,7 +82,7 @@ David and Eleanor dropped Bag decoration when they chose the summoned Bag. Unico
 
 ### EF3.4 · Expanded economy
 
-[EF3.4A review](EF3.4A-ECONOMY.md) records current prices and rewards. [EF3.4B mixed Bakery sales](EF3.4B-BAKERY-SALES.md) extends the accepted bread trial to eight eligible treats in one draft release. [EF3.4C](EF3.4C-CORAL.md) adds paid repeat pages for Coral. [EF3.4D](EF3.4D-ACCEPTANCE.md) records the combined acceptance checks and balance decision.
+[EF3.4A review](EF3.4A-ECONOMY.md) records current prices and rewards. [EF3.4B mixed Bakery sales](EF3.4B-BAKERY-SALES.md) extends the accepted bread trial to eight eligible treats in one draft release. [EF3.4C](EF3.4C-CORAL.md) adds automatic beach discoveries and ten shuffled picture hunts for Coral. [EF3.4D](EF3.4D-ACCEPTANCE.md) records the combined acceptance checks and balance decision.
 
 - [x] Use EF2.6 and EF2.7 as the baseline. Define saleable items, buyback values and additional earning routes. Protect quest items, unique rewards and equipped items.
 - [x] Show quantity and proceeds before confirming a sale. Check cancellation, repeat input, save recovery and buy/sell loops. Compare time to afford ordinary and premium items for new and returning players.

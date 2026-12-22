@@ -4,6 +4,7 @@ import {
   CORAL_BEACHCOMBING_FIRST_COMPLETION_MEMORY,
   type BeachcombingTrail,
 } from '../../content/r65RepeatableActivities';
+import { PICTURE_RECORD, PICTURES } from './CoralPictureHunt';
 import { applyShimmerEarnToSave } from '../economy/ShimmerEconomyService';
 import { CORAL_FIRST_PAGE_REWARD } from '../economy/EconomyRewardPolicy';
 import { applyAvailableEconomyRewards } from '../economy/EconomyRewardService';
@@ -51,9 +52,15 @@ export function getNextSandboxBeachcombingTrail(
   return trails[nextIndex] ?? 'crab-tracks';
 }
 
+export function nextPictureIndex(saveService: SaveService): number {
+  const value = saveService.load()?.activities.miniGameRecords[PICTURE_RECORD] ?? 0;
+  return Number.isSafeInteger(value) && value >= 0 ? value % PICTURES.length : 0;
+}
+
 export function recordCoralBeachcombingTrail(
   saveService: SaveService,
   trail: BeachcombingTrail,
+  pictureIndex?: number,
 ): RepeatableActivityResult {
   const outcome = BEACHCOMBING_OUTCOMES.find((candidate) => candidate.trail === trail);
   if (!outcome) {
@@ -61,9 +68,16 @@ export function recordCoralBeachcombingTrail(
   }
   // Commit the notebook and its payment together. The milestone receipt prevents
   // the world reward listener from paying the first page a second time.
-  return recordRepeatableActivityOutcome(saveService, CONFIG, outcome.discoveryId, (save, first) =>
-    first
-      ? applyAvailableEconomyRewards(save, [CORAL_FIRST_PAGE_REWARD]).save
-      : applyShimmerEarnToSave(save, REPEAT_PAGE_REWARD),
+  return recordRepeatableActivityOutcome(
+    saveService,
+    CONFIG,
+    outcome.discoveryId,
+    (save, first) => {
+      if (pictureIndex !== undefined)
+        save.activities.miniGameRecords[PICTURE_RECORD] = pictureIndex + 1;
+      return first
+        ? applyAvailableEconomyRewards(save, [CORAL_FIRST_PAGE_REWARD]).save
+        : applyShimmerEarnToSave(save, REPEAT_PAGE_REWARD);
+    },
   );
 }

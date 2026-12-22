@@ -5,6 +5,7 @@ import { StarlightArcadeService } from '../economy/StarlightArcadeService';
 import { bakeryOffers } from '../economy/BakeryResale';
 import {
   getNextBeachcombingTrail,
+  nextPictureIndex,
   getNextSandboxBeachcombingTrail,
   recordCoralBeachcombingTrail,
 } from './CoralBeachcombingActivity';
@@ -135,4 +136,19 @@ it('does not create a new Adventure when the active save disappears', () => {
   });
   expect(() => recordCoralBeachcombingTrail(service, 'moon-shell')).toThrow(/Adventure save/);
   expect(written).toBe(false);
+});
+
+it('resumes each picture from the saved level and cycles after the festival', () => {
+  const { service, block } = notebook();
+  for (let i = 0; i < 10; i++) {
+    expect(nextPictureIndex(service)).toBe(i);
+    const trail = getNextBeachcombingTrail(service);
+    block(true);
+    expect(() => recordCoralBeachcombingTrail(service, trail, i)).toThrow();
+    expect(nextPictureIndex(service)).toBe(i);
+    block(false);
+    recordCoralBeachcombingTrail(service, trail, i);
+  }
+  expect(nextPictureIndex(service)).toBe(0);
+  expect(getShimmerBalanceFromSave(service.load()!)).toBe(20);
 });

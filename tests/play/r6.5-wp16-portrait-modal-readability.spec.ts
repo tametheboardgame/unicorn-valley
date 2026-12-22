@@ -179,8 +179,12 @@ test('portrait phone can read and complete Coral beachcombing through large comp
   await expectReadableCompanion(page, 'coral-beachcombing');
 
   const root = page.locator('[data-mobile-modal-companion="coral-beachcombing"]');
-  for (const action of ['spot-1', 'spot-2', 'spot-3', 'spot-4']) {
-    await root.locator(`[data-mobile-modal-action="${action}"]`).click();
+  await root.locator('[data-mobile-modal-action="play"]').tap();
+  const list = await root.locator('.mobile-modal-heading').innerText();
+  const targets = list.replace('Find', '').replace('0/4', '').trim().split(/\s+/);
+  expect(targets).toHaveLength(4);
+  for (const target of targets) {
+    await root.getByRole('button', { name: target, exact: true }).tap();
   }
 
   await expect(root.locator('[data-mobile-modal-card="result"]')).toBeVisible();

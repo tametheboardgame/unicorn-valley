@@ -211,6 +211,10 @@ test('WP14 repeat baking shows the 1 Shimmer confirmation and blocks an unafford
   await clickNamedObject(page, 'VillageInteriorScene', 'h3-r2-repeat-confirm:no');
 });
 
+async function findPicture(page: Page, index: number) {
+  await clickNamedObject(page, 'CoralBeachcombingActivityScene', `wp14-beachcombing-spot:${index}`);
+}
+
 test('WP14 Coral beachcombing records a notebook page and returns safely to the Beach', async ({
   page,
 }) => {
@@ -222,6 +226,17 @@ test('WP14 Coral beachcombing records a notebook page and returns safely to the 
   await waitForScene(page, 'StarlightBeachScene');
   await waitForNamedObject(page, 'StarlightBeachScene', 'wp14-activity-entry:coral-beachcombing');
 
+  for (const [x, y, id] of [
+    [820, 760, 'shell-cove'],
+    [1900, 1630, 'tide-pools'],
+    [2480, 760, 'star-dunes'],
+    [3130, 1510, 'moonlit-point'],
+  ] as const) {
+    await setArcadeSpritePosition(page, 'StarlightBeachScene', 'world-player-unicorn', x, y);
+    await expect
+      .poll(async () => (await readSave(page)).collections.discoveryIds)
+      .toContain('discovery:beach-' + id);
+  }
   await setArcadeSpritePosition(page, 'StarlightBeachScene', 'world-player-unicorn', 1210, 1490);
   await page.waitForTimeout(120);
   await page.keyboard.press('e');
@@ -231,6 +246,18 @@ test('WP14 Coral beachcombing records a notebook page and returns safely to the 
     'CoralBeachcombingActivityScene',
     'wp14-beachcombing-trail:crab-tracks',
   );
+
+  const room = 'CoralBeachcombingActivityScene';
+  const visits = (await getDiagnosticSnapshot(page)).scenes
+    .find((s) => s.key === room)
+    ?.objects.filter((o) => o.name?.startsWith('coral-visit:'));
+  expect(visits?.map((o) => o.text)).toEqual(['Visited', 'Visited', 'Visited', 'Visited']);
+  // The region plus its four landmarks already earned the separate five-discovery bonus.
+  const walk = await readSave(page);
+  expect(walk.inventory.itemQuantities['item:rainbow-run-sparkle']).toBe(1);
+  expect(walk.activities.miniGameRecords['minigame:coral-beachcombing']).toBeUndefined();
+  await clickNamedObject(page, room, 'coral-play');
+  await waitForNamedObject(page, room, 'coral-targets');
 
   for (const index of [1, 2, 3, 4]) {
     await clickNamedObject(
@@ -247,7 +274,7 @@ test('WP14 Coral beachcombing records a notebook page and returns safely to the 
   expect(saved.collections.memoryIds).toContain(
     'memory:r65-wp14-coral-beachcombing-first-completion',
   );
-  expect(saved.inventory.itemQuantities['item:rainbow-run-sparkle']).toBe(2);
+  expect(saved.inventory.itemQuantities['item:rainbow-run-sparkle']).toBe(3);
 
   await page.keyboard.press('Escape');
   await waitForScene(page, 'StarlightBeachScene');
@@ -334,16 +361,22 @@ test('Coral pays only for four different observations on a fresh Adventure page'
   const balance = async () =>
     (await readSave(page)).inventory.itemQuantities['item:rainbow-run-sparkle'] ?? 0;
   await startScene(page, room);
-  for (const key of ['1', '2', '2', '3']) await page.keyboard.press(key);
+  await page.keyboard.press('Enter');
+  await waitForNamedObject(page, room, 'coral-targets');
+  for (const key of ['1', '2', '3', '4']) await page.keyboard.press(key);
+  const objects = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === room)!.objects;
+  expect(objects.find((o) => o.name === 'coral-targets')?.text).toContain('0/4');
+  await clickNamedObject(page, room, objects.find((o) => o.name?.startsWith('coral-cell:'))!.name!);
+  for (const index of [1, 2, 2, 3]) await findPicture(page, index);
   expect(await balance()).toBe(0);
-  await page.keyboard.press('4');
+  await findPicture(page, 4);
   await waitForNamedObject(page, room, 'coral-page-receipt');
   await page.keyboard.press('5');
   expect(await balance()).toBe(2);
   await clickNamedObject(page, room, 'coral-next-page');
-  await waitForNamedObject(page, room, 'wp14-beachcombing-trail:tidepool-star');
+  await waitForNamedObject(page, room, 'coral-targets');
   expect(await balance()).toBe(2);
-  for (const key of ['5', '2', '1', '4', '4']) await page.keyboard.press(key);
+  for (const index of [2, 1, 4, 4, 3]) await findPicture(page, index);
   await waitForNamedObject(page, room, 'coral-page-receipt');
   expect(await balance()).toBe(4);
   expect((await readSave(page)).activities.miniGameRecords['minigame:coral-beachcombing']).toBe(2);
@@ -362,7 +395,9 @@ test('Coral practice pages never change the Adventure notebook or wallet', async
     },
   });
   const before = await readSave(page);
-  for (const key of ['1', '2', '3', '4']) await page.keyboard.press(key);
+  await clickNamedObject(page, room, 'coral-play');
+  await waitForNamedObject(page, room, 'coral-targets');
+  for (const index of [1, 2, 3, 4]) await findPicture(page, index);
   await waitForNamedObject(page, room, 'wp14-beachcombing-result');
   const after = await readSave(page);
   expect(after.inventory).toEqual(before.inventory);
@@ -376,7 +411,9 @@ test('Coral retries a failed fourth clue and cannot pay again on reload', async 
   await openDiagnostics(page);
   await startScene(page, room);
   await waitForNamedObject(page, room, 'coral-page-offer');
-  for (const key of ['1', '2', '3']) await page.keyboard.press(key);
+  await clickNamedObject(page, room, 'coral-play');
+  await waitForNamedObject(page, room, 'coral-targets');
+  for (const index of [1, 2, 3]) await findPicture(page, index);
   const before = await readSave(page);
   await page.evaluate(() => {
     const original = Storage.prototype.setItem;
@@ -388,7 +425,7 @@ test('Coral retries a failed fourth clue and cannot pay again on reload', async 
       return original.call(this, key, value);
     };
   });
-  await page.keyboard.press('4');
+  await findPicture(page, 4);
   await expect
     .poll(async () =>
       (await getDiagnosticSnapshot(page)).scenes
@@ -397,7 +434,7 @@ test('Coral retries a failed fourth clue and cannot pay again on reload', async 
     )
     .toBe(true);
   expect(await readSave(page)).toEqual(before);
-  await page.keyboard.press('4');
+  await findPicture(page, 4);
   await waitForNamedObject(page, room, 'coral-page-receipt');
   const saved = await readSave(page);
   expect(saved.inventory.itemQuantities['item:rainbow-run-sparkle']).toBe(2);
@@ -405,5 +442,6 @@ test('Coral retries a failed fourth clue and cannot pay again on reload', async 
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
   await startScene(page, room);
   await waitForNamedObject(page, room, 'wp14-beachcombing-trail:tidepool-star');
+  expect((await readSave(page)).activities.miniGameRecords['minigame:coral-picture-hunt']).toBe(1);
   expect((await readSave(page)).inventory).toEqual(saved.inventory);
 });
