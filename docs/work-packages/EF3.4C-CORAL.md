@@ -7,7 +7,7 @@ depends_on: [EF3.4B]
 parallel_safe: true
 human_gate: playtest
 mini_game_platform_impact: Existing Adventure and Just Games sessions, no new catalogue entry.
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: First and repeat awards, notebook, sandbox, input, storage and Arcade spending.
 ---
 
@@ -17,7 +17,7 @@ David approved the mixed Bakery counter and the proposed repeat trial on 22 Dece
 
 ## Picture Hunt approval
 
-David approved all ten scenes for the combined release on 22 December 2026 at [6326ee2](https://github.com/tametheboardgame/unicorn-valley/commit/6326ee27b8be50e2b77ef5c5482bbd96555a7d39). Keep the current art, clue framing and level banner for this release. The [WP08B artwork follow-up](ELEANOR-FEEDBACK.md#4-final-valley-review-before-section-qualification) is non-blocking. The separate earning-rate decision remains in EF3.4D.
+David approved all ten scenes for the combined release on 22 December 2026 at [6326ee2](https://github.com/tametheboardgame/unicorn-valley/commit/6326ee27b8be50e2b77ef5c5482bbd96555a7d39). Keep the current art, clue framing and level banner for this release. The [WP08B artwork follow-up](ELEANOR-FEEDBACK.md#4-final-valley-review-before-section-qualification) is non-blocking. The [final economy review](EF3.4D-ACCEPTANCE.md) retains the 2-Shimmer payout.
 
 ## My beach walk
 

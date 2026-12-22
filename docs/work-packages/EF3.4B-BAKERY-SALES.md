@@ -7,7 +7,7 @@ depends_on: [EF3.4A]
 parallel_safe: true
 human_gate: playtest
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Mixed sales, protected inventory, Shimmers, old saves and touch.
 ---
 

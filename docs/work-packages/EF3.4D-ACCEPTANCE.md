@@ -1,13 +1,13 @@
 ---
 id: EF3.4D
 title: Selling and earning acceptance
-status: waiting_human
+status: complete
 autonomy: amber
 depends_on: [EF3.4B, EF3.4C]
 parallel_safe: true
 human_gate: economy
 mini_game_platform_impact: Existing Adventure and Just Games contracts exercised.
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Mixed sale persistence, repeat rewards, progression, Arcade isolation and affordability.
 ---
 
@@ -19,15 +19,17 @@ test_impact_scope: Mixed sale persistence, repeat rewards, progression, Arcade i
 
 Coral gives a player with an empty purse a way to play two Arcade rounds after the shell quest. A fast player can also earn the cost of premium cart paint and trim in seven pages. The former four-tap shortcut has been removed. The count rises from four to eight targets across ten illustrated scenes with shuffled clues. Visiting landmarks fills a separate checklist. The collection stops growing after three distinct discoveries, but completing another page is still paid. The cart shop still checks Champion status.
 
-Keep the trial at 2 Shimmers for playtesting. Before release, check the new hunt with a player who has to search for each target. Do not change unrelated prices to compensate.
+Keep 2 Shimmers per completed picture. Reaching 2, 5 and 14 from zero takes one, three and seven pictures respectively, with 4, 13 and 37 correct finds from level one. A complete ten-picture cycle earns 20 for 60 finds. There is no entry fee, so this remains a useful route when the Bag is empty. A player who memorises the artwork can earn quickly. The increasing target count, shuffled selection and Champion requirement for cart purchases limit that advantage. Keep existing race, baking and shop values.
+
+Keep Cinnamon’s offer at 1 Shimmer per eligible treat. Buying and reselling one of each of the eight products costs 18 and returns 8, a net loss of 10. The stock cap remains consumed. The sale gives spare items a use without creating a profitable loop. The separate ticket and quest protections remain in force.
 
 ## Measured time to net 2, 5 and 14 Shimmers
 
-Coral’s measurements below predate the illustrated panoramas. They describe the earlier input speed and exclude image loading and visual search.
+Coral was retimed on the illustrated build approved at 6326ee2, including in-game picture loading. David playtested the illustrated hunt. No timed human search data was collected. These automated timings measure how fast a player who already knows every answer could earn, not expected playtime.
 
 The three numbers on each line are elapsed seconds to reach those thresholds, including every completed round needed to cross them. Each profile started with the activity unlocked. The first profile had no prior activity award. The returning profile had claimed it. Baking began with the required 1 Shimmer, excluded from net earnings. Racing and beachcombing began at zero.
 
-- Coral, first visit, 2.7 / 7.1 / 18.9 seconds. Returning, 2.2 / 6.4 / 17.7. Automation knows the correct positions and waits 300 ms per find. These figures exclude human search time.
+- Coral, first visit, 2.3 / 6.0 / 16.1 seconds. Returning, 2.5 / 6.3 / 17.3. Automation knows the correct positions and waits 300 ms per find. These figures exclude human search time.
 - Maple, first visit, 9.2 / 18.0 / 52.6 seconds. Returning, 8.7 / 24.8 / 56.4. A strong Sunshine bake earned 3 less the 1 ingredient cost. The first profile also received the existing 2-Shimmer milestone.
 - Sunrise Sprint, first visit, 12.8 / 25.9 / 64.8 seconds. Returning, 12.6 / 25.5 / 64.6. Held Run without jumps. Five ordinary finishes earned 15. Neither profile won. A first win still pays 12 and a repeat win pays 8 under [EF3.4A](EF3.4A-ECONOMY.md).
 
@@ -37,7 +39,7 @@ These are scripted Chromium runs with canvas rendering, one run per profile and 
 
 A second pass started 180 game units to the left of each activity, walking into interaction range. The gate approach went below the left post because a direct horizontal path hits its collider. The Bakery run repeated the short walk for each bake. Beachcombing used the replay button. Races returned through the hub and reopened the gate. The timings below include these approaches and menus, in the same 2 / 5 / 14 order. No travel across the Valley is assumed.
 
-- Coral, first visit, 3.2 / 7.5 / 18.0 seconds. Returning, 3.0 / 6.8 / 17.8.
+- Coral, first visit, 3.0 / 7.4 / 18.2 seconds. Returning, 3.1 / 7.5 / 18.5.
 - Maple, first visit, 9.4 / 19.8 / 56.5 seconds. Returning, 9.3 / 27.8 / 61.7.
 - Sunrise Sprint, first visit, 13.2 / 13.2 / 39.1 seconds. Returning, 13.2 / 13.2 / 39.5 seconds. Each finish in this pass paid 5. The ordinary and podium payouts explain why finish position matters more than the short approach.
 
@@ -53,4 +55,6 @@ Local validation passed, including 1,223 unit tests, type checking, the build an
 
 ## Release decision
 
-David accepted mixed Bakery sales and Coral’s Picture Hunt. WP08B will address the remaining artwork defects. The 2-Shimmer repeat rate still awaits review. Keep the combined PR in draft until acceptance. Then refresh against main, complete final review and qualification, and verify the combined merge and production smoke before closing this package.
+David accepted mixed Bakery sales and the illustrated Picture Hunt and requested final qualification on 22 December. The review retains the playtested rates. [WP08B](ELEANOR-FEEDBACK.md#4-final-valley-review-before-section-qualification) owns the deferred unicorn anatomy work. No gameplay or price changes are needed for qualification.
+
+Ship EF3.4B–D together through [PR #424](https://github.com/tametheboardgame/unicorn-valley/pull/424). Require the full Merge Gate against current main and the matching immutable preview smoke before merge. Record the resulting main commit, post-merge CI and production smoke separately. If a regression requires reverting the release, retain player saves and verify the Bag and wallet after rollback. Reverting the code does not reverse completed transactions.
