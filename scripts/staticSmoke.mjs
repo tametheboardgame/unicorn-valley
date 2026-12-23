@@ -7,10 +7,8 @@ const headersUrl = new URL('_headers', distDirectory);
 const indexHtml = await readFile(indexUrl, 'utf8');
 const headersText = (await readFile(headersUrl, 'utf8')).replaceAll('\r\n', '\n');
 
-if (!indexHtml.includes('<title>Unicorn Valley</title>')) {
-  throw new Error(
-    'Static build smoke failed: dist/index.html is missing the Unicorn Valley title.',
-  );
+if (!indexHtml.includes('<title>Everhorn</title>')) {
+  throw new Error('Static build smoke failed: dist/index.html is missing the Everhorn title.');
 }
 
 const referencedPaths = [
