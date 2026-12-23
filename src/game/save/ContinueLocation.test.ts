@@ -1,3 +1,4 @@
+import { areaForScene, placeLabel, WORLD } from '../../content/everhorn';
 import { describe, expect, it } from 'vitest';
 import { COTTAGE_INTERIOR_LOCATION_ID } from '../world/CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID } from '../world/CrystalBrookMap';
@@ -54,6 +55,21 @@ describe('continue-location contract', () => {
         GRAND_FINAL_VENUE_LOCATION_ID,
       ]),
     );
+  });
+
+  it('names the parent area for every save without changing the saved scene', () => {
+    expect(WORLD).toBe('Everhorn');
+    for (const id of CONTINUE_LOCATION_IDS) {
+      const { sceneKey } = resolveContinueDestination(id);
+      expect(areaForScene(sceneKey)).toBeDefined();
+      expect(placeLabel(sceneKey)).toMatch(/, Unicorn Valley$/);
+    }
+    expect(placeLabel('CottageInteriorScene')).toBe('Moonflower Glade, Unicorn Valley');
+    expect(placeLabel('VillageInteriorScene', 'library')).toBe('Sunbeam Village, Unicorn Valley');
+    expect(placeLabel('VillageInteriorScene', 'salon')).toBe('Rainbow Meadow, Unicorn Valley');
+    expect(placeLabel('VillageInteriorScene', 'hornsmith')).toBe('Crystal Brook, Unicorn Valley');
+    expect(placeLabel('StarlightArcadeScene')).toBe('Starlight Beach, Unicorn Valley');
+    expect(placeLabel('UnknownScene')).toBe('Unicorn Valley');
   });
 
   it('falls back safely for an unknown legacy location', () => {

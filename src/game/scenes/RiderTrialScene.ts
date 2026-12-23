@@ -1,3 +1,4 @@
+import { WORLD } from '../../content/everhorn';
 import { earningsLabel, finishRiderTrail } from '../racing/RaceEarnings';
 import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
@@ -365,7 +366,7 @@ export class RiderTrialScene extends Phaser.Scene {
     ];
     const message =
       status === 'blocked-newer-version'
-        ? 'Open the newer version of Unicorn Valley to use that save.'
+        ? `Open the newer version of ${WORLD} to use that save.`
         : 'You can retry saving or leave this result.';
     this.showNotice(
       'Couldn’t save your score',

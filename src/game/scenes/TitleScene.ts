@@ -1,3 +1,4 @@
+import { placeLabel } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT } from '../config/gameConstants';
@@ -165,7 +166,7 @@ export class TitleScene extends Phaser.Scene {
       : this.unsupportedSaveVersion
         ? 'Your save was made by a newer version.'
         : this.hasCreatedUnicorn
-          ? 'Pick up where you left off.'
+          ? placeLabel(this.continueScene)
           : 'Create your own unicorn to begin.';
     this.add
       .text(MENU_X, panelTop + 79, menuSubtitle, {

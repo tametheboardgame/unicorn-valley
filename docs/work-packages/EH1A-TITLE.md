@@ -1,6 +1,6 @@
 ---
 id: EH1A
-title: Everhorn title preview
+title: Everhorn visual rollout
 status: in_progress
 autonomy: amber
 depends_on: [EF3.4D]
@@ -8,11 +8,17 @@ parallel_safe: false
 human_gate: visual approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Check title art and browser labels on desktop and touch, preserve existing menu actions.
+test_impact_scope: Verify desktop and touch branding, old saves, province and area resolution, map, dialogue and locked Candylane access.
 ---
 
-# Everhorn title preview
+# EH1A · Everhorn visual rollout
 
-First visual checkpoint for [EH1](https://github.com/tametheboardgame/unicorn-valley/pull/426). Compare the ivory and gold wordmark with the original cottage scene in landscape and portrait. The old ribbon is omitted. Check fresh and returning menus, reduced motion, accessible naming, loading and Continue. The logo asset is a transparent 1280 × 415 WebP derived from new artwork generated for this preview.
+David approved the first [title preview](https://6615160e.unicorn-valley.pages.dev/) on 23 December 2026. [#427](https://github.com/tametheboardgame/unicorn-valley/pull/427) continues [the EH1 plan](https://github.com/tametheboardgame/unicorn-valley/pull/426) on the existing host. Keep EH1B separate.
 
-Keep local Unicorn Valley references. The full dialogue and artwork review, province and area hierarchy and separate URL migration remain open. No change to saves, scene IDs or Cloudflare settings.
+## Review inventory
+
+- The new 1280 × 415 transparent WebP replaces the old lock-up and ribbon in the canvas and touch menu. The landscape, portrait and existing menu actions stay in place. Check the loading text, browser tab, shell, accessible names and favicon.
+- The source inventory in [run 51313107116](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51313107116) covered src, public and tests. Review the brand in Settings, Just Games, Story House, Pip’s welcome, save errors, both race errors, the train and Wonderbook Places. Keep local treasures, the Valley Lights and Champion of the Valley geographical.
+- Reviewed the 31 distinct cover paths from the Story House manifests and the title scenery. Two books had visible illustration captions to update. Leave source provenance, author credits, rights records, archived design studies and technical names intact. This is not an OCR review of every frame.
+- Resolve saved locations through the existing Continue destinations. Check Moonflower Cottage, the salon in Rainbow Meadow, the workshop in Crystal Brook, the arcade and the championship rooms. The map shows the world, current area and province. Candylane remains a locked Sunbeam Village gate. Do not change the save schema, keys, routes or unlocks.
+- Review a fresh player and a returning player in landscape and portrait. Check logo and menu spacing, map panning, the Places count and the gate message. Record full qualification and production evidence separately after acceptance.

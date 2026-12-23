@@ -1,3 +1,4 @@
+import { AREAS, PROVINCE } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { GRAND_FINAL_RACE_ID } from '../../content/r65RaceExpansion';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
@@ -81,7 +82,7 @@ export const GRAND_FINAL_VENUE_CONTRACT = defineSceneContract({
 export { GrandFinalRoomScene };
 
 const JOURNEY_MS = 9000;
-const REGION_NAMES = ['Starlight Beach', 'Whispering Woods', 'Crystal Brook', 'Rainbow Meadow'];
+const REGION_NAMES = [AREAS.beach, AREAS.woods, AREAS.brook, AREAS.meadow];
 const AUDIO_KEY = 'CrystalBrookScene';
 const VENUE_OWNER = 'grand-final-venue';
 
@@ -239,8 +240,7 @@ export class GrandFinalExpressScene extends Phaser.Scene {
     if (this.scenery)
       drawGrandFinalWindow(this.scenery, region, this.reducedMotion ? 0 : this.elapsed * 0.09);
     this.status?.setText(
-      REGION_NAMES[region] +
-        '  ·  ' +
+      `${REGION_NAMES[region]}, ${PROVINCE}  ·  ` +
         (this.direction === 'outbound' ? 'To the Grand Final' : 'To Starlight Station'),
     );
     this.progress?.setDisplaySize(Math.max(1, (680 * this.elapsed) / JOURNEY_MS), 9);

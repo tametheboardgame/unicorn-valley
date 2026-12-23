@@ -174,6 +174,7 @@ test('returning players get the expanded card, one-tap Continue and protected Ne
   const snapshot = await getSnapshot(page);
   const visibleText = visibleTitleText(snapshot);
   expect(visibleText).toContain('Welcome back!');
+  expect(visibleText).toContain('Moonflower Glade, Unicorn Valley');
   expect(visibleText).toContain('Continue');
   expect(visibleText).toContain('New Game');
   expect(visibleText).toContain('Just Games');

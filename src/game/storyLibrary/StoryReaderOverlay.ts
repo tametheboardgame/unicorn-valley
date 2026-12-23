@@ -1,3 +1,4 @@
+import { AREAS, WORLD } from '../../content/everhorn';
 import { StoryHouseService } from '../discovery/StoryHouseService';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import {
@@ -262,7 +263,7 @@ export class StoryReaderOverlay {
       const headingWrap = document.createElement('div');
       const eyebrow = document.createElement('p');
       eyebrow.className = 'story-reader-eyebrow';
-      eyebrow.textContent = 'SUNBEAM VILLAGE';
+      eyebrow.textContent = `${WORLD} · ${AREAS.village}`.toUpperCase();
       const heading = document.createElement('h1');
       heading.textContent = 'Story House Library';
       const intro = document.createElement('p');

@@ -1,3 +1,4 @@
+import { AREAS } from '../../content/everhorn';
 import type Phaser from 'phaser';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import {
@@ -218,16 +219,15 @@ export function createSunbeamVillageInteractions(scene: Phaser.Scene): Interacti
     },
     {
       id: 'interaction:village-south-gate',
-      label: 'Candyland Gate',
+      label: `${AREAS.candylane} Gate`,
       actionLabel: 'Inspect',
       actionKind: 'inspect',
       position: SUNBEAM_VILLAGE_LAYOUT.boundaryFence.lockedSouthGate.approach,
       interactionRadius: 150,
       result: {
         type: 'message',
-        title: 'Candyland',
-        message:
-          'Candyland is opening soon! The unicorn theme park is still getting its rides, treats and sparkles ready for visitors.',
+        title: AREAS.candylane,
+        message: `${AREAS.candylane} is opening soon! The unicorn theme park is still getting its rides, treats and sparkles ready for visitors.`,
       },
     },
     {

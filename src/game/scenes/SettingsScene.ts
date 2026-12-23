@@ -1,3 +1,4 @@
+import { WORLD } from '../../content/everhorn';
 import Phaser from 'phaser';
 import {
   type AccessibilitySettings,
@@ -99,7 +100,7 @@ export class SettingsScene extends Phaser.Scene {
       .setName('settings-backdrop');
     drawEnamel(this.add.graphics().setName('settings-panel'), CX, 356, 916, 652, 'panel', 32);
     this.add
-      .text(CX, 72, 'Settings', {
+      .text(CX, 72, `${WORLD} Settings`, {
         color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '34px',

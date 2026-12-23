@@ -631,7 +631,7 @@ describe('Sunbeam Village map', () => {
     }
   });
 
-  it('places the southern village perimeter on the canvas edge with the Candyland opening-soon gate', () => {
+  it('places the Candylane gate on the southern canvas edge', () => {
     const { boundaryFence, map } = SUNBEAM_VILLAGE_LAYOUT;
     const southLeft = boundaryFence.segments.find(({ id }) => id === 'south-left');
     const southRight = boundaryFence.segments.find(({ id }) => id === 'south-right');
@@ -659,7 +659,7 @@ describe('Sunbeam Village map', () => {
       width: gate.width,
       height: gate.height,
     });
-    expect(gate.destination).toBe('Candyland');
+    expect(gate.destination).toBe('Candylane');
     expect(gate.status).toBe('opening-soon');
   });
 

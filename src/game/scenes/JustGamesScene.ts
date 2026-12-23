@@ -1,3 +1,4 @@
+import { WORLD } from '../../content/everhorn';
 import { crossingProgress } from '../../content/valleyCritters';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import Phaser from 'phaser';
@@ -187,8 +188,9 @@ export class JustGamesScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(5);
 
+    const practice = `Practise freely. Your ${WORLD} adventure is safe here.`;
     this.add
-      .text(GAME_WIDTH / 2, 96, 'Practise freely. Your Adventure progress is safe here.', {
+      .text(GAME_WIDTH / 2, 96, practice, {
         color: '#f8eefa',
         fontFamily: UI_FONT,
         fontSize: '17px',

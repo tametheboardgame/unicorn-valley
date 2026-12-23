@@ -1,3 +1,4 @@
+import { AREAS } from '../../content/everhorn';
 import type Phaser from 'phaser';
 import { VILLAGE_INTERIOR_SCENE_DATA_KEY } from '../world/VillageInteriorMap';
 import { WOODS_CUP_HUB_TITLE } from '../world/WhisperingWoodsMap';
@@ -11,25 +12,25 @@ export function resolveArcadeTicketBalance(scene: Phaser.Scene): string | null {
 }
 
 const LOCATION_TITLES: Readonly<Record<string, string>> = {
-  MoonflowerGladeScene: 'Moonflower Glade',
+  MoonflowerGladeScene: AREAS.glade,
   CottageInteriorScene: 'Moonflower Cottage',
   HollowTreeNookScene: 'Hollow Tree Nook',
-  SunbeamVillageScene: 'Sunbeam Village',
-  VillageInteriorScene: 'Sunbeam Village',
-  RainbowMeadowScene: 'Rainbow Meadow',
+  SunbeamVillageScene: AREAS.village,
+  VillageInteriorScene: AREAS.village,
+  RainbowMeadowScene: AREAS.meadow,
   RainbowRunEntryScene: 'Rainbow Run Race Hub',
   CrystalCupEntryScene: 'Crystal Cup Raceway',
   WoodsCupEntryScene: WOODS_CUP_HUB_TITLE,
   BeachCupEntryScene: 'Starlight Beach Cup',
   WindmillLookoutScene: 'Windmill Lookout',
-  CrystalBrookScene: 'Crystal Brook',
+  CrystalBrookScene: AREAS.brook,
   CrystalGrottoScene: 'Crystal Grotto',
-  WhisperingWoodsScene: 'Whispering Woods',
+  WhisperingWoodsScene: AREAS.woods,
   FireflyGroveScene: 'Firefly Grove',
-  StarlightBeachScene: 'Starlight Beach',
+  StarlightBeachScene: AREAS.beach,
   StarlightArcadeScene: 'Starlight Arcade',
-  GrandFinalVenueScene: 'Championship Village',
-  GrandFinalRoomScene: 'Championship Village',
+  GrandFinalVenueScene: AREAS.championship,
+  GrandFinalRoomScene: AREAS.championship,
 };
 
 export function resolveLocationTitle(scene: Phaser.Scene): string | null {

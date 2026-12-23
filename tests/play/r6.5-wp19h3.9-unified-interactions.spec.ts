@@ -26,7 +26,7 @@ async function expectReaction(page: Page, expected: RegExp): Promise<void> {
     .toMatch(expected);
 }
 
-test('H3.9 activates cottage entrances and Candyland inspection through shared targets', async ({
+test('H3.9 activates cottage entrances and Candylane inspection through shared targets', async ({
   page,
 }) => {
   await page.goto('/?scene=village&diagnostics=1');
@@ -44,7 +44,7 @@ test('H3.9 activates cottage entrances and Candyland inspection through shared t
   await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 2340, 1785);
   await page.waitForTimeout(120);
   await pressInteraction(page);
-  await expectReaction(page, /Candyland[\s\S]*opening soon/i);
+  await expectReaction(page, /Candylane[\s\S]*opening soon/i);
 });
 
 test('H3.9 gives both village exits one automatic shared interaction owner', async ({ page }) => {

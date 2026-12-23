@@ -1,3 +1,4 @@
+import { WORLD } from '../../content/everhorn';
 import { type GameEventMap, type TypedEventBus, gameEventBus } from '../events/GameEventBus';
 import { createDefaultSave } from './createDefaultSave';
 import { reconcileSaveGame } from './reconcileSaveGame';
@@ -22,7 +23,7 @@ export type SaveReadResult =
 
 export class UnsupportedSaveVersionError extends Error {
   public constructor() {
-    super('This save was created by a newer version of Unicorn Valley.');
+    super(`This save was created by a newer version of ${WORLD}.`);
     this.name = 'UnsupportedSaveVersionError';
   }
 }
