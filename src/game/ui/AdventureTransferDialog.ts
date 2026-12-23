@@ -1,3 +1,4 @@
+import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { confirmAdventure, recoveryFile, snapshotAdventure } from '../save/AdventureRestore';
 import { inspectAdventure } from '../save/AdventureTransfer';
 import { resolveContinueDestination } from '../save/ContinueLocation';
@@ -23,14 +24,13 @@ function download(file: string, name: string) {
 
 export function openAdventureTransfer() {
   const dialog = document.createElement('dialog');
+  preventPhaserPointerInput(dialog);
   dialog.className = 'adventure-transfer';
   dialog.setAttribute('aria-label', 'Transfer adventure');
   const title = document.createElement('h2');
   title.textContent = 'Transfer adventure';
   const hint = document.createElement('p');
-  hint.textContent =
-    'Download your adventure here. On the new site, open this menu and choose the file. ' +
-    'Your original stays here. Close other game tabs first.';
+  hint.textContent = 'Close other game tabs before transferring.';
   const current = document.createElement('p');
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
@@ -79,7 +79,10 @@ export function openAdventureTransfer() {
   dialog.append(title, hint, current, save);
   try {
     reviewed = snapshotAdventure(window.localStorage);
-    current.textContent = `On this device: ${describe(reviewed)}`;
+    hint.textContent = reviewed
+      ? 'Download your adventure, then choose the file on the new site. Close other game tabs first.'
+      : 'Choose the adventure file you downloaded from your other game. The original stays there.';
+    current.textContent = reviewed ? `Saved here: ${describe(reviewed)}` : describe(null);
     save.hidden = !reviewed;
     const recovery = recoveryFile(window.localStorage);
     if (recovery) {

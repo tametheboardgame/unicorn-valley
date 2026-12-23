@@ -9,7 +9,9 @@
   border-radius: 1.5rem;
   background: linear-gradient(#513963, #291d3b);
   color: #fff5e9;
-  font: 1rem / 1.4 system-ui, sans-serif;
+  font:
+    1rem / 1.4 system-ui,
+    sans-serif;
   text-align: center;
   overflow-wrap: anywhere;
   touch-action: pan-y;
