@@ -1,3 +1,4 @@
+import { PROVINCE, WORLD } from './everhorn';
 import type {
   CharacterDefinition,
   ContentBundle,
@@ -97,7 +98,7 @@ export const DIALOGUES = [
         id: 'dialogue-node:pip-welcome-home',
         type: 'line',
         speakerId: 'character:pip',
-        text: 'Welcome to Moonflower Glade. That cosy cottage is your new home, and I can show you around.',
+        text: `Welcome to Moonflower Glade! You're in ${PROVINCE}, a province of ${WORLD}. That cosy cottage is your new home!`,
         nextNodeId: 'dialogue-node:pip-welcome-explore',
       },
       {

@@ -1,4 +1,6 @@
+import { placeLabel, WORLD } from '../../content/everhorn';
 import Phaser from 'phaser';
+import { VILLAGE_INTERIOR_SCENE_DATA_KEY } from '../world/VillageInteriorMap';
 import type { ItemId } from '../../content/contentTypes';
 import { SUNRISE_SPIRAL_SHELL_ITEM_ID } from '../../content/r65StarlightBeach';
 import { itemRegistry } from '../../content/registries';
@@ -120,11 +122,12 @@ export class InventoryScene extends Phaser.Scene {
       shell.lineStyle(2, 0xf4cb82, 0.65).lineBetween(105, 105, 1175, 105);
     }
 
+    const map = this.activeView === 'map';
     this.titleText = this.add
-      .text(this.activeView === 'map' ? GAME_WIDTH / 2 : 298, 70, '', {
+      .text(map ? GAME_WIDTH / 2 : 298, map ? 63 : 70, '', {
         color: this.activeView === 'map' ? '#634a35' : '#fff3cf',
         fontFamily: 'system-ui, sans-serif',
-        fontSize: '38px',
+        fontSize: map ? '28px' : '38px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5)
@@ -603,6 +606,20 @@ export class InventoryScene extends Phaser.Scene {
   private renderMap(): void {
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
+    const source = this.scene.get(this.returnScene);
+    const interior = source?.data?.get(VILLAGE_INTERIOR_SCENE_DATA_KEY);
+    const here = placeLabel(this.returnScene, interior);
+    this.track(
+      this.add
+        .text(GAME_WIDTH / 2, 91, `${WORLD}  ·  ${here}`, {
+          color: '#634a35',
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '16px',
+          fontStyle: 'bold',
+        })
+        .setOrigin(0.5)
+        .setName('bag-map-geography'),
+    );
     const currentNode = getValleyMapNodeForLocation(save.profile.currentLocationId);
     const homewardNode = currentNode ? getHomewardNextNode(currentNode.id) : null;
     // Extend the geography beyond the clipped parchment window so dragging reveals
@@ -758,7 +775,7 @@ export class InventoryScene extends Phaser.Scene {
         .text(
           GAME_WIDTH / 2,
           610,
-          'Solid trails are open • small marks are places inside a region • dotted trails stay mysterious',
+          'Solid trails are open • small marks are places inside an area • dotted trails stay mysterious',
           {
             color: '#80684f',
             fontFamily: 'system-ui, sans-serif',

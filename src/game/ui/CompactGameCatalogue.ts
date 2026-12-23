@@ -1,3 +1,4 @@
+import { WORLD } from '../../content/everhorn';
 import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import type { MiniGameDefinition, MiniGameVariantDefinition } from '../minigames/MiniGameCatalogue';
 
@@ -86,7 +87,7 @@ export class CompactGameCatalogue {
   private renderCurrent(): void {
     const view = this.view;
     if (!view) return;
-    this.heading.textContent = this.hasGameOpen ? view.game.title : 'Just Games';
+    this.heading.textContent = this.hasGameOpen ? view.game.title : `${WORLD} · Just Games`;
     this.navigation.textContent = this.hasGameOpen ? '← Games' : '← Home';
     this.navigation.dataset.justGamesAction = 'just-games-back';
     this.navigation.disabled = view.busy;

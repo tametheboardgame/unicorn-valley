@@ -1,3 +1,4 @@
+import { AREAS } from '../../content/everhorn';
 export interface SunbeamVillageDistrict {
   id:
     | 'west-approach'
@@ -601,7 +602,7 @@ export const SUNBEAM_VILLAGE_LAYOUT = {
       width: 220,
       height: 42,
       approach: { x: 2340, y: 1785 },
-      destination: 'Candyland',
+      destination: AREAS.candylane,
       status: 'opening-soon',
     },
   },

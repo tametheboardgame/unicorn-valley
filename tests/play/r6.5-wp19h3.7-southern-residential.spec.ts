@@ -115,7 +115,7 @@ test('H3.7 composes a main residential road with frontage side roads', async ({ 
   expect(southRight?.y).toBeCloseTo(1891, 0);
   expect(lockedGate?.visible).toBe(true);
   expect(lockedGate?.x).toBeCloseTo(2340, 0);
-  expect(lockedGateText?.text).toBe('CANDYLAND\nOPENING SOON');
+  expect(lockedGateText?.text).toBe('CANDYLANE\nOPENING SOON');
 
   expect(playground?.visible).toBe(true);
   expect(playground?.x).toBeCloseTo(2660, 0);

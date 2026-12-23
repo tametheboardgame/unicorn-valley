@@ -1,3 +1,4 @@
+import { AREAS } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { WILLOW_GARDEN_PLANTED_FLAG } from '../../content/r2Quests';
 import { gameEventBus } from '../events/GameEventBus';
@@ -584,7 +585,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
       this.add.circle(candySignX - 72, candySignY + 21, 9, 0xf6ca67, 1),
       this.add.circle(candySignX + 72, candySignY + 21, 9, 0xc39ddd, 1),
       this.add
-        .text(candySignX, candySignY - 2, 'CANDYLAND\nOPENING SOON', {
+        .text(candySignX, candySignY - 2, `${AREAS.candylane.toUpperCase()}\nOPENING SOON`, {
           color: '#7b4767',
           fontFamily: 'Georgia, serif',
           fontSize: '14px',

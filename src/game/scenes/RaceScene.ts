@@ -1,3 +1,4 @@
+import { WORLD } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
@@ -125,7 +126,7 @@ const COURSE_GROUND_Y = 575;
 const COURSE_WORLD_WIDTH = COURSE.length + 760;
 const FINISH_X = COURSE_START_X + COURSE.length;
 const RACE_SAVE_FAILURE_MESSAGES = {
-  'blocked-newer-version': 'Open the newer version of Unicorn Valley to use that save.',
+  'blocked-newer-version': `Open the newer version of ${WORLD} to use that save.`,
   'storage-failed': 'Couldn’t save this race result. Your finish time is shown above.',
 } satisfies Record<Exclude<SaveWriteStatus, 'saved'>, string>;
 

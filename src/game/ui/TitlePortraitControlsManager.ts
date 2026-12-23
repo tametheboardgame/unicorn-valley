@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { getBrowserAccessibilitySettingsStore } from '../accessibility/AccessibilitySettings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { GAME_TITLE, TITLE_LOGO_URL, TITLE_WELCOME } from '../config/titleBrand';
 import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 
@@ -17,10 +18,9 @@ const TITLE_ARTWORK_LANDSCAPE_URL = '/assets/title/moonflower-twilight-landscape
 const TITLE_ARTWORK_PORTRAIT_URL = '/assets/title/moonflower-twilight-portrait.webp';
 const TITLE_LOGO_NAME = 'title-generated-logo';
 const TITLE_LOGO_KEY = 'title-generated-logo';
-const TITLE_LOGO_URL = '/assets/title/unicorn-valley-logo.webp';
-const TITLE_LOGO_WIDTH = 600;
+const TITLE_LOGO_WIDTH = 540;
 const TITLE_LOGO_X = 380;
-const TITLE_LOGO_Y = 210;
+const TITLE_LOGO_Y = 195;
 const TITLE_SPARKLE_NAME = 'title-generated-sparkles';
 
 interface ActionDefinition {
@@ -119,7 +119,7 @@ export class TitlePortraitControlsManager {
     this.root.className = 'title-portrait-controls';
     preventPhaserPointerInput(this.root);
     this.root.dataset.titlePortraitControls = 'true';
-    this.root.setAttribute('aria-label', 'Unicorn Valley menu');
+    this.root.setAttribute('aria-label', `${GAME_TITLE} menu`);
     this.root.hidden = true;
 
     const sparkles = document.createElement('div');
@@ -144,7 +144,7 @@ export class TitlePortraitControlsManager {
     brand.className = 'title-portrait-logo';
     brand.dataset.titlePortraitBrand = 'true';
     brand.src = TITLE_LOGO_URL;
-    brand.alt = 'Unicorn Valley. A little valley. A lot of magic.';
+    brand.alt = GAME_TITLE;
     brand.decoding = 'async';
     brand.fetchPriority = 'high';
     mainView.append(brand);
@@ -154,7 +154,7 @@ export class TitlePortraitControlsManager {
 
     this.heading = document.createElement('h1');
     this.heading.className = 'title-portrait-heading';
-    this.heading.textContent = 'Welcome to Unicorn Valley';
+    this.heading.textContent = TITLE_WELCOME;
     card.append(this.heading);
 
     this.subtitle = document.createElement('p');

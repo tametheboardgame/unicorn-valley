@@ -62,7 +62,7 @@ test('production build boots cleanly, uses fingerprinted local assets and surviv
 
   const gameUrl = '/?scene=glade&diagnostics=1';
   await page.goto(gameUrl, { waitUntil: 'commit' });
-  await expect(page).toHaveTitle('Unicorn Valley');
+  await expect(page).toHaveTitle('Everhorn');
   await waitForGlade(page);
   await expectResponsiveCanvas(page);
 
@@ -100,7 +100,7 @@ test('production build boots cleanly, uses fingerprinted local assets and surviv
     // production bundle is reused. Authored static media can be satisfied from cache and
     // does not need to reappear in the resource timing list on every navigation.
     await page.reload({ waitUntil: 'commit', timeout: 20_000 });
-    await expect(page).toHaveTitle('Unicorn Valley');
+    await expect(page).toHaveTitle('Everhorn');
     await waitForGlade(page);
     await expectResponsiveCanvas(page);
 

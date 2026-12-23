@@ -1,6 +1,8 @@
+import { placeLabel } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT } from '../config/gameConstants';
+import { TITLE_WELCOME } from '../config/titleBrand';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -146,7 +148,7 @@ export class TitleScene extends Phaser.Scene {
         ? 'Welcome'
         : this.hasCreatedUnicorn
           ? 'Welcome back!'
-          : 'Welcome to Unicorn Valley';
+          : TITLE_WELCOME;
     this.add
       .text(MENU_X, panelTop + 39, heading, {
         color: ENAMEL_INK,
@@ -164,7 +166,7 @@ export class TitleScene extends Phaser.Scene {
       : this.unsupportedSaveVersion
         ? 'Your save was made by a newer version.'
         : this.hasCreatedUnicorn
-          ? 'Pick up where you left off.'
+          ? placeLabel(this.continueScene)
           : 'Create your own unicorn to begin.';
     this.add
       .text(MENU_X, panelTop + 79, menuSubtitle, {

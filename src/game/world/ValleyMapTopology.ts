@@ -1,3 +1,4 @@
+import { AREAS } from '../../content/everhorn';
 import { MOONFLOWER_GLADE_LOCATION_ID } from '../save/saveLocationCheckpoint';
 import { COTTAGE_INTERIOR_LOCATION_ID } from './CottageInteriorMap';
 import { CRYSTAL_BROOK_LOCATION_ID } from './CrystalBrookMap';
@@ -41,7 +42,7 @@ export const VALLEY_MAP_NODES = [
   },
   {
     id: 'valley:moonflower-glade',
-    label: 'Moonflower Glade',
+    label: AREAS.glade,
     icon: '🌸',
     x: 0.27,
     y: 0.5,
@@ -51,7 +52,7 @@ export const VALLEY_MAP_NODES = [
   },
   {
     id: 'valley:sunbeam-village',
-    label: 'Sunbeam Village',
+    label: AREAS.village,
     icon: '☀️',
     x: 0.44,
     y: 0.34,
@@ -61,7 +62,7 @@ export const VALLEY_MAP_NODES = [
   },
   {
     id: 'valley:rainbow-meadow',
-    label: 'Rainbow Meadow',
+    label: AREAS.meadow,
     icon: '🌈',
     x: 0.58,
     y: 0.58,
@@ -71,7 +72,7 @@ export const VALLEY_MAP_NODES = [
   },
   {
     id: 'valley:crystal-brook',
-    label: 'Crystal Brook',
+    label: AREAS.brook,
     icon: '💎',
     x: 0.73,
     y: 0.34,
@@ -81,7 +82,7 @@ export const VALLEY_MAP_NODES = [
   },
   {
     id: 'valley:whispering-woods',
-    label: 'Whispering Woods',
+    label: AREAS.woods,
     icon: '🌲',
     x: 0.88,
     y: 0.57,
@@ -91,7 +92,7 @@ export const VALLEY_MAP_NODES = [
   },
   {
     id: 'valley:starlight-beach',
-    label: 'Starlight Beach',
+    label: AREAS.beach,
     icon: '🏖️',
     x: 0.94,
     y: 0.79,

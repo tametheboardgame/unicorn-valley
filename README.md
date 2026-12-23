@@ -1,6 +1,6 @@
-# Unicorn Valley
+# Everhorn
 
-A cosy browser-based unicorn life-adventure designed primarily for a seven-year-old player.
+Everhorn is a cosy browser adventure set in the world of Everhorn. Its first province is Unicorn Valley, home to Sunbeam Village, Rainbow Meadow, Crystal Brook, Whispering Woods and Starlight Beach. Candylane is a planned area in the same province.
 
 The player creates her own unicorn, lives at Moonflower Cottage, explores a magical valley, makes recurring friends, collects discoveries, decorates her home, enters races and sees the world remember what she has done.
 

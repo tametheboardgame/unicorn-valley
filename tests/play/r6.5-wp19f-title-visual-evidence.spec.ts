@@ -24,6 +24,7 @@ async function prepareFreshTitle(page: Page): Promise<void> {
 
 async function openDiagnostics(page: Page): Promise<void> {
   await page.goto('/?diagnostics=1');
+  await expect(page).toHaveTitle('Everhorn');
   await page.waitForFunction(() => '__UNICORN_VALLEY_DIAGNOSTICS__' in window);
   await page.waitForFunction(() => {
     const api = (
@@ -133,8 +134,11 @@ test.describe('R6.5-WP19F phone portrait generated title visual evidence', () =>
     await expect(controls).toBeVisible();
     const logo = page.locator('[data-title-portrait-brand="true"]');
     await expect(logo).toBeVisible();
-    await expect(logo).toHaveAttribute('src', /unicorn-valley-logo\.webp$/);
-    await expect(logo).toHaveAttribute('alt', /Unicorn Valley/);
+    await expect
+      .poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(logo).toHaveAttribute('src', /everhorn-logo\.webp$/);
+    await expect(logo).toHaveAttribute('alt', 'Everhorn');
     await expect(page.locator('[data-title-action="title-menu-new-game"]')).toBeVisible();
     await expect(page.locator('[data-title-action="title-menu-just-games"]')).toBeVisible();
     await expect(page.locator('[data-title-action="title-menu-settings"]')).toBeVisible();

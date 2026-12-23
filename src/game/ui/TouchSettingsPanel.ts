@@ -1,3 +1,4 @@
+import { WORLD } from '../../content/everhorn';
 import { MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
 import type { AudioSettings } from '../audio/AudioSettings';
 import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
@@ -42,7 +43,7 @@ export class TouchSettingsPanel<Kind extends string> {
     const header = document.createElement('header');
     const title = document.createElement('h1');
     title.id = 'touch-settings-title';
-    title.textContent = 'Settings';
+    title.textContent = `${WORLD} Settings`;
     const done = document.createElement('button');
     done.type = 'button';
     done.className = 'touch-settings-done';

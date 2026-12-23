@@ -1,3 +1,4 @@
+import { PROVINCE, WORLD } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { characterRegistry, discoveryRegistry } from '../../content/registries';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -834,7 +835,8 @@ export class WonderbookScene extends Phaser.Scene {
       }
       case 'places': {
         const known = this.regionEntries.filter(({ revealed }) => revealed).length;
-        return `${known} of ${this.regionEntries.length} big places remembered`;
+        const count = `${known} of ${this.regionEntries.length} big places remembered`;
+        return `${WORLD} · ${PROVINCE} · ${count}`;
       }
       case 'races': {
         const finished = this.raceEntries.filter(({ finished }) => finished).length;
