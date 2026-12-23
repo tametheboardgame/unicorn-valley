@@ -8,5 +8,5 @@
   "prNumber": 429,
   "baseMainSha": "fe8c8c16fb80eac804d041a271a6acef4134df83",
   "updatedOn": "2026-12-23",
-  "note": "Transfer shipped in #428. Before a second Git project, qualify project-specific smoke and rehearse recovery. Exact hostname and acceptance remain pending."
+  "note": "Transfer shipped in #428; main CI passed attempt 2. Project-scoped resolver and workflow prepared in #429; full qualification, destination confirmation and human save-recovery rehearsal remain pending."
 }
