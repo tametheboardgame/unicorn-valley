@@ -293,7 +293,7 @@ test('ordinary Pip conversation stays in-world, stable and explicitly paced', as
           .text,
     )
     .toBe(
-      'Welcome to Moonflower Glade. That cosy cottage is your new home, and I can show you around.',
+      "Welcome to Moonflower Glade! You're in Unicorn Valley, a province of Everhorn. That cosy cottage is your new home!",
     );
   expect(
     namedObject(
