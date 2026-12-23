@@ -8,16 +8,24 @@ parallel_safe: false
 human_gate: destination confirmation before cutover
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Source read without repairs, save file round trip and rejection of incompatible files
+test_impact_scope: Settings transfer, cross-origin round trip, rejected files and recovery
 ---
 
 # EH1B · Moving Everhorn
 
-EH1A shipped in [#427](https://github.com/tametheboardgame/unicorn-valley/pull/427) at 637f55ae after [full qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51327047307). [Production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51333900909) passed. [Post-merge CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51333901014) runs separately.
+EH1A shipped in [#427](https://github.com/tametheboardgame/unicorn-valley/pull/427) at 637f55ae after [full qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51327047307). [Production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51333900909) passed. [Post-merge CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51333901014) passed.
 
 David prefers everhorn.pages.dev if Cloudflare can assign it. Keep unicorn-valley.pages.dev playable for recovery. Do not put a save in a URL.
 
-1. This first draft exports the current reconciled Adventure to a versioned JSON string and checks the file using the existing save validator. No game UI, persistent writes, automatic redirects or Cloudflare changes.
-2. Inventory separately stored preferences and side modes. Add local download, file selection and a preview of the destination and imported adventure. Confirm before replacing an existing adventure. Back up the destination and verify the restored checkpoint after reload.
-3. Rehearse on distinct origins. Check progress, companions, inventory, Shimmers, Story House, settings and Just Games. Include corrupt files, interrupted writes and rollback.
-4. Verify the precise assigned hostname, preview guards, HTTPS, deep links, bookmarks and shortcuts. Keep the original site and its save recovery path available. Switch public links only after acceptance and production checks.
+## Preview and recovery
+
+1. Open Settings on the title screen, then Display & World and Transfer adventure. Close other tabs running the game. Download the JSON file and keep it private. No upload or automatic synchronisation occurs.
+2. On a separate origin choose the file in the same menu. Compare both names, dates and locations. Cancel should make no changes. Confirm to import into an empty slot or explicitly replace the existing adventure. The game reloads after a verified checkpoint.
+3. Check Continue, companions, Shimmers, inventory, weather, Story House and Just Games unlocks. The adventure includes story reading progress and activity records. Audio and accessibility settings use their own normalised entries. Browser permissions and fullscreen state stay local.
+4. To undo replacement, download the previous adventure in the same menu and import it. Only the last replacement is retained, so keep an independent download. If settings cannot be written after the checkpoint, check them manually after reload.
+
+## Qualification and release gate
+
+- Unit coverage includes storage failures, future versions, changed destinations and rollback. The Settings browser test downloads on 127.0.0.1 and imports on localhost with cancellation and reload.
+- Pending human rehearsal on independent Pages origins, including touch, checking the above progress and any separately stored side-mode records.
+- Verify the precise assigned hostname, preview guards, HTTPS, deep links, bookmarks and shortcuts. Keep the original site and its save recovery path available. Switch public links only after acceptance and production checks.

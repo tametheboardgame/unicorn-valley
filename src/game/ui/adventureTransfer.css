@@ -1,0 +1,51 @@
+.adventure-transfer {
+  box-sizing: border-box;
+  width: min(94vw, 30rem);
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 2px solid #dbb2ec;
+  border-radius: 1.5rem;
+  background: linear-gradient(#513963, #291d3b);
+  color: #fff5e9;
+  font: 1rem / 1.4 system-ui, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  touch-action: pan-y;
+}
+
+.adventure-transfer::backdrop {
+  background: #160d29cc;
+}
+
+.adventure-transfer h2 {
+  margin: 0;
+  color: #ffe19d;
+}
+
+.adventure-transfer button,
+.adventure-transfer input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin: 0.3rem 0;
+  padding: 0.7rem;
+  border: 1px solid #d8b8ee;
+  border-radius: 0.8rem;
+  background: #63437c;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.adventure-transfer button:not(:last-child) {
+  background: linear-gradient(#fff2bc, #e4b36a);
+  color: #34213e;
+  font-weight: 700;
+}
+
+.adventure-transfer :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}

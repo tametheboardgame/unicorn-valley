@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
+import { confirmAdventure, recoveryFile, snapshotAdventure } from './AdventureRestore';
 import { exportAdventure, inspectAdventure } from './AdventureTransfer';
 import { createDefaultSave } from './createDefaultSave';
 import { SaveService } from './SaveService';
-import { CURRENT_SAVE_SCHEMA_VERSION } from './saveSchema';
+import { CURRENT_SAVE_SCHEMA_VERSION, SAVE_STORAGE_KEY } from './saveSchema';
 
 describe('Everhorn adventure transfer', () => {
   it('exports the authoritative checkpoint without repairing the old browser', () => {
@@ -54,5 +55,90 @@ describe('Everhorn adventure transfer', () => {
     expect(inspectAdventure(JSON.stringify(broken)).status).toBe('invalid');
     save.schemaVersion = CURRENT_SAVE_SCHEMA_VERSION + 1;
     expect(inspectAdventure(JSON.stringify(envelope)).status).toBe('invalid');
+  });
+});
+
+class Slot {
+  private readonly values = new Map<string, string>();
+
+  public get length(): number {
+    return this.values.size;
+  }
+
+  public key(index: number): string | null {
+    return [...this.values.keys()][index] ?? null;
+  }
+
+  public getItem(key: string): string | null {
+    return this.values.get(key) ?? null;
+  }
+
+  public setItem(key: string, value: string): void {
+    this.values.set(key, value);
+  }
+
+  public removeItem(key: string): void {
+    this.values.delete(key);
+  }
+}
+
+function slot(name: string) {
+  const storage = new Slot();
+  const save = createDefaultSave();
+  save.profile.name = name;
+  save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 73;
+  storage.setItem(SAVE_STORAGE_KEY, JSON.stringify(save));
+  return storage;
+}
+
+describe('Confirmed transfers', () => {
+  it('preserves the source, transfers settings and supports a reviewed rollback', () => {
+    const source = slot('Comet');
+    const audio = 'unicorn-valley:audio-settings:v1';
+    source.setItem(audio, '{"muted":true}');
+    const file = snapshotAdventure(source) ?? '';
+    const destination = slot('Pip');
+    const reviewed = snapshotAdventure(destination);
+    expect(recoveryFile(destination)).toBeNull();
+    expect(confirmAdventure(destination, file, reviewed)).toBe('saved');
+    expect(snapshotAdventure(source)).toBe(file);
+    expect(recoveryFile(destination)).toBe(reviewed);
+    const restored = snapshotAdventure(destination);
+    expect(JSON.parse(restored ?? '{}').save.profile.name).toBe('Comet');
+    expect(JSON.parse(restored ?? '{}').save.inventory.itemQuantities).toMatchObject({
+      'item:rainbow-run-sparkle': 73,
+    });
+    expect(JSON.parse(destination.getItem(audio) ?? '{}').muted).toBe(true);
+    const backup = recoveryFile(destination) ?? '';
+    expect(confirmAdventure(destination, backup, restored)).toBe('saved');
+    expect(JSON.parse(snapshotAdventure(destination) ?? '{}').save.profile.name).toBe('Pip');
+  });
+
+  it('blocks damaged, future or changed destinations and corrupt files', () => {
+    const file = snapshotAdventure(slot('Comet')) ?? '';
+    const target = new Slot();
+    expect(confirmAdventure(target, '{', null)).toBe('invalid');
+    expect(target.length).toBe(0);
+    for (const raw of ['{', '{"schemaVersion":999}']) {
+      target.setItem(SAVE_STORAGE_KEY, raw);
+      expect(confirmAdventure(target, file, null)).toBe('failed');
+      expect(target.getItem(SAVE_STORAGE_KEY)).toBe(raw);
+    }
+    expect(confirmAdventure(slot('Pip'), file, null)).toBe('changed');
+  });
+
+  it('leaves the previous adventure playable if backup or checkpoint storage fails', () => {
+    const file = snapshotAdventure(slot('Comet')) ?? '';
+    for (const suffix of ['.before-transfer', `.schema.${CURRENT_SAVE_SCHEMA_VERSION}`]) {
+      const target = slot('Pip');
+      const reviewed = snapshotAdventure(target);
+      const write = target.setItem.bind(target);
+      vi.spyOn(target, 'setItem').mockImplementation((key, value) => {
+        if (key.endsWith(suffix)) throw new Error('Full');
+        write(key, value);
+      });
+      expect(confirmAdventure(target, file, reviewed)).toBe('failed');
+      expect(snapshotAdventure(target)).toBe(reviewed);
+    }
   });
 });

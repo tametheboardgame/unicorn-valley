@@ -11,6 +11,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { closeExplorationModal } from '../interaction/InteractionModalState';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { describeGameSetting, type GameSettingKind } from '../settings/GameSettingsModel';
+import { openAdventureTransfer } from '../ui/AdventureTransferDialog';
 import { TouchSettingsPanel, usesTouchSettings } from '../ui/TouchSettingsPanel';
 import { drawEnamel, ENAMEL_INK, ENAMEL_SOFT_INK } from '../ui/UiEnamel';
 import { createUiActionHitTarget } from '../ui/UiPrimitives';
@@ -32,7 +33,8 @@ type SettingsRowKind =
   | AudioControlKind
   | 'bag-animation'
   | 'time-of-day'
-  | 'weather';
+  | 'weather'
+  | 'transfer';
 
 const SECTIONS: readonly { id: string; title: string; kinds: readonly SettingsRowKind[] }[] = [
   { id: 'sound', title: 'Sound', kinds: ['muted', 'master-volume'] },
@@ -47,7 +49,11 @@ const SECTIONS: readonly { id: string; title: string; kinds: readonly SettingsRo
     title: 'Accessibility',
     kinds: ['reduced-motion', 'high-visibility', 'bag-animation'],
   },
-  { id: 'world', title: 'Display & World', kinds: ['fullscreen', 'time-of-day', 'weather'] },
+  {
+    id: 'world',
+    title: 'Display & World',
+    kinds: ['fullscreen', 'time-of-day', 'weather', 'transfer'],
+  },
 ];
 const CX = GAME_WIDTH / 2;
 const FIRST_ROW_TOP = 195;
@@ -72,6 +78,7 @@ export class SettingsScene extends Phaser.Scene {
   private readonly atmosphericTime = getBrowserAtmosphericTimeService(this.saveService);
   private readonly magicalWeather = getBrowserMagicalWeatherService(this.saveService);
   private returnScene = 'MoonflowerGladeScene';
+  private transfer: HTMLDialogElement | null = null;
   private closing = false;
   private section = 0;
   private selected = 0;
@@ -173,6 +180,7 @@ export class SettingsScene extends Phaser.Scene {
     const keyboard = this.input.keyboard;
     const keyHandlers = Object.entries(bindings).map(([key, action]) => {
       const listener = () => {
+        if (this.transfer?.open) return;
         if (usesTouchSettings() || document.activeElement?.matches('input, select, button')) return;
         action();
       };
@@ -194,6 +202,8 @@ export class SettingsScene extends Phaser.Scene {
       keyboard?.off('keydown-ESC', this.closeSettings, this);
       document.removeEventListener('fullscreenchange', this.handleFullscreenChange);
       for (const unsubscribe of cleanUp) unsubscribe();
+      this.transfer?.remove();
+      this.transfer = null;
       this.touchSettings?.destroy();
       this.touchSettings = null;
     });
@@ -319,6 +329,14 @@ export class SettingsScene extends Phaser.Scene {
   }
 
   private getRowPresentation(kind: SettingsRowKind) {
+    if (kind === 'transfer') {
+      const available = this.returnScene === 'TitleScene';
+      return {
+        label: available ? 'Transfer adventure' : 'Transfer from the title screen',
+        enabled: false,
+        available,
+      };
+    }
     if (kind === 'bag-animation') {
       const settings = this.accessibility.load();
       const enabled = !settings.instantBag && !settings.reducedMotion;
@@ -368,6 +386,11 @@ export class SettingsScene extends Phaser.Scene {
   }
 
   private async toggleSetting(kind: SettingsRowKind): Promise<void> {
+    if (this.transfer?.open) return;
+    if (kind === 'transfer') {
+      if (this.returnScene === 'TitleScene') this.transfer = openAdventureTransfer();
+      return;
+    }
     if (
       kind === 'master-volume' ||
       kind === 'music-track' ||
@@ -453,7 +476,7 @@ export class SettingsScene extends Phaser.Scene {
   };
 
   private closeSettings(): void {
-    if (this.closing) return;
+    if (this.closing || this.transfer?.open) return;
     this.closing = true;
     this.audio.playSfx('ui-back');
     closeExplorationModal(this, this.returnScene);

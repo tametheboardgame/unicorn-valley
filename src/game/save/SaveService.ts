@@ -164,6 +164,12 @@ export class SaveService {
     return this.commitSave(save, false);
   }
 
+  /** Explicit replacement keeps the recovery record and the incoming unicorn's identity. */
+  public restoreAdventure(save: SaveGame): SaveWriteResult {
+    if (!isSaveGame(save)) return { status: 'storage-failed', save };
+    return this.commitSave(save, true);
+  }
+
   private commitSave(save: SaveGame, reset: boolean): SaveWriteResult {
     let result: SaveWriteResult;
     try {
@@ -206,7 +212,7 @@ export class SaveService {
     }
 
     const previous = this.readPreferredCurrentRecord(currentPrimary);
-    // Only the explicit New Game reset may clear a named unicorn's identity.
+    // Only New Game or a confirmed transfer may clear a named unicorn's identity.
     // Use the same authoritative checkpoint as recovery, including absent legacy fields.
     const prior = previous?.decoded.save.profile;
     if (!reset && prior?.name) {
