@@ -1,6 +1,7 @@
 import { preloadShimmers } from '../visual/ShimmerArt';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { GAME_TITLE, TITLE_LOGO_URL } from '../config/titleBrand';
 
 export class PreloadScene extends Phaser.Scene {
   public constructor() {
@@ -10,10 +11,10 @@ export class PreloadScene extends Phaser.Scene {
   public preload(): void {
     this.cameras.main.setBackgroundColor('#49376f');
     preloadShimmers(this);
-    this.load.image('title-generated-logo', '/assets/title/unicorn-valley-logo.webp');
+    this.load.image('title-generated-logo', TITLE_LOGO_URL);
 
     const title = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 70, 'Unicorn Valley', {
+      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 70, GAME_TITLE, {
         color: '#fff8ff',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '48px',
