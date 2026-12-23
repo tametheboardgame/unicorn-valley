@@ -181,13 +181,12 @@ test('Beach residents, closed transport and optional ferry advance ticket persis
   const body = async () =>
     (await objects()).find((object) => object.name === 'dialogue-production-body' && object.visible)
       ?.text;
-  const talk = async (id: string, name: string, offset: number) => {
+  // Stand beside the midpoint of each patrol, clear of collision and within the
+  // 126 px Talk radius at both ends. A sampled resident position can go stale
+  // between the diagnostics call and the next game update.
+  const talk = async (id: string, name: string, x: number, y: number) => {
     await waitForNamedObject(page, beach, `supporting-resident:resident:${id}`);
-    const resident = (await objects()).find(
-      (object) => object.name === `supporting-resident:resident:${id}`,
-    );
-    if (!resident) throw new Error(`Missing resident ${id}`);
-    await movePlayer(page, beach, resident.x + offset, resident.y);
+    await movePlayer(page, beach, x, y);
     await expect
       .poll(
         async () =>
@@ -215,9 +214,9 @@ test('Beach residents, closed transport and optional ferry advance ticket persis
       await page.keyboard.up('KeyE');
     }
   };
-  const talkToMarina = () => talk('marina', 'Captain Marina', -96);
+  const talkToMarina = () => talk('marina', 'Captain Marina', 1706, 2443);
 
-  await talk('copper', 'Conductor Copper', 96);
+  await talk('copper', 'Conductor Copper', 1360, 301);
   await expect.poll(body).toMatch(/No trains are running/);
   await clickNamedObject(page, beach, 'dialogue-production-continue');
   await expect.poll(body).toBeUndefined();
