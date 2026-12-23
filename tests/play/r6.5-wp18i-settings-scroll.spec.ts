@@ -33,7 +33,7 @@ test('Settings sections keep their controls and Done inside the panel without sc
     ['music', ['music', 'music-volume']],
     ['effects', ['ambience', 'ambience-volume', 'sfx', 'sfx-volume']],
     ['accessibility', ['reduced-motion', 'high-visibility', 'bag-animation']],
-    ['world', ['fullscreen', 'time-of-day', 'weather']],
+    ['world', ['fullscreen', 'time-of-day', 'weather', 'transfer']],
   ] as const;
 
   for (const [id, names] of pages) {

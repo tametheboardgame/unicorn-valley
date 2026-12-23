@@ -1,4 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 
 const ACCESSIBILITY_KEY = 'unicorn-valley:accessibility-settings:v1';
 const AUDIO_KEY = 'unicorn-valley:audio-settings:v1';
@@ -288,4 +290,56 @@ test('exploration can pause into the full settings screen and return with persis
   await tapObject(page, 'SettingsScene', 'settings-tab-accessibility');
   current = await snapshot(page);
   expect(sceneText(current, 'SettingsScene')).toContain('High visibility: On');
+});
+
+async function openTransfer(page: Page) {
+  await waitForScene(page, 'TitleScene');
+  await tapTitleText(page, 'Settings');
+  await waitForScene(page, 'SettingsScene');
+  await waitForObject(page, 'SettingsScene', 'settings-tab-world');
+  await tapObject(page, 'SettingsScene', 'settings-tab-world');
+  await tapObject(page, 'SettingsScene', 'settings-row-transfer');
+  await expect(page.getByRole('dialog', { name: 'Transfer adventure' })).toBeVisible();
+}
+
+test('transfer an adventure between origins with preview, cancellation and reload', async ({
+  page,
+}) => {
+  const save = createDefaultSave();
+  save.profile.name = 'Comet';
+  save.profile.currentLocationId = 'location:starlight-beach';
+  await page.addInitScript(
+    ({ key, data }) => {
+      if (location.hostname === '127.0.0.1') localStorage.setItem(key, data);
+    },
+    { key: SAVE_STORAGE_KEY, data: JSON.stringify(save) },
+  );
+  await page.goto('/?diagnostics=1');
+  await openTransfer(page);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download adventure' }).click();
+  const path = await (await download).path();
+  await page.goto('http://localhost:4173/?diagnostics=1');
+  await openTransfer(page);
+  const chooser = page.getByLabel('Choose adventure file');
+  await chooser.setInputFiles(path);
+  await expect(page.getByRole('dialog')).toContainText('Comet');
+  await expect(page.getByRole('dialog')).toContainText('Starlight Beach');
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  const read = () => page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+  expect(await read()).toBeNull();
+  await tapObject(page, 'SettingsScene', 'settings-row-transfer');
+  await chooser.setInputFiles(path);
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.getByRole('button', { name: 'Import adventure' }).click(),
+  ]);
+  await waitForScene(page, 'TitleScene');
+  expect(JSON.parse((await read()) ?? '{}').profile).toMatchObject({
+    name: 'Comet',
+    currentLocationId: 'location:starlight-beach',
+  });
+  await openTransfer(page);
+  await chooser.setInputFiles(path);
+  await expect(page.getByRole('button', { name: 'Replace this adventure' })).toBeVisible();
 });
