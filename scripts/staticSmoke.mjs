@@ -94,7 +94,10 @@ console.log(
 for (const root of ['src', 'public', 'tests']) {
   const paths = await readdir(root, { recursive: true });
   for (const path of paths.sort()) {
-    if (/\.(png|webp|jpg|svg)$/i.test(path) && /logo|valley|title|brand|welcome|splash/i.test(path)) {
+    if (
+      /\.(png|webp|jpg|svg)$/i.test(path) &&
+      /logo|valley|title|brand|welcome|splash/i.test(path)
+    ) {
       console.log('EH1 art', path);
     }
     if (!/\.(ts|json|html|svg|css|webmanifest|txt|js)$/i.test(path)) continue;
