@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "unclaimed",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-12-23",
-  "note": "EF3.4D merged in #424. Production smoke passed after #425. Next is EH1A on the current host, then EH1B before WP07A."
+  "status": "in_progress",
+  "workPackage": "EF3.4D",
+  "workPackagePath": "docs/work-packages/EF3.4D-ACCEPTANCE.md",
+  "branch": "agent/world-ef3-4b-bakery-sales",
+  "prNumber": 424,
+  "baseMainSha": "0b373a0d5e905bfb8ab9cf4d008d98632e3f866f",
+  "updatedOn": "2026-12-22",
+  "note": "EF3.4B–D review complete. Qualify #424 together at 1 Shimmer per eligible treat and 2 per picture. WP08B owns the art follow-up. Record integration and production checks after release."
 }
