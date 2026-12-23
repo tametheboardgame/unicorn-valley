@@ -324,6 +324,7 @@ test('transfer an adventure between origins with preview, cancellation and reloa
   const chooser = page.getByLabel('Choose adventure file');
   await chooser.setInputFiles(path);
   await expect(page.getByRole('dialog')).toContainText('Comet');
+  await expect(page.getByRole('dialog')).toContainText('Starlight Beach');
   await page.getByRole('button', { name: 'Cancel' }).click();
   const read = () => page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
   expect(await read()).toBeNull();

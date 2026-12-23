@@ -1,7 +1,6 @@
 import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { confirmAdventure, recoveryFile, snapshotAdventure } from '../save/AdventureRestore';
 import { inspectAdventure } from '../save/AdventureTransfer';
-import { resolveContinueDestination } from '../save/ContinueLocation';
 import './adventureTransfer.css';
 
 function describe(file: string | null) {
@@ -9,9 +8,13 @@ function describe(file: string | null) {
   const result = inspectAdventure(file);
   if (result.status !== 'valid') return 'Unreadable adventure';
   const { profile, lastSavedAt } = result.save;
-  const place = resolveContinueDestination(profile.currentLocationId);
+  // Show the saved location without importing the world's routing and map modules.
+  const place = profile.currentLocationId
+    .replace(/^location:/, '')
+    .replaceAll('-', ' ')
+    .replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
   const time = new Date(lastSavedAt).toLocaleString();
-  return `${profile.name || 'Unicorn'} · ${time} · ${place.status}`;
+  return `${profile.name || 'Unicorn'} · ${time} · ${place}`;
 }
 
 function download(file: string, name: string) {

@@ -114,6 +114,26 @@ describe('Confirmed transfers', () => {
     expect(JSON.parse(snapshotAdventure(destination) ?? '{}').save.profile.name).toBe('Pip');
   });
 
+  it('keeps markings, arcade progress and reading preferences on a fresh device', () => {
+    const save = createDefaultSave();
+    save.profile.name = 'Comet';
+    save.profile.appearance = { marking: 'heart', markingColour: '#fff000' };
+    save.activities.starlightArcade = { tickets: 120, crossingCleared: 6 };
+    save.storyReading.preferences.fontSize = 24;
+    const source = new Slot();
+    source.setItem(SAVE_STORAGE_KEY, JSON.stringify(save));
+    const file = snapshotAdventure(source) ?? '';
+    for (const target of [new Slot(), slot('Pip')]) {
+      expect(confirmAdventure(target, file, snapshotAdventure(target))).toBe('saved');
+      const restored = inspectAdventure(snapshotAdventure(target) ?? '');
+      expect(restored.status).toBe('valid');
+      if (restored.status !== 'valid') return;
+      expect(restored.save.profile.appearance).toEqual(save.profile.appearance);
+      expect(restored.save.activities.starlightArcade).toEqual(save.activities.starlightArcade);
+      expect(restored.save.storyReading.preferences.fontSize).toBe(24);
+    }
+  });
+
   it('blocks damaged, future or changed destinations and corrupt files', () => {
     const file = snapshotAdventure(slot('Comet')) ?? '';
     const target = new Slot();
