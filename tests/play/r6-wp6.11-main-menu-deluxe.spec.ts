@@ -138,7 +138,7 @@ test('new players get a compact front door without irrelevant returning-player a
 
   const snapshot = await getSnapshot(page);
   const visibleText = visibleTitleText(snapshot);
-  expect(visibleText).toContain('Welcome to Unicorn Valley');
+  expect(visibleText).toContain('Welcome to Everhorn');
   expect(visibleText).toContain('New Game');
   expect(visibleText).toContain('Just Games');
   expect(visibleText).toContain('Settings');
@@ -240,7 +240,7 @@ test.describe('phone portrait title controls', () => {
     await expect(portraitControls).toBeVisible();
     const logo = page.locator('[data-title-portrait-brand="true"]');
     await expect(logo).toBeVisible();
-    await expect(logo).toHaveAttribute('src', /unicorn-valley-logo\.webp$/);
+    await expect(logo).toHaveAttribute('src', /everhorn-logo\.webp$/);
 
     const newGame = page.locator('[data-title-action="title-menu-new-game"]');
     const storyHouse = page.locator('[data-title-action="title-menu-story-house"]');

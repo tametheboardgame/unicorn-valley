@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 
 const distDirectory = new URL('../dist/', import.meta.url);
@@ -89,3 +89,24 @@ try {
 console.log(
   `Static build smoke passed for ${referencedPaths.length} referenced assets with deployment cache policy.`,
 );
+
+// EH1A review inventory. Keep geographical references separate from product branding.
+for (const root of ['src', 'public', 'tests']) {
+  const paths = await readdir(root, { recursive: true });
+  for (const path of paths.sort()) {
+    if (/\.(png|webp|jpg|svg)$/i.test(path) && /logo|valley|title|brand|welcome|splash/i.test(path)) {
+      console.log('EH1 art', path);
+    }
+    if (!/\.(ts|json|html|svg|css|webmanifest|txt|js)$/i.test(path)) continue;
+    const source = await readFile(`${root}/${path}`, 'utf8');
+    if (/unicorn\s+valley|unicorn-valley-logo|candy\s*land|everhorn/i.test(source)) {
+      console.log('EH1 copy', root, path);
+    }
+    if (
+      root === 'src' &&
+      /(?:worldmap|valleymap|mapoverlay|fasttravel|onboarding|intro)/i.test(path)
+    ) {
+      console.log('EH1 navigation', path);
+    }
+  }
+}
