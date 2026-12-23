@@ -1,10 +1,12 @@
 # Project Status
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 ## Current direction: finish the existing game
 
-- [EF2 acceptance and release evidence](docs/work-packages/EF2-ACCEPTANCE.md) covers the shipped customisation, artwork, rewards and Bag. EF1.8 shipped in #410. The Arcade overhaul and Critter Crossing have shipped. Next is [EF3.4A, the economy review](docs/work-packages/ELEANOR-FEEDBACK.md#ef34--expanded-economy). The [completion programme](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) and physical-tablet replay remain open.
+- [EF2 acceptance and release evidence](docs/work-packages/EF2-ACCEPTANCE.md) covers the shipped customisation, artwork, rewards and Bag. EF1.8 shipped in #410. The Arcade overhaul and Critter Crossing have shipped. EF3.4 shipped in #424 (`2860ffa8`). #425 (`a0a7e63e`) repaired the Marina test. [PR qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51139952687) and [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51294358873) passed. Track [post-merge CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51294358886) separately.
+
+- Next is [EH1](docs/work-packages/EH1-EVERHORN.md), visual rebrand first and URL move second, before WP07A. The [completion programme](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) and physical-tablet replay remain open.
 
 - Continue the [progression audit](docs/work-packages/R6.5-WP19-PROGRESSION-AUDIT.md) and refresh the [quest library draft #350](https://github.com/tametheboardgame/unicorn-valley/pull/350) and route repairs against current main. Crystalarium C24 remains tracked in [#355](https://github.com/tametheboardgame/unicorn-valley/issues/355). Story House expansion [#329](https://github.com/tametheboardgame/unicorn-valley/pull/329) and Pond Leap expansion [#289](https://github.com/tametheboardgame/unicorn-valley/pull/289) remain deferred. WP19I, WP18H and WP17 remain the current-game exit gates.
 

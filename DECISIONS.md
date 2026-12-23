@@ -361,16 +361,12 @@ Accepted 19 December 2026 by David. This records the naming decision and rollout
 | --- | --- |
 | Game title | Everhorn |
 | World | Everhorn |
-| Starting region | Unicorn Valley |
-| Future region | TBD |
-| Space within Unicorn Valley | Candylane |
+| Starting province | Unicorn Valley |
+| Future province | TBD |
+| Areas within Unicorn Valley | Sunbeam Village, Starlight Beach, Candylane and other local destinations |
 
-**Candylane** is a space inside Unicorn Valley, not a separate region. Use Candylane in new player-facing work for the destination previously called Candyland in planning (UV-D033). The spelling and placement change does not alter the park's scope, unlock, delivery order or acceptance gates. The existing Valley places, Cups and Valley Grand Final keep their local identity.
+**Candylane** is an area in the province of Unicorn Valley. Use Candylane in new player-facing work for the destination previously called Candyland in planning (UV-D033). The spelling and placement change does not alter the park's scope, unlock, delivery order or acceptance gates. The existing Valley places, Cups and Valley Grand Final keep their local identity.
 
 ### Rollout plan
 
-1. Inventory what the player sees: title and logo, browser and install metadata, onboarding, map and Wonderbook, signs, and public project copy. Use **Everhorn** for the game or whole world, **Unicorn Valley** for the starting region, and **Candylane** for the space within it. Do not do a global find-and-replace or name an unapproved future region.
-2. Apply player-facing changes in a separate branding pass. Keep the existing repository name, deployed URL, scene and content IDs, and save keys/origin unchanged unless a separate migration is approved. Preserve existing saves, progress and deep links.
-3. Preview the wording and geography on desktop and tablet. Check that a new adventure and an existing save both work, the map distinguishes world from starting region, and local Valley names still read correctly. Coordinate any release with the existing work packages and use normal checks.
-
-This decision authorises recording the plan. It does not rename the repository, change the live game, or begin expansion work.
+Updated by David on 23 December 2026. [EH1](docs/work-packages/EH1-EVERHORN.md) precedes WP07A. First review and release the visual rebrand and world, province and area hierarchy on the current host. Then move the URL with a verified save transfer and recovery route. The destination remains undecided. Preserve the repository name, internal IDs, save keys and local Valley titles.
