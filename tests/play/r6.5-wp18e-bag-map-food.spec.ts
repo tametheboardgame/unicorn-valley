@@ -350,6 +350,43 @@ test('Bag previews owned accessories, cancels safely and keeps a confirmed chang
   await expect(entry).toBeVisible();
 });
 
+test('Bag retains a quick Escape press between game frames', async ({ page }) => {
+  const save = createDefaultSave();
+  save.profile.name = 'Starlight';
+  await page.addInitScript((initial) => {
+    localStorage.setItem('unicorn-valley.save', JSON.stringify(initial));
+  }, save);
+  await page.goto('/?diagnostics=1&scene=meadow');
+  await waitForObject(page, 'RainbowMeadowScene', 'exploration-shell-bag-button');
+  const entry = page.getByRole('button', { name: /name and accessories/i });
+
+  await clickNamedObject(page, 'RainbowMeadowScene', 'exploration-shell-bag-button');
+  await expect(entry).toBeVisible();
+  await entry.focus();
+  // Deliver both edges in one browser task: a slow game frame must not lose Escape.
+  await entry.evaluate((button) => {
+    for (const type of ['keydown', 'keyup']) {
+      button.dispatchEvent(
+        new KeyboardEvent(type, { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }),
+      );
+    }
+  });
+  await expect(entry).toHaveCount(0);
+  await page.waitForFunction(() => {
+    const api = (
+      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    const active = api?.snapshot().activeScenes;
+    return active?.includes('RainbowMeadowScene') && !active.includes('InventoryScene');
+  });
+
+  // A reopened Bag must not inherit the previous Escape edge.
+  await clickNamedObject(page, 'RainbowMeadowScene', 'exploration-shell-bag-button');
+  await expect(entry).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(entry).toHaveCount(0);
+});
+
 test('the landscape exploration Map action opens a distinct Map surface rather than a Bag tab', async ({
   page,
 }) => {

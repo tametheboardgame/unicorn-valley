@@ -60,6 +60,7 @@ export class InventoryScene extends Phaser.Scene {
   private readonly viewObjects: Phaser.GameObjects.GameObject[] = [];
   private returnScene = 'SunbeamVillageScene';
   private closing = false;
+  private escapeRequested = false;
   private profile?: ReturnType<typeof mountBagProfile>;
   private activeView: InventoryView = 'items';
   private activePocket: BagPocketId = 'food';
@@ -83,6 +84,7 @@ export class InventoryScene extends Phaser.Scene {
   public create(data: InventorySceneData = {}): void {
     this.returnScene = data.returnScene ?? 'SunbeamVillageScene';
     this.closing = false;
+    this.escapeRequested = false;
     this.activeView = data.initialTab ?? 'items';
     this.activePocket = 'food';
     this.selectedItemId = null;
@@ -152,6 +154,7 @@ export class InventoryScene extends Phaser.Scene {
 
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
+    this.input.keyboard?.on('keydown-ESC', this.requestEscapeClose, this);
     this.input.on('wheel', this.handleBagWheel, this);
     this.input.on('pointerup', this.handleBagSwipe, this);
 
@@ -159,6 +162,8 @@ export class InventoryScene extends Phaser.Scene {
     if (this.activeView === 'items') this.profile = mountBagProfile(this, this.returnScene);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.input.keyboard?.off('keydown-ESC', this.requestEscapeClose, this);
+      this.escapeRequested = false;
       this.input.off('wheel', this.handleBagWheel, this);
       this.input.off('pointerup', this.handleBagSwipe, this);
       this.profile?.destroy();
@@ -171,10 +176,19 @@ export class InventoryScene extends Phaser.Scene {
     });
   }
 
+  private requestEscapeClose(): void {
+    // Phaser clears JustDown on keyup, so a complete press between game frames
+    // would otherwise be missed. Keep the edge until the scene's normal update.
+    if (!this.profile?.isOpen()) this.escapeRequested = true;
+  }
+
   public update(): void {
     this.inputController?.update();
+    const escapeRequested = this.escapeRequested;
+    this.escapeRequested = false;
     if (this.profile?.isOpen()) return;
     if (
+      escapeRequested ||
       this.inputController?.justPressed('INTERACT') ||
       this.inputController?.justPressed('BACK') ||
       this.inputController?.justPressed('OPEN_INVENTORY')
