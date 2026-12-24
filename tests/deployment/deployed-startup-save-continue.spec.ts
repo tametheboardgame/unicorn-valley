@@ -131,3 +131,21 @@ test('immutable deployment starts, saves, reloads and Continues in isolated stor
     animations: 'disabled',
   });
 });
+
+test('verified immutable preview supports isolated scripted visits', async ({ page }) => {
+  test.setTimeout(75_000);
+  // This route is intentionally preview-only, with an in-memory adventure.
+  await page.goto('/?diagnostics=1&visit=coral&picture=1');
+  await waitForScene(page, 'CoralBeachcombingActivityScene');
+  expect(await page.evaluate(() => window.localStorage.getItem('unicorn-valley.save'))).toBeNull();
+  // A normal visit must not pick up any temporary preview progression.
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  expect(await page.evaluate(() => window.localStorage.getItem('unicorn-valley.save'))).toBeNull();
+  const title = (await snapshot(page)).scenes.find(({ key }) => key === 'TitleScene');
+  expect(
+    title?.objects.some(
+      ({ text, interactive, visible }) => text === 'Continue' && interactive && visible,
+    ),
+  ).not.toBe(true);
+});

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
-  "workPackage": "EH1B",
-  "workPackagePath": "docs/work-packages/EH1B-SAVE-TRANSFER.md",
-  "branch": "agent/world-eh1b-bag-escape",
-  "prNumber": 430,
-  "baseMainSha": "da0a6d5d74129cd7294dde102cbc01c2e0bfd3a9",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-24",
-  "note": "Project-scoped resolver merged in #429 and immutable smoke passed; post-merge Bag Escape failure reproduced and fixed in #430. New regression passed locally; full hosted qualification and confirmed destination/native touch rehearsal remain outstanding."
+  "note": "EH1B Bag regression #430 shipped at 57750c18; main CI 51577098835 passed on attempt 2. New address and isolated desktop transfer verified. Engineering owns new-host release qualification and native tablet acceptance remains open; World starts WP07A separately."
 }

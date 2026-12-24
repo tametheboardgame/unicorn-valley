@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Unicorn Valley is a conventional static Vite build hosted by Cloudflare Pages without server-side runtime dependencies.
+Everhorn (repository ID `unicorn-valley`) is a conventional static Vite build hosted by Cloudflare Pages without server-side runtime dependencies.
 
 The repository-side deployment checks are automated in CI and the production project is connected through the Cloudflare Pages GitHub integration.
 
@@ -18,6 +18,12 @@ R0 deployment verification completed on 17 August 2026.
 - Repository static-host smoke test: passed for the same build path and asset conventions
 
 R6-WP6.9 adds the final browser/deployment hardening gate. Its exact-head preview and post-merge production verification are recorded in `07D-R6-IMPLEMENTATION-LOG.md` when the package closes.
+
+## Current production addresses · 24 December 2026
+
+The Git-connected `everhorn` and `unicorn-valley` projects both deploy `main`. [Everhorn](https://everhorn.pages.dev/) is the confirmed new address; [Unicorn Valley](https://unicorn-valley.pages.dev/) remains available for recovery. [EH1B](work-packages/EH1B-SAVE-TRANSFER.md) records desktop migration and exact project/SHA evidence. Never redirect or retire the old origin before device acceptance.
+
+Automatic immutable smoke selects `everhorn` by project identity (the check name is unchanged). Manual dispatch with `pages_project: unicorn-valley`, exact candidate SHA and immutable old-project URL verifies the recovery build independently. Both verified projects’ branch/immutable previews may use the existing gated preview fixtures, never their apex hosts.
 
 ## Cloudflare Pages project settings
 

@@ -1,3 +1,4 @@
+import { isPagesPreviewHost } from '../config/pagesPreviewHost';
 import { CRYSTAL_GROTTO_OPEN_FLAG } from '../../content/r6CrystalBrookDepthContent';
 import { createBrowserSaveRepository } from './SaveRepository';
 import { SaveService } from './SaveService';
@@ -22,10 +23,7 @@ export function takeRacePreviewPlace() {
 // Preview fixtures live only for this page load, separate from the real save.
 function createService(): SaveService {
   const location = globalThis.location;
-  if (
-    location &&
-    (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'))
-  ) {
+  if (location && (import.meta.env.DEV || isPagesPreviewHost(location.hostname))) {
     const query = new URLSearchParams(location.search);
     const coral = query.get('visit') === 'coral' && !query.has('scene');
     const bakery = query.get('visit') === 'bakery' && !query.has('scene');
