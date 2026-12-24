@@ -4,9 +4,9 @@
   "status": "in_progress",
   "workPackage": "EH1B",
   "workPackagePath": "docs/work-packages/EH1B-SAVE-TRANSFER.md",
-  "branch": "agent/world-eh1b-save-transfer",
-  "prNumber": 428,
-  "baseMainSha": "637f55ae8d8cbe84ca64480e8ffe77cbe83f40da",
+  "branch": "agent/world-eh1b-url-preflight",
+  "prNumber": 429,
+  "baseMainSha": "fe8c8c16fb80eac804d041a271a6acef4134df83",
   "updatedOn": "2026-12-23",
-  "note": "EH1A shipped in #427. Review the local adventure transfer and recovery flow before provisioning or switching the public address."
+  "note": "Transfer shipped in #428; main CI passed attempt 2. Project-scoped resolver and workflow prepared in #429; full qualification, destination confirmation and human save-recovery rehearsal remain pending."
 }
