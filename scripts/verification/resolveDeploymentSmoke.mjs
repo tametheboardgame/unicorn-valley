@@ -16,7 +16,8 @@ function validateProject(project) {
 
 function normaliseUrl(url, project) {
   validateProject(project);
-  const match = typeof url === 'string' && url.match(/^https:\/\/[a-f0-9]{8}\.([a-z0-9-]+)\.pages\.dev\/?$/);
+  const match =
+    typeof url === 'string' && url.match(/^https:\/\/[a-f0-9]{8}\.([a-z0-9-]+)\.pages\.dev\/?$/);
   if (!match || match[1] !== project) {
     throw new Error('Expected an immutable URL for the selected Cloudflare Pages project');
   }
@@ -87,7 +88,14 @@ export function resolveDeployment(checks, sha, manualUrl, project = DEFAULT_PROJ
   return { sha, url, checkId: check.id };
 }
 
-export async function waitForDeployment({ sha, manualUrl, project = DEFAULT_PROJECT, fetchChecks, pause, attempts = 40 }) {
+export async function waitForDeployment({
+  sha,
+  manualUrl,
+  project = DEFAULT_PROJECT,
+  fetchChecks,
+  pause,
+  attempts = 40,
+}) {
   validateProject(project);
   if (!SHA.test(sha)) throw new Error('Expected the full candidate commit SHA');
   if (manualUrl !== undefined) normaliseUrl(manualUrl, project);
@@ -135,7 +143,8 @@ async function main() {
             signal: AbortSignal.timeout(10_000),
           },
         );
-        if (!response.ok) throw new Error('Cloudflare check lookup failed: HTTP ' + response.status);
+        if (!response.ok)
+          throw new Error('Cloudflare check lookup failed: HTTP ' + response.status);
         const result = await response.json();
         if (!Number.isInteger(result.total_count) || !Array.isArray(result.check_runs)) {
           throw new Error('Incomplete Cloudflare check-run inventory');
