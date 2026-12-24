@@ -4,9 +4,9 @@
   "status": "in_progress",
   "workPackage": "EH1B",
   "workPackagePath": "docs/work-packages/EH1B-SAVE-TRANSFER.md",
-  "branch": "agent/world-eh1b-url-preflight",
-  "prNumber": 429,
-  "baseMainSha": "fe8c8c16fb80eac804d041a271a6acef4134df83",
-  "updatedOn": "2026-12-23",
-  "note": "Transfer shipped in #428; main CI passed attempt 2. Project-scoped resolver and workflow prepared in #429; full qualification, destination confirmation and human save-recovery rehearsal remain pending."
+  "branch": "agent/world-eh1b-bag-escape",
+  "prNumber": 430,
+  "baseMainSha": "da0a6d5d74129cd7294dde102cbc01c2e0bfd3a9",
+  "updatedOn": "2026-12-24",
+  "note": "Project-scoped resolver merged in #429 and immutable smoke passed; post-merge Bag Escape failure reproduced and fixed in #430. New regression passed locally; full hosted qualification and confirmed destination/native touch rehearsal remain outstanding."
 }
