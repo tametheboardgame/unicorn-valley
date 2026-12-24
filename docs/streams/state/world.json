@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
+  "status": "in_progress",
+  "workPackage": "VALLEY-WP07A",
+  "workPackagePath": "docs/work-packages/VALLEY-WP07A-CRYSTALARIUM-COMPLETION.md",
+  "branch": "agent/world-wp07a-crystalarium",
+  "prNumber": 432,
+  "baseMainSha": "379aa18283d65585b1aa90002140b35f774c10dd",
   "updatedOn": "2026-12-24",
-  "note": "EH1B Bag regression #430 shipped at 57750c18; main CI 51577098835 passed on attempt 2. New address and isolated desktop transfer verified. Engineering owns new-host release qualification and native tablet acceptance remains open; World starts WP07A separately."
+  "note": "WP07A draft #432 on EH1B main: all Crystalarium checks green; 1246 unit/build/static pass, local selected 182/183 plus 3/3 isolated repeat of unrelated trail timing failure. Initial immutable preview verified; hosted selected job timed out after 117 passes. Await owner tablet review and authoritative H6.9D CI."
 }
