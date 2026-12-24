@@ -7,8 +7,8 @@ depends_on: [EH1B, R6.5-WP19H6.9C17, ENG-WP4]
 parallel_safe: false
 human_gate: native first-player and extended play, owner approval before H6.9D qualification
 mini_game_platform_impact: changed - crystalarium
-test_impact_stage: provisional
-test_impact_scope: Review existing rules, world/Just Games isolation, responsive controls and C24 recovery; repair only reproduced defects.
+test_impact_stage: reviewed
+test_impact_scope: This integration adds the reviewed audit plan only; Crystalarium runtime is unchanged. Review the actual World-branch implementation and test impact anew before H6.9D.
 ---
 
 # VALLEY-WP07A · Crystalarium completion
