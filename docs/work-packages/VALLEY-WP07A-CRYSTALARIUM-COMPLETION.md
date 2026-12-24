@@ -7,8 +7,8 @@ depends_on: [EH1B, R6.5-WP19H6.9C17, ENG-WP4]
 parallel_safe: false
 human_gate: native first-player and extended play, owner approval before H6.9D qualification
 mini_game_platform_impact: changed - crystalarium
-test_impact_stage: reviewed
-test_impact_scope: This integration adds the reviewed audit plan only; Crystalarium runtime is unchanged. Review the actual World-branch implementation and test impact anew before H6.9D.
+test_impact_stage: provisional
+test_impact_scope: Illustrated Brook Wash label and spoken confirmation, cancel/single refund, fresh touch mid-drag recovery and seeded legacy migration. Existing rules, session isolation, world routes and saved progression are preserved; final H6.9D review is separate.
 ---
 
 # VALLEY-WP07A · Crystalarium completion
@@ -50,6 +50,16 @@ branch and must be refreshed against the qualified integration.
    merge/deploy approval follow.
 6. Hand off to WP07B; reuse coverage rather than duplicate the Crystalarium review.
 
-Pending next: reproduce the Brook Wash label defect on the current build and
-record local tests before changing canonical UI. Physical tablet acceptance
-remains open.
+## WP07A implementation checkpoint · 24 December 2026
+
+EH1B [PR #431](https://github.com/tametheboardgame/unicorn-valley/pull/431) passed exact-head [CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51589501202) and [new Everhorn immutable smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51589501190), and David explicitly approved merge/deployment at 13:38 GMT. Main merged as `379aa18283d65585b1aa90002140b35f774c10dd`. [Post-merge smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51596562220) and [main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51596562337) are separate checks; native tablet save transfer remains unconfirmed. Keep the old production address as recovery.
+
+C24 isolated local work on the preceding main `57750c18` reproduced the old unmerged #357 defect: the first Brook Wash tap armed confirmation but the illustrated button remained labelled Brook Wash. The bounded correction uses the existing `washArmed` state in the illustrated label and the shared spoken instruction. Existing controller, confirmation, cancellation, economy and save rules are unchanged. The existing C20 test now asserts visible/accessibility confirmation, cancellation with unchanged save, one confirmed removal/refund and no repeated credit.
+
+- 100/100 Crystalarium unit contracts passed; C20 regression failed before and passed after the correction.
+- Fresh 768×1024 browser touchscreen replay used the ordinary Just Games menu and live illustrated controls; no seeded state, no guide skip. First Hum, Double Echo, reload during held drag with exact state retained, Clearer Tone, leave/reopen and no Adventure writes all passed. The diagnostics-only illustrated presentation flag selects the same player UI while retaining test observations. This is automated touch, not child acceptance.
+- A separately seeded 768×1024 advanced legacy v1 board at 30 patterns rejected growth on full board without rewriting the save. Harmony migrated to v4, retained all 30 pattern IDs and four original shelf pieces in the 12-slot chamber, Polish consumed the harmony, bright and bell wells worked, Brook Wash confirmed and credited exactly one drop, Storage and Leave/reopen preserved state. No Adventure writes.
+- Eight existing representative browser scenarios passed: Grotto altar and Brook nursery save/return, final 320px Symphony and continued free play, two ordered/competing order scenarios, twelve-slot Storage, orientation rotation and free refill recovery. Total 11 focused browser cases, 100 units.
+- Reapplied the three-file patch cleanly to current main `379aa18`; run the exact refreshed candidate checks. No duplicate Crystalarium implementation, asset or schema changes. No claim of native tablet playtesting or H6.9D acceptance.
+
+Next: review the current Everhorn preview (Just Games → Crystalarium → Resonance garden). Check First Hum without assistance and the Brook Wash confirmation, then the remaining ~15/45-minute observation windows on tablet. Reconcile the current draft test evidence and obtain owner approval before H6.9D full qualification; production merge/deployment remains separate.
