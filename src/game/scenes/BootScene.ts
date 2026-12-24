@@ -1,3 +1,4 @@
+import { isPagesPreviewHost } from '../config/pagesPreviewHost';
 import Phaser from 'phaser';
 import { getFireflyLanternWorldManager } from '../activities/FireflyLanternWorldManager';
 import { getAudioWorldManager } from '../audio/AudioWorldManager';
@@ -99,7 +100,7 @@ export class BootScene extends Phaser.Scene {
         'moonbeam-golf',
       ].includes(requestedScene) &&
       query.get('diagnostics') === '1' &&
-      (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev'));
+      (import.meta.env.DEV || isPagesPreviewHost(location.hostname));
     if (arcadePreview) this.registry.set('arcadePreview', requestedScene);
     const previewScene = arcadePreview
       ? 'JustGamesScene'

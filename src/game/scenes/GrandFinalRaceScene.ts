@@ -1,3 +1,4 @@
+import { isPagesPreviewHost } from '../config/pagesPreviewHost';
 import { grandFinalPreview } from '../testing/GrandFinalPreview';
 import { formatShimmers } from '../economy/formatShimmers';
 import { getShimmerBalanceFromSave } from '../economy/ShimmerEconomyService';
@@ -139,7 +140,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     const preview =
       place &&
       [1, 2, 3, 4].includes(place) &&
-      (import.meta.env.DEV || location.hostname.endsWith('.unicorn-valley.pages.dev')) &&
+      (import.meta.env.DEV || isPagesPreviewHost(location.hostname)) &&
       new URLSearchParams(location.search).get('diagnostics') === '1'
         ? grandFinalPreview(place)
         : undefined;

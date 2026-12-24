@@ -5,7 +5,7 @@ status: in_progress
 autonomy: amber
 depends_on: [EH1A]
 parallel_safe: false
-human_gate: destination confirmation before cutover
+human_gate: native tablet save-transfer acceptance before old-host retirement
 mini_game_platform_impact: none
 test_impact_stage: reviewed
 test_impact_scope: Settings transfer, cross-origin round trip, rejected files and recovery
@@ -15,7 +15,7 @@ test_impact_scope: Settings transfer, cross-origin round trip, rejected files an
 
 EH1A shipped in [#427](https://github.com/tametheboardgame/unicorn-valley/pull/427) at 637f55ae after [full qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51327047307). [Production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51333900909) passed. [Post-merge CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51333901014) passed.
 
-David prefers everhorn.pages.dev if Cloudflare can assign it. Keep unicorn-valley.pages.dev playable for recovery. Do not put a save in a URL.
+David confirmed the assigned destination [everhorn.pages.dev](https://everhorn.pages.dev/) on 24 December. Keep [unicorn-valley.pages.dev](https://unicorn-valley.pages.dev/) playable for recovery. Do not put a save in a URL.
 
 ## Preview and recovery
 
@@ -64,3 +64,22 @@ The resolver now distinguishes generic and project-qualified Cloudflare checks u
 The Inventory scene now latches the existing Phaser Escape keydown event and consumes it once in its usual update/close path. It does not dismiss the Bag while the native profile dialog is open, and the latch/listener are cleared at scene shutdown. Existing pointer, animation, Map, persistence and profile controls are retained. The additive regression checks a same-frame press, return to the meadow, reopening without a stale press and ordinary keyboard closure. Retain the original accessory, cancellation, reload, Map, food and creator tests; no timeout or test expectation has been weakened. The address change remains separate from this remediation; keep the existing hostname and saves intact.
 
 Local validation: the focused same-frame regression failed on the unmodified runtime with the entry still present and passed after the fix. Four of five Bag/Map/creator browser tests and all 16 targeted unit tests passed, as did the production build, changed-file formatting and lint. The existing accessory test stopped earlier than the original CI failure because the local headless browser did not change the text field on Playwright fill. A standalone plain HTML input reproduced this environment limitation; retrying the unchanged accessory test gave the same result. Retain its exact assertions and require normal hosted CI to exercise the full confirmation, Escape, reload and race path before merge.
+
+
+## Assigned destination and verified desktop migration · 24 December 2026
+
+[#430](https://github.com/tametheboardgame/unicorn-valley/pull/430) merged as `57750c18038b23db245ec0029324a0b81ddbc375`. [Exact-head qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51570485093), [candidate smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51570484965) and [main immutable smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51577098941) passed. [Main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51577098835), attempt 2, passed all six Chromium shards, compatibility and Merge Gate after the bounded retry of the hybrid-touch race diagnostics check. Both Bag regressions passed; no test was weakened.
+
+David created the Git-connected Everhorn project and confirmed its address at 12:16 GMT. Both Cloudflare checks are for the same main SHA: old project check 159409961933 ([immutable build](https://e32f66e0.unicorn-valley.pages.dev/)), new project check 159429453897 ([immutable build](https://69a6c44d.everhorn.pages.dev/)). Both HTTPS roots and both immutable URLs returned identical HTML SHA-256 `8a074e045f5f5c8faf3126075838476185264e26f40c846c2805705a3de693ef` and entry `index-BthGs6CQ.js`.
+
+- Two-origin preview rehearsal: disposable source Comet and destination Pebble, cancel, replacement, previous-file download/restoration and reduced-motion preference transfer.
+- Actual production origins, ordinary desktop cloud Chromium: created a disposable Migration Test adventure on the old root, muted and enabled reduced motion, downloaded the adventure, imported into an empty new-root slot. Continue after reload retained the name, appearance, Moonflower Glade, mute and reduced-motion; another reload and old-root Continue both succeeded. No real family save or native tablet was accessed.
+- Keep both deployments and save keys. Download `everhorn-adventure.json` on the tablet; import it using the new title's Transfer adventure chooser. If a different destination save exists, download `everhorn-previous.json` first or cancel. Check companion, inventory, quests, medals, separately stored activity/reading progress and preferences before retaining the new shortcut. The physical device check remains open and is not a precondition to the read-only WP07A baseline audit.
+
+### Technical handoff candidate
+
+Automatic immutable smoke keeps its existing workflow/check name and selects the exact `everhorn` project; manual dispatch allows the original `unicorn-valley` project explicitly. A shared preview-host predicate allows only one preview label under either verified project, never either production apex or lookalike/unrelated Pages domains. This replaces the four existing fixture guards in save service, Boot arcade practice, BrowserDiagnostics scripted visits and Grand Final previews; it does not alter existing general diagnostics/deep-link behavior, save schema or gameplay. Test both positive/negative host classes and the existing project-scoped resolver. Require actual candidate CI and immutable smoke before release. Keep the original project live, and do not redirect or retire it.
+
+Local candidate validation: full npm validate passed (1,246 unit tests, static, policy, build, 537.5 KiB initial gzip within 560 KiB, and static smoke), plus eight resolver checks and 15 preview hostname cases. The new deployed scripted-visit regression passed in local Vite development mode; require it to pass on the exact new-project immutable candidate. No change to the existing startup/save/Continue assertions. The former roadmap-only draft #426 overlaps stale integration records; leave its history intact and reconcile after the current integration. Deferred Pond Leap draft #289 overlaps BrowserDiagnostics; this integration owns only the verified-host predicate and the Pond Leap branch must refresh before its eventual qualification.
+
+The next bounded product work is [VALLEY-WP07A](VALLEY-WP07A-CRYSTALARIUM-COMPLETION.md). David authorised the closeout and start of the Crystalarium work on 24 December at 12:38 GMT. Native tablet acceptance stays an explicit open item; never mark it passed on automated or desktop evidence.

@@ -1,3 +1,4 @@
+import { isPagesPreviewHost } from '../config/pagesPreviewHost';
 import Phaser from 'phaser';
 import {
   type FramePerformanceSnapshot,
@@ -696,7 +697,7 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   // Preview links start once from the title. Never grant the door flag or change the wallet.
   const query = new URLSearchParams(globalThis.location.search);
   const visit = query.get('visit');
-  const previewHost = globalThis.location.hostname.endsWith('.unicorn-valley.pages.dev');
+  const previewHost = isPagesPreviewHost(globalThis.location.hostname);
   const cove = visit === 'shell-cove' && query.get('scene') === 'beach';
   const garden = visit === 'willow-garden' && query.get('scene') === 'village';
   if (

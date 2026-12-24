@@ -15,7 +15,7 @@ on:
       pages_project:
         description: Exact Cloudflare Pages project name
         required: true
-        default: unicorn-valley
+        default: everhorn
         type: string
       candidate_sha:
         description: Exact candidate SHA represented by the immutable preview
@@ -55,7 +55,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           CANDIDATE_SHA: ${{ inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
           MANUAL_DEPLOYMENT_URL: ${{ inputs.deployment_url }}
-          PAGES_PROJECT: ${{ inputs.pages_project || 'unicorn-valley' }}
+          PAGES_PROJECT: ${{ inputs.pages_project || 'everhorn' }}
         run: node scripts/verification/resolveDeploymentSmoke.mjs
       - name: Check out candidate
         uses: actions/checkout@v6

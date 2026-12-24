@@ -16,7 +16,7 @@ R6.5 is therefore a mandatory content-completion phase. It deepens every existin
 
 R7-WP7.1 remains blocked until **R6.5-WP17 - Full Human Playthrough and R7 Readiness Gate** is explicitly released.
 
-The production branch is deployed to `https://unicorn-valley.pages.dev/`.
+The production branch is deployed to [Everhorn](https://everhorn.pages.dev/). The [original Unicorn Valley address](https://unicorn-valley.pages.dev/) remains playable for independent saves and recovery; export before moving to the new address. Native tablet migration acceptance is still pending.
 
 ## Current operating state
 
