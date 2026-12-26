@@ -515,3 +515,32 @@ test('WP07B Expert practice needs a continuous icing path and offers a free repl
   await waitForScene(page, 'JustGamesScene');
   expect(await read()).toBe(original);
 });
+
+test('WP07B cancelling a paid repeat bake returns exactly one Shimmer across reload', async ({
+  page,
+}) => {
+  await seedActivityPrerequisites(page, 2);
+  await openDiagnostics(page);
+  const bakery = 'VillageInteriorScene';
+  const activity = 'MapleBakingActivityScene';
+  await startScene(page, bakery, { interiorId: 'bakery', returnScene: 'SunbeamVillageScene' });
+  const balance = async () =>
+    (await readSave(page)).inventory.itemQuantities['item:rainbow-run-sparkle'] ?? 0;
+  const before = await balance();
+  expect(before).toBe(2);
+  await setArcadeSpritePosition(page, bakery, 'world-player-unicorn', 750, 835);
+  await waitForNamedObject(page, bakery, 'world-player-unicorn');
+  await page.keyboard.press('e');
+  await waitForNamedObject(page, bakery, 'h3-r2-repeat-confirm:yes');
+  await clickNamedObject(page, bakery, 'h3-r2-repeat-confirm:yes');
+  await waitForNamedObject(page, activity, 'h3-r2-baking-stage:recipe');
+  expect(await balance()).toBe(before - 1);
+  await clickNamedObject(page, activity, 'h3-r2-baking-recipe:sunshine');
+  await waitForNamedObject(page, activity, 'h3-r2-baking-measure:flour');
+  await page.keyboard.press('Escape');
+  await waitForScene(page, bakery);
+  expect(await balance()).toBe(before);
+  await page.reload();
+  await waitForScene(page, 'TitleScene');
+  expect(await balance()).toBe(before);
+});

@@ -5,9 +5,9 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: Grouped WP07B.1 visual and gameplay review, then separate integration and release approval
+human_gate: Grouped preview accepted on 26 December 2026. Production authorisation still required.
 mini_game_platform_impact: changed - wobbly-cake
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Three recipes, precision gestures, icing skip, Maple quest, repeat charge and refund, portrait companion and free practice replay
 ---
 
@@ -27,4 +27,10 @@ Just Games · agent/mg-wp07b-bakery, from main 379aa182 on 26 December 2026. [In
 8. The same four component scores feed Cinnamon’s unchanged judgement and a new breakdown with the weakest technique called out. Original payouts and recipe discoveries are unchanged. No points for selecting decorations.
 9. Direct Bake again exists only in sandbox practice. Quest and paid bakes still return to the Bakery, keeping confirmation and incomplete-run refund boundaries intact. The return is guarded against duplicate input. Touch play ended with no Adventure save.
 
-Still pending: hosted play, same-base integration including #432, explicit interrupted paid bake and reload checks, physical device and grouped player acceptance, final qualification and authorisation. Coordinate ownership of the shared repeatable-activities test with Coral before integration. Keep the stream checkpoint with #434 while concurrent.
+## Accepted player checkpoint
+
+On 26 December 2026 the owner confirmed playing and accepting the visuals and gameplay of [e4c0bc5e](https://0eaa5061.everhorn.pages.dev/) for final testing. No production authorisation. No physical tablet sign-off inferred. Subsequent changes here cover evidence and tests only.
+
+Guided and Expert finished on the hosted preview through ordinary inputs, including a second free bake, rotation and return. The added paid-cancellation regression starts from a version 2 save. It confirms the 2 → 1 → 2 balance after confirming a repeat bake and leaving at the flour stage. Reload keeps exactly two. The existing Maple, repeat, sale and portrait journeys and new icing test remain in force. Keep this branch as sole owner of the WP14 repeatable-activities test until integration.
+
+The repeatable Adventure debit and refund, first quest completion, sale settlement and free practice remain separate. Reviewed input lifetime, recipe data and real stack and icing scores. Added regression for incomplete paid cancellation across reload. Local regression evidence uses Chromium and simulated touch. Check current main, #432, [portfolio coordination #434](https://github.com/tametheboardgame/unicorn-valley/pull/434), full qualification, immutable smoke and release approval before integration.
