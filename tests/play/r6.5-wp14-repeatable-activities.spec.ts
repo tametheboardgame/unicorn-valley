@@ -445,3 +445,102 @@ test('Coral retries a failed fourth clue and cannot pay again on reload', async 
   expect((await readSave(page)).activities.miniGameRecords['minigame:coral-picture-hunt']).toBe(1);
   expect((await readSave(page)).inventory).toEqual(saved.inventory);
 });
+
+test('WP07B Expert practice needs a continuous icing path and offers a free replay', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await openDiagnostics(page);
+  const scene = 'MapleBakingActivityScene';
+  const read = () => page.evaluate(() => localStorage.getItem('unicorn-valley.save'));
+  const original = await read();
+  for (const [key, name] of [
+    ['TitleScene', 'title-menu-just-games'],
+    ['JustGamesScene', 'just-games-card:wobbly-cake'],
+    ['JustGamesScene', 'just-games-play'],
+    [scene, 'baking-level:Expert'],
+    [scene, 'h3-r2-baking-recipe:rainbow'],
+  ]) {
+    await waitForNamedObject(page, key, name);
+    await clickNamedObject(page, key, name);
+  }
+  for (const id of ['flour', 'milk', 'sparkle'])
+    await holdMeasure(page, 'h3-r2-baking-measure:' + id, 375);
+  await waitForNamedObject(page, scene, 'h3-r2-baking-stage:mix');
+  for (let i = 0; i < 36; i++) await page.keyboard.press('ArrowRight');
+  for (const [layer, x, y] of [
+    [1, 616, 520],
+    [2, 668, 456],
+    [3, 622, 392],
+  ]) {
+    const object = 'h3-r2-baking-layer:' + layer;
+    await waitForNamedObject(page, scene, object);
+    await dragNamedObjectTo(page, scene, object, x, y);
+    await page.waitForTimeout(220);
+  }
+  const icing = 'h3-r2-baking-icing-trace';
+  await waitForNamedObject(page, scene, icing);
+  const rect = await page.locator('#game-container canvas').boundingBox();
+  if (!rect) throw Error('Missing cake table');
+  const move = (t: number) =>
+    page.mouse.move(
+      rect.x + (rect.width * (420 + 440 * t)) / 1280,
+      rect.y + (rect.height * (420 + 28 * Math.sin(t * Math.PI * 7))) / 720,
+    );
+  await move(1);
+  await page.mouse.down();
+  await page.mouse.up();
+  await page.waitForTimeout(350);
+  const objects = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === scene)?.objects;
+  expect(objects?.some((o) => o.visible && o.name === icing)).toBe(true);
+  for (const section of [0, 1]) {
+    await move(section / 2);
+    await page.mouse.down();
+    for (let step = 1; step <= 20; step++) await move(section / 2 + step / 40);
+    await page.mouse.up();
+  }
+  for (const action of ['topping:stars', 'finish:swirl']) {
+    await waitForNamedObject(page, scene, 'h3-r2-baking-' + action);
+    await clickNamedObject(page, scene, 'h3-r2-baking-' + action);
+  }
+  await waitForNamedObject(page, scene, 'baking-technique');
+  const report = (await getDiagnosticSnapshot(page)).scenes
+    .find((s) => s.key === scene)
+    ?.objects.find((o) => o.name === 'baking-technique');
+  expect(report?.text).toContain('Expert');
+  await clickNamedObject(page, scene, 'baking-again');
+  await waitForNamedObject(page, scene, 'baking-level:Guided');
+  await clickNamedObject(page, scene, 'baking-level:Guided');
+  await page.keyboard.press('Escape');
+  await waitForScene(page, 'JustGamesScene');
+  expect(await read()).toBe(original);
+});
+
+test('WP07B cancelling a paid repeat bake returns exactly one Shimmer across reload', async ({
+  page,
+}) => {
+  await seedActivityPrerequisites(page, 2);
+  await openDiagnostics(page);
+  const bakery = 'VillageInteriorScene';
+  const activity = 'MapleBakingActivityScene';
+  await startScene(page, bakery, { interiorId: 'bakery', returnScene: 'SunbeamVillageScene' });
+  const balance = async () =>
+    (await readSave(page)).inventory.itemQuantities['item:rainbow-run-sparkle'] ?? 0;
+  const before = await balance();
+  expect(before).toBe(2);
+  await setArcadeSpritePosition(page, bakery, 'world-player-unicorn', 750, 835);
+  await waitForNamedObject(page, bakery, 'world-player-unicorn');
+  await page.keyboard.press('e');
+  await waitForNamedObject(page, bakery, 'h3-r2-repeat-confirm:yes');
+  await clickNamedObject(page, bakery, 'h3-r2-repeat-confirm:yes');
+  await waitForNamedObject(page, activity, 'h3-r2-baking-stage:recipe');
+  expect(await balance()).toBe(before - 1);
+  await clickNamedObject(page, activity, 'h3-r2-baking-recipe:sunshine');
+  await waitForNamedObject(page, activity, 'h3-r2-baking-measure:flour');
+  await page.keyboard.press('Escape');
+  await waitForScene(page, bakery);
+  expect(await balance()).toBe(before);
+  await page.reload();
+  await waitForScene(page, 'TitleScene');
+  expect(await balance()).toBe(before);
+});
