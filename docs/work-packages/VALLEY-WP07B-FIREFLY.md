@@ -33,4 +33,8 @@ On 26 December 2026 the owner confirmed playing and accepting the visuals and ga
 
 Normal completed at 8/8 on Classic, Gentle and Swift using actual targets on the hosted preview, with a return to Just Games and no Adventure save. Added a touch test from a synthetic schema 12 save with an existing unlock and Endless best of 27. It entered through the Woods lantern, chose Endless, returned to the clearing and retained the record and exactly one unlock memory on reload.
 
-Verified role of initial session variant versus an explicit choice, result transitions and cancellation of timers. Retained milestone service and scoring. Added Adventure return and preserved-record coverage alongside the first unlock and pause contracts. Local regression evidence uses Chromium and simulated touch. Check current main, #432, [portfolio coordination #434](https://github.com/tametheboardgame/unicorn-valley/pull/434), full qualification, immutable smoke and release approval before integration.
+Verified role of initial session variant versus an explicit choice, result transitions and cancellation of timers. Retained milestone service and scoring. Added Adventure return and preserved-record coverage alongside the first unlock and pause contracts. Local regression evidence uses Chromium and simulated touch. Verify current qualification, immutable smoke and release approval before integration.
+
+## Qualification base, 26 December 2026
+
+Includes released Crystalarium #432 (371ca6a9) and the integrated WP07B plan #434 (d71e51fe). No further changes to this game since the accepted preview. Any subsequent main change requires renewed qualification before merge.
