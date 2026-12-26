@@ -255,3 +255,57 @@ test.describe('compact Just Games catalogue', () => {
     await expect(race).toBeFocused();
   });
 });
+
+test.describe('Coral touch replay', () => {
+  test.use({ hasTouch: true });
+  test('WP07B Coral practice can revisit a harder picture and ask for help without awarding a find', async ({
+    page,
+  }) => {
+    const room = 'CoralBeachcombingActivityScene';
+    await openDiagnostics(page);
+    for (const [scene, name] of [
+      ['TitleScene', 'title-menu-just-games'],
+      ['JustGamesScene', 'just-games-card:coral-beachcombing'],
+      ['JustGamesScene', 'just-games-play'],
+    ] as const) {
+      await waitForNamedObject(page, scene, name);
+      await clickNamedObject(page, scene, name);
+    }
+    const press = async (name: string) => {
+      await waitForNamedObject(page, room, name);
+      await clickNamedObject(page, room, name);
+    };
+    const read = async (name: string) =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find((s) => s.key === room)
+        ?.objects.find((o) => o.name === name && o.visible)?.text;
+    await press('coral-prev');
+    await expect.poll(() => read('coral-selection')).toBe('The midnight beach festival');
+    await press('coral-play');
+    await expect.poll(() => read('coral-targets')).toBe('0/8');
+    await press('coral-hint');
+    await expect
+      .poll(() => read('coral-hint-text'))
+      .toMatch(/(top|middle|bottom) (left|centre|right)$/);
+    expect(await read('coral-targets')).toBe('0/8');
+    await press('wp14-beachcombing-spot:1');
+    await expect.poll(() => read('coral-targets')).toBe('1/8');
+    await press('coral-book');
+    await press('coral-next');
+    await press('coral-prev');
+    await press('coral-play');
+    await expect.poll(() => read('coral-targets')).toBe('1/8');
+    const companion = page.locator('[data-mobile-modal-companion="coral-beachcombing"]');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(companion).toBeVisible();
+    await expect(companion.getByRole('heading')).toContainText('1/8');
+    await companion.getByRole('button', { name: 'Hint', exact: true }).tap();
+    await expect(companion).toContainText('Look for this detail');
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await expect(companion).toHaveCount(0);
+    await expect.poll(() => read('coral-targets')).toBe('1/8');
+    await page.keyboard.press('Escape');
+    await waitForScene(page, 'JustGamesScene');
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+  });
+});

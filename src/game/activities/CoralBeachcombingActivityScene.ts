@@ -6,6 +6,8 @@ import {
 } from '../../content/r65StarlightBeach';
 import {
   makePicture,
+  findClue,
+  pictureGoal,
   paintPicture,
   PICTURES,
   WIDTH,
@@ -56,6 +58,8 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
   private trail: BeachcombingTrail = 'crab-tracks';
   private picture: Picture | null = null;
   private level = 0;
+  private parked = new Map<number, { picture: Picture; observed: Set<number> }>();
+  private practiceWins = new Set<number>();
   private focus = -1;
   private art: HTMLImageElement | null = null;
   private phoneBoard: HTMLCanvasElement | null = null;
@@ -80,6 +84,8 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       ? getNextSandboxBeachcombingTrail()
       : getNextBeachcombingTrail(getBrowserSaveService());
     this.picture = null;
+    this.parked.clear();
+    this.practiceWins.clear();
     this.level = this.isSandboxSession() ? 0 : nextPictureIndex(getBrowserSaveService());
     this.receipt = null;
     this.observed.clear();
@@ -92,6 +98,33 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       'Coral’s Beachcombing Notebook',
     );
     this.renderRun();
+    const rotate = () => {
+      const next = PortraitModalCompanion.create(
+        'coral-beachcombing',
+        'Coral’s Beachcombing Notebook',
+      );
+      if (Boolean(next) === Boolean(this.portraitCompanion)) {
+        next?.destroy();
+        return;
+      }
+      this.portraitCompanion?.destroy();
+      this.portraitCompanion = next;
+      this.phoneBoard = null;
+      this.phoneList = null;
+      if (!this.picture || this.finished) {
+        this.renderRun();
+        return;
+      }
+      // Keep the exact shuffled page, highlights and keyboard focus on rotation.
+      this.huntActions();
+      if (this.art) {
+        this.body?.destroy(true);
+        this.body = this.add.container(0, 0).setDepth(10);
+        this.createButton(163, 663, 218, '← Notebook', () => this.openBook(), 'coral-book');
+        this.drawHunt(this.picture);
+      }
+    };
+    this.scale.on(Phaser.Scale.Events.RESIZE, rotate);
 
     const preview = data.previewPicture ?? 0;
     if (Number.isInteger(preview) && preview > 0 && preview <= PICTURES.length) {
@@ -107,7 +140,13 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
         return;
       }
       if (!this.picture) {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+          this.changePicture(event.key === 'ArrowLeft' ? -1 : 1);
         if (event.key === 'Enter') this.startHunt();
+        return;
+      }
+      if (event.key.toLowerCase() === 'h') {
+        this.showHint();
         return;
       }
       if (event.key === 'Enter' || event.key === ' ') {
@@ -141,6 +180,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     };
     this.input.keyboard?.on('keydown', chooseSpot);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.scale.off(Phaser.Scale.Events.RESIZE, rotate);
       this.input.keyboard?.off('keydown-ESC', this.leaveActivity, this);
       this.input.keyboard?.off('keydown', chooseSpot);
       this.portraitCompanion?.destroy();
@@ -245,8 +285,16 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
         ).setName('coral-visit:' + LANDMARKS[i][0]);
       });
     } else {
-      this.caption(640, 299, 'Can you spot every little detail?', 34);
-      this.caption(640, 390, 'Ten scenes, from a quiet morning to a midnight festival.', 24);
+      this.createButton(282, 312, 194, '‹ Previous', () => this.changePicture(-1), 'coral-prev');
+      this.createButton(998, 312, 194, 'Next ›', () => this.changePicture(1), 'coral-next');
+      this.caption(640, 294, PICTURES[this.level], 26).setName('coral-selection');
+      this.caption(640, 338, this.pictureLabel(), 21);
+      this.caption(
+        640,
+        403,
+        'Pictures solved this visit   ' + this.practiceWins.size + ' / ' + PICTURES.length,
+        22,
+      );
     }
     drawEnamel(panel, 640, 504, 1000, 110, 'panel', 54);
     const title = `Picture hunt  ·  ${this.level + 1} / ${PICTURES.length}  ·  ${PICTURES[this.level]}`;
@@ -255,7 +303,8 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       ? 'Practice only  ·  No rewards'
       : 'Find the hidden objects to earn ' + formatShimmers(REPEAT_PAGE_REWARD);
     this.caption(523, 525, offer, 20, '#ffe4ad').setName('coral-page-offer');
-    this.createButton(980, 504, 270, 'Play picture hunt', () => this.startHunt(), 'coral-play');
+    const action = this.parked.has(this.level) ? 'Resume picture' : 'Play picture hunt';
+    this.createButton(980, 504, 270, action, () => this.startHunt(), 'coral-play');
     this.createButton(640, 636, 280, this.exitLabel(), () => this.leaveActivity(), 'coral-exit');
     this.portraitCompanion?.setHeader(heading, hint);
     this.portraitCompanion?.setCards([
@@ -264,7 +313,12 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
         title,
         description: offer,
         badge: sandbox
-          ? undefined
+          ? this.pictureLabel() +
+            ' · ' +
+            this.practiceWins.size +
+            ' / ' +
+            PICTURES.length +
+            ' solved'
           : LANDMARKS.map(
               ([, icon, label, direction], i) =>
                 icon + ' ' + label + ' ' + (visits[i] ? '✓' : direction),
@@ -275,8 +329,53 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       {
         id: 'menu',
         actions: [
-          { id: 'play', label: 'Play picture hunt', onPress: () => this.startHunt() },
+          ...(sandbox
+            ? [
+                { id: 'prev', label: '‹ Previous', onPress: () => this.changePicture(-1) },
+                { id: 'next', label: 'Next ›', onPress: () => this.changePicture(1) },
+              ]
+            : []),
+          { id: 'play', label: action, onPress: () => this.startHunt() },
           { id: 'back', label: this.exitLabel(), onPress: () => this.leaveActivity() },
+        ],
+      },
+    ]);
+  }
+
+  private pictureLabel(): string {
+    const found = this.parked.get(this.level)?.observed.size ?? 0;
+    return (
+      found +
+      ' / ' +
+      pictureGoal(this.level) +
+      ' found' +
+      (this.practiceWins.has(this.level) ? ' · Solved' : '')
+    );
+  }
+
+  private changePicture(step: number): void {
+    if (!this.isSandboxSession() || this.picture || this.finished) return;
+    this.level = (this.level + step + PICTURES.length) % PICTURES.length;
+    this.renderRun();
+  }
+
+  private showHint(): void {
+    if (!this.picture || !this.art || this.finished) return;
+    const clue = findClue(this.picture, this.observed);
+    if (!clue) return;
+    this.noteText?.setText(clue).setName('coral-hint-text');
+    this.portraitCompanion?.setHeader('Look for this detail', clue);
+  }
+
+  private huntActions(): void {
+    this.portraitCompanion?.setCards([]);
+    this.portraitCompanion?.setHeader('Opening the picture…', '');
+    this.portraitCompanion?.setActionGroups([
+      {
+        id: 'game',
+        actions: [
+          { id: 'hint', label: 'Hint', onPress: () => this.showHint() },
+          { id: 'book', label: 'Back to notebook', onPress: () => this.openBook() },
         ],
       },
     ]);
@@ -288,19 +387,15 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     this.art = null;
     this.phoneBoard = null;
     this.phoneList = null;
-    this.observed.clear();
-    const picture = makePicture(this.level);
+    const saved = this.parked.get(this.level);
+    this.parked.delete(this.level);
+    this.observed = saved?.observed ?? new Set<number>();
+    // A new wrapper also invalidates late decode callbacks from a previous visit.
+    const picture = saved ? { ...saved.picture } : makePicture(this.level);
     this.picture = picture;
     this.body?.destroy(true);
     this.body = this.add.container(0, 0).setDepth(10);
-    this.portraitCompanion?.setCards([]);
-    this.portraitCompanion?.setHeader('Opening the picture…', '');
-    this.portraitCompanion?.setActionGroups([
-      {
-        id: 'game',
-        actions: [{ id: 'book', label: 'Back to notebook', onPress: () => this.openBook() }],
-      },
-    ]);
+    this.huntActions();
     this.createButton(163, 663, 218, '← Notebook', () => this.openBook(), 'coral-book');
     const loading = this.caption(640, 328, 'Opening the picture…', 29);
     const image = new Image();
@@ -337,12 +432,8 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     this.body.add(this.add.image(32, 117, ART).setOrigin(0).setScale(scale));
     this.caption(151, 571, 'Find', 26, ENAMEL_INK);
     this.targetLine = this.caption(1129, 571, '', 27, ENAMEL_INK);
-    this.noteText = this.caption(
-      755,
-      663,
-      'Find these details in the picture. Tap or use arrows and Enter.',
-      21,
-    );
+    this.createButton(1125, 663, 186, 'Hint (H)', () => this.showHint(), 'coral-hint');
+    this.noteText = this.caption(647, 663, 'Tap a detail or use the arrows and Enter.', 21);
     const title = `${this.level + 1} / ${PICTURES.length}   ${PICTURES[this.level]}`;
     const levelBadge = this.add.graphics();
     this.body.add(levelBadge);
@@ -403,6 +494,8 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
   }
 
   private openBook(): void {
+    if (!this.picture || this.finished) return;
+    this.parked.set(this.level, { picture: this.picture, observed: this.observed });
     this.art = null;
     this.phoneBoard = null;
     this.phoneList = null;
@@ -471,6 +564,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       this.portraitCompanion?.setHeader('One left!', retry);
       return;
     }
+    if (this.isSandboxSession()) this.practiceWins.add(this.level);
     this.renderRun();
   }
 
@@ -483,8 +577,11 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     const outcome = BEACHCOMBING_OUTCOMES.find(({ trail }) => trail === this.trail);
     if (!outcome) return;
     const finale = this.level === PICTURES.length - 1;
-    const headline = finale ? 'All ten pictures complete!' : `Level ${this.level + 1} complete!`;
-    const next = finale ? 'Play again' : 'Next picture';
+    const headline =
+      finale && (!sandbox || this.practiceWins.size === PICTURES.length)
+        ? 'All ten pictures complete!'
+        : `Level ${this.level + 1} complete!`;
+    const next = finale ? 'Back to picture 1' : 'Next picture';
     const panel = this.add.graphics();
     this.body?.add(panel);
     drawEnamel(panel, 640, 358, 856, 462, 'pearl', 86);
@@ -493,7 +590,11 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     for (const x of [502, 778]) this.caption(x, 200, '✦', 46, '#995aac');
     this.caption(640, 292, headline, 34).setName('wp14-beachcombing-result');
     const summaryText = sandbox
-      ? 'Practice note complete. Nothing living was taken, and your adventure notebook stays unchanged.'
+      ? 'Pictures solved this visit   ' +
+        this.practiceWins.size +
+        ' / ' +
+        PICTURES.length +
+        '   ·   Adventure stays unchanged.'
       : progress?.newOutcome
         ? 'New discovery! ' + outcome.name
         : 'You found everything in ' + PICTURES[this.level] + '!';
@@ -508,8 +609,26 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       drawEnamel(panel, 640, 443, 506, 60, 'gold', 30);
       this.caption(640, 443, reward, 25).setName('coral-page-receipt');
     } else this.caption(640, 437, 'Practice page complete!', 28);
-    this.createButton(500, 520, 260, next, () => this.restartRun(), 'coral-next-page');
-    this.createButton(780, 520, 260, this.resultExitLabel(), () => this.leaveActivity());
+    if (sandbox)
+      this.createButton(
+        640,
+        520,
+        220,
+        'Choose picture',
+        () => this.returnToSelection(),
+        'coral-choose',
+      );
+    this.createButton(
+      sandbox ? 390 : 500,
+      520,
+      260,
+      next,
+      () => this.restartRun(),
+      'coral-next-page',
+    );
+    this.createButton(sandbox ? 890 : 780, 520, 260, this.resultExitLabel(), () =>
+      this.leaveActivity(),
+    );
 
     this.portraitCompanion?.setHeader(headline, sandbox ? 'Practice note complete.' : reward);
     this.portraitCompanion?.setCards([
@@ -526,11 +645,22 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       {
         id: 'result-actions',
         actions: [
+          ...(sandbox
+            ? [{ id: 'choose', label: 'Choose picture', onPress: () => this.returnToSelection() }]
+            : []),
           { id: 'again', label: next, onPress: () => this.restartRun() },
           { id: 'back', label: this.resultExitLabel(), onPress: () => this.leaveActivity() },
         ],
       },
     ]);
+  }
+
+  private returnToSelection(): void {
+    if (!this.finished || !this.isSandboxSession()) return;
+    this.picture = null;
+    this.finished = false;
+    this.observed.clear();
+    this.renderRun();
   }
 
   private restartRun(): void {
