@@ -1,3 +1,12 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { BAKING_TABLE, paintSponge, paintCake, paintChoice } from './MapleCakeArt';
+import {
+  BAKING_CHALLENGES,
+  BAKING_LEVELS,
+  advanceIcing,
+  bakingTip,
+  type BakingLevel,
+} from './MapleBakingChallenge';
 import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import {
@@ -103,7 +112,7 @@ const FINISHES: readonly Choice<BakeryFinish>[] = [
 const MIX_CENTRE = { x: GAME_WIDTH / 2, y: 388 } as const;
 const MIX_RADIUS_X = 112;
 const MIX_RADIUS_Y = 56;
-const MIX_REQUIRED_TRAVEL = Math.PI * 4;
+
 const ICING_LEFT = GAME_WIDTH / 2 - 220;
 const ICING_RIGHT = GAME_WIDTH / 2 + 220;
 const ICING_CENTRE_Y = 420;
@@ -168,6 +177,19 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   private completedRun = false;
   private actionLocked = false;
 
+  private level: BakingLevel = 'Classic';
+  private best = 0;
+  private returning = false;
+  private get challenge() {
+    return BAKING_CHALLENGES[this.level];
+  }
+  private get stirDistance() {
+    return Math.PI * 2 * this.challenge.turns;
+  }
+  public preload() {
+    if (!this.textures.exists(BAKING_TABLE))
+      this.load.image(BAKING_TABLE, '/art/bakery/maple-table.webp');
+  }
   public constructor() {
     super('MapleBakingActivityScene');
   }
@@ -177,6 +199,10 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.returnScene =
       this.miniGameSession?.returnTarget.sceneKey ?? data.returnScene ?? 'VillageInteriorScene';
     this.mode = data.mode ?? 'repeatable';
+    this.level = 'Classic';
+    this.best = 0;
+    this.returning = false;
+    this.repeatBakeCharged = false;
     this.resetRun();
 
     if (this.mode === 'repeatable' && canApplyAdventureEffect(this.miniGameSession, 'shimmer')) {
@@ -196,7 +222,16 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       'Maple’s Wobbly Baking Table',
     );
     this.renderStage();
-
+    const rotate = () => {
+      const next = PortraitModalCompanion.create('maple-baking', 'Maple’s Wobbly Baking Table');
+      this.portraitCompanion?.destroy();
+      this.portraitCompanion = next;
+      this.measureHolding = false;
+      this.mixDragging = false;
+      this.icingTracing = false;
+      if (!this.actionLocked && !this.returning) this.renderStage();
+    };
+    this.scale.on(Phaser.Scale.Events.RESIZE, rotate);
     this.input.on('pointerup', this.handleGlobalPointerUp, this);
     this.input.on('pointermove', this.handleGlobalPointerMove, this);
     this.input.keyboard?.on('keydown-ESC', this.handleEscape, this);
@@ -210,6 +245,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-THREE', () => this.chooseByIndex(2));
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.scale.off(Phaser.Scale.Events.RESIZE, rotate);
       this.input.off('pointerup', this.handleGlobalPointerUp, this);
       this.input.off('pointermove', this.handleGlobalPointerMove, this);
       this.input.keyboard?.off('keydown-ESC', this.handleEscape, this);
@@ -232,7 +268,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     if (this.stage !== 'measure' || !this.measureHolding) {
       return;
     }
-    this.measureFill = Math.min(1, this.measureFill + delta * 0.00046);
+    this.measureFill = Math.min(1, this.measureFill + delta * this.challenge.pour);
     this.drawMeasureMeter();
     if (this.measureFill >= 1) {
       this.finishMeasure();
@@ -269,20 +305,14 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   }
 
   private createBackdrop(): void {
-    this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x6d4b62, 1);
-
-    const shadow = this.add.graphics().setDepth(1);
-    shadow.fillStyle(0x3f2b3b, 0.24);
-    shadow.fillRoundedRect(92, 40, GAME_WIDTH - 184, GAME_HEIGHT - 82, 34);
-
-    const panel = this.add.graphics().setDepth(2).setName('h3-r2-baking-panel');
-    panel.fillStyle(0xfff5df, 1);
-    panel.lineStyle(6, 0xe5a2b6, 1);
-    panel.fillRoundedRect(84, 32, GAME_WIDTH - 184, GAME_HEIGHT - 82, 34);
-    panel.strokeRoundedRect(84, 32, GAME_WIDTH - 184, GAME_HEIGHT - 82, 34);
-
+    const table = this.add
+      .image(640, 360, BAKING_TABLE)
+      .setDisplaySize(1280, 720)
+      .setName('h3-r2-baking-panel');
+    table.setVisible(this.textures.exists(BAKING_TABLE));
+    this.createRoundedPanel(640, 104, 848, 182, 0xfff5df, 0xa45360).setDepth(2);
     this.add
-      .text(GAME_WIDTH / 2, 66, '🎂 Maple’s Wobbly Baking Table', {
+      .text(GAME_WIDTH / 2, 52, 'Maple’s Wobbly Baking Table', {
         color: UI_COLOURS.ink,
         fontFamily: UI_FONT,
         fontSize: '30px',
@@ -294,11 +324,11 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.add
       .text(
         GAME_WIDTH / 2,
-        101,
+        88,
         this.mode === 'quest'
           ? 'First cake is on Maple. Make it wonderfully wobbly.'
           : this.isSandboxSession()
-            ? 'Practice bake — no Shimmer is spent and your adventure progress stays unchanged.'
+            ? 'Practice bake   •   Free to play   •   Adventure stays unchanged'
             : `Ingredients cost ${formatShimmers(MAPLE_REPEAT_BAKE_COST)}. Better cakes earn more back.`,
         {
           color: UI_COLOURS.softInk,
@@ -309,20 +339,16 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       )
       .setOrigin(0.5)
       .setDepth(3);
+  }
 
-    this.createRoundedButton(
-      170,
-      GAME_HEIGHT - 54,
-      220,
-      48,
-      this.exitLabel(),
-      () => this.leaveActivity(true),
-      undefined,
-      3,
-    );
+  private selectLevel(level: BakingLevel) {
+    if (this.stage !== 'recipe') return;
+    this.level = level;
+    this.renderStage();
   }
 
   private renderStage(): void {
+    if (this.body) for (const child of this.body.list) this.tweens.killTweensOf(child);
     this.body?.destroy(true);
     this.body = this.add.container(0, 0).setDepth(10);
     this.measureMeterGraphics = null;
@@ -334,6 +360,16 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.icingGraphics = null;
     this.actionLocked = false;
 
+    if (this.stage !== 'result')
+      this.createRoundedButton(
+        152,
+        666,
+        235,
+        58,
+        this.exitLabel(),
+        () => this.leaveActivity(true),
+        this.body,
+      );
     if (this.stage === 'recipe') {
       this.renderRecipeStage();
     } else if (this.stage === 'measure') {
@@ -352,17 +388,17 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   }
 
   private renderStageHeader(title: string, instruction: string, step: string): void {
-    const stepPill = this.createRoundedPanel(182, 137, 126, 36, UI_COLOURS.lavender, 0xb78ed0);
+    const stepPill = this.createRoundedPanel(156, 142, 155, 48, UI_COLOURS.lavender, 0xb78ed0);
     const stepText = this.add
-      .text(182, 137, step, {
+      .text(156, 142, step, {
         color: UI_COLOURS.ink,
         fontFamily: UI_FONT,
-        fontSize: '14px',
+        fontSize: '17px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
     const heading = this.add
-      .text(GAME_WIDTH / 2, 143, title, {
+      .text(GAME_WIDTH / 2, 128, title, {
         color: UI_COLOURS.ink,
         fontFamily: UI_FONT,
         fontSize: '25px',
@@ -371,10 +407,10 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setName(`h3-r2-baking-stage:${this.stage}`);
     const note = this.add
-      .text(GAME_WIDTH / 2, 179, instruction, {
+      .text(GAME_WIDTH / 2, 166, instruction, {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
-        fontSize: '14px',
+        fontSize: '17px',
         fontStyle: 'bold',
         align: 'center',
         wordWrap: { width: 760 },
@@ -386,19 +422,52 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   private renderRecipeStage(): void {
     this.renderStageHeader(
       'Choose Maple’s recipe',
-      'Pick a cake style, then you will measure the ingredients yourself.',
+      'Choose how to bake below, then tap a recipe.',
       'RECIPE',
     );
 
+    BAKING_LEVELS.forEach((level, index) => {
+      const x = 420 + 220 * index;
+      const selected = level === this.level;
+      const plate = this.createRoundedPanel(
+        x,
+        246,
+        204,
+        64,
+        selected ? 0x64396f : 0xfff8e4,
+        selected ? 0xf8c453 : 0xb17054,
+      );
+      const { label, hit } = createLabelledUiAction(
+        this,
+        x,
+        246,
+        204,
+        64,
+        (selected ? '✓ ' : '') + level,
+        () => this.selectLevel(level),
+        'baking-level:' + level,
+      );
+      label.setFontSize('22px').setColor(selected ? '#fff8df' : '#47284b');
+      this.body?.add([plate, label, hit]);
+    });
+    const lesson = this.add
+      .text(640, 592, this.challenge.hint, {
+        fontFamily: UI_FONT,
+        fontStyle: 'bold',
+        fontSize: '21px',
+        color: UI_COLOURS.ink,
+      })
+      .setOrigin(0.5)
+      .setName('baking-help');
+    this.body?.add(lesson);
     RECIPES.forEach((recipe, index) => {
       const x = 320 + index * 320;
       this.createChoiceCard(
         x,
-        380,
-        270,
-        260,
+        428,
+        296,
+        256,
         `h3-r2-baking-recipe:${recipe.value}`,
-        recipe.icon,
         recipe.label,
         recipe.recipeLine,
         recipe.colour,
@@ -408,7 +477,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
 
     this.portraitCompanion?.setHeader(
       '📖 Choose a recipe',
-      'Sunshine, Moonflower or Rainbow. The recipe changes the measuring marks.',
+      this.level + ' • ' + this.challenge.hint,
     );
     this.portraitCompanion?.setCards(
       RECIPES.map((recipe) => ({
@@ -418,6 +487,14 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       })),
     );
     this.portraitCompanion?.setActionGroups([
+      {
+        id: 'difficulty',
+        actions: BAKING_LEVELS.map((level) => ({
+          id: 'level-' + level,
+          label: (level === this.level ? '✓ ' : '') + level,
+          onPress: () => this.selectLevel(level),
+        })),
+      },
       {
         id: 'recipes',
         actions: RECIPES.map((recipe) => ({
@@ -448,7 +525,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
 
     this.renderStageHeader(
       'Measure the ingredients',
-      'Hold the scoop to pour. Release when the fill reaches the gold recipe mark.',
+      'Hold the ingredient to pour. Let go at the line.',
       `MEASURE ${this.ingredientIndex + 1}/3`,
     );
 
@@ -464,7 +541,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .text(GAME_WIDTH / 2, 236, `${recipe.icon} ${recipe.label}   •   ${recipe.recipeLine}`, {
         color: UI_COLOURS.ink,
         fontFamily: UI_FONT,
-        fontSize: '14px',
+        fontSize: '17px',
         fontStyle: 'bold',
         align: 'center',
         wordWrap: { width: 600 },
@@ -499,7 +576,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .text(GAME_WIDTH / 2 - 210, 486, 'HOLD TO POUR', {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
-        fontSize: '12px',
+        fontSize: '15px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
@@ -515,7 +592,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .text(GAME_WIDTH / 2 + 190, 515, '', {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
-        fontSize: '13px',
+        fontSize: '16px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
@@ -525,15 +602,15 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     const tip = this.add
       .text(
         GAME_WIDTH / 2 + 190,
-        555,
-        `Gold line = recipe target • previous accuracy: ${
+        561,
+        `Previous accuracy ${
           this.ingredientScores.map((score) => `${Math.round(score)}%`).join(' · ') ||
           'first ingredient'
         }`,
         {
           color: UI_COLOURS.softInk,
           fontFamily: UI_FONT,
-          fontSize: '12px',
+          fontSize: '15px',
           align: 'center',
         },
       )
@@ -551,6 +628,26 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       tip,
     ]);
 
+    if (this.level === 'Guided') {
+      this.createRoundedButton(
+        492,
+        626,
+        228,
+        60,
+        'Add a little',
+        () => this.nudgeMeasure(0.05),
+        this.body,
+      );
+      this.createRoundedButton(
+        766,
+        626,
+        228,
+        60,
+        'Lock measure',
+        () => this.finishMeasure(),
+        this.body,
+      );
+    }
     this.portraitCompanion?.setHeader(
       `${ingredient.icon} Measure ${ingredient.label}`,
       'Tap Pour to add a little, then Lock measure when you are close to the recipe mark.',
@@ -559,7 +656,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       {
         id: 'measure',
         title: `${recipe.icon} ${recipe.label}`,
-        description: recipe.recipeLine,
+        description: 'Aim for ' + Math.round(target * 100) + '% • ' + recipe.recipeLine,
         badge: `${Math.round(this.measureFill * 100)}% full`,
       },
     ]);
@@ -576,7 +673,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   }
 
   private startMeasure(): void {
-    if (this.stage !== 'measure' || this.measureHolding) {
+    if (this.stage !== 'measure' || this.measureHolding || this.actionLocked) {
       return;
     }
     this.measureHolding = true;
@@ -601,6 +698,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     if (this.stage !== 'measure') {
       return;
     }
+    if (this.actionLocked) return;
     this.measureFill = Math.min(1, this.measureFill + amount);
     this.drawMeasureMeter();
     this.renderPortraitMeasureState();
@@ -655,17 +753,29 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.measureMeterGraphics.fillStyle(0xf4c98d, 0.94);
     this.measureMeterGraphics.fillRoundedRect(
       x + 10,
-      y + height - fillHeight + 8,
+      y + height - fillHeight,
       width - 20,
-      Math.max(0, fillHeight - 16),
-      16,
+      Math.max(0, fillHeight - 4),
+      Math.min(15, Math.max(0, (fillHeight - 4) / 2)),
     );
     this.measureMeterGraphics.lineStyle(6, 0xd69b35, 1);
     this.measureMeterGraphics.lineBetween(x - 12, targetY, x + width + 12, targetY);
     this.measureMeterGraphics.fillStyle(0xfff7dd, 1);
     this.measureMeterGraphics.fillCircle(x + width + 24, targetY, 10);
 
-    this.measureValueText?.setText(`${Math.round(this.measureFill * 100)}% full`);
+    this.measureMeterGraphics
+      .fillStyle(0x753d50)
+      .fillTriangle(
+        x + width + 12,
+        targetY,
+        x + width + 30,
+        targetY - 10,
+        x + width + 30,
+        targetY + 10,
+      );
+    this.measureValueText?.setText(
+      Math.round(this.measureFill * 100) + '% full   •   Aim for ' + Math.round(target * 100) + '%',
+    );
   }
 
   private renderPortraitMeasureState(): void {
@@ -678,7 +788,10 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       {
         id: 'measure',
         title: `${ingredient.icon} ${ingredient.label}`,
-        description: 'Aim for the gold recipe mark.',
+        description:
+          'Aim for ' +
+          Math.round(recipe.targets[this.ingredientIndex] * 100) +
+          '% at the gold mark.',
         badge: `${Math.round(this.measureFill * 100)}% full`,
       },
     ]);
@@ -687,18 +800,40 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   private renderMixStage(): void {
     this.renderStageHeader(
       'Stir the batter',
-      'Press and trace around the glowing ring. Smooth circles make a better cake.',
+      'Follow the ring in one direction. ' +
+        this.challenge.turns +
+        (this.challenge.turns === 1 ? ' full turn.' : ' full turns.'),
       'STIR',
     );
 
     const bowl = this.add.graphics();
-    bowl.fillStyle(0xf3c8b6, 1);
+    bowl.fillStyle(0x84444a, 0.2).fillEllipse(650, 442, 388, 230);
+    bowl.fillStyle(0x71455c).fillEllipse(640, 430, 376, 223);
+    bowl.fillStyle(0x5eadb7).fillEllipse(640, 424, 367, 220);
+    bowl.fillStyle(0xb9e8da).fillEllipse(640, 417, 371, 212);
+    bowl.fillStyle(0xfffaf0, 1);
     bowl.lineStyle(7, 0xca8979, 1);
     bowl.fillEllipse(MIX_CENTRE.x, MIX_CENTRE.y, 380, 210);
     bowl.strokeEllipse(MIX_CENTRE.x, MIX_CENTRE.y, 380, 210);
+    bowl.fillStyle(0xb06455).fillEllipse(640, 390, 325, 181);
+    bowl.fillStyle(0xf0ba65).fillEllipse(640, 396, 316, 170);
     bowl.fillStyle(0xffdda0, 1);
     bowl.fillEllipse(MIX_CENTRE.x, MIX_CENTRE.y, 300, 156);
 
+    for (let i = 0; i < 14; i++)
+      bowl
+        .fillStyle(0xfff7d8, 0.9)
+        .fillCircle(640 + Math.cos(i * 1.4) * 63, 388 + Math.sin(i * 1.4) * 24, 2 + (i % 4));
+    if (this.level === 'Guided')
+      this.createRoundedButton(
+        970,
+        420,
+        195,
+        62,
+        'Stir a little',
+        () => this.keyboardStir(1),
+        this.body,
+      );
     const guide = this.add.graphics();
     guide.lineStyle(14, 0xd3a8ec, 0.2);
     guide.strokeEllipse(MIX_CENTRE.x, MIX_CENTRE.y, MIX_RADIUS_X * 2, MIX_RADIUS_Y * 2);
@@ -727,7 +862,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .text(GAME_WIDTH / 2, 575, 'Mouse/touch: trace the ring   •   Keyboard: LEFT / RIGHT', {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
-        fontSize: '13px',
+        fontSize: '16px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
@@ -752,7 +887,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
         id: 'mix',
         title: 'Stirring progress',
         description: 'Smooth circles give the best wobble.',
-        badge: `${Math.round((this.mixTravel / MIX_REQUIRED_TRAVEL) * 100)}%`,
+        badge: `${Math.round((this.mixTravel / this.stirDistance) * 100)}%`,
       },
     ]);
     this.portraitCompanion?.setActionGroups([
@@ -855,12 +990,12 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   }
 
   private addMixMovement(distance: number, quality: number): void {
-    this.mixTravel = Math.min(MIX_REQUIRED_TRAVEL, this.mixTravel + distance);
+    this.mixTravel = Math.min(this.stirDistance, this.mixTravel + distance);
     this.mixQualityTotal += quality;
     this.mixSamples += 1;
     this.drawMixProgress();
 
-    if (this.mixTravel >= MIX_REQUIRED_TRAVEL - 0.0001) {
+    if (this.mixTravel >= this.stirDistance - 0.0001) {
       this.actionLocked = true;
       this.mixDragging = false;
       this.time.delayedCall(180, () => {
@@ -878,9 +1013,9 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     if (!this.mixProgressGraphics) {
       return;
     }
-    const progress = Phaser.Math.Clamp(this.mixTravel / MIX_REQUIRED_TRAVEL, 0, 1);
+    const progress = Phaser.Math.Clamp(this.mixTravel / this.stirDistance, 0, 1);
     this.mixProgressGraphics.clear();
-    this.mixProgressGraphics.lineStyle(10, 0xf1b6ca, 0.95);
+    this.mixProgressGraphics.lineStyle(10, 0x1d856e, 0.95);
     this.mixProgressGraphics.beginPath();
     const startAngle = -Math.PI / 2;
     const endAngle = startAngle + Math.PI * 2 * progress;
@@ -896,6 +1031,15 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       }
     }
     this.mixProgressGraphics.strokePath();
+    if (this.mixSamples > 0)
+      this.portraitCompanion?.setCards([
+        {
+          id: 'mix',
+          title: 'Stirring progress',
+          description: 'Keep going in one direction.',
+          badge: Math.round(progress * 100) + '%',
+        },
+      ]);
   }
 
   private renderStackStage(): void {
@@ -908,7 +1052,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       'STACK',
     );
 
-    this.drawCakeStand(GAME_WIDTH / 2, 585);
+    this.drawCakeStand(GAME_WIDTH / 2, 564);
     const targetOffsets = [-24, 28, -18] as const;
     const targetYs = [520, 456, 392] as const;
     const trayX = 250;
@@ -934,6 +1078,8 @@ export class MapleBakingActivityScene extends Phaser.Scene {
         zone.lineStyle(5, 0xb47bd0, 0.9);
         zone.fillRoundedRect(targetX - 112, targetY - 32, 224, 64, 26);
         zone.strokeRoundedRect(targetX - 112, targetY - 32, 224, 64, 26);
+        if (this.level === 'Expert')
+          zone.lineStyle(4, 0x6d3973).strokeRoundedRect(targetX - 60, targetY - 36, 120, 72, 12);
         this.body?.add(zone);
       }
 
@@ -950,14 +1096,14 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     const progress = this.add
       .text(
         GAME_WIDTH / 2,
-        625,
+        682,
         nextLayer < 3
           ? `${this.placedLayers.size}/3 placed • Layer ${nextLayer + 1} is next`
           : '3/3 sponge layers placed',
         {
           color: UI_COLOURS.softInk,
           fontFamily: UI_FONT,
-          fontSize: '14px',
+          fontSize: '17px',
           fontStyle: 'bold',
         },
       )
@@ -995,16 +1141,14 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     shadow.fillRoundedRect(-106, -22, 212, 52, 22);
 
     const sponge = this.add.graphics();
-    sponge.fillStyle(enabled ? 0xf4c989 : 0xe8dcc9, 1);
-    sponge.lineStyle(4, enabled ? 0xd8a565 : 0xbfb2a2, 1);
-    sponge.fillRoundedRect(-108, -28, 216, 56, 22);
-    sponge.strokeRoundedRect(-108, -28, 216, 56, 22);
-
+    paintSponge(sponge, 0, 0, 216, this.theme ?? 'sunshine', index);
+    if (!enabled) sponge.setAlpha(0.65);
+    sponge.fillStyle(0xfffbe9, 0.94).fillRoundedRect(-99, -16, 198, 34, 14);
     const icon = this.add
       .text(0, 0, enabled ? `↔ Drag Layer ${index + 1}` : `🔒 Layer ${index + 1}`, {
         color: enabled ? UI_COLOURS.ink : UI_COLOURS.mutedInk,
         fontFamily: UI_FONT,
-        fontSize: '14px',
+        fontSize: '17px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
@@ -1062,7 +1206,8 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     }
 
     const withinDropZone =
-      Math.abs(droppedX - targetX) <= 132 && Math.abs(droppedY - targetY) <= 68;
+      Math.abs(droppedX - targetX) <= this.challenge.dropX &&
+      Math.abs(droppedY - targetY) <= this.challenge.dropY;
     if (!withinDropZone) {
       return false;
     }
@@ -1093,10 +1238,10 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       'ICE',
     );
 
-    this.drawCakePreview(GAME_WIDTH / 2, 520);
+    this.drawCakePreview(GAME_WIDTH / 2, 492);
 
     const guide = this.add.graphics();
-    guide.lineStyle(10, 0xd5b2e7, 0.35);
+    guide.lineStyle(15, 0x582773, 0.87);
     guide.beginPath();
     for (let x = ICING_LEFT; x <= ICING_RIGHT; x += 8) {
       const y = this.icingGuideY(x);
@@ -1122,22 +1267,22 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     });
     hit.on('pointermove', (pointer: Phaser.Input.Pointer) => this.traceIcing(pointer));
 
-    const hint = this.createRoundedPanel(GAME_WIDTH / 2, 605, 500, 48, 0xfffbef, 0xd8b4e5);
+    const hint = this.createRoundedPanel(GAME_WIDTH / 2, 605, 514, 60, 0xfffbef, 0xd8b4e5);
     const hintText = this.add
-      .text(
-        GAME_WIDTH / 2,
-        605,
-        'Trace the purple wave • SPACE / ENTER advances an accessible guided trace',
-        {
-          color: UI_COLOURS.softInk,
-          fontFamily: UI_FONT,
-          fontSize: '12px',
-          fontStyle: 'bold',
-        },
-      )
+      .text(GAME_WIDTH / 2, 605, 'Start at the bead • Tap here for a guided step', {
+        color: UI_COLOURS.softInk,
+        fontFamily: UI_FONT,
+        fontSize: '15px',
+        fontStyle: 'bold',
+      })
       .setOrigin(0.5);
 
-    this.body?.add([guide, this.icingGraphics, hit, hint, hintText]);
+    const help = this.add
+      .rectangle(640, 605, 514, 60, 0, 0)
+      .setInteractive({ useHandCursor: true })
+      .setName('baking-trace-step');
+    help.on('pointerdown', () => this.keyboardIcing());
+    this.body?.add([guide, this.icingGraphics, hit, hint, hintText, help]);
 
     this.portraitCompanion?.setHeader(
       '🧁 Pipe the icing',
@@ -1168,13 +1313,15 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     }
     const x = Phaser.Math.Clamp(pointer.x, ICING_LEFT, ICING_RIGHT);
     const progress = (x - ICING_LEFT) / (ICING_RIGHT - ICING_LEFT);
-    if (progress + 0.08 < this.icingProgress) {
-      return;
-    }
-    const expectedY = this.icingGuideY(x);
-    const quality = Math.max(0, 1 - Math.abs(pointer.y - expectedY) / 65);
-    this.icingProgress = Math.max(this.icingProgress, progress);
-    this.icingQualityTotal += quality;
+    const next = advanceIcing(
+      this.icingProgress,
+      progress,
+      pointer.y - this.icingGuideY(x),
+      this.level,
+    );
+    if (!next) return;
+    this.icingProgress = next.progress;
+    this.icingQualityTotal += next.quality;
     this.icingSamples += 1;
     this.drawIcingTrace();
     this.checkIcingComplete();
@@ -1185,6 +1332,14 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       return;
     }
     this.icingProgress = Math.min(1, this.icingProgress + 0.1);
+    this.portraitCompanion?.setCards([
+      {
+        id: 'icing',
+        title: 'Icing trail',
+        description: 'Follow the bead to the end.',
+        badge: Math.round(this.icingProgress * 100) + '%',
+      },
+    ]);
     this.icingQualityTotal += 0.84;
     this.icingSamples += 1;
     this.drawIcingTrace();
@@ -1193,7 +1348,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
 
   private icingGuideY(x: number): number {
     const normalised = (x - ICING_LEFT) / (ICING_RIGHT - ICING_LEFT);
-    return ICING_CENTRE_Y + Math.sin(normalised * Math.PI * 5) * 28;
+    return ICING_CENTRE_Y + Math.sin(normalised * Math.PI * this.challenge.waves) * 28;
   }
 
   private drawIcingTrace(): void {
@@ -1216,6 +1371,18 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       }
     }
     this.icingGraphics.strokePath();
+    this.icingGraphics.fillStyle(0x4e1d5c).fillCircle(endX, this.icingGuideY(endX), 18);
+    this.icingGraphics.fillStyle(0xffdf50).fillCircle(endX, this.icingGuideY(endX), 13);
+    this.icingGraphics
+      .fillStyle(0x4e1d5c)
+      .fillTriangle(
+        endX - 4,
+        this.icingGuideY(endX) - 7,
+        endX + 7,
+        this.icingGuideY(endX),
+        endX - 4,
+        this.icingGuideY(endX) + 7,
+      );
   }
 
   private checkIcingComplete(): void {
@@ -1239,7 +1406,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       'DECORATE',
     );
 
-    this.drawCakePreview(GAME_WIDTH / 2, 475);
+    this.drawCakePreview(GAME_WIDTH / 2, 505);
     const choices = choosingTopping ? TOPPINGS : FINISHES;
     choices.forEach((choice, index) => {
       const x = 330 + index * 310;
@@ -1251,7 +1418,6 @@ export class MapleBakingActivityScene extends Phaser.Scene {
         choosingTopping
           ? `h3-r2-baking-topping:${choice.value}`
           : `h3-r2-baking-finish:${choice.value}`,
-        choice.icon,
         choice.label,
         '',
         choice.colour,
@@ -1284,23 +1450,21 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.completeRun();
   }
 
+  private stationScores() {
+    return {
+      ingredients: average(this.ingredientScores),
+      mixing: (100 * this.mixQualityTotal) / Math.max(this.mixSamples, 1),
+      stacking: average(this.layerScores),
+      icing: (100 * this.icingQualityTotal) / Math.max(this.icingSamples, 1),
+    };
+  }
   private completeRun(): void {
     if (!this.theme || !this.topping || !this.finish || this.actionLocked) {
       return;
     }
     this.actionLocked = true;
 
-    const ingredientScore = average(this.ingredientScores);
-    const mixScore = this.mixSamples > 0 ? (this.mixQualityTotal / this.mixSamples) * 100 : 55;
-    const stackScore = average(this.layerScores);
-    const icingScore =
-      this.icingSamples > 0 ? (this.icingQualityTotal / this.icingSamples) * 100 : 55;
-    this.judgement = judgeMapleCake({
-      ingredients: ingredientScore,
-      mixing: mixScore,
-      stacking: stackScore,
-      icing: icingScore,
-    });
+    this.judgement = judgeMapleCake(this.stationScores());
 
     const saveService = getBrowserSaveService();
     if (this.mode === 'quest') {
@@ -1320,9 +1484,10 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       this.repeatBakeCharged = false;
     }
 
+    this.best = Math.max(this.best, this.judgement.score);
     this.completedRun = true;
     this.stage = 'result';
-    this.cameras.main.flash(120, 255, 236, 190, false);
+    if (!isReducedMotionEnabled()) this.cameras.main.flash(120, 255, 236, 190, false);
     this.time.delayedCall(120, () => this.renderStage());
   }
 
@@ -1334,9 +1499,9 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       return;
     }
 
-    const badge = this.createRoundedPanel(GAME_WIDTH / 2, 180, 420, 68, UI_COLOURS.gold, 0xd69b35);
+    const badge = this.createRoundedPanel(GAME_WIDTH / 2, 166, 470, 78, UI_COLOURS.gold, 0xd69b35);
     const title = this.add
-      .text(GAME_WIDTH / 2, 170, `${outcome.icon} ${judgement.ratingLabel}`, {
+      .text(GAME_WIDTH / 2, 151, `${outcome.icon} ${judgement.ratingLabel}`, {
         color: UI_COLOURS.ink,
         fontFamily: UI_FONT,
         fontSize: '27px',
@@ -1345,16 +1510,43 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setName('h3-r2-baking-result');
     const score = this.add
-      .text(GAME_WIDTH / 2, 202, `Wobble Score: ${judgement.score}/100`, {
+      .text(GAME_WIDTH / 2, 186, `Wobble Score: ${judgement.score}/100`, {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
-        fontSize: '14px',
+        fontSize: '17px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
 
-    const cake = this.drawCakePreview(GAME_WIDTH / 2, 420, true);
-    const detailPanel = this.createRoundedPanel(GAME_WIDTH / 2, 560, 690, 96, 0xfffbef, 0xd9b9e8);
+    const cake = this.drawCakePreview(440, 407, true);
+    const scores = this.stationScores();
+    const tip = bakingTip(scores);
+    const summary = this.createRoundedPanel(843, 364, 415, 258, 0xfffbef, 0xcf7a67);
+    const rows = [
+      this.level + '    •    Best this visit ' + this.best,
+      'Measure ' +
+        Math.round(scores.ingredients) +
+        '%   •   Stir ' +
+        Math.round(scores.mixing) +
+        '%',
+      'Stack ' + Math.round(scores.stacking) + '%   •   Ice ' + Math.round(scores.icing) + '%',
+      '',
+      tip,
+    ];
+    const report = this.add
+      .text(843, 364, rows.join('\n'), {
+        fontFamily: UI_FONT,
+        fontStyle: 'bold',
+        fontSize: '20px',
+        color: UI_COLOURS.ink,
+        lineSpacing: 6,
+        align: 'center',
+        wordWrap: { width: 370 },
+      })
+      .setOrigin(0.5)
+      .setName('baking-technique');
+    this.body?.add([summary, report]);
+    const detailPanel = this.createRoundedPanel(GAME_WIDTH / 2, 560, 782, 102, 0xfffbef, 0xd9b9e8);
     const sandbox = this.isSandboxSession();
     const progress =
       this.mode === 'repeatable' && !sandbox
@@ -1384,21 +1576,28 @@ export class MapleBakingActivityScene extends Phaser.Scene {
         {
           color: UI_COLOURS.softInk,
           fontFamily: UI_FONT,
-          fontSize: '14px',
+          fontSize: '17px',
           fontStyle: 'bold',
           align: 'center',
-          wordWrap: { width: 630 },
+          wordWrap: { width: 741 },
         },
       )
       .setOrigin(0.5);
     this.body?.add([badge, title, score, detailPanel, detail]);
 
+    const again = () => {
+      if (this.stage === 'result' && this.isSandboxSession() && !this.returning) {
+        this.resetRun();
+        this.renderStage();
+      }
+    };
+    if (sandbox) this.createRoundedButton(805, 662, 260, 62, 'Bake again', again, this.body);
     if (this.mode === 'repeatable') {
       this.createRoundedButton(
-        GAME_WIDTH / 2,
-        640,
+        sandbox ? 475 : 640,
+        662,
         260,
-        48,
+        62,
         this.resultExitLabel(),
         () => this.leaveActivity(false),
         this.body,
@@ -1406,23 +1605,24 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     } else {
       this.createRoundedButton(
         GAME_WIDTH / 2,
-        640,
+        662,
         280,
-        48,
+        62,
         '✓ Show Maple',
         () => this.leaveActivity(false),
         this.body,
       );
     }
 
-    this.tweens.add({
-      targets: cake,
-      angle: 2.4,
-      duration: 340,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.easeInOut',
-    });
+    if (!isReducedMotionEnabled())
+      this.tweens.add({
+        targets: cake,
+        angle: 2.4,
+        duration: 340,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+      });
 
     this.portraitCompanion?.setHeader(
       `${outcome.icon} ${judgement.ratingLabel}`,
@@ -1437,7 +1637,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
             : sandbox
               ? 'Practice bake'
               : `Bakery pays ${this.shimmerPayout} ✨`,
-        description: economyLine,
+        description: economyLine + ' ' + tip,
       },
     ]);
     this.portraitCompanion?.setActionGroups([
@@ -1451,6 +1651,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
                   label: this.resultExitLabel(),
                   onPress: () => this.leaveActivity(false),
                 },
+                ...(sandbox ? [{ id: 'again', label: 'Bake again', onPress: again }] : []),
               ]
             : [{ id: 'back', label: '✓ Show Maple', onPress: () => this.leaveActivity(false) }],
       },
@@ -1469,63 +1670,20 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   }
 
   private drawPlacedLayer(index: number, x: number, y: number): void {
-    const widths = [230, 205, 180] as const;
-    const width = widths[index] ?? 180;
     const layer = this.add.graphics();
-    layer.fillStyle(0xf4c989, 1);
-    layer.lineStyle(4, 0xd8a565, 1);
-    layer.fillRoundedRect(x - width / 2, y - 28, width, 56, 22);
-    layer.strokeRoundedRect(x - width / 2, y - 28, width, 56, 22);
+    paintSponge(layer, x, y, [230, 205, 180][index], this.theme ?? 'sunshine', index);
     this.body?.add(layer);
   }
-
-  private drawCakePreview(x: number, y: number, result = false): Phaser.GameObjects.Container {
-    const recipe = recipeFor(this.theme);
-    const icingColour = recipe?.colour ?? 0xf0a7c3;
-    const container = this.add.container(x, y);
-    const widths = [230, 205, 180] as const;
-    const ys = [42, -18, -76] as const;
-
-    widths.forEach((width, index) => {
-      const offset = this.layerOffsets[index] ?? 0;
-      const sponge = this.add.graphics();
-      sponge.fillStyle(0xf4c989, 1);
-      sponge.lineStyle(3, 0xd8a565, 1);
-      sponge.fillRoundedRect(offset - width / 2, (ys[index] ?? 0) - 26, width, 52, 20);
-      sponge.strokeRoundedRect(offset - width / 2, (ys[index] ?? 0) - 26, width, 52, 20);
-      sponge.fillStyle(icingColour, 1);
-      sponge.fillRoundedRect(offset - width / 2 + 8, (ys[index] ?? 0) - 24, width - 16, 18, 9);
-      container.add(sponge);
-    });
-
-    if (this.topping) {
-      const icon = this.topping === 'berries' ? '🍓' : this.topping === 'clouds' ? '☁️' : '⭐';
-      for (const dx of [-62, 0, 62]) {
-        container.add(
-          this.add
-            .text(dx + (this.layerOffsets[2] ?? 0), -118, icon, {
-              fontFamily: UI_FONT,
-              fontSize: '25px',
-            })
-            .setOrigin(0.5),
-        );
-      }
-    }
-    if (this.finish) {
-      const icon = this.finish === 'sprinkles' ? '✨' : this.finish === 'swirl' ? '🌀' : '🎀';
-      container.add(
-        this.add
-          .text(this.layerOffsets[2] ?? 0, -151, icon, {
-            fontFamily: UI_FONT,
-            fontSize: '31px',
-          })
-          .setOrigin(0.5),
-      );
-    }
-
-    if (result) {
-      container.setScale(1.03);
-    }
+  private drawCakePreview(x: number, y: number, result = false) {
+    const pen = paintCake(
+      this.add.graphics(),
+      this.theme ?? 'sunshine',
+      this.layerOffsets,
+      this.topping,
+      this.finish,
+    );
+    const container = this.add.container(x, y, [pen]).setName('baking-cake');
+    if (!result) container.setScale(0.86);
     this.body?.add(container);
     return container;
   }
@@ -1552,21 +1710,18 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     width: number,
     height: number,
     name: string,
-    iconText: string,
     titleText: string,
     description: string,
     accent: number,
     onPress: () => void,
   ): void {
     const card = this.createRoundedPanel(x, y, width, height, 0xfffbef, accent);
-    const icon = this.add
-      .text(x, y - height * 0.22, iconText, { fontFamily: UI_FONT, fontSize: '42px' })
-      .setOrigin(0.5);
+    const icon = paintChoice(this.add.graphics().setPosition(x, y - (description ? 49 : 22)), name);
     const title = this.add
-      .text(x, y + (description ? 4 : 15), titleText, {
+      .text(x, y + (description ? 25 : 23), titleText, {
         color: UI_COLOURS.ink,
         fontFamily: UI_FONT,
-        fontSize: '16px',
+        fontSize: '21px',
         fontStyle: 'bold',
         align: 'center',
       })
@@ -1574,10 +1729,10 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .setName(name);
     const detail = this.add
-      .text(x, y + height * 0.27, description, {
+      .text(x, y + height * 0.31, description, {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
-        fontSize: '12px',
+        fontSize: '15px',
         fontStyle: 'bold',
         align: 'center',
         wordWrap: { width: width - 34 },
@@ -1620,6 +1775,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       alpha: 1,
     });
     const { label, hit } = createLabelledUiAction(this, x, y, width, height, labelText, onPress);
+    if (labelText === 'Bake again') hit.setName('baking-again');
     hit.setAlpha(0.001);
     hit.on('pointerover', () => surface.setAlpha(0.82));
     hit.on('pointerout', () => surface.setAlpha(1));
@@ -1737,6 +1893,8 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   }
 
   private leaveActivity(refundIncomplete: boolean): void {
+    if (this.returning) return;
+    this.returning = true;
     if (
       refundIncomplete &&
       this.mode === 'repeatable' &&
