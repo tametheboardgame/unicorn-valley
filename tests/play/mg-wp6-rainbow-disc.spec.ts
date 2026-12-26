@@ -391,3 +391,35 @@ test.describe('MG-WP6 Rainbow Disc integration', () => {
     expect(overflow).toBeLessThanOrEqual(1);
   });
 });
+
+test('WP07B a lane label and Throw can complete successive passes without dragging', async ({
+  page,
+}) => {
+  await openRainbowDiscFromJustGames(page, 'match');
+  const scene = 'RainbowDiscActivityScene';
+  const press = (name: string) => clickNamedObject(page, scene, 'rainbow-disc-activity:' + name);
+  await press('match-assistance-gentle');
+  for (const [open, next] of [
+    [1, 2],
+    [2, 0],
+  ] as const) {
+    const lane = 'rainbow-disc-activity:lane-';
+    await expect
+      .poll(async () => rainbowDiscObject(await getDiagnosticSnapshot(page), lane + open)?.text)
+      .toBe('Open');
+    await press('lane-' + open);
+    await primeRainbowDiscTiming(page);
+    await press('throw');
+    await expect
+      .poll(async () => rainbowDiscObject(await getDiagnosticSnapshot(page), lane + next)?.text)
+      .toBe('Open');
+  }
+  await press('modes');
+  await waitForNamedObject(page, scene, 'rainbow-disc-activity:match-assistance-gentle');
+  await page.keyboard.press('Space');
+  await press('match-assistance-gentle');
+  await waitForNamedObject(page, scene, 'rainbow-disc-activity:throw');
+  await press('back');
+  await waitForScene(page, 'JustGamesScene');
+  expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
+});
