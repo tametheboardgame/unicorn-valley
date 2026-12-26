@@ -33,4 +33,8 @@ On 26 December 2026 the owner confirmed playing and accepting the visuals and ga
 
 Guided and Expert finished on the hosted preview through ordinary inputs, including a second free bake, rotation and return. The added paid-cancellation regression starts from a version 2 save. It confirms the 2 → 1 → 2 balance after confirming a repeat bake and leaving at the flour stage. Reload keeps exactly two. The existing Maple, repeat, sale and portrait journeys and new icing test remain in force. Keep this branch as sole owner of the WP14 repeatable-activities test until integration.
 
-The repeatable Adventure debit and refund, first quest completion, sale settlement and free practice remain separate. Reviewed input lifetime, recipe data and real stack and icing scores. Added regression for incomplete paid cancellation across reload. Local regression evidence uses Chromium and simulated touch. Check current main, #432, [portfolio coordination #434](https://github.com/tametheboardgame/unicorn-valley/pull/434), full qualification, immutable smoke and release approval before integration.
+The repeatable Adventure debit and refund, first quest completion, sale settlement and free practice remain separate. Reviewed input lifetime, recipe data and real stack and icing scores. Added regression for incomplete paid cancellation across reload. Local regression evidence uses Chromium and simulated touch. Verify current qualification, immutable smoke and release approval before integration.
+
+## Qualification base, 26 December 2026
+
+Includes released Crystalarium #432 (371ca6a9) and the integrated WP07B plan #434 (d71e51fe). No further changes to this game since the accepted preview. Any subsequent main change requires renewed qualification before merge.
