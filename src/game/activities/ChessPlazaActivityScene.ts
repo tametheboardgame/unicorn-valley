@@ -1,5 +1,6 @@
+import { sunbeamPieceTexture } from './SunbeamChessPieces';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
-import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js';
+import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
@@ -100,11 +101,6 @@ const CHESS_ACADEMY_PALETTE = {
   panel: 0xf0e9fb,
   panelBright: 0xffffff,
 } as const;
-
-const PIECE_GLYPHS: Record<Color, Record<PieceSymbol, string>> = {
-  w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
-  b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' },
-};
 
 function squareFor(row: number, col: number): Square {
   return `${FILES[col]}${8 - row}` as Square;
@@ -606,7 +602,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       .setName('sunbeam-chess:teacher-message');
 
     this.add
-      .text(900, 486, 'The glowing star is your goal. Green dots show legal moves.', {
+      .text(900, 486, 'Move to the star. Dots show moves and rings show captures.', {
         color: '#477d74',
         fontFamily: UI_FONT,
         fontSize: '14px',
@@ -1914,6 +1910,12 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
 
   private drawBoardFrame(): void {
     const boardFrame = this.add.graphics();
+    boardFrame
+      .fillStyle(0x48295e, 0.18)
+      .fillRoundedRect(BOARD_LEFT - 22, BOARD_TOP - 16, BOARD_SIZE + 44, BOARD_SIZE + 44, 22);
+    boardFrame
+      .lineStyle(5, CHESS_ACADEMY_PALETTE.gold)
+      .strokeRoundedRect(BOARD_LEFT - 21, BOARD_TOP - 21, BOARD_SIZE + 42, BOARD_SIZE + 42, 21);
     boardFrame.fillStyle(0x6c4b3b, 1);
     boardFrame.fillRoundedRect(
       BOARD_LEFT - 18,
@@ -1932,10 +1934,10 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     );
 
     this.add
-      .text(BOARD_LEFT + BOARD_SIZE / 2, 646, 'Keyboard · Arrow keys move focus · Enter selects', {
-        color: '#f6e6c8',
+      .text(BOARD_LEFT + BOARD_SIZE / 2, 646, 'Tap a piece, then its move · Arrow keys + Enter', {
+        color: CHESS_ACADEMY_PALETTE.ink,
         fontFamily: UI_FONT,
-        fontSize: '12px',
+        fontSize: '15px',
         fontStyle: 'bold',
         align: 'center',
       })
@@ -1966,7 +1968,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
         const piece = this.chess.get(square);
         const checkedKing =
           this.chess.isCheck() && piece?.type === 'k' && piece.color === this.chess.turn();
-        const baseColour = (row + col) % 2 === 0 ? 0xf4deb0 : 0x94705a;
+        const baseColour = (row + col) % 2 === 0 ? 0xffe7bc : 0xa98270;
         const squareColour = checkedKing
           ? 0xe86d7a
           : selected || hintFrom
@@ -2004,11 +2006,13 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
           );
         }
 
-        if (legalDestination && !hintTo) {
-          this.boardContainer.add(this.add.circle(x, y, 7, 0x4f8658, 0.72));
+        if (legalDestination && !hintTo && !piece) {
+          this.boardContainer.add(
+            this.add.circle(x, y, 8, 0x216245, 1).setStrokeStyle(2, 0xf7ffe0),
+          );
         }
 
-        if (isGoal) {
+        if (isGoal && !piece) {
           this.boardContainer.add(
             this.add
               .text(x, y, '✦', {
@@ -2030,19 +2034,29 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
 
         if (piece) {
           const glyph = this.add
-            .text(x, y - 2, PIECE_GLYPHS[piece.color][piece.type], {
-              color: piece.color === 'w' ? '#fff9e7' : '#493a35',
-              fontFamily: 'Georgia, serif',
-              fontSize: '42px',
-              fontStyle: 'bold',
-              stroke: checkedKing ? '#a71932' : piece.color === 'w' ? '#5b4a42' : '#f5e6c7',
-              strokeThickness: checkedKing ? 5 : 2,
-            })
-            .setOrigin(0.5)
+            .image(x, y, sunbeamPieceTexture(this, piece.color, piece.type))
+            .setDisplaySize(50, 50)
             .setInteractive({ useHandCursor: true })
             .setName(`sunbeam-chess:piece:${piece.color}:${piece.type}:${square}`);
           glyph.on('pointerdown', () => this.handleSquarePress(square));
           this.boardContainer.add(glyph);
+          // Keep capture and destination cues above an occupied square.
+          if (legalDestination || hintTo) {
+            this.boardContainer.add(
+              this.add
+                .circle(x, y, 25, 0x000000, 0)
+                .setStrokeStyle(4, 0x216245, 1)
+                .setName('sunbeam-chess:capture:' + square),
+            );
+          }
+          if (isGoal && !this.lessonComplete) {
+            this.boardContainer.add(
+              this.add
+                .star(x + 18, y - 17, 5, 6, 12, 0xffdb4a)
+                .setStrokeStyle(2, 0x62431e)
+                .setName('sunbeam-chess:goal:' + square),
+            );
+          }
         }
       }
     }

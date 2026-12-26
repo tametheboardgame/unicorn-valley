@@ -1,3 +1,5 @@
+import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
+import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 import { expect, test, type Page } from '@playwright/test';
 import {
   clickNamedObject,
@@ -425,5 +427,51 @@ test.describe('MG-WP5 Sunbeam Chess Academy', () => {
 
     await page.keyboard.press('Escape');
     await waitForNamedObject(page, 'ChessPlazaActivityScene', 'sunbeam-chess:teacher');
+  });
+});
+
+test('WP07B an occupied lesson goal stays visible and both coloured pieces remain playable', async ({
+  page,
+}) => {
+  await openChessAcademy(page);
+  const scene = 'ChessPlazaActivityScene';
+  const press = async (id: string) => {
+    await waitForNamedObject(page, scene, 'sunbeam-chess:' + id);
+    await clickNamedObject(page, scene, 'sunbeam-chess:' + id);
+  };
+  await press('mode:lessons');
+  await press('lesson-card:capture-carefully');
+  await waitForNamedObject(page, scene, 'sunbeam-chess:goal:f7');
+  await press('piece:w:b:c4');
+  await waitForNamedObject(page, scene, 'sunbeam-chess:capture:f7');
+  const target = (await getDiagnosticSnapshot(page)).scenes
+    .find((s) => s.key === scene)
+    ?.objects.find((o) => o.name.startsWith('sunbeam-chess:piece:b:') && o.name.endsWith(':f7'));
+  expect(target?.interactive).toBe(true);
+  if (!target) throw new Error('Missing capture target');
+  await clickNamedObject(page, scene, target.name);
+  await waitForNamedObject(page, scene, 'sunbeam-chess:completion-next');
+  expect(objectText(await getDiagnosticSnapshot(page), 'sunbeam-chess:lesson-status')).toContain(
+    'Lesson complete',
+  );
+});
+
+test.describe('WP07B Chess in the village', () => {
+  test.use({ hasTouch: true });
+  test('the chess table launches the shared Academy and returns to the village', async ({
+    page,
+  }) => {
+    const world = 'SunbeamVillageScene';
+    await openDiagnostics(page, '/?scene=village&diagnostics=1');
+    await waitForNamedObject(page, world, 'world-player-unicorn');
+    const point = SUNBEAM_VILLAGE_LAYOUT.chessPlaza.table.interaction;
+    await movePlayer(page, world, point.x, point.y + 38);
+    await tapWorldPoint(page, world, point, true);
+    await waitForNamedObject(page, 'ChessPlazaActivityScene', 'sunbeam-chess:mode:lessons');
+    await page.keyboard.press('Escape');
+    await waitForNamedObject(page, world, 'world-player-unicorn');
+    const snapshot = await getDiagnosticSnapshot(page);
+    expect(snapshot.activeScenes).toContain(world);
+    expect(snapshot.activeScenes).not.toContain('ChessPlazaActivityScene');
   });
 });
