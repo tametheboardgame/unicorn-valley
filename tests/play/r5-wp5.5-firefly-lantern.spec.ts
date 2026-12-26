@@ -1,4 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import {
+  clickNamedObject,
+  getDiagnosticSnapshot,
+  openDiagnostics,
+  waitForNamedObject as waitForControl,
+  waitForScene,
+} from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   name: string;
@@ -108,4 +115,49 @@ test('perfect first Normal completion unlocks replay modes and Normal difficulty
 
   const scene = (await snapshot(page)).scenes.find(({ key }) => key === 'FireflyLanternScene');
   expect(scene?.objects.some(({ name }) => name === 'firefly-difficulty-selector')).toBe(true);
+});
+
+test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps practice isolated', async ({
+  page,
+}) => {
+  const lamp = 'FireflyLanternScene';
+  await openDiagnostics(page);
+  const read = () => page.evaluate(() => localStorage.getItem('unicorn-valley.save'));
+  const before = await read();
+  for (const [scene, name] of [
+    ['TitleScene', 'title-menu-just-games'],
+    ['JustGamesScene', 'just-games-card:firefly-lantern'],
+    ['JustGamesScene', 'just-games-variant:endless'],
+    ['JustGamesScene', 'just-games-play'],
+  ]) {
+    await waitForControl(page, scene, name);
+    await clickNamedObject(page, scene, name);
+  }
+  await waitForNamedObject(page, 'firefly-lantern-target');
+  await waitForNamedObject(page, 'firefly-result-panel');
+  const click = async (name: string) => {
+    await waitForNamedObject(page, name);
+    await clickNamedObject(page, lamp, name);
+  };
+  await click('lantern-choose');
+  await waitForNamedObject(page, 'firefly-mode-selector');
+  await click('r5-final-firefly-selector-button:1');
+  await waitForNamedObject(page, 'firefly-difficulty-selector');
+  await click('r5-final-firefly-selector-button:3');
+  await waitForNamedObject(page, 'firefly-lantern-target');
+  const line = async (name: string) =>
+    (await getDiagnosticSnapshot(page)).scenes
+      .find((s) => s.key === lamp)
+      ?.objects.find((o) => o.name === name)?.text;
+  expect(await line('firefly-instructions')).toContain('swift');
+  await click('lantern-pause');
+  await waitForNamedObject(page, 'lantern-paused');
+  await page.waitForTimeout(1770);
+  expect(await line('firefly-status')).toContain('1 of 8');
+  await click('lantern-resume');
+  await click('lantern-catch');
+  await expect.poll(() => line('firefly-score')).toContain('1 / 8');
+  await click('lantern-back');
+  await waitForScene(page, 'JustGamesScene');
+  expect(await read()).toBe(before);
 });
