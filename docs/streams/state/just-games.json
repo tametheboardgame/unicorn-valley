@@ -4,9 +4,9 @@
   "status": "in_progress",
   "workPackage": "VALLEY-WP07B",
   "workPackagePath": "docs/work-packages/VALLEY-WP07B-MINI-GAME-PORTFOLIO.md",
-  "branch": "agent/mg-wp07b-portfolio-plan",
-  "prNumber": 434,
-  "baseMainSha": "371ca6a9588e3b2315de28c81b2491fd6b41ce34",
+  "branch": "agent/mg-wp07b-checkpoints",
+  "prNumber": 442,
+  "baseMainSha": "d71e51fe0134db984400f0562774b5da2abe017b",
   "updatedOn": "2026-12-26",
-  "note": "WP07B.0 inventory and WP07B.1 evidence in VALLEY-WP07B-LEDGER.md. #432 released. Both three-game groups accepted for final testing. Refresh and qualify #435–440 after planning integration. Continue WP07B.2 Arcade checks. Physical observation and release approval remain separate."
+  "note": "WP07B ledger and evidence in #442. Planning #434 integrated. #435–440 accepted for final testing. Arcade previews #441 and #443 await review. Racing and integrated regression in progress. Physical observation and release approval remain separate."
 }
