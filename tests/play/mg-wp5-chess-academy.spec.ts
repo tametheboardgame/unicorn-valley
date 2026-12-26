@@ -1,3 +1,5 @@
+import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
+import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 import { expect, test, type Page } from '@playwright/test';
 import {
   clickNamedObject,
@@ -427,3 +429,109 @@ test.describe('MG-WP5 Sunbeam Chess Academy', () => {
     await waitForNamedObject(page, 'ChessPlazaActivityScene', 'sunbeam-chess:teacher');
   });
 });
+
+test('WP07B an occupied lesson goal stays visible and both coloured pieces remain playable', async ({
+  page,
+}) => {
+  await openChessAcademy(page);
+  const scene = 'ChessPlazaActivityScene';
+  const press = async (id: string) => {
+    await waitForNamedObject(page, scene, 'sunbeam-chess:' + id);
+    await clickNamedObject(page, scene, 'sunbeam-chess:' + id);
+  };
+  await press('mode:lessons');
+  await press('lesson-card:capture-carefully');
+  await waitForNamedObject(page, scene, 'sunbeam-chess:goal:f7');
+  await press('piece:w:b:c4');
+  await waitForNamedObject(page, scene, 'sunbeam-chess:capture:f7');
+  const target = (await getDiagnosticSnapshot(page)).scenes
+    .find((s) => s.key === scene)
+    ?.objects.find((o) => o.name.startsWith('sunbeam-chess:piece:b:') && o.name.endsWith(':f7'));
+  expect(target?.interactive).toBe(true);
+  if (!target) throw new Error('Missing capture target');
+  await clickNamedObject(page, scene, target.name);
+  await waitForNamedObject(page, scene, 'sunbeam-chess:completion-next');
+  expect(objectText(await getDiagnosticSnapshot(page), 'sunbeam-chess:lesson-status')).toContain(
+    'Lesson complete',
+  );
+});
+
+test.describe('WP07B Chess in the village', () => {
+  test.use({ hasTouch: true });
+  test('the chess table launches the shared Academy and returns to the village', async ({
+    page,
+  }) => {
+    const world = 'SunbeamVillageScene';
+    await openDiagnostics(page, '/?scene=village&diagnostics=1');
+    await waitForNamedObject(page, world, 'world-player-unicorn');
+    const point = SUNBEAM_VILLAGE_LAYOUT.chessPlaza.table.interaction;
+    await movePlayer(page, world, point.x, point.y + 38);
+    await tapWorldPoint(page, world, point, true);
+    await waitForNamedObject(page, 'ChessPlazaActivityScene', 'sunbeam-chess:mode:lessons');
+    await page.keyboard.press('Escape');
+    await waitForNamedObject(page, world, 'world-player-unicorn');
+    const snapshot = await getDiagnosticSnapshot(page);
+    expect(snapshot.activeScenes).toContain(world);
+    expect(snapshot.activeScenes).not.toContain('ChessPlazaActivityScene');
+  });
+});
+
+// Legal, unfinished v1 records. The final move and any reply use the real match controls.
+for (const [outcome, pgn, from, to, result] of [
+  ['win', '1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 *', 'q:h5', 'f7', 'YOU WON!'],
+  ['loss', '1. f3 e5 *', 'p:g2', 'g4', 'GOOD GAME!'],
+  ['draw', '1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nc6 4. Nd4 Nb8 *', 'n:d4', 'f3', 'GAME DRAWN'],
+] as const) {
+  test(`WP07B Friendly Match resumes to a ${outcome}, keeps learning and allows rematch`, async ({
+    page,
+  }) => {
+    const key = 'unicorn-valley.learning.sunbeam-chess.v1';
+    const scene = 'ChessPlazaActivityScene';
+    const play = (id: string) => clickNamedObject(page, scene, 'sunbeam-chess:' + id);
+    await page.addInitScript(
+      ({ key, pgn }) => {
+        if (!localStorage.getItem(key))
+          localStorage.setItem(
+            key,
+            JSON.stringify({
+              version: 1,
+              completedLessonIds: ['rook-rays'],
+              completedPuzzleIds: ['free-rook'],
+              puzzleSolveCounts: { 'free-rook': 2 },
+              preferredOpponent: 'sunbeam',
+              activeCoachMatch: { pgn: '1. d4 d5 *' },
+              activeFriendlyMatch: { opponent: 'sunbeam', pgn },
+            }),
+          );
+      },
+      { key, pgn },
+    );
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForScene(page, 'JustGamesScene');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-card:sunbeam-chess');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+    await waitForScene(page, scene);
+    await play('mode:friendly-match');
+    await play('resume-carry-on');
+    await play('piece:w:' + from);
+    await play('square:' + to);
+    await waitForNamedObject(page, scene, 'sunbeam-chess:completion-card');
+    const view = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === scene);
+    expect(view?.objects.some((o) => o.text?.startsWith(result))).toBe(true);
+    const state = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), key);
+    expect(state).toMatchObject({
+      activeFriendlyMatch: null,
+      activeCoachMatch: { pgn: '1. d4 d5 *' },
+      completedLessonIds: ['rook-rays'],
+      puzzleSolveCounts: { 'free-rook': 2 },
+    });
+    await play('completion-next');
+    await waitForNamedObject(page, scene, 'sunbeam-chess:piece:w:p:e2');
+    expect(
+      objectText(await getDiagnosticSnapshot(page), 'sunbeam-chess:move-history-range'),
+    ).toContain('0 moves');
+    expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
+  });
+}
