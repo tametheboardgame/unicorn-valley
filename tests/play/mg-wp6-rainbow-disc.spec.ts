@@ -1,3 +1,5 @@
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { movePlayer } from '../support/starlightWorld';
 import { expect, test, type Page } from '@playwright/test';
 import {
   clickNamedObject,
@@ -422,4 +424,45 @@ test('WP07B a lane label and Throw can complete successive passes without draggi
   await press('back');
   await waitForScene(page, 'JustGamesScene');
   expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
+});
+
+test('WP07B both Meadow entries preserve a prior save across return and reload', async ({
+  page,
+}) => {
+  const prior = createDefaultSave('2026-11-02T09:00:00Z');
+  prior.schemaVersion = 12;
+  prior.profile.name = 'Fern';
+  prior.inventory.itemQuantities['item:rainbow-run-sparkle'] = 7;
+  prior.activities.miniGameRecords['minigame:coral-picture-hunt'] = 3;
+  await page.addInitScript((old) => {
+    if (!localStorage.getItem('unicorn-valley.save'))
+      localStorage.setItem('unicorn-valley.save', JSON.stringify(old));
+  }, prior);
+  const meadow = 'RainbowMeadowScene',
+    room = 'RainbowDiscActivityScene';
+  await openDiagnostics(page, '/?scene=meadow&diagnostics=1');
+  await waitForNamedObject(page, meadow, 'world-player-unicorn');
+  const read = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}'));
+  for (const [x, y, entry] of [
+    [505, 1475, 'match-assistance-standard'],
+    [1080, 1400, 'practice-passing-drill'],
+  ] as const) {
+    await movePlayer(page, meadow, x, y);
+    await waitForNamedObject(page, meadow, 'exploration-interaction-prompt');
+    await page.keyboard.press('e');
+    await waitForNamedObject(page, room, 'rainbow-disc-activity:' + entry);
+    await clickNamedObject(page, room, 'rainbow-disc-activity:' + entry);
+    await page.keyboard.press('Escape');
+    await waitForNamedObject(page, meadow, 'world-player-unicorn');
+    const returned = await read();
+    expect(returned.inventory.itemQuantities['item:rainbow-run-sparkle']).toBe(7);
+    expect(returned.activities.miniGameRecords['minigame:coral-picture-hunt']).toBe(3);
+  }
+  await page.reload();
+  await waitForNamedObject(page, meadow, 'world-player-unicorn');
+  const restored = await read();
+  expect(restored.profile.name).toBe('Fern');
+  expect(restored.inventory.itemQuantities['item:rainbow-run-sparkle']).toBe(7);
+  expect(restored.activities.miniGameRecords['minigame:coral-picture-hunt']).toBe(3);
 });

@@ -224,7 +224,16 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
       }),
     )
     .toBe(1);
-  await board.getByRole('button', { name: 'Back to the Brook' }).click();
+  const returnToBrook = board.getByRole('button', { name: 'Back to the Brook' });
+  await expect(returnToBrook).toBeVisible();
+  // The pale success panel must not lend its dark text colour to the dark button.
+  await expect(returnToBrook).toHaveCSS('color', 'rgb(255, 244, 203)');
+  await expect(returnToBrook).toHaveCSS('background-color', 'rgb(25, 70, 106)');
+  await expect(returnToBrook).toHaveCSS('min-height', '48px');
+  await returnToBrook.hover();
+  await expect(returnToBrook).toHaveCSS('color', 'rgb(20, 43, 66)');
+  await expect(returnToBrook).toHaveCSS('background-color', 'rgb(255, 228, 160)');
+  await returnToBrook.click();
 
   await waitForScene(page, brook);
   await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
