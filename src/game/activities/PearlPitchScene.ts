@@ -1,13 +1,23 @@
 import Phaser from 'phaser';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
-import { PEARLS_PER_ROUND, pearlRingX, scorePearlPitch } from '../minigames/PearlPitchRules';
+import {
+  PEARLS_PER_ROUND,
+  PEARL_COURSES,
+  type PearlCourse,
+  pitchTarget,
+  scorePearlPitch,
+} from '../minigames/PearlPitchRules';
 import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
-import { type Brush, dot, box, jewel, line, shell, gradient, halo, star } from './ArcadeArt';
-import { reef, border } from './CabinetArt';
+import { type Brush, dot, jewel, halo, star } from './ArcadeArt';
+import { pearlBackdrop, practiceChoices, practiceStrip } from './CabinetArt';
 
 export const PEARL_PITCH_CONTRACT = arcadeChallengeContract('PearlPitchScene');
 export class PearlPitchScene extends ArcadeChallengeScene {
+  private course: PearlCourse = 'Classic';
+  private choices!: Phaser.GameObjects.Container;
+  private shots!: Phaser.GameObjects.Text;
+  private results: number[] = [];
   private elapsed = 0;
   private flight = 0;
   private splash = 0;
@@ -30,12 +40,44 @@ export class PearlPitchScene extends ArcadeChallengeScene {
       autoPractice: true,
     });
   }
+  protected override prepare() {
+    this.course = 'Classic';
+  }
+  private get target() {
+    return pitchTarget(this.course, this.elapsed, Math.min(this.pitches, PEARLS_PER_ROUND - 1));
+  }
+  private showCourses() {
+    this.choices.removeAll(true);
+    if (this.isPaid) return;
+    if (!this.pitches && !this.flight) {
+      practiceChoices(
+        this.choices,
+        this.view,
+        PEARL_COURSES,
+        this.course,
+        (mode) => this.choose(mode),
+        this.button.bind(this),
+      );
+    }
+  }
+  private choose(course: PearlCourse) {
+    if (this.isPaid || this.phase !== 'playing' || this.pitches || this.flight) return;
+    this.course = course;
+    this.elapsed = 0;
+    this.showCourses();
+    this.startGame();
+    this.repaint();
+  }
   private get frame() {
-    const { cx, cy, bw, bh } = this.view;
+    const { cx, bw } = this.view;
+    const strip = this.isPaid ? 0 : practiceStrip(this.view);
+    const cy = this.view.cy + strip / 2,
+      bh = this.view.bh - strip;
     const width = Math.min(bw - 36, bh * 2.58),
       height = bh - 40,
       s = width / 960;
     return {
+      cy,
       width,
       height,
       s,
@@ -45,69 +87,24 @@ export class PearlPitchScene extends ArcadeChallengeScene {
     };
   }
   protected override backdrop(c: Brush) {
-    const v = this.view;
-    reef(c, v);
-    const { width: w, height: h, s, ringY, base } = this.frame;
-    const left = v.cx - w / 2,
-      top = v.cy - h / 2;
-    border(c, left, top, w, h, '#197eab');
-    c.save();
-    c.beginPath();
-    c.roundRect(left, top, w, h, 18);
-    c.clip();
-    c.fillStyle = gradient(c, top, h, '#084888', '#1096ac', '#4acfbe', '#176195');
-    c.fillRect(left, top, w, h);
-    for (let i = 0; i < 18; i++) {
-      const x = left + (w * i) / 17;
-      line(c, x, top, x - 86 * s, top + h, '#94fff214', 27 * s);
-    }
-    for (let i = 0; i < 140; i++) {
-      const x = left + ((i * 103.6) % w),
-        y = top + ((i * i * 5.4) % h);
-      line(c, x, y, x + 29 * s, y - 1, '#cbffff50', 2 * s);
-      if (i % 4 === 0) {
-        dot(c, x, y, 6 * s, '#9ef9ff52');
-        dot(c, x - 2 * s, y - 2 * s, 2 * s, '#ffffffaa');
-      }
-    }
-    for (const d of [-1, 1]) {
-      const x = v.cx + d * w * 0.43;
-      c.save();
-      c.translate(x, top + h * 0.72);
-      c.scale(-d * s, s);
-      c.globalAlpha = 0.68;
-      for (let j = 0; j < 5; j++) {
-        const xj = 7 * j - 21,
-          peak = 38 + ((j * 37) % 64);
-        c.beginPath();
-        c.moveTo(xj, 9);
-        c.bezierCurveTo(xj - 32, -24, xj + 21, -peak * 0.7, xj, -peak);
-        c.quadraticCurveTo(xj - 5, -peak * 0.43, xj + 23, 8);
-        c.fillStyle = gradient(c, -peak, peak, '#79ffd9', '#12659c');
-        c.fill();
-      }
-      shell(c, 28, 10, 54, '#e69ccf');
-      jewel(c, 28, -6, 13, '#fff6cf', '#f9e7f9', '#7a71c2');
-      shell(c, 91, 6, 35, '#ffc09e');
-      star(c, 127, -17, 22, '#ffc95f', 5);
-      star(c, 127, -17, 13, '#fff1a9', 5);
-      for (let j = 0; j < 5; j++) {
-        const r = 6 + (j % 3) * 3,
-          xj = 33 + Math.sin(j * 3.9) * 12,
-          yj = -42 - j * 19;
-        dot(c, xj, yj, r, '#ffffff44');
-        dot(c, xj - 2, yj - 2, 2.7, '#fffbea');
-      }
-      c.restore();
-    }
-    c.restore();
-    box(c, v.cx - w * 0.46, ringY - 25 * s, w * 0.92, 50 * s, 23 * s, '#102b6580', '#a8ffff69', 2);
-    box(c, v.cx - w * 0.47, base - 12 * s, w * 0.94, 24 * s, 12 * s, '#0d2755', '#ffd09a', 3);
-    for (let i = 0; i < 20; i++) dot(c, v.cx + (i - 9.5) * 43 * s, base, 2.5 * s, '#ffe8a7');
+    pearlBackdrop(c, this.view, this.frame);
   }
   protected createBoard() {
-    const { cx, cy } = this.view,
-      { width, height, s } = this.frame;
+    const { cx } = this.view,
+      { cy, width, height, s } = this.frame;
+    this.choices = this.add.container().setDepth(8);
+    this.shots = this.text(
+      cx,
+      this.view.header + practiceStrip(this.view) / 2,
+      '',
+      this.view.font * 1.14,
+      '#ffefaa',
+    )
+      .setStroke('#160d3c', 5)
+      .setName('pearl-pitch-shots')
+      .setVisible(false);
+    this.showCourses();
+    this.updateShots();
     this.ring = this.add
       .image(
         0,
@@ -148,15 +145,28 @@ export class PearlPitchScene extends ArcadeChallengeScene {
       this.repaint();
     }
   }
-  protected override onDirection(d: ArcadeDirection) {
+  protected override onDirection(d: ArcadeDirection, repeat: boolean) {
+    if (d === 'down' && !repeat)
+      this.choose(PEARL_COURSES[(PEARL_COURSES.indexOf(this.course) + 1) % PEARL_COURSES.length]);
     if (d === 'left' || d === 'right') this.setAim(this.aim + (d === 'left' ? -28 : 28));
   }
   protected resetGame() {
     this.pitches = this.score = this.elapsed = this.flight = this.splash = 0;
+    this.results = [];
+    this.updateShots();
+    this.showCourses();
     this.aim = 640;
     this.repaint();
   }
   protected startGame() {
+    if (!this.isPaid)
+      this.status.setText(
+        this.course === 'Calm'
+          ? 'Drag to the star. The last two rings drift.'
+          : this.course === 'Cross tide'
+            ? 'Watch the wave change direction after each pitch.'
+            : 'Drag to aim. Tap Pitch when the star lines up.',
+      );
     this.action.label.setText('Pitch');
     this.totals();
   }
@@ -166,7 +176,11 @@ export class PearlPitchScene extends ArcadeChallengeScene {
     );
   }
   protected onAction() {
-    if (!this.flight) this.flight = 360;
+    if (!this.flight) {
+      this.flight = 360;
+      this.showCourses();
+      this.updateShots();
+    }
   }
   public update(_time: number, delta: number) {
     if (this.phase !== 'playing') return;
@@ -175,10 +189,12 @@ export class PearlPitchScene extends ArcadeChallengeScene {
     else {
       this.flight = Math.max(0, this.flight - delta);
       if (this.flight === 0) {
-        const points = scorePearlPitch(this.aim, pearlRingX(this.elapsed));
+        const points = scorePearlPitch(this.aim, this.target);
         this.splash = 370;
         this.score += points;
         this.pitches++;
+        this.results.push(points);
+        this.updateShots();
         this.totals();
         this.status.setText(
           points === 2
@@ -191,18 +207,31 @@ export class PearlPitchScene extends ArcadeChallengeScene {
           this.finish(
             this.score,
             'Round complete',
-            this.isPaid ? 'Spend your tickets at the prize counter.' : 'A bullseye is worth two.',
+            this.isPaid
+              ? 'Spend your tickets at the prize counter.'
+              : this.course +
+                  '   ·   ' +
+                  this.results.filter((p) => p === 2).length +
+                  ' of 5 bullseyes',
           );
       }
     }
     this.repaint();
+  }
+  private updateShots() {
+    this.shots.setVisible(!this.isPaid && !!(this.pitches || this.flight));
+    if (!this.shots.visible) return;
+    const marks = Array.from({ length: PEARLS_PER_ROUND }, (_, i) => this.results[i] ?? '·').join(
+      '    ',
+    );
+    this.fitLabel(this.shots.setText(this.course + '     ' + marks), this.view.bw - 12);
   }
   protected repaint() {
     const { s, x, base, ringY } = this.frame;
     const pos = x(this.aim),
       t = this.flight ? 1 - this.flight / 360 : 0,
       arc = this.reduced ? 0 : Math.sin(Math.PI * t);
-    this.ring.setPosition(x(pearlRingX(this.elapsed)), ringY);
+    this.ring.setPosition(x(this.target), ringY);
     this.pearl
       .setPosition(pos, base + (ringY - base) * t - 45 * s * arc)
       .setScale(s * (1 + 0.55 * arc - 0.3 * t));

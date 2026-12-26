@@ -1,3 +1,4 @@
+import type Phaser from 'phaser';
 import type { ArcadeLayout } from '../minigames/ArcadeLayout';
 import {
   type Brush,
@@ -166,4 +167,281 @@ export function reelSymbol(c: Brush, index: number) {
     dot(c, 0, 48, 6, '#ffb84a');
   }
   star(c, -36, -33, 10, '#fff');
+}
+
+export function practiceStrip(view: ArcadeLayout) {
+  return Math.max(view.touch, 52) + 12;
+}
+
+// These are local round settings, never catalogue variants or paid receipts.
+export function practiceChoices<T extends string>(
+  group: Phaser.GameObjects.Container,
+  view: ArcadeLayout,
+  options: readonly T[],
+  selected: T,
+  choose: (mode: T) => void,
+  button: (
+    x: number,
+    y: number,
+    name: string,
+    label: string,
+    press: () => void,
+    variant: 'primary' | 'secondary',
+    depth: number,
+    width: number,
+    height: number,
+  ) => { objects: Phaser.GameObjects.GameObject[] },
+  rowY = view.header + practiceStrip(view) / 2,
+) {
+  const span = Math.min(view.bw / options.length, Math.max(235, view.touch * 4));
+  group.removeAll(true);
+  options.forEach((mode, index) => {
+    const x = view.cx + span * (index - (options.length - 1) / 2);
+    const { objects } = button(
+      x,
+      rowY,
+      'mode-' + index,
+      mode,
+      () => choose(mode),
+      mode === selected ? 'primary' : 'secondary',
+      0,
+      span - 10,
+      practiceStrip(view) - 12,
+    );
+    group.add(objects);
+  });
+}
+
+type Layer = Phaser.GameObjects.Graphics;
+export function drawClaw(
+  hardware: Layer,
+  jaws: Layer,
+  gx: number,
+  gy: number,
+  rx: number,
+  ry: number,
+  sx: number,
+  closed: boolean,
+) {
+  hardware
+    .clear()
+    .lineStyle(6 * sx, 0x312445)
+    .lineBetween(rx, ry, gx, gy)
+    .lineStyle(2 * sx, 0xbce4ff)
+    .lineBetween(rx, ry, gx, gy)
+    .fillStyle(0x402155)
+    .fillRoundedRect(rx - 28 * sx, ry - 11 * sx, 56 * sx, 23 * sx, 6)
+    .fillStyle(0xffbc65)
+    .fillRoundedRect(rx - 23 * sx, ry - 8 * sx, 46 * sx, 15 * sx, 6);
+  const grip = jaws.clear().setPosition(gx, gy).setScale(sx),
+    jaw = closed ? 13 : 29;
+  for (const side of [-1, 1])
+    for (const [width, col] of [
+      [10, 0x301b40],
+      [6, 0xffd997],
+    ]) {
+      grip
+        .lineStyle(width, col)
+        .lineBetween(0, 0, jaw * side, 19)
+        .lineBetween(jaw * side, 19, 12 * side, 35);
+    }
+  grip
+    .fillStyle(0x46235a)
+    .fillRoundedRect(-21, -18, 42, 35, 9)
+    .fillStyle(0xf2619b)
+    .fillRoundedRect(-18, -15, 36, 28, 8)
+    .fillStyle(0xffeb9f)
+    .fillCircle(0, -1, 7);
+}
+
+export function drawLever(lever: Layer, cx: number, leverY: number, handle: number, r: number) {
+  lever
+    .clear()
+    .lineStyle(10, 0xffbe6c)
+    .lineBetween(cx, leverY + 12, handle, leverY)
+    .fillStyle(0x261733)
+    .fillCircle(handle, leverY + 3, r + 3)
+    .fillStyle(0xd94189)
+    .fillCircle(handle, leverY, r)
+    .fillStyle(0xff7aab)
+    .fillCircle(handle, leverY - r * 0.15, r * 0.82)
+    .fillStyle(0xffefd5)
+    .fillCircle(handle - r * 0.25, leverY - r * 0.5, r * 0.23);
+}
+
+export function dropMarker(art: Layer, x: number, y: number, size: number) {
+  art
+    .fillStyle(0x2b143f)
+    .fillTriangle(x - 14 * size, y - 19 * size, x + 14 * size, y - 19 * size, x, y + 4 * size)
+    .fillStyle(0xffe673)
+    .fillTriangle(x - 8 * size, y - 16 * size, x + 8 * size, y - 16 * size, x, y - size);
+}
+
+export function highlightReelRows(
+  a: Layer,
+  rows: readonly number[],
+  left: number,
+  top: number,
+  span: number,
+  cw: number,
+  ch: number,
+) {
+  for (const row of rows) {
+    const y = top + row * ch;
+    a.lineStyle(5, 0xffec94).strokeRoundedRect(left + 10, y + 5, cw * span - 20, ch - 10, 14);
+    a.fillStyle(0xffec94).fillTriangle(
+      left + 10,
+      y + ch / 2 - 12,
+      left + 10,
+      y + ch / 2 + 12,
+      left + 26,
+      y + ch / 2,
+    );
+  }
+}
+
+export function pearlBackdrop(
+  c: Brush,
+  v: ArcadeLayout,
+  frame: { cy: number; width: number; height: number; s: number; ringY: number; base: number },
+) {
+  reef(c, v);
+  const { width: w, height: h, s, ringY, base } = frame;
+  const left = v.cx - w / 2,
+    top = frame.cy - h / 2;
+  border(c, left, top, w, h, '#197eab');
+  c.save();
+  c.beginPath();
+  c.roundRect(left, top, w, h, 18);
+  c.clip();
+  c.fillStyle = gradient(c, top, h, '#084888', '#1096ac', '#4acfbe', '#176195');
+  c.fillRect(left, top, w, h);
+  for (let i = 0; i < 18; i++) {
+    const x = left + (w * i) / 17;
+    line(c, x, top, x - 86 * s, top + h, '#94fff214', 27 * s);
+  }
+  for (let i = 0; i < 140; i++) {
+    const x = left + ((i * 103.6) % w),
+      y = top + ((i * i * 5.4) % h);
+    line(c, x, y, x + 29 * s, y - 1, '#cbffff50', 2 * s);
+    if (i % 4 === 0) {
+      dot(c, x, y, 6 * s, '#9ef9ff52');
+      dot(c, x - 2 * s, y - 2 * s, 2 * s, '#ffffffaa');
+    }
+  }
+  for (const d of [-1, 1]) {
+    const x = v.cx + d * w * 0.43;
+    c.save();
+    c.translate(x, top + h * 0.72);
+    c.scale(-d * s, s);
+    c.globalAlpha = 0.68;
+    for (let j = 0; j < 5; j++) {
+      const xj = 7 * j - 21,
+        peak = 38 + ((j * 37) % 64);
+      c.beginPath();
+      c.moveTo(xj, 9);
+      c.bezierCurveTo(xj - 32, -24, xj + 21, -peak * 0.7, xj, -peak);
+      c.quadraticCurveTo(xj - 5, -peak * 0.43, xj + 23, 8);
+      c.fillStyle = gradient(c, -peak, peak, '#79ffd9', '#12659c');
+      c.fill();
+    }
+    shell(c, 28, 10, 54, '#e69ccf');
+    jewel(c, 28, -6, 13, '#fff6cf', '#f9e7f9', '#7a71c2');
+    shell(c, 91, 6, 35, '#ffc09e');
+    star(c, 127, -17, 22, '#ffc95f', 5);
+    star(c, 127, -17, 13, '#fff1a9', 5);
+    for (let j = 0; j < 5; j++) {
+      const r = 6 + (j % 3) * 3,
+        xj = 33 + Math.sin(j * 3.9) * 12,
+        yj = -42 - j * 19;
+      dot(c, xj, yj, r, '#ffffff44');
+      dot(c, xj - 2, yj - 2, 2.7, '#fffbea');
+    }
+    c.restore();
+  }
+  c.restore();
+  box(c, v.cx - w * 0.46, ringY - 25 * s, w * 0.92, 50 * s, 23 * s, '#102b6580', '#a8ffff69', 2);
+  box(c, v.cx - w * 0.47, base - 12 * s, w * 0.94, 24 * s, 12 * s, '#0d2755', '#ffd09a', 3);
+  for (let i = 0; i < 20; i++) dot(c, v.cx + (i - 9.5) * 43 * s, base, 2.5 * s, '#ffe8a7');
+}
+
+export function clawBackdrop(
+  c: Brush,
+  v: ArcadeLayout,
+  frame: {
+    x: (u: number) => number;
+    y: (v: number) => number;
+    sx: number;
+    sy: number;
+    leverY: number;
+    lh: number;
+    travel: number;
+  },
+) {
+  night(c, v, '#a74895');
+  const { x, y, sx, sy, leverY, lh, travel } = frame;
+  border(c, x(222), y(189), 836 * sx, 332 * sy, '#a74da0');
+  c.save();
+  c.translate(x(0), y(0));
+  c.scale(sx, sy);
+  box(c, 233, 199, 814, 310, 13, gradient(c, 200, 310, '#404187', '#c18ad7', '#ffceca'));
+  for (let i = 0; i < 42; i++)
+    star(c, 260 + ((i * 132) % 765), 238 + ((i * 83) % 155), i % 3 ? 3 : 7, '#fff2b1');
+  for (const [a, b] of [
+    [305, 345],
+    [593, 315],
+    [879, 351],
+  ]) {
+    c.save();
+    c.translate(a, b);
+    c.scale(1, sx / sy);
+    c.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const r = [17, 24, 29, 21, 15][i];
+      c.moveTo(i * 21 + r, 0);
+      c.arc(i * 21, -r + 17, r, 0, 2 * Math.PI);
+    }
+    c.fillStyle = gradient(c, -37, 60, '#fff5e5bb', '#e7c7ff72');
+    c.fill();
+    c.restore();
+  }
+  for (let row = 0; row < 3; row++)
+    for (let i = 0; i < 25; i++)
+      dot(
+        c,
+        250 + 29 * i,
+        418 + row * 34 + 9 * Math.sin(i),
+        22,
+        ['#7863ac', '#8d72c0', '#a481ce'][row],
+      );
+  box(c, 238, 205, 801, 18, 8, '#341b53');
+  line(c, 250, 210, 1020, 210, '#d4f9ff', 4);
+  box(c, 960, 416, 80, 85, 12, '#381a51', '#ffcf7e', 4);
+  box(c, 967, 449, 66, 45, 7, '#0f1334');
+  for (const d of [-1, 1]) line(c, 1000, 439, 1000 + d * 12, 427, '#9dfff1', 5);
+  for (const offset of [0, 30]) line(c, 269 + offset, 312, 318 + offset, 241, '#fffaff40', 9);
+  c.restore();
+  box(
+    c,
+    v.cx - travel - 66,
+    leverY - lh * 0.38,
+    2 * travel + 132,
+    lh * 0.76,
+    lh * 0.36,
+    '#211438',
+    '#ffb7b3',
+    3,
+  );
+  box(c, v.cx - travel - 8, leverY - 6, travel * 2 + 16, 12, 6, '#a971bd');
+  for (const d of [-1, 1])
+    for (const e of [-1, 1])
+      line(
+        c,
+        v.cx + d * (travel + 48),
+        leverY,
+        v.cx + d * (travel + 33),
+        leverY + e * 12,
+        '#fff1c3',
+        5,
+      );
 }

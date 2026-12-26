@@ -1,3 +1,4 @@
+import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import Phaser from 'phaser';
 import {
   CLAW_RAIL,
@@ -5,15 +6,25 @@ import {
   CLAW_TRIES,
   type ClawMotion,
   clawGripX,
-  clawSlipChance,
+  clawAttempt,
+  CLAW_MODES,
+  trioTarget,
+  type ClawMode,
   driveClaw,
-  findClawToy,
 } from '../minigames/CloudClawRules';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 
 import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
-import { type Brush, box, dot, gradient, star, line, night } from './ArcadeArt';
-import { border, plush } from './CabinetArt';
+import type { Brush } from './ArcadeArt';
+import {
+  clawBackdrop,
+  plush,
+  drawClaw,
+  drawLever,
+  dropMarker,
+  practiceChoices,
+  practiceStrip,
+} from './CabinetArt';
 
 export const CLOUD_CLAW_CONTRACT = arcadeChallengeContract('CloudClawScene');
 const CHUTE = { x: 1000, y: 462 };
@@ -22,6 +33,10 @@ const START_X = 650,
 type Toy = { x: number; y: number; angle: number };
 
 export class CloudClawScene extends ArcadeChallengeScene {
+  private mode: ClawMode = 'Classic';
+  private round = 0;
+  private choices!: Phaser.GameObjects.Container;
+  private guide!: Phaser.GameObjects.Text;
   private motion: ClawMotion = { x: START_X, velocity: 0 };
   private claw = { x: START_X, y: REST_Y };
   private caught = new Set<number>();
@@ -48,8 +63,64 @@ export class CloudClawScene extends ArcadeChallengeScene {
       inlineResult: true,
     });
   }
+  protected override prepare() {
+    this.mode = 'Classic';
+    this.round = 0;
+  }
+  protected override onReadyDirection(direction: ArcadeDirection) {
+    if (direction === 'left' || direction === 'right')
+      this.choose(CLAW_MODES[(CLAW_MODES.indexOf(this.mode) + (direction === 'left' ? 2 : 1)) % 3]);
+  }
+  private choose(mode: ClawMode) {
+    if (this.isPaid || this.phase !== 'ready') return;
+    this.mode = mode;
+    this.status.setText(
+      mode === 'Steady'
+        ? 'Line up the arrow. A good grip always holds.'
+        : mode === 'Trio'
+          ? 'Catch the named shape on each drop. No slips.'
+          : 'Three grabs. Let the claw settle. Toys can slip.',
+    );
+    this.showChoices();
+  }
+  // On shallow phones the mode buttons cover the inactive lever until Start.
+  private get compact() {
+    return this.view.bh - practiceStrip(this.view) < 400 && this.view.width >= 960;
+  }
+  private showChoices() {
+    this.choices.removeAll(true);
+    this.guide.setVisible(!this.isPaid && this.phase !== 'ready');
+    if (this.isPaid) return;
+    if (this.phase === 'ready')
+      practiceChoices(
+        this.choices,
+        this.view,
+        CLAW_MODES,
+        this.mode,
+        (mode) => this.choose(mode),
+        this.button.bind(this),
+        this.compact ? this.frame.leverY : undefined,
+      );
+    else {
+      const label =
+        this.mode === 'Classic'
+          ? 'Classic   ·   Toys can slip'
+          : this.mode === 'Steady'
+            ? 'Steady   ·   Line up the arrow'
+            : this.phase === 'result'
+              ? 'Trio   ·   ' + this.caught.size + ' of 3 shapes'
+              : 'Trio   ·   Catch a ' + trioTarget(this.tries, this.round);
+      this.fitLabel(
+        this.guide.setText(label),
+        this.compact ? this.guide.x * 2 - 16 : this.view.bw - 16,
+      );
+    }
+  }
   private get frame() {
-    const { cx, cy, bw, bh, touch, tall } = this.view;
+    const { cx, bw, touch, tall } = this.view;
+    const strip = this.isPaid || this.compact ? 0 : practiceStrip(this.view);
+    const cy = this.view.cy + strip / 2,
+      bh = this.view.bh - strip;
     const lh = Math.max(touch * 1.35, 82),
       space = bh - lh - 58;
     const sx = Math.min((bw - 38) / 836, space / 280),
@@ -60,75 +131,20 @@ export class CloudClawScene extends ArcadeChallengeScene {
     return { x, y, sx, sy, leverY: cy + bh / 2 - lh / 2 - 5, lh, travel: Math.min(bw * 0.24, 185) };
   }
   protected override backdrop(c: Brush) {
-    const v = this.view;
-    night(c, v, '#a74895');
-    const { x, y, sx, sy, leverY, lh, travel } = this.frame;
-    border(c, x(222), y(189), 836 * sx, 332 * sy, '#a74da0');
-    c.save();
-    c.translate(x(0), y(0));
-    c.scale(sx, sy);
-    box(c, 233, 199, 814, 310, 13, gradient(c, 200, 310, '#404187', '#c18ad7', '#ffceca'));
-    for (let i = 0; i < 42; i++)
-      star(c, 260 + ((i * 132) % 765), 238 + ((i * 83) % 155), i % 3 ? 3 : 7, '#fff2b1');
-    for (const [a, b] of [
-      [305, 345],
-      [593, 315],
-      [879, 351],
-    ]) {
-      c.save();
-      c.translate(a, b);
-      c.scale(1, sx / sy);
-      c.beginPath();
-      for (let i = 0; i < 5; i++) {
-        const r = [17, 24, 29, 21, 15][i];
-        c.moveTo(i * 21 + r, 0);
-        c.arc(i * 21, -r + 17, r, 0, 2 * Math.PI);
-      }
-      c.fillStyle = gradient(c, -37, 60, '#fff5e5bb', '#e7c7ff72');
-      c.fill();
-      c.restore();
-    }
-    for (let row = 0; row < 3; row++)
-      for (let i = 0; i < 25; i++)
-        dot(
-          c,
-          250 + 29 * i,
-          418 + row * 34 + 9 * Math.sin(i),
-          22,
-          ['#7863ac', '#8d72c0', '#a481ce'][row],
-        );
-    box(c, 238, 205, 801, 18, 8, '#341b53');
-    line(c, 250, 210, 1020, 210, '#d4f9ff', 4);
-    box(c, 960, 416, 80, 85, 12, '#381a51', '#ffcf7e', 4);
-    box(c, 967, 449, 66, 45, 7, '#0f1334');
-    for (const d of [-1, 1]) line(c, 1000, 439, 1000 + d * 12, 427, '#9dfff1', 5);
-    for (const offset of [0, 30]) line(c, 269 + offset, 312, 318 + offset, 241, '#fffaff40', 9);
-    c.restore();
-    box(
-      c,
-      v.cx - travel - 66,
-      leverY - lh * 0.38,
-      2 * travel + 132,
-      lh * 0.76,
-      lh * 0.36,
-      '#211438',
-      '#ffb7b3',
-      3,
-    );
-    box(c, v.cx - travel - 8, leverY - 6, travel * 2 + 16, 12, 6, '#a971bd');
-    for (const d of [-1, 1])
-      for (const e of [-1, 1])
-        line(
-          c,
-          v.cx + d * (travel + 48),
-          leverY,
-          v.cx + d * (travel + 33),
-          leverY + e * 12,
-          '#fff1c3',
-          5,
-        );
+    clawBackdrop(c, this.view, this.frame);
   }
   protected createBoard() {
+    this.choices = this.add.container().setDepth(8);
+    this.guide = this.text(
+      this.compact ? (this.view.cx - this.frame.travel - 78) / 2 : this.view.cx,
+      this.compact ? this.frame.leverY : this.view.header + practiceStrip(this.view) / 2,
+      '',
+      this.view.font * 1.22,
+      '#fff2c3',
+    )
+      .setStroke('#251138', 5)
+      .setName('cloud-claw-guide');
+    this.showChoices();
     const { sx, leverY, lh, travel } = this.frame;
     const sheet = this.atlas('toys', CLAW_TOYS.length, (c, i) =>
       plush(c, CLAW_TOYS[i].shape, '#' + CLAW_TOYS[i].colour.toString(16)),
@@ -159,6 +175,7 @@ export class CloudClawScene extends ArcadeChallengeScene {
   }
   protected resetGame() {
     this.tries = 0;
+    this.showChoices();
     this.motion = { x: START_X, velocity: 0 };
     this.claw = { x: START_X, y: REST_Y };
     this.jawsClosed = false;
@@ -170,6 +187,7 @@ export class CloudClawScene extends ArcadeChallengeScene {
     this.repaint();
   }
   protected startGame() {
+    this.showChoices();
     this.tally.setText(
       `Grabs left: ${CLAW_TRIES - this.tries}   ·   Plushies caught: ${this.caught.size}`,
     );
@@ -200,51 +218,30 @@ export class CloudClawScene extends ArcadeChallengeScene {
         .setVisible(!this.caught.has(i))
         .setDepth(t === this.heldToy ? 3 : i / 10);
     });
-    this.hardware
-      .clear()
-      .lineStyle(6 * sx, 0x312445)
-      .lineBetween(rx, ry, gx, gy)
-      .lineStyle(2 * sx, 0xbce4ff)
-      .lineBetween(rx, ry, gx, gy)
-      .fillStyle(0x402155)
-      .fillRoundedRect(rx - 28 * sx, ry - 11 * sx, 56 * sx, 23 * sx, 6)
-      .fillStyle(0xffbc65)
-      .fillRoundedRect(rx - 23 * sx, ry - 8 * sx, 46 * sx, 15 * sx, 6);
-    const grip = this.grip.clear().setPosition(gx, gy).setScale(sx),
-      jaw = this.jawsClosed ? 13 : 29;
-    for (const side of [-1, 1])
-      for (const [width, col] of [
-        [10, 0x301b40],
-        [6, 0xffd997],
-      ]) {
-        grip
-          .lineStyle(width, col)
-          .lineBetween(0, 0, jaw * side, 19)
-          .lineBetween(jaw * side, 19, 12 * side, 35);
+    drawClaw(this.hardware, this.grip, gx, gy, rx, ry, sx, this.jawsClosed);
+    if (this.phase === 'playing' && !this.grabbing && this.mode !== 'Classic') {
+      const lineTop = gy + 42 * sx;
+      if (this.mode === 'Steady') {
+        this.hardware
+          .lineStyle(6 * sx, 0x361743)
+          .lineBetween(gx, lineTop, gx, y(375))
+          .lineStyle(3 * sx, 0xfff8b8)
+          .lineBetween(gx, lineTop, gx, y(375));
+        dropMarker(this.hardware, gx, y(383), sx);
+      } else {
+        CLAW_TOYS.forEach((toy, i) => {
+          if (toy.shape !== trioTarget(this.tries, this.round) || this.caught.has(i)) return;
+          const tx = x(this.toys[i].x),
+            ty = y(this.toys[i].y) - 45 * sx;
+          dropMarker(this.hardware, tx, ty, sx);
+        });
       }
-    grip
-      .fillStyle(0x46235a)
-      .fillRoundedRect(-21, -18, 42, 35, 9)
-      .fillStyle(0xf2619b)
-      .fillRoundedRect(-18, -15, 36, 28, 8)
-      .fillStyle(0xffeb9f)
-      .fillCircle(0, -1, 7);
+    }
     const handle =
         this.view.cx +
         (this.grabbing ? 0 : (this.leverDeflection ?? this.controls.horizontal)) * travel,
       r = lh * 0.34;
-    this.lever
-      .clear()
-      .lineStyle(10, 0xffbe6c)
-      .lineBetween(this.view.cx, leverY + 12, handle, leverY)
-      .fillStyle(0x261733)
-      .fillCircle(handle, leverY + 3, r + 3)
-      .fillStyle(0xd94189)
-      .fillCircle(handle, leverY, r)
-      .fillStyle(0xff7aab)
-      .fillCircle(handle, leverY - r * 0.15, r * 0.82)
-      .fillStyle(0xffefd5)
-      .fillCircle(handle - r * 0.25, leverY - r * 0.5, r * 0.23);
+    drawLever(this.lever, this.view.cx, leverY, handle, r);
   }
   protected onAction() {
     if (this.grabbing) return;
@@ -252,18 +249,28 @@ export class CloudClawScene extends ArcadeChallengeScene {
     this.leverDeflection = null;
     this.controls.clear();
     this.action.label.setText('Grabbing…');
-    const targets = this.toys.map(({ x }, index) => ({ x, radius: CLAW_TOYS[index].radius }));
-    const picked = findClawToy(this.claw.x, this.caught, targets);
+    const { picked, wrongShape, slipChance } = clawAttempt(
+      this.mode,
+      this.claw.x,
+      this.motion.velocity,
+      this.caught,
+      this.toys,
+      this.tries,
+      this.round,
+    );
     const plush = this.toys[picked];
-    const slips =
-      plush && Math.random() < clawSlipChance(this.claw.x, this.motion.velocity, targets[picked]);
+    const slips = slipChance > 0 && Math.random() < slipChance;
     const reachY = plush ? plush.y - 29 : 441;
     this.moveClaw(this.claw.x, reachY, 460, () => {
       this.jawsClosed = true;
       if (plush) this.heldToy = plush;
       this.moveClaw(this.claw.x, REST_Y, 370, () => {
         if (!plush) {
-          this.afterGrab('The claw missed. Aim above the middle of a plush.');
+          this.afterGrab(
+            wrongShape
+              ? 'Another shape! Try a marked toy.'
+              : 'The claw missed. Aim above the middle of a plush.',
+          );
           return;
         }
         if (slips) {
@@ -321,6 +328,9 @@ export class CloudClawScene extends ArcadeChallengeScene {
         `${score} ${this.isPaid ? 'tickets' : 'points'} earned`,
         `${message}   ·   Plushies caught: ${this.caught.size} of ${CLAW_TRIES}`,
       );
+      this.showChoices();
+      this.repaint();
+      if (this.mode === 'Trio') this.round++;
     }
   }
 }

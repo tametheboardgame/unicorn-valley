@@ -3,6 +3,7 @@ import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import {
   getReelCabinet,
   matchingReelRows,
+  practiceReelGuide,
   REEL_COUNT,
   REEL_SYMBOLS,
   reelFrame,
@@ -10,7 +11,7 @@ import {
 } from '../minigames/StarlightReelsRules';
 import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
 import { type Brush, box, dot, night, gradient, line } from './ArcadeArt';
-import { border, reelSymbol } from './CabinetArt';
+import { border, reelSymbol, highlightReelRows } from './CabinetArt';
 export const STARLIGHT_REELS_CONTRACT = arcadeChallengeContract('StarlightReelsScene');
 type Cell = { mark: Phaser.GameObjects.Image; name: Phaser.GameObjects.Text };
 export class StarlightReelsScene extends ArcadeChallengeScene {
@@ -74,7 +75,7 @@ export class StarlightReelsScene extends ArcadeChallengeScene {
           x + (vertical ? 0 : cw * 0.182),
           0,
           '',
-          Math.min(cw * 0.095, ch * 0.25, 31),
+          Math.min(cw * (vertical ? 0.15 : 0.095), ch * 0.25, 31),
         ).setName(slot === 2 ? `starlight-reel:${i}` : `starlight-reel:${i}:${slot - 1}`);
         const mark = this.add
           .image(x - (vertical ? 0 : cw * 0.233), 0, key, '0')
@@ -94,6 +95,21 @@ export class StarlightReelsScene extends ArcadeChallengeScene {
   private next() {
     const i = this.stopped.length + 1;
     this.tally.setText(`Reel ${i} of 3`);
+    if (!this.isPaid) {
+      const noPair =
+        i === 3 && !this.stopped[0].some((symbol, row) => symbol === this.stopped[1][row]);
+      const help =
+        i === 1
+          ? 'Stop the first reel to pick your rows.'
+          : noPair
+            ? 'No pair this time. Stop to finish.'
+            : this.difficulty.variantId === 'easy'
+              ? 'Stop when a row lights up.'
+              : this.difficulty.variantId === 'medium' && i === 3
+                ? 'Match the outlined pairs.'
+                : 'Match a symbol in the same row.';
+      this.status.setText(help);
+    }
     this.action.label.setText(`Stop reel ${i}`);
     this.repaint();
   }
@@ -106,7 +122,7 @@ export class StarlightReelsScene extends ArcadeChallengeScene {
     const n = matchingReelRows(this.stopped).length;
     this.finish(
       n * 2,
-      n ? `Matched ${n} of 3 rows!` : 'Round complete',
+      n ? `Matched ${n} of 3 rows!` : 'No rows matched. Line up three across.',
       `${n * 2} ${this.isPaid ? 'tickets' : 'points'} earned`,
     );
     this.repaint();
@@ -149,6 +165,13 @@ export class StarlightReelsScene extends ArcadeChallengeScene {
     const a = this.frame.clear();
     if (this.phase === 'playing' || this.phase === 'paused') {
       const x = col(this.stopped.length);
+      if (!this.isPaid) {
+        const live = reelWindow(this.elapsed, this.stopped.length, this.difficulty.stepMs);
+        const rows = practiceReelGuide(this.difficulty.variantId, this.stopped, live);
+        const span =
+          this.difficulty.variantId === 'easy' ? this.stopped.length + 1 : this.stopped.length;
+        highlightReelRows(a, rows, col(0) - cw / 2, top, span, cw, ch);
+      }
       a.lineStyle(6, 0x76ffeb).strokeRoundedRect(x - cw / 2 + 3, top - 6, cw - 6, h + 12, 19);
       a.fillStyle(0x9efff3).fillTriangle(x - 17, top - 16, x + 17, top - 16, x, top + 6);
     }
