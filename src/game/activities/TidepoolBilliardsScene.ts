@@ -1,14 +1,16 @@
+import { nextStep, practiceRow, type PracticeStep } from './TablePractice';
+import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import { billiardLayout } from '../minigames/ArcadeLayout';
-import { poolBall, tidepool } from './TidepoolArt';
+import { poolBall, tidepool, cueGuide } from './TidepoolArt';
 import Phaser from 'phaser';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import {
   advanceBilliardRound,
   BILLIARD_SHOTS,
+  RACKS,
   BILLIARD_TABLE,
   BILLIARD_TARGETS,
   BILLIARD_TICKETS_PER_BALL,
-  billiardGuideEnd,
   createBilliardRound,
   takeBilliardShot,
 } from '../minigames/TidepoolBilliardsRules';
@@ -23,6 +25,53 @@ export class TidepoolBilliardsScene extends ArcadeChallengeScene {
   private pieces!: Phaser.GameObjects.Graphics;
   private powerText!: Phaser.GameObjects.Text;
 
+  private step: PracticeStep = 1;
+  private options: Phaser.GameObjects.GameObject[] = [];
+  protected override prepare() {
+    this.step = 1;
+  }
+  protected override onReadyDirection(d: ArcadeDirection) {
+    this.choose(nextStep(this.step, d));
+  }
+  private choose(i: PracticeStep) {
+    if (this.isPaid || this.phase !== 'ready') return;
+    this.step = i;
+    this.resetGame();
+    this.tally.setText(
+      [
+        'Aim straight for the nearest pocket.',
+        'Pocket all 3 colours in 8 shots.',
+        'Split the group. Look for angled shots.',
+      ][i],
+    );
+  }
+  private showOptions() {
+    for (const object of this.options) object.destroy();
+    const { width, touch, stacked, actionWidth, margin, ratio } = this.view;
+    const free = this.phase === 'ready' && !this.isPaid;
+    this.status.setVisible(!free);
+    this.options =
+      this.isPaid || this.phase !== 'ready'
+        ? []
+        : practiceRow(
+            { width: stacked ? width : width - actionWidth - margin, touch, ratio },
+            this.action.label.y - (stacked ? touch + 8 : 0),
+            this.step,
+            RACKS,
+            (x, y, w, h, label, i, selected) =>
+              this.button(
+                x,
+                y,
+                'rack-' + i,
+                label,
+                () => this.choose(i),
+                selected ? 'primary' : 'secondary',
+                8,
+                w,
+                h,
+              ).objects,
+          );
+  }
   public constructor() {
     super(TIDEPOOL_BILLIARDS_CONTRACT.key, {
       id: MINI_GAME_IDS.tidepoolBilliards,
@@ -37,6 +86,8 @@ export class TidepoolBilliardsScene extends ArcadeChallengeScene {
     tidepool(c, this.view);
   }
   protected createBoard() {
+    this.options = [];
+    this.showOptions();
     const v = this.view;
     const { middle, cx, scale, slider, unmap } = billiardLayout(v);
     this.pieces = this.add.graphics().setDepth(1).setName('tidepool-billiards-pieces');
@@ -94,13 +145,16 @@ export class TidepoolBilliardsScene extends ArcadeChallengeScene {
   }
 
   protected resetGame(): void {
-    this.round = createBilliardRound();
-    this.angle = -0.43;
-    this.power = 0.57;
+    this.showOptions();
+    this.round = createBilliardRound(RACKS[this.step]);
+    this.angle = this.step === 0 ? -Math.PI / 2 : -0.43;
+    this.power = this.step === 0 ? 0.35 : 0.57;
     this.repaint();
   }
 
   protected startGame(): void {
+    this.showOptions();
+    if (this.step === 0) this.status.setText('Shoot straight ahead. Aim along the dotted line.');
     this.showTally();
     this.action.label.setText('Shoot');
   }
@@ -145,45 +199,15 @@ export class TidepoolBilliardsScene extends ArcadeChallengeScene {
 
   private showTally(): void {
     this.tally.setText(
-      `${BILLIARD_SHOTS - this.round.shots} shots left  ·  ${BILLIARD_TARGETS - this.round.remaining} of ${BILLIARD_TARGETS} pocketed`,
+      `${this.isPaid ? '' : RACKS[this.step] + ' · '}${BILLIARD_SHOTS - this.round.shots} shots left  ·  ${BILLIARD_TARGETS - this.round.remaining} of ${BILLIARD_TARGETS} pocketed`,
     );
   }
 
   protected repaint() {
-    const { map, scale: s, slider } = billiardLayout(this.view);
+    const { map, slider } = billiardLayout(this.view);
     const art = this.pieces.clear();
-    const cue = this.round.balls[0],
-      origin = map(cue.x, cue.y);
-    if (!this.round.moving) {
-      const end = billiardGuideEnd(this.round, this.angle),
-        g = map(end.x, end.y);
-      const length = Math.hypot(g.x - origin.x, g.y - origin.y);
-      const angle = this.angle - (this.view.tall ? Math.PI / 2 : 0);
-      const dx = Math.cos(angle),
-        dy = Math.sin(angle);
-      for (let i = 19 * s; i < length - 10 * s; i += 10 * s)
-        art.fillStyle(0xfff6c7, 0.92).fillCircle(origin.x + dx * i, origin.y + dy * i, 1.9 * s);
-      art.lineStyle(1.8 * s, 0xfff2ae, 0.9).strokeCircle(g.x, g.y, 12 * s);
-      // Stop the cue at the rail, even when aiming from a corner.
-      const back = billiardGuideEnd(this.round, this.angle + Math.PI);
-      const reach = Math.min(162, Math.hypot(back.x - cue.x, back.y - cue.y) + 10) * s;
-      const tip = (16 + this.power * 12) * s;
-      if (reach > tip) {
-        const shaft = (a: number, b: number, width: number, col: number) =>
-          art
-            .lineStyle(s * width, col)
-            .lineBetween(
-              origin.x - dx * a,
-              origin.y - dy * a,
-              origin.x - dx * b,
-              origin.y - dy * b,
-            );
-        shaft(tip, reach, 8, 0x4b233d);
-        shaft(tip, reach, 5, 0xffd592);
-        shaft(tip, Math.min(reach, tip + 6 * s), 6, 0x63eafa);
-        if (reach > tip + 54 * s) shaft(reach - 34 * s, reach, 7, 0xca575b);
-      }
-    }
+
+    cueGuide(art, this.view, this.round, this.angle, this.power, this.step === 0);
     this.round.balls.forEach((b, i) => {
       const p = map(b.x, b.y);
       this.balls[i].setPosition(p.x, p.y).setVisible(!b.sunk);
