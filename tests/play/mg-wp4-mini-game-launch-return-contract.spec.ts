@@ -1,3 +1,10 @@
+import { pondLayout } from '../../src/game/activities/PondLeapLayout';
+import {
+  getPondLeapCourse,
+  getPondLeapTimingChallenge,
+} from '../../src/game/activities/PondLeapRules';
+import type { BrowserDiagnosticSnapshot } from '../support/browserDiagnostics';
+import { MEADOW_RAINBOW_REFLECTION_DISCOVERY_ID } from '../../src/content/r6MeadowRunContent';
 import { RAINBOW_MEADOW_LAYOUT } from '../../src/game/world/RainbowMeadowMap';
 import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 import { arcadeCanvas } from '../support/arcadeCanvas';
@@ -756,16 +763,40 @@ test.describe('WP07B Pond launch, restart and return', () => {
       .find((s) => s.key === pond)
       ?.objects.find((o) => o.visible && o.name === 'pond-leap:' + name);
   async function tap(page: Page, name: string) {
-    await waitForNamedObject(page, pond, 'pond-leap:' + name);
-    const o = await item(page, name);
-    const canvas = page.locator('#game-container canvas');
-    if (!o?.interactive) throw Error('Unavailable pond control ' + name);
-    const point = await canvas.evaluate(
-      (c: HTMLCanvasElement, { x, y }) => {
-        const rect = c.getBoundingClientRect();
-        return { x: rect.x + (x * rect.width) / c.width, y: rect.y + (y * rect.height) / c.height };
-      },
-      { x: o.x, y: o.y },
+    // Read the hit target and bounds together, particularly across rotation.
+    const point = await page.evaluate(
+      ({ scene, control }) =>
+        new Promise<{ x: number; y: number }>((resolve) => {
+          function locate() {
+            const diagnostics = (
+              window as Window & {
+                __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
+              }
+            ).__UNICORN_VALLEY_DIAGNOSTICS__;
+            const info = diagnostics?.snapshot();
+            const o = info?.scenes
+              .find((s) => s.key === scene)
+              ?.objects.find((o) => o.visible && o.interactive && o.name === control);
+            const canvas = document.querySelector<HTMLCanvasElement>('#game-container canvas');
+            const rect = canvas?.getBoundingClientRect();
+            if (
+              !info?.activeScenes.includes(scene) ||
+              !o ||
+              !canvas ||
+              !rect?.width ||
+              !rect.height
+            ) {
+              requestAnimationFrame(locate);
+              return;
+            }
+            resolve({
+              x: rect.x + (o.x * rect.width) / canvas.width,
+              y: rect.y + (o.y * rect.height) / canvas.height,
+            });
+          }
+          locate();
+        }),
+      { scene: pond, control: 'pond-leap:' + name },
     );
     await page.touchscreen.tap(point.x, point.y);
   }
@@ -833,17 +864,69 @@ test.describe('WP07B Pond launch, restart and return', () => {
     expect((await getDiagnosticSnapshot(page)).activeScenes).not.toContain(pond);
   });
 
+  test('A prior-schema sunset visit retains the pond discovery and returns without a second award', async ({
+    page,
+  }) => {
+    const save = createDefaultSave('2026-11-02T09:00:00Z');
+    save.profile.name = 'Fern';
+    save.schemaVersion = 12;
+    save.world.flags['flag:atmosphere-time-manual-sunset'] = true;
+    save.collections.discoveryIds.push(MEADOW_RAINBOW_REFLECTION_DISCOVERY_ID);
+    await page.addInitScript(
+      ({ key, old }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(old));
+      },
+      { key: SAVE_KEY, old: save },
+    );
+    const meadow = 'RainbowMeadowScene';
+    await openDiagnostics(page, '/?scene=meadow&diagnostics=1');
+    await waitForNamedObject(page, meadow, 'world-player-unicorn');
+    const p = RAINBOW_MEADOW_LAYOUT.natureFeatures.pond.interactionPosition;
+    await movePlayer(page, meadow, p.x, p.y + 42);
+    const read = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_KEY);
+    const before = await read();
+    await tapWorldPoint(page, meadow, p, true);
+    await waitForNamedObject(page, pond, 'pond-leap:rainbow-reflection');
+    await tap(page, 'back');
+    await waitForNamedObject(page, meadow, 'world-player-unicorn');
+    await page.reload();
+    await waitForNamedObject(page, meadow, 'world-player-unicorn');
+    const after = await read();
+    expect(after.profile.name).toBe('Fern');
+    expect(after.inventory.itemQuantities).toEqual(before.inventory.itemQuantities);
+    expect(
+      after.collections.discoveryIds.filter(
+        (id: string) => id === MEADOW_RAINBOW_REFLECTION_DISCOVERY_ID,
+      ),
+    ).toHaveLength(1);
+  });
   test('Restart discards a successful leap before it lands', async ({ page }) => {
     await page.clock.install();
     await choosePond(page);
     await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 2000)));
+    // Phaser smooths frame deltas differently after a slow start. Choose the
+    // actual visible first-pad window instead of assuming it arrives at 850 ms.
+    const layout = pondLayout(1024, 768, getPondLeapCourse('sunny-steps'));
+    const { centre, tolerance } = getPondLeapTimingChallenge('sunny-steps', 0, 'standard');
+    const waitForWindow = async () => {
+      for (let i = 0; i < 36; i++) {
+        await page.clock.runFor(64);
+        const marker = await item(page, 'marker');
+        if (!marker) throw new Error('First-hop marker is not visible');
+        const fraction = 0.5 + (marker.x - layout.cx) / layout.meterWidth;
+        if (Math.abs(fraction - centre) < tolerance * 0.8) return;
+      }
+      throw new Error('First-hop marker did not reach the landing zone');
+    };
     await page.keyboard.press('r');
-    await page.clock.runFor(850);
+    await waitForWindow();
     await page.keyboard.press('Space');
     await page.clock.runFor(80);
     expect((await item(page, 'status'))?.text).toBe('Boing!');
     await page.keyboard.press('r');
-    await page.clock.runFor(850);
+    await page.clock.runFor(680);
+    await waitForWindow();
     expect((await item(page, 'progress'))?.text).toContain('0 / 5');
     expect((await item(page, 'status'))?.text).toContain('Tap Leap');
     await page.keyboard.press('Space');
