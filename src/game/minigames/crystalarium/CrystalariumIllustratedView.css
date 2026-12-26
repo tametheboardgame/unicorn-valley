@@ -690,14 +690,17 @@
   min-height: 48px;
   padding: 4px 12px;
 }
-.crystalarium-live-guide [data-crystalarium-action="skip-guide"] {
+.crystalarium-live-guide [data-crystalarium-action="skip-guide"],
+.crystalarium-live-guide [data-crystalarium-action="return-brook"] {
   color: #fff4cb;
   background: #19466a;
   border: 2px solid #d4aa59;
   font-weight: 700;
 }
 .crystalarium-live-guide [data-crystalarium-action="skip-guide"]:hover,
-.crystalarium-live-guide [data-crystalarium-action="skip-guide"]:focus-visible {
+.crystalarium-live-guide [data-crystalarium-action="skip-guide"]:focus-visible,
+.crystalarium-live-guide [data-crystalarium-action="return-brook"]:hover,
+.crystalarium-live-guide [data-crystalarium-action="return-brook"]:focus-visible {
   color: #142b42;
   background: #ffe4a0;
   border-color: #775223;

@@ -33,6 +33,10 @@ On 26 December 2026 the owner confirmed playing and accepting the visuals and ga
 
 Practice and Rush were played in the hosted build through loss, replay and an eight-hit win. Just Games returned without creating an Adventure slot. Added a touch test from a synthetic schema 12 save with sunset and the existing reflection discovery. It entered from the actual pond, checked the reflection and returned to the Meadow. After reload the player name, inventory and single discovery survived. The earlier draft targeted run timed out at 61/67, leaving qualification open.
 
-Reviewed timing, rotation, cancellation of the owned flight at restart, free replay and caller isolation. Added a prior-save sunset test for discovery persistence and no duplicate award alongside the existing restart and caller tests. Local regression evidence uses Chromium and simulated touch. Check current main, #432, [portfolio coordination #434](https://github.com/tametheboardgame/unicorn-valley/pull/434), full qualification, immutable smoke and release approval before integration.
+Reviewed timing, rotation, cancellation of the owned flight at restart, free replay and caller isolation. Added a prior-save sunset test for discovery persistence and no duplicate award alongside the existing restart and caller tests. Local regression evidence uses Chromium and simulated touch. Verify current qualification, immutable smoke and release approval before integration.
 
 Final local WebGL replay, 26 December. All five Pond journeys passed with the existing 45 s limits. The first run exposed a genuinely frame-dependent 850 ms test assumption. Check the visible marker against the original first-pad zone on a controlled clock, exercise both real successful leaps and retain every restart and landing assertion. Read live bounds and the interactive target together on rotation. A wider filter also selected four unrelated Arcade input journeys. Three passed and Tidepool Billiards exhausted 45 s. Track that separately under WP07B.2.
+
+## Qualification base, 26 December 2026
+
+Includes released Crystalarium #432 (371ca6a9) and the integrated WP07B plan #434 (d71e51fe). No further changes to this game since the accepted preview. Any subsequent main change requires renewed qualification before merge.

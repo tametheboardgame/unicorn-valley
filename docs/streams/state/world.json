@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-12-24",
-  "note": "EH1B Bag regression #430 shipped at 57750c18; main CI 51577098835 passed on attempt 2. New address and isolated desktop transfer verified. Engineering owns new-host release qualification and native tablet acceptance remains open; World starts WP07A separately."
+  "status": "in_progress",
+  "workPackage": "VALLEY-WP07A",
+  "workPackagePath": "docs/work-packages/VALLEY-WP07A-CRYSTALARIUM-COMPLETION.md",
+  "branch": "agent/world-wp07a-crystalarium",
+  "prNumber": 432,
+  "baseMainSha": "379aa18283d65585b1aa90002140b35f774c10dd",
+  "updatedOn": "2026-12-26",
+  "note": "WP07A #432: David accepted corrected preview 26 December and authorised merge/deploy after full green CI. Final cumulative test-impact review complete; native tablet observation and section replay remain open. Qualify exact head, then verify release and hand off to WP07B."
 }
