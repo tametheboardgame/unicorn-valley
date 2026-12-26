@@ -5,9 +5,9 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: Grouped WP07B.1 visual and gameplay acceptance and separate release authority
+human_gate: Grouped preview accepted on 26 December 2026. Production authorisation still required.
 mini_game_platform_impact: changed - firefly-lantern
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Actual variant switching and retry, first unlock, touch and keyboard, scores, responsive panels, rotation and practice isolation
 ---
 
@@ -25,6 +25,12 @@ Just Games · agent/mg-wp07b-firefly from main 379aa182 on 26 December 2026. [In
 6. Catch a star, skip a cross. Instructions, shape, score and controls remain usable without colour or sound. Direct taps and the large Catch action are equivalent. Blur and rotation pause the timer. Reduced motion suppresses bobbing and flashes.
 7. Existing 12 and 24 milestones remain. Practice retains the best Endless streak across mode changes for one visit, separate from the Adventure record. Retry costs nothing.
 8. Observed eight lights on all three Normal difficulties. Tapping crosses produced a recoverable loss. Reading the rendered star and tapping that firefly while skipping crosses produced 8/8 with zero mistakes. Observed 24 in Endless and a clean finish on missing a light. Results show actual totals and new milestones only where awarded.
-9. Practice returned to the catalogue without an Adventure save. The existing first-completion contract verified the unlock. Still verify ordinary Woods entry, re-entry and old-save replay at integration. Retain the caller’s original canvas size.
+9. Practice returned to the catalogue without an Adventure save. The existing first-completion contract verified the unlock. The Woods test below covers entry, return and the old record. Verify re-entry at integration. Retain the caller’s original canvas size.
 
-Evidence is automated mouse, keyboard and simulated touch. Await grouped player review, physical device observations, current-base qualification and release authorisation. Keep the coordinated stream checkpoint in #434.
+## Accepted player checkpoint
+
+On 26 December 2026 the owner confirmed playing and accepting the visuals and gameplay of [c5ce2a11](https://6d8bd284.everhorn.pages.dev/) for final testing. No production authorisation. No physical tablet sign-off inferred. Subsequent changes here cover evidence and tests only.
+
+Normal completed at 8/8 on Classic, Gentle and Swift using actual targets on the hosted preview, with a return to Just Games and no Adventure save. Added a touch test from a synthetic schema 12 save with an existing unlock and Endless best of 27. It entered through the Woods lantern, chose Endless, returned to the clearing and retained the record and exactly one unlock memory on reload.
+
+Verified role of initial session variant versus an explicit choice, result transitions and cancellation of timers. Retained milestone service and scoring. Added Adventure return and preserved-record coverage alongside the first unlock and pause contracts. Local regression evidence uses Chromium and simulated touch. Check current main, #432, [portfolio coordination #434](https://github.com/tametheboardgame/unicorn-valley/pull/434), full qualification, immutable smoke and release approval before integration.
