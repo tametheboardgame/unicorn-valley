@@ -475,3 +475,63 @@ test.describe('WP07B Chess in the village', () => {
     expect(snapshot.activeScenes).not.toContain('ChessPlazaActivityScene');
   });
 });
+
+// Legal, unfinished v1 records. The final move and any reply use the real match controls.
+for (const [outcome, pgn, from, to, result] of [
+  ['win', '1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 *', 'q:h5', 'f7', 'YOU WON!'],
+  ['loss', '1. f3 e5 *', 'p:g2', 'g4', 'GOOD GAME!'],
+  ['draw', '1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nc6 4. Nd4 Nb8 *', 'n:d4', 'f3', 'GAME DRAWN'],
+] as const) {
+  test(`WP07B Friendly Match resumes to a ${outcome}, keeps learning and allows rematch`, async ({
+    page,
+  }) => {
+    const key = 'unicorn-valley.learning.sunbeam-chess.v1';
+    const scene = 'ChessPlazaActivityScene';
+    const play = (id: string) => clickNamedObject(page, scene, 'sunbeam-chess:' + id);
+    await page.addInitScript(
+      ({ key, pgn }) => {
+        if (!localStorage.getItem(key))
+          localStorage.setItem(
+            key,
+            JSON.stringify({
+              version: 1,
+              completedLessonIds: ['rook-rays'],
+              completedPuzzleIds: ['free-rook'],
+              puzzleSolveCounts: { 'free-rook': 2 },
+              preferredOpponent: 'sunbeam',
+              activeCoachMatch: { pgn: '1. d4 d5 *' },
+              activeFriendlyMatch: { opponent: 'sunbeam', pgn },
+            }),
+          );
+      },
+      { key, pgn },
+    );
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForScene(page, 'JustGamesScene');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-card:sunbeam-chess');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+    await waitForScene(page, scene);
+    await play('mode:friendly-match');
+    await play('resume-carry-on');
+    await play('piece:w:' + from);
+    await play('square:' + to);
+    await waitForNamedObject(page, scene, 'sunbeam-chess:completion-card');
+    const view = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === scene);
+    expect(view?.objects.some((o) => o.text?.startsWith(result))).toBe(true);
+    const state = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}'), key);
+    expect(state).toMatchObject({
+      activeFriendlyMatch: null,
+      activeCoachMatch: { pgn: '1. d4 d5 *' },
+      completedLessonIds: ['rook-rays'],
+      puzzleSolveCounts: { 'free-rook': 2 },
+    });
+    await play('completion-next');
+    await waitForNamedObject(page, scene, 'sunbeam-chess:piece:w:p:e2');
+    expect(
+      objectText(await getDiagnosticSnapshot(page), 'sunbeam-chess:move-history-range'),
+    ).toContain('0 moves');
+    expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
+  });
+}

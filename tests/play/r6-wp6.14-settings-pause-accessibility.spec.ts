@@ -292,13 +292,59 @@ test('exploration can pause into the full settings screen and return with persis
   expect(sceneText(current, 'SettingsScene')).toContain('High visibility: On');
 });
 
+// This journey opens Settings three times on two origins. Resolve the active
+// scene, interactive control and rendered canvas bounds in one browser frame.
+// Keep real mouse input and the same download, cancel, import and reload checks.
+async function tapTransferControl(
+  page: Page,
+  key: 'TitleScene' | 'SettingsScene',
+  control: string,
+) {
+  const position = await page.evaluate(
+    ({ key, control }) =>
+      new Promise<{ x: number; y: number }>((resolve) => {
+        const locate = () => {
+          const current = (
+            window as typeof window & {
+              __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): DiagnosticSnapshot };
+            }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__?.snapshot();
+          const target = current?.scenes
+            .find((scene) => scene.key === key)
+            ?.objects.find(
+              (object) =>
+                object.visible &&
+                object.interactive &&
+                (key === 'TitleScene' ? object.text === control : object.name === control),
+            );
+          const canvas = document.querySelector('canvas')?.getBoundingClientRect();
+          if (
+            !current?.activeScenes.includes(key) ||
+            !target ||
+            !canvas?.width ||
+            !canvas.height ||
+            !current.width ||
+            !current.height
+          ) {
+            requestAnimationFrame(locate);
+            return;
+          }
+          resolve({
+            x: canvas.x + (target.x * canvas.width) / current.width,
+            y: canvas.y + (target.y * canvas.height) / current.height,
+          });
+        };
+        locate();
+      }),
+    { key, control },
+  );
+  await page.mouse.click(position.x, position.y);
+}
+
 async function openTransfer(page: Page) {
-  await waitForScene(page, 'TitleScene');
-  await tapTitleText(page, 'Settings');
-  await waitForScene(page, 'SettingsScene');
-  await waitForObject(page, 'SettingsScene', 'settings-tab-world');
-  await tapObject(page, 'SettingsScene', 'settings-tab-world');
-  await tapObject(page, 'SettingsScene', 'settings-row-transfer');
+  await tapTransferControl(page, 'TitleScene', 'Settings');
+  await tapTransferControl(page, 'SettingsScene', 'settings-tab-world');
+  await tapTransferControl(page, 'SettingsScene', 'settings-row-transfer');
   await expect(page.getByRole('dialog', { name: 'Transfer adventure' })).toBeVisible();
 }
 
@@ -328,7 +374,7 @@ test('transfer an adventure between origins with preview, cancellation and reloa
   await page.getByRole('button', { name: 'Cancel' }).click();
   const read = () => page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
   expect(await read()).toBeNull();
-  await tapObject(page, 'SettingsScene', 'settings-row-transfer');
+  await tapTransferControl(page, 'SettingsScene', 'settings-row-transfer');
   await chooser.setInputFiles(path);
   await Promise.all([
     page.waitForEvent('load'),

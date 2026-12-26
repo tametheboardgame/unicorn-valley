@@ -2,6 +2,12 @@ import { expect, test } from '@playwright/test';
 import { createCrystalariumFullState } from '../../src/game/minigames/crystalarium/CrystalariumFullRules';
 import { readCrystalariumPotion } from '../../src/game/minigames/crystalarium/CrystalariumPotionRules';
 import { SANDBOX_KEY, enterResonanceGarden } from '../support/resonanceGarden';
+import {
+  clickNamedObject,
+  openDiagnostics,
+  waitForNamedObject,
+  waitForScene,
+} from '../support/browserDiagnostics';
 
 test.describe('C22A passive first-lesson spotlight over canonical buttons', () => {
   for (const viewport of [
@@ -809,10 +815,16 @@ test('C20 Brook Wash refunds 1 Growth Potion drop only on confirmed saved remova
   await enterResonanceGarden(page, false, true, { ...seed, potion: 23 });
   const live = page.locator('[data-crystalarium-live="true"]');
   const count = live.locator('.crystalarium-live-potion-count');
+  const crystal = live.locator('[data-crystalarium-cell="0"]');
+  const wash = live.locator('[data-crystalarium-action="wash"]');
   await expect(count).toHaveText('23 / 100');
-  await live.locator('[data-crystalarium-cell="0"]').click();
-  await live.locator('[data-crystalarium-action="wash"]').click();
+  await expect(wash).toHaveText('Brook Wash');
+  await crystal.click();
+  await wash.click();
   // The first tap arms the confirmation; neither the crystal nor potion has changed.
+  await expect(wash).toHaveText('Confirm wash');
+  await expect(wash).toHaveAccessibleName('Confirm wash');
+  await expect(live.getByRole('status')).toContainText('Choose Confirm wash');
   await expect(count).toHaveText('23 / 100');
   const before = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
@@ -820,7 +832,18 @@ test('C20 Brook Wash refunds 1 Growth Potion drop only on confirmed saved remova
   );
   expect(before.cells[0]).not.toBeNull();
   expect(before.washes).toBe(0);
-  await live.locator('[data-crystalarium-action="wash"]').click();
+  // Deselecting the crystal cancels without persisting a change.
+  await crystal.click();
+  await expect(wash).toHaveText('Brook Wash');
+  await expect(count).toHaveText('23 / 100');
+  expect(
+    await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SANDBOX_KEY),
+  ).toEqual(before);
+  await crystal.click();
+  await wash.click();
+  await expect(wash).toHaveText('Confirm wash');
+  await wash.click();
+  await expect(wash).toHaveText('Brook Wash');
   await expect(count).toHaveText('24 / 100');
   const after = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
@@ -832,7 +855,7 @@ test('C20 Brook Wash refunds 1 Growth Potion drop only on confirmed saved remova
   expect(after.washes).toBe(1);
   await expect(live).toContainText('returned 1 Growth Potion drop');
   // Repeating the action without a selected crystal cannot credit another drop.
-  await live.locator('[data-crystalarium-action="wash"]').click();
+  await wash.click();
   await expect(count).toHaveText('24 / 100');
   const noDuplicate = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}'),
@@ -861,5 +884,206 @@ test.describe('C20 approved mobile potion recovery', () => {
     expect(saved.version).toBe(4);
     expect(saved.potion).toBe(24);
     expect(saved.cells.filter(Boolean)).toHaveLength(3);
+  });
+});
+
+test.describe('C24 fresh extended touch recovery', () => {
+  test.use({ viewport: { width: 768, height: 1024 }, hasTouch: true });
+
+  test('three real orders and a reload during a held drag preserve the fresh sandbox', async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'CDP touchscreen input is Chromium-specific');
+    test.setTimeout(150_000);
+    const root = page.locator('[data-crystalarium-live="true"]');
+    const cell = (index: number) => root.locator('[data-crystalarium-cell="' + index + '"]');
+    const grow = root.locator('[data-crystalarium-action="well-low"]');
+    const card = (name: string) =>
+      root.locator('.crystalarium-live-order-card').filter({ hasText: name });
+    const readSave = () =>
+      page.evaluate(
+        (key) =>
+          JSON.parse(localStorage.getItem(key) ?? '{}') as ReturnType<
+            typeof createCrystalariumFullState
+          >,
+        SANDBOX_KEY,
+      );
+    const openGarden = async () => {
+      await waitForScene(page, 'TitleScene');
+      await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+      await waitForScene(page, 'JustGamesScene');
+      await clickNamedObject(page, 'JustGamesScene', 'just-games-card:crystalarium');
+      await clickNamedObject(page, 'JustGamesScene', 'just-games-variant:resonance-patterns');
+      await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+      await waitForNamedObject(page, 'CrystalariumActivityScene', 'crystalarium-full-cell:0');
+      await expect(root).toBeVisible();
+    };
+    const touchDrag = async (from: number, to: number, release = true) => {
+      await cell(from).scrollIntoViewIfNeeded();
+      const a = await cell(from).boundingBox();
+      const b = await cell(to).boundingBox();
+      if (!a || !b) throw new Error('Crystal pair must be visible');
+      const start = { x: a.x + a.width / 2, y: a.y + a.height / 2 };
+      const finish = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+      const cd = await page.context().newCDPSession(page);
+      await cd.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] });
+      for (let i = 1; i <= 8; i += 1) {
+        await cd.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [
+            {
+              x: start.x + ((finish.x - start.x) * i) / 8,
+              y: start.y + ((finish.y - start.y) * i) / 8,
+            },
+          ],
+        });
+      }
+      await expect(page.locator('.crystalarium-drag-ghost')).toBeVisible();
+      if (release) {
+        await cd.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await expect(page.locator('.crystalarium-drag-ghost')).toHaveCount(0);
+        await cd.detach();
+      }
+      return cd;
+    };
+    const lowSlots = async (tier: number) =>
+      (await readSave()).cells.flatMap((piece, index) =>
+        piece?.family === 'low' && piece.tier === tier ? [index] : [],
+      );
+    const makeTierOne = async () => {
+      for (let i = 0; i < 2 && (await lowSlots(0)).length < 2; i += 1) {
+        const count = (await lowSlots(0)).length;
+        await grow.tap();
+        await expect.poll(async () => (await lowSlots(0)).length).toBe(count + 1);
+      }
+      const [a, b] = await lowSlots(0);
+      const mergesBefore = (await readSave()).merges;
+      await touchDrag(a, b);
+      await expect.poll(async () => (await readSave()).merges).toBe(mergesBefore + 1);
+    };
+    // No save seeding, no init script that clears on reload, no guide-skip flag.
+    await openDiagnostics(page, '/?diagnostics=1&crystalariumLiveArt=1');
+    expect(await page.evaluate((key) => localStorage.getItem(key), SANDBOX_KEY)).toBeNull();
+    await openGarden();
+    await expect(root.locator('.crystalarium-live-guide')).toContainText('1 of 5');
+    await grow.tap();
+    await touchDrag(2, 0);
+    await expect(root.locator('.crystalarium-live-guide')).toContainText('4 of 5');
+    await root.locator('[data-crystalarium-action="goal-continue"]').tap();
+    await expect(card('First Hum')).toBeEnabled();
+    await card('First Hum').tap();
+    await expect.poll(async () => (await readSave()).completed).toBe(1);
+
+    await makeTierOne();
+    await makeTierOne();
+    await expect(card('Double Echo')).toBeEnabled();
+    await card('Double Echo').tap();
+    await expect.poll(async () => (await readSave()).completed).toBe(2);
+
+    await makeTierOne();
+    await makeTierOne();
+    const [first, second] = await lowSlots(1);
+    const before = await readSave();
+    const held = await touchDrag(first, second, false);
+    expect(await readSave()).toEqual(before);
+    await page.reload();
+    // Reload abandons the drag; there is no committed drop to replay.
+    await held
+      .send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
+      .catch(() => {});
+    await held.detach().catch(() => {});
+    await openGarden();
+    expect(await readSave()).toEqual(before);
+    await expect(page.locator('.crystalarium-drag-ghost')).toHaveCount(0);
+    await touchDrag(first, second);
+    await expect(card('Clearer Tone')).toBeEnabled();
+    await card('Clearer Tone').tap();
+    const after = await readSave();
+    expect(after.completedPatternIds).toEqual([
+      'crystalarium:1-1',
+      'crystalarium:1-2',
+      'crystalarium:1-3',
+    ]);
+    expect(after.completed).toBe(3);
+    expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
+    await root.locator('[data-crystalarium-action="exit"]').tap();
+    await waitForScene(page, 'JustGamesScene');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+    await expect(root).toBeVisible();
+    expect(await readSave()).toEqual(after);
+  });
+
+  test('C24 advanced legacy board migrates on a valid action and keeps storage and orders', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const seed = createCrystalariumFullState();
+    const cells = Array.from({ length: 42 }, () => ({ family: 'low' as const, tier: 0 as const }));
+    const advancedCells: ReturnType<typeof createCrystalariumFullState>['cells'] = [
+      { family: 'low', tier: 1 },
+      { family: 'bright', tier: 1 },
+      { family: 'bell', tier: 1 },
+      ...cells.slice(3),
+    ];
+    const shelf = [
+      { family: 'low' as const, tier: 3 as const },
+      { family: 'bright' as const, tier: 3 as const },
+      { family: 'bell' as const, tier: 2 as const },
+      { family: 'low' as const, tier: 4 as const },
+    ];
+    const legacy = { ...seed, completed: 30, cells: advancedCells, shelf };
+    await enterResonanceGarden(page, false, true, legacy);
+    const live = page.locator('[data-crystalarium-live="true"]');
+    const action = (name: string) => live.locator('[data-crystalarium-action="' + name + '"]');
+    const cell = (index: number) => live.locator('[data-crystalarium-cell="' + index + '"]');
+    const read = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SANDBOX_KEY);
+    // Opening and a blocked growth action must not rewrite valid old data.
+    expect(await read()).toEqual(legacy);
+    await action('well-low').tap();
+    expect(await read()).toEqual(legacy);
+    await action('harmony').tap();
+    const migrated = await read();
+    expect(migrated.version).toBe(4);
+    expect(migrated.completed).toBe(30);
+    expect(migrated.completedPatternIds).toHaveLength(30);
+    expect(migrated.shelf).toHaveLength(12);
+    expect(migrated.shelf.slice(0, 4)).toEqual(shelf);
+    expect(migrated.harmonies).toBe(1);
+    expect(migrated.cells.slice(0, 3)).toEqual([null, null, null]);
+
+    await cell(3).tap();
+    await action('polish').tap();
+    const polished = await read();
+    expect(polished.harmonies).toBe(0);
+    expect(polished.cells[3]).toEqual({ family: 'low', tier: 1 });
+    await action('well-bright').tap();
+    await action('well-bell').tap();
+    const grown = await read();
+    expect(grown.cells[0]).toEqual({ family: 'bright', tier: 0 });
+    expect(grown.cells[1]).toEqual({ family: 'bell', tier: 0 });
+    expect(grown.potion).toBe(98);
+    await cell(4).tap();
+    await action('wash').tap();
+    await expect(action('wash')).toHaveText('Confirm wash');
+    expect(await read()).toEqual(grown);
+    await action('wash').tap();
+    const washed = await read();
+    expect(washed.cells[4]).toBeNull();
+    expect(washed.potion).toBe(99);
+    expect(washed.completedPatternIds).toEqual(migrated.completedPatternIds);
+    expect(washed.shelf.slice(0, 4)).toEqual(shelf);
+    await action('storage').tap();
+    const storage = page.getByRole('dialog', { name: 'Storage Chamber' });
+    await expect(storage.locator('.crystalarium-live-storage-slot')).toHaveCount(12);
+    await storage.getByRole('button', { name: 'Close Storage' }).tap();
+    await expect(storage).toHaveCount(0);
+    await action('exit').tap();
+    await waitForScene(page, 'JustGamesScene');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+    await expect(live).toBeVisible();
+    expect(await read()).toEqual(washed);
+    expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
   });
 });
