@@ -6,7 +6,7 @@
   "workPackagePath": "docs/work-packages/VALLEY-WP07B-MINI-GAME-PORTFOLIO.md",
   "branch": "agent/mg-wp07b-portfolio-plan",
   "prNumber": 434,
-  "baseMainSha": "379aa18283d65585b1aa90002140b35f774c10dd",
+  "baseMainSha": "371ca6a9588e3b2315de28c81b2491fd6b41ce34",
   "updatedOn": "2026-12-26",
-  "note": "WP07B.0 inventory and first captures in VALLEY-WP07B-LEDGER.md. Pond restart reproduced. Coordinate #289 and #433. Refresh after #432. Grouped gameplay review, device acceptance and release remain open."
+  "note": "WP07B.0 inventory and WP07B.1 evidence in VALLEY-WP07B-LEDGER.md. #432 released. Both three-game groups accepted for final testing. Refresh and qualify #435–440 after planning integration. Continue WP07B.2 Arcade checks. Physical observation and release approval remain separate."
 }
