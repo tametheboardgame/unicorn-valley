@@ -8,7 +8,7 @@ parallel_safe: false
 human_gate: native first-player and extended play, owner approval before H6.9D qualification
 mini_game_platform_impact: changed - crystalarium
 test_impact_stage: provisional
-test_impact_scope: Illustrated Brook Wash label and spoken confirmation, cancel/single refund, fresh touch mid-drag recovery and seeded legacy migration. Existing rules, session isolation, world routes and saved progression are preserved; final H6.9D review is separate.
+test_impact_scope: Illustrated Brook Wash label and spoken confirmation, cancel/single refund, fresh touch mid-drag recovery, seeded legacy migration and illustrated world-opening return-button contrast. Existing rules, session isolation, world routes and saved progression are preserved; final H6.9D review is separate.
 ---
 
 # VALLEY-WP07A · Crystalarium completion
@@ -66,3 +66,10 @@ C24 isolated local work on the preceding main `57750c18` reproduced the old unme
 - Ran the identical selected files locally with installed Chromium 140 and a writable fontconfig cache using existing DejaVu/Liberation fonts. An initial missing-browser attempt and a subsequent invalid font-rendering attempt were setup failures (a minimal system-font heading reproduced zero-height text and then rendered at 28px with corrected configuration); no application CSS or tests were changed. With corrected setup, 182/183 tests passed in 44.9 minutes, including all Crystalarium, fresh/seeded C24 and visual-layout contracts. The final unrelated forward-trail multi-touch scenario failed when the live trail ended during the move back to centre; trace showed the earlier right-lane/Duck assertions and cancellation passed and the final result surface was visible. All three isolated repeats of that exact test passed with no code or assertion changes. These are local results, not a clean first-attempt 183/183 run or a green protected CI. The normal authoritative sharded qualification remains required.
 
 Next: review the current Everhorn preview (Just Games → Crystalarium → Resonance garden). Check First Hum without assistance and the Brook Wash confirmation, then the remaining ~15/45-minute observation windows on tablet. Reconcile the current draft test evidence and obtain owner approval before H6.9D full qualification; production merge/deployment remains separate.
+
+
+## Owner feedback · 26 December 2026
+
+David reported Crystalarium looks good, except the Adventure opening-complete **Back to the Brook** button was difficult to read. The light success panel supplied its dark text colour to the dark button. The existing Echo's song world-entry browser journey reproduced the defect with computed `rgb(20, 47, 73)` text. Apply the established Skip guide palette to the return action, including hover and keyboard focus; cream on dark blue has 8.96:1 contrast and the reversed focus palette has 11.59:1. Browser-rendered 768px CSS fixture confirms the two palettes and 48px target. The existing end-to-end journey now asserts the normal and hovered colours and retains its original click, story, reward and save assertions. No activity rules, navigation logic or persistence changes. Final repaired-preview review and H6.9D qualification are distinct from the positive owner feedback on gameplay.
+
+Local repaired journey passed all five new colour/min-height assertions, returned to Crystal Brook and entered the Grotto with the expected open flag, active quest and no premature chime. The full existing long journey subsequently reached its unchanged 90-second limit during the later walk around the Grotto pool (line 284); do not claim a clean whole-journey pass. Retain its existing timeout and assertions and qualify on hosted CI. The local production build and changed-file formatting/lint completed (existing CSS lint warnings only).
