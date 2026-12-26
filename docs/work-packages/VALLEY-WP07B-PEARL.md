@@ -1,0 +1,34 @@
+---
+id: VALLEY-WP07B-PEARL
+title: Pearl Pitch · practice and feedback
+status: in_progress
+autonomy: amber
+depends_on: [VALLEY-WP00]
+parallel_safe: true
+human_gate: Grouped WP07B.2 play and visual acceptance, then separate release authorisation
+mini_game_platform_impact: changed - pearl-pitch
+test_impact_stage: provisional
+test_impact_scope: Target path, throws, accuracy, replay, rotation and Classic parity
+---
+
+# WP07B.2 · Pearl Pitch
+
+26 December 2026. [Just Games portfolio #434](https://github.com/tametheboardgame/unicorn-valley/pull/434). Baseline round at `379aa182`. Compared the Arcade code with released `371ca6a9`, which added #432 and left this cabinet unchanged. The three skill cabinets share a preview and paid regression journey. Preserve the same scene, launcher, session and save contract.
+
+## Nine criteria
+
+1. Title → Just Games → Pearl Pitch. Complete five shots on the original fixed path. Observed 2 points. No crash. A beginner had to time the very first shot against a moving ring. Repeating the same path was the only next step. Low severity.
+2. [First pair and three outcomes](wp07b/arcade-skills.webp). Preserve the reef, illustrated ring, dotted sight and shell banks. Separate the new practice row from the aim rectangle. Leave paid framing intact.
+3. Calm teaches three fixed targets, then two drifting ones. Classic retains the original sine path. Cross tide alternates the approach with a second wave. The ring remains reachable and scores the same centre, rim and miss.
+4. Three five-shot courses. The position changes by shot in the two drills. Retain automatic start. No forced unlocking, timers, extra throws or reward growth.
+5. Repeated all three courses from the menu with ordinary taps. Observed 7/10 in Calm and a complete miss in Cross tide, then 10/10 on each course using the known path and a controlled browser clock. The new rotation test retained the first two points on resuming in portrait. Classic and the paid route retain identical coordinates and windows.
+6. Choose before throwing by touch or press Down to cycle. Drag anywhere in the pool to align the sight. Tap Pitch or press W. Calm explains when the last two rings start moving. The aim and results require no sound. Reduced motion retains the existing straight flight.
+7. The first throw locks the course. Five shot marks retain individual scores. Play again keeps the choice available and allows switching. Progress stays local to this visit.
+8. Verified 0, 1 and 2 points, all five throws, count of bullseyes, final points and retry. Paid tickets and prize counter message remain unchanged.
+9. Just Games entered and exited without saving. Paid touch play consumed one Shimmer, reported the actual ticket balance and returned to the Arcade. Retry showed the balance before charging again.
+
+## Checks and remaining gates
+
+See [the phone captures](wp07b/arcade-phones.webp). Chromium Canvas and simulated touch. Local unit and browser contracts include CabinetPractice, StarlightArcadeService, the MG-WP4 caller and input cases and WP19 Starlight Arcade. The paid journey uses a test save, three cabinets, daily redemption, exit and reload. No live saves used.
+
+Keep hosted play, human review, physical device observations, integrated regression, final impact review and current-base qualification distinct. No release authorised.

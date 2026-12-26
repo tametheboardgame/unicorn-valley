@@ -1,0 +1,34 @@
+---
+id: VALLEY-WP07B-REELS
+title: Starlight Reels · practice and feedback
+status: in_progress
+autonomy: amber
+depends_on: [VALLEY-WP00]
+parallel_safe: true
+human_gate: Grouped WP07B.2 play and visual acceptance, then separate release authorisation
+mini_game_platform_impact: changed - starlight-reels
+test_impact_stage: provisional
+test_impact_scope: All cabinets, row guidance, active stop timing, match feedback and distinct paid receipts
+---
+
+# WP07B.2 · Starlight Reels
+
+26 December 2026. [Just Games portfolio #434](https://github.com/tametheboardgame/unicorn-valley/pull/434). Baseline round at `379aa182`. Compared the Arcade code with released `371ca6a9`, which added #432 and left this cabinet unchanged. The three skill cabinets share a preview and paid regression journey. Preserve the same scene, launcher, session and save contract.
+
+## Nine criteria
+
+1. Title → Just Games → Starlight Reels. Played Easy, Medium and Hard to a result. All three baseline runs yielded zero. The only difference was speed and the result said Round complete without explaining why. Low severity teaching gap.
+2. [Third pair and scored rows](wp07b/arcade-skills.webp). Keep the themed cabinets, named icons and full visible strip. Enlarge portrait symbol names. The triangle and row outline help readers follow an alignment. Confirmed matches remain highlighted across all three columns.
+3. Easy previews the rows that would match if stopped now. Medium outlines only pairs already locked, leaving the final stop unaided. Hard keeps the fastest original timing with no guide. Only Just Games offers assistance.
+4. Retain three stops, three rows and the original strip. The player chooses between one row now or waiting for several rows. Unit tests compare the visible window, alignments and every starting position at all three speeds.
+5. Replayed all three by touch. Checked the zero-match feedback and used controlled stop timing to test full alignments. The paid test compared the on-screen rows with the ticket change and checked the other two machines at zero balance.
+6. Pick the first row, follow matching symbols, use Stop or S. An unmatchable last reel explains that no pair remains. No automatic stops, invented near wins, sound dependency, purchase prompts or extra stakes.
+7. Replay freely or select another cabinet from the menu. Removing assistance changes the memory and tracking task without hiding existing choices.
+8. Only three identical symbols on a horizontal row count. A pair alone earns nothing. Two points or tickets per matching row. No-match now explains the goal. An unsaved receipt retains the existing save retry contract.
+9. Keep the three physical machines, separate receipt IDs and original timings. No new odds or payout rules. Free results are isolated from the paid balance.
+
+## Checks and remaining gates
+
+See [the phone captures](wp07b/arcade-phones.webp). Chromium Canvas and simulated touch. Local unit and browser contracts include CabinetPractice, StarlightArcadeService, the MG-WP4 caller and input cases and WP19 Starlight Arcade. The paid journey uses a test save, three cabinets, daily redemption, exit and reload. No live saves used.
+
+Keep hosted play, human review, physical device observations, integrated regression, final impact review and current-base qualification distinct. No release authorised.
