@@ -37,6 +37,8 @@ A game can pass a criterion with **verified existing behaviour** rather than a c
 
 ## Step 0 — freeze the actual released inventory
 
+The [portfolio ledger](VALLEY-WP07B-LEDGER.md) carries the source and deployment baseline, actual variants, evidence, gaps and handoff. The catalogue below is the initial planning reference.
+
 Use current `main` and its exact deployed build. Read AGENTS.md, PROJECT_STATE.json, STATUS.md, this work package, the [main completion roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md), [MINIGAMES-ROADMAP](../../MINIGAMES-ROADMAP.md), [platform contract](../architecture/MINI-GAME-PLATFORM.md), ENGINEERING-STANDARDS.md, TESTING.md and ACCEPTANCE.md. Check open PRs, stream ownership and work already approved/released. Do not assume source counts mean gameplay works.
 
 Start with `src/game/minigames/MiniGameCatalogue.ts`, SceneManifest and the world launchers. Expand the inventory to every player-visible mode, course, machine, difficulty and actual alternate route. Check unregistered activities (e.g. Coral Picture Hunt and the vending machines) without treating every ordinary quest interaction as a new mini-game. Record intentional world-only/purchase/quest interactions separately; no silent omission. If the inventory differs from the list below, keep the verified list and explain why in the ledger.

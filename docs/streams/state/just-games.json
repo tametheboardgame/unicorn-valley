@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "just-games",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-12-21",
-  "note": "EF3.1 released in #421 at 5577aca0. Main CI 50775864390 passed on retry and production smoke 50775864001 passed. Check Pier Pulse timing on a physical tablet. World owns the first implementation of the new EF3.2 reward cabinet."
+  "status": "in_progress",
+  "workPackage": "VALLEY-WP07B",
+  "workPackagePath": "docs/work-packages/VALLEY-WP07B-MINI-GAME-PORTFOLIO.md",
+  "branch": "agent/mg-wp07b-portfolio-plan",
+  "prNumber": 434,
+  "baseMainSha": "379aa18283d65585b1aa90002140b35f774c10dd",
+  "updatedOn": "2026-12-26",
+  "note": "WP07B.0 inventory and first captures in VALLEY-WP07B-LEDGER.md. Pond restart reproduced. Coordinate #289 and #433. Refresh after #432. Grouped gameplay review, device acceptance and release remain open."
 }
