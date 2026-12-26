@@ -1,5 +1,11 @@
 import { reef } from './CabinetArt';
-import { BILLIARD_POCKETS } from '../minigames/TidepoolBilliardsRules';
+import type Phaser from 'phaser';
+import {
+  BILLIARD_TABLE,
+  BILLIARD_POCKETS,
+  billiardGuideEnd,
+  type BilliardRound,
+} from '../minigames/TidepoolBilliardsRules';
 import { billiardLayout, type ArcadeLayout } from '../minigames/ArcadeLayout';
 import { type Brush, box, gradient, halo, line, shell, star, dot, tau, jewel } from './ArcadeArt';
 
@@ -96,5 +102,60 @@ export function poolBall(c: Brush, i: number) {
     c.textBaseline = 'middle';
     c.fillStyle = '#361b43';
     c.fillText(String(i), 46, 47);
+  }
+}
+
+export function cueGuide(
+  art: Phaser.GameObjects.Graphics,
+  view: ArcadeLayout,
+  round: BilliardRound,
+  aim: number,
+  power: number,
+  assist: boolean,
+) {
+  const { map, scale: s } = billiardLayout(view);
+  const cue = round.balls[0],
+    origin = map(cue.x, cue.y);
+  if (!round.moving) {
+    const end = billiardGuideEnd(round, aim),
+      g = map(end.x, end.y);
+    const length = Math.hypot(g.x - origin.x, g.y - origin.y);
+    const angle = aim - (view.tall ? Math.PI / 2 : 0);
+    const dx = Math.cos(angle),
+      dy = Math.sin(angle);
+    for (let i = 19 * s; i < length - 10 * s; i += 10 * s)
+      art.fillStyle(0xfff6c7, 0.92).fillCircle(origin.x + dx * i, origin.y + dy * i, 1.9 * s);
+    art.lineStyle(1.8 * s, 0xfff2ae, 0.9).strokeCircle(g.x, g.y, 12 * s);
+    if (assist) {
+      const target = round.balls
+        .slice(1)
+        .find((b) => !b.sunk && Math.abs(Math.hypot(b.x - end.x, b.y - end.y) - 24) < 0.1);
+      if (target) {
+        const from = map(target.x, target.y);
+        const dx = target.x - end.x,
+          dy = target.y - end.y;
+        const limit = Math.min(
+          2.8,
+          dx === 0 ? Infinity : ((dx > 0 ? BILLIARD_TABLE.width : 0) - target.x) / dx,
+          dy === 0 ? Infinity : ((dy > 0 ? BILLIARD_TABLE.height : 0) - target.y) / dy,
+        );
+        const beyond = map(target.x + dx * limit, target.y + dy * limit);
+        art.lineStyle(3 * s, 0x9fffea, 0.93).lineBetween(from.x, from.y, beyond.x, beyond.y);
+      }
+    }
+    // Stop the cue at the rail, even when aiming from a corner.
+    const back = billiardGuideEnd(round, aim + Math.PI);
+    const reach = Math.min(162, Math.hypot(back.x - cue.x, back.y - cue.y) + 10) * s;
+    const tip = (16 + power * 12) * s;
+    if (reach > tip) {
+      const shaft = (a: number, b: number, width: number, col: number) =>
+        art
+          .lineStyle(s * width, col)
+          .lineBetween(origin.x - dx * a, origin.y - dy * a, origin.x - dx * b, origin.y - dy * b);
+      shaft(tip, reach, 8, 0x4b233d);
+      shaft(tip, reach, 5, 0xffd592);
+      shaft(tip, Math.min(reach, tip + 6 * s), 6, 0x63eafa);
+      if (reach > tip + 54 * s) shaft(reach - 34 * s, reach, 7, 0xca575b);
+    }
   }
 }

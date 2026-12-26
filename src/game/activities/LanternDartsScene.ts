@@ -1,8 +1,12 @@
-import { type Brush, box, dot, line, star, tau, gradient, halo, night } from './ArcadeArt';
+import { nextStep, practiceRow, type PracticeStep } from './TablePractice';
+import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
+import { type Brush, dartBoard } from './ArcadeArt';
 import type Phaser from 'phaser';
 import type { TablePoint } from '../minigames/ArcadeTablePhysics';
 import {
   LANTERN_DART_BOARD,
+  DART_ROUNDS,
+  dartGoal,
   LANTERN_IDEAL_FORCE,
   LANTERN_MAX_ANGLE,
   LANTERN_TOSSES,
@@ -28,13 +32,60 @@ export class LanternDartsScene extends ArcadeChallengeScene {
   private flying: { target: TablePoint; elapsed: number } | null = null;
   private score = 0;
 
+  private step: PracticeStep = 1;
+  private options: Phaser.GameObjects.GameObject[] = [];
+  protected override prepare() {
+    this.step = 1;
+  }
+  protected override onReadyDirection(d: ArcadeDirection) {
+    this.choose(nextStep(this.step, d));
+  }
+  private choose(i: PracticeStep) {
+    if (this.isPaid || this.phase !== 'ready') return;
+    this.step = i;
+    this.resetGame();
+    this.tally.setText(
+      [
+        'Follow the sight to the wide circle.',
+        'Line up the two notches for a bullseye.',
+        'Chase five stars. The target changes each throw.',
+      ][i],
+    );
+  }
+  private showOptions() {
+    for (const object of this.options) object.destroy();
+    const { width, touch, stacked, actionWidth, margin, ratio } = this.view;
+    const free = this.phase === 'ready' && !this.isPaid;
+    this.status.setVisible(!free);
+    this.options =
+      this.isPaid || this.phase !== 'ready'
+        ? []
+        : practiceRow(
+            { width: stacked ? width : width - actionWidth - margin, touch, ratio },
+            this.action.label.y - (stacked ? touch + 8 : 0),
+            this.step,
+            DART_ROUNDS,
+            (x, y, w, h, label, i, selected) =>
+              this.button(
+                x,
+                y,
+                'round-' + i,
+                label,
+                () => this.choose(i),
+                selected ? 'primary' : 'secondary',
+                8,
+                w,
+                h,
+              ).objects,
+          );
+  }
   public constructor() {
     super(LANTERN_DARTS_CONTRACT.key, {
       id: MINI_GAME_IDS.lanternDarts,
       title: 'Lantern Darts',
       instructions:
         'Lock your angle first, then set the force. Tap the buttons or press Space or Enter.',
-      introduction: 'Five darts. Stop both markers in the green.',
+      introduction: 'Five darts. Stop each marker between the arrows.',
       accent: 0xda9b65,
     });
   }
@@ -53,85 +104,12 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     return { x, y, r, meterX, mid, meterWidth, gap, font };
   }
   protected override backdrop(c: Brush) {
-    const { x, y, r, meterX, mid, meterWidth, gap } = this.boardLayout;
-    night(c, this.view, '#963863');
-    c.save();
-    c.translate(x, y);
-    c.scale(r / 176, r / 176);
-    halo(c, 0, 0, 227, '#ff935783');
-    dot(c, 0, 0, 200, '#210e32');
-    dot(c, 0, 0, 195, gradient(c, -195, 390, '#fff4bb', '#ed9c47', '#9d3b46', '#ffd26b'));
-    dot(c, 0, 0, 190, '#481e43');
-    for (let i = 0; i < 48; i++)
-      dot(
-        c,
-        184 * Math.cos((i * tau) / 48),
-        184 * Math.sin((i * tau) / 48),
-        2.8,
-        i % 2 ? '#fff3ba' : '#ff9c93',
-      );
-    for (const [size, a, b] of [
-      [176, '#26526e', '#497b8e'],
-      [137, '#852c68', '#b74477'],
-      [119, '#482462', '#744286'],
-      [80, '#21556d', '#378786'],
-      [61, '#922b5a', '#d34f72'],
-    ] as const) {
-      for (let i = 0; i < 16; i++) {
-        c.beginPath();
-        c.moveTo(0, 0);
-        c.arc(0, 0, size, ((i - 0.5) * tau) / 16, ((i + 0.5) * tau) / 16);
-        c.closePath();
-        c.fillStyle = i % 2 ? a : b;
-        c.fill();
-        c.strokeStyle = '#ffdda77a';
-        c.lineWidth = 1.4;
-        c.stroke();
-      }
-    }
-    for (let i = 0; i < 16; i++)
-      star(
-        c,
-        155 * Math.cos((i * tau) / 16),
-        155 * Math.sin((i * tau) / 16),
-        i % 2 ? 7 : 11,
-        '#fff7ba',
-      );
-    dot(c, 0, 0, BOARD.bull, '#ffdd81');
-    dot(c, 0, 0, 21, '#f25159');
-    star(c, 0, 0, 17, '#fff49f', 5);
-    c.restore();
-    for (const side of [-1, 1]) {
-      const my = mid + (side * gap) / 2,
-        ideal = side === -1 ? 0.5 : LANTERN_IDEAL_FORCE;
-      box(
-        c,
-        meterX - meterWidth / 2 - 18,
-        my - gap * 0.46,
-        meterWidth + 36,
-        gap * 0.92,
-        20,
-        '#160e33f2',
-        '#cf80a8',
-        2,
-      );
-      const my2 = my + gap * 0.16;
-      box(
-        c,
-        meterX - meterWidth / 2,
-        my2 - 11,
-        meterWidth,
-        22,
-        11,
-        gradient(c, my2 - 11, 22, '#a84a69', '#562444'),
-      );
-      box(c, meterX + meterWidth * (ideal - 0.565), my2 - 12, meterWidth * 0.13, 24, 5, '#77efaf');
-      const goal = meterX + meterWidth * (ideal - 0.5);
-      line(c, goal, my2 - 10, goal, my2 + 10, '#20655c', 2);
-    }
+    dartBoard(c, this.view, this.boardLayout, BOARD.bull);
   }
   private labels: Phaser.GameObjects.Text[] = [];
   protected createBoard() {
+    this.options = [];
+    this.showOptions();
     const { x, y, r, mid, gap, meterX, meterWidth, font } = this.boardLayout;
     this.add.circle(x, y, r, 0, 0).setName('lantern-darts-board');
     this.labels = ['1. Angle', '2. Force'].map((label, i) =>
@@ -148,6 +126,7 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     this.marker = this.add.graphics().setDepth(2).setName('lantern-darts-aim-marker');
   }
   protected resetGame(): void {
+    this.showOptions();
     this.score = 0;
     this.elapsed = 0;
     this.tosses = [];
@@ -158,7 +137,12 @@ export class LanternDartsScene extends ArcadeChallengeScene {
   }
 
   protected startGame(): void {
-    this.beginThrow('Set the angle in the green zone.');
+    this.showOptions();
+    this.beginThrow(
+      this.step === 2
+        ? 'Aim for the star. Set the angle first.'
+        : 'Set the angle between the arrows.',
+    );
     this.showTally();
   }
 
@@ -168,7 +152,7 @@ export class LanternDartsScene extends ArcadeChallengeScene {
       this.angle = this.sweepingAngle();
       this.elapsed = 0;
       this.action.label.setText('Throw');
-      this.status.setText('Now stop the force marker in the green.');
+      this.status.setText('Now match the force to its arrows.');
       return;
     }
     this.force = this.sweepingForce();
@@ -209,12 +193,16 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     const target = this.flying.target;
     this.flying = null;
     this.tosses.push(target);
-    const gained = scoreLanternDart(target);
+    const gained = scoreLanternDart(target, DART_ROUNDS[this.step], this.tosses.length - 1);
     this.score += gained;
     if (this.tosses.length >= LANTERN_TOSSES) {
       this.finish(
         this.score,
-        this.score === 10 ? 'Five bullseyes!' : 'All darts thrown!',
+        this.score === 10
+          ? this.step === 2
+            ? 'Five stars!'
+            : 'Five bullseyes!'
+          : 'All darts thrown!',
         `${this.score} of 10 possible points`,
       );
       return;
@@ -222,16 +210,18 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     this.showTally();
     this.beginThrow(
       gained === 2
-        ? 'Bullseye! +2. Set your next angle.'
+        ? this.step === 2
+          ? 'Star! +2. Find the next star.'
+          : 'Bullseye! +2. Set your next angle.'
         : gained === 1
           ? 'On the board! +1. Set your next angle.'
-          : 'Miss. Try to line up both green zones.',
+          : 'Miss. Aim between both pairs of arrows.',
     );
   }
 
   private showTally(): void {
     this.tally.setText(
-      `${LANTERN_TOSSES - this.tosses.length} darts left  ·  ${this.score} ${this.isPaid ? 'tickets' : 'points'}`,
+      `${this.isPaid ? '' : DART_ROUNDS[this.step] + ' · '}${LANTERN_TOSSES - this.tosses.length} darts left  ·  ${this.score} ${this.isPaid ? 'tickets' : 'points'}`,
     );
   }
 
@@ -239,6 +229,29 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     const { x, y, r, meterX, mid, meterWidth, gap } = this.boardLayout;
     const a = this.marker.clear(),
       s = r / 176;
+    const goal = dartGoal(DART_ROUNDS[this.step], this.tosses.length);
+    const gx = x + (goal.x - BOARD.x) * s,
+      gy = y + (goal.y - BOARD.y) * s;
+    if (this.step === 2) a.fillStyle(0x8b265a).fillCircle(x, y, 28 * s);
+    if (this.step !== 1 && this.phase !== 'result') {
+      a.lineStyle(5 * s, 0x391c53)
+        .strokeCircle(gx, gy, goal.radius * s)
+        .lineStyle(3 * s, 0xfff6ac)
+        .strokeCircle(gx, gy, goal.radius * s);
+      if (this.step === 2) {
+        a.fillStyle(0xffee8a)
+          .beginPath()
+          .moveTo(gx, gy - 20 * s);
+        for (let i = 1; i < 10; i++) {
+          const length = s * (i % 2 ? 8 : 20);
+          a.lineTo(
+            gx + Math.sin((i * Math.PI) / 5) * length,
+            gy - Math.cos((i * Math.PI) / 5) * length,
+          );
+        }
+        a.closePath().fillPath();
+      }
+    }
     const draw = (target: TablePoint, t: number, latest: boolean) => {
       const px = x + (target.x - BOARD.x) * s * t,
         py =
@@ -259,9 +272,13 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     if (this.flying) draw(this.flying.target, this.flying.elapsed / FLIGHT_MS, true);
     else {
       const guide = x + (lanternDartLanding(angle, LANTERN_IDEAL_FORCE).x - BOARD.x) * s;
+      const aimY =
+        this.step === 0 && this.angle !== null
+          ? y + (LANTERN_IDEAL_FORCE - this.sweepingForce()) * 390 * s
+          : gy;
       a.lineStyle(3, 0xfff7bf)
-        .lineBetween(guide, y - 23 * s, guide, y + 23 * s)
-        .strokeCircle(guide, y, 7 * s);
+        .lineBetween(guide, aimY - 23 * s, guide, aimY + 23 * s)
+        .strokeCircle(guide, aimY, 7 * s);
     }
     this.labels.forEach((label, i) => {
       const active = (i === 0) === (this.angle === null);
@@ -275,6 +292,22 @@ export class LanternDartsScene extends ArcadeChallengeScene {
           gap * 0.92,
           20,
         );
+      const ideal = i === 0 ? (goal.angle / LANTERN_MAX_ANGLE + 1) * 0.5 : goal.force;
+      const bx = meterX + (ideal - 0.5) * meterWidth,
+        by = yy + gap * 0.16;
+      const half = meterWidth * (this.step === 0 ? 0.085 : 0.05);
+      a.fillStyle(0x77efaf).fillRoundedRect(bx - half, by - 12, half * 2, 24, 4);
+      for (const side of [-1, 1]) {
+        const edge = bx + side * half;
+        a.fillStyle(0xfff4b2).fillTriangle(
+          edge,
+          by,
+          edge + side * 11,
+          by - 9,
+          edge + side * 11,
+          by + 9,
+        );
+      }
       if (i === 1 && this.angle === null) return;
       const u =
         i === 0 ? (angle / LANTERN_MAX_ANGLE + 1) * 0.5 : (this.force ?? this.sweepingForce());

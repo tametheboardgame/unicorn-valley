@@ -25,8 +25,38 @@ export function lanternDartLanding(angle: number, power: number): TablePoint {
   };
 }
 
-export function scoreLanternDart(landing: TablePoint): number {
-  const { x, y, radius, bull } = LANTERN_DART_BOARD;
+export const DART_ROUNDS = ['Guided', 'Classic', 'Stars'] as const;
+export type DartRound = (typeof DART_ROUNDS)[number];
+export function dartGoal(mode: DartRound, toss: number) {
+  const [dx, dy] =
+    mode === 'Stars'
+      ? [
+          [-76, -62],
+          [78, 34],
+          [-42, 96],
+          [60, -82],
+          [0, 0],
+        ][toss % LANTERN_TOSSES]
+      : [0, 0];
+  return {
+    x: LANTERN_DART_BOARD.x + dx,
+    y: LANTERN_DART_BOARD.y + dy,
+    angle: Math.atan(dx / 314),
+    force: LANTERN_IDEAL_FORCE - dy / 390,
+    radius: mode === 'Guided' ? 45 : LANTERN_DART_BOARD.bull,
+  };
+}
+export function scoreLanternDart(
+  landing: TablePoint,
+  mode: DartRound = 'Classic',
+  toss = 0,
+): number {
+  const { x, y, radius } = LANTERN_DART_BOARD;
+  const goal = dartGoal(mode, toss);
   const distance = Math.hypot(landing.x - x, landing.y - y);
-  return distance <= bull ? 2 : distance <= radius ? 1 : 0;
+  return Math.hypot(landing.x - goal.x, landing.y - goal.y) <= goal.radius
+    ? 2
+    : distance <= radius
+      ? 1
+      : 0;
 }

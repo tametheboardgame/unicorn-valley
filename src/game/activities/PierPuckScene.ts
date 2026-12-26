@@ -1,3 +1,4 @@
+import { nextStep, practiceRow, type PracticeStep } from './TablePractice';
 import Phaser from 'phaser';
 import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
 import { ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
@@ -7,6 +8,7 @@ import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
 import {
   advancePierPuck,
+  KEEPERS,
   createPierPuckMatch,
   PIER_PUCK_GOALS_TO_WIN,
   PIER_PUCK_MALLET_RADII,
@@ -39,6 +41,36 @@ export const PIER_PUCK_CONTRACT = defineSceneContract({
 type MatchStatus = 'ready' | 'playing' | 'paused' | 'result' | 'save-retry';
 
 export class PierPuckScene extends Phaser.Scene {
+  private step: PracticeStep = 1;
+  private choices: Phaser.GameObjects.GameObject[] = [];
+  private choose(i: PracticeStep) {
+    if (this.state !== 'ready' || this.cabinet.isPaid) return;
+    this.step = i;
+    this.ready();
+    this.message.setText(
+      [
+        'Draw the keeper wide. Aim down the middle.',
+        'Drag your star or use WASD / arrows.',
+        'The keeper comes out. Bank off a wall.',
+      ][i],
+    );
+  }
+  private showChoices() {
+    for (const o of this.choices.splice(0)) o.destroy();
+    if (this.cabinet.isPaid || this.state !== 'ready') return;
+    const { rink } = this.layout;
+    this.choices = practiceRow(
+      this.layout,
+      rink.y + rink.height * 0.345,
+      this.step,
+      KEEPERS,
+      (x, y, w, h, label, i, selected) => {
+        const from = this.children.length;
+        this.button('pier-puck-keeper-' + i, x, y, w, h, label, selected, () => this.choose(i), 7);
+        return this.children.list.slice(from);
+      },
+    );
+  }
   private session!: MiniGameSession;
   private cabinet!: ArcadeCabinetRound;
   private match!: PierPuckMatch;
@@ -79,6 +111,7 @@ export class PierPuckScene extends Phaser.Scene {
       this.scene.start('TitleScene');
       return;
     }
+    this.step = 1;
     this.session = session;
     this.cabinet = new ArcadeCabinetRound(session);
     this.reduced = isReducedMotionEnabled();
@@ -104,6 +137,7 @@ export class PierPuckScene extends Phaser.Scene {
       this.clearTable();
       this.layout = next;
       this.createTable();
+      this.showChoices();
       this.action.setText(action);
       this.message.setText(message);
       this.tally.setText(balance);
@@ -119,6 +153,9 @@ export class PierPuckScene extends Phaser.Scene {
     this.controls = new ArcadeKeyboardControls(this, {
       action: () => this.activate(),
       back: () => this.leave(),
+      direction: (d, repeat) => {
+        if (!repeat && (d === 'left' || d === 'right')) this.choose(nextStep(this.step, d));
+      },
     });
     this.input.on('pointermove', this.movePointer, this);
     this.input.on('pointerup', this.releasePointer, this);
@@ -166,6 +203,7 @@ export class PierPuckScene extends Phaser.Scene {
   }
 
   private clearTable(): void {
+    for (const o of this.choices.splice(0)) o.destroy();
     for (const object of [...this.hud.splice(0), ...this.result.splice(0)]) object.destroy();
     for (const name of this.texturesOwned.splice(0)) this.textures.remove(name);
     this.padMarker = undefined;
@@ -510,9 +548,12 @@ export class PierPuckScene extends Phaser.Scene {
         return;
       }
       this.state = 'playing';
+      this.showChoices();
       this.action.setText('Pause');
       this.tally.setText(
-        this.cabinet.isPaid ? 'First to 3   ·   2 tickets per goal' : 'Practice   ·   First to 3',
+        this.cabinet.isPaid
+          ? 'First to 3   ·   2 tickets per goal'
+          : KEEPERS[this.step] + '   ·   First to 3',
       );
       this.message.setText('Push the puck into the blue goal.');
     }
@@ -537,7 +578,8 @@ export class PierPuckScene extends Phaser.Scene {
     this.flash.clear();
     this.burstAge = 1;
     this.pointerId = null;
-    this.match = createPierPuckMatch(!this.cabinet.isPaid);
+    this.match = createPierPuckMatch(!this.cabinet.isPaid, KEEPERS[this.step]);
+    this.showChoices();
     this.target = { x: this.match.player.x, y: this.match.player.y };
     this.paintMatch();
     this.action.setText(this.cabinet.isPaid ? this.cabinet.entry.label : 'Start practice');

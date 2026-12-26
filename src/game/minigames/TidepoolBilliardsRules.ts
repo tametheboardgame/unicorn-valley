@@ -29,13 +29,36 @@ function ball(x: number, y: number, colour: number): PoolBall {
   return { x, y, vx: 0, vy: 0, radius: BALL_RADIUS, colour, sunk: false };
 }
 
-export function createBilliardRound(): BilliardRound {
+export const RACKS = ['Harbour', 'Classic', 'Reef'] as const;
+type Rack = (typeof RACKS)[number];
+const starts: Record<Rack, [number, number][]> = {
+  Harbour: [
+    [384, 168],
+    [384, 46],
+    [713, 24],
+    [55, 312],
+  ],
+  Classic: [
+    [165, 250],
+    [321, 180],
+    [538, 104],
+    [617, 228],
+  ],
+  Reef: [
+    [185, 185],
+    [355, 124],
+    [397, 211],
+    [541, 156],
+  ],
+};
+export function createBilliardRound(rack: Rack = 'Classic'): BilliardRound {
+  const [cue, pink, gold, violet] = starts[rack];
   return {
     balls: [
-      ball(165, 250, 0xfff1cd),
-      ball(321, 180, 0xf2a7a3),
-      ball(538, 104, 0xffd68a),
-      ball(617, 228, 0xbbade6),
+      ball(...cue, 0xfff1cd),
+      ball(...pink, 0xf2a7a3),
+      ball(...gold, 0xffd68a),
+      ball(...violet, 0xbbade6),
     ],
     shots: 0,
     remaining: BILLIARD_TARGETS,
