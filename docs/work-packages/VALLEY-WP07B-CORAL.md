@@ -5,9 +5,9 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: WP07B.1 grouped acceptance and separate production authority
+human_gate: Grouped preview accepted on 26 December 2026. Production authorisation still required.
 mini_game_platform_impact: changed - coral-beachcombing
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Ten pictures, notebook and resume, regional clues, touch rotation, practice isolation and Adventure settlement
 ---
 
@@ -25,6 +25,16 @@ Just Games · agent/mg-wp07b-coral · main 379aa182 on 26 December · [Coordinat
 6. Labelled controls, keyboard arrows and Enter, H for a clue. Simulated 390 × 844 touch check retained the exact selected picture and find count, exposed the clue and removed the portrait panel on landscape return.
 7. Keep one unfinished list per visited picture during this visit. Reopening restores its shuffled items. Completed pages shuffle on replay. Unique solves this visit are separate from Adventure.
 8. A single direct visit to the last picture does not claim ten wins. Practice shows solved counts and offers replay or another choice. Adventure keeps original notebook rewards, next-page and settlement rules.
-9. Original Beach entry and shared session retained. Both free play and the three-shell Adventure gate passed. Verify all four walking markers and historical saves during integrated review. No real player data used.
+9. Original Beach entry and shared session retained. Both free play and the three-shell Adventure gate passed. See the historical save and landmark checks below. No real player data used.
 
-Await player review, physical observations, latest-base qualification, final cumulative review and release authorisation.
+## Accepted player checkpoint
+
+The owner accepted the visuals and play of [1e943872](https://e8e8ffb8.everhorn.pages.dev/) for final testing on 26 December 2026. [Portfolio checkpoint #434](https://github.com/tametheboardgame/unicorn-valley/pull/434) recorded it at 14:11 GMT. No gameplay changes since that preview.
+
+Verified the hosted index against the tested build. Repeated all six focused Chromium Canvas checks. The schema 2 Adventure fixture used the world discovery triggers at Shell Cove, Tide Pools, Star Dunes and Moonlit Point. The notebook showed all four visits. The single discovery bonus stayed separate from the page award. A failed fourth find retried and survived reload without a second award. Reviewed the ten-picture selector, clue boundaries, rotation and re-entry, sandbox isolation and Adventure progression. The world cases use test positioning and the actual interactions. They do not certify a complete unassisted walk.
+
+Keep native device observations distinct from browser and simulated touch results. Require current-base qualification, immutable smoke and separate release authority. The portfolio coordination record remains with Just Games in #434.
+
+## Qualification base, 26 December 2026
+
+Includes released Crystalarium #432 (371ca6a9) and the integrated WP07B plan #434 (d71e51fe). No further changes to this game since the accepted preview. Any subsequent main change requires renewed qualification before merge.
