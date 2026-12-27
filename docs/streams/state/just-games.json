@@ -8,5 +8,5 @@
   "prNumber": 442,
   "baseMainSha": "d71e51fe0134db984400f0562774b5da2abe017b",
   "updatedOn": "2026-12-27",
-  "note": "WP07B ledger #442. All 18 reviewed, twelve accepted for final testing and five retained. #444 65e055e1 passed draft CI and awaits player review of the race interface and Grand Final. #435–441 and #443 qualified on d71e51fe. Combined validation passed 1,309 units. Final integration, hardware checks and release authority remain open."
+  "note": "WP07B ledger #442. All 18 reviewed, twelve accepted for final testing and five retained. Owner liked the race update and flagged W/S. #444 9c4b2c0a fixes both, pending owner confirmation. #435–441 and #443 qualified on d71e51fe. Combined validation passed 1,309 units and 26 local browser checks. Final integration, hardware checks and release authority remain open."
 }
