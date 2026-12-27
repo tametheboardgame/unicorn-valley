@@ -956,3 +956,34 @@ test('the Crystal Cup shortcut cannot change a pre-race Adventure checkpoint', a
   );
   expect(saved.profile.currentLocationId).toBe(RAINBOW_RUN_HUB_LOCATION_ID);
 });
+test.describe('WP07B race pause on a wide touch screen', () => {
+  test.use({ hasTouch: true, viewport: { width: 1280, height: 720 } });
+  for (const scene of ['NovaTutorialRaceScene', 'RaceScene']) {
+    test(scene + ' leaves room for global controls and race help', async ({ page }) => {
+      await waitForDiagnostics(page);
+      if (scene === 'RaceScene') await startRace(page, SUNRISE_SPRINT_RACE_ID, 'Sunrise Sprint');
+      else await startScene(page, scene);
+      await waitForNamedObject(page, scene, 'race-panorama-meadow');
+      const action = (name: string) => page.locator(`[data-race-action="${name}"]`);
+      await expect(action('pause')).toBeVisible();
+      await expect
+        .poll(async () => {
+          const global = await page.locator('.global-game-controls').boundingBox();
+          const pause = await action('pause').boundingBox();
+          if (!global || !pause) return -1;
+          return pause.y - global.y - global.height;
+        })
+        .toBeGreaterThanOrEqual(7);
+      await action('pause').tap();
+      await expect(action('help')).toContainText('Standard');
+      await action('help').tap();
+      await expect(action('help')).toContainText('Extra help');
+      await page.setViewportSize({ width: 720, height: 1280 });
+      await expect(action('help')).toBeInViewport();
+      await action('help').tap();
+      await expect(action('help')).toContainText('Standard');
+      await action('leave').tap();
+      await expect(action('run')).toBeHidden();
+    });
+  }
+});

@@ -32,6 +32,7 @@ import {
   getDiagnosticSnapshot,
   startScene as startDiagnosticScene,
   waitForNamedObject,
+  waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
 
 import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
@@ -519,20 +520,25 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
     )
     .toBe(true);
   await page.keyboard.press('KeyE', { delay: 120 });
-  await waitForNamedObject(page, race, 'grand-final-discipline');
+  // Read the touch cue during the countdown. Separate canvas snapshots
+  // previously consumed the same three seconds on a busy renderer.
+  if (requireTouch) await expect(page.locator('.race-mobile-copy p')).toContainText('Ready');
+  const { objects } = await waitForReadySceneSnapshot(page, race, 'grand-final-name-tag:player');
   const raceText = async (objectName: string) =>
     (await getDiagnosticSnapshot(page)).scenes
       .find(({ key }) => key === race)
       ?.objects.find(({ name }) => name === objectName)?.text;
-  expect(await raceText('grand-final-discipline')).toContain('Valley Gallop');
-  const raceObjects = async () =>
-    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === race)?.objects ?? [];
-  expect((await raceObjects()).some(({ name }) => name === 'grand-final-changeover')).toBe(false);
-  expect(
-    (await raceObjects()).some(({ name, visible }) => name === 'grand-final-grandstand' && visible),
-  ).toBe(true);
-  await waitForNamedObject(page, race, 'grand-final-start-line');
-  await waitForNamedObject(page, race, 'grand-final-name-tag:player');
+  expect(objects.find(({ name }) => name === 'grand-final-discipline')?.text).toContain(
+    'Valley Gallop',
+  );
+  expect(objects.some(({ name }) => name === 'grand-final-changeover')).toBe(false);
+  expect(objects.some(({ name, visible }) => name === 'grand-final-grandstand' && visible)).toBe(
+    true,
+  );
+  expect(objects.some(({ name, visible }) => name === 'grand-final-view-0' && visible)).toBe(true);
+  expect(objects.some(({ name, visible }) => name === 'grand-final-start-line' && visible)).toBe(
+    true,
+  );
 
   const mobilePause = page.locator('[data-race-action="pause"]');
   const mobileResume = page.locator('[data-race-action="resume"]');
@@ -540,10 +546,7 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
   const mobileLeave = page.locator('[data-race-action="leave"]');
   if (requireTouch) {
     await expect(mobilePause).toBeVisible();
-    await expect(page.locator('.race-mobile-copy p')).toContainText('Ready');
-    expect(
-      (await raceObjects()).find(({ name }) => name === 'grand-final-instruction')?.visible,
-    ).toBe(false);
+    expect(objects.find(({ name }) => name === 'grand-final-instruction')?.visible).toBe(false);
     const snapshot = await getDiagnosticSnapshot(page);
     const timer = snapshot.scenes
       .find(({ key }) => key === race)

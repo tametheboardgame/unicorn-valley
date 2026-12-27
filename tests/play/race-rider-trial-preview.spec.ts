@@ -640,10 +640,17 @@ test.describe('forward trail touch controls', () => {
   });
 
   test('steers on touch-down while the other thumb holds Duck', async ({ page }) => {
+    await page.clock.install();
     await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto('/?scene=rider-trial&diagnostics=1');
     const control = (name: string) => page.locator(`[data-rider-action="${name}"]`);
+    // Ensure the two-thumb gesture finishes before the first obstacle.
+    // A result freezes the rider midway through a lane change.
+    await waitForNamedObject(page, RIDER, 'rider-notice');
     await control('rider-start').tap();
+    await expect.poll(() => progress(page)).toBeGreaterThan(0);
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 350);
+    await page.clock.runFor(192);
     const touchPoint = async (name: string, id: number) => {
       const box = await control(name).boundingBox();
       if (!box) throw new Error(`Missing visible trail control ${name}`);
@@ -656,7 +663,12 @@ test.describe('forward trail touch controls', () => {
       type: 'touchStart',
       touchPoints: [duck],
     });
-    await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
+    await expect(control('rider-duck')).toHaveClass(/is-active/);
+    const ducking = async () => {
+      await page.clock.runFor(64);
+      return visibleRiderObject(page, 'rider-ducking');
+    };
+    await expect.poll(ducking).toBe(true);
     // Inspect the native-menu default while the thumb is still holding Duck.
     const menuIsAllowed = (element: Element) =>
       element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
@@ -665,20 +677,24 @@ test.describe('forward trail touch controls', () => {
     expect(await page.locator('canvas').evaluate(menuIsAllowed)).toBe(false);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [duck, right] });
     const riderX = async () => {
+      await page.clock.runFor(64);
       const { scenes } = await getDiagnosticSnapshot(page);
       return scenes
         .find(({ key }) => key === RIDER)
         ?.objects.find(({ name }) => name === 'rider-unicorn')?.x;
     };
+    await page.clock.runFor(352);
     await expect.poll(riderX).toBeCloseTo(916.67, 0);
     expect(await visibleRiderObject(page, 'rider-ducking')).toBe(true);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
-    await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(false);
+    await expect(control('rider-duck')).not.toHaveClass(/is-active/);
+    await expect.poll(ducking).toBe(false);
     await control('rider-left').tap();
+    await page.clock.runFor(352);
     await expect.poll(riderX).toBeCloseTo(640, 0);
-    // The live trail may reach its first obstacle during the multi-touch
-    // checks. Both the riding and result controls offer the same return action.
+    expect(await progress(page)).toBeLessThan(27);
     await page.getByRole('button', { name: 'Back to Home', exact: true }).tap();
+    await page.clock.runFor(384);
     await expect(page.getByRole('region', { name: 'Trail controls' })).toHaveCount(0);
   });
 });

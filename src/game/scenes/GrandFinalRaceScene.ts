@@ -24,6 +24,7 @@ import {
   drawGrandPrixKartEffects,
   drawGrandPrixRoad,
   GrandFinalCrowd,
+  GrandFinalScenery,
   GRAND_PRIX_KART_ORIGIN_Y,
 } from '../racing/GrandFinalRaceArt';
 import {
@@ -49,7 +50,7 @@ import {
 import { nextDuckGate, sampleGrandFinalLand } from '../racing/GrandFinalTerrain';
 import { ensurePaintedRacerFrames, getPaintedRacerAppearance } from '../racing/PaintedRaceRacers';
 import { formatRacePlace } from '../racing/RaceCompetition';
-import { createRacePlate } from '../racing/RaceInterface';
+import { createRacePlate, loadRaceView, RACE_REGIONS } from '../racing/RaceInterface';
 import { createCharacterNameTag, positionCharacterNameTag } from '../ui/CharacterNameTag';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
@@ -87,6 +88,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private track!: Phaser.GameObjects.Graphics;
   private foreground!: Phaser.GameObjects.Graphics;
   private crowd!: GrandFinalCrowd;
+  private view!: GrandFinalScenery;
   private cars!: Phaser.GameObjects.Graphics;
   private sprites: Phaser.GameObjects.Sprite[] = [];
   private kartSprites: Phaser.GameObjects.Image[] = [];
@@ -133,6 +135,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    for (const region of RACE_REGIONS) loadRaceView(this, region);
   }
 
   public create(data: unknown): void {
@@ -198,6 +201,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.track = this.add.graphics().setDepth(0).setName('grand-final-track');
     this.foreground = this.add.graphics().setDepth(2);
     this.crowd = new GrandFinalCrowd(this);
+    this.view = new GrandFinalScenery(this);
     this.cars = this.add.graphics().setDepth(5).setName('grand-final-vehicles');
     const playerTexture = createUnicornAppearanceTexture(this, 'grand-final-player', appearance);
     const playerUnicart =
@@ -705,7 +709,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         .setScale(Math.max(0.28, finish.scale));
     }
     if (this.stage === 'kart') {
-      drawGrandPrixRoad(this.track, this.foreground, this.crowd, player.kart);
+      drawGrandPrixRoad(this.track, this.foreground, this.crowd, this.view, player.kart);
       this.crowd.end();
       for (const sprite of this.sprites) sprite.setVisible(false);
       for (const tag of this.racerLabels) {
@@ -756,6 +760,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       this.track,
       this.foreground,
       this.crowd,
+      this.view,
       player,
       this.run.elapsedSeconds,
     );

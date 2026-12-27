@@ -269,7 +269,7 @@ export class RaceMobileControlsManager {
     ) {
       this.shell.style.removeProperty('--final-header-space');
     }
-    if (final && active) {
+    if (active && (final || tabletMode)) {
       const controls = this.shell.querySelector<HTMLElement>('.global-game-controls');
       const origin = tabletMode ? this.game.canvas : this.shell;
       const clearance = raceHudClearance(
@@ -277,7 +277,7 @@ export class RaceMobileControlsManager {
         controls?.getBoundingClientRect().bottom,
       );
       if (tabletMode) {
-        this.root.style.setProperty('--final-pause-clearance', `${clearance}px`);
+        this.root.style.setProperty('--race-pause-clearance', `${clearance}px`);
       } else {
         this.shell.style.setProperty('--final-header-space', `${clearance}px`);
       }

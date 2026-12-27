@@ -41,6 +41,7 @@ import {
   createRaceJumpMarker,
   createRaceNameTag,
   createRacePlate,
+  loadRaceView,
   positionRaceNameTag,
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
@@ -48,6 +49,7 @@ import {
 } from '../racing/RaceInterface';
 import {
   createLayeredRaceBackdrop,
+  raceLandscape,
   createRaceSpeedStreaks,
   playRaceFinishBurst,
   type RaceSpeedStreak,
@@ -136,6 +138,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    loadRaceView(this, raceLandscape(COURSE.id));
   }
 
   public create(): void {

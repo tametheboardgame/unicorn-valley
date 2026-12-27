@@ -1,3 +1,4 @@
+import { raceViewKey } from './RaceInterface';
 import { getRaceScenery } from './RaceScenery';
 import type Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -107,6 +108,19 @@ function addCourseLandmark(
   scene.add.circle(x + 2, trunkY - 101, 39, 0x78c88a, 0.92).setDepth(2);
 }
 
+export function raceLandscape(courseId: string) {
+  const { landmark } = getRaceScenery(courseId);
+  if (landmark === 'ocean' || landmark === 'dune') return 'shore';
+  if (landmark === 'pine') return 'woods';
+  if (landmark === 'crystal') return 'brook';
+  return 'meadow';
+}
+
+const PARALLAX = 0.12;
+export function landscapeWidth(worldWidth: number) {
+  return GAME_WIDTH + Math.ceil(Math.max(0, worldWidth - GAME_WIDTH) * PARALLAX) + 4;
+}
+
 export function createLayeredRaceBackdrop(
   scene: Phaser.Scene,
   worldWidth: number,
@@ -114,6 +128,34 @@ export function createLayeredRaceBackdrop(
   courseId: string,
 ): void {
   const scenery = getRaceScenery(courseId);
+  const region = raceLandscape(courseId);
+  const key = raceViewKey(region);
+  if (scene.textures.exists(key)) {
+    const surf = scenery.landmark === 'ocean';
+    const height = surf ? 555 : groundY;
+    // Only the distant view drifts. Keep all playable objects in course space.
+    scene.add
+      .image(-2, 0, key)
+      .setOrigin(0)
+      .setDisplaySize(landscapeWidth(worldWidth), height)
+      .setScrollFactor(PARALLAX, 1)
+      .setDepth(-18)
+      .setName(surf ? 'surf-ocean-backdrop' : 'race-panorama-' + region);
+    scene.add
+      .rectangle(worldWidth / 2, height / 2, worldWidth, height, scenery.sky, surf ? 0.12 : 0.065)
+      .setDepth(-17);
+    scene.add
+      .rectangle(
+        worldWidth / 2,
+        height,
+        worldWidth,
+        (GAME_HEIGHT - height) * 2,
+        surf ? scenery.track : scenery.verge,
+      )
+      .setDepth(-20);
+    return;
+  }
+  // Retain procedural scenery if the picture cannot load.
   scene.add
     .rectangle(worldWidth / 2, GAME_HEIGHT / 2, worldWidth, GAME_HEIGHT, scenery.sky, 1)
     .setDepth(-20);

@@ -71,6 +71,7 @@ import {
   createRaceJumpMarker,
   createRaceNameTag,
   createRacePlate,
+  loadRaceView,
   positionRaceNameTag,
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
@@ -78,6 +79,7 @@ import {
 } from '../racing/RaceInterface';
 import {
   createLayeredRaceBackdrop,
+  raceLandscape,
   createRaceSpeedStreaks,
   playRaceFinishBurst,
   type RaceSpeedStreak,
@@ -180,6 +182,10 @@ export class RaceScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    loadRaceView(
+      this,
+      raceLandscape(readMiniGameSession(this.sys.settings.data)?.variantId ?? COURSE.id),
+    );
   }
 
   public create(data: unknown = {}): void {

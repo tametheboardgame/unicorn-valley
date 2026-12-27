@@ -252,3 +252,14 @@ export function addRaceBackControl(scene: Phaser.Scene, label: string, onPress: 
     .setDepth(112);
   plate.add(text).setInteractive({ useHandCursor: true }).on('pointerdown', onPress);
 }
+
+// Race-only art. Share loaded textures across the Cup, trail and Grand Final.
+export const RACE_REGIONS = ['meadow', 'brook', 'woods', 'shore'] as const;
+export type RaceRegion = (typeof RACE_REGIONS)[number];
+export function raceViewKey(region: RaceRegion) {
+  return 'race-view-' + region;
+}
+export function loadRaceView(scene: Phaser.Scene, region: RaceRegion) {
+  const key = raceViewKey(region);
+  if (!scene.textures.exists(key)) scene.load.image(key, 'art/racing/' + region + '.webp');
+}

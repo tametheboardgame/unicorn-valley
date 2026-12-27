@@ -388,7 +388,7 @@
 }
 
 .race-mobile-controls.is-landscape-tablet .race-mobile-pause {
-  top: max(18px, env(safe-area-inset-top));
+  top: max(18px, env(safe-area-inset-top), var(--race-pause-clearance, 0px));
   right: max(20px, env(safe-area-inset-right));
   display: block;
   width: 108px;
@@ -652,7 +652,6 @@
 }
 
 .race-mobile-controls.is-grand-final.is-landscape-tablet .race-mobile-pause {
-  top: max(18px, env(safe-area-inset-top), var(--final-pause-clearance, 0px));
   right: max(5%, env(safe-area-inset-right));
   width: 13%;
   min-height: clamp(35px, 7.5vh, 54px);

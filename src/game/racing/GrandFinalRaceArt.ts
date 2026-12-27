@@ -1,3 +1,4 @@
+import { RACE_REGIONS, raceViewKey } from './RaceInterface';
 import type Phaser from 'phaser';
 import type { UnicartStyle } from '../economy/ChampionshipVillageShopService';
 import { createFrontFacingUnicornPortrait } from '../player/FrontUnicornPortrait';
@@ -95,6 +96,54 @@ function regionProp(g: Phaser.GameObjects.Graphics, theme: number, x: number, al
     g.fillStyle(0x8d785d, alpha).fillRoundedRect(x - 8, 325, 16, 93, 5);
     g.fillStyle(theme === 2 ? 0x477965 : 0x73aa80, alpha).fillEllipse(x, 318, 94, 104);
     g.fillStyle(theme === 2 ? 0x87b18a : 0xe6afd0, alpha).fillEllipse(x - 12, 299, 53, 65);
+  }
+}
+
+// Blend into the approaching region at the existing terrain boundaries.
+// Use two reusable layers with one opaque base, including on retry.
+export class GrandFinalScenery {
+  private readonly layers: Phaser.GameObjects.Image[] = [];
+
+  public constructor(private readonly scene: Phaser.Scene) {}
+
+  public draw(
+    g: Phaser.GameObjects.Graphics,
+    theme: ThemeBlend,
+    progress: number,
+    kart = false,
+  ): boolean {
+    const keys = [theme.from, theme.to].map((i) => raceViewKey(RACE_REGIONS[i]));
+    if (!keys.every((k) => this.scene.textures.exists(k))) {
+      for (const layer of this.layers) layer.setVisible(false);
+      scenery(g, theme, progress);
+      return false;
+    }
+    g.clear();
+    const surf = theme.from === 3;
+    const height = kart ? 380 : surf ? 608 : 578;
+    const span = kart
+      ? GRAND_PRIX_LENGTH
+      : surf
+        ? GRAND_FINAL_SURF_LENGTH
+        : GRAND_FINAL_LAND_LENGTH;
+    const pan = Math.min(1, progress / span) * 460;
+    for (const [i, key] of keys.entries()) {
+      const layer =
+        this.layers[i] ??
+        this.scene.add
+          .image(0, 0, key)
+          .setOrigin(0)
+          .setDepth(i - 3)
+          .setName('grand-final-view-' + i);
+      this.layers[i] = layer;
+      if (layer.texture.key !== key) layer.setTexture(key);
+      layer
+        .setPosition(-pan, kart ? -134 : 0)
+        .setDisplaySize(1740, height)
+        .setAlpha(i ? theme.mix : 1)
+        .setVisible(!i || theme.mix > 0);
+    }
+    return true;
   }
 }
 
@@ -369,13 +418,14 @@ export function drawGrandFinalSideTrack(
   g: Phaser.GameObjects.Graphics,
   foreground: Phaser.GameObjects.Graphics,
   crowd: GrandFinalCrowd,
+  view: GrandFinalScenery,
   player: GrandFinalRacer,
   elapsed: number,
 ): void {
   const surf = player.discipline === 'surf';
   const progress = player.run.movement.progress;
   const theme = surf ? SURF_THEME : grandFinalThemeBlend(progress, GRAND_FINAL_LAND_LENGTH / 3, 3);
-  scenery(g, theme, progress);
+  view.draw(g, theme, progress);
   const ground = 530;
   const scroll = progress - 300;
   if (surf && GRAND_FINAL_SURF.surfTerrain) {
@@ -494,6 +544,7 @@ export function drawGrandPrixRoad(
   g: Phaser.GameObjects.Graphics,
   foreground: Phaser.GameObjects.Graphics,
   crowd: GrandFinalCrowd,
+  view: GrandFinalScenery,
   camera: KartMotion,
 ): void {
   const section = grandFinalThemeBlend(camera.progress, 7000, 4);
@@ -502,22 +553,24 @@ export function drawGrandPrixRoad(
     from: section.from === 3 ? 0 : section.from,
     to: section.to === 3 ? 0 : section.to,
   };
-  scenery(g, backdrop, camera.progress);
+  const painted = view.draw(g, backdrop, camera.progress, true);
   g.fillStyle(themeColour([0x8fc28a, 0x83b6be, 0x749e80, 0xbba68e], section)).fillRect(
     0,
     200,
     1280,
     520,
   );
-  // Long silhouettes give the road a distinct setting without occluding traffic.
-  for (let i = 0; i < 7; i++) {
-    const x = wrap(i * 230 - camera.progress * 0.06, 1610) - 100;
-    g.fillStyle(themeColour([0x72ad80, 0x9ba7cf, 0x527e69, 0xa193b0], section)).fillEllipse(
-      x,
-      206,
-      380,
-      75,
-    );
+  // Preserve silhouettes if a view fails to load.
+  if (!painted) {
+    for (let i = 0; i < 7; i++) {
+      const x = wrap(i * 230 - camera.progress * 0.06, 1610) - 100;
+      g.fillStyle(themeColour([0x72ad80, 0x9ba7cf, 0x527e69, 0xa193b0], section)).fillEllipse(
+        x,
+        206,
+        380,
+        75,
+      );
+    }
   }
   const step = 100;
   const start = Math.floor(camera.progress / step) * step;

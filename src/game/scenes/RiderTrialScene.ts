@@ -20,6 +20,7 @@ import {
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { getRiderTrailKey, RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
+import { createTrailView, drawTrailPost, preloadTrailView } from '../racing/RiderTrailScenery';
 import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
@@ -91,6 +92,14 @@ function project(distance: number, lane: number): { x: number; y: number; scale:
   };
 }
 
+function trailFor(session: MiniGameSession | null): RiderTrailKey {
+  const id =
+    session?.gameId === MINI_GAME_IDS.rainbowRunRacing
+      ? session.variantId
+      : `rider-trial:${new URLSearchParams(globalThis.location.search).get('trail')}`;
+  return getRiderTrailKey(id) ?? 'meadow';
+}
+
 export class RiderTrialScene extends Phaser.Scene {
   private trailKey: RiderTrailKey = 'meadow';
   private session: MiniGameSession | null = null;
@@ -136,33 +145,23 @@ export class RiderTrialScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    preloadTrailView(this, trailFor(readMiniGameSession(this.sys.settings.data)));
   }
 
   public create(entry: unknown): void {
     this.data.set(RACE_MUSIC_ACTIVE, false);
     const session = readMiniGameSession(entry);
     this.session = session?.gameId === MINI_GAME_IDS.rainbowRunRacing ? session : null;
-    const variantId = this.session
-      ? this.session.variantId
-      : `rider-trial:${new URLSearchParams(globalThis.location.search).get('trail')}`;
-    this.trailKey = getRiderTrailKey(variantId) ?? 'meadow';
+    this.trailKey = trailFor(this.session);
     this.touchControls = browserHasRaceTouchCapability() ? new RiderTrailTouchControls() : null;
-    const colours = COLOURS[this.trailKey];
-    this.cameras.main.setBackgroundColor(colours.sky);
-    this.add.circle(944, 119, 52, 0xffe7b2, 0.92);
-    this.add.ellipse(245, HORIZON + 4, 760, 240, colours.far, 0.81);
-    this.add.ellipse(1080, HORIZON + 8, 810, 257, colours.far, 0.9);
-    if (this.trailKey === 'woods') {
-      const trees = this.add.graphics();
-      for (let index = 0; index < 10; index += 1) {
-        const offset = 74 + index * 48;
-        const peak = 132 - ((index * 41) % 103);
-        for (const x of [CENTRE - offset, CENTRE + offset]) {
-          trees.fillStyle(index % 2 ? 0x365b59 : 0x30534e);
-          trees.fillTriangle(x, peak, x - 32, HORIZON + 15, x + 32, HORIZON + 15);
-        }
-      }
-    }
+    createTrailView(
+      this,
+      this.trailKey,
+      COLOURS[this.trailKey],
+      project,
+      LOOKAHEAD,
+      ROAD_EDGE_LANE,
+    );
     this.track = this.add.graphics();
     const { save } = getBrowserSaveService().loadWithResult({ repairStorage: false });
     const appearance = save
@@ -560,15 +559,6 @@ export class RiderTrialScene extends Phaser.Scene {
     if (!track) return;
     const colours = COLOURS[this.trailKey];
     track.clear();
-    track.fillStyle(colours.verge, 1).fillRect(0, HORIZON, GAME_WIDTH, GAME_HEIGHT - HORIZON);
-    const nearLeft = project(0, -ROAD_EDGE_LANE);
-    const nearRight = project(0, ROAD_EDGE_LANE);
-    const farLeft = project(LOOKAHEAD, -ROAD_EDGE_LANE);
-    const farRight = project(LOOKAHEAD, ROAD_EDGE_LANE);
-    track.fillStyle(colours.road, 1);
-    track.fillTriangle(farLeft.x, farLeft.y, farRight.x, farRight.y, nearRight.x, nearRight.y);
-    track.fillTriangle(farLeft.x, farLeft.y, nearRight.x, nearRight.y, nearLeft.x, nearLeft.y);
-
     for (
       let distance = LOOKAHEAD - ((this.run.distance + LOOKAHEAD) % 72);
       distance > 0;
@@ -576,16 +566,15 @@ export class RiderTrialScene extends Phaser.Scene {
     ) {
       for (const lane of [-1.62, 1.62]) {
         const { x, y, scale } = project(distance, lane);
-        track.fillStyle(colours.post, 0.9).fillEllipse(x, y - 15 * scale, 11 * scale, 33 * scale);
-        if (
-          this.trailKey === 'woods' &&
-          Math.round((distance + this.run.distance) / 72) % 3 === 0
-        ) {
-          track.fillStyle(0xffda82, 0.23).fillCircle(x, y - 36 * scale, 30 * scale);
-          track
-            .fillStyle(0xffe69e)
-            .fillRoundedRect(x - 6 * scale, y - 46 * scale, 12 * scale, 20 * scale, 3 * scale);
-        }
+        drawTrailPost(
+          track,
+          this.trailKey,
+          colours.post,
+          x,
+          y,
+          scale,
+          Math.round((distance + this.run.distance) / 72),
+        );
       }
       for (const lane of [-0.5, 0.5]) {
         const near = project(distance, lane);
