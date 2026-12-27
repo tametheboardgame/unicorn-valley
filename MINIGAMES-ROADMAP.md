@@ -14,6 +14,10 @@ Programme ID: **MG**
 
 Status: **approved direction / independent programme**
 
+## Current Valley completion priority — WP07B (approved 26 December 2026)
+
+The current section's [VALLEY-WP07B portfolio quality and depth work package](docs/work-packages/VALLEY-WP07B-MINI-GAME-PORTFOLIO.md) governs improvement of all released games before the Valley polish and Candylane. David approved the nine acceptance criteria (defect review, Arcade-quality art, meaningful selectable challenge, sufficient depth, final regression, teaching, progression/replayability, outcomes and integration). Use the actual released inventory and the per-game ledger; iterate autonomously in bounded batches and obtain grouped preview feedback, retaining required human and release gates. This is a refinement of the current portfolio, not permission to start unrelated new standalone games. The individual MG expansion packages below remain historical or later scope except where bounded work is explicitly needed by WP07B. Do not duplicate prior accepted work or the current C24 work.
+
 ## Current stage
 
 **MG-WP0 through MG-WP6 are complete, with MG-WP6 — Rainbow Disc receiving final human approval on 2026-10-06. MG-WP7 — Pond Leap expansion is next. A later MG-WP14 second pass will return to Chess Academy for a much larger curriculum and local pass-and-play chess.**

@@ -5,9 +5,9 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: Grouped WP07B.2 play and visual acceptance, then separate release authorisation
+human_gate: Grouped preview accepted 27 December 2026. Production authorisation still required.
 mini_game_platform_impact: changed - cloud-claw
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Lever, settling, three-drop drills, original slip odds, return and settlement
 ---
 
@@ -31,4 +31,8 @@ test_impact_scope: Lever, settling, three-drop drills, original slip odds, retur
 
 See [the phone captures](wp07b/arcade-phones.webp). Chromium Canvas and simulated touch. Local unit and browser contracts include CabinetPractice, StarlightArcadeService, the MG-WP4 caller and input cases and WP19 Starlight Arcade. The paid journey uses a test save, three cabinets, daily redemption, exit and reload. No live saves used.
 
-Keep hosted play, human review, physical device observations, integrated regression, final impact review and current-base qualification distinct. No release authorised.
+## Acceptance and cumulative review
+
+On 27 December 2026 the owner accepted the visuals and gameplay in [the grouped preview](https://64f9d84f.everhorn.pages.dev/) at `d61905a384fcfc2356020b6943de66162d9149eb` for final testing. The review covers this group only. Device unspecified. Release authorisation remains separate.
+
+Revalidated against d71e51fe. Reviewed the cumulative diff with no change to the accepted runtime, launcher, Adventure saves or economy. Local validation passed again with 1,250 unit tests, build, architecture, performance budgets and static smoke. Require current-head qualification, immutable smoke and integrated regression, including older profiles and physical observation.

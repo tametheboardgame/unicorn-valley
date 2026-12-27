@@ -374,3 +374,9 @@ Accepted 19 December 2026 by David. This records the naming decision and rollout
 3. Preview the wording and geography on desktop and tablet. Check that a new adventure and an existing save both work, the map distinguishes world from starting region, and local Valley names still read correctly. Coordinate any release with the existing work packages and use normal checks.
 
 This decision authorises recording the plan. It does not rename the repository, change the live game, or begin expansion work.
+
+### EH1 implementation and terminology · 23–24 December 2026
+
+The [23 December refinement](https://github.com/tametheboardgame/unicorn-valley/pull/426) calls the starting region a **province**. Everhorn is the game and world. Unicorn Valley is its first province. Sunbeam Village, Rainbow Meadow, Crystal Brook, Whispering Woods, Starlight Beach and Candylane are areas within it. Interiors resolve through their parent area for Continue, the map and Places. Keep local titles including Champion of the Valley. No future province is named. Candylane retains the scope and gates of UV-D033.
+
+[EH1A](docs/work-packages/EH1A-TITLE.md) shipped first on the existing host. [EH1B](docs/work-packages/EH1B-SAVE-TRANSFER.md) added explicit save transfer and recovery before WP07A. David confirmed [Everhorn](https://everhorn.pages.dev/) on 24 December. Keep the [original site](https://unicorn-valley.pages.dev/) playable for recovery. A browser keeps the two origins separate. Preserve the original, require confirmation to replace an adventure and keep repository identity, keys, scene IDs and routes stable.
