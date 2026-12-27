@@ -111,16 +111,30 @@ async function expectLandscapeControlsAroundClearTrack(page: Page): Promise<void
 }
 
 async function expectCanvasControlsDisabled(page: Page, sceneKey: string): Promise<void> {
-  const sceneObjects = await page.evaluate((activeSceneKey) => {
-    const diagnosticWindow = window as typeof window & {
-      __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
-    };
-    return (
-      diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__
-        ?.snapshot()
-        .scenes.find((scene) => scene.key === activeSceneKey)?.objects ?? []
-    );
-  }, sceneKey);
+  // A scene can be active during preload, with the HTML deck visible while its
+  // canvas objects are still empty. Capture the snapshot that proves both the
+  // scene-created assistance control and the frame-created manual input exist.
+  const ready = await page.waitForFunction(
+    (activeSceneKey) => {
+      const diagnosticWindow = window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
+      };
+      const snapshot = diagnosticWindow.__UNICORN_VALLEY_DIAGNOSTICS__?.snapshot();
+      if (!snapshot?.activeScenes.includes(activeSceneKey)) return false;
+      const objects = snapshot.scenes.find((scene) => scene.key === activeSceneKey)?.objects;
+      if (
+        !objects?.some((object) => object.name === 'race-assistance-toggle') ||
+        !objects.some((object) => object.name === 'race-run-touch-zone')
+      ) {
+        return false;
+      }
+      return objects;
+    },
+    sceneKey,
+    { timeout: SCENE_WAIT_TIMEOUT_MS },
+  );
+  const sceneObjects = (await ready.jsonValue()) as DiagnosticObject[];
+  await ready.dispose();
   const objectByName = (name: string): DiagnosticObject | null =>
     sceneObjects.find((object) => object.name === name) ?? null;
 
