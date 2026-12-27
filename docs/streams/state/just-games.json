@@ -7,6 +7,6 @@
   "branch": "agent/mg-wp07b-checkpoints",
   "prNumber": 442,
   "baseMainSha": "d71e51fe0134db984400f0562774b5da2abe017b",
-  "updatedOn": "2026-12-26",
-  "note": "WP07B ledger and evidence in #442. Planning #434 integrated. #435–440 accepted for final testing. Arcade previews #441 and #443 await review. Racing and integrated regression in progress. Physical observation and release approval remain separate."
+  "updatedOn": "2026-12-27",
+  "note": "WP07B ledger #442. Twelve games accepted for final testing. #435–440 qualified on d71e51fe. #441 and #443 ready for qualification. Racing and integrated checks in progress. Physical observation and release authorisation are separate."
 }
