@@ -27,6 +27,12 @@ test_impact_scope: Course art, results, help after scrolling, race controls, tra
 8. **Outcomes**. Saw first through fourth, trail misses and clears, and the final standings. Preserve existing 30/15/8/0 Shimmers, champion trophy, kart and ceremony. No reward for practice. Preserve existing result and replay controls.
 9. **Integration**. Same catalogue, manifest, event IDs, launch and return paths. The follow-up below corrects frame-dependent land jumps. Opponent pace, qualification, storage schema, economy and records are unchanged. Tests cover new and returning Nova saves, Cup gates and standings, surf tricks, trail release, Grand Final qualification, departure and return. Local observations use Chromium with simulated touch. Physical tablet observation is separate.
 
+## Grand Final keyboard follow-up · 27 December 2026
+
+The owner liked the revised presentation and reported missing W and S actions on 65e055e1. Keep the reviewed art and layouts. W joins Space and Up for a single jump in the gallop and surf stages. Hold S or Down to duck during the gallop. Releasing either key ends its input. D and Right still run or surf, A and D steer the kart, T and X still request tricks. Desktop hint text includes the shortcuts. The touch deck is unchanged.
+
+On the earlier build, the Grand Final browser check reproduced the issue. Holding S left the standing rider at 136 pixels. The revised check measures the rider on the level starting grid, waits for the rider to crouch and stand for both duck keys, then checks take-off and landing for each jump key. The same gate, movement, pause, restart and safe abort checks remain. Passed in Chromium with and without WebGL disabled. The tablet pause layout and Just Games return passed too. Both standalone and combined validation passed, including 1,259 and 1,309 unit tests respectively. No movement tuning, qualification, rewards or save changes.
+
 ## Third playtest · 27 December 2026
 
 The owner liked the revised courses. The next review covers the finish, assistance, consistency across disciplines and the Grand Final. [See the latest play captures](wp07b/race-finish.webp). Earlier images below remain as comparisons.

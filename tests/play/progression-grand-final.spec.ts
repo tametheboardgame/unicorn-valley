@@ -579,6 +579,32 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
   }
 
   await expect.poll(() => raceText('grand-final-time'), { timeout: 15_000 }).not.toBe('0:00');
+  if (!requireTouch) {
+    // Stay on the starting grid so terrain changes cannot masquerade as a jump.
+    const rider = async () => {
+      const sprite = (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === race)
+        ?.objects.find((o) => o.visible && o.name === 'grand-final-racer:player');
+      if (!sprite) throw new Error('Missing Grand Final rider');
+      return sprite;
+    };
+    const standing = await rider();
+    for (const key of ['s', 'ArrowDown']) {
+      await page.keyboard.down(key);
+      await expect
+        .poll(async () => (await rider()).displayHeight)
+        .toBeLessThan(standing.displayHeight);
+      await page.keyboard.up(key);
+      await expect.poll(async () => (await rider()).displayHeight).toBe(standing.displayHeight);
+    }
+    for (const key of ['w', 'ArrowUp', 'Space']) {
+      await page.keyboard.press(key);
+      await expect
+        .poll(async () => (await rider()).y, { intervals: [50, 75] })
+        .toBeLessThan(standing.y - 10);
+      await expect.poll(async () => (await rider()).y).toBe(standing.y);
+    }
+  }
   await page.keyboard.down('ArrowRight');
   await page.keyboard.press('Space');
   await page.waitForTimeout(1500);

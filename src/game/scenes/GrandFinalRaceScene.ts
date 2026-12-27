@@ -82,6 +82,9 @@ export const GRAND_FINAL_RACE_CONTRACT = defineSceneContract({
 
 type Text = Phaser.GameObjects.Text;
 type Control = 'left' | 'right' | 'trick';
+const JUMP_KEYS = ['SPACE', 'UP', 'W'] as const;
+const RACE_KEYS = [...JUMP_KEYS, 'LEFT', 'RIGHT', 'A', 'D', 'T', 'DOWN', 'S'] as const;
+type RaceKey = (typeof RACE_KEYS)[number];
 const STAGE_NAMES = {
   gallop: '1 · Valley Gallop',
   surf: '2 · Ocean Crossing',
@@ -118,7 +121,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     }
   > | null = null;
   private touches = new Map<number, Control>();
-  private keys: Phaser.Input.Keyboard.Key[] = [];
+  private readonly keys = new Map<RaceKey, Phaser.Input.Keyboard.Key>();
   private pauseText!: Text;
   private pausePanel!: Phaser.GameObjects.Container;
   private pauseTargets: Phaser.GameObjects.Rectangle[] = [];
@@ -321,18 +324,9 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.createPauseMenu();
 
     const keyboard = this.input.keyboard;
-    this.keys = keyboard
-      ? [
-          keyboard.addKey('LEFT', true),
-          keyboard.addKey('RIGHT', true),
-          keyboard.addKey('A'),
-          keyboard.addKey('D'),
-          keyboard.addKey('SPACE', true),
-          keyboard.addKey('UP', true),
-          keyboard.addKey('T'),
-          keyboard.addKey('DOWN', true),
-        ]
-      : [];
+    if (keyboard) {
+      for (const key of RACE_KEYS) this.keys.set(key, keyboard.addKey(key));
+    }
     const jump = (event: KeyboardEvent) => {
       if (!event.repeat) this.jumpQueued = true;
     };
@@ -342,8 +336,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     const pause = (event: KeyboardEvent) => {
       if (!event.repeat) this.togglePause();
     };
-    keyboard?.on('keydown-SPACE', jump);
-    keyboard?.on('keydown-UP', jump);
+    for (const key of JUMP_KEYS) keyboard?.on('keydown-' + key, jump);
     keyboard?.on('keydown-T', trick);
     keyboard?.on('keydown-X', trick);
     keyboard?.on('keydown-ESC', pause);
@@ -368,8 +361,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
 
     this.scale.on('resize', this.clearInput, this);
     scope.own(() => {
-      keyboard?.off('keydown-SPACE', jump);
-      keyboard?.off('keydown-UP', jump);
+      for (const key of JUMP_KEYS) keyboard?.off('keydown-' + key, jump);
       keyboard?.off('keydown-T', trick);
       keyboard?.off('keydown-X', trick);
       keyboard?.off('keydown-ESC', pause);
@@ -380,7 +372,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
 
       this.scale.off('resize', this.clearInput, this);
       this.clearInput();
-      this.keys = [];
+      this.keys.clear();
       this.controls = null;
       this.session = null;
     });
@@ -484,7 +476,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     for (const control of Object.values(this.controls ?? {})) control.plate.setScale(1);
     this.jumpQueued = false;
     this.trickQueued = false;
-    for (const key of this.keys) key.reset();
+    for (const key of this.keys.values()) key.reset();
   }
 
   private togglePause(): void {
@@ -520,9 +512,9 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.controls.left.label.setText(kart ? 'Left' : surf ? 'Surf  →' : 'Run  →');
     this.controls.left.hint.setText(kart ? '← / A' : 'Hold → / D');
     this.controls.right.label.setText(kart ? 'Right' : '↑  Jump');
-    this.controls.right.hint.setText(kart ? '→ / D' : 'Space');
+    this.controls.right.hint.setText(kart ? '→ / D' : 'Space / ↑ / W');
     this.controls.trick.label.setText(surf ? 'Trick' : '↓  Duck');
-    this.controls.trick.hint.setText(surf ? 'T / X' : 'Hold ↓');
+    this.controls.trick.hint.setText(surf ? 'T / X' : 'Hold ↓ / S');
     this.syncCanvasControls();
   }
 
@@ -593,17 +585,17 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       } else {
         this.accumulator += elapsed;
         const held = [...this.touches.values()];
-        const down = (index: number) => this.keys[index]?.isDown ?? false;
+        const down = (key: RaceKey) => this.keys.get(key)?.isDown ?? false;
         const steer =
-          Number(down(1) || down(3) || held.includes('right')) -
-          Number(down(0) || down(2) || held.includes('left'));
+          Number(down('RIGHT') || down('D') || held.includes('right')) -
+          Number(down('LEFT') || down('A') || held.includes('left'));
         while (this.accumulator >= GRAND_FINAL_STEP) {
           this.accumulator -= GRAND_FINAL_STEP;
           this.run = stepGrandFinal(this.run, {
-            throttle: down(1) || down(3) || held.includes('left') ? 1 : 0,
+            throttle: down('RIGHT') || down('D') || held.includes('left') ? 1 : 0,
             jump: this.jumpQueued,
             trick: this.trickQueued,
-            duck: this.stage === 'gallop' && (down(7) || held.includes('trick')),
+            duck: this.stage === 'gallop' && (down('DOWN') || down('S') || held.includes('trick')),
             steer,
           });
           this.jumpQueued = false;
@@ -651,7 +643,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         return 'Smooth crest landing · BOOST!';
       }
       if (surf && canGrandFinalCrestJump(surf)) {
-        return touch ? 'Wave crest · JUMP now!' : 'Wave crest · press Space!';
+        return touch ? 'Wave crest · JUMP now!' : 'Wave crest · press Space or W!';
       }
       if (surf && !surf.grounded && surf.trickProgress === null && surf.speed >= 120) {
         if (player.surfCrestJumpStart !== undefined) {
@@ -669,10 +661,10 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     const gateDistance = gate ? Math.max(0, gate.progress - progress) : Infinity;
     const jumpDistance = obstacle ? Math.max(0, obstacle.progress - progress) : Infinity;
     if (gateDistance < 560 && gateDistance <= jumpDistance) {
-      return touch ? 'Low arch ahead · hold DUCK' : 'Low arch ahead · hold ↓';
+      return touch ? 'Low arch ahead · hold DUCK' : 'Low arch ahead · hold ↓ or S';
     }
     if (jumpDistance < 450) {
-      return touch ? 'Hurdle ahead · JUMP!' : 'Hurdle ahead · press Space!';
+      return touch ? 'Hurdle ahead · JUMP!' : 'Hurdle ahead · press Space or W!';
     }
     if (GRAND_FINAL_LAND_LENGTH - progress < 1600) return 'Surf changeover ahead · keep moving';
     return 'Jump the hurdles · duck under low arches';
