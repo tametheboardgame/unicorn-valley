@@ -21,7 +21,12 @@ import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { getRiderTrailKey, RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
 import { createTrailView, drawTrailPost, preloadTrailView } from '../racing/RiderTrailScenery';
-import { createRacePlate, createRaceSparkleCounter } from '../racing/RaceInterface';
+import {
+  createRacePlate,
+  createRaceHud,
+  RACE_PROGRESS_WIDTH,
+  raceResult,
+} from '../racing/RaceInterface';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
 import {
@@ -40,7 +45,7 @@ import type { SaveWriteStatus } from '../save/SaveService';
 import { createResidentNameTag } from '../ui/CharacterNameTag';
 import { browserHasRaceTouchCapability } from '../ui/RaceTouchCapability';
 import { type RiderTrailAction, RiderTrailTouchControls } from '../ui/RiderTrailTouchControls';
-import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
+
 import { createUiText } from '../ui/UiPrimitives';
 import { CRYSTAL_CUP_HUB_LOCATION_ID } from '../world/CrystalCupHubMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
@@ -60,16 +65,10 @@ const GALLOP_STRIDE_DISTANCE = 68;
 interface RiderButtonStyle {
   width: number;
   height: number;
-  tone: 'gold' | 'purple';
+  tone: 'gold' | 'purple' | 'plum';
 }
 
 const RIDER_CONTROL_STYLE: RiderButtonStyle = { width: 154, height: 64, tone: 'gold' };
-const PRIMARY_RESULT_STYLE: RiderButtonStyle = { width: 248, height: 58, tone: 'gold' };
-const SECONDARY_RESULT_STYLE: RiderButtonStyle = {
-  width: 200,
-  height: UI_DESIGN_TOKENS.control.minimumTouchTargetPx,
-  tone: 'purple',
-};
 const COLOURS = {
   meadow: { sky: 0x9de1e9, far: 0x7fbea6, verge: 0x85bf85, road: 0xc8a873, post: 0x78d6c7 },
   crystal: { sky: 0x536394, far: 0x6b87ad, verge: 0x47597e, road: 0x819bb9, post: 0xbcecff },
@@ -116,7 +115,8 @@ export class RiderTrialScene extends Phaser.Scene {
   private riderNameTag: Phaser.GameObjects.Container | null = null;
   private reduceMotion = false;
   private progress: Phaser.GameObjects.Text | null = null;
-  private setSparkles: ((collected: number) => void) | null = null;
+  private hud!: ReturnType<typeof createRaceHud>;
+  private deck: Phaser.GameObjects.Container[] = [];
   private finishSign: Phaser.GameObjects.Text | null = null;
   private duckCue: Phaser.GameObjects.Text | null = null;
   private hint: Phaser.GameObjects.Text | null = null;
@@ -189,30 +189,15 @@ export class RiderTrialScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setName('rider-finish-gate')
       .setVisible(false);
-    const title = createRacePlate(this, CENTRE, 50, 570, 64, 'plum');
-    title.add(
-      createUiText(this, 0, 0, RIDER_TRAILS[this.trailKey].title, {
-        color: '#fff8ed',
-        fontSize: '28px',
-        fontStyle: 'bold',
-      }).setOrigin(0.5),
-    );
-    this.progress = createUiText(this, 1150, 73, '', {
-      fontSize: '18px',
-      color: '#fff8ed',
-      fontStyle: 'bold',
-      stroke: '#3b234e',
-      strokeThickness: 5,
-    })
-      .setOrigin(0.5)
-      .setName('rider-progress');
-    this.setSparkles = createRaceSparkleCounter(
+    this.hud = createRaceHud(
       this,
-      1150,
-      41,
+      RIDER_TRAILS[this.trailKey].title,
+      0,
       RIDER_TRAILS[this.trailKey].sparkles.length,
       'rider-sparkles',
     );
+    this.progress = this.hud.position.setName('rider-progress');
+    this.deck = [];
     this.duckCue = createUiText(this, CENTRE, 661, '↓ Ducking', {
       color: '#fff8ed',
       fontStyle: 'bold',
@@ -224,7 +209,7 @@ export class RiderTrialScene extends Phaser.Scene {
       .setDepth(3)
       .setName('rider-ducking')
       .setVisible(false);
-    this.hint = createUiText(this, CENTRE, 115, '', {
+    this.hint = createUiText(this, CENTRE, 128, '', {
       fontSize: '18px',
       color: '#fff8ed',
       fontStyle: 'bold',
@@ -233,16 +218,34 @@ export class RiderTrialScene extends Phaser.Scene {
     }).setOrigin(0.5);
     if (!this.touchControls) {
       [88, 253, GAME_WIDTH - 253, GAME_WIDTH - 88].forEach((x, index) => {
-        this.addControl(x, 625, this.ridingActions[index]);
+        this.deck.push(
+          this.addControl(
+            x,
+            628,
+            {
+              ...this.ridingActions[index],
+              label: ['Left  ←', 'Right  →', 'Jump · Space', 'Duck  ↓'][index],
+            },
+            { width: 154, height: 78, tone: index === 2 ? 'gold' : 'purple' },
+          ),
+        );
       });
-      this.addControl(
-        110,
-        50,
-        { ...this.returnAction, name: 'rider-home' },
-        {
-          ...RIDER_CONTROL_STYLE,
-          width: 200,
-        },
+      this.deck.push(
+        this.addControl(
+          110,
+          42,
+          {
+            ...this.returnAction,
+            name: 'rider-home',
+            label: this.returnAction.label.replace('Back to ', '‹  '),
+          },
+          {
+            ...RIDER_CONTROL_STYLE,
+            width: 184,
+            height: 48,
+            tone: 'plum',
+          },
+        ),
       );
     }
 
@@ -288,9 +291,9 @@ export class RiderTrialScene extends Phaser.Scene {
       .setDepth(2);
     button.add(
       createUiText(this, 0, 0, label, {
-        color: tone === 'purple' ? '#fff8ed' : '#35223f',
+        color: tone !== 'gold' ? '#fff8ed' : '#35223f',
         fontStyle: 'bold',
-        fontSize: tone === 'purple' ? '18px' : '21px',
+        fontSize: tone === 'plum' ? '17px' : '20px',
       }).setOrigin(0.5),
     );
     button.setInteractive({ useHandCursor: true });
@@ -439,6 +442,8 @@ export class RiderTrialScene extends Phaser.Scene {
     if (this.run.outcome === 'riding') return;
     this.notice?.destroy();
     this.notice = null;
+    this.hud.setVisible(true);
+    for (const button of this.deck) button.setVisible(true);
     this.noticeAction = null;
     this.lane = 0;
     this.visualLane = 0;
@@ -461,52 +466,30 @@ export class RiderTrialScene extends Phaser.Scene {
   ): void {
     this.notice?.destroy();
     this.noticeAction = actions[0].press;
-    const stacked = actions.length > 1 && this.run.outcome === 'clear';
     const touch = this.touchControls;
-    const panel = createRacePlate(
-      this,
-      CENTRE,
-      stacked ? 315 : 300,
-      630,
-      touch ? 200 : stacked ? 330 : 266,
-      'plum',
-    )
-      .setDepth(12)
-      .setName(name);
+    const finished = this.run.outcome === 'clear';
+    for (const button of this.deck) button.setVisible(false);
+    if (finished) this.hud.setVisible(false);
+    if (!touch) {
+      const [summary, ...rest] = description.split('\n');
+      this.notice = raceResult(this, title, summary, rest.join('\n'), actions).setName(name);
+      return;
+    }
+    const panel = createRacePlate(this, CENTRE, 300, 630, 200, 'plum').setDepth(12).setName(name);
     panel.add([
-      createUiText(this, 0, touch ? -45 : stacked ? -94 : -81, title, {
+      createUiText(this, 0, -45, title, {
         color: '#fff8ed',
         fontSize: '36px',
         fontStyle: 'bold',
       }).setOrigin(0.5),
-      createUiText(this, 0, touch ? 23 : stacked ? -28 : -11, description, {
+      createUiText(this, 0, 23, description, {
         color: '#f1e1fa',
         fontSize: '20px',
         align: 'center',
         wordWrap: { width: 530 },
       }).setOrigin(0.5),
     ]);
-    if (touch) {
-      touch.show(actions);
-    } else if (stacked) {
-      const primaryY = 38;
-      const secondaryY =
-        primaryY +
-        (PRIMARY_RESULT_STYLE.height + SECONDARY_RESULT_STYLE.height) / 2 +
-        UI_DESIGN_TOKENS.spacing.lgPx;
-      for (const [index, action] of actions.entries()) {
-        panel.add(
-          this.addControl(
-            0,
-            index === 0 ? primaryY : secondaryY,
-            action,
-            index === 0 ? PRIMARY_RESULT_STYLE : SECONDARY_RESULT_STYLE,
-          ),
-        );
-      }
-    } else {
-      panel.add(this.addControl(0, 65, actions[0]));
-    }
+    touch.show(actions);
     this.notice = panel;
   }
 
@@ -536,8 +519,12 @@ export class RiderTrialScene extends Phaser.Scene {
     const laneStep = delta / LANE_CHANGE_MS;
     this.visualLane += Phaser.Math.Clamp(this.lane - this.visualLane, -laneStep, laneStep);
     this.updateRiderPresentation();
-    this.progress?.setText(`${Math.floor((this.run.distance / trail.distance) * 100)}% complete`);
-    this.setSparkles?.(this.run.collected.length);
+    this.progress?.setText(`${Math.floor((this.run.distance / trail.distance) * 100)}%`);
+    this.hud.setSparkles?.(this.run.collected.length);
+    this.hud.progress.setDisplaySize(
+      Math.max(1, (this.run.distance / trail.distance) * RACE_PROGRESS_WIDTH),
+      8,
+    );
     this.duckCue?.setVisible(this.run.outcome === 'riding' && this.duck);
     const ahead = trail.obstacles.find((obstacle) => obstacle.distance > this.run.distance);
     this.hint?.setText(

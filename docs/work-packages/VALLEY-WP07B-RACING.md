@@ -8,7 +8,7 @@ parallel_safe: true
 human_gate: Owner preview acceptance before final testing. Separate release authorisation.
 mini_game_platform_impact: changed - rainbow-run-racing
 test_impact_stage: provisional
-test_impact_scope: Course art, touch layout, trail gestures, Cup and Grand Final progression
+test_impact_scope: Course art, results, help after scrolling, race controls, trail gestures, Cup and Grand Final progression
 ---
 
 # WP07B.3 · Rainbow Run Racing
@@ -26,6 +26,22 @@ test_impact_scope: Course art, touch layout, trail gestures, Cup and Grand Final
 7. **Replay**. Existing Cup standings, timed course bests, trail sparkles, airborne tricks and the three different finale disciplines provide distinct goals. A failed trail can be retried at once. Keep practice available before Adventure qualification.
 8. **Outcomes**. Saw first through fourth, trail misses and clears, and the final standings. Preserve existing 30/15/8/0 Shimmers, champion trophy, kart and ceremony. No reward for practice. Preserve existing result and replay controls.
 9. **Integration**. Same catalogue, manifest, event IDs, launch and return paths. The follow-up below corrects frame-dependent land jumps. Opponent pace, qualification, storage schema, economy and records are unchanged. Tests cover new and returning Nova saves, Cup gates and standings, surf tricks, trail release, Grand Final qualification, departure and return. Local observations use Chromium with simulated touch. Physical tablet observation is separate.
+
+## Third playtest · 27 December 2026
+
+The owner liked the revised courses. The next review covers the finish, assistance, consistency across disciplines and the Grand Final. [See the latest play captures](wp07b/race-finish.webp). Earlier images below remain as comparisons.
+
+- **Where to play**. Just Games → Rainbow Run Racing. Finish Shoreline Surge, compare Crystal Lantern Trail, then try Valley Grand Final. The championship link in the [portfolio ledger](https://github.com/tametheboardgame/unicorn-valley/blob/agent/mg-wp07b-checkpoints/docs/work-packages/VALLEY-WP07B-LEDGER.md#latest-handover) opens a first-place example in a page-local save. Choose Continue to results → Race again for a full run.
+- **Controls**. One plum header, consistent progress and action colours, desktop key hints, thumb controls without key legends and a destination matching the launch route. The Grand Final still pauses and restarts all three stages. Trail controls retain their independent two-thumb layout on touch devices. The compact finish card clears the driving controls and shows the time once. It preserves course bests, real awards, failed-save messages and return or replay. A perfect trail offers return first. An incomplete collection offers another go first.
+- **Extra help**. Reproduced a missed mouse click after scrolling on the previous preview build. The interactive child moved with camera hit testing even though the switch looked fixed. Bind the whole switch directly in screen space, show its state and confirm the change. Touch players can change it in the race controls or Pause. Existing assistance adds 5% to forward pace and makes land obstacles more forgiving, with 18 extra pixels of clearance and 82% of the normal collision width. It does not award extra prizes or alter trails or the Grand Final.
+- **Grand Final**. Prioritise the player when name tags would collide. Reuse the painted land course, planted markers and Jump and Duck signs on the gallop. Replace the misleading rocks with foam, glints and breaking crests following the surf physics. The Grand Prix now has layered road markings, kerbs, rails, painted scenery and planted verges. Render the finish in front of the far crowd and behind the nearer stands. Celebrate first place with a lit lakeside podium, trophy, individual medals and the original award calculation. Retain reduced motion and fallback drawing.
+- **Scope**. The two new WebPs are original generated illustrations for this game. Reuse existing racer, crowd and course art. Load the artwork on race entry, outside the initial game download. No change to the save format, Sparkle or Shimmer rules, Cup qualification, quest state, racing physics or opponent pace in this pass. The earlier rolling-course timing repair is documented separately.
+
+### Evidence for the third playtest
+
+Three focused local Chromium selections returned 13/13, 15/15 and 12/12, with overlapping cases. These exercised help after scrolling, Pause during load, the packed start, rotation, two thumbs, Nova unlock and reload, a returning Nova profile, both saved Beach surf results, a failed Cup save, replay, a perfect trail and ordinary Standard first place on Crystal Cascade. The Sunrise test now clicks the named return target at its actual coordinates. No relaxed assertions or timeouts.
+
+On the local combination, played from Just Games through Pause, restart, gallop, surf and kart. Third in 199.1 s, then back to the catalogue without an Adventure write. Inspected frames on the approach to the finish. The captures include this run and the separate first-place preview, not a claim of winning the recorded race. Confirmed the ceremony, results and replay again with reduced motion. Follow-ups removed a redundant word beside the trail counter, corrected the touch gallop hint and extended the spectator barrier to the bottom of the view. See the [ledger](https://github.com/tametheboardgame/unicorn-valley/blob/agent/mg-wp07b-checkpoints/docs/work-packages/VALLEY-WP07B-LEDGER.md#latest-handover) for the exact head, latest build, hosted play and CI. Test environments simulate touch. Owner acceptance for final testing and separate release approval remain open.
 
 ## Second playtest · 27 December 2026
 

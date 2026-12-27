@@ -7,7 +7,7 @@ const hex = (value: number) => '#' + value.toString(16).padStart(6, '0');
 
 // Paint the surface once per visit. The rough edge, two worn lanes and glints
 // stay fixed in course space, including in reduced-motion mode.
-function paintStrip(ctx: CanvasRenderingContext2D, id: string, deck = false) {
+export function paintStrip(ctx: CanvasRenderingContext2D, id: string, deck = false) {
   const palette = getRaceScenery(id);
   const cascade = id === CRYSTAL_CASCADE_RACE_ID;
   const shore = palette.landmark === 'dune';

@@ -34,6 +34,7 @@ import {
   addRaceBackControl,
   addRaceJumpControl,
   createRaceHud,
+  raceResult,
   createRaceNameTag,
   createRacePlate,
   loadRaceView,
@@ -204,8 +205,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     this.createCountdownOverlay();
     this.assistanceControl = createRaceAssistanceControl(
       this,
-      GAME_WIDTH - 150,
-      165,
+
       (_mode, description) => this.showRaceStatus(description),
     );
 
@@ -479,6 +479,12 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     const y = COURSE_GROUND_Y + TUTORIAL_RACERS[0].laneOffset + movement.jumpOffset;
     this.nova.setPosition(x, y);
     positionRaceNameTag(this.novaTag, x, y - NOVA_NAME_OFFSET_Y);
+    const gap = this.player
+      ? Math.max(Math.abs(x - this.player.x) - 107, this.player.y - y - 32, y - this.player.y - 121)
+      : 22;
+    const opacity = Phaser.Math.Clamp(gap / 22, 0, 1);
+    this.novaTag.label.setAlpha(opacity);
+    this.novaTag.plate.setAlpha(opacity);
 
     let pose: UnicornProductionPose = 'idle';
     let angle = 0;
@@ -591,109 +597,16 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       ? 'You crossed the line first. Nova definitely noticed.'
       : 'You finished the course. Nova is waiting to hear how it felt.';
 
-    const panel = createRacePlate(this, GAME_WIDTH / 2, GAME_HEIGHT / 2, 790, 470, 'pearl', 32);
-    const title = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 - 165,
-        `First run complete • ${formatRacePlace(place)}!`,
-        {
-          color: '#60486d',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '35px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5);
-    const result = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 88, resultText, {
-        color: '#6f587a',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '21px',
-        align: 'center',
-        wordWrap: { width: 680 },
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const ribbon = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 22, ribbonText, {
-        color: '#9a654f',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '19px',
-        fontStyle: 'bold',
-        align: 'center',
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const rewardText = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 + 28,
-        reward ? earningsLabel(reward.shimmersEarned, reward.firstWin) : '',
-        {
-          color: '#735b80',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '17px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const continueButton = createRacePlate(
+    this.hud?.setVisible(false);
+    this.finishPanel = raceResult(
       this,
-      GAME_WIDTH / 2,
-      GAME_HEIGHT / 2 + 142,
-      300,
-      76,
-      'gold',
-      28,
-    ).setAlpha(0);
-    const continueText = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 + 142,
-        this.isNovaAtPicnic() ? 'Back to Picnic Hill' : 'Back to Race Hub',
-        {
-          color: '#60486d',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '22px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5)
-      .setAlpha(0);
-
-    this.finishPanel = this.add
-      .container(0, 0, [panel, title, result, ribbon, rewardText, continueButton, continueText])
-      .setScrollFactor(0)
-      .setDepth(150)
-      .setAlpha(0)
-      .setScale(0.86);
-
-    this.tweens.add({
-      targets: this.finishPanel,
-      alpha: 1,
-      scaleX: 1,
-      scaleY: 1,
-      duration: 260,
-      ease: 'Back.Out',
-    });
-    this.time.delayedCall(190, () => {
-      this.tweens.add({ targets: [result, ribbon, rewardText], alpha: 1, y: '-=5', duration: 210 });
-    });
-    this.time.delayedCall(430, () => {
-      continueButton.setInteractive({ useHandCursor: true });
-      this.tweens.add({
-        targets: [continueButton, continueText],
-        alpha: 1,
-        y: '-=5',
-        duration: 190,
-      });
-    });
-
-    continueButton.on('pointerdown', () => {
-      this.exitRace();
-    });
+      'First run complete • ' + formatRacePlace(place) + '!',
+      resultText,
+      [ribbonText, reward ? earningsLabel(reward.shimmersEarned, reward.firstWin) : '']
+        .filter(Boolean)
+        .join('\n'),
+      [{ label: this.isNovaAtPicnic() ? 'Back to Picnic Hill' : 'Back to Race Hub' }],
+    );
   }
 
   public exitRace(): void {

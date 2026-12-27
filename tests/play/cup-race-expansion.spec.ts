@@ -69,7 +69,7 @@ interface DiagnosticObject {
 
 interface DiagnosticScene {
   key: string;
-  camera: { scrollY: number };
+  camera: { scrollX: number; scrollY: number };
   objects: DiagnosticObject[];
   state?: { raceStarted?: boolean };
 }
@@ -1113,3 +1113,49 @@ for (const id of [PETAL_PARADE_RACE_ID, CRYSTAL_CASCADE_RACE_ID]) {
     }
   });
 }
+
+test('WP07B desktop Extra help tracks the camera and leaves the finish card clear', async ({
+  page,
+}) => {
+  await waitForDiagnostics(page);
+  await startRace(page, SHORELINE_SURGE_RACE_ID, 'Shoreline Surge');
+  const race = () => sceneSnapshot(page, 'RaceScene');
+  const mode = () =>
+    page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem('unicorn-valley:race-settings:v1') ?? '{}').assistanceMode,
+    );
+  await waitForRegularRaceStart(page);
+  await page.keyboard.down('ArrowRight');
+  try {
+    await expect
+      .poll(async () => (await race()).camera.scrollX, { timeout: 15000 })
+      .toBeGreaterThan(350);
+    await clickNamedObject(page, 'RaceScene', 'race-assistance-toggle');
+    await expect.poll(mode).toBe('extra-help');
+    expect(
+      (await race()).objects.find((o) => o.name === 'race-assistance-toggle-label')?.text,
+    ).toBe('ON');
+    await clickNamedObject(page, 'RaceScene', 'race-assistance-toggle');
+    await expect.poll(mode).toBe('standard');
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  const { objects } = await race();
+  for (const name of [
+    'race-hud-card',
+    'race-run-button',
+    'race-assistance-control',
+    'race-canvas-back',
+  ]) {
+    expect(objects.find((o) => o.name === name)?.visible).toBe(false);
+  }
+  expect(objects.find((o) => o.name === 'race-assistance-toggle')?.interactive).toBe(false);
+  expect(objects.some((o) => o.text?.includes('Finish order:'))).toBe(false);
+  const actions = ['race-finish-exit-zone', 'race-finish-restart-zone'].map((name) =>
+    objects.find((o) => o.name === name && o.interactive),
+  );
+  expect(actions[0]?.x).toBe(actions[1]?.x);
+  expect(actions[0]?.y).toBeLessThan(actions[1]?.y ?? 0);
+});

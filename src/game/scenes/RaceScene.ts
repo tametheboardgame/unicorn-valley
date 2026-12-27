@@ -6,6 +6,7 @@ import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { GRAND_FINAL_EXPRESS_TICKET_ITEM_ID } from '../../content/r65RaceExpansion';
 import { itemRegistry } from '../../content/registries';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
+import { browserHasRaceTouchCapability } from '../ui/RaceTouchCapability';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
@@ -68,6 +69,7 @@ import {
   addRaceBackControl,
   addRaceJumpControl,
   createRaceHud,
+  raceResult,
   createRaceNameTag,
   createRacePlate,
   loadRaceView,
@@ -162,7 +164,7 @@ export class RaceScene extends Phaser.Scene {
   private speedBurstRemainingMs = 0;
   private speedStreaks: RaceSpeedStreak[] = [];
   private hud: ReturnType<typeof createRaceHud> | null = null;
-  private finishOrderText: Phaser.GameObjects.Text | null = null;
+
   private statusTimer: Phaser.Time.TimerEvent | null = null;
   private finishPanel: Phaser.GameObjects.Container | null = null;
   private readonly collectableSprites = new Map<string, Phaser.GameObjects.Container>();
@@ -291,8 +293,7 @@ export class RaceScene extends Phaser.Scene {
     this.createCountdownOverlay();
     this.assistanceControl = createRaceAssistanceControl(
       this,
-      GAME_WIDTH - 150,
-      165,
+
       (_mode, description) => this.showRaceStatus(description),
     );
 
@@ -315,7 +316,7 @@ export class RaceScene extends Phaser.Scene {
       this.playerShadow = null;
       this.raceRewardSummary = null;
       this.hud = null;
-      this.finishOrderText = null;
+
       this.finishPanel = null;
       this.countdownContainer = null;
       this.countdownText = null;
@@ -504,8 +505,12 @@ export class RaceScene extends Phaser.Scene {
         0,
         74,
         COURSE.surface === 'surf'
-          ? 'Ride the swell • SPACE to jump • T to trick'
-          : 'Jump with SPACE or tap',
+          ? browserHasRaceTouchCapability()
+            ? 'Jump, then tap Trick'
+            : 'Space to jump · T to trick'
+          : browserHasRaceTouchCapability()
+            ? 'Hold Run · tap Jump'
+            : 'Hold → / D · Space to jump',
         {
           color: '#f6eaff',
           fontFamily: 'system-ui, sans-serif',
@@ -940,15 +945,6 @@ export class RaceScene extends Phaser.Scene {
     if (playerStanding) {
       this.hud?.position.setText(`${formatRacePlace(playerStanding.place)} / ${standings.length}`);
     }
-
-    if (this.finishOrderText) {
-      const allFinished = standings.every((standing) => standing.finished);
-      this.finishOrderText.setText(
-        allFinished
-          ? `Finish order: ${standings.map((standing) => standing.name).join(' • ')}`
-          : `Current order: ${standings.map((standing) => standing.name).join(' • ')}`,
-      );
-    }
   }
 
   private showRaceStatus(message: string): void {
@@ -970,17 +966,13 @@ export class RaceScene extends Phaser.Scene {
       this.playerFinishPlace || standings.find((standing) => standing.isPlayer)?.place || 1;
     const reward = this.raceRewardSummary;
     const sandbox = this.isSandboxSession();
-    const bestText = sandbox
-      ? `Practice time: ${(this.finishTimeMs / 1000).toFixed(1)}s`
-      : reward
-        ? reward.isPersonalBest
-          ? reward.previousBestTimeMs === null
-            ? `Personal best: ${(reward.bestTimeMs / 1000).toFixed(1)}s ✦`
-            : `New personal best: ${(reward.bestTimeMs / 1000).toFixed(1)}s • was ${(reward.previousBestTimeMs / 1000).toFixed(1)}s ✦`
-          : `Personal best: ${(reward.bestTimeMs / 1000).toFixed(1)}s`
-        : '';
+    const bestText = reward
+      ? reward.isPersonalBest
+        ? 'New personal best!'
+        : 'Best ' + (reward.bestTimeMs / 1000).toFixed(1) + 's'
+      : '';
     const rewardLines = sandbox
-      ? ['Practice only • adventure race progress unchanged.']
+      ? ['Practice only · Adventure progress unchanged']
       : this.raceSaveFailure
         ? [RACE_SAVE_FAILURE_MESSAGES[this.raceSaveFailure]]
         : reward
@@ -993,182 +985,26 @@ export class RaceScene extends Phaser.Scene {
             ]
           : ['Your race record has been saved.'];
 
-    const panel = createRacePlate(this, GAME_WIDTH / 2, GAME_HEIGHT / 2, 820, 530, 'pearl', 32);
-    const ribbon = createRacePlate(
+    const count = this.runState.collectedIds.length;
+    const total = COURSE.collectables.length;
+    this.hud?.setVisible(false);
+    this.finishPanel = raceResult(
       this,
-      GAME_WIDTH / 2,
-      GAME_HEIGHT / 2 - 218,
-      510,
-      62,
-      'purple',
-      28,
+      'You finished ' + formatRacePlace(place) + '!',
+      [
+        (this.finishTimeMs / 1000).toFixed(1) + 's',
+        total
+          ? count === total
+            ? '✦ All ' + total + ' sparkles!'
+            : '✦ ' + count + ' of ' + total + ' sparkles'
+          : '',
+        bestText,
+      ]
+        .filter(Boolean)
+        .join('   ·   '),
+      rewardLines.join('\n'),
+      [{ label: 'Back to ' + this.returnDestinationLabel() }, { label: 'Race again' }],
     );
-    const title = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 218, `You finished ${formatRacePlace(place)}!`, {
-        color: '#fff6d5',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '36px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-    const time = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 - 158,
-        `Race time: ${(this.finishTimeMs / 1000).toFixed(1)} seconds`,
-        {
-          color: '#60486d',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '21px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const best = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 122, bestText, {
-        color: '#8a5f58',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const rewards = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 60, rewardLines.join('\n'), {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        align: 'center',
-        lineSpacing: 5,
-        wordWrap: { width: 740 },
-      })
-      .setOrigin(0.5)
-      .setAlpha(0)
-      .setName('race-finish-rewards');
-    const sparkles = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 + 48,
-        `Course sparkles: ${this.runState.collectedIds.length} / ${COURSE.collectables.length} • missing some is OK!`,
-        {
-          color: '#735b80',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '17px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5)
-      .setAlpha(0);
-
-    this.finishOrderText = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 88, '', {
-        color: '#735b80',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '16px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 740 },
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-
-    const restart = createRacePlate(
-      this,
-      GAME_WIDTH / 2 - 145,
-      GAME_HEIGHT / 2 + 195,
-      230,
-      70,
-      'gold',
-      26,
-    ).setAlpha(0);
-    const restartText = this.add
-      .text(GAME_WIDTH / 2 - 145, GAME_HEIGHT / 2 + 195, 'Race again', {
-        color: '#60486d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '22px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-
-    const exit = createRacePlate(
-      this,
-      GAME_WIDTH / 2 + 145,
-      GAME_HEIGHT / 2 + 195,
-      230,
-      70,
-      'pearl',
-      26,
-    ).setAlpha(0);
-    const destination = this.returnDestinationLabel();
-    const exitText = this.add
-      .text(GAME_WIDTH / 2 + 145, GAME_HEIGHT / 2 + 195, `Back to ${destination}`, {
-        color: '#60486d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '20px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 198 },
-      })
-      .setOrigin(0.5)
-      .setName('race-finish-exit-label')
-      .setAlpha(0);
-
-    this.finishPanel = this.add
-      .container(0, 0, [
-        panel,
-        ribbon,
-        title,
-        time,
-        best,
-        rewards,
-        sparkles,
-        this.finishOrderText,
-        restart,
-        restartText,
-        exit,
-        exitText,
-      ])
-      .setScrollFactor(0)
-      .setDepth(150)
-      .setAlpha(0)
-      .setScale(0.86);
-
-    this.updateHud();
-    this.tweens.add({
-      targets: this.finishPanel,
-      alpha: 1,
-      scaleX: 1,
-      scaleY: 1,
-      duration: 260,
-      ease: 'Back.Out',
-    });
-    this.time.delayedCall(170, () => {
-      this.tweens.add({ targets: [time, best], alpha: 1, y: '-=6', duration: 180 });
-    });
-    this.time.delayedCall(300, () => {
-      this.tweens.add({ targets: [rewards, sparkles], alpha: 1, y: '-=5', duration: 190 });
-    });
-    this.time.delayedCall(410, () => {
-      if (this.finishOrderText) {
-        this.tweens.add({ targets: this.finishOrderText, alpha: 1, duration: 170 });
-      }
-    });
-    this.time.delayedCall(500, () => {
-      restart.setInteractive({ useHandCursor: true });
-      exit.setInteractive({ useHandCursor: true });
-      this.tweens.add({
-        targets: [restart, restartText, exit, exitText],
-        alpha: 1,
-        y: '-=5',
-        duration: 190,
-      });
-    });
-
-    restart.on('pointerdown', () => this.restartRace());
-    exit.on('pointerdown', () => this.exitRace());
   }
 
   public restartRace(): void {
@@ -1185,7 +1021,7 @@ export class RaceScene extends Phaser.Scene {
       return 'Home';
     }
     if (this.miniGameSession?.source === 'just-games') {
-      return 'Games';
+      return 'Just Games';
     }
 
     const target = this.miniGameSession?.returnTarget.sceneKey;

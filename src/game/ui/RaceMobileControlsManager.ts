@@ -5,9 +5,8 @@ import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import {
   RACE_CUP_VICTORY_ACTIVE,
-  RACE_JUMP_HINT,
-  RACE_JUMP_LABEL,
-  RACE_JUMP_PLATE,
+  RACE_RESULTS_ACTIVE,
+  setRaceDeck,
   RACE_JUMP_TARGET,
 } from '../racing/RaceInterface';
 import type { GrandFinalRaceScene } from '../scenes/GrandFinalRaceScene';
@@ -19,22 +18,6 @@ import { browserHasRaceTouchCapability } from './RaceTouchCapability';
 const RACE_SCENE_KEYS = new Set(['RaceScene', 'NovaTutorialRaceScene', 'GrandFinalRaceScene']);
 const SYNC_INTERVAL_MS = 80;
 const RUN_TOUCH_ZONE_NAME = 'race-run-touch-zone';
-
-interface VisibilityGameObject extends Phaser.GameObjects.GameObject {
-  setVisible(visible: boolean): this;
-}
-
-interface InputGameObject extends Phaser.GameObjects.GameObject {
-  input: Phaser.Types.Input.InteractiveObject | null;
-}
-
-function canSetVisible(object: Phaser.GameObjects.GameObject): object is VisibilityGameObject {
-  return 'setVisible' in object && typeof object.setVisible === 'function';
-}
-
-function hasInput(object: Phaser.GameObjects.GameObject): object is InputGameObject {
-  return 'input' in object;
-}
 
 function findNestedByName(
   objects: readonly Phaser.GameObjects.GameObject[],
@@ -253,15 +236,22 @@ export class RaceMobileControlsManager {
     const active = Boolean(scene && !inCeremony && browserHasRaceTouchCapability());
     const tabletMode = active && browserUsesLandscapeTabletPresentation();
 
-    this.root.hidden = !active;
+    const results = scene?.data.get(RACE_RESULTS_ACTIVE) === true;
+    this.root.hidden = !active || results;
     this.root.classList.toggle('is-landscape-tablet', tabletMode);
     this.root.classList.toggle(
       'is-paused',
       Boolean(this.pausedRaceScene) || final?.mobileControlState().paused === true,
     );
     this.root.classList.toggle('is-grand-final', Boolean(final));
-    this.restartButton.hidden = !final || !final.mobileControlState().paused;
-    this.shell.classList.toggle('race-mobile-controls-active', active && !tabletMode);
+    this.restartButton.hidden = !final?.mobileControlState().paused;
+    if (active && scene) {
+      const back =
+        final?.mobileControlState().backLabel ??
+        scene.children.getByName('race-canvas-back')?.getData('backLabel');
+      if (back && this.leaveButton.textContent !== back) this.leaveButton.textContent = back;
+    }
+    this.shell.classList.toggle('race-mobile-controls-active', active && !tabletMode && !results);
     this.syncTabletBounds(tabletMode);
     if (
       this.shell.style.getPropertyValue('--final-header-space') &&
@@ -290,7 +280,7 @@ export class RaceMobileControlsManager {
       return;
     }
 
-    this.setCanvasControlsEnabled(scene, !active && !inCeremony);
+    this.setCanvasControlsEnabled(scene, !active && !inCeremony && !results);
     if (active) {
       if (final) this.syncGrandFinal(final);
       else {
@@ -349,7 +339,9 @@ export class RaceMobileControlsManager {
       this.jumpButton.innerHTML =
         state.stage === 'kart'
           ? '<strong>RIGHT</strong><span>Steer right</span>'
-          : '<strong>JUMP</strong><span>Catch some air</span>';
+          : state.stage === 'surf'
+            ? '<strong>JUMP</strong><span>Catch some air</span>'
+            : '<strong>JUMP</strong><span>Clear the obstacle</span>';
       const title = this.trickButton.querySelector('strong');
       if (title) title.textContent = state.stage === 'surf' ? 'TRICK' : 'DUCK';
     }
@@ -377,40 +369,7 @@ export class RaceMobileControlsManager {
       final.setMobileControlsActive(!enabled);
       return;
     }
-    for (const name of [
-      RACE_JUMP_TARGET,
-      RACE_JUMP_PLATE,
-      RACE_JUMP_LABEL,
-      RACE_JUMP_HINT,
-      'race-run-button',
-      'race-run-label',
-      'race-run-hint',
-      RUN_TOUCH_ZONE_NAME,
-      'surf-trick-plate',
-      'surf-trick-title',
-      'surf-trick-ready',
-      'surf-trick-count',
-      'surf-trick-target',
-      'race-assistance-control',
-      'race-canvas-back',
-    ]) {
-      const object = scene.children.getByName(name);
-      if (object && canSetVisible(object)) {
-        object.setVisible(enabled);
-      }
-    }
-
-    for (const object of [
-      scene.children.getByName(RACE_JUMP_TARGET),
-      scene.children.getByName(RUN_TOUCH_ZONE_NAME),
-      scene.children.getByName('surf-trick-target'),
-      findNestedByName(scene.children.list, 'race-assistance-toggle'),
-      scene.children.getByName('race-canvas-back'),
-    ]) {
-      if (object && hasInput(object) && object.input) {
-        object.input.enabled = enabled;
-      }
-    }
+    setRaceDeck(scene, enabled);
   }
 
   private syncSurfControls(scene: Phaser.Scene): void {
@@ -458,8 +417,14 @@ export class RaceMobileControlsManager {
 
   private syncHelpLabel(scene: Phaser.Scene): void {
     const label = findNestedByName(scene.children.list, 'race-assistance-toggle-label');
-    this.helpButton.textContent =
-      label instanceof Phaser.GameObjects.Text ? label.text : 'Race help: Standard';
+    const on = label instanceof Phaser.GameObjects.Text && label.text === 'ON';
+    const text = on ? 'Race help: Extra help' : 'Race help: Standard';
+    if (this.helpButton.textContent === text) return;
+    this.helpButton.textContent = text;
+    this.helpButton.setAttribute('aria-pressed', String(on));
+    this.helpButton.title = this.surfControls
+      ? 'Ride a little faster'
+      : 'Run faster and clear jumps more easily';
   }
 
   private runTarget(scene: Phaser.Scene): Phaser.GameObjects.GameObject | null {
@@ -539,7 +504,7 @@ export class RaceMobileControlsManager {
     if (!scene) {
       return;
     }
-    const target = findNestedByName(scene.children.list, 'race-assistance-toggle');
+    const target = scene.children.getByName('race-assistance-toggle');
     if (!target) {
       return;
     }

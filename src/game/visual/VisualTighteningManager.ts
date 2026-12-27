@@ -4,9 +4,9 @@ import { isBridge } from '../racing/RaceTrack';
 
 export const VISUAL_TIGHTENING_DETAIL_NAME = 'visual-tightening-detail';
 
-const KIT = 'race-festival';
+export const KIT = 'race-festival';
 // Source rectangles in the 1254-square master. The shipped atlas is downsampled.
-const parts = {
+export const parts = {
   flowers: [10, 143, 396, 168],
   crystals: [425, 121, 390, 186],
   ferns: [836, 131, 410, 181],
@@ -31,13 +31,7 @@ export function painted(
   depth: number,
 ) {
   if (!scene.textures.exists(KIT)) return null;
-  const texture = scene.textures.get(KIT);
-  if (!texture.has(part)) {
-    const [sx, sy, sw, sh] = parts[part].map((value) =>
-      Math.round((value * texture.source[0].width) / 1254),
-    );
-    texture.add(part, 0, sx, sy, sw, sh);
-  }
+  preparePart(scene, part);
   return scene.add.image(x, y, KIT, part).setOrigin(0.5, 1).setDisplaySize(w, h).setDepth(depth);
 }
 
@@ -83,4 +77,13 @@ export function plantVerge(
       .setFlipX(i % 3 === 1)
       .setRotation(slope(x));
   }
+}
+
+export function preparePart(scene: Phaser.Scene, part: keyof typeof parts) {
+  const texture = scene.textures.get(KIT);
+  if (texture.has(part)) return;
+  const [sx, sy, sw, sh] = parts[part].map((value) =>
+    Math.round((value * texture.source[0].width) / 1254),
+  );
+  texture.add(part, 0, sx, sy, sw, sh);
 }

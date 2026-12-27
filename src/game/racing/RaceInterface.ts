@@ -55,29 +55,34 @@ export function createRaceBoostZone(
       .strokePath();
   }
   const groundY = ground(centre) - 47;
-  const sign = createRacePlate(scene, centre, groundY - 76, 103, 36, 'gold', 17)
-    .setName('race-boost-sign')
+  raceSign(scene, 'boost')
+    .setPosition(centre, groundY - 76)
     .setDepth(12);
-  sign.add(
-    createUiText(scene, 0, 0, '✦  Boost', {
-      color: '#493053',
-      fontSize: '17px',
-      fontStyle: 'bold',
-    }).setOrigin(0.5),
-  );
 }
 
 export function createRaceJumpMarker(scene: Phaser.Scene, x: number, y: number): void {
-  const sign = createRacePlate(scene, x, y, 94, 34, 'plum', 16)
-    .setName('race-obstacle-jump-marker')
-    .setDepth(19);
+  raceSign(scene, 'jump').setPosition(x, y).setDepth(19);
+}
+
+export function raceSign(scene: Phaser.Scene, action: 'jump' | 'duck' | 'boost') {
+  const boost = action === 'boost';
+  const sign = createRacePlate(
+    scene,
+    0,
+    0,
+    boost ? 103 : 94,
+    boost ? 36 : 34,
+    boost ? 'gold' : 'plum',
+    16,
+  ).setName(boost ? 'race-boost-sign' : 'race-obstacle-' + action + '-marker');
   sign.add(
-    createUiText(scene, 0, 0, '↑  Jump', {
-      color: UI_DESIGN_TOKENS.colour.creamText,
+    createUiText(scene, 0, 0, boost ? '✦  Boost' : action === 'jump' ? '↑  Jump' : '↓  Duck', {
+      color: boost ? '#493053' : UI_DESIGN_TOKENS.colour.creamText,
       fontSize: '16px',
       fontStyle: 'bold',
     }).setOrigin(0.5),
   );
+  return sign;
 }
 
 export function createRaceSparkleCounter(
@@ -125,9 +130,10 @@ export function createRaceHud(
   title: string,
   participants: number,
   collectables?: number,
+  counterName = 'race-hud-sparkles',
 ) {
   const centre = GAME_WIDTH / 2;
-  createRacePlate(scene, centre, 57, 830, 86, 'plum')
+  const card = createRacePlate(scene, centre, 57, 830, 86, 'plum')
     .setName('race-hud-card')
     .setScrollFactor(0)
     .setDepth(HUD_DEPTH);
@@ -137,11 +143,11 @@ export function createRaceHud(
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(HUD_DEPTH + 2);
-  stats(centre, 36, title, '25px');
-  createRacePlate(scene, centre - 317, 73, 109, 30, 'purple', 15)
+  const heading = stats(centre, 36, title, '25px');
+  const placePlate = createRacePlate(scene, centre - 317, 73, 109, 30, 'purple', 15)
     .setScrollFactor(0)
     .setDepth(HUD_DEPTH + 1);
-  const position = stats(centre - 317, 73, `1st / ${participants}`, '17px');
+  const position = stats(centre - 317, 73, participants ? `1st / ${participants}` : '', '17px');
   const x = centre - RACE_PROGRESS_WIDTH / 2;
   const track = scene.add
     .graphics()
@@ -153,18 +159,15 @@ export function createRaceHud(
     .setOrigin(0, 0.5)
     .setScrollFactor(0)
     .setDepth(HUD_DEPTH + 2);
-  const time = stats(centre + 235, 73, '0.0s', '17px');
+  const clock =
+    collectables === undefined
+      ? createRacePlate(scene, centre + 310, 73, 116, 30, 'purple').setDepth(HUD_DEPTH + 1)
+      : null;
+  const time = stats(centre + (clock ? 310 : 235), 73, participants ? '0.0s' : '', '17px');
   const setSparkles =
     collectables === undefined
       ? null
-      : createRaceSparkleCounter(
-          scene,
-          centre + 327,
-          73,
-          collectables,
-          'race-hud-sparkles',
-          HUD_DEPTH + 1,
-        );
+      : createRaceSparkleCounter(scene, centre + 327, 73, collectables, counterName, HUD_DEPTH + 1);
   const status = createRacePlate(scene, centre, 133, 550, 52, 'pearl', 22)
     .setName('race-hud-guidance')
     .setScrollFactor(0)
@@ -179,6 +182,18 @@ export function createRaceHud(
   }).setOrigin(0.5);
   status.add(statusText);
   return {
+    clock,
+    heading,
+    setVisible: (visible: boolean) => {
+      for (const part of [heading, card, placePlate, position, track, progress, time])
+        part.setVisible(visible);
+      clock?.setVisible(visible);
+      if (!visible) status.setVisible(false);
+      if (setSparkles)
+        (
+          scene.children.getByName(counterName + '-plate') as Phaser.GameObjects.Container
+        )?.setVisible(visible);
+    },
     progress,
     position,
     time,
@@ -215,7 +230,7 @@ export function addRaceJumpControl(
     .setName(RACE_JUMP_LABEL)
     .setScrollFactor(0)
     .setDepth(110);
-  createUiText(scene, x, y + 23, surf ? 'Catch some air' : 'Tap or Space', {
+  createUiText(scene, x, y + 23, surf ? 'Space · catch air' : 'Space', {
     fontSize: '14px',
     fontStyle: 'bold',
   })
@@ -243,9 +258,11 @@ export function addRaceBackControl(scene: Phaser.Scene, label: string, onPress: 
     fontSize: '17px',
     fontStyle: 'bold',
   }).setOrigin(0.5);
-  const width = Math.max(144, text.width + 29);
+  const width = 184;
+  text.setScale(Math.min(1, (width - 22) / text.width));
   const plate = createRacePlate(scene, 18 + width / 2, 42, width, 48, 'plum', 24)
     .setName('race-canvas-back')
+    .setData('backLabel', 'Back to ' + label)
     .setScrollFactor(0)
     .setDepth(112);
   plate.add(text).setInteractive({ useHandCursor: true }).on('pointerdown', onPress);
@@ -260,4 +277,133 @@ export function raceViewKey(region: RaceRegion) {
 export function loadRaceView(scene: Phaser.Scene, region: RaceRegion) {
   const key = raceViewKey(region);
   if (!scene.textures.exists(key)) scene.load.image(key, 'art/racing/' + region + '.webp');
+}
+
+interface VisibilityGameObject extends Phaser.GameObjects.GameObject {
+  setVisible(visible: boolean): this;
+}
+
+interface InputGameObject extends Phaser.GameObjects.GameObject {
+  input: Phaser.Types.Input.InteractiveObject | null;
+}
+
+function canSetVisible(object: Phaser.GameObjects.GameObject): object is VisibilityGameObject {
+  return 'setVisible' in object && typeof object.setVisible === 'function';
+}
+
+function hasInput(object: Phaser.GameObjects.GameObject): object is InputGameObject {
+  return 'input' in object;
+}
+
+export function setRaceDeck(scene: Phaser.Scene, enabled: boolean) {
+  for (const name of [
+    RACE_JUMP_TARGET,
+    RACE_JUMP_PLATE,
+    RACE_JUMP_LABEL,
+    RACE_JUMP_HINT,
+    'race-run-button',
+    'race-run-label',
+    'race-run-hint',
+    'race-run-touch-zone',
+    'surf-trick-plate',
+    'surf-trick-title',
+    'surf-trick-ready',
+    'surf-trick-count',
+    'surf-trick-target',
+    'race-assistance-control',
+    'race-assistance-toggle',
+    'race-canvas-back',
+  ]) {
+    const object = scene.children.getByName(name);
+    if (object && canSetVisible(object)) {
+      object.setVisible(enabled);
+    }
+  }
+
+  for (const object of [
+    scene.children.getByName(RACE_JUMP_TARGET),
+    scene.children.getByName('race-run-touch-zone'),
+    scene.children.getByName('surf-trick-target'),
+    scene.children.getByName('race-assistance-toggle'),
+    scene.children.getByName('race-canvas-back'),
+  ]) {
+    if (object && hasInput(object) && object.input) {
+      object.input.enabled = enabled;
+    }
+  }
+}
+
+export const RACE_RESULTS_ACTIVE = 'race-results-active';
+export const RESULT_ACTIONS = [
+  { y: 417, width: 288, height: 64 },
+  { y: 497, width: 238, height: 56 },
+] as const;
+
+interface FinishAction {
+  label: string;
+  name?: string;
+  press?: () => void;
+}
+
+// Shared, screen-fixed results. Recovery zones use these same action bounds.
+// Allow room for multiple new awards without leaving empty slots in practice.
+export function raceResult(
+  scene: Phaser.Scene,
+  title: string,
+  summary: string,
+  detail: string,
+  actions: readonly FinishAction[],
+) {
+  const text = (y: number, value: string, size: number, colour = '#fff8ed', width = 570) =>
+    createUiText(scene, 0, y, value, {
+      fontSize: size + 'px',
+      fontStyle: 'bold',
+      color: colour,
+      align: 'center',
+      wordWrap: { width },
+    }).setOrigin(0.5);
+  const rewards = text(0, detail, 18, '#f5e4ff').setName('race-finish-rewards');
+  const line = text(0, summary, 22);
+  const extra = Math.max(0, rewards.height - 30) + Math.max(0, line.height - 34);
+  const centre = 350 - extra / 2;
+  const root = createRacePlate(scene, 640, centre, 642, 394 + extra, 'plum')
+    .setDepth(150)
+    .setScrollFactor(0);
+  const headline = text(202 - extra - centre, title, 36, '#fff2cd');
+  line.y = 264 - extra - centre + Math.max(0, line.height - 34) / 2;
+  rewards.y = 327 - Math.max(0, rewards.height - 30) / 2 - centre;
+  root.add([headline, line, rewards]);
+  for (const side of [-1, 1]) {
+    if (headline.width < 484)
+      root.add(text(headline.y, '✦', 32, '#ffd783').setX(side * (headline.width / 2 + 38)));
+  }
+  for (const [i, action] of actions.entries()) {
+    const { y, width, height } = RESULT_ACTIONS[actions.length === 1 ? 1 : i];
+    const plate = createRacePlate(
+      scene,
+      0,
+      y - centre,
+      actions.length === 1 ? 288 : width,
+      actions.length === 1 ? 64 : height,
+      i ? 'purple' : 'gold',
+    );
+    const label = text(
+      0,
+      action.label,
+      i ? 20 : 21,
+      i ? '#fff6e7' : '#482b56',
+      action.label.length > 21 ? 198 : width - 20,
+    );
+    if (action.label.startsWith('Back to')) label.setName('race-finish-exit-label');
+    plate.add(label);
+    if (action.name) plate.setName(action.name);
+    if (action.press) plate.setInteractive({ useHandCursor: true }).on('pointerdown', action.press);
+    root.add(plate);
+  }
+  setRaceDeck(scene, false);
+  scene.data.set(RACE_RESULTS_ACTIVE, true);
+  root.once('destroy', () => scene.data.remove(RACE_RESULTS_ACTIVE));
+  if (!isReducedMotionEnabled())
+    scene.tweens.add({ targets: root.setAlpha(0), alpha: 1, duration: 185 });
+  return root;
 }

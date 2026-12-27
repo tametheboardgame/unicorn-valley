@@ -540,6 +540,17 @@ async function exerciseGrandFinalPause(page: Page, requireTouch: boolean): Promi
     true,
   );
 
+  expect(objects.some((o) => o.visible && o.name === 'grand-final-ground')).toBe(true);
+  expect(objects.some((o) => o.visible && o.name === 'grand-final-prop')).toBe(true);
+  const names = objects.filter((o) => o.visible && o.name.startsWith('grand-final-name-tag:'));
+  expect(names.some((o) => o.name === 'grand-final-name-tag:player')).toBe(true);
+  for (const [i, a] of names.entries())
+    for (const b of names.slice(i + 1)) {
+      expect(
+        Math.abs(a.x - b.x) >= (a.displayWidth + b.displayWidth) / 2 ||
+          Math.abs(a.y - b.y) >= (a.displayHeight + b.displayHeight) / 2,
+      ).toBe(true);
+    }
   const mobilePause = page.locator('[data-race-action="pause"]');
   const mobileResume = page.locator('[data-race-action="resume"]');
   const mobileRestart = page.locator('[data-race-action="restart"]');

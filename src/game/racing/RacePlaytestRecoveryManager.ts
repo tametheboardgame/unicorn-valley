@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { GAME_WIDTH } from '../config/gameConstants';
+import { RESULT_ACTIONS } from './RaceInterface';
 import type { NovaFirstRacePhase } from '../story/NovaFirstRaceStory';
 import type { RaceRunState } from './RaceRun';
 
@@ -112,22 +113,15 @@ export class RacePlaytestRecoveryManager {
     keyboard?.on('keydown-R', restartFromKeyboard);
     keyboard?.on('keydown-M', exitFromKeyboard);
 
-    const y = GAME_HEIGHT / 2 + 190;
-    const restartZone = scene.add
-      .zone(GAME_WIDTH / 2 - 145, y, 250, 88)
-      .setName(RACE_FINISH_RESTART_ZONE_NAME)
-      .setScrollFactor(0)
-      .setDepth(260)
-      .setInteractive({ useHandCursor: true });
-    const exitZone = scene.add
-      .zone(GAME_WIDTH / 2 + 145, y, 250, 88)
-      .setName(RACE_FINISH_EXIT_ZONE_NAME)
-      .setScrollFactor(0)
-      .setDepth(260)
-      .setInteractive({ useHandCursor: true });
-
-    restartZone.on('pointerdown', restart);
-    exitZone.on('pointerdown', exit);
+    for (const [i, { y, width, height }] of RESULT_ACTIONS.entries()) {
+      scene.add
+        .zone(GAME_WIDTH / 2, y, width, height)
+        .setName(i ? RACE_FINISH_RESTART_ZONE_NAME : RACE_FINISH_EXIT_ZONE_NAME)
+        .setScrollFactor(0)
+        .setDepth(260)
+        .setInteractive({ useHandCursor: true })
+        .on('pointerdown', i ? restart : exit);
+    }
 
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       keyboard?.off('keydown-ENTER', restartFromKeyboard);
