@@ -3,12 +3,7 @@ import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { createGlossPlate as createRacePlate } from '../ui/UiGlossPlate';
-import {
-  createUiActionHitTarget,
-  createUiText,
-  drawUiPanel,
-  drawUiPanelShadow,
-} from '../ui/UiPrimitives';
+import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
 
 export {
   createCharacterNameTag as createRaceNameTag,
@@ -33,30 +28,33 @@ export function createRaceBoostZone(
   scene: Phaser.Scene,
   startX: number,
   endX: number,
-  groundY: number,
+  ground: (x: number) => number,
 ): void {
-  const width = endX - startX;
-  const centre = startX + width / 2;
-  const trackY = groundY + 18;
+  const centre = (startX + endX) / 2;
   const pad = scene.add.graphics().setDepth(6);
-  drawUiPanelShadow(pad, centre, trackY, width, 62, 18, { offsetX: 0, offsetY: 4, alpha: 0.23 });
-  drawUiPanel(pad, centre, trackY, width, 62, {
-    fill: 0xffdf85,
-    stroke: 0xfff0c6,
-    alpha: 0.84,
-    lineWidth: 3,
-    radius: 18,
-  });
-  pad.fillStyle(0xfff5ca, 0.35).fillRoundedRect(startX + 5, trackY - 26, width - 10, 22, 11);
-  for (let x = startX + 38; x < endX - 18; x += 68) {
-    createUiText(scene, x, trackY, '➜', {
-      color: '#875389',
-      fontSize: '27px',
-      fontStyle: 'bold',
-    })
-      .setOrigin(0.5)
-      .setDepth(7);
+  for (const [width, colour] of [
+    [52, 0x9c664b],
+    [47, 0xfff5c9],
+    [40, 0xf7b94e],
+  ]) {
+    pad
+      .lineStyle(width, colour, 0.94)
+      .beginPath()
+      .moveTo(startX, ground(startX) + 18);
+    for (let x = startX + 8; x < endX; x += 8) pad.lineTo(x, ground(x) + 18);
+    pad.lineTo(endX, ground(endX) + 18).strokePath();
   }
+  for (let x = startX + 18; x < endX - 25; x += 48) {
+    const y = ground(x) + 18;
+    pad
+      .lineStyle(6, 0x763e72)
+      .beginPath()
+      .moveTo(x, y - 10)
+      .lineTo(x + 15, ground(x + 15) + 18)
+      .lineTo(x, y + 10)
+      .strokePath();
+  }
+  const groundY = ground(centre) - 47;
   const sign = createRacePlate(scene, centre, groundY - 76, 103, 36, 'gold', 17)
     .setName('race-boost-sign')
     .setDepth(12);

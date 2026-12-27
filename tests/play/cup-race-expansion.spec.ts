@@ -1,3 +1,4 @@
+import { raceRise } from '../../src/game/racing/RaceTerrain';
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import {
@@ -1028,21 +1029,87 @@ test.describe('WP07B race pause on a wide touch screen', () => {
 });
 
 test('WP07B a missing course picture preserves the track and playable start', async ({ page }) => {
-  let requested = false;
-  await page.route('**/art/racing/meadow.webp', async (route) => {
-    requested = true;
+  const missing = new Set<string>();
+  await page.route('**/art/racing/{meadow,festival}.webp', async (route) => {
+    missing.add(route.request().url().split('/').pop() ?? '');
     await route.abort();
   });
   await waitForDiagnostics(page);
   await startRace(page, SUNRISE_SPRINT_RACE_ID, 'Sunrise Sprint');
   await waitForNamedObject(page, 'RaceScene', 'race-player-unicorn');
-  expect(requested).toBe(true);
+  expect(missing).toEqual(new Set(['meadow.webp', 'festival.webp']));
   const { objects } = await sceneSnapshot(page, 'RaceScene');
   expect(objects.some((o) => o.name === 'race-panorama-meadow')).toBe(false);
   expect(objects.some((o) => o.name === 'race-boost-sign')).toBe(true);
+  expect(objects.some((o) => o.visible && o.name.startsWith('race-obstacle:'))).toBe(true);
+  expect(objects.some((o) => o.visible && o.name === 'race-obstacle-jump-marker')).toBe(true);
+  expect(objects.some((o) => o.visible && o.name === 'race-land-track')).toBe(true);
   await page.keyboard.down('ArrowRight');
   await expect
     .poll(async () => (await sceneSnapshot(page, 'RaceScene')).state?.raceStarted)
     .toBe(true);
   await page.keyboard.up('ArrowRight');
 });
+
+for (const id of [PETAL_PARADE_RACE_ID, CRYSTAL_CASCADE_RACE_ID]) {
+  const course = REGULAR_RACE_COURSES.find((c) => c.id === id);
+  if (!course) throw new Error('Missing rolling course');
+  test('WP07B ' + course.name + ' keeps the race and scenery on the hills', async ({ page }) => {
+    await waitForDiagnostics(page);
+    await startRace(page, id, course.name);
+    const { objects } = await sceneSnapshot(page, 'RaceScene');
+    const ground = (x: number) => 575 - raceRise(id, x - 260);
+    const flags = objects.filter((o) => o.name === 'race-course-pennant');
+    expect(flags.length).toBeGreaterThan(1);
+    expect(flags.some((o) => ground(o.x) < 550)).toBe(true);
+    for (const flag of flags) {
+      expect(flag.textureKey).toBe('race-festival');
+      expect(flag.y).toBeCloseTo(ground(flag.x) - 58, 0);
+    }
+    const plants = objects.filter((o) => o.name === 'visual-tightening-detail');
+    expect(plants.length).toBeGreaterThanOrEqual(18);
+    expect(plants.every((o) => o.textureKey === 'race-festival' && !o.interactive)).toBe(true);
+    for (const obstacle of course.obstacles) {
+      const x = 260 + obstacle.progress;
+      const prop = objects.find((o) => o.name === 'race-obstacle:' + obstacle.id);
+      expect(prop?.x).toBe(x);
+      expect(prop?.y).toBeCloseTo(ground(x) + 5, 0);
+      expect(
+        objects.find((o) => o.name === 'race-obstacle-jump-marker' && o.x === x)?.y,
+      ).toBeCloseTo(ground(x) - 196, 0);
+    }
+    for (const item of course.collectables) {
+      const token = objects.find((o) => o.name === 'race-pickup:' + item.id);
+      const base = ground(260 + item.progress) - item.heightAboveGround;
+      expect(token?.y).toBeGreaterThanOrEqual(base - 10);
+      expect(token?.y).toBeLessThanOrEqual(base + 1);
+    }
+    await waitForRegularRaceStart(page);
+    await page.keyboard.down('ArrowRight');
+    try {
+      await page.waitForFunction(() => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api
+          ?.snapshot()
+          .scenes.find((s) => s.key === 'RaceScene')
+          ?.objects.some((o) => o.name === 'race-player-unicorn' && o.x > 750 && o.y < 549);
+      });
+      const running = (await sceneSnapshot(page, 'RaceScene')).objects;
+      const rider = running.find((o) => o.name === 'race-player-unicorn');
+      if (!rider) throw new Error('Missing rider');
+      expect(rider.y).toBeCloseTo(ground(rider.x), 0);
+      for (const { id, laneOffset } of [
+        ...RAINBOW_RUN_NPC_RACERS,
+        { id: 'player', laneOffset: 0 },
+      ]) {
+        const shadow = running.find((o) => o.name === 'race-ground-shadow:' + id);
+        if (!shadow) throw new Error('Missing shadow ' + id);
+        expect(shadow.y).toBeCloseTo(ground(shadow.x) + laneOffset + 6, 0);
+      }
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+  });
+}

@@ -82,7 +82,7 @@ export function createLayeredRaceBackdrop(
       .setDepth(-20);
     return;
   }
-  // Keep a lightweight sky, hills and flags or ocean when offline.
+  // Keep a lightweight sky, hills or ocean when offline.
   scene.add
     .rectangle(worldWidth / 2, GAME_HEIGHT / 2, worldWidth, GAME_HEIGHT, scenery.sky, 1)
     .setDepth(-20);
@@ -133,14 +133,6 @@ export function createLayeredRaceBackdrop(
         scene.add.circle(42, 8, 28, 0xffffff, 0.72),
         scene.add.ellipse(7, 18, 128, 42, 0xffffff, 0.7),
       ]);
-    }
-  }
-
-  for (let x = 680, index = 0; x < worldWidth - 220; x += 760, index += 1) {
-    if (index % 2 === 1) {
-      scene.add
-        .triangle(x + 92, groundY - 142, 0, 0, 54, 18, 0, 36, scenery.accent, 0.92)
-        .setDepth(3);
     }
   }
 }

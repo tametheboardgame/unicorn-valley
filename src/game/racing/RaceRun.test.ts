@@ -1,11 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CRYSTAL_CASCADE_RACE_COURSE,
   PRACTICE_RAINBOW_RUN_COURSE,
   validateRaceCourse,
   type RaceCourseDefinition,
 } from './RaceCourse';
 import { STANDARD_RACE_DIFFICULTY, resolveRacePlayerTuning } from './RaceDifficulty';
-import { RACE_FORWARD_SPEED, createRaceMovementState } from './RaceMovement';
+import {
+  RACE_FORWARD_SPEED,
+  createRaceMovementState,
+  stepRaceMovement,
+  RACE_GRAVITY,
+  RACE_JUMP_SPEED,
+} from './RaceMovement';
 import {
   RACE_SLOWDOWN_MULTIPLIER,
   createRaceRunState,
@@ -195,4 +202,56 @@ describe('stepRaceRun', () => {
     expect(result.state.collectedIds).toEqual([]);
     expect(result.events.some((event) => event.type === 'finished')).toBe(true);
   });
+});
+
+describe('Crystal Cascade at different frame rates', () => {
+  for (const fps of [20, 24, 30, 40, 50, 60, 90, 120]) {
+    it('clears the standard four jumps at ' + fps + ' fps without a shortcut', () => {
+      const starts = [490, 1290, 2080, 2950];
+      let state = createRaceRunState();
+      for (let frame = 0; frame < fps * 15 && !state.movement.finished; frame++) {
+        const jump = state.movement.grounded && state.movement.progress >= starts[0];
+        if (jump) starts.shift();
+        state = stepRaceRun(state, CRYSTAL_CASCADE_RACE_COURSE, 1 / fps, jump).state;
+      }
+      expect(starts).toEqual([]);
+      expect(state.movement.finished).toBe(true);
+      expect(state.hitObstacleIds).toEqual([]);
+      expect(state.usedShortcutIds).toEqual([]);
+    });
+  }
+});
+
+it('checks the trailing edge of a hurdle before a descending rider passes it', () => {
+  const jump = (progress: number) => {
+    const state = createRaceRunState();
+    state.movement = {
+      ...state.movement,
+      progress,
+      verticalVelocity: 540,
+      grounded: false,
+      jumpOffset: -70,
+    };
+    return stepRaceRun(state, TEST_COURSE, 0.05, false).state;
+  };
+  // Same descent, different distance left before the far edge at 25.
+  expect(jump(22).hitObstacleIds).toEqual([]);
+  expect(jump(12).hitObstacleIds).toEqual(['obstacle:test-log']);
+});
+
+it('retains the old 60 Hz arc and reaches the same height on a slower display', () => {
+  let normal = createRaceMovementState();
+  let slow = createRaceMovementState();
+  let velocity = -RACE_JUMP_SPEED;
+  let offset = 0;
+  for (let tick = 0; tick < 42; tick++) {
+    velocity += RACE_GRAVITY / 60;
+    offset += velocity / 60;
+    normal = stepRaceMovement(normal, 1 / 60, tick === 0);
+    expect(normal.jumpOffset).toBeCloseTo(offset, 6);
+    if (tick % 3 === 2) {
+      slow = stepRaceMovement(slow, 0.05, tick === 2);
+      expect(slow.jumpOffset).toBeCloseTo(normal.jumpOffset, 6);
+    }
+  }
 });

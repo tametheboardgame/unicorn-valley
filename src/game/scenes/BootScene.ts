@@ -19,7 +19,6 @@ import { getSettingsAudioControlsManager } from '../ui/SettingsAudioControlsMana
 import { getCreatorDelightPresentationManager } from '../visual/CreatorDelightPresentationManager';
 import { getEnvironmentProductionPresentationManager } from '../visual/EnvironmentProductionPresentationManager';
 import { getUiProductionPresentationManager } from '../visual/UiProductionPresentationManager';
-import { getVisualTighteningManager } from '../visual/VisualTighteningManager';
 import { getR5RegionGatewayManager } from '../world/R5RegionGatewayManager';
 import { getWorldOcclusionManager } from '../world/WorldOcclusionManager';
 import { getWorldTraversalPolishManager } from '../world/WorldTraversalPolishManager';
@@ -69,7 +68,6 @@ export class BootScene extends Phaser.Scene {
     getMagicalWeatherWorldManager(this.sys.game);
     getClickToMoveManager(this.sys.game);
     getWorldOcclusionManager(this.sys.game);
-    getVisualTighteningManager(this.sys.game);
     getWorldTraversalPolishManager(this.sys.game);
     getEnvironmentProductionPresentationManager(this.sys.game);
     getUiProductionPresentationManager(this.sys.game);

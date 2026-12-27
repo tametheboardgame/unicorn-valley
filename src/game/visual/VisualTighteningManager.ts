@@ -1,80 +1,86 @@
-import Phaser from 'phaser';
+import type Phaser from 'phaser';
+import { getRaceScenery } from '../racing/RaceScenery';
+import { isBridge } from '../racing/RaceTrack';
 
 export const VISUAL_TIGHTENING_DETAIL_NAME = 'visual-tightening-detail';
-const VISUAL_TIGHTENING_ANCHOR_NAME = 'visual-tightening-anchor';
 
-const VISUAL_TIGHTENING_SUPPORTED_SCENES = new Set<string>(['NovaTutorialRaceScene', 'RaceScene']);
+const KIT = 'race-festival';
+// Source rectangles in the 1254-square master. The shipped atlas is downsampled.
+const parts = {
+  flowers: [10, 143, 396, 168],
+  crystals: [425, 121, 390, 186],
+  ferns: [836, 131, 410, 181],
+  shells: [0, 502, 399, 229],
+  log: [419, 555, 412, 168],
+  rail: [844, 524, 402, 216],
+  flag: [104, 837, 265, 389],
+  sparkle: [467, 852, 314, 327],
+  gate: [838, 821, 409, 396],
+};
 
-function markDetail<T extends Phaser.GameObjects.GameObject>(object: T): T {
-  object.setName(VISUAL_TIGHTENING_DETAIL_NAME);
-  return object;
+export function loadRaceKit(scene: Phaser.Scene) {
+  if (!scene.textures.exists(KIT)) scene.load.image(KIT, 'art/racing/festival.webp');
 }
-
-function decorateRace(scene: Phaser.Scene): void {
-  const groundY = scene.scene.key === 'NovaTutorialRaceScene' ? 570 : 575;
-  const colours = [0xf18dad, 0xf5c968, 0x7cc6d8, 0xa6d77a, 0xc69be0];
-
-  for (let x = 520, index = 0; x <= 3900; x += 520, index += 1) {
-    markDetail(scene.add.rectangle(x, groundY + 87, 6, 42, 0x5c8f58, 0.8).setDepth(7));
-    markDetail(
-      scene.add.circle(x, groundY + 62, 10, colours[index % colours.length], 0.86).setDepth(7.2),
+export function painted(
+  scene: Phaser.Scene,
+  part: keyof typeof parts,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  depth: number,
+) {
+  if (!scene.textures.exists(KIT)) return null;
+  const texture = scene.textures.get(KIT);
+  if (!texture.has(part)) {
+    const [sx, sy, sw, sh] = parts[part].map((value) =>
+      Math.round((value * texture.source[0].width) / 1254),
     );
-    markDetail(
-      scene.add
-        .circle(x + 13, groundY + 66, 7, colours[(index + 1) % colours.length], 0.78)
-        .setDepth(7.2),
-    );
+    texture.add(part, 0, sx, sy, sw, sh);
   }
-
-  for (let x = 700, index = 0; x <= 3500; x += 700, index += 1) {
-    markDetail(scene.add.rectangle(x, groundY - 155, 6, 88, 0x755548, 0.9).setDepth(7));
-    markDetail(
-      scene.add
-        .triangle(x + 3, groundY - 201, 0, 0, 58, 16, 0, 32, colours[index % colours.length], 0.88)
-        .setDepth(7.2),
-    );
-  }
+  return scene.add.image(x, y, KIT, part).setOrigin(0.5, 1).setDisplaySize(w, h).setDepth(depth);
 }
 
-function applyVisualTightening(scene: Phaser.Scene): void {
-  switch (scene.scene.key) {
-    case 'NovaTutorialRaceScene':
-    case 'RaceScene':
-      decorateRace(scene);
-      break;
+// The race scene owns its verge. Never add a second, fixed-height layer
+// during POST_STEP or decorate the surf with land props.
+export function plantVerge(
+  scene: Phaser.Scene,
+  id: string,
+  start: number,
+  end: number,
+  width: number,
+  ground: (x: number) => number,
+  slope: (x: number) => number,
+) {
+  const landmark = getRaceScenery(id).landmark;
+  const flora =
+    landmark === 'dune'
+      ? 'shells'
+      : landmark === 'pine'
+        ? 'ferns'
+        : landmark === 'crystal'
+          ? 'crystals'
+          : 'flowers';
+  for (let x = 22, i = 0; x < width + 90; x += 129 + (i % 4) * 23, i++) {
+    if (isBridge(x - start, id)) continue;
+    const size = 99 + ((i * 37) % 73);
+    const y = ground(x);
+    painted(
+      scene,
+      i % 4 === 1 && flora === 'crystals' ? 'flowers' : flora,
+      x,
+      y + 127 + (i % 3) * 12,
+      size,
+      size * (flora === 'shells' ? 0.56 : 0.45),
+      8,
+    )
+      ?.setName(VISUAL_TIGHTENING_DETAIL_NAME)
+      .setFlipX(i % 2 === 1)
+      .setRotation(slope(x));
+    if (Math.abs(x - end) < 148 || x < start + 65) continue;
+    painted(scene, flora, x, y - 57, size * 0.63, size * 0.26, 5)
+      ?.setName(VISUAL_TIGHTENING_DETAIL_NAME)
+      .setFlipX(i % 3 === 1)
+      .setRotation(slope(x));
   }
-}
-
-export class VisualTighteningManager {
-  public constructor(private readonly game: Phaser.Game) {
-    this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
-    this.game.events.once(Phaser.Core.Events.DESTROY, () => {
-      this.game.events.off(Phaser.Core.Events.POST_STEP, this.update, this);
-    });
-  }
-
-  private update(): void {
-    for (const scene of this.game.scene.getScenes(true)) {
-      if (!VISUAL_TIGHTENING_SUPPORTED_SCENES.has(scene.scene.key)) {
-        continue;
-      }
-
-      const alreadyApplied = scene.children.list.some(
-        (object) => object.name === VISUAL_TIGHTENING_ANCHOR_NAME,
-      );
-      if (alreadyApplied) {
-        continue;
-      }
-
-      scene.add.zone(-64, -64, 2, 2).setName(VISUAL_TIGHTENING_ANCHOR_NAME).setVisible(false);
-      applyVisualTightening(scene);
-    }
-  }
-}
-
-let browserVisualTighteningManager: VisualTighteningManager | null = null;
-
-export function getVisualTighteningManager(game: Phaser.Game): VisualTighteningManager {
-  browserVisualTighteningManager ??= new VisualTighteningManager(game);
-  return browserVisualTighteningManager;
 }
