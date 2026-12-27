@@ -5,9 +5,9 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: Grouped WP07B.2 visual and play review, then separate release authorisation
+human_gate: Grouped preview accepted 27 December 2026. Production authorisation still required.
 mini_game_platform_impact: changed - tidepool-billiards
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Racks, shots, cue guide, orientation and original paid layout
 ---
 
@@ -31,4 +31,8 @@ test_impact_scope: Racks, shots, cue guide, orientation and original paid layout
 
 [Portrait controls](wp07b/tables-phone.webp). Local Chromium, simulated touch and controlled clocks for reproducible shots. These outcomes establish reachability. Child difficulty and device latency need human judgement. TablePractice, PierPuckRules, DownstairsArcadeRules, StarlightArcadeService, the new table practice browser suite, MG-WP4 and WP19 Arcade cover the shared review. Nine focused Chromium Canvas checks passed including both vending keypads, jam recovery, four paid launches, a retained Puck receipt and the upstairs Golf group charge. No live profile used.
 
-Keep hosted review, physical device evidence, prior saves, integrated regression, final impact and current-base CI open. No release authorised.
+## Acceptance and cumulative review
+
+On 27 December 2026 the owner accepted the visuals and gameplay in [the grouped preview](https://37a1ff0e.everhorn.pages.dev/) at `eeba595d1a1eeb27275864aebb9e352550bdf789` for final testing. The review covers this group only. Device unspecified. Release authorisation remains separate.
+
+Revalidated against d71e51fe. Reviewed the cumulative diff with no change to the accepted runtime, launcher, Adventure saves or economy. Local validation passed again with 1,260 unit tests, build, architecture, performance budgets and static smoke. Require current-head qualification, immutable smoke and integrated regression, including older profiles and physical observation.
