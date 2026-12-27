@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { raceHudClearance } from './RaceHudClearance';
 import '../../raceMobileControls.css';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
+import { RefreshThrottle } from '../performance/RefreshThrottle';
 import {
   RACE_CUP_VICTORY_ACTIVE,
   RACE_JUMP_HINT,
@@ -9,7 +10,6 @@ import {
   RACE_JUMP_PLATE,
   RACE_JUMP_TARGET,
 } from '../racing/RaceInterface';
-import { RefreshThrottle } from '../performance/RefreshThrottle';
 import type { GrandFinalRaceScene } from '../scenes/GrandFinalRaceScene';
 import type { NovaTutorialRaceScene } from '../scenes/NovaTutorialRaceScene';
 import type { RaceScene } from '../scenes/RaceScene';
@@ -321,9 +321,12 @@ export class RaceMobileControlsManager {
   }
 
   private activeRaceScene(): Phaser.Scene | null {
-    return (
-      this.game.scene.getScenes(true).find((scene) => RACE_SCENE_KEYS.has(scene.scene.key)) ?? null
-    );
+    // A deferred scene shares the key while its code loads, before any
+    // controls exist. Never let Pause capture that temporary scene.
+    const race = this.game.scene
+      .getScenes(true)
+      .find((scene) => RACE_SCENE_KEYS.has(scene.scene.key));
+    return race && this.runTarget(race) ? race : null;
   }
 
   private finalScene(scene: Phaser.Scene | null): GrandFinalRaceScene | null {

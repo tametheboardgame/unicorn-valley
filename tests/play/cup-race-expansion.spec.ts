@@ -958,6 +958,45 @@ test('the Crystal Cup shortcut cannot change a pre-race Adventure checkpoint', a
 });
 test.describe('WP07B race pause on a wide touch screen', () => {
   test.use({ hasTouch: true, viewport: { width: 1280, height: 720 } });
+  test('WP07B Pause stays hidden while the first race is still loading', async ({ page }) => {
+    // The deferred startup bridge has the same key as the race, but no input handlers.
+    let release!: () => void;
+    const loading = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let intercepted = false;
+    await page.route(/\/DeferredStartupScenes(?:-[\w-]+\.js|\.ts)(?:\?.*)?$/, async (route) => {
+      intercepted = true;
+      await loading;
+      await route.continue();
+    });
+    const pause = page.locator('[data-race-action="pause"]');
+    try {
+      await waitForDiagnostics(page);
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+      await startScene(page, 'RaceScene');
+      await expect.poll(() => intercepted).toBe(true);
+      // Observe several touch-deck refreshes before allowing the download to finish.
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) => {
+            const start = performance.now();
+            const step = (now: number) => {
+              if (now - start >= 320) resolve();
+              else requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          }),
+      );
+      await expect(pause).toBeHidden();
+    } finally {
+      release();
+    }
+    await waitForNamedObject(page, 'RaceScene', 'race-player-unicorn');
+    await pause.tap();
+    await page.locator('[data-race-action="help"]').tap();
+    await expect(page.locator('[data-race-action="help"]')).toContainText('Extra help');
+  });
   for (const scene of ['NovaTutorialRaceScene', 'RaceScene']) {
     test(scene + ' leaves room for global controls and race help', async ({ page }) => {
       await waitForDiagnostics(page);
