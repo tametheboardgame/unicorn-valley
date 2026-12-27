@@ -1,3 +1,4 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { RACE_REGIONS, raceViewKey } from './RaceInterface';
 import type Phaser from 'phaser';
 import type { UnicartStyle } from '../economy/ChampionshipVillageShopService';
@@ -102,6 +103,7 @@ function regionProp(g: Phaser.GameObjects.Graphics, theme: number, x: number, al
 // Blend into the approaching region at the existing terrain boundaries.
 // Use two reusable layers with one opaque base, including on retry.
 export class GrandFinalScenery {
+  private readonly reduceMotion = isReducedMotionEnabled();
   private readonly layers: Phaser.GameObjects.Image[] = [];
 
   public constructor(private readonly scene: Phaser.Scene) {}
@@ -126,7 +128,7 @@ export class GrandFinalScenery {
       : surf
         ? GRAND_FINAL_SURF_LENGTH
         : GRAND_FINAL_LAND_LENGTH;
-    const pan = Math.min(1, progress / span) * 460;
+    const pan = this.reduceMotion ? 0 : Math.min(1, progress / span) * 460;
     for (const [i, key] of keys.entries()) {
       const layer =
         this.layers[i] ??

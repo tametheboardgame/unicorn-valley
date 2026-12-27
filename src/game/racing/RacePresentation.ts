@@ -1,3 +1,4 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { raceViewKey } from './RaceInterface';
 import { getRaceScenery } from './RaceScenery';
 import type Phaser from 'phaser';
@@ -34,80 +35,6 @@ export function resolveRaceCountdown(elapsedMs: number): RaceCountdownState {
   };
 }
 
-function addCourseLandmark(
-  scene: Phaser.Scene,
-  x: number,
-  groundY: number,
-  scenery: ReturnType<typeof getRaceScenery>,
-): void {
-  if (scenery.landmark === 'crystal') {
-    const crystals = scene.add
-      .graphics()
-      .setPosition(x, groundY + 6)
-      .setDepth(2);
-    for (const { offset, height } of [
-      { offset: -44, height: 73 },
-      { offset: 8, height: 166 },
-      { offset: 56, height: 105 },
-    ]) {
-      crystals.fillStyle(scenery.near, 0.9);
-      crystals.fillTriangle(offset - 16, 0, offset - 23, -height * 0.73, offset + 8, -height);
-      crystals.fillTriangle(offset - 16, 0, offset + 8, -height, offset + 27, -height * 0.69);
-      crystals.fillTriangle(offset - 16, 0, offset + 27, -height * 0.69, offset + 20, 0);
-      crystals.fillStyle(scenery.accent, 0.72);
-      crystals.fillTriangle(offset - 23, -height * 0.73, offset + 8, -height, offset + 4, 0);
-    }
-    return;
-  }
-  if (scenery.landmark === 'pine') {
-    for (const [layer, height] of [130, 104, 80].entries()) {
-      scene.add
-        .triangle(
-          x,
-          groundY - 25 - layer * 36,
-          0,
-          height,
-          height / 2,
-          0,
-          height,
-          height,
-          scenery.verge,
-        )
-        .setStrokeStyle(2, scenery.near, 0.9)
-        .setDepth(2);
-    }
-    return;
-  }
-  if (scenery.landmark === 'dune') {
-    const dunes = scene.add.graphics().setPosition(x, groundY).setDepth(2);
-    dunes.fillStyle(scenery.near, 0.94).fillEllipse(0, 0, 240, 98);
-    for (const offset of [-32, 0, 40]) {
-      dunes.lineStyle(3, 0x6b957e, 0.94);
-      dunes.lineBetween(offset, -7, offset - 6, -49);
-      dunes.lineBetween(offset, -9, offset + 13, -35);
-    }
-    return;
-  }
-  const trunkY = groundY - 58;
-  scene.add.rectangle(x, trunkY, 14, 116, 0x745747, 0.9).setDepth(1);
-  if (scenery.landmark === 'blossom') {
-    scene.add.circle(x - 20, trunkY - 66, 42, 0xe798af, 0.92).setDepth(2);
-    scene.add.circle(x + 22, trunkY - 73, 47, 0xf3aec7, 0.92).setDepth(2);
-    scene.add.circle(x + 2, trunkY - 101, 39, 0xffc8da, 0.92).setDepth(2);
-    for (const [dx, dy] of [
-      [-31, -74],
-      [23, -87],
-      [8, -110],
-    ]) {
-      scene.add.circle(x + dx, trunkY + dy, 6, 0xffebda, 0.88).setDepth(2.5);
-    }
-    return;
-  }
-  scene.add.circle(x - 20, trunkY - 66, 42, 0x5eaa76, 0.92).setDepth(2);
-  scene.add.circle(x + 22, trunkY - 73, 47, 0x69b77e, 0.92).setDepth(2);
-  scene.add.circle(x + 2, trunkY - 101, 39, 0x78c88a, 0.92).setDepth(2);
-}
-
 export function raceLandscape(courseId: string) {
   const { landmark } = getRaceScenery(courseId);
   if (landmark === 'ocean' || landmark === 'dune') return 'shore';
@@ -138,7 +65,7 @@ export function createLayeredRaceBackdrop(
       .image(-2, 0, key)
       .setOrigin(0)
       .setDisplaySize(landscapeWidth(worldWidth), height)
-      .setScrollFactor(PARALLAX, 1)
+      .setScrollFactor(isReducedMotionEnabled() ? 0 : PARALLAX, 1)
       .setDepth(-18)
       .setName(surf ? 'surf-ocean-backdrop' : 'race-panorama-' + region);
     scene.add
@@ -155,7 +82,7 @@ export function createLayeredRaceBackdrop(
       .setDepth(-20);
     return;
   }
-  // Retain procedural scenery if the picture cannot load.
+  // Keep a lightweight sky, hills and flags or ocean when offline.
   scene.add
     .rectangle(worldWidth / 2, GAME_HEIGHT / 2, worldWidth, GAME_HEIGHT, scenery.sky, 1)
     .setDepth(-20);
@@ -210,8 +137,6 @@ export function createLayeredRaceBackdrop(
   }
 
   for (let x = 680, index = 0; x < worldWidth - 220; x += 760, index += 1) {
-    addCourseLandmark(scene, x, groundY, scenery);
-
     if (index % 2 === 1) {
       scene.add
         .triangle(x + 92, groundY - 142, 0, 0, 54, 18, 0, 36, scenery.accent, 0.92)

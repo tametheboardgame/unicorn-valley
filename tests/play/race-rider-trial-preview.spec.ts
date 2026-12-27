@@ -324,11 +324,14 @@ async function ridePerfectMeadowTrail(page: Page): Promise<void> {
   await page.keyboard.press('ArrowLeft');
   await reachProgress(page, 42);
   await page.keyboard.press('Space', { delay: 60 });
-  await reachProgress(page, 59);
-  await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('ArrowRight');
+  // Hold Duck after the log. Two separate steering events after the third
+  // sparkle can consume the entire gap to the arch on a busy browser.
+  await reachProgress(page, 53);
   await page.keyboard.down('ArrowDown');
   try {
+    await reachProgress(page, 59);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
     await reachProgress(page, 71);
   } finally {
     await page.keyboard.up('ArrowDown');

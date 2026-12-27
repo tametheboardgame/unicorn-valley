@@ -987,3 +987,23 @@ test.describe('WP07B race pause on a wide touch screen', () => {
     });
   }
 });
+
+test('WP07B a missing course picture preserves the track and playable start', async ({ page }) => {
+  let requested = false;
+  await page.route('**/art/racing/meadow.webp', async (route) => {
+    requested = true;
+    await route.abort();
+  });
+  await waitForDiagnostics(page);
+  await startRace(page, SUNRISE_SPRINT_RACE_ID, 'Sunrise Sprint');
+  await waitForNamedObject(page, 'RaceScene', 'race-player-unicorn');
+  expect(requested).toBe(true);
+  const { objects } = await sceneSnapshot(page, 'RaceScene');
+  expect(objects.some((o) => o.name === 'race-panorama-meadow')).toBe(false);
+  expect(objects.some((o) => o.name === 'race-boost-sign')).toBe(true);
+  await page.keyboard.down('ArrowRight');
+  await expect
+    .poll(async () => (await sceneSnapshot(page, 'RaceScene')).state?.raceStarted)
+    .toBe(true);
+  await page.keyboard.up('ArrowRight');
+});
