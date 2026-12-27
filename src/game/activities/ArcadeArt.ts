@@ -152,3 +152,91 @@ export function night(c: Brush, view: ArcadeLayout, accent: string) {
   c.fillStyle = gradient(c, h - footer - 50, footer + 50, '#130f3300', '#120e2afc', '#0b1028');
   c.fillRect(0, h - footer - 50, w, footer + 50);
 }
+
+export function dartBoard(
+  c: Brush,
+  view: ArcadeLayout,
+  layout: {
+    x: number;
+    y: number;
+    r: number;
+    meterX: number;
+    mid: number;
+    meterWidth: number;
+    gap: number;
+  },
+  bull: number,
+) {
+  const { x, y, r, meterX, mid, meterWidth, gap } = layout;
+  night(c, view, '#963863');
+  c.save();
+  c.translate(x, y);
+  c.scale(r / 176, r / 176);
+  halo(c, 0, 0, 227, '#ff935783');
+  dot(c, 0, 0, 200, '#210e32');
+  dot(c, 0, 0, 195, gradient(c, -195, 390, '#fff4bb', '#ed9c47', '#9d3b46', '#ffd26b'));
+  dot(c, 0, 0, 190, '#481e43');
+  for (let i = 0; i < 48; i++)
+    dot(
+      c,
+      184 * Math.cos((i * tau) / 48),
+      184 * Math.sin((i * tau) / 48),
+      2.8,
+      i % 2 ? '#fff3ba' : '#ff9c93',
+    );
+  for (const [size, a, b] of [
+    [176, '#26526e', '#497b8e'],
+    [137, '#852c68', '#b74477'],
+    [119, '#482462', '#744286'],
+    [80, '#21556d', '#378786'],
+    [61, '#922b5a', '#d34f72'],
+  ] as const) {
+    for (let i = 0; i < 16; i++) {
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.arc(0, 0, size, ((i - 0.5) * tau) / 16, ((i + 0.5) * tau) / 16);
+      c.closePath();
+      c.fillStyle = i % 2 ? a : b;
+      c.fill();
+      c.strokeStyle = '#ffdda77a';
+      c.lineWidth = 1.4;
+      c.stroke();
+    }
+  }
+  for (let i = 0; i < 16; i++)
+    star(
+      c,
+      155 * Math.cos((i * tau) / 16),
+      155 * Math.sin((i * tau) / 16),
+      i % 2 ? 7 : 11,
+      '#fff7ba',
+    );
+  dot(c, 0, 0, bull, '#ffdd81');
+  dot(c, 0, 0, 21, '#f25159');
+  star(c, 0, 0, 17, '#fff49f', 5);
+  c.restore();
+  for (const side of [-1, 1]) {
+    const my = mid + (side * gap) / 2;
+    box(
+      c,
+      meterX - meterWidth / 2 - 18,
+      my - gap * 0.46,
+      meterWidth + 36,
+      gap * 0.92,
+      20,
+      '#160e33f2',
+      '#cf80a8',
+      2,
+    );
+    const my2 = my + gap * 0.16;
+    box(
+      c,
+      meterX - meterWidth / 2,
+      my2 - 11,
+      meterWidth,
+      22,
+      11,
+      gradient(c, my2 - 11, 22, '#a84a69', '#562444'),
+    );
+  }
+}

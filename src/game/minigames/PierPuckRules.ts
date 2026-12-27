@@ -26,7 +26,10 @@ const KEEPER_START = { x: MID_X, y: 76 };
 
 type Side = 'player' | 'keeper';
 
+export const KEEPERS = ['Gentle', 'Classic', 'Striker'] as const;
+type Keeper = (typeof KEEPERS)[number];
 export interface PierPuckMatch {
+  style: Keeper;
   player: TableDisc;
   keeper: TableDisc;
   puck: TableDisc;
@@ -45,8 +48,9 @@ function disc(point: TablePoint, radius: number): TableDisc {
   return { ...point, radius, vx: 0, vy: 0 };
 }
 
-export function createPierPuckMatch(practice: boolean): PierPuckMatch {
+export function createPierPuckMatch(practice: boolean, style: Keeper = 'Classic'): PierPuckMatch {
   return {
+    style: practice ? style : 'Classic',
     player: disc(PLAYER_START, PIER_PUCK_MALLET_RADII.player),
     keeper: disc(KEEPER_START, PIER_PUCK_MALLET_RADII.keeper),
     puck: disc({ x: MID_X, y: MID_Y }, PUCK_RADIUS),
@@ -127,18 +131,28 @@ function stepPierPuck(match: PierPuckMatch, target: TablePoint): void {
   moveTableDisc(player, target, MALLET_SPEED, dt);
   match.keeperThinkSeconds -= dt;
   if (match.keeperThinkSeconds <= 0) {
-    const attack = puck.y < MID_Y - 12 && puck.vy > -170;
+    const gentle = match.style === 'Gentle',
+      press = match.style === 'Striker';
+    // The first keeper overcommits to the corners. The striker anticipates the pass and
+    // challenges loose pucks, leaving space behind for a bank shot.
+    const attack = puck.y < MID_Y - 12 && puck.vy > (press ? -280 : -170);
+    const intercept = press ? puck.x + clamp(puck.vx * 0.14, -60, 60) : puck.x;
     match.keeperTarget = {
       x: clamp(
-        puck.y < MID_Y + 48 ? puck.x : MID_X,
+        puck.y < MID_Y + 48 ? (gentle ? MID_X + (puck.x - MID_X) * 1.6 : intercept) : MID_X,
         keeper.radius,
         PIER_PUCK_TABLE.width - keeper.radius,
       ),
-      y: attack ? clamp(puck.y - 38, 62, MID_Y - keeper.radius) : KEEPER_START.y,
+      y: attack ? clamp(puck.y - (press ? 22 : 38), 62, MID_Y - keeper.radius) : KEEPER_START.y,
     };
-    match.keeperThinkSeconds = match.practice ? 0.34 : 0.25;
+    match.keeperThinkSeconds = gentle ? 0.47 : press ? 0.21 : match.practice ? 0.34 : 0.25;
   }
-  moveTableDisc(keeper, match.keeperTarget, match.practice ? 230 : 310, dt);
+  moveTableDisc(
+    keeper,
+    match.keeperTarget,
+    match.style === 'Striker' ? 305 : match.practice ? 230 : 310,
+    dt,
+  );
   if (match.serveSeconds > 0) {
     match.serveSeconds = Math.max(0, match.serveSeconds - dt);
     if (match.serveSeconds === 0) {

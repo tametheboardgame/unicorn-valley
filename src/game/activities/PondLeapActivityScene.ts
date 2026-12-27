@@ -1,516 +1,551 @@
 import Phaser from 'phaser';
-import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { readMiniGameSession, type MiniGameSession } from '../minigames/MiniGameSession';
+import { defineSceneContract } from '../scenes/SceneCompositionContract';
+import { bindSceneLifecycle } from '../scenes/SceneLifecycleScope';
+import { drawEnamel, ENAMEL_INK } from '../ui/UiEnamel';
+import { createLabelledUiAction, createUiText } from '../ui/UiPrimitives';
+import { POND_ART, paintFrog, paintLeaf, paintPond } from './PondLeapArt';
+import { type PondLayout, pondLayout } from './PondLeapLayout';
+import {
+  POND_LEAP_ASSISTANCE_LEVELS,
+  POND_LEAP_COURSE_IDS,
+  POND_LEAP_MODES,
+  POND_LEAP_PRACTICE_ATTEMPTS,
+  POND_LEAP_RIPPLE_RUSH_HOPS,
+  POND_LEAP_RIPPLE_RUSH_SPLASH_LIMIT,
+  applyPondLeapModePressure,
+  createPondLeapModeRunState,
+  defaultPondLeapAssistance,
+  getPondLeapAssistanceProfile,
+  getPondLeapCourse,
+  getPondLeapTimingChallenge,
+  isPondLeapCourseComplete,
+  isPondLeapModeFinished,
+  isPondLeapTimingSuccessful,
+  pondLeapModeTitle,
+  recordPondLeapModeAttempt,
+  type PondLeapAssistanceLevel,
+  type PondLeapCourseId,
+  type PondLeapMode,
+} from './PondLeapRules';
 
-interface PondLeapActivitySceneData {
-  returnScene?: string;
-  discoveredReflection?: boolean;
-}
-
-interface Point {
-  x: number;
-  y: number;
-}
-
-const PADS: readonly Point[] = [
-  { x: 190, y: 395 },
-  { x: 360, y: 300 },
-  { x: 545, y: 410 },
-  { x: 725, y: 285 },
-  { x: 910, y: 390 },
-  { x: 1080, y: 295 },
-];
-
-const TARGET_CENTRES = [0.34, 0.62, 0.48, 0.7, 0.42] as const;
-const TARGET_TOLERANCES = [0.18, 0.16, 0.14, 0.13, 0.12] as const;
-const TIMING_LEFT = 355;
-const TIMING_WIDTH = 570;
-const TIMING_Y = 590;
+export const POND_LEAP_CONTRACT = defineSceneContract({
+  key: 'PondLeapActivityScene',
+  category: 'activity',
+  loadBoundary: 'on-demand',
+  audioContext: 'activity',
+  persistence: 'none',
+  spawnReturn: 'return-payload',
+  shell: 'none',
+  interaction: 'scene-owned',
+  responsive: 'touch-adaptive',
+  teardown: 'scene-lifecycle-scope',
+  testTags: ['mini-game', 'touch'],
+});
 
 export class PondLeapActivityScene extends Phaser.Scene {
-  private miniGameSession: MiniGameSession | null = null;
-  private returnScene = 'RainbowMeadowScene';
-  private discoveredReflection = false;
-  private hopIndex = 0;
-  private misses = 0;
-  private actionLocked = false;
-  private completed = false;
-  private timingPhase = 0;
-  private timingValue = 0.5;
-  private frog: Phaser.GameObjects.Container | null = null;
-  private statusText: Phaser.GameObjects.Text | null = null;
-  private progressText: Phaser.GameObjects.Text | null = null;
-  private timingMarker: Phaser.GameObjects.Rectangle | null = null;
-  private timingZone: Phaser.GameObjects.Rectangle | null = null;
-  private completionLayer: Phaser.GameObjects.Container | null = null;
+  private session!: MiniGameSession;
+  private layout!: PondLayout;
+  private mode: PondLeapMode = 'classic';
+  private help: PondLeapAssistanceLevel = 'standard';
+  private courseId: PondLeapCourseId = 'sunny-steps';
+  private reflection = false;
+  private reduced = false;
+  private run = createPondLeapModeRunState();
+  private best = 0;
+  private hop = 0;
+  private phase = 0;
+  private finished = false;
+  private paused = false;
+  private flight: { hit: boolean; elapsed: number } | null = null;
+  private frog!: Phaser.GameObjects.Graphics;
+  private marker!: Phaser.GameObjects.Rectangle;
+  private status!: Phaser.GameObjects.Text;
+  private splash!: Phaser.GameObjects.Graphics;
+  private ring!: Phaser.GameObjects.Ellipse;
+  private zone!: Phaser.GameObjects.Graphics;
+  private progress!: Phaser.GameObjects.Text;
+  private choice?: Phaser.GameObjects.Container;
+  private controls: Phaser.GameObjects.GameObject[] = [];
+  private backdrop!: Phaser.GameObjects.Graphics;
+  private leaving = false;
 
   public constructor() {
-    super('PondLeapActivityScene');
+    super(POND_LEAP_CONTRACT.key);
   }
-
-  public create(data: PondLeapActivitySceneData = {}): void {
-    this.miniGameSession = readMiniGameSession(data);
-    this.returnScene =
-      this.miniGameSession?.returnTarget.sceneKey ?? data.returnScene ?? 'RainbowMeadowScene';
-    this.discoveredReflection = data.discoveredReflection === true;
-    this.restartRun();
-
-    this.cameras.main.setBackgroundColor('#5d8f76');
-    this.createBackdrop();
-    this.createPondCourse();
-    this.createControls();
-    this.syncRunPresentation();
-
-    this.input.keyboard?.on('keydown-SPACE', this.tryLeap, this);
-    this.input.keyboard?.on('keydown-ENTER', this.tryLeap, this);
-    this.input.keyboard?.on('keydown-ESC', this.handleEscape, this);
-
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.input.keyboard?.off('keydown-SPACE', this.tryLeap, this);
-      this.input.keyboard?.off('keydown-ENTER', this.tryLeap, this);
-      this.input.keyboard?.off('keydown-ESC', this.handleEscape, this);
-      this.frog?.destroy(true);
-      this.frog = null;
-      this.statusText = null;
-      this.progressText = null;
-      this.timingMarker = null;
-      this.timingZone = null;
-      this.completionLayer?.destroy(true);
-      this.completionLayer = null;
-    });
+  public preload() {
+    if (!this.textures.exists(POND_ART)) this.load.image(POND_ART, '/art/pond/rainbow-pond.webp');
   }
-
-  public update(_time: number, delta: number): void {
-    if (this.actionLocked || this.completed) {
+  public create(data: { discoveredReflection?: boolean }) {
+    const session = readMiniGameSession(data);
+    if (!session || session.gameId !== MINI_GAME_IDS.pondLeap) {
+      this.scene.start('TitleScene');
       return;
     }
-
-    this.timingPhase += delta * (0.0042 + this.hopIndex * 0.00035);
-    this.timingValue = (Math.sin(this.timingPhase) + 1) / 2;
-    this.timingMarker?.setX(TIMING_LEFT + this.timingValue * TIMING_WIDTH);
-  }
-
-  private createBackdrop(): void {
-    this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x5d8f76, 1);
-    const shell = this.add.graphics();
-    shell.fillStyle(0xfff9e9, 1);
-    shell.fillRoundedRect(35, 30, 1210, 654, 30);
-    shell.lineStyle(6, 0xc99cdb, 1);
-    shell.strokeRoundedRect(35, 30, 1210, 654, 30);
-
-    this.add
-      .text(GAME_WIDTH / 2, 66, '🐸  Lily Pad Leap', {
-        color: UI_COLOURS.ink,
-        fontFamily: UI_FONT,
-        fontSize: '31px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-
-    this.add
-      .text(
-        GAME_WIDTH / 2,
-        105,
-        'Help the pond frog cross five lily pads. Leap while the marker is inside the green water!',
-        {
-          color: UI_COLOURS.softInk,
-          fontFamily: UI_FONT,
-          fontSize: '16px',
-          align: 'center',
-        },
+    this.session = session;
+    this.reduced = isReducedMotionEnabled();
+    this.reflection = data.discoveredReflection === true;
+    this.mode = 'classic';
+    this.help = 'standard';
+    this.courseId = 'sunny-steps';
+    this.best = 0;
+    this.leaving = false;
+    this.choice = undefined;
+    const { width, height } = this.scale.gameSize;
+    this.restart();
+    const scope = bindSceneLifecycle(this.events);
+    const resize = () => {
+      const next = this.measure();
+      if (
+        next.width === this.layout.width &&
+        next.height === this.layout.height &&
+        next.button === this.layout.button
       )
-      .setOrigin(0.5);
-
-    const pond = this.add.graphics();
-    pond.fillStyle(0x75cade, 1);
-    pond.fillRoundedRect(88, 145, 1104, 360, 90);
-    pond.lineStyle(6, 0x8dc9a0, 0.72);
-    pond.strokeRoundedRect(88, 145, 1104, 360, 90);
-    pond.fillStyle(0xc9f1f1, 0.24);
-    pond.fillEllipse(640, 305, 820, 210);
-
-    if (this.discoveredReflection) {
-      const rainbow = this.add.graphics().setName('pond-leap:rainbow-reflection');
-      const colours = [0xe78aa8, 0xf1ad61, 0xf3d66f, 0x89bf72, 0x72bfd2, 0xa38bd2] as const;
-      colours.forEach((colour, index) => {
-        rainbow.lineStyle(5, colour, 0.38);
-        rainbow.strokeEllipse(640, 315, 610 - index * 28, 145 - index * 7);
-      });
-    }
-
-    this.statusText = this.add
-      .text(GAME_WIDTH / 2, 530, '', {
-        color: UI_COLOURS.ink,
-        fontFamily: UI_FONT,
-        fontSize: '18px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 850 },
-      })
-      .setOrigin(0.5);
-
-    this.progressText = this.add
-      .text(110, 530, '', {
-        color: UI_COLOURS.softInk,
-        fontFamily: UI_FONT,
-        fontSize: '15px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0, 0.5);
-  }
-
-  private createPondCourse(): void {
-    PADS.forEach((pad, index) => {
-      const scale = 1 - index * 0.035;
-      const lily = this.add
-        .ellipse(pad.x, pad.y, 112 * scale, 52 * scale, 0x659b61, 1)
-        .setStrokeStyle(3, 0x4f7d50, 0.8)
-        .setName(`pond-leap:pad:${index}`);
-      this.add.ellipse(pad.x - 12, pad.y - 7, 65 * scale, 24 * scale, 0x7fb476, 0.72);
-
-      if (index % 2 === 1) {
-        this.add
-          .circle(pad.x + 18, pad.y - 10, 9 * scale, index % 4 === 1 ? 0xffd0e8 : 0xffed9d, 1)
-          .setStrokeStyle(2, 0xffffff, 0.45);
-      }
-
-      lily.setDepth(4);
-    });
-
-    this.frog = this.createFrog(PADS[0]?.x ?? 190, (PADS[0]?.y ?? 395) - 22);
-  }
-
-  private createFrog(x: number, y: number): Phaser.GameObjects.Container {
-    const shadow = this.add.ellipse(0, 16, 42, 14, 0x35694c, 0.2);
-    const body = this.add.ellipse(0, 3, 42, 28, 0x7ec56f, 1).setStrokeStyle(2, 0x4c8350, 0.9);
-    const head = this.add.ellipse(0, -10, 36, 27, 0x8bd276, 1).setStrokeStyle(2, 0x4c8350, 0.9);
-    const leftEye = this.add.circle(-10, -22, 7, 0xeef8dd, 1);
-    const rightEye = this.add.circle(10, -22, 7, 0xeef8dd, 1);
-    const leftPupil = this.add.circle(-10, -22, 3, 0x443f49, 1);
-    const rightPupil = this.add.circle(10, -22, 3, 0x443f49, 1);
-    const smile = this.add.arc(0, -6, 8, 12, 168, false, 0, 0).setStrokeStyle(2, 0x497151, 0.9);
-
-    return this.add
-      .container(x, y, [shadow, body, head, leftEye, rightEye, leftPupil, rightPupil, smile])
-      .setName('pond-leap:frog')
-      .setDepth(8);
-  }
-
-  private createControls(): void {
-    const track = this.add.graphics();
-    track.fillStyle(0xdcebd7, 1);
-    track.fillRoundedRect(TIMING_LEFT, TIMING_Y - 13, TIMING_WIDTH, 26, 13);
-    track.lineStyle(3, 0x9eb89a, 0.9);
-    track.strokeRoundedRect(TIMING_LEFT, TIMING_Y - 13, TIMING_WIDTH, 26, 13);
-
-    this.timingZone = this.add
-      .rectangle(TIMING_LEFT, TIMING_Y, 100, 18, 0x7bcf8c, 0.88)
-      .setOrigin(0.5);
-    this.timingMarker = this.add
-      .rectangle(TIMING_LEFT + TIMING_WIDTH / 2, TIMING_Y, 8, 38, 0x6b4d78, 1)
-      .setStrokeStyle(2, 0xffffff, 0.9);
-
-    this.createRoundedButton(1040, 590, 180, 'LEAP!', () => this.tryLeap(), 'leap', true);
-    this.createRoundedButton(1060, 80, 130, 'Back', () => this.leaveActivity(), 'back');
-    this.createRoundedButton(205, 590, 170, 'Restart', () => this.restartRun(), 'restart');
-
-    this.add
-      .text(640, 635, 'SPACE / ENTER or tap LEAP!', {
-        color: UI_COLOURS.softInk,
-        fontFamily: UI_FONT,
-        fontSize: '14px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-  }
-
-  private syncRunPresentation(): void {
-    const targetCentre = TARGET_CENTRES[this.hopIndex] ?? 0.5;
-    const tolerance = TARGET_TOLERANCES[this.hopIndex] ?? 0.12;
-    const zoneWidth = TIMING_WIDTH * tolerance * 2;
-    this.timingZone
-      ?.setPosition(TIMING_LEFT + targetCentre * TIMING_WIDTH, TIMING_Y)
-      .setDisplaySize(zoneWidth, 18);
-
-    this.progressText?.setText(
-      this.completed ? '5 / 5 pads crossed' : `Pad ${this.hopIndex + 1} of 5`,
-    );
-
-    if (this.completed) {
-      this.statusText?.setText('');
-      this.showCompletionScreen();
-      return;
-    }
-
-    this.statusText?.setText(
-      this.discoveredReflection && this.hopIndex === 0
-        ? 'A rainbow reflection shimmers between the pads. Time the first leap!'
-        : 'Watch the marker and leap when it reaches the green water.',
-    );
-  }
-
-  private showCompletionScreen(): void {
-    if (this.completionLayer) {
-      return;
-    }
-
-    const perfect = this.misses === 0;
-    const layer = this.add.container(0, 0).setName('pond-leap:completion').setDepth(40);
-
-    const panel = this.add.graphics().setName('pond-leap:completion-panel');
-    panel.fillStyle(0xfff9e9, 1);
-    panel.fillRoundedRect(115, 165, 1050, 455, 32);
-    panel.lineStyle(6, 0xc99cdb, 1);
-    panel.strokeRoundedRect(115, 165, 1050, 455, 32);
-
-    const blocker = this.add
-      .rectangle(640, 392, 1050, 455, 0xffffff, 0.001)
-      .setName('pond-leap:completion-blocker')
-      .setInteractive();
-
-    const celebration = this.add
-      .text(640, 225, perfect ? '✨  PERFECT CROSSING!  ✨' : '🌟  POND CROSSED!  🌟', {
-        color: '#65446f',
-        fontFamily: UI_FONT,
-        fontSize: '30px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-
-    const frog = this.add
-      .text(640, 305, '🐸', {
-        fontFamily: UI_FONT,
-        fontSize: '68px',
-      })
-      .setOrigin(0.5);
-
-    const headline = this.add
-      .text(640, 375, perfect ? 'Not a single splash!' : 'You made it across all five lily pads!', {
-        color: UI_COLOURS.ink,
-        fontFamily: UI_FONT,
-        fontSize: '24px',
-        fontStyle: 'bold',
-        align: 'center',
-      })
-      .setOrigin(0.5);
-
-    const summary = this.add
-      .text(
-        640,
-        420,
-        perfect
-          ? 'Five leaps. Five clean landings. The pond frogs are impressed.'
-          : `${this.misses} splash${this.misses === 1 ? '' : 'es'}, five successful leaps, and one very determined frog.`,
-        {
-          color: UI_COLOURS.softInk,
-          fontFamily: UI_FONT,
-          fontSize: '17px',
-          align: 'center',
-          wordWrap: { width: 760 },
-        },
-      )
-      .setOrigin(0.5);
-
-    const padRow = this.add
-      .text(640, 468, '●   ●   ●   ●   ●', {
-        color: '#6fa76c',
-        fontFamily: UI_FONT,
-        fontSize: '24px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-
-    layer.add([panel, blocker, celebration, frog, headline, summary, padRow]);
-    this.createRoundedButton(
-      505,
-      550,
-      220,
-      'Play Again',
-      () => this.restartRun(),
-      'play-again',
-      true,
-      layer,
-    );
-    this.createRoundedButton(
-      775,
-      550,
-      220,
-      this.resultBackLabel(),
-      () => this.leaveActivity(),
-      'back-to-meadow',
-      false,
-      layer,
-    );
-
-    this.tweens.add({
-      targets: celebration,
-      scale: { from: 0.94, to: 1.04 },
-      duration: 520,
-      yoyo: true,
-      repeat: 1,
-      ease: 'Sine.InOut',
-    });
-
-    this.completionLayer = layer;
-  }
-
-  private tryLeap(): void {
-    if (this.actionLocked || this.completed || !this.frog) {
-      return;
-    }
-
-    const targetCentre = TARGET_CENTRES[this.hopIndex] ?? 0.5;
-    const tolerance = TARGET_TOLERANCES[this.hopIndex] ?? 0.12;
-    const success = Math.abs(this.timingValue - targetCentre) <= tolerance;
-
-    this.actionLocked = true;
-    if (!success) {
-      this.handleMiss();
-      return;
-    }
-
-    const from = PADS[this.hopIndex];
-    const to = PADS[this.hopIndex + 1];
-    if (!from || !to) {
-      this.actionLocked = false;
-      return;
-    }
-
-    const flight = { progress: 0 };
-    this.statusText?.setText('Boing!');
-    this.tweens.add({
-      targets: flight,
-      progress: 1,
-      duration: 520,
-      ease: 'Sine.InOut',
-      onUpdate: () => {
-        if (!this.frog) return;
-        const progress = flight.progress;
-        this.frog.setPosition(
-          Phaser.Math.Linear(from.x, to.x, progress),
-          Phaser.Math.Linear(from.y - 22, to.y - 22, progress) - Math.sin(Math.PI * progress) * 72,
-        );
-      },
-      onComplete: () => {
-        this.hopIndex += 1;
-        this.actionLocked = false;
-        if (this.hopIndex >= PADS.length - 1) {
-          this.completed = true;
-          this.cameras.main.flash(120, 225, 255, 208, false);
+        return;
+      if (!this.finished) this.paused = true;
+      this.draw();
+    };
+    scope.listen(this.scale, Phaser.Scale.Events.RESIZE, resize);
+    scope.listen(this.game.events, Phaser.Core.Events.BLUR, () => this.pause());
+    const keys = this.input.keyboard;
+    if (keys)
+      scope.listen(keys, 'keydown', (event: KeyboardEvent) => {
+        if (event.repeat) return;
+        switch (event.code) {
+          case 'Escape':
+            event.stopImmediatePropagation();
+            this.leave();
+            break;
+          case 'Space':
+          case 'Enter':
+            if (this.finished) this.restart();
+            else if (this.paused) this.resume();
+            else this.leap();
+            break;
+          case 'KeyP':
+            if (this.paused) this.resume();
+            else this.pause();
+            break;
+          case 'KeyR':
+            this.restart();
+            break;
+          case 'KeyM':
+            if (this.paused) this.changeMode();
+            else this.pause();
+            break;
+          case 'KeyC':
+            if (this.paused) this.changeCourse();
+            break;
+          case 'KeyH':
+            if (this.paused) this.changeHelp();
+            break;
         }
-        this.syncRunPresentation();
-      },
+      });
+    scope.own(() => {
+      this.leaving = true;
+      this.flight = null;
+      this.controls = [];
+      this.choice = undefined;
+      this.scale.setGameSize(width, height);
     });
   }
-
-  private handleMiss(): void {
-    this.misses += 1;
-    const next = PADS[this.hopIndex + 1] ?? PADS[this.hopIndex] ?? { x: 640, y: 350 };
-    const splash = this.add.graphics().setPosition(next.x, next.y).setDepth(7);
-    splash.lineStyle(4, 0xe0fbff, 0.9);
-    splash.strokeEllipse(0, 8, 38, 14);
-    splash.strokeEllipse(0, 8, 70, 24);
-    this.tweens.add({
-      targets: splash,
-      alpha: 0,
-      scaleX: 1.45,
-      scaleY: 1.45,
-      duration: 420,
-      onComplete: () => splash.destroy(),
-    });
-
-    this.statusText?.setText('Splash! Same pad, try that leap again.');
-    this.cameras.main.shake(80, 0.0015);
-    this.time.delayedCall(430, () => {
-      this.actionLocked = false;
-      this.syncRunPresentation();
-    });
+  private get course() {
+    return getPondLeapCourse(this.courseId);
   }
-
-  private restartRun(): void {
-    this.completionLayer?.destroy(true);
-    this.completionLayer = null;
-    this.hopIndex = 0;
-    this.misses = 0;
-    this.actionLocked = false;
-    this.completed = false;
-    this.timingPhase = 0;
-    this.timingValue = 0.5;
-
-    const start = PADS[0] ?? { x: 190, y: 395 };
-    this.frog?.setPosition(start.x, start.y - 22);
-    this.syncRunPresentation();
+  private measure() {
+    return pondLayout(
+      this.scale.parentSize.width || 1280,
+      this.scale.parentSize.height || 720,
+      this.course,
+    );
   }
-
-  private resultBackLabel(): string {
-    return this.miniGameSession?.source === 'just-games' ? 'Back to Games' : 'Back to Meadow';
+  private get timing() {
+    return applyPondLeapModePressure(
+      getPondLeapTimingChallenge(this.courseId, this.hop, this.help),
+      this.mode,
+      this.run.successes,
+    );
   }
-
-  private createRoundedButton(
+  private get value() {
+    return (Math.sin(this.phase) + 1) / 2;
+  }
+  private label(x: number, y: number, text: string, size: number, max: number, name: string) {
+    const label = createUiText(this, x, y, text, {
+      fontStyle: 'bold',
+      fontSize: size + 'px',
+      color: ENAMEL_INK,
+      align: 'center',
+    })
+      .setOrigin(0.5)
+      .setName('pond-leap:' + name);
+    if (label.width > max) label.setScale(max / label.width);
+    return label;
+  }
+  private button(
     x: number,
     y: number,
     width: number,
-    labelText: string,
-    onPress: () => void,
+    text: string,
     name: string,
-    prominent = false,
-    parent: Phaser.GameObjects.Container | null = null,
-  ): void {
-    const visual = this.add.graphics().setName(`pond-leap:${name}-visual`);
-    const draw = (hovered: boolean): void => {
-      visual.clear();
-      visual.fillStyle(
-        prominent ? (hovered ? 0xa9e09a : 0x8fd27d) : hovered ? 0xf3df9c : 0xfff4cc,
-        1,
-      );
-      visual.lineStyle(3, prominent ? 0x5b9b64 : 0xc6a85e, 1);
-      visual.fillRoundedRect(x - width / 2, y - 27, width, 54, 18);
-      visual.strokeRoundedRect(x - width / 2, y - 27, width, 54, 18);
-    };
-    draw(false);
-
-    const hit = this.add
-      .rectangle(x, y, width, 54, 0xffffff, 0.001)
-      .setInteractive({ useHandCursor: true })
-      .setName(`pond-leap:${name}`);
-    const label = this.add
-      .text(x, y, labelText, {
-        color: UI_COLOURS.ink,
-        fontFamily: UI_FONT,
-        fontSize: prominent ? '18px' : '14px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true });
-
-    for (const target of [hit, label]) {
-      target.on('pointerover', () => draw(true));
-      target.on('pointerout', () => draw(false));
-      target.on('pointerdown', onPress);
-    }
-
-    parent?.add([visual, hit, label]);
+    action: () => void,
+    gold = false,
+  ) {
+    const { button, font } = this.layout;
+    const panel = this.add.graphics();
+    const redraw = (focus = false) =>
+      drawEnamel(panel.clear(), x, y, width, button, gold ? 'gold' : 'plum', button * 0.36, focus);
+    redraw();
+    const { label, hit } = createLabelledUiAction(
+      this,
+      x,
+      y,
+      width,
+      button,
+      text,
+      action,
+      'pond-leap:' + name,
+    );
+    label
+      .setName('pond-leap:' + name + '-label')
+      .setFontSize(font + (gold ? 4 : 0))
+      .setColor(gold ? '#382140' : ENAMEL_INK);
+    if (label.width > width - 20) label.setScale((width - 20) / label.width);
+    hit.on('pointerover', () => redraw(true)).on('pointerout', () => redraw());
   }
+  private draw() {
+    this.layout = this.measure();
+    const {
+      width: w,
+      height: h,
+      button,
+      cx,
+      font,
+      header,
+      footer,
+      size,
+      points,
+      tall,
+      meterY,
+      meterWidth,
+    } = this.layout;
+    this.scale.setGameSize(w, h);
+    this.children.removeAll(true);
+    this.choice = undefined;
+    paintPond(this, w, h, this.reflection);
+    const controlStart = this.children.length;
+    this.backdrop = this.add.graphics();
+    const top = button / 2 + 13;
+    const { side, optionsX, titleWidth, titleX } = this.layout;
+    this.button(14 + side / 2, top, side, '‹ Back', 'back', () => this.leave());
+    this.button(optionsX, top, side, 'Options', 'options', () => this.pause());
+    const titleY = tall ? header - button / 2 - 12 : top;
 
-  private handleEscape(event: KeyboardEvent): void {
-    // The resumed Just Games menu must not receive the same Escape keydown.
-    event.stopImmediatePropagation();
-    this.leaveActivity();
+    drawEnamel(this.backdrop, titleX, titleY, titleWidth, button, 'panel', 26);
+    this.label(titleX, titleY, 'Lily Pad Leap', Math.max(32, font + 6), titleWidth - 22, 'title');
+    this.controls = this.children.list.slice(controlStart);
+    points.forEach((p, i) => {
+      paintLeaf(this, p, size, i, this.course.accent);
+    });
+    this.ring = this.add
+      .ellipse(0, 0, 172 * size, 85 * size, 0xffed83, 0.14)
+      .setName('pond-leap:next-pad')
+      .setStrokeStyle(5 * size, 0xfff6ab);
+    this.frog = paintFrog(this, size);
+    this.splash = this.add.graphics().setName('pond-leap:splash').setVisible(false);
+    this.splash.lineStyle(4, 0xbefeff).strokeEllipse(0, 0, 120, 58).strokeEllipse(0, 0, 168, 81);
+    drawEnamel(
+      this.backdrop,
+      cx,
+      footer + (h - footer) / 2 - 2,
+      w - 24,
+      h - footer - 18,
+      'panel',
+      28,
+    );
+    const meterStart = this.children.length;
+    this.progress = this.label(cx, footer + 33, '', font, w - 50, 'progress');
+    this.status = this.label(cx, footer + (tall ? 154 : button + 76), '', font, w - 50, 'status');
+    this.backdrop
+      .fillStyle(0x1f1739)
+      .fillRoundedRect(cx - meterWidth / 2 - 7, meterY - 20, meterWidth + 14, 40, 17);
+    this.zone = this.add.graphics().setName('pond-leap:zone');
+    this.marker = this.add
+      .rectangle(cx, meterY, 12, 55, 0xfff7e6)
+      .setStrokeStyle(3, 0x472253)
+      .setName('pond-leap:marker');
+    const by = tall ? h - button / 2 - 29 : meterY;
+    const bw = tall ? (w - 80) / 2 : Math.min(232, w * 0.184);
+    this.button(30 + bw / 2, by, bw, 'Restart', 'restart', () => this.restart());
+    this.button(w - 30 - bw / 2, by, bw, 'Leap!', 'leap', () => this.leap(), true);
+    this.controls.push(...this.children.list.slice(meterStart));
+    this.sync();
+    if (this.flight) this.drawFlight();
+    if (this.paused || this.finished) this.panel();
   }
-
-  private leaveActivity(): void {
-    if (this.miniGameSession) {
-      returnFromMiniGame(this, this.miniGameSession);
+  private fit(label: Phaser.GameObjects.Text, text: string) {
+    label.setText(text).setScale(1);
+    label.setScale(Math.min(1, (this.layout.width - 66) / label.width));
+  }
+  private sync() {
+    const { points, meterY, meterWidth, cx, size, tall } = this.layout;
+    const here = points[this.hop],
+      next = points[this.hop + 1];
+    this.frog.setPosition(here.x, here.y - 6 * size);
+    this.ring.setVisible(!!next);
+    if (next) this.ring.setPosition(next.x, next.y);
+    this.splash.setVisible(false);
+    const { centre, tolerance } = this.timing;
+    const x = cx + meterWidth * (centre - 0.5),
+      half = tolerance * meterWidth;
+    const g = this.zone.clear();
+    g.fillStyle(0x6adcab).fillRoundedRect(x - half, meterY - 15, half * 2, 30, 9);
+    g.lineStyle(3, 0xfffbd1).strokeRoundedRect(x - half, meterY - 15, half * 2, 30, 9);
+    g.fillStyle(0x104e54).fillTriangle(x - 9, meterY - 6, x + 9, meterY - 6, x, meterY + 6);
+    this.marker.setX(cx + (this.value - 0.5) * meterWidth);
+    const { attempts, successes, splashes } = this.run;
+    const score =
+      this.mode === 'classic'
+        ? successes + ' / 5'
+        : this.mode === 'practice'
+          ? attempts + ' / ' + POND_LEAP_PRACTICE_ATTEMPTS + ' tries'
+          : successes +
+            ' / ' +
+            POND_LEAP_RIPPLE_RUSH_HOPS +
+            '   •   ' +
+            (POND_LEAP_RIPPLE_RUSH_SPLASH_LIMIT - splashes) +
+            ' lives';
+    this.fit(
+      this.progress,
+      (tall ? '' : this.course.title + '   •   ') +
+        pondLeapModeTitle(this.mode) +
+        '   •   ' +
+        score +
+        '   •   ' +
+        getPondLeapAssistanceProfile(this.help).title,
+    );
+    this.fit(this.status, 'Tap Leap when the white line is inside the box.');
+  }
+  private restart(paused = false) {
+    this.run = createPondLeapModeRunState();
+    this.hop = 0;
+    this.phase = 0;
+    this.flight = null;
+    this.finished = false;
+    this.paused = paused;
+    this.draw();
+  }
+  private leap() {
+    if (this.flight || this.finished || this.paused || this.leaving) return;
+    const hit = isPondLeapTimingSuccessful(this.value, this.timing);
+    this.flight = { hit, elapsed: 0 };
+    this.fit(
+      this.status,
+      hit
+        ? 'Boing!'
+        : this.mode === 'ripple-rush'
+          ? 'Splash! One life used.'
+          : 'Splash! Try the same pad again.',
+    );
+    this.drawFlight();
+  }
+  // The scene owns a single flight, including its completion. Restart discards it
+  // synchronously, so an old tween cannot advance a new crossing.
+  public update(_time: number, delta: number) {
+    if (this.leaving || this.paused || this.finished) return;
+    if (this.flight) {
+      this.flight.elapsed += delta;
+      if (this.flight.elapsed >= (this.flight.hit ? 520 : 430)) this.land();
+      else this.drawFlight();
       return;
     }
-
-    this.scene.stop();
-    if (this.game.scene.isPaused(this.returnScene)) {
-      this.game.scene.resume(this.returnScene);
-    } else if (!this.game.scene.isActive(this.returnScene)) {
-      this.game.scene.start(this.returnScene);
+    this.phase += delta * this.timing.sweepSpeed;
+    this.marker.setX(this.layout.cx + (this.value - 0.5) * this.layout.meterWidth);
+  }
+  private drawFlight() {
+    if (!this.flight) return;
+    const { points, size } = this.layout;
+    const a = points[this.hop],
+      b = points[this.hop + 1];
+    const t = this.flight.elapsed / (this.flight.hit ? 520 : 430);
+    if (this.flight.hit) {
+      const p = this.reduced ? 1 : (1 - Math.cos(t * Math.PI)) / 2;
+      this.frog.setPosition(
+        a.x + (b.x - a.x) * p,
+        a.y + (b.y - a.y) * p - (6 + Math.sin(p * Math.PI) * 76) * size,
+      );
+    } else
+      this.splash
+        .setPosition(b.x, b.y)
+        .setScale(size * (this.reduced ? 1 : 0.6 + t * 0.75))
+        .setVisible(true);
+  }
+  private land() {
+    if (!this.flight) return;
+    const { hit } = this.flight;
+    this.flight = null;
+    this.run = recordPondLeapModeAttempt(this.run, hit);
+    this.best = Math.max(this.best, this.run.streak);
+    if (hit) this.hop++;
+    const crossed = isPondLeapCourseComplete(this.hop, this.courseId);
+    this.finished = this.mode === 'classic' ? crossed : isPondLeapModeFinished(this.mode, this.run);
+    if (crossed && !this.finished) this.hop = 0;
+    this.sync();
+    if (this.finished) this.panel();
+  }
+  private pause() {
+    if (this.paused || this.finished || this.leaving) return;
+    this.paused = true;
+    this.panel();
+  }
+  private resume() {
+    this.paused = false;
+    this.toggleControls(true);
+    this.choice?.destroy(true);
+    this.choice = undefined;
+  }
+  private changeMode() {
+    this.mode = POND_LEAP_MODES[(POND_LEAP_MODES.indexOf(this.mode) + 1) % POND_LEAP_MODES.length];
+    this.help = defaultPondLeapAssistance(this.mode);
+    this.restart(true);
+  }
+  private changeCourse() {
+    this.courseId =
+      POND_LEAP_COURSE_IDS[
+        (POND_LEAP_COURSE_IDS.indexOf(this.courseId) + 1) % POND_LEAP_COURSE_IDS.length
+      ];
+    this.restart(true);
+  }
+  private changeHelp() {
+    this.help =
+      POND_LEAP_ASSISTANCE_LEVELS[
+        (POND_LEAP_ASSISTANCE_LEVELS.indexOf(this.help) + 1) % POND_LEAP_ASSISTANCE_LEVELS.length
+      ];
+    this.draw();
+  }
+  private toggleControls(show: boolean) {
+    for (const obj of this.controls) {
+      if (
+        obj instanceof Phaser.GameObjects.Graphics ||
+        obj instanceof Phaser.GameObjects.Text ||
+        obj instanceof Phaser.GameObjects.Rectangle
+      )
+        obj.setVisible(show);
+      if (obj.input) obj.input.enabled = show;
     }
+  }
+  private panel() {
+    this.toggleControls(false);
+    const { cx, width: w, height: h, button, font } = this.layout;
+    const y = h / 2;
+    const start = this.children.length;
+
+    const bw = Math.min(700, w - 34),
+      inner = bw - 42;
+    const space = button + 13;
+    const ph = Math.min(h - 18, space * 4 + font * 4 + 75);
+    const top = y - ph / 2;
+    drawEnamel(this.add.graphics(), cx, y, bw, ph, 'panel', 34);
+    const line = (dy: number, text: string, key: string, large = false) =>
+      this.label(cx, top + dy, text, large ? font + 10 : font, inner, key);
+    const pair = (
+      left: string,
+      lKey: string,
+      a: () => void,
+      right: string,
+      rKey: string,
+      b: () => void,
+    ) => {
+      const by = top + ph - button / 2 - 24;
+      this.button(cx - inner / 4 - 4, by, inner / 2 - 10, left, lKey, a);
+      this.button(cx + inner / 4 + 4, by, inner / 2 - 10, right, rKey, b, true);
+    };
+    if (this.finished) {
+      const { successes, splashes, bestStreak } = this.run;
+      const failed = this.mode === 'ripple-rush' && successes < POND_LEAP_RIPPLE_RUSH_HOPS;
+      line(
+        ph * 0.14,
+        failed
+          ? 'Keep trying!'
+          : this.mode === 'practice'
+            ? 'Practice complete!'
+            : splashes
+              ? 'Pond crossed!'
+              : 'Perfect crossing!',
+        'result',
+        true,
+      );
+      line(ph * 0.3, this.course.title + '   •   ' + pondLeapModeTitle(this.mode), 'result-mode');
+      line(
+        ph * 0.43,
+        successes +
+          (successes === 1 ? ' jump' : ' jumps') +
+          '   •   ' +
+          splashes +
+          (splashes === 1 ? ' splash' : ' splashes'),
+        'score',
+        true,
+      );
+      line(ph * 0.56, 'Best streak ' + bestStreak + '   •   This visit ' + this.best, 'best');
+      line(
+        ph * 0.68,
+        failed ? 'Try Relaxed for a wider box.' : 'Try another course in Options.',
+        'hint',
+      );
+      pair(
+        this.session.source === 'just-games' ? 'Back to Games' : 'Back to Meadow',
+        'back-to-meadow',
+        () => this.leave(),
+        'Play again',
+        'play-again',
+        () => this.restart(),
+      );
+    } else {
+      line(38, 'Pond options', 'options-title', true);
+      line(76, 'Changing mode or course starts a new round.', 'reset-hint');
+      const dy = top + 105 + button / 2;
+      this.button(cx, dy, inner, 'Mode   ›   ' + pondLeapModeTitle(this.mode), 'mode', () =>
+        this.changeMode(),
+      );
+      this.button(cx, dy + space, inner, 'Course   ›   ' + this.course.title, 'course', () =>
+        this.changeCourse(),
+      );
+      this.button(
+        cx,
+        dy + 2 * space,
+        inner,
+        'Timing   ›   ' + getPondLeapAssistanceProfile(this.help).title,
+        'help',
+        () => this.changeHelp(),
+      );
+      line(
+        ph - button - 55,
+        this.mode === 'classic'
+          ? 'Cross five pads. Retry any splash.'
+          : this.mode === 'practice'
+            ? 'Ten tries. Build your best streak.'
+            : 'Eight jumps before three splashes.',
+        'goal',
+      );
+      pair(
+        'Leave',
+        'leave',
+        () => this.leave(),
+        'Play',
+        'resume',
+        () => this.resume(),
+      );
+    }
+    this.choice = this.add
+      .container(0, 0, this.children.list.slice(start))
+      .setName(this.finished ? 'pond-leap:completion' : 'pond-leap:options-panel')
+      .setDepth(30);
+  }
+  private leave() {
+    if (this.leaving) return;
+    this.leaving = true;
+    returnFromMiniGame(this, this.session);
   }
 }

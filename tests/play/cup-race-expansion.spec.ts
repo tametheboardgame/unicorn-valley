@@ -1,3 +1,4 @@
+import { raceRise } from '../../src/game/racing/RaceTerrain';
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import {
@@ -68,7 +69,7 @@ interface DiagnosticObject {
 
 interface DiagnosticScene {
   key: string;
-  camera: { scrollY: number };
+  camera: { scrollX: number; scrollY: number };
   objects: DiagnosticObject[];
   state?: { raceStarted?: boolean };
 }
@@ -955,4 +956,206 @@ test('the Crystal Cup shortcut cannot change a pre-race Adventure checkpoint', a
     SAVE_STORAGE_KEY,
   );
   expect(saved.profile.currentLocationId).toBe(RAINBOW_RUN_HUB_LOCATION_ID);
+});
+test.describe('WP07B race pause on a wide touch screen', () => {
+  test.use({ hasTouch: true, viewport: { width: 1280, height: 720 } });
+  test('WP07B Pause stays hidden while the first race is still loading', async ({ page }) => {
+    // The deferred startup bridge has the same key as the race, but no input handlers.
+    let release!: () => void;
+    const loading = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let intercepted = false;
+    await page.route(/\/DeferredStartupScenes(?:-[\w-]+\.js|\.ts)(?:\?.*)?$/, async (route) => {
+      intercepted = true;
+      await loading;
+      await route.continue();
+    });
+    const pause = page.locator('[data-race-action="pause"]');
+    try {
+      await waitForDiagnostics(page);
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+      await startScene(page, 'RaceScene');
+      await expect.poll(() => intercepted).toBe(true);
+      // Observe several touch-deck refreshes before allowing the download to finish.
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) => {
+            const start = performance.now();
+            const step = (now: number) => {
+              if (now - start >= 320) resolve();
+              else requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          }),
+      );
+      await expect(pause).toBeHidden();
+    } finally {
+      release();
+    }
+    await waitForNamedObject(page, 'RaceScene', 'race-player-unicorn');
+    await pause.tap();
+    await page.locator('[data-race-action="help"]').tap();
+    await expect(page.locator('[data-race-action="help"]')).toContainText('Extra help');
+  });
+  for (const scene of ['NovaTutorialRaceScene', 'RaceScene']) {
+    test(scene + ' leaves room for global controls and race help', async ({ page }) => {
+      await waitForDiagnostics(page);
+      if (scene === 'RaceScene') await startRace(page, SUNRISE_SPRINT_RACE_ID, 'Sunrise Sprint');
+      else await startScene(page, scene);
+      await waitForNamedObject(page, scene, 'race-panorama-meadow');
+      const action = (name: string) => page.locator(`[data-race-action="${name}"]`);
+      await expect(action('pause')).toBeVisible();
+      await expect
+        .poll(async () => {
+          const global = await page.locator('.global-game-controls').boundingBox();
+          const pause = await action('pause').boundingBox();
+          if (!global || !pause) return -1;
+          return pause.y - global.y - global.height;
+        })
+        .toBeGreaterThanOrEqual(7);
+      await action('pause').tap();
+      await expect(action('help')).toContainText('Standard');
+      await action('help').tap();
+      await expect(action('help')).toContainText('Extra help');
+      await page.setViewportSize({ width: 720, height: 1280 });
+      await expect(action('help')).toBeInViewport();
+      await action('help').tap();
+      await expect(action('help')).toContainText('Standard');
+      await action('leave').tap();
+      await expect(action('run')).toBeHidden();
+    });
+  }
+});
+
+test('WP07B a missing course picture preserves the track and playable start', async ({ page }) => {
+  const missing = new Set<string>();
+  await page.route('**/art/racing/{meadow,festival}.webp', async (route) => {
+    missing.add(route.request().url().split('/').pop() ?? '');
+    await route.abort();
+  });
+  await waitForDiagnostics(page);
+  await startRace(page, SUNRISE_SPRINT_RACE_ID, 'Sunrise Sprint');
+  await waitForNamedObject(page, 'RaceScene', 'race-player-unicorn');
+  expect(missing).toEqual(new Set(['meadow.webp', 'festival.webp']));
+  const { objects } = await sceneSnapshot(page, 'RaceScene');
+  expect(objects.some((o) => o.name === 'race-panorama-meadow')).toBe(false);
+  expect(objects.some((o) => o.name === 'race-boost-sign')).toBe(true);
+  expect(objects.some((o) => o.visible && o.name.startsWith('race-obstacle:'))).toBe(true);
+  expect(objects.some((o) => o.visible && o.name === 'race-obstacle-jump-marker')).toBe(true);
+  expect(objects.some((o) => o.visible && o.name === 'race-land-track')).toBe(true);
+  await page.keyboard.down('ArrowRight');
+  await expect
+    .poll(async () => (await sceneSnapshot(page, 'RaceScene')).state?.raceStarted)
+    .toBe(true);
+  await page.keyboard.up('ArrowRight');
+});
+
+for (const id of [PETAL_PARADE_RACE_ID, CRYSTAL_CASCADE_RACE_ID]) {
+  const course = REGULAR_RACE_COURSES.find((c) => c.id === id);
+  if (!course) throw new Error('Missing rolling course');
+  test('WP07B ' + course.name + ' keeps the race and scenery on the hills', async ({ page }) => {
+    await waitForDiagnostics(page);
+    await startRace(page, id, course.name);
+    const { objects } = await sceneSnapshot(page, 'RaceScene');
+    const ground = (x: number) => 575 - raceRise(id, x - 260);
+    const flags = objects.filter((o) => o.name === 'race-course-pennant');
+    expect(flags.length).toBeGreaterThan(1);
+    expect(flags.some((o) => ground(o.x) < 550)).toBe(true);
+    for (const flag of flags) {
+      expect(flag.textureKey).toBe('race-festival');
+      expect(flag.y).toBeCloseTo(ground(flag.x) - 58, 0);
+    }
+    const plants = objects.filter((o) => o.name === 'visual-tightening-detail');
+    expect(plants.length).toBeGreaterThanOrEqual(18);
+    expect(plants.every((o) => o.textureKey === 'race-festival' && !o.interactive)).toBe(true);
+    for (const obstacle of course.obstacles) {
+      const x = 260 + obstacle.progress;
+      const prop = objects.find((o) => o.name === 'race-obstacle:' + obstacle.id);
+      expect(prop?.x).toBe(x);
+      expect(prop?.y).toBeCloseTo(ground(x) + 5, 0);
+      expect(
+        objects.find((o) => o.name === 'race-obstacle-jump-marker' && o.x === x)?.y,
+      ).toBeCloseTo(ground(x) - 196, 0);
+    }
+    for (const item of course.collectables) {
+      const token = objects.find((o) => o.name === 'race-pickup:' + item.id);
+      const base = ground(260 + item.progress) - item.heightAboveGround;
+      expect(token?.y).toBeGreaterThanOrEqual(base - 10);
+      expect(token?.y).toBeLessThanOrEqual(base + 1);
+    }
+    await waitForRegularRaceStart(page);
+    await page.keyboard.down('ArrowRight');
+    try {
+      await page.waitForFunction(() => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api
+          ?.snapshot()
+          .scenes.find((s) => s.key === 'RaceScene')
+          ?.objects.some((o) => o.name === 'race-player-unicorn' && o.x > 750 && o.y < 549);
+      });
+      const running = (await sceneSnapshot(page, 'RaceScene')).objects;
+      const rider = running.find((o) => o.name === 'race-player-unicorn');
+      if (!rider) throw new Error('Missing rider');
+      expect(rider.y).toBeCloseTo(ground(rider.x), 0);
+      for (const { id, laneOffset } of [
+        ...RAINBOW_RUN_NPC_RACERS,
+        { id: 'player', laneOffset: 0 },
+      ]) {
+        const shadow = running.find((o) => o.name === 'race-ground-shadow:' + id);
+        if (!shadow) throw new Error('Missing shadow ' + id);
+        expect(shadow.y).toBeCloseTo(ground(shadow.x) + laneOffset + 6, 0);
+      }
+    } finally {
+      await page.keyboard.up('ArrowRight');
+    }
+  });
+}
+
+test('WP07B desktop Extra help tracks the camera and leaves the finish card clear', async ({
+  page,
+}) => {
+  await waitForDiagnostics(page);
+  await startRace(page, SHORELINE_SURGE_RACE_ID, 'Shoreline Surge');
+  const race = () => sceneSnapshot(page, 'RaceScene');
+  const mode = () =>
+    page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem('unicorn-valley:race-settings:v1') ?? '{}').assistanceMode,
+    );
+  await waitForRegularRaceStart(page);
+  await page.keyboard.down('ArrowRight');
+  try {
+    await expect
+      .poll(async () => (await race()).camera.scrollX, { timeout: 15000 })
+      .toBeGreaterThan(350);
+    await clickNamedObject(page, 'RaceScene', 'race-assistance-toggle');
+    await expect.poll(mode).toBe('extra-help');
+    expect(
+      (await race()).objects.find((o) => o.name === 'race-assistance-toggle-label')?.text,
+    ).toBe('ON');
+    await clickNamedObject(page, 'RaceScene', 'race-assistance-toggle');
+    await expect.poll(mode).toBe('standard');
+    await waitForNamedObject(page, 'RaceScene', 'race-finish-exit-zone');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+  const { objects } = await race();
+  for (const name of [
+    'race-hud-card',
+    'race-run-button',
+    'race-assistance-control',
+    'race-canvas-back',
+  ]) {
+    expect(objects.find((o) => o.name === name)?.visible).toBe(false);
+  }
+  expect(objects.find((o) => o.name === 'race-assistance-toggle')?.interactive).toBe(false);
+  expect(objects.some((o) => o.text?.includes('Finish order:'))).toBe(false);
+  const actions = ['race-finish-exit-zone', 'race-finish-restart-zone'].map((name) =>
+    objects.find((o) => o.name === name && o.interactive),
+  );
+  expect(actions[0]?.x).toBe(actions[1]?.x);
+  expect(actions[0]?.y).toBeLessThan(actions[1]?.y ?? 0);
 });

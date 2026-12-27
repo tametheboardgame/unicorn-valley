@@ -37,3 +37,15 @@ export function matchingReelRows(windows: readonly (readonly number[])[]): numbe
   if (windows.length !== REEL_COUNT) return [];
   return [0, 1, 2].filter((row) => windows.every((window) => window[row] === windows[0][row]));
 }
+
+// Preview the same snapped positions Stop uses. A pair is never scored as a win.
+export function practiceReelGuide(
+  variant: string,
+  locked: readonly (readonly number[])[],
+  active: readonly number[],
+) {
+  if (!locked.length || locked.length >= REEL_COUNT || variant === 'hard') return [];
+  const columns = variant === 'easy' ? [...locked, active] : locked;
+  if (columns.length < 2) return [];
+  return [0, 1, 2].filter((row) => columns.every((column) => column[row] === columns[0][row]));
+}

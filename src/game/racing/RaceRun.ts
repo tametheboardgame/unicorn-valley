@@ -193,18 +193,19 @@ export function stepRaceRun(
     if (hitObstacleIds.has(obstacle.id)) {
       continue;
     }
-    if (
-      !crossesProgressSpan(
-        previousMovement.progress,
-        movement.progress,
-        obstacle.progress,
-        (obstacle.width * obstacleWidthMultiplier) / 2,
-      )
-    ) {
-      continue;
-    }
-
-    if (playerHeight + obstacleClearanceAllowance < obstacle.clearanceHeight) {
+    const halfWidth = (obstacle.width * obstacleWidthMultiplier) / 2;
+    const from = previousMovement.progress;
+    const to = movement.progress;
+    if (!crossesProgressSpan(from, to, obstacle.progress, halfWidth)) continue;
+    // A descending rider may land beyond the hurdle within this frame.
+    // Only count the part of the step that actually overlaps its far edge.
+    const edge = obstacle.progress + halfWidth;
+    const previousHeight = -previousMovement.jumpOffset;
+    const clearance =
+      to > edge && previousHeight > playerHeight
+        ? previousHeight + (playerHeight - previousHeight) * ((edge - from) / (to - from))
+        : playerHeight;
+    if (clearance + obstacleClearanceAllowance < obstacle.clearanceHeight) {
       hitObstacleIds.add(obstacle.id);
       slowdownRemaining = RACE_SLOWDOWN_SECONDS;
       stumbleRemaining = RACE_STUMBLE_SECONDS;
