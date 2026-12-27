@@ -1,3 +1,4 @@
+import { raceRise, raceIncline } from '../racing/RaceTerrain';
 import { WORLD } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
@@ -5,6 +6,7 @@ import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { GRAND_FINAL_EXPRESS_TICKET_ITEM_ID } from '../../content/r65RaceExpansion';
 import { itemRegistry } from '../../content/registries';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
+import { browserHasRaceTouchCapability } from '../ui/RaceTouchCapability';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
@@ -32,6 +34,8 @@ import {
 } from '../racing/PaintedRaceRacers';
 import {
   createR65RacePresentation,
+  loadRaceKit,
+  raceSparkle,
   showCrystalCascadeShortcutFeedback,
 } from '../racing/R65RacePresentation';
 import {
@@ -50,9 +54,7 @@ import {
 } from '../racing/RaceCompetition';
 import {
   PRACTICE_RAINBOW_RUN_COURSE,
-  type RaceBoostZoneDefinition,
   type RaceCollectableDefinition,
-  type RaceObstacleDefinition,
   selectRaceCourse,
 } from '../racing/RaceCourse';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
@@ -66,11 +68,11 @@ import { getRaceCupForCourse, RACE_HUB_CUPS, type RaceHubCup } from '../racing/R
 import {
   addRaceBackControl,
   addRaceJumpControl,
-  createRaceBoostZone,
   createRaceHud,
-  createRaceJumpMarker,
+  raceResult,
   createRaceNameTag,
   createRacePlate,
+  loadRaceView,
   positionRaceNameTag,
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
@@ -78,6 +80,7 @@ import {
 } from '../racing/RaceInterface';
 import {
   createLayeredRaceBackdrop,
+  raceLandscape,
   createRaceSpeedStreaks,
   playRaceFinishBurst,
   type RaceSpeedStreak,
@@ -124,7 +127,6 @@ const COURSE = PRACTICE_RAINBOW_RUN_COURSE;
 const COURSE_START_X = 260;
 const COURSE_GROUND_Y = 575;
 const COURSE_WORLD_WIDTH = COURSE.length + 760;
-const FINISH_X = COURSE_START_X + COURSE.length;
 const RACE_SAVE_FAILURE_MESSAGES = {
   'blocked-newer-version': `Open the newer version of ${WORLD} to use that save.`,
   'storage-failed': 'Couldn’t save this race result. Your finish time is shown above.',
@@ -162,7 +164,7 @@ export class RaceScene extends Phaser.Scene {
   private speedBurstRemainingMs = 0;
   private speedStreaks: RaceSpeedStreak[] = [];
   private hud: ReturnType<typeof createRaceHud> | null = null;
-  private finishOrderText: Phaser.GameObjects.Text | null = null;
+
   private statusTimer: Phaser.Time.TimerEvent | null = null;
   private finishPanel: Phaser.GameObjects.Container | null = null;
   private readonly collectableSprites = new Map<string, Phaser.GameObjects.Container>();
@@ -180,6 +182,11 @@ export class RaceScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    loadRaceKit(this);
+    loadRaceView(
+      this,
+      raceLandscape(readMiniGameSession(this.sys.settings.data)?.variantId ?? COURSE.id),
+    );
   }
 
   public create(data: unknown = {}): void {
@@ -237,7 +244,8 @@ export class RaceScene extends Phaser.Scene {
     createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
 
     this.playerShadow = this.add
-      .ellipse(COURSE_START_X, COURSE_GROUND_Y + 20, 104, 24, 0x4d5d46, 0.22)
+      .ellipse(COURSE_START_X, COURSE_GROUND_Y + 6, 104, 24, 0x4d5d46, 0.22)
+      .setName('race-ground-shadow:player')
       .setDepth(24);
     this.player = this.add
       .sprite(
@@ -285,11 +293,9 @@ export class RaceScene extends Phaser.Scene {
     this.createCountdownOverlay();
     this.assistanceControl = createRaceAssistanceControl(
       this,
-      GAME_WIDTH - 150,
-      165,
+
       (_mode, description) => this.showRaceStatus(description),
     );
-    createR65RacePresentation(this, COURSE);
 
     this.audio.enterScene(this.scene.key, false);
     this.input.once('pointerdown', () => void this.audio.unlock());
@@ -310,7 +316,7 @@ export class RaceScene extends Phaser.Scene {
       this.playerShadow = null;
       this.raceRewardSummary = null;
       this.hud = null;
-      this.finishOrderText = null;
+
       this.finishPanel = null;
       this.countdownContainer = null;
       this.countdownText = null;
@@ -385,7 +391,7 @@ export class RaceScene extends Phaser.Scene {
     const movement = this.runState.movement;
     this.player.setPosition(
       COURSE_START_X + movement.progress,
-      COURSE_GROUND_Y + movement.jumpOffset,
+      COURSE_GROUND_Y - raceRise(COURSE.id, movement.progress) + movement.jumpOffset,
     );
 
     this.updatePlayerPresentation(time);
@@ -499,8 +505,12 @@ export class RaceScene extends Phaser.Scene {
         0,
         74,
         COURSE.surface === 'surf'
-          ? 'Ride the swell • SPACE to jump • T to trick'
-          : 'Jump with SPACE or tap',
+          ? browserHasRaceTouchCapability()
+            ? 'Jump, then tap Trick'
+            : 'Space to jump · T to trick'
+          : browserHasRaceTouchCapability()
+            ? 'Hold Run · tap Jump'
+            : 'Hold → / D · Space to jump',
         {
           color: '#f6eaff',
           fontFamily: 'system-ui, sans-serif',
@@ -550,7 +560,11 @@ export class RaceScene extends Phaser.Scene {
     this.applySurfPose(this.player, this.runState, 0);
     if (this.playerShadow) {
       const airborne = !movement.grounded;
-      this.playerShadow.setPosition(this.player.x, COURSE_GROUND_Y + 6);
+      const angle = raceIncline(COURSE.id, movement.progress);
+      if (!airborne) this.player.rotation += angle;
+      this.playerShadow
+        .setPosition(this.player.x, COURSE_GROUND_Y - raceRise(COURSE.id, movement.progress) + 6)
+        .setRotation(angle);
       this.playerShadow.setScale(airborne ? 0.72 : 1, airborne ? 0.72 : 1);
       this.playerShadow.setAlpha(airborne ? 0.11 : 0.23);
     }
@@ -616,7 +630,8 @@ export class RaceScene extends Phaser.Scene {
 
       const movement = racer.run.movement;
       const x = COURSE_START_X + movement.progress;
-      const y = COURSE_GROUND_Y + visual.laneOffset + movement.jumpOffset;
+      const foot = COURSE_GROUND_Y + visual.laneOffset - raceRise(COURSE.id, movement.progress);
+      const y = foot + movement.jumpOffset;
       const stride = Math.sin(time * 0.026 + index * 0.8);
       let angle: number;
       let width: number = RACE_RACER_DISPLAY.width;
@@ -666,10 +681,24 @@ export class RaceScene extends Phaser.Scene {
       visual.sprite.setPosition(x, y).setAngle(angle);
       this.applySurfPose(visual.sprite, racer.run, visual.laneOffset);
       if (visual.shadow) {
-        visual.shadow.setPosition(x, COURSE_GROUND_Y + visual.laneOffset + 6);
+        const tilt = raceIncline(COURSE.id, movement.progress);
+        if (movement.grounded) visual.sprite.rotation += tilt;
+        visual.shadow.setPosition(x, foot + 6).setRotation(tilt);
         visual.shadow.setScale(movement.grounded ? 1 : 0.72);
         visual.shadow.setAlpha(movement.grounded ? 0.24 : 0.12);
       }
+      // A rider passing in front should never mask the player's name or face.
+      // Fade competing labels with distance, without moving their pointers.
+      const separation = (other: Phaser.GameObjects.Sprite) =>
+        Math.max(Math.abs(x - other.x) - 107, other.y - y - 32, y - other.y - 121);
+      let gap = this.player ? separation(this.player) : 22;
+      for (const other of this.npcRacerVisuals.values()) {
+        if (other === visual) break;
+        if (other.tag.label.alpha > 0.5) gap = Math.min(gap, separation(other.sprite));
+      }
+      const alpha = Phaser.Math.Clamp(gap / 22, 0, 1);
+      visual.tag.label.setAlpha(alpha);
+      visual.tag.plate.setAlpha(alpha);
       positionRaceNameTag(
         visual.tag,
         visual.sprite.x,
@@ -742,7 +771,7 @@ export class RaceScene extends Phaser.Scene {
         this.speedBurstRemainingMs = 780;
         this.audio.playSfx('race-boost');
         this.cameras.main.flash(150, 255, 239, 160, false);
-        this.showRaceStatus(`${event.boost.label}! Faster! ✨`);
+        this.showRaceStatus(`${event.boost.label}! Faster! ✦`);
       } else if (event.type === 'collectable-collected') {
         this.collectableSprites.get(event.collectable.id)?.destroy(true);
         this.collectableSprites.delete(event.collectable.id);
@@ -773,266 +802,17 @@ export class RaceScene extends Phaser.Scene {
         COURSE_WORLD_WIDTH,
         scenery,
       );
-      this.createCourseFeatures();
-      return;
-    }
-
-    // The rear shoulder sits behind Nova, and the front shoulder clears Breeze.
-    this.add
-      .rectangle(
-        COURSE_WORLD_WIDTH / 2,
-        COURSE_GROUND_Y + 54,
-        COURSE_WORLD_WIDTH,
-        236,
-        scenery.verge,
-        1,
-      )
-      .setDepth(3);
-    this.add
-      .rectangle(
-        COURSE_WORLD_WIDTH / 2,
-        COURSE_GROUND_Y + 13,
-        COURSE_WORLD_WIDTH,
-        138,
-        scenery.track,
-        1,
-      )
-      .setName('race-land-track')
-      .setDepth(4);
-    this.add
-      .rectangle(
-        COURSE_WORLD_WIDTH / 2,
-        COURSE_GROUND_Y - 52,
-        COURSE_WORLD_WIDTH,
-        10,
-        scenery.rim,
-        0.96,
-      )
-      .setDepth(5);
-    this.add
-      .rectangle(
-        COURSE_WORLD_WIDTH / 2,
-        COURSE_GROUND_Y + 79,
-        COURSE_WORLD_WIDTH,
-        6,
-        0xb89b69,
-        0.62,
-      )
-      .setDepth(5);
-
-    for (let x = 420, index = 0; x < FINISH_X - 120; x += 230, index += 1) {
-      this.add
-        .ellipse(
-          x,
-          COURSE_GROUND_Y + 28 + (index % 2) * 12,
-          76,
-          8,
-          index % 2 === 0 ? 0xf1d69b : 0xc9ab73,
-          0.56,
-        )
-        .setDepth(5);
-    }
-
-    this.createStartArch();
-    this.createFinishArch();
-    this.createCourseScenery();
-    this.createCourseFeatures();
-  }
-
-  private createStartArch(): void {
-    const x = COURSE_START_X - 70;
-    const postColour = 0x68475f;
-    this.add.ellipse(x, COURSE_GROUND_Y + 26, 190, 24, 0x4b5a46, 0.18).setDepth(8);
-    this.add.rectangle(x - 61, 470, 27, 184, 0x5d4055, 1).setDepth(9);
-    this.add.rectangle(x + 61, 470, 27, 184, 0x5d4055, 1).setDepth(9);
-    this.add.rectangle(x - 58, 468, 17, 178, postColour, 1).setDepth(10);
-    this.add.rectangle(x + 58, 468, 17, 178, postColour, 1).setDepth(10);
-    this.add.rectangle(x, 385, 150, 34, 0xf7e4ad, 1).setStrokeStyle(5, 0xa77da9, 1).setDepth(10);
-    this.add
-      .text(x, 385, 'START', {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '19px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(11);
-
-    for (let index = 0; index < 5; index += 1) {
-      this.add
-        .triangle(x - 92 + index * 46, 352, 0, 0, 32, 8, 0, 22, index % 2 ? 0xf5c968 : 0xf18dad, 1)
-        .setDepth(11);
-    }
-  }
-
-  private createFinishArch(): void {
-    const postColour = 0x68475f;
-    this.add.ellipse(FINISH_X, COURSE_GROUND_Y + 26, 210, 26, 0x4b5a46, 0.18).setDepth(8);
-    this.add.rectangle(FINISH_X - 67, 460, 30, 210, 0x5d4055, 1).setDepth(9);
-    this.add.rectangle(FINISH_X + 67, 460, 30, 210, 0x5d4055, 1).setDepth(9);
-    this.add.rectangle(FINISH_X - 64, 458, 20, 202, postColour, 1).setDepth(10);
-    this.add.rectangle(FINISH_X + 64, 458, 20, 202, postColour, 1).setDepth(10);
-    this.add
-      .rectangle(FINISH_X, 362, 166, 40, 0xfff1bd, 1)
-      .setStrokeStyle(5, 0xb689b8, 1)
-      .setDepth(10);
-    this.add
-      .text(FINISH_X, 362, 'FINISH!', {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '21px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(11);
-
-    const colours = [0xf18dad, 0xf5c968, 0x7cc6d8, 0xa6d77a, 0xc69be0];
-    for (let index = 0; index < colours.length; index += 1) {
-      this.add
-        .triangle(FINISH_X - 80 + index * 40, 330, 0, 0, 34, 10, 0, 20, colours[index], 1)
-        .setDepth(11);
-    }
-
-    for (let row = 0; row < 2; row += 1) {
-      for (let column = 0; column < 4; column += 1) {
-        this.add
-          .rectangle(
-            FINISH_X - 24 + column * 16,
-            COURSE_GROUND_Y + 14 + row * 16,
-            16,
-            16,
-            (row + column) % 2 === 0 ? 0xfff8e8 : 0x735164,
-            0.9,
-          )
-          .setDepth(7);
-      }
-    }
-  }
-
-  private createCourseScenery(): void {
-    const colours = [0xf3a4c2, 0xf5ce70, 0x8ccbe0, 0xb99ad9];
-    for (let x = 520, index = 0; x < FINISH_X - 180; x += 330, index += 1) {
-      const flowerY = COURSE_GROUND_Y + 76 + (index % 2) * 22;
-      this.add.rectangle(x, flowerY + 20, 4, 32, 0x5d9d61, 0.9).setDepth(7);
-      this.add.circle(x, flowerY, 11, colours[index % colours.length], 0.95).setDepth(8);
-      this.add
-        .circle(x + 12, flowerY + 4, 8, colours[(index + 1) % colours.length], 0.9)
-        .setDepth(8);
-    }
-
-    for (let x = 820, index = 0; x < FINISH_X - 250; x += 820, index += 1) {
-      this.add.rectangle(x, 468, 8, 124, 0x6d5043, 1).setDepth(8);
-      this.add
-        .triangle(x + 4, 406, 0, 0, 82, 22, 0, 44, index % 2 === 0 ? 0xf18dad : 0x7cc6d8, 1)
-        .setDepth(9);
-      this.add.circle(x + 4, 401, 8, 0xffefb7, 1).setDepth(10);
-    }
-  }
-
-  private createCourseFeatures(): void {
-    for (const boost of COURSE.boostZones) {
-      this.createBoostZone(boost);
-    }
-    for (const obstacle of COURSE.obstacles) {
-      this.createObstacle(obstacle);
-    }
-    for (const collectable of COURSE.collectables) {
-      this.createRaceCollectable(collectable);
-    }
-  }
-
-  private createBoostZone(boost: RaceBoostZoneDefinition): void {
-    createRaceBoostZone(
-      this,
-      COURSE_START_X + boost.startProgress,
-      COURSE_START_X + boost.endProgress,
-      COURSE_GROUND_Y,
-    );
-  }
-
-  private createObstacle(obstacle: RaceObstacleDefinition): void {
-    const x = COURSE_START_X + obstacle.progress;
-    this.add.ellipse(x, COURSE_GROUND_Y + 7, obstacle.width + 44, 22, 0x554b42, 0.25).setDepth(14);
-
-    if (obstacle.kind === 'log') {
-      this.add.rectangle(x, COURSE_GROUND_Y - 20, obstacle.width + 8, 50, 0x5d3c2e, 1).setDepth(15);
-      this.add
-        .rectangle(x, COURSE_GROUND_Y - 21, obstacle.width, 42, 0x8b6047, 1)
-        .setStrokeStyle(5, 0x684534, 1)
-        .setDepth(16);
-      this.add
-        .rectangle(x, COURSE_GROUND_Y - 31, obstacle.width - 18, 7, 0xb9845c, 0.72)
-        .setDepth(17);
-      this.add
-        .circle(x - obstacle.width / 2 + 7, COURSE_GROUND_Y - 20, 19, 0xa97855, 1)
-        .setStrokeStyle(4, 0x684534, 1)
-        .setDepth(17);
-      this.add
-        .circle(x + obstacle.width / 2 - 7, COURSE_GROUND_Y - 20, 19, 0xa97855, 1)
-        .setStrokeStyle(4, 0x684534, 1)
-        .setDepth(17);
-    } else if (obstacle.kind === 'crystal-hurdle') {
-      const crystals = this.add.graphics().setDepth(17);
-      for (const [offset, height, colour] of [
-        [-0.32, 0.67, 0x96e9df],
-        [0.3, 0.8, 0xc1a9f6],
-        [0, 1, 0xa2dcf5],
-      ]) {
-        const halfWidth = obstacle.width * 0.21;
-        const tip = obstacle.clearanceHeight * height;
-        const centre = x + obstacle.width * offset;
-        const base = COURSE_GROUND_Y;
-        const shoulder = base - tip * 0.64;
-        crystals
-          .beginPath()
-          .moveTo(centre - halfWidth, base)
-          .lineTo(centre - halfWidth, shoulder)
-          .lineTo(centre, base - tip)
-          .lineTo(centre + halfWidth, shoulder)
-          .lineTo(centre + halfWidth, base)
-          .closePath()
-          .fillStyle(colour)
-          .fillPath()
-          .lineStyle(3, 0x50416f)
-          .strokePath();
-        crystals.lineStyle(2, 0xf6eeff, 0.65).lineBetween(centre, base - tip + 5, centre, base - 5);
-      }
     } else {
-      this.add.rectangle(x - 45, COURSE_GROUND_Y - 38, 18, 82, 0x4c6844, 1).setDepth(15);
-      this.add.rectangle(x + 45, COURSE_GROUND_Y - 38, 18, 82, 0x4c6844, 1).setDepth(15);
-      this.add.rectangle(x - 44, COURSE_GROUND_Y - 38, 11, 78, 0x75a367, 1).setDepth(16);
-      this.add.rectangle(x + 44, COURSE_GROUND_Y - 38, 11, 78, 0x75a367, 1).setDepth(16);
-      this.add.rectangle(x, COURSE_GROUND_Y - 67, obstacle.width + 8, 26, 0x8a5580, 1).setDepth(16);
-      this.add
-        .rectangle(x, COURSE_GROUND_Y - 67, obstacle.width, 18, 0xe7a5c8, 1)
-        .setStrokeStyle(4, 0xb977a6, 1)
-        .setDepth(17);
-      for (const offset of [-31, 0, 31]) {
-        this.add
-          .circle(x + offset, COURSE_GROUND_Y - 73, 12, 0xffd96e, 1)
-          .setStrokeStyle(2, 0x9b6f3f, 0.8)
-          .setDepth(18);
-      }
+      createR65RacePresentation(this, COURSE, COURSE_START_X, COURSE_GROUND_Y, COURSE_WORLD_WIDTH);
     }
-
-    const markerX = obstacle.kind === 'crystal-hurdle' ? x - 80 : x;
-    createRaceJumpMarker(this, markerX, COURSE_GROUND_Y - 128);
+    for (const collectable of COURSE.collectables) this.createRaceCollectable(collectable);
   }
 
   private createRaceCollectable(collectable: RaceCollectableDefinition): void {
     const x = COURSE_START_X + collectable.progress;
-    const y = COURSE_GROUND_Y - collectable.heightAboveGround;
-    const glow = this.add.circle(0, 0, 31, 0xfff0a1, 0.25);
-    const ring = this.add.circle(0, 0, 20, 0xfff4bd, 0.94).setStrokeStyle(4, 0xd69bd2, 0.95);
-    const star = this.add
-      .text(0, -1, '✦', {
-        color: '#a95baa',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '28px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-    const container = this.add.container(x, y, [glow, ring, star]).setDepth(22);
+    const y =
+      COURSE_GROUND_Y - raceRise(COURSE.id, collectable.progress) - collectable.heightAboveGround;
+    const container = raceSparkle(this, x, y).setName('race-pickup:' + collectable.id);
     this.collectableSprites.set(collectable.id, container);
 
     this.tweens.add({
@@ -1165,15 +945,6 @@ export class RaceScene extends Phaser.Scene {
     if (playerStanding) {
       this.hud?.position.setText(`${formatRacePlace(playerStanding.place)} / ${standings.length}`);
     }
-
-    if (this.finishOrderText) {
-      const allFinished = standings.every((standing) => standing.finished);
-      this.finishOrderText.setText(
-        allFinished
-          ? `Finish order: ${standings.map((standing) => standing.name).join(' • ')}`
-          : `Current order: ${standings.map((standing) => standing.name).join(' • ')}`,
-      );
-    }
   }
 
   private showRaceStatus(message: string): void {
@@ -1195,17 +966,13 @@ export class RaceScene extends Phaser.Scene {
       this.playerFinishPlace || standings.find((standing) => standing.isPlayer)?.place || 1;
     const reward = this.raceRewardSummary;
     const sandbox = this.isSandboxSession();
-    const bestText = sandbox
-      ? `Practice time: ${(this.finishTimeMs / 1000).toFixed(1)}s`
-      : reward
-        ? reward.isPersonalBest
-          ? reward.previousBestTimeMs === null
-            ? `Personal best: ${(reward.bestTimeMs / 1000).toFixed(1)}s ✨`
-            : `New personal best: ${(reward.bestTimeMs / 1000).toFixed(1)}s • was ${(reward.previousBestTimeMs / 1000).toFixed(1)}s ✨`
-          : `Personal best: ${(reward.bestTimeMs / 1000).toFixed(1)}s`
-        : '';
+    const bestText = reward
+      ? reward.isPersonalBest
+        ? 'New personal best!'
+        : 'Best ' + (reward.bestTimeMs / 1000).toFixed(1) + 's'
+      : '';
     const rewardLines = sandbox
-      ? ['Practice only • adventure race progress unchanged.']
+      ? ['Practice only · Adventure progress unchanged']
       : this.raceSaveFailure
         ? [RACE_SAVE_FAILURE_MESSAGES[this.raceSaveFailure]]
         : reward
@@ -1213,187 +980,31 @@ export class RaceScene extends Phaser.Scene {
               earningsLabel(reward.shimmersEarned, reward.firstWin),
               ...reward.newRewardItemIds.map((itemId) => `New: ${itemRegistry.get(itemId).name}`),
               ...(reward.rainbowCupRewardItemId
-                ? ['🏆 Valley Racing Pennant earned for your Cottage!']
+                ? ['✦ Valley Racing Pennant earned for your Cottage!']
                 : []),
             ]
           : ['Your race record has been saved.'];
 
-    const panel = createRacePlate(this, GAME_WIDTH / 2, GAME_HEIGHT / 2, 820, 530, 'pearl', 32);
-    const ribbon = createRacePlate(
+    const count = this.runState.collectedIds.length;
+    const total = COURSE.collectables.length;
+    this.hud?.setVisible(false);
+    this.finishPanel = raceResult(
       this,
-      GAME_WIDTH / 2,
-      GAME_HEIGHT / 2 - 218,
-      510,
-      62,
-      'purple',
-      28,
+      'You finished ' + formatRacePlace(place) + '!',
+      [
+        (this.finishTimeMs / 1000).toFixed(1) + 's',
+        total
+          ? count === total
+            ? '✦ All ' + total + ' sparkles!'
+            : '✦ ' + count + ' of ' + total + ' sparkles'
+          : '',
+        bestText,
+      ]
+        .filter(Boolean)
+        .join('   ·   '),
+      rewardLines.join('\n'),
+      [{ label: 'Back to ' + this.returnDestinationLabel() }, { label: 'Race again' }],
     );
-    const title = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 218, `You finished ${formatRacePlace(place)}! 🌈`, {
-        color: '#fff6d5',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '36px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-    const time = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 - 158,
-        `Race time: ${(this.finishTimeMs / 1000).toFixed(1)} seconds`,
-        {
-          color: '#60486d',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '21px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const best = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 122, bestText, {
-        color: '#8a5f58',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const rewards = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 60, rewardLines.join('\n'), {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        align: 'center',
-        lineSpacing: 5,
-        wordWrap: { width: 740 },
-      })
-      .setOrigin(0.5)
-      .setAlpha(0)
-      .setName('race-finish-rewards');
-    const sparkles = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 + 48,
-        `Course sparkles: ${this.runState.collectedIds.length} / ${COURSE.collectables.length} • missing some is OK!`,
-        {
-          color: '#735b80',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '17px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5)
-      .setAlpha(0);
-
-    this.finishOrderText = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 88, '', {
-        color: '#735b80',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '16px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 740 },
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-
-    const restart = createRacePlate(
-      this,
-      GAME_WIDTH / 2 - 145,
-      GAME_HEIGHT / 2 + 195,
-      230,
-      70,
-      'gold',
-      26,
-    ).setAlpha(0);
-    const restartText = this.add
-      .text(GAME_WIDTH / 2 - 145, GAME_HEIGHT / 2 + 195, 'Race again', {
-        color: '#60486d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '22px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-
-    const exit = createRacePlate(
-      this,
-      GAME_WIDTH / 2 + 145,
-      GAME_HEIGHT / 2 + 195,
-      230,
-      70,
-      'pearl',
-      26,
-    ).setAlpha(0);
-    const destination = this.returnDestinationLabel();
-    const exitText = this.add
-      .text(GAME_WIDTH / 2 + 145, GAME_HEIGHT / 2 + 195, `Back to ${destination}`, {
-        color: '#60486d',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '20px',
-        fontStyle: 'bold',
-        align: 'center',
-        wordWrap: { width: 198 },
-      })
-      .setOrigin(0.5)
-      .setName('race-finish-exit-label')
-      .setAlpha(0);
-
-    this.finishPanel = this.add
-      .container(0, 0, [
-        panel,
-        ribbon,
-        title,
-        time,
-        best,
-        rewards,
-        sparkles,
-        this.finishOrderText,
-        restart,
-        restartText,
-        exit,
-        exitText,
-      ])
-      .setScrollFactor(0)
-      .setDepth(150)
-      .setAlpha(0)
-      .setScale(0.86);
-
-    this.updateHud();
-    this.tweens.add({
-      targets: this.finishPanel,
-      alpha: 1,
-      scaleX: 1,
-      scaleY: 1,
-      duration: 260,
-      ease: 'Back.Out',
-    });
-    this.time.delayedCall(170, () => {
-      this.tweens.add({ targets: [time, best], alpha: 1, y: '-=6', duration: 180 });
-    });
-    this.time.delayedCall(300, () => {
-      this.tweens.add({ targets: [rewards, sparkles], alpha: 1, y: '-=5', duration: 190 });
-    });
-    this.time.delayedCall(410, () => {
-      if (this.finishOrderText) {
-        this.tweens.add({ targets: this.finishOrderText, alpha: 1, duration: 170 });
-      }
-    });
-    this.time.delayedCall(500, () => {
-      restart.setInteractive({ useHandCursor: true });
-      exit.setInteractive({ useHandCursor: true });
-      this.tweens.add({
-        targets: [restart, restartText, exit, exitText],
-        alpha: 1,
-        y: '-=5',
-        duration: 190,
-      });
-    });
-
-    restart.on('pointerdown', () => this.restartRace());
-    exit.on('pointerdown', () => this.exitRace());
   }
 
   public restartRace(): void {
@@ -1410,7 +1021,7 @@ export class RaceScene extends Phaser.Scene {
       return 'Home';
     }
     if (this.miniGameSession?.source === 'just-games') {
-      return 'Games';
+      return 'Just Games';
     }
 
     const target = this.miniGameSession?.returnTarget.sceneKey;

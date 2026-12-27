@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { WIDTH, HEIGHT, hitSize, makePicture, PICTURES } from './CoralPictureHunt';
+import { findClue, WIDTH, HEIGHT, hitSize, makePicture, PICTURES } from './CoralPictureHunt';
 
 it('keeps every find inside its own panorama and reachable on a touch screen', () => {
   expect(PICTURES).toHaveLength(10);
@@ -22,5 +22,20 @@ it('keeps every find inside its own panorama and reachable on a touch screen', (
         );
       }
     }
+  }
+});
+
+it('offers a regional clue for only an unseen target, without crediting it', () => {
+  for (const level of PICTURES.keys()) {
+    const picture = makePicture(level, () => 0.5);
+    const observed = new Set<number>();
+    for (const [index, item] of picture.targets.entries()) {
+      const hint = findClue(picture, observed);
+      expect(hint).toContain(item.label);
+      expect(hint).toMatch(/(top|middle|bottom) (left|centre|right)$/);
+      expect(observed.size).toBe(index);
+      observed.add(index);
+    }
+    expect(findClue(picture, observed)).toBeNull();
   }
 });

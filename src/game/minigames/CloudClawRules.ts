@@ -56,3 +56,34 @@ export function clawSlipChance(gripX: number, velocity: number, toy: ClawTarget)
   const swing = Math.min(1, Math.abs(velocity) / 420);
   return 0.45 + offCentre * 0.25 + swing * 0.12;
 }
+
+export const CLAW_MODES = ['Steady', 'Classic', 'Trio'] as const;
+export type ClawMode = (typeof CLAW_MODES)[number];
+const TRIO = ['bear', 'star', 'bunny'] as const;
+
+export function trioTarget(turn: number, round: number) {
+  return TRIO[(turn + round) % TRIO.length];
+}
+
+// The original cabinet always uses its original radii and slip roll.
+// Practice drills are deterministic. The lever still has to settle above a toy.
+export function clawAttempt(
+  mode: ClawMode,
+  x: number,
+  velocity: number,
+  caught: ReadonlySet<number>,
+  positions: readonly { x: number }[],
+  turn: number,
+  round: number,
+) {
+  const toys = positions.map(({ x }, i) => ({
+    x,
+    radius: CLAW_TOYS[i].radius + (mode === 'Steady' ? 6 : 0),
+  }));
+  const picked = findClawToy(x, caught, toys);
+  const wrongShape =
+    picked >= 0 && mode === 'Trio' && CLAW_TOYS[picked].shape !== trioTarget(turn, round);
+  const slipChance =
+    picked >= 0 && mode === 'Classic' ? clawSlipChance(x, velocity, toys[picked]) : 0;
+  return { picked: wrongShape ? -1 : picked, wrongShape, slipChance };
+}

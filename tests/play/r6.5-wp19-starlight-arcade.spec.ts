@@ -30,6 +30,8 @@ import {
   clickNamedObject,
   type DiagnosticSceneSnapshot,
   getDiagnosticSnapshot,
+  openDiagnostics,
+  waitForScene,
   waitForNamedObject,
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
@@ -939,4 +941,102 @@ test.describe('Starlight Arcade touch play', () => {
     expect(reloaded.activities.starlightArcade).toEqual(redeemed.activities.starlightArcade);
     expect(reloaded.inventory.itemQuantities).toEqual(redeemed.inventory.itemQuantities);
   });
+});
+
+test.describe('WP07B cabinet practice', () => {
+  test.use({ hasTouch: true });
+
+  async function practice(page: Page, id: string, scene: string, variant?: string) {
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForScene(page, 'JustGamesScene');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-catalogue-next');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-card:' + id);
+    if (variant) await clickNamedObject(page, 'JustGamesScene', 'just-games-variant:' + variant);
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+    await waitForScene(page, scene);
+    const read = async (suffix: string) =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find((s) => s.key === scene)
+        ?.objects.find((o) => o.name === id + '-' + suffix && o.visible);
+    const tap = async (suffix: string) => {
+      await waitForNamedObject(page, scene, id + '-' + suffix);
+      const target = await read(suffix);
+      if (!target?.interactive) throw new Error('Missing interactive ' + suffix);
+      await (await arcadeCanvas(page)).tap(target.x, target.y);
+    };
+    const label = async (suffix: string) => (await read(suffix))?.text;
+    const leave = async () => {
+      await tap('back');
+      await waitForScene(page, 'JustGamesScene');
+      expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
+    };
+    return { tap, read, label, leave };
+  }
+
+  test('Pearl Pitch teaches a centred throw, locks the course and retains it on rotation', async ({
+    page,
+  }) => {
+    const { tap, read, label, leave } = await practice(page, 'pearl-pitch', 'PearlPitchScene');
+    await tap('mode-0');
+    await expect.poll(() => label('status')).toContain('last two');
+    await tap('throw');
+    await expect.poll(() => label('shots')).toMatch(/Calm\s+2/);
+    expect(await read('mode-2')).toBeUndefined();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(() => label('throw-label')).toBe('Resume');
+    await tap('throw');
+    await expect.poll(() => label('throw-label')).toBe('Pitch');
+    expect(await label('shots')).toMatch(/Calm\s+2/);
+    expect(await label('tally')).toContain('4 pearls left');
+    await leave();
+  });
+
+  test('Cloud Claw gives three practice goals and rotates the first on replay', async ({
+    page,
+  }) => {
+    const { tap, label, leave } = await practice(page, 'cloud-claw', 'CloudClawScene');
+    await tap('mode-0');
+    await expect.poll(() => label('status')).toContain('always holds');
+    await tap('mode-2');
+    await tap('action');
+    for (const shape of ['bear', 'star', 'bunny']) {
+      await expect.poll(() => label('guide')).toContain('Catch a ' + shape);
+      await tap('action');
+    }
+    await expect.poll(() => label('action-label')).toBe('Play again');
+    expect(await label('tally')).toContain('of 3');
+    await tap('action');
+    await expect.poll(() => label('action-label')).toBe('Start grabbing');
+    await tap('action');
+    await expect.poll(() => label('guide')).toContain('Catch a star');
+    await leave();
+  });
+
+  for (const variant of ['easy', 'medium', 'hard']) {
+    test(
+      'Starlight Reels ' + variant + ' gives staged guidance and keeps all three stops',
+      async ({ page }) => {
+        const { tap, label, leave } = await practice(
+          page,
+          'starlight-reels',
+          'StarlightReelsScene',
+          variant,
+        );
+        await tap('action');
+        await expect.poll(() => label('status')).toContain('first reel');
+        await tap('action');
+        await expect
+          .poll(() => label('status'))
+          .toContain(variant === 'easy' ? 'lights up' : 'same row');
+        await tap('action');
+        await expect.poll(() => label('action-label')).toBe('Stop reel 3');
+        await tap('action');
+        await expect.poll(() => label('action-label')).toBe('Play again');
+        expect(await label('tally')).toMatch(/^[0246] points earned$/);
+        await leave();
+      },
+    );
+  }
 });

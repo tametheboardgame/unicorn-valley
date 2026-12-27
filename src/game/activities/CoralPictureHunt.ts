@@ -198,6 +198,19 @@ const pages: { top: number; bottom: number; finds: Find[] }[] = [
   },
 ];
 
+export function pictureGoal(level: number): number {
+  return 4 + Math.floor(level / 2);
+}
+
+// Hints describe a region. The player still has to recognise and tap the item.
+export function findClue(picture: Picture, observed: ReadonlySet<number>): string | null {
+  const item = picture.targets.find((_, index) => !observed.has(index));
+  if (!item) return null;
+  const across = item.x < WIDTH / 3 ? 'left' : item.x < (2 * WIDTH) / 3 ? 'centre' : 'right';
+  const down = item.y < HEIGHT / 3 ? 'top' : item.y < (2 * HEIGHT) / 3 ? 'middle' : 'bottom';
+  return item.label + ' · ' + down + ' ' + across;
+}
+
 export function makePicture(level: number, random = Math.random) {
   const { top, bottom, finds } = pages[level];
   const items = finds.map(([x, sy, size, label]) => ({
@@ -213,7 +226,7 @@ export function makePicture(level: number, random = Math.random) {
   }
   return {
     items,
-    targets: items.slice(0, 4 + Math.floor(level / 2)),
+    targets: items.slice(0, pictureGoal(level)),
     top,
     bottom,
     src: '/art/coral/bay-' + (1 + Math.floor(level / 2)) + '.webp',

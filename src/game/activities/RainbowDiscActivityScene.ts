@@ -1,3 +1,4 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -52,6 +53,7 @@ interface Point {
   y: number;
 }
 
+const PITCH = 'rainbow-disc-activity:meadow';
 const PLAYER_TEXTURE_KEY = 'rainbow-disc-activity:player-unicorn';
 const FIELD_LEFT = 80;
 const FIELD_RIGHT = 1200;
@@ -146,6 +148,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
   private timingMarker: Phaser.GameObjects.Rectangle | null = null;
   private timingSuccessZone: Phaser.GameObjects.Rectangle | null = null;
   private timingDifficultyText: Phaser.GameObjects.Text | null = null;
+  private reducedMotion = false;
   private receiverRings: Phaser.GameObjects.Arc[] = [];
   private receiverSprites: Phaser.GameObjects.Sprite[] = [];
 
@@ -155,9 +158,11 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    if (!this.textures.exists(PITCH)) this.load.image(PITCH, '/art/disc/meadow.webp');
   }
 
   public create(data: RainbowDiscActivitySceneData = {}): void {
+    this.reducedMotion = isReducedMotionEnabled();
     this.miniGameSession = readMiniGameSession(data);
     this.returnScene =
       this.miniGameSession?.returnTarget.sceneKey ?? data.returnScene ?? 'RainbowMeadowScene';
@@ -202,6 +207,8 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     this.renderPossession();
 
     this.input.on('pointermove', this.handlePointerMove, this);
+    this.input.on('pointerupoutside', this.cancelDrag, this);
+    this.game.events.on(Phaser.Core.Events.BLUR, this.cancelDrag, this);
     this.input.on('pointerup', this.handlePointerUp, this);
     this.input.keyboard?.on('keydown-UP', this.selectPreviousMatchLane, this);
     this.input.keyboard?.on('keydown-DOWN', this.selectNextMatchLane, this);
@@ -218,6 +225,8 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.off('pointermove', this.handlePointerMove, this);
+      this.game.events.off(Phaser.Core.Events.BLUR, this.cancelDrag, this);
+      this.input.off('pointerupoutside', this.cancelDrag, this);
       this.input.off('pointerup', this.handlePointerUp, this);
       this.input.keyboard?.off('keydown-UP', this.selectPreviousMatchLane, this);
       this.input.keyboard?.off('keydown-DOWN', this.selectNextMatchLane, this);
@@ -321,16 +330,18 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
   }
 
   private createBackdrop(): void {
-    this.add.rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x7fbe81, 1);
-
+    if (this.textures.exists(PITCH)) {
+      this.add.image(640, 360, PITCH).setDisplaySize(GAME_WIDTH, GAME_HEIGHT);
+    }
     const panel = this.add.graphics().setName('rainbow-disc-activity:panel');
-    panel.fillStyle(0xfffbf1, 1);
-    panel.lineStyle(6, 0xc89bd9, 1);
-    panel.fillRoundedRect(48, 34, 1184, 652, 34);
-    panel.strokeRoundedRect(48, 34, 1184, 652, 34);
+    panel.fillStyle(0xfffbf1).lineStyle(4, 0x744980);
+    panel.fillRoundedRect(234, 12, 812, 102, 32);
+    panel.strokeRoundedRect(234, 12, 812, 102, 32);
+    panel.fillRoundedRect(60, 581, 1160, 109, 30);
+    panel.strokeRoundedRect(60, 581, 1160, 109, 30);
 
     this.headerTitle = this.add
-      .text(GAME_WIDTH / 2, 66, '', {
+      .text(GAME_WIDTH / 2, 44, '', {
         color: '#5f496d',
         fontFamily: UI_FONT,
         fontSize: '32px',
@@ -340,20 +351,20 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
       .setName('rainbow-disc-activity:header-title');
 
     this.headerSubtitle = this.add
-      .text(GAME_WIDTH / 2, 101, '', {
+      .text(GAME_WIDTH / 2, 83, '', {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
-        fontSize: '14px',
+        fontSize: '16px',
         fontStyle: 'bold',
         align: 'center',
-        wordWrap: { width: 860 },
+        wordWrap: { width: 780 },
       })
       .setOrigin(0.5)
       .setName('rainbow-disc-activity:header-subtitle');
 
     const field = this.add.graphics().setName('rainbow-disc-activity:field');
-    field.fillStyle(0xa7dc8f, 1);
-    field.lineStyle(4, 0xf5edc6, 0.92);
+    field.fillStyle(0x96dba0, 0.55);
+    field.lineStyle(4, 0xfff7d7, 0.98);
     field.fillRoundedRect(
       FIELD_LEFT,
       FIELD_TOP,
@@ -376,11 +387,16 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     markings.lineStyle(5, 0xf8e8ab, 0.7);
     markings.lineBetween(1090, FIELD_TOP + 22, 1090, FIELD_BOTTOM - 22);
 
+    markings.lineStyle(4, 0xffffff, 0.36);
+    markings.strokeCircle(640, 360, 96);
+    markings.lineBetween(640, FIELD_TOP + 20, 640, FIELD_BOTTOM - 20);
+    markings.fillStyle(0xffffff, 0.68).fillCircle(640, 360, 7);
+
     this.fieldModeLabel = this.add
       .text(1140, 154, '', {
-        color: '#66724f',
+        color: '#405231',
         fontFamily: UI_FONT,
-        fontSize: '12px',
+        fontSize: '15px',
         fontStyle: 'bold',
         align: 'center',
       })
@@ -389,9 +405,9 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
 
     const progressCard = this.add.graphics();
     progressCard.fillStyle(0xf4ead8, 1);
-    progressCard.fillRoundedRect(94, 116, 340, 36, 16);
+    progressCard.fillRoundedRect(94, 115, 340, 32, 16);
     this.progressText = this.add
-      .text(264, 134, '', {
+      .text(264, 131, '', {
         color: '#5f496d',
         fontFamily: UI_FONT,
         fontSize: '14px',
@@ -423,10 +439,10 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
 
   private createTimingMeter(): void {
     this.timingLabel = this.add
-      .text(332, 660, 'Throw timing', {
+      .text(435, 660, 'Throw inside the box', {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
-        fontSize: '12px',
+        fontSize: '15px',
         fontStyle: 'bold',
       })
       .setOrigin(1, 0.5)
@@ -440,17 +456,18 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
 
     this.timingSuccessZone = this.add
       .rectangle(TIMING_TRACK_LEFT, 660, 120, 14, 0x9fd394, 0.95)
+      .setStrokeStyle(3, 0x225848)
       .setName('rainbow-disc-activity:timing-success-zone');
 
     this.timingMarker = this.add
-      .rectangle(TIMING_TRACK_LEFT, 660, 7, 30, 0x6f4d80, 1)
+      .rectangle(TIMING_TRACK_LEFT, 660, 8, 34, 0x6f4d80, 1)
       .setName('rainbow-disc-activity:timing-marker');
 
     this.timingDifficultyText = this.add
       .text(832, 660, '', {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
-        fontSize: '12px',
+        fontSize: '15px',
         fontStyle: 'bold',
       })
       .setOrigin(0, 0.5)
@@ -472,6 +489,8 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
 
   private renderPossession(): void {
     this.playLayer?.destroy(true);
+    this.disc = null;
+    this.aimGraphics = null;
     this.defenceCueRoute = null;
     this.playLayer = this.add.container(0, 0).setDepth(10);
     this.receiverRings = [];
@@ -482,19 +501,57 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     this.selectedReceiver = Phaser.Math.Clamp(this.selectedReceiver, 0, RECEIVER_Y.length - 1);
     this.refreshTimingMeterVisibility();
 
+    if (
+      this.modeMenu ||
+      this.completed ||
+      (this.mode === 'match' ? this.matchSetup : this.practiceDrill === 'menu')
+    ) {
+      const card = this.add.graphics();
+      const tall = this.mode === 'practice' && !this.modeMenu && !this.completed;
+      const y = tall ? 146 : 165;
+      const h = tall ? 430 : 376;
+      card.fillStyle(0x492551, 0.2).fillRoundedRect(232, y + 7, 816, h, 36);
+      card.fillStyle(0xfff9ec, 0.98).fillRoundedRect(232, y, 816, h, 36);
+      card.lineStyle(4, 0x765081).strokeRoundedRect(232, y, 816, h, 36);
+      this.playLayer.add(card);
+    }
+
     if (this.modeMenu) {
       this.renderModeMenu();
       return;
     }
 
     if (this.completed) {
+      this.headerSubtitle?.setText(
+        'Play again or change the challenge. Your practice bests last for this visit.',
+      );
       this.renderResult();
       return;
     }
 
     if (this.mode === 'match' && this.matchSetup) {
+      this.refreshModeChrome();
       this.renderMatchSetup();
       return;
+    }
+
+    if (this.isTimingActive()) {
+      this.createButton(
+        200,
+        512,
+        176,
+        'Throw',
+        () => this.keyboardThrow(),
+        'throw',
+        this.playLayer,
+      );
+      this.headerSubtitle?.setText(
+        'Tap a target, then Throw when the bar is inside the box. Or drag the disc and let go.',
+      );
+    } else if (this.phase === 'defence') {
+      this.headerSubtitle?.setText('Watch the pass line, then tap the receiver to block it.');
+    } else {
+      this.refreshModeChrome();
     }
 
     if (this.mode === 'practice') {
@@ -561,6 +618,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
         .setName(`rainbow-disc-activity:receiver-ring:${index}`);
       this.receiverRings.push(ring);
       this.playLayer?.add([ring, receiver]);
+      this.addLaneBadge(targetX, receiverY, index, marked);
 
       if (marked) {
         const defenderPoint = this.defenderPoint(index);
@@ -617,6 +675,23 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     );
     this.progressText?.setText(this.matchScoreLabel());
     this.refreshReceiverSelection();
+  }
+
+  private addLaneBadge(targetX: number, receiverY: number, index: number, marked: boolean): void {
+    const badge = this.add
+      .text(targetX + 64, receiverY, marked ? 'Marked' : 'Open', {
+        fontFamily: UI_FONT,
+        fontSize: '17px',
+        fontStyle: 'bold',
+        color: '#ffffff',
+        backgroundColor: marked ? '#80375c' : '#145847',
+        padding: { x: 8, y: 14 },
+      })
+      .setOrigin(0, 0.5)
+      .setInteractive({ useHandCursor: true })
+      .on('pointerdown', () => this.selectReceiver(index))
+      .setName('rainbow-disc-activity:lane-' + index);
+    this.playLayer?.add(badge);
   }
 
   private renderDefencePhase(): void {
@@ -698,14 +773,16 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
       .graphics()
       .setName(`rainbow-disc-activity:defence-read-cue:${this.defenceAttackLane}`)
       .setDepth(18);
-    route.lineStyle(8, 0x88c9e8, cue.routeAlpha);
+    route.lineStyle(12, 0x253752, cue.routeAlpha);
+    route.lineBetween(routeStartX, 370, routeEndX, routeEndY);
+    route.lineStyle(6, 0xf9ffff, cue.routeAlpha);
     route.lineBetween(routeStartX, 370, routeEndX, routeEndY);
     this.playLayer?.add(route);
     this.defenceCueRoute = route;
     this.lastRenderedDefenceCueLane = this.defenceAttackLane;
 
     const intendedReceiver = this.receiverSprites[this.defenceAttackLane];
-    if (intendedReceiver) {
+    if (intendedReceiver && !this.reducedMotion) {
       this.tweens.add({
         targets: intendedReceiver,
         x: intendedReceiver.x - cue.receiverCutPx,
@@ -715,7 +792,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
       });
     }
 
-    if (cue.ringPulse) {
+    if (cue.ringPulse && !this.reducedMotion) {
       const intendedRing = this.receiverRings[this.defenceAttackLane];
       if (intendedRing) {
         this.tweens.add({
@@ -730,20 +807,18 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     }
 
     this.actionLocked = true;
-    this.statusText?.setText('DEFEND: watch the receivers move — which lane are they setting up?');
+    this.statusText?.setText('Defend! Watch the line. Which lane will they use?');
     this.progressText?.setText(`${this.matchScoreLabel()} · Attack ${this.opponentAdvance + 1}/2`);
     this.refreshReceiverSelection();
 
     this.time.delayedCall(cue.durationMs, () => {
-      route.destroy();
+      if (this.assistance !== 'gentle' && !this.reducedMotion) route.destroy();
       if (this.defenceCueRoute === route) this.defenceCueRoute = null;
       if (this.completed || this.phase !== 'defence') {
         return;
       }
       this.actionLocked = false;
-      this.statusText?.setText(
-        'NOW: cover the lane you read. Tap a receiver, or use ↑/↓ then Space.',
-      );
+      this.statusText?.setText('Your turn! Tap a receiver or use ↑/↓ then Space.');
     });
   }
 
@@ -794,7 +869,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
   }
 
   private renderModeMenu(): void {
-    this.statusText?.setText('Switch between the Match and Practice branches.');
+    this.statusText?.setText('Choose a match or one of three practice drills.');
     this.progressText?.setText('RAINBOW DISC · Match or Practice');
 
     const title = this.add
@@ -1111,6 +1186,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
         .setName(`rainbow-disc-activity:receiver-ring:${index}`);
       this.receiverRings.push(ring);
       this.playLayer?.add([ring, receiver]);
+      this.addLaneBadge(targetX, receiverY, index, marked);
 
       if (marked) {
         const defenderPoint = this.defenderPoint(index);
@@ -1152,7 +1228,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     this.playLayer?.add(this.disc);
 
     this.statusText?.setText(
-      `Pass ${this.practiceThrows + 1} of ${RAINBOW_DISC_PASSING_DRILL_ROUNDS}: find the open receiver and release in the green.`,
+      `Pass ${this.practiceThrows + 1} of ${RAINBOW_DISC_PASSING_DRILL_ROUNDS}: select Open and throw inside the box.`,
     );
     this.progressText?.setText(
       `Passing · Score ${this.practiceScore}/${RAINBOW_DISC_PASSING_DRILL_ROUNDS} · Streak ${this.practiceStreak} · Best ${this.bestPassingStreak}`,
@@ -1219,7 +1295,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
           {
             color: '#5f496d',
             fontFamily: UI_FONT,
-            fontSize: '13px',
+            fontSize: '16px',
             fontStyle: 'bold',
             align: 'center',
           },
@@ -1308,7 +1384,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
         .text(target.x, PRACTICE_TARGET_BASE_Y + 22, `${target.points} pt • ${target.label}`, {
           color: '#5f496d',
           fontFamily: UI_FONT,
-          fontSize: '13px',
+          fontSize: '16px',
           fontStyle: 'bold',
           align: 'center',
         })
@@ -1370,7 +1446,11 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
       const angle = (Math.PI * 2 * index) / 12;
       const colour = [0xf19fbd, 0xffdc7d, 0x86cae0, 0xb9a0df][index % 4];
       burst.fillStyle(colour, 0.94);
-      burst.fillCircle(GAME_WIDTH / 2 + Math.cos(angle) * 105, 345 + Math.sin(angle) * 75, 7);
+      burst.fillCircle(
+        (index < 6 ? 304 : 976) + Math.cos(angle * 2) * 26,
+        268 + Math.sin(angle * 2) * 46,
+        7,
+      );
     }
 
     const title = this.add
@@ -1410,6 +1490,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
       )
       .setOrigin(0.5);
 
+    summary.setWordWrapWidth(754);
     this.playLayer?.add([burst, title, summary]);
     this.createButton(
       510,
@@ -1459,6 +1540,14 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     if (nearest !== this.selectedReceiver) {
       this.selectReceiver(nearest);
     }
+  }
+
+  private cancelDrag(): void {
+    if (!this.dragging || !this.disc || !this.dragStartPoint) return;
+    this.disc.setPosition(this.dragStartPoint.x, this.dragStartPoint.y);
+    this.aimGraphics?.clear();
+    this.dragStartPoint = null;
+    this.dragging = false;
   }
 
   private handlePointerUp(pointer: Phaser.Input.Pointer): void {
@@ -1515,7 +1604,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
       return;
     }
 
-    this.commitTimedThrow(this.selectedReceiver);
+    if (this.isTimingActive()) this.commitTimedThrow(this.selectedReceiver);
   }
 
   private commitTimedThrow(receiverIndex: number): void {
@@ -1575,7 +1664,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
       targets: this.disc,
       x: destination.x,
       y: destination.y,
-      angle: this.disc.angle + 280,
+      angle: this.disc.angle + (this.reducedMotion ? 0 : 280),
       duration: 430,
       ease: 'Sine.Out',
       onComplete: () => {
@@ -1594,7 +1683,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
 
   private handleCatch(): void {
     const receiver = this.receiverSprites[this.selectedReceiver];
-    if (receiver) {
+    if (receiver && !this.reducedMotion) {
       const direction = receiver.flipX ? -1 : 1;
       this.tweens.add({
         targets: receiver,
@@ -1610,7 +1699,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
       this.playerScore += 1;
       this.attackSequence += 1;
       this.possession = 0;
-      this.cameras.main.flash(150, 255, 239, 164, false);
+      if (!this.reducedMotion) this.cameras.main.flash(150, 255, 239, 164, false);
 
       if (isRainbowDiscMatchComplete(this.playerScore, this.oppositionScore)) {
         this.completed = true;
@@ -1637,11 +1726,11 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
         this.practiceStreak += 1;
         this.bestPassingStreak = Math.max(this.bestPassingStreak, this.practiceStreak);
         this.statusText?.setText('Clean pass! Keep the streak going.');
-        this.cameras.main.flash(90, 255, 239, 164, false);
+        if (!this.reducedMotion) this.cameras.main.flash(90, 255, 239, 164, false);
       } else {
         this.practiceStreak = 0;
         this.statusText?.setText('Marked or mistimed — reset and find the next open lane.');
-        this.cameras.main.shake(80, 0.0015);
+        if (!this.reducedMotion) this.cameras.main.shake(80, 0.0015);
       }
 
       this.practiceThrows += 1;
@@ -1664,7 +1753,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
         this.practiceStreak += 1;
         this.bestRainbowStreak = Math.max(this.bestRainbowStreak, this.practiceStreak);
         this.statusText?.setText('Yes! Correct target and clean timing.');
-        this.cameras.main.flash(90, 255, 239, 164, false);
+        if (!this.reducedMotion) this.cameras.main.flash(90, 255, 239, 164, false);
 
         if (this.practiceThrows >= RAINBOW_DISC_STREAK_THROWS) {
           this.completed = true;
@@ -1683,7 +1772,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
           ? 'Wrong target — Rainbow Streak ends here.'
           : 'Missed the timing window — Rainbow Streak ends here.',
       );
-      this.cameras.main.shake(100, 0.0018);
+      if (!this.reducedMotion) this.cameras.main.shake(100, 0.0018);
       this.time.delayedCall(420, () => this.renderPossession());
       return;
     }
@@ -1692,10 +1781,10 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
       this.practiceScore += PRACTICE_TARGETS[receiverIndex]?.points ?? 1;
       this.bestTargetRangeScore = Math.max(this.bestTargetRangeScore, this.practiceScore);
       this.statusText?.setText('Hit! Pick another target.');
-      this.cameras.main.flash(90, 255, 239, 164, false);
+      if (!this.reducedMotion) this.cameras.main.flash(90, 255, 239, 164, false);
     } else {
       this.statusText?.setText('Missed — next disc.');
-      this.cameras.main.shake(80, 0.0015);
+      if (!this.reducedMotion) this.cameras.main.shake(80, 0.0015);
     }
 
     this.practiceThrows += 1;
@@ -1714,7 +1803,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
         ? 'Intercepted! Possession flips — now stop their attack.'
         : 'Loose throw! They collect it — switch to defence.',
     );
-    this.cameras.main.shake(110, 0.002);
+    if (!this.reducedMotion) this.cameras.main.shake(110, 0.002);
     this.attackSequence += 1;
     this.possession = 0;
     this.beginDefence();
@@ -1830,25 +1919,17 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
   private refreshReceiverSelection(): void {
     this.receiverRings.forEach((ring, index) => {
       const selected = index === this.selectedReceiver;
-      const practiceTarget = PRACTICE_TARGETS[index];
       const marked =
         (this.mode === 'match' && this.phase === 'attack' && this.isReceiverMarked(index)) ||
         (this.mode === 'practice' &&
           this.practiceDrill === 'passing-drill' &&
           this.isReceiverMarked(index));
-      const baseStroke =
-        this.phase === 'defence'
-          ? 0x8cb7d7
-          : marked
-            ? 0xd9899f
-            : practiceTarget
-              ? 0xc9b55f
-              : 0xc9b55f;
+      const baseStroke = this.phase === 'defence' ? 0x315e82 : marked ? 0x80375c : 0x145847;
       ring.setFillStyle(
         this.phase === 'defence' ? 0xb9d9ef : marked ? 0xf2b4c2 : 0xfff4b8,
         selected ? 0.2 : 0.05,
       );
-      ring.setStrokeStyle(4, selected ? 0xf4c96b : baseStroke, selected ? 0.95 : 0.5);
+      ring.setStrokeStyle(selected ? 7 : 3, selected ? 0x542e74 : baseStroke, selected ? 1 : 0.74);
     });
     this.updateTimingSuccessZone();
 
@@ -1963,7 +2044,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     const correct = index === this.defenceAttackLane;
     if (correct) {
       this.statusText?.setText('Intercepted! You read the route and win the disc back.');
-      this.cameras.main.flash(100, 215, 244, 193, false);
+      if (!this.reducedMotion) this.cameras.main.flash(100, 215, 244, 193, false);
       this.defenceSequence += 1;
       this.beginAttack();
       this.time.delayedCall(520, () => this.renderPossession());
@@ -1973,7 +2054,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     this.opponentAdvance += 1;
     if (this.opponentAdvance >= 2) {
       this.oppositionScore += 1;
-      this.cameras.main.shake(110, 0.002);
+      if (!this.reducedMotion) this.cameras.main.shake(110, 0.002);
       this.defenceSequence += 1;
 
       if (isRainbowDiscMatchComplete(this.playerScore, this.oppositionScore)) {

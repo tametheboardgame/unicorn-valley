@@ -119,7 +119,7 @@ export class RacePlayerControlManager {
       .setScrollFactor(0)
       .setDepth(111);
     const runHint = scene.add
-      .text(x, y + 25, surf ? 'Hold to surf' : 'Hold or → / D', {
+      .text(x, y + 25, 'Hold → / D', {
         color: '#f0d9ff',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '13px',
@@ -173,7 +173,7 @@ export class RacePlayerControlManager {
 
   private createReturnToNovaZone(scene: Phaser.Scene): Phaser.GameObjects.Zone {
     const zone = scene.add
-      .zone(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 137, 380, 118)
+      .zone(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 137, 288, 64)
       .setName('race-return-to-nova-touch-zone')
       .setScrollFactor(0)
       .setDepth(220)

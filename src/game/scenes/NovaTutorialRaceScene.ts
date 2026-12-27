@@ -1,3 +1,4 @@
+import { createR65RacePresentation, loadRaceKit, raceSparkle } from '../racing/R65RacePresentation';
 import { earningsLabel } from '../racing/RaceEarnings';
 import Phaser from 'phaser';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
@@ -27,20 +28,16 @@ import {
   type RaceStanding,
   stepRaceCompetition,
 } from '../racing/RaceCompetition';
-import {
-  NOVA_TUTORIAL_RAINBOW_RUN_COURSE,
-  type RaceBoostZoneDefinition,
-  type RaceObstacleDefinition,
-} from '../racing/RaceCourse';
+import { NOVA_TUTORIAL_RAINBOW_RUN_COURSE } from '../racing/RaceCourse';
 import { EARLY_RACE_DIFFICULTY, resolveRacePlayerTuning } from '../racing/RaceDifficulty';
 import {
   addRaceBackControl,
   addRaceJumpControl,
-  createRaceBoostZone,
   createRaceHud,
-  createRaceJumpMarker,
+  raceResult,
   createRaceNameTag,
   createRacePlate,
+  loadRaceView,
   positionRaceNameTag,
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
@@ -48,6 +45,7 @@ import {
 } from '../racing/RaceInterface';
 import {
   createLayeredRaceBackdrop,
+  raceLandscape,
   createRaceSpeedStreaks,
   playRaceFinishBurst,
   type RaceSpeedStreak,
@@ -85,7 +83,6 @@ const PLAYER_TEXTURE_KEY = 'player-unicorn-nova-first-run';
 const COURSE_START_X = 220;
 const COURSE_GROUND_Y = 570;
 const COURSE_WORLD_WIDTH = COURSE.length + 560;
-const FINISH_X = COURSE_START_X + COURSE.length;
 const NOVA_NAME_OFFSET_Y = RACE_RACER_DISPLAY.height * RACE_RACER_DISPLAY.originY + 4;
 
 const TUTORIAL_RACERS = [
@@ -136,6 +133,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
 
   public preload(): void {
     preloadPaintedUnicornArt(this);
+    loadRaceKit(this);
+    loadRaceView(this, raceLandscape(COURSE.id));
   }
 
   public create(): void {
@@ -161,7 +160,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     createUnicornAppearanceTexture(this, PLAYER_TEXTURE_KEY, appearance);
 
     this.playerShadow = this.add
-      .ellipse(COURSE_START_X, COURSE_GROUND_Y + 20, 104, 24, 0x4d5d46, 0.22)
+      .ellipse(COURSE_START_X, COURSE_GROUND_Y + 6, 104, 24, 0x4d5d46, 0.22)
+      .setName('race-ground-shadow:player')
       .setDepth(24);
     this.player = this.add
       .sprite(COURSE_START_X, COURSE_GROUND_Y, PLAYER_TEXTURE_KEY)
@@ -205,8 +205,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     this.createCountdownOverlay();
     this.assistanceControl = createRaceAssistanceControl(
       this,
-      GAME_WIDTH - 150,
-      165,
+
       (_mode, description) => this.showRaceStatus(description),
     );
 
@@ -459,7 +458,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
 
     if (this.playerShadow) {
       const airborne = !movement.grounded;
-      this.playerShadow.setPosition(this.player.x, COURSE_GROUND_Y + 20);
+      this.playerShadow.setPosition(this.player.x, COURSE_GROUND_Y + 6);
       this.playerShadow.setScale(airborne ? 0.72 : 1, airborne ? 0.72 : 1);
       this.playerShadow.setAlpha(airborne ? 0.11 : 0.23);
     }
@@ -480,6 +479,12 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     const y = COURSE_GROUND_Y + TUTORIAL_RACERS[0].laneOffset + movement.jumpOffset;
     this.nova.setPosition(x, y);
     positionRaceNameTag(this.novaTag, x, y - NOVA_NAME_OFFSET_Y);
+    const gap = this.player
+      ? Math.max(Math.abs(x - this.player.x) - 107, this.player.y - y - 32, y - this.player.y - 121)
+      : 22;
+    const opacity = Phaser.Math.Clamp(gap / 22, 0, 1);
+    this.novaTag.label.setAlpha(opacity);
+    this.novaTag.plate.setAlpha(opacity);
 
     let pose: UnicornProductionPose = 'idle';
     let angle = 0;
@@ -512,7 +517,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
         this.speedBurstRemainingMs = 720;
         this.audio.playSfx('collect');
         this.cameras.main.flash(150, 255, 239, 160, false);
-        this.showRaceStatus(`${event.boost.label}! Faster! ✨`);
+        this.showRaceStatus(`${event.boost.label}! Faster! ✦`);
       } else if (event.type === 'collectable-collected') {
         this.collectableSprites.get(event.collectable.id)?.destroy(true);
         this.collectableSprites.delete(event.collectable.id);
@@ -524,51 +529,11 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   private createCourse(): void {
     createLayeredRaceBackdrop(this, COURSE_WORLD_WIDTH, COURSE_GROUND_Y, COURSE.id);
 
-    this.add
-      .rectangle(COURSE_WORLD_WIDTH / 2, COURSE_GROUND_Y + 68, COURSE_WORLD_WIDTH, 190, 0x68af68, 1)
-      .setDepth(3);
-    this.add
-      .rectangle(COURSE_WORLD_WIDTH / 2, COURSE_GROUND_Y + 18, COURSE_WORLD_WIDTH, 74, 0xd8bd82, 1)
-      .setDepth(4);
-    this.add
-      .rectangle(COURSE_WORLD_WIDTH / 2, COURSE_GROUND_Y + 3, COURSE_WORLD_WIDTH, 9, 0xffefb5, 0.94)
-      .setDepth(5);
-
-    for (let x = 390, index = 0; x < FINISH_X - 100; x += 220, index += 1) {
-      this.add
-        .ellipse(
-          x,
-          COURSE_GROUND_Y + 28 + (index % 2) * 11,
-          70,
-          8,
-          index % 2 === 0 ? 0xf1d69b : 0xc9ab73,
-          0.55,
-        )
-        .setDepth(5);
-    }
-
-    this.createStartArch();
-    this.createFinishArch();
-    for (const boost of COURSE.boostZones) {
-      this.createBoostZone(boost);
-    }
-    for (const obstacle of COURSE.obstacles) {
-      this.createObstacle(obstacle);
-    }
+    createR65RacePresentation(this, COURSE, COURSE_START_X, COURSE_GROUND_Y, COURSE_WORLD_WIDTH);
     for (const collectable of COURSE.collectables) {
       const x = COURSE_START_X + collectable.progress;
       const y = COURSE_GROUND_Y - collectable.heightAboveGround;
-      const glow = this.add.circle(0, 0, 30, 0xfff0a1, 0.25);
-      const ring = this.add.circle(0, 0, 19, 0xfff4bd, 0.92).setStrokeStyle(3, 0xd69bd2, 0.95);
-      const star = this.add
-        .text(0, 0, '✦', {
-          color: '#a95baa',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '28px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5);
-      const container = this.add.container(x, y, [glow, ring, star]).setDepth(22);
+      const container = raceSparkle(this, x, y);
       this.collectableSprites.set(collectable.id, container);
       this.tweens.add({
         targets: container,
@@ -581,77 +546,6 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
         ease: 'Sine.InOut',
       });
     }
-  }
-
-  private createStartArch(): void {
-    const x = COURSE_START_X - 55;
-    this.add.ellipse(x, COURSE_GROUND_Y + 25, 190, 24, 0x4b5a46, 0.18).setDepth(8);
-    this.add.rectangle(x - 61, 470, 27, 184, 0x5d4055, 1).setDepth(9);
-    this.add.rectangle(x + 61, 470, 27, 184, 0x5d4055, 1).setDepth(9);
-    this.add.rectangle(x - 58, 468, 17, 178, 0x68475f, 1).setDepth(10);
-    this.add.rectangle(x + 58, 468, 17, 178, 0x68475f, 1).setDepth(10);
-    this.add.rectangle(x, 385, 150, 34, 0xf7e4ad, 1).setStrokeStyle(5, 0xa77da9, 1).setDepth(10);
-    this.add
-      .text(x, 385, 'FIRST RUN', {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '16px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(11);
-  }
-
-  private createFinishArch(): void {
-    this.add.ellipse(FINISH_X, COURSE_GROUND_Y + 25, 210, 26, 0x4b5a46, 0.18).setDepth(8);
-    this.add.rectangle(FINISH_X - 67, 460, 30, 210, 0x5d4055, 1).setDepth(9);
-    this.add.rectangle(FINISH_X + 67, 460, 30, 210, 0x5d4055, 1).setDepth(9);
-    this.add.rectangle(FINISH_X - 64, 458, 20, 202, 0x68475f, 1).setDepth(10);
-    this.add.rectangle(FINISH_X + 64, 458, 20, 202, 0x68475f, 1).setDepth(10);
-    this.add
-      .rectangle(FINISH_X, 362, 166, 40, 0xfff1bd, 1)
-      .setStrokeStyle(5, 0xb689b8, 1)
-      .setDepth(10);
-    this.add
-      .text(FINISH_X, 362, 'FINISH!', {
-        color: '#654d70',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '21px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(11);
-
-    const colours = [0xf18dad, 0xf5c968, 0x7cc6d8, 0xa6d77a, 0xc69be0];
-    for (let index = 0; index < colours.length; index += 1) {
-      this.add
-        .triangle(FINISH_X - 80 + index * 40, 330, 0, 0, 34, 10, 0, 20, colours[index], 1)
-        .setDepth(11);
-    }
-  }
-
-  private createBoostZone(boost: RaceBoostZoneDefinition): void {
-    createRaceBoostZone(
-      this,
-      COURSE_START_X + boost.startProgress,
-      COURSE_START_X + boost.endProgress,
-      COURSE_GROUND_Y,
-    );
-  }
-
-  private createObstacle(obstacle: RaceObstacleDefinition): void {
-    const x = COURSE_START_X + obstacle.progress;
-    this.add.ellipse(x, COURSE_GROUND_Y + 7, obstacle.width + 42, 22, 0x554b42, 0.25).setDepth(14);
-    this.add.rectangle(x - 45, COURSE_GROUND_Y - 38, 18, 82, 0x4c6844, 1).setDepth(15);
-    this.add.rectangle(x + 45, COURSE_GROUND_Y - 38, 18, 82, 0x4c6844, 1).setDepth(15);
-    this.add.rectangle(x - 44, COURSE_GROUND_Y - 38, 11, 78, 0x75a367, 1).setDepth(16);
-    this.add.rectangle(x + 44, COURSE_GROUND_Y - 38, 11, 78, 0x75a367, 1).setDepth(16);
-    this.add.rectangle(x, COURSE_GROUND_Y - 66, obstacle.width + 8, 26, 0x8a5580, 1).setDepth(16);
-    this.add
-      .rectangle(x, COURSE_GROUND_Y - 66, obstacle.width, 18, 0xe7a5c8, 1)
-      .setStrokeStyle(4, 0xb977a6, 1)
-      .setDepth(17);
-    createRaceJumpMarker(this, x, COURSE_GROUND_Y - 124);
   }
 
   private createHud(): void {
@@ -697,115 +591,22 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     const won = place === 1;
     const reward = this.rewardSummary;
     const ribbonText = reward?.newRibbonIds.includes(RAINBOW_RUN_FINISHER_RIBBON_ID)
-      ? '🎀 Your first Rainbow Run Finisher Ribbon is yours!'
-      : '🎀 Your Rainbow Run Finisher Ribbon is already safely yours.';
+      ? '✦ Your first Rainbow Run Finisher Ribbon is yours!'
+      : '✦ Your Rainbow Run Finisher Ribbon is already safely yours.';
     const resultText = won
       ? 'You crossed the line first. Nova definitely noticed.'
       : 'You finished the course. Nova is waiting to hear how it felt.';
 
-    const panel = createRacePlate(this, GAME_WIDTH / 2, GAME_HEIGHT / 2, 790, 470, 'pearl', 32);
-    const title = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 - 165,
-        `First run complete • ${formatRacePlace(place)}!`,
-        {
-          color: '#60486d',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '35px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5);
-    const result = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 88, resultText, {
-        color: '#6f587a',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '21px',
-        align: 'center',
-        wordWrap: { width: 680 },
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const ribbon = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 22, ribbonText, {
-        color: '#9a654f',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '19px',
-        fontStyle: 'bold',
-        align: 'center',
-      })
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const rewardText = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 + 28,
-        reward ? earningsLabel(reward.shimmersEarned, reward.firstWin) : '',
-        {
-          color: '#735b80',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '17px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5)
-      .setAlpha(0);
-    const continueButton = createRacePlate(
+    this.hud?.setVisible(false);
+    this.finishPanel = raceResult(
       this,
-      GAME_WIDTH / 2,
-      GAME_HEIGHT / 2 + 142,
-      300,
-      76,
-      'gold',
-      28,
-    ).setAlpha(0);
-    const continueText = this.add
-      .text(
-        GAME_WIDTH / 2,
-        GAME_HEIGHT / 2 + 142,
-        this.isNovaAtPicnic() ? 'Back to Picnic Hill' : 'Back to Race Hub',
-        {
-          color: '#60486d',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '22px',
-          fontStyle: 'bold',
-        },
-      )
-      .setOrigin(0.5)
-      .setAlpha(0);
-
-    this.finishPanel = this.add
-      .container(0, 0, [panel, title, result, ribbon, rewardText, continueButton, continueText])
-      .setScrollFactor(0)
-      .setDepth(150)
-      .setAlpha(0)
-      .setScale(0.86);
-
-    this.tweens.add({
-      targets: this.finishPanel,
-      alpha: 1,
-      scaleX: 1,
-      scaleY: 1,
-      duration: 260,
-      ease: 'Back.Out',
-    });
-    this.time.delayedCall(190, () => {
-      this.tweens.add({ targets: [result, ribbon, rewardText], alpha: 1, y: '-=5', duration: 210 });
-    });
-    this.time.delayedCall(430, () => {
-      continueButton.setInteractive({ useHandCursor: true });
-      this.tweens.add({
-        targets: [continueButton, continueText],
-        alpha: 1,
-        y: '-=5',
-        duration: 190,
-      });
-    });
-
-    continueButton.on('pointerdown', () => {
-      this.exitRace();
-    });
+      'First run complete • ' + formatRacePlace(place) + '!',
+      resultText,
+      [ribbonText, reward ? earningsLabel(reward.shimmersEarned, reward.firstWin) : '']
+        .filter(Boolean)
+        .join('\n'),
+      [{ label: this.isNovaAtPicnic() ? 'Back to Picnic Hill' : 'Back to Race Hub' }],
+    );
   }
 
   public exitRace(): void {

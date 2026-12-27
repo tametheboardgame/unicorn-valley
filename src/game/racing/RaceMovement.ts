@@ -49,8 +49,13 @@ export function stepRaceMovement(
   }
 
   if (!grounded) {
+    // Integrate the original 60 Hz jump at any refresh rate. At 60 Hz the
+    // old semi-implicit step applied a full tick of gravity before movement,
+    // so its parabola has a half-tick correction to the initial velocity.
+    const referenceTick = 1 / 60;
+    const meanVelocity = verticalVelocity + (RACE_GRAVITY * (frameSeconds + referenceTick)) / 2;
+    jumpOffset += meanVelocity * frameSeconds;
     verticalVelocity += RACE_GRAVITY * frameSeconds;
-    jumpOffset += verticalVelocity * frameSeconds;
 
     if (jumpOffset >= 0) {
       jumpOffset = 0;

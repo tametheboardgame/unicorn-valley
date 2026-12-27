@@ -2,6 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 interface DiagnosticObjectSnapshot {
   name: string;
+  x: number;
+  y: number;
   text: string | null;
   visible: boolean;
   interactive: boolean;
@@ -118,7 +120,11 @@ test('Sunrise Sprint finish controls remain clickable after the result panel app
   );
 
   const finished = await getSnapshot(page);
-  await logicalClick(page, finished.width / 2 + 145, finished.height / 2 + 190);
+  const exit = finished.scenes
+    .find(({ key }) => key === 'RaceScene')
+    ?.objects.find(({ name }) => name === 'race-finish-exit-zone');
+  if (!exit) throw new Error('Missing return button');
+  await logicalClick(page, exit.x, exit.y);
 
   await waitForScene(page, 'RainbowRunEntryScene');
 

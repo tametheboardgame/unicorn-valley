@@ -1,3 +1,4 @@
+import { waitForNamedObject } from '../support/browserDiagnostics';
 import { expect, test, type Page } from '@playwright/test';
 
 const CRYSTAL_CASCADE_RACE_ID = 'race-course:crystal-brook-crystal-cascade';
@@ -132,10 +133,12 @@ test('a clean standard Crystal Cascade run can win with ordinary run and jump in
     diagnostics?.startScene('RaceScene');
   }, CRYSTAL_CASCADE_RACE_ID);
 
-  await waitForRaceState(page, (state) => state.raceStarted === true, RACE_START_TIMEOUT_MS);
+  // Hold Run on the grid, as a player can. Waiting for GO to make a
+  // round trip to the test runner gives the field a variable head start.
+  await waitForNamedObject(page, 'RaceScene', 'race-run-touch-zone');
   await page.keyboard.down('ArrowRight');
-
   try {
+    await waitForRaceState(page, (state) => state.raceStarted === true, RACE_START_TIMEOUT_MS);
     await runBrowserTimedJumpSequence(page);
     await waitForRaceState(page, (state) => state.raceFinished === true);
   } finally {
