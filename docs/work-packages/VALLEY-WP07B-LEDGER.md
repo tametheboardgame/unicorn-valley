@@ -168,3 +168,53 @@ Rebuilt the exact d71e51fe tree. Discarded a stale local build, identified by in
 ### Integration follow-up
 
 Both Arcade immutable checks passed. CI is still running on the two accepted candidates. The first local combination with [racing 871e3f0d](https://github.com/tametheboardgame/unicorn-valley/commit/871e3f0d13ea7f428c9a69bc4f571e290b1e869a) passed 1,297 unit tests but failed the deferred scene size gate at 32.2 KiB against 32 KiB. Do not merge that combination. Trim the superseded procedural fallback on the racing branch, test image loss and recheck the real combined budget. No increase to the limits.
+
+## Portfolio regression · 27 December 2026
+
+This supersedes the initial G and U assessments where there is now evidence. All 18 families reviewed. Twelve accepted for final testing, five retained with evidence and one racing checkpoint awaiting owner review. No permission to merge gameplay or deploy. The [main retry](https://github.com/tametheboardgame/unicorn-valley/actions/runs/51983356007/job/161056981031) passed the Merge Gate on d71e51fe. The #432 dependency, #426 decisions and #434 production evidence are recorded above.
+
+### WP07B.3 · all sixteen events and the Grand Final
+
+[Draft #444](https://github.com/tametheboardgame/unicorn-valley/pull/444) · [initial playtest d0be4835](https://1f66eabf.everhorn.pages.dev/) · [updated playtest 394d3641](https://05b02455.everhorn.pages.dev/) · [nine criteria, results and comparisons](https://github.com/tametheboardgame/unicorn-valley/blob/394d364149f37dd067b64f381d01c4525ff035b4/docs/work-packages/VALLEY-WP07B-RACING.md). The initial touch overlap is resolved. On a slow first download the game briefly offered a Pause menu with no race attached. Held the deferred response to reproduce, then required the real Run target before accepting input. [Loading, help, first place and caller return](wp07b/racing-download.webp). Matched hosted HTML, controls, race, trail and finale modules and four landscapes to the current production build. Chromium played Sunrise Sprint via Just Games with the hosted files fetched through a verified HTTPS relay. Extra help selected on the first visible Pause. No Adventure save. Separate local build passed 1,247 units and ten focused checks. No edits to #433's mobile spec.
+
+The first combined race pass covered 28/29 including new and returning Nova profiles, all four regions, saved surf results, Woods trophy, Grand Final Express, controls, restart and exit. Trace of the miss at 67% showed two steering keys before Duck. After moving the press earlier, all four affected trail tests passed both standalone and combined. [Adventure finish and Continue](https://github.com/tametheboardgame/unicorn-valley/blob/394d364149f37dd067b64f381d01c4525ff035b4/docs/work-packages/wp07b/adventure-race.webp). The disposable qualified profile recorded one third place and eight Shimmers. No other Cup record changed.
+
+### WP07B.4 · combined evidence
+
+- Reproduce the private test tree by combining the six heads above in order, #441 at 0834718f, #443 at 5a2293ce and #444 at 394d3641 on d71e51fe. Integrated source tree 68b0b4b092c3e309be65eff231d4c2196bbaaf16, local only. No deployment of the combination. Validation passed including 1,297 unit tests, architecture, type checks, build and static smoke. Removing superseded scenery fixed the 32.2 KiB regression. Largest lazy chunk 31.7/32 KiB, initial 537.8/560 KiB, 112/112 chunks. No capacity for another chunk without consolidation.
+- [Lily Pad Leap](wp07b/pond-matrix.webp). Rows Sunny Steps, Reed Weave and Twinkle Trail. Columns Classic, Practice and Ripple Rush. Timing rotates Relaxed/Standard/Quick, Standard/Quick/Relaxed and Quick/Relaxed/Standard. Nine actual runs cover every pair of choices. This is not all 27 permutations. Browser touch, controlled time, 5/10/8 successful jumps in each row, no splashes, catalogue return and no Adventure slot.
+- [Paid receipts](wp07b/paid-rounds.webp). With reversible test profiles, interrupted each paid session and resumed after reload. Easy, Medium and Hard each had a distinct settled first receipt. Only the two matched Easy rows paid, for four tickets total. Puck stayed at 0–0 without input and re-served as designed. A played 0–3 loss yielded zero and a 2–3 loss yielded four. Billiards paid zero after eight misses and six for all three balls in three aimed shots. Checked zero balance, actual payouts, caller return and another reload. Vending, Darts, three paid skill cabinets, prize redemption, Bag ticket balance, and one Golf fee with turn two restored also exercised.
+- Focused combined selections before the loading fix passed 19/20 Arcade and Pond cases and 24/26 earlier game, rescue and shared navigation cases first time. Portrait Arcade exit timed out twice on Canvas. Coral stopped at Next picture on Canvas and ran past the limit during picture two on software WebGL. WebGL passed the portrait case. Isolated on the revised production build, both unchanged Canvas cases passed together in 12.2 seconds. Original assertions and timeouts retained. The independent GitHub WebKit issue was during initial Glade layout inspection, before opening the Bag.
+
+### Current nine-criterion register
+
+Read with the detailed inventory and dated evidence above. P denotes verified behaviour on the listed builds. Criterion 5 remains U for the final release candidate. Criterion 9 includes normal Adventure and sandbox return with storage isolation. A P here does not substitute for physical hardware observation. Only racing has outstanding changed-game visual acceptance.
+
+| Family | Checks 1–9 | Latest route and outcome evidence |
+|---|---|---|
+| Lily Pad Leap #435 | P P P P U P P P P | Nine pairwise runs, old sunset visit, first return, restart mid-jump. |
+| Wobbly Cake #436 | P P P P U P P P P | Maple story, paid repeat, refusal without balance, exact cancellation refund on reload, Expert replay. Portrait return checked. |
+| Firefly Lantern #437 | P P P P U P P P P | Reopened Woods save retained 27 and the unlock. Catalogue choices and Swift isolated. |
+| Rainbow Disc #438 | P P P P U P P P P | Both Meadow markers and prior profile survived return. Match and practice, lane taps and drag. |
+| Sunbeam Chess #439 | P P P P U P P P P | Village, lessons and puzzles. All three v1 endings and rematch with earlier learning intact. |
+| Coral #440 | P P P P U P P P P | All ten searches, landmarks, four different finds, hints, fourth-clue write retry, separate discovery and no duplicate payment. WP08B retains existing art corrections. |
+| Crystalarium #432 | P P P P U P P P P | Existing lessons, Garden chapters and Symphony retained. Final combination verified including Echo. |
+| Pearl Pitch #441 | P P P P U P P P P | Classic paid five throws, prize debit and reload. Calm and Cross tide stay free. |
+| Cloud Claw #441 | P P P P U P P P P | Paid joystick and three drops against real catches, free Trio rotation. |
+| Starlight Reels #441 | P P P P U P P P P | Three separate paid receipts retained once on reload. Free guidance and three stops tested separately. |
+| Pier Puck #443 | P P P P U P P P P | All three keepers, paid drag, resume and settlement at zero balance. |
+| Tidepool Billiards #443 | P P P P U P P P P | All three racks. Paid Classic at zero balance, reload after misses and a clear. |
+| Lantern Darts #443 | P P P P U P P P P | Five throws after paid resume. Tickets equal score. Guided and Stars stay free. |
+| Pier Pulse · retain | P P P P U P P P P | All nine settings, readable pad symbols and visual timing, paid reload with 24/24 and 12 tickets. Check device latency separately. |
+| Moonlight Maze · retain | P P P P U P P P P | Distinct layouts, powers, challenge progression and recovery. Paid resume and expiry credited the two collected critters once. |
+| Moonbeam Golf · retain | P P P P U P P P P | Solo lessons and all group sizes. Checked save and exit. Resumed on Player 2 after page reload and free re-entry. |
+| Critter Crossing · retain | P P P P U P P P P | All ten levels. Dottie, Wiggle and Pipkin recovery, paid first level, next unlocked, third locked, twelve tickets. |
+| Rainbow Run Racing #444 | P U P P U U P P U | Sixteen qualifying events and three-leg finale. Player review and current-head qualification outstanding. |
+
+Normal returns, browser touch profiles, controlled clocks and existing save fixtures do not establish native tablet behaviour. Keep WP19I, WP18H and WP17 separate. No release or gameplay merge is implied by a preview or passing check.
+
+### Follow-up on the latest local combination
+
+- All twenty selected checks passed with the revised race controls. These include all six existing mobile controls cases, both Grand Final cases, early-loading and missing-image paths, two-thumb steering, plus the seven C24 cases. Echo, Grotto, nursery, Brook Wash, drag recovery, legacy storage and the Symphony all passed again.
+- [Paid and portrait returns](wp07b/reloads.webp). Reloaded and resumed each paid session. Pulse earned 12 on a 24-note streak. The maze timed out with two critters collected, credited two tickets, and kept that total on reload. Golf restored Player 2, the first putt, 25 tickets, and two remaining Shimmers, with Luma following downstairs. Rotated Wobbly Cake while measuring and left through Back to Games without creating an Adventure slot.
+- Both #441 and #443 passed immutable checks. The separate ready runs still require resolution. [#441 Chromium 4](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52084272643/job/161048747517) exceeded the runner baseline at 184.4 ms against 180 ms and timed out on Coral. [#443 WebKit](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52084162036/job/161048309787) timed out inspecting the Glade. The unchanged Bag geometry test passed locally on Chromium. Review each remaining failure before retrying the affected work. Do not waive either check.
