@@ -1,4 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
+import { SAVE_SCHEMA_CHECKPOINT_STORAGE_KEY_PREFIX } from '../../src/game/save/SaveRepository';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import {
   CORAL_SHELL_STORIES_QUEST_ID,
   MOON_SPECKLE_SHELL_ITEM_ID,
@@ -179,6 +181,10 @@ test('WP14 Maple baking reuses the cake table and rewards a strong repeat bake',
   const endingBalance = saved.inventory.itemQuantities['item:rainbow-run-sparkle'] ?? 0;
   expect(endingBalance).toBeGreaterThanOrEqual(startingBalance + 1);
   expect(endingBalance).toBeLessThanOrEqual(startingBalance + 2);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide')));
+  expect((await readSave(page)).inventory.itemQuantities['item:rainbow-run-sparkle']).toBe(
+    endingBalance,
+  );
 
   await page.keyboard.press('Escape');
   await waitForScene(page, 'VillageInteriorScene');
@@ -516,9 +522,7 @@ test('WP07B Expert practice needs a continuous icing path and offers a free repl
   expect(await read()).toBe(original);
 });
 
-test('WP07B cancelling a paid repeat bake returns exactly one Shimmer across reload', async ({
-  page,
-}) => {
+async function startPaidBakeAtFlour(page: Page) {
   await seedActivityPrerequisites(page, 2);
   await openDiagnostics(page);
   const bakery = 'VillageInteriorScene';
@@ -537,10 +541,58 @@ test('WP07B cancelling a paid repeat bake returns exactly one Shimmer across rel
   expect(await balance()).toBe(before - 1);
   await clickNamedObject(page, activity, 'h3-r2-baking-recipe:sunshine');
   await waitForNamedObject(page, activity, 'h3-r2-baking-measure:flour');
+  return { balance, before, bakery };
+}
+
+test('WP07B cancelling a paid repeat bake returns exactly one Shimmer across reload', async ({
+  page,
+}) => {
+  const { balance, before, bakery } = await startPaidBakeAtFlour(page);
   await page.keyboard.press('Escape');
   await waitForScene(page, bakery);
   expect(await balance()).toBe(before);
   await page.reload();
   await waitForScene(page, 'TitleScene');
   expect(await balance()).toBe(before);
+});
+
+test('WP07B reloading mid-bake refunds once without recording a cake', async ({ page }) => {
+  const { balance, before } = await startPaidBakeAtFlour(page);
+  const charged = await readSave(page);
+  // A cached document can resume the same paid bake.
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })),
+  );
+  expect(await balance()).toBe(before - 1);
+  await page.reload();
+  await waitForScene(page, 'TitleScene');
+  const reopened = await readSave(page);
+  expect(reopened.activities.miniGameRecords).toEqual(charged.activities.miniGameRecords);
+  expect(reopened.collections).toEqual(charged.collections);
+  expect(await balance()).toBe(before);
+  await page.reload();
+  await waitForScene(page, 'TitleScene');
+  expect(await balance()).toBe(before);
+});
+
+test('WP07B an old baking tab cannot refund a different Adventure', async ({ page }) => {
+  const { balance, before } = await startPaidBakeAtFlour(page);
+  const createdAt = '2026-09-05T12:00:00.000Z';
+  // A real replacement writes the authoritative schema checkpoint as well as the primary.
+  await page.evaluate(
+    ({ key, prefix, createdAt }) => {
+      const original = localStorage.getItem(key);
+      if (!original) throw new Error('Missing paid Adventure');
+      const replacement = JSON.parse(original);
+      replacement.createdAt = createdAt;
+      const value = JSON.stringify(replacement);
+      localStorage.setItem(prefix + replacement.schemaVersion, value);
+      localStorage.setItem(key, value);
+    },
+    { key: SAVE_STORAGE_KEY, prefix: SAVE_SCHEMA_CHECKPOINT_STORAGE_KEY_PREFIX, createdAt },
+  );
+  await page.reload();
+  await waitForScene(page, 'TitleScene');
+  expect(await readSave(page)).toMatchObject({ createdAt });
+  expect(await balance()).toBe(before - 1);
 });

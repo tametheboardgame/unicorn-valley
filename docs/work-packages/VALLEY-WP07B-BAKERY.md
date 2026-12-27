@@ -29,7 +29,7 @@ Just Games · agent/mg-wp07b-bakery, from main 379aa182 on 26 December 2026. [In
 
 ## Accepted player checkpoint
 
-On 26 December 2026 the owner confirmed playing and accepting the visuals and gameplay of [e4c0bc5e](https://0eaa5061.everhorn.pages.dev/) for final testing. No production authorisation. No physical tablet sign-off inferred. Subsequent changes here cover evidence and tests only.
+On 26 December 2026 the owner confirmed playing and accepting the visuals and gameplay of [e4c0bc5e](https://0eaa5061.everhorn.pages.dev/) for final testing. No production authorisation. No physical tablet sign-off inferred. Initial qualification covered evidence and tests after acceptance. See the subsequent interruption fix below.
 
 Guided and Expert finished on the hosted preview through ordinary inputs, including a second free bake, rotation and return. The added paid-cancellation regression starts from a version 2 save. It confirms the 2 → 1 → 2 balance after confirming a repeat bake and leaving at the flour stage. Reload keeps exactly two. The existing Maple, repeat, sale and portrait journeys and new icing test remain in force. Keep this branch as sole owner of the WP14 repeatable-activities test until integration.
 
@@ -37,4 +37,12 @@ The repeatable Adventure debit and refund, first quest completion, sale settleme
 
 ## Qualification base, 26 December 2026
 
-Includes released Crystalarium #432 (371ca6a9) and the integrated WP07B plan #434 (d71e51fe). No further changes to this game since the accepted preview. Any subsequent main change requires renewed qualification before merge.
+Includes released Crystalarium #432 (371ca6a9) and the integrated WP07B plan #434 (d71e51fe). There were no further gameplay changes at this checkpoint. Any subsequent main change requires renewed qualification before merge.
+
+## Interruption check, 27 December 2026
+
+On a disposable version 2 Adventure with Maple complete and two Shimmers, pay to bake again and open Sunshine. Reload the page while measuring flour, without cancelling. On a824f9a58 and the local nine-branch combination the balance was one on return to Title. The cake could no longer be finished. Normal cancellation correctly returned two.
+
+Use the existing one-Shimmer cancellation refund when the browser discards a paid bake on pagehide. A cached page can still resume, so it keeps its payment. Match the Adventure creation time before refunding. Never create a missing Adventure or credit a replacement profile. Remove the listener at scene shutdown and clear the charge on settlement or refund. There is no save format, cost, reward, art or control change. This does not promise recovery from a process kill without a browser event or a failed storage device.
+
+The new reload case failed before the fix with one instead of two. It passed after the fix, including a simulated cached page, a real reload at the flour stage and a second reload. Records and discoveries stayed unchanged. The first replacement-profile fixture changed the primary alone and the authoritative checkpoint correctly restored the original profile. Updated both records and asserted the replacement identity on return. The three focused cancellation, reload and replacement tests passed together. The other seven checks passed for Cinnamon sales, a finished repeat bake with no extra refund, insufficient funds, Expert practice, portrait controls and the Maple quest. Full local validation passed with 1,251 units. Requalify this head before integration. The prior a824f9a58 result covers only the earlier candidate.

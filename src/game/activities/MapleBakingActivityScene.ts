@@ -17,7 +17,7 @@ import {
 } from '../../content/r65RepeatableActivities';
 import { MAPLE_REPEAT_BAKE_COST } from '../../content/r6VillageContent';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
-import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
+import { applyShimmerEarnToSave, ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import {
@@ -173,7 +173,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
   private finish: BakeryFinish | null = null;
   private judgement: MapleCakeJudgement | null = null;
   private shimmerPayout = 0;
-  private repeatBakeCharged = false;
+  private chargedAdventure: string | null = null;
   private completedRun = false;
   private actionLocked = false;
 
@@ -202,17 +202,25 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.level = 'Classic';
     this.best = 0;
     this.returning = false;
-    this.repeatBakeCharged = false;
+    this.chargedAdventure = null;
     this.resetRun();
 
     if (this.mode === 'repeatable' && canApplyAdventureEffect(this.miniGameSession, 'shimmer')) {
-      this.repeatBakeCharged = new ShimmerEconomyService(getBrowserSaveService()).spend(
-        MAPLE_REPEAT_BAKE_COST,
-      );
-      if (!this.repeatBakeCharged) {
+      const service = getBrowserSaveService();
+      const adventure = service.load()?.createdAt;
+      if (!adventure || !new ShimmerEconomyService(service).spend(MAPLE_REPEAT_BAKE_COST)) {
         this.time.delayedCall(0, () => this.leaveActivity(false));
         return;
       }
+      this.chargedAdventure = adventure;
+      // A reload abandons the cake. A cached page can still resume it.
+      const onPageHide = (event: PageTransitionEvent) => {
+        if (!event.persisted) this.refundIncompleteBake();
+      };
+      globalThis.addEventListener('pagehide', onPageHide);
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
+        globalThis.removeEventListener('pagehide', onPageHide),
+      );
     }
 
     this.cameras.main.setBackgroundColor('#6d4b62');
@@ -1481,7 +1489,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       } else {
         this.shimmerPayout = 0;
       }
-      this.repeatBakeCharged = false;
+      this.chargedAdventure = null;
     }
 
     this.best = Math.max(this.best, this.judgement.score);
@@ -1892,20 +1900,22 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     return this.miniGameSession?.source === 'just-games' ? '✓ Back to Games' : '✓ Back to Bakery';
   }
 
+  private refundIncompleteBake(): void {
+    if (!this.chargedAdventure || this.completedRun) return;
+    runMiniGameAdventureEffect(this.miniGameSession, 'shimmer', () => {
+      const service = getBrowserSaveService();
+      const current = service.load();
+      // Another tab may have started a different Adventure since we paid.
+      if (!current || current.createdAt !== this.chargedAdventure) return;
+      service.save(applyShimmerEarnToSave(current, MAPLE_REPEAT_BAKE_COST));
+      this.chargedAdventure = null;
+    });
+  }
+
   private leaveActivity(refundIncomplete: boolean): void {
     if (this.returning) return;
+    if (refundIncomplete) this.refundIncompleteBake();
     this.returning = true;
-    if (
-      refundIncomplete &&
-      this.mode === 'repeatable' &&
-      this.repeatBakeCharged &&
-      !this.completedRun
-    ) {
-      runMiniGameAdventureEffect(this.miniGameSession, 'shimmer', () =>
-        new ShimmerEconomyService(getBrowserSaveService()).earn(MAPLE_REPEAT_BAKE_COST),
-      );
-      this.repeatBakeCharged = false;
-    }
     if (this.miniGameSession) {
       returnFromMiniGame(this, this.miniGameSession);
       return;
