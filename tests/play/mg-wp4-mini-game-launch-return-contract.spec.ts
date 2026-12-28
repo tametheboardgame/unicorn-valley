@@ -808,6 +808,33 @@ test.describe('WP07B Pond launch, restart and return', () => {
       ['JustGamesScene', 'just-games-play'],
     ]) {
       await waitForNamedObject(page, scene, name);
+      if (name === 'just-games-play') {
+        // Selecting a card rebuilds the detail layer and its input targets.
+        // Wait for the selected game and two frames so the new Play target
+        // has been registered by Phaser before driving another pointer event.
+        await page.waitForFunction(() => {
+          const diagnostics = (
+            window as Window & {
+              __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
+            }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          return diagnostics
+            ?.snapshot()
+            .scenes.find((candidate) => candidate.key === 'JustGamesScene')
+            ?.objects.some(
+              (object) =>
+                object.name === 'just-games-selected-title' &&
+                object.visible &&
+                object.text === 'Lily Pad Leap',
+            );
+        });
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+            ),
+        );
+      }
       await clickNamedObject(page, scene, name);
     }
     await waitForNamedObject(page, pond, 'pond-leap:leap');
