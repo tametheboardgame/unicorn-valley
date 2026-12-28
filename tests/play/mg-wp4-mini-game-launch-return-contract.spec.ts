@@ -800,7 +800,7 @@ test.describe('WP07B Pond launch, restart and return', () => {
     );
     await page.touchscreen.tap(point.x, point.y);
   }
-  async function choosePond(page: Page) {
+  async function choosePond(page: Page, launchWithKeyboard = false) {
     await openDiagnostics(page);
     for (const [scene, name] of [
       ['TitleScene', 'title-menu-just-games'],
@@ -835,7 +835,11 @@ test.describe('WP07B Pond launch, restart and return', () => {
             ),
         );
       }
-      await clickNamedObject(page, scene, name);
+      if (name === 'just-games-play' && launchWithKeyboard) {
+        await page.keyboard.press('Enter');
+      } else {
+        await clickNamedObject(page, scene, name);
+      }
     }
     await waitForNamedObject(page, pond, 'pond-leap:leap');
   }
@@ -930,8 +934,13 @@ test.describe('WP07B Pond launch, restart and return', () => {
   });
   test('Restart discards a successful leap before it lands', async ({ page }) => {
     await page.clock.install();
-    await choosePond(page);
-    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 2000)));
+    // This is the keyboard restart contract. The options/rotation case above
+    // continues to launch with the ordinary Play pointer target.
+    await choosePond(page, true);
+    // A long artificial clock jump can stall Phaser's smoothed frame delta.
+    // Pause near the live time, then keep the same visible-marker sampling,
+    // hit window, restart and flight assertions.
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 250)));
     // Phaser smooths frame deltas differently after a slow start. Choose the
     // actual visible first-pad window instead of assuming it arrives at 850 ms.
     const layout = pondLayout(1024, 768, getPondLeapCourse('sunny-steps'));
