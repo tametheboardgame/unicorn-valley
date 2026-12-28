@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "story-house",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-10-16",
-  "note": "SH1.7A-E and parent SH1 completed via PR #325, merged as e73fca9d2b59fbd49f7ba776678b4eea0da83f2a with full required CI #38858442488 green. Stream is free for a new SH2.0 claim; rights inquiry #326 remains open and approved assets/Drive staging remain untouched."
+  "status": "in_progress",
+  "workPackage": "VALLEY-WP07C",
+  "workPackagePath": "docs/work-packages/VALLEY-WP07C-STORY-HOUSE-CLOSEOUT.md",
+  "branch": "agent/sh-wp07c-story-house-closeout",
+  "prNumber": 452,
+  "baseMainSha": "06640f013486ab1edb1cc45c6afff971403b4a4f",
+  "updatedOn": "2026-12-28",
+  "note": "Owner accepted exact WP07C preview and expressly authorised merge/deploy at 13:23 GMT. All 29 editions/621 visits per route, local and hosted smoke passed; final protected CI and immutable smoke pending. Separate next-ten editorial planning requested; no new content ingestion authorised."
 }

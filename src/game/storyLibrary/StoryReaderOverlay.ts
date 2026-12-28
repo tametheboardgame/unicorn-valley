@@ -4,17 +4,16 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import {
   collectStoryDiscoveryOptions,
   filterStoryCatalogue,
-  storyDiscoveryBadges,
   type StoryLibraryDiscoveryFilters,
+  storyDiscoveryBadges,
 } from './StoryLibraryDiscovery';
 import {
   buildStoryLibraryShelves,
   calculateStoryLibraryStats,
-  storiesForLibraryShelf,
   type StoryLibraryShelfId,
+  storiesForLibraryShelf,
 } from './StoryLibraryExperience';
 import { StoryLibraryService } from './StoryLibraryService';
-import { StoryReadingService } from './StoryReadingService';
 import type {
   StoryChapterContent,
   StoryContentBlock,
@@ -23,6 +22,7 @@ import type {
   StoryIllustrationSetManifest,
   StoryLibraryManifest,
 } from './StoryLibraryTypes';
+import { type StoryReadingPosition, StoryReadingService } from './StoryReadingService';
 
 export interface StoryReaderOverlayOptions {
   onClose: () => void;
@@ -85,13 +85,14 @@ function appendParagraph(parent: HTMLElement, lines: readonly string[]): void {
   parent.append(paragraph);
 }
 
-function renderMarkdownBlock(block: StoryContentBlock): HTMLElement {
+function renderMarkdownBlock(block: StoryContentBlock, leadingChapterTitle?: string): HTMLElement {
   const section = document.createElement('section');
   section.className = 'story-reader-block';
   section.dataset.storyBlockId = block.id;
 
   const lines = block.markdown.replace(/\r/g, '').split('\n');
   let paragraphLines: string[] = [];
+  let firstContent = true;
   const flushParagraph = () => {
     appendParagraph(section, paragraphLines);
     paragraphLines = [];
@@ -104,9 +105,14 @@ function renderMarkdownBlock(block: StoryContentBlock): HTMLElement {
       continue;
     }
 
+    const isLeadingContent = firstContent;
+    firstContent = false;
     const heading = /^(#{1,3})\s+(.+)$/.exec(line);
     if (heading) {
       flushParagraph();
+      // The reader already renders the chapter heading. Keep the authored block
+      // and its stable bookmark ID, but do not display the identical heading twice.
+      if (isLeadingContent && heading[2].trim() === leadingChapterTitle?.trim()) continue;
       const level = Math.min(4, heading[1].length + 1);
       const headingElement = document.createElement(`h${level}`);
       appendInlineMarkdown(headingElement, heading[2]);
@@ -114,7 +120,7 @@ function renderMarkdownBlock(block: StoryContentBlock): HTMLElement {
       continue;
     }
 
-    if (/^---+$/.test(line)) {
+    if (/^(?:(?:-\s*){3,}|(?:\*\s*){3,}|(?:_\s*){3,})$/.test(line)) {
       flushParagraph();
       section.append(document.createElement('hr'));
       continue;
@@ -151,6 +157,14 @@ function renderStoryIllustration(
   image.draggable = false;
   image.width = illustration.width;
   image.height = illustration.height;
+  // Reserve the full illustration box before lazy loading supplies intrinsic
+  // dimensions. A 2px placeholder above a restored bookmark would otherwise
+  // grow after the restore frames and move the visible reading line.
+  image.style.setProperty('--story-illustration-width', `${illustration.width}px`);
+  image.style.setProperty(
+    '--story-illustration-ratio',
+    `${illustration.width} / ${illustration.height}`,
+  );
   figure.append(image);
 
   if (illustration.caption) {
@@ -180,6 +194,12 @@ export class StoryReaderOverlay {
   private lineHeight = DEFAULT_LINE_HEIGHT;
   private closed = false;
   private progressTimer: number | null = null;
+  private viewportAnchor: StoryReadingPosition | null = null;
+  private departureFlushed = false;
+  private viewportWidth = globalThis.innerWidth;
+  private viewportHeight = globalThis.innerHeight;
+  private reflowAnchor: StoryReadingPosition | null = null;
+  private reflowFrame: number | null = null;
   private currentChapter: {
     manifest: StoryLibraryManifest;
     edition: StoryEditionManifest;
@@ -208,6 +228,9 @@ export class StoryReaderOverlay {
     this.root = root;
     document.body.append(root);
     globalThis.addEventListener('keydown', this.onKeyDown, true);
+    globalThis.addEventListener('resize', this.onViewportResize);
+    globalThis.addEventListener('pagehide', this.onPageHide);
+    document.addEventListener('visibilitychange', this.onVisibilityChange);
     void this.showCatalogue();
   }
 
@@ -220,6 +243,10 @@ export class StoryReaderOverlay {
     this.clearProgressTimer();
     this.requestVersion += 1;
     globalThis.removeEventListener('keydown', this.onKeyDown, true);
+    globalThis.removeEventListener('resize', this.onViewportResize);
+    globalThis.removeEventListener('pagehide', this.onPageHide);
+    document.removeEventListener('visibilitychange', this.onVisibilityChange);
+    this.clearPositionRestore();
     const activeElement = document.activeElement;
     if (activeElement instanceof HTMLElement && this.root?.contains(activeElement)) {
       activeElement.blur();
@@ -244,6 +271,7 @@ export class StoryReaderOverlay {
 
     this.persistCurrentPosition();
     this.clearProgressTimer();
+    this.clearPositionRestore();
     this.currentChapter = null;
     const request = ++this.requestVersion;
     this.manifest = null;
@@ -930,6 +958,9 @@ export class StoryReaderOverlay {
     const chapter = edition.chapters[index];
     if (!chapter) return;
 
+    this.clearProgressTimer();
+    this.clearPositionRestore();
+    this.currentChapter = null;
     const request = ++this.requestVersion;
     root.replaceChildren(this.createLoading(`Opening “${chapter.title}”…`));
 
@@ -1116,8 +1147,8 @@ export class StoryReaderOverlay {
       chapterHeading.append(eyebrow, heading);
       paper.append(chapterHeading);
 
-      for (const block of chapter.blocks) {
-        paper.append(renderMarkdownBlock(block));
+      for (const [blockIndex, block] of chapter.blocks.entries()) {
+        paper.append(renderMarkdownBlock(block, blockIndex === 0 ? chapter.title : undefined));
         for (const illustration of chapterIllustrations) {
           if (illustration.blockId === block.id) {
             paper.append(renderStoryIllustration(manifest.id, illustration));
@@ -1286,18 +1317,23 @@ export class StoryReaderOverlay {
     shell.append(topbar, toolbar, scroller, turnFeedback);
     root.replaceChildren(shell);
     this.currentChapter = { manifest, edition, chapter, index, scroller };
+    this.viewportWidth = globalThis.innerWidth;
+    this.viewportHeight = globalThis.innerHeight;
     scroller.addEventListener('scroll', this.scheduleProgressSave, { passive: true });
     this.restoreReadingPosition(resume);
   }
 
   private changeFontSize(delta: number): void {
+    const anchor = this.reflowAnchor ?? this.captureCurrentPosition();
     this.fontSize = Math.max(MIN_FONT_SIZE, Math.min(MAX_FONT_SIZE, this.fontSize + delta));
     const shell = this.root?.querySelector<HTMLElement>('.story-reader-shell');
     if (shell) this.applyReadingPreferences(shell);
     this.reading.updatePreferences({ fontSize: this.fontSize });
+    if (anchor) this.queuePositionRestore(anchor);
   }
 
   private changeLineHeight(delta: number): void {
+    const anchor = this.reflowAnchor ?? this.captureCurrentPosition();
     this.lineHeight = Math.max(
       MIN_LINE_HEIGHT,
       Math.min(MAX_LINE_HEIGHT, Math.round((this.lineHeight + delta) * 10) / 10),
@@ -1305,6 +1341,7 @@ export class StoryReaderOverlay {
     const shell = this.root?.querySelector<HTMLElement>('.story-reader-shell');
     if (shell) this.applyReadingPreferences(shell);
     this.reading.updatePreferences({ lineHeight: this.lineHeight });
+    if (anchor) this.queuePositionRestore(anchor);
   }
 
   private applyReadingPreferences(shell: HTMLElement): void {
@@ -1312,7 +1349,38 @@ export class StoryReaderOverlay {
     shell.style.setProperty('--story-reader-line-height', String(this.lineHeight));
   }
 
+  private readonly onViewportResize = (): void => {
+    // Resize is delivered after geometry changes; retain the last semantic line
+    // from the old viewport instead of interpreting its old pixel scroll offset.
+    const anchor = this.reflowAnchor ?? this.viewportAnchor ?? this.captureCurrentPosition();
+    this.viewportWidth = globalThis.innerWidth;
+    this.viewportHeight = globalThis.innerHeight;
+    if (anchor) this.queuePositionRestore(anchor);
+  };
+
+  private readonly onVisibilityChange = (): void => {
+    if (document.visibilityState === 'hidden') this.onPageHide();
+    else this.departureFlushed = false;
+  };
+
+  private readonly onPageHide = (): void => {
+    // Mobile browsers may discard a background page without firing pagehide.
+    // Flush on hidden, retaining pagehide as the fallback without a second write.
+    if (!this.departureFlushed) {
+      this.departureFlushed = true;
+      this.persistCurrentPosition();
+    }
+    this.clearProgressTimer();
+  };
+
   private readonly scheduleProgressSave = (): void => {
+    if (
+      this.reflowAnchor ||
+      globalThis.innerWidth !== this.viewportWidth ||
+      globalThis.innerHeight !== this.viewportHeight
+    )
+      return;
+    this.viewportAnchor = this.captureCurrentPosition();
     this.clearProgressTimer();
     this.progressTimer = globalThis.setTimeout(() => {
       this.progressTimer = null;
@@ -1329,17 +1397,21 @@ export class StoryReaderOverlay {
   }
 
   private persistCurrentPosition(): void {
-    const current = this.currentChapter;
-    if (!current) {
-      return;
+    const position = this.reflowAnchor ?? this.captureCurrentPosition();
+    if (position) {
+      this.viewportAnchor = position;
+      this.reading.savePosition(position);
     }
+  }
+
+  private captureCurrentPosition(): StoryReadingPosition | null {
+    const current = this.currentChapter;
+    if (!current) return null;
 
     if (current.edition.readingMode === 'paged-picture-book') {
       const pageBlock = current.chapter.blocks[0];
-      if (!pageBlock) {
-        return;
-      }
-      this.reading.savePosition({
+      if (!pageBlock) return null;
+      return {
         storyId: current.manifest.id,
         editionId: current.edition.id,
         defaultEditionId: current.manifest.defaultEditionId,
@@ -1348,16 +1420,13 @@ export class StoryReaderOverlay {
         blockProgress: 0,
         chapterPercentComplete: 100,
         percentComplete: ((current.index + 1) / current.edition.chapters.length) * 100,
-      });
-      return;
+      };
     }
 
     const blocks = Array.from(
       current.scroller.querySelectorAll<HTMLElement>('.story-reader-block'),
     );
-    if (blocks.length === 0) {
-      return;
-    }
+    if (blocks.length === 0) return null;
 
     const scrollerRect = current.scroller.getBoundingClientRect();
     const readingLine = scrollerRect.top + Math.min(current.scroller.clientHeight * 0.36, 240);
@@ -1384,7 +1453,7 @@ export class StoryReaderOverlay {
     const percentComplete =
       ((current.index + chapterFraction) / current.edition.chapters.length) * 100;
 
-    this.reading.savePosition({
+    return {
       storyId: current.manifest.id,
       editionId: current.edition.id,
       defaultEditionId: current.manifest.defaultEditionId,
@@ -1393,59 +1462,101 @@ export class StoryReaderOverlay {
       blockProgress,
       chapterPercentComplete,
       percentComplete,
-    });
+    };
   }
 
   private restoreReadingPosition(progress: ReturnType<StoryReadingService['getProgress']>): void {
     const current = this.currentChapter;
-    if (
-      !current ||
-      !progress ||
-      progress.completed ||
-      current.edition.readingMode === 'paged-picture-book'
-    ) {
-      current?.scroller.scrollTo({ top: 0 });
+    if (!current) return;
+    if (!progress || progress.completed || current.edition.readingMode === 'paged-picture-book') {
+      current.scroller.scrollTo({ top: 0, behavior: 'instant' });
+      this.viewportAnchor = this.captureCurrentPosition();
       return;
     }
+    this.queuePositionRestore({
+      storyId: current.manifest.id,
+      editionId: current.edition.id,
+      defaultEditionId: current.manifest.defaultEditionId,
+      chapterId: current.chapter.chapterId,
+      blockId: progress.blockId,
+      blockProgress: progress.blockProgress,
+      chapterPercentComplete: progress.chapterPercentComplete,
+      percentComplete: progress.percentComplete,
+    });
+  }
 
-    globalThis.requestAnimationFrame(() => {
-      if (this.currentChapter !== current) {
-        return;
-      }
+  private clearPositionRestore(): void {
+    if (this.reflowFrame !== null) globalThis.cancelAnimationFrame(this.reflowFrame);
+    this.reflowFrame = null;
+    this.reflowAnchor = null;
+    this.viewportAnchor = null;
+  }
+
+  private queuePositionRestore(anchor: StoryReadingPosition): void {
+    const current = this.currentChapter;
+    if (!current || current.edition.readingMode === 'paged-picture-book') return;
+    if (
+      anchor.storyId !== current.manifest.id ||
+      anchor.editionId !== current.edition.id ||
+      anchor.chapterId !== current.chapter.chapterId
+    )
+      return;
+    if (this.reflowFrame !== null) globalThis.cancelAnimationFrame(this.reflowFrame);
+    this.reflowAnchor = anchor;
+    this.clearProgressTimer();
+    const restore = (): boolean => {
+      if (this.currentChapter !== current) return false;
       const blocks = Array.from(
         current.scroller.querySelectorAll<HTMLElement>('.story-reader-block'),
       );
-      if (blocks.length === 0) {
-        return;
-      }
-
-      let targetIndex = blocks.findIndex(
-        (block) => block.dataset.storyBlockId === progress.blockId,
-      );
-      let localProgress = progress.blockProgress;
+      if (!blocks.length) return false;
+      let targetIndex = blocks.findIndex((block) => block.dataset.storyBlockId === anchor.blockId);
+      let localProgress = anchor.blockProgress;
       if (targetIndex < 0) {
         const chapterFraction = Math.max(
           0,
           Math.min(
             0.999,
-            (progress.percentComplete / 100) * current.edition.chapters.length - current.index,
+            (anchor.percentComplete / 100) * current.edition.chapters.length - current.index,
           ),
         );
         const rawIndex = chapterFraction * blocks.length;
         targetIndex = Math.min(blocks.length - 1, Math.max(0, Math.floor(rawIndex)));
         localProgress = rawIndex - Math.floor(rawIndex);
       }
-
-      const target = blocks[targetIndex];
+      const targetRect = blocks[targetIndex].getBoundingClientRect();
       const scrollerRect = current.scroller.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
       const readingOffset = Math.min(current.scroller.clientHeight * 0.36, 240);
       const targetTop =
         current.scroller.scrollTop +
         (targetRect.top - scrollerRect.top) +
         targetRect.height * Math.max(0, Math.min(1, localProgress)) -
         readingOffset;
-      current.scroller.scrollTo({ top: Math.max(0, targetTop) });
+      // A smooth programmatic scroll can save a transient, wrong intermediate
+      // block. Restore the semantic anchor atomically, then resume normal saving.
+      current.scroller.scrollTo({ top: Math.max(0, targetTop), behavior: 'instant' });
+      return true;
+    };
+    const finish = (): void => {
+      this.reflowFrame = null;
+      this.reflowAnchor = null;
+      if (this.currentChapter === current) this.viewportAnchor = anchor;
+    };
+    // In mobile orientation changes the first layout can precede the toolbar's
+    // final wrapping. Keep one semantic anchor across the settling frames and
+    // ignore layout-generated scroll events, rather than recording an old pixel.
+    this.reflowFrame = globalThis.requestAnimationFrame(() => {
+      if (!restore()) {
+        finish();
+        return;
+      }
+      this.reflowFrame = globalThis.requestAnimationFrame(() => {
+        if (!restore()) {
+          finish();
+          return;
+        }
+        this.reflowFrame = globalThis.requestAnimationFrame(finish);
+      });
     });
   }
 

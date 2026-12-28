@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "world",
-  "status": "in_progress",
+  "status": "waiting_human",
   "workPackage": "VALLEY-WP08A",
   "workPackagePath": "docs/work-packages/VALLEY-WP08A-LOOKOUT-AND-HOMES.md",
   "branch": "agent/world-wp08a-sunbeam",
   "prNumber": 453,
-  "baseMainSha": "06640f013486ab1edb1cc45c6afff971403b4a4f",
+  "baseMainSha": "f83633c5ba3fab3f31d437fdfd2163d6e65576c2",
   "updatedOn": "2026-12-28",
-  "note": "World #453 replaces the closed #432 pointer. Windmill Lookout and Rosehip, Bluebell and Sunpetal homes share one review checkpoint before WP08B. No merge approval. Dot retains the independent Story House work."
+  "note": "WP08A #453 visual baseline approved for all four locations on 28 December. Verify refreshed CI and hold release for explicit approval. WP08B starts with Whispering Woods. Apply the same quality standard to every area. Dot retains Story House."
 }

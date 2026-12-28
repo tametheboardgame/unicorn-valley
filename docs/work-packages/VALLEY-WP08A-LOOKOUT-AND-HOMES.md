@@ -1,13 +1,13 @@
 ---
 id: VALLEY-WP08A
 title: Windmill Lookout and Sunbeam homes
-status: in_progress
+status: waiting_human
 autonomy: amber
 depends_on: [VALLEY-WP07A, VALLEY-WP07B]
 parallel_safe: false
 human_gate: One combined visual and play review covering all four locations, followed by explicit release approval
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Exterior approach, walkable interiors, scheduled residents, dialogue, touch activities, Breeze quest, re-entry, reload and preview isolation.
 ---
 
@@ -15,7 +15,7 @@ test_impact_scope: Exterior approach, walkable interiors, scheduled residents, d
 
 World stream, 28 December 2026. [Roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) · [Execution handoff](VALLEY-WP08-AUTONOMOUS-HANDOFF.md).
 
-Base main `06640f013486ab1edb1cc45c6afff971403b4a4f`. The previous World record referred to #432, integrated at `371ca6a9588e3b2315de28c81b2491fd6b41ce34`. Dot owns #452, the Story House catalogue, release and book production. No Story House, reader or integration-record changes belong here.
+Original base main `06640f013486ab1edb1cc45c6afff971403b4a4f`. The previous World record referred to #432, integrated at `371ca6a9588e3b2315de28c81b2491fd6b41ce34`. Dot integrated Story House #452 at `f83633c5` and owns the catalogue and new book production. No Story House, reader or integration-record changes belong here.
 
 ## Findings from playing the existing locations
 
@@ -28,9 +28,9 @@ Base main `06640f013486ab1edb1cc45c6afff971403b4a4f`. The previous World record 
 ## Acceptance
 
 - [x] Play from each exterior with real input. Check doorway, walkable space, layering, camera, conversations, actions, return and repeat visits.
-- [ ] Exercise landscape and portrait touch, fresh and returning players, reload, inventory and reward safety. Check preview separation from browser storage.
-- [ ] Compare the four locations on the same playable preview. Record automated results, visual findings and limitations here.
-- [ ] David reviews all four locations. Keep this draft open while feedback is pending. WP08B world art follows this review, then WP08C quests, WP08D Bag, WP08T integrated review and the separate WP09A Candylane decision.
+- [x] Exercise landscape and portrait touch, fresh and returning players, reload, inventory and reward safety. Check preview separation from browser storage.
+- [x] Compare the four locations on the same playable preview. Record automated results, visual findings and limitations here.
+- [x] David approved all four locations on 28 December. Keep the visual baseline frozen. WP08B world art follows this review, then WP08C quests, WP08D Bag, WP08T integrated review and the separate WP09A Candylane decision.
 - [ ] After approval, reconcile the full diff, ownership and test impact against current main. Require full exact-head qualification and explicit merge and release authority. Verify both production hosts and Continue after deployment.
 
 ## Draft #453, 28 December
@@ -54,5 +54,14 @@ Captured in Chromium at 1280 by 720 logical pixels, reduced for the comparison. 
 - Eight existing browser scenarios passed covering three interiors, frontages, physical cues, meadow depth and the walkable deck. The new four touch journeys passed in focused Chromium runs, including rotating the viewport, closing conversation, exit/re-entry, Continue, inventory and reward checks. Only the exterior approach is positioned by diagnostics. A nameless diagnostic player could not use Continue, so the tests now start from the title with a named player in a disposable profile. The game never receives a second seeded save on reload.
 - Added two traversal contracts in `src/game/world/WindmillLookoutMap.test.ts` and real-input journeys in `tests/play/valley-wp08a-homes.spec.ts`. No existing tests or limits changed.
 - All 1,318 unit tests passed across 219 files. Draft build passed formatting, lint (warnings remain), types, architecture, static smoke and performance limits. Startup was 538.9 KiB gzip of 560, with 112 of 112 chunks. Keep the chunk budget under review.
-- The contact sheet and emulated touch evidence do not cover native tablet feel. Owner acceptance, protected qualification, merge and release remain open.
+- The contact sheet and emulated touch evidence do not cover native tablet feel. Visual acceptance is recorded below. Protected qualification, merge and release remain open.
 - Draft CI on `edcd112b` flagged incomplete archive metadata and an unowned browser spec. Added the archive fields and registered the spec with World navigation. Local project validation and all 106 verification policy checks passed. The slow local software WebGL path exceeded the default end-to-end deadline. Keep all checks, budgets and assertions intact and verify the browser journeys separately from the manual preview.
+
+
+## Owner decision and follow-up
+
+David approved the [combined preview](https://c49d43af.everhorn.pages.dev/?diagnostics=1&visit=homes) at `2c47415b` on 28 December 2026. This is the visual benchmark for every area of the game. Keep each place recognisable by its own materials, light, furniture or landmarks. Use art to show what a child can tap, and give actions visible consequences. Preserve open routes and readable silhouettes around the player and controls. Apply this standard to returning locations as well as new work. Preserve separate ownership of Story House and other streams.
+
+- Verified all four stops on the hosted preview in a disposable touch browser. An existing save sentinel stayed byte-for-byte unchanged. The morning letter, sunset residents, direct conversation with Breeze, bell, glint, pressed flower, sky chart and vase worked without browser errors. Protected new-game, corrupt recovery, v1 backup and forward-version checks passed locally.
+- [CI 52317604158](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52317604158) passed static, unit, build, smoke, compatibility and four Chromium shards. Shard 6 timed out at the Sunpetal conversation just after rotation. The old test measured the canvas before waiting for the camera. Touch now waits for the portrait canvas fit, hits the visible resident and checks the speaker in the same frame. No timeout or assertion has been relaxed. Shard 3 hit the independently tracked Firefly Swift pause race. Leave its fix to the integration owner and check the fresh run.
+- Reconciled with `f83633c5` including #452 unchanged. Reviewed home-only scene branches, scope disposal, preview isolation, preserved item and quest IDs, approach coordinates, navigation, and the new test registration. No runtime change to the accepted four locations after review. Release remains subject to explicit approval and complete exact-head qualification.

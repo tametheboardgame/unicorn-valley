@@ -11,6 +11,7 @@ import {
   clickNamedObject,
   getDiagnosticSnapshot,
   waitForNamedObject,
+  waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
 import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 
@@ -27,7 +28,6 @@ const homes = [
     choice: [1189, 458],
     make: [1030, 738],
     result: 'tea',
-    friend: [535, 805],
   },
   {
     name: 'Bluebell',
@@ -36,7 +36,6 @@ const homes = [
     choice: [348, 446],
     make: [770, 592],
     result: 'ribbon',
-    friend: [1185, 738],
   },
   {
     name: 'Sunpetal',
@@ -45,7 +44,6 @@ const homes = [
     choice: [1234, 469],
     make: [1165, 669],
     result: 'blooms',
-    friend: [330, 719],
   },
 ] as const;
 const readSave = (page: Page): Promise<SaveGame> =>
@@ -81,6 +79,22 @@ async function resume(page: Page, region: string) {
 function tap(page: Page, scene: string, [x, y]: readonly [number, number]) {
   return tapWorldPoint(page, scene, { x, y }, true);
 }
+// The browser can report portrait before Phaser has re-fitted the canvas.
+// Reading its old rectangle would project the next touch onto the wrong control.
+async function turnTablet(page: Page) {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('#game-container canvas');
+    if (!canvas) return false;
+    const rect = canvas.getBoundingClientRect();
+    return (
+      Math.abs(rect.width - innerWidth) < 2 &&
+      Math.abs(rect.height - (rect.width * canvas.height) / canvas.width) < 2 &&
+      rect.top >= 0 &&
+      rect.bottom <= innerHeight + 1
+    );
+  });
+}
 async function checkReturn(page: Page, key: string, [x, y]: readonly [number, number]) {
   await waitForNamedObject(page, key, player);
   await expect
@@ -108,18 +122,27 @@ for (const home of homes) {
       await tap(page, village, home.door);
       await waitForNamedObject(page, room, prefix + 'room-shell');
       const resident = 'village-interior-resident:resident:' + id;
-      await waitForNamedObject(page, room, resident);
-      expect((await find(page, room, 'exploration-location-title'))?.text).toBe(
-        home.name + ' Cottage',
-      );
+      const arrival = await waitForReadySceneSnapshot(page, room, resident);
+      expect(
+        arrival.objects.find((o) => o.name === 'exploration-location-title' && o.visible)?.text,
+      ).toBe(home.name + ' Cottage');
       await tap(page, room, home.choice);
       await waitForNamedObject(page, room, prefix + 'choice-2');
       await tap(page, room, home.make);
       await waitForNamedObject(page, room, prefix + home.result + '-2');
-      await page.setViewportSize({ width: 768, height: 1024 });
-      await tap(page, room, home.friend);
-      await waitForNamedObject(page, room, 'dialogue-production-speaker-name');
-      expect((await find(page, room, 'dialogue-production-speaker-name'))?.text).toBe(home.name);
+      await turnTablet(page);
+      const friend = await find(page, room, resident);
+      if (!friend) throw new Error(home.name + ' vanished on rotation');
+      await tap(page, room, [friend.x, friend.y - 22]);
+      const dialogue = await waitForReadySceneSnapshot(
+        page,
+        room,
+        'dialogue-production-speaker-name',
+      );
+      expect(
+        dialogue.objects.find((o) => o.name === 'dialogue-production-speaker-name' && o.visible)
+          ?.text,
+      ).toBe(home.name);
       await clickNamedObject(page, room, 'dialogue-production-continue');
       await waitForNamedObject(
         page,
@@ -165,7 +188,7 @@ test('the ribbon, bell and telescope give one pennant and restore the open fligh
   await expect
     .poll(async () => (await find(page, mill, 'world-feedback-guidance-text'))?.text)
     .toContain('Rainbow Pond');
-  await page.setViewportSize({ width: 768, height: 1024 });
+  await turnTablet(page);
   await tap(page, mill, [854, 254]);
   await waitForNamedObject(page, mill, 'windmill-lookout:flower-trail');
   const pennants = async () =>
