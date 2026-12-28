@@ -1,0 +1,45 @@
+{
+  "titleId": "the-snow-queen",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Hans Christian Andersen, translated by H. L. Brækstad",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on Andersen’s public-domain 1844 tale in H. L. Brækstad’s 1900 translation",
+      "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Snow_Queen",
+      "notes": "Original child-friendly wording. UK/US historical underlying source rights established in source register."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+      "notes": "Scene-specific artwork pending independent visual review; no historic or contemporary publisher art copied."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1844,
+    "curatorNotes": "Seven newly authored story chapters preserve the source sequence and the friendship, courage and kindness themes. Historical violent details and distressing flower stories abridged; grandmother’s prayers retained in gentle form. Modern is the child-friendly default."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Hans Christian Andersen, Fairy Tales and Stories, H. L. Brækstad translation, New York: The Century Co., 1900, pp. 145–174, all seven stories",
+      "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Snow_Queen",
+      "notes": "Complete attributed historical English narrative and original hymns; no deliberate abridgment. Source transcription page qualities 3–4, obvious OCR errors checked against the historical scan, with correction log. Transcribed prose reflowed; original historical language retained. UK/US rights established."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "New matching Story House illustrations reused from modern edition",
+      "notes": "Illustrations are nonliteral gentle representations of story scenes, not graphic depictions of the historical text. Pending independent art review."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete historical-text arrangement"
+    },
+    "originalPublicationYear": 1844,
+    "curatorNotes": "Complete seven stories in historical English. Contains Christian theology, Devil, prayers and hymns, historical cultural terminology, death (including child-directed threats), cruel treatment of animals, threats with knives, funeral and other intense imagery. Modern retelling is the child-friendly default; consider adult accompaniment."
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-secret-garden",
+  "title": "The Secret Garden",
+  "author": "Frances Hodgson Burnett",
+  "modernByline": "Frances Hodgson Burnett, retold by Quill",
+  "description": "Mary Lennox finds a forgotten garden at Misselthwaite Manor, and learns with Dickon and Colin how to grow plants, make friends and find a place to belong.",
+  "catalogueBlurb": "Mary finds a hidden garden and shares its secrets with two new friends.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Adventure",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "garden",
+    "friendship",
+    "nature",
+    "family",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "mary-arrives",
+        "title": "Across the Moor",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "the-strange-house",
+        "title": "A House Full of Doors",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "finding-the-key",
+        "title": "The Robin’s Discovery",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "robin-and-the-door",
+        "title": "The Hidden Door",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-hidden-garden",
+        "title": "A Little Bit of Earth",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "meeting-dickon",
+        "title": "A Friend Who Understands",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "colins-secret",
+        "title": "The Cry in the Night",
+        "path": "chapters/07.md"
+      },
+      {
+        "id": "the-garden-grows",
+        "title": "A New Garden Visitor",
+        "path": "chapters/08.md"
+      },
+      {
+        "id": "spring-together",
+        "title": "Spring Together",
+        "path": "chapters/09.md"
+      },
+      {
+        "id": "a-letter-from-yorkshire",
+        "title": "A Letter from Yorkshire",
+        "path": "chapters/10.md"
+      },
+      {
+        "id": "a-changed-home",
+        "title": "An Open Door",
+        "path": "chapters/11.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-sea-voyage",
+      "chapterId": "mary-arrives",
+      "blockId": "india-and-loss",
+      "alt": "Mary in a travelling cloak looks across the sea from the ship’s sheltered deck.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "02-moor-carriage",
+      "chapterId": "mary-arrives",
+      "blockId": "over-the-moor",
+      "alt": "A horse-drawn carriage crosses the broad Yorkshire moor under an evening sky.",
+      "classicChapterId": "chapter-03-page-02",
+      "classicBlockId": "ch03-p02-b09"
+    },
+    {
+      "scene": "03-manor-arrival",
+      "chapterId": "mary-arrives",
+      "blockId": "manor-arrival",
+      "alt": "Mary arrives beneath a stone archway at the lamplit Misselthwaite Manor.",
+      "classicChapterId": "chapter-03-page-03",
+      "classicBlockId": "ch03-p03-b03"
+    },
+    {
+      "scene": "04-martha-morning",
+      "chapterId": "the-strange-house",
+      "blockId": "martha-morning",
+      "alt": "Martha smiles as Mary carefully fastens the buttons of her own dress by the hearth.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "05-ben-robin",
+      "chapterId": "the-strange-house",
+      "blockId": "ben-and-robin",
+      "alt": "Mary and Ben Weatherstaff watch a red-breasted robin in the garden.",
+      "classicChapterId": "chapter-04-page-08",
+      "classicBlockId": "ch04-p08-b10"
+    },
+    {
+      "scene": "06-dark-corridor",
+      "chapterId": "the-strange-house",
+      "blockId": "cry-in-corridor",
+      "alt": "Mary pauses in the manor’s portrait-lined corridor after hearing a cry.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "07-skipping",
+      "chapterId": "finding-the-key",
+      "blockId": "skipping-rope",
+      "alt": "Mary practises skipping along a garden path while the robin watches.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "08-buried-key",
+      "chapterId": "finding-the-key",
+      "blockId": "robin-digs",
+      "alt": "Mary crouches beside the robin and brushes earth away from an old iron key.",
+      "classicChapterId": "chapter-07-page-04",
+      "classicBlockId": "ch07-p04-b02"
+    },
+    {
+      "scene": "09-ivy-wall-search",
+      "chapterId": "finding-the-key",
+      "blockId": "search-the-wall",
+      "alt": "Mary searches a high ivy-covered stone wall for a hidden garden door.",
+      "classicChapterId": "chapter-08-page-01",
+      "classicBlockId": "ch08-p01-b03"
+    },
+    {
+      "scene": "10-unlock-door",
+      "chapterId": "robin-and-the-door",
+      "blockId": "ivy-door",
+      "alt": "Mary parts the ivy and turns an iron key in the green garden door.",
+      "classicChapterId": "chapter-08-page-05",
+      "classicBlockId": "ch08-p05-b03",
+      "preferredCover": true
+    },
+    {
+      "scene": "11-first-look",
+      "chapterId": "robin-and-the-door",
+      "blockId": "first-garden",
+      "alt": "Mary enters a quiet walled garden with tangled roses, a bench and an arch.",
+      "classicChapterId": "chapter-09-page-01",
+      "classicBlockId": "ch09-p01-b01"
+    },
+    {
+      "scene": "12-first-shoots",
+      "chapterId": "robin-and-the-door",
+      "blockId": "green-shoots",
+      "alt": "Mary kneels beside tiny green shoots pushing through the dry leaves.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "13-clearing-leaves",
+      "chapterId": "the-hidden-garden",
+      "blockId": "little-patch",
+      "alt": "Mary clears dry leaves from a small flower bed by the garden path.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "14-garden-letter",
+      "chapterId": "the-hidden-garden",
+      "blockId": "ask-for-tools",
+      "alt": "Mary and Martha sit together at a table to make a list of seeds and small tools.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "15-ben-stem",
+      "chapterId": "the-hidden-garden",
+      "blockId": "wait-for-dickon",
+      "alt": "Ben shows Mary a rose stem with green growth underneath the bark.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "16-dickon-pipe",
+      "chapterId": "meeting-dickon",
+      "blockId": "dickon-and-animals",
+      "alt": "Mary finds Dickon beneath a tree with a wooden pipe, a crow and a squirrel.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "17-living-roses",
+      "chapterId": "meeting-dickon",
+      "blockId": "living-roses",
+      "alt": "Dickon shows Mary the live green growth on a rose branch in the secret garden.",
+      "classicChapterId": "chapter-11-page-02",
+      "classicBlockId": "ch11-p02-b01"
+    },
+    {
+      "scene": "18-sowing-seeds",
+      "chapterId": "meeting-dickon",
+      "blockId": "sowing-together",
+      "alt": "Mary and Dickon sow seeds together in a prepared flower bed.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "19-candle-corridor",
+      "chapterId": "colins-secret",
+      "blockId": "night-cry",
+      "alt": "Mary carries a candle down the dark corridor towards an open bedroom door.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "20-meet-colin",
+      "chapterId": "colins-secret",
+      "blockId": "colin-introduction",
+      "alt": "Mary meets her cousin Colin, who is propped up in bed in a lamplit bedroom.",
+      "classicChapterId": "chapter-13-page-02",
+      "classicBlockId": "ch13-p02-b13"
+    },
+    {
+      "scene": "21-stories-outside",
+      "chapterId": "colins-secret",
+      "blockId": "stories-of-outside",
+      "alt": "Mary sits beside Colin’s bed telling him about the secret garden.",
+      "classicChapterId": "chapter-13-page-04",
+      "classicBlockId": "ch13-p04-b15"
+    },
+    {
+      "scene": "22-comfort-colin",
+      "chapterId": "the-garden-grows",
+      "blockId": "a-difficult-night",
+      "alt": "Mary and Colin talk quietly, with his nurse close by, after a difficult night.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "23-dickon-visits",
+      "chapterId": "the-garden-grows",
+      "blockId": "dickon-visits",
+      "alt": "Dickon introduces Colin to his little fox cub, with Soot the crow nearby.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "24-enter-together",
+      "chapterId": "the-garden-grows",
+      "blockId": "through-the-door",
+      "alt": "Mary and Dickon accompany Colin in his wheeled chair through the secret garden door.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "25-colin-pot",
+      "chapterId": "spring-together",
+      "blockId": "spring-bloom",
+      "alt": "Colin tends a potted plant from his wheeled chair while Mary and Dickon work nearby.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "26-ben-ladder",
+      "chapterId": "spring-together",
+      "blockId": "ben-at-wall",
+      "alt": "Ben Weatherstaff looks over the garden wall and discovers the three friends.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "27-planting-rose",
+      "chapterId": "spring-together",
+      "blockId": "colin-chooses",
+      "alt": "Mary, Dickon and Colin plant a small rose together near the bench.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "28-susan-garden",
+      "chapterId": "a-letter-from-yorkshire",
+      "blockId": "susan-visits",
+      "alt": "Susan Sowerby visits the children among the spring flowers in the secret garden.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "29-father-letter",
+      "chapterId": "a-letter-from-yorkshire",
+      "blockId": "letter-home",
+      "alt": "Mr Craven reads a letter beside a mountain lake and decides to return home.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "30-first-rose",
+      "chapterId": "a-letter-from-yorkshire",
+      "blockId": "waiting-for-father",
+      "alt": "The three friends enjoy bread together beside the first rose opening near the arch.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "31-father-door",
+      "chapterId": "a-changed-home",
+      "blockId": "father-at-door",
+      "alt": "Mr Craven pauses at the familiar green garden door and hears the children laughing inside.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "32-father-reunion",
+      "chapterId": "a-changed-home",
+      "blockId": "reunion",
+      "alt": "Mr Craven kneels beside Colin to hug him, with Mary and Dickon nearby.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    },
+    {
+      "scene": "33-open-door",
+      "chapterId": "a-changed-home",
+      "blockId": "an-open-door",
+      "alt": "The robin sits above the open garden door while the friends enjoy the blooming garden.",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "classicNote": "No Classic reuse: modern staging diverges or exact matching passage is unverified."
+    }
+  ],
+  "note": "Authoring draft only. Artwork ungenerated. Exact-text Classic is a Gutenberg transcription checked against the 1911 validated scan; original 27 chapters preserved with 154 reading pages. Integration and visual/rights display verification remain pending."
+}

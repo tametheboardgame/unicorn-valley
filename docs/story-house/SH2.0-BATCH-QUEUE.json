@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Five new manuscripts reviewed and durable, first Benjamin WIF assets ready. Goldilocks, Moonflower and Rainbow Meadow independent art production underway; root anchors for Red-Cap and Velveteen pending. Other three long classics + Emperor/Snow source/modern drafts still in progress. One hidden preview branch, no shared catalogue writes before checkpoint.",
+  "nextAction": "All ten manuscripts and rights records ready, Benjamin Bunny actual WIF verified. Parallel independent art production underway on all remaining titles. Continue only verified image outputs; one hidden preview branch, no shared catalogue edits before release checkpoint.",
   "titles": [
     {
       "order": 1,
@@ -290,9 +290,15 @@
         4,
         6
       ],
-      "stage": "queued",
-      "rightsStatus": "candidate_requires_verification",
-      "evidence": []
+      "stage": "manuscript_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-emperors-new-clothes/TITLE-DRAFT.json",
+          "finding": "3 modern chapters, 6 planned images. Full Classic 8 reader pages, 16 complete Brækstad 1900 story paragraphs; modern child-friendly satire with modest parade attire. Root independent review of actual modern text complete. Art production underway."
+        }
+      ]
     },
     {
       "order": 6,
@@ -313,9 +319,15 @@
         15,
         22
       ],
-      "stage": "queued",
-      "rightsStatus": "candidate_requires_verification",
-      "evidence": []
+      "stage": "manuscript_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-snow-queen/TITLE-DRAFT.json",
+          "finding": "7 modern chapters, 18 planned images. Full Classic 36 pages, all seven 1900 Brækstad parts and hymn verses; documented scan/OCR corrections and sensitive historical context; complete named edition, not facsimile claim. Root independent review of actual modern text complete. Art production underway."
+        }
+      ]
     },
     {
       "order": 7,
@@ -336,9 +348,15 @@
         20,
         30
       ],
-      "stage": "queued",
-      "rightsStatus": "candidate_requires_verification",
-      "evidence": []
+      "stage": "manuscript_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-wind-in-the-willows/TITLE-DRAFT.json",
+          "finding": "12 modern chapters, 24 planned images. Full Classic 130 reader pages, all twelve PG #289 chapters, 899 paragraphs, 58,289 words compared to validated historical 1908; modern covers all original arcs, one typo corrected in independent read. Root independent review of actual modern text complete. Art production underway."
+        }
+      ]
     },
     {
       "order": 8,
@@ -359,9 +377,15 @@
         24,
         36
       ],
-      "stage": "queued",
-      "rightsStatus": "candidate_requires_verification",
-      "evidence": []
+      "stage": "manuscript_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-secret-garden/TITLE-DRAFT.json",
+          "finding": "11 modern chapters, 33 planned images. Full Classic 154 reader pages, all 27 PG #113 chapters and 2,130 paragraphs, 80,310 words; compared to validated 1911 scanned transcriptions, modern emphasizes inclusion, rest and choice rather than miraculous cure; 10 compatible classic art placements. Root independent review of actual modern text complete. Art production underway."
+        }
+      ]
     },
     {
       "order": 9,

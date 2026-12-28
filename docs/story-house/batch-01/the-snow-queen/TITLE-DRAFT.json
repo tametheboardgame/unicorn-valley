@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-snow-queen",
+  "title": "The Snow Queen",
+  "author": "Hans Christian Andersen",
+  "modernByline": "Hans Christian Andersen, retold by Quill",
+  "description": "When a magic mirror steals her friend Kay’s kindness, Gerda travels through enchanted gardens, forests and snowy kingdoms to bring him home.",
+  "catalogueBlurb": "Gerda journeys through enchanted lands to warm her friend’s frozen heart.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "friendship",
+    "courage",
+    "winter",
+    "fairy-tale",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "the-magic-mirror",
+        "title": "The Magic Mirror",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "kay-and-gerda",
+        "title": "Two Little Windows",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-enchanted-garden",
+        "title": "The Garden That Forgot the Seasons",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "prince-and-princess",
+        "title": "A Crow at the Palace",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-little-robber-girl",
+        "title": "A Friend in the Forest",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "lapland-and-finland",
+        "title": "Farther North",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "the-snow-queens-palace",
+        "title": "A Heart Thaws",
+        "path": "chapters/07.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-mirror-shards",
+      "chapterId": "the-magic-mirror",
+      "blockId": "mirror-shards",
+      "classicChapterId": "page-01",
+      "classicBlockId": "s01-p01-b01",
+      "alt": "The magic mirror breaks into tiny glittering fragments that scatter through the sky."
+    },
+    {
+      "scene": "02-summer-window-garden",
+      "chapterId": "kay-and-gerda",
+      "blockId": "summer-window-garden",
+      "classicChapterId": "page-02",
+      "classicBlockId": "s02-p01-b02",
+      "alt": "Kay and Gerda share a picture book by the roses between their two rooftop windows.",
+      "preferredCover": true
+    },
+    {
+      "scene": "03-queen-window",
+      "chapterId": "kay-and-gerda",
+      "blockId": "queen-window",
+      "classicChapterId": "page-03",
+      "classicBlockId": "s02-p02-b07",
+      "alt": "The Snow Queen appears outside Kay’s frost-covered window."
+    },
+    {
+      "scene": "04-queen-sleigh",
+      "chapterId": "kay-and-gerda",
+      "blockId": "queen-sleigh",
+      "classicChapterId": "page-07",
+      "classicBlockId": "s02-p06-b04",
+      "alt": "The Snow Queen carries Kay north in her glittering white sleigh."
+    },
+    {
+      "scene": "05-red-shoes-river",
+      "chapterId": "the-enchanted-garden",
+      "blockId": "red-shoes-river",
+      "classicChapterId": "page-09",
+      "classicBlockId": "s03-p02-b01",
+      "alt": "Gerda’s little boat drifts along the river as sparrows fly beside her."
+    },
+    {
+      "scene": "06-flower-woman",
+      "chapterId": "the-enchanted-garden",
+      "blockId": "flower-woman",
+      "classicChapterId": "page-09",
+      "classicBlockId": "s03-p02-b05",
+      "alt": "The old woman welcomes Gerda to a garden filled with beautiful flowers."
+    },
+    {
+      "scene": "07-rose-remembers",
+      "chapterId": "the-enchanted-garden",
+      "blockId": "rose-remembers",
+      "classicChapterId": "page-11",
+      "classicBlockId": "s03-p04-b04",
+      "alt": "A rose bush blossoms again, helping Gerda remember her friend."
+    },
+    {
+      "scene": "08-kind-crow",
+      "chapterId": "prince-and-princess",
+      "blockId": "kind-crow",
+      "classicChapterId": "page-16",
+      "classicBlockId": "s04-p01-b01",
+      "alt": "A friendly crow speaks to Gerda beside a path through the autumn countryside."
+    },
+    {
+      "scene": "09-warm-palace",
+      "chapterId": "prince-and-princess",
+      "blockId": "warm-palace",
+      "classicChapterId": "page-21",
+      "classicBlockId": "s04-p06-b02",
+      "alt": "The kind prince and princess listen to Gerda in their beautiful palace."
+    },
+    {
+      "scene": "10-forest-camp",
+      "chapterId": "the-little-robber-girl",
+      "blockId": "forest-camp",
+      "classicChapterId": "page-24",
+      "classicBlockId": "s05-p02-b02",
+      "alt": "Gerda meets the little robber girl and the reindeer in a forest castle."
+    },
+    {
+      "scene": "11-reindeer-freed",
+      "chapterId": "the-little-robber-girl",
+      "blockId": "reindeer-freed",
+      "classicChapterId": "page-27",
+      "classicBlockId": "s05-p05-b01",
+      "alt": "The robber girl sets the reindeer free to take Gerda north to look for Kay."
+    },
+    {
+      "scene": "12-lapland-hut",
+      "chapterId": "lapland-and-finland",
+      "blockId": "lapland-hut",
+      "classicChapterId": "page-28",
+      "classicBlockId": "s06-p01-b01",
+      "alt": "Gerda and the reindeer find shelter with a kind woman in a snowy northern cottage."
+    },
+    {
+      "scene": "13-finland-wisdom",
+      "chapterId": "lapland-and-finland",
+      "blockId": "finland-wisdom",
+      "classicChapterId": "page-30",
+      "classicBlockId": "s06-p03-b01",
+      "alt": "A wise woman explains to Gerda and the reindeer that her loving heart is already powerful."
+    },
+    {
+      "scene": "14-reindeer-through-snow",
+      "chapterId": "lapland-and-finland",
+      "blockId": "reindeer-through-snow",
+      "classicChapterId": "page-30",
+      "classicBlockId": "s06-p03-b01",
+      "alt": "Gerda reaches the snowy garden as the reindeer brings her closer to the ice palace."
+    },
+    {
+      "scene": "15-kay-ice-tiles",
+      "chapterId": "the-snow-queens-palace",
+      "blockId": "kay-ice-tiles",
+      "classicChapterId": "page-33",
+      "classicBlockId": "s07-p02-b01",
+      "alt": "Kay sits alone in the frozen palace trying to arrange the ice pieces."
+    },
+    {
+      "scene": "16-heart-thaws",
+      "chapterId": "the-snow-queens-palace",
+      "blockId": "heart-thaws",
+      "classicChapterId": "page-33",
+      "classicBlockId": "s07-p02-b04",
+      "alt": "Gerda finds Kay and warm colour returns to the frozen palace as they hug."
+    },
+    {
+      "scene": "17-northbound-return",
+      "chapterId": "the-snow-queens-palace",
+      "blockId": "northbound-return",
+      "classicChapterId": "page-35",
+      "classicBlockId": "s07-p04-b01",
+      "alt": "Kay and Gerda return south through the snowy landscape with two reindeer."
+    },
+    {
+      "scene": "18-gerdas-return",
+      "chapterId": "the-snow-queens-palace",
+      "blockId": "gerdas-return",
+      "classicChapterId": "page-36",
+      "classicBlockId": "s07-p05-b01",
+      "alt": "Gerda and Kay return to their grandmother and the little rooftop garden of roses."
+    }
+  ],
+  "note": "Original Story House retelling based on the 1900 Brækstad translation. Artwork pending independent review."
+}
