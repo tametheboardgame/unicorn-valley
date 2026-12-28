@@ -1,11 +1,11 @@
 ---
 id: VALLEY-WP07B-RACING
 title: Rainbow Run Racing · Cup events, riding trails and Grand Final
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: Owner preview acceptance before final testing. Separate release authorisation.
+human_gate: Owner preview accepted and combined release authorised 27 December; native WP18H remains separate.
 mini_game_platform_impact: changed - rainbow-run-racing
 test_impact_stage: reviewed
 test_impact_scope: Course art, results, help after scrolling, race controls, trail gestures, Cup and Grand Final progression
@@ -82,3 +82,7 @@ The [playable build](https://8576379d.everhorn.pages.dev/) matches the local ind
 ## Final review and release authority · 27 December 2026
 
 David confirmed that the racing review is complete and approved the combined mini-game/racing release, subject to code and documentation review and successful technical qualification. The final racing source is #444 at `9c4b2c0a98e6359ac2b6fa728129333d295fe0b0`. Review retained the scene-owned keyboard subscription and shutdown cleanup, fixed-screen assistance target, shared race-results controls, original 60 Hz jump curve and unchanged rewards/progression logic. The new race contracts cover the rolling terrain, low-frame-rate jumps, missing art, scrolling help control, touch deck, actual W/S input, replay, failed save and existing eligibility. No test policy, timing budget or save schema was relaxed. Final integration evidence must be bound to the combined PR head; earlier draft and local checks do not authorise merge by themselves. Physical tablet replay remains WP18H.
+
+## Released · 28 December 2026
+
+Owner acceptance and separate release authority were met on 27 December. This family shipped through [#442](https://github.com/tametheboardgame/unicorn-valley/pull/442) with exact candidate qualification and production smoke; the [central release ledger](VALLEY-WP07B-LEDGER.md#released--28-december-2026) records the combined result and test-only #445 follow-up. Earlier checkpoint gates are historical. Native device acceptance remains WP18H.

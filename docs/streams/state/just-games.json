@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "just-games",
-  "status": "in_progress",
-  "workPackage": "VALLEY-WP07B",
-  "workPackagePath": "docs/work-packages/VALLEY-WP07B-MINI-GAME-PORTFOLIO.md",
-  "branch": "agent/mg-wp07b-checkpoints",
-  "prNumber": 442,
-  "baseMainSha": "d71e51fe0134db984400f0562774b5da2abe017b",
-  "updatedOn": "2026-12-27",
-  "note": "David accepted all thirteen changed families and separately authorised combined release on 27 December. Five retained. #442 integrates the nine exact approved source heads on d71e51fe; review and full exact-head CI, immutable smoke and production verification must pass. Physical tablet WP18H remains separate."
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
+  "updatedOn": "2026-12-28",
+  "note": "WP07B all 18 families reviewed, 13 accepted changes and five retained. #442 combined release and #445 test-only follow-up merged and deployed to both hosts; exact candidate and production smoke passed. Final main CI 52204442379 passed on attempt 2, including all six Chromium shards, compatibility and Merge Gate. Native tablet WP18H remains separate."
 }

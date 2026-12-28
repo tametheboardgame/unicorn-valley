@@ -1,11 +1,11 @@
 ---
 id: VALLEY-WP07B-BAKERY
 title: Maple’s Wobbly Cake
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: Grouped preview accepted on 26 December 2026. Production authorisation still required.
+human_gate: Owner preview accepted and combined release authorised 27 December; native WP18H remains separate.
 mini_game_platform_impact: changed - wobbly-cake
 test_impact_stage: reviewed
 test_impact_scope: Three recipes, precision gestures, icing skip, Maple quest, repeat charge and refund, portrait companion and free practice replay
@@ -46,3 +46,7 @@ On a disposable version 2 Adventure with Maple complete and two Shimmers, pay to
 Use the existing one-Shimmer cancellation refund when the browser discards a paid bake on pagehide. A cached page can still resume, so it keeps its payment. Match the Adventure creation time before refunding. Never create a missing Adventure or credit a replacement profile. Remove the listener at scene shutdown and clear the charge on settlement or refund. There is no save format, cost, reward, art or control change. This does not promise recovery from a process kill without a browser event or a failed storage device.
 
 The new reload case failed before the fix with one instead of two. It passed after the fix, including a simulated cached page, a real reload at the flour stage and a second reload. Records and discoveries stayed unchanged. The first replacement-profile fixture changed the primary alone and the authoritative checkpoint correctly restored the original profile. Updated both records and asserted the replacement identity on return. The three focused cancellation, reload and replacement tests passed together. The other seven checks passed for Cinnamon sales, a finished repeat bake with no extra refund, insufficient funds, Expert practice, portrait controls and the Maple quest. Full local validation passed with 1,251 units. Requalify this head before integration. The prior a824f9a58 result covers only the earlier candidate.
+
+## Released · 28 December 2026
+
+Owner acceptance and separate release authority were met on 27 December. This family shipped through [#442](https://github.com/tametheboardgame/unicorn-valley/pull/442) with exact candidate qualification and production smoke; the [central release ledger](VALLEY-WP07B-LEDGER.md#released--28-december-2026) records the combined result and test-only #445 follow-up. Earlier checkpoint gates are historical. Native device acceptance remains WP18H.
