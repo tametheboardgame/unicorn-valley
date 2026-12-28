@@ -380,6 +380,41 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
 test.describe('VALLEY-WP07C Story House reading contracts', () => {
   test.use({ viewport: { width: 800, height: 1280 }, hasTouch: true, reducedMotion: 'reduce' });
 
+  test('all Story House shelf cards keep wrapped descriptions clear of reading progress', async ({
+    page,
+  }) => {
+    await openTitle(page);
+    await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+    await expect(
+      page.getByRole('heading', { name: 'Story House Library', exact: true }),
+    ).toBeVisible();
+    const cards = page.locator('.story-library-book');
+    expect(await cards.count()).toBeGreaterThan(0);
+    for (const viewport of [
+      { width: 320, height: 640 },
+      { width: 390, height: 844 },
+      { width: 700, height: 900 },
+      { width: 800, height: 1280 },
+    ]) {
+      await page.setViewportSize(viewport);
+      const violations = () =>
+        cards.evaluateAll((items) =>
+          items.flatMap((card) => {
+            const description = card.querySelector('.story-library-description');
+            const meta = card.querySelector('.story-library-meta');
+            if (!description || !meta) return [card.getAttribute('data-story-id')];
+            const d = description.getBoundingClientRect();
+            const m = meta.getBoundingClientRect();
+            const c = card.getBoundingClientRect();
+            return d.bottom > m.top + 1 || m.bottom > c.bottom + 1
+              ? [card.getAttribute('data-story-id')]
+              : [];
+          }),
+        );
+      await expect.poll(violations).toEqual([]);
+    }
+  });
+
   test('edition bookmarks survive text resizing, orientation and reload while controls remain visible', async ({
     page,
   }) => {
