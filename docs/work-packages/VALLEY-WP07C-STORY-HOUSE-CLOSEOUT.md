@@ -7,7 +7,7 @@ depends_on: [VALLEY-WP07B]
 parallel_safe: true
 human_gate: Grouped visual and reading-flow acceptance for repairs; separate production release authority.
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Reader presentation, semantic bookmark reflow and page lifecycle; existing title and Adventure routes, published catalogue and save contract remain.
 ---
 
@@ -15,7 +15,7 @@ test_impact_scope: Reader presentation, semantic bookmark reflow and page lifecy
 
 ## Objective
 
-Verify and finish the 17 existing Story House titles from the title menu and Adventure entrance, preserving the published catalogue and the player’s own reading progress. The [Valley completion programme](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) defines the scope. David authorised the existing-title audit on 28 December 2026 at 12:08 GMT. This working package uses the verified #450 baseline; root integration checkpoint #451 is qualifying independently.
+Verify and finish the 17 existing Story House titles from the title menu and Adventure entrance, preserving the published catalogue and the player’s own reading progress. The [Valley completion programme](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) defines the scope. David authorised the existing-title audit on 28 December 2026 at 12:08 GMT. This working package uses the verified #450 baseline; root integration checkpoint #451 merged as `06640f013486ab1edb1cc45c6afff971403b4a4f` and this candidate includes that base.
 
 ## Scope and invariants
 
@@ -31,7 +31,7 @@ Review the existing Story House discovery, library and reading service tests and
 
 Group any material gameplay/visual fixes for owner review; re-evaluate final cumulative test impact against the actual code diff. Obtain separate release authority and qualify the exact candidate, immutable preview, merge and production smoke under the established rules. Preserve the old game address and outstanding device acceptance.
 
-After WP07C is qualified, hand off to WP08 whole-Valley polish. WP19I, WP18H and WP17 remain later completion gates. No production release is authorised by starting this audit; grouped owner acceptance and separate deployment authority are required.
+After WP07C is qualified, hand off to WP08 whole-Valley polish. WP19I, WP18H and WP17 remain later completion gates. Starting the audit did not authorise production. David approved the grouped preview and explicitly instructed merge and deploy at 13:23 GMT on 28 December; full exact-head qualification remains mandatory.
 
 
 ## Initial audit · 28 December 2026
@@ -69,4 +69,9 @@ Baseline `125307e5872c1e9ee70083d2d7461b5631477048` (#450) is deployed and verif
 
 ## Completed local audit results
 
-All 29 editions, all 621 chapter/page references, across the 17 published titles passed the separate Adventure sweep on the reader repair candidate. The ordinary entrance, story-table action, card/edition selection, page controls, finish and return were exercised using disposable scene fixtures. Completion persisted and the return scene was `VillageInteriorScene`, with no page errors or failed story responses. The title-menu sweep on the baseline independently passed the same 29/29 and 621/621 counts. In addition to the pagehide fallback, the final candidate flushes a changed reading position when the document becomes hidden, deduplicating a subsequent pagehide write on that departure. This is browser-simulated lifecycle evidence, not native tablet acceptance. Final exact-head hosted preview and protected CI remain separate gates; no deployment is authorised.
+All 29 editions, all 621 chapter/page references, across the 17 published titles passed the separate Adventure sweep on the reader repair candidate. The ordinary entrance, story-table action, card/edition selection, page controls, finish and return were exercised using disposable scene fixtures. Completion persisted and the return scene was `VillageInteriorScene`, with no page errors or failed story responses. The title-menu sweep on the baseline independently passed the same 29/29 and 621/621 counts. In addition to the pagehide fallback, the final candidate flushes a changed reading position when the document becomes hidden, deduplicating a subsequent pagehide write on that departure. This is browser-simulated lifecycle evidence, not native tablet acceptance. Exact head `d0a7916bf7abea87bb8f861c23ff6b241a6f8a00` hosted on both preview origins; normal title 390 × 844 touch and disposable Adventure entrance/return smoke passed. David accepted this preview and explicitly approved merge/deploy. Full protected CI and immutable deployment smoke remain pending; native tablet acceptance remains separate.
+
+
+## Release review · 28 December 2026
+
+Reviewed the cumulative reader, style and test diff against the integrated base. The existing overlay retains its original lifecycle and reader data model; heading deduplication preserves block IDs and published text, format-only thematic breaks, controls wrap without changing layout elsewhere, and semantic position flush is scoped to current reader/edition/chapter. New tests cover actual page controls, independent saves, interrupted reading and reflow without relaxing existing contracts. AGENTS.md reviewed and unchanged. No new book content or artwork was added, and no unapproved production override, schema or global state edit. Require the normal full static-six browser and compatibility gates and immutable startup smoke before merge. Record actual release evidence and root handoff in the next integration checkpoint. David separately requested lining up the next ten texts; keep that editorial plan distinct from WP07C and respect rights and existing-game completion gates.

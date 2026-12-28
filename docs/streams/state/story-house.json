@@ -8,5 +8,5 @@
   "prNumber": 452,
   "baseMainSha": "06640f013486ab1edb1cc45c6afff971403b4a4f",
   "updatedOn": "2026-12-28",
-  "note": "Existing 17-title audit and both route sweeps completed; final reader regressions 8/8. Rebased integration checkpoint #451; pending exact hosted preview and grouped acceptance in #452. Future expansion #329 and rights inquiry #326 remain deferred; native device and production release separate."
+  "note": "Owner accepted exact WP07C preview and expressly authorised merge/deploy at 13:23 GMT. All 29 editions/621 visits per route, local and hosted smoke passed; final protected CI and immutable smoke pending. Separate next-ten editorial planning requested; no new content ingestion authorised."
 }
