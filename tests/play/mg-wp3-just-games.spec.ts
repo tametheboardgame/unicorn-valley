@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
+  type BrowserDiagnosticSnapshot,
   clickNamedObject,
   getDiagnosticSnapshot,
   openDiagnostics,
@@ -272,8 +273,47 @@ test.describe('Coral touch replay', () => {
       await clickNamedObject(page, scene, name);
     }
     const press = async (name: string) => {
-      await waitForNamedObject(page, room, name);
-      await clickNamedObject(page, room, name);
+      // Read the visible interactive target and live canvas bounds together.
+      // The serial wait, snapshot and separate bounds requests consumed most
+      // of this test's budget on a slow CI renderer and could straddle a redraw.
+      const point = await page.evaluate(
+        ({ scene, control }) =>
+          new Promise<{ x: number; y: number }>((resolve) => {
+            function locate() {
+              const diagnostics = (
+                window as Window & {
+                  __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
+                }
+              ).__UNICORN_VALLEY_DIAGNOSTICS__;
+              const info = diagnostics?.snapshot();
+              const target = info?.scenes
+                .find((candidate) => candidate.key === scene)
+                ?.objects.find(
+                  (object) => object.name === control && object.visible && object.interactive,
+                );
+              const canvas = document.querySelector<HTMLCanvasElement>('#game-container canvas');
+              const bounds = canvas?.getBoundingClientRect();
+              if (
+                !info?.activeScenes.includes(scene) ||
+                !target ||
+                !bounds?.width ||
+                !bounds.height ||
+                info.width <= 0 ||
+                info.height <= 0
+              ) {
+                requestAnimationFrame(locate);
+                return;
+              }
+              resolve({
+                x: bounds.x + (target.x / info.width) * bounds.width,
+                y: bounds.y + (target.y / info.height) * bounds.height,
+              });
+            }
+            locate();
+          }),
+        { scene: room, control: name },
+      );
+      await page.mouse.click(point.x, point.y);
     };
     const read = async (name: string) =>
       (await getDiagnosticSnapshot(page)).scenes
