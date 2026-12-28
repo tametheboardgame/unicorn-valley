@@ -1,0 +1,39 @@
+{
+  "titleId": "the-missing-moonflower",
+  "coverScene": null,
+  "assets": [
+    {
+      "scene": "02-missing-bloom",
+      "localSourcePath": "art/moonflower-02-missing-bloom-v01.png",
+      "sourceName": "sh2-b01-moonflower-02-missing-bloom-v01.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2859468,
+      "sha256": "602566bb35b1e1bd5ed41ec84f5cb8b21552d0b03b33ddde639d143728b1e9bf",
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art review PASS. Actual image visual check: exact juvenile cream Rowan and recognisable moonflower full-disc/half/crescent rooted varieties; pot is squat terracotta with dark band, two curled leaves, pale closed bud. Good pot/field anchor.",
+      "stagingVerified": true,
+      "driveFileId": "1lnF4gVxx8nbQvNIinZLPmjEgKon0z8xR"
+    },
+    {
+      "scene": "06-streamside-clues",
+      "localSourcePath": "art/moonflower-06-streamside-clues-v02.png",
+      "sourceName": "sh2-b01-moonflower-06-streamside-clues-v02.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2904149,
+      "sha256": "7bde7cc468f0cda10d282fade52425c723c146eda495d8c64efc1fa5abfd86e0",
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art review PASS. Actual image visual check: same Rowan/Quill designs, green eyes and star, dry path with natural stream rocks, submerged fish. v02 repaired unwanted small red flank freckles into clean uniform cream.",
+      "stagingVerified": true,
+      "driveFileId": "1ujwqGkRNhg6ZKm8DLZT7Us5k3SOvBUAE"
+    }
+  ],
+  "cumulativeReview": "Partial selected art only; do not materialise or build complete title until all required scenes approved."
+}

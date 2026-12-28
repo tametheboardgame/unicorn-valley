@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Seven titles' 74 actual illustrations independently reviewed, verified in Drive and exact WIF Git blobs. Local 24-title candidate catalogue/build passed and prior 17 catalogue entries exactly unchanged; full seven-title reader-route audit underway. Remaining 33 scenes resume after ImageGen reset 19:02:49 GMT. No public deployment.",
+  "nextAction": "Seven titles' 74 exact WIF assets verified. 25 additional Secret Garden and Moonflower images independently reviewed and checksum-verified in Drive staging; 99/132 total staged. Seven-title local candidate catalogue/build passed; all 12 editions from phone title entrance completed/reloaded; Adventure sweep underway. Resume 33 unfinished images after ImageGen reset 19:02:49 GMT. No public or grouped preview release.",
   "titles": [
     {
       "order": 1,
@@ -821,6 +821,11 @@
           "at": "2026-12-28T15:33:00Z",
           "resetAt": "2026-12-28T19:02:49Z",
           "finding": "23 actual producer-reviewed selected PNGs saved; 10 remain. No paid/alternate generation; resume after reset. Local partial ledger and continuation prompts retained; independent review and Drive verification outstanding."
+        },
+        {
+          "type": "partial_art_staged_verified",
+          "path": "docs/story-house/batch-01/the-secret-garden/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "23 actual selected images independently reviewed and Drive stage readback checksum, parent and name verified. No WIF manifest generation until all scenes complete; resume unfinished scenes after quota reset, reuse existing Drive IDs."
         }
       ]
     },
@@ -856,6 +861,11 @@
           "at": "2026-12-28T15:33:00Z",
           "resetAt": "2026-12-28T19:02:49Z",
           "finding": "2 actual producer-reviewed selected PNGs saved; 10 remain. No paid/alternate generation; resume after reset. Local partial ledger and continuation prompts retained; independent review and Drive verification outstanding."
+        },
+        {
+          "type": "partial_art_staged_verified",
+          "path": "docs/story-house/batch-01/the-missing-moonflower/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "2 actual selected images independently reviewed and Drive stage readback checksum, parent and name verified. No WIF manifest generation until all scenes complete; resume unfinished scenes after quota reset, reuse existing Drive IDs."
         }
       ]
     },
