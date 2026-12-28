@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "All ten manuscripts and rights records ready, Benjamin Bunny actual WIF verified. Parallel independent art production underway on all remaining titles. Continue only verified image outputs; one hidden preview branch, no shared catalogue edits before release checkpoint.",
+  "nextAction": "All ten manuscripts and rights ready; four titles' 27 selected illustrations independently reviewed, Drive staged and exact Git WIF output verified. Remaining six in parallel art production. Keep one hidden draft branch; actual grouped review and protected CI required after release checkpoint.",
   "titles": [
     {
       "order": 1,
@@ -212,7 +212,7 @@
         6,
         9
       ],
-      "stage": "manuscript_ready",
+      "stage": "assets_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -229,6 +229,60 @@
           "type": "manuscript_and_scene_plan_ready",
           "path": "docs/story-house/batch-01/the-velveteen-rabbit/TITLE-DRAFT.json",
           "finding": "5 modern chapters/pages, 8 scene anchors. Modern 5 chapters, source-faithful toy-to-living-rabbit arc, age-aware illness. Exact Classic held until final scan typography collation; do not claim incomplete Classic. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/the-velveteen-rabbit/ART-LEDGER.json",
+          "finding": "8/8 actual selected originals independently reviewed; Drive readback exact names, SHA256 and existing approved parent. Confirmed local actual decoded WebP passed reviewed-source visual identity test."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "d5109c8a7907667c28d9389e95540895a0affb52",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52323903206",
+          "finding": "Existing Drive WIF materialisation actual run green, all final Git WebP blobs matched locally rendered/verified webp Git hash. Hidden unpublished title; aggregate catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-01-christmas.webp",
+              "sha": "0f49ffb0804a2d1131d2670da9065aa9bbc629ad",
+              "size": 395766
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-02-skin-horse.webp",
+              "sha": "a58871d7021aab637f801f3fe999b86d643cf0e4",
+              "size": 363224
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
+              "sha": "fc93990c2d7cdb0b3cf4def33f3b89aa214552e4",
+              "size": 489384
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-04-wild-rabbits.webp",
+              "sha": "f7be10a9799594e3e3824bdd5c55e133e6bac984",
+              "size": 513544
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-05-illness.webp",
+              "sha": "8a50db5957257d550df3ca2801c4a0453a7907c5",
+              "size": 458942
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-06-tear-flower.webp",
+              "sha": "46fd2d7644bc8bb50a2d936dc63f423fe29e8c89",
+              "size": 275418
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-07-first-hop.webp",
+              "sha": "9672a0b256222b8402b3013560a3ecdff63a371e",
+              "size": 378356
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-08-spring-return.webp",
+              "sha": "f9d227060c15f86254b14a6784a2f4d8eada277e",
+              "size": 504418
+            }
+          ]
         }
       ]
     },
@@ -251,7 +305,7 @@
         4,
         6
       ],
-      "stage": "manuscript_ready",
+      "stage": "assets_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -268,6 +322,50 @@
           "type": "manuscript_and_scene_plan_ready",
           "path": "docs/story-house/batch-01/little-red-riding-hood/TITLE-DRAFT.json",
           "finding": "4 modern chapters/pages, 6 scene anchors. Original modern adaptation retains both wolf episodes with safe pantry and nonfatal shallow trough; complete attributed Hunt Classic 4 pages/33 segments, four compatible modern illustrations only. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/little-red-riding-hood/ART-LEDGER.json",
+          "finding": "6/6 actual selected originals independently reviewed; Drive readback exact names, SHA256 and existing approved parent. Confirmed local actual decoded WebP passed reviewed-source visual identity test."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "d5109c8a7907667c28d9389e95540895a0affb52",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52323495563",
+          "finding": "Existing Drive WIF materialisation actual run green, all final Git WebP blobs matched locally rendered/verified webp Git hash. Hidden unpublished title; aggregate catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+              "sha": "8ab63ff20cf8ab389b0b5a2a5c454b79edc8bd7a",
+              "size": 556246
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-02-wood-path.webp",
+              "sha": "b74a3d9d8dc7873d71337974fccc03ec31de7a72",
+              "size": 574278
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-03-big-ears.webp",
+              "sha": "4fdcd2df07e0a822ac1396d6a1deca7afbc4334e",
+              "size": 585890
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-04-rescue.webp",
+              "sha": "993bd8a6be543e38f95e17a183611692b50915f8",
+              "size": 583688
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-05-second-wolf.webp",
+              "sha": "ed277b9082d489e8717c884452638f9830b3fd71",
+              "size": 542922
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-06-home-safe.webp",
+              "sha": "8ef2154a90c2eafaa0437e3362749ed30849b63b",
+              "size": 596206
+            }
+          ]
         }
       ]
     },
@@ -290,13 +388,57 @@
         4,
         6
       ],
-      "stage": "manuscript_ready",
+      "stage": "assets_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
           "type": "manuscript_and_scene_plan_ready",
           "path": "docs/story-house/batch-01/the-emperors-new-clothes/TITLE-DRAFT.json",
           "finding": "3 modern chapters, 6 planned images. Full Classic 8 reader pages, 16 complete Brækstad 1900 story paragraphs; modern child-friendly satire with modest parade attire. Root independent review of actual modern text complete. Art production underway."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/the-emperors-new-clothes/ART-LEDGER.json",
+          "finding": "6/6 actual selected originals independently reviewed; Drive readback exact names, SHA256 and existing approved parent. Confirmed local actual decoded WebP passed reviewed-source visual identity test."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "d5109c8a7907667c28d9389e95540895a0affb52",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52323495563",
+          "finding": "Existing Drive WIF materialisation actual run green, all final Git WebP blobs matched locally rendered/verified webp Git hash. Hidden unpublished title; aggregate catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+              "sha": "98162a74689ff96757d9de9011ef437254b42fe2",
+              "size": 457844
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-02-empty-looms.webp",
+              "sha": "a4e930c08cde8c341efdaf1234de04a0047a7b3b",
+              "size": 433664
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-03-courtiers-pretend.webp",
+              "sha": "fa510939980ed38bc3e437a9840d6dc20d8d297b",
+              "size": 418708
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-04-royal-visit.webp",
+              "sha": "8a0fc790a8678b8dba3fdb39892d73e976dc11d5",
+              "size": 448776
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-05-procession-canopy.webp",
+              "sha": "30fc2f6dfe6d799c08d88d20c6e5ebdcf606aa70",
+              "size": 490868
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-06-child-speaks.webp",
+              "sha": "d0560115f27529836253f8df7322cb0480d3e894",
+              "size": 487732
+            }
+          ]
         }
       ]
     },
