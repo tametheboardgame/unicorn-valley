@@ -187,6 +187,7 @@ export class StoryReaderOverlay {
   private closed = false;
   private progressTimer: number | null = null;
   private viewportAnchor: StoryReadingPosition | null = null;
+  private departureFlushed = false;
   private viewportWidth = globalThis.innerWidth;
   private viewportHeight = globalThis.innerHeight;
   private reflowAnchor: StoryReadingPosition | null = null;
@@ -221,6 +222,7 @@ export class StoryReaderOverlay {
     globalThis.addEventListener('keydown', this.onKeyDown, true);
     globalThis.addEventListener('resize', this.onViewportResize);
     globalThis.addEventListener('pagehide', this.onPageHide);
+    document.addEventListener('visibilitychange', this.onVisibilityChange);
     void this.showCatalogue();
   }
 
@@ -235,6 +237,7 @@ export class StoryReaderOverlay {
     globalThis.removeEventListener('keydown', this.onKeyDown, true);
     globalThis.removeEventListener('resize', this.onViewportResize);
     globalThis.removeEventListener('pagehide', this.onPageHide);
+    document.removeEventListener('visibilitychange', this.onVisibilityChange);
     this.clearPositionRestore();
     const activeElement = document.activeElement;
     if (activeElement instanceof HTMLElement && this.root?.contains(activeElement)) {
@@ -1347,8 +1350,18 @@ export class StoryReaderOverlay {
     if (anchor) this.queuePositionRestore(anchor);
   };
 
+  private readonly onVisibilityChange = (): void => {
+    if (document.visibilityState === 'hidden') this.onPageHide();
+    else this.departureFlushed = false;
+  };
+
   private readonly onPageHide = (): void => {
-    this.persistCurrentPosition();
+    // Mobile browsers may discard a background page without firing pagehide.
+    // Flush on hidden, retaining pagehide as the fallback without a second write.
+    if (!this.departureFlushed) {
+      this.departureFlushed = true;
+      this.persistCurrentPosition();
+    }
     this.clearProgressTimer();
   };
 

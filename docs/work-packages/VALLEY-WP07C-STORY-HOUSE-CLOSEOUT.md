@@ -1,7 +1,7 @@
 ---
 id: VALLEY-WP07C
 title: Story House close-out
-status: active
+status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP07B]
 parallel_safe: true
@@ -64,4 +64,9 @@ Baseline `125307e5872c1e9ee70083d2d7461b5631477048` (#450) is deployed and verif
 - Leading authored headings exactly matching the generated chapter heading were visibly duplicated. 87 matching published chapter references, no heading-only first blocks. Suppress only the duplicate leading heading in its existing block, preserving authored text, asset mapping, block IDs and real subheadings. The classic Alice typographic asterisk separators are rendered as thematic breaks rather than hollow/empty inline formatting. No manuscript or artwork content changed.
 - Narrow dual-edition reading toolbars clipped controls off the right edge; the fixed toolbar wraps complete labelled groups with slightly larger compact controls. At 390 × 844 all controls are accessible while the reading scroller retains space. Existing picture-book layout preserved.
 - Reproduced Alice Modern moving from `the-long-fall` to `a-rabbit-with-a-watch` when font size increased, and Classic moved from its fourth block to later/earlier content after resize or reopen. Preserve a semantic chapter/block/fraction through text-size, spacing, viewport/orientation reflow and instant bookmark restoration. Suppress layout-generated scroll updates while settling; flush visible reading position on pagehide. No new save schema or new preference; default and alternate editions remain separate. Paged picture book retains exact page progress and real touch/navigation.
-- Local representative corrected Modern and Classic position probes retained the original anchors across font/viewport changes and reopen. The added browser contracts cover narrow controls, duplicate heading, independent edition bookmarks, pagehide/reload and unchanged non-reading Adventure state. Latest targeted repeated browser qualification and full Adventure sweep remain in progress; record exact results before grouped preview acceptance. Full authoritative qualification is still mandatory after human acceptance.
+- Local representative corrected Modern and Classic position probes retained the original anchors across font/viewport changes and reopen. The added browser contracts cover narrow controls, duplicate heading, independent edition bookmarks, pagehide/reload and unchanged non-reading Adventure state. Repeated local reader contract qualification passed all six executions (two tests repeated three times) on the final lifecycle candidate, with the hidden-document flush contract exercised before pagehide. The isolated interior and illustration preferences tests passed 2/2 on that same build, including real movement after returning to the room. Full authoritative qualification is still mandatory after human acceptance.
+
+
+## Completed local audit results
+
+All 29 editions, all 621 chapter/page references, across the 17 published titles passed the separate Adventure sweep on the reader repair candidate. The ordinary entrance, story-table action, card/edition selection, page controls, finish and return were exercised using disposable scene fixtures. Completion persisted and the return scene was `VillageInteriorScene`, with no page errors or failed story responses. The title-menu sweep on the baseline independently passed the same 29/29 and 621/621 counts. In addition to the pagehide fallback, the final candidate flushes a changed reading position when the document becomes hidden, deduplicating a subsequent pagehide write on that departure. This is browser-simulated lifecycle evidence, not native tablet acceptance. Final exact-head hosted preview and protected CI remain separate gates; no deployment is authorised.

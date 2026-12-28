@@ -447,6 +447,30 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
     await expect(paper.locator('[data-story-block-id="the-long-fall"]')).toBeVisible();
     await scrollToBlock('the-long-fall');
     await expect.poll(() => savedBlock(story)).toBe('the-long-fall');
+    // A backgrounded Android tab may later be discarded without pagehide. Test
+    // the hidden lifecycle event before the normal 300 ms scroll timer can run.
+    await page.locator('.story-reader-scroller').evaluate((scroller) => {
+      const block = scroller.querySelector<HTMLElement>(
+        '[data-story-block-id="a-rabbit-with-a-watch"]',
+      )!;
+      const rect = block.getBoundingClientRect();
+      const top =
+        scroller.scrollTop +
+        rect.top -
+        scroller.getBoundingClientRect().top +
+        rect.height * 0.4 -
+        Math.min(scroller.clientHeight * 0.36, 240);
+      scroller.scrollTo({ top, behavior: 'instant' });
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    expect(await savedBlock(story)).toBe('a-rabbit-with-a-watch');
+    await page.evaluate(() => {
+      Reflect.deleteProperty(document, 'visibilityState');
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await scrollToBlock('the-long-fall');
+    await expect.poll(() => savedBlock(story)).toBe('the-long-fall');
     for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Make text larger' }).tap();
     await expect.poll(anchor).toBe('the-long-fall');
     await page.setViewportSize({ width: 1280, height: 800 });
