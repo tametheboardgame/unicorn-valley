@@ -114,7 +114,7 @@ describe('MiniGameCatalogue', () => {
     ]);
   });
 
-  it('exposes the regular races, rider trails and Grand Final under Rainbow Run Racing', () => {
+  it('exposes the Cup races, rider trails and Grand Final under Racing', () => {
     const racing = MINI_GAME_CATALOGUE.find(
       (definition) => definition.id === MINI_GAME_IDS.rainbowRunRacing,
     );
@@ -139,10 +139,11 @@ describe('MiniGameCatalogue', () => {
     }
   });
 
-  it("does not treat Nova's story tutorial as a separate racing catalogue variant", () => {
+  it("preserves Nova's story tutorial as Adventure only", () => {
     const racing = MINI_GAME_CATALOGUE.find(
       (definition) => definition.id === MINI_GAME_IDS.rainbowRunRacing,
     );
+    expect(racing?.title).toBe('Racing');
     expect(racing?.variants.map((variant) => variant.id)).not.toContain(
       'race-course:rainbow-run-nova-first-run',
     );

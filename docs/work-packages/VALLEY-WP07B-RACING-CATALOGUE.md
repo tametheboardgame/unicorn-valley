@@ -1,0 +1,34 @@
+---
+id: VALLEY-WP07B-RACING-CATALOGUE
+title: Just Games catalogue spacing and Adventure racing access
+status: active
+autonomy: amber
+depends_on: [VALLEY-WP07B]
+parallel_safe: true
+human_gate: Owner preview acceptance, then exact-head qualification and separately authorised production release.
+mini_game_platform_impact: changed - platform
+test_impact_stage: provisional
+test_impact_scope: Desktop pagination and details, compact scrolling/rotation and focus return, Cup grouping, Adventure-derived read-only eligibility, preview switch, shared launcher gate and sandbox race return.
+---
+
+# VALLEY-WP07B · Racing catalogue close-out
+
+Follow-up requested on 28 December, after the integrated mini-game and racing release. Keep the existing catalogue ID, race scenes, course IDs, Cup event order, Adventure unlocks and save format. Do not start Story House or alter racing mechanics.
+
+## Player-facing behaviour
+
+- The main Just Games card reads **Racing**. Open it to see the unlocked Cups; choose a Cup to browse its races and riding trails. Return to the Cup chooser without leaving Just Games. Grand Final is its own group.
+- Meadow's ordinary race practice unlocks when Nova has unlocked Sunrise Sprint (including returning records); Crystal after the existing Meadow qualification, Woods after the regional discovery and Beach after Skipper's route readiness. The Grand Final appears only with an actual completed Adventure final, even if it was fourth place, never merely because the Express invitation was issued.
+- Nova's First Run remains in Adventure only as previously agreed. The Meadow group has three replayable entries; Crystal, Woods and Beach each have four. The existing finale is a separate replayable entry. No new minigame or race variant is introduced.
+- With no save or no racing unlock, the Racing card explains how to open the Cups in Adventure. No hidden Play action or default race launch is provided. The shared launcher rechecks eligibility from a read-only save load; unlocking practice does not issue an Adventure quest, ticket, Shimmer or score.
+- The desktop card grid now leaves a dedicated gap above the bottom pagination; detail controls and status space no longer touch adjacent rows. The compact touch menu uses a shrinkable, independently scrolling content area under its fixed header, preserving the safe-area and global controls, and returns focus to the selected Cup or game.
+
+## Testing switch (default off)
+
+For local development, local production-build testing or branch/immutable previews on either verified Pages project, append `?diagnostics=1&allRaces=1` to the preview URL. This explicit page-local switch exposes every existing racing practice event without changing an Adventure save. Remove it to test normal unlocks. Neither production root accepts the switch, even when the query parameters are present. No persistent preference or game-facing cheat control is added.
+
+## Scope and evidence
+
+The canonical Cup definitions and progression helpers supply group membership and eligibility. Just Games and its shared launcher use the same resolver; no new registry or progression system. The build groups existing racing progression modules with their already-shared valley progression dependencies to preserve the fixed chunk budget; all actual race scenes remain deferred as before.
+
+Maintain the original sandbox race finish and restart coverage through the Cup navigation. Add unit coverage of absent/returning saves, actual Cup gates, qualified/ticketed versus completed fourth-place final, explicit preview host guard, catalogue integrity and direct launch rejection. Exercise the ordinary title-menu path, no-save locked catalogue, disposable-save unlocks, all groups in the test switch, Grand Final return, and rotating narrow/short layouts. Human visual acceptance and physical tablet replay remain separate. Record exact candidate and actual local/CI results on the PR; do not infer final approval from a draft preview.

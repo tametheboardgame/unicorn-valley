@@ -1,15 +1,22 @@
+import Phaser from 'phaser';
 import { WORLD } from '../../content/everhorn';
 import { crossingProgress } from '../../content/valleyCritters';
-import { getBrowserSaveService } from '../save/browserSaveService';
-import Phaser from 'phaser';
 import { GAME_WIDTH } from '../config/gameConstants';
-import { launchMiniGame } from '../minigames/MiniGameLauncher';
+import {
+  getJustGamesRaceGroups,
+  type JustGamesRaceCup,
+  type JustGamesRaceGroup,
+  justGamesRacePreviewEnabled,
+} from '../minigames/JustGamesRaceAccess';
 import {
   getJustGamesDefinitions,
+  MINI_GAME_IDS,
   type MiniGameDefinition,
   type MiniGameGroup,
   type MiniGameVariantDefinition,
 } from '../minigames/MiniGameCatalogue';
+import { launchMiniGame } from '../minigames/MiniGameLauncher';
+import { getBrowserSaveService } from '../save/browserSaveService';
 import { CompactGameCatalogue } from '../ui/CompactGameCatalogue';
 import { drawEnamel, ENAMEL_INK, ENAMEL_SOFT_INK } from '../ui/UiEnamel';
 import { createUiActionHitTarget } from '../ui/UiPrimitives';
@@ -29,7 +36,7 @@ const VARIANT_BUTTON_WIDTH = 207;
 const VARIANT_BUTTON_HEIGHT = 58;
 const VARIANT_COLUMN_GAP = 14;
 const VARIANT_ROW_GAP = 13;
-const VARIANT_GRID_Y = 377;
+const VARIANT_GRID_Y = 372;
 
 interface CatalogueCard {
   definition: MiniGameDefinition;
@@ -74,6 +81,9 @@ export class JustGamesScene extends Phaser.Scene {
   private selectedGameIndex = 0;
   private hoveredGameIndex: number | null = null;
   private selectedVariantIndex = 0;
+  private raceGroups: JustGamesRaceGroup[] = [];
+  private raceGroupId: JustGamesRaceCup | null = null;
+  private raceGroupIndex = 0;
   private variantPageIndex = 0;
   private catalogueLayer: Phaser.GameObjects.Container | null = null;
   private cards: CatalogueCard[] = [];
@@ -93,6 +103,9 @@ export class JustGamesScene extends Phaser.Scene {
   public create(): void {
     const previewGame = this.registry.get('arcadePreview');
     const loaded = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    this.raceGroups = getJustGamesRaceGroups(loaded.save, justGamesRacePreviewEnabled());
+    this.raceGroupId = null;
+    this.raceGroupIndex = 0;
     const unlocked = loaded.status === 'loaded' && crossingProgress(loaded.save).open;
     this.definitions = getJustGamesDefinitions().filter(
       (d) =>
@@ -115,6 +128,7 @@ export class JustGamesScene extends Phaser.Scene {
     this.compactCatalogue = new CompactGameCatalogue({
       game: (index) => this.selectGame(index),
       variant: (index) => this.selectVariant(index),
+      raceGroup: (id) => this.selectRaceGroup(id),
       play: () => void this.playSelectedGame(),
       home: () => this.returnToTitle(),
     });
@@ -227,7 +241,7 @@ export class JustGamesScene extends Phaser.Scene {
     games.forEach((definition, slot) => {
       const index = start + slot;
       const x = LIST_X + (slot % CARD_COLUMNS === 0 ? -128 : 128);
-      const y = 222 + Math.floor(slot / CARD_COLUMNS) * 108;
+      const y = 215 + Math.floor(slot / CARD_COLUMNS) * 104;
       const surface = this.add.graphics();
       const hitTarget = createUiActionHitTarget(
         this,
@@ -282,7 +296,7 @@ export class JustGamesScene extends Phaser.Scene {
         this.selectGame(((page + direction + pages) % pages) * GAME_PAGE_SIZE);
       this.createButton(
         LIST_X - 123,
-        619,
+        622,
         112,
         '‹ Previous',
         'just-games-catalogue-prev',
@@ -291,7 +305,7 @@ export class JustGamesScene extends Phaser.Scene {
       );
       this.createButton(
         LIST_X + 123,
-        619,
+        622,
         112,
         'Next ›',
         'just-games-catalogue-next',
@@ -300,7 +314,7 @@ export class JustGamesScene extends Phaser.Scene {
       );
       this.catalogueLayer.add(
         this.add
-          .text(LIST_X, 619, `${page + 1} / ${pages}`, {
+          .text(LIST_X, 622, `${page + 1} / ${pages}`, {
             color: ENAMEL_SOFT_INK,
             fontFamily: UI_FONT,
             fontSize: '16px',
@@ -315,6 +329,8 @@ export class JustGamesScene extends Phaser.Scene {
     const changesPage =
       Math.floor(index / GAME_PAGE_SIZE) !== Math.floor(this.selectedGameIndex / GAME_PAGE_SIZE);
     this.selectedGameIndex = index;
+    this.raceGroupId = null;
+    this.raceGroupIndex = 0;
     if (changesPage) this.renderCataloguePage();
     this.selectedVariantIndex = 0;
     this.variantPageIndex = 0;
@@ -350,6 +366,7 @@ export class JustGamesScene extends Phaser.Scene {
     this.detailLayer?.destroy(true);
     this.variantButtons = [];
     this.detailLayer = this.add.container(0, 0).setDepth(4);
+    this.statusText = null;
 
     const definition = this.currentDefinition();
     if (!definition) {
@@ -366,8 +383,9 @@ export class JustGamesScene extends Phaser.Scene {
         fontSize: '38px',
       })
       .setOrigin(0.5);
+    const raceGroup = this.currentRaceGroup();
     const title = this.add
-      .text(DETAIL_X, 216, definition.title, {
+      .text(DETAIL_X, 216, raceGroup?.title ?? definition.title, {
         color: ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '28px',
@@ -377,7 +395,7 @@ export class JustGamesScene extends Phaser.Scene {
       .setName('just-games-selected-title')
       .setOrigin(0.5);
     const description = this.add
-      .text(DETAIL_X, 264, definition.description, {
+      .text(DETAIL_X, 264, raceGroup ? 'Choose a race to practise.' : definition.description, {
         color: ENAMEL_SOFT_INK,
         fontFamily: UI_FONT,
         fontSize: '17px',
@@ -387,6 +405,26 @@ export class JustGamesScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
     this.detailLayer.add([icon, title, description]);
+
+    if (this.isRacing() && !raceGroup) {
+      this.renderRaceGroups();
+      this.refreshCompactCatalogue();
+      return;
+    }
+
+    if (raceGroup) {
+      this.createButton(
+        DETAIL_X - 185,
+        164,
+        140,
+        '← Cups',
+        'just-games-cups-back',
+        () => this.selectRaceGroup(null),
+        this.detailLayer,
+        !this.launching,
+        44,
+      );
+    }
 
     const variants = this.visibleVariants(definition);
     const pageCount = Math.max(1, Math.ceil(variants.length / VARIANT_PAGE_SIZE));
@@ -433,7 +471,7 @@ export class JustGamesScene extends Phaser.Scene {
       });
     }
 
-    const playY = 588;
+    const playY = 602;
     this.createButton(
       DETAIL_X,
       playY,
@@ -448,7 +486,7 @@ export class JustGamesScene extends Phaser.Scene {
     const hint = this.add
       .text(
         DETAIL_X,
-        635,
+        647,
         variants.length > 1
           ? '↑ ↓ choose game   •   ← → choose mode   •   Enter play'
           : '↑ ↓ choose game   •   Enter play',
@@ -465,7 +503,7 @@ export class JustGamesScene extends Phaser.Scene {
     this.detailLayer.add(hint);
 
     this.statusText = this.add
-      .text(DETAIL_X, 547, this.launching ? `Opening ${definition.title}…` : '', {
+      .text(DETAIL_X, 557, this.launching ? `Opening ${definition.title}…` : '', {
         color: '#ffe3a8',
         fontFamily: UI_FONT,
         fontSize: '14px',
@@ -476,6 +514,89 @@ export class JustGamesScene extends Phaser.Scene {
       .setOrigin(0.5);
     this.detailLayer.add(this.statusText);
     this.refreshCompactCatalogue();
+  }
+
+  private renderRaceGroups(): void {
+    const label = this.add
+      .text(DETAIL_X, 310, this.raceGroups.length ? 'Choose a Cup' : 'No Cups unlocked yet', {
+        color: ENAMEL_INK,
+        fontFamily: UI_FONT,
+        fontSize: '16px',
+        fontStyle: 'bold',
+        align: 'center',
+      })
+      .setOrigin(0.5);
+    this.detailLayer?.add(label);
+
+    if (this.raceGroups.length === 0) {
+      this.detailLayer?.add(
+        this.add
+          .text(
+            DETAIL_X,
+            428,
+            'Meet Nova in your Adventure to start racing.\nThe Grand Final appears after you finish it there.',
+            {
+              color: ENAMEL_SOFT_INK,
+              fontFamily: UI_FONT,
+              fontSize: '17px',
+              fontStyle: 'bold',
+              align: 'center',
+              wordWrap: { width: 448 },
+            },
+          )
+          .setOrigin(0.5),
+      );
+      return;
+    }
+
+    this.raceGroups.forEach(({ id, title }, index) => {
+      const x =
+        DETAIL_X + ((VARIANT_BUTTON_WIDTH + VARIANT_COLUMN_GAP) / 2) * (index % 2 === 0 ? -1 : 1);
+      const y = VARIANT_GRID_Y + Math.floor(index / 2) * (VARIANT_BUTTON_HEIGHT + VARIANT_ROW_GAP);
+      this.createButton(
+        x,
+        y,
+        VARIANT_BUTTON_WIDTH,
+        title,
+        `just-games-cup:${id}`,
+        () => this.selectRaceGroup(id),
+        this.detailLayer,
+        true,
+        VARIANT_BUTTON_HEIGHT,
+        index === this.raceGroupIndex,
+      );
+    });
+    this.detailLayer?.add(
+      this.add
+        .text(DETAIL_X, 647, '← → choose Cup   •   Enter open', {
+          color: ENAMEL_SOFT_INK,
+          fontFamily: UI_FONT,
+          fontSize: '13px',
+          fontStyle: 'bold',
+        })
+        .setOrigin(0.5),
+    );
+  }
+
+  private isRacing(): boolean {
+    return this.currentDefinition()?.id === MINI_GAME_IDS.rainbowRunRacing;
+  }
+
+  private currentRaceGroup(): JustGamesRaceGroup | undefined {
+    return this.isRacing() ? this.raceGroups.find(({ id }) => id === this.raceGroupId) : undefined;
+  }
+
+  private selectRaceGroup(id: JustGamesRaceCup | null): void {
+    if (this.launching || !this.isRacing()) return;
+    if (id !== null) {
+      const index = this.raceGroups.findIndex((group) => group.id === id);
+      if (index < 0) return;
+      this.raceGroupIndex = index;
+    }
+    this.raceGroupId = id;
+    this.selectedVariantIndex = 0;
+    this.variantPageIndex = 0;
+    this.renderDetails();
   }
 
   private createVariantButton(
@@ -591,17 +712,21 @@ export class JustGamesScene extends Phaser.Scene {
     onPress: () => void,
     parent: Phaser.GameObjects.Container | null = null,
     enabled = true,
+    height = 60,
+    highlighted = false,
   ): void {
     const surface = this.add.graphics();
     const primary = name === 'just-games-play';
-    drawEnamel(surface, x, y, width, 60, primary ? 'gold' : 'plum', 17);
-    const hitTarget = createUiActionHitTarget(this, x, y, width, 60, name);
+    drawEnamel(surface, x, y, width, height, primary ? 'gold' : 'plum', 17, highlighted);
+    const hitTarget = createUiActionHitTarget(this, x, y, width, height, name);
     const label = this.add
       .text(x, y, labelText, {
         color: primary ? '#35243c' : ENAMEL_INK,
         fontFamily: UI_FONT,
         fontSize: '17px',
         fontStyle: 'bold',
+        align: 'center',
+        wordWrap: { width: width - 14 },
       })
       .setOrigin(0.5);
     if (enabled) {
@@ -620,6 +745,9 @@ export class JustGamesScene extends Phaser.Scene {
   }
 
   private visibleVariants(definition: MiniGameDefinition | undefined): MiniGameVariantDefinition[] {
+    if (definition?.id === MINI_GAME_IDS.rainbowRunRacing) {
+      return this.currentRaceGroup()?.variants ?? [];
+    }
     return definition?.variants.filter((variant) => variant.justGamesVisible) ?? [];
   }
 
@@ -648,6 +776,13 @@ export class JustGamesScene extends Phaser.Scene {
   }
 
   private moveVariantSelection(direction: number): void {
+    if (this.isRacing() && !this.currentRaceGroup()) {
+      if (this.raceGroups.length < 2) return;
+      this.raceGroupIndex =
+        (this.raceGroupIndex + direction + this.raceGroups.length) % this.raceGroups.length;
+      this.renderDetails();
+      return;
+    }
     const variants = this.visibleVariants(this.currentDefinition());
     if (variants.length < 2) return;
     this.selectVariant((this.selectedVariantIndex + direction + variants.length) % variants.length);
@@ -655,6 +790,7 @@ export class JustGamesScene extends Phaser.Scene {
 
   private selectVariant(index: number): void {
     if (this.launching) return;
+    if (!this.visibleVariants(this.currentDefinition())[index]) return;
     this.selectedVariantIndex = index;
     const nextPage = Math.floor(index / VARIANT_PAGE_SIZE);
     if (nextPage !== this.variantPageIndex) {
@@ -675,13 +811,21 @@ export class JustGamesScene extends Phaser.Scene {
       game,
       variants,
       variant: variants[this.selectedVariantIndex],
+      raceGroups: this.isRacing() ? this.raceGroups : undefined,
+      raceGroup: this.currentRaceGroup(),
       status: this.statusText?.text ?? '',
       busy: this.launching,
     });
   }
 
   private playFromKeyboard(): void {
-    if (!document.activeElement?.closest('.compact-game-catalogue')) void this.playSelectedGame();
+    if (document.activeElement?.closest('.compact-game-catalogue')) return;
+    if (this.isRacing() && !this.currentRaceGroup()) {
+      const choice = this.raceGroups[this.raceGroupIndex];
+      if (choice) this.selectRaceGroup(choice.id);
+      return;
+    }
+    void this.playSelectedGame();
   }
 
   private async playSelectedGame(): Promise<void> {
@@ -690,6 +834,7 @@ export class JustGamesScene extends Phaser.Scene {
     if (!definition) return;
 
     const variant = this.visibleVariants(definition)[this.selectedVariantIndex];
+    if (this.isRacing() && !variant) return;
     this.launching = true;
     this.renderDetails();
 
@@ -712,10 +857,21 @@ export class JustGamesScene extends Phaser.Scene {
       }
     } catch {
       this.launching = false;
+      this.refreshRaceGroups();
       this.renderDetails();
       this.statusText?.setText('The game could not open just now. Try again.');
       this.refreshCompactCatalogue();
     }
+  }
+
+  private refreshRaceGroups(): void {
+    const read = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    this.raceGroups = getJustGamesRaceGroups(read.save, justGamesRacePreviewEnabled());
+    if (!this.raceGroups.some(({ id }) => id === this.raceGroupId)) {
+      this.raceGroupId = null;
+      if (this.isRacing()) this.selectedVariantIndex = 0;
+    }
+    this.raceGroupIndex = Math.min(this.raceGroupIndex, Math.max(0, this.raceGroups.length - 1));
   }
 
   private handlePause(): void {
@@ -730,11 +886,16 @@ export class JustGamesScene extends Phaser.Scene {
     this.launching = false;
     this.sys.setVisible(true);
     this.compactCatalogue?.setActive(true);
+    this.refreshRaceGroups();
     this.renderSelection();
   }
 
   private handleEscape(event: KeyboardEvent): void {
     if (event.timeStamp <= this.lastResumedAtMs || this.compactCatalogue?.goBack()) return;
+    if (this.currentRaceGroup()) {
+      this.selectRaceGroup(null);
+      return;
+    }
     this.returnToTitle();
   }
 
