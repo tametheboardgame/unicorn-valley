@@ -366,23 +366,56 @@ test('Coral pays only for four different observations on a fresh Adventure page'
   const room = 'CoralBeachcombingActivityScene';
   const balance = async () =>
     (await readSave(page)).inventory.itemQuantities['item:rainbow-run-sparkle'] ?? 0;
+  const huntCount = async () =>
+    (await getDiagnosticSnapshot(page)).scenes
+      .find((scene) => scene.key === room)
+      ?.objects.find((object) => object.name === 'coral-targets')?.text;
+  const waitForRenderedHunt = async () => {
+    await waitForNamedObject(page, room, 'coral-targets');
+    // The target zones are created by an asynchronous image decode. Their diagnostic
+    // names can appear before Phaser has rendered the next frame and registered input.
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+    await expect.poll(huntCount).toBe('0/4');
+  };
+  const findAndCheck = async (index: number, count: number) => {
+    await findPicture(page, index);
+    await expect.poll(huntCount).toBe(`${count}/4`);
+  };
   await startScene(page, room);
   await page.keyboard.press('Enter');
-  await waitForNamedObject(page, room, 'coral-targets');
+  await waitForRenderedHunt();
   for (const key of ['1', '2', '3', '4']) await page.keyboard.press(key);
   const objects = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === room)!.objects;
   expect(objects.find((o) => o.name === 'coral-targets')?.text).toContain('0/4');
   await clickNamedObject(page, room, objects.find((o) => o.name?.startsWith('coral-cell:'))!.name!);
-  for (const index of [1, 2, 2, 3]) await findPicture(page, index);
+  for (const [index, count] of [
+    [1, 1],
+    [2, 2],
+    [2, 2],
+    [3, 3],
+  ])
+    await findAndCheck(index, count);
   expect(await balance()).toBe(0);
   await findPicture(page, 4);
   await waitForNamedObject(page, room, 'coral-page-receipt');
   await page.keyboard.press('5');
   expect(await balance()).toBe(2);
   await clickNamedObject(page, room, 'coral-next-page');
-  await waitForNamedObject(page, room, 'coral-targets');
+  await waitForRenderedHunt();
   expect(await balance()).toBe(2);
-  for (const index of [2, 1, 4, 4, 3]) await findPicture(page, index);
+  for (const [index, count] of [
+    [2, 1],
+    [1, 2],
+    [4, 3],
+    [4, 3],
+  ])
+    await findAndCheck(index, count);
+  await findPicture(page, 3);
   await waitForNamedObject(page, room, 'coral-page-receipt');
   expect(await balance()).toBe(4);
   expect((await readSave(page)).activities.miniGameRecords['minigame:coral-beachcombing']).toBe(2);
