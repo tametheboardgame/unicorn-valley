@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "story-house",
-  "status": "active",
+  "status": "in_progress",
   "workPackage": "VALLEY-WP07C",
   "workPackagePath": "docs/work-packages/VALLEY-WP07C-STORY-HOUSE-CLOSEOUT.md",
   "branch": "agent/sh-wp07c-story-house-closeout",
   "prNumber": 452,
   "baseMainSha": "125307e5872c1e9ee70083d2d7461b5631477048",
   "updatedOn": "2026-12-28",
-  "note": "David authorised existing 17-title audit at 12:08 GMT; baseline title route 29 editions/621 chapters all complete. Reader layout and bookmark fixes in draft #452, Adventure sweep and final focused checks pending. #329 future expansion and rights inquiry #326 remain deferred and must not be merged or overwrite this active claim; native device and production acceptance separate."
+  "note": "David authorised existing 17-title audit at 12:08 GMT. Both entry routes passed 29 editions/621 chapter-page visits; final reader regressions passed 8/8. Hosted preview and grouped owner acceptance pending in #452. #329 future expansion and rights inquiry #326 remain deferred; native device and production acceptance separate."
 }
