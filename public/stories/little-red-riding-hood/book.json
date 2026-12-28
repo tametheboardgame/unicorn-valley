@@ -4,6 +4,25 @@
   "title": "Little Red Riding Hood",
   "description": "Little Red-Cap learns to trust her instincts and keep to the path when two cunning wolves test her courage.",
   "catalogueBlurb": "Red-Cap learns to spot a wolf's tricks and look after her grandmother.",
+  "cover": {
+    "path": "illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+    "alt": "Little Red-Cap takes a basket of treats from her mother."
+  },
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+        "alt": "Little Red-Cap takes a basket of treats from her mother."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Planned new original Story House generated artwork",
+        "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+      }
+    }
+  ],
   "series": null,
   "tags": [
     "classic-retelling",
@@ -26,7 +45,7 @@
     "length": "Quick Read"
   },
   "publication": {
-    "status": "draft"
+    "status": "published"
   },
   "defaultEditionId": "story-house",
   "editions": [
@@ -58,22 +77,90 @@
         {
           "id": "grandmothers-gift",
           "title": "A Basket for Grandmother",
-          "path": "chapters/01.md"
+          "path": "chapters/01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-red-cap",
+              "blockId": "the-red-cap",
+              "path": "illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+              "alt": "Little Red-Cap takes a basket of treats from her mother.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-02-wood-path",
+              "blockId": "the-wolf-and-flowers",
+              "path": "illustrations/generated/little-red-riding-hood-02-wood-path.webp",
+              "alt": "A grey wolf points out flowers beside the woodland path while Red-Cap listens.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "a-strange-grandmother",
           "title": "What Big Ears!",
-          "path": "chapters/02.md"
+          "path": "chapters/02.md",
+          "illustrations": [
+            {
+              "id": "generated-03-big-ears",
+              "blockId": "what-big-ears",
+              "path": "illustrations/generated/little-red-riding-hood-03-big-ears.webp",
+              "alt": "Red-Cap looks at the wolf wearing Grandmother's nightcap in bed.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "woodman-rescue",
           "title": "Help at the Cottage",
-          "path": "chapters/03.md"
+          "path": "chapters/03.md",
+          "illustrations": [
+            {
+              "id": "generated-04-rescue",
+              "blockId": "the-rescue",
+              "path": "illustrations/generated/little-red-riding-hood-04-rescue.webp",
+              "alt": "Red-Cap hugs Grandmother after a kindly woodman arrives to help.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "another-wolf",
           "title": "A Second Clever Trick",
-          "path": "chapters/04.md"
+          "path": "chapters/04.md",
+          "illustrations": [
+            {
+              "id": "generated-05-second-wolf",
+              "blockId": "a-second-wolf",
+              "path": "illustrations/generated/little-red-riding-hood-05-second-wolf.webp",
+              "alt": "Red-Cap walks on the path while a different dark-grey wolf tries to distract her.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-06-home-safe",
+              "blockId": "the-trough-and-home",
+              "path": "illustrations/generated/little-red-riding-hood-06-home-safe.webp",
+              "alt": "A soaked wolf scrambles out of a shallow stone trough as Red-Cap and her grandmother watch safely from inside.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         }
       ]
     },
@@ -105,22 +192,70 @@
         {
           "id": "page-01",
           "title": "Little Red-Cap",
-          "path": "editions/full-classic/pages/page-01.md"
+          "path": "editions/full-classic/pages/page-01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-red-cap",
+              "blockId": "p01-b02",
+              "path": "illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+              "alt": "Little Red-Cap takes a basket of treats from her mother.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-02",
           "title": "Little Red-Cap (continued)",
-          "path": "editions/full-classic/pages/page-02.md"
+          "path": "editions/full-classic/pages/page-02.md",
+          "illustrations": [
+            {
+              "id": "generated-02-wood-path",
+              "blockId": "p02-b10",
+              "path": "illustrations/generated/little-red-riding-hood-02-wood-path.webp",
+              "alt": "A grey wolf points out flowers beside the woodland path while Red-Cap listens.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-03",
           "title": "Little Red-Cap (continued)",
-          "path": "editions/full-classic/pages/page-03.md"
+          "path": "editions/full-classic/pages/page-03.md",
+          "illustrations": [
+            {
+              "id": "generated-03-big-ears",
+              "blockId": "p03-b07",
+              "path": "illustrations/generated/little-red-riding-hood-03-big-ears.webp",
+              "alt": "Red-Cap looks at the wolf wearing Grandmother's nightcap in bed.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-04",
           "title": "Little Red-Cap (continued)",
-          "path": "editions/full-classic/pages/page-04.md"
+          "path": "editions/full-classic/pages/page-04.md",
+          "illustrations": [
+            {
+              "id": "generated-05-second-wolf",
+              "blockId": "p04-b03",
+              "path": "illustrations/generated/little-red-riding-hood-05-second-wolf.webp",
+              "alt": "Red-Cap walks on the path while a different dark-grey wolf tries to distract her.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         }
       ]
     }

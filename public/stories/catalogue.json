@@ -133,6 +133,118 @@
       ]
     },
     {
+      "id": "goldilocks-and-the-three-bears",
+      "title": "Goldilocks and the Three Bears",
+      "description": "A little girl visits an empty woodland cottage, with three chairs, three bowls and three beds. Can she make things right when the bears return?",
+      "catalogueBlurb": "Goldilocks finds a cottage full of surprises, and three bears come home.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-05-reunion.webp",
+      "coverAlt": "Goldilocks offers her flowers to Baby Bear as the three bears listen.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-05-reunion.webp",
+          "coverAlt": "Goldilocks offers her flowers to Baby Bear as the three bears listen."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "bears",
+        "woodland",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1918
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/goldilocks-and-the-three-bears/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        }
+      ]
+    },
+    {
+      "id": "little-red-riding-hood",
+      "title": "Little Red Riding Hood",
+      "description": "Little Red-Cap learns to trust her instincts and keep to the path when two cunning wolves test her courage.",
+      "catalogueBlurb": "Red-Cap learns to spot a wolf's tricks and look after her grandmother.",
+      "author": "Brothers Grimm, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+      "coverAlt": "Little Red-Cap takes a basket of treats from her mother.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+          "coverAlt": "Little Red-Cap takes a basket of treats from her mother."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "woodland",
+        "courage",
+        "family",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1884
+      },
+      "chapterCount": 4,
+      "manifestPath": "/stories/little-red-riding-hood/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "snow-white-and-rose-red",
       "title": "Snow-White and Rose-Red",
       "description": "Two sisters who share everything welcome a gentle bear into their winter home, then discover that their new friend is hiding a magical secret.",
@@ -317,6 +429,65 @@
       ]
     },
     {
+      "id": "the-emperors-new-clothes",
+      "title": "The Emperor's New Clothes",
+      "description": "Two cunning strangers convince a clothes-loving emperor that their imaginary cloth is magical, until a little child tells the truth.",
+      "catalogueBlurb": "An emperor’s imaginary new suit is no match for one honest little voice.",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+      "coverAlt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+          "coverAlt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "truth",
+        "courage",
+        "humour",
+        "fairy-tale",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1837
+      },
+      "chapterCount": 3,
+      "manifestPath": "/stories/the-emperors-new-clothes/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-hare-and-the-tortoise",
       "title": "The Hare and the Tortoise",
       "description": "A speedy hare is certain he cannot lose, until a quiet tortoise shows what steady determination can do.",
@@ -492,6 +663,63 @@
       ]
     },
     {
+      "id": "the-missing-moonflower",
+      "title": "The Missing Moonflower",
+      "description": "Rowan thinks a moonflower has lost its moon, but a patient search with Quill helps a little flower find the daylight and care it needs.",
+      "catalogueBlurb": "Rowan and Quill wonder why one little moonflower will not open.",
+      "author": "Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-missing-moonflower/illustrations/generated/the-missing-moonflower-11-quiet-glow.webp",
+      "coverAlt": "Rowan and Quill watch the little moonflower finally open its frosty petals around a golden centre.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-missing-moonflower/illustrations/generated/the-missing-moonflower-11-quiet-glow.webp",
+          "coverAlt": "Rowan and Quill watch the little moonflower finally open its frosty petals around a golden centre."
+        }
+      ],
+      "series": {
+        "id": "quills-valley-tales",
+        "title": "Quill's Valley Tales",
+        "order": 2
+      },
+      "tags": [
+        "valley-tale",
+        "moonflowers",
+        "glade",
+        "friendship",
+        "curiosity"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Adventure"
+        ],
+        "audiences": [
+          "Independent Reader",
+          "Read Together"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 2026
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-missing-moonflower/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        }
+      ]
+    },
+    {
       "id": "the-princess-and-the-goblin",
       "title": "The Princess and the Goblin",
       "description": "Princess Irene discovers a mysterious great-great-grandmother in a hidden tower while the miner boy Curdie uncovers a goblin plot beneath the mountain.",
@@ -620,6 +848,242 @@
         {
           "id": "full-classic",
           "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
+      "id": "the-rainbow-meadow-mystery",
+      "title": "The Rainbow Meadow Mystery",
+      "description": "A young unicorn hears three puzzling notes in Rainbow Meadow. With Quill and Breeze, Rowan follows the wind, watches the pond and discovers that the loveliest mysteries sometimes have ordinary answers.",
+      "catalogueBlurb": "Rowan follows three mysterious notes across Rainbow Meadow with his friends.",
+      "author": "Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-rainbow-meadow-mystery/illustrations/generated/the-rainbow-meadow-mystery-02-a-sound-and-a-flash.webp",
+      "coverAlt": "Rowan listens intently while Quill looks towards the windmill and a bright patch on the pond.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-rainbow-meadow-mystery/illustrations/generated/the-rainbow-meadow-mystery-02-a-sound-and-a-flash.webp",
+          "coverAlt": "Rowan listens intently while Quill looks towards the windmill and a bright patch on the pond."
+        }
+      ],
+      "series": {
+        "id": "quills-valley-tales",
+        "title": "Quill's Valley Tales",
+        "order": 3
+      },
+      "tags": [
+        "valley-tale",
+        "rainbow-meadow",
+        "mystery",
+        "friendship",
+        "nature",
+        "wind",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Mystery",
+          "Fantasy",
+          "Adventure"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 2026
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-rainbow-meadow-mystery/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        }
+      ]
+    },
+    {
+      "id": "the-secret-garden",
+      "title": "The Secret Garden",
+      "description": "Mary Lennox finds a forgotten garden at Misselthwaite Manor, and learns with Dickon and Colin how to grow plants, make friends and find a place to belong.",
+      "catalogueBlurb": "Mary finds a hidden garden and shares its secrets with two new friends.",
+      "author": "Frances Hodgson Burnett, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-secret-garden/illustrations/generated/the-secret-garden-10-unlock-door.webp",
+      "coverAlt": "Mary parts the ivy and turns an iron key in the green garden door.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-secret-garden/illustrations/generated/the-secret-garden-10-unlock-door.webp",
+          "coverAlt": "Mary parts the ivy and turns an iron key in the green garden door."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "garden",
+        "friendship",
+        "nature",
+        "family",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1911
+      },
+      "chapterCount": 11,
+      "manifestPath": "/stories/the-secret-garden/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-snow-queen",
+      "title": "The Snow Queen",
+      "description": "When a magic mirror steals her friend Kay’s kindness, Gerda travels through enchanted gardens, forests and snowy kingdoms to bring him home.",
+      "catalogueBlurb": "Gerda journeys through enchanted lands to warm her friend’s frozen heart.",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-snow-queen/illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
+      "coverAlt": "Kay and Gerda share a picture book by the roses between their two rooftop windows.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-snow-queen/illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
+          "coverAlt": "Kay and Gerda share a picture book by the roses between their two rooftop windows."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "friendship",
+        "courage",
+        "winter",
+        "fairy-tale",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1844
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/the-snow-queen/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-tale-of-benjamin-bunny",
+      "title": "The Tale of Benjamin Bunny",
+      "description": "Benjamin Bunny helps his cousin Peter fetch his lost clothes, but a cat and a basket turn their visit into an unexpected adventure.",
+      "catalogueBlurb": "Peter and Benjamin return to Mr McGregor’s garden to find Peter’s clothes.",
+      "author": "Beatrix Potter, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+      "coverAlt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+          "coverAlt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "rabbit",
+        "garden",
+        "friendship",
+        "adventure",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1904
+      },
+      "chapterCount": 4,
+      "manifestPath": "/stories/the-tale-of-benjamin-bunny/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
         }
       ]
     },
@@ -947,6 +1411,117 @@
         {
           "id": "full-classic",
           "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
+      "id": "the-velveteen-rabbit",
+      "title": "The Velveteen Rabbit",
+      "description": "A shy little toy discovers the magic of being loved, and learns that becoming real can happen in more than one way.",
+      "catalogueBlurb": "A well-loved toy rabbit discovers what it means to be real.",
+      "author": "Margery Williams, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
+      "coverAlt": "The Boy takes his beloved toy rabbit for a ride in a garden wheelbarrow.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
+          "coverAlt": "The Boy takes his beloved toy rabbit for a ride in a garden wheelbarrow."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "rabbits",
+        "friendship",
+        "magic",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1922
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-velveteen-rabbit/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        }
+      ]
+    },
+    {
+      "id": "the-wind-in-the-willows",
+      "title": "The Wind in the Willows",
+      "description": "Mole discovers a new home by the river with his friend Rat. Alongside wise Badger and wildly impulsive Toad, they explore the joys of friendship, the dangers of boasting and the comfort of coming home. A gentle illustrated retelling of Kenneth Grahame’s classic British countryside adventure.",
+      "catalogueBlurb": "A river, four friends and one very impulsive Toad.",
+      "author": "Kenneth Grahame, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
+      "coverAlt": "Mole and Water Rat smile in a blue and white wooden boat between willow trees, with a picnic basket aboard.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
+          "coverAlt": "Mole and Water Rat smile in a blue and white wooden boat between willow trees, with a picnic basket aboard."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "friendship",
+        "animals",
+        "river",
+        "home",
+        "adventure",
+        "kindness"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1908
+      },
+      "chapterCount": 12,
+      "manifestPath": "/stories/the-wind-in-the-willows/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
         }
       ]
     },

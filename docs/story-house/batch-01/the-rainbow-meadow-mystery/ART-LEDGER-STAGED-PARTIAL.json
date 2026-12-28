@@ -1,0 +1,37 @@
+{
+  "titleId": "the-rainbow-meadow-mystery",
+  "coverScene": null,
+  "assets": [
+    {
+      "scene": "01-windmill-distance",
+      "sourceName": "sh2-b01-the-rainbow-meadow-mystery-01-windmill-distance-v1.png",
+      "localSourcePath": "art/01-windmill-distance-v1.png",
+      "sha256": "c32e758439f71c8fca09709ce2297e0a7acc262cb080dac216457d1b65aeb5ef",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Rowan and Quill on dry path, small cream windmill, bell, pond and wicker picnic bag, no UI.",
+      "driveFileId": "1y3N_GuySu1pwLM4_TlaetBAHWUjDVeWY",
+      "stagingVerified": true
+    },
+    {
+      "scene": "07-breeze-answers",
+      "sourceName": "sh2-b01-the-rainbow-meadow-mystery-07-breeze-answers-v1.png",
+      "localSourcePath": "art/07-breeze-answers-v1.png",
+      "sha256": "c38fae6e69271e61cd8a41113d7b60595658eb9b77ed7576b998490c7cc4f529",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Distinct three-character anchor; Breeze ice-aqua mane, scarf, star tip; Quill dark mane; Rowan juvenile; ribbon fence and mill.",
+      "driveFileId": "1qmEMrapFH9F1mAfofYLEO3geIOZ2jaxi",
+      "stagingVerified": true
+    }
+  ],
+  "cumulativeReview": "2 actual selected source PNGs reviewed by independent integration owner, verified Drive checksum/name/folder; remaining scenes not yet staged, final title-level continuity/cover check pending."
+}

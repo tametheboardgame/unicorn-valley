@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "goldilocks-and-the-three-bears",
+  "title": "Goldilocks and the Three Bears",
+  "author": "Katharine Pyle",
+  "modernByline": "Traditional tale, retold by Quill",
+  "description": "A little girl visits an empty woodland cottage, with three chairs, three bowls and three beds. Can she make things right when the bears return?",
+  "catalogueBlurb": "Goldilocks finds a cottage full of surprises, and three bears come home.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "bears",
+    "woodland",
+    "kindness",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "paged-picture-book",
+    "chapters": [
+      {
+        "id": "the-little-house",
+        "title": "A Knock at the Door",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "three-chairs",
+        "title": "Three Chairs",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "three-bowls",
+        "title": "Three Bowls",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "three-beds",
+        "title": "Three Beds",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "making-it-right",
+        "title": "Making It Right",
+        "path": "chapters/05.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-cottage",
+      "chapterId": "the-little-house",
+      "blockId": "the-cottage",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Goldilocks knocks on the blue door of a little woodland cottage."
+    },
+    {
+      "scene": "02-chairs",
+      "chapterId": "three-chairs",
+      "blockId": "the-chairs",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Goldilocks sits on the rug beside the broken little rocking chair."
+    },
+    {
+      "scene": "03-porridge",
+      "chapterId": "three-bowls",
+      "blockId": "the-porridge",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Goldilocks tastes porridge from the smallest bowl with its silver spoon."
+    },
+    {
+      "scene": "04-beds",
+      "chapterId": "three-beds",
+      "blockId": "the-beds",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Goldilocks sleeps in the smallest bed, with two larger beds beside her."
+    },
+    {
+      "scene": "05-reunion",
+      "chapterId": "making-it-right",
+      "blockId": "the-bears-return",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Goldilocks offers her flowers to Baby Bear as the three bears listen.",
+      "preferredCover": true
+    }
+  ],
+  "note": "Authoring handoff only. Reader art pending generation/review; no live catalogue, stream or release changes."
+}

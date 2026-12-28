@@ -1,0 +1,45 @@
+{
+  "titleId": "the-secret-garden",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Frances Hodgson Burnett",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling of Frances Hodgson Burnett's public-domain 1911 novel",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/113",
+      "notes": "Original new wording, maintaining core narrative while removing racial and class stereotypes and adapting historical health and disability beliefs. Burnett died 1924; UK and US underlying rights established in source record."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Planned new Story House artwork; not yet generated",
+      "notes": "Thirty-three planned original illustrations. Actual art generation, provenance and visual review pending; no historical or later publisher artwork used or copied."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1911,
+    "curatorNotes": "New eleven-chapter retelling. Friendship, grief, gardening, agency and belonging replace historical stereotypes and the notion that health or mobility determines worth. Gardens and optimism are not cures."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Frances Hodgson Burnett, The Secret Garden, Project Gutenberg #113, complete 27-chapter narrative, corroborated against validated 1911 Frederick A. Stokes edition",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/113",
+      "notes": "All 27 original narrative chapters and 2,130 source paragraphs preserved, paginated into 154 reading pages; historical wording retained. Exact Gutenberg transcription, not claimed identical to the 1911 first printing. UK and US underlying rights only. No Gutenberg wrapper, later publisher introduction, or artwork."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Matching new Story House scene artwork planned for reuse",
+      "notes": "Reuse only scene anchors with verified Classic story alignment; no modern disability-sensitive changed scene substituted for a differing historical passage. No historic artwork copied; actual generation and review pending."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete-text arrangement of the attributed Gutenberg transcription"
+    },
+    "originalPublicationYear": 1911,
+    "curatorNotes": "This complete 1911-era text includes outdated language and stereotypes about empire, class, race, illness and disability. These reflect its era, not Story House values. No one’s worth depends on their health or mobility; nature and friendship do not cure every condition. Historical wording is preserved. The modern retelling is the child-friendly default."
+  }
+}

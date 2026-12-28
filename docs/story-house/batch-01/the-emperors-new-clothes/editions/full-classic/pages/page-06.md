@@ -1,0 +1,5 @@
+<!-- block:p06-b01 -->
+The whole night before the day when the procession was to take place the vagabonds were sitting up working, and had more than sixteen candles lighted. The people could see they were busy getting the emperor's new clothes ready. They pretended to be taking the cloth off the looms. They were cutting in the air with large scissors; and were sewing with needles without any thread, and said at last: "See, there are the clothes ready."
+
+<!-- block:p06-b02 -->
+The Emperor, with his most distinguished courtiers, came himself to their place, and the vagabonds would lift one arm as if they were holding something, and said, "See, here are the trousers; here is the coat; here is the cloak," and so on. "It is as light as a cobweb," they said; "one would think one had nothing on at all; but that's just the beauty of it." "Yes," said all the courtiers; but they could not see anything, because there was nothing. "Will your imperial majesty please to take off your clothes?" said the vagabonds; "and we will put the new clothes on your majesty here in front of the large looking-glass."

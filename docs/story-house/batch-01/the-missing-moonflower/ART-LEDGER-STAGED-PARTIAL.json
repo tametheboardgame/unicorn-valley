@@ -1,0 +1,99 @@
+{
+  "titleId": "the-missing-moonflower",
+  "coverScene": null,
+  "assets": [
+    {
+      "scene": "01-moonflower-at-dusk",
+      "sourceName": "sh2-b01-moonflower-01-moonflower-at-dusk-v01.png",
+      "localSourcePath": "art/moonflower-01-moonflower-at-dusk-v01.png",
+      "sha256": "ef3e725fc1f19b0de2820b2b6f5567d735f698e00e3755a2abd4ba3e0f33a63c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Uniform cream/auburn Rowan, continuous winding field path and rooted full/half/crescent flowers; tiny potted bud.",
+      "driveFileId": "1S4lfz3nbpfIT201eEZLxF--mpXktg_3A",
+      "stagingVerified": true
+    },
+    {
+      "scene": "02-missing-bloom",
+      "localSourcePath": "art/moonflower-02-missing-bloom-v01.png",
+      "sourceName": "sh2-b01-moonflower-02-missing-bloom-v01.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2859468,
+      "sha256": "602566bb35b1e1bd5ed41ec84f5cb8b21552d0b03b33ddde639d143728b1e9bf",
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art review PASS. Actual image visual check: exact juvenile cream Rowan and recognisable moonflower full-disc/half/crescent rooted varieties; pot is squat terracotta with dark band, two curled leaves, pale closed bud. Good pot/field anchor.",
+      "stagingVerified": true,
+      "driveFileId": "1lnF4gVxx8nbQvNIinZLPmjEgKon0z8xR"
+    },
+    {
+      "scene": "03-unsuccessful-search",
+      "sourceName": "sh2-b01-moonflower-03-unsuccessful-search-v01.png",
+      "localSourcePath": "art/moonflower-03-unsuccessful-search-v01.png",
+      "sha256": "1c3bfedb6f1aabd308e748e2db6eaea15474529383afb3b3938e8404dd9d0c5d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Snail, stone, empty nutshell on grass, consistent Rowan and dusk field, no magic item or markings.",
+      "driveFileId": "10XGJnKvqGktIUTfpqNJye31-reQRMOqC",
+      "stagingVerified": true
+    },
+    {
+      "scene": "04-question-for-quill",
+      "sourceName": "sh2-b01-moonflower-04-question-for-quill-v01.png",
+      "localSourcePath": "art/moonflower-04-question-for-quill-v01.png",
+      "sha256": "ef9fadeac904cfbcf98dd1521e9304c900ec7d00fd2fbf227891a7b050a20b5f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Rowan and larger Quill in warm library, consistent colours and distinct faces, an ordinary open moon-decorated book.",
+      "driveFileId": "1XDc0zxTfa00em8vBRDUfEe5CNMOFtpoh",
+      "stagingVerified": true
+    },
+    {
+      "scene": "05-a-better-question",
+      "sourceName": "sh2-b01-moonflower-05-a-better-question-v01.png",
+      "localSourcePath": "art/moonflower-05-a-better-question-v01.png",
+      "sha256": "f4250de826bc008245b430aa6f2a871041a1d88267252d092a8962917e5f69c2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Clear botanical sprout and roots illustration in library, both recognisable characters, no typography.",
+      "driveFileId": "1wPDcVTk9Ad808SA5tYvCjcyYktbXqFZk",
+      "stagingVerified": true
+    },
+    {
+      "scene": "06-streamside-clues",
+      "localSourcePath": "art/moonflower-06-streamside-clues-v02.png",
+      "sourceName": "sh2-b01-moonflower-06-streamside-clues-v02.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2904149,
+      "sha256": "7bde7cc468f0cda10d282fade52425c723c146eda495d8c64efc1fa5abfd86e0",
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art review PASS. Actual image visual check: same Rowan/Quill designs, green eyes and star, dry path with natural stream rocks, submerged fish. v02 repaired unwanted small red flank freckles into clean uniform cream.",
+      "stagingVerified": true,
+      "driveFileId": "1ujwqGkRNhg6ZKm8DLZT7Us5k3SOvBUAE"
+    }
+  ],
+  "cumulativeReview": "6 actual selected source PNGs reviewed by independent integration owner, verified Drive checksum/name/folder; remaining scenes not yet staged, final title-level continuity/cover check pending."
+}

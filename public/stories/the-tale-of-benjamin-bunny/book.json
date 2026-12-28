@@ -4,6 +4,25 @@
   "title": "The Tale of Benjamin Bunny",
   "description": "Benjamin Bunny helps his cousin Peter fetch his lost clothes, but a cat and a basket turn their visit into an unexpected adventure.",
   "catalogueBlurb": "Peter and Benjamin return to Mr McGregor’s garden to find Peter’s clothes.",
+  "cover": {
+    "path": "illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+    "alt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat."
+  },
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+        "alt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Scene-level source and independent visual review in SH2-B01 art ledger; no historic or contemporary publisher artwork copied."
+      }
+    }
+  ],
   "series": null,
   "tags": [
     "classic-retelling",
@@ -27,7 +46,7 @@
     "length": "Quick Read"
   },
   "publication": {
-    "status": "draft"
+    "status": "published"
   },
   "defaultEditionId": "story-house",
   "editions": [
@@ -59,22 +78,100 @@
         {
           "id": "benjamin-finds-peter",
           "title": "A Whisper in the Wood",
-          "path": "chapters/01.md"
+          "path": "chapters/01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-cousins",
+              "blockId": "benjamin-and-peter",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-01-cousins.webp",
+              "alt": "Benjamin Bunny meets Peter, who has lost his jacket and shoes, beside the fir-tree burrow.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-02-garden-view",
+              "blockId": "garden-from-outside",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-02-garden-view.webp",
+              "alt": "The cousins spot Peter's clothes on a scarecrow from the wall above the garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "back-to-the-garden",
           "title": "Back in Mr McGregor's Garden",
-          "path": "chapters/02.md"
+          "path": "chapters/02.md",
+          "illustrations": [
+            {
+              "id": "generated-03-scarecrow",
+              "blockId": "scarecrow-clothes",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+              "alt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-04-onion-path",
+              "blockId": "vegetable-paths",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-04-onion-path.webp",
+              "alt": "Peter and Benjamin carry onions through the garden while little mice watch from the wall.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "the-cat-and-the-basket",
           "title": "A Basket and a Cat",
-          "path": "chapters/03.md"
+          "path": "chapters/03.md",
+          "illustrations": [
+            {
+              "id": "generated-05-cat-basket",
+              "blockId": "cat-on-basket",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-05-cat-basket.webp",
+              "alt": "The garden cat sits on a wicker basket, trapping the two rabbits underneath.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-06-rescue",
+              "blockId": "old-benjamin-rescue",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-06-rescue.webp",
+              "alt": "Benjamin's father lifts the basket and frees the cousins after the cat leaves.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "home-again",
           "title": "Home Again",
-          "path": "chapters/04.md"
+          "path": "chapters/04.md",
+          "illustrations": [
+            {
+              "id": "generated-07-home",
+              "blockId": "safe-at-the-burrow",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-07-home.webp",
+              "alt": "Mrs Rabbit welcomes Peter and Benjamin home and hangs the onions beside dried herbs.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         }
       ]
     },
@@ -111,27 +208,87 @@
         {
           "id": "page-02",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-02.md"
+          "path": "editions/full-classic/pages/page-02.md",
+          "illustrations": [
+            {
+              "id": "generated-01-cousins",
+              "blockId": "p02-b04",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-01-cousins.webp",
+              "alt": "Benjamin Bunny meets Peter, who has lost his jacket and shoes, beside the fir-tree burrow.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-03",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-03.md"
+          "path": "editions/full-classic/pages/page-03.md",
+          "illustrations": [
+            {
+              "id": "generated-02-garden-view",
+              "blockId": "p03-b04",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-02-garden-view.webp",
+              "alt": "The cousins spot Peter's clothes on a scarecrow from the wall above the garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-04",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-04.md"
+          "path": "editions/full-classic/pages/page-04.md",
+          "illustrations": [
+            {
+              "id": "generated-03-scarecrow",
+              "blockId": "p04-b07",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+              "alt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-05",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-05.md"
+          "path": "editions/full-classic/pages/page-05.md",
+          "illustrations": [
+            {
+              "id": "generated-04-onion-path",
+              "blockId": "p05-b07",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-04-onion-path.webp",
+              "alt": "Peter and Benjamin carry onions through the garden while little mice watch from the wall.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-06",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-06.md"
+          "path": "editions/full-classic/pages/page-06.md",
+          "illustrations": [
+            {
+              "id": "generated-05-cat-basket",
+              "blockId": "p06-b07",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-05-cat-basket.webp",
+              "alt": "The garden cat sits on a wicker basket, trapping the two rabbits underneath.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-07",
@@ -151,7 +308,19 @@
         {
           "id": "page-10",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-10.md"
+          "path": "editions/full-classic/pages/page-10.md",
+          "illustrations": [
+            {
+              "id": "generated-07-home",
+              "blockId": "p10-b04",
+              "path": "illustrations/generated/the-tale-of-benjamin-bunny-07-home.webp",
+              "alt": "Mrs Rabbit welcomes Peter and Benjamin home and hangs the onions beside dried herbs.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         }
       ]
     }

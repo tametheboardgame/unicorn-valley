@@ -4,6 +4,25 @@
   "title": "The Velveteen Rabbit",
   "description": "A shy little toy discovers the magic of being loved, and learns that becoming real can happen in more than one way.",
   "catalogueBlurb": "A well-loved toy rabbit discovers what it means to be real.",
+  "cover": {
+    "path": "illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
+    "alt": "The Boy takes his beloved toy rabbit for a ride in a garden wheelbarrow."
+  },
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
+        "alt": "The Boy takes his beloved toy rabbit for a ride in a garden wheelbarrow."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Planned new original Story House generated artwork",
+        "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+      }
+    }
+  ],
   "series": null,
   "tags": [
     "classic-retelling",
@@ -25,7 +44,7 @@
     "length": "Quick Read"
   },
   "publication": {
-    "status": "draft"
+    "status": "published"
   },
   "defaultEditionId": "story-house",
   "editions": [
@@ -57,27 +76,117 @@
         {
           "id": "christmas-toy",
           "title": "A Christmas Rabbit",
-          "path": "chapters/01.md"
+          "path": "chapters/01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-christmas",
+              "blockId": "christmas-stocking",
+              "path": "illustrations/generated/the-velveteen-rabbit-01-christmas.webp",
+              "alt": "A soft spotted toy rabbit sits in a Christmas stocking among little presents.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-02-skin-horse",
+              "blockId": "what-is-real",
+              "path": "illustrations/generated/the-velveteen-rabbit-02-skin-horse.webp",
+              "alt": "A little toy rabbit listens to an old brown toy horse in the quiet nursery.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "a-favourite-friend",
           "title": "A Favourite Friend",
-          "path": "chapters/02.md"
+          "path": "chapters/02.md",
+          "illustrations": [
+            {
+              "id": "generated-03-garden-friends",
+              "blockId": "garden-games",
+              "path": "illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
+              "alt": "The Boy takes his beloved toy rabbit for a ride in a garden wheelbarrow.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "among-real-rabbits",
           "title": "In the Bracken",
-          "path": "chapters/03.md"
+          "path": "chapters/03.md",
+          "illustrations": [
+            {
+              "id": "generated-04-wild-rabbits",
+              "blockId": "wild-rabbits",
+              "path": "illustrations/generated/the-velveteen-rabbit-04-wild-rabbits.webp",
+              "alt": "The toy rabbit sits in bracken as two lively wild rabbits hop nearby.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "a-very-ill-boy",
           "title": "A Change of Plans",
-          "path": "chapters/04.md"
+          "path": "chapters/04.md",
+          "illustrations": [
+            {
+              "id": "generated-05-illness",
+              "blockId": "bunny-keeps-watch",
+              "path": "illustrations/generated/the-velveteen-rabbit-05-illness.webp",
+              "alt": "The Boy rests in bed beside his much-loved worn toy rabbit.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "nursery-magic",
           "title": "The Fairy's Gift",
-          "path": "chapters/05.md"
+          "path": "chapters/05.md",
+          "illustrations": [
+            {
+              "id": "generated-06-tear-flower",
+              "blockId": "magic-flower",
+              "path": "illustrations/generated/the-velveteen-rabbit-06-tear-flower.webp",
+              "alt": "A tiny fairy appears in a golden flower beside the lonely old toy rabbit.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-07-first-hop",
+              "blockId": "first-hop",
+              "path": "illustrations/generated/the-velveteen-rabbit-07-first-hop.webp",
+              "alt": "The newly living rabbit leaps joyfully in a moonlit clearing with other rabbits.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-08-spring-return",
+              "blockId": "spring-reunion",
+              "path": "illustrations/generated/the-velveteen-rabbit-08-spring-return.webp",
+              "alt": "The Boy smiles at two wild rabbits, one of whom looks like his old toy.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         }
       ]
     }

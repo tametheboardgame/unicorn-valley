@@ -1,0 +1,1007 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B01",
+  "status": "active_preparation",
+  "reviewBatchSize": 10,
+  "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
+  "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
+  "nextAction": "All 132 selected actual WIF outputs match reviewed local transforms byte-for-byte. Draft candidate combines 27 titles (17 originals unchanged), 16 added text editions, 403 chapter/page references and 194 illustration placements per entrance. Full local phone reader sweep passed all editions and reload; Adventure reader sweep underway. Hosted immutable preview and grouped human review next. No production merge or release authorised.",
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tale-of-benjamin-bunny",
+      "title": "The Tale of Benjamin Bunny",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/14407",
+      "scanCandidate": "https://www.loc.gov/item/04026876/",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        3,
+        4
+      ],
+      "imageRange": [
+        5,
+        7
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "underlying_1904_original_UK_US_verified_named_complete_gutenberg_classic_supported",
+      "evidence": [
+        {
+          "type": "edition_metadata",
+          "url": "https://www.themorgan.org/printed-books/179170",
+          "finding": "Frederick Warne & Co., 1904; Beatrix Potter, 1866–1943."
+        },
+        {
+          "type": "historic_scan",
+          "url": "https://www.loc.gov/item/04026876/",
+          "finding": "1904 publication, author/illustrator Potter; compare transcription against scan before full Classic import."
+        },
+        {
+          "type": "transcription_candidate",
+          "url": "https://www.gutenberg.org/ebooks/14407",
+          "finding": "PG #14407, US public domain, updated 2024-10-28. Verify text completeness and strip non-story material; no modern edition art."
+        },
+        {
+          "type": "visual_anchor_staged",
+          "scene": "Benjamin whispers to Peter beside the fir-root burrow",
+          "sourceName": "sh2-b01-benjamin-bunny-01-whisper-v01.png",
+          "driveFileId": "18oUVJi6Kdlcpgz2Ho2z1Gfzz_X9Ktc5j",
+          "sha256": "bea72b8bad9f59ae8937b4cbc8c99a6f92d61cce4e6d398d43651053dc56e1c0",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "review": "Actual image inspected against accepted Peter Rabbit 02 artwork; both warm natural rabbit faces and fur consistent, Peter barefoot red handkerchief, Benjamin distinct olive coat, wood clogs, clean anatomy, cover-safe central composition. Independent visual pass and final block mapping still pending."
+        },
+        {
+          "type": "editorial_source_record",
+          "path": "docs/story-house/batch-01/benjamin-bunny/SOURCE-RECORD.md",
+          "finding": "LoC scan 24 surviving text leaves corroborate; two blank spreads, no first-print collation claim; complete named Gutenberg #14407 narrative corroborated 99.38% normalized text against validated Wikisource; original UK and US terms verified; no publisher art."
+        },
+        {
+          "type": "manuscript_ready",
+          "path": "docs/story-house/batch-01/benjamin-bunny/TITLE-DRAFT.json",
+          "finding": "Four original modern chapters and 7 stable art blocks, separate complete attributed PG 10 page 57 paragraph classic; root independently read all four modern sections and accepted source-faithful child-friendly flow. No published content changed."
+        },
+        {
+          "type": "anchor_visual_review",
+          "finding": "Independent actual image inspection passed Peter continuity, distinct Benjamin, anatomy/scene and central crop. Scene 1 maps to benjamin-finds-peter / benjamin-and-peter."
+        },
+        {
+          "type": "visual_anchor_staged_and_reviewed",
+          "scene": "05-cat-basket",
+          "sourceName": "sh2-b01-benjamin-bunny-05-cat-basket-v01.png",
+          "driveFileId": "1SGpfpc-fYkgst0Xtxii_1zK6rB3kUiGT",
+          "sha256": "3c546ee51f5a554b49b2e4b19e6804442ab128ad3b1ee0361c505517de1f52c7",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "review": "Independent actual output PASS: Peter #08 brown/black tabby, green eyes, white muzzle/chest/paws, natural seated anatomy, wide inverted wicker basket intact thick rim, rabbits hidden, red patterned cloth, two stray onions, matching terracotta/greenhouse/shed/pond and lighting. Scene06 retain exact basket and layout, unharmed tabby in greenhouse, father adult rabbit, established outfits and props."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/benjamin-bunny/ART-LEDGER.json",
+          "finding": "7/7 actual final landscape images passed independent visual review and cumulative continuity. Scene04 corrected duplicate scarf; rejected original not uploaded. Verified Drive folder, individual file names, source SHA256 and dimensions. Scene03 centre 3:4 crop judged good."
+        },
+        {
+          "type": "deterministic_title_builder",
+          "path": "docs/story-house/batch-01/tooling/prepare_title.py",
+          "finding": "Fails closed with missing or unmatched review/data; generates only existing WIF manifests and a local candidate bundle from verified WebP files. No push, catalogue or merge operations. Tested missing-scene refusal; complete 7 manifest output; local same Pillow transform 7 valid WebPs under 2MB each; canonical catalogue 18 entries, build passed. First pass actual both entrances 2 editions / 14 visits / 13 decoded placements per route, all completion records, no story or JS errors; byline shortened for phone shelf, final repeat underway. WIF and hosted preview unrun."
+        },
+        {
+          "type": "local_preview_final",
+          "finding": "After concise byline/80-char blurb correction, canonical 18-book catalogue build and exact local route replay succeeded: 14 visits, 13 actual decoded placements, both completion records per entrance, reload and interior return, no story fetch or JS errors."
+        },
+        {
+          "type": "shared_shelf_readability_finding",
+          "finding": "Actual phone shelf probe found pre-existing card content overlap in 17/18 cards at 390x844 (16 existing + Benjamin): up to 57.55 px text overlap. Local isolated CSS content-height patch /tmp/story-shelf-fix.patch SHA256 13c87fc3e83da16d81dd8a82c054f8127ca2def3dc7b47f1ba28b59f602c51b3 removes overlap across four portrait widths (320,390,700,800) and exact repeating regression 2/2 pass. Separate bounded reader follow-up after #452 or if current exact CI necessitates a further head. No shared runtime file changed on batch draft. No fake title shortening to hide layout bug."
+        },
+        {
+          "type": "wif_triggered",
+          "branch": "agent/story-house-b01-preview",
+          "base": "f83633c5ba3fab3f31d437fdfd2163d6e65576c2",
+          "head": "2594c5a166e1caed3c7859eb2c31af806e54413c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52318293153",
+          "finding": "Actual existing WIF workflow triggered with 7 manifests. Temporary title has publication.status=draft, no referenced imagery yet; local catalogue generator --check confirms unchanged 17 books. No shared catalogue or stream claim, no main modification or PR. Same single asset-preparation branch will be current-base batch draft after root checkpoint."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "1640810c541202cf01b86553af6db899dc5e47fc",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52318293153",
+          "finding": "Actual Google WIF authentication/materialisation/verification/commit passed. All 7 final WebP files in returned Git tree byte-for-byte match the independently decoded local pilot files (all Git blob SHA and byte sizes equal); local exact rendered pilot verified both reading routes. Hidden draft and unchanged aggregate catalogue still in place.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-01-cousins.webp",
+              "sha": "444df3456f5befa800e133d2ba51c9e9a1848630",
+              "size": 489358
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-02-garden-view.webp",
+              "sha": "f0e0295def8f082ee9f73758e2d68bdac414771a",
+              "size": 557566
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+              "sha": "92bd74f10c3c52fa1206c17c4277f430a61f2751",
+              "size": 471046
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-04-onion-path.webp",
+              "sha": "cf351c6f811ff6c5460f0e157d8cfb121511fab0",
+              "size": 410326
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-05-cat-basket.webp",
+              "sha": "580f4490b98ae779c096fb1b230e3e5bc3611e1b",
+              "size": 429034
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-06-rescue.webp",
+              "sha": "622ee2ffd3b1fd2e7bd3305e02b3300591d9f06c",
+              "size": 509952
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-07-home.webp",
+              "sha": "43349476fdccf53e1f0e5847e3746a33c95881e5",
+              "size": 433674
+            }
+          ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 14 chapter/page visits and 13 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "id": "goldilocks-and-the-three-bears",
+      "title": "Goldilocks and the Three Bears",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "none"
+      },
+      "readingMode": "paged-picture-book",
+      "chapterRange": [
+        5,
+        6
+      ],
+      "imageRange": [
+        4,
+        5
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "catalogue_candidate_verified",
+          "url": "https://www.gutenberg.org/ebooks/49001",
+          "finding": "Katharine Pyle 1863–1938, Mother's Nursery Tales contains Goldilocks and the Three Bears; US public domain metadata. Confirm 1918 scan exact text, no later variants."
+        },
+        {
+          "type": "source_record",
+          "path": "docs/story-house/batch-01/goldilocks-and-the-three-bears/SOURCE-RECORD.md",
+          "finding": "Pyle 1918 #49001, original LoC scan pp207–213, full 1207 words, 100% normalized text after visually confirmed OCR error; modern-only 5 picture pages."
+        },
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/goldilocks-and-the-three-bears/TITLE-DRAFT.json",
+          "finding": "5 modern chapters/pages, 5 scene anchors. Modern-only Pyle variant; one marker and one image per page. Gentle apology and repair ending distinguish original modern retelling. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/goldilocks-and-the-three-bears/ART-LEDGER.json",
+          "finding": "5/5 actual selected originals independently reviewed, matched expected dimensions and Drive checksum/parent. Actual local candidate decoded all 5 WebP assets and verified visual identity."
+        },
+        {
+          "type": "wif_triggered",
+          "branch": "agent/story-house-b01-preview",
+          "head": "46e77cef20400285caac2c10f1ecb836ba633b3c",
+          "finding": "23 unique manifests and hidden manuscripts staged together; exact WIF verification outstanding. No catalogue publication."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "32cb75942d0dfcd3a9c774e557a4b9170b0fb94c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52327723930",
+          "finding": "Actual WIF successful, exact Git blob SHA matches all local reviewed decoded WebP bytes; hidden branch, published catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-01-cottage.webp",
+              "sha": "432036a3aa369d57c78309f587ac139287ae8dd1",
+              "size": 633918
+            },
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-02-chairs.webp",
+              "sha": "5a4451a0f6903b2c7fe4fc5b03425621ed631de1",
+              "size": 555830
+            },
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-03-porridge.webp",
+              "sha": "73d99dbc672e7e8c0133c70bee1115196ab0c3f6",
+              "size": 548080
+            },
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-04-beds.webp",
+              "sha": "888b2a955ec23979aaf01d4757399adb9db4c038",
+              "size": 508878
+            },
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-05-reunion.webp",
+              "sha": "9ed7a2220088791a630466544f238188c70ab2aa",
+              "size": 585960
+            }
+          ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 1 editions. 5 chapter/page visits and 5 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "the-velveteen-rabbit",
+      "title": "The Velveteen Rabbit",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/11757",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        4,
+        5
+      ],
+      "imageRange": [
+        6,
+        9
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "catalogue_candidate_verified",
+          "url": "https://www.gutenberg.org/ebooks/11757",
+          "finding": "Margery Williams Bianco 1881–1944, US public domain text. Obtain 1922 original and compare; PG auto summary dates 1921 and isn't edition proof."
+        },
+        {
+          "type": "source_record",
+          "path": "docs/story-house/batch-01/the-velveteen-rabbit/SOURCE-RECORD.md",
+          "finding": "1922 Heinemann NYPL and WS scan; source-corrected narrative SHA 6a7e7e49600d016629230c2101e1b75ef0129651fd419ce59f25543e309397f1. Classic requires final formatting collation."
+        },
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-velveteen-rabbit/TITLE-DRAFT.json",
+          "finding": "5 modern chapters/pages, 8 scene anchors. Modern 5 chapters, source-faithful toy-to-living-rabbit arc, age-aware illness. Exact Classic held until final scan typography collation; do not claim incomplete Classic. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/the-velveteen-rabbit/ART-LEDGER.json",
+          "finding": "8/8 actual selected originals independently reviewed; Drive readback exact names, SHA256 and existing approved parent. Confirmed local actual decoded WebP passed reviewed-source visual identity test."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "d5109c8a7907667c28d9389e95540895a0affb52",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52323903206",
+          "finding": "Existing Drive WIF materialisation actual run green, all final Git WebP blobs matched locally rendered/verified webp Git hash. Hidden unpublished title; aggregate catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-01-christmas.webp",
+              "sha": "0f49ffb0804a2d1131d2670da9065aa9bbc629ad",
+              "size": 395766
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-02-skin-horse.webp",
+              "sha": "a58871d7021aab637f801f3fe999b86d643cf0e4",
+              "size": 363224
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
+              "sha": "fc93990c2d7cdb0b3cf4def33f3b89aa214552e4",
+              "size": 489384
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-04-wild-rabbits.webp",
+              "sha": "f7be10a9799594e3e3824bdd5c55e133e6bac984",
+              "size": 513544
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-05-illness.webp",
+              "sha": "8a50db5957257d550df3ca2801c4a0453a7907c5",
+              "size": 458942
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-06-tear-flower.webp",
+              "sha": "46fd2d7644bc8bb50a2d936dc63f423fe29e8c89",
+              "size": 275418
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-07-first-hop.webp",
+              "sha": "9672a0b256222b8402b3013560a3ecdff63a371e",
+              "size": 378356
+            },
+            {
+              "path": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-08-spring-return.webp",
+              "sha": "f9d227060c15f86254b14a6784a2f4d8eada277e",
+              "size": 504418
+            }
+          ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 1 editions. 5 chapter/page visits and 8 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "little-red-riding-hood",
+      "title": "Little Red Riding Hood",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Grimm%27s_Household_Tales%2C_Volume_1/Little_Red-Cap",
+      "scanCandidate": "https://commons.wikimedia.org/wiki/File:Grimm%27s_Household_Tales,_vol.1.djvu",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        3,
+        4
+      ],
+      "imageRange": [
+        4,
+        6
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "transcription_candidate_verified",
+          "url": "https://en.wikisource.org/wiki/Grimm%27s_Household_Tales%2C_Volume_1/Little_Red-Cap",
+          "finding": "1884 Hunt version candidate includes second wolf and distinct ending; verify source edition and avoid copying modern retellings."
+        },
+        {
+          "type": "source_record",
+          "path": "docs/story-house/batch-01/little-red-riding-hood/SOURCE-RECORD.md",
+          "finding": "Margaret Hunt 1884 scan pp110–114, full 1376 words, 33 segments, both wolf episodes included; classic must retain second wolf."
+        },
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/little-red-riding-hood/TITLE-DRAFT.json",
+          "finding": "4 modern chapters/pages, 6 scene anchors. Original modern adaptation retains both wolf episodes with safe pantry and nonfatal shallow trough; complete attributed Hunt Classic 4 pages/33 segments, four compatible modern illustrations only. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/little-red-riding-hood/ART-LEDGER.json",
+          "finding": "6/6 actual selected originals independently reviewed; Drive readback exact names, SHA256 and existing approved parent. Confirmed local actual decoded WebP passed reviewed-source visual identity test."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "d5109c8a7907667c28d9389e95540895a0affb52",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52323495563",
+          "finding": "Existing Drive WIF materialisation actual run green, all final Git WebP blobs matched locally rendered/verified webp Git hash. Hidden unpublished title; aggregate catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+              "sha": "8ab63ff20cf8ab389b0b5a2a5c454b79edc8bd7a",
+              "size": 556246
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-02-wood-path.webp",
+              "sha": "b74a3d9d8dc7873d71337974fccc03ec31de7a72",
+              "size": 574278
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-03-big-ears.webp",
+              "sha": "4fdcd2df07e0a822ac1396d6a1deca7afbc4334e",
+              "size": 585890
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-04-rescue.webp",
+              "sha": "993bd8a6be543e38f95e17a183611692b50915f8",
+              "size": 583688
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-05-second-wolf.webp",
+              "sha": "ed277b9082d489e8717c884452638f9830b3fd71",
+              "size": 542922
+            },
+            {
+              "path": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-06-home-safe.webp",
+              "sha": "8ef2154a90c2eafaa0437e3362749ed30849b63b",
+              "size": 596206
+            }
+          ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 8 chapter/page visits and 10 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "id": "the-emperors-new-clothes",
+      "title": "The Emperor's New Clothes",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Emperor%27s_New_Clothes",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        3,
+        3
+      ],
+      "imageRange": [
+        4,
+        6
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-emperors-new-clothes/TITLE-DRAFT.json",
+          "finding": "3 modern chapters, 6 planned images. Full Classic 8 reader pages, 16 complete Brækstad 1900 story paragraphs; modern child-friendly satire with modest parade attire. Root independent review of actual modern text complete. Art production underway."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/the-emperors-new-clothes/ART-LEDGER.json",
+          "finding": "6/6 actual selected originals independently reviewed; Drive readback exact names, SHA256 and existing approved parent. Confirmed local actual decoded WebP passed reviewed-source visual identity test."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "d5109c8a7907667c28d9389e95540895a0affb52",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52323495563",
+          "finding": "Existing Drive WIF materialisation actual run green, all final Git WebP blobs matched locally rendered/verified webp Git hash. Hidden unpublished title; aggregate catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+              "sha": "98162a74689ff96757d9de9011ef437254b42fe2",
+              "size": 457844
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-02-empty-looms.webp",
+              "sha": "a4e930c08cde8c341efdaf1234de04a0047a7b3b",
+              "size": 433664
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-03-courtiers-pretend.webp",
+              "sha": "fa510939980ed38bc3e437a9840d6dc20d8d297b",
+              "size": 418708
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-04-royal-visit.webp",
+              "sha": "8a0fc790a8678b8dba3fdb39892d73e976dc11d5",
+              "size": 448776
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-05-procession-canopy.webp",
+              "sha": "30fc2f6dfe6d799c08d88d20c6e5ebdcf606aa70",
+              "size": 490868
+            },
+            {
+              "path": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-06-child-speaks.webp",
+              "sha": "d0560115f27529836253f8df7322cb0480d3e894",
+              "size": 487732
+            }
+          ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 11 chapter/page visits and 12 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "id": "the-snow-queen",
+      "title": "The Snow Queen",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Snow_Queen",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        7,
+        8
+      ],
+      "imageRange": [
+        15,
+        22
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-snow-queen/TITLE-DRAFT.json",
+          "finding": "7 modern chapters, 18 planned images. Full Classic 36 pages, all seven 1900 Brækstad parts and hymn verses; documented scan/OCR corrections and sensitive historical context; complete named edition, not facsimile claim. Root independent review of actual modern text complete. Art production underway."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/the-snow-queen/ART-LEDGER.json",
+          "finding": "18/18 actual selected originals independently reviewed, matched expected dimensions and Drive checksum/parent. Actual local candidate decoded all 18 WebP assets and verified visual identity."
+        },
+        {
+          "type": "wif_triggered",
+          "branch": "agent/story-house-b01-preview",
+          "head": "46e77cef20400285caac2c10f1ecb836ba633b3c",
+          "finding": "23 unique manifests and hidden manuscripts staged together; exact WIF verification outstanding. No catalogue publication."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "32cb75942d0dfcd3a9c774e557a4b9170b0fb94c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52327723930",
+          "finding": "Actual WIF successful, exact Git blob SHA matches all local reviewed decoded WebP bytes; hidden branch, published catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-01-mirror-shards.webp",
+              "sha": "226561659b57e209aa404020be3308f4fd8639a9",
+              "size": 496406
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
+              "sha": "a2fe63354d66f502f154185872ca68b7b63b1aec",
+              "size": 479880
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-03-queen-window.webp",
+              "sha": "f631f3056610a7788d295914fb9ab4669a23c7cf",
+              "size": 481062
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-04-queen-sleigh.webp",
+              "sha": "6e1bf3ecbaab4efea4ff7d646d9404ca8b2c6c07",
+              "size": 533058
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-05-red-shoes-river.webp",
+              "sha": "a6c66800d35505a68664f0b2d172de0b79dca556",
+              "size": 479430
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-06-flower-woman.webp",
+              "sha": "28d04c6e559899902e6182e0e1b60b3695c14b0a",
+              "size": 542030
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-07-rose-remembers.webp",
+              "sha": "4498a4405be298503357f94c6747605974c98306",
+              "size": 545814
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-08-kind-crow.webp",
+              "sha": "4144abb3c7e5021cd92e5b8b6e81916cf44605fe",
+              "size": 515428
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-09-warm-palace.webp",
+              "sha": "57a15ba773dc58bccf147abc5c9073966b04208f",
+              "size": 542800
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-10-forest-camp.webp",
+              "sha": "70fa5aa5e1eb7bdaa1d3d6e95889e0f3ed170d4f",
+              "size": 513908
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-11-reindeer-freed.webp",
+              "sha": "788de87d24e162790a3ec6b32ebdb353c883c676",
+              "size": 549746
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-12-lapland-hut.webp",
+              "sha": "654811eb6a1393d8d952a85129767d05bd8ffba1",
+              "size": 548242
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-13-finland-wisdom.webp",
+              "sha": "4e6616066d16596c037194a2afecc6f560d1d8e4",
+              "size": 547920
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-14-reindeer-through-snow.webp",
+              "sha": "4567aab71eb3d082334fb1e25014e3d518df0db3",
+              "size": 523370
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-15-kay-ice-tiles.webp",
+              "sha": "922022d90f967b7065d4dd2af5e8c9c3ea5919b2",
+              "size": 450406
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-16-heart-thaws.webp",
+              "sha": "d0f408c814bdbcc0cc77769e204b770f8456b19d",
+              "size": 480432
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-17-northbound-return.webp",
+              "sha": "79e2d06422d44e2487827109bea9169e397f3adc",
+              "size": 528630
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-18-gerdas-return.webp",
+              "sha": "b9701740bde7003ba69377190b369f0dfe15c511",
+              "size": 524236
+            }
+          ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 43 chapter/page visits and 35 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "id": "the-wind-in-the-willows",
+      "title": "The Wind in the Willows",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/289",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        8,
+        12
+      ],
+      "imageRange": [
+        20,
+        30
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-wind-in-the-willows/TITLE-DRAFT.json",
+          "finding": "12 modern chapters, 24 planned images. Full Classic 130 reader pages, all twelve PG #289 chapters, 899 paragraphs, 58,289 words compared to validated historical 1908; modern covers all original arcs, one typo corrected in independent read. Root independent review of actual modern text complete. Art production underway."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/the-wind-in-the-willows/ART-LEDGER.json",
+          "finding": "24/24 actual selected originals independently reviewed, matched expected dimensions and Drive checksum/parent. Actual local candidate decoded all 24 WebP assets and verified visual identity."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "40f174f75160526437ed043cf25ac7b00bca9f4c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52326826183",
+          "finding": "Existing WIF production transform passed; all 24 actual Git WebP blob hashes exactly matched local reviewed decoded transforms; hidden title aggregate unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-01-mole-emerges.webp",
+              "sha": "05b9794e5597ef0c9f3c1e49cf8cf81d419a57c0",
+              "size": 540240
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
+              "sha": "6bc6512f6bd1d478efee45bd909890495b9f91e6",
+              "size": 545208
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-03-caravan.webp",
+              "sha": "a9bfe4bb0a248cb14f437eb1d96bf7cd7a0c34d1",
+              "size": 589398
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-04-toads-car.webp",
+              "sha": "07c1672fdafbba93fc68aa6f676fb09b3c8764c8",
+              "size": 637212
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-05-wild-wood.webp",
+              "sha": "fcdb8548731dcfaa1682256d09bc43be75f0015f",
+              "size": 500144
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-06-wild-wood-snow.webp",
+              "sha": "f42524add23110c9b2a700e5db358040695a3257",
+              "size": 558522
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-07-badger-fireplace.webp",
+              "sha": "bc3b1263f9d33b0f87482a66c00b9a16e95339d2",
+              "size": 573912
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-08-badgers-tunnels.webp",
+              "sha": "4067d0dcae1b2f0c618782bfaf1a9b060744fd12",
+              "size": 566244
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-09-moles-old-home.webp",
+              "sha": "65b66bbd5c2deff099f6548813eb3dd0b6b09aff",
+              "size": 615480
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-10-field-mice-supper.webp",
+              "sha": "aac82285a60e02fce7ff17d181950ce79e324daf",
+              "size": 582854
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-11-friends-intervene.webp",
+              "sha": "a5054a60145a53b5c086089a97016f9f5de4d9f6",
+              "size": 610670
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-12-toad-in-trouble.webp",
+              "sha": "6bdbdedfc973a7b81e1e3cb4be58f308fea88193",
+              "size": 471808
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-13-search-portly.webp",
+              "sha": "1fa4ca8d899b9f6d91da6d2f0f4fcedba302ddd5",
+              "size": 535224
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-14-piper-island.webp",
+              "sha": "ea921d8796b94568c7c5a013bf0fb67f83f34c43",
+              "size": 560246
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-15-gaolers-daughter.webp",
+              "sha": "f80549696e416f06feae545f5e7ff698236446fe",
+              "size": 393906
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-16-steam-train.webp",
+              "sha": "6b53c6875cb612fbc57c2b521730d5379ab308c2",
+              "size": 411586
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-17-wayfarers.webp",
+              "sha": "b52f7bc98d57eeca350396dd092f89fd6272139d",
+              "size": 574804
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-18-rat-poetry.webp",
+              "sha": "39685c145c2d0f60a3ababc9d31d991503a66b09",
+              "size": 552362
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-19-barge.webp",
+              "sha": "0691b091d065e5f8be6108dd3defab94e6b9f682",
+              "size": 412734
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-20-rat-rescues-toad.webp",
+              "sha": "55c8a07d241fa048eee6f78d87a49c3e669ed99f",
+              "size": 526114
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-21-toad-hall-occupied.webp",
+              "sha": "0d1cfa21b8b57b92c3d984bb2dfb56e9b551219b",
+              "size": 605990
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-22-moles-clever-plan.webp",
+              "sha": "2c8d7b914d256c187315ea9b5ce8b415d127492c",
+              "size": 574442
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-23-hall-reclaimed.webp",
+              "sha": "4d920aa6944aecaca5bd58079861cde4dd2997fc",
+              "size": 540590
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-24-reunion-banquet.webp",
+              "sha": "51df089dbc1c3839556c12a43550d12ac93a7e4d",
+              "size": 510926
+            }
+          ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 142 chapter/page visits and 43 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "id": "the-secret-garden",
+      "title": "The Secret Garden",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/113",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        10,
+        12
+      ],
+      "imageRange": [
+        24,
+        36
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-secret-garden/TITLE-DRAFT.json",
+          "finding": "11 modern chapters, 33 planned images. Full Classic 154 reader pages, all 27 PG #113 chapters and 2,130 paragraphs, 80,310 words; compared to validated 1911 scanned transcriptions, modern emphasizes inclusion, rest and choice rather than miraculous cure; 10 compatible classic art placements. Root independent review of actual modern text complete. Art production underway."
+        },
+        {
+          "type": "imagegen_quota_checkpoint",
+          "at": "2026-12-28T15:33:00Z",
+          "resetAt": "2026-12-28T19:02:49Z",
+          "finding": "23 actual producer-reviewed selected PNGs saved; 10 remain. No paid/alternate generation; resume after reset. Local partial ledger and continuation prompts retained; independent review and Drive verification outstanding."
+        },
+        {
+          "type": "partial_art_staged_verified",
+          "path": "docs/story-house/batch-01/the-secret-garden/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "23 actual selected images independently reviewed and Drive stage readback checksum, parent and name verified. No WIF manifest generation until all scenes complete; resume unfinished scenes after quota reset, reuse existing Drive IDs."
+        },
+        {
+          "type": "independent_partial_visual_and_drive_verification",
+          "path": "docs/story-house/batch-01/the-secret-garden/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "19:14 GMT: 27 actual selected PNGs independently reviewed, exact checksum/name/folder readback verified. Remaining art production resumed after quota reset. Not published; no partial preview review."
+        },
+        {
+          "type": "complete_independent_art_ledger",
+          "path": "docs/story-house/batch-01/the-secret-garden/ART-LEDGER.json",
+          "finding": "All 33 selected actual PNGs independently reviewed, exact Drive name/parent/checksum verified, all source hashes and dimensions confirmed; cover 10-unlock-door. Final batch human approval still required."
+        },
+        {
+          "type": "wif_triggered",
+          "head": "5fff412f2639bc5c8e2cfc699d4e8f093a5abd2c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52368012117",
+          "finding": "Final 46 manifests pushed to single hidden content branch, actual materialisation pending."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52368012117",
+          "head": "1a148319d1d40b75bd42129a792c42135f8b23c1",
+          "finding": "All 46 final Secret Garden/Meadow outputs matched exact locally decoded independent review transforms, verified Git blob SHA/size. Final Meadow 13 v2 only."
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "id": "the-missing-moonflower",
+      "title": "The Missing Moonflower",
+      "sourceCandidate": null,
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "none"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        4,
+        5
+      ],
+      "imageRange": [
+        10,
+        15
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "original_canon_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-missing-moonflower/TITLE-DRAFT.json",
+          "finding": "5 modern chapters/pages, 12 scene anchors. Quill original book 2, revised care/ordinary light and patience; no quest seeds, Willow changes, new flags or mechanics. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "imagegen_quota_checkpoint",
+          "at": "2026-12-28T15:33:00Z",
+          "resetAt": "2026-12-28T19:02:49Z",
+          "finding": "2 actual producer-reviewed selected PNGs saved; 10 remain. No paid/alternate generation; resume after reset. Local partial ledger and continuation prompts retained; independent review and Drive verification outstanding."
+        },
+        {
+          "type": "partial_art_staged_verified",
+          "path": "docs/story-house/batch-01/the-missing-moonflower/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "2 actual selected images independently reviewed and Drive stage readback checksum, parent and name verified. No WIF manifest generation until all scenes complete; resume unfinished scenes after quota reset, reuse existing Drive IDs."
+        },
+        {
+          "type": "independent_partial_visual_and_drive_verification",
+          "path": "docs/story-house/batch-01/the-missing-moonflower/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "19:14 GMT: 6 actual selected PNGs independently reviewed, exact checksum/name/folder readback verified. Remaining art production resumed after quota reset. Not published; no partial preview review."
+        },
+        {
+          "type": "complete_independent_art_ledger",
+          "path": "docs/story-house/batch-01/the-missing-moonflower/ART-LEDGER.json",
+          "finding": "All 12 selected actual PNGs independently reviewed, exact Drive name/parent/checksum verified, all source hashes and dimensions confirmed; cover 11-quiet-glow. Final batch human approval still required."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "head": "44d8ddefbb9682ea4448cf1d340ecf59383c0fd1",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52367018143",
+          "finding": "12 actual Git WebP blobs exact SHA/size match previously decoded reviewed local Pillow transforms."
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "id": "the-rainbow-meadow-mystery",
+      "title": "The Rainbow Meadow Mystery",
+      "sourceCandidate": null,
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "none"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        4,
+        5
+      ],
+      "imageRange": [
+        10,
+        15
+      ],
+      "stage": "assets_ready",
+      "rightsStatus": "original_canon_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-rainbow-meadow-mystery/TITLE-DRAFT.json",
+          "finding": "5 modern chapters/pages, 13 scene anchors. Quill original book 3, wind bell and reflection independent, picnic; public outdoor view only, no changed quest, unlock, interior or reward. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "imagegen_quota_checkpoint",
+          "at": "2026-12-28T15:33:00Z",
+          "resetAt": "2026-12-28T19:02:49Z",
+          "finding": "0 actual producer-reviewed selected PNGs saved; 13 remain. No paid/alternate generation; resume after reset. Previous worker's partial file is invalid (zero bytes); new owner must generate a complete anchor."
+        },
+        {
+          "type": "independent_partial_visual_and_drive_verification",
+          "path": "docs/story-house/batch-01/the-rainbow-meadow-mystery/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "19:14 GMT: 2 actual selected PNGs independently reviewed, exact checksum/name/folder readback verified. Remaining art production resumed after quota reset. Not published; no partial preview review."
+        },
+        {
+          "type": "complete_independent_art_ledger",
+          "path": "docs/story-house/batch-01/the-rainbow-meadow-mystery/ART-LEDGER.json",
+          "finding": "All 13 selected actual PNGs independently reviewed, exact Drive name/parent/checksum verified, all source hashes and dimensions confirmed; cover 02-a-sound-and-a-flash. Final scene13 v2 corrected extra tail; previously staged v1 unreferenced. Final batch human approval still required."
+        },
+        {
+          "type": "wif_triggered",
+          "head": "5fff412f2639bc5c8e2cfc699d4e8f093a5abd2c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52368012117",
+          "finding": "Final 46 manifests pushed to single hidden content branch, actual materialisation pending."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52368012117",
+          "head": "1a148319d1d40b75bd42129a792c42135f8b23c1",
+          "finding": "All 46 final Secret Garden/Meadow outputs matched exact locally decoded independent review transforms, verified Git blob SHA/size. Final Meadow 13 v2 only."
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "date": "2026-12-28T13:50:43Z",
+    "scope": "Batch SH2-B01; automated draft manuscript and actual illustration production; final grouped review; no new paid services"
+  }
+}

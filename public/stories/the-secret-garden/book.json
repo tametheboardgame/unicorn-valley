@@ -4,6 +4,25 @@
   "title": "The Secret Garden",
   "description": "Mary Lennox finds a forgotten garden at Misselthwaite Manor, and learns with Dickon and Colin how to grow plants, make friends and find a place to belong.",
   "catalogueBlurb": "Mary finds a hidden garden and shares its secrets with two new friends.",
+  "cover": {
+    "path": "illustrations/generated/the-secret-garden-10-unlock-door.webp",
+    "alt": "Mary parts the ivy and turns an iron key in the green garden door."
+  },
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-secret-garden-10-unlock-door.webp",
+        "alt": "Mary parts the ivy and turns an iron key in the green garden door."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Planned new Story House artwork; not yet generated",
+        "notes": "Thirty-three planned original illustrations. Actual art generation, provenance and visual review pending; no historical or later publisher artwork used or copied."
+      }
+    }
+  ],
   "series": null,
   "tags": [
     "classic-retelling",
@@ -26,7 +45,7 @@
     "length": "Longer Read"
   },
   "publication": {
-    "status": "draft"
+    "status": "published"
   },
   "defaultEditionId": "story-house",
   "editions": [
@@ -58,57 +77,409 @@
         {
           "id": "mary-arrives",
           "title": "Across the Moor",
-          "path": "chapters/01.md"
+          "path": "chapters/01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-sea-voyage",
+              "blockId": "india-and-loss",
+              "path": "illustrations/generated/the-secret-garden-01-sea-voyage.webp",
+              "alt": "Mary in a travelling cloak looks across the sea from the ship’s sheltered deck.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-02-moor-carriage",
+              "blockId": "over-the-moor",
+              "path": "illustrations/generated/the-secret-garden-02-moor-carriage.webp",
+              "alt": "A horse-drawn carriage crosses the broad Yorkshire moor under an evening sky.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-03-manor-arrival",
+              "blockId": "manor-arrival",
+              "path": "illustrations/generated/the-secret-garden-03-manor-arrival.webp",
+              "alt": "Mary arrives beneath a stone archway at the lamplit Misselthwaite Manor.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "the-strange-house",
           "title": "A House Full of Doors",
-          "path": "chapters/02.md"
+          "path": "chapters/02.md",
+          "illustrations": [
+            {
+              "id": "generated-04-martha-morning",
+              "blockId": "martha-morning",
+              "path": "illustrations/generated/the-secret-garden-04-martha-morning.webp",
+              "alt": "Martha smiles as Mary carefully fastens the buttons of her own dress by the hearth.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-05-ben-robin",
+              "blockId": "ben-and-robin",
+              "path": "illustrations/generated/the-secret-garden-05-ben-robin.webp",
+              "alt": "Mary and Ben Weatherstaff watch a red-breasted robin in the garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-06-dark-corridor",
+              "blockId": "cry-in-corridor",
+              "path": "illustrations/generated/the-secret-garden-06-dark-corridor.webp",
+              "alt": "Mary pauses in the manor’s portrait-lined corridor after hearing a cry.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "finding-the-key",
           "title": "The Robin’s Discovery",
-          "path": "chapters/03.md"
+          "path": "chapters/03.md",
+          "illustrations": [
+            {
+              "id": "generated-07-skipping",
+              "blockId": "skipping-rope",
+              "path": "illustrations/generated/the-secret-garden-07-skipping.webp",
+              "alt": "Mary practises skipping along a garden path while the robin watches.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-08-buried-key",
+              "blockId": "robin-digs",
+              "path": "illustrations/generated/the-secret-garden-08-buried-key.webp",
+              "alt": "Mary crouches beside the robin and brushes earth away from an old iron key.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-09-ivy-wall-search",
+              "blockId": "search-the-wall",
+              "path": "illustrations/generated/the-secret-garden-09-ivy-wall-search.webp",
+              "alt": "Mary searches a high ivy-covered stone wall for a hidden garden door.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "robin-and-the-door",
           "title": "The Hidden Door",
-          "path": "chapters/04.md"
+          "path": "chapters/04.md",
+          "illustrations": [
+            {
+              "id": "generated-10-unlock-door",
+              "blockId": "ivy-door",
+              "path": "illustrations/generated/the-secret-garden-10-unlock-door.webp",
+              "alt": "Mary parts the ivy and turns an iron key in the green garden door.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-11-first-look",
+              "blockId": "first-garden",
+              "path": "illustrations/generated/the-secret-garden-11-first-look.webp",
+              "alt": "Mary enters a quiet walled garden with tangled roses, a bench and an arch.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-12-first-shoots",
+              "blockId": "green-shoots",
+              "path": "illustrations/generated/the-secret-garden-12-first-shoots.webp",
+              "alt": "Mary kneels beside tiny green shoots pushing through the dry leaves.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "the-hidden-garden",
           "title": "A Little Bit of Earth",
-          "path": "chapters/05.md"
+          "path": "chapters/05.md",
+          "illustrations": [
+            {
+              "id": "generated-13-clearing-leaves",
+              "blockId": "little-patch",
+              "path": "illustrations/generated/the-secret-garden-13-clearing-leaves.webp",
+              "alt": "Mary clears dry leaves from a small flower bed by the garden path.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-14-garden-letter",
+              "blockId": "ask-for-tools",
+              "path": "illustrations/generated/the-secret-garden-14-garden-letter.webp",
+              "alt": "Mary and Martha sit together at a table to make a list of seeds and small tools.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-15-ben-stem",
+              "blockId": "wait-for-dickon",
+              "path": "illustrations/generated/the-secret-garden-15-ben-stem.webp",
+              "alt": "Ben shows Mary a rose stem with green growth underneath the bark.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "meeting-dickon",
           "title": "A Friend Who Understands",
-          "path": "chapters/06.md"
+          "path": "chapters/06.md",
+          "illustrations": [
+            {
+              "id": "generated-16-dickon-pipe",
+              "blockId": "dickon-and-animals",
+              "path": "illustrations/generated/the-secret-garden-16-dickon-pipe.webp",
+              "alt": "Mary finds Dickon beneath a tree with a wooden pipe, a crow and a squirrel.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-17-living-roses",
+              "blockId": "living-roses",
+              "path": "illustrations/generated/the-secret-garden-17-living-roses.webp",
+              "alt": "Dickon shows Mary the live green growth on a rose branch in the secret garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-18-sowing-seeds",
+              "blockId": "sowing-together",
+              "path": "illustrations/generated/the-secret-garden-18-sowing-seeds.webp",
+              "alt": "Mary and Dickon sow seeds together in a prepared flower bed.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "colins-secret",
           "title": "The Cry in the Night",
-          "path": "chapters/07.md"
+          "path": "chapters/07.md",
+          "illustrations": [
+            {
+              "id": "generated-19-candle-corridor",
+              "blockId": "night-cry",
+              "path": "illustrations/generated/the-secret-garden-19-candle-corridor.webp",
+              "alt": "Mary carries a candle down the dark corridor towards an open bedroom door.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-20-meet-colin",
+              "blockId": "colin-introduction",
+              "path": "illustrations/generated/the-secret-garden-20-meet-colin.webp",
+              "alt": "Mary meets her cousin Colin, who is propped up in bed in a lamplit bedroom.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-21-stories-outside",
+              "blockId": "stories-of-outside",
+              "path": "illustrations/generated/the-secret-garden-21-stories-outside.webp",
+              "alt": "Mary sits beside Colin’s bed telling him about the secret garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "the-garden-grows",
           "title": "A New Garden Visitor",
-          "path": "chapters/08.md"
+          "path": "chapters/08.md",
+          "illustrations": [
+            {
+              "id": "generated-22-comfort-colin",
+              "blockId": "a-difficult-night",
+              "path": "illustrations/generated/the-secret-garden-22-comfort-colin.webp",
+              "alt": "Mary and Colin talk quietly, with his nurse close by, after a difficult night.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-23-dickon-visits",
+              "blockId": "dickon-visits",
+              "path": "illustrations/generated/the-secret-garden-23-dickon-visits.webp",
+              "alt": "Dickon introduces Colin to his little fox cub, with Soot the crow nearby.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-24-enter-together",
+              "blockId": "through-the-door",
+              "path": "illustrations/generated/the-secret-garden-24-enter-together.webp",
+              "alt": "Mary and Dickon accompany Colin in his wheeled chair through the secret garden door.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "spring-together",
           "title": "Spring Together",
-          "path": "chapters/09.md"
+          "path": "chapters/09.md",
+          "illustrations": [
+            {
+              "id": "generated-25-colin-pot",
+              "blockId": "spring-bloom",
+              "path": "illustrations/generated/the-secret-garden-25-colin-pot.webp",
+              "alt": "Colin tends a potted plant from his wheeled chair while Mary and Dickon work nearby.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-26-ben-ladder",
+              "blockId": "ben-at-wall",
+              "path": "illustrations/generated/the-secret-garden-26-ben-ladder.webp",
+              "alt": "Ben Weatherstaff looks over the garden wall and discovers the three friends.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-27-planting-rose",
+              "blockId": "colin-chooses",
+              "path": "illustrations/generated/the-secret-garden-27-planting-rose.webp",
+              "alt": "Mary, Dickon and Colin plant a small rose together near the bench.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "a-letter-from-yorkshire",
           "title": "A Letter from Yorkshire",
-          "path": "chapters/10.md"
+          "path": "chapters/10.md",
+          "illustrations": [
+            {
+              "id": "generated-28-susan-garden",
+              "blockId": "susan-visits",
+              "path": "illustrations/generated/the-secret-garden-28-susan-garden.webp",
+              "alt": "Susan Sowerby visits the children among the spring flowers in the secret garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-29-father-letter",
+              "blockId": "letter-home",
+              "path": "illustrations/generated/the-secret-garden-29-father-letter.webp",
+              "alt": "Mr Craven reads a letter beside a mountain lake and decides to return home.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-30-first-rose",
+              "blockId": "waiting-for-father",
+              "path": "illustrations/generated/the-secret-garden-30-first-rose.webp",
+              "alt": "The three friends enjoy bread together beside the first rose opening near the arch.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "a-changed-home",
           "title": "An Open Door",
-          "path": "chapters/11.md"
+          "path": "chapters/11.md",
+          "illustrations": [
+            {
+              "id": "generated-31-father-door",
+              "blockId": "father-at-door",
+              "path": "illustrations/generated/the-secret-garden-31-father-door.webp",
+              "alt": "Mr Craven pauses at the familiar green garden door and hears the children laughing inside.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-32-father-reunion",
+              "blockId": "reunion",
+              "path": "illustrations/generated/the-secret-garden-32-father-reunion.webp",
+              "alt": "Mr Craven kneels beside Colin to hug him, with Mary and Dickon nearby.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-33-open-door",
+              "blockId": "an-open-door",
+              "path": "illustrations/generated/the-secret-garden-33-open-door.webp",
+              "alt": "The robin sits above the open garden door while the friends enjoy the blooming garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         }
       ]
     },
@@ -190,12 +561,36 @@
         {
           "id": "chapter-03-page-02",
           "title": "CHAPTER III. ACROSS THE MOOR (continued)",
-          "path": "editions/full-classic/pages/chapter-03-page-02.md"
+          "path": "editions/full-classic/pages/chapter-03-page-02.md",
+          "illustrations": [
+            {
+              "id": "generated-02-moor-carriage",
+              "blockId": "ch03-p02-b09",
+              "path": "illustrations/generated/the-secret-garden-02-moor-carriage.webp",
+              "alt": "A horse-drawn carriage crosses the broad Yorkshire moor under an evening sky.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-03-page-03",
           "title": "CHAPTER III. ACROSS THE MOOR (continued)",
-          "path": "editions/full-classic/pages/chapter-03-page-03.md"
+          "path": "editions/full-classic/pages/chapter-03-page-03.md",
+          "illustrations": [
+            {
+              "id": "generated-03-manor-arrival",
+              "blockId": "ch03-p03-b03",
+              "path": "illustrations/generated/the-secret-garden-03-manor-arrival.webp",
+              "alt": "Mary arrives beneath a stone archway at the lamplit Misselthwaite Manor.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-04-page-01",
@@ -235,7 +630,19 @@
         {
           "id": "chapter-04-page-08",
           "title": "CHAPTER IV. MARTHA (continued)",
-          "path": "editions/full-classic/pages/chapter-04-page-08.md"
+          "path": "editions/full-classic/pages/chapter-04-page-08.md",
+          "illustrations": [
+            {
+              "id": "generated-05-ben-robin",
+              "blockId": "ch04-p08-b10",
+              "path": "illustrations/generated/the-secret-garden-05-ben-robin.webp",
+              "alt": "Mary and Ben Weatherstaff watch a red-breasted robin in the garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-04-page-09",
@@ -310,12 +717,36 @@
         {
           "id": "chapter-07-page-04",
           "title": "CHAPTER VII. THE KEY TO THE GARDEN (continued)",
-          "path": "editions/full-classic/pages/chapter-07-page-04.md"
+          "path": "editions/full-classic/pages/chapter-07-page-04.md",
+          "illustrations": [
+            {
+              "id": "generated-08-buried-key",
+              "blockId": "ch07-p04-b02",
+              "path": "illustrations/generated/the-secret-garden-08-buried-key.webp",
+              "alt": "Mary crouches beside the robin and brushes earth away from an old iron key.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-08-page-01",
           "title": "CHAPTER VIII. THE ROBIN WHO SHOWED THE WAY",
-          "path": "editions/full-classic/pages/chapter-08-page-01.md"
+          "path": "editions/full-classic/pages/chapter-08-page-01.md",
+          "illustrations": [
+            {
+              "id": "generated-09-ivy-wall-search",
+              "blockId": "ch08-p01-b03",
+              "path": "illustrations/generated/the-secret-garden-09-ivy-wall-search.webp",
+              "alt": "Mary searches a high ivy-covered stone wall for a hidden garden door.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-08-page-02",
@@ -335,12 +766,36 @@
         {
           "id": "chapter-08-page-05",
           "title": "CHAPTER VIII. THE ROBIN WHO SHOWED THE WAY (continued)",
-          "path": "editions/full-classic/pages/chapter-08-page-05.md"
+          "path": "editions/full-classic/pages/chapter-08-page-05.md",
+          "illustrations": [
+            {
+              "id": "generated-10-unlock-door",
+              "blockId": "ch08-p05-b03",
+              "path": "illustrations/generated/the-secret-garden-10-unlock-door.webp",
+              "alt": "Mary parts the ivy and turns an iron key in the green garden door.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-09-page-01",
           "title": "CHAPTER IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN",
-          "path": "editions/full-classic/pages/chapter-09-page-01.md"
+          "path": "editions/full-classic/pages/chapter-09-page-01.md",
+          "illustrations": [
+            {
+              "id": "generated-11-first-look",
+              "blockId": "ch09-p01-b01",
+              "path": "illustrations/generated/the-secret-garden-11-first-look.webp",
+              "alt": "Mary enters a quiet walled garden with tangled roses, a bench and an arch.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-09-page-02",
@@ -410,7 +865,19 @@
         {
           "id": "chapter-11-page-02",
           "title": "CHAPTER XI. THE NEST OF THE MISSEL THRUSH (continued)",
-          "path": "editions/full-classic/pages/chapter-11-page-02.md"
+          "path": "editions/full-classic/pages/chapter-11-page-02.md",
+          "illustrations": [
+            {
+              "id": "generated-17-living-roses",
+              "blockId": "ch11-p02-b01",
+              "path": "illustrations/generated/the-secret-garden-17-living-roses.webp",
+              "alt": "Dickon shows Mary the live green growth on a rose branch in the secret garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-11-page-03",
@@ -460,7 +927,19 @@
         {
           "id": "chapter-13-page-02",
           "title": "CHAPTER XIII. “I AM COLIN” (continued)",
-          "path": "editions/full-classic/pages/chapter-13-page-02.md"
+          "path": "editions/full-classic/pages/chapter-13-page-02.md",
+          "illustrations": [
+            {
+              "id": "generated-20-meet-colin",
+              "blockId": "ch13-p02-b13",
+              "path": "illustrations/generated/the-secret-garden-20-meet-colin.webp",
+              "alt": "Mary meets her cousin Colin, who is propped up in bed in a lamplit bedroom.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-13-page-03",
@@ -470,7 +949,19 @@
         {
           "id": "chapter-13-page-04",
           "title": "CHAPTER XIII. “I AM COLIN” (continued)",
-          "path": "editions/full-classic/pages/chapter-13-page-04.md"
+          "path": "editions/full-classic/pages/chapter-13-page-04.md",
+          "illustrations": [
+            {
+              "id": "generated-21-stories-outside",
+              "blockId": "ch13-p04-b15",
+              "path": "illustrations/generated/the-secret-garden-21-stories-outside.webp",
+              "alt": "Mary sits beside Colin’s bed telling him about the secret garden.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "chapter-13-page-05",

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-missing-moonflower",
+  "title": "The Missing Moonflower",
+  "author": "Quill",
+  "modernByline": "Quill",
+  "description": "Rowan thinks a moonflower has lost its moon, but a patient search with Quill helps a little flower find the daylight and care it needs.",
+  "catalogueBlurb": "Rowan and Quill wonder why one little moonflower will not open.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "audiences": [
+      "Independent Reader",
+      "Read Together"
+    ],
+    "length": "Longer Read"
+  },
+  "series": {
+    "id": "quills-valley-tales",
+    "title": "Quill's Valley Tales",
+    "order": 2
+  },
+  "tags": [
+    "valley-tale",
+    "moonflowers",
+    "glade",
+    "friendship",
+    "curiosity"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "a-flower-that-wouldnt-open",
+        "title": "A Flower That Wouldn't Open",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "ask-quill",
+        "title": "A Question for Quill",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "following-the-light",
+        "title": "Following the Light",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-sheltered-patch",
+        "title": "The Sheltered Patch",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "moonlight-returns",
+        "title": "Moonlight Returns",
+        "path": "chapters/05.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-moonflower-at-dusk",
+      "chapterId": "a-flower-that-wouldnt-open",
+      "blockId": "moonflower-at-dusk",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan watches the changing faces of the moonflowers from the field’s edge at dusk."
+    },
+    {
+      "scene": "02-missing-bloom",
+      "chapterId": "a-flower-that-wouldnt-open",
+      "blockId": "missing-bloom",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan peers at a small, closed moonflower in a clay pot sheltered by tall grass."
+    },
+    {
+      "scene": "03-unsuccessful-search",
+      "chapterId": "a-flower-that-wouldnt-open",
+      "blockId": "a-not-so-good-guess",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan finds a snail, a shiny stone and an empty nutshell while looking through the grass."
+    },
+    {
+      "scene": "04-question-for-quill",
+      "chapterId": "ask-quill",
+      "blockId": "quill-and-rowan-book",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan asks Quill about the closed moonflower in the warm Story House library."
+    },
+    {
+      "scene": "05-a-better-question",
+      "chapterId": "ask-quill",
+      "blockId": "a-better-question",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Quill shows Rowan a picture of a plant with leaves above the soil and roots below."
+    },
+    {
+      "scene": "06-streamside-clues",
+      "chapterId": "following-the-light",
+      "blockId": "streamside-clues",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan and Quill pause beside the stream to compare plants in the damp bank and sunny grass."
+    },
+    {
+      "scene": "07-cottage-path",
+      "chapterId": "following-the-light",
+      "blockId": "cottage-path",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan and Quill meet a gardener tidying the flowerpots beside the cottage path."
+    },
+    {
+      "scene": "08-watching-the-shadows",
+      "chapterId": "following-the-light",
+      "blockId": "watching-the-shadows",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan watches the leaf shadows fall across the little pot while the field lies in sunlight."
+    },
+    {
+      "scene": "09-flower-in-shadow",
+      "chapterId": "the-sheltered-patch",
+      "blockId": "flower-in-shadow",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Quill and Rowan examine the healthy leaves and slightly damp soil of the little potted moonflower."
+    },
+    {
+      "scene": "10-room-to-grow",
+      "chapterId": "the-sheltered-patch",
+      "blockId": "room-to-grow",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan and Quill settle the same little pot in a sheltered, brighter part of the field’s edge."
+    },
+    {
+      "scene": "11-quiet-glow",
+      "chapterId": "moonlight-returns",
+      "blockId": "quiet-glow",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan and Quill watch the little moonflower finally open its frosty petals around a golden centre.",
+      "preferredCover": true
+    },
+    {
+      "scene": "12-return-home",
+      "chapterId": "moonlight-returns",
+      "blockId": "return-home",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Rowan and Quill walk home beside the softly lit cottage and moonlit stream."
+    }
+  ],
+  "note": "Authoring handoff metadata only. Original single edition; no Full Classic or historic art. New scenes, cover candidate and exact assets require actual independent visual review and WIF materialisation; no catalogue or stream changes."
+}

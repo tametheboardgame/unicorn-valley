@@ -1,0 +1,277 @@
+{
+  "titleId": "the-snow-queen",
+  "coverScene": "02-summer-window-garden",
+  "assets": [
+    {
+      "scene": "01-mirror-shards",
+      "sourceName": "sh2-b01-the-snow-queen-01-mirror-shards-v1.png",
+      "localSourcePath": "art/01-mirror-shards-v1.png",
+      "sha256": "0f2dea56c768f498e54f53ab4b78f3dc2938fd5ec2cbfe1f74b79f5fcfc63cc1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Readable magical mirror cracking into shards, warm valley vs bleak reflection, small nonthreatening trolls. Original non-franchise visual.",
+      "driveFileId": "12gPgD5VOQzzc-BZVOf4k1qpdBqy-hpJs",
+      "stagingVerified": true
+    },
+    {
+      "scene": "02-summer-window-garden",
+      "sourceName": "sh2-b01-the-snow-queen-02-summer-window-garden-v1.png",
+      "localSourcePath": "art/02-summer-window-garden-v1.png",
+      "sha256": "81c9556f789f85d599d9d4aaf3bba358f4515da34933c7d11e2c9b01f8e928ad",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Exact child anchors, enclosed rooftop garden, roses and open picture book; centre portrait crop retains two faces/book.",
+      "driveFileId": "1dVrj8lSo9iny7btf3ab3taig17F7OM7d",
+      "stagingVerified": true
+    },
+    {
+      "scene": "03-queen-window",
+      "sourceName": "sh2-b01-the-snow-queen-03-queen-window-v1.png",
+      "localSourcePath": "art/03-queen-window-v1.png",
+      "sha256": "bd6008ec36be205029c5e5841e29f3bbd5b3c93610a7e17a84a653471f1e3973",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Same Kay from behind, serene distant regal Queen with original snowflake headdress and entirely opaque lavender silver cloak, frosty window separates.",
+      "driveFileId": "1_lYEqH3a8pdp3_2gZndUWIYmM4hAqX9I",
+      "stagingVerified": true
+    },
+    {
+      "scene": "04-queen-sleigh",
+      "sourceName": "sh2-b01-the-snow-queen-04-queen-sleigh-v1.png",
+      "localSourcePath": "art/04-queen-sleigh-v1.png",
+      "sha256": "902ea2f8cceaa001cbb60a56ec831e876d6788c2a06210c0aa7e0462290fbf71",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Queen and Kay identities continuous, safe seated snug boy, sleigh and empty little sled trailing, snowbirds, painterly moonlit sky.",
+      "driveFileId": "1J7kgY_hbbGbl58Mnwn6xaYScLqnje0rU",
+      "stagingVerified": true
+    },
+    {
+      "scene": "05-red-shoes-river",
+      "sourceName": "sh2-b01-the-snow-queen-05-red-shoes-river-v1.png",
+      "localSourcePath": "art/05-red-shoes-river-v1.png",
+      "sha256": "9650d3d59859be12c3f81cdb9d5c6037661e3ef0c0173fc9e2b76a15e60a95ce",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Same Gerda safely sitting in rowing boat, two empty red shoes floating behind, sparrows and cottage, no distress.",
+      "driveFileId": "15fPJu-T41G-23ZpKncH3DieF7kT-q3xh",
+      "stagingVerified": true
+    },
+    {
+      "scene": "06-flower-woman",
+      "sourceName": "sh2-b01-the-snow-queen-06-flower-woman-v1.png",
+      "localSourcePath": "art/06-flower-woman-v1.png",
+      "sha256": "2a7d2d3e1ed4e75bb53bb405c9137695cd3606009c8e28c3a9c58f359e0f416f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Garden keeper's rose-painted hat and multispecies flower cottage; no living roses visible, cherries offered, character/garment coherent.",
+      "driveFileId": "1kWHB5v0AD-Ri6YktpIVPhfNBgEo74uQJ",
+      "stagingVerified": true
+    },
+    {
+      "scene": "07-rose-remembers",
+      "sourceName": "sh2-b01-the-snow-queen-07-rose-remembers-v1.png",
+      "localSourcePath": "art/07-rose-remembers-v1.png",
+      "sha256": "e407dc6d52bc095de0db7c71aa17c49f252bc05a0381c543d465c22c3a286817",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Matching garden, one blooming rose bush and emotional recognition, stockinged child not wearing lost shoes.",
+      "driveFileId": "1CNXT-6u6vAKfBhgB5V19880t5KBmyl0m",
+      "stagingVerified": true
+    },
+    {
+      "scene": "08-kind-crow",
+      "sourceName": "sh2-b01-the-snow-queen-08-kind-crow-v1.png",
+      "localSourcePath": "art/08-kind-crow-v1.png",
+      "sha256": "ef477a6fe856bc1e2eec01dda928f65d7c9966419090447a3303030139adcb97",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Same Gerda, clear autumn-to-winter transition, anatomically natural charcoal crow speaking, stockinged feet; no danger.",
+      "driveFileId": "1Y0rACsumxyBvxmE6xc0PDHFa2rkmIBk8",
+      "stagingVerified": true
+    },
+    {
+      "scene": "09-warm-palace",
+      "sourceName": "sh2-b01-the-snow-queen-09-warm-palace-v1.png",
+      "localSourcePath": "art/09-warm-palace-v1.png",
+      "sha256": "f388967e63ea06656265c3e2bc677d14daf3d4d1eb1205b12b93ee85e190fa23",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Kind prince and princess both adult, two distinct crows, Gerda same early outfit, warm safe environment.",
+      "driveFileId": "1twBTDQzuQyD59s4a9GCSSuVdKMpvOax8",
+      "stagingVerified": true
+    },
+    {
+      "scene": "10-forest-camp",
+      "sourceName": "sh2-b01-the-snow-queen-10-forest-camp-v2.png",
+      "localSourcePath": "art/10-forest-camp-v2.png",
+      "sha256": "5fe7dd2fc95d0a77a22ca60eb0189062bf8bfa653432c94e1a52d40758c38b06",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. v2 explicitly distinguishes robber girl from Kay with rich olive complexion/black side-braid/russet ribbon; same Gerda in new winter coat, natural reindeer and pigeon stable, no weapons.",
+      "driveFileId": "1zGZ04YVBZIC0AF8kqL4i1SV-ug4R0Kje",
+      "stagingVerified": true
+    },
+    {
+      "scene": "11-reindeer-freed",
+      "sourceName": "sh2-b01-the-snow-queen-11-reindeer-freed-v1.png",
+      "localSourcePath": "art/11-reindeer-freed-v1.png",
+      "sha256": "a9693570eb5345ef5617f4ce1d8a6a505c3d413e239e671b0f9677aa43ed40b5",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Same two girls and reindeer, Gerda safely seated on blanket, robber girl unties rope/waves, no violence.",
+      "driveFileId": "1diBwWzssVJ3GDNHcTj7Bm366TrwaB-ZB",
+      "stagingVerified": true
+    },
+    {
+      "scene": "12-lapland-hut",
+      "sourceName": "sh2-b01-the-snow-queen-12-lapland-hut-v1.png",
+      "localSourcePath": "art/12-lapland-hut-v1.png",
+      "sha256": "68398eaa43c84827980c4ff92032ecdb5eccd031804ccf035f00bfaf0af6dda0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Same reindeer and Gerda, friendly older northern woman offering food, practical non-caricature dress, lamp and snowy cottage.",
+      "driveFileId": "1e41ol8qzJIT2AM60p5TJjpmfQ-H521-h",
+      "stagingVerified": true
+    },
+    {
+      "scene": "13-finland-wisdom",
+      "sourceName": "sh2-b01-the-snow-queen-13-finland-wisdom-v1.png",
+      "localSourcePath": "art/13-finland-wisdom-v1.png",
+      "sha256": "2a869da8ac92abf858989355cbdf8de7535ab9df71189643fbd14b92af92d3bc",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Distinct wise woman with silver hair woven green shawl, boots and mittens left by stove, Gerda fully covered, same reindeer at door.",
+      "driveFileId": "1KEABYC8zBWHO62H1gfO4sQgDcjjWvTgz",
+      "stagingVerified": true
+    },
+    {
+      "scene": "14-reindeer-through-snow",
+      "sourceName": "sh2-b01-the-snow-queen-14-reindeer-through-snow-v1.png",
+      "localSourcePath": "art/14-reindeer-through-snow-v1.png",
+      "sha256": "594417f07aaf2421b53c11f8735c18e65224f65194988a829d8b6499ffac5ec7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Gerda and reindeer part near berry bush, palace horizon, feet/hands discreetly covered/hidden; aurora. Cottage edge visible left; broad transitional landscape.",
+      "driveFileId": "1m1H9j1-16eVHlYuWAgDOiRDJG7asE9vL",
+      "stagingVerified": true
+    },
+    {
+      "scene": "15-kay-ice-tiles",
+      "sourceName": "sh2-b01-the-snow-queen-15-kay-ice-tiles-v1.png",
+      "localSourcePath": "art/15-kay-ice-tiles-v1.png",
+      "sha256": "bfe4a6af4da4af0a15e83d39cc3cd3eb1146e403043cffb84c60cb919a26ece3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Matching Kay, quiet sorrowful pose in coherent intricate ice palace, geometric ice chips without lettering, no distress focus.",
+      "driveFileId": "10FzmB49I9aXAoOEkXSsje5RBI0JukHax",
+      "stagingVerified": true
+    },
+    {
+      "scene": "16-heart-thaws",
+      "sourceName": "sh2-b01-the-snow-queen-16-heart-thaws-v1.png",
+      "localSourcePath": "art/16-heart-thaws-v1.png",
+      "sha256": "caddb84edd75b38209f7a1202da57765b42f783b108b67d57ec5756cf3f6c70b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Reunited fully clothed child friends embracing tenderly, same icy hall, golden light and abstract ice pieces; no kiss.",
+      "driveFileId": "1lOWtp1vw4PpEg5STK9G8c1WcowvKfvly",
+      "stagingVerified": true
+    },
+    {
+      "scene": "17-northbound-return",
+      "sourceName": "sh2-b01-the-snow-queen-17-northbound-return-v1.png",
+      "localSourcePath": "art/17-northbound-return-v1.png",
+      "sha256": "473aafe8f78b0dfd89808ff64a7e9af80f70f3bb8568377d729a0c8a60225bd4",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Two clearly distinct reindeer carry same Gerda and Kay, restored warm accessories, spring shoots and golden sunrise. Minor directional ambiguity: animals face different directions as they look back at one another; still depicts shared southward return/rest moment. Targeted edit blocked by quota; acceptable for scene beat if independent reviewer agrees.",
+      "driveFileId": "1_bleapIeOikVcG15u8--Yeboh0qCMZCj",
+      "stagingVerified": true
+    },
+    {
+      "scene": "18-gerdas-return",
+      "sourceName": "sh2-b01-the-snow-queen-18-gerdas-return-v1.png",
+      "localSourcePath": "art/18-gerdas-return-v1.png",
+      "sha256": "080cbddc7900e3163f51c113b9d9c01c5944d2018dba540f177f193e42b5b55f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-scene visual review PASS. Recognizable rooftop nook, familiar characters, kindly grandmother in lavender and blue, no body exposure. Minor continuity: Gerda wearing same-style red shoes after losing originals; can be replacement shoes supplied by the northern helpers. Targeted change blocked by quota. Modern return only recommended: historic ending explicit grown-up people, art depicts children; do not reuse in Full Classic.",
+      "driveFileId": "19FM1GDxTfpSGnFTDLZrTMGGoMe1U6lYI",
+      "stagingVerified": true
+    }
+  ],
+  "cumulativeReview": "Independent 18-scene actual visual and central cover review passed. Scene17 reindeer pausing together rather than moving in one direction; compatible return scene. Scene18 modern return children with same-style replacement shoes; excluded from historical adult ending."
+}

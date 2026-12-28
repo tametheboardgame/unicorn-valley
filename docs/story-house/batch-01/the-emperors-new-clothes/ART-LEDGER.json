@@ -1,0 +1,97 @@
+{
+  "titleId": "the-emperors-new-clothes",
+  "coverScene": "01-wardrobe-palace",
+  "assets": [
+    {
+      "scene": "01-wardrobe-palace",
+      "sourceName": "sh2-b01-the-emperors-new-clothes-01-wardrobe-palace-v1.png",
+      "localSourcePath": "art/01-wardrobe-palace-v1.png",
+      "driveFileId": "12fVJ0r0poTGiONX5o6MCaB9qS3CFuzLt",
+      "sha256": "1068bef6203bf4e27e217854bc0212bdc7cea3f67948f567da6c95501a19593d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Root independent actual contact review: royal identity and clothes, centred 3:4 ruler plus garment; cover crop acceptable. Warm detailed cover-quality composition; original emperor, proud expression, matching royal wardrobe style; well-formed hands, fully clothed.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "02-empty-looms",
+      "sourceName": "sh2-b01-the-emperors-new-clothes-02-empty-looms-v1.png",
+      "localSourcePath": "art/02-empty-looms-v1.png",
+      "driveFileId": "1azkQBH9yxX7l5phogZPvvyRSFlxDGRR0",
+      "sha256": "246ef7105f75d23db2049334dc2549f60a5d4aa680046ef7680a55e886811a74",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Distinct two weavers, loom visibly empty, silk and private bag visible, clear action. Two distinct tricksters, bare wooden frames, silk separate on bench/satchel; readable deception and coins, warm palette. No text.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "03-courtiers-pretend",
+      "sourceName": "sh2-b01-the-emperors-new-clothes-03-courtiers-pretend-v1.png",
+      "localSourcePath": "art/03-courtiers-pretend-v1.png",
+      "driveFileId": "1eYz7Vt8Mfux8ezJvRoJwmAk27hrx_6Ah",
+      "sha256": "cd28baa96de6d066d3df555e3383c08d032f3131011b3362e4b86f2480a90e80",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Same weavers/loom, elderly minister in spectacles and distinctive peering pose. Same two tricksters and bare loom, elderly silver-haired bearded minister in dark teal with spectacles; expressive uncertainty, all modest.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "04-royal-visit",
+      "sourceName": "sh2-b01-the-emperors-new-clothes-04-royal-visit-v2.png",
+      "localSourcePath": "art/04-royal-visit-v2.png",
+      "driveFileId": "17lYAFjOuobiSuiOJiKQe7kT-MKyYaf1s",
+      "sha256": "e2f1add4c38fddca63c0e2bc23c85806f6008ef638b4d0287013ba153f8dc063",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Repair v2 clear separate courtier and emperor, bare loom remains central; continuity passed. v2 fixes v1 courtier resembling tall weaver; younger clean-shaven plum-coated courtier now distinct, five identifiable people, emperor and minister consistent. One bare loom centred; second cropped out, story remains clear. No story lettering.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "05-procession-canopy",
+      "sourceName": "sh2-b01-the-emperors-new-clothes-05-procession-canopy-v1.png",
+      "localSourcePath": "art/05-procession-canopy-v1.png",
+      "driveFileId": "1fNvnJsZLI5KeTQ2JSLPQmWdtB4gk-qu6",
+      "sha256": "a7cf1ce5f1483e82e95d5578e651df346bcf3d954a9215f906ad7a3346a64c40",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Same emperor crown and face, modest opaque ivory tunic/trousers and shoes, no nudity; procession and empty cloth gesture read. Same moustached emperor/crown, fully opaque modest long ivory robe and trousers and shoes, courtiers hold empty air, town canopy and sunlight.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "06-child-speaks",
+      "sourceName": "sh2-b01-the-emperors-new-clothes-06-child-speaks-v1.png",
+      "localSourcePath": "art/06-child-speaks-v1.png",
+      "driveFileId": "1YxeaCCSvZ-3qF4W5Dudmh8NMTHqoMJEf",
+      "sha256": "f96f1f5c16dabdf20b71f2561f6035992fa03465edf6046331dcd6441bf3bdd2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Same town/canopy, child pointing and father listening, crowd reaction; Emperor distant and covered. Young fully clothed yellow-coated child pointing while holding father's hand, adults react, canopy and emperor safely distant and partly occluded; no nudity or humiliating focus.",
+      "stagingVerified": true,
+      "revision": 1
+    }
+  ],
+  "cumulativeReview": "Root independent actual-image contact sheet review passed all six selected final assets; agent also inspected full-resolution and repaired one identity problem. Scene 05 opaque modest attire; no nudity. No separate cover."
+}

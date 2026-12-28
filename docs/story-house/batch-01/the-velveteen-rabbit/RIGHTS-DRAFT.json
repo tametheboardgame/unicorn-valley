@@ -1,0 +1,25 @@
+{
+  "titleId": "the-velveteen-rabbit",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": false,
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on named historical source",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Velveteen_Rabbit",
+      "notes": "Based on Margery Williams Bianco's Heinemann 1922 original, checked against NYPL scan and validated Wikisource. Author died 1944; UK/US text public domain. New child-friendly wording; retains fever, separation, loss and transformation, softens disposal threat. No historical or contemporary publisher art. Exact corrected 1922 Full Classic deferred until complete typography/paragraph collation; no incomplete Classic declared."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Planned new original Story House generated artwork",
+      "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1922,
+    "curatorNotes": "Based on Margery Williams Bianco's Heinemann 1922 original, checked against NYPL scan and validated Wikisource. Author died 1944; UK/US text public domain. New child-friendly wording; retains fever, separation, loss and transformation, softens disposal threat. No historical or contemporary publisher art. Exact corrected 1922 Full Classic deferred until complete typography/paragraph collation; no incomplete Classic declared."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-emperors-new-clothes",
+  "title": "The Emperor's New Clothes",
+  "author": "Hans Christian Andersen",
+  "modernByline": "Hans Christian Andersen, retold by Quill",
+  "description": "Two cunning strangers convince a clothes-loving emperor that their imaginary cloth is magical, until a little child tells the truth.",
+  "catalogueBlurb": "An emperor’s imaginary new suit is no match for one honest little voice.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "truth",
+    "courage",
+    "humour",
+    "fairy-tale",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "the-emperors-fashion",
+        "title": "The Emperor’s Wardrobe",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "invisible-cloth",
+        "title": "A Most Unusual Fitting",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "parade-of-honesty",
+        "title": "The Little Voice in the Crowd",
+        "path": "chapters/03.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-wardrobe-palace",
+      "chapterId": "the-emperors-fashion",
+      "blockId": "wardrobe-palace",
+      "classicChapterId": "page-01",
+      "classicBlockId": "p01-b01",
+      "alt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room.",
+      "preferredCover": true
+    },
+    {
+      "scene": "02-empty-looms",
+      "chapterId": "the-emperors-fashion",
+      "blockId": "empty-looms",
+      "classicChapterId": "page-02",
+      "classicBlockId": "p02-b01",
+      "alt": "Two pretended weavers work at empty wooden looms while hiding the silk and gold."
+    },
+    {
+      "scene": "03-courtiers-pretend",
+      "chapterId": "invisible-cloth",
+      "blockId": "courtiers-pretend",
+      "classicChapterId": "page-03",
+      "classicBlockId": "p03-b01",
+      "alt": "The minister peers through his spectacles at an empty loom and pretends to admire the cloth."
+    },
+    {
+      "scene": "04-royal-visit",
+      "chapterId": "invisible-cloth",
+      "blockId": "royal-visit",
+      "classicChapterId": "page-05",
+      "classicBlockId": "p05-b02",
+      "alt": "The emperor and his courtiers admire the cloth that isn’t there."
+    },
+    {
+      "scene": "05-procession-canopy",
+      "chapterId": "parade-of-honesty",
+      "blockId": "procession-canopy",
+      "classicChapterId": "page-08",
+      "classicBlockId": "p08-b01",
+      "alt": "The emperor walks beneath a splendid canopy while courtiers pretend to carry an invisible cloak."
+    },
+    {
+      "scene": "06-child-speaks",
+      "chapterId": "parade-of-honesty",
+      "blockId": "child-speaks",
+      "classicChapterId": "page-08",
+      "classicBlockId": "p08-b02",
+      "alt": "A child notices that the emperor has no new suit, and a surprised crowd begins to agree."
+    }
+  ],
+  "note": "Original Story House retelling based on the 1900 Brækstad translation. Artwork pending independent review."
+}

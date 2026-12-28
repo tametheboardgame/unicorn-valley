@@ -4,6 +4,25 @@
   "title": "The Emperor's New Clothes",
   "description": "Two cunning strangers convince a clothes-loving emperor that their imaginary cloth is magical, until a little child tells the truth.",
   "catalogueBlurb": "An emperor’s imaginary new suit is no match for one honest little voice.",
+  "cover": {
+    "path": "illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+    "alt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room."
+  },
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+        "alt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Scene-specific artwork pending independent visual review; no historic or contemporary publisher art copied."
+      }
+    }
+  ],
   "series": null,
   "tags": [
     "classic-retelling",
@@ -27,7 +46,7 @@
     "length": "Quick Read"
   },
   "publication": {
-    "status": "draft"
+    "status": "published"
   },
   "defaultEditionId": "story-house",
   "editions": [
@@ -59,17 +78,83 @@
         {
           "id": "the-emperors-fashion",
           "title": "The Emperor’s Wardrobe",
-          "path": "chapters/01.md"
+          "path": "chapters/01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-wardrobe-palace",
+              "blockId": "wardrobe-palace",
+              "path": "illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+              "alt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-02-empty-looms",
+              "blockId": "empty-looms",
+              "path": "illustrations/generated/the-emperors-new-clothes-02-empty-looms.webp",
+              "alt": "Two pretended weavers work at empty wooden looms while hiding the silk and gold.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "invisible-cloth",
           "title": "A Most Unusual Fitting",
-          "path": "chapters/02.md"
+          "path": "chapters/02.md",
+          "illustrations": [
+            {
+              "id": "generated-03-courtiers-pretend",
+              "blockId": "courtiers-pretend",
+              "path": "illustrations/generated/the-emperors-new-clothes-03-courtiers-pretend.webp",
+              "alt": "The minister peers through his spectacles at an empty loom and pretends to admire the cloth.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-04-royal-visit",
+              "blockId": "royal-visit",
+              "path": "illustrations/generated/the-emperors-new-clothes-04-royal-visit.webp",
+              "alt": "The emperor and his courtiers admire the cloth that isn’t there.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "parade-of-honesty",
           "title": "The Little Voice in the Crowd",
-          "path": "chapters/03.md"
+          "path": "chapters/03.md",
+          "illustrations": [
+            {
+              "id": "generated-05-procession-canopy",
+              "blockId": "procession-canopy",
+              "path": "illustrations/generated/the-emperors-new-clothes-05-procession-canopy.webp",
+              "alt": "The emperor walks beneath a splendid canopy while courtiers pretend to carry an invisible cloak.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-06-child-speaks",
+              "blockId": "child-speaks",
+              "path": "illustrations/generated/the-emperors-new-clothes-06-child-speaks.webp",
+              "alt": "A child notices that the emperor has no new suit, and a surprised crowd begins to agree.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         }
       ]
     },
@@ -101,17 +186,53 @@
         {
           "id": "page-01",
           "title": "The Emperor's New Clothes",
-          "path": "editions/full-classic/pages/page-01.md"
+          "path": "editions/full-classic/pages/page-01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-wardrobe-palace",
+              "blockId": "p01-b01",
+              "path": "illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+              "alt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-02",
           "title": "Continued (2)",
-          "path": "editions/full-classic/pages/page-02.md"
+          "path": "editions/full-classic/pages/page-02.md",
+          "illustrations": [
+            {
+              "id": "generated-02-empty-looms",
+              "blockId": "p02-b01",
+              "path": "illustrations/generated/the-emperors-new-clothes-02-empty-looms.webp",
+              "alt": "Two pretended weavers work at empty wooden looms while hiding the silk and gold.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-03",
           "title": "Continued (3)",
-          "path": "editions/full-classic/pages/page-03.md"
+          "path": "editions/full-classic/pages/page-03.md",
+          "illustrations": [
+            {
+              "id": "generated-03-courtiers-pretend",
+              "blockId": "p03-b01",
+              "path": "illustrations/generated/the-emperors-new-clothes-03-courtiers-pretend.webp",
+              "alt": "The minister peers through his spectacles at an empty loom and pretends to admire the cloth.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-04",
@@ -121,7 +242,19 @@
         {
           "id": "page-05",
           "title": "Continued (5)",
-          "path": "editions/full-classic/pages/page-05.md"
+          "path": "editions/full-classic/pages/page-05.md",
+          "illustrations": [
+            {
+              "id": "generated-04-royal-visit",
+              "blockId": "p05-b02",
+              "path": "illustrations/generated/the-emperors-new-clothes-04-royal-visit.webp",
+              "alt": "The emperor and his courtiers admire the cloth that isn’t there.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         },
         {
           "id": "page-06",
@@ -136,7 +269,29 @@
         {
           "id": "page-08",
           "title": "Continued (8)",
-          "path": "editions/full-classic/pages/page-08.md"
+          "path": "editions/full-classic/pages/page-08.md",
+          "illustrations": [
+            {
+              "id": "generated-05-procession-canopy",
+              "blockId": "p08-b01",
+              "path": "illustrations/generated/the-emperors-new-clothes-05-procession-canopy.webp",
+              "alt": "The emperor walks beneath a splendid canopy while courtiers pretend to carry an invisible cloak.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-06-child-speaks",
+              "blockId": "p08-b02",
+              "path": "illustrations/generated/the-emperors-new-clothes-06-child-speaks.webp",
+              "alt": "A child notices that the emperor has no new suit, and a surprised crowd begins to agree.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
         }
       ]
     }
