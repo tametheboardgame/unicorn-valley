@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "All ten manuscripts and rights ready; four titles' 27 selected illustrations independently reviewed, Drive staged and exact Git WIF output verified. Remaining six in parallel art production. Keep one hidden draft branch; actual grouped review and protected CI required after release checkpoint.",
+  "nextAction": "All ten manuscripts complete. Seven titles' 74 final illustrations independently reviewed and Drive staged; 51 exact WIF assets verified, 23 more materialising. Secret Garden 23/33 and Moonflower 2/12 actual selected; Meadow 0/13. Built-in ImageGen reports quota reset 19:02:49 GMT; continue non-generation work now and resume 33 remaining scenes after reset. Draft-only, no catalogue publication or production merge without grouped approval.",
   "titles": [
     {
       "order": 1,
@@ -173,7 +173,7 @@
         4,
         5
       ],
-      "stage": "manuscript_ready",
+      "stage": "assets_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -190,6 +190,17 @@
           "type": "manuscript_and_scene_plan_ready",
           "path": "docs/story-house/batch-01/goldilocks-and-the-three-bears/TITLE-DRAFT.json",
           "finding": "5 modern chapters/pages, 5 scene anchors. Modern-only Pyle variant; one marker and one image per page. Gentle apology and repair ending distinguish original modern retelling. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/goldilocks-and-the-three-bears/ART-LEDGER.json",
+          "finding": "5/5 actual selected originals independently reviewed, matched expected dimensions and Drive checksum/parent. Actual local candidate decoded all 5 WebP assets and verified visual identity."
+        },
+        {
+          "type": "wif_triggered",
+          "branch": "agent/story-house-b01-preview",
+          "head": "46e77cef20400285caac2c10f1ecb836ba633b3c",
+          "finding": "23 unique manifests and hidden manuscripts staged together; exact WIF verification outstanding. No catalogue publication."
         }
       ]
     },
@@ -461,13 +472,24 @@
         15,
         22
       ],
-      "stage": "manuscript_ready",
+      "stage": "assets_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
           "type": "manuscript_and_scene_plan_ready",
           "path": "docs/story-house/batch-01/the-snow-queen/TITLE-DRAFT.json",
           "finding": "7 modern chapters, 18 planned images. Full Classic 36 pages, all seven 1900 Brækstad parts and hymn verses; documented scan/OCR corrections and sensitive historical context; complete named edition, not facsimile claim. Root independent review of actual modern text complete. Art production underway."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/the-snow-queen/ART-LEDGER.json",
+          "finding": "18/18 actual selected originals independently reviewed, matched expected dimensions and Drive checksum/parent. Actual local candidate decoded all 18 WebP assets and verified visual identity."
+        },
+        {
+          "type": "wif_triggered",
+          "branch": "agent/story-house-b01-preview",
+          "head": "46e77cef20400285caac2c10f1ecb836ba633b3c",
+          "finding": "23 unique manifests and hidden manuscripts staged together; exact WIF verification outstanding. No catalogue publication."
         }
       ]
     },
@@ -490,13 +512,147 @@
         20,
         30
       ],
-      "stage": "manuscript_ready",
+      "stage": "assets_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
           "type": "manuscript_and_scene_plan_ready",
           "path": "docs/story-house/batch-01/the-wind-in-the-willows/TITLE-DRAFT.json",
           "finding": "12 modern chapters, 24 planned images. Full Classic 130 reader pages, all twelve PG #289 chapters, 899 paragraphs, 58,289 words compared to validated historical 1908; modern covers all original arcs, one typo corrected in independent read. Root independent review of actual modern text complete. Art production underway."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/the-wind-in-the-willows/ART-LEDGER.json",
+          "finding": "24/24 actual selected originals independently reviewed, matched expected dimensions and Drive checksum/parent. Actual local candidate decoded all 24 WebP assets and verified visual identity."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "40f174f75160526437ed043cf25ac7b00bca9f4c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52326826183",
+          "finding": "Existing WIF production transform passed; all 24 actual Git WebP blob hashes exactly matched local reviewed decoded transforms; hidden title aggregate unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-01-mole-emerges.webp",
+              "sha": "05b9794e5597ef0c9f3c1e49cf8cf81d419a57c0",
+              "size": 540240
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
+              "sha": "6bc6512f6bd1d478efee45bd909890495b9f91e6",
+              "size": 545208
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-03-caravan.webp",
+              "sha": "a9bfe4bb0a248cb14f437eb1d96bf7cd7a0c34d1",
+              "size": 589398
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-04-toads-car.webp",
+              "sha": "07c1672fdafbba93fc68aa6f676fb09b3c8764c8",
+              "size": 637212
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-05-wild-wood.webp",
+              "sha": "fcdb8548731dcfaa1682256d09bc43be75f0015f",
+              "size": 500144
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-06-wild-wood-snow.webp",
+              "sha": "f42524add23110c9b2a700e5db358040695a3257",
+              "size": 558522
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-07-badger-fireplace.webp",
+              "sha": "bc3b1263f9d33b0f87482a66c00b9a16e95339d2",
+              "size": 573912
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-08-badgers-tunnels.webp",
+              "sha": "4067d0dcae1b2f0c618782bfaf1a9b060744fd12",
+              "size": 566244
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-09-moles-old-home.webp",
+              "sha": "65b66bbd5c2deff099f6548813eb3dd0b6b09aff",
+              "size": 615480
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-10-field-mice-supper.webp",
+              "sha": "aac82285a60e02fce7ff17d181950ce79e324daf",
+              "size": 582854
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-11-friends-intervene.webp",
+              "sha": "a5054a60145a53b5c086089a97016f9f5de4d9f6",
+              "size": 610670
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-12-toad-in-trouble.webp",
+              "sha": "6bdbdedfc973a7b81e1e3cb4be58f308fea88193",
+              "size": 471808
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-13-search-portly.webp",
+              "sha": "1fa4ca8d899b9f6d91da6d2f0f4fcedba302ddd5",
+              "size": 535224
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-14-piper-island.webp",
+              "sha": "ea921d8796b94568c7c5a013bf0fb67f83f34c43",
+              "size": 560246
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-15-gaolers-daughter.webp",
+              "sha": "f80549696e416f06feae545f5e7ff698236446fe",
+              "size": 393906
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-16-steam-train.webp",
+              "sha": "6b53c6875cb612fbc57c2b521730d5379ab308c2",
+              "size": 411586
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-17-wayfarers.webp",
+              "sha": "b52f7bc98d57eeca350396dd092f89fd6272139d",
+              "size": 574804
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-18-rat-poetry.webp",
+              "sha": "39685c145c2d0f60a3ababc9d31d991503a66b09",
+              "size": 552362
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-19-barge.webp",
+              "sha": "0691b091d065e5f8be6108dd3defab94e6b9f682",
+              "size": 412734
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-20-rat-rescues-toad.webp",
+              "sha": "55c8a07d241fa048eee6f78d87a49c3e669ed99f",
+              "size": 526114
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-21-toad-hall-occupied.webp",
+              "sha": "0d1cfa21b8b57b92c3d984bb2dfb56e9b551219b",
+              "size": 605990
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-22-moles-clever-plan.webp",
+              "sha": "2c8d7b914d256c187315ea9b5ce8b415d127492c",
+              "size": 574442
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-23-hall-reclaimed.webp",
+              "sha": "4d920aa6944aecaca5bd58079861cde4dd2997fc",
+              "size": 540590
+            },
+            {
+              "path": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-24-reunion-banquet.webp",
+              "sha": "51df089dbc1c3839556c12a43550d12ac93a7e4d",
+              "size": 510926
+            }
+          ]
         }
       ]
     },
@@ -526,6 +682,12 @@
           "type": "manuscript_and_scene_plan_ready",
           "path": "docs/story-house/batch-01/the-secret-garden/TITLE-DRAFT.json",
           "finding": "11 modern chapters, 33 planned images. Full Classic 154 reader pages, all 27 PG #113 chapters and 2,130 paragraphs, 80,310 words; compared to validated 1911 scanned transcriptions, modern emphasizes inclusion, rest and choice rather than miraculous cure; 10 compatible classic art placements. Root independent review of actual modern text complete. Art production underway."
+        },
+        {
+          "type": "imagegen_quota_checkpoint",
+          "at": "2026-12-28T15:33:00Z",
+          "resetAt": "2026-12-28T19:02:49Z",
+          "finding": "23 actual producer-reviewed selected PNGs saved; 10 remain. No paid/alternate generation; resume after reset. Local partial ledger and continuation prompts retained; independent review and Drive verification outstanding."
         }
       ]
     },
@@ -555,6 +717,12 @@
           "type": "manuscript_and_scene_plan_ready",
           "path": "docs/story-house/batch-01/the-missing-moonflower/TITLE-DRAFT.json",
           "finding": "5 modern chapters/pages, 12 scene anchors. Quill original book 2, revised care/ordinary light and patience; no quest seeds, Willow changes, new flags or mechanics. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "imagegen_quota_checkpoint",
+          "at": "2026-12-28T15:33:00Z",
+          "resetAt": "2026-12-28T19:02:49Z",
+          "finding": "2 actual producer-reviewed selected PNGs saved; 10 remain. No paid/alternate generation; resume after reset. Local partial ledger and continuation prompts retained; independent review and Drive verification outstanding."
         }
       ]
     },
@@ -584,6 +752,12 @@
           "type": "manuscript_and_scene_plan_ready",
           "path": "docs/story-house/batch-01/the-rainbow-meadow-mystery/TITLE-DRAFT.json",
           "finding": "5 modern chapters/pages, 13 scene anchors. Quill original book 3, wind bell and reflection independent, picnic; public outdoor view only, no changed quest, unlock, interior or reward. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        },
+        {
+          "type": "imagegen_quota_checkpoint",
+          "at": "2026-12-28T15:33:00Z",
+          "resetAt": "2026-12-28T19:02:49Z",
+          "finding": "0 actual producer-reviewed selected PNGs saved; 13 remain. No paid/alternate generation; resume after reset. Previous worker's partial file is invalid (zero bytes); new owner must generate a complete anchor."
         }
       ]
     }

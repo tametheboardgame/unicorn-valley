@@ -213,8 +213,8 @@
       "scene": "18-gerdas-return",
       "chapterId": "the-snow-queens-palace",
       "blockId": "gerdas-return",
-      "classicChapterId": "page-36",
-      "classicBlockId": "s07-p05-b01",
+      "classicChapterId": null,
+      "classicBlockId": null,
       "alt": "Gerda and Kay return to their grandmother and the little rooftop garden of roses."
     }
   ],
