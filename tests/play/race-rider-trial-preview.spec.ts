@@ -441,13 +441,19 @@ test('a trail score survives a failed write and can be saved without racing agai
 test('Just Games runs the Meadow trail and returns to the catalogue without writing a Cup score', async ({
   page,
 }) => {
-  await seedAdventure(page, createDefaultSave());
+  const save = createDefaultSave();
+  save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
+  await seedAdventure(page, save);
   await page.goto('/?diagnostics=1');
   await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
   const readSave = () => page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
   const initialSave = await readSave();
   await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
   const catalogue = 'JustGamesScene';
+  await waitForNamedObject(page, catalogue, 'just-games-card:rainbow-run-racing');
+  await clickNamedObject(page, catalogue, 'just-games-card:rainbow-run-racing');
+  await waitForNamedObject(page, catalogue, 'just-games-cup:meadow');
+  await clickNamedObject(page, catalogue, 'just-games-cup:meadow');
   await waitForNamedObject(page, catalogue, `just-games-variant:${RIDER_CUP_EVENT_IDS.meadow}`);
   await clickNamedObject(page, catalogue, `just-games-variant:${RIDER_CUP_EVENT_IDS.meadow}`);
   await clickNamedObject(page, catalogue, 'just-games-play');
