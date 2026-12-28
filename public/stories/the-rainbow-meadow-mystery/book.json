@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "id": "the-rainbow-meadow-mystery",
+  "title": "The Rainbow Meadow Mystery",
+  "description": "A young unicorn hears three puzzling notes in Rainbow Meadow. With Quill and Breeze, Rowan follows the wind, watches the pond and discovers that the loveliest mysteries sometimes have ordinary answers.",
+  "catalogueBlurb": "Rowan follows three mysterious notes across Rainbow Meadow with his friends.",
+  "series": {
+    "id": "quills-valley-tales",
+    "title": "Quill's Valley Tales",
+    "order": 3
+  },
+  "tags": [
+    "valley-tale",
+    "rainbow-meadow",
+    "mystery",
+    "friendship",
+    "nature",
+    "wind",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Mystery",
+      "Fantasy",
+      "Adventure"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New original Everhorn Story House fiction written for SH2.10 / Quill's Valley Tales",
+          "notes": "No adaptation, no external copyrighted text or historical edition; original wording with continuity drawn only from the authorised project canon and published original Book 1. Quill is the in-world author and shelf byline."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Planned new original artwork for Everhorn Story House",
+          "notes": "Art not generated or accepted at manuscript handoff. Reference the project's accepted original Rowan and Quill artwork and existing game appearance, with scene-by-scene source, actual independent criticism, Drive/WIF materialisation and owner approval recorded before publication. No historic or external publisher pictures."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House single original edition"
+        },
+        "originalPublicationYear": 2026,
+        "curatorNotes": "Original five-chapter illustrated mystery; proposed 13 new reader scenes and one reader-image cover reuse. Reassuring observation, friendship, wind and reflections; book-only narrative does not affect game quests, rewards, saves or locked locations. 2026 is intended publication year; update if released later."
+      },
+      "chapters": [
+        {
+          "id": "the-odd-meadow-sound",
+          "title": "The Odd Meadow Sound",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "clues-by-the-pond",
+          "title": "Clues by the Pond",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "breeze-and-the-bell",
+          "title": "Breeze and the Bell",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "a-view-from-the-hill",
+          "title": "A View from the Hill",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-meadow-celebrates",
+          "title": "The Meadow Celebrates",
+          "path": "chapters/05.md"
+        }
+      ]
+    }
+  ]
+}

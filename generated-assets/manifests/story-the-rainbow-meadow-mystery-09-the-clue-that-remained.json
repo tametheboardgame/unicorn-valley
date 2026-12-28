@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1JYN9trJqRzgkuOzS9B2Yu-abx3Qct6dq"
+  },
+  "expectedSourceName": "sh2-b01-the-rainbow-meadow-mystery-09-the-clue-that-remained-v1.png",
+  "destination": "public/stories/the-rainbow-meadow-mystery/illustrations/generated/the-rainbow-meadow-mystery-09-the-clue-that-remained.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

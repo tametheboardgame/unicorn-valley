@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1mwccbW5c69zM5cXVeKdQ0fmjuZSCIkfj"
+  },
+  "expectedSourceName": "sh2-b01-the-rainbow-meadow-mystery-06-two-different-clues-v1.png",
+  "destination": "public/stories/the-rainbow-meadow-mystery/illustrations/generated/the-rainbow-meadow-mystery-06-two-different-clues.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,913 @@
+{
+  "schemaVersion": 2,
+  "id": "the-secret-garden",
+  "title": "The Secret Garden",
+  "description": "Mary Lennox finds a forgotten garden at Misselthwaite Manor, and learns with Dickon and Colin how to grow plants, make friends and find a place to belong.",
+  "catalogueBlurb": "Mary finds a hidden garden and shares its secrets with two new friends.",
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "garden",
+    "friendship",
+    "nature",
+    "family",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Adventure",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Frances Hodgson Burnett, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling of Frances Hodgson Burnett's public-domain 1911 novel",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/113",
+          "notes": "Original new wording, maintaining core narrative while removing racial and class stereotypes and adapting historical health and disability beliefs. Burnett died 1924; UK and US underlying rights established in source record."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Planned new Story House artwork; not yet generated",
+          "notes": "Thirty-three planned original illustrations. Actual art generation, provenance and visual review pending; no historical or later publisher artwork used or copied."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1911,
+        "curatorNotes": "New eleven-chapter retelling. Friendship, grief, gardening, agency and belonging replace historical stereotypes and the notion that health or mobility determines worth. Gardens and optimism are not cures."
+      },
+      "chapters": [
+        {
+          "id": "mary-arrives",
+          "title": "Across the Moor",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-strange-house",
+          "title": "A House Full of Doors",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "finding-the-key",
+          "title": "The Robin’s Discovery",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "robin-and-the-door",
+          "title": "The Hidden Door",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-hidden-garden",
+          "title": "A Little Bit of Earth",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "meeting-dickon",
+          "title": "A Friend Who Understands",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "colins-secret",
+          "title": "The Cry in the Night",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "the-garden-grows",
+          "title": "A New Garden Visitor",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "spring-together",
+          "title": "Spring Together",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "a-letter-from-yorkshire",
+          "title": "A Letter from Yorkshire",
+          "path": "chapters/10.md"
+        },
+        {
+          "id": "a-changed-home",
+          "title": "An Open Door",
+          "path": "chapters/11.md"
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Frances Hodgson Burnett",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Frances Hodgson Burnett, The Secret Garden, Project Gutenberg #113, complete 27-chapter narrative, corroborated against validated 1911 Frederick A. Stokes edition",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/113",
+          "notes": "All 27 original narrative chapters and 2,130 source paragraphs preserved, paginated into 154 reading pages; historical wording retained. Exact Gutenberg transcription, not claimed identical to the 1911 first printing. UK and US underlying rights only. No Gutenberg wrapper, later publisher introduction, or artwork."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Matching new Story House scene artwork planned for reuse",
+          "notes": "Reuse only scene anchors with verified Classic story alignment; no modern disability-sensitive changed scene substituted for a differing historical passage. No historic artwork copied; actual generation and review pending."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete-text arrangement of the attributed Gutenberg transcription"
+        },
+        "originalPublicationYear": 1911,
+        "curatorNotes": "This complete 1911-era text includes outdated language and stereotypes about empire, class, race, illness and disability. These reflect its era, not Story House values. No one’s worth depends on their health or mobility; nature and friendship do not cure every condition. Historical wording is preserved. The modern retelling is the child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "chapter-01-page-01",
+          "title": "CHAPTER I. THERE IS NO ONE LEFT",
+          "path": "editions/full-classic/pages/chapter-01-page-01.md"
+        },
+        {
+          "id": "chapter-01-page-02",
+          "title": "CHAPTER I. THERE IS NO ONE LEFT (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-02.md"
+        },
+        {
+          "id": "chapter-01-page-03",
+          "title": "CHAPTER I. THERE IS NO ONE LEFT (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-03.md"
+        },
+        {
+          "id": "chapter-01-page-04",
+          "title": "CHAPTER I. THERE IS NO ONE LEFT (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-04.md"
+        },
+        {
+          "id": "chapter-02-page-01",
+          "title": "CHAPTER II. MISTRESS MARY QUITE CONTRARY",
+          "path": "editions/full-classic/pages/chapter-02-page-01.md"
+        },
+        {
+          "id": "chapter-02-page-02",
+          "title": "CHAPTER II. MISTRESS MARY QUITE CONTRARY (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-02.md"
+        },
+        {
+          "id": "chapter-02-page-03",
+          "title": "CHAPTER II. MISTRESS MARY QUITE CONTRARY (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-03.md"
+        },
+        {
+          "id": "chapter-02-page-04",
+          "title": "CHAPTER II. MISTRESS MARY QUITE CONTRARY (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-04.md"
+        },
+        {
+          "id": "chapter-02-page-05",
+          "title": "CHAPTER II. MISTRESS MARY QUITE CONTRARY (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-05.md"
+        },
+        {
+          "id": "chapter-03-page-01",
+          "title": "CHAPTER III. ACROSS THE MOOR",
+          "path": "editions/full-classic/pages/chapter-03-page-01.md"
+        },
+        {
+          "id": "chapter-03-page-02",
+          "title": "CHAPTER III. ACROSS THE MOOR (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-02.md"
+        },
+        {
+          "id": "chapter-03-page-03",
+          "title": "CHAPTER III. ACROSS THE MOOR (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-03.md"
+        },
+        {
+          "id": "chapter-04-page-01",
+          "title": "CHAPTER IV. MARTHA",
+          "path": "editions/full-classic/pages/chapter-04-page-01.md"
+        },
+        {
+          "id": "chapter-04-page-02",
+          "title": "CHAPTER IV. MARTHA (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-02.md"
+        },
+        {
+          "id": "chapter-04-page-03",
+          "title": "CHAPTER IV. MARTHA (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-03.md"
+        },
+        {
+          "id": "chapter-04-page-04",
+          "title": "CHAPTER IV. MARTHA (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-04.md"
+        },
+        {
+          "id": "chapter-04-page-05",
+          "title": "CHAPTER IV. MARTHA (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-05.md"
+        },
+        {
+          "id": "chapter-04-page-06",
+          "title": "CHAPTER IV. MARTHA (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-06.md"
+        },
+        {
+          "id": "chapter-04-page-07",
+          "title": "CHAPTER IV. MARTHA (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-07.md"
+        },
+        {
+          "id": "chapter-04-page-08",
+          "title": "CHAPTER IV. MARTHA (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-08.md"
+        },
+        {
+          "id": "chapter-04-page-09",
+          "title": "CHAPTER IV. MARTHA (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-09.md"
+        },
+        {
+          "id": "chapter-04-page-10",
+          "title": "CHAPTER IV. MARTHA (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-10.md"
+        },
+        {
+          "id": "chapter-05-page-01",
+          "title": "CHAPTER V. THE CRY IN THE CORRIDOR",
+          "path": "editions/full-classic/pages/chapter-05-page-01.md"
+        },
+        {
+          "id": "chapter-05-page-02",
+          "title": "CHAPTER V. THE CRY IN THE CORRIDOR (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-02.md"
+        },
+        {
+          "id": "chapter-05-page-03",
+          "title": "CHAPTER V. THE CRY IN THE CORRIDOR (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-03.md"
+        },
+        {
+          "id": "chapter-05-page-04",
+          "title": "CHAPTER V. THE CRY IN THE CORRIDOR (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-04.md"
+        },
+        {
+          "id": "chapter-05-page-05",
+          "title": "CHAPTER V. THE CRY IN THE CORRIDOR (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-05.md"
+        },
+        {
+          "id": "chapter-06-page-01",
+          "title": "CHAPTER VI. “THERE WAS SOMEONE CRYING—THERE WAS!”",
+          "path": "editions/full-classic/pages/chapter-06-page-01.md"
+        },
+        {
+          "id": "chapter-06-page-02",
+          "title": "CHAPTER VI. “THERE WAS SOMEONE CRYING—THERE WAS!” (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-02.md"
+        },
+        {
+          "id": "chapter-06-page-03",
+          "title": "CHAPTER VI. “THERE WAS SOMEONE CRYING—THERE WAS!” (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-03.md"
+        },
+        {
+          "id": "chapter-06-page-04",
+          "title": "CHAPTER VI. “THERE WAS SOMEONE CRYING—THERE WAS!” (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-04.md"
+        },
+        {
+          "id": "chapter-07-page-01",
+          "title": "CHAPTER VII. THE KEY TO THE GARDEN",
+          "path": "editions/full-classic/pages/chapter-07-page-01.md"
+        },
+        {
+          "id": "chapter-07-page-02",
+          "title": "CHAPTER VII. THE KEY TO THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-02.md"
+        },
+        {
+          "id": "chapter-07-page-03",
+          "title": "CHAPTER VII. THE KEY TO THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-03.md"
+        },
+        {
+          "id": "chapter-07-page-04",
+          "title": "CHAPTER VII. THE KEY TO THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-04.md"
+        },
+        {
+          "id": "chapter-08-page-01",
+          "title": "CHAPTER VIII. THE ROBIN WHO SHOWED THE WAY",
+          "path": "editions/full-classic/pages/chapter-08-page-01.md"
+        },
+        {
+          "id": "chapter-08-page-02",
+          "title": "CHAPTER VIII. THE ROBIN WHO SHOWED THE WAY (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-02.md"
+        },
+        {
+          "id": "chapter-08-page-03",
+          "title": "CHAPTER VIII. THE ROBIN WHO SHOWED THE WAY (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-03.md"
+        },
+        {
+          "id": "chapter-08-page-04",
+          "title": "CHAPTER VIII. THE ROBIN WHO SHOWED THE WAY (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-04.md"
+        },
+        {
+          "id": "chapter-08-page-05",
+          "title": "CHAPTER VIII. THE ROBIN WHO SHOWED THE WAY (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-05.md"
+        },
+        {
+          "id": "chapter-09-page-01",
+          "title": "CHAPTER IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN",
+          "path": "editions/full-classic/pages/chapter-09-page-01.md"
+        },
+        {
+          "id": "chapter-09-page-02",
+          "title": "CHAPTER IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-02.md"
+        },
+        {
+          "id": "chapter-09-page-03",
+          "title": "CHAPTER IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-03.md"
+        },
+        {
+          "id": "chapter-09-page-04",
+          "title": "CHAPTER IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-04.md"
+        },
+        {
+          "id": "chapter-09-page-05",
+          "title": "CHAPTER IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-05.md"
+        },
+        {
+          "id": "chapter-09-page-06",
+          "title": "CHAPTER IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-06.md"
+        },
+        {
+          "id": "chapter-10-page-01",
+          "title": "CHAPTER X. DICKON",
+          "path": "editions/full-classic/pages/chapter-10-page-01.md"
+        },
+        {
+          "id": "chapter-10-page-02",
+          "title": "CHAPTER X. DICKON (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-02.md"
+        },
+        {
+          "id": "chapter-10-page-03",
+          "title": "CHAPTER X. DICKON (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-03.md"
+        },
+        {
+          "id": "chapter-10-page-04",
+          "title": "CHAPTER X. DICKON (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-04.md"
+        },
+        {
+          "id": "chapter-10-page-05",
+          "title": "CHAPTER X. DICKON (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-05.md"
+        },
+        {
+          "id": "chapter-10-page-06",
+          "title": "CHAPTER X. DICKON (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-06.md"
+        },
+        {
+          "id": "chapter-10-page-07",
+          "title": "CHAPTER X. DICKON (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-07.md"
+        },
+        {
+          "id": "chapter-11-page-01",
+          "title": "CHAPTER XI. THE NEST OF THE MISSEL THRUSH",
+          "path": "editions/full-classic/pages/chapter-11-page-01.md"
+        },
+        {
+          "id": "chapter-11-page-02",
+          "title": "CHAPTER XI. THE NEST OF THE MISSEL THRUSH (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-02.md"
+        },
+        {
+          "id": "chapter-11-page-03",
+          "title": "CHAPTER XI. THE NEST OF THE MISSEL THRUSH (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-03.md"
+        },
+        {
+          "id": "chapter-11-page-04",
+          "title": "CHAPTER XI. THE NEST OF THE MISSEL THRUSH (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-04.md"
+        },
+        {
+          "id": "chapter-11-page-05",
+          "title": "CHAPTER XI. THE NEST OF THE MISSEL THRUSH (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-05.md"
+        },
+        {
+          "id": "chapter-12-page-01",
+          "title": "CHAPTER XII. “MIGHT I HAVE A BIT OF EARTH?”",
+          "path": "editions/full-classic/pages/chapter-12-page-01.md"
+        },
+        {
+          "id": "chapter-12-page-02",
+          "title": "CHAPTER XII. “MIGHT I HAVE A BIT OF EARTH?” (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-02.md"
+        },
+        {
+          "id": "chapter-12-page-03",
+          "title": "CHAPTER XII. “MIGHT I HAVE A BIT OF EARTH?” (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-03.md"
+        },
+        {
+          "id": "chapter-12-page-04",
+          "title": "CHAPTER XII. “MIGHT I HAVE A BIT OF EARTH?” (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-04.md"
+        },
+        {
+          "id": "chapter-12-page-05",
+          "title": "CHAPTER XII. “MIGHT I HAVE A BIT OF EARTH?” (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-05.md"
+        },
+        {
+          "id": "chapter-13-page-01",
+          "title": "CHAPTER XIII. “I AM COLIN”",
+          "path": "editions/full-classic/pages/chapter-13-page-01.md"
+        },
+        {
+          "id": "chapter-13-page-02",
+          "title": "CHAPTER XIII. “I AM COLIN” (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-02.md"
+        },
+        {
+          "id": "chapter-13-page-03",
+          "title": "CHAPTER XIII. “I AM COLIN” (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-03.md"
+        },
+        {
+          "id": "chapter-13-page-04",
+          "title": "CHAPTER XIII. “I AM COLIN” (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-04.md"
+        },
+        {
+          "id": "chapter-13-page-05",
+          "title": "CHAPTER XIII. “I AM COLIN” (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-05.md"
+        },
+        {
+          "id": "chapter-13-page-06",
+          "title": "CHAPTER XIII. “I AM COLIN” (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-06.md"
+        },
+        {
+          "id": "chapter-13-page-07",
+          "title": "CHAPTER XIII. “I AM COLIN” (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-07.md"
+        },
+        {
+          "id": "chapter-13-page-08",
+          "title": "CHAPTER XIII. “I AM COLIN” (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-08.md"
+        },
+        {
+          "id": "chapter-14-page-01",
+          "title": "CHAPTER XIV. A YOUNG RAJAH",
+          "path": "editions/full-classic/pages/chapter-14-page-01.md"
+        },
+        {
+          "id": "chapter-14-page-02",
+          "title": "CHAPTER XIV. A YOUNG RAJAH (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-02.md"
+        },
+        {
+          "id": "chapter-14-page-03",
+          "title": "CHAPTER XIV. A YOUNG RAJAH (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-03.md"
+        },
+        {
+          "id": "chapter-14-page-04",
+          "title": "CHAPTER XIV. A YOUNG RAJAH (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-04.md"
+        },
+        {
+          "id": "chapter-14-page-05",
+          "title": "CHAPTER XIV. A YOUNG RAJAH (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-05.md"
+        },
+        {
+          "id": "chapter-14-page-06",
+          "title": "CHAPTER XIV. A YOUNG RAJAH (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-06.md"
+        },
+        {
+          "id": "chapter-14-page-07",
+          "title": "CHAPTER XIV. A YOUNG RAJAH (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-07.md"
+        },
+        {
+          "id": "chapter-15-page-01",
+          "title": "CHAPTER XV. NEST BUILDING",
+          "path": "editions/full-classic/pages/chapter-15-page-01.md"
+        },
+        {
+          "id": "chapter-15-page-02",
+          "title": "CHAPTER XV. NEST BUILDING (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-02.md"
+        },
+        {
+          "id": "chapter-15-page-03",
+          "title": "CHAPTER XV. NEST BUILDING (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-03.md"
+        },
+        {
+          "id": "chapter-15-page-04",
+          "title": "CHAPTER XV. NEST BUILDING (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-04.md"
+        },
+        {
+          "id": "chapter-15-page-05",
+          "title": "CHAPTER XV. NEST BUILDING (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-05.md"
+        },
+        {
+          "id": "chapter-15-page-06",
+          "title": "CHAPTER XV. NEST BUILDING (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-06.md"
+        },
+        {
+          "id": "chapter-15-page-07",
+          "title": "CHAPTER XV. NEST BUILDING (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-07.md"
+        },
+        {
+          "id": "chapter-16-page-01",
+          "title": "CHAPTER XVI. “I WON’T!” SAID MARY",
+          "path": "editions/full-classic/pages/chapter-16-page-01.md"
+        },
+        {
+          "id": "chapter-16-page-02",
+          "title": "CHAPTER XVI. “I WON’T!” SAID MARY (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-02.md"
+        },
+        {
+          "id": "chapter-16-page-03",
+          "title": "CHAPTER XVI. “I WON’T!” SAID MARY (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-03.md"
+        },
+        {
+          "id": "chapter-16-page-04",
+          "title": "CHAPTER XVI. “I WON’T!” SAID MARY (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-04.md"
+        },
+        {
+          "id": "chapter-16-page-05",
+          "title": "CHAPTER XVI. “I WON’T!” SAID MARY (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-05.md"
+        },
+        {
+          "id": "chapter-17-page-01",
+          "title": "CHAPTER XVII. A TANTRUM",
+          "path": "editions/full-classic/pages/chapter-17-page-01.md"
+        },
+        {
+          "id": "chapter-17-page-02",
+          "title": "CHAPTER XVII. A TANTRUM (continued)",
+          "path": "editions/full-classic/pages/chapter-17-page-02.md"
+        },
+        {
+          "id": "chapter-17-page-03",
+          "title": "CHAPTER XVII. A TANTRUM (continued)",
+          "path": "editions/full-classic/pages/chapter-17-page-03.md"
+        },
+        {
+          "id": "chapter-17-page-04",
+          "title": "CHAPTER XVII. A TANTRUM (continued)",
+          "path": "editions/full-classic/pages/chapter-17-page-04.md"
+        },
+        {
+          "id": "chapter-18-page-01",
+          "title": "CHAPTER XVIII. “THA’ MUNNOT WASTE NO TIME”",
+          "path": "editions/full-classic/pages/chapter-18-page-01.md"
+        },
+        {
+          "id": "chapter-18-page-02",
+          "title": "CHAPTER XVIII. “THA’ MUNNOT WASTE NO TIME” (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-02.md"
+        },
+        {
+          "id": "chapter-18-page-03",
+          "title": "CHAPTER XVIII. “THA’ MUNNOT WASTE NO TIME” (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-03.md"
+        },
+        {
+          "id": "chapter-18-page-04",
+          "title": "CHAPTER XVIII. “THA’ MUNNOT WASTE NO TIME” (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-04.md"
+        },
+        {
+          "id": "chapter-19-page-01",
+          "title": "CHAPTER XIX. “IT HAS COME!”",
+          "path": "editions/full-classic/pages/chapter-19-page-01.md"
+        },
+        {
+          "id": "chapter-19-page-02",
+          "title": "CHAPTER XIX. “IT HAS COME!” (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-02.md"
+        },
+        {
+          "id": "chapter-19-page-03",
+          "title": "CHAPTER XIX. “IT HAS COME!” (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-03.md"
+        },
+        {
+          "id": "chapter-19-page-04",
+          "title": "CHAPTER XIX. “IT HAS COME!” (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-04.md"
+        },
+        {
+          "id": "chapter-19-page-05",
+          "title": "CHAPTER XIX. “IT HAS COME!” (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-05.md"
+        },
+        {
+          "id": "chapter-19-page-06",
+          "title": "CHAPTER XIX. “IT HAS COME!” (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-06.md"
+        },
+        {
+          "id": "chapter-20-page-01",
+          "title": "CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!”",
+          "path": "editions/full-classic/pages/chapter-20-page-01.md"
+        },
+        {
+          "id": "chapter-20-page-02",
+          "title": "CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” (continued)",
+          "path": "editions/full-classic/pages/chapter-20-page-02.md"
+        },
+        {
+          "id": "chapter-20-page-03",
+          "title": "CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” (continued)",
+          "path": "editions/full-classic/pages/chapter-20-page-03.md"
+        },
+        {
+          "id": "chapter-20-page-04",
+          "title": "CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” (continued)",
+          "path": "editions/full-classic/pages/chapter-20-page-04.md"
+        },
+        {
+          "id": "chapter-20-page-05",
+          "title": "CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” (continued)",
+          "path": "editions/full-classic/pages/chapter-20-page-05.md"
+        },
+        {
+          "id": "chapter-21-page-01",
+          "title": "CHAPTER XXI. BEN WEATHERSTAFF",
+          "path": "editions/full-classic/pages/chapter-21-page-01.md"
+        },
+        {
+          "id": "chapter-21-page-02",
+          "title": "CHAPTER XXI. BEN WEATHERSTAFF (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-02.md"
+        },
+        {
+          "id": "chapter-21-page-03",
+          "title": "CHAPTER XXI. BEN WEATHERSTAFF (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-03.md"
+        },
+        {
+          "id": "chapter-21-page-04",
+          "title": "CHAPTER XXI. BEN WEATHERSTAFF (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-04.md"
+        },
+        {
+          "id": "chapter-21-page-05",
+          "title": "CHAPTER XXI. BEN WEATHERSTAFF (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-05.md"
+        },
+        {
+          "id": "chapter-21-page-06",
+          "title": "CHAPTER XXI. BEN WEATHERSTAFF (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-06.md"
+        },
+        {
+          "id": "chapter-22-page-01",
+          "title": "CHAPTER XXII. WHEN THE SUN WENT DOWN",
+          "path": "editions/full-classic/pages/chapter-22-page-01.md"
+        },
+        {
+          "id": "chapter-22-page-02",
+          "title": "CHAPTER XXII. WHEN THE SUN WENT DOWN (continued)",
+          "path": "editions/full-classic/pages/chapter-22-page-02.md"
+        },
+        {
+          "id": "chapter-22-page-03",
+          "title": "CHAPTER XXII. WHEN THE SUN WENT DOWN (continued)",
+          "path": "editions/full-classic/pages/chapter-22-page-03.md"
+        },
+        {
+          "id": "chapter-23-page-01",
+          "title": "CHAPTER XXIII. MAGIC",
+          "path": "editions/full-classic/pages/chapter-23-page-01.md"
+        },
+        {
+          "id": "chapter-23-page-02",
+          "title": "CHAPTER XXIII. MAGIC (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-02.md"
+        },
+        {
+          "id": "chapter-23-page-03",
+          "title": "CHAPTER XXIII. MAGIC (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-03.md"
+        },
+        {
+          "id": "chapter-23-page-04",
+          "title": "CHAPTER XXIII. MAGIC (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-04.md"
+        },
+        {
+          "id": "chapter-23-page-05",
+          "title": "CHAPTER XXIII. MAGIC (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-05.md"
+        },
+        {
+          "id": "chapter-23-page-06",
+          "title": "CHAPTER XXIII. MAGIC (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-06.md"
+        },
+        {
+          "id": "chapter-23-page-07",
+          "title": "CHAPTER XXIII. MAGIC (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-07.md"
+        },
+        {
+          "id": "chapter-23-page-08",
+          "title": "CHAPTER XXIII. MAGIC (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-08.md"
+        },
+        {
+          "id": "chapter-24-page-01",
+          "title": "CHAPTER XXIV. “LET THEM LAUGH”",
+          "path": "editions/full-classic/pages/chapter-24-page-01.md"
+        },
+        {
+          "id": "chapter-24-page-02",
+          "title": "CHAPTER XXIV. “LET THEM LAUGH” (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-02.md"
+        },
+        {
+          "id": "chapter-24-page-03",
+          "title": "CHAPTER XXIV. “LET THEM LAUGH” (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-03.md"
+        },
+        {
+          "id": "chapter-24-page-04",
+          "title": "CHAPTER XXIV. “LET THEM LAUGH” (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-04.md"
+        },
+        {
+          "id": "chapter-24-page-05",
+          "title": "CHAPTER XXIV. “LET THEM LAUGH” (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-05.md"
+        },
+        {
+          "id": "chapter-24-page-06",
+          "title": "CHAPTER XXIV. “LET THEM LAUGH” (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-06.md"
+        },
+        {
+          "id": "chapter-24-page-07",
+          "title": "CHAPTER XXIV. “LET THEM LAUGH” (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-07.md"
+        },
+        {
+          "id": "chapter-25-page-01",
+          "title": "CHAPTER XXV. THE CURTAIN",
+          "path": "editions/full-classic/pages/chapter-25-page-01.md"
+        },
+        {
+          "id": "chapter-25-page-02",
+          "title": "CHAPTER XXV. THE CURTAIN (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-02.md"
+        },
+        {
+          "id": "chapter-25-page-03",
+          "title": "CHAPTER XXV. THE CURTAIN (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-03.md"
+        },
+        {
+          "id": "chapter-25-page-04",
+          "title": "CHAPTER XXV. THE CURTAIN (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-04.md"
+        },
+        {
+          "id": "chapter-25-page-05",
+          "title": "CHAPTER XXV. THE CURTAIN (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-05.md"
+        },
+        {
+          "id": "chapter-26-page-01",
+          "title": "CHAPTER XXVI. “IT’S MOTHER!”",
+          "path": "editions/full-classic/pages/chapter-26-page-01.md"
+        },
+        {
+          "id": "chapter-26-page-02",
+          "title": "CHAPTER XXVI. “IT’S MOTHER!” (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-02.md"
+        },
+        {
+          "id": "chapter-26-page-03",
+          "title": "CHAPTER XXVI. “IT’S MOTHER!” (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-03.md"
+        },
+        {
+          "id": "chapter-26-page-04",
+          "title": "CHAPTER XXVI. “IT’S MOTHER!” (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-04.md"
+        },
+        {
+          "id": "chapter-26-page-05",
+          "title": "CHAPTER XXVI. “IT’S MOTHER!” (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-05.md"
+        },
+        {
+          "id": "chapter-26-page-06",
+          "title": "CHAPTER XXVI. “IT’S MOTHER!” (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-06.md"
+        },
+        {
+          "id": "chapter-27-page-01",
+          "title": "CHAPTER XXVII. IN THE GARDEN",
+          "path": "editions/full-classic/pages/chapter-27-page-01.md"
+        },
+        {
+          "id": "chapter-27-page-02",
+          "title": "CHAPTER XXVII. IN THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-02.md"
+        },
+        {
+          "id": "chapter-27-page-03",
+          "title": "CHAPTER XXVII. IN THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-03.md"
+        },
+        {
+          "id": "chapter-27-page-04",
+          "title": "CHAPTER XXVII. IN THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-04.md"
+        },
+        {
+          "id": "chapter-27-page-05",
+          "title": "CHAPTER XXVII. IN THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-05.md"
+        },
+        {
+          "id": "chapter-27-page-06",
+          "title": "CHAPTER XXVII. IN THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-06.md"
+        },
+        {
+          "id": "chapter-27-page-07",
+          "title": "CHAPTER XXVII. IN THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-07.md"
+        },
+        {
+          "id": "chapter-27-page-08",
+          "title": "CHAPTER XXVII. IN THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-08.md"
+        },
+        {
+          "id": "chapter-27-page-09",
+          "title": "CHAPTER XXVII. IN THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-09.md"
+        },
+        {
+          "id": "chapter-27-page-10",
+          "title": "CHAPTER XXVII. IN THE GARDEN (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-10.md"
+        }
+      ]
+    }
+  ]
+}
