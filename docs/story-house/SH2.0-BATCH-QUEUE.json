@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "All ten manuscripts complete. Seven titles' 74 final illustrations independently reviewed and Drive staged; 51 exact WIF assets verified, 23 more materialising. Secret Garden 23/33 and Moonflower 2/12 actual selected; Meadow 0/13. Built-in ImageGen reports quota reset 19:02:49 GMT; continue non-generation work now and resume 33 remaining scenes after reset. Draft-only, no catalogue publication or production merge without grouped approval.",
+  "nextAction": "Seven titles' 74 actual illustrations independently reviewed, verified in Drive and exact WIF Git blobs. Local 24-title candidate catalogue/build passed and prior 17 catalogue entries exactly unchanged; full seven-title reader-route audit underway. Remaining 33 scenes resume after ImageGen reset 19:02:49 GMT. No public deployment.",
   "titles": [
     {
       "order": 1,
@@ -201,6 +201,40 @@
           "branch": "agent/story-house-b01-preview",
           "head": "46e77cef20400285caac2c10f1ecb836ba633b3c",
           "finding": "23 unique manifests and hidden manuscripts staged together; exact WIF verification outstanding. No catalogue publication."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "32cb75942d0dfcd3a9c774e557a4b9170b0fb94c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52327723930",
+          "finding": "Actual WIF successful, exact Git blob SHA matches all local reviewed decoded WebP bytes; hidden branch, published catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-01-cottage.webp",
+              "sha": "432036a3aa369d57c78309f587ac139287ae8dd1",
+              "size": 633918
+            },
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-02-chairs.webp",
+              "sha": "5a4451a0f6903b2c7fe4fc5b03425621ed631de1",
+              "size": 555830
+            },
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-03-porridge.webp",
+              "sha": "73d99dbc672e7e8c0133c70bee1115196ab0c3f6",
+              "size": 548080
+            },
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-04-beds.webp",
+              "sha": "888b2a955ec23979aaf01d4757399adb9db4c038",
+              "size": 508878
+            },
+            {
+              "path": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-05-reunion.webp",
+              "sha": "9ed7a2220088791a630466544f238188c70ab2aa",
+              "size": 585960
+            }
+          ]
         }
       ]
     },
@@ -490,6 +524,105 @@
           "branch": "agent/story-house-b01-preview",
           "head": "46e77cef20400285caac2c10f1ecb836ba633b3c",
           "finding": "23 unique manifests and hidden manuscripts staged together; exact WIF verification outstanding. No catalogue publication."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "32cb75942d0dfcd3a9c774e557a4b9170b0fb94c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52327723930",
+          "finding": "Actual WIF successful, exact Git blob SHA matches all local reviewed decoded WebP bytes; hidden branch, published catalogue unchanged.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-01-mirror-shards.webp",
+              "sha": "226561659b57e209aa404020be3308f4fd8639a9",
+              "size": 496406
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
+              "sha": "a2fe63354d66f502f154185872ca68b7b63b1aec",
+              "size": 479880
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-03-queen-window.webp",
+              "sha": "f631f3056610a7788d295914fb9ab4669a23c7cf",
+              "size": 481062
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-04-queen-sleigh.webp",
+              "sha": "6e1bf3ecbaab4efea4ff7d646d9404ca8b2c6c07",
+              "size": 533058
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-05-red-shoes-river.webp",
+              "sha": "a6c66800d35505a68664f0b2d172de0b79dca556",
+              "size": 479430
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-06-flower-woman.webp",
+              "sha": "28d04c6e559899902e6182e0e1b60b3695c14b0a",
+              "size": 542030
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-07-rose-remembers.webp",
+              "sha": "4498a4405be298503357f94c6747605974c98306",
+              "size": 545814
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-08-kind-crow.webp",
+              "sha": "4144abb3c7e5021cd92e5b8b6e81916cf44605fe",
+              "size": 515428
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-09-warm-palace.webp",
+              "sha": "57a15ba773dc58bccf147abc5c9073966b04208f",
+              "size": 542800
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-10-forest-camp.webp",
+              "sha": "70fa5aa5e1eb7bdaa1d3d6e95889e0f3ed170d4f",
+              "size": 513908
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-11-reindeer-freed.webp",
+              "sha": "788de87d24e162790a3ec6b32ebdb353c883c676",
+              "size": 549746
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-12-lapland-hut.webp",
+              "sha": "654811eb6a1393d8d952a85129767d05bd8ffba1",
+              "size": 548242
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-13-finland-wisdom.webp",
+              "sha": "4e6616066d16596c037194a2afecc6f560d1d8e4",
+              "size": 547920
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-14-reindeer-through-snow.webp",
+              "sha": "4567aab71eb3d082334fb1e25014e3d518df0db3",
+              "size": 523370
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-15-kay-ice-tiles.webp",
+              "sha": "922022d90f967b7065d4dd2af5e8c9c3ea5919b2",
+              "size": 450406
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-16-heart-thaws.webp",
+              "sha": "d0f408c814bdbcc0cc77769e204b770f8456b19d",
+              "size": 480432
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-17-northbound-return.webp",
+              "sha": "79e2d06422d44e2487827109bea9169e397f3adc",
+              "size": 528630
+            },
+            {
+              "path": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-18-gerdas-return.webp",
+              "sha": "b9701740bde7003ba69377190b369f0dfe15c511",
+              "size": 524236
+            }
+          ]
         }
       ]
     },
