@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "id": "the-velveteen-rabbit",
+  "title": "The Velveteen Rabbit",
+  "description": "A shy little toy discovers the magic of being loved, and learns that becoming real can happen in more than one way.",
+  "catalogueBlurb": "A well-loved toy rabbit discovers what it means to be real.",
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "rabbits",
+    "friendship",
+    "magic",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Margery Williams, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on named historical source",
+          "sourceUrl": "https://en.wikisource.org/wiki/The_Velveteen_Rabbit",
+          "notes": "Based on Margery Williams Bianco's Heinemann 1922 original, checked against NYPL scan and validated Wikisource. Author died 1944; UK/US text public domain. New child-friendly wording; retains fever, separation, loss and transformation, softens disposal threat. No historical or contemporary publisher art. Exact corrected 1922 Full Classic deferred until complete typography/paragraph collation; no incomplete Classic declared."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Planned new original Story House generated artwork",
+          "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1922,
+        "curatorNotes": "Based on Margery Williams Bianco's Heinemann 1922 original, checked against NYPL scan and validated Wikisource. Author died 1944; UK/US text public domain. New child-friendly wording; retains fever, separation, loss and transformation, softens disposal threat. No historical or contemporary publisher art. Exact corrected 1922 Full Classic deferred until complete typography/paragraph collation; no incomplete Classic declared."
+      },
+      "chapters": [
+        {
+          "id": "christmas-toy",
+          "title": "A Christmas Rabbit",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-favourite-friend",
+          "title": "A Favourite Friend",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "among-real-rabbits",
+          "title": "In the Bracken",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "a-very-ill-boy",
+          "title": "A Change of Plans",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "nursery-magic",
+          "title": "The Fairy's Gift",
+          "path": "chapters/05.md"
+        }
+      ]
+    }
+  ]
+}
