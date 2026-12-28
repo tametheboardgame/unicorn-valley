@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "id": "the-missing-moonflower",
+  "title": "The Missing Moonflower",
+  "description": "Rowan thinks a moonflower has lost its moon, but a patient search with Quill helps a little flower find the daylight and care it needs.",
+  "catalogueBlurb": "Rowan and Quill wonder why one little moonflower will not open.",
+  "series": {
+    "id": "quills-valley-tales",
+    "title": "Quill's Valley Tales",
+    "order": 2
+  },
+  "tags": [
+    "valley-tale",
+    "moonflowers",
+    "glade",
+    "friendship",
+    "curiosity"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "audiences": [
+      "Independent Reader",
+      "Read Together"
+    ],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Everhorn Story House original narrative by Quill, based on the approved SH2.9 premise and existing Everhorn setting",
+          "notes": "New wording, not adapted from an external work. Fictional book events are not a gameplay quest or a new world-state contract."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New original reader illustrations to be generated for Everhorn Story House",
+          "notes": "Prospective art only at manuscript stage. No images generated, accepted or materialised in this draft. Actual source identity, rights, independent visual review and WIF verification must be recorded per scene before release. Use only approved Everhorn reference artwork for continuity; no copied external art."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House original edition"
+        },
+        "originalPublicationYear": 2026,
+        "curatorNotes": "New five-chapter Quill's Valley Tales story, series order 2. Twelve proposed semantic illustrations and one reused reader-image cover candidate; pending art and grouped owner review. No legacy or classic edition."
+      },
+      "chapters": [
+        {
+          "id": "a-flower-that-wouldnt-open",
+          "title": "A Flower That Wouldn't Open",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "ask-quill",
+          "title": "A Question for Quill",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "following-the-light",
+          "title": "Following the Light",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-sheltered-patch",
+          "title": "The Sheltered Patch",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "moonlight-returns",
+          "title": "Moonlight Returns",
+          "path": "chapters/05.md"
+        }
+      ]
+    }
+  ]
+}
