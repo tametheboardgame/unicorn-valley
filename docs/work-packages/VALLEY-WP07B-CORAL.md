@@ -1,11 +1,11 @@
 ---
 id: VALLEY-WP07B-CORAL
 title: Coral’s Beachcombing Notebook · practice selection, clues and rotation
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: Grouped preview accepted on 26 December 2026. Production authorisation still required.
+human_gate: Owner preview accepted and combined release authorised 27 December; native WP18H remains separate.
 mini_game_platform_impact: changed - coral-beachcombing
 test_impact_stage: reviewed
 test_impact_scope: Ten pictures, notebook and resume, regional clues, touch rotation, practice isolation and Adventure settlement
@@ -38,3 +38,7 @@ Keep native device observations distinct from browser and simulated touch result
 ## Qualification base, 26 December 2026
 
 Includes released Crystalarium #432 (371ca6a9) and the integrated WP07B plan #434 (d71e51fe). No further changes to this game since the accepted preview. Any subsequent main change requires renewed qualification before merge.
+
+## Released · 28 December 2026
+
+Owner acceptance and separate release authority were met on 27 December. This family shipped through [#442](https://github.com/tametheboardgame/unicorn-valley/pull/442) with exact candidate qualification and production smoke; the [central release ledger](VALLEY-WP07B-LEDGER.md#released--28-december-2026) records the combined result and test-only #445 follow-up. Earlier checkpoint gates are historical. Native device acceptance remains WP18H.

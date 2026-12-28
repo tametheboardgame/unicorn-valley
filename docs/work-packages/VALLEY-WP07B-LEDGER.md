@@ -1,11 +1,11 @@
 ---
 id: VALLEY-WP07B-LEDGER
 title: Released mini-game inventory and evidence
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: Grouped visual and gameplay acceptance and separate release authority
+human_gate: Grouped preview acceptance and separate combined release authority met; native hardware remains separate.
 mini_game_platform_impact: none
 test_impact_stage: reviewed
 test_impact_scope: Portfolio evidence, authorisation and combined exact-head integration qualification. Each game has its own bounded reviewed contracts.
@@ -13,9 +13,19 @@ test_impact_scope: Portfolio evidence, authorisation and combined exact-head int
 
 # Everhorn · released mini-game ledger
 
-[Latest handover](#latest-handover) · [Play racing](https://aa19e541.everhorn.pages.dev/) · [Champion preview](https://aa19e541.everhorn.pages.dev/?diagnostics=1&visit=finale&place=1) · [New play evidence](https://github.com/tametheboardgame/unicorn-valley/blob/65e055e19764b5ff675452d27c43287ca9736766/docs/work-packages/wp07b/race-finish.webp)
+[Final release](#released--28-december-2026) · [Play Everhorn](https://everhorn.pages.dev/) · [Original address](https://unicorn-valley.pages.dev/) · [New play evidence](https://github.com/tametheboardgame/unicorn-valley/blob/65e055e19764b5ff675452d27c43287ca9736766/docs/work-packages/wp07b/race-finish.webp)
 
-[WP07B](VALLEY-WP07B-MINI-GAME-PORTFOLIO.md) · 26 December 2026 · Just Games owns game changes, World owns placement, progression and Adventure journeys. [Planning and inventory #434](https://github.com/tametheboardgame/unicorn-valley/pull/434). Player acceptance and production authorisation remain separate for every change. Read the [current register](#current-nine-criterion-register) and [latest handover](#latest-handover) before relying on earlier checkpoints.
+[WP07B](VALLEY-WP07B-MINI-GAME-PORTFOLIO.md) · 26 December 2026 · Just Games owns game changes, World owns placement, progression and Adventure journeys. [Planning and inventory #434](https://github.com/tametheboardgame/unicorn-valley/pull/434). Player acceptance and production authorisation remain separate for every change; both were met for WP07B. Read the [current register](#current-nine-criterion-register) and [final release](#released--28-december-2026) before relying on earlier checkpoints.
+
+## Released · 28 December 2026
+
+The assessment and combined release are complete: 18 families reviewed, 13 changed and accepted, five retained. Earlier checkpoints below are historical, including their outstanding qualification and authorisation language. The nine exact source heads listed at the combined release checkpoint were integrated on the common base with no source runtime conflicts. 137 distinct paths; the original size limits, saves, economy and protected test policy were preserved.
+
+- Combined candidate `2836ea179da610132286fff110ce4094655d3d95`: [full CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52177931563) passed on attempt 3 (Tier 0 overlap resolved by closing the included source PRs, then targeted retry of the failing Chromium shard; no assertion or threshold was relaxed). [Immutable smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52177931472) passed.
+- [#442](https://github.com/tametheboardgame/unicorn-valley/pull/442) merged at `b14e2bf27947d05286b61d1446eb1e04fceec696` on 27 December, 23:17 GMT. Both [Everhorn](https://everhorn.pages.dev/) and [the retained original address](https://unicorn-valley.pages.dev/) served the same valid HTML as their immutable deployments. [Production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52186914820) passed.
+- [Main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52186914808) retained a repeated Pond catalogue launch timeout, before its actual restart assertions; the Nova dialogue dismissal passed on retry. The [trace](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52186914808/artifacts/18009612566) showed selection then an ordinary Play click 45 ms later, with the catalogue remaining open. [#445](https://github.com/tametheboardgame/unicorn-valley/pull/445) made the test wait for the selected title and two rendered frames before the existing pointer click. No runtime or test budget/expected outcome changed. [Exact-head qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52196307140) passed on attempt 2; [immutable smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52196307154) passed. Merged at `49897fde92f6923cb65edb188a3e9660123c0bc4` on 28 December, 01:45 GMT. Both Pages checks and [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52204442337) passed.
+- [Final main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52204442379) passed on attempt 2, all six Chromium shards, cross-browser compatibility and Merge Gate. Firefly and the village performance shard passed the failed-job retry without changes to test timing or thresholds.
+- All source branches remain available; their PRs are closed as integrated through #442, not independent merges. Engineering #433 and unrelated expansion remain outside this release. Native Galaxy Tab S8 long-play, physical address/save-transfer checks, final integrated replay and section acceptance remain open.
 
 ## Baseline and evidence
 
@@ -190,30 +200,30 @@ The first combined race pass covered 28/29 including new and returning Nova prof
 
 ### Current nine-criterion register
 
-Read with the detailed inventory and dated evidence above. P denotes verified behaviour on the listed builds. Criterion 5 remains U for the final release candidate. Criterion 9 includes normal Adventure and sandbox return with storage isolation. A P here does not substitute for physical hardware observation. Only racing has outstanding changed-game visual acceptance.
+Read with the detailed inventory and dated evidence above. P denotes verified behaviour on the listed builds. Criterion 5 now includes the qualified combined release and post-release test follow-up above. Criterion 9 includes normal Adventure and sandbox return with storage isolation. David accepted racing following its keyboard repair. A P here does not substitute for physical hardware observation.
 
 | Family | Checks 1–9 | Latest route and outcome evidence |
 |---|---|---|
-| Lily Pad Leap #435 | P P P P U P P P P | All 27 combinations, old sunset visit, first return, restart mid-jump. |
-| Wobbly Cake #436 | P P P P U P P P P | Maple story, paid repeat, refusal without balance, Expert replay and portrait return. Cancellation and direct reload refunded once on d8629b9b. |
-| Firefly Lantern #437 | P P P P U P P P P | Reopened Woods save retained 27 and the unlock. Catalogue choices and Swift isolated. |
-| Rainbow Disc #438 | P P P P U P P P P | Both Meadow markers and prior profile survived return. Match and practice, lane taps and drag. |
-| Sunbeam Chess #439 | P P P P U P P P P | Village, lessons and puzzles. All three v1 endings and rematch with earlier learning intact. |
-| Coral #440 | P P P P U P P P P | All ten searches, landmarks, four different finds, hints, fourth-clue write retry, separate discovery and no duplicate payment. WP08B retains existing art corrections. |
-| Crystalarium #432 | P P P P U P P P P | Existing lessons, Garden chapters and Symphony retained. Final combination verified including Echo. |
-| Pearl Pitch #441 | P P P P U P P P P | Classic paid five throws, prize debit and reload. Calm and Cross tide stay free. |
-| Cloud Claw #441 | P P P P U P P P P | Paid joystick and three drops against real catches, free Trio rotation. |
-| Starlight Reels #441 | P P P P U P P P P | Three separate paid receipts retained once on reload. Free guidance and three stops tested separately. |
-| Pier Puck #443 | P P P P U P P P P | All three keepers, paid drag, resume and settlement at zero balance. |
-| Tidepool Billiards #443 | P P P P U P P P P | All three racks. Paid Classic at zero balance, reload after misses and a clear. |
-| Lantern Darts #443 | P P P P U P P P P | Five throws after paid resume. Tickets equal score. Guided and Stars stay free. |
-| Pier Pulse · retain | P P P P U P P P P | All nine settings, readable pad symbols and visual timing, paid reload with 24/24 and 12 tickets. Check device latency separately. |
-| Moonlight Maze · retain | P P P P U P P P P | Distinct layouts, powers, challenge progression and recovery. Paid resume and expiry credited the two collected critters once. |
-| Moonbeam Golf · retain | P P P P U P P P P | Solo lessons and all group sizes. Checked save and exit. Resumed on Player 2 after page reload and free re-entry. |
-| Critter Crossing · retain | P P P P U P P P P | All ten levels, 60 paid trips and 60 in practice. Dottie, Wiggle and Pipkin retained. Paid reloads at levels five and ten, 120 tickets after the summit. |
-| Rainbow Run Racing #444 | P U P P U U P P U | Sixteen qualifying events and three-leg finale. Courses, results and Grand Final played. The owner raised W and S as the sole remaining issue. [Keyboard update](https://aa19e541.everhorn.pages.dev/). Final testing outstanding. |
+| Lily Pad Leap #435 | P P P P P P P P P | All 27 combinations, old sunset visit, first return, restart mid-jump. |
+| Wobbly Cake #436 | P P P P P P P P P | Maple story, paid repeat, refusal without balance, Expert replay and portrait return. Cancellation and direct reload refunded once on d8629b9b. |
+| Firefly Lantern #437 | P P P P P P P P P | Reopened Woods save retained 27 and the unlock. Catalogue choices and Swift isolated. |
+| Rainbow Disc #438 | P P P P P P P P P | Both Meadow markers and prior profile survived return. Match and practice, lane taps and drag. |
+| Sunbeam Chess #439 | P P P P P P P P P | Village, lessons and puzzles. All three v1 endings and rematch with earlier learning intact. |
+| Coral #440 | P P P P P P P P P | All ten searches, landmarks, four different finds, hints, fourth-clue write retry, separate discovery and no duplicate payment. WP08B retains existing art corrections. |
+| Crystalarium #432 | P P P P P P P P P | Existing lessons, Garden chapters and Symphony retained. Final combination verified including Echo. |
+| Pearl Pitch #441 | P P P P P P P P P | Classic paid five throws, prize debit and reload. Calm and Cross tide stay free. |
+| Cloud Claw #441 | P P P P P P P P P | Paid joystick and three drops against real catches, free Trio rotation. |
+| Starlight Reels #441 | P P P P P P P P P | Three separate paid receipts retained once on reload. Free guidance and three stops tested separately. |
+| Pier Puck #443 | P P P P P P P P P | All three keepers, paid drag, resume and settlement at zero balance. |
+| Tidepool Billiards #443 | P P P P P P P P P | All three racks. Paid Classic at zero balance, reload after misses and a clear. |
+| Lantern Darts #443 | P P P P P P P P P | Five throws after paid resume. Tickets equal score. Guided and Stars stay free. |
+| Pier Pulse · retain | P P P P P P P P P | All nine settings, readable pad symbols and visual timing, paid reload with 24/24 and 12 tickets. Check device latency separately. |
+| Moonlight Maze · retain | P P P P P P P P P | Distinct layouts, powers, challenge progression and recovery. Paid resume and expiry credited the two collected critters once. |
+| Moonbeam Golf · retain | P P P P P P P P P | Solo lessons and all group sizes. Checked save and exit. Resumed on Player 2 after page reload and free re-entry. |
+| Critter Crossing · retain | P P P P P P P P P | All ten levels, 60 paid trips and 60 in practice. Dottie, Wiggle and Pipkin retained. Paid reloads at levels five and ten, 120 tickets after the summit. |
+| Rainbow Run Racing #444 | P P P P P P P P P | Sixteen qualifying events and three-leg finale. Courses, results and Grand Final played. The owner raised W and S as the sole remaining issue. [Keyboard update](https://aa19e541.everhorn.pages.dev/). Owner accepted the final keyboard follow-up and combined release; exact qualification and production verification recorded above. |
 
-Normal returns, browser touch profiles, controlled clocks and existing save fixtures do not establish native tablet behaviour. Keep WP19I, WP18H and WP17 separate. No release or gameplay merge is implied by a preview or passing check.
+Normal returns, browser touch profiles, controlled clocks and existing save fixtures do not establish native tablet behaviour. Keep WP19I, WP18H and WP17 separate. The dated production record above, not the earlier preview alone, establishes release.
 
 ### Follow-up on the morning combination
 

@@ -1,17 +1,23 @@
 ---
 id: VALLEY-WP07B
 title: Every released mini-game - portfolio quality and depth
-status: approved
+status: complete
 autonomy: amber
 depends_on: [VALLEY-WP00, VALLEY-WP07A]
 parallel_safe: true
-human_gate: grouped visual and gameplay preview acceptance before final qualification; production release separately authorised
+human_gate: Grouped preview acceptance and separate combined release authority met; physical tablet WP18H remains separate.
 mini_game_platform_impact: none
 test_impact_stage: reviewed
-test_impact_scope: Portfolio planning only; no runtime changes. Each bounded game implementation declares its own affected game ID and reviewed test contracts before final qualification.
+test_impact_scope: Portfolio coordination and completed combined qualification; bounded family contracts and exact integration evidence retained.
 ---
 
 # VALLEY-WP07B — every mini-game, properly finished
+
+## Released · 28 December 2026
+
+David accepted all 13 changed families and authorised their combined release on 27 December. The reviewed [combined PR #442](https://github.com/tametheboardgame/unicorn-valley/pull/442) merged at `b14e2bf27947d05286b61d1446eb1e04fceec696` and both Pages hosts deployed. [Exact-head qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52177931563) passed on attempt 3, including all six Chromium shards, compatibility and Merge Gate; [candidate smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52177931472) and [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52186914820) passed. The later [test-only readiness repair #445](https://github.com/tametheboardgame/unicorn-valley/pull/445) at `49897fde92f6923cb65edb188a3e9660123c0bc4` passed [qualification](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52196307140) and [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52204442337). [Final main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52204442379) passed on attempt 2, all six Chromium shards, cross-browser compatibility and Merge Gate. Firefly and the village performance shard passed the failed-job retry without changes to test timing or thresholds. The [release ledger](VALLEY-WP07B-LEDGER.md#released--28-december-2026) is the source of exact integration evidence. The independent native tablet and whole-section acceptance remain WP18H, WP19I and WP17; no claim that physical device testing has been completed.
+
+All 18 existing families were assessed; 13 received approved changes and five retained their released implementations (Crystalarium, Pier Pulse, Moonlight Maze, Moonbeam Golf and Critter Crossing). The next bounded package is [WP07C Story House](VALLEY-WP07C-STORY-HOUSE-CLOSEOUT.md). Earlier criteria and handover steps below remain as the original governing plan.
 
 ## Owner direction (26 December 2026)
 

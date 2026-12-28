@@ -1,11 +1,11 @@
 ---
 id: VALLEY-WP07B-PUCK
 title: Pier Puck · table practice
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: [VALLEY-WP00]
 parallel_safe: true
-human_gate: Grouped preview accepted 27 December 2026. Production authorisation still required.
+human_gate: Owner preview accepted and combined release authorised 27 December; native WP18H remains separate.
 mini_game_platform_impact: changed - pier-puck
 test_impact_stage: reviewed
 test_impact_scope: Keeper decisions, goals, touch, return and original paid receipt
@@ -36,3 +36,7 @@ test_impact_scope: Keeper decisions, goals, touch, return and original paid rece
 On 27 December 2026 the owner accepted the visuals and gameplay in [the grouped preview](https://37a1ff0e.everhorn.pages.dev/) at `eeba595d1a1eeb27275864aebb9e352550bdf789` for final testing. The review covers this group only. Device unspecified. Release authorisation remains separate.
 
 Revalidated against d71e51fe. Reviewed the cumulative diff with no change to the accepted runtime, launcher, Adventure saves or economy. Local validation passed again with 1,260 unit tests, build, architecture, performance budgets and static smoke. Require current-head qualification, immutable smoke and integrated regression, including older profiles and physical observation.
+
+## Released · 28 December 2026
+
+Owner acceptance and separate release authority were met on 27 December. This family shipped through [#442](https://github.com/tametheboardgame/unicorn-valley/pull/442) with exact candidate qualification and production smoke; the [central release ledger](VALLEY-WP07B-LEDGER.md#released--28-december-2026) records the combined result and test-only #445 follow-up. Earlier checkpoint gates are historical. Native device acceptance remains WP18H.
