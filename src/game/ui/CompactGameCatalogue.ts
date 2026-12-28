@@ -148,7 +148,7 @@ export class CompactGameCatalogue {
       }
       if (view.raceGroups.length === 0) {
         description.textContent =
-          'Meet Nova in your Adventure to start racing. The Grand Final appears after you finish it there.';
+          'Meet Nova in your Adventure to start racing. More Cups appear as you unlock them.';
       }
       this.content.replaceChildren(description, grid);
       if (changedView) this.content.scrollTop = 0;

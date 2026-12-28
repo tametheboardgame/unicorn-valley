@@ -534,7 +534,7 @@ export class JustGamesScene extends Phaser.Scene {
           .text(
             DETAIL_X,
             428,
-            'Meet Nova in your Adventure to start racing.\nThe Grand Final appears after you finish it there.',
+            'Meet Nova in your Adventure to start racing.\nMore Cups appear as you unlock them.',
             {
               color: ENAMEL_SOFT_INK,
               fontFamily: UI_FONT,

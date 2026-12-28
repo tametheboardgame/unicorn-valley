@@ -135,6 +135,7 @@ test.describe('MG-WP3 Just Games catalogue', () => {
     expect(objects.some(({ name }) => name.startsWith('just-games-cup:'))).toBe(false);
     expect(objects.some(({ name }) => name.startsWith('just-games-variant:'))).toBe(false);
     expect(objects.some(({ name }) => name === 'just-games-play')).toBe(false);
+    expect(objects.some(({ text }) => text?.includes('Grand Final'))).toBe(false);
     await page.keyboard.press('Enter');
     expect((await getDiagnosticSnapshot(page)).activeScenes).toContain('JustGamesScene');
     expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
