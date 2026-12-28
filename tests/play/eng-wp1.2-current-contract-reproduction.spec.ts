@@ -9,9 +9,9 @@ import {
 
 const SAVE_KEY = 'unicorn-valley.save';
 
-async function openJustGames(page: Page): Promise<void> {
+async function openJustGames(page: Page, previewRaces = false): Promise<void> {
   await page.addInitScript(() => window.localStorage.clear());
-  await openDiagnostics(page);
+  await openDiagnostics(page, previewRaces ? '/?diagnostics=1&allRaces=1' : undefined);
   await waitForScene(page, 'TitleScene');
   await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
   await waitForScene(page, 'JustGamesScene');
@@ -23,8 +23,13 @@ async function launchJustGamesVariant(
   variantId: string,
   sceneKey: string,
   readyObjectName: string,
+  raceCup?: string,
 ): Promise<void> {
   await clickNamedObject(page, 'JustGamesScene', `just-games-card:${gameId}`);
+  if (raceCup) {
+    await waitForNamedObject(page, 'JustGamesScene', `just-games-cup:${raceCup}`);
+    await clickNamedObject(page, 'JustGamesScene', `just-games-cup:${raceCup}`);
+  }
   await waitForNamedObject(page, 'JustGamesScene', `just-games-variant:${variantId}`);
   await clickNamedObject(page, 'JustGamesScene', `just-games-variant:${variantId}`);
   await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
@@ -38,13 +43,16 @@ test.describe('ENG-WP1.2 current-contract reproduction', () => {
     page,
   }) => {
     test.setTimeout(60_000);
-    await openJustGames(page);
+    // This smoke intentionally has empty storage: expose practice only
+    // through the explicit local/preview test switch, never a fabricated save.
+    await openJustGames(page, true);
     await launchJustGamesVariant(
       page,
       'rainbow-run-racing',
       'race-course:crystal-brook-crystal-cascade',
       'RaceScene',
       'race-assistance-control',
+      'crystal',
     );
 
     await page.keyboard.press('Escape');

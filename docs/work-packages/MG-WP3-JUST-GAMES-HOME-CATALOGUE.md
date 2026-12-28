@@ -58,3 +58,8 @@ The final approval was given after the MG-WP3C interface pass. Subsequent commit
 ## Human gate
 
 MG-WP3 human gate: **approved 2026-10-03**.
+
+
+## December 2026 catalogue follow-up
+
+The [WP07B Racing catalogue close-out](VALLEY-WP07B-RACING-CATALOGUE.md) replaces the original flat racing variant view with a Cup → race hierarchy and read-only Adventure eligibility. This is an explicit owner-approved exception to unconditional practice visibility: the Racing family remains discoverable, but cups appear only after their Adventure unlock and the Grand Final only after an actual finish. Nova remains Adventure-only. The preview-only `?diagnostics=1&allRaces=1` switch is off by default, blocked on production roots and never mutates Adventure. Compact scrolling and desktop pagination/status gaps preserve accessible navigation and avoid overlapping controls. Other catalogue families retain their existing contract.

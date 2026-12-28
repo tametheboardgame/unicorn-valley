@@ -27,10 +27,13 @@ export default defineConfig({
           groups: [
             // These modules already load together before first play.
             // Keep their shared story logic together without pulling in scenes.
+            // Cup access now also reads Adventure facts from the catalogue/launcher.
+            // Co-locate that existing progression logic instead of splitting an
+            // extra startup chunk merely because it has another caller.
             {
               name: 'valley-progression',
               includeDependenciesRecursively: false,
-              test: /src[\\/]game[\\/](?:home[\\/]FriendVisitService|quests[\\/]QuestEngine|world[\\/]CoreNpcPresenceService|story[\\/](?:PipEggArc|ValleyLightsProgress|MarigoldPicnicStory)|minigames[\\/]crystalarium[\\/]CrystalariumGrottoGate)\.ts$/,
+              test: /src[\\/]game[\\/](?:home[\\/]FriendVisitService|quests[\\/]QuestEngine|world[\\/]CoreNpcPresenceService|story[\\/](?:PipEggArc|ValleyLightsProgress|MarigoldPicnicStory|NovaFirstRaceStory)|racing[\\/](?:RaceHubCups|RaceProgression|RainbowCup)|minigames[\\/]crystalarium[\\/]CrystalariumGrottoGate)\.ts$/,
               priority: 15,
             },
             // Group arcade art and rules without pulling scene constructors into a dependency cycle.

@@ -39,6 +39,7 @@ export class CrystalariumPointerDrag {
       kind: 'cell' | 'shelf';
       index: number;
     }) => CrystalPiece | null,
+    private readonly createHeldArt: (piece: CrystalPiece) => Element = createCrystalArtElement,
   ) {
     root.addEventListener('pointerdown', this.onDown);
     // Capture movement and release anywhere in the document, even when a
@@ -131,7 +132,7 @@ export class CrystalariumPointerDrag {
       source?.setPointerCapture(event.pointerId);
       const ghost = document.createElement('div');
       ghost.className = 'crystalarium-drag-ghost';
-      ghost.append(createCrystalArtElement(current.origin.piece));
+      ghost.append(this.createHeldArt(current.origin.piece));
       document.body.append(ghost);
       current.ghost = ghost;
       this.root.classList.add('is-dragging-crystal');

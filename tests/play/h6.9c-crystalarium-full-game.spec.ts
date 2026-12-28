@@ -1952,6 +1952,22 @@ test('C19 Storage offers twelve safe slots with one-tap return and accessible cl
   await expect(dialog).toHaveCount(0);
 });
 
+async function expectHeldIllustratedCrystal(page: Page, source: string) {
+  const sprite = await page.locator(source + ' img').getAttribute('src');
+  expect(sprite).toMatch(/\/design-assets\/crystalarium-c17\/crystal-\w+-tier-\d\.webp$/);
+  const ghost = page.locator('.crystalarium-drag-ghost');
+  await expect(ghost).toBeVisible();
+  await expect(ghost.locator('img')).toHaveAttribute('src', sprite!);
+  await expect(ghost.locator('svg')).toHaveCount(0);
+  await expect
+    .poll(() =>
+      ghost
+        .locator('img')
+        .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+    )
+    .toBe(true);
+}
+
 test('C21 drag a crystal onto the Storage dock without opening the modal', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await enterResonanceGarden(page, false, true);
@@ -1962,7 +1978,9 @@ test('C21 drag a crystal onto the Storage dock without opening the modal', async
   await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
   await page.mouse.down();
   await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 });
+  await expectHeldIllustratedCrystal(page, '[data-crystalarium-live] [data-crystalarium-cell="0"]');
   await page.mouse.up();
+  await expect(page.locator('.crystalarium-drag-ghost')).toHaveCount(0);
   const dialog = live.getByRole('dialog', { name: 'Storage Chamber' });
   await expect(dialog).toBeVisible();
   const saved = await page.evaluate(
@@ -2005,7 +2023,12 @@ test('C19 chamber drag-rearranges and one-tap returns to the first vacant board 
     await expect(
       dialog.locator('[data-crystalarium-action="shelf-' + destination + '"]'),
     ).toHaveAttribute('data-crystalarium-drop', 'valid');
+    await expectHeldIllustratedCrystal(
+      page,
+      '[data-crystalarium-live] [data-crystalarium-action="shelf-' + source + '"]',
+    );
     await page.mouse.up();
+    await expect(page.locator('.crystalarium-drag-ghost')).toHaveCount(0);
   };
 
   // Drag onto an empty socket, then onto an occupied socket to prove swapping.

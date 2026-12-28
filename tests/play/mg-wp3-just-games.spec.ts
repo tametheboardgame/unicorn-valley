@@ -1,4 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../src/content/r3Quests';
+import {
+  GRAND_FINAL_EXPRESS_TICKET_ITEM_ID,
+  GRAND_FINAL_INVITED_FLAG,
+} from '../../src/content/r65RaceExpansion';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import {
   type BrowserDiagnosticSnapshot,
   clickNamedObject,
@@ -50,13 +56,13 @@ const CATALOGUE_IDS = [
 test.describe('MG-WP3 Just Games catalogue', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => window.localStorage.clear());
-    await openDiagnostics(page);
-    await waitForScene(page, 'TitleScene');
   });
 
   test('opens from the title and exposes every catalogue-visible game without creating a save', async ({
     page,
   }) => {
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
     await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
     await waitForScene(page, 'JustGamesScene');
 
@@ -83,11 +89,21 @@ test.describe('MG-WP3 Just Games catalogue', () => {
       }
     }
 
+    const next = snapshot.scenes
+      .find(({ key }) => key === 'JustGamesScene')
+      ?.objects.find(({ name }) => name === 'just-games-catalogue-next');
+    if (!next) throw new Error('Missing catalogue pagination');
+    for (const card of cards) {
+      expect(card.y + card.displayHeight / 2).toBeLessThan(next.y - next.displayHeight / 2);
+    }
+
     const storedSave = await page.evaluate((key) => window.localStorage.getItem(key), SAVE_KEY);
     expect(storedSave).toBeNull();
   });
 
   test('click locks the selected game while hover remains preview-only', async ({ page }) => {
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
     await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
     await waitForScene(page, 'JustGamesScene');
 
@@ -108,61 +124,135 @@ test.describe('MG-WP3 Just Games catalogue', () => {
     expect(await selectedTitle()).toBe('Coral Beachcombing');
   });
 
-  test('race variants use a multi-row non-overlapping grid', async ({ page }) => {
+  test('Racing hides locked Cups and all races in a fresh browser', async ({ page }) => {
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
     await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
     await waitForScene(page, 'JustGamesScene');
-
-    await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
-
     const snapshot = await getDiagnosticSnapshot(page);
-    const variants =
-      snapshot.scenes
-        .find((scene) => scene.key === 'JustGamesScene')
-        ?.objects.filter((object) => object.name.startsWith('just-games-variant:race-course:')) ??
-      [];
-
-    expect(variants).toHaveLength(5);
-    expect(new Set(variants.map((variant) => `${variant.x}:${variant.y}`)).size).toBe(5);
-
-    const controls = snapshot.scenes.find(({ key }) => key === 'JustGamesScene')?.objects ?? [];
-    const next = controls.find(({ name }) => name === 'just-games-variants-next');
-    const play = controls.find(({ name }) => name === 'just-games-play');
-    expect(next).toBeDefined();
-    expect(play).toBeDefined();
-    if (next && play) {
-      for (const variant of variants) {
-        expect(variant.y - variant.displayHeight / 2).toBeGreaterThan(
-          next.y + next.displayHeight / 2,
-        );
-        expect(variant.y + variant.displayHeight / 2).toBeLessThan(play.y - play.displayHeight / 2);
-      }
-    }
-
-    const rows = new Map<number, number>();
-    for (const variant of variants) {
-      rows.set(variant.y, (rows.get(variant.y) ?? 0) + 1);
-    }
-
-    expect(rows.size).toBe(3);
-    expect(Math.max(...rows.values())).toBeLessThanOrEqual(2);
+    const objects = snapshot.scenes.find(({ key }) => key === 'JustGamesScene')?.objects ?? [];
+    expect(objects.find(({ name }) => name === 'just-games-selected-title')?.text).toBe('Racing');
+    expect(objects.some(({ name }) => name.startsWith('just-games-cup:'))).toBe(false);
+    expect(objects.some(({ name }) => name.startsWith('just-games-variant:'))).toBe(false);
+    expect(objects.some(({ name }) => name === 'just-games-play')).toBe(false);
+    expect(objects.some(({ text }) => text?.includes('Grand Final'))).toBe(false);
+    await page.keyboard.press('Enter');
+    expect((await getDiagnosticSnapshot(page)).activeScenes).toContain('JustGamesScene');
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
   });
 
-  test('launches the Grand Final without an Adventure save and returns to Just Games', async ({
+  test('shows only real unlocked Cups, and not the merely invited Grand Final', async ({
     page,
   }) => {
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
+    const save = createDefaultSave();
+    save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
+    save.world.flags[GRAND_FINAL_INVITED_FLAG] = true;
+    save.inventory.itemQuantities[GRAND_FINAL_EXPRESS_TICKET_ITEM_ID] = 1;
+    await page.evaluate(({ key, save }) => localStorage.setItem(key, JSON.stringify(save)), {
+      key: SAVE_KEY,
+      save,
+    });
+    const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY);
     await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
     await waitForScene(page, 'JustGamesScene');
-    await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
-    const variant = 'just-games-variant:race-course:valley-grand-final';
-    for (let i = 0; i < 5; i++) {
-      const objects =
+    const groups = async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === 'JustGamesScene')
+        ?.objects.filter(({ name }) => name.startsWith('just-games-cup:'))
+        .map(({ name }) => name);
+    expect(await groups()).toEqual(['just-games-cup:meadow']);
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-cup:meadow');
+    await waitForNamedObject(
+      page,
+      'JustGamesScene',
+      'just-games-variant:race-course:rainbow-run-sunrise-sprint',
+    );
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-cups-back');
+    expect(await groups()).toEqual(['just-games-cup:meadow']);
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBe(before);
+    await page.keyboard.press('Escape');
+    await waitForScene(page, 'TitleScene');
+    await page.evaluate((key) => {
+      const raw = localStorage.getItem(key);
+      if (!raw) throw new Error('Missing disposable Adventure');
+      const next = JSON.parse(raw);
+      next.world.flags['flag:valley-grand-final-completed'] = true;
+      next.activities.racesById['race-course:valley-grand-final'] = {
+        bestTimeMs: 123456,
+        ribbonIds: [],
+      };
+      next.activities.miniGameRecords['record:grand-final-finishes'] = 1;
+      next.activities.miniGameRecords['record:grand-final-best-place'] = 4;
+      localStorage.setItem(key, JSON.stringify(next));
+    }, SAVE_KEY);
+    const finished = await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY);
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForNamedObject(page, 'JustGamesScene', 'just-games-cup:grand-final');
+    expect(await groups()).toEqual(['just-games-cup:meadow', 'just-games-cup:grand-final']);
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBe(finished);
+  });
+
+  test('explicit preview exposes the four Cup groups and non-overlapping race modes', async ({
+    page,
+  }) => {
+    await openDiagnostics(page, '/?diagnostics=1&allRaces=1');
+    await waitForScene(page, 'TitleScene');
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForScene(page, 'JustGamesScene');
+    const snapshot = await getDiagnosticSnapshot(page);
+    const groups =
+      snapshot.scenes
+        .find(({ key }) => key === 'JustGamesScene')
+        ?.objects.filter(({ name }) => name.startsWith('just-games-cup:')) ?? [];
+    expect(groups.map(({ name }) => name)).toEqual([
+      'just-games-cup:meadow',
+      'just-games-cup:crystal',
+      'just-games-cup:woods',
+      'just-games-cup:beach',
+      'just-games-cup:grand-final',
+    ]);
+    expect(new Set(groups.map(({ x, y }) => `${x}:${y}`)).size).toBe(5);
+    for (const group of groups) {
+      await clickNamedObject(page, 'JustGamesScene', group.name);
+      const detail =
         (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === 'JustGamesScene')
           ?.objects ?? [];
-      if (objects.some(({ name, visible }) => name === variant && visible)) break;
-      await clickNamedObject(page, 'JustGamesScene', 'just-games-variants-next');
+      const variants = detail.filter(({ name }) => name.startsWith('just-games-variant:'));
+      expect(variants).toHaveLength(
+        group.name.endsWith('grand-final') ? 1 : group.name.endsWith('meadow') ? 3 : 4,
+      );
+      const play = detail.find(({ name }) => name === 'just-games-play');
+      if (!play) throw new Error('Missing Play button');
+      for (const variant of variants) {
+        expect(variant.y + variant.displayHeight / 2).toBeLessThan(play.y - play.displayHeight / 2);
+        for (const other of variants.filter(({ name }) => name !== variant.name)) {
+          const separated =
+            Math.abs(variant.x - other.x) >= (variant.displayWidth + other.displayWidth) / 2 ||
+            Math.abs(variant.y - other.y) >= (variant.displayHeight + other.displayHeight) / 2;
+          expect(separated).toBe(true);
+        }
+      }
+      await clickNamedObject(page, 'JustGamesScene', 'just-games-cups-back');
+      await waitForNamedObject(page, 'JustGamesScene', group.name);
     }
-    await waitForNamedObject(page, 'JustGamesScene', variant);
-    await clickNamedObject(page, 'JustGamesScene', variant);
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+  });
+
+  test('explicit preview launches the Grand Final without an Adventure save and returns to Just Games', async ({
+    page,
+  }) => {
+    await openDiagnostics(page, '/?diagnostics=1&allRaces=1');
+    await waitForScene(page, 'TitleScene');
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForNamedObject(page, 'JustGamesScene', 'just-games-cup:grand-final');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-cup:grand-final');
+    await waitForNamedObject(
+      page,
+      'JustGamesScene',
+      'just-games-variant:race-course:valley-grand-final',
+    );
     await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
     await waitForNamedObject(page, 'GrandFinalRaceScene', 'grand-final-discipline');
     await page.keyboard.press('Escape');
@@ -172,6 +262,8 @@ test.describe('MG-WP3 Just Games catalogue', () => {
   });
 
   test('Escape from Just Games returns to the title', async ({ page }) => {
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
     await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
     await waitForScene(page, 'JustGamesScene');
 
@@ -186,14 +278,17 @@ test.describe('compact Just Games catalogue', () => {
   test('opens a game in its own view and offers a clear way back to the catalogue', async ({
     page,
   }) => {
-    await openDiagnostics(page);
+    await openDiagnostics(page, '/?diagnostics=1&allRaces=1');
     await waitForScene(page, 'TitleScene');
     await page.locator('[data-title-action="title-menu-just-games"]').tap();
     const menu = page.getByRole('region', { name: 'Just Games' });
-    const race = menu.getByRole('button', { name: 'Rainbow Run Racing' });
+    const race = menu.getByRole('button', { name: 'Racing' });
     await expect(menu.getByRole('button', { name: 'Coral Beachcombing' })).toBeVisible();
     await race.tap();
-    await expect(menu.getByRole('heading', { name: 'Rainbow Run Racing' })).toBeVisible();
+    await expect(menu.getByRole('heading', { name: 'Racing' })).toBeVisible();
+    const woods = menu.getByRole('button', { name: 'Whispering Woods Cup' });
+    await woods.tap();
+    await expect(menu.getByRole('heading', { name: 'Whispering Woods Cup' })).toBeVisible();
     // The control group can contain one or two buttons. Check the rendered
     // bounds after rotation, including a long title on a narrow phone.
     for (const [width, height] of [
@@ -240,6 +335,9 @@ test.describe('compact Just Games catalogue', () => {
       expect(problems, 'Catalogue at ' + width).toEqual([]);
     }
     await expect(race).toBeHidden();
+    await menu.getByRole('button', { name: '← Cups' }).tap();
+    await expect(woods).toBeFocused();
+    await menu.getByRole('button', { name: 'Crystal Cup' }).tap();
     const trail = menu.getByRole('button', { name: 'Crystal Lantern Trail' });
     await trail.tap();
     await expect(trail).toHaveAttribute('aria-pressed', 'true');
@@ -248,12 +346,27 @@ test.describe('compact Just Games catalogue', () => {
     expect((await play.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(48);
     await trail.focus();
     await page.keyboard.press('Escape');
+    await expect(menu.getByRole('button', { name: 'Crystal Cup' })).toBeFocused();
+    await page.keyboard.press('Escape');
     await expect(race).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(menu.getByRole('heading', { name: 'Rainbow Run Racing' })).toBeVisible();
+    await expect(menu.getByRole('heading', { name: 'Racing' })).toBeVisible();
     await menu.getByRole('button', { name: '← Games' }).tap();
     await expect(race).toBeVisible();
     await expect(race).toBeFocused();
+    await page.setViewportSize({ width: 640, height: 320 });
+    const last = menu.getByRole('button', { name: 'Moonbeam Mini Golf' });
+    await last.scrollIntoViewIfNeeded();
+    const hit = await last.evaluate((button) => {
+      const rect = button.getBoundingClientRect();
+      return button.contains(
+        document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2),
+      );
+    });
+    expect(hit).toBe(true);
+    await last.tap();
+    await expect(menu.getByRole('heading', { name: 'Moonbeam Mini Golf' })).toBeVisible();
+    await expect(menu.getByRole('button', { name: 'Play', exact: true })).toBeInViewport();
   });
 });
 
