@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Seven titles' 74 exact WIF assets verified. 25 additional Secret Garden and Moonflower images independently reviewed and checksum-verified in Drive staging; 99/132 total staged. Seven-title local candidate catalogue/build passed; all 12 editions from phone title entrance completed/reloaded; Adventure sweep underway. Resume 33 unfinished images after ImageGen reset 19:02:49 GMT. No public or grouped preview release.",
+  "nextAction": "Seven titles fully sourced, written, illustrated, WIF verified and local candidate reader tested: 12 editions, 228 visits and 126 decoded placements per route, all completion/reload/return passed; 24-card shelf passed four widths. 99/132 independently approved images staged in Drive; remaining 33 resume after 19:02:49 GMT reset. Final grouped 10-title hosted candidate and fresh protected qualification still required.",
   "titles": [
     {
       "order": 1,
@@ -151,6 +151,11 @@
               "size": 433674
             }
           ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 14 chapter/page visits and 13 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
         }
       ]
     },
@@ -235,6 +240,11 @@
               "size": 585960
             }
           ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 1 editions. 5 chapter/page visits and 5 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
         }
       ]
     },
@@ -328,6 +338,11 @@
               "size": 504418
             }
           ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 1 editions. 5 chapter/page visits and 8 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
         }
       ]
     },
@@ -411,6 +426,11 @@
               "size": 596206
             }
           ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 8 chapter/page visits and 10 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
         }
       ]
     },
@@ -484,6 +504,11 @@
               "size": 487732
             }
           ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 11 chapter/page visits and 12 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
         }
       ]
     },
@@ -623,6 +648,11 @@
               "size": 524236
             }
           ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 43 chapter/page visits and 35 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
         }
       ]
     },
@@ -786,6 +816,11 @@
               "size": 510926
             }
           ]
+        },
+        {
+          "type": "local_seven_title_route_audit",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
+          "finding": "Both actual entrances passed all 2 editions. 142 chapter/page visits and 43 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
         }
       ]
     },
