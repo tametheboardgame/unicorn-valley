@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Verify WIF run 52318293153 exact outputs and compare WebP to reviewed original using helper; keep book draft and aggregate catalogue untouched until WP07C root checkpoint/stream handoff. Then create one batch preview PR and integrate after reviewed shelf fix.",
+  "nextAction": "Benjamin Bunny WIF complete; finalize hidden draft into playable non-main preview after root stream checkpoint. Independent source/manuscript preparation of remaining titles may proceed in parallel while integration waits; no published catalogue edits or second integration branch.",
   "titles": [
     {
       "order": 1,
@@ -26,7 +26,7 @@
         5,
         7
       ],
-      "stage": "materialising",
+      "stage": "assets_ready",
       "rightsStatus": "underlying_1904_original_UK_US_verified_named_complete_gutenberg_classic_supported",
       "evidence": [
         {
@@ -107,6 +107,50 @@
           "head": "2594c5a166e1caed3c7859eb2c31af806e54413c",
           "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52318293153",
           "finding": "Actual existing WIF workflow triggered with 7 manifests. Temporary title has publication.status=draft, no referenced imagery yet; local catalogue generator --check confirms unchanged 17 books. No shared catalogue or stream claim, no main modification or PR. Same single asset-preparation branch will be current-base batch draft after root checkpoint."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "branch": "agent/story-house-b01-preview",
+          "head": "1640810c541202cf01b86553af6db899dc5e47fc",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52318293153",
+          "finding": "Actual Google WIF authentication/materialisation/verification/commit passed. All 7 final WebP files in returned Git tree byte-for-byte match the independently decoded local pilot files (all Git blob SHA and byte sizes equal); local exact rendered pilot verified both reading routes. Hidden draft and unchanged aggregate catalogue still in place.",
+          "gitBlobs": [
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-01-cousins.webp",
+              "sha": "444df3456f5befa800e133d2ba51c9e9a1848630",
+              "size": 489358
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-02-garden-view.webp",
+              "sha": "f0e0295def8f082ee9f73758e2d68bdac414771a",
+              "size": 557566
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+              "sha": "92bd74f10c3c52fa1206c17c4277f430a61f2751",
+              "size": 471046
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-04-onion-path.webp",
+              "sha": "cf351c6f811ff6c5460f0e157d8cfb121511fab0",
+              "size": 410326
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-05-cat-basket.webp",
+              "sha": "580f4490b98ae779c096fb1b230e3e5bc3611e1b",
+              "size": 429034
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-06-rescue.webp",
+              "sha": "622ee2ffd3b1fd2e7bd3305e02b3300591d9f06c",
+              "size": 509952
+            },
+            {
+              "path": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-07-home.webp",
+              "sha": "43349476fdccf53e1f0e5847e3746a33c95881e5",
+              "size": 433674
+            }
+          ]
         }
       ]
     },
