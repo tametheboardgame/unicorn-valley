@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 2,
+  "id": "the-wind-in-the-willows",
+  "title": "The Wind in the Willows",
+  "description": "Mole discovers a new home by the river with his friend Rat. Alongside wise Badger and wildly impulsive Toad, they explore the joys of friendship, the dangers of boasting and the comfort of coming home. A gentle illustrated retelling of Kenneth Grahame’s classic British countryside adventure.",
+  "catalogueBlurb": "A river, four friends and one very impulsive Toad.",
+  "series": null,
+  "tags": [
+    "friendship",
+    "animals",
+    "river",
+    "home",
+    "adventure",
+    "kindness"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Adventure",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Kenneth Grahame, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Kenneth Grahame’s public-domain 1908 work",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/289",
+          "notes": "Original wording and child-friendly adaptations. Author died 1932; original publication 1908. UK and US terms established in source register."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Planned new artwork for Everhorn Story House, no historic art used",
+          "notes": "Draft only; requires generation and independent scene-level review before integration. Do not imitate any specific film or historic illustrated edition."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1908,
+        "curatorNotes": "Short accessible complete-arc retelling in twelve chapters. Safety conscious, no glamorisation of dangerous driving or violent confrontation; all twelve narrative themes retained, including the guardian and the Sea Rat."
+      },
+      "chapters": [
+        {
+          "id": "mole-meets-rat",
+          "title": "The River Bank",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "toad-and-motorcars",
+          "title": "The Open Road",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "lost-in-wild-wood",
+          "title": "Lost in the Wild Wood",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "badgers-home",
+          "title": "Mr Badger’s Home",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "moles-home",
+          "title": "The Call of Home",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "toads-trouble",
+          "title": "Toad in Trouble",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "piper-at-dawn",
+          "title": "The Piper at Dawn",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "toad-escapes",
+          "title": "Toad’s Unusual Journey",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "wayfarers-all",
+          "title": "The Travelling Sea Rat",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "toads-return",
+          "title": "Toad’s Long Way Home",
+          "path": "chapters/10.md"
+        },
+        {
+          "id": "return-to-toad-hall",
+          "title": "A Plan for Toad Hall",
+          "path": "chapters/11.md"
+        },
+        {
+          "id": "the-reunion",
+          "title": "Home Together",
+          "path": "chapters/12.md"
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Kenneth Grahame",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Kenneth Grahame, The Wind in the Willows, Project Gutenberg #289 complete narrative",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/289",
+          "notes": "The 12-chapter Gutenberg transcription was compared with the validated 1908 Charles Scribner’s Sons American edition on Wikisource (no claim of exact first-print collation); full sequence preserved, no publisher material or later art."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Matching newly commissioned Story House illustrations planned for reuse",
+          "notes": "Only scenes compatible with the original are mapped. Art not yet generated; no Paul Bransom, E. H. Shepard, publisher or adaptation illustrations."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete-text arrangement of the attributed Gutenberg transcription"
+        },
+        "originalPublicationYear": 1908,
+        "curatorNotes": "Entire 899 narrative paragraphs, all twelve original chapters and three printed scene dividers; 130 pages. Historical diction, culture, tobacco, physical violence and penalties are unaltered; modern is child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "chapter-01-page-01",
+          "title": "1. The River Bank",
+          "path": "editions/full-classic/pages/chapter-01-page-01.md"
+        },
+        {
+          "id": "chapter-01-page-02",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-02.md"
+        },
+        {
+          "id": "chapter-01-page-03",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-03.md"
+        },
+        {
+          "id": "chapter-01-page-04",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-04.md"
+        },
+        {
+          "id": "chapter-01-page-05",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-05.md"
+        },
+        {
+          "id": "chapter-01-page-06",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-06.md"
+        },
+        {
+          "id": "chapter-01-page-07",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-07.md"
+        },
+        {
+          "id": "chapter-01-page-08",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-08.md"
+        },
+        {
+          "id": "chapter-01-page-09",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-09.md"
+        },
+        {
+          "id": "chapter-01-page-10",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-10.md"
+        },
+        {
+          "id": "chapter-02-page-01",
+          "title": "2. The Open Road",
+          "path": "editions/full-classic/pages/chapter-02-page-01.md"
+        },
+        {
+          "id": "chapter-02-page-02",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-02.md"
+        },
+        {
+          "id": "chapter-02-page-03",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-03.md"
+        },
+        {
+          "id": "chapter-02-page-04",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-04.md"
+        },
+        {
+          "id": "chapter-02-page-05",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-05.md"
+        },
+        {
+          "id": "chapter-02-page-06",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-06.md"
+        },
+        {
+          "id": "chapter-02-page-07",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-07.md"
+        },
+        {
+          "id": "chapter-02-page-08",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-08.md"
+        },
+        {
+          "id": "chapter-02-page-09",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-09.md"
+        },
+        {
+          "id": "chapter-03-page-01",
+          "title": "3. The Wild Wood",
+          "path": "editions/full-classic/pages/chapter-03-page-01.md"
+        },
+        {
+          "id": "chapter-03-page-02",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-02.md"
+        },
+        {
+          "id": "chapter-03-page-03",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-03.md"
+        },
+        {
+          "id": "chapter-03-page-04",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-04.md"
+        },
+        {
+          "id": "chapter-03-page-05",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-05.md"
+        },
+        {
+          "id": "chapter-03-page-06",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-06.md"
+        },
+        {
+          "id": "chapter-03-page-07",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-07.md"
+        },
+        {
+          "id": "chapter-03-page-08",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-08.md"
+        },
+        {
+          "id": "chapter-03-page-09",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-09.md"
+        },
+        {
+          "id": "chapter-03-page-10",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-10.md"
+        },
+        {
+          "id": "chapter-04-page-01",
+          "title": "4. Mr. Badger",
+          "path": "editions/full-classic/pages/chapter-04-page-01.md"
+        },
+        {
+          "id": "chapter-04-page-02",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-02.md"
+        },
+        {
+          "id": "chapter-04-page-03",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-03.md"
+        },
+        {
+          "id": "chapter-04-page-04",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-04.md"
+        },
+        {
+          "id": "chapter-04-page-05",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-05.md"
+        },
+        {
+          "id": "chapter-04-page-06",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-06.md"
+        },
+        {
+          "id": "chapter-04-page-07",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-07.md"
+        },
+        {
+          "id": "chapter-04-page-08",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-08.md"
+        },
+        {
+          "id": "chapter-04-page-09",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-09.md"
+        },
+        {
+          "id": "chapter-04-page-10",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-10.md"
+        },
+        {
+          "id": "chapter-04-page-11",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-11.md"
+        },
+        {
+          "id": "chapter-05-page-01",
+          "title": "5. Dulce Domum",
+          "path": "editions/full-classic/pages/chapter-05-page-01.md"
+        },
+        {
+          "id": "chapter-05-page-02",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-02.md"
+        },
+        {
+          "id": "chapter-05-page-03",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-03.md"
+        },
+        {
+          "id": "chapter-05-page-04",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-04.md"
+        },
+        {
+          "id": "chapter-05-page-05",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-05.md"
+        },
+        {
+          "id": "chapter-05-page-06",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-06.md"
+        },
+        {
+          "id": "chapter-05-page-07",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-07.md"
+        },
+        {
+          "id": "chapter-05-page-08",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-08.md"
+        },
+        {
+          "id": "chapter-05-page-09",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-09.md"
+        },
+        {
+          "id": "chapter-05-page-10",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-10.md"
+        },
+        {
+          "id": "chapter-05-page-11",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-11.md"
+        },
+        {
+          "id": "chapter-06-page-01",
+          "title": "6. Mr. Toad",
+          "path": "editions/full-classic/pages/chapter-06-page-01.md"
+        },
+        {
+          "id": "chapter-06-page-02",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-02.md"
+        },
+        {
+          "id": "chapter-06-page-03",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-03.md"
+        },
+        {
+          "id": "chapter-06-page-04",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-04.md"
+        },
+        {
+          "id": "chapter-06-page-05",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-05.md"
+        },
+        {
+          "id": "chapter-06-page-06",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-06.md"
+        },
+        {
+          "id": "chapter-06-page-07",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-07.md"
+        },
+        {
+          "id": "chapter-06-page-08",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-08.md"
+        },
+        {
+          "id": "chapter-06-page-09",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-09.md"
+        },
+        {
+          "id": "chapter-06-page-10",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-10.md"
+        },
+        {
+          "id": "chapter-07-page-01",
+          "title": "7. The Piper at the Gates of Dawn",
+          "path": "editions/full-classic/pages/chapter-07-page-01.md"
+        },
+        {
+          "id": "chapter-07-page-02",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-02.md"
+        },
+        {
+          "id": "chapter-07-page-03",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-03.md"
+        },
+        {
+          "id": "chapter-07-page-04",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-04.md"
+        },
+        {
+          "id": "chapter-07-page-05",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-05.md"
+        },
+        {
+          "id": "chapter-07-page-06",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-06.md"
+        },
+        {
+          "id": "chapter-07-page-07",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-07.md"
+        },
+        {
+          "id": "chapter-07-page-08",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-08.md"
+        },
+        {
+          "id": "chapter-08-page-01",
+          "title": "8. Toad’s Adventures",
+          "path": "editions/full-classic/pages/chapter-08-page-01.md"
+        },
+        {
+          "id": "chapter-08-page-02",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-02.md"
+        },
+        {
+          "id": "chapter-08-page-03",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-03.md"
+        },
+        {
+          "id": "chapter-08-page-04",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-04.md"
+        },
+        {
+          "id": "chapter-08-page-05",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-05.md"
+        },
+        {
+          "id": "chapter-08-page-06",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-06.md"
+        },
+        {
+          "id": "chapter-08-page-07",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-07.md"
+        },
+        {
+          "id": "chapter-08-page-08",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-08.md"
+        },
+        {
+          "id": "chapter-08-page-09",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-09.md"
+        },
+        {
+          "id": "chapter-08-page-10",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-10.md"
+        },
+        {
+          "id": "chapter-08-page-11",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-11.md"
+        },
+        {
+          "id": "chapter-09-page-01",
+          "title": "9. Wayfarers All",
+          "path": "editions/full-classic/pages/chapter-09-page-01.md"
+        },
+        {
+          "id": "chapter-09-page-02",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-02.md"
+        },
+        {
+          "id": "chapter-09-page-03",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-03.md"
+        },
+        {
+          "id": "chapter-09-page-04",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-04.md"
+        },
+        {
+          "id": "chapter-09-page-05",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-05.md"
+        },
+        {
+          "id": "chapter-09-page-06",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-06.md"
+        },
+        {
+          "id": "chapter-09-page-07",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-07.md"
+        },
+        {
+          "id": "chapter-09-page-08",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-08.md"
+        },
+        {
+          "id": "chapter-09-page-09",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-09.md"
+        },
+        {
+          "id": "chapter-09-page-10",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-10.md"
+        },
+        {
+          "id": "chapter-09-page-11",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-11.md"
+        },
+        {
+          "id": "chapter-09-page-12",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-12.md"
+        },
+        {
+          "id": "chapter-09-page-13",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-13.md"
+        },
+        {
+          "id": "chapter-10-page-01",
+          "title": "10. The Further Adventures of Toad",
+          "path": "editions/full-classic/pages/chapter-10-page-01.md"
+        },
+        {
+          "id": "chapter-10-page-02",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-02.md"
+        },
+        {
+          "id": "chapter-10-page-03",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-03.md"
+        },
+        {
+          "id": "chapter-10-page-04",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-04.md"
+        },
+        {
+          "id": "chapter-10-page-05",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-05.md"
+        },
+        {
+          "id": "chapter-10-page-06",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-06.md"
+        },
+        {
+          "id": "chapter-10-page-07",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-07.md"
+        },
+        {
+          "id": "chapter-10-page-08",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-08.md"
+        },
+        {
+          "id": "chapter-10-page-09",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-09.md"
+        },
+        {
+          "id": "chapter-10-page-10",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-10.md"
+        },
+        {
+          "id": "chapter-10-page-11",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-11.md"
+        },
+        {
+          "id": "chapter-10-page-12",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-12.md"
+        },
+        {
+          "id": "chapter-10-page-13",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-13.md"
+        },
+        {
+          "id": "chapter-11-page-01",
+          "title": "11. “Like Summer Tempests Came His Tears”",
+          "path": "editions/full-classic/pages/chapter-11-page-01.md"
+        },
+        {
+          "id": "chapter-11-page-02",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-02.md"
+        },
+        {
+          "id": "chapter-11-page-03",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-03.md"
+        },
+        {
+          "id": "chapter-11-page-04",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-04.md"
+        },
+        {
+          "id": "chapter-11-page-05",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-05.md"
+        },
+        {
+          "id": "chapter-11-page-06",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-06.md"
+        },
+        {
+          "id": "chapter-11-page-07",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-07.md"
+        },
+        {
+          "id": "chapter-11-page-08",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-08.md"
+        },
+        {
+          "id": "chapter-11-page-09",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-09.md"
+        },
+        {
+          "id": "chapter-11-page-10",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-10.md"
+        },
+        {
+          "id": "chapter-11-page-11",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-11.md"
+        },
+        {
+          "id": "chapter-11-page-12",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-12.md"
+        },
+        {
+          "id": "chapter-11-page-13",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-13.md"
+        },
+        {
+          "id": "chapter-12-page-01",
+          "title": "12. The Return of Ulysses",
+          "path": "editions/full-classic/pages/chapter-12-page-01.md"
+        },
+        {
+          "id": "chapter-12-page-02",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-02.md"
+        },
+        {
+          "id": "chapter-12-page-03",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-03.md"
+        },
+        {
+          "id": "chapter-12-page-04",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-04.md"
+        },
+        {
+          "id": "chapter-12-page-05",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-05.md"
+        },
+        {
+          "id": "chapter-12-page-06",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-06.md"
+        },
+        {
+          "id": "chapter-12-page-07",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-07.md"
+        },
+        {
+          "id": "chapter-12-page-08",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-08.md"
+        },
+        {
+          "id": "chapter-12-page-09",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-09.md"
+        },
+        {
+          "id": "chapter-12-page-10",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-10.md"
+        },
+        {
+          "id": "chapter-12-page-11",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-11.md"
+        }
+      ]
+    }
+  ]
+}

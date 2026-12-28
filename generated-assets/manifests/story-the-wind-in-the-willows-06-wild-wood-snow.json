@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1s2HNTa5x06EJd3jsDU1zTX23rgmpxCrw"
+  },
+  "expectedSourceName": "sh2-b01-wind-willows-06-wild-wood-snow-v01.png",
+  "destination": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-06-wild-wood-snow.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
