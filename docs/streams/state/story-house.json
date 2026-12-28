@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "story-house",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-10-16",
-  "note": "SH1.7A-E and parent SH1 completed via PR #325, merged as e73fca9d2b59fbd49f7ba776678b4eea0da83f2a with full required CI #38858442488 green. Stream is free for a new SH2.0 claim; rights inquiry #326 remains open and approved assets/Drive staging remain untouched."
+  "status": "active",
+  "workPackage": "VALLEY-WP07C",
+  "workPackagePath": "docs/work-packages/VALLEY-WP07C-STORY-HOUSE-CLOSEOUT.md",
+  "branch": "agent/sh-wp07c-story-house-closeout",
+  "prNumber": 452,
+  "baseMainSha": "125307e5872c1e9ee70083d2d7461b5631477048",
+  "updatedOn": "2026-12-28",
+  "note": "David authorised existing 17-title audit at 12:08 GMT; baseline title route 29 editions/621 chapters all complete. Reader layout and bookmark fixes in draft #452, Adventure sweep and final focused checks pending. #329 future expansion and rights inquiry #326 remain deferred and must not be merged or overwrite this active claim; native device and production acceptance separate."
 }
