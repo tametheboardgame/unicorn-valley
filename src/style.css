@@ -1796,7 +1796,9 @@ canvas {
 @media (max-width: 700px) {
   .story-library-book {
     grid-template-columns: 90px minmax(0, 1fr);
-    grid-template-rows: minmax(120px, auto) auto;
+    /* Use the wrapped content's intrinsic height rather than the compact minimum. */
+    grid-template-rows: max-content max-content;
+    height: max-content;
   }
 
   .story-library-cover {
