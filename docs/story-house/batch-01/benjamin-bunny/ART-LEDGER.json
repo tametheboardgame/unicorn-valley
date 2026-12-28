@@ -14,7 +14,8 @@
       "review": "pass",
       "reviewEvidence": "Independent visual review against approved Peter reference passed; matching body and face, distinct green-clad Benjamin, red cloth continuity.",
       "stagingVerified": true,
-      "revision": 1
+      "revision": 1,
+      "localSourcePath": "art/benjamin-bunny-01-whisper-v01.png"
     },
     {
       "scene": "02-garden-view",
@@ -28,7 +29,8 @@
       "review": "pass",
       "reviewEvidence": "Independent PASS: two cousins, Peter red cloth and barefoot, Benjamin olive coat and clogs, pear-tree wall and distant scarecrow exact roles.",
       "stagingVerified": true,
-      "revision": 1
+      "revision": 1,
+      "localSourcePath": "art/benjamin-bunny-02-garden-view-v01.png"
     },
     {
       "scene": "03-scarecrow",
@@ -42,7 +44,8 @@
       "review": "pass",
       "reviewEvidence": "Independent PASS; restored blue coat and brown shoes, olive jacket/clogs, oversized cap. Centre 3:4 crop holds both faces and joke.",
       "stagingVerified": true,
-      "revision": 1
+      "revision": 1,
+      "localSourcePath": "art/benjamin-bunny-03-scarecrow-v01.png"
     },
     {
       "scene": "04-onion-path",
@@ -56,7 +59,8 @@
       "review": "pass",
       "reviewEvidence": "First image rejected duplicate cloth; repair v02 PASS independently, exactly one patterned onion pouch, two strays, costumes, tiny mice and plank path.",
       "stagingVerified": true,
-      "revision": 1
+      "revision": 1,
+      "localSourcePath": "art/benjamin-bunny-04-onion-path-v02.png"
     },
     {
       "scene": "05-cat-basket",
@@ -70,7 +74,8 @@
       "review": "pass",
       "reviewEvidence": "Independent PASS: natural tabby, same setting, solid wicker and hidden rabbits, red cloth.",
       "stagingVerified": true,
-      "revision": 1
+      "revision": 1,
+      "localSourcePath": "art/benjamin-bunny-05-cat-basket-v01.png"
     },
     {
       "scene": "06-rescue",
@@ -84,7 +89,8 @@
       "review": "pass",
       "reviewEvidence": "Independent PASS: matching basket, children and props, adult father, cat safely in greenhouse. Modern scene only.",
       "stagingVerified": true,
-      "revision": 1
+      "revision": 1,
+      "localSourcePath": "art/benjamin-bunny-06-rescue-v01.png"
     },
     {
       "scene": "07-home",
@@ -98,7 +104,8 @@
       "review": "pass",
       "reviewEvidence": "Independent PASS: mother same attire, Peter in restored coat/shoes, Benjamin olive coat, Cotton-tail folds cloth, hanging onions/herbs and warm supper. Seven-image cumulative continuity passed.",
       "stagingVerified": true,
-      "revision": 1
+      "revision": 1,
+      "localSourcePath": "art/benjamin-bunny-07-home-v01.png"
     }
   ],
   "cumulativeReview": "Independent reviewer inspected all seven actual final images against primary references and one another; PASS. Scene 03 crop proposed, verify actual shelf rendering. Scene 04 rejected first variant is not staged."
