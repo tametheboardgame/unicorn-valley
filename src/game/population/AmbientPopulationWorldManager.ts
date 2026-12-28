@@ -11,6 +11,7 @@ import { isJustGamesOpen } from '../minigames/MiniGameSession';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { MeadowWindmillStoryService } from '../story/MeadowWindmillStoryService';
 import { CrystalGrottoStoryService } from '../story/CrystalGrottoStoryService';
 import { isMarigoldPicnicReady } from '../story/MarigoldPicnicStory';
 import { createResidentNameTag } from '../ui/CharacterNameTag';
@@ -488,17 +489,27 @@ export class AmbientPopulationWorldManager {
     // Echo's moving resident is the only Crystal Song entry point. The old
     // static, disconnected Brook-depth prompt has been retired.
     const echoSong = runtime.resident.id === 'resident:echo' ? this.crystalSong.talkToEcho() : null;
+    const breeze =
+      runtime.resident.id === 'resident:breeze' && state.scene.scene.key === 'RainbowMeadowScene'
+        ? new MeadowWindmillStoryService(this.saveService, getBrowserQuestEngine()).talkToBreeze()
+            .state
+        : null;
     const configuredVariants = R6_SUPPORTING_RESIDENT_TALK_VARIANTS[runtime.resident.id];
     const talk: ResidentTalkDefinition = {
       ...runtime.resident.talk,
       variants: configuredVariants ?? runtime.resident.talk.variants,
     };
     const lines = resolveResidentTalkLines(talk, this.getContext());
-    const line = echoSong
-      ? resolveEchoCrystalSongLine(echoSong, lines, runtime.interactionCount)
-      : questStartedNow && runtime.resident.questIntroLine
-        ? runtime.resident.questIntroLine
-        : chooseTalkLine(lines, runtime.interactionCount);
+    const line =
+      breeze === 'started' || breeze === 'find-bell'
+        ? 'Can you ring the gold bell beside the mill? It opens the lookout!'
+        : breeze === 'find-sky-glint' || breeze === 'lookout-open'
+          ? 'The door is open! Try the telescope. I saw a flash near the flowers.'
+          : echoSong
+            ? resolveEchoCrystalSongLine(echoSong, lines, runtime.interactionCount)
+            : questStartedNow && runtime.resident.questIntroLine
+              ? runtime.resident.questIntroLine
+              : chooseTalkLine(lines, runtime.interactionCount);
     runtime.interactionCount += 1;
     state.activeResidentId = runtime.resident.id;
     if (

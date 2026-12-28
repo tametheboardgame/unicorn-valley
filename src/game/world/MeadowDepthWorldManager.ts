@@ -200,6 +200,16 @@ export class MeadowDepthWorldManager {
       actionKind: definition.actionKind,
       position: definition.position,
       interactionRadius: definition.radius,
+      ...(definition.id === 'windmill-lookout'
+        ? {
+            approachPosition: RAINBOW_MEADOW_LAYOUT.hubFeatures.windmillLookout.approach,
+            directArea: { width: 128, height: 184, offsetY: -58 },
+          }
+        : definition.id === 'windmill-bell'
+          ? {
+              directArea: { width: 122, height: 126, offsetX: 18 },
+            }
+          : {}),
       priority: definition.actionKind === 'enter' ? 20 : 12,
       visible: () => container.active,
       result: { type: 'callback', activate: () => this.activate(state, definition) },
@@ -224,7 +234,7 @@ export class MeadowDepthWorldManager {
         } else {
           this.showFeedback(
             state,
-            'The lookout steps are folded away. Breeze thinks the windmill bell knows how to open them.',
+            'Talk to Breeze by the ribbons, then ring the gold bell beside the mill.',
           );
         }
         return;

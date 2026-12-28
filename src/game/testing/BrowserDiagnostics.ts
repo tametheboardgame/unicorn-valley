@@ -1,3 +1,4 @@
+import { showHomeTour } from './SunbeamHomeTour';
 import { isPagesPreviewHost } from '../config/pagesPreviewHost';
 import Phaser from 'phaser';
 import {
@@ -723,7 +724,7 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   if (
     (import.meta.env.DEV || previewHost) &&
     !query.has('scene') &&
-    (((visit === 'finale' || visit === 'bakery' || visit === 'coral') &&
+    (((visit === 'homes' || visit === 'finale' || visit === 'bakery' || visit === 'coral') &&
       query.get('diagnostics') === '1') ||
       visit === 'salon' ||
       visit === 'hornsmith' ||
@@ -732,7 +733,9 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
     const enterPreview = () => {
       if (!game.scene.isActive('TitleScene')) return;
       game.events.off(Phaser.Core.Events.POST_STEP, enterPreview);
-      if (visit === 'finale') {
+      if (visit === 'homes') {
+        showHomeTour(game, api);
+      } else if (visit === 'finale') {
         const place = Number(query.get('place') ?? 1);
         if ([1, 2, 3, 4].includes(place))
           void api.startScene('GrandFinalRaceScene', { previewPlace: place });

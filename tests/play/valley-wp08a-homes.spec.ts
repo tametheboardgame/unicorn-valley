@@ -1,0 +1,189 @@
+import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
+import { expect, test, type Page } from '@playwright/test';
+import {
+  BREEZE_WINDMILL_QUEST_ID,
+  WINDMILL_LOOKOUT_OPEN_FLAG,
+  WINDMILL_SKY_PENNANT_ITEM_ID,
+} from '../../src/content/r6MeadowRunContent';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
+import {
+  clickNamedObject,
+  getDiagnosticSnapshot,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
+import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
+
+const village = 'SunbeamVillageScene';
+const room = 'VillageInteriorScene';
+const meadow = 'RainbowMeadowScene';
+const mill = 'WindmillLookoutScene';
+const player = 'world-player-unicorn';
+const homes = [
+  {
+    name: 'Rosehip',
+    door: [1594, 1500],
+    outside: [1630, 1630],
+    choice: [1189, 458],
+    make: [1030, 738],
+    result: 'tea',
+    friend: [535, 805],
+  },
+  {
+    name: 'Bluebell',
+    door: [2093, 1528],
+    outside: [2045, 1680],
+    choice: [348, 446],
+    make: [770, 592],
+    result: 'ribbon',
+    friend: [1185, 738],
+  },
+  {
+    name: 'Sunpetal',
+    door: [2508, 1270],
+    outside: [2580, 1400],
+    choice: [1234, 469],
+    make: [1165, 669],
+    result: 'blooms',
+    friend: [330, 719],
+  },
+] as const;
+const readSave = (page: Page): Promise<SaveGame> =>
+  page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), SAVE_STORAGE_KEY);
+const find = async (page: Page, key: string, name: string) =>
+  (await getDiagnosticSnapshot(page)).scenes
+    .find((s) => s.key === key)
+    ?.objects.find((o) => o.name === name && o.visible);
+async function preparePlayer(page: Page, region: typeof village | typeof meadow) {
+  const save = createDefaultSave();
+  save.profile.name = 'Star';
+  save.profile.currentLocationId =
+    region === village ? 'location:sunbeam-village' : 'location:rainbow-meadow';
+  save.world.flags['flag:atmosphere-time-manual-sunset'] = true;
+  save.world.flags['flag:pip-welcome-complete'] = true;
+  save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 37;
+  await page.addInitScript(
+    ({ key, data }) => {
+      if (sessionStorage.getItem('wp08-player')) return;
+      sessionStorage.setItem('wp08-player', 'created');
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(data));
+    },
+    { key: SAVE_STORAGE_KEY, data: save },
+  );
+  return save;
+}
+async function resume(page: Page, region: string) {
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, region, player);
+}
+function tap(page: Page, scene: string, [x, y]: readonly [number, number]) {
+  return tapWorldPoint(page, scene, { x, y }, true);
+}
+async function checkReturn(page: Page, key: string, [x, y]: readonly [number, number]) {
+  await waitForNamedObject(page, key, player);
+  await expect
+    .poll(async () => {
+      const position = await find(page, key, player);
+      return position ? Math.hypot(position.x - x, position.y - y) : Infinity;
+    })
+    .toBeLessThan(25);
+}
+
+test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+
+for (const home of homes) {
+  test(
+    home.name + ' remembers the visit while indoors and leaves the save alone',
+    async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      const save = await preparePlayer(page, village);
+      await resume(page, village);
+      const id = home.name.toLowerCase();
+      const prefix = 'village-interior:' + id + '-cottage:';
+      // Stage only the outdoor approach. The house, actions, conversation and return use real input.
+      await movePlayer(page, village, home.outside[0], home.outside[1] + 86);
+      await tap(page, village, home.door);
+      await waitForNamedObject(page, room, prefix + 'room-shell');
+      const resident = 'village-interior-resident:resident:' + id;
+      await waitForNamedObject(page, room, resident);
+      expect((await find(page, room, 'exploration-location-title'))?.text).toBe(
+        home.name + ' Cottage',
+      );
+      await tap(page, room, home.choice);
+      await waitForNamedObject(page, room, prefix + 'choice-2');
+      await tap(page, room, home.make);
+      await waitForNamedObject(page, room, prefix + home.result + '-2');
+      await page.setViewportSize({ width: 768, height: 1024 });
+      await tap(page, room, home.friend);
+      await waitForNamedObject(page, room, 'dialogue-production-speaker-name');
+      expect((await find(page, room, 'dialogue-production-speaker-name'))?.text).toBe(home.name);
+      await clickNamedObject(page, room, 'dialogue-production-continue');
+      await waitForNamedObject(
+        page,
+        room,
+        'interaction-direct-zone:interaction:village-interior:' + id + '-cottage:exit',
+      );
+      await tap(page, room, [750, 957]);
+      await checkReturn(page, village, home.outside);
+      await tap(page, village, home.door);
+      await waitForNamedObject(page, room, resident);
+      expect(await find(page, room, prefix + home.result + '-2')).toBeUndefined();
+      await resume(page, village);
+      const restored = await readSave(page);
+      expect(restored.inventory).toEqual(save.inventory);
+      expect(restored.profile.name).toBe('Star');
+      expect(errors).toEqual([]);
+    },
+  );
+}
+
+test('the ribbon, bell and telescope give one pennant and restore the open flight of steps', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await preparePlayer(page, meadow);
+  await resume(page, meadow);
+  await waitForNamedObject(page, meadow, 'meadow-depth:windmill-bell-physical');
+  await movePlayer(page, meadow, 1080, 622);
+  await tap(page, meadow, [930, 530]);
+  await expect
+    .poll(async () => (await readSave(page)).quests.byQuestId[BREEZE_WINDMILL_QUEST_ID]?.status)
+    .toBe('active');
+  await tap(page, meadow, [1094, 400]);
+  await expect
+    .poll(async () => (await readSave(page)).world.flags[WINDMILL_LOOKOUT_OPEN_FLAG])
+    .toBe(true);
+  await tap(page, meadow, [1190, 380]);
+  await waitForNamedObject(page, mill, 'windmill-lookout:chimes');
+  await tap(page, mill, [325, 269]);
+  await waitForNamedObject(page, mill, 'world-feedback-reaction-text');
+  await tap(page, mill, [640, 339]);
+  await expect
+    .poll(async () => (await find(page, mill, 'world-feedback-guidance-text'))?.text)
+    .toContain('Rainbow Pond');
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await tap(page, mill, [854, 254]);
+  await waitForNamedObject(page, mill, 'windmill-lookout:flower-trail');
+  const pennants = async () =>
+    (await readSave(page)).inventory.itemQuantities[WINDMILL_SKY_PENNANT_ITEM_ID];
+  expect(await pennants()).toBe(1);
+  await tap(page, mill, [640, 606]);
+  await checkReturn(page, meadow, [1190, 525]);
+  await tap(page, meadow, [1190, 380]);
+  await waitForNamedObject(page, mill, 'windmill-lookout:flower-trail');
+  await tap(page, mill, [925, 335]);
+  await expect
+    .poll(async () => (await find(page, mill, 'world-feedback-guidance-text'))?.text)
+    .toContain('Sky Pennant');
+  await resume(page, meadow);
+  expect(await pennants()).toBe(1);
+  expect((await readSave(page)).world.flags[WINDMILL_LOOKOUT_OPEN_FLAG]).toBe(true);
+  expect((await readSave(page)).quests.byQuestId[BREEZE_WINDMILL_QUEST_ID].status).toBe(
+    'completed',
+  );
+  expect(errors).toEqual([]);
+});
