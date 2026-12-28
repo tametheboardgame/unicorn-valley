@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Benjamin Bunny actual WIF + hosted preview still pending WP07C ownership release. Preserve the separate mobile shelf readability correction before grouped review. While waiting, only independent source verification/preparation for next books; no aggregate catalogue writes.",
+  "nextAction": "Verify WIF run 52318293153 exact outputs and compare WebP to reviewed original using helper; keep book draft and aggregate catalogue untouched until WP07C root checkpoint/stream handoff. Then create one batch preview PR and integrate after reviewed shelf fix.",
   "titles": [
     {
       "order": 1,
@@ -26,7 +26,7 @@
         5,
         7
       ],
-      "stage": "art_ready",
+      "stage": "materialising",
       "rightsStatus": "underlying_1904_original_UK_US_verified_named_complete_gutenberg_classic_supported",
       "evidence": [
         {
@@ -99,6 +99,14 @@
         {
           "type": "shared_shelf_readability_finding",
           "finding": "Actual phone shelf probe found pre-existing card content overlap in 17/18 cards at 390x844 (16 existing + Benjamin): up to 57.55 px text overlap. Local isolated CSS content-height patch /tmp/story-shelf-fix.patch SHA256 13c87fc3e83da16d81dd8a82c054f8127ca2def3dc7b47f1ba28b59f602c51b3 removes overlap across four portrait widths (320,390,700,800) and exact repeating regression 2/2 pass. Separate bounded reader follow-up after #452 or if current exact CI necessitates a further head. No shared runtime file changed on batch draft. No fake title shortening to hide layout bug."
+        },
+        {
+          "type": "wif_triggered",
+          "branch": "agent/story-house-b01-preview",
+          "base": "f83633c5ba3fab3f31d437fdfd2163d6e65576c2",
+          "head": "2594c5a166e1caed3c7859eb2c31af806e54413c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52318293153",
+          "finding": "Actual existing WIF workflow triggered with 7 manifests. Temporary title has publication.status=draft, no referenced imagery yet; local catalogue generator --check confirms unchanged 17 books. No shared catalogue or stream claim, no main modification or PR. Same single asset-preparation branch will be current-base batch draft after root checkpoint."
         }
       ]
     },
