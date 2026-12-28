@@ -1,0 +1,189 @@
+{
+  "titleId": "the-missing-moonflower",
+  "coverScene": "11-quiet-glow",
+  "assets": [
+    {
+      "scene": "01-moonflower-at-dusk",
+      "sourceName": "sh2-b01-moonflower-01-moonflower-at-dusk-v01.png",
+      "localSourcePath": "art/moonflower-01-moonflower-at-dusk-v01.png",
+      "sha256": "ef3e725fc1f19b0de2820b2b6f5567d735f698e00e3755a2abd4ba3e0f33a63c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Uniform cream/auburn Rowan, continuous winding field path and rooted full/half/crescent flowers; tiny potted bud.",
+      "driveFileId": "1S4lfz3nbpfIT201eEZLxF--mpXktg_3A",
+      "stagingVerified": true
+    },
+    {
+      "scene": "02-missing-bloom",
+      "localSourcePath": "art/moonflower-02-missing-bloom-v01.png",
+      "sourceName": "sh2-b01-moonflower-02-missing-bloom-v01.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2859468,
+      "sha256": "602566bb35b1e1bd5ed41ec84f5cb8b21552d0b03b33ddde639d143728b1e9bf",
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art review PASS. Actual image visual check: exact juvenile cream Rowan and recognisable moonflower full-disc/half/crescent rooted varieties; pot is squat terracotta with dark band, two curled leaves, pale closed bud. Good pot/field anchor.",
+      "stagingVerified": true,
+      "driveFileId": "1lnF4gVxx8nbQvNIinZLPmjEgKon0z8xR"
+    },
+    {
+      "scene": "03-unsuccessful-search",
+      "sourceName": "sh2-b01-moonflower-03-unsuccessful-search-v01.png",
+      "localSourcePath": "art/moonflower-03-unsuccessful-search-v01.png",
+      "sha256": "1c3bfedb6f1aabd308e748e2db6eaea15474529383afb3b3938e8404dd9d0c5d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Snail, stone, empty nutshell on grass, consistent Rowan and dusk field, no magic item or markings.",
+      "driveFileId": "10XGJnKvqGktIUTfpqNJye31-reQRMOqC",
+      "stagingVerified": true
+    },
+    {
+      "scene": "04-question-for-quill",
+      "sourceName": "sh2-b01-moonflower-04-question-for-quill-v01.png",
+      "localSourcePath": "art/moonflower-04-question-for-quill-v01.png",
+      "sha256": "ef9fadeac904cfbcf98dd1521e9304c900ec7d00fd2fbf227891a7b050a20b5f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Rowan and larger Quill in warm library, consistent colours and distinct faces, an ordinary open moon-decorated book.",
+      "driveFileId": "1XDc0zxTfa00em8vBRDUfEe5CNMOFtpoh",
+      "stagingVerified": true
+    },
+    {
+      "scene": "05-a-better-question",
+      "sourceName": "sh2-b01-moonflower-05-a-better-question-v01.png",
+      "localSourcePath": "art/moonflower-05-a-better-question-v01.png",
+      "sha256": "f4250de826bc008245b430aa6f2a871041a1d88267252d092a8962917e5f69c2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Clear botanical sprout and roots illustration in library, both recognisable characters, no typography.",
+      "driveFileId": "1wPDcVTk9Ad808SA5tYvCjcyYktbXqFZk",
+      "stagingVerified": true
+    },
+    {
+      "scene": "06-streamside-clues",
+      "localSourcePath": "art/moonflower-06-streamside-clues-v02.png",
+      "sourceName": "sh2-b01-moonflower-06-streamside-clues-v02.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2904149,
+      "sha256": "7bde7cc468f0cda10d282fade52425c723c146eda495d8c64efc1fa5abfd86e0",
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art review PASS. Actual image visual check: same Rowan/Quill designs, green eyes and star, dry path with natural stream rocks, submerged fish. v02 repaired unwanted small red flank freckles into clean uniform cream.",
+      "stagingVerified": true,
+      "driveFileId": "1ujwqGkRNhg6ZKm8DLZT7Us5k3SOvBUAE"
+    },
+    {
+      "scene": "07-cottage-path",
+      "sourceName": "sh2-b01-moonflower-07-cottage-path-v01.png",
+      "localSourcePath": "art/moonflower-07-cottage-path-v01.png",
+      "sha256": "86014e398daa4a5a67a9d363dd4e3ba56409ec18a3c47250899cacd4f3d0a15f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Cottage exterior and stream path with secondary muted gardener and pots, exact Rowan and Quill continuity.",
+      "driveFileId": "1OJ1xeuna72vVqqvQKRNzjsNd5Iieu1ZZ",
+      "stagingVerified": true
+    },
+    {
+      "scene": "08-watching-the-shadows",
+      "sourceName": "sh2-b01-moonflower-08-watching-the-shadows-v01.png",
+      "localSourcePath": "art/moonflower-08-watching-the-shadows-v01.png",
+      "sha256": "d113ce3bda54d788cc032b6875eaad3ebc24f026478532b3bd464e61a15f68f2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Potted closed bud in leaf shadow, ordinary sunny field and two correct unicorns; no magic.",
+      "driveFileId": "1VRJYG5ncNRRnBEU_XAvIYscPH030bCsF",
+      "stagingVerified": true
+    },
+    {
+      "scene": "09-flower-in-shadow",
+      "sourceName": "sh2-b01-moonflower-09-flower-in-shadow-v01.png",
+      "localSourcePath": "art/moonflower-09-flower-in-shadow-v01.png",
+      "sha256": "868e95c883b2ba2b2b424e67e61cf84b0f5f4caa264b94961a3a3daaa6674ac8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Intact bud and two curled leaves, recognisable terracotta pot/band, close gentle observation.",
+      "driveFileId": "1Cvf9lxjjLi4DcbVF_2o9yHaY5P7VStGi",
+      "stagingVerified": true
+    },
+    {
+      "scene": "10-room-to-grow",
+      "sourceName": "sh2-b01-moonflower-10-room-to-grow-v01.png",
+      "localSourcePath": "art/moonflower-10-room-to-grow-v01.png",
+      "sha256": "ee7569ee35fb7f09a5e0e023841691b1af99e995a5d6432cbb59d8779db9ce5c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Same pot on brighter verge, no exposed roots or hands, same healthy closed bud and established field.",
+      "driveFileId": "1bEvZLc5gnWmZb61j8M5ZqcUf3AqF2Nii",
+      "stagingVerified": true
+    },
+    {
+      "scene": "11-quiet-glow",
+      "sourceName": "sh2-b01-moonflower-11-quiet-glow-v01.png",
+      "localSourcePath": "art/moonflower-11-quiet-glow-v01.png",
+      "sha256": "c448f8d91428a53c4b86ed4085b997b372e5b19f3a042c7d3879947abd349e69",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Final opened frost-like flower with gold centre, same pot and leaves, Rowan and Quill consistent; actual portrait cover crop retains both faces and entire flower.",
+      "driveFileId": "1vtgKkKO3I-qECNoF8RiGkCEkd4ASto0e",
+      "stagingVerified": true
+    },
+    {
+      "scene": "12-return-home",
+      "sourceName": "sh2-b01-moonflower-12-return-home-v01.png",
+      "localSourcePath": "art/moonflower-12-return-home-v01.png",
+      "sha256": "cd2e08a495e0274601bf635685d59259f1b59d15c8af829309a792959b6c64c8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Same cottage and stream, two recognised characters walking home peacefully under dusk moon, no new prop or marker.",
+      "driveFileId": "1D50GMO0sJDnEw2A-O1PxK3lv8DBjl8gu",
+      "stagingVerified": true
+    }
+  ],
+  "cumulativeReview": "All 12 actual source illustrations independently reviewed, full source SHA, dimensions and exact Drive name/parent/checksum verified. Consistent Rowan/Quill and pot across scenes; final scene 11 opened frost flower and 3:4 centre cover crop retain both faces and whole flower; rejected 06-v01 excluded. Human grouped preview review and WIF remain."
+}

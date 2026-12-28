@@ -1,0 +1,492 @@
+[
+  {
+    "scene": "10-unlock-door",
+    "path": "art/10-unlock-door-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "78e0ed9ebf2f33ce9bb337afaeac9b68cb97731dedadb4ef892ee2fb2dc07b8e",
+    "review": "accepted",
+    "notes": "Approved cover anchor; Mary, key, redbreast and weathered green door are clear; period dress and natural hand positions; central framing.",
+    "prompt": "Use case: illustration-story. Create one polished 1536 x 1024 landscape children's storybook illustration for Everhorn The Secret Garden, scene 10-unlock-door, an iconic cover candidate. The two supplied Everhorn illustrations are STYLE references only (painterly digital brushwork, appealing expressive clear faces, detailed tactile wood/stone/foliage, layered warm light, naturalistic stylisation), not characters or composition references. New original Edwardian Yorkshire scene; no film designs. Mary, aged ten, with fine light blond shoulder-length hair loosely tied back with small dark-blue ribbon, narrow thoughtful child's face, blue-grey eyes, muted dusty blue long-sleeved cotton dress and ivory pinafore, brown button boots. She carefully parts ivy with one hand and turns an old iron key in a weathered muted green plank garden door with the other, a naturally small European robin with orange-red breast perches on ivy just above the lock. High grey/russet stone wall with ivy, bare rose branches, early spring buds. Central Mary and green door, key clear, joyful surprised face in readable three-quarter view; focal elements inside central 65%, natural hand anatomy, warm cool spring light, cinematic detailed painterly illustration. No other people. No lettering, no text, no border, no watermark. One complete landscape image, not collage."
+  },
+  {
+    "scene": "11-first-look",
+    "path": "art/11-first-look-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "64a68067f2009e6bd5bcc7f8a8f27397c95e36e24ba9f45d9aca3445810631a0",
+    "review": "accepted",
+    "notes": "Approved geography anchor; path, bench under old tree, rose arch and faint early spring flowers consistent; gate threshold needs wooden ramp board later.",
+    "prompt": "Use case: illustration-story. Polished 1536×1024 landscape, one coherent children's storybook scene. Reference image is established Mary and garden doorway, keep her face, age ten, blonde hair with navy ribbon, dusty blue cotton dress with ivory pinafore, brown boots, painterly textured style, grey/russet garden wall and muted green worn plank door. NEW scene shortly after Mary unlocked the door: seen from just behind her and gently above shoulder, Mary steps through the same door, fully visible in left foreground, into the quiet forgotten secret garden for first time. Establish geography: old stone path running from gate into centre towards weathered rose arch midway, bench under gnarled old tree on left, high stone wall across back and sides, round beds and tangled leafless dormant rose bushes, small shoots/snowdrops only. Little redbreast robin perches on bench. Early spring, sparse blossoms, not full garden yet. Wonder, delicate naturalistic warm cool sunlight and fine texture. Beautiful layered picturesque wide scene, no lettering, no text or border."
+  },
+  {
+    "scene": "17-living-roses",
+    "path": "art/17-living-roses-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "42bb4ab7117d4b759a18d3087a5a407bc1d189e99e8489111da496c68c30b9a6",
+    "review": "accepted",
+    "notes": "Approved Dickon anchor with distinct red curls and olive jacket; Mary identity maintained; live rose twig and identical garden layout.",
+    "prompt": "Use case: illustration-story. One polished original 1536×1024 landscape Edwardian Yorkshire child's book illustration. Image 1 is exact character Mary, image 2 is exact garden geography and painterly visual style; retain her blonde hair, dark navy ribbon, dusty blue cotton dress and cream pinafore, brown boots and ten-year-old face. NEW scene 17-living-roses, early spring: Mary and Dickon stand beside the central weathered rose arch, he shows her living green growth in a gently trimmed rose twig held in his hands. Establish Dickon aged twelve, distinctly curly russet/auburn hair, round ruddy expressive face, blue-grey eyes, plain olive-brown jacket, cream shirt, practical trousers and brown boots (cap optional, not needed). Two children smile with quiet discovery, curious Mary looks at twig; healthy hands and credible small twig. Same old tree, stone bench on left, grey/russet stone enclosure, dormant rose growth plus first green buds. Natural painterly storybook brushwork and warm cool daylight, coherent wide two-shot, no text, no watermark or frame."
+  },
+  {
+    "scene": "20-meet-colin",
+    "path": "art/20-meet-colin-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "9da1b4acd9389da5b2ade0734275d5cb83a89fce1787faee507742553758f6fa",
+    "review": "accepted",
+    "notes": "Approved Colin anchor; dark wavy hair, ten-year-old face, midnight blue nightshirt, comfortably propped in bed; warm respectful two-shot.",
+    "prompt": "Use case: illustration-story. A new original 1536×1024 landscape Edwardian Yorkshire children's book scene; use established Mary reference for her exact ten-year-old face, blonde hair with navy ribbon, muted blue cotton dress ivory pinafore and painterly digital character style, not location or composition. At night Mary meets her cousin Colin Craven, ten, dark brown slightly wavy hair, thoughtful pale face, dark-blue long-sleeved nightshirt and ivory bedclothes. Colin is propped up comfortably with pillows in a tall curtained wooden bed, looking interested rather than ill, Mary sits close in a plain chair facing him with curiosity and kindness. Establish same future bedroom: dark rose-red velvet curtains partly pulled back, tall mullioned window, wood panelling, side-table with a warm shaded lamp and small water glass. Both children are recognisable ten-year-olds, dignified, natural anatomy, no illness spectacle. Midwide two-shot, warm gentle light and cool soft night shadows, tactile textiles and detailed Edwardian atmosphere. No text, no lettering, no border."
+  },
+  {
+    "scene": "01-sea-voyage",
+    "path": "art/01-sea-voyage-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "4c99ea8f68a1f1d04520453da79eabecf696834a9ddd16caa3557dc1ce78c63c",
+    "review": "accepted",
+    "notes": "Verified safe ship rail, travel cloak, blonde hair/blue ribbon, quiet profile, no text.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden; references are identity, visual style and continuity only, don't copy a composition or change unrelated identities. New 1536×1024 landscape scene: Mary, same ten-year-old blond girl, navy hair bow and freckles shown in reference (identity and painterly style only), wearing dark charcoal/navy wool travelling coat over dusty blue dress and brown boots, alone beside polished wooden railing on sheltered promenade deck of an Edwardian steamship, looking thoughtfully across the open sea. Wide dignified quiet seascape, back three-quarter view with face seen in profile, direct daylight, whitecaps and gulls far off, sea and distant horizon, safe position inside railing. No reenactment of bereavement or stereotypes, no ship lettering, no text. Beautiful painterly layered light. One coherent picture, no collage, text, border or watermark."
+  },
+  {
+    "scene": "02-moor-carriage",
+    "path": "art/02-moor-carriage-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "a9d79d4b2799c51e26f87c3d627c6970b89a7fae319fb040ec50ea58b0061efc",
+    "review": "accepted",
+    "notes": "Verified period carriage and one harnessed horse, Mary visible through window, broad moor at dusk; no text.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden; references are identity, visual style and continuity only, don't copy a composition or change unrelated identities. New 1536×1024 landscape story illustration. Vast Yorkshire moor at dusk, a modest period enclosed horse-drawn carriage with coachman driving along narrow muddy lane over stone bridge, one bay horse and accurate harness. Through carriage side window glimpse same ten-year-old Mary (fine blonde curls, navy ribbon, blue-grey eyes, wool travelling cloak), quietly watching the moor. Grey heather and long golden grass, rolling hills, heavy blue sky and hints of warm evening light, no modern infrastructure. Broad low horizon with carriage centre and visible child face/readable carriage shape; dramatic painterly naturalistic children's book style like supplied reference. No lettering or border. One coherent picture, no collage, text, border or watermark."
+  },
+  {
+    "scene": "03-manor-arrival",
+    "path": "art/03-manor-arrival-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "21dfddda51020ff2c8d5b68a911403c2e0624fc2786381da07dbe92a1c352411",
+    "review": "accepted",
+    "notes": "Verified front grey-stone manor entrance, arch, luggage, Mary and neutral Mrs Medlock in navy.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden; references are identity, visual style and continuity only, don't copy a composition or change unrelated identities. New 1536×1024 landscape story illustration. Establish Misselthwaite Manor, large Edwardian-era grey-stone manor at dusk with ivy, sturdy stone arched front entry and two high mullioned windows, old-fashioned warm lantern light, a few stone entry steps. Mary same ten-year-old blonde hair, navy bow and dark wool travelling cloak with blue dress and brown boots, accompanied by Mrs Medlock: mature stout British housekeeper in tidy navy wool dress and matching plain bonnet, carrying travel bag, firm but neutral expression. Mary climbs steps towards doorway, a wooden trunk at edge, one lamplit doorway, foggy moor dusk behind. Wide front three-quarter composition, quiet mystery and warm welcome, expressive naturalistic painterly detailed style of reference. No text or signage. One coherent picture, no collage, text, border or watermark."
+  },
+  {
+    "scene": "24-enter-together",
+    "path": "art/24-enter-together-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "46fc5f46e01f26141a7019683cb527c57cf9007924e5fdbfa383657b651d4c93",
+    "review": "accepted",
+    "notes": "Approved Colin outdoor mobility-chair anchor; all three established faces, well-formed spoked chair and plank threshold ramp; paused just inside doorway, capable child in comfortable position. Same garden geography and early spring palette.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden; references are identity, visual style and continuity only, don't copy a composition or change unrelated identities. New 1536×1024 landscape story scene. Colin in his first outdoor visit to the garden, seated comfortably in an Edwardian practical wheeled mobility chair: woven wicker/wood seat, large two side spoked wheels clearly connected to axles, two small front wheels, stable footrest with both brown boots on it, plaid lap blanket, dark navy jacket. Colin retains the exact young dark-haired ten-year-old face of reference 4. Mary with exact blonde hair, dusty blue dress and cream pinafore leads inside the green door; Dickon, exact auburn curls and olive jacket, gently guides chair from behind with both hands on handles, Colin is clearly in control and smiling at the new view. Gate accessibility: low threshold bridged by simple flat wooden ramp board, both main wheels firmly on path. The three friends inside familiar secret garden as early daffodils are flowering with first leaves, same old tree, bench, arch and high grey walls. View from clearly inside, wide midshot capturing all three faces, door and chair whole, naturally proportioned non-sentimental depiction, painterly golden scene. No text. One coherent picture, no collage, text, border or watermark."
+  },
+  {
+    "scene": "04-martha-morning",
+    "path": "art/04-martha-morning-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "f3b14e0974081976252bc52213d7e000f10719be424bd0ed06002d103300ef78",
+    "review": "accepted",
+    "notes": "Accepted Martha character lock, chestnut pinned bun, brown dress and cream apron. Mary buttons wrist naturally, distinct room and safe hearth.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book, warm expressions and coherent period setting. Reference images establish existing characters and style/geography only; use new composition. Mary, exact ten-year-old face, blonde curls and navy bow, sits on a plain wooden chair in her own comfortable room near fireplace, cream stockings and brown buttoned boots, fastening the last button at the wrist of her muted dusty blue dress herself. Young woman Martha (kind brown hair pinned in a bun, brown work dress and ivory plain apron) crouches at respectful distance smiling encouragement, without doing it for her. Establish different bedroom from Colin: smaller more modest, wood bed with plain blue quilt, fireplace, soft morning daylight. Clear normal hands, natural child proportions and expressive faces. Medium domestic scene focused on independence and warmth. No text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "05-ben-robin",
+    "path": "art/05-ben-robin-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "a5919b1442bc70036f935a6fb57cb13318003ea2140034d576fd40e45fe2e1a9",
+    "review": "accepted",
+    "notes": "Accepted Ben anchor with grey beard, tweed cap and olive vest, Mary and realistic robin; kitchen beds not secret garden.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book, warm expressions and coherent period setting. Reference images establish existing characters and style/geography only; use new composition. Mary outside unsealed kitchen garden before discovery, same ten-year-old blond girl with hair ribbon and dusty blue dress/cream pinafore, watches small realistic European robin with orange-red breast on low branch. Establish Ben Weatherstaff: older weathered Yorkshire gardener with short grey beard, tweed brown cap, dull olive/brown waistcoat over rustic shirt, dark rough gardening trousers, practical boots. Ben crouches beside a digging spade and loose soil, both visibly curious and warm. Winter vegetable plot, bare branches and stone walls, no secret green door visible, cool early spring light. No text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "06-dark-corridor",
+    "path": "art/06-dark-corridor-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "a06eff4443b0fa1281703b730750cf89e9656921f22ae441e1823144d0e2d0db",
+    "review": "accepted",
+    "notes": "Accepted corridor anchor, portrait-lined hallway and gentle mystery; Mary unchanged; no frightening figure.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book, warm expressions and coherent period setting. Reference images establish existing characters and style/geography only; use new composition. Mary exact reference ten-year-old child in dusty blue dress with ivory pinafore and navy ribbon pauses in manor’s portrait-lined corridor, listening after a cry from an unseen room. Only Mary, no ghost or ominous figure. Long handsome Edwardian country house corridor with grey stone or dark wooden panel lower walls, aged floral wallpaper, framed portraits, polished floor and carpet runner, soft rainy daylight from tall mullioned windows at side, warm lamps; establish positions of portraits and bend for later night scene. Child looks towards distant corner, inquisitive rather than terrified. Midwide atmospheric but comforting composition. No text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "07-skipping",
+    "path": "art/07-skipping-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "02097df56a6522bf1664393c7a9a18a4291e510eb1ce7d75d28fd6a49e49d02f",
+    "review": "accepted",
+    "notes": "Accepted credible continuous rope with both handles and shadow giving motion, character and season consistent.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book, warm expressions and coherent period setting. Reference images establish existing characters and style/geography only; use new composition. Mary exact established blonde girl, navy ribbon, dusty blue cotton dress, ivory pinafore and brown boots, practising skipping alone along a wide garden path outside the secret garden. Simple old fashioned rope with two wood handles; arc visibly continuous above her head, both hands naturally grip handles with arms apart, Mary in mid low hop with feet safely close, joyful concentrated face. Robin on branch watching, damp stone wall and bare trees, cool spring daylight, open path and natural anatomically credible movement. No other characters. Full-body action midwide composition. No text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "08-buried-key",
+    "path": "art/08-buried-key-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "08234d175fbce5d15c6f414999e21a23cc85c215777885869a945ae8087334c8",
+    "review": "rejected",
+    "notes": "Rejected v1: visually clear key/robin and Mary, but green door visibly revealed behind discovery before story finds hidden door. Repair required.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish consistent character/style and geography only, new composition. Mary crouches beside a small patch of newly turned soil outside secret garden, brushes earth from an old iron key partly buried, same distinctive ring-shaped key from reference 1, clearly visible and believable scale. Same girl ten years old, blonde curls navy ribbon, dusty-blue dress and cream pinafore, button boots. Natural right hand brushes earth beside key, no duplicate hands. The small orange-red-breasted European robin watches just beside her on a stone edge. Close low eye-level scene, Mary's face readable, soil and key foreground, winter wall and emerging snowdrops behind. Quiet discovery, no other people. No text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "09-ivy-wall-search",
+    "path": "art/09-ivy-wall-search-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "834f7b688daf22e158ddb2d2e8dafc43b34ec4638ebc4ed4caeca18405226159",
+    "review": "accepted",
+    "notes": "Accepted long wall search, ivy conceals door, key held, Mary and robin consistent.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish consistent character/style and geography only, new composition. Before unlocking, Mary walks along a tall overgrown grey/russet stone garden wall, pushing a curtain of thick ivy aside with one hand and holding small iron key in the other. No clear door yet, no visible latch or doorway beneath the ivy. Exact girl, dress, hair and ribbon from reference, robin on near branch just ahead, long perspective path, early spring bare rose branches. Wide side-on composition Mary near center, tall ivy covered wall continuing into distance, curious face and legible search action. No text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "12-first-shoots",
+    "path": "art/12-first-shoots-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "16e4b1e1b93298e7a31fa713a1a0225d22b83a2c5ff1fbb0aaf0214fdcf3c3a9",
+    "review": "accepted",
+    "notes": "Accepted close view of green shoots and dry leaf, correct distinct setting, clear warm expression.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish consistent character/style and geography only, new composition. Inside the established empty secret garden Mary kneels quietly observing tiny green shoots emerging through dry brown leaves at path edge. Low close composition; her fingers gently part dead leaves without touching fragile green shoots, correct number and natural hands; Mary's face and exact blue-ribbon blond hair recognizable at upper left, dusty blue sleeves and cream pinafore. Bare tangled stems and familiar arch blurred softly in background, muted sunlit earth, robin small and optional. Earliest spring, no full flowers in foreground. Delicate painterly botanical detail and wonder. No text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "13-clearing-leaves",
+    "path": "art/13-clearing-leaves-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "b4446a51a8c5ecc90e202daed45631ce23b9e7c7dd3fe1eac0e1cd96e5b8fae9",
+    "review": "accepted",
+    "notes": "Accepted wider distinct garden scene, one cleared patch and loosened leaf pile, coherent same layout.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish consistent character/style and geography only, new composition. Inside the exact established walled garden soon after discovery, Mary alone tidies one small curved stone-edged flower bed beside central path: crouched pulling dead leaves and laying them in small pile, short row of carefully cleared earth and a few green shoots. No elaborate garden tools yet, no Dickon. Same ten-year-old Mary's blonde hair/navy ribbon, blue dress/ivory pinafore; gnarled tree and bench left, rose arch in mid-distance. Warm cool early spring light, natural painterly visual detail, thoughtful focused posture, not too similar to close shoots scene: wider midshot showing her work and leaf pile. No text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "08-buried-key",
+    "path": "art/08-buried-key-v2.png",
+    "version": 2,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "3b3d81c401c37f0509c29a090802a5d0b4ea422b2c395e23e848fb522a27ca4f",
+    "review": "accepted",
+    "notes": "Repair passed: all green door and hinge concealed by continuous ivy, key/robin/pose retained.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; use references precisely for continuing identity and environment. Edit target is exact previous image. ONLY change visible green plank door behind Mary: cover all green wood, latch and hinge with thick tangled glossy ivy so there is no detectable door at all yet. Behind ivy remains grey stone wall. Preserve Mary, robin, buried iron key, hand, pose, composition, foliage, other background, light, painterly style exactly. Story beat: she has found the key, door is unknown and still completely concealed. No lettering. One coherent picture; no text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "14-garden-letter",
+    "path": "art/14-garden-letter-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "ab2e8a463201bc189dd859ad719ad5f377c7d7d6914912665f589c76a88816d0",
+    "review": "accepted",
+    "notes": "Martha and Mary remain identical; pencil, seed packet and sample tools, no legible lettering.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; use references precisely for continuing identity and environment. In Mary’s modest established bedroom, Mary and Martha sit together at a small wooden table near the tall window, planning the seeds and gardening tools list. Same ten-year-old Mary’s blonde curls navy ribbon, dusty blue dress and cream apron; same young Martha's pinned chestnut hair, brown dress and ivory apron. Mary grips pencil naturally over blank paper with only abstract marks, Martha gestures at small plain seed packet and wooden handled tools, encouraging conversation. Small purse on tabletop. Morning daylight with hearth soft in background, inviting expressive two-shot from a new angle; no legible writing or lettering. One coherent picture; no text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "15-ben-stem",
+    "path": "art/15-ben-stem-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "834b75069643abcc29f90f6773c692f9f0cf9293119df7da537725addbb16318",
+    "review": "accepted",
+    "notes": "Ben grey beard and cap consistent, stem/bud shown safely without blade, Mary engaged.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; use references precisely for continuing identity and environment. Outside the secret garden in the kitchen garden Ben Weatherstaff checks a tiny piece of rose stem, holding it gently in both hands so the small green growth beneath bark is visible. Same older grey-bearded man in brown tweed cap and olive waistcoat, Mary exact blond child with navy ribbon in her blue dress/cream pinafore watching closely, hands relaxed. No exposed blade or unsafe gesture. Low-medium composition focusing their faces and stem, early spring outdoor garden with bare beds beyond, no secret garden door, painterly sunshine. One coherent picture; no text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "16-dickon-pipe",
+    "path": "art/16-dickon-pipe-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "97dd98498da5f56648cee69a16f019da98068d3318267fe958bdfce627abd913",
+    "review": "rejected",
+    "notes": "Wrong interpretation: wooden pipe appears a tobacco pipe, not musical instrument. Repair needed; no smoking in modern book.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; use references precisely for continuing identity and environment. On the country estate beneath a spreading tree, Mary meets Dickon for first time, same exact boy of twelve with auburn curls and freckles, olive-brown jacket, cream shirt, brown trousers boots. He sits at base of tree holding a simple wooden pipe to his lips with natural hand placement; a realistic black crow named Soot perched beside him on branch or knee, a small realistic brown-red squirrel near roots. Small gardening fork, spade and seed pouch resting beside him. Mary same ten-year-old blond blue ribbon child and dusty blue dress/cream apron, standing nearby with surprised smile. Wide garden-edge scene, golden early spring, animals at natural scale, no fantastical instruments or extra animals. Distinct from secret garden rose arch. One coherent picture; no text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "16-dickon-pipe",
+    "path": "art/16-dickon-pipe-v2.png",
+    "version": 2,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "3f4b54661b9c80bd499d37c7c0df649fef052ad7e0e35b2a2ec1de4ce96e2b9f",
+    "review": "accepted",
+    "notes": "Repair passed: now clearly a straight musical wooden recorder played two-handed; no tobacco/smoke.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; use references precisely for continuing identity and environment. Edit target only. Replace ONLY the tobacco-looking curved bowl pipe at Dickon's mouth with a simple straight small wooden musical recorder/flute with finger holes. He plays music; both hands positioned naturally on the straight instrument, fingers covering holes; there is NO smoking pipe, no bowl, no smoke, no tobacco. Keep all else exactly: Dickon's age, face, hair, clothing, pose seated, Mary's distinct face/pose, crow, squirrel, spade and pouch, tree, background and painterly palette. Slightly adjust his hands as required for recorder so natural anatomy, no extra limbs. One coherent picture; no text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "18-sowing-seeds",
+    "path": "art/18-sowing-seeds-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "8878f573db8ba28e184e54bcd96784e0ed266035a5b0c6de771c7e98ac5f844c",
+    "review": "accepted",
+    "notes": "Distinct bed-clearing progress, Mary sows visible seeds, Dickon tends furrow, tools and identities clear.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; use references precisely for continuing identity and environment. Mary and Dickon together kneel at same established secret garden's small prepared flower bed, sowing seeds. Mary sprinkles a few little seeds from plain paper packet held in one hand onto shallow furrows; Dickon gently covers earlier seeds with soil using hands or small wooden hand fork, green watering can resting nearby. Accurate fingers, one hand action per limb. Same blonde Mary and rust-curled Dickon in exact period outfits. Wider over-shoulder angle showing neat rows, curved stone border, rose arch and bench distant, some new buds; realistic spring progression, beautiful warm cool painterly light. One coherent picture; no text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "19-candle-corridor",
+    "path": "art/19-candle-corridor-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "be05b9bcdb4f81d171cc75f8818a765e57885f06a0341688594723b2da2318dd",
+    "review": "accepted",
+    "notes": "Same recognizable corridor at night, Mary holds brass handled candle towards open door, no frightening imagery.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; use references precisely for continuing identity and environment. Same portrait-lined corridor from reference at night, now cool moonlight through mullioned windows and faint warm oil lamps. Mary in same blue dress ivory pinafore, blonde hair/navy ribbon, carefully holds a short candle in secure brass chamberstick (small flame and wide handle), walks quietly toward a slightly open bedroom door at the far end. Child's face curious and concerned, not terror. Wide eye-level perspective, matching carpet runner, side portraits, wooden walls and archway, gentle darkness and familiar cozy mood, no sinister figures. Stable safe hand holding handle away from flame. One coherent picture; no text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "21-stories-outside",
+    "path": "art/21-stories-outside-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "7b0f2d4d9c288ea8d594fbfc1af78f58f87e21f4c817c4854a90c85fbe02f523",
+    "review": "accepted",
+    "notes": "Same established bedroom and faces, warm daytime storytelling and animated gestures distinguish from first meeting.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; use references precisely for continuing identity and environment. In Colin's established wood-panelled Edwardian bedroom on a later bright morning, Mary sits facing Colin near the side of his curtained bed, telling him exciting stories of the outdoors. Mary animatedly gestures toward the window with one hand; Colin, same dark wavy haired ten-year-old boy in navy nightshirt comfortably propped up, looks with delighted interest, perhaps leaning forward. Same dark red velvet curtains, timber headboard, side lamp and glass, now golden daylight and natural window view. Same exact established Mary and Colin faces and clothing. New three-quarter composition distinct from first meeting, two children sharing conversation, no imagined illustration or thought bubble, no text. One coherent picture; no text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "25-colin-pot",
+    "path": "art/25-colin-pot-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "16790a8838d0612f8a992085d67829c3302e8118aa6fdbbe7f7905e6e904ddaa",
+    "review": "accepted",
+    "notes": "Colin comfortably seated using stable reachable table and pot, intact chair and plaid blanket; Mary and Dickon equally gardening, flowers advancing season and same geography.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. Later early-to-mid spring in established Secret Garden. Colin in EXACT same period wicker/wood wheeled chair, two large spoked side wheels, footrest and plaid lap blanket, exact dark-haired boy in navy jacket, tending a terracotta pot containing a green young plant from his chair, pot set on stable small low table within seated reach; a watering jug held naturally. Mary exact blue-dressed blonde girl and Dickon exact olive jacket auburn boy nearby on either side gardening or watching. Clear accessible central path and practical gardening equipment. Lusher garden: daffodils and crocuses, pale green leaves, little early rose buds, still no full rose profusion. Dramatic wide garden view with bench under old tree and arch recognizable; equality and interest, not medical lesson. One coherent picture; no text, lettering, border, watermark or collage."
+  },
+  {
+    "scene": "22-comfort-colin",
+    "path": "art/22-comfort-colin-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "ba993f0d90d7245b79f0baadaea45331ead5e4c8053b81ed5a3e8344ad20c150",
+    "review": "accepted",
+    "notes": "Accepted. Calm listening Mary, comfortably propped thoughtful Colin, nurse available in room; consistent bedroom and characters, no distress spectacle.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. Same established Colin bedroom at night following a difficult moment. Mary sits quietly beside bed, no dramatic gesture; Colin remains comfortably propped on pillows, dark wavy hair, navy nightshirt, tired thoughtful face with gentle reassurance; Mary in exact dusty-blue/ivory dress and blonde navy ribbon, listens with compassion, offers open hand on her own lap. Nurse, mature woman in simple white cap and pale grey/cream period dress, stands nearby quietly available, not looming. Three people total, distinct faces, no restraint, no visible distress spectacle, no exaggerated sickness. Warm shaded side lamp, curtains, cool quiet moonlight, medium-wide new composition."
+  },
+  {
+    "scene": "23-dickon-visits",
+    "path": "art/23-dickon-visits-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "8686314baf9445e22972cb0b61d16da2dc91163a288fc8d27188b0fc57727668",
+    "review": "accepted",
+    "notes": "Accepted. Distinct Dickon and Colin, realistically sized fox comfortably held, one crow, consistent bedroom and Mary; no smoke/letters.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. Dickon introduces Colin to a young red fox cub Captain in the established bedroom during bright afternoon. Exact dark-haired Colin comfortably in bed, navy nightshirt, smiles as he gently strokes cub perched securely on Dickon's lap beside bed; Dickon same distinct auburn curls and olive jacket, holding cub comfortably. Black crow Soot sits on chair back nearby, Mary same blond blue ribbon child can stand at far side watching; only three children and two animals, realistic animal sizes, no distress or crowding. Red curtains, dark wood headboard, lamp, tall window consistent. New composition with hands natural, respectful friendly scene."
+  },
+  {
+    "scene": "26-ben-ladder",
+    "path": "art/26-ben-ladder-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "93fa8e2e03868bfff389a3ef6fe3b76ff3f6de82f69c12a70cc275a8f4936618",
+    "review": "accepted",
+    "notes": "Accepted. Ben safely visible above garden wall; all three look toward him, stable wheelchair/threshold board and established garden; new narrative event readable.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. The three children inside secret garden turn to notice Ben Weatherstaff looking over high grey stone wall from secure wooden ladder on outside. Show Ben's recognisable grey beard and tweed cap only head/shoulders above wall at ladder top, expression surprised but not threatening; lower part of ladder hidden behind wall, no unsafe leaning. Inside foreground Mary exact blonde blue dress, Dickon russet olive jacket, Colin dark brown hair in same intact wicker wheelchair with plaid blanket, all three looking toward Ben. Maintain old tree under bench and central rose arch, now green leaves and daffodils. Wide narrative scene with clear eyelines and only 4 people, visible safe stable chair, no shouting or distressed faces."
+  },
+  {
+    "scene": "27-planting-rose",
+    "path": "art/27-planting-rose-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "d0f0c9b75e87c07b4d7fbbe9ff66fccbd687fddcd4a62186bdb4046257805f3b",
+    "review": "accepted",
+    "notes": "Accepted. Colin in intact chair passes terracotta rose pot to Dickon, Mary holds watering can; natural inclusive shared gardening, consistent flowers and characters.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. Mary, Dickon and Colin plant a small rose together near the bench in their established garden, spring greenery fuller but no advanced rose bloom. Colin comfortably seated in exact wicker chair with intact wheels footrest and plaid lap blanket, holds the young rose in a small terracotta pot at reachable height or passes it carefully to Dickon, who kneels transferring it into a shallow prepared bed, while Mary holds a small watering can. All three children active in their own ways, no medical cure or expectation of walking. Same hair, faces and clothing. Medium-wide composition from side of bench, old tree and arch still visible."
+  },
+  {
+    "scene": "28-susan-garden",
+    "path": "art/28-susan-garden-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "1bc2b667cf8c6ff4fa129f9bb04e0f41635f9b5356ed070b5a8100d5c8b60361",
+    "review": "accepted",
+    "notes": "Accepted. Distinct middle-aged Susan with red-brown shawl, bread basket, three children at eye level, exact wicker chair and season/garden continuity.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. A new grown-up visitor, Susan Sowerby, Dickon and Martha's kindly middle-aged mother, auburn-brown hair in simple bonnet, earthy red-brown shawl over plain work dress, sits near the three children at their level. Bread basket on the bench. Colin in established intact wicker wheelchair with plaid blanket, Mary blonde blue/cream and Dickon russet olive, all listen and smile. Susan's face warm genuinely interested, neither idealised nor stereotyped; distinguish from younger Martha. Full spring flower beds, green leaves and first rose buds; same old tree, bench and arch. Four people total, natural interactions."
+  },
+  {
+    "scene": "29-father-letter",
+    "path": "art/29-father-letter-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "b6ce8aa0c2c6b84ca857c7c67cf030ba32c1d636f5f1f26e6a0736cef50a7b94",
+    "review": "accepted",
+    "notes": "Accepted. New father identity established; mature dark waved greying hair, charcoal period suit, letter no legible text, reflective lakeside villa and painterly style.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. Establish Mr Craven, Colin's father: dignified middle-aged English man with dark brown wavy hair greying at temples, clean shaven, kind tired thoughtful face, dark charcoal Edwardian wool coat and muted waistcoat. He sits near a garden villa by a quiet mountain lake abroad, opening and reading a simple pale envelope and letter with no legible text, pensive deciding to return home. Wide reflective side three-quarter composition, soft sunlight, distant mountains and still water, privacy and dignity, no grief spectacle. Same painterly naturalistic children's book style; no children visible."
+  },
+  {
+    "scene": "30-first-rose",
+    "path": "art/30-first-rose-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "9f55c13e673e8f0de3a860375155f49948591bfd5a468abfaddba8d729f1fbc6",
+    "review": "accepted",
+    "notes": "Accepted. Three friends share bread, first pink rose discernible on arch, established chair and garden, no miracle imagery; safe relaxed group.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. The three friends share bread by the bench in the established secret garden, with first blush-pink rose clearly open on the arch in the foreground, fresh green foliage, daffodils past their peak. Colin same exact wicker chair, navy coat and plaid blanket, Mary and Dickon exact outfits and faces, all seated or relaxed close together, bread basket and small napkins on bench. Robin at stone edge. Wide peaceful golden afternoon, include recognisable arch, curved beds and tree; the moment is about waiting together."
+  },
+  {
+    "scene": "31-father-door",
+    "path": "art/31-father-door-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "8951eafd2f1725cd5eda5209ac53b6e7d3a1d43fbc9becd3ae167e4af6dc7139",
+    "review": "accepted",
+    "notes": "Accepted. Father recognisable dark waved silver hair and charcoal coat, exact aged green door hardware, spring pink roses; correct pause outside before reunion.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. Return to exterior green garden door iconic composition: Mr Craven exactly as established in previous letter scene, dark charcoal coat, wavy greying hair and thoughtful kind face, pauses at the ajar door, one hand lightly on the worn green wood, hearing unseen children laughing inside. Ivy pushed aside, spring leaves and some first roses on wall, golden late afternoon. Medium-wide side-back three-quarter view, door and stone wall unchanged from initial scene, no children visible yet, no legible lettering."
+  },
+  {
+    "scene": "32-father-reunion",
+    "path": "art/32-father-reunion-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "769c8b794f8fc5f26cc6c574e12a97a414ed19c0bcc2f8abe53825ac89b997e2",
+    "review": "accepted",
+    "notes": "Accepted. Father kneels to Colin seated in intact period wicker chair, warm mutual hug and natural gestures, Mary and Dickon nearby; stable setting, no cure narrative.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. Emotional, joyful father-and-son reunion near the bench in established blossoming garden: Mr Craven exact dark-haired greying father, dark charcoal coat, kneels to Colin's height; Colin remains comfortably seated in intact established wicker wheelchair with plaid lap blanket and navy coat; they share a natural gentle hug, faces visible in affectionate three-quarter view. Mary and Dickon recognisably nearby smiling quietly, exactly same outfits and faces. Spring roses on arch, old tree and bench consistent, no spectacle or miracle, the chair remains clearly valid; belonging and family."
+  },
+  {
+    "scene": "33-open-door",
+    "path": "art/33-open-door-v1.png",
+    "version": 1,
+    "source": "built-in ImageGen",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "41e973bd862639cc88d2ebfd19e3dc924c9880ca85d36b85d2d2b1bd9bad15af",
+    "review": "accepted",
+    "notes": "Accepted. Wide final open-door composition with robin atop gate, intact accessible threshold, spring roses and consistent garden layout. Ben, Mary, Dickon, Colin in wicker chair, and Mr Craven all recognisable, independent agency and inclusive friendship.",
+    "prompt": "Use case: illustration-story. Original Everhorn Story House The Secret Garden. 1536×1024 landscape, detailed Edwardian Yorkshire painterly naturalistic children's book; references establish exact characters, period room, chair, garden geography and style. One coherent picture, no text, lettering, border, watermark or collage. Final open-door scene, matching first garden entrance. Wide composition framed through open weathered green door, red-breasted robin perches on top edge of open gate; threshold wooden ramp remains available. The familiar high stone walls, old tree/bench, central path, rose arch and curved stone beds now spring lushness with unfurling pink roses and healthy greenery. In middle distance Ben (grey beard/tweed cap), Mary (blond blue dress), Dickon (auburn olive jacket), Colin (dark hair, navy coat, intact wicker chair and plaid lap blanket) and Mr Craven may gather near bench; harmonious family/friend group, relaxed natural conversation and gardening. Landscape wide, no duplicate children or anomalous extra animal, not miraculous transformation; spring has arrived gradually."
+  }
+]

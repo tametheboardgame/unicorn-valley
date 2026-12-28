@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "19:14 GMT: Generation quota reset confirmed. 109/132 actual independently reviewed images Drive staged; remaining 23 under active illustration workers. Seven title bundles reproduced exactly against 74 WIF Git blob hashes on restored current main 3a9b0b48; candidate build passed. Remaining complete title ledgers, WIF, fresh-base grouped integration and full playable review required.",
+  "nextAction": "19:25 GMT: all ten manuscripts and 132 selected original illustrations independently approved and exact Drive verified. 86 actual WIF WebPs matched, final 46 WIF run 52368012117 underway. Content branch refreshed to actual main 3a9b0b48, hidden new title content only. Local 27-title build: 17 earlier entries exact unchanged, 16 new editions, 403 chapter/page references and 194 placements per route; all 27 shelf cards passed six device widths in normal title menu. Full local reader journey in progress. After WIF exact blob proof, consolidate current-base draft content and queue docs into single grouped preview, run hosted qualification; no production release until explicit user acceptance.",
   "titles": [
     {
       "order": 1,
@@ -843,7 +843,7 @@
         24,
         36
       ],
-      "stage": "manuscript_ready",
+      "stage": "art_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -866,6 +866,17 @@
           "type": "independent_partial_visual_and_drive_verification",
           "path": "docs/story-house/batch-01/the-secret-garden/ART-LEDGER-STAGED-PARTIAL.json",
           "finding": "19:14 GMT: 27 actual selected PNGs independently reviewed, exact checksum/name/folder readback verified. Remaining art production resumed after quota reset. Not published; no partial preview review."
+        },
+        {
+          "type": "complete_independent_art_ledger",
+          "path": "docs/story-house/batch-01/the-secret-garden/ART-LEDGER.json",
+          "finding": "All 33 selected actual PNGs independently reviewed, exact Drive name/parent/checksum verified, all source hashes and dimensions confirmed; cover 10-unlock-door. Final batch human approval still required."
+        },
+        {
+          "type": "wif_triggered",
+          "head": "5fff412f2639bc5c8e2cfc699d4e8f093a5abd2c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52368012117",
+          "finding": "Final 46 manifests pushed to single hidden content branch, actual materialisation pending."
         }
       ]
     },
@@ -888,7 +899,7 @@
         10,
         15
       ],
-      "stage": "manuscript_ready",
+      "stage": "assets_ready",
       "rightsStatus": "original_canon_verified",
       "evidence": [
         {
@@ -911,6 +922,17 @@
           "type": "independent_partial_visual_and_drive_verification",
           "path": "docs/story-house/batch-01/the-missing-moonflower/ART-LEDGER-STAGED-PARTIAL.json",
           "finding": "19:14 GMT: 6 actual selected PNGs independently reviewed, exact checksum/name/folder readback verified. Remaining art production resumed after quota reset. Not published; no partial preview review."
+        },
+        {
+          "type": "complete_independent_art_ledger",
+          "path": "docs/story-house/batch-01/the-missing-moonflower/ART-LEDGER.json",
+          "finding": "All 12 selected actual PNGs independently reviewed, exact Drive name/parent/checksum verified, all source hashes and dimensions confirmed; cover 11-quiet-glow. Final batch human approval still required."
+        },
+        {
+          "type": "wif_materialised_verified",
+          "head": "44d8ddefbb9682ea4448cf1d340ecf59383c0fd1",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52367018143",
+          "finding": "12 actual Git WebP blobs exact SHA/size match previously decoded reviewed local Pillow transforms."
         }
       ]
     },
@@ -933,7 +955,7 @@
         10,
         15
       ],
-      "stage": "manuscript_ready",
+      "stage": "art_ready",
       "rightsStatus": "original_canon_verified",
       "evidence": [
         {
@@ -951,6 +973,17 @@
           "type": "independent_partial_visual_and_drive_verification",
           "path": "docs/story-house/batch-01/the-rainbow-meadow-mystery/ART-LEDGER-STAGED-PARTIAL.json",
           "finding": "19:14 GMT: 2 actual selected PNGs independently reviewed, exact checksum/name/folder readback verified. Remaining art production resumed after quota reset. Not published; no partial preview review."
+        },
+        {
+          "type": "complete_independent_art_ledger",
+          "path": "docs/story-house/batch-01/the-rainbow-meadow-mystery/ART-LEDGER.json",
+          "finding": "All 13 selected actual PNGs independently reviewed, exact Drive name/parent/checksum verified, all source hashes and dimensions confirmed; cover 02-a-sound-and-a-flash. Final scene13 v2 corrected extra tail; previously staged v1 unreferenced. Final batch human approval still required."
+        },
+        {
+          "type": "wif_triggered",
+          "head": "5fff412f2639bc5c8e2cfc699d4e8f093a5abd2c",
+          "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52368012117",
+          "finding": "Final 46 manifests pushed to single hidden content branch, actual materialisation pending."
         }
       ]
     }
