@@ -3,66 +3,6 @@
   "coverScene": "10-unlock-door",
   "assets": [
     {
-      "scene": "10-unlock-door",
-      "sourceName": "sh2-b01-the-secret-garden-10-unlock-door-v1.png",
-      "localSourcePath": "art/10-unlock-door-v1.png",
-      "sha256": "78e0ed9ebf2f33ce9bb337afaeac9b68cb97731dedadb4ef892ee2fb2dc07b8e",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "revision": 1,
-      "reviewEvidence": "Independent actual selected-art review PASS. Approved cover anchor; Mary, key, redbreast and weathered green door are clear; period dress and natural hand positions; central framing.",
-      "driveFileId": "12HpLto7rLbyRf7Jzjta1jW2ltXyaaaiM",
-      "review": "pass",
-      "stagingVerified": true
-    },
-    {
-      "scene": "11-first-look",
-      "sourceName": "sh2-b01-the-secret-garden-11-first-look-v1.png",
-      "localSourcePath": "art/11-first-look-v1.png",
-      "sha256": "64a68067f2009e6bd5bcc7f8a8f27397c95e36e24ba9f45d9aca3445810631a0",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "revision": 1,
-      "reviewEvidence": "Independent actual selected-art review PASS. Approved geography anchor; path, bench under old tree, rose arch and faint early spring flowers consistent; gate threshold needs wooden ramp board later.",
-      "driveFileId": "1YOihN012nDO4skXxPTexmCUqniJ6zcSl",
-      "review": "pass",
-      "stagingVerified": true
-    },
-    {
-      "scene": "17-living-roses",
-      "sourceName": "sh2-b01-the-secret-garden-17-living-roses-v1.png",
-      "localSourcePath": "art/17-living-roses-v1.png",
-      "sha256": "42bb4ab7117d4b759a18d3087a5a407bc1d189e99e8489111da496c68c30b9a6",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "revision": 1,
-      "reviewEvidence": "Independent actual selected-art review PASS. Approved Dickon anchor with distinct red curls and olive jacket; Mary identity maintained; live rose twig and identical garden layout.",
-      "driveFileId": "15BK60es1e2zTq6rPLuoBHBGhTW4aVBrA",
-      "review": "pass",
-      "stagingVerified": true
-    },
-    {
-      "scene": "20-meet-colin",
-      "sourceName": "sh2-b01-the-secret-garden-20-meet-colin-v1.png",
-      "localSourcePath": "art/20-meet-colin-v1.png",
-      "sha256": "9da1b4acd9389da5b2ade0734275d5cb83a89fce1787faee507742553758f6fa",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "revision": 1,
-      "reviewEvidence": "Independent actual selected-art review PASS. Approved Colin anchor; dark wavy hair, ten-year-old face, midnight blue nightshirt, comfortably propped in bed; warm respectful two-shot.",
-      "driveFileId": "1--6lZilrudqY29zi_TmKR7DQzVeQvwFm",
-      "review": "pass",
-      "stagingVerified": true
-    },
-    {
       "scene": "01-sea-voyage",
       "sourceName": "sh2-b01-the-secret-garden-01-sea-voyage-v1.png",
       "localSourcePath": "art/01-sea-voyage-v1.png",
@@ -104,21 +44,6 @@
       "revision": 1,
       "reviewEvidence": "Independent actual selected-art review PASS. Verified front grey-stone manor entrance, arch, luggage, Mary and neutral Mrs Medlock in navy.",
       "driveFileId": "1M-T8qnh2uf55dhmvQwdb5XQ81L2nTMd2",
-      "review": "pass",
-      "stagingVerified": true
-    },
-    {
-      "scene": "24-enter-together",
-      "sourceName": "sh2-b01-the-secret-garden-24-enter-together-v1.png",
-      "localSourcePath": "art/24-enter-together-v1.png",
-      "sha256": "46fc5f46e01f26141a7019683cb527c57cf9007924e5fdbfa383657b651d4c93",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "revision": 1,
-      "reviewEvidence": "Independent actual selected-art review PASS. Approved Colin outdoor mobility-chair anchor; all three established faces, well-formed spoked chair and plank threshold ramp; paused just inside doorway, capable child in comfortable position. Same garden geography and early spring palette.",
-      "driveFileId": "19lzvd8XKLGfWYlP7dSDm-CAMVHToE_7c",
       "review": "pass",
       "stagingVerified": true
     },
@@ -183,6 +108,21 @@
       "stagingVerified": true
     },
     {
+      "scene": "08-buried-key",
+      "sourceName": "sh2-b01-the-secret-garden-08-buried-key-v2.png",
+      "localSourcePath": "art/08-buried-key-v2.png",
+      "sha256": "3b3d81c401c37f0509c29a090802a5d0b4ea422b2c395e23e848fb522a27ca4f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "reviewEvidence": "Independent actual selected-art review PASS. Repair passed: all green door and hinge concealed by continuous ivy, key/robin/pose retained.",
+      "driveFileId": "13sa5eVgGSM86DLjrUf07nDwpMcF93hGb",
+      "review": "pass",
+      "stagingVerified": true
+    },
+    {
       "scene": "09-ivy-wall-search",
       "sourceName": "sh2-b01-the-secret-garden-09-ivy-wall-search-v1.png",
       "localSourcePath": "art/09-ivy-wall-search-v1.png",
@@ -194,6 +134,36 @@
       "revision": 1,
       "reviewEvidence": "Independent actual selected-art review PASS. Accepted long wall search, ivy conceals door, key held, Mary and robin consistent.",
       "driveFileId": "1hf3TD73d9nHxR88_9CwyX9E7qffNGIJh",
+      "review": "pass",
+      "stagingVerified": true
+    },
+    {
+      "scene": "10-unlock-door",
+      "sourceName": "sh2-b01-the-secret-garden-10-unlock-door-v1.png",
+      "localSourcePath": "art/10-unlock-door-v1.png",
+      "sha256": "78e0ed9ebf2f33ce9bb337afaeac9b68cb97731dedadb4ef892ee2fb2dc07b8e",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "reviewEvidence": "Independent actual selected-art review PASS. Approved cover anchor; Mary, key, redbreast and weathered green door are clear; period dress and natural hand positions; central framing.",
+      "driveFileId": "12HpLto7rLbyRf7Jzjta1jW2ltXyaaaiM",
+      "review": "pass",
+      "stagingVerified": true
+    },
+    {
+      "scene": "11-first-look",
+      "sourceName": "sh2-b01-the-secret-garden-11-first-look-v1.png",
+      "localSourcePath": "art/11-first-look-v1.png",
+      "sha256": "64a68067f2009e6bd5bcc7f8a8f27397c95e36e24ba9f45d9aca3445810631a0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "reviewEvidence": "Independent actual selected-art review PASS. Approved geography anchor; path, bench under old tree, rose arch and faint early spring flowers consistent; gate threshold needs wooden ramp board later.",
+      "driveFileId": "1YOihN012nDO4skXxPTexmCUqniJ6zcSl",
       "review": "pass",
       "stagingVerified": true
     },
@@ -224,21 +194,6 @@
       "revision": 1,
       "reviewEvidence": "Independent actual selected-art review PASS. Accepted wider distinct garden scene, one cleared patch and loosened leaf pile, coherent same layout.",
       "driveFileId": "1YnYAQz5fxN_piVVv8LZKsLu4hL8_XBXU",
-      "review": "pass",
-      "stagingVerified": true
-    },
-    {
-      "scene": "08-buried-key",
-      "sourceName": "sh2-b01-the-secret-garden-08-buried-key-v2.png",
-      "localSourcePath": "art/08-buried-key-v2.png",
-      "sha256": "3b3d81c401c37f0509c29a090802a5d0b4ea422b2c395e23e848fb522a27ca4f",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "revision": 2,
-      "reviewEvidence": "Independent actual selected-art review PASS. Repair passed: all green door and hinge concealed by continuous ivy, key/robin/pose retained.",
-      "driveFileId": "13sa5eVgGSM86DLjrUf07nDwpMcF93hGb",
       "review": "pass",
       "stagingVerified": true
     },
@@ -288,6 +243,21 @@
       "stagingVerified": true
     },
     {
+      "scene": "17-living-roses",
+      "sourceName": "sh2-b01-the-secret-garden-17-living-roses-v1.png",
+      "localSourcePath": "art/17-living-roses-v1.png",
+      "sha256": "42bb4ab7117d4b759a18d3087a5a407bc1d189e99e8489111da496c68c30b9a6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "reviewEvidence": "Independent actual selected-art review PASS. Approved Dickon anchor with distinct red curls and olive jacket; Mary identity maintained; live rose twig and identical garden layout.",
+      "driveFileId": "15BK60es1e2zTq6rPLuoBHBGhTW4aVBrA",
+      "review": "pass",
+      "stagingVerified": true
+    },
+    {
       "scene": "18-sowing-seeds",
       "sourceName": "sh2-b01-the-secret-garden-18-sowing-seeds-v1.png",
       "localSourcePath": "art/18-sowing-seeds-v1.png",
@@ -318,6 +288,21 @@
       "stagingVerified": true
     },
     {
+      "scene": "20-meet-colin",
+      "sourceName": "sh2-b01-the-secret-garden-20-meet-colin-v1.png",
+      "localSourcePath": "art/20-meet-colin-v1.png",
+      "sha256": "9da1b4acd9389da5b2ade0734275d5cb83a89fce1787faee507742553758f6fa",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "reviewEvidence": "Independent actual selected-art review PASS. Approved Colin anchor; dark wavy hair, ten-year-old face, midnight blue nightshirt, comfortably propped in bed; warm respectful two-shot.",
+      "driveFileId": "1--6lZilrudqY29zi_TmKR7DQzVeQvwFm",
+      "review": "pass",
+      "stagingVerified": true
+    },
+    {
       "scene": "21-stories-outside",
       "sourceName": "sh2-b01-the-secret-garden-21-stories-outside-v1.png",
       "localSourcePath": "art/21-stories-outside-v1.png",
@@ -329,6 +314,51 @@
       "revision": 1,
       "reviewEvidence": "Independent actual selected-art review PASS. Same established bedroom and faces, warm daytime storytelling and animated gestures distinguish from first meeting.",
       "driveFileId": "1jWZ6EKbjeClyEq5QMTi49E4AsOsCyIFo",
+      "review": "pass",
+      "stagingVerified": true
+    },
+    {
+      "scene": "22-comfort-colin",
+      "sourceName": "sh2-b01-the-secret-garden-22-comfort-colin-v1.png",
+      "localSourcePath": "art/22-comfort-colin-v1.png",
+      "sha256": "ba993f0d90d7245b79f0baadaea45331ead5e4c8053b81ed5a3e8344ad20c150",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Mary comforts Colin in established bedroom; period dress, Colin seated in bed, quiet reassurance.",
+      "driveFileId": "1jXWLf7kwc-qosMtA5PE7qveIQAZhDZpG",
+      "stagingVerified": true
+    },
+    {
+      "scene": "23-dickon-visits",
+      "sourceName": "sh2-b01-the-secret-garden-23-dickon-visits-v1.png",
+      "localSourcePath": "art/23-dickon-visits-v1.png",
+      "sha256": "8686314baf9445e22972cb0b61d16da2dc91163a288fc8d27188b0fc57727668",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Dickon visits with tame fox and crow, Colin delighted, same bedroom and child character continuity.",
+      "driveFileId": "1VE9qnIH3zro2Ho1vYYjMpgfglKWmJxxE",
+      "stagingVerified": true
+    },
+    {
+      "scene": "24-enter-together",
+      "sourceName": "sh2-b01-the-secret-garden-24-enter-together-v1.png",
+      "localSourcePath": "art/24-enter-together-v1.png",
+      "sha256": "46fc5f46e01f26141a7019683cb527c57cf9007924e5fdbfa383657b651d4c93",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "reviewEvidence": "Independent actual selected-art review PASS. Approved Colin outdoor mobility-chair anchor; all three established faces, well-formed spoked chair and plank threshold ramp; paused just inside doorway, capable child in comfortable position. Same garden geography and early spring palette.",
+      "driveFileId": "19lzvd8XKLGfWYlP7dSDm-CAMVHToE_7c",
       "review": "pass",
       "stagingVerified": true
     },
@@ -346,7 +376,37 @@
       "driveFileId": "1WbCqcmTFwqukS6nMMX9if-HW4FtQHyfq",
       "review": "pass",
       "stagingVerified": true
+    },
+    {
+      "scene": "26-ben-ladder",
+      "sourceName": "sh2-b01-the-secret-garden-26-ben-ladder-v1.png",
+      "localSourcePath": "art/26-ben-ladder-v1.png",
+      "sha256": "93fa8e2e03868bfff389a3ef6fe3b76ff3f6de82f69c12a70cc275a8f4936618",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Ben peers over wall from ladder, three children beside consistent garden gate and adaptive wicker chair.",
+      "driveFileId": "1M0ryvAllPeF9KbePqgjeV85GYzNt9pPO",
+      "stagingVerified": true
+    },
+    {
+      "scene": "27-planting-rose",
+      "sourceName": "sh2-b01-the-secret-garden-27-planting-rose-v1.png",
+      "localSourcePath": "art/27-planting-rose-v1.png",
+      "sha256": "d0f0c9b75e87c07b4d7fbbe9ff66fccbd687fddcd4a62186bdb4046257805f3b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual selected-art visual review PASS. Colin participates in gardening from wicker chair, Mary waters and Dickon supports pot, consistent rose garden.",
+      "driveFileId": "1Z4cB123v5G5TQ2LgDjSG8TgxWJeFoAG4",
+      "stagingVerified": true
     }
   ],
-  "cumulativeReview": "Partial selected art only; do not materialise or build complete title until all required scenes approved."
+  "cumulativeReview": "27 actual selected source PNGs reviewed by independent integration owner, verified Drive checksum/name/folder; remaining scenes not yet staged, final title-level continuity/cover check pending."
 }

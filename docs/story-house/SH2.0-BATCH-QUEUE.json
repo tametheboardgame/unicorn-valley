@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Seven titles fully sourced, written, illustrated, WIF verified and local candidate reader tested: 12 editions, 228 visits and 126 decoded placements per route, all completion/reload/return passed; 24-card shelf passed four widths. 99/132 independently approved images staged in Drive; remaining 33 resume after 19:02:49 GMT reset. Final grouped 10-title hosted candidate and fresh protected qualification still required.",
+  "nextAction": "19:14 GMT: Generation quota reset confirmed. 109/132 actual independently reviewed images Drive staged; remaining 23 under active illustration workers. Seven title bundles reproduced exactly against 74 WIF Git blob hashes on restored current main 3a9b0b48; candidate build passed. Remaining complete title ledgers, WIF, fresh-base grouped integration and full playable review required.",
   "titles": [
     {
       "order": 1,
@@ -861,6 +861,11 @@
           "type": "partial_art_staged_verified",
           "path": "docs/story-house/batch-01/the-secret-garden/ART-LEDGER-STAGED-PARTIAL.json",
           "finding": "23 actual selected images independently reviewed and Drive stage readback checksum, parent and name verified. No WIF manifest generation until all scenes complete; resume unfinished scenes after quota reset, reuse existing Drive IDs."
+        },
+        {
+          "type": "independent_partial_visual_and_drive_verification",
+          "path": "docs/story-house/batch-01/the-secret-garden/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "19:14 GMT: 27 actual selected PNGs independently reviewed, exact checksum/name/folder readback verified. Remaining art production resumed after quota reset. Not published; no partial preview review."
         }
       ]
     },
@@ -901,6 +906,11 @@
           "type": "partial_art_staged_verified",
           "path": "docs/story-house/batch-01/the-missing-moonflower/ART-LEDGER-STAGED-PARTIAL.json",
           "finding": "2 actual selected images independently reviewed and Drive stage readback checksum, parent and name verified. No WIF manifest generation until all scenes complete; resume unfinished scenes after quota reset, reuse existing Drive IDs."
+        },
+        {
+          "type": "independent_partial_visual_and_drive_verification",
+          "path": "docs/story-house/batch-01/the-missing-moonflower/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "19:14 GMT: 6 actual selected PNGs independently reviewed, exact checksum/name/folder readback verified. Remaining art production resumed after quota reset. Not published; no partial preview review."
         }
       ]
     },
@@ -936,6 +946,11 @@
           "at": "2026-12-28T15:33:00Z",
           "resetAt": "2026-12-28T19:02:49Z",
           "finding": "0 actual producer-reviewed selected PNGs saved; 13 remain. No paid/alternate generation; resume after reset. Previous worker's partial file is invalid (zero bytes); new owner must generate a complete anchor."
+        },
+        {
+          "type": "independent_partial_visual_and_drive_verification",
+          "path": "docs/story-house/batch-01/the-rainbow-meadow-mystery/ART-LEDGER-STAGED-PARTIAL.json",
+          "finding": "19:14 GMT: 2 actual selected PNGs independently reviewed, exact checksum/name/folder readback verified. Remaining art production resumed after quota reset. Not published; no partial preview review."
         }
       ]
     }
