@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B01",
+  "status": "proposed",
+  "reviewBatchSize": 10,
+  "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
+  "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
+  "nextAction": "Await approval of batch production defaults; then claim current-main Story House stream after WP07C",
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tale-of-benjamin-bunny",
+      "title": "The Tale of Benjamin Bunny",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/14407",
+      "scanCandidate": "https://www.loc.gov/item/04026876/",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        3,
+        4
+      ],
+      "imageRange": [
+        5,
+        7
+      ],
+      "stage": "queued",
+      "rightsStatus": "candidate_requires_verification",
+      "evidence": []
+    },
+    {
+      "order": 2,
+      "id": "goldilocks-and-the-three-bears",
+      "title": "Goldilocks and the Three Bears",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "none"
+      },
+      "readingMode": "paged-picture-book",
+      "chapterRange": [
+        5,
+        6
+      ],
+      "imageRange": [
+        4,
+        5
+      ],
+      "stage": "queued",
+      "rightsStatus": "candidate_requires_verification",
+      "evidence": []
+    },
+    {
+      "order": 3,
+      "id": "the-velveteen-rabbit",
+      "title": "The Velveteen Rabbit",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/11757",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        4,
+        5
+      ],
+      "imageRange": [
+        6,
+        9
+      ],
+      "stage": "queued",
+      "rightsStatus": "candidate_requires_verification",
+      "evidence": []
+    },
+    {
+      "order": 4,
+      "id": "little-red-riding-hood",
+      "title": "Little Red Riding Hood",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Grimm%27s_Household_Tales%2C_Volume_1/Little_Red-Cap",
+      "scanCandidate": "https://commons.wikimedia.org/wiki/File:Grimm%27s_Household_Tales,_vol.1.djvu",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        3,
+        4
+      ],
+      "imageRange": [
+        4,
+        6
+      ],
+      "stage": "queued",
+      "rightsStatus": "candidate_requires_verification",
+      "evidence": []
+    },
+    {
+      "order": 5,
+      "id": "the-emperors-new-clothes",
+      "title": "The Emperor's New Clothes",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Emperor%27s_New_Clothes",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        3,
+        3
+      ],
+      "imageRange": [
+        4,
+        6
+      ],
+      "stage": "queued",
+      "rightsStatus": "candidate_requires_verification",
+      "evidence": []
+    },
+    {
+      "order": 6,
+      "id": "the-snow-queen",
+      "title": "The Snow Queen",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Snow_Queen",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        7,
+        8
+      ],
+      "imageRange": [
+        15,
+        22
+      ],
+      "stage": "queued",
+      "rightsStatus": "candidate_requires_verification",
+      "evidence": []
+    },
+    {
+      "order": 7,
+      "id": "the-wind-in-the-willows",
+      "title": "The Wind in the Willows",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/289",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        8,
+        12
+      ],
+      "imageRange": [
+        20,
+        30
+      ],
+      "stage": "queued",
+      "rightsStatus": "candidate_requires_verification",
+      "evidence": []
+    },
+    {
+      "order": 8,
+      "id": "the-secret-garden",
+      "title": "The Secret Garden",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/113",
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        10,
+        12
+      ],
+      "imageRange": [
+        24,
+        36
+      ],
+      "stage": "queued",
+      "rightsStatus": "candidate_requires_verification",
+      "evidence": []
+    },
+    {
+      "order": 9,
+      "id": "the-missing-moonflower",
+      "title": "The Missing Moonflower",
+      "sourceCandidate": null,
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "none"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        4,
+        5
+      ],
+      "imageRange": [
+        10,
+        15
+      ],
+      "stage": "queued",
+      "rightsStatus": "original_canon_requires_verification",
+      "evidence": []
+    },
+    {
+      "order": 10,
+      "id": "the-rainbow-meadow-mystery",
+      "title": "The Rainbow Meadow Mystery",
+      "sourceCandidate": null,
+      "scanCandidate": null,
+      "editionPolicy": {
+        "modern": true,
+        "classic": "none"
+      },
+      "readingMode": "flowing",
+      "chapterRange": [
+        4,
+        5
+      ],
+      "imageRange": [
+        10,
+        15
+      ],
+      "stage": "queued",
+      "rightsStatus": "original_canon_requires_verification",
+      "evidence": []
+    }
+  ]
+}
