@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Benjamin Bunny WIF complete; finalize hidden draft into playable non-main preview after root stream checkpoint. Independent source/manuscript preparation of remaining titles may proceed in parallel while integration waits; no published catalogue edits or second integration branch.",
+  "nextAction": "Benjamin WIF assets ready; hidden batch branch awaits checkpoint/hosted verification. Independent draft writing underway for all nine other approved titles, source records for Goldilocks, Velveteen, Red-Cap complete. Use single integration owner, no main merge.",
   "titles": [
     {
       "order": 1,
@@ -173,13 +173,18 @@
         4,
         5
       ],
-      "stage": "queued",
-      "rightsStatus": "candidate_requires_verification",
+      "stage": "source_verified",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
           "type": "catalogue_candidate_verified",
           "url": "https://www.gutenberg.org/ebooks/49001",
           "finding": "Katharine Pyle 1863–1938, Mother's Nursery Tales contains Goldilocks and the Three Bears; US public domain metadata. Confirm 1918 scan exact text, no later variants."
+        },
+        {
+          "type": "source_record",
+          "path": "docs/story-house/batch-01/goldilocks-and-the-three-bears/SOURCE-RECORD.md",
+          "finding": "Pyle 1918 #49001, original LoC scan pp207–213, full 1207 words, 100% normalized text after visually confirmed OCR error; modern-only 5 picture pages."
         }
       ]
     },
@@ -202,13 +207,18 @@
         6,
         9
       ],
-      "stage": "queued",
-      "rightsStatus": "candidate_requires_verification",
+      "stage": "source_verified",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
           "type": "catalogue_candidate_verified",
           "url": "https://www.gutenberg.org/ebooks/11757",
           "finding": "Margery Williams Bianco 1881–1944, US public domain text. Obtain 1922 original and compare; PG auto summary dates 1921 and isn't edition proof."
+        },
+        {
+          "type": "source_record",
+          "path": "docs/story-house/batch-01/the-velveteen-rabbit/SOURCE-RECORD.md",
+          "finding": "1922 Heinemann NYPL and WS scan; source-corrected narrative SHA 6a7e7e49600d016629230c2101e1b75ef0129651fd419ce59f25543e309397f1. Classic requires final formatting collation."
         }
       ]
     },
@@ -231,13 +241,18 @@
         4,
         6
       ],
-      "stage": "queued",
-      "rightsStatus": "candidate_requires_verification",
+      "stage": "source_verified",
+      "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
           "type": "transcription_candidate_verified",
           "url": "https://en.wikisource.org/wiki/Grimm%27s_Household_Tales%2C_Volume_1/Little_Red-Cap",
           "finding": "1884 Hunt version candidate includes second wolf and distinct ending; verify source edition and avoid copying modern retellings."
+        },
+        {
+          "type": "source_record",
+          "path": "docs/story-house/batch-01/little-red-riding-hood/SOURCE-RECORD.md",
+          "finding": "Margaret Hunt 1884 scan pp110–114, full 1376 words, 33 segments, both wolf episodes included; classic must retain second wolf."
         }
       ]
     },
