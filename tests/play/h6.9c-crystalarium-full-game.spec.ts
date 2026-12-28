@@ -1961,7 +1961,9 @@ async function expectHeldIllustratedCrystal(page: Page, source: string) {
   await expect(ghost.locator('svg')).toHaveCount(0);
   await expect
     .poll(() =>
-      ghost.locator('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+      ghost
+        .locator('img')
+        .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
     )
     .toBe(true);
 }
