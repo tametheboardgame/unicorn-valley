@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Stage and independently check remaining six Benjamin Bunny scene images; commit source/asset manifests on current-base Story House integration once WP07C release checkpoint qualifies.",
+  "nextAction": "Generate and independently review scene 06 rescue using staged scenes 01 and 05, then scenes 02/03/04/07; materialise 7 art assets and integrate after WP07C checkpoint.",
   "titles": [
     {
       "order": 1,
@@ -69,6 +69,18 @@
         {
           "type": "anchor_visual_review",
           "finding": "Independent actual image inspection passed Peter continuity, distinct Benjamin, anatomy/scene and central crop. Scene 1 maps to benjamin-finds-peter / benjamin-and-peter."
+        },
+        {
+          "type": "visual_anchor_staged_and_reviewed",
+          "scene": "05-cat-basket",
+          "sourceName": "sh2-b01-benjamin-bunny-05-cat-basket-v01.png",
+          "driveFileId": "1SGpfpc-fYkgst0Xtxii_1zK6rB3kUiGT",
+          "sha256": "3c546ee51f5a554b49b2e4b19e6804442ab128ad3b1ee0361c505517de1f52c7",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "review": "Independent actual output PASS: Peter #08 brown/black tabby, green eyes, white muzzle/chest/paws, natural seated anatomy, wide inverted wicker basket intact thick rim, rabbits hidden, red patterned cloth, two stray onions, matching terracotta/greenhouse/shed/pond and lighting. Scene06 retain exact basket and layout, unharmed tabby in greenhouse, father adult rabbit, established outfits and props."
         }
       ]
     },
