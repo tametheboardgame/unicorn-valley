@@ -805,6 +805,7 @@
 .crystalarium-drag-ghost .crystalarium-art {
   width: 65px;
   height: 70px;
+  object-fit: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {

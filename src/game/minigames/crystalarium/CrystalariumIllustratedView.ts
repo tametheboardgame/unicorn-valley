@@ -124,6 +124,13 @@ export class CrystalariumIllustratedView {
       ({ kind, index }) =>
         (kind === 'cell' ? this.latest?.state.cells[index] : this.latest?.state.shelf[index]) ??
         null,
+      (piece) => {
+        // Keep the carried image identical to the board and Storage artwork.
+        const art = image(sprite(piece));
+        art.className = 'crystalarium-art';
+        art.draggable = false;
+        return art;
+      },
     );
   }
 
