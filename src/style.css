@@ -981,6 +981,7 @@ canvas {
     #e8e1d7;
   overscroll-behavior: contain;
   scroll-behavior: smooth;
+  overflow-anchor: none;
   touch-action: pan-y;
 }
 
@@ -1337,9 +1338,11 @@ canvas {
 
 .story-reader-illustration img {
   display: block;
-  width: auto;
+  width: var(--story-illustration-width, auto);
   max-width: 100%;
   height: auto;
+  aspect-ratio: var(--story-illustration-ratio, auto);
+  object-fit: contain;
   border: 1px solid #d5c6b2;
   border-radius: 18px;
   background: #f8f2e7;
@@ -1742,13 +1745,13 @@ canvas {
 
 .story-reader-toolbar {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 12px;
   align-items: center;
   justify-content: center;
   min-width: 0;
   padding: 7px 12px;
-  overflow-x: auto;
+  overflow-x: hidden;
   border-bottom: 2px solid #e1d7c9;
   background: #f7efdf;
   color: #7b6b79;
@@ -1814,19 +1817,21 @@ canvas {
   }
 
   .story-reader-toolbar {
-    justify-content: flex-start;
-    gap: 8px;
+    justify-content: center;
+    gap: 6px 10px;
     padding: 6px 7px;
   }
 
   .story-reader-control-group + .story-reader-control-group {
-    padding-left: 8px;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
   }
 
   .story-reader-toolbar .story-reader-edition-button,
   .story-reader-toolbar .story-reader-tool {
-    min-width: 34px;
-    min-height: 32px;
+    min-width: 36px;
+    min-height: 38px;
     padding-inline: 7px;
   }
 }

@@ -1,4 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { clickNamedObject } from '../support/browserDiagnostics';
 
 const SAVE_KEY = 'unicorn-valley.save';
 
@@ -372,5 +374,227 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
       await expect(logo).toHaveCSS('animation-name', 'none');
       await expect(sparkle).toHaveCSS('animation-name', 'none');
     });
+  });
+});
+
+test.describe('VALLEY-WP07C Story House reading contracts', () => {
+  test.use({ viewport: { width: 800, height: 1280 }, hasTouch: true, reducedMotion: 'reduce' });
+
+  test('edition bookmarks survive text resizing, orientation and reload while controls remain visible', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    const story = 'alices-adventures-in-wonderland';
+    const classicKey = `${story}::edition::full-classic`;
+    const paper = page.locator('.story-reader-paper');
+    const shelf = page.getByRole('heading', { name: 'Story House Library', exact: true });
+    const enter = async () => {
+      await openTitle(page);
+      await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+      await expect(shelf).toBeVisible();
+      await page.locator(`.story-library-book[data-story-id="${story}"]`).first().tap();
+      await expect(paper).toBeVisible();
+    };
+    const anchor = () =>
+      page.locator('.story-reader-scroller').evaluate((scroller) => {
+        const blocks = Array.from(scroller.querySelectorAll<HTMLElement>('.story-reader-block'));
+        const line =
+          scroller.getBoundingClientRect().top + Math.min(scroller.clientHeight * 0.36, 240);
+        let selected = blocks[0];
+        for (const block of blocks) {
+          if (block.getBoundingClientRect().top > line) break;
+          selected = block;
+        }
+        return selected?.dataset.storyBlockId;
+      });
+    const scrollToBlock = async (id: string) => {
+      await page.locator('.story-reader-scroller').evaluate(async (scroller, blockId) => {
+        // The newly selected edition can still be laying out its fonts and the reader's
+        // restore frames. Measure the actual stable reading line before moving to a block.
+        await document.fonts.ready;
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+        );
+        const target = scroller.querySelector<HTMLElement>(`[data-story-block-id="${blockId}"]`);
+        if (!target) throw new Error(`Missing story block ${blockId}`);
+        const rect = target.getBoundingClientRect();
+        const top =
+          scroller.scrollTop +
+          rect.top -
+          scroller.getBoundingClientRect().top +
+          rect.height * 0.4 -
+          Math.min(scroller.clientHeight * 0.36, 240);
+        scroller.scrollTo({ top, behavior: 'instant' });
+      }, id);
+      await expect.poll(anchor).toBe(id);
+    };
+    const savedBlock = (key: string) =>
+      page.evaluate(
+        ({ storage, edition }) => {
+          const raw = localStorage.getItem(storage);
+          return raw ? JSON.parse(raw).storyReading?.byStoryId?.[edition]?.blockId : null;
+        },
+        { storage: SAVE_KEY, edition: key },
+      );
+    await enter();
+    await expect(paper).toHaveAttribute('data-story-edition-id', 'story-house');
+    // Do not change the authored block ID or show the chapter title twice.
+    await expect(
+      paper.getByRole('heading', { name: 'Down the Rabbit-Hole', exact: true }),
+    ).toHaveCount(1);
+    await expect(paper.locator('[data-story-block-id="the-long-fall"]')).toBeVisible();
+    await scrollToBlock('the-long-fall');
+    await expect.poll(() => savedBlock(story)).toBe('the-long-fall');
+    // A backgrounded Android tab may later be discarded without pagehide. Test
+    // the hidden lifecycle event before the normal 300 ms scroll timer can run.
+    await page.locator('.story-reader-scroller').evaluate((scroller) => {
+      const block = scroller.querySelector<HTMLElement>(
+        '[data-story-block-id="a-rabbit-with-a-watch"]',
+      )!;
+      const rect = block.getBoundingClientRect();
+      const top =
+        scroller.scrollTop +
+        rect.top -
+        scroller.getBoundingClientRect().top +
+        rect.height * 0.4 -
+        Math.min(scroller.clientHeight * 0.36, 240);
+      scroller.scrollTo({ top, behavior: 'instant' });
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    expect(await savedBlock(story)).toBe('a-rabbit-with-a-watch');
+    await page.evaluate(() => {
+      Reflect.deleteProperty(document, 'visibilityState');
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await scrollToBlock('the-long-fall');
+    await expect.poll(() => savedBlock(story)).toBe('the-long-fall');
+    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Make text larger' }).tap();
+    await expect.poll(anchor).toBe('the-long-fall');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect.poll(anchor).toBe('the-long-fall');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(anchor).toBe('the-long-fall');
+    const clipped = await page.locator('.story-reader-toolbar').evaluate((toolbar) => {
+      const bounds = toolbar.getBoundingClientRect();
+      return Array.from(toolbar.querySelectorAll('button'))
+        .filter((button) => {
+          const rect = button.getBoundingClientRect();
+          return (
+            rect.left < bounds.left ||
+            rect.right > bounds.right ||
+            rect.top < bounds.top ||
+            rect.bottom > bounds.bottom
+          );
+        })
+        .map((button) => button.getAttribute('aria-label') ?? button.textContent);
+    });
+    expect(clipped).toEqual([]);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect.poll(anchor).toBe('the-long-fall');
+    await page
+      .locator('.story-reader-text-switch')
+      .getByRole('button', { name: 'Classic', exact: true })
+      .tap();
+    await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+    await scrollToBlock('ch01-p01-b04');
+    await expect.poll(() => savedBlock(classicKey)).toBe('ch01-p01-b04');
+    await page.getByRole('button', { name: 'Make text smaller' }).tap();
+    await page.getByRole('button', { name: 'Reduce line spacing' }).tap();
+    await expect.poll(anchor).toBe('ch01-p01-b04');
+    // Hold the illustration above the saved reading line during a real reload.
+    // Its eventual decode must not push the visible text to an earlier block.
+    const whiteRabbitRoute = '**/alices-adventures-in-wonderland/illustrations/white-rabbit.webp';
+    let releaseIllustration!: () => void;
+    const illustrationReady = new Promise<void>((resolve) => {
+      releaseIllustration = resolve;
+    });
+    await page.route(whiteRabbitRoute, async (route) => {
+      await illustrationReady;
+      await route.continue();
+    });
+    const whiteRabbit = paper.locator('img[src$="/illustrations/white-rabbit.webp"]');
+    try {
+      await enter(); // real reload, no fabricated progress
+      await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+      await expect.poll(anchor).toBe('ch01-p01-b04');
+      expect(await whiteRabbit.evaluate((image: HTMLImageElement) => image.complete)).toBe(false);
+    } finally {
+      releaseIllustration();
+    }
+    await expect
+      .poll(() => whiteRabbit.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect.poll(anchor).toBe('ch01-p01-b04');
+    expect(await savedBlock(classicKey)).toBe('ch01-p01-b04');
+    await page.unroute(whiteRabbitRoute);
+    await page
+      .locator('.story-reader-text-switch')
+      .getByRole('button', { name: 'Modern', exact: true })
+      .tap();
+    await expect(paper).toHaveAttribute('data-story-edition-id', 'story-house');
+    await expect.poll(anchor).toBe('the-long-fall');
+    expect(await savedBlock(classicKey)).toBe('ch01-p01-b04');
+    await page
+      .locator('.story-reader-text-switch')
+      .getByRole('button', { name: 'Classic', exact: true })
+      .tap();
+    await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+    for (const chapter of ['chapter-01-page-02', 'chapter-01-page-03', 'chapter-01-page-04']) {
+      await page.getByRole('button', { name: /Next page/ }).tap();
+      await expect(paper).toHaveAttribute('data-chapter-id', chapter);
+    }
+    // The original typographic star breaks are real dividers, not empty text.
+    await expect(paper.locator('.story-reader-block hr')).toHaveCount(3);
+    await page.getByRole('button', { name: 'Library' }).tap();
+    await expect(shelf).toBeVisible();
+    await page.getByRole('button', { name: 'Close Story House Library' }).tap();
+    await expect(page.locator('.story-reader-overlay')).toHaveCount(0);
+    expect((await snapshot(page)).activeScenes).toContain('TitleScene');
+  });
+
+  test('picture-book page progress survives immediate reload and remains separate from Adventure', async ({
+    page,
+  }) => {
+    await openTitle(page);
+    const disposable = createDefaultSave();
+    disposable.profile.name = 'Story House test reader';
+    await page.evaluate(
+      ({ storage, save }) => localStorage.setItem(storage, JSON.stringify(save)),
+      { storage: SAVE_KEY, save: disposable },
+    );
+    await openTitle(page);
+    const adventure = () =>
+      page.evaluate((key) => {
+        const raw = localStorage.getItem(key);
+        if (!raw) throw new Error('Missing disposable Adventure save');
+        const parsed = JSON.parse(raw);
+        delete parsed.storyReading;
+        delete parsed.lastSavedAt;
+        return parsed;
+      }, SAVE_KEY);
+    const before = await adventure();
+    await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+    await page.locator('.story-library-book[data-story-id="the-duck-bread-baker"]').first().tap();
+    const label = page.locator('.story-reader-title-wrap span');
+    await expect(label).toHaveText('Page 1 of 41');
+    await page.getByRole('button', { name: /Next page/ }).tap();
+    await expect(label).toHaveText('Page 2 of 41');
+    await openTitle(page);
+    await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+    await page.locator('.story-library-book[data-story-id="the-duck-bread-baker"]').first().tap();
+    await expect(label).toHaveText('Page 2 of 41');
+    await page.getByRole('button', { name: /Previous page/ }).tap();
+    await expect(label).toHaveText('Page 1 of 41');
+    await page.getByRole('button', { name: 'Library' }).tap();
+    await expect(
+      page.getByRole('heading', { name: 'Story House Library', exact: true }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Close Story House Library' }).tap();
+    await expect(page.locator('.story-reader-overlay')).toHaveCount(0);
+    expect((await snapshot(page)).activeScenes).toContain('TitleScene');
+    expect(await adventure()).toEqual(before);
   });
 });
