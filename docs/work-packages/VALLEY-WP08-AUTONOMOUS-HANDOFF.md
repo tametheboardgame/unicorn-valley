@@ -1,6 +1,11 @@
 ---
 id: VALLEY-WP08-HANDOFF
 title: Archived World execution handoff from 05562526
+status: complete
+autonomy: amber
+depends_on: []
+parallel_safe: false
+human_gate: Planning handoff only. See the active World package for acceptance and release.
 test_impact_stage: provisional
 test_impact_scope: Planning record only. The active WP08A package owns changes to interaction and traversal tests.
 ---
