@@ -157,6 +157,14 @@ function renderStoryIllustration(
   image.draggable = false;
   image.width = illustration.width;
   image.height = illustration.height;
+  // Reserve the full illustration box before lazy loading supplies intrinsic
+  // dimensions. A 2px placeholder above a restored bookmark would otherwise
+  // grow after the restore frames and move the visible reading line.
+  image.style.setProperty('--story-illustration-width', `${illustration.width}px`);
+  image.style.setProperty(
+    '--story-illustration-ratio',
+    `${illustration.width} / ${illustration.height}`,
+  );
   figure.append(image);
 
   if (illustration.caption) {

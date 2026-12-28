@@ -504,9 +504,32 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
     await page.getByRole('button', { name: 'Make text smaller' }).tap();
     await page.getByRole('button', { name: 'Reduce line spacing' }).tap();
     await expect.poll(anchor).toBe('ch01-p01-b04');
-    await enter(); // real reload, no fabricated progress
-    await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+    // Hold the illustration above the saved reading line during a real reload.
+    // Its eventual decode must not push the visible text to an earlier block.
+    const whiteRabbitRoute = '**/alices-adventures-in-wonderland/illustrations/white-rabbit.webp';
+    let releaseIllustration!: () => void;
+    const illustrationReady = new Promise<void>((resolve) => {
+      releaseIllustration = resolve;
+    });
+    await page.route(whiteRabbitRoute, async (route) => {
+      await illustrationReady;
+      await route.continue();
+    });
+    const whiteRabbit = paper.locator('img[src$="/illustrations/white-rabbit.webp"]');
+    try {
+      await enter(); // real reload, no fabricated progress
+      await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+      await expect.poll(anchor).toBe('ch01-p01-b04');
+      expect(await whiteRabbit.evaluate((image: HTMLImageElement) => image.complete)).toBe(false);
+    } finally {
+      releaseIllustration();
+    }
+    await expect
+      .poll(() => whiteRabbit.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
     await expect.poll(anchor).toBe('ch01-p01-b04');
+    expect(await savedBlock(classicKey)).toBe('ch01-p01-b04');
+    await page.unroute(whiteRabbitRoute);
     await page
       .locator('.story-reader-text-switch')
       .getByRole('button', { name: 'Modern', exact: true })

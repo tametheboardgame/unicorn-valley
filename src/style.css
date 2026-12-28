@@ -1338,9 +1338,11 @@ canvas {
 
 .story-reader-illustration img {
   display: block;
-  width: auto;
+  width: var(--story-illustration-width, auto);
   max-width: 100%;
   height: auto;
+  aspect-ratio: var(--story-illustration-ratio, auto);
+  object-fit: contain;
   border: 1px solid #d5c6b2;
   border-radius: 18px;
   background: #f8f2e7;
