@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Complete final local shelf/read verification; after WP07C exact release checkpoint, claim Story House stream from current main, submit generated-asset manifests on one feature branch using existing WIF workflow, compare actual materialised assets, generate canonical title and aggregate catalogue, qualify hosted preview. No main or production changes.",
+  "nextAction": "Benjamin Bunny actual WIF + hosted preview still pending WP07C ownership release. Preserve the separate mobile shelf readability correction before grouped review. While waiting, only independent source verification/preparation for next books; no aggregate catalogue writes.",
   "titles": [
     {
       "order": 1,
@@ -91,6 +91,14 @@
           "type": "deterministic_title_builder",
           "path": "docs/story-house/batch-01/tooling/prepare_title.py",
           "finding": "Fails closed with missing or unmatched review/data; generates only existing WIF manifests and a local candidate bundle from verified WebP files. No push, catalogue or merge operations. Tested missing-scene refusal; complete 7 manifest output; local same Pillow transform 7 valid WebPs under 2MB each; canonical catalogue 18 entries, build passed. First pass actual both entrances 2 editions / 14 visits / 13 decoded placements per route, all completion records, no story or JS errors; byline shortened for phone shelf, final repeat underway. WIF and hosted preview unrun."
+        },
+        {
+          "type": "local_preview_final",
+          "finding": "After concise byline/80-char blurb correction, canonical 18-book catalogue build and exact local route replay succeeded: 14 visits, 13 actual decoded placements, both completion records per entrance, reload and interior return, no story fetch or JS errors."
+        },
+        {
+          "type": "shared_shelf_readability_finding",
+          "finding": "Actual phone shelf probe found pre-existing card content overlap in 17/18 cards at 390x844 (16 existing + Benjamin): up to 57.55 px text overlap. Local isolated CSS content-height patch /tmp/story-shelf-fix.patch SHA256 13c87fc3e83da16d81dd8a82c054f8127ca2def3dc7b47f1ba28b59f602c51b3 removes overlap across four portrait widths (320,390,700,800) and exact repeating regression 2/2 pass. Separate bounded reader follow-up after #452 or if current exact CI necessitates a further head. No shared runtime file changed on batch draft. No fake title shortening to hide layout bug."
         }
       ]
     },
@@ -115,7 +123,13 @@
       ],
       "stage": "queued",
       "rightsStatus": "candidate_requires_verification",
-      "evidence": []
+      "evidence": [
+        {
+          "type": "catalogue_candidate_verified",
+          "url": "https://www.gutenberg.org/ebooks/49001",
+          "finding": "Katharine Pyle 1863–1938, Mother's Nursery Tales contains Goldilocks and the Three Bears; US public domain metadata. Confirm 1918 scan exact text, no later variants."
+        }
+      ]
     },
     {
       "order": 3,
@@ -138,7 +152,13 @@
       ],
       "stage": "queued",
       "rightsStatus": "candidate_requires_verification",
-      "evidence": []
+      "evidence": [
+        {
+          "type": "catalogue_candidate_verified",
+          "url": "https://www.gutenberg.org/ebooks/11757",
+          "finding": "Margery Williams Bianco 1881–1944, US public domain text. Obtain 1922 original and compare; PG auto summary dates 1921 and isn't edition proof."
+        }
+      ]
     },
     {
       "order": 4,
@@ -161,7 +181,13 @@
       ],
       "stage": "queued",
       "rightsStatus": "candidate_requires_verification",
-      "evidence": []
+      "evidence": [
+        {
+          "type": "transcription_candidate_verified",
+          "url": "https://en.wikisource.org/wiki/Grimm%27s_Household_Tales%2C_Volume_1/Little_Red-Cap",
+          "finding": "1884 Hunt version candidate includes second wolf and distinct ending; verify source edition and avoid copying modern retellings."
+        }
+      ]
     },
     {
       "order": 5,
