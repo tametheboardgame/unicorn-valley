@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Verify Benjamin Bunny exact historical text, then modern manuscript and visual anchors; hold shared integration until WP07C release checkpoint.",
+  "nextAction": "Complete source comparison and modern manuscript, independently review staged visual anchor, then generate remaining scene art and materialise after WP07C checkpoint.",
   "titles": [
     {
       "order": 1,
@@ -43,6 +43,18 @@
           "type": "transcription_candidate",
           "url": "https://www.gutenberg.org/ebooks/14407",
           "finding": "PG #14407, US public domain, updated 2024-10-28. Verify text completeness and strip non-story material; no modern edition art."
+        },
+        {
+          "type": "visual_anchor_staged",
+          "scene": "Benjamin whispers to Peter beside the fir-root burrow",
+          "sourceName": "sh2-b01-benjamin-bunny-01-whisper-v01.png",
+          "driveFileId": "18oUVJi6Kdlcpgz2Ho2z1Gfzz_X9Ktc5j",
+          "sha256": "bea72b8bad9f59ae8937b4cbc8c99a6f92d61cce4e6d398d43651053dc56e1c0",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "review": "Actual image inspected against accepted Peter Rabbit 02 artwork; both warm natural rabbit faces and fur consistent, Peter barefoot red handkerchief, Benjamin distinct olive coat, wood clogs, clean anatomy, cover-safe central composition. Independent visual pass and final block mapping still pending."
         }
       ]
     },
