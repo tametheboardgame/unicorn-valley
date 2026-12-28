@@ -8,5 +8,5 @@
   "prNumber": null,
   "baseMainSha": null,
   "updatedOn": "2026-12-28",
-  "note": "WP07B portfolio shipped; #447 post-release test-only main CI 52239196617 and production smoke 52239196727 green. David approved the bounded #448 held-crystal artwork and #449 catalogue spacing/Cup-gated Racing follow-ups and expressly authorised combined release on 28 December at 10:23 GMT. Both source previews verified; final combined exact-head qualification and smoke required before merge. No other stream changes. Next integrated package WP07C Story House; native tablet WP18H remains separate."
+  "note": "WP07B and follow-up #450 complete, merged at 125307e5872c1e9ee70083d2d7461b5631477048; candidate CI 52278368115, immutable smoke 52278368105, production smoke 52285715343 and final main CI 52285715525 all passed. Both production hosts live. David authorised WP07C at 12:08 GMT; native WP18H separate."
 }
