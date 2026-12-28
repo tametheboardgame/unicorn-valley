@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "little-red-riding-hood",
+  "title": "Little Red Riding Hood",
+  "author": "Brothers Grimm",
+  "modernByline": "Brothers Grimm, retold by Quill",
+  "description": "Little Red-Cap learns to trust her instincts and keep to the path when two cunning wolves test her courage.",
+  "catalogueBlurb": "Red-Cap learns to spot a wolf's tricks and look after her grandmother.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Adventure",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "woodland",
+    "courage",
+    "family",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "grandmothers-gift",
+        "title": "A Basket for Grandmother",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "a-strange-grandmother",
+        "title": "What Big Ears!",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "woodman-rescue",
+        "title": "Help at the Cottage",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "another-wolf",
+        "title": "A Second Clever Trick",
+        "path": "chapters/04.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-red-cap",
+      "chapterId": "grandmothers-gift",
+      "blockId": "the-red-cap",
+      "classicChapterId": "page-01",
+      "classicBlockId": "p01-b02",
+      "alt": "Little Red-Cap takes a basket of treats from her mother.",
+      "preferredCover": true
+    },
+    {
+      "scene": "02-wood-path",
+      "chapterId": "grandmothers-gift",
+      "blockId": "the-wolf-and-flowers",
+      "classicChapterId": "page-02",
+      "classicBlockId": "p02-b10",
+      "alt": "A grey wolf points out flowers beside the woodland path while Red-Cap listens."
+    },
+    {
+      "scene": "03-big-ears",
+      "chapterId": "a-strange-grandmother",
+      "blockId": "what-big-ears",
+      "classicChapterId": "page-03",
+      "classicBlockId": "p03-b07",
+      "alt": "Red-Cap looks at the wolf wearing Grandmother's nightcap in bed."
+    },
+    {
+      "scene": "04-rescue",
+      "chapterId": "woodman-rescue",
+      "blockId": "the-rescue",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Red-Cap hugs Grandmother after a kindly woodman arrives to help.",
+      "classicNote": "Modern-only artwork because the original has a materially different violent outcome."
+    },
+    {
+      "scene": "05-second-wolf",
+      "chapterId": "another-wolf",
+      "blockId": "a-second-wolf",
+      "classicChapterId": "page-04",
+      "classicBlockId": "p04-b03",
+      "alt": "Red-Cap walks on the path while a different dark-grey wolf tries to distract her."
+    },
+    {
+      "scene": "06-home-safe",
+      "chapterId": "another-wolf",
+      "blockId": "the-trough-and-home",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A soaked wolf scrambles out of a shallow stone trough as Red-Cap and her grandmother watch safely from inside.",
+      "classicNote": "Modern-only artwork because the original has a materially different violent outcome."
+    }
+  ],
+  "note": "Authoring handoff only. Reader art pending generation/review; no live catalogue, stream or release changes."
+}

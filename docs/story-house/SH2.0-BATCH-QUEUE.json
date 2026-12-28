@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Benjamin WIF assets ready; hidden batch branch awaits checkpoint/hosted verification. Independent draft writing underway for all nine other approved titles, source records for Goldilocks, Velveteen, Red-Cap complete. Use single integration owner, no main merge.",
+  "nextAction": "Five new manuscripts reviewed and durable, first Benjamin WIF assets ready. Goldilocks, Moonflower and Rainbow Meadow independent art production underway; root anchors for Red-Cap and Velveteen pending. Other three long classics + Emperor/Snow source/modern drafts still in progress. One hidden preview branch, no shared catalogue writes before checkpoint.",
   "titles": [
     {
       "order": 1,
@@ -173,7 +173,7 @@
         4,
         5
       ],
-      "stage": "source_verified",
+      "stage": "manuscript_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -185,6 +185,11 @@
           "type": "source_record",
           "path": "docs/story-house/batch-01/goldilocks-and-the-three-bears/SOURCE-RECORD.md",
           "finding": "Pyle 1918 #49001, original LoC scan pp207–213, full 1207 words, 100% normalized text after visually confirmed OCR error; modern-only 5 picture pages."
+        },
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/goldilocks-and-the-three-bears/TITLE-DRAFT.json",
+          "finding": "5 modern chapters/pages, 5 scene anchors. Modern-only Pyle variant; one marker and one image per page. Gentle apology and repair ending distinguish original modern retelling. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
         }
       ]
     },
@@ -207,7 +212,7 @@
         6,
         9
       ],
-      "stage": "source_verified",
+      "stage": "manuscript_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -219,6 +224,11 @@
           "type": "source_record",
           "path": "docs/story-house/batch-01/the-velveteen-rabbit/SOURCE-RECORD.md",
           "finding": "1922 Heinemann NYPL and WS scan; source-corrected narrative SHA 6a7e7e49600d016629230c2101e1b75ef0129651fd419ce59f25543e309397f1. Classic requires final formatting collation."
+        },
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-velveteen-rabbit/TITLE-DRAFT.json",
+          "finding": "5 modern chapters/pages, 8 scene anchors. Modern 5 chapters, source-faithful toy-to-living-rabbit arc, age-aware illness. Exact Classic held until final scan typography collation; do not claim incomplete Classic. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
         }
       ]
     },
@@ -241,7 +251,7 @@
         4,
         6
       ],
-      "stage": "source_verified",
+      "stage": "manuscript_ready",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -253,6 +263,11 @@
           "type": "source_record",
           "path": "docs/story-house/batch-01/little-red-riding-hood/SOURCE-RECORD.md",
           "finding": "Margaret Hunt 1884 scan pp110–114, full 1376 words, 33 segments, both wolf episodes included; classic must retain second wolf."
+        },
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/little-red-riding-hood/TITLE-DRAFT.json",
+          "finding": "4 modern chapters/pages, 6 scene anchors. Original modern adaptation retains both wolf episodes with safe pantry and nonfatal shallow trough; complete attributed Hunt Classic 4 pages/33 segments, four compatible modern illustrations only. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
         }
       ]
     },
@@ -367,9 +382,15 @@
         10,
         15
       ],
-      "stage": "queued",
-      "rightsStatus": "original_canon_requires_verification",
-      "evidence": []
+      "stage": "manuscript_ready",
+      "rightsStatus": "original_canon_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-missing-moonflower/TITLE-DRAFT.json",
+          "finding": "5 modern chapters/pages, 12 scene anchors. Quill original book 2, revised care/ordinary light and patience; no quest seeds, Willow changes, new flags or mechanics. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        }
+      ]
     },
     {
       "order": 10,
@@ -390,9 +411,15 @@
         10,
         15
       ],
-      "stage": "queued",
-      "rightsStatus": "original_canon_requires_verification",
-      "evidence": []
+      "stage": "manuscript_ready",
+      "rightsStatus": "original_canon_verified",
+      "evidence": [
+        {
+          "type": "manuscript_and_scene_plan_ready",
+          "path": "docs/story-house/batch-01/the-rainbow-meadow-mystery/TITLE-DRAFT.json",
+          "finding": "5 modern chapters/pages, 13 scene anchors. Quill original book 3, wind bell and reflection independent, picnic; public outdoor view only, no changed quest, unlock, interior or reward. Root read contemporary modern draft and checked rights/canon distinctions. Actual art pending."
+        }
+      ]
     }
   ],
   "approval": {

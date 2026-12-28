@@ -1,0 +1,30 @@
+{
+  "title": "Little Red-Cap",
+  "editionId": "full-classic",
+  "label": "Full Classic",
+  "readingMode": "paged-prose",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "Little Red-Cap",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Little Red-Cap (continued)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Little Red-Cap (continued)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Little Red-Cap (continued)",
+      "path": "editions/full-classic/pages/page-04.md"
+    }
+  ],
+  "sourceRecord": "SOURCE-RECORD.md",
+  "note": "Exact unabridged attributed Wikisource 1884 Hunt narrative; both wolf episodes. No typographic equivalence claim."
+}
