@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 2,
+  "id": "the-snow-queen",
+  "title": "The Snow Queen",
+  "description": "When a magic mirror steals her friend Kay’s kindness, Gerda travels through enchanted gardens, forests and snowy kingdoms to bring him home.",
+  "catalogueBlurb": "Gerda journeys through enchanted lands to warm her friend’s frozen heart.",
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "friendship",
+    "courage",
+    "winter",
+    "fairy-tale",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Andersen’s public-domain 1844 tale in H. L. Brækstad’s 1900 translation",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Snow_Queen",
+          "notes": "Original child-friendly wording. UK/US historical underlying source rights established in source register."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Scene-specific artwork pending independent visual review; no historic or contemporary publisher art copied."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1844,
+        "curatorNotes": "Seven newly authored story chapters preserve the source sequence and the friendship, courage and kindness themes. Historical violent details and distressing flower stories abridged; grandmother’s prayers retained in gentle form. Modern is the child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "the-magic-mirror",
+          "title": "The Magic Mirror",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "kay-and-gerda",
+          "title": "Two Little Windows",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-enchanted-garden",
+          "title": "The Garden That Forgot the Seasons",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "prince-and-princess",
+          "title": "A Crow at the Palace",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-little-robber-girl",
+          "title": "A Friend in the Forest",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "lapland-and-finland",
+          "title": "Farther North",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "the-snow-queens-palace",
+          "title": "A Heart Thaws",
+          "path": "chapters/07.md"
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, Fairy Tales and Stories, H. L. Brækstad translation, New York: The Century Co., 1900, pp. 145–174, all seven stories",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Snow_Queen",
+          "notes": "Complete attributed historical English narrative and original hymns; no deliberate abridgment. Source transcription page qualities 3–4, obvious OCR errors checked against the historical scan, with correction log. Transcribed prose reflowed; original historical language retained. UK/US rights established."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New matching Story House illustrations reused from modern edition",
+          "notes": "Illustrations are nonliteral gentle representations of story scenes, not graphic depictions of the historical text. Pending independent art review."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1844,
+        "curatorNotes": "Complete seven stories in historical English. Contains Christian theology, Devil, prayers and hymns, historical cultural terminology, death (including child-directed threats), cruel treatment of animals, threats with knives, funeral and other intense imagery. Modern retelling is the child-friendly default; consider adult accompaniment."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The First Story: Which Treats of the Mirror and the Broken Pieces",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Second Story: A Little Boy and a Little Girl",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Story 2 continued (2)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Story 2 continued (3)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Story 2 continued (4)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Story 2 continued (5)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Story 2 continued (6)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Third Story: The Witch’s Flower Garden",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Story 3 continued (2)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Story 3 continued (3)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Story 3 continued (4)",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "Story 3 continued (5)",
+          "path": "editions/full-classic/pages/page-12.md"
+        },
+        {
+          "id": "page-13",
+          "title": "Story 3 continued (6)",
+          "path": "editions/full-classic/pages/page-13.md"
+        },
+        {
+          "id": "page-14",
+          "title": "Story 3 continued (7)",
+          "path": "editions/full-classic/pages/page-14.md"
+        },
+        {
+          "id": "page-15",
+          "title": "Story 3 continued (8)",
+          "path": "editions/full-classic/pages/page-15.md"
+        },
+        {
+          "id": "page-16",
+          "title": "The Fourth Story: The Prince and Princess",
+          "path": "editions/full-classic/pages/page-16.md"
+        },
+        {
+          "id": "page-17",
+          "title": "Story 4 continued (2)",
+          "path": "editions/full-classic/pages/page-17.md"
+        },
+        {
+          "id": "page-18",
+          "title": "Story 4 continued (3)",
+          "path": "editions/full-classic/pages/page-18.md"
+        },
+        {
+          "id": "page-19",
+          "title": "Story 4 continued (4)",
+          "path": "editions/full-classic/pages/page-19.md"
+        },
+        {
+          "id": "page-20",
+          "title": "Story 4 continued (5)",
+          "path": "editions/full-classic/pages/page-20.md"
+        },
+        {
+          "id": "page-21",
+          "title": "Story 4 continued (6)",
+          "path": "editions/full-classic/pages/page-21.md"
+        },
+        {
+          "id": "page-22",
+          "title": "Story 4 continued (7)",
+          "path": "editions/full-classic/pages/page-22.md"
+        },
+        {
+          "id": "page-23",
+          "title": "The Fifth Story: The Little Robber Girl",
+          "path": "editions/full-classic/pages/page-23.md"
+        },
+        {
+          "id": "page-24",
+          "title": "Story 5 continued (2)",
+          "path": "editions/full-classic/pages/page-24.md"
+        },
+        {
+          "id": "page-25",
+          "title": "Story 5 continued (3)",
+          "path": "editions/full-classic/pages/page-25.md"
+        },
+        {
+          "id": "page-26",
+          "title": "Story 5 continued (4)",
+          "path": "editions/full-classic/pages/page-26.md"
+        },
+        {
+          "id": "page-27",
+          "title": "Story 5 continued (5)",
+          "path": "editions/full-classic/pages/page-27.md"
+        },
+        {
+          "id": "page-28",
+          "title": "The Sixth Story: The Lapwoman and the Finwoman",
+          "path": "editions/full-classic/pages/page-28.md"
+        },
+        {
+          "id": "page-29",
+          "title": "Story 6 continued (2)",
+          "path": "editions/full-classic/pages/page-29.md"
+        },
+        {
+          "id": "page-30",
+          "title": "Story 6 continued (3)",
+          "path": "editions/full-classic/pages/page-30.md"
+        },
+        {
+          "id": "page-31",
+          "title": "Story 6 continued (4)",
+          "path": "editions/full-classic/pages/page-31.md"
+        },
+        {
+          "id": "page-32",
+          "title": "The Seventh Story: What Had Happened in the Snow Queen’s Castle and What Happened Later On",
+          "path": "editions/full-classic/pages/page-32.md"
+        },
+        {
+          "id": "page-33",
+          "title": "Story 7 continued (2)",
+          "path": "editions/full-classic/pages/page-33.md"
+        },
+        {
+          "id": "page-34",
+          "title": "Story 7 continued (3)",
+          "path": "editions/full-classic/pages/page-34.md"
+        },
+        {
+          "id": "page-35",
+          "title": "Story 7 continued (4)",
+          "path": "editions/full-classic/pages/page-35.md"
+        },
+        {
+          "id": "page-36",
+          "title": "Story 7 continued (5)",
+          "path": "editions/full-classic/pages/page-36.md"
+        }
+      ]
+    }
+  ]
+}
