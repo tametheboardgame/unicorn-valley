@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B01",
-  "status": "proposed",
+  "status": "active_preparation",
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Await approval of batch production defaults; then claim current-main Story House stream after WP07C",
+  "nextAction": "Verify Benjamin Bunny exact historical text, then modern manuscript and visual anchors; hold shared integration until WP07C release checkpoint.",
   "titles": [
     {
       "order": 1,
@@ -26,9 +26,25 @@
         5,
         7
       ],
-      "stage": "queued",
+      "stage": "source_check_started",
       "rightsStatus": "candidate_requires_verification",
-      "evidence": []
+      "evidence": [
+        {
+          "type": "edition_metadata",
+          "url": "https://www.themorgan.org/printed-books/179170",
+          "finding": "Frederick Warne & Co., 1904; Beatrix Potter, 1866–1943."
+        },
+        {
+          "type": "historic_scan",
+          "url": "https://www.loc.gov/item/04026876/",
+          "finding": "1904 publication, author/illustrator Potter; compare transcription against scan before full Classic import."
+        },
+        {
+          "type": "transcription_candidate",
+          "url": "https://www.gutenberg.org/ebooks/14407",
+          "finding": "PG #14407, US public domain, updated 2024-10-28. Verify text completeness and strip non-story material; no modern edition art."
+        }
+      ]
     },
     {
       "order": 2,
@@ -237,5 +253,9 @@
       "rightsStatus": "original_canon_requires_verification",
       "evidence": []
     }
-  ]
+  ],
+  "approval": {
+    "date": "2026-12-28T13:50:43Z",
+    "scope": "Batch SH2-B01; automated draft manuscript and actual illustration production; final grouped review; no new paid services"
+  }
 }
