@@ -24,24 +24,11 @@
     }
   ],
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "garden",
-    "friendship",
-    "nature",
-    "family",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "garden", "friendship", "nature", "family", "illustrated"],
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Adventure",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Independent Reader"
-    ],
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
     "length": "Longer Read"
   },
   "publication": {

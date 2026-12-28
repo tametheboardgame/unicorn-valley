@@ -7,10 +7,7 @@
       "sourceName": "sh2-b01-rainbow-meadow-mystery-11-what-the-meadow-was-saying-v1.png",
       "localSourcePath": "art/11-what-the-meadow-was-saying-v1.png",
       "sha256": "bc82770f07b899a939651dbb401710769e695d4f53c9edd491e8a6e5f13409fc",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3183303,
       "revision": 1,
       "review": "pass",
@@ -23,10 +20,7 @@
       "sourceName": "sh2-b01-rainbow-meadow-mystery-12-meadow-picnic-v1.png",
       "localSourcePath": "art/12-meadow-picnic-v1.png",
       "sha256": "b11fe012bfddf5a2b2402161d6c10fbe862444cfed3808fea82f19aecac84ec8",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3153691,
       "revision": 1,
       "review": "pass",
@@ -39,10 +33,7 @@
       "sourceName": "sh2-b01-rainbow-meadow-mystery-13-one-last-note-v2.png",
       "localSourcePath": "art/13-one-last-note-v2.png",
       "sha256": "26c62f14de653caf0b38de638739d25218d1667e775ec2a09408102d93eb65e2",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 2982613,
       "revision": 2,
       "review": "producer_pass_pending_independent",

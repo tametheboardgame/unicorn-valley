@@ -9,25 +9,12 @@
   "catalogueBlurb": "A river, four friends and one very impulsive Toad.",
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Adventure",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Independent Reader"
-    ],
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
     "length": "Longer Read"
   },
   "series": null,
-  "tags": [
-    "friendship",
-    "animals",
-    "river",
-    "home",
-    "adventure",
-    "kindness"
-  ],
+  "tags": ["friendship", "animals", "river", "home", "adventure", "kindness"],
   "modern": {
     "id": "story-house",
     "label": "Story House Edition",

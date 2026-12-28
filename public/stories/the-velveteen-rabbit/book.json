@@ -24,23 +24,11 @@
     }
   ],
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "rabbits",
-    "friendship",
-    "magic",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "rabbits", "friendship", "magic", "illustrated"],
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Fantasy",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Independent Reader"
-    ],
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
     "length": "Quick Read"
   },
   "publication": {

@@ -24,24 +24,11 @@
     }
   ],
   "series": null,
-  "tags": [
-    "friendship",
-    "animals",
-    "river",
-    "home",
-    "adventure",
-    "kindness"
-  ],
+  "tags": ["friendship", "animals", "river", "home", "adventure", "kindness"],
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Adventure",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Independent Reader"
-    ],
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
     "length": "Longer Read"
   },
   "publication": {

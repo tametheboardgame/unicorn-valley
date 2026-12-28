@@ -24,25 +24,11 @@
     }
   ],
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "friendship",
-    "courage",
-    "winter",
-    "fairy-tale",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "friendship", "courage", "winter", "fairy-tale", "illustrated"],
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Fantasy",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Early Reader",
-      "Independent Reader"
-    ],
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
     "length": "Longer Read"
   },
   "publication": {

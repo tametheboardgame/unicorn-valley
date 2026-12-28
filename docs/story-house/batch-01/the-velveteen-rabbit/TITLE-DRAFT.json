@@ -9,24 +9,12 @@
   "catalogueBlurb": "A well-loved toy rabbit discovers what it means to be real.",
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Fantasy",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Independent Reader"
-    ],
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
     "length": "Quick Read"
   },
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "rabbits",
-    "friendship",
-    "magic",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "rabbits", "friendship", "magic", "illustrated"],
   "modern": {
     "id": "story-house",
     "label": "Story House Edition",

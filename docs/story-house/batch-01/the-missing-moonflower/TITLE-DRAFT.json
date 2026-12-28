@@ -9,14 +9,8 @@
   "catalogueBlurb": "Rowan and Quill wonder why one little moonflower will not open.",
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Fantasy",
-      "Adventure"
-    ],
-    "audiences": [
-      "Independent Reader",
-      "Read Together"
-    ],
+    "genres": ["Fantasy", "Adventure"],
+    "audiences": ["Independent Reader", "Read Together"],
     "length": "Longer Read"
   },
   "series": {
@@ -24,13 +18,7 @@
     "title": "Quill's Valley Tales",
     "order": 2
   },
-  "tags": [
-    "valley-tale",
-    "moonflowers",
-    "glade",
-    "friendship",
-    "curiosity"
-  ],
+  "tags": ["valley-tale", "moonflowers", "glade", "friendship", "curiosity"],
   "modern": {
     "id": "story-house",
     "label": "Story House Edition",

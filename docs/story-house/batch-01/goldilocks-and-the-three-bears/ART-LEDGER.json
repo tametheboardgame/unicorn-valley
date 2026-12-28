@@ -7,10 +7,7 @@
       "sourceName": "sh2-b01-goldilocks-01-cottage-v02.png",
       "localSourcePath": "art/goldilocks-01-cottage-v02.png",
       "sha256": "fe56c970cf90b6528c63f71b14bfc29e6deae18084b650860161fb28026ce394",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "review": "pass",
       "reviewEvidence": "Independent actual review PASS: Exact blonde blue pinafore flower basket knocking closed weathered blue door, cottage coherent.",
@@ -22,10 +19,7 @@
       "sourceName": "sh2-b01-goldilocks-02-chairs-v02.png",
       "localSourcePath": "art/goldilocks-02-chairs-v02.png",
       "sha256": "ebc0b95cc9f386c52b638f53752b072c4f9d5938f6cf7083f9655ea3bcbb17cb",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "review": "pass",
       "reviewEvidence": "Independent actual review PASS: Three distinct chairs and baby seat missing/loose plank visible, child's pose safe.",
@@ -37,10 +31,7 @@
       "sourceName": "sh2-b01-goldilocks-03-porridge-v02.png",
       "localSourcePath": "art/goldilocks-03-porridge-v02.png",
       "sha256": "d9531b48e461ee7e1adc2b3eae5b5c6e1b0123c5ffb31e4d9f29a911650eea03",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "review": "pass",
       "reviewEvidence": "Independent actual review PASS: Exactly three bowls largest copper/medium cream/small blue; exactly three spoons (two wooden and one silver in girl's hand), steam graded down.",
@@ -52,10 +43,7 @@
       "sourceName": "sh2-b01-goldilocks-04-beds-v02.png",
       "localSourcePath": "art/goldilocks-04-beds-v02.png",
       "sha256": "f7947c0c83c9a6a3317b4418c87b18fade265f8f9551021bc4fc72dccda08274",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "review": "pass",
       "reviewEvidence": "Independent actual review PASS: Three progressively smaller beds, blue/red/yellow; fully clothed child sleeping peacefully in smallest, basket by bed.",
@@ -67,10 +55,7 @@
       "sourceName": "sh2-b01-goldilocks-05-reunion-v03.png",
       "localSourcePath": "art/goldilocks-05-reunion-v03.png",
       "sha256": "67cb5468ca85cb2da3c608507a27de1b3725af312569955b5b8a66a9d2c5f625",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 3,
       "review": "pass",
       "reviewEvidence": "Independent actual review PASS: Three bears distinct scaling/fur/clothing, standing girl offering flowers to Baby, matching room, centre 3:4 crop retains four faces and exchange.",

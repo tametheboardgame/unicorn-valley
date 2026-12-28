@@ -9325,11 +9325,7 @@
       "number": 3,
       "title": "CHAPTER III. ACROSS THE MOOR",
       "sourceParagraphCount": 34,
-      "pageIds": [
-        "chapter-03-page-01",
-        "chapter-03-page-02",
-        "chapter-03-page-03"
-      ]
+      "pageIds": ["chapter-03-page-01", "chapter-03-page-02", "chapter-03-page-03"]
     },
     {
       "number": 4,
@@ -9564,11 +9560,7 @@
       "number": 22,
       "title": "CHAPTER XXII. WHEN THE SUN WENT DOWN",
       "sourceParagraphCount": 64,
-      "pageIds": [
-        "chapter-22-page-01",
-        "chapter-22-page-02",
-        "chapter-22-page-03"
-      ]
+      "pageIds": ["chapter-22-page-01", "chapter-22-page-02", "chapter-22-page-03"]
     },
     {
       "number": 23,

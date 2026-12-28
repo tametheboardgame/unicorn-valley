@@ -39,15 +39,8 @@
   ],
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Mystery",
-      "Fantasy",
-      "Adventure"
-    ],
-    "audiences": [
-      "Read Together",
-      "Independent Reader"
-    ],
+    "genres": ["Mystery", "Fantasy", "Adventure"],
+    "audiences": ["Read Together", "Independent Reader"],
     "length": "Longer Read"
   },
   "publication": {

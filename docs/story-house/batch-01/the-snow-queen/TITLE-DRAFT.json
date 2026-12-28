@@ -9,26 +9,12 @@
   "catalogueBlurb": "Gerda journeys through enchanted lands to warm her friend’s frozen heart.",
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Fantasy",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Early Reader",
-      "Independent Reader"
-    ],
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
     "length": "Longer Read"
   },
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "friendship",
-    "courage",
-    "winter",
-    "fairy-tale",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "friendship", "courage", "winter", "fairy-tale", "illustrated"],
   "modern": {
     "id": "story-house",
     "label": "Story House Edition",

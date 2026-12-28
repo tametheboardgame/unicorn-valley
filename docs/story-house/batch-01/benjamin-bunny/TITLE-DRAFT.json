@@ -9,26 +9,12 @@
   "catalogueBlurb": "Peter and Benjamin return to Mr McGregor’s garden to find Peter’s clothes.",
   "discovery": {
     "format": "Picture Book",
-    "genres": [
-      "Adventure",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Early Reader",
-      "Independent Reader"
-    ],
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
     "length": "Quick Read"
   },
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "rabbit",
-    "garden",
-    "friendship",
-    "adventure",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "rabbit", "garden", "friendship", "adventure", "illustrated"],
   "modern": {
     "id": "story-house",
     "label": "Story House Edition",

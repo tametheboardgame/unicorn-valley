@@ -7,10 +7,7 @@
       "sourceName": "sh2-b01-wind-willows-01-mole-emerges-v01.png",
       "localSourcePath": "art/wind-willows-01-mole-emerges-v01.png",
       "sha256": "c5f3e115649aa6b13af6e468d70b8f3516e982b1f26ab9e61bd6ebf36703ef2d",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3541281,
       "revision": 1,
       "review": "pass",
@@ -23,10 +20,7 @@
       "sourceName": "sh2-b01-wind-willows-02-river-boat-v01.png",
       "localSourcePath": "art/wind-willows-02-river-boat-v01.png",
       "sha256": "3e5ef13dcdd8788c7e7134bc836a280ba508597025d266436ae20a5307328159",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3536537,
       "revision": 1,
       "review": "pass",
@@ -39,10 +33,7 @@
       "sourceName": "sh2-b01-wind-willows-03-caravan-v01.png",
       "localSourcePath": "art/wind-willows-03-caravan-v01.png",
       "sha256": "f254e5980873f80d028cff688f2f8875ec37c60e786e2288ab58dc013c7309c9",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3666858,
       "revision": 1,
       "review": "pass",
@@ -55,10 +46,7 @@
       "sourceName": "sh2-b01-wind-willows-04-toads-car-v01.png",
       "localSourcePath": "art/wind-willows-04-toads-car-v01.png",
       "sha256": "add8dc59ed4af7eb2195d7b79876569e5677d5d52118d16de84e31205e5eb76a",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3818962,
       "revision": 1,
       "review": "pass",
@@ -71,10 +59,7 @@
       "sourceName": "sh2-b01-wind-willows-05-wild-wood-v01.png",
       "localSourcePath": "art/wind-willows-05-wild-wood-v01.png",
       "sha256": "3232f2aaacfff3b1a50f860d8b83e596c5229506d95e256342b88ae600ad8543",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3412481,
       "revision": 1,
       "review": "pass",
@@ -87,10 +72,7 @@
       "sourceName": "sh2-b01-wind-willows-06-wild-wood-snow-v01.png",
       "localSourcePath": "art/wind-willows-06-wild-wood-snow-v01.png",
       "sha256": "05d80a64c066e4f9f698975f941982ff3862ac26a87acd593f0b497655aea22f",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3668132,
       "revision": 1,
       "review": "pass",
@@ -103,10 +85,7 @@
       "sourceName": "sh2-b01-wind-willows-07-badger-fireplace-v01.png",
       "localSourcePath": "art/wind-willows-07-badger-fireplace-v01.png",
       "sha256": "14a60dbb6790f940d6fb80fb942404caddfd3a25eb3fb12148f47f1c4659ff3a",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3537882,
       "revision": 1,
       "review": "pass",
@@ -119,10 +98,7 @@
       "sourceName": "sh2-b01-wind-willows-08-badgers-tunnels-v01.png",
       "localSourcePath": "art/wind-willows-08-badgers-tunnels-v01.png",
       "sha256": "b3540ab4207e1333a8b89a6314f8990ae4c6a14eada6b30821ae7bcfcd5986ee",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3533140,
       "revision": 1,
       "review": "pass",
@@ -135,10 +111,7 @@
       "sourceName": "sh2-b01-wind-willows-09-moles-old-home-v01.png",
       "localSourcePath": "art/wind-willows-09-moles-old-home-v01.png",
       "sha256": "350db071c83abdbd1d185b90161319f60986637376f6ade046ff333a933f0790",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3884775,
       "revision": 1,
       "review": "pass",
@@ -151,10 +124,7 @@
       "sourceName": "sh2-b01-wind-willows-10-field-mice-supper-v01.png",
       "localSourcePath": "art/wind-willows-10-field-mice-supper-v01.png",
       "sha256": "93c5f86ee54867b93b515e32ad08d284050658759ffb8059f58ec002c743a77b",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3755390,
       "revision": 1,
       "review": "pass",
@@ -167,10 +137,7 @@
       "sourceName": "sh2-b01-wind-willows-11-friends-intervene-v01.png",
       "localSourcePath": "art/wind-willows-11-friends-intervene-v01.png",
       "sha256": "975cb7a694a44b7e916df88821b8933ddd073dd04f03c06602983c65fbedeb57",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3760249,
       "revision": 1,
       "review": "pass",
@@ -183,10 +150,7 @@
       "sourceName": "sh2-b01-wind-willows-12-toad-in-trouble-v01.png",
       "localSourcePath": "art/wind-willows-12-toad-in-trouble-v01.png",
       "sha256": "2d97b022b33c812c5ab2b5227549bcf34db887f5ba2320e884567a06f80da518",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3271936,
       "revision": 1,
       "review": "pass",
@@ -199,10 +163,7 @@
       "sourceName": "sh2-b01-wind-willows-13-search-portly-v01.png",
       "localSourcePath": "art/wind-willows-13-search-portly-v01.png",
       "sha256": "41f1b4b1628129237b3a80b25cccf8c289c5881d197ca9d3a69212ab220c5e48",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3524890,
       "revision": 1,
       "review": "pass",
@@ -215,10 +176,7 @@
       "sourceName": "sh2-b01-wind-willows-14-piper-island-v01.png",
       "localSourcePath": "art/wind-willows-14-piper-island-v01.png",
       "sha256": "88df9e9b42fd506d8426866c83beff10a343fb4117fae8193234af819e655372",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3624828,
       "revision": 1,
       "review": "pass",
@@ -231,10 +189,7 @@
       "sourceName": "sh2-b01-wind-willows-15-gaolers-daughter-v01.png",
       "localSourcePath": "art/wind-willows-15-gaolers-daughter-v01.png",
       "sha256": "d03d1f4adafd53623f789add6c936cd4f3cc878b7a15b7d5f86cb4dfd6abaca7",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3096474,
       "revision": 1,
       "review": "pass",
@@ -247,10 +202,7 @@
       "sourceName": "sh2-b01-wind-willows-16-steam-train-v01.png",
       "localSourcePath": "art/wind-willows-16-steam-train-v01.png",
       "sha256": "456cea8d045ab707a4695a71a3f58c8fa945ea3aebb05b149bd8dbf3b870c065",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3020608,
       "revision": 1,
       "review": "pass",
@@ -263,10 +215,7 @@
       "sourceName": "sh2-b01-wind-willows-17-wayfarers-v01.png",
       "localSourcePath": "art/wind-willows-17-wayfarers-v01.png",
       "sha256": "06e1a37e164cb043930f2c314c125174ffa8b5dcdbf022b33edce8e57ef11251",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3680020,
       "revision": 1,
       "review": "pass",
@@ -279,10 +228,7 @@
       "sourceName": "sh2-b01-wind-willows-18-rat-poetry-v01.png",
       "localSourcePath": "art/wind-willows-18-rat-poetry-v01.png",
       "sha256": "0dcaf18a826bff046d7d52b396651c01466eb3f594547911716d0c00be5f3c5b",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3443664,
       "revision": 1,
       "review": "pass",
@@ -295,10 +241,7 @@
       "sourceName": "sh2-b01-wind-willows-19-barge-v02.png",
       "localSourcePath": "art/wind-willows-19-barge-v02.png",
       "sha256": "1a4789a2f00eef72b3c5aa36a88a5b9a29eb64505e0b3c403fba5d5ebbd3e3e9",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3111218,
       "revision": 2,
       "review": "pass",
@@ -311,10 +254,7 @@
       "sourceName": "sh2-b01-wind-willows-20-rat-rescues-toad-v01.png",
       "localSourcePath": "art/wind-willows-20-rat-rescues-toad-v01.png",
       "sha256": "0c63275c9cd9a408ebdc608ee0691b1ea2d5f2fda61f3ff271f6d56c5b5e5a07",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3543131,
       "revision": 1,
       "review": "pass",
@@ -327,10 +267,7 @@
       "sourceName": "sh2-b01-wind-willows-21-toad-hall-occupied-v01.png",
       "localSourcePath": "art/wind-willows-21-toad-hall-occupied-v01.png",
       "sha256": "3f9b08f949691e7c5b0b5aaf10e29fabe56a4cfcb776608864c8ef7adf308a04",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3621921,
       "revision": 1,
       "review": "pass",
@@ -343,10 +280,7 @@
       "sourceName": "sh2-b01-wind-willows-22-moles-clever-plan-v01.png",
       "localSourcePath": "art/wind-willows-22-moles-clever-plan-v01.png",
       "sha256": "7f22d2d693ef45ff977fb4ed06e6c7c9c7aa9cd4c3213e5221f47b80fa7b04db",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3678873,
       "revision": 1,
       "review": "pass",
@@ -359,10 +293,7 @@
       "sourceName": "sh2-b01-wind-willows-23-hall-reclaimed-v02.png",
       "localSourcePath": "art/wind-willows-23-hall-reclaimed-v02.png",
       "sha256": "f0e89a5bba6bd1f3f3100e6950e4c658d60ebb8c027799cf7e1aec9fcb4268ab",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3339209,
       "revision": 2,
       "review": "pass",
@@ -375,10 +306,7 @@
       "sourceName": "sh2-b01-wind-willows-24-reunion-banquet-v02.png",
       "localSourcePath": "art/wind-willows-24-reunion-banquet-v02.png",
       "sha256": "86754a38ec11080a1cfd0ec0f7043774745020591de62cb40d119849271c69b1",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "bytes": 3290286,
       "revision": 2,
       "review": "pass",

@@ -8,10 +8,7 @@
       "localSourcePath": "art/little-red-riding-hood-01-red-cap-v01.png",
       "driveFileId": "1Xi1PvIkHIaIEUvZB12bhzunubY0xjajU",
       "sha256": "5b2e2bf0f17fd65ddcd168796143dfa13f847b9d65776a234b983fbb3e2caeae",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "review": "pass",
       "reviewEvidence": "Independent PASS, exact red cap/cape & girl and mother, basket and centre 3:4 crop retain faces.",
       "stagingVerified": true,
@@ -23,10 +20,7 @@
       "localSourcePath": "art/little-red-riding-hood-02-wood-path-v01.png",
       "driveFileId": "1q3giG7tXzI6ou2WeOCsl2AKMoy_GT57W",
       "sha256": "294864db747cf23a98183d8ef891491efd5fef7036118cc71bb8e75fa0e7d25f",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "review": "pass",
       "reviewEvidence": "Independent PASS, matching girl, gentle tawny first wolf, forest path and flowers.",
       "stagingVerified": true,
@@ -38,10 +32,7 @@
       "localSourcePath": "art/little-red-riding-hood-03-big-ears-v01.png",
       "driveFileId": "1b7kqBMjTZFnHbkuQ0dBTD8W8Z9u35Q_z",
       "sha256": "455868c606f1fade4b104b28f246aa3cb58dbcc8812819db1004b0f4597f58ce",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "review": "pass",
       "reviewEvidence": "Independent PASS first wolf same fur, cap/plum shawl, girl safely separated, no grandmother duplicate.",
       "stagingVerified": true,
@@ -53,10 +44,7 @@
       "localSourcePath": "art/little-red-riding-hood-04-rescue-v01.png",
       "driveFileId": "199xX6SOJ9JKYxulvwn9UFvyViY95DvWT",
       "sha256": "0ddee267d3bf02e5549ebf867d25b0808ecb4c92761f483c0fe22b33bc97d27f",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "review": "pass",
       "reviewEvidence": "Independent PASS grandmother restored clothing, unarmed woodman, safe hug; modern-only.",
       "stagingVerified": true,
@@ -68,10 +56,7 @@
       "localSourcePath": "art/little-red-riding-hood-05-second-wolf-v01.png",
       "driveFileId": "1Vh3nf-R_isALcldzHihAF5h_9W6z6CKA",
       "sha256": "3d7be83efcd7f98db7f74af92b6a761875dbc86c91abff0fb456a3fd1f71300e",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "review": "pass",
       "reviewEvidence": "Independent PASS distinct darker charcoal wolf, girl politely refusing, continuity.",
       "stagingVerified": true,
@@ -83,10 +68,7 @@
       "localSourcePath": "art/little-red-riding-hood-06-home-safe-v01.png",
       "driveFileId": "1o9qo0ejZbnwBuuWPG9M-lMwYB7XJDF7M",
       "sha256": "738fe8a6a1c2c59197a704702d819a7a992b9c26a394e8212562c107bf73fd69",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "review": "pass",
       "reviewEvidence": "Independent PASS charcoal wolf unharmed scrambling out, child and grandmother safely inside, minor window appears open but safe clear outcome; modern-only.",
       "stagingVerified": true,

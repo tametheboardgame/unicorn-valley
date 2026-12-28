@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "All 132 selected actual WIF outputs match reviewed local transforms byte-for-byte. Draft candidate combines 27 titles (17 originals unchanged), 16 added text editions, 403 chapter/page references and 194 illustration placements per entrance. Full local phone reader sweep passed all editions and reload; Adventure reader sweep underway. Hosted immutable preview and grouped human review next. No production merge or release authorised.",
+  "nextAction": "All 132 actual WIF WebP Git blobs exactly verified; local 27-title build and catalogue integrity passed, each of the 16 new editions fully completed from normal mobile title route and actual Adventure Story House entry/return (403 visits and 194 decoded placements per route), persisted completion/reload, no JS/story network errors. Six shelf dimensions, title/series search, four filters and classic-cover fallback passed. Draft #456; exact immutable hosted reader qualification and grouped human review next. No production merge or release authorised.",
   "titles": [
     {
       "order": 1,
@@ -18,15 +18,9 @@
         "classic": "conditional"
       },
       "readingMode": "flowing",
-      "chapterRange": [
-        3,
-        4
-      ],
-      "imageRange": [
-        5,
-        7
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [3, 4],
+      "imageRange": [5, 7],
+      "stage": "title_verified",
       "rightsStatus": "underlying_1904_original_UK_US_verified_named_complete_gutenberg_classic_supported",
       "evidence": [
         {
@@ -50,10 +44,7 @@
           "sourceName": "sh2-b01-benjamin-bunny-01-whisper-v01.png",
           "driveFileId": "18oUVJi6Kdlcpgz2Ho2z1Gfzz_X9Ktc5j",
           "sha256": "bea72b8bad9f59ae8937b4cbc8c99a6f92d61cce4e6d398d43651053dc56e1c0",
-          "dimensions": [
-            1536,
-            1024
-          ],
+          "dimensions": [1536, 1024],
           "review": "Actual image inspected against accepted Peter Rabbit 02 artwork; both warm natural rabbit faces and fur consistent, Peter barefoot red handkerchief, Benjamin distinct olive coat, wood clogs, clean anatomy, cover-safe central composition. Independent visual pass and final block mapping still pending."
         },
         {
@@ -76,10 +67,7 @@
           "sourceName": "sh2-b01-benjamin-bunny-05-cat-basket-v01.png",
           "driveFileId": "1SGpfpc-fYkgst0Xtxii_1zK6rB3kUiGT",
           "sha256": "3c546ee51f5a554b49b2e4b19e6804442ab128ad3b1ee0361c505517de1f52c7",
-          "dimensions": [
-            1536,
-            1024
-          ],
+          "dimensions": [1536, 1024],
           "review": "Independent actual output PASS: Peter #08 brown/black tabby, green eyes, white muzzle/chest/paws, natural seated anatomy, wide inverted wicker basket intact thick rim, rabbits hidden, red patterned cloth, two stray onions, matching terracotta/greenhouse/shed/pond and lighting. Scene06 retain exact basket and layout, unharmed tabby in greenhouse, father adult rabbit, established outfits and props."
         },
         {
@@ -156,6 +144,11 @@
           "type": "local_seven_title_route_audit",
           "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
           "finding": "Both actual entrances passed all 2 editions. 14 chapter/page visits and 13 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 2 editions; 14 chapter/page visits and 13 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     },
@@ -170,15 +163,9 @@
         "classic": "none"
       },
       "readingMode": "paged-picture-book",
-      "chapterRange": [
-        5,
-        6
-      ],
-      "imageRange": [
-        4,
-        5
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [5, 6],
+      "imageRange": [4, 5],
+      "stage": "title_verified",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -245,6 +232,11 @@
           "type": "local_seven_title_route_audit",
           "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
           "finding": "Both actual entrances passed all 1 editions. 5 chapter/page visits and 5 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 1 editions; 5 chapter/page visits and 5 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     },
@@ -259,15 +251,9 @@
         "classic": "conditional"
       },
       "readingMode": "flowing",
-      "chapterRange": [
-        4,
-        5
-      ],
-      "imageRange": [
-        6,
-        9
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [4, 5],
+      "imageRange": [6, 9],
+      "stage": "title_verified",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -343,6 +329,11 @@
           "type": "local_seven_title_route_audit",
           "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
           "finding": "Both actual entrances passed all 1 editions. 5 chapter/page visits and 8 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 1 editions; 5 chapter/page visits and 8 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     },
@@ -357,15 +348,9 @@
         "classic": "conditional"
       },
       "readingMode": "flowing",
-      "chapterRange": [
-        3,
-        4
-      ],
-      "imageRange": [
-        4,
-        6
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [3, 4],
+      "imageRange": [4, 6],
+      "stage": "title_verified",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -431,6 +416,11 @@
           "type": "local_seven_title_route_audit",
           "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
           "finding": "Both actual entrances passed all 2 editions. 8 chapter/page visits and 10 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 2 editions; 8 chapter/page visits and 10 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     },
@@ -445,15 +435,9 @@
         "classic": "conditional"
       },
       "readingMode": "flowing",
-      "chapterRange": [
-        3,
-        3
-      ],
-      "imageRange": [
-        4,
-        6
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [3, 3],
+      "imageRange": [4, 6],
+      "stage": "title_verified",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -509,6 +493,11 @@
           "type": "local_seven_title_route_audit",
           "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
           "finding": "Both actual entrances passed all 2 editions. 11 chapter/page visits and 12 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 2 editions; 11 chapter/page visits and 12 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     },
@@ -523,15 +512,9 @@
         "classic": "conditional"
       },
       "readingMode": "flowing",
-      "chapterRange": [
-        7,
-        8
-      ],
-      "imageRange": [
-        15,
-        22
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [7, 8],
+      "imageRange": [15, 22],
+      "stage": "title_verified",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -653,6 +636,11 @@
           "type": "local_seven_title_route_audit",
           "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
           "finding": "Both actual entrances passed all 2 editions. 43 chapter/page visits and 35 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 2 editions; 43 chapter/page visits and 35 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     },
@@ -667,15 +655,9 @@
         "classic": "conditional"
       },
       "readingMode": "flowing",
-      "chapterRange": [
-        8,
-        12
-      ],
-      "imageRange": [
-        20,
-        30
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [8, 12],
+      "imageRange": [20, 30],
+      "stage": "title_verified",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -821,6 +803,11 @@
           "type": "local_seven_title_route_audit",
           "path": "docs/story-house/batch-01/evidence/2026-12-28-seven-title-local/reader-routes.jsonl",
           "finding": "Both actual entrances passed all 2 editions. 142 chapter/page visits and 43 actual decoded image placements per route; completion persisted, mobile reload and actual Adventure return passed. Local only."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 2 editions; 142 chapter/page visits and 43 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     },
@@ -835,15 +822,9 @@
         "classic": "conditional"
       },
       "readingMode": "flowing",
-      "chapterRange": [
-        10,
-        12
-      ],
-      "imageRange": [
-        24,
-        36
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [10, 12],
+      "imageRange": [24, 36],
+      "stage": "title_verified",
       "rightsStatus": "named_historical_underlying_text_UK_US_verified",
       "evidence": [
         {
@@ -883,6 +864,11 @@
           "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52368012117",
           "head": "1a148319d1d40b75bd42129a792c42135f8b23c1",
           "finding": "All 46 final Secret Garden/Meadow outputs matched exact locally decoded independent review transforms, verified Git blob SHA/size. Final Meadow 13 v2 only."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 2 editions; 165 chapter/page visits and 43 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     },
@@ -897,15 +883,9 @@
         "classic": "none"
       },
       "readingMode": "flowing",
-      "chapterRange": [
-        4,
-        5
-      ],
-      "imageRange": [
-        10,
-        15
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [4, 5],
+      "imageRange": [10, 15],
+      "stage": "title_verified",
       "rightsStatus": "original_canon_verified",
       "evidence": [
         {
@@ -939,6 +919,11 @@
           "head": "44d8ddefbb9682ea4448cf1d340ecf59383c0fd1",
           "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52367018143",
           "finding": "12 actual Git WebP blobs exact SHA/size match previously decoded reviewed local Pillow transforms."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 1 editions; 5 chapter/page visits and 12 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     },
@@ -953,15 +938,9 @@
         "classic": "none"
       },
       "readingMode": "flowing",
-      "chapterRange": [
-        4,
-        5
-      ],
-      "imageRange": [
-        10,
-        15
-      ],
-      "stage": "assets_ready",
+      "chapterRange": [4, 5],
+      "imageRange": [10, 15],
+      "stage": "title_verified",
       "rightsStatus": "original_canon_verified",
       "evidence": [
         {
@@ -996,6 +975,11 @@
           "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52368012117",
           "head": "1a148319d1d40b75bd42129a792c42135f8b23c1",
           "finding": "All 46 final Secret Garden/Meadow outputs matched exact locally decoded independent review transforms, verified Git blob SHA/size. Final Meadow 13 v2 only."
+        },
+        {
+          "type": "actual_local_batch_reader_replay",
+          "path": "docs/story-house/batch-01/evidence/2026-12-28-ten-title-local/reader-routes.jsonl",
+          "finding": "Both real routes passed 1 editions; 5 chapter/page visits and 13 decoded placements each, completion saved. Phone reload and actual Adventure return verified. Hosted qualification still pending."
         }
       ]
     }

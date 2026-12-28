@@ -7,10 +7,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-01-windmill-distance-v1.png",
       "localSourcePath": "art/01-windmill-distance-v1.png",
       "sha256": "c32e758439f71c8fca09709ce2297e0a7acc262cb080dac216457d1b65aeb5ef",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Rowan and Quill on dry path, small cream windmill, bell, pond and wicker picnic bag, no UI.",
@@ -22,10 +19,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-02-a-sound-and-a-flash-v2.png",
       "localSourcePath": "art/02-a-sound-and-a-flash-v2.png",
       "sha256": "cf42e1db14f2b38e438ee870a824921de28d406b57819fb2755cb63263dd186f",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Two faces listening, distant windmill/pond flash; actual 3:4 portrait cover crop retains both faces and part of mill; v1 not used.",
@@ -37,10 +31,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-03-the-first-question-v1.png",
       "localSourcePath": "art/03-the-first-question-v1.png",
       "sha256": "c538249c67cfc0358dcda63ae8e745cc98e8df8da2a79794cb6b2346997bc088",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Quill closes wicker bag with same buckle; Rowan trots toward pond, consistent meadow geography.",
@@ -52,10 +43,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-04-rainbow-reflection-v1.png",
       "localSourcePath": "art/04-rainbow-reflection-v1.png",
       "sha256": "6ca1f6b8bb965f83c045a1f3daa5dd2aad15552b100077e9885f4d7cc0cd46b8",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Inverted windmill on pond, tiny water-only rainbow, five pads and two frogs, two friends on dry bank.",
@@ -67,10 +55,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-05-listen-to-the-bank-v1.png",
       "localSourcePath": "art/05-listen-to-the-bank-v1.png",
       "sha256": "fb4cc554eb433c60a21705a1654a7472421087b80024e900a11b3861a964c4b8",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Two frogs on pads, small ripples, bending reeds and blurred mill; no rainbow on rippling water.",
@@ -82,10 +67,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-06-two-different-clues-v1.png",
       "localSourcePath": "art/06-two-different-clues-v1.png",
       "sha256": "0ebd149b359fec196ccfa8ed605db5c91f2b13afd3ad178af47bffa0a61787dc",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Rowan looks/listens toward mill, Quill and same bag, one frog hopping from water, another still on pad.",
@@ -97,10 +79,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-07-breeze-answers-v1.png",
       "localSourcePath": "art/07-breeze-answers-v1.png",
       "sha256": "c38fae6e69271e61cd8a41113d7b60595658eb9b77ed7576b998490c7cc4f529",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Distinct three-character anchor; Breeze ice-aqua mane, scarf, star tip; Quill dark mane; Rowan juvenile; ribbon fence and mill.",
@@ -112,10 +91,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-08-three-soft-notes-v1.png",
       "localSourcePath": "art/08-three-soft-notes-v1.png",
       "sha256": "258d70cf7b1325952cd30e6705e331c10511630ae9b44dd23580df755d4c6dec",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Close golden bell and clapper above ribbon fence, three distinct friends looking without touching, preserved basket.",
@@ -127,10 +103,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-09-the-clue-that-remained-v1.png",
       "localSourcePath": "art/09-the-clue-that-remained-v1.png",
       "sha256": "3a26d42709be84607420f94911a82e127b59a728c98e4d23f6f9339861b12fc5",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Three identifiable friends move along dry path away from windmill; Quill carries basket by handle, pond and hill path behind.",
@@ -142,10 +115,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-10-windmill-lookout-v1.png",
       "localSourcePath": "art/10-windmill-lookout-v1.png",
       "sha256": "6a351f841d94e7e7152e8e237959d5035358b2c2b09a4f823fede0bfce0713e7",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Public grass hill overlooking windmill, pond and separate path, consistent trio beside basket, no stairs or interior.",
@@ -157,10 +127,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-11-what-the-meadow-was-saying-v1.png",
       "localSourcePath": "art/11-what-the-meadow-was-saying-v1.png",
       "sha256": "bc82770f07b899a939651dbb401710769e695d4f53c9edd491e8a6e5f13409fc",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Same hill orientation with returning sunlight/pond reflection, seated trio and wicker bag, no magic rays.",
@@ -172,10 +139,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-12-meadow-picnic-v1.png",
       "localSourcePath": "art/12-meadow-picnic-v1.png",
       "sha256": "b11fe012bfddf5a2b2402161d6c10fbe862444cfed3808fea82f19aecac84ec8",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS. Three identifiable friends beside exactly three buns on cream/blue cloth, same bag and single tin cup, hill landmarks consistent.",
@@ -187,10 +151,7 @@
       "sourceName": "sh2-b01-the-rainbow-meadow-mystery-13-one-last-note-v2.png",
       "localSourcePath": "art/13-one-last-note-v2.png",
       "sha256": "26c62f14de653caf0b38de638739d25218d1667e775ec2a09408102d93eb65e2",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "review": "pass",
       "reviewEvidence": "Independent actual selected-art visual review PASS, corrected revision 2: single Rowan tail, empty cloth and crumbs, cup rests against exact bag buckle; recognisable laughing trio and consistent mill/pond. Earlier v1 was already staged but subsequently rejected for apparent extra tail; it remains unreferenced and must not be materialised.",
