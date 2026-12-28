@@ -5,7 +5,7 @@
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "Generate and independently review scene 06 rescue using staged scenes 01 and 05, then scenes 02/03/04/07; materialise 7 art assets and integrate after WP07C checkpoint.",
+  "nextAction": "Complete final local shelf/read verification; after WP07C exact release checkpoint, claim Story House stream from current main, submit generated-asset manifests on one feature branch using existing WIF workflow, compare actual materialised assets, generate canonical title and aggregate catalogue, qualify hosted preview. No main or production changes.",
   "titles": [
     {
       "order": 1,
@@ -26,7 +26,7 @@
         5,
         7
       ],
-      "stage": "manuscript_ready",
+      "stage": "art_ready",
       "rightsStatus": "underlying_1904_original_UK_US_verified_named_complete_gutenberg_classic_supported",
       "evidence": [
         {
@@ -81,6 +81,16 @@
             1024
           ],
           "review": "Independent actual output PASS: Peter #08 brown/black tabby, green eyes, white muzzle/chest/paws, natural seated anatomy, wide inverted wicker basket intact thick rim, rabbits hidden, red patterned cloth, two stray onions, matching terracotta/greenhouse/shed/pond and lighting. Scene06 retain exact basket and layout, unharmed tabby in greenhouse, father adult rabbit, established outfits and props."
+        },
+        {
+          "type": "all_illustrations_verified_staged",
+          "path": "docs/story-house/batch-01/benjamin-bunny/ART-LEDGER.json",
+          "finding": "7/7 actual final landscape images passed independent visual review and cumulative continuity. Scene04 corrected duplicate scarf; rejected original not uploaded. Verified Drive folder, individual file names, source SHA256 and dimensions. Scene03 centre 3:4 crop judged good."
+        },
+        {
+          "type": "deterministic_title_builder",
+          "path": "docs/story-house/batch-01/tooling/prepare_title.py",
+          "finding": "Fails closed with missing or unmatched review/data; generates only existing WIF manifests and a local candidate bundle from verified WebP files. No push, catalogue or merge operations. Tested missing-scene refusal; complete 7 manifest output; local same Pillow transform 7 valid WebPs under 2MB each; canonical catalogue 18 entries, build passed. First pass actual both entrances 2 editions / 14 visits / 13 decoded placements per route, all completion records, no story or JS errors; byline shortened for phone shelf, final repeat underway. WIF and hosted preview unrun."
         }
       ]
     },

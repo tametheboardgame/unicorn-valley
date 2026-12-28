@@ -1,0 +1,105 @@
+{
+  "titleId": "the-tale-of-benjamin-bunny",
+  "coverScene": "03-scarecrow",
+  "assets": [
+    {
+      "scene": "01-cousins",
+      "sourceName": "sh2-b01-benjamin-bunny-01-whisper-v01.png",
+      "driveFileId": "18oUVJi6Kdlcpgz2Ho2z1Gfzz_X9Ktc5j",
+      "sha256": "bea72b8bad9f59ae8937b4cbc8c99a6f92d61cce4e6d398d43651053dc56e1c0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Independent visual review against approved Peter reference passed; matching body and face, distinct green-clad Benjamin, red cloth continuity.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "02-garden-view",
+      "sourceName": "sh2-b01-benjamin-bunny-02-garden-view-v01.png",
+      "driveFileId": "1WlLOJrzaMtg_bQxAH6OIGnz_XI2Bkfwj",
+      "sha256": "ef207be5ef095e00c9412bc77109d067d6e1defe851efb698fe439901b12a7d3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Independent PASS: two cousins, Peter red cloth and barefoot, Benjamin olive coat and clogs, pear-tree wall and distant scarecrow exact roles.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "03-scarecrow",
+      "sourceName": "sh2-b01-benjamin-bunny-03-scarecrow-v01.png",
+      "driveFileId": "1y9sbXukerPipEi2Lw1AZvGyivIKNKgN5",
+      "sha256": "47305ea85ffbd0d8079ae83ccef0f83c25159c80681e6a47c2235eb0e53a1743",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Independent PASS; restored blue coat and brown shoes, olive jacket/clogs, oversized cap. Centre 3:4 crop holds both faces and joke.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "04-onion-path",
+      "sourceName": "sh2-b01-benjamin-bunny-04-onion-path-v02.png",
+      "driveFileId": "1bc7WzLwV3SOueUwXfjq0HFwfVj-NefAE",
+      "sha256": "04375886fd2804a8e790a6ebb5904be105fc07c1decbbf95cd48269bd4d34d41",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "First image rejected duplicate cloth; repair v02 PASS independently, exactly one patterned onion pouch, two strays, costumes, tiny mice and plank path.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "05-cat-basket",
+      "sourceName": "sh2-b01-benjamin-bunny-05-cat-basket-v01.png",
+      "driveFileId": "1SGpfpc-fYkgst0Xtxii_1zK6rB3kUiGT",
+      "sha256": "3c546ee51f5a554b49b2e4b19e6804442ab128ad3b1ee0361c505517de1f52c7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Independent PASS: natural tabby, same setting, solid wicker and hidden rabbits, red cloth.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "06-rescue",
+      "sourceName": "sh2-b01-benjamin-bunny-06-rescue-v01.png",
+      "driveFileId": "17C_p0Gy9xg6zvRzvhPIfj2lH62ZTNBce",
+      "sha256": "99046b529b085c5439710e586dce97a512a891fea860908594f7aecdf5327852",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Independent PASS: matching basket, children and props, adult father, cat safely in greenhouse. Modern scene only.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "07-home",
+      "sourceName": "sh2-b01-benjamin-bunny-07-home-v01.png",
+      "driveFileId": "15boWm68qiwOgOx1VRjsrZFHaWIgbAs95",
+      "sha256": "a952e2426303bb55dcba87bc6139b4b997332d1657a94e059b484c54d2e6af85",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Independent PASS: mother same attire, Peter in restored coat/shoes, Benjamin olive coat, Cotton-tail folds cloth, hanging onions/herbs and warm supper. Seven-image cumulative continuity passed.",
+      "stagingVerified": true,
+      "revision": 1
+    }
+  ],
+  "cumulativeReview": "Independent reviewer inspected all seven actual final images against primary references and one another; PASS. Scene 03 crop proposed, verify actual shelf rendering. Scene 04 rejected first variant is not staged."
+}
