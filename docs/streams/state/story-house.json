@@ -6,7 +6,7 @@
   "workPackagePath": "docs/work-packages/VALLEY-WP07C-STORY-HOUSE-CLOSEOUT.md",
   "branch": "agent/sh-wp07c-story-house-closeout",
   "prNumber": 452,
-  "baseMainSha": "125307e5872c1e9ee70083d2d7461b5631477048",
+  "baseMainSha": "06640f013486ab1edb1cc45c6afff971403b4a4f",
   "updatedOn": "2026-12-28",
-  "note": "David authorised existing 17-title audit at 12:08 GMT. Both entry routes passed 29 editions/621 chapter-page visits; final reader regressions passed 8/8. Hosted preview and grouped owner acceptance pending in #452. #329 future expansion and rights inquiry #326 remain deferred; native device and production acceptance separate."
+  "note": "Existing 17-title audit and both route sweeps completed; final reader regressions 8/8. Rebased integration checkpoint #451; pending exact hosted preview and grouped acceptance in #452. Future expansion #329 and rights inquiry #326 remain deferred; native device and production release separate."
 }

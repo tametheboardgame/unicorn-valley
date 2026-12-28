@@ -21,7 +21,7 @@ All 18 existing families were assessed; 13 received approved changes and five re
 
 ### Owner-approved close-out follow-ups · 28 December
 
-After the release, David requested the [Racing catalogue and spacing correction](VALLEY-WP07B-RACING-CATALOGUE.md) and [held-crystal artwork correction](VALLEY-WP07A-CRYSTALARIUM-COMPLETION.md#held-crystal-artwork-follow-up--28-december-2026). These are targeted fixes to the released portfolio, not new game families or a repeat of the five retained games. Both previews were accepted and combined release authorised at 10:23 GMT. Keep Story House as the next package after the full combined release gate, and keep physical tablet acceptance separate.
+After the release, David requested the [Racing catalogue and spacing correction](VALLEY-WP07B-RACING-CATALOGUE.md) and [held-crystal artwork correction](VALLEY-WP07A-CRYSTALARIUM-COMPLETION.md#held-crystal-artwork-follow-up--28-december-2026). These are targeted fixes to the released portfolio, not new game families or a repeat of the five retained games. Both previews were accepted and combined release authorised at 10:23 GMT. Combined [#450](https://github.com/tametheboardgame/unicorn-valley/pull/450) merged and deployed at `125307e5872c1e9ee70083d2d7461b5631477048`; [final main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52285715525) and [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52285715343) passed. Story House audit authorised at 12:08 GMT. Keep physical tablet acceptance separate.
 
 ## Owner direction (26 December 2026)
 
