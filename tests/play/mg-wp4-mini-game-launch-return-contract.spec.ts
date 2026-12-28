@@ -1,19 +1,18 @@
+import { expect, type Page, test } from '@playwright/test';
+import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
+import { MEADOW_RAINBOW_REFLECTION_DISCOVERY_ID } from '../../src/content/r6MeadowRunContent';
+import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
 import { pondLayout } from '../../src/game/activities/PondLeapLayout';
 import {
   getPondLeapCourse,
   getPondLeapTimingChallenge,
 } from '../../src/game/activities/PondLeapRules';
-import type { BrowserDiagnosticSnapshot } from '../support/browserDiagnostics';
-import { MEADOW_RAINBOW_REFLECTION_DISCOVERY_ID } from '../../src/content/r6MeadowRunContent';
-import { RAINBOW_MEADOW_LAYOUT } from '../../src/game/world/RainbowMeadowMap';
-import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
-import { arcadeCanvas } from '../support/arcadeCanvas';
-import { expect, type Page, test } from '@playwright/test';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
-import { PETAL_PARADE_RACE_ID } from '../../src/content/r65RaceExpansion';
 import { REGULAR_RACE_COURSE_IDS } from '../../src/game/racing/RaceCourse';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_SCHEMA_CHECKPOINT_STORAGE_KEY_PREFIX } from '../../src/game/save/SaveRepository';
+import { RAINBOW_MEADOW_LAYOUT } from '../../src/game/world/RainbowMeadowMap';
+import { arcadeCanvas } from '../support/arcadeCanvas';
+import type { BrowserDiagnosticSnapshot } from '../support/browserDiagnostics';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -22,6 +21,7 @@ import {
   waitForReadySceneSnapshot,
   waitForScene,
 } from '../support/browserDiagnostics';
+import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 
 const SAVE_KEY = 'unicorn-valley.save';
 
@@ -29,6 +29,7 @@ interface JustGamesLaunchReturnCase {
   gameId: string;
   sceneKey: string;
   variantId?: string;
+  raceCup?: string;
   readyObjectName?: string;
   secondCataloguePage?: boolean;
 }
@@ -36,6 +37,7 @@ interface JustGamesLaunchReturnCase {
 const JUST_GAMES_LAUNCH_RETURN_CASES: readonly JustGamesLaunchReturnCase[] = [
   {
     gameId: 'rainbow-run-racing',
+    raceCup: 'crystal',
     variantId: 'race-course:crystal-brook-crystal-cascade',
     sceneKey: 'RaceScene',
     readyObjectName: 'race-assistance-control',
@@ -119,9 +121,9 @@ const JUST_GAMES_LAUNCH_RETURN_CASES: readonly JustGamesLaunchReturnCase[] = [
   },
 ];
 
-async function openJustGames(page: Page): Promise<void> {
+async function openJustGames(page: Page, previewRaces = false): Promise<void> {
   await page.addInitScript(() => window.localStorage.clear());
-  await openDiagnostics(page);
+  await openDiagnostics(page, previewRaces ? '/?diagnostics=1&allRaces=1' : undefined);
   await waitForScene(page, 'TitleScene');
   await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
   await waitForScene(page, 'JustGamesScene');
@@ -137,6 +139,9 @@ async function assertJustGamesLaunchReturnContract(
   }
   await clickNamedObject(page, 'JustGamesScene', `just-games-card:${entry.gameId}`);
 
+  if (entry.raceCup) {
+    await clickNamedObject(page, 'JustGamesScene', `just-games-cup:${entry.raceCup}`);
+  }
   if (entry.variantId) {
     await waitForNamedObject(page, 'JustGamesScene', `just-games-variant:${entry.variantId}`);
     await clickNamedObject(page, 'JustGamesScene', `just-games-variant:${entry.variantId}`);
@@ -175,7 +180,7 @@ test.describe('MG-WP4 reusable Just Games launch/return contract', () => {
     test(`${entry.gameId} launches sandboxed and returns through the shared contract`, async ({
       page,
     }) => {
-      await openJustGames(page);
+      await openJustGames(page, Boolean(entry.raceCup));
       await assertJustGamesLaunchReturnContract(page, entry);
     });
   }
@@ -639,7 +644,7 @@ for (const { raceId, withAdventureSave } of [
         { key: SAVE_KEY, value: save },
       );
     }
-    await openDiagnostics(page);
+    await openDiagnostics(page, withAdventureSave ? undefined : '/?diagnostics=1&allRaces=1');
     await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
     const adventureStorage = () =>
       page.evaluate((key) => {
@@ -655,6 +660,11 @@ for (const { raceId, withAdventureSave } of [
     await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
     await waitForNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
     await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
+    await clickNamedObject(
+      page,
+      'JustGamesScene',
+      raceId === CRYSTAL_CASCADE_RACE_ID ? 'just-games-cup:crystal' : 'just-games-cup:meadow',
+    );
     await waitForNamedObject(page, 'JustGamesScene', `just-games-variant:${raceId}`);
     await clickNamedObject(page, 'JustGamesScene', `just-games-variant:${raceId}`);
     await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
@@ -677,6 +687,8 @@ for (const { raceId, withAdventureSave } of [
     expect(await adventureStorage()).toEqual(before);
 
     await page.keyboard.press('Escape', { delay: 120 });
+    await waitForNamedObject(page, 'JustGamesScene', 'just-games-cup:meadow');
+    await page.keyboard.press('Escape', { delay: 120 });
     await waitForNamedObject(
       page,
       'TitleScene',
@@ -690,7 +702,7 @@ test('Just Games race results accept a quick key tap and keep the retry in pract
   page,
 }) => {
   test.setTimeout(120_000);
-  await openJustGames(page);
+  await openJustGames(page, true);
   // An Adventure checkpoint can arrive from another tab while Just Games is open.
   const checkpoint = createDefaultSave();
   checkpoint.profile.name = 'Returning Adventure racer';
@@ -702,6 +714,7 @@ test('Just Games race results accept a quick key tap and keep the retry in pract
   );
 
   await clickNamedObject(page, 'JustGamesScene', 'just-games-card:rainbow-run-racing');
+  await clickNamedObject(page, 'JustGamesScene', 'just-games-cup:meadow');
   await clickNamedObject(page, 'JustGamesScene', `just-games-variant:${PETAL_PARADE_RACE_ID}`);
   await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
   await waitForNamedObject(page, 'RaceScene', 'race-run-touch-zone');

@@ -1,13 +1,15 @@
 import type Phaser from 'phaser';
+import { getBrowserSaveService } from '../save/browserSaveService';
 import { isSceneKey, type SceneKey } from '../scenes/SceneKeys';
-import { getMiniGameDefinition, type MiniGameId } from './MiniGameCatalogue';
+import { canLaunchJustGamesRace, justGamesRacePreviewEnabled } from './JustGamesRaceAccess';
+import { getMiniGameDefinition, MINI_GAME_IDS, type MiniGameId } from './MiniGameCatalogue';
 import {
   createMiniGameSession,
-  miniGameSceneData,
   type MiniGameLaunchSource,
   type MiniGameReturnTarget,
   type MiniGameSession,
   type MiniGameWorldContext,
+  miniGameSceneData,
 } from './MiniGameSession';
 
 export interface MiniGameLaunchRequest {
@@ -61,6 +63,13 @@ export async function launchMiniGame(
     returnTarget: request.returnTarget ?? defaultReturnTarget(scene),
     ...(request.worldContext === undefined ? {} : { worldContext: request.worldContext }),
   });
+
+  if (request.source === 'just-games' && request.gameId === MINI_GAME_IDS.rainbowRunRacing) {
+    const read = getBrowserSaveService().loadWithResult({ repairStorage: false });
+    if (!canLaunchJustGamesRace(read.save, session.variantId, justGamesRacePreviewEnabled())) {
+      throw new Error('This race has not been unlocked in Adventure.');
+    }
+  }
 
   const variant = definition.variants.find(({ id }) => id === session.variantId);
   const sceneKey = variant?.sceneKey ?? definition.sceneKey;

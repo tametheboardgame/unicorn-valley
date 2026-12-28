@@ -19,6 +19,10 @@ David accepted all 13 changed families and authorised their combined release on 
 
 All 18 existing families were assessed; 13 received approved changes and five retained their released implementations (Crystalarium, Pier Pulse, Moonlight Maze, Moonbeam Golf and Critter Crossing). The next bounded package is [WP07C Story House](VALLEY-WP07C-STORY-HOUSE-CLOSEOUT.md). Earlier criteria and handover steps below remain as the original governing plan.
 
+### Owner-approved close-out follow-ups · 28 December
+
+After the release, David requested the [Racing catalogue and spacing correction](VALLEY-WP07B-RACING-CATALOGUE.md) and [held-crystal artwork correction](VALLEY-WP07A-CRYSTALARIUM-COMPLETION.md#held-crystal-artwork-follow-up--28-december-2026). These are targeted fixes to the released portfolio, not new game families or a repeat of the five retained games. Both previews were accepted and combined release authorised at 10:23 GMT. Keep Story House as the next package after the full combined release gate, and keep physical tablet acceptance separate.
+
 ## Owner direction (26 December 2026)
 
 David approved expanding WP07B from a defect-only audit into a systematic quality, presentation, difficulty and depth pass over **every released mini-game**. The Arcade is the quality reference. Each game should feel like a genuinely fun, substantial game in its own right, not merely an interaction attached to a quest. Preserve the identity and good decisions already made. Do not create an unrelated new game or destination; bounded improvements to existing levels, mechanics, modes, difficulty and replayability are expressly within this programme.

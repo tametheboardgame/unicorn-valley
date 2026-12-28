@@ -67,8 +67,9 @@ export const MINI_GAME_CATALOGUE = [
   {
     id: MINI_GAME_IDS.rainbowRunRacing,
     sceneKey: 'RaceScene',
-    title: 'Rainbow Run Racing',
-    description: 'Race the valley courses or collect sparkles on the riding trails.',
+    title: 'Racing',
+    description:
+      'Choose a Cup unlocked in your Adventure and practise its races and riding trails.',
     group: 'race',
     order: 10,
     variants: [

@@ -1,6 +1,13 @@
 import type Phaser from 'phaser';
-import { describe, expect, it, vi } from 'vitest';
-import { RIDER_TRAIL_EVENTS } from '../../content/r65RaceExpansion';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
+import {
+  GRAND_FINAL_RACE_ID,
+  PETAL_PARADE_RACE_ID,
+  RIDER_TRAIL_EVENTS,
+} from '../../content/r65RaceExpansion';
+import { getBrowserSaveService } from '../save/browserSaveService';
+import { createDefaultSave } from '../save/createDefaultSave';
 import { MINI_GAME_IDS } from './MiniGameCatalogue';
 import { launchMiniGame, returnFromMiniGame } from './MiniGameLauncher';
 import { createMiniGameSession } from './MiniGameSession';
@@ -58,7 +65,16 @@ function createScene(options: {
   return { scene, launch, bringToTop, pause, stop, resume, start };
 }
 
+vi.mock('../save/browserSaveService', () => ({ getBrowserSaveService: vi.fn() }));
+
 describe('MiniGameLauncher', () => {
+  const read = vi.fn();
+  beforeEach(() => {
+    read.mockReset().mockReturnValue({ status: 'empty', save: null });
+    vi.mocked(getBrowserSaveService).mockReturnValue({
+      loadWithResult: read,
+    } as unknown as ReturnType<typeof getBrowserSaveService>);
+  });
   it('launches a registered game with a normalised world session and pauses the caller', async () => {
     const harness = createScene({
       callerKey: 'RainbowMeadowScene',
@@ -126,7 +142,12 @@ describe('MiniGameLauncher', () => {
     expect(harness.pause).not.toHaveBeenCalled();
   });
 
-  it('routes the trail variant through the shared launcher and blocks duplicate racing sessions', async () => {
+  it('routes an unlocked trail variant through the shared launcher and blocks duplicate racing sessions', async () => {
+    const save = createDefaultSave();
+    for (const id of [SUNRISE_SPRINT_RACE_ID, PETAL_PARADE_RACE_ID]) {
+      save.activities.racesById[id] = { bestTimeMs: 12345, ribbonIds: [] };
+    }
+    read.mockReturnValue({ status: 'loaded', save });
     const request = {
       gameId: MINI_GAME_IDS.rainbowRunRacing,
       source: 'just-games',
@@ -152,6 +173,22 @@ describe('MiniGameLauncher', () => {
       status: 'already-active',
     });
     expect(racing.launch).not.toHaveBeenCalled();
+  });
+
+  it('rejects direct Just Games launches of locked Cup races and Grand Final', async () => {
+    const race = createScene({ callerKey: 'JustGamesScene', registeredGameKey: 'RaceScene' });
+    for (const variantId of [SUNRISE_SPRINT_RACE_ID, GRAND_FINAL_RACE_ID, undefined]) {
+      await expect(
+        launchMiniGame(race.scene, {
+          gameId: MINI_GAME_IDS.rainbowRunRacing,
+          source: 'just-games',
+          ...(variantId ? { variantId } : {}),
+        }),
+      ).rejects.toThrow('not been unlocked');
+    }
+    expect(read).toHaveBeenCalledWith({ repairStorage: false });
+    expect(race.launch).not.toHaveBeenCalled();
+    expect(race.pause).not.toHaveBeenCalled();
   });
 
   it('resumes a paused world caller on return', () => {
