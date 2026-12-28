@@ -1,21 +1,21 @@
 ---
 id: VALLEY-WP07C
 title: Story House close-out
-status: approved
+status: active
 autonomy: amber
 depends_on: [VALLEY-WP07B]
 parallel_safe: true
 human_gate: Grouped visual and reading-flow acceptance for repairs; separate production release authority.
 mini_game_platform_impact: none
-test_impact_stage: reviewed
-test_impact_scope: Planning-only handoff preserves existing Story House catalogue, reading and return contracts; review actual implementation diff before qualification.
+test_impact_stage: provisional
+test_impact_scope: Reader presentation, semantic bookmark reflow and page lifecycle; existing title and Adventure routes, published catalogue and save contract remain.
 ---
 
 # VALLEY-WP07C · Story House close-out
 
 ## Objective
 
-Verify and finish the 17 existing Story House titles from the title menu and Adventure entrance, preserving the published catalogue and the player’s own reading progress. The [Valley completion programme](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) defines the scope. This package is the next planned work, not a claim that any reader work has begun.
+Verify and finish the 17 existing Story House titles from the title menu and Adventure entrance, preserving the published catalogue and the player’s own reading progress. The [Valley completion programme](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence) defines the scope. David authorised the existing-title audit on 28 December 2026 at 12:08 GMT. This working package uses the verified #450 baseline; root integration checkpoint #451 is qualifying independently.
 
 ## Scope and invariants
 
@@ -31,4 +31,37 @@ Review the existing Story House discovery, library and reading service tests and
 
 Group any material gameplay/visual fixes for owner review; re-evaluate final cumulative test impact against the actual code diff. Obtain separate release authority and qualify the exact candidate, immutable preview, merge and production smoke under the established rules. Preserve the old game address and outstanding device acceptance.
 
-After WP07C is qualified, hand off to WP08 whole-Valley polish. WP19I, WP18H and WP17 remain later completion gates. No new implementation or release is authorised by this planning record alone.
+After WP07C is qualified, hand off to WP08 whole-Valley polish. WP19I, WP18H and WP17 remain later completion gates. No production release is authorised by starting this audit; grouped owner acceptance and separate deployment authority are required.
+
+
+## Initial audit · 28 December 2026
+
+Baseline `125307e5872c1e9ee70083d2d7461b5631477048` (#450) is deployed and verified. Published catalogue contains 17 titles, 29 selectable text editions (12 dual, five single), 621 chapter/page references and 937 distinct referenced asset paths. All exist; 316 referenced image files decode with Pillow, 31 available cover choices visually reviewed as a contact sheet. Existing historic, modern and author-supplied artwork retained; no rights or additional book scope. Catalogue generator check and all 16 reader/discovery/service units passed. Full title-menu sweep used real card, edition and Next/Previous/Finish buttons in a fresh disposable local Chromium context, all 29 editions and 621 chapter/page references, completion records persisted, no JS or story-response errors; returned to title. The separate Adventure sweep starts from a disposable Sunbeam Village scene fixture, uses the ordinary Story House entrance and story-table action, then the same reader controls. This is simulated browser evidence, not a native tablet or unguided Adventure replay. Keep #329 future expansion deferred, no changes to its branch or rights inquiry.
+
+| Published title | Modern/default chapters/pages | Classic pages | Title-menu completion |
+|---|---:|---:|---|
+| Alice's Adventures in Wonderland | 12 | 71 | Pass |
+| Five Children and It | 11 | 125 | Pass |
+| Snow-White and Rose-Red | 5 | 9 | Pass |
+| The Duck Bread Baker | 41 | — | Pass |
+| The Elves and the Shoemaker | 1 | 5 | Pass |
+| The Hare and the Tortoise | 1 | — | Pass |
+| The Lantern at the Edge of the Woods | 4 | — | Pass |
+| The Lion and the Mouse | 1 | — | Pass |
+| The Princess and the Goblin | 12 | 127 | Pass |
+| The Princess and the Pea | 3 | 3 | Pass |
+| The Tale of Jemima Puddle-Duck | 5 | 10 | Pass |
+| The Tale of Peter Rabbit | 5 | 10 | Pass |
+| The Town Mouse and the Country Mouse | 1 | — | Pass |
+| The Twelve Dancing Princesses | 5 | 7 | Pass |
+| The Ugly Duckling | 6 | 11 | Pass |
+| The Wonderful Wizard of Oz | 10 | 101 | Pass |
+| Thumbelina | 6 | 13 | Pass |
+
+
+## Confirmed improvements in this draft
+
+- Leading authored headings exactly matching the generated chapter heading were visibly duplicated. 87 matching published chapter references, no heading-only first blocks. Suppress only the duplicate leading heading in its existing block, preserving authored text, asset mapping, block IDs and real subheadings. The classic Alice typographic asterisk separators are rendered as thematic breaks rather than hollow/empty inline formatting. No manuscript or artwork content changed.
+- Narrow dual-edition reading toolbars clipped controls off the right edge; the fixed toolbar wraps complete labelled groups with slightly larger compact controls. At 390 × 844 all controls are accessible while the reading scroller retains space. Existing picture-book layout preserved.
+- Reproduced Alice Modern moving from `the-long-fall` to `a-rabbit-with-a-watch` when font size increased, and Classic moved from its fourth block to later/earlier content after resize or reopen. Preserve a semantic chapter/block/fraction through text-size, spacing, viewport/orientation reflow and instant bookmark restoration. Suppress layout-generated scroll updates while settling; flush visible reading position on pagehide. No new save schema or new preference; default and alternate editions remain separate. Paged picture book retains exact page progress and real touch/navigation.
+- Local representative corrected Modern and Classic position probes retained the original anchors across font/viewport changes and reopen. The added browser contracts cover narrow controls, duplicate heading, independent edition bookmarks, pagehide/reload and unchanged non-reading Adventure state. Latest targeted repeated browser qualification and full Adventure sweep remain in progress; record exact results before grouped preview acceptance. Full authoritative qualification is still mandatory after human acceptance.
