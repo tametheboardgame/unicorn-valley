@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "id": "the-emperors-new-clothes",
+  "title": "The Emperor's New Clothes",
+  "description": "Two cunning strangers convince a clothes-loving emperor that their imaginary cloth is magical, until a little child tells the truth.",
+  "catalogueBlurb": "An emperor’s imaginary new suit is no match for one honest little voice.",
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "truth",
+    "courage",
+    "humour",
+    "fairy-tale",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Andersen’s public-domain 1837 tale in H. L. Brækstad’s 1900 translation",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Emperor%27s_New_Clothes",
+          "notes": "Original child-friendly wording. UK/US historical underlying source rights established in source register."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Scene-specific artwork pending independent visual review; no historic or contemporary publisher art copied."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1837,
+        "curatorNotes": "Gentle humorous retelling in three chapters; discreetly clothed illustrations of the parade. Historical satire and truth-telling retained."
+      },
+      "chapters": [
+        {
+          "id": "the-emperors-fashion",
+          "title": "The Emperor’s Wardrobe",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "invisible-cloth",
+          "title": "A Most Unusual Fitting",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "parade-of-honesty",
+          "title": "The Little Voice in the Crowd",
+          "path": "chapters/03.md"
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, Fairy Tales and Stories, H. L. Brækstad translation, New York: The Century Co., 1900, pp. 473–478",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Emperor%27s_New_Clothes",
+          "notes": "Full story transcribed from the exact historical edition; source transcluded printed pp. 471–478, all pages quality 4; comparison with scan OCR confirms full narrative and source boundaries. One paragraph joined across illustrated leaf. No text modernization, no later publisher matter. UK/US rights established."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New matching Story House illustrations reused from modern edition",
+          "notes": "Artwork pending independent review, including modest fully clothed parade illustration, not a literal depiction of historical undress."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1837,
+        "curatorNotes": "Contains complete historical satire, including non-sexual narrative of the emperor undressed; illustrations are discreet and non-explicit. Modern is child-friendly default. 16 continuous story paragraphs arranged across eight pages."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Emperor's New Clothes",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        }
+      ]
+    }
+  ]
+}

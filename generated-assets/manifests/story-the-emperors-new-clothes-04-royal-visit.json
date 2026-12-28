@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "17lYAFjOuobiSuiOJiKQe7kT-MKyYaf1s"
+  },
+  "expectedSourceName": "sh2-b01-the-emperors-new-clothes-04-royal-visit-v2.png",
+  "destination": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-04-royal-visit.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
