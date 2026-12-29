@@ -1,3 +1,4 @@
+import { generateGraphicsTextureOnce } from '../visual/PaintedGraphicsTexture';
 import Phaser from 'phaser';
 
 export const PLAYER_PLACEHOLDER_TEXTURE_KEY = 'player-unicorn-placeholder';
@@ -26,6 +27,6 @@ export function ensurePlayerPlaceholderTexture(scene: Phaser.Scene): void {
   graphics.fillStyle(0x4b3066, 1);
   graphics.fillCircle(88, 30, 3);
 
-  graphics.generateTexture(PLAYER_PLACEHOLDER_TEXTURE_KEY, 112, 84);
+  generateGraphicsTextureOnce(graphics, PLAYER_PLACEHOLDER_TEXTURE_KEY, 112, 84);
   graphics.destroy();
 }

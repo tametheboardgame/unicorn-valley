@@ -1,0 +1,45 @@
+{
+  "titleId": "little-red-riding-hood",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on named historical source",
+      "sourceUrl": "https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/Little_Red-Cap",
+      "notes": "Named Margaret Hunt 1884 translation of Grimm Tale 26, complete two-episode narrative verified. Hunt died 1912; UK/US original translation public domain. New wording adapts grandmother/girl rescue without swallowing, bodily harm or killing; second wolf keeps roof and trough motif but escapes unharmed. No modern translation reused. Full Classic separate exact attributed historical source if included; modern artwork incompatible with violent scene not used there."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Planned new original Story House generated artwork",
+      "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1884,
+    "curatorNotes": "Named Margaret Hunt 1884 translation of Grimm Tale 26, complete two-episode narrative verified. Hunt died 1912; UK/US original translation public domain. New wording adapts grandmother/girl rescue without swallowing, bodily harm or killing; second wolf keeps roof and trough motif but escapes unharmed. No modern translation reused. Full Classic separate exact attributed historical source if included; modern artwork incompatible with violent scene not used there."
+  },
+  "classicByline": "Brothers Grimm, translated by Margaret Hunt",
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Brothers Grimm, Little Red-Cap, Margaret Hunt English translation, Grimm’s Household Tales Volume I, 1884, exact attributed scan-backed Wikisource narrative transcription",
+      "sourceUrl": "https://en.wikisource.org/wiki/Grimm%27s_Household_Tales,_Volume_1/Little_Red-Cap",
+      "notes": "Complete 33 source segments, 1376 words including entire second wolf episode. Preserves source transcription word-for-word; no first-print typography/punctuation equivalence claimed. UK/US rights; original footnote and later publisher matter excluded."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Four matching planned new Story House illustrations reused from modern edition",
+      "notes": "Modern softened rescue and non-fatal second wolf ending art deliberately not attached to historical text. All actual assets independently reviewed before release."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete-text arrangement of attributed Hunt transcription"
+    },
+    "originalPublicationYear": 1884,
+    "curatorNotes": "Unabridged 1884 English narrative with both wolf encounters, historical violence and dated wording. Modern edition is child-friendly default."
+  }
+}

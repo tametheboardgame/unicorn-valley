@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "10F7BCNw5sXRhNryAS_csda2UL-bHlbOt"
+  },
+  "expectedSourceName": "sh2-b01-goldilocks-05-reunion-v03.png",
+  "destination": "public/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-05-reunion.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 4
+}

@@ -1,0 +1,103 @@
+{
+  "titleId": "the-velveteen-rabbit",
+  "coverScene": "03-garden-friends",
+  "assets": [
+    {
+      "scene": "01-christmas",
+      "sourceName": "sh2-b01-the-velveteen-rabbit-01-christmas-v01.png",
+      "localSourcePath": "art/the-velveteen-rabbit-01-christmas-v01.png",
+      "driveFileId": "1bECuPRV4WodhpvDitgeQz07C_u0ZAem4",
+      "sha256": "fa73ce59c94b786dd6a9b6c605013e0e10b915dd81653f77d9acda3e49a2e1d8",
+      "dimensions": [1536, 1024],
+      "review": "pass",
+      "reviewEvidence": "Independent actual-art PASS: New plump stitched brown/cream toy, right-cheek patch, black buttons, pink ears/whiskers; Christmas only here.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "02-skin-horse",
+      "sourceName": "sh2-b01-the-velveteen-rabbit-02-skin-horse-v01.png",
+      "localSourcePath": "art/the-velveteen-rabbit-02-skin-horse-v01.png",
+      "driveFileId": "1w6ADigZgLaFUsXS6eFUO0VTirI2Irxt6",
+      "sha256": "3c8b89a400c58286c3e0d77dd2764ae1dea16c4fec58e97cc556a0b84342bc67",
+      "dimensions": [1536, 1024],
+      "review": "pass",
+      "reviewEvidence": "Independent actual-art PASS: Matching patches/buttons, old patched fabric rocking horse; no holiday props.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "03-garden-friends",
+      "sourceName": "sh2-b01-the-velveteen-rabbit-03-garden-friends-v02.png",
+      "localSourcePath": "art/the-velveteen-rabbit-03-garden-friends-v02.png",
+      "driveFileId": "1G6FBpIID3RS1nC9lUZ-c-lL1uXE3UFOE",
+      "sha256": "f81af0b09802e8066cccc63db89957b896c0babe443113f5dd135cd49c89b0bb",
+      "dimensions": [1536, 1024],
+      "review": "pass",
+      "reviewEvidence": "Independent actual-art PASS: Matching toy, boy, wheelbarrow; centre 3:4 crop retains both subjects; cover approved.",
+      "stagingVerified": true,
+      "revision": 2
+    },
+    {
+      "scene": "04-wild-rabbits",
+      "sourceName": "sh2-b01-the-velveteen-rabbit-04-wild-rabbits-v01.png",
+      "localSourcePath": "art/the-velveteen-rabbit-04-wild-rabbits-v01.png",
+      "driveFileId": "11B6YY5b_OQNlO0JxQtOciUmCrzRhnb4v",
+      "sha256": "e7de4d36868aa531279361ba781b3d0d8fbdb9458f1f4cfccc44195384138c83",
+      "dimensions": [1536, 1024],
+      "review": "pass",
+      "reviewEvidence": "Independent actual-art PASS: Stitched immobile toy versus articulated wild rabbits; same face markings.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "05-illness",
+      "sourceName": "sh2-b01-the-velveteen-rabbit-05-illness-v01.png",
+      "localSourcePath": "art/the-velveteen-rabbit-05-illness-v01.png",
+      "driveFileId": "1vCkWASDwEvFwFcSEq6hx-KUmfNE5jknt",
+      "sha256": "d84fbedcd639c277513609dc83af2b9812509889c6d8057e6ee56c1e6a2c4839",
+      "dimensions": [1536, 1024],
+      "review": "pass",
+      "reviewEvidence": "Independent actual-art PASS: Faded ears, absent whiskers, worn velveteen, coherent boy/quiet room/Nana.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "06-tear-flower",
+      "sourceName": "sh2-b01-the-velveteen-rabbit-06-tear-flower-v02.png",
+      "localSourcePath": "art/the-velveteen-rabbit-06-tear-flower-v02.png",
+      "driveFileId": "13LANLNqlPyzaTReHqx3nD5U0iJO6ovRo",
+      "sha256": "45b42ec0d676fc909e1dbc2dcd1b2295a0374f8a19417974a2fe3787eb9b4f42",
+      "dimensions": [1536, 1024],
+      "review": "pass",
+      "reviewEvidence": "Independent actual-art PASS: Worn toy with tear/seams/buttons, fairy emerging from bloom, no holiday props or fire.",
+      "stagingVerified": true,
+      "revision": 2
+    },
+    {
+      "scene": "07-first-hop",
+      "sourceName": "sh2-b01-the-velveteen-rabbit-07-first-hop-v01.png",
+      "localSourcePath": "art/the-velveteen-rabbit-07-first-hop-v01.png",
+      "driveFileId": "1iYaxADceDgpvsecQla4FmhCtXyrEcYKP",
+      "sha256": "08878562df7551c79e9bb8a7a9301466443b04409d83ca117fbe7664153dabd6",
+      "dimensions": [1536, 1024],
+      "review": "pass",
+      "reviewEvidence": "Independent actual-art PASS: Recognisable face and soft patch markings in living rabbit; articulated legs and whiskers, no toy duplicate.",
+      "stagingVerified": true,
+      "revision": 1
+    },
+    {
+      "scene": "08-spring-return",
+      "sourceName": "sh2-b01-the-velveteen-rabbit-08-spring-return-v01.png",
+      "localSourcePath": "art/the-velveteen-rabbit-08-spring-return-v01.png",
+      "driveFileId": "1qUH-shVZmP39kdwx9cJ9Xas9ebUiJCDb",
+      "sha256": "a52b0135ad04eb5943b6be23db07a270cacd6e33590c10d4db1c4afba16aaba5",
+      "dimensions": [1536, 1024],
+      "review": "pass",
+      "reviewEvidence": "Independent actual-art PASS: Same boy and two living rabbits; former toy's face/patch signature and season consistent.",
+      "stagingVerified": true,
+      "revision": 1
+    }
+  ],
+  "cumulativeReview": "Independent all eight scene and cropped cover review passed."
+}

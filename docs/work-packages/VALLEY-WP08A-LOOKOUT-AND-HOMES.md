@@ -67,3 +67,9 @@ David approved the [combined preview](https://c49d43af.everhorn.pages.dev/?diagn
 - Reconciled with `f83633c5` including #452 unchanged. Reviewed home-only scene branches, scope disposal, preview isolation, preserved item and quest IDs, approach coordinates, navigation, and the new test registration. No runtime change to the accepted four locations after review. Release remains subject to explicit approval and complete exact-head qualification.
 
 - On 29 December, reconciled #454 from main at `3a9b0b48` unchanged. [Run 52325002841](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52325002841) passed the homes and five shards. The 45-second journey cap expired reading the canvas at the second telescope visit. Keep that cap and every input, assertion and reload. Project touches directly on the fixed-size lookout and transfer only the requested object for individual checks. Scrolling scenes still wait for a steady camera.
+
+### ENG-WP5 integration, 29 December
+
+Refreshed the approved four interiors against main #461 (`2b185156`). The shared painter now registers a completed surface once and still refreshes it for time changes. This is the World adaptation from the reviewed engineering probe, without its other branch changes. Scope disposal, room layouts and save isolation remain intact. The #459 Vite rules are retained. #457 also groups the scene lifecycle helper.
+
+On this integration, all four home and lookout browser journeys passed in Chromium with Canvas rendering. The 47 focused painting, lookout and save tests passed along with type checks, architecture, static smoke and the production budget (539.3 KiB gzip to first play). Keep the exact release candidate qualification, physical device check and production decision separate. The Story House catalogue is unchanged from main.

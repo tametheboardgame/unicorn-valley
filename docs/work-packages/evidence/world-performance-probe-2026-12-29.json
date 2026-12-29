@@ -1,0 +1,810 @@
+{
+  "date": "2026-12-29",
+  "baseline": "f5f4612b6defc7c0b5f7d3ef90f13779eb0c7ca6",
+  "preview": "f31402e4d48e6cec66f34952c4c2306a7a76b205",
+  "viewport": [800, 1280],
+  "emulatedTouch": true,
+  "sampleWindowMs": 7000,
+  "rows": [
+    {
+      "origin": "https://everhorn.pages.dev",
+      "scene": "WhisperingWoodsScene",
+      "data": null,
+      "transition": 3275,
+      "createUploadsPx": 3082642,
+      "createUploads": 170,
+      "perf": {
+        "sampleCount": 13,
+        "averageFrameMs": 621.4307692307406,
+        "p95FrameMs": 1175.4000000003725,
+        "worstFrameMs": 1175.4000000003725,
+        "longFrameCount": 12
+      },
+      "steadyUploadsPx": 218880,
+      "drawsPerFrame": 72,
+      "metrics": {
+        "TaskDuration": 8.445749000000001,
+        "ScriptDuration": 1.0506580000000003,
+        "JSHeapUsedSize": 2326248,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 624,
+        "writes": 312,
+        "time": 30.600000001490116,
+        "parses": 936,
+        "parseTime": 36.10000000335276
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "WhisperingWoodsScene",
+          "count": 435,
+          "types": {
+            "Rectangle": 59,
+            "Sprite": 22,
+            "Zone": 26,
+            "Container": 38,
+            "Graphics": 45,
+            "Ellipse": 86,
+            "Arc": 99,
+            "Text": 57,
+            "Image": 3
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://everhorn.pages.dev",
+      "scene": "FireflyGroveScene",
+      "data": null,
+      "transition": 1293,
+      "createUploadsPx": 660396,
+      "createUploads": 73,
+      "perf": {
+        "sampleCount": 32,
+        "averageFrameMs": 233.26250000001164,
+        "p95FrameMs": 404.59999999962747,
+        "worstFrameMs": 407.7999999988824,
+        "longFrameCount": 31
+      },
+      "steadyUploadsPx": 20,
+      "drawsPerFrame": 21.375,
+      "metrics": {
+        "TaskDuration": 7.526114,
+        "ScriptDuration": 0.4995219999999998,
+        "JSHeapUsedSize": 2697500,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 262,
+        "writes": 131,
+        "time": 10.200000006705523,
+        "parses": 393,
+        "parseTime": 11.200000001117587
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "FireflyGroveScene",
+          "count": 104,
+          "types": {
+            "Rectangle": 17,
+            "Graphics": 17,
+            "Ellipse": 6,
+            "Arc": 32,
+            "Text": 19,
+            "Sprite": 5,
+            "Container": 2,
+            "Zone": 5,
+            "Image": 1
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://everhorn.pages.dev",
+      "scene": "WindmillLookoutScene",
+      "data": null,
+      "transition": 1208,
+      "createUploadsPx": 665366,
+      "createUploads": 69,
+      "perf": {
+        "sampleCount": 45,
+        "averageFrameMs": 161.79333333331678,
+        "p95FrameMs": 303,
+        "worstFrameMs": 335.3999999985099,
+        "longFrameCount": 44
+      },
+      "steadyUploadsPx": 20,
+      "drawsPerFrame": 18.755555555555556,
+      "metrics": {
+        "TaskDuration": 7.528939000000001,
+        "ScriptDuration": 0.5229569999999999,
+        "JSHeapUsedSize": 4080580,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 334,
+        "writes": 167,
+        "time": 10.400000002235174,
+        "parses": 501,
+        "parseTime": 13.899999994784594
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "WindmillLookoutScene",
+          "count": 97,
+          "types": {
+            "Rectangle": 25,
+            "Ellipse": 5,
+            "Text": 18,
+            "Arc": 25,
+            "Graphics": 15,
+            "Sprite": 1,
+            "Container": 2,
+            "Zone": 5,
+            "Image": 1
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://everhorn.pages.dev",
+      "scene": "VillageInteriorScene",
+      "data": {
+        "interiorId": "rosehip-cottage"
+      },
+      "transition": 1438,
+      "createUploadsPx": 706347,
+      "createUploads": 66,
+      "perf": {
+        "sampleCount": 19,
+        "averageFrameMs": 396.5,
+        "p95FrameMs": 757.5,
+        "worstFrameMs": 757.5,
+        "longFrameCount": 18
+      },
+      "steadyUploadsPx": 4072,
+      "drawsPerFrame": 22.31578947368421,
+      "metrics": {
+        "TaskDuration": 8.639486999999995,
+        "ScriptDuration": 0.5660189999999998,
+        "JSHeapUsedSize": -984676,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 196,
+        "writes": 98,
+        "time": 13.100000001490116,
+        "parses": 294,
+        "parseTime": 22.700000002980232
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "VillageInteriorScene",
+          "count": 124,
+          "types": {
+            "Rectangle": 25,
+            "Sprite": 12,
+            "Graphics": 24,
+            "Ellipse": 8,
+            "Arc": 31,
+            "Text": 16,
+            "Container": 2,
+            "Zone": 5,
+            "Image": 1
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://everhorn.pages.dev",
+      "scene": "MoonflowerGladeScene",
+      "data": null,
+      "transition": 1558,
+      "createUploadsPx": 1373678,
+      "createUploads": 101,
+      "perf": {
+        "sampleCount": 13,
+        "averageFrameMs": 565.9692307692021,
+        "p95FrameMs": 1010.2000000011176,
+        "worstFrameMs": 1010.2000000011176,
+        "longFrameCount": 12
+      },
+      "steadyUploadsPx": 219984,
+      "drawsPerFrame": 107.84615384615384,
+      "metrics": {
+        "TaskDuration": 8.389257,
+        "ScriptDuration": 0.9270380000000005,
+        "JSHeapUsedSize": -1658276,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 1302,
+        "writes": 651,
+        "time": 34.89999998919666,
+        "parses": 1953,
+        "parseTime": 31.300000017508864
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "MoonflowerGladeScene",
+          "count": 949,
+          "types": {
+            "Rectangle": 162,
+            "Container": 78,
+            "Sprite": 23,
+            "Zone": 20,
+            "Arc": 186,
+            "Graphics": 72,
+            "Ellipse": 306,
+            "Text": 30,
+            "Image": 69,
+            "Star": 3
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://everhorn.pages.dev",
+      "scene": "WhisperingWoodsScene",
+      "data": null,
+      "transition": 3097,
+      "createUploadsPx": 157592,
+      "createUploads": 148,
+      "perf": {
+        "sampleCount": 27,
+        "averageFrameMs": 261.9037037037175,
+        "p95FrameMs": 623.5999999996275,
+        "worstFrameMs": 645.6999999992549,
+        "longFrameCount": 27
+      },
+      "steadyUploadsPx": 0,
+      "drawsPerFrame": 71.88888888888889,
+      "metrics": {
+        "TaskDuration": 8.616757000000007,
+        "ScriptDuration": 1.2856290000000001,
+        "JSHeapUsedSize": -8734312,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 1226,
+        "writes": 613,
+        "time": 75.00000000186265,
+        "parses": 1839,
+        "parseTime": 46.79999999888241
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "WhisperingWoodsScene",
+          "count": 439,
+          "types": {
+            "Rectangle": 59,
+            "Sprite": 22,
+            "Zone": 26,
+            "Container": 38,
+            "Graphics": 45,
+            "Ellipse": 88,
+            "Arc": 101,
+            "Text": 57,
+            "Image": 3
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://3880de6f.everhorn.pages.dev",
+      "scene": "WhisperingWoodsScene",
+      "data": null,
+      "transition": 3966,
+      "createUploadsPx": 8651592,
+      "createUploads": 234,
+      "perf": {
+        "sampleCount": 23,
+        "averageFrameMs": 344.0999999999514,
+        "p95FrameMs": 522.8000000007451,
+        "worstFrameMs": 674.7000000011176,
+        "longFrameCount": 22
+      },
+      "steadyUploadsPx": 109440,
+      "drawsPerFrame": 57.21739130434783,
+      "metrics": {
+        "TaskDuration": 8.116551000000001,
+        "ScriptDuration": 1.164543,
+        "JSHeapUsedSize": -3107936,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 1018,
+        "writes": 509,
+        "time": 18.899999989196658,
+        "parses": 1527,
+        "parseTime": 20.10000000707805
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "WhisperingWoodsScene",
+          "count": 494,
+          "types": {
+            "Rectangle": 26,
+            "Sprite": 22,
+            "Zone": 26,
+            "Container": 35,
+            "Graphics": 45,
+            "Ellipse": 15,
+            "Image": 232,
+            "Arc": 55,
+            "Text": 38
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://3880de6f.everhorn.pages.dev",
+      "scene": "FireflyGroveScene",
+      "data": null,
+      "transition": 934,
+      "createUploadsPx": 4203749,
+      "createUploads": 80,
+      "perf": {
+        "sampleCount": 22,
+        "averageFrameMs": 340.8999999999492,
+        "p95FrameMs": 535.5,
+        "worstFrameMs": 557.7999999988824,
+        "longFrameCount": 21
+      },
+      "steadyUploadsPx": 20,
+      "drawsPerFrame": 18.59090909090909,
+      "metrics": {
+        "TaskDuration": 8.00676,
+        "ScriptDuration": 0.6167119999999997,
+        "JSHeapUsedSize": -2715136,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 200,
+        "writes": 100,
+        "time": 7.000000001862645,
+        "parses": 300,
+        "parseTime": 12.399999989196658
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "FireflyGroveScene",
+          "count": 106,
+          "types": {
+            "Sprite": 5,
+            "Image": 19,
+            "Ellipse": 6,
+            "Arc": 25,
+            "Container": 2,
+            "Graphics": 14,
+            "Text": 15,
+            "Zone": 5,
+            "Rectangle": 15
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://3880de6f.everhorn.pages.dev",
+      "scene": "WindmillLookoutScene",
+      "data": null,
+      "transition": 1380,
+      "createUploadsPx": 4485383,
+      "createUploads": 76,
+      "perf": {
+        "sampleCount": 36,
+        "averageFrameMs": 206.15000000001035,
+        "p95FrameMs": 322.40000000037253,
+        "worstFrameMs": 434.19999999925494,
+        "longFrameCount": 35
+      },
+      "steadyUploadsPx": 20,
+      "drawsPerFrame": 19.97222222222222,
+      "metrics": {
+        "TaskDuration": 8.029702000000004,
+        "ScriptDuration": 0.5240169999999997,
+        "JSHeapUsedSize": 3179972,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 290,
+        "writes": 145,
+        "time": 11.99999999627471,
+        "parses": 435,
+        "parseTime": 12.599999994039536
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "WindmillLookoutScene",
+          "count": 92,
+          "types": {
+            "Image": 7,
+            "Sprite": 6,
+            "Graphics": 17,
+            "Rectangle": 16,
+            "Ellipse": 1,
+            "Arc": 23,
+            "Container": 2,
+            "Text": 15,
+            "Zone": 5
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://3880de6f.everhorn.pages.dev",
+      "scene": "VillageInteriorScene",
+      "data": {
+        "interiorId": "rosehip-cottage"
+      },
+      "transition": 1656,
+      "createUploadsPx": 5179403,
+      "createUploads": 101,
+      "perf": {
+        "sampleCount": 33,
+        "averageFrameMs": 223.32121212120083,
+        "p95FrameMs": 574.6999999992549,
+        "worstFrameMs": 709.7000000011176,
+        "longFrameCount": 32
+      },
+      "steadyUploadsPx": 4862,
+      "drawsPerFrame": 19.666666666666668,
+      "metrics": {
+        "TaskDuration": 7.737568000000003,
+        "ScriptDuration": 0.5610680000000006,
+        "JSHeapUsedSize": 6799148,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 266,
+        "writes": 133,
+        "time": 22.30000000447035,
+        "parses": 399,
+        "parseTime": 13.09999999590218
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "VillageInteriorScene",
+          "count": 110,
+          "types": {
+            "Sprite": 12,
+            "Image": 20,
+            "Ellipse": 1,
+            "Arc": 23,
+            "Container": 2,
+            "Graphics": 14,
+            "Text": 15,
+            "Zone": 8,
+            "Rectangle": 15
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://3880de6f.everhorn.pages.dev",
+      "scene": "MoonflowerGladeScene",
+      "data": null,
+      "transition": 2482,
+      "createUploadsPx": 1373678,
+      "createUploads": 101,
+      "perf": {
+        "sampleCount": 24,
+        "averageFrameMs": 328.27916666671325,
+        "p95FrameMs": 782.1999999992549,
+        "worstFrameMs": 905.6999999992549,
+        "longFrameCount": 23
+      },
+      "steadyUploadsPx": 410212,
+      "drawsPerFrame": 104.375,
+      "metrics": {
+        "TaskDuration": 8.148893999999999,
+        "ScriptDuration": 1.1177219999999997,
+        "JSHeapUsedSize": 4712824,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 2262,
+        "writes": 1133,
+        "time": 50.20000000856817,
+        "parses": 3392,
+        "parseTime": 60.1999999973923
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "MoonflowerGladeScene",
+          "count": 933,
+          "types": {
+            "Rectangle": 164,
+            "Container": 77,
+            "Sprite": 25,
+            "Zone": 5,
+            "Arc": 179,
+            "Graphics": 77,
+            "Ellipse": 302,
+            "Text": 32,
+            "Image": 69,
+            "Star": 3
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    },
+    {
+      "origin": "https://3880de6f.everhorn.pages.dev",
+      "scene": "WhisperingWoodsScene",
+      "data": null,
+      "transition": 4793,
+      "createUploadsPx": 5715973,
+      "createUploads": 205,
+      "perf": {
+        "sampleCount": 10,
+        "averageFrameMs": 861.7299999998883,
+        "p95FrameMs": 1372,
+        "worstFrameMs": 1372,
+        "longFrameCount": 9
+      },
+      "steadyUploadsPx": 0,
+      "drawsPerFrame": 62.3,
+      "metrics": {
+        "TaskDuration": 8.423300999999995,
+        "ScriptDuration": 0.704168000000001,
+        "JSHeapUsedSize": 3145268,
+        "LayoutDuration": 0
+      },
+      "storage": {
+        "reads": 498,
+        "writes": 249,
+        "time": 27.699999999254942,
+        "parses": 747,
+        "parseTime": 13.400000002235174
+      },
+      "errors": [],
+      "objects": [
+        {
+          "key": "WhisperingWoodsScene",
+          "count": 494,
+          "types": {
+            "Rectangle": 26,
+            "Sprite": 22,
+            "Zone": 26,
+            "Container": 35,
+            "Graphics": 45,
+            "Ellipse": 15,
+            "Image": 232,
+            "Arc": 55,
+            "Text": 38
+          }
+        },
+        {
+          "key": "ExplorationHudOverlayScene",
+          "count": 27,
+          "types": {
+            "Graphics": 9,
+            "Rectangle": 10,
+            "Image": 1,
+            "Text": 7
+          }
+        }
+      ],
+      "canvas": [[1280, 720]]
+    }
+  ],
+  "microbenchmark": [
+    {
+      "i": 0,
+      "label": "baseline",
+      "elapsedMs": 581.7687599999999,
+      "writes": 2400,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 0,
+      "label": "candidate",
+      "elapsedMs": 326.06921099999977,
+      "writes": 0,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 1,
+      "label": "candidate",
+      "elapsedMs": 240.74550499999987,
+      "writes": 0,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 1,
+      "label": "baseline",
+      "elapsedMs": 397.19167000000016,
+      "writes": 2400,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 2,
+      "label": "baseline",
+      "elapsedMs": 592.1878920000004,
+      "writes": 2400,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 2,
+      "label": "candidate",
+      "elapsedMs": 415.03943900000013,
+      "writes": 0,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 3,
+      "label": "candidate",
+      "elapsedMs": 162.71516800000018,
+      "writes": 0,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 3,
+      "label": "baseline",
+      "elapsedMs": 350.1911229999996,
+      "writes": 2400,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 4,
+      "label": "baseline",
+      "elapsedMs": 537.3910759999999,
+      "writes": 2400,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 4,
+      "label": "candidate",
+      "elapsedMs": 169.14643200000046,
+      "writes": 0,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 5,
+      "label": "candidate",
+      "elapsedMs": 131.1035409999995,
+      "writes": 0,
+      "serializedBytes": 3262
+    },
+    {
+      "i": 5,
+      "label": "baseline",
+      "elapsedMs": 299.42676499999925,
+      "writes": 2400,
+      "serializedBytes": 3262
+    }
+  ]
+}

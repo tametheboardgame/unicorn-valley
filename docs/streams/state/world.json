@@ -6,7 +6,7 @@
   "workPackagePath": "docs/work-packages/VALLEY-WP08A-LOOKOUT-AND-HOMES.md",
   "branch": "agent/world-wp08a-sunbeam",
   "prNumber": 453,
-  "baseMainSha": "3a9b0b4856967425700a1863b2f47a87b1d3cc7e",
+  "baseMainSha": "2b185156d9d48b571fe87b4e8c8bde2221c1b107",
   "updatedOn": "2026-12-29",
-  "note": "WP08A #453 visual baseline approved for all four locations on 28 December. Verify refreshed CI and hold release for explicit approval. WP08B starts with Whispering Woods. Apply the same quality standard to every area. Dot retains Story House."
+  "note": "All four locations visually approved. Refreshed on #461 with ENG-WP5 painting, four browser journeys passed. Included in the World #457 stack. Hold for device and release approval. Dot owns Story House."
 }

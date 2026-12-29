@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1WFjmLI3gTsFph8j4ZegjaF2mzDIj_GxC"
+  },
+  "expectedSourceName": "sh2-b01-wind-willows-08-badgers-tunnels-v01.png",
+  "destination": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-08-badgers-tunnels.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

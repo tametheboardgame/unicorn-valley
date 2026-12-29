@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "19FM1GDxTfpSGnFTDLZrTMGGoMe1U6lYI"
+  },
+  "expectedSourceName": "sh2-b01-the-snow-queen-18-gerdas-return-v1.png",
+  "destination": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-18-gerdas-return.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

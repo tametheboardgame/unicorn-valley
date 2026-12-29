@@ -158,11 +158,11 @@
                 {
                   "id": "millar-psammead",
                   "blockId": "the-thing-in-the-sand",
-                  "path": "illustrations/psammead.webp",
-                  "alt": "H. R. Millar's original illustration of the Psammead.",
+                  "path": "illustrations/historic/millar-04.webp",
+                  "alt": "Anthea discovers the Psammead in the sand.",
                   "placement": "full-width",
-                  "width": 830,
-                  "height": 968,
+                  "width": 355,
+                  "height": 400,
                   "caption": "Illustration by H. R. Millar, 1902."
                 }
               ]
@@ -172,12 +172,12 @@
               "illustrations": [
                 {
                   "id": "millar-guineas",
-                  "blockId": "a-mountain-of-money",
-                  "path": "illustrations/golden-guineas.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "blockId": "money-that-will-not-spend",
+                  "path": "illustrations/historic/millar-09.webp",
+                  "alt": "A shopkeeper examines one of the children’s unusual gold coins.",
                   "placement": "full-width",
-                  "width": 934,
-                  "height": 804,
+                  "width": 400,
+                  "height": 360,
                   "caption": "Illustration by H. R. Millar, 1902."
                 }
               ]
@@ -187,12 +187,12 @@
               "illustrations": [
                 {
                   "id": "millar-being-wanted",
-                  "blockId": "everybody-wants-the-lamb",
-                  "path": "illustrations/being-wanted.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "blockId": "keeping-him-safe",
+                  "path": "illustrations/historic/millar-14.webp",
+                  "alt": "The children rush after the carriage to keep their baby brother nearby.",
                   "placement": "full-width",
-                  "width": 781,
-                  "height": 858,
+                  "width": 330,
+                  "height": 400,
                   "caption": "Illustration by H. R. Millar, 1902."
                 }
               ]
@@ -203,11 +203,11 @@
                 {
                   "id": "millar-wings",
                   "blockId": "into-the-sky",
-                  "path": "illustrations/wings.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "path": "illustrations/historic/millar-19.webp",
+                  "alt": "Children with wings fly over Rochester.",
                   "placement": "full-width",
-                  "width": 880,
-                  "height": 641,
+                  "width": 235,
+                  "height": 400,
                   "caption": "Illustration by H. R. Millar, 1902."
                 }
               ]
@@ -218,11 +218,11 @@
                 {
                   "id": "millar-tower",
                   "blockId": "sunset-on-the-tower",
-                  "path": "illustrations/tower.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "path": "illustrations/historic/millar-23.webp",
+                  "alt": "The children fall asleep on the church tower.",
                   "placement": "full-width",
-                  "width": 892,
-                  "height": 773,
+                  "width": 386,
+                  "height": 400,
                   "caption": "Illustration by H. R. Millar, 1902."
                 }
               ]
@@ -231,28 +231,13 @@
               "chapterId": "grown-up",
               "illustrations": [
                 {
-                  "id": "millar-grown-up",
-                  "blockId": "the-lamb-grows-up",
-                  "path": "illustrations/grown-up.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
-                  "placement": "full-width",
-                  "width": 1000,
-                  "height": 1020,
-                  "caption": "Illustration by H. R. Millar, 1902."
-                }
-              ]
-            },
-            {
-              "chapterId": "the-game-comes-to-life",
-              "illustrations": [
-                {
                   "id": "millar-game",
-                  "blockId": "not-a-game-anymore",
+                  "blockId": "keeping-him-nearby",
                   "path": "illustrations/game-comes-to-life.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "alt": "The grown-up Lamb and the children stand beside a bicycle.",
                   "placement": "full-width",
-                  "width": 812,
-                  "height": 1236,
+                  "width": 788,
+                  "height": 1200,
                   "caption": "Illustration by H. R. Millar, 1902."
                 }
               ]
@@ -263,11 +248,11 @@
                 {
                   "id": "millar-last-wish",
                   "blockId": "one-last-favour",
-                  "path": "illustrations/last-wish.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "path": "illustrations/historic/millar-47.webp",
+                  "alt": "Anthea and Jane watch the Psammead disappearing into the sand.",
                   "placement": "full-width",
-                  "width": 836,
-                  "height": 1424,
+                  "width": 400,
+                  "height": 373,
                   "caption": "Illustration by H. R. Millar, 1902."
                 }
               ]
@@ -292,8 +277,8 @@
                   "path": "illustrations/generated/thing-in-the-sand.webp",
                   "alt": "Cyril, Anthea, Robert and Jane discover the grumpy, furry Psammead emerging from the gravel-pit sand.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -317,8 +302,8 @@
                   "path": "illustrations/generated/golden-guineas.webp",
                   "alt": "The four older children sit amid an enormous glittering heap of old golden guineas while the Psammead retreats into the sand.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -347,8 +332,8 @@
                   "path": "illustrations/generated/into-the-sky.webp",
                   "alt": "Cyril, Anthea, Robert and Jane fly over the English countryside on enormous feathered wings.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -362,8 +347,8 @@
                   "path": "illustrations/generated/sunset-on-tower.webp",
                   "alt": "The four wingless children realise they are stranded high on a church tower at sunset beside a locked door.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -377,8 +362,8 @@
                   "path": "illustrations/generated/house-becomes-castle.webp",
                   "alt": "Robert, still in his green clothes, stares as the White House has become a vast medieval castle surrounded by tents and soldiers.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -392,8 +377,8 @@
                   "path": "illustrations/generated/defend-castle.webp",
                   "alt": "The four children improvise a defence from the battlements with water, fruit, bedding and a broom while the besieging force gathers below.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -407,8 +392,8 @@
                   "path": "illustrations/generated/very-large-robert.webp",
                   "alt": "A gigantic Robert in his familiar green clothes towers over Cyril, Anthea and Jane while astonished villagers look on.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -452,8 +437,8 @@
                   "path": "illustrations/generated/jewels.webp",
                   "alt": "Mother admires a newly appeared jewel in her bedroom while more jewellery surrounds her and the four children react with horror.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -462,8 +447,8 @@
                   "path": "illustrations/generated/last-favour.webp",
                   "alt": "At sunset in the gravel pit, the four children gather quietly around the tired Psammead as it prepares to disappear into the sand.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1142,28 +1127,13 @@
               "illustrations": [
                 {
                   "id": "full-millar-psammead",
-                  "path": "illustrations/psammead.webp",
-                  "alt": "H. R. Millar's original illustration of the Psammead.",
+                  "path": "illustrations/historic/millar-04.webp",
+                  "alt": "Anthea discovers the Psammead in the sand.",
                   "placement": "full-width",
-                  "width": 830,
-                  "height": 968,
+                  "width": 355,
+                  "height": 400,
                   "caption": "Illustration by H. R. Millar, 1902.",
-                  "blockId": "oh-well-if-that-s-your-wish-the-113df7b"
-                }
-              ]
-            },
-            {
-              "chapterId": "page-019",
-              "illustrations": [
-                {
-                  "id": "full-millar-guineas",
-                  "path": "illustrations/golden-guineas.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
-                  "placement": "full-width",
-                  "width": 934,
-                  "height": 804,
-                  "caption": "Illustration by H. R. Millar, 1902.",
-                  "blockId": "on-the-road-they-turned-and-looked-back-f66a990"
+                  "blockId": "cyril-come-here-oh-come-quick-it-s-fb190ef"
                 }
               ]
             },
@@ -1172,11 +1142,11 @@
               "illustrations": [
                 {
                   "id": "full-millar-being-wanted",
-                  "path": "illustrations/being-wanted.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "path": "illustrations/historic/millar-14.webp",
+                  "alt": "The children rush after the carriage to keep their baby brother nearby.",
                   "placement": "full-width",
-                  "width": 781,
-                  "height": 858,
+                  "width": 330,
+                  "height": 400,
                   "caption": "Illustration by H. R. Millar, 1902.",
                   "blockId": "the-four-children-looked-at-each-other-and-9e96529"
                 }
@@ -1187,11 +1157,11 @@
               "illustrations": [
                 {
                   "id": "full-millar-wings",
-                  "path": "illustrations/wings.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "path": "illustrations/historic/millar-19.webp",
+                  "alt": "Children with wings fly over Rochester.",
                   "placement": "full-width",
-                  "width": 880,
-                  "height": 641,
+                  "width": 235,
+                  "height": 400,
                   "caption": "Illustration by H. R. Millar, 1902.",
                   "blockId": "all-the-words-in-the-english-dictionary-and-d20bb2d"
                 }
@@ -1202,43 +1172,13 @@
               "illustrations": [
                 {
                   "id": "full-millar-tower",
-                  "path": "illustrations/tower.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "path": "illustrations/historic/millar-23.webp",
+                  "alt": "The children fall asleep on the church tower.",
                   "placement": "full-width",
-                  "width": 892,
-                  "height": 773,
+                  "width": 386,
+                  "height": 400,
                   "caption": "Illustration by H. R. Millar, 1902.",
                   "blockId": "one-by-one-they-left-off-talking-and-5a65e97"
-                }
-              ]
-            },
-            {
-              "chapterId": "page-106",
-              "illustrations": [
-                {
-                  "id": "full-millar-grown-up",
-                  "path": "illustrations/grown-up.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
-                  "placement": "full-width",
-                  "width": 1000,
-                  "height": 1020,
-                  "caption": "Illustration by H. R. Millar, 1902.",
-                  "blockId": "the-grown-up-lamb-whose-names-shall-now-bd8c130"
-                }
-              ]
-            },
-            {
-              "chapterId": "page-115",
-              "illustrations": [
-                {
-                  "id": "full-millar-game",
-                  "path": "illustrations/game-comes-to-life.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
-                  "placement": "full-width",
-                  "width": 812,
-                  "height": 1236,
-                  "caption": "Illustration by H. R. Millar, 1902.",
-                  "blockId": "the-children-drew-a-deep-breath-of-relief-0b78048"
                 }
               ]
             },
@@ -1247,13 +1187,73 @@
               "illustrations": [
                 {
                   "id": "full-millar-last-wish",
-                  "path": "illustrations/last-wish.webp",
-                  "alt": "An original H. R. Millar illustration from Five Children and It.",
+                  "path": "illustrations/historic/millar-47.webp",
+                  "alt": "Anthea and Jane watch the Psammead disappearing into the sand.",
                   "placement": "full-width",
-                  "width": 836,
-                  "height": 1424,
+                  "width": 400,
+                  "height": 373,
                   "caption": "Illustration by H. R. Millar, 1902.",
                   "blockId": "then-for-the-last-time-in-this-story-2b0ed35"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-023",
+              "illustrations": [
+                {
+                  "id": "full-millar-guineas",
+                  "path": "illustrations/historic/millar-09.webp",
+                  "alt": "A shopkeeper examines one of the children’s unusual gold coins.",
+                  "placement": "full-width",
+                  "width": 400,
+                  "height": 360,
+                  "caption": "Illustration by H. R. Millar, 1902.",
+                  "blockId": "mr-beale-snatched-the-coin-bit-it-and-a40219a"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-098",
+              "illustrations": [
+                {
+                  "id": "full-millar-grown-up",
+                  "path": "illustrations/grown-up.webp",
+                  "alt": "The young Lamb tries to use a watch case like a garden tool.",
+                  "placement": "full-width",
+                  "width": 1000,
+                  "height": 1020,
+                  "caption": "Illustration by H. R. Millar, 1902.",
+                  "blockId": "what-an-awful-long-time-babies-stay-babies-7dd9d85"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-102",
+              "illustrations": [
+                {
+                  "id": "full-millar-game",
+                  "path": "illustrations/game-comes-to-life.webp",
+                  "alt": "The grown-up Lamb and the children stand beside a punctured bicycle.",
+                  "placement": "full-width",
+                  "width": 788,
+                  "height": 1200,
+                  "caption": "Illustration by H. R. Millar, 1902.",
+                  "blockId": "the-grown-up-lamb-or-hilary-as-i-810311f"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-119",
+              "illustrations": [
+                {
+                  "id": "millar-mother-returns",
+                  "blockId": "and-almost-as-soon-as-dinner-was-cleared-3959d27",
+                  "path": "illustrations/last-wish.webp",
+                  "alt": "The children clasp their mother in a joyful embrace when she returns.",
+                  "placement": "full-width",
+                  "width": 704,
+                  "height": 1200,
+                  "caption": "Illustration by H. R. Millar, 1902."
                 }
               ]
             }
@@ -1277,8 +1277,8 @@
                   "path": "illustrations/generated/thing-in-the-sand.webp",
                   "alt": "The four older children discover the Psammead emerging from the sand.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1307,8 +1307,8 @@
                   "path": "illustrations/generated/golden-guineas.webp",
                   "alt": "The gravel pit is filled with a dazzling mountain of old golden guineas.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1337,8 +1337,8 @@
                   "path": "illustrations/generated/into-the-sky.webp",
                   "alt": "The four children fly over the countryside on enormous feathered wings.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1352,8 +1352,8 @@
                   "path": "illustrations/generated/sunset-on-tower.webp",
                   "alt": "At sunset the children's wings disappear, leaving them stranded on the church tower.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1367,8 +1367,8 @@
                   "path": "illustrations/generated/house-becomes-castle.webp",
                   "alt": "Robert discovers that the White House has become a huge besieged castle.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1382,8 +1382,8 @@
                   "path": "illustrations/generated/defend-castle.webp",
                   "alt": "The four children improvise a defence from the castle battlements while the besieging force prepares below.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1397,8 +1397,8 @@
                   "path": "illustrations/generated/very-large-robert.webp",
                   "alt": "The magically enlarged Robert towers over his normal-sized siblings and the surrounding village.",
                   "placement": "full-width",
-                  "width": 1448,
-                  "height": 1086,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1427,8 +1427,8 @@
                   "path": "illustrations/generated/jewels.webp",
                   "alt": "Mother discovers that more and more valuable jewellery has appeared in her bedroom.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1442,8 +1442,8 @@
                   "path": "illustrations/generated/last-favour.webp",
                   "alt": "The tired Psammead grants its final wish and disappears beneath the sand.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]

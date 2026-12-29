@@ -415,6 +415,87 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
     }
   });
 
+  test('classic prose uses page numbers without repeated continuation headings', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    const story = 'the-emperors-new-clothes';
+    const paper = page.locator('.story-reader-paper');
+    const openBook = async (id: string) => {
+      await openTitle(page);
+      await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+      await page.locator(`.story-library-book[data-story-id="${id}"]`).first().tap();
+      await expect(paper).toBeVisible();
+      if ((await paper.getAttribute('data-story-edition-id')) !== 'full-classic') {
+        await page
+          .locator('.story-reader-text-switch')
+          .getByRole('button', { name: 'Classic', exact: true })
+          .tap();
+      }
+      await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+    };
+    await openBook(story);
+    await expect(paper.locator('.story-reader-chapter-heading h1')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Next page' }).tap();
+    await expect(paper).toHaveAttribute('data-chapter-id', 'page-02');
+    await expect(paper.locator('.story-reader-chapter-heading')).toHaveCount(0);
+    await expect(paper.locator('[data-story-block-id="p02-b01"]')).toBeVisible();
+    await expect(page.locator('.story-reader-title-wrap')).toContainText('Page 2 of 8');
+    await openBook(story);
+    await expect(paper).toHaveAttribute('data-chapter-id', 'page-02');
+    await expect(paper.locator('.story-reader-chapter-heading')).toHaveCount(0);
+    await page.getByRole('button', { name: '← Library' }).tap();
+    await page
+      .locator('.story-library-book[data-story-id="alices-adventures-in-wonderland"]')
+      .first()
+      .tap();
+    await page
+      .locator('.story-reader-text-switch')
+      .getByRole('button', { name: 'Classic', exact: true })
+      .tap();
+    await expect(paper).toHaveAttribute('data-chapter-id', 'chapter-01-page-01');
+    await expect(paper.locator('.story-reader-chapter-heading h1')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Next page' }).tap();
+    await expect(paper).toHaveAttribute('data-chapter-id', 'chapter-01-page-02');
+    await expect(paper.locator('.story-reader-chapter-heading')).toHaveCount(0);
+    await expect(paper.locator('[data-story-block-id]').first()).toBeVisible();
+  });
+
+  test('historic companion art switches without changing a picture-book page or prose', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await openTitle(page);
+    await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+    await page
+      .locator('.story-library-book[data-story-id="goldilocks-and-the-three-bears"]')
+      .first()
+      .tap();
+    const paper = page.locator('.story-reader-paper');
+    await expect(paper).toHaveAttribute('data-story-illustration-set-id', 'modern');
+    for (let i = 0; i < 4; i++) {
+      await page.getByRole('button', { name: 'Next page' }).tap();
+      await expect(page.locator('.story-reader-title-wrap')).toContainText(`Page ${i + 2} of 5`);
+    }
+    await expect(paper).toHaveAttribute('data-chapter-id', 'making-it-right');
+    const pageCopy = paper.locator('.story-reader-picture-copy');
+    const before = await pageCopy.textContent();
+    await page.getByRole('button', { name: 'Historic + Modern', exact: true }).tap();
+    await expect(paper).toHaveAttribute('data-story-illustration-set-id', 'historic-companion');
+    await expect(paper).toHaveAttribute('data-chapter-id', 'making-it-right');
+    await expect(pageCopy).toHaveText(before ?? '');
+    await expect(paper.locator('img')).toHaveCount(1);
+    const oldArt = paper.locator('img[src$="/pyle-frontispiece.webp"]');
+    await expect(oldArt).toBeVisible();
+    await expect
+      .poll(() => oldArt.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+    await page.getByRole('button', { name: '← Previous page' }).tap();
+    await expect(paper).toHaveAttribute('data-chapter-id', 'three-beds');
+    await expect(paper.locator('img')).toHaveCount(1);
+    await expect(paper.locator('img[src*="/generated/"]')).toBeVisible();
+  });
+
   test('edition bookmarks survive text resizing, orientation and reload while controls remain visible', async ({
     page,
   }) => {

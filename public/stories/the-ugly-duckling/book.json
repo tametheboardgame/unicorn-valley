@@ -151,8 +151,8 @@
                   "path": "illustrations/little-house.webp",
                   "alt": "Vilhelm Pedersen's illustration of the duckling at the old woman's house.",
                   "placement": "full-width",
-                  "width": 1262,
-                  "height": 1600,
+                  "width": 900,
+                  "height": 1141,
                   "caption": "Illustration by Vilhelm Pedersen."
                 }
               ]
@@ -390,8 +390,8 @@
                   "path": "illustrations/little-house.webp",
                   "alt": "Vilhelm Pedersen's illustration of the duckling at the old woman's house.",
                   "placement": "full-width",
-                  "width": 1262,
-                  "height": 1600,
+                  "width": 900,
+                  "height": 1141,
                   "caption": "Illustration by Vilhelm Pedersen.",
                   "blockId": "p07-b01"
                 }

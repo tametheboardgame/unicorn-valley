@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1zGZ04YVBZIC0AF8kqL4i1SV-ug4R0Kje"
+  },
+  "expectedSourceName": "sh2-b01-the-snow-queen-10-forest-camp-v2.png",
+  "destination": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-10-forest-camp.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

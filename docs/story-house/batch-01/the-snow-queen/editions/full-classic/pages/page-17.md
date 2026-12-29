@@ -1,0 +1,11 @@
+<!-- block:s04-p02-b01 -->
+"She then summoned all her maids-of-honor, and when they heard what was her will they were greatly pleased. 'We are so glad to hear that!' they all said. 'We were just thinking about the same thing the other day!' You can believe every word I tell you," said the crow; "I have a tame sweetheart at the palace who goes all over the place, and she has told me all about it!"
+
+<!-- block:s04-p02-b02 -->
+His sweetheart was, of course, a crow; for birds of a feather flock together, so a crow wants a crow for his mate.
+
+<!-- block:s04-p02-b03 -->
+"The newspapers at once appeared with a border of hearts with the princess's initials; it was there announced that every good-looking young man would be received at the palace and allowed to speak with the princess, and he who by his speech showed himself most at ease there and spoke most fluently would be chosen by the princess for her husband. Well!" said the crow, "you must believe me, it's as true as I sit here. The people came in crowds to the palace, and there was much crushing and running to and fro; but no one was successful either on the first or the second day. They could all speak well enough when they were out in the street, but when they came through the palace gate and saw the guards in silver and the lackeys in gold, standing on the staircases, and the great illuminated halls, they lost their heads altogether. And when they stood before the throne where the princess was sitting, they did not know what to say except the last word she had uttered, and she did not care to hear that said over again. It seemed as if the people, while in the room, had partaken of some narcotic, and were in a state of stupor till they got out into the street again; then they could talk and no mistake! There was a whole row of them from the town gate to the palace. I went in myself to have a look," said the crow. "The people were both hungry and thirsty, but they did not get as much as a glass of luke-warm water in the palace. Some of the more prudent had taken sandwiches with them, but they did not give any to their neighbors; they thought: 'Let him look hungry, and then the princess will not have him!'"
+
+<!-- block:s04-p02-b04 -->
+"But Kay, little Kay!" asked Gerda. "When does he come? Was he in the crowd?"

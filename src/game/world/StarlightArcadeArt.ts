@@ -1,3 +1,4 @@
+import { generateGraphicsTextureOnce } from '../visual/PaintedGraphicsTexture';
 import { formatShimmers } from '../economy/formatShimmers';
 import { golfPrice } from '../economy/MoonbeamRoundService';
 import type Phaser from 'phaser';
@@ -76,7 +77,7 @@ function createFloorBackdrop(
     const art = scene.make.graphics({ x: 0, y: 0 }, false).scaleCanvas(0.5, 0.5);
     drawFloorShell(art, floor);
     details(art);
-    art.generateTexture(key, map.width / 2, map.height / 2).destroy();
+    generateGraphicsTextureOnce(art, key, map.width / 2, map.height / 2).destroy();
   }
   scene.add.image(0, 0, key).setOrigin(0).setScale(2).setName(name);
   for (const bay of STARLIGHT_ARCADE_BAYS[floor]) {
@@ -151,7 +152,12 @@ function drawPartition(scene: Phaser.Scene, wall: CollisionRectangle): void {
     shape.fillStyle(0xbd897b).fillRoundedRect(3, 3, width - 6, height - 6, 5);
     shape.fillStyle(STONE_CAP).fillRoundedRect(3, 1, width - 6, height - 13, 5);
     shape.lineStyle(2, 0xfff3d8).strokeRoundedRect(5, 2, width - 10, height - 16, 4);
-    shape.generateTexture(key, Math.ceil((width + 6) / 2), Math.ceil((height + 10) / 2)).destroy();
+    generateGraphicsTextureOnce(
+      shape,
+      key,
+      Math.ceil((width + 6) / 2),
+      Math.ceil((height + 10) / 2),
+    ).destroy();
   }
   scene.add
     .image(x - width / 2, y - height / 2, key)

@@ -123,21 +123,6 @@
           },
           "chapters": [
             {
-              "chapterId": "beneath-the-palace",
-              "illustrations": [
-                {
-                  "id": "rackham-secret-path",
-                  "blockId": "the-silver-wood",
-                  "path": "illustrations/secret-path.webp",
-                  "alt": "Arthur Rackham's illustration of the secret journey beneath the palace.",
-                  "placement": "full-width",
-                  "width": 1500,
-                  "height": 1023,
-                  "caption": "Illustration by Arthur Rackham, 1909."
-                }
-              ]
-            },
-            {
               "chapterId": "the-midnight-ballroom",
               "illustrations": [
                 {
@@ -146,8 +131,23 @@
                   "path": "illustrations/midnight-castle.webp",
                   "alt": "Arthur Rackham's illustration of the brightly lit castle beyond the underground lake.",
                   "placement": "full-width",
-                  "width": 1827,
-                  "height": 2563,
+                  "width": 898,
+                  "height": 1260,
+                  "caption": "Illustration by Arthur Rackham, 1909."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-worn-out-shoes",
+              "illustrations": [
+                {
+                  "id": "rackham-secret-path",
+                  "blockId": "morning-mystery",
+                  "path": "illustrations/secret-path.webp",
+                  "alt": "A pile of worn-out dancing shoes, drawn by Arthur Rackham.",
+                  "placement": "full-width",
+                  "width": 1200,
+                  "height": 818,
                   "caption": "Illustration by Arthur Rackham, 1909."
                 }
               ]
@@ -172,8 +172,8 @@
                   "path": "illustrations/generated/worn-out-shoes.webp",
                   "alt": "The twelve princess sisters gather around twelve pairs of worn-through dancing shoes while their puzzled father looks on from the bright palace doorway.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -187,8 +187,8 @@
                   "path": "illustrations/generated/hidden-bed-stair.webp",
                   "alt": "The eldest princess reveals a hidden stone staircase beneath her bed while her eleven sisters gather in their jewel-toned ball gowns.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -202,8 +202,8 @@
                   "path": "illustrations/generated/silver-wood.webp",
                   "alt": "The twelve princesses pass through a luminous underground forest of silver leaves while the youngest sister looks nervously behind them.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -217,8 +217,8 @@
                   "path": "illustrations/generated/midnight-ballroom.webp",
                   "alt": "The twelve princess sisters whirl across the glowing underground ballroom in their familiar jewel-toned gowns beneath warm lantern light.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -232,8 +232,8 @@
                   "path": "illustrations/generated/the-proof.webp",
                   "alt": "A silver branch, golden branch, diamond-bright branch and golden cup lie before the king and twelve princesses as their midnight secret is revealed.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -318,21 +318,6 @@
           },
           "chapters": [
             {
-              "chapterId": "page-04",
-              "illustrations": [
-                {
-                  "id": "full-rackham-secret-path",
-                  "blockId": "p04-b01",
-                  "path": "illustrations/secret-path.webp",
-                  "alt": "Arthur Rackham's illustration of the secret journey beneath the palace.",
-                  "placement": "full-width",
-                  "width": 1500,
-                  "height": 1023,
-                  "caption": "Illustration by Arthur Rackham, 1909."
-                }
-              ]
-            },
-            {
               "chapterId": "page-06",
               "illustrations": [
                 {
@@ -341,8 +326,23 @@
                   "path": "illustrations/midnight-castle.webp",
                   "alt": "Arthur Rackham's illustration of the brightly lit castle beyond the underground lake.",
                   "placement": "full-width",
-                  "width": 1827,
-                  "height": 2563,
+                  "width": 898,
+                  "height": 1260,
+                  "caption": "Illustration by Arthur Rackham, 1909."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "full-rackham-secret-path",
+                  "blockId": "p01-b01",
+                  "path": "illustrations/secret-path.webp",
+                  "alt": "A pile of worn-out dancing shoes, drawn by Arthur Rackham.",
+                  "placement": "full-width",
+                  "width": 1200,
+                  "height": 818,
                   "caption": "Illustration by Arthur Rackham, 1909."
                 }
               ]
@@ -367,8 +367,8 @@
                   "path": "illustrations/generated/worn-out-shoes.webp",
                   "alt": "The twelve princess sisters gather around twelve pairs of worn-through dancing shoes while their puzzled father looks on.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -382,8 +382,8 @@
                   "path": "illustrations/generated/hidden-bed-stair.webp",
                   "alt": "The eldest princess reveals the hidden staircase beneath her bed while her eleven sisters prepare to descend.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -392,8 +392,8 @@
                   "path": "illustrations/generated/silver-wood.webp",
                   "alt": "The twelve princesses pass through the first luminous underground grove where the leaves shine like silver.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -407,8 +407,8 @@
                   "path": "illustrations/generated/midnight-ballroom.webp",
                   "alt": "The twelve princess sisters dance through the night in the illuminated underground castle.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -422,8 +422,8 @@
                   "path": "illustrations/generated/the-proof.webp",
                   "alt": "Three magical branches and a golden cup prove where the twelve princesses have been dancing each night.",
                   "placement": "full-width",
-                  "width": 768,
-                  "height": 512,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]

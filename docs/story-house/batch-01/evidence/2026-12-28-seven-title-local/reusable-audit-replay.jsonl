@@ -1,0 +1,7 @@
+{"status":"pass","route":"title-phone","id":"goldilocks-and-the-three-bears","edition":"story-house","visits":5,"decodedPlacements":5,"completion":true}
+{"status":"route-complete","route":"title-phone","visits":5,"decodedPlacements":5,"editions":1,"active":["TitleScene","ExplorationHudOverlayScene"]}
+{"route":"title-phone","status":"all completion records after reload"}
+{"status":"pass","route":"adventure","id":"goldilocks-and-the-three-bears","edition":"story-house","visits":5,"decodedPlacements":5,"completion":true}
+{"status":"route-complete","route":"adventure","visits":5,"decodedPlacements":5,"editions":1,"active":["VillageInteriorScene"]}
+{"status":"adventure-return-pass"}
+{"status":"all-pass","errors":[]}

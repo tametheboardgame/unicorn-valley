@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1VRJYG5ncNRRnBEU_XAvIYscPH030bCsF"
+  },
+  "expectedSourceName": "sh2-b01-moonflower-08-watching-the-shadows-v01.png",
+  "destination": "public/stories/the-missing-moonflower/illustrations/generated/the-missing-moonflower-08-watching-the-shadows.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

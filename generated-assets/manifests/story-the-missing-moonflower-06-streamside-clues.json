@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1ujwqGkRNhg6ZKm8DLZT7Us5k3SOvBUAE"
+  },
+  "expectedSourceName": "sh2-b01-moonflower-06-streamside-clues-v02.png",
+  "destination": "public/stories/the-missing-moonflower/illustrations/generated/the-missing-moonflower-06-streamside-clues.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

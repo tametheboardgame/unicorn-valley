@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import { ornateHorn } from './OrnateHorn';
 import type Phaser from 'phaser';
 import {
@@ -648,9 +649,38 @@ export function paintUnicornTexture(
 ): void {
   const existing = scene.textures.exists(key) ? scene.textures.get(key) : null;
   const height = view === 'rear' || view === 'rear-mane' ? TRAIL_HEIGHT : HEIGHT;
-  const texture = existing ?? scene.textures.createCanvas(key, WIDTH * scale, height * scale);
-  const canvas = texture as Phaser.Textures.CanvasTexture | null;
-  if (canvas) refreshPaintedTexture(scene, canvas, appearance, view, scale, { palette });
+  if (existing) {
+    refreshPaintedTexture(
+      scene,
+      existing as Phaser.Textures.CanvasTexture,
+      appearance,
+      view,
+      scale,
+      { palette },
+    );
+  } else {
+    createUnicornCanvas(scene, key, WIDTH * scale, height * scale, appearance, view, scale, {
+      palette,
+    });
+  }
+}
+
+function createUnicornCanvas(
+  scene: Phaser.Scene,
+  key: string,
+  width: number,
+  height: number,
+  appearance: UnicornAppearance,
+  view: View,
+  scale: number,
+  details: PaintedDetails,
+): boolean {
+  const created = createPaintedCanvasTexture(scene, key, width, height, (context) =>
+    paint(scene, context, appearance, view, scale, details),
+  );
+  if (!created) return false;
+  paintedHornAnchors.set(created.texture, created.painted);
+  return true;
 }
 
 function refreshPaintedTexture(
@@ -702,17 +732,16 @@ export function ensurePaintedUnicornPose(
 ): boolean {
   if (scene.textures.exists(key)) return isPaintedUnicornTexture(scene.textures.get(key));
   const { textureWidth, textureHeight } = details;
-  const texture = scene.textures.createCanvas(key, textureWidth, textureHeight);
-  if (!texture) return false;
-  refreshPaintedTexture(
+  return createUnicornCanvas(
     scene,
-    texture,
+    key,
+    textureWidth,
+    textureHeight,
     appearance,
     pose === 'celebrate' ? 'jump' : pose,
     Math.min(textureWidth / WIDTH, textureHeight / HEIGHT),
     details,
   );
-  return true;
 }
 
 export function createPaintedUnicornFrames(

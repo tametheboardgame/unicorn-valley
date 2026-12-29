@@ -1,0 +1,11 @@
+<!-- block:s02-p01-b01 -->
+In the middle of the big town, where there are so many houses and people that there is not room enough for every one to have a little garden, and where most people must therefore be content with growing flowers in pots, there were, however, two poor children who had a garden somewhat bigger than a flower-pot. They were not brother and sister, but they were just as fond of one another as if they had been. Their parents lived close to each other; they lived in two garrets, where the roof of the one house adjoined that of the neighboring one, with the gutter running between them along the eaves. There were two little windows opposite each other in the roofs of the houses; you had only to step across the gutter to get to one window from the other.
+
+<!-- block:s02-p01-b02 -->
+Outside each window the parents had placed a large wooden box in which they grew vegetables for their own use, and a little rose-tree, one in each box, which thrived well. The parents had now placed the boxes right across the gutter, so that they almost reached from one window to the other and looked exactly like two flower beds. The creepers of the sweet-pea hung down over the sides of the boxes, and the rose-trees shot long branches which twined themselves around the windows while others clustered together; it was almost like a triumphal arch of flowers and leaves. As the boxes were very high and the children knew that they must not climb up there, they were often allowed to step outside and sit on their small footstools under the rose-trees, and there they could play splendidly.
+
+<!-- block:s02-p01-b03 -->
+In the winter-time these pleasant hours came to an end. The windows were often frozen all over, but then they heated copper pennies on the stove and placed the warm coin against the frozen pane, and thus got a splendid peephole, so round, so round; and then from behind would peep a bright gentle eye, one from each window, they were those of the little boy and the little girl. He was called Kay, and she, Gerda. In the summer-time they could get to each other with one jump; in the winter they had first to go down many stairs and then up many stairs, while the snow was falling outside.
+
+<!-- block:s02-p01-b04 -->
+"It's the white bees that are swarming!" said the old grandmother.

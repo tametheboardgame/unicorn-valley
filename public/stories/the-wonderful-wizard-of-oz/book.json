@@ -163,8 +163,8 @@
                   "path": "illustrations/tin-woodman.webp",
                   "alt": "W. W. Denslow's illustration of the Tin Woodman.",
                   "placement": "full-width",
-                  "width": 1283,
-                  "height": 2937,
+                  "width": 524,
+                  "height": 1200,
                   "caption": "Illustration by W. W. Denslow, 1900."
                 }
               ]
@@ -178,8 +178,8 @@
                   "path": "illustrations/lion.webp",
                   "alt": "W. W. Denslow's illustration of Dorothy meeting the Cowardly Lion.",
                   "placement": "full-width",
-                  "width": 2018,
-                  "height": 2534,
+                  "width": 900,
+                  "height": 1130,
                   "caption": "Illustration by W. W. Denslow, 1900."
                 }
               ]
@@ -249,8 +249,8 @@
                   "path": "illustrations/generated/kansas-tornado.webp",
                   "alt": "Dorothy holds Toto outside the Kansas farmhouse as a huge cyclone approaches across the prairie.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -259,8 +259,8 @@
                   "path": "illustrations/generated/dorothy-arrives.webp",
                   "alt": "Dorothy and Toto look across colourful Munchkin Country and the beginning of the yellow brick road.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -274,8 +274,8 @@
                   "path": "illustrations/generated/meeting-scarecrow.webp",
                   "alt": "Dorothy and Toto meet the friendly Scarecrow beside a cornfield on the yellow brick road.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -289,8 +289,8 @@
                   "path": "illustrations/generated/tin-woodman.webp",
                   "alt": "Dorothy, Toto and the Scarecrow meet the Tin Woodman and continue together along the yellow brick road.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -304,8 +304,8 @@
                   "path": "illustrations/generated/cowardly-lion.webp",
                   "alt": "Dorothy, Toto, Scarecrow and Tin Woodman welcome the Cowardly Lion to the travelling group.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -319,8 +319,8 @@
                   "path": "illustrations/generated/emerald-city.webp",
                   "alt": "The complete travelling party enters the Emerald City wearing the Guardian's locked green spectacles.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1600,
+                  "height": 900,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -329,8 +329,8 @@
                   "path": "illustrations/generated/giant-wizard-face.webp",
                   "alt": "Dorothy and her companions face the enormous mechanical-looking Head of Oz in the emerald throne room.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -344,8 +344,8 @@
                   "path": "illustrations/generated/witch-watches.webp",
                   "alt": "The Wicked Witch secretly watches Dorothy and her companions travelling west away from the distant Emerald City.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -359,8 +359,8 @@
                   "path": "illustrations/generated/wizard-revealed.webp",
                   "alt": "Dorothy and her friends pull back the curtain and discover the ordinary old man operating the machinery behind Oz.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -374,8 +374,8 @@
                   "path": "illustrations/generated/gifts-from-oz.webp",
                   "alt": "Oz gives the Lion the green courage drink while the Scarecrow, Tin Woodman, Dorothy and Toto look on.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -389,8 +389,8 @@
                   "path": "illustrations/generated/lion-king.webp",
                   "alt": "The upright Cowardly Lion is welcomed and acclaimed by the animals of the forest.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -399,8 +399,8 @@
                   "path": "illustrations/generated/glinda.webp",
                   "alt": "Dorothy and her companions meet red-haired Glinda in her pale stone audience hall.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -414,8 +414,8 @@
                   "path": "illustrations/generated/home-to-kansas.webp",
                   "alt": "Dorothy, now in stocking-feet after losing the silver shoes, runs into Aunt Em's arms with Toto beside her.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -992,8 +992,8 @@
                   "path": "illustrations/tin-woodman.webp",
                   "alt": "W. W. Denslow's illustration of the Tin Woodman.",
                   "placement": "full-width",
-                  "width": 1283,
-                  "height": 2937,
+                  "width": 524,
+                  "height": 1200,
                   "caption": "Illustration by W. W. Denslow, 1900.",
                   "blockId": "p019-b11"
                 }
@@ -1007,8 +1007,8 @@
                   "path": "illustrations/lion.webp",
                   "alt": "W. W. Denslow's illustration of Dorothy meeting the Cowardly Lion.",
                   "placement": "full-width",
-                  "width": 2018,
-                  "height": 2534,
+                  "width": 900,
+                  "height": 1130,
                   "caption": "Illustration by W. W. Denslow, 1900.",
                   "blockId": "p024-b07"
                 }
@@ -1079,8 +1079,8 @@
                   "path": "illustrations/generated/kansas-tornado.webp",
                   "alt": "Dorothy and Toto watch as the Kansas cyclone approaches the farmhouse.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1094,8 +1094,8 @@
                   "path": "illustrations/generated/dorothy-arrives.webp",
                   "alt": "Dorothy and Toto discover the colourful country of the Munchkins after the farmhouse lands in Oz.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1109,8 +1109,8 @@
                   "path": "illustrations/generated/meeting-scarecrow.webp",
                   "alt": "Dorothy and Toto meet the Scarecrow beside the yellow brick road.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1124,8 +1124,8 @@
                   "path": "illustrations/generated/tin-woodman.webp",
                   "alt": "Dorothy, Toto and the Scarecrow meet the Tin Woodman in the forest.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1139,8 +1139,8 @@
                   "path": "illustrations/generated/cowardly-lion.webp",
                   "alt": "The Cowardly Lion joins Dorothy, Toto, the Scarecrow and the Tin Woodman.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1154,8 +1154,8 @@
                   "path": "illustrations/generated/emerald-city.webp",
                   "alt": "The Guardian fits the complete travelling party with locked green spectacles before they enter the Emerald City.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1600,
+                  "height": 900,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1169,8 +1169,8 @@
                   "path": "illustrations/generated/giant-wizard-face.webp",
                   "alt": "Dorothy confronts the enormous Head presented by Oz in the emerald throne room.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1184,8 +1184,8 @@
                   "path": "illustrations/generated/witch-watches.webp",
                   "alt": "The one-eyed Wicked Witch watches Dorothy and her companions from afar after they travel west from the Emerald City.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1199,8 +1199,8 @@
                   "path": "illustrations/generated/wizard-revealed.webp",
                   "alt": "The fallen screen reveals the ordinary old man behind the machinery of Oz.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1500,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1214,8 +1214,8 @@
                   "path": "illustrations/generated/gifts-from-oz.webp",
                   "alt": "Oz offers the Cowardly Lion the green drink he calls courage.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1229,8 +1229,8 @@
                   "path": "illustrations/generated/lion-king.webp",
                   "alt": "The animals of the forest acclaim the Cowardly Lion as their king.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1244,8 +1244,8 @@
                   "path": "illustrations/generated/glinda.webp",
                   "alt": "Dorothy and her companions are received by Glinda the Good in her audience hall.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1259,8 +1259,8 @@
                   "path": "illustrations/generated/home-to-kansas.webp",
                   "alt": "Dorothy returns to Kansas in her stocking-feet and runs into Aunt Em's arms while Toto follows.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]

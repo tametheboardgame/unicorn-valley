@@ -1,0 +1,1031 @@
+{
+  "schemaVersion": 2,
+  "id": "the-snow-queen",
+  "title": "The Snow Queen",
+  "description": "When a magic mirror steals her friend Kay’s kindness, Gerda travels through enchanted gardens, forests and snowy kingdoms to bring him home.",
+  "catalogueBlurb": "Gerda journeys through enchanted lands to warm her friend’s frozen heart.",
+  "cover": {
+    "path": "illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
+    "alt": "Kay and Gerda share a picture book by the roses between their two rooftop windows."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/full-classic/tegner-leaf-176.webp",
+        "alt": "Two small roof windows and their shared garden among the roof tiles."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical 1900 illustrations by Hans Tegner",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Illustrations from the 1900 Brækstad/Tegner edition, exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner died in 1932; the source publication and artist are UK/US public domain. Crops retain original artwork and any integrated original captions; no body text or later art used."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
+        "alt": "Kay and Gerda share a picture book by the roses between their two rooftop windows."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "friendship", "courage", "winter", "fairy-tale", "illustrated"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Andersen’s public-domain 1844 tale in H. L. Brækstad’s 1900 translation",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Snow_Queen",
+          "notes": "Original child-friendly wording. UK/US historical underlying source rights established in source register."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1844,
+        "curatorNotes": "Seven newly authored story chapters preserve the source sequence and the friendship, courage and kindness themes. Historical violent details and distressing flower stories abridged; grandmother’s prayers retained in gentle form. Modern is the child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "the-magic-mirror",
+          "title": "The Magic Mirror",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "kay-and-gerda",
+          "title": "Two Little Windows",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-enchanted-garden",
+          "title": "The Garden That Forgot the Seasons",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "prince-and-princess",
+          "title": "A Crow at the Palace",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-little-robber-girl",
+          "title": "A Friend in the Forest",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "lapland-and-finland",
+          "title": "Farther North",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "the-snow-queens-palace",
+          "title": "A Heart Thaws",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical 1900 illustrations by Hans Tegner",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Illustrations from the 1900 Brækstad/Tegner edition, exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner died in 1932; the source publication and artist are UK/US public domain. Crops retain original artwork and any integrated original captions; no body text or later art used."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-magic-mirror",
+              "illustrations": [
+                {
+                  "id": "tegner-modern-177",
+                  "blockId": "mirror-shards",
+                  "path": "illustrations/full-classic/tegner-leaf-177.webp",
+                  "alt": "The wicked trolls carry their enchanted mirror.",
+                  "width": 916,
+                  "height": 1084,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "kay-and-gerda",
+              "illustrations": [
+                {
+                  "id": "tegner-modern-176",
+                  "blockId": "summer-window-garden",
+                  "path": "illustrations/full-classic/tegner-leaf-176.webp",
+                  "alt": "Two small roof windows and their shared garden among the roof tiles.",
+                  "width": 1164,
+                  "height": 1305,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                },
+                {
+                  "id": "tegner-modern-179",
+                  "blockId": "queen-sleigh",
+                  "path": "illustrations/full-classic/tegner-leaf-179.webp",
+                  "alt": "Kay follows the Snow Queen’s sledge through driving snow.",
+                  "width": 1004,
+                  "height": 845,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-enchanted-garden",
+              "illustrations": [
+                {
+                  "id": "tegner-modern-184",
+                  "blockId": "flower-woman",
+                  "path": "illustrations/full-classic/tegner-leaf-184.webp",
+                  "alt": "The old woman reaches out to Gerda in her boat.",
+                  "width": 981,
+                  "height": 855,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "prince-and-princess",
+              "illustrations": [
+                {
+                  "id": "tegner-modern-190",
+                  "blockId": "kind-crow",
+                  "path": "illustrations/full-classic/tegner-leaf-190.webp",
+                  "alt": "Gerda approaches the prince and princess’s palace with the crow.",
+                  "width": 1033,
+                  "height": 803,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "lapland-and-finland",
+              "illustrations": [
+                {
+                  "id": "tegner-modern-200",
+                  "blockId": "lapland-hut",
+                  "path": "illustrations/full-classic/tegner-leaf-200.webp",
+                  "alt": "A woman and a reindeer beside a little hut in the snow.",
+                  "width": 1040,
+                  "height": 914,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                },
+                {
+                  "id": "tegner-modern-203",
+                  "blockId": "reindeer-through-snow",
+                  "path": "illustrations/full-classic/tegner-leaf-203.webp",
+                  "alt": "A reindeer and a remote dwelling in the snowy landscape.",
+                  "width": 1066,
+                  "height": 823,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-magic-mirror",
+              "illustrations": [
+                {
+                  "id": "generated-01-mirror-shards",
+                  "blockId": "mirror-shards",
+                  "path": "illustrations/generated/the-snow-queen-01-mirror-shards.webp",
+                  "alt": "The magic mirror breaks into tiny glittering fragments that scatter through the sky.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "kay-and-gerda",
+              "illustrations": [
+                {
+                  "id": "generated-02-summer-window-garden",
+                  "blockId": "summer-window-garden",
+                  "path": "illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
+                  "alt": "Kay and Gerda share a picture book by the roses between their two rooftop windows.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-03-queen-window",
+                  "blockId": "queen-window",
+                  "path": "illustrations/generated/the-snow-queen-03-queen-window.webp",
+                  "alt": "The Snow Queen appears outside Kay’s frost-covered window.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-queen-sleigh",
+                  "blockId": "queen-sleigh",
+                  "path": "illustrations/generated/the-snow-queen-04-queen-sleigh.webp",
+                  "alt": "The Snow Queen carries Kay north in her glittering white sleigh.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-enchanted-garden",
+              "illustrations": [
+                {
+                  "id": "generated-05-red-shoes-river",
+                  "blockId": "red-shoes-river",
+                  "path": "illustrations/generated/the-snow-queen-05-red-shoes-river.webp",
+                  "alt": "Gerda’s little boat drifts along the river as sparrows fly beside her.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-flower-woman",
+                  "blockId": "flower-woman",
+                  "path": "illustrations/generated/the-snow-queen-06-flower-woman.webp",
+                  "alt": "The old woman welcomes Gerda to a garden filled with beautiful flowers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-rose-remembers",
+                  "blockId": "rose-remembers",
+                  "path": "illustrations/generated/the-snow-queen-07-rose-remembers.webp",
+                  "alt": "A rose bush blossoms again, helping Gerda remember her friend.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "prince-and-princess",
+              "illustrations": [
+                {
+                  "id": "generated-08-kind-crow",
+                  "blockId": "kind-crow",
+                  "path": "illustrations/generated/the-snow-queen-08-kind-crow.webp",
+                  "alt": "A friendly crow speaks to Gerda beside a path through the autumn countryside.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-09-warm-palace",
+                  "blockId": "warm-palace",
+                  "path": "illustrations/generated/the-snow-queen-09-warm-palace.webp",
+                  "alt": "The kind prince and princess listen to Gerda in their beautiful palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-little-robber-girl",
+              "illustrations": [
+                {
+                  "id": "generated-10-forest-camp",
+                  "blockId": "forest-camp",
+                  "path": "illustrations/generated/the-snow-queen-10-forest-camp.webp",
+                  "alt": "Gerda meets the little robber girl and the reindeer in a forest castle.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-11-reindeer-freed",
+                  "blockId": "reindeer-freed",
+                  "path": "illustrations/generated/the-snow-queen-11-reindeer-freed.webp",
+                  "alt": "The robber girl sets the reindeer free to take Gerda north to look for Kay.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "lapland-and-finland",
+              "illustrations": [
+                {
+                  "id": "generated-12-lapland-hut",
+                  "blockId": "lapland-hut",
+                  "path": "illustrations/generated/the-snow-queen-12-lapland-hut.webp",
+                  "alt": "Gerda and the reindeer find shelter with a kind woman in a snowy northern cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-13-finland-wisdom",
+                  "blockId": "finland-wisdom",
+                  "path": "illustrations/generated/the-snow-queen-13-finland-wisdom.webp",
+                  "alt": "A wise woman explains to Gerda and the reindeer that her loving heart is already powerful.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-14-reindeer-through-snow",
+                  "blockId": "reindeer-through-snow",
+                  "path": "illustrations/generated/the-snow-queen-14-reindeer-through-snow.webp",
+                  "alt": "Gerda reaches the snowy garden as the reindeer brings her closer to the ice palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-snow-queens-palace",
+              "illustrations": [
+                {
+                  "id": "generated-15-kay-ice-tiles",
+                  "blockId": "kay-ice-tiles",
+                  "path": "illustrations/generated/the-snow-queen-15-kay-ice-tiles.webp",
+                  "alt": "Kay sits alone in the frozen palace trying to arrange the ice pieces.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-16-heart-thaws",
+                  "blockId": "heart-thaws",
+                  "path": "illustrations/generated/the-snow-queen-16-heart-thaws.webp",
+                  "alt": "Gerda finds Kay and warm colour returns to the frozen palace as they hug.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-17-northbound-return",
+                  "blockId": "northbound-return",
+                  "path": "illustrations/generated/the-snow-queen-17-northbound-return.webp",
+                  "alt": "Kay and Gerda return south through the snowy landscape with two reindeer.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-18-gerdas-return",
+                  "blockId": "gerdas-return",
+                  "path": "illustrations/generated/the-snow-queen-18-gerdas-return.webp",
+                  "alt": "Gerda and Kay return to their grandmother and the little rooftop garden of roses.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, Fairy Tales and Stories, H. L. Brækstad translation, New York: The Century Co., 1900, pp. 145–174, all seven stories",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Snow_Queen",
+          "notes": "Complete attributed historical English narrative and original hymns; no deliberate abridgment. Source transcription page qualities 3–4, obvious OCR errors checked against the historical scan, with correction log. Transcribed prose reflowed; original historical language retained. UK/US rights established."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Historical 1900 illustrations by Hans Tegner",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Illustrations from the 1900 Brækstad/Tegner edition, exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner died in 1932; the source publication and artist are UK/US public domain. Crops retain original artwork and any integrated original captions; no body text or later art used."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1844,
+        "curatorNotes": "Complete seven stories in historical English. Contains Christian theology, Devil, prayers and hymns, historical cultural terminology, death (including child-directed threats), cruel treatment of animals, threats with knives, funeral and other intense imagery. Modern retelling is the child-friendly default; consider adult accompaniment."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The First Story: Which Treats of the Mirror and the Broken Pieces",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Second Story: A Little Boy and a Little Girl",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Story 2 continued (2)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Story 2 continued (3)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Story 2 continued (4)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Story 2 continued (5)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Story 2 continued (6)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Third Story: The Witch’s Flower Garden",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Story 3 continued (2)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Story 3 continued (3)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Story 3 continued (4)",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "Story 3 continued (5)",
+          "path": "editions/full-classic/pages/page-12.md"
+        },
+        {
+          "id": "page-13",
+          "title": "Story 3 continued (6)",
+          "path": "editions/full-classic/pages/page-13.md"
+        },
+        {
+          "id": "page-14",
+          "title": "Story 3 continued (7)",
+          "path": "editions/full-classic/pages/page-14.md"
+        },
+        {
+          "id": "page-15",
+          "title": "Story 3 continued (8)",
+          "path": "editions/full-classic/pages/page-15.md"
+        },
+        {
+          "id": "page-16",
+          "title": "The Fourth Story: The Prince and Princess",
+          "path": "editions/full-classic/pages/page-16.md"
+        },
+        {
+          "id": "page-17",
+          "title": "Story 4 continued (2)",
+          "path": "editions/full-classic/pages/page-17.md"
+        },
+        {
+          "id": "page-18",
+          "title": "Story 4 continued (3)",
+          "path": "editions/full-classic/pages/page-18.md"
+        },
+        {
+          "id": "page-19",
+          "title": "Story 4 continued (4)",
+          "path": "editions/full-classic/pages/page-19.md"
+        },
+        {
+          "id": "page-20",
+          "title": "Story 4 continued (5)",
+          "path": "editions/full-classic/pages/page-20.md"
+        },
+        {
+          "id": "page-21",
+          "title": "Story 4 continued (6)",
+          "path": "editions/full-classic/pages/page-21.md"
+        },
+        {
+          "id": "page-22",
+          "title": "Story 4 continued (7)",
+          "path": "editions/full-classic/pages/page-22.md"
+        },
+        {
+          "id": "page-23",
+          "title": "The Fifth Story: The Little Robber Girl",
+          "path": "editions/full-classic/pages/page-23.md"
+        },
+        {
+          "id": "page-24",
+          "title": "Story 5 continued (2)",
+          "path": "editions/full-classic/pages/page-24.md"
+        },
+        {
+          "id": "page-25",
+          "title": "Story 5 continued (3)",
+          "path": "editions/full-classic/pages/page-25.md"
+        },
+        {
+          "id": "page-26",
+          "title": "Story 5 continued (4)",
+          "path": "editions/full-classic/pages/page-26.md"
+        },
+        {
+          "id": "page-27",
+          "title": "Story 5 continued (5)",
+          "path": "editions/full-classic/pages/page-27.md"
+        },
+        {
+          "id": "page-28",
+          "title": "The Sixth Story: The Lapwoman and the Finwoman",
+          "path": "editions/full-classic/pages/page-28.md"
+        },
+        {
+          "id": "page-29",
+          "title": "Story 6 continued (2)",
+          "path": "editions/full-classic/pages/page-29.md"
+        },
+        {
+          "id": "page-30",
+          "title": "Story 6 continued (3)",
+          "path": "editions/full-classic/pages/page-30.md"
+        },
+        {
+          "id": "page-31",
+          "title": "Story 6 continued (4)",
+          "path": "editions/full-classic/pages/page-31.md"
+        },
+        {
+          "id": "page-32",
+          "title": "The Seventh Story: What Had Happened in the Snow Queen’s Castle and What Happened Later On",
+          "path": "editions/full-classic/pages/page-32.md"
+        },
+        {
+          "id": "page-33",
+          "title": "Story 7 continued (2)",
+          "path": "editions/full-classic/pages/page-33.md"
+        },
+        {
+          "id": "page-34",
+          "title": "Story 7 continued (3)",
+          "path": "editions/full-classic/pages/page-34.md"
+        },
+        {
+          "id": "page-35",
+          "title": "Story 7 continued (4)",
+          "path": "editions/full-classic/pages/page-35.md"
+        },
+        {
+          "id": "page-36",
+          "title": "Story 7 continued (5)",
+          "path": "editions/full-classic/pages/page-36.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical 1900 illustrations by Hans Tegner",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Illustrations from the 1900 Brækstad/Tegner edition, exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner died in 1932; the source publication and artist are UK/US public domain. Crops retain original artwork and any integrated original captions; no body text or later art used."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "tegner-original-177",
+                  "blockId": "s01-p01-b01",
+                  "path": "illustrations/full-classic/tegner-leaf-177.webp",
+                  "alt": "The wicked trolls carry their enchanted mirror.",
+                  "width": 916,
+                  "height": 1084,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "tegner-original-176",
+                  "blockId": "s02-p01-b01",
+                  "path": "illustrations/full-classic/tegner-leaf-176.webp",
+                  "alt": "Two small roof windows and their shared garden among the roof tiles.",
+                  "width": 1164,
+                  "height": 1305,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "tegner-original-179",
+                  "blockId": "s02-p05-b01",
+                  "path": "illustrations/full-classic/tegner-leaf-179.webp",
+                  "alt": "Kay follows the Snow Queen’s sledge through driving snow.",
+                  "width": 1004,
+                  "height": 845,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "tegner-original-184",
+                  "blockId": "s03-p02-b06",
+                  "path": "illustrations/full-classic/tegner-leaf-184.webp",
+                  "alt": "The old woman reaches out to Gerda in her boat.",
+                  "width": 981,
+                  "height": 855,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-19",
+              "illustrations": [
+                {
+                  "id": "tegner-original-190",
+                  "blockId": "s04-p04-b07",
+                  "path": "illustrations/full-classic/tegner-leaf-190.webp",
+                  "alt": "Gerda approaches the prince and princess’s palace with the crow.",
+                  "width": 1033,
+                  "height": 803,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-23",
+              "illustrations": [
+                {
+                  "id": "tegner-original-196",
+                  "blockId": "s05-p01-b01",
+                  "path": "illustrations/full-classic/tegner-leaf-196.webp",
+                  "alt": "Shadowy figures in the forest during the encounter with the robbers.",
+                  "width": 1034,
+                  "height": 833,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-28",
+              "illustrations": [
+                {
+                  "id": "tegner-original-200",
+                  "blockId": "s06-p01-b01",
+                  "path": "illustrations/full-classic/tegner-leaf-200.webp",
+                  "alt": "A woman and a reindeer beside a little hut in the snow.",
+                  "width": 1040,
+                  "height": 914,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-30",
+              "illustrations": [
+                {
+                  "id": "tegner-original-203",
+                  "blockId": "s06-p03-b01",
+                  "path": "illustrations/full-classic/tegner-leaf-203.webp",
+                  "alt": "A reindeer and a remote dwelling in the snowy landscape.",
+                  "width": 1066,
+                  "height": 823,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF revisions recorded in the SH2-B01 art ledger. New Modern illustration artwork is separate from attributed historical art; reuse only at compatible Classic-text passages."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-mirror-shards",
+                  "blockId": "s01-p01-b01",
+                  "path": "illustrations/generated/the-snow-queen-01-mirror-shards.webp",
+                  "alt": "The magic mirror breaks into tiny glittering fragments that scatter through the sky.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-summer-window-garden",
+                  "blockId": "s02-p01-b02",
+                  "path": "illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
+                  "alt": "Kay and Gerda share a picture book by the roses between their two rooftop windows.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-queen-window",
+                  "blockId": "s02-p02-b07",
+                  "path": "illustrations/generated/the-snow-queen-03-queen-window.webp",
+                  "alt": "The Snow Queen appears outside Kay’s frost-covered window.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-04-queen-sleigh",
+                  "blockId": "s02-p06-b04",
+                  "path": "illustrations/generated/the-snow-queen-04-queen-sleigh.webp",
+                  "alt": "The Snow Queen carries Kay north in her glittering white sleigh.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-05-red-shoes-river",
+                  "blockId": "s03-p02-b01",
+                  "path": "illustrations/generated/the-snow-queen-05-red-shoes-river.webp",
+                  "alt": "Gerda’s little boat drifts along the river as sparrows fly beside her.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-flower-woman",
+                  "blockId": "s03-p02-b05",
+                  "path": "illustrations/generated/the-snow-queen-06-flower-woman.webp",
+                  "alt": "The old woman welcomes Gerda to a garden filled with beautiful flowers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "generated-07-rose-remembers",
+                  "blockId": "s03-p04-b04",
+                  "path": "illustrations/generated/the-snow-queen-07-rose-remembers.webp",
+                  "alt": "A rose bush blossoms again, helping Gerda remember her friend.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-16",
+              "illustrations": [
+                {
+                  "id": "generated-08-kind-crow",
+                  "blockId": "s04-p01-b01",
+                  "path": "illustrations/generated/the-snow-queen-08-kind-crow.webp",
+                  "alt": "A friendly crow speaks to Gerda beside a path through the autumn countryside.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-21",
+              "illustrations": [
+                {
+                  "id": "generated-09-warm-palace",
+                  "blockId": "s04-p06-b02",
+                  "path": "illustrations/generated/the-snow-queen-09-warm-palace.webp",
+                  "alt": "The kind prince and princess listen to Gerda in their beautiful palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-24",
+              "illustrations": [
+                {
+                  "id": "generated-10-forest-camp",
+                  "blockId": "s05-p02-b02",
+                  "path": "illustrations/generated/the-snow-queen-10-forest-camp.webp",
+                  "alt": "Gerda meets the little robber girl and the reindeer in a forest castle.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-27",
+              "illustrations": [
+                {
+                  "id": "generated-11-reindeer-freed",
+                  "blockId": "s05-p05-b01",
+                  "path": "illustrations/generated/the-snow-queen-11-reindeer-freed.webp",
+                  "alt": "The robber girl sets the reindeer free to take Gerda north to look for Kay.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-30",
+              "illustrations": [
+                {
+                  "id": "generated-13-finland-wisdom",
+                  "blockId": "s06-p03-b01",
+                  "path": "illustrations/generated/the-snow-queen-13-finland-wisdom.webp",
+                  "alt": "A wise woman explains to Gerda and the reindeer that her loving heart is already powerful.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-14-reindeer-through-snow",
+                  "blockId": "s06-p03-b02",
+                  "path": "illustrations/generated/the-snow-queen-14-reindeer-through-snow.webp",
+                  "alt": "Gerda reaches the snowy garden as the reindeer brings her closer to the ice palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-33",
+              "illustrations": [
+                {
+                  "id": "generated-15-kay-ice-tiles",
+                  "blockId": "s07-p02-b01",
+                  "path": "illustrations/generated/the-snow-queen-15-kay-ice-tiles.webp",
+                  "alt": "Kay sits alone in the frozen palace trying to arrange the ice pieces.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-16-heart-thaws",
+                  "blockId": "s07-p02-b04",
+                  "path": "illustrations/generated/the-snow-queen-16-heart-thaws.webp",
+                  "alt": "Gerda finds Kay and warm colour returns to the frozen palace as they hug.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-35",
+              "illustrations": [
+                {
+                  "id": "generated-17-northbound-return",
+                  "blockId": "s07-p04-b01",
+                  "path": "illustrations/generated/the-snow-queen-17-northbound-return.webp",
+                  "alt": "Kay and Gerda return south through the snowy landscape with two reindeer.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
