@@ -1,0 +1,47 @@
+{
+  "titleId": "the-selfish-giant",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Oscar Wilde",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "Original Story House retelling based on Oscar Wilde’s 1888 public-domain tale",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/30120",
+      "notes": "Age-aware original wording retains the complete story arc, religious ending and death treated quietly without gore. No later adaptation."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "New original ChatGPT-generated Everhorn Story House artwork in preparation",
+      "notes": "Not all selected assets are generated; publication blocked pending complete independent visual and staging verification."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1888,
+    "curatorNotes": "Age-aware original wording retains the complete story arc, religious ending and death treated quietly without gore. No later adaptation."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Oscar Wilde, The Happy Prince and Other Tales, Robinson special edition 1913, reprinted 1920 (New York: Brentano’s), exact PG30120 transcription",
+      "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+      "notes": "Complete named reprint tale; line-wrap, page numerals and ornamental captions removed. Exact text retained, including dated language and religious ending. Compared against 1910 seventh-impression PG902. The first printing was 1888; no assertion this is first-print typesetting."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "Historical artwork from Charles Robinson’s 1913 special edition reprinted 1920 and Walter Crane and Jacomb Hood’s credited 1910 seventh impression",
+      "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+      "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
+    },
+    "edition": {
+      "status": "public-domain",
+      "source": "1920 reprint of the 1913 illustrated historical edition",
+      "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm"
+    },
+    "originalPublicationYear": 1888,
+    "curatorNotes": "Complete named reprint tale; line-wrap, page numerals and ornamental captions removed. Exact text retained, including dated language and religious ending. Compared against 1910 seventh-impression PG902. The first printing was 1888; no assertion this is first-print typesetting."
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-happy-prince",
+  "title": "The Happy Prince",
+  "author": "Oscar Wilde",
+  "modernByline": "Oscar Wilde, retold by Quill",
+  "description": "A golden statue and a little swallow discover that kindness is worth far more than jewels.",
+  "catalogueBlurb": "A golden prince and a small swallow share all they have with a city.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "friendship",
+    "kindness",
+    "generosity",
+    "fairy-tale",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "tears-on-the-column",
+        "title": "Tears on the Column",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "the-ruby",
+        "title": "The Ruby",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "two-blue-sapphires",
+        "title": "Two Blue Sapphires",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "gold-for-the-city",
+        "title": "Gold for the City",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "two-precious-things",
+        "title": "Two Precious Things",
+        "path": "chapters/05.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-statue",
+      "chapterId": "tears-on-the-column",
+      "blockId": "statue-tears",
+      "classicChapterId": "page-02",
+      "classicBlockId": "original-p021",
+      "alt": "A golden prince with blue sapphire eyes and a red ruby stands above the town, with a swallow at his feet."
+    },
+    {
+      "scene": "02-ruby",
+      "chapterId": "the-ruby",
+      "blockId": "seamstress",
+      "classicChapterId": "page-04",
+      "classicBlockId": "original-p036",
+      "alt": "A little swallow leaves a red ruby beside a tired seamstress and her sleeping child."
+    },
+    {
+      "scene": "03-student",
+      "chapterId": "two-blue-sapphires",
+      "blockId": "student",
+      "classicChapterId": "page-06",
+      "classicBlockId": "original-p050",
+      "alt": "The surprised playwright finds one blue sapphire on his desk beside the swallow."
+    },
+    {
+      "scene": "04-match-girl",
+      "chapterId": "two-blue-sapphires",
+      "blockId": "the-match-girl",
+      "classicChapterId": "page-07",
+      "classicBlockId": "original-p058",
+      "alt": "A swallow brings the second blue sapphire to a girl with a ruined box of matches."
+    },
+    {
+      "scene": "05-gold",
+      "chapterId": "gold-for-the-city",
+      "blockId": "gold-for-the-city",
+      "classicChapterId": "page-08",
+      "classicBlockId": "original-p067",
+      "alt": "A swallow carries thin flakes of gold to people in the little streets while the statue loses its gilding."
+    },
+    {
+      "scene": "06-farewell",
+      "chapterId": "two-precious-things",
+      "blockId": "winter-farewell",
+      "classicChapterId": "page-08",
+      "classicBlockId": "original-p073",
+      "alt": "The now grey prince and his sleepy little swallow share a quiet farewell above snowy rooftops."
+    },
+    {
+      "scene": "07-paradise",
+      "chapterId": "two-precious-things",
+      "blockId": "precious-things",
+      "classicChapterId": "page-09",
+      "classicBlockId": "original-p085",
+      "alt": "A loving angel carries a broken lead heart and a small swallow towards a beautiful garden."
+    }
+  ]
+}

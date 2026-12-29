@@ -1,0 +1,40 @@
+{
+  "titleId": "the-happy-prince",
+  "status": "partial_art_verified",
+  "coverScene": "01-statue",
+  "assets": [
+    {
+      "scene": "01-statue",
+      "sourceName": "sh2-b02-happy-prince-01-statue-v01.png",
+      "localSourcePath": "art/sh2-b02-happy-prince-01-statue-v01.png",
+      "sha256": "2188249f0faca77ddd9689a67549498bd2e0bd8eec07cac8c2c7131b1fec72d5",
+      "sourceSizeBytes": 3303010,
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual review: three pointed crown, curly carved hair, scalloped cloak, sapphire eyes, red ruby hilt, swallow navy/rust/cream; centred cover-safe composition; autumn town and river, same period style.",
+      "driveFileId": "1z9hjv7rEwgZZ155K2QfGhkiydWYQjccg",
+      "stagingVerified": true,
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "gitSourceBlob": "1c309f591f8d064bcf45ee0828ee9f901aa502ec"
+    },
+    {
+      "scene": "03-student",
+      "sourceName": "sh2-b02-happy-prince-03-student-v01.png",
+      "localSourcePath": "art/sh2-b02-happy-prince-03-student-v01.png",
+      "sha256": "7848fa415788c076f7ec1d9c6a0ceac97d8f618df2a8b5381b2a7b01efd08736",
+      "sourceSizeBytes": 3421179,
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual review: single blue sapphire, matching swallow and old European town, writer delighted after delivery, candle lit and fireplace unlit. Text does not assert darkness; no ruby in this scene.",
+      "driveFileId": "1qXRoAhstokeMZkX9dOiP0j9cauRAeQQJ",
+      "stagingVerified": true,
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "gitSourceBlob": "5c2d1306b7e5aa69b046f1ed9c8eaad71f6c022a"
+    }
+  ],
+  "remainingScenes": ["02-ruby", "04-match-girl", "05-gold", "06-farewell", "07-paradise"],
+  "quotaResetAt": "2026-12-29T15:29:29Z",
+  "checkpoint": "29 December: actual imagegen 429 usage_limit_reached; staged exact selected assets only after independent visual review and Drive name/parent/size/SHA256 readback. Do not regenerate staged scenes. No WIF manifests until all missing images independently verified. No paid or alternate provider."
+}
