@@ -101,8 +101,7 @@
       "blockId": "brick-house",
       "classicChapterId": null,
       "classicBlockId": null,
-      "alt": "The three little pigs watch from the small red brick cottage as the wolf huffs uselessly outside.",
-      "preferredCover": true
+      "alt": "The three little pigs watch from the small red brick cottage as the wolf huffs uselessly outside."
     },
     {
       "scene": "05-turnips-and-apples",
@@ -126,8 +125,9 @@
       "blockId": "chimney-plan",
       "classicChapterId": null,
       "classicBlockId": null,
-      "alt": "The puzzled wolf walks away from a brick cottage with its sturdy capped chimney while the pigs smile inside."
+      "alt": "The puzzled wolf walks away from a brick cottage with its sturdy capped chimney while the pigs smile inside.",
+      "preferredCover": true
     }
   ],
-  "note": "Manuscript source-verified; new art still pending. Historic set independently credited; every modern picture page receives exactly one verified image."
+  "note": "All actual selected artwork independently reviewed by root and producer, source identity and deterministic local WebP transform checked. Existing Drive/WIF materialisation pending; no catalogue publication. Every Modern page receives one picture."
 }

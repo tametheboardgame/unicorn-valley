@@ -75,32 +75,32 @@
       "scene": "01-one-rose",
       "chapterId": "one-rose",
       "blockId": "one-rose",
-      "classicChapterId": null,
-      "classicBlockId": null,
+      "classicChapterId": "page-01",
+      "classicBlockId": "source-008",
       "alt": "A merchant asks his daughters what gifts they would like."
     },
     {
       "scene": "02-enchanted-castle",
       "chapterId": "enchanted-castle",
       "blockId": "enchanted-castle",
-      "classicChapterId": null,
-      "classicBlockId": null,
+      "classicChapterId": "page-02",
+      "classicBlockId": "source-012",
       "alt": "A weary merchant finds a luminous castle during a storm."
     },
     {
       "scene": "03-priceless-rose",
       "chapterId": "priceless-rose",
       "blockId": "priceless-rose",
-      "classicChapterId": null,
-      "classicBlockId": null,
+      "classicChapterId": "page-03",
+      "classicBlockId": "source-018",
       "alt": "The Beast faces the merchant beside the fountain and rose bush."
     },
     {
       "scene": "04-garden-friend",
       "chapterId": "garden-friend",
       "blockId": "garden-friend",
-      "classicChapterId": null,
-      "classicBlockId": null,
+      "classicChapterId": "page-06",
+      "classicBlockId": "source-042",
       "alt": "Beauty talks with the shaggy Beast beside a garden bench.",
       "preferredCover": true
     },
@@ -108,8 +108,8 @@
       "scene": "05-mirror-and-ring",
       "chapterId": "mirror-and-ring",
       "blockId": "mirror-and-ring",
-      "classicChapterId": null,
-      "classicBlockId": null,
+      "classicChapterId": "page-07",
+      "classicBlockId": "source-049",
       "alt": "Beauty looks into a magic mirror showing her ill father."
     },
     {
@@ -124,10 +124,10 @@
       "scene": "07-spell-unbroken",
       "chapterId": "spell-unbroken",
       "blockId": "spell-unbroken",
-      "classicChapterId": null,
-      "classicBlockId": null,
+      "classicChapterId": "page-11",
+      "classicBlockId": "source-068",
       "alt": "Beauty and a prince in white and silver smile together as the castle fills with people."
     }
   ],
-  "note": "Manuscript source-verified; new art still pending. Historic set independently credited; every modern picture page receives exactly one verified image."
+  "note": "All actual selected artwork independently reviewed by root and producer, source identity and deterministic local WebP transform checked. Existing Drive/WIF materialisation pending; no catalogue publication. Every Modern page receives one picture."
 }

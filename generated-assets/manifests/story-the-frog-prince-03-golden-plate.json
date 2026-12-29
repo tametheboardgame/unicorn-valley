@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1iyMzAsm642IIgDRSVfEeQ5usJvB151Ln"
+  },
+  "expectedSourceName": "sh2-b02-the-frog-prince-03-golden-plate-v01.png",
+  "destination": "public/stories/the-frog-prince/illustrations/generated/the-frog-prince-03-golden-plate.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

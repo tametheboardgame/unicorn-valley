@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "15LKw_MPf1Sz3uXk8Kpm2G3_yv6KrzJHb"
+  },
+  "expectedSourceName": "sh2-b02-beauty-and-the-beast-07-spell-unbroken-v01.png",
+  "destination": "public/stories/beauty-and-the-beast/illustrations/generated/beauty-and-the-beast-07-spell-unbroken.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

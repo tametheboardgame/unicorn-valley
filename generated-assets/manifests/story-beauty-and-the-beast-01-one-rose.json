@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1Cd4b4r3OSvJdLEnaHmEBCGS2cRMol2_A"
+  },
+  "expectedSourceName": "sh2-b02-beauty-and-the-beast-01-one-rose-v01.png",
+  "destination": "public/stories/beauty-and-the-beast/illustrations/generated/beauty-and-the-beast-01-one-rose.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,6 +1,6 @@
 {
   "titleId": "the-frog-prince",
-  "status": "all_art_staged_verified",
+  "status": "complete_superseded_by_ART_LEDGER",
   "coverScene": "04-cosy-basket",
   "assetCount": 6,
   "expectedCount": 6,
@@ -21,7 +21,18 @@
       "driveFileId": "14smpdelKXnsP8lomzjJ0pUfD2lzqbECc",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-frog-prince-01-golden-ball-v01.png"
+      "localSourcePath": "art/sh2-b02-the-frog-prince-01-golden-ball-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "cfb00262c8eeecf4507d601c452f4b2a5d4ccd85",
+        "sha256": "3889dea498d572ea6282b4c3292f8a9cc7a4a1c0d2e0c82b0f293c251e3c84de",
+        "bytes": 589854,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5192
+      },
+      "localSelectedFile": "frog-01.png"
     },
     {
       "scene": "02-frog-knocks",
@@ -39,7 +50,18 @@
       "driveFileId": "1fVxe3-JGhLc93AnEYv8XoDkqDw-meK_S",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-frog-prince-02-frog-knocks-v01.png"
+      "localSourcePath": "art/sh2-b02-the-frog-prince-02-frog-knocks-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "5cab62a5411fc6b4d01e33bf87141fd9d5003d62",
+        "sha256": "99d80f552099ac92e809f1360f0ec23439d76927ae685a36446ba237ec71ecf8",
+        "bytes": 497268,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.4965
+      },
+      "localSelectedFile": "frog-02.png"
     },
     {
       "scene": "03-golden-plate",
@@ -57,7 +79,18 @@
       "driveFileId": "1iyMzAsm642IIgDRSVfEeQ5usJvB151Ln",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-frog-prince-03-golden-plate-v01.png"
+      "localSourcePath": "art/sh2-b02-the-frog-prince-03-golden-plate-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "8d23134882f595a7258e9481bd051d71520cad99",
+        "sha256": "4191cfabe20822d9d79f44705c0ffce2b7dca59289968f346a8ba06cac3865d1",
+        "bytes": 473680,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5379
+      },
+      "localSelectedFile": "frog-03.png"
     },
     {
       "scene": "04-cosy-basket",
@@ -75,7 +108,18 @@
       "driveFileId": "1ayXmAcRARHwcT5PO5HfQTYNNpwcLbylT",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-frog-prince-04-cosy-basket-v01.png"
+      "localSourcePath": "art/sh2-b02-the-frog-prince-04-cosy-basket-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "dbe5cd14b7f55aca79aac8e15b90e33433435d00",
+        "sha256": "23e09867d1c99ec2d76f0f97dc9623567143b0b3f1cd3802f87f3b9ffc9f557c",
+        "bytes": 412886,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.4674
+      },
+      "localSelectedFile": "frog-04.png"
     },
     {
       "scene": "05-spell-breaks",
@@ -93,7 +137,18 @@
       "driveFileId": "1CFMzGOdbjnzz2slIT86ozhVQKH00YGfa",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-frog-prince-05-spell-breaks-v01.png"
+      "localSourcePath": "art/sh2-b02-the-frog-prince-05-spell-breaks-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "a9d2b72d1fa354cfdf8a7371ea9e6136333c3a3f",
+        "sha256": "bbb7ff89d7e589882158a2b69b2236218baa5b0f1e58b35669bd800fb0bbf6c8",
+        "bytes": 401134,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.4801
+      },
+      "localSelectedFile": "frog-05.png"
     },
     {
       "scene": "06-three-bands",
@@ -111,9 +166,20 @@
       "driveFileId": "1Mh1D8uwD8DKIPWEfYAZlRXy2NDBufO4F",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-frog-prince-06-three-bands-v01.png"
+      "localSourcePath": "art/sh2-b02-the-frog-prince-06-three-bands-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "7dc0492c46c5e12442ce2b78d5114043ef7ce7ff",
+        "sha256": "ca66a6d903db6414a668225f5efedf20ac2d719716d167c91c4e4fd592bf25fb",
+        "bytes": 616672,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.6848
+      },
+      "localSelectedFile": "frog-06.png"
     }
   ],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "note": "All listed assets reviewed by producer and independent root; PNG SHA-256, name, size, existing staging parent exact. Await remaining selected scene assets and group WIF."
+  "note": "All planned assets selected. Use ART-LEDGER.json for final source records and exact expected WIF outputs. Historical partial provenance retained."
 }

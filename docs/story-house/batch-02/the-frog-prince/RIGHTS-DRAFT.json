@@ -12,7 +12,8 @@
     },
     "illustrations": {
       "status": "original",
-      "source": "Original Everhorn Story House generated illustrations, pending actual independent review and verification"
+      "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+      "notes": "All selected original illustrations independently visually reviewed; exact source checksum, staging identity, expected deterministic WebP output and scene placement recorded. Separate historic art has its own provenance; not copied from protected modern adaptation."
     },
     "edition": {
       "status": "original",

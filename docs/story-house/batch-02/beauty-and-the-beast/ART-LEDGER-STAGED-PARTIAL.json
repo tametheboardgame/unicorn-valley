@@ -1,8 +1,8 @@
 {
   "titleId": "beauty-and-the-beast",
-  "status": "partial_art_staged_verified",
+  "status": "complete_superseded_by_ART_LEDGER",
   "coverScene": "04-garden-friend",
-  "assetCount": 5,
+  "assetCount": 7,
   "expectedCount": 7,
   "assets": [
     {
@@ -21,7 +21,18 @@
       "driveFileId": "1Cd4b4r3OSvJdLEnaHmEBCGS2cRMol2_A",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-01-one-rose-v01.png"
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-01-one-rose-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "c04199f4325824261779e6df2228afc048e9986e",
+        "sha256": "7599e28f33c81baea1d052c6cd249ea612f7af660ec192966d532caf83b897a8",
+        "bytes": 442260,
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "meanColourError": 0.462
+      },
+      "localSelectedFile": "beauty-01.png"
     },
     {
       "scene": "02-enchanted-castle",
@@ -39,7 +50,18 @@
       "driveFileId": "1itn4YXtGPv60KXWw6GHoZVxLeorifigL",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-02-enchanted-castle-v01.png"
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-02-enchanted-castle-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "70a98d0ffcd35df16bc2cd3d708950f7c6ebdb13",
+        "sha256": "c6c384985078479728f167241bdc0e847aa9afa8b677cc5786baef538fc88c2c",
+        "bytes": 495918,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.4639
+      },
+      "localSelectedFile": "beauty-02.png"
     },
     {
       "scene": "03-priceless-rose",
@@ -57,7 +79,47 @@
       "driveFileId": "1zXxRpCod36VldXfuLKZuRAjvRxIrj4KD",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-03-priceless-rose-v01.png"
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-03-priceless-rose-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "59ecfb8ef8713634ed5728779221adf67ddd5dc2",
+        "sha256": "247a11964379149bc53807d5433ae4cde5bc80eb912294bb616713022e7da15b",
+        "bytes": 567050,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.4859
+      },
+      "localSelectedFile": "beauty-03.png"
+    },
+    {
+      "scene": "04-garden-friend",
+      "sourceName": "sh2-b02-beauty-and-the-beast-04-garden-friend-v01.png",
+      "sourceSizeBytes": 3584115,
+      "sourceGitBlobSha": "af2b902131070664ffc843ba40df1c00d944e683",
+      "sha256": "e35f5a08aaf7f063901ed5f4283ac13fa5f6b46b81bd44c13df4ba40e12b1d10",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual inspection: exact distinct Beauty and Beast, matching face/fur, embroidered teal vest and blue/cream gown, same castle fountain/bench/crimson roses. Friendly conversation, seated by bench with both faces and hands centrally readable in 3:4 shelf crop; preferred Modern cover. Independent root actual visual approval, 29 Dec; selected final.",
+      "driveFileId": "1vD68c1_PnqpclhT30-nytnqeCd6RUlR0",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-04-garden-friend-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "8760b5eb1b8b2a17c564579ed9e867fa1b4ee6f8",
+        "sha256": "cbf84f6a5ba8b0a6bb7f4189494fc3898fcec70d48c8bf233f3de1e96bb48746",
+        "bytes": 555176,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5066
+      },
+      "localSelectedFile": "beauty-04.png"
     },
     {
       "scene": "05-mirror-and-ring",
@@ -75,7 +137,47 @@
       "driveFileId": "1lgw5zQxppx5hgiPaI-hAgqH2xaZfFis7",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-05-mirror-and-ring-v01.png"
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-05-mirror-and-ring-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "f6a169c54c05b5a2b2aab6f6eea282c702360441",
+        "sha256": "6eb373152e54424e82dd35a1ce06c73cf9e2176a3c471b44cbc503d20ab9ac04",
+        "bytes": 468272,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5138
+      },
+      "localSelectedFile": "beauty-05.png"
+    },
+    {
+      "scene": "06-back-to-the-garden",
+      "sourceName": "sh2-b02-beauty-and-the-beast-06-back-to-the-garden-v01.png",
+      "sourceSizeBytes": 3612199,
+      "sourceGitBlobSha": "2c25aeaafa65c118c888106db968386729eb1425",
+      "sha256": "0a6efc9fdd40919b64d1122842de6254bb7e42491d9e75b364b8022f437eb506",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual inspection: exact Beauty and Beast identity and clothes, same dawn castle garden, crimson roses, round fountain and carved bench. Beast awake tired, Beauty holds paw naturally, visible ruby ring after gift. No illness as fault of Beauty or injury depicted; continuity and scene pass. Independent root actual visual approval, 29 Dec; selected final.",
+      "driveFileId": "1XsZ5KwYN4mBSd4ZFgcOyWeYNq30pZh9C",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-06-back-to-the-garden-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "0abe6733d42dceceb28be919ef73a25c8bb2b6ad",
+        "sha256": "58a06553f30d1dd2c0100d98d7e55e3a088ca3821cf799dd06161c0e8502708f",
+        "bytes": 549528,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5074
+      },
+      "localSelectedFile": "beauty-06.png"
     },
     {
       "scene": "07-spell-unbroken",
@@ -93,9 +195,20 @@
       "driveFileId": "15LKw_MPf1Sz3uXk8Kpm2G3_yv6KrzJHb",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-07-spell-unbroken-v01.png"
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-07-spell-unbroken-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "a470af2fac91a03ddeef4efa39d5e382298f7862",
+        "sha256": "90dc49149808c12a96d28f02ebe6b2976fde5560459f8f4631cd23ae66ac1a2b",
+        "bytes": 518636,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.4601
+      },
+      "localSelectedFile": "beauty-07.png"
     }
   ],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "note": "All listed assets reviewed by producer and independent root; PNG SHA-256, name, size, existing staging parent exact. Await remaining selected scene assets and group WIF."
+  "note": "All planned assets selected. Use ART-LEDGER.json for final source records and exact expected WIF outputs. Historical partial provenance retained."
 }

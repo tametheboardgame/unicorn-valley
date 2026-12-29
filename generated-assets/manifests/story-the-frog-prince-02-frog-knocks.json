@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1fVxe3-JGhLc93AnEYv8XoDkqDw-meK_S"
+  },
+  "expectedSourceName": "sh2-b02-the-frog-prince-02-frog-knocks-v01.png",
+  "destination": "public/stories/the-frog-prince/illustrations/generated/the-frog-prince-02-frog-knocks.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

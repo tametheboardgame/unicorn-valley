@@ -1,27 +1,38 @@
 {
   "titleId": "the-three-little-pigs",
-  "status": "partial_art_staged_verified",
-  "coverScene": "04-brick-house",
-  "assetCount": 4,
+  "status": "complete_superseded_by_ART_LEDGER",
+  "coverScene": "07-chimney-plan",
+  "assetCount": 7,
   "expectedCount": 7,
   "assets": [
     {
       "scene": "01-building-advice",
-      "sourceName": "sh2-b02-the-three-little-pigs-01-building-advice-v01.png",
-      "sourceSizeBytes": 3497697,
-      "sourceGitBlobSha": "844e13c37061b5633eb9cd96958554c4bb02c7cb",
-      "sha256": "eb6bd717cc519138391f6df6b01118bec06a8a7ff09526612ac4bf514501b678",
+      "sourceName": "sh2-b02-the-three-little-pigs-01-building-advice-v02.png",
+      "sourceSizeBytes": 2998201,
+      "sourceGitBlobSha": "c5f5dcbe02f71c809fd597ca4f829c7b1ad241f6",
+      "sha256": "10273755b15cceaa035e773206cf1ae288049de8e60265fb61e8853d3bdf839a",
       "dimensions": [
         1536,
         1024
       ],
-      "revision": 1,
+      "revision": 2,
       "review": "pass",
-      "reviewEvidence": "Root independent actual image approved: exactly three distinct sizes/outfits, eldest mustard vest and satchel, middle green scarf, youngest red dungarees, mother indigo apron and blue dress, autumn cottage brick wall. Warm naturalistic anthropomorphic pig faces and hands/hooves.",
-      "driveFileId": "1mqI4DNdgWFF0AiniDwyqxctw1l1oEEt2",
+      "reviewEvidence": "Actual corrected image: elder behind satchel now exactly ONE naturally placed pink curl. Middle and smallest each exactly one tail. Mother, setting, outfits and composition preserved. Prior v01 rejected specifically for duplicate curl; initial Drive source retained separately. Independent root actual visual approval, 29 Dec; selected final.",
+      "driveFileId": "1YFh6HyRcnPiRXdFwedOIsYZhsEMrSvhy",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-three-little-pigs-01-building-advice-v01.png"
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-01-building-advice-v02.png",
+      "expectedWebP": {
+        "gitBlobSha": "5a7a16c0c01e7b214c5a7eca14c12ba1f2b77c16",
+        "sha256": "b040e42df9b5bf23567d6efa1272b7b88ae1ed8221d85fe6bfddace65ac2d170",
+        "bytes": 378452,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.4661
+      },
+      "localSelectedFile": "pigs-01-v02.png"
     },
     {
       "scene": "02-straw-house",
@@ -39,7 +50,47 @@
       "driveFileId": "1GQQ7J2OSwwr_Gmf28cinY8iagvyaYCC3",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-three-little-pigs-02-straw-house-v01.png"
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-02-straw-house-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "75b687337bec5621be0defe97771ce555adfd9a1",
+        "sha256": "029f972f3d96ee61d492e5fab6a08e1195cbbaed98970e8285efbab5ac5b671f",
+        "bytes": 584526,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5501
+      },
+      "localSelectedFile": "pigs-02.png"
+    },
+    {
+      "scene": "03-leaf-house",
+      "sourceName": "sh2-b02-the-three-little-pigs-03-leaf-house-v02.png",
+      "sourceSizeBytes": 3095834,
+      "sourceGitBlobSha": "32ad31ff9cb2fbf9abb47e6b4285c7569b98a013",
+      "sha256": "66488f78e7382657ba5237d7ecd5b38f15c5e86987752f8ac260bc5c0449cd70",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected image: two older pigs, two valid tails total (one each), same outfits and wolf; leaves cottage visually distinct from straw. No injury. v01 rejected due duplicate eldest tail. Independent root actual visual approval, 29 Dec; selected final.",
+      "driveFileId": "12Rpbcz-YS4rft54hO3EgEftVlXpSxpo_",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-03-leaf-house-v02.png",
+      "expectedWebP": {
+        "gitBlobSha": "a1cdf4bc5ffa441d053b9e6c5080784454d254ae",
+        "sha256": "74828ec0dffdedd8b9f9c5e85372b7d8251a5093ed78783b38b992ecbeccbab3",
+        "bytes": 424136,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5591
+      },
+      "localSelectedFile": "pigs-03-v02.png"
     },
     {
       "scene": "04-brick-house",
@@ -57,7 +108,18 @@
       "driveFileId": "1z-a9qF5N1FS0bOmjFIFN6zeEXKC3jXdp",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-three-little-pigs-04-brick-house-v01.png"
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-04-brick-house-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "00b83f23de6b7b81bd8b54e5175b3dd9f046b3db",
+        "sha256": "89867ffd0c847eae7f5bc2a6c723bde83e8c01e39bcaff036864854a8aff0bcc",
+        "bytes": 591502,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.6021
+      },
+      "localSelectedFile": "pigs-04.png"
     },
     {
       "scene": "05-turnips-and-apples",
@@ -75,9 +137,78 @@
       "driveFileId": "1v3CN0NA3REu535cq5vxH4z4uuF8Skq13",
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "localSourcePath": "art/sh2-b02-the-three-little-pigs-05-turnips-and-apples-v01.png"
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-05-turnips-and-apples-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "c7d7d6a730310d698ee823f18c60247f1f06825f",
+        "sha256": "e8f26b1c4963e9fd8775a0f4f433a7e9c8e7e5259df3e879654abfc62e1890e5",
+        "bytes": 561248,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5408
+      },
+      "localSelectedFile": "pigs-05.png"
+    },
+    {
+      "scene": "06-fair-and-churn",
+      "sourceName": "sh2-b02-the-three-little-pigs-06-fair-and-churn-v02.png",
+      "sourceSizeBytes": 3356847,
+      "sourceGitBlobSha": "d4986257fe5f2807c5405c6c2b8bbb42297d4581",
+      "sha256": "a57a87ddc85b72f44267c309f973399445ff788e0624b76df8ae6882429ce8df",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected image: each of three pigs has one natural curl, empty churn motion visibly down slope toward foreground with uphill dust trail, same wolf running away, three pigs safely stationary beside handcart. Prior v01 rejected for duplicate tail and uphill motion trail. Independent root actual visual approval, 29 Dec; selected final.",
+      "driveFileId": "15G0w1ZnxylU4I9l4MR0QKwmhOALgfSWp",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-06-fair-and-churn-v02.png",
+      "expectedWebP": {
+        "gitBlobSha": "95510e1f63fb2634655e75786bc8925909785a52",
+        "sha256": "4eb7ec5136f304ce92f87956193e766858383dacbc2a52b3a9815031e5c0d8cc",
+        "bytes": 493938,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5214
+      },
+      "localSelectedFile": "pigs-06-v02.png"
+    },
+    {
+      "scene": "07-chimney-plan",
+      "sourceName": "sh2-b02-the-three-little-pigs-07-chimney-plan-v01.png",
+      "sourceSizeBytes": 3552485,
+      "sourceGitBlobSha": "a681086c0756e4ec5977aad1878ebaef5b4a7796",
+      "sha256": "3baaff06d5e5f2b15eaa7d44c7e0bea71e69067f5bbcc6b1b6242c0e8823ce99",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual visual inspection: same red-brick cottage, cap and now smoke-free chimney, exact three brothers close together at central arched blue doorway with mustard, green scarf, red dungarees; no tails visible, natural hands/hooves. Adult neighbour safely at left, disappointed wolf exits right. All three central faces readable in cover crop. Independent root actual visual approval, 29 Dec; selected final.",
+      "driveFileId": "1EN-4O3cnYecEBMatjsaSd0X-tS0IbwRa",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-07-chimney-plan-v01.png",
+      "expectedWebP": {
+        "gitBlobSha": "f3f87c1cb28c633000cf857299e0dd36a318c508",
+        "sha256": "1856e2d2d1f23e4f40b92b60858882cd27ed6097db7ad9e6fb51a73f53b92009",
+        "bytes": 573424,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourError": 0.5928
+      },
+      "localSelectedFile": "pigs-07.png"
     }
   ],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "note": "All listed assets reviewed by producer and independent root; PNG SHA-256, name, size, existing staging parent exact. Await remaining selected scene assets and group WIF. Initial 01 anchor v01 identified two curled tails behind yellow pig's satchel, retained for provenance but rejected as final; v02 selected only after independent review. 03 and 06 first iterations also rejected."
+  "note": "All planned assets selected. Use ART-LEDGER.json for final source records and exact expected WIF outputs. Historical partial provenance retained."
 }
