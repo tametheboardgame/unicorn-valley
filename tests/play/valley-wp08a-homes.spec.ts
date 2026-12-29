@@ -87,7 +87,14 @@ async function preparePlayer(page: Page, region: typeof village | typeof meadow)
 async function resume(page: Page, region: string) {
   await page.goto('/?diagnostics=1');
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
-  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  const screen = page.viewportSize();
+  if (screen && screen.height > screen.width) {
+    // The portrait menu mounts after the canvas title is ready. Tap the
+    // visible button, never the canvas coordinates behind the overlay.
+    await page.locator('[data-title-action="title-menu-continue"]').tap();
+  } else {
+    await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  }
   await waitForNamedObject(page, region, player);
 }
 async function tap(page: Page, scene: string, [x, y]: readonly [number, number]) {
@@ -154,7 +161,11 @@ for (const home of homes) {
       await tap(page, village, home.door);
       await waitForNamedObject(page, room, prefix + 'room-shell');
       const resident = 'village-interior-resident:resident:' + id;
-      const arrival = await waitForReadySceneSnapshot(page, room, resident);
+      // The room owns the resident, but the HUD attaches on a later update.
+      // Check both in the same ready frame before the first touch.
+      await waitForNamedObject(page, room, resident);
+      const arrival = await waitForReadySceneSnapshot(page, room, 'exploration-location-title');
+      expect(arrival.objects.some((o) => o.visible && o.name === resident)).toBe(true);
       expect(
         arrival.objects.find((o) => o.name === 'exploration-location-title' && o.visible)?.text,
       ).toBe(home.name + ' Cottage');
