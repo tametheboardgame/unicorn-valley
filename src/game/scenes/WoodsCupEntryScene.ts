@@ -46,6 +46,8 @@ export class WoodsCupEntryScene extends Phaser.Scene {
         actionLabel: 'Return to Woods',
         actionKind: 'enter',
         position: WOODS_CUP_LAYOUT.exit,
+        directArea: { width: 232, height: 84, offsetY: -29 },
+        approachPosition: { x: 640, y: 610 },
         interactionRadius: 100,
         priority: 35,
         result: { type: 'callback', activate: () => this.leaveHub() },

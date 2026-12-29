@@ -8,7 +8,7 @@ parallel_safe: false
 human_gate: Representative Woods visual review, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable preview, startup and texture lifetime.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable preview, startup and texture lifetime.
 ---
 
 # World art and interaction quality
@@ -62,4 +62,33 @@ Choose **Follow Fern**. Tap the lantern among the ferns, then the waiting firefl
 
 - Format, type, lint error check, architecture, project contract, 106 policy checks, 1,319 unit tests across 219 files, production build, performance budgets and static smoke passed.
 - The first 17 browser checks covered Woods boot, shared HUD, gateway art, path and lighting, Tiny Tracks and Fern. The second 12 include a repeat of the four Woods depth journeys, five recovery cases, two gateway checks and the new touch route. Both sets passed in Chromium Canvas. The saved journey checks the flower and lantern after reload. The new approach checks every Grove stop against every other stop.
+- All 13 further lodge and regional browser checks passed locally, including the arch sign tap, player gait, all four course returns, Cup win and Continue with the saved trophy and best score.
 - Also walked from Fern’s clue through the real gate, rippled the water, touched the tree, opened the flower and used the exit with emulated touch. Only the starting approach was positioned for that walk. Native tablet feel, owner outdoor review, full CI, wider areas and release remain open.
+
+### Mooncap lodge
+
+The previous interior still used a plain clearing and four empty arches. Each gate now frames a view of its own trail in a timber lodge. The shared course labels, trophy, plinth collision, progression, scoring, race gameplay and return points are unchanged. The enlarged tap areas in this room include the high signs and the exit. From the tour choose Mooncap Grove and tap the star on the door. Tapping the Mooncap Trail sign from the entrance walked the unicorn across the room and launched that race.
+
+![The earlier and revised Mooncap race hub, at the same scale.](evidence/wp08b-lodge.jpg)
+
+At the earlier Woods commit `23df4e2` all six hosted starting points passed in an isolated touch browser. The route included portrait re-entry, the lit flower, sunset ring, both region transitions and the lodge entrance. The existing slot sentinel was unchanged at each stop. Recheck the hosted lodge on the current commit.
+
+### Other areas inspected for the next pass
+
+![Reference captures at normal game zoom. The six rows are described below.](evidence/wp08b-inventory.jpg)
+
+- The top row follows Crystal Brook west to east. Preserve the water geometry and route joins. Give the banks, crystalline shallows and bridge landings more recognisable features.
+- The next row covers the Glade, Village and Meadow. Keep the soft regional colours. Use different planting, verge shapes, lights and landmarks so that every junction has an identity.
+- Beach, Moonflower Cottage and Hollow Tree Nook follow. The cottage’s plain floor and sparse furnishings stand out beside the three approved homes. Preserve room for furniture placement. The Nook needs distinctive objects near the existing interaction points, including the mushroom ring.
+- Bakery, Twinkle & Thread and Grotto follow. The two village interiors need richer materials and a stronger sense of who works there. Retain the legibility of the Grotto’s instrument sequence.
+- The salon, Hornsmith and Arcade have more distinctive palettes. Review props, empty floor space, close interactions and movement one room at a time. The Arcade capture came through the Beach door.
+- The last row covers Rainbow Run, Crystal Cup and Beach Cup. Record the remaining gates, clubhouses, events and returns separately. These stills are an inventory of approaches, not a full review.
+
+### Coral mapping check
+
+Checked the ten current crops with makePicture before changing any art. All 118 possible target centres are inside their respective frames. For the outer found-ring edge, use the drawn radius of 0.62 times the item size plus 5 and half the 10 pixel outline. Sixteen possible rings extend past a straight edge of the clipped picture. The illustration pass should check these cases individually, including corners and circular clue thumbnails. This is a geometry finding, not a judgement on individual illustrations.
+
+- Level 2 has Watering can, Cupcakes and Heart kite. Level 3 has Swimming turtle. Level 4 has Parrot and Purple starfish.
+- Level 6 has Flamingo. Level 7 has Beach ball, Brass telescope, Owl by the waterfall and Seagull.
+- Level 8 has Dolphin in shades. Level 9 has Panda with a parcel, Pink sailboat and Little crab. Level 10 has Pink present.
+- Levels 1 and 5 passed the straight-edge check. All ten still need the anatomy, scene and play pass.

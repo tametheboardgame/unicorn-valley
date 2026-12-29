@@ -319,6 +319,23 @@ test('Fern’s trail leads into Firefly Grove and leaves the lantern and permane
 
 test.describe('Woods touch route', () => {
   test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('the Mooncap Trail sign itself starts the race from the lodge entrance', async ({
+    page,
+  }) => {
+    const woods = 'WhisperingWoodsScene',
+      hub = 'WoodsCupEntryScene';
+    await openDiagnostics(page, '/?scene=woods&diagnostics=1');
+    await waitForNamedObject(page, woods, 'woods-cup-door');
+    await setArcadeSpritePosition(page, woods, 'world-player-unicorn', 1065, 720);
+    await tapWorldPoint(page, woods, { x: 1180, y: 432 }, true);
+    await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:mooncap-trail');
+    await tapWorldPoint(page, hub, { x: 185, y: 187 }, true);
+    await waitForNamedObject(
+      page,
+      'RaceScene',
+      'r6.5-wp12-race-theme:race-course:whispering-woods-mooncap-trail',
+    );
+  });
   test('a tap on the open arch walks past Fern to the pool and back out', async ({ page }) => {
     const woods = 'WhisperingWoodsScene',
       grove = 'FireflyGroveScene';
