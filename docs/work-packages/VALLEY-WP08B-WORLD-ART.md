@@ -70,6 +70,10 @@ Compared local production builds in Chromium at 1,024 × 768 with touch enabled.
 - The build passed the startup budget at 551.7 of 560 KiB gzip in 11 chunks. There were 111 of 112 permitted JavaScript chunks. The largest deferred chunk was 31.4 of 32 KiB gzip. Recheck these margins before expanding another region.
 - Lint, type checking, architecture, 1,338 unit tests and static build smoke passed. The new play contracts cover actual touch navigation to the cascade and bridge, a portrait revisit, a repeated scenery count and Echo on immediate return. In local Chromium with Canvas, 26 functional journeys passed together. The transition contract first missed the Meadow p95 limit (200 ms against 120), then missed Village entry twice (1,225 and 1,269 ms against 1,000). All three failures came before reaching Brook. A serial comparison on the same runner passed the unchanged contract in all three builds, first #453, then the Woods control and then this Brook build. Keep the earlier misses visible and check timings again at release. Hosted CI, physical device assessment, owner review and production are separate gates.
 
+### Touch checks after the first build
+
+The first combined test returned about 680 KB of scene data on every poll. On software WebGL, the failure screenshot showed the chime text but the assertion missed it. The new check observes the same visible phrases in the browser with the same six-second deadline. The route and the portrait revisit have independent tests under the normal 45-second limit. The cascade and chimes, portrait return and pebble stack, and rapid return with Echo all passed on local Chromium with software WebGL. The separate Hornsmith journey verified style persistence and the door return, and Echo’s song still opened the Grotto and survived a reload. The interior art review remains outstanding.
+
 ## Area register
 
 This inventory follows the scene manifest, room definitions, race hubs and shared mini-game catalogue. The four interiors and the Woods have owner visual acceptance.

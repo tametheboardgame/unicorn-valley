@@ -1,4 +1,3 @@
-import { tapWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../src/content/r4EggArc';
 import {
@@ -18,8 +17,10 @@ import {
   setArcadeSpritePosition,
   startScene,
   waitForNamedObject,
+  waitForReadySceneSnapshot,
   waitForScene,
 } from '../support/browserDiagnostics';
+import { tapWorldPoint } from '../support/starlightWorld';
 
 interface DiagnosticObject {
   name: string;
@@ -344,9 +345,42 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   await waitForScene(page, cottage);
 });
 
+// Watch the transient toast in the browser. Transferring the full scene on
+// each poll can miss the response between frames on a software renderer.
+async function waitForBrookMessage(page: Page, ...phrases: string[]) {
+  await page.waitForFunction(
+    (expected) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const scene = api?.snapshot().scenes.find(({ key }) => key === 'CrystalBrookScene');
+      return scene?.objects.some(
+        ({ visible, text }) => visible && expected.some((phrase) => text?.includes(phrase)),
+      );
+    },
+    phrases,
+    { timeout: 6000 },
+  );
+}
+
 test.describe('Crystal Brook art and touch', () => {
   test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
-  test('the north bridge leads to the chimes and returns with the same bounded scenery', async ({
+  test('the cascade and north bridge chimes respond to taps from the bank', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    await startScene(page, brook);
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 3100, 960);
+    await tapWorldPoint(page, brook, { x: 3320, y: 785 }, true);
+    await waitForBrookMessage(page, 'Cool mist', 'rainbow');
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 2304, 1378);
+    await tapWorldPoint(page, brook, { x: 2440, y: 1110 }, true);
+    await waitForBrookMessage(page, 'river crystals chime');
+    expect(errors).toEqual([]);
+  });
+
+  test('a portrait return restores the same bounded scenery and tappable pebbles', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -355,10 +389,11 @@ test.describe('Crystal Brook art and touch', () => {
     const brook = 'CrystalBrookScene';
     await startScene(page, brook);
     const inventory = async () => {
-      await waitForNamedObject(page, brook, 'r6-region-gateway-art:crystal-brook:east-woodland');
-      const { objects } = (await getDiagnosticSnapshot(page)).scenes.find(
-        (scene) => scene.key === brook,
-      )!;
+      const { objects } = await waitForReadySceneSnapshot(
+        page,
+        brook,
+        'r6-region-gateway-art:crystal-brook:east-woodland',
+      );
       const art = objects.filter(
         (o) => o.textureKey?.startsWith('brook-art:') && o.name !== 'brook-depth:mist-rainbow',
       );
@@ -371,25 +406,7 @@ test.describe('Crystal Brook art and touch', () => {
       expect(keys).toContain('brook-art:bank:sky-mirror');
       return { count: art.length, keys };
     };
-    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 3100, 960);
-    await tapWorldPoint(page, brook, { x: 3320, y: 785 }, true);
-    await expect
-      .poll(async () =>
-        (await sceneSnapshot(page, brook)).objects.some(
-          (o) => o.visible && (o.text?.includes('Cool mist') || o.text?.includes('rainbow')),
-        ),
-      )
-      .toBe(true);
     const first = await inventory();
-    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 2304, 1378);
-    await tapWorldPoint(page, brook, { x: 2440, y: 1110 }, true);
-    await expect
-      .poll(async () =>
-        (await sceneSnapshot(page, brook)).objects.some(
-          (o) => o.visible && o.text?.includes('river crystals chime'),
-        ),
-      )
-      .toBe(true);
     await startScene(page, 'WhisperingWoodsScene');
     await waitForNamedObject(page, 'WhisperingWoodsScene', 'woods-depth:firefly-grove-entrance');
     await page.setViewportSize({ width: 768, height: 1024 });
@@ -397,13 +414,7 @@ test.describe('Crystal Brook art and touch', () => {
     expect(await inventory()).toEqual(first);
     await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 1290, 1340);
     await tapWorldPoint(page, brook, { x: 1160, y: 1290 }, true);
-    await expect
-      .poll(async () =>
-        (await sceneSnapshot(page, brook)).objects.some(
-          (o) => o.visible && o.text?.includes('tiny pebble tower'),
-        ),
-      )
-      .toBe(true);
+    await waitForBrookMessage(page, 'tiny pebble tower');
     expect(errors).toEqual([]);
   });
 });
