@@ -13,6 +13,10 @@ for c in modern:
    s['alt']='From a safe public footpath behind a fence, Bobbie waves a red cloth to a railway worker as the frightened children see fallen earth and trees blocking the distant railway.'
   if s['scene']=='12-train-stopped':
    s['text']=s['text'].replace('A railway worker came to thank the three of them.', 'Bobbie folded the red cloth, her fingers trembling. A railway worker came to thank the three of them.')
+# Root prose review: avoid implying the child handled a rescued baby, and smooth repeated subject.
+for c in modern:
+ for s in c['scenes']:
+  s['text']=s['text'].replace("Bobbie's heart hammered. Bobbie waved","Her heart hammered as she waved").replace("Bobbie wished she could have held it for a little longer.","Bobbie hoped she would see the smiling baby again soon.")
 # Stable IDs. Modern-to-Classic art mapping only where actual historical passage
 # shares the visual details. Safety-adapted incidents are deliberately unmapped.
 # Other scenes can be added after real generated image review.
