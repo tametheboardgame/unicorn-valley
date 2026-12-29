@@ -2,7 +2,7 @@
   "titleId": "beauty-and-the-beast",
   "status": "partial_art_staged_verified",
   "coverScene": "04-garden-friend",
-  "assetCount": 1,
+  "assetCount": 3,
   "expectedCount": 7,
   "assets": [
     {
@@ -22,8 +22,44 @@
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "localSourcePath": "art/sh2-b02-beauty-and-the-beast-01-one-rose-v01.png"
+    },
+    {
+      "scene": "02-enchanted-castle",
+      "sourceName": "sh2-b02-beauty-and-the-beast-02-enchanted-castle-v01.png",
+      "sourceSizeBytes": 3423657,
+      "sourceGitBlobSha": "707c7204559a7f56bb2b6b25aa510bdcca18a607",
+      "sha256": "447e90c60b5ef80c56dd249b07df095d5aeb4c0cad74096a54a034f0c4a5435f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual inspection: same salt-pepper father and grey cloak/russet waistcoat, matching saddlebag, anatomically credible chestnut horse, luminous cream castle doors against rainy forest. Style and scene pass. Independent root visual approval 29 Dec 15:35 UTC.",
+      "driveFileId": "1itn4YXtGPv60KXWw6GHoZVxLeorifigL",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-02-enchanted-castle-v01.png"
+    },
+    {
+      "scene": "05-mirror-and-ring",
+      "sourceName": "sh2-b02-beauty-and-the-beast-05-mirror-and-ring-v01.png",
+      "sourceSizeBytes": 3280755,
+      "sourceGitBlobSha": "026aecd5a2fc5c1492f447647ea71af9246c5f3f",
+      "sha256": "4eff5be932711d1461c9e652768d5499ead2fdbb120687b511878349ea4cffa3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual inspection: same blue-and-cream Beauty and black braid, gold mirror distinctly shows older father ill in cottage bed, no duplicate reflection. Warm castle bedroom, image shows episode before ring gift; exact story block and identity pass. Independent root visual approval 29 Dec 15:35 UTC.",
+      "driveFileId": "1lgw5zQxppx5hgiPaI-hAgqH2xaZfFis7",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-05-mirror-and-ring-v01.png"
     }
   ],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "note": "Actual source verified against Drive name, existing parent, size and SHA256. No manifest yet; wait until each full title is staged and independently reviewed. Resume after quota reset; no substitute or paid generation; source originals are in existing approved Drive, and unreferenced Git blobs for recovery only."
+  "note": "Production resumed after quota reset. Only missing planned scenes still to generate. Exact source PNG hashes, Drive metadata and parent verified; no WIF manifests until complete title. All listed assets reviewed by producer and independent root."
 }

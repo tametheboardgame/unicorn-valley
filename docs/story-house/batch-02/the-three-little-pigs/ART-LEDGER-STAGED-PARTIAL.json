@@ -2,7 +2,7 @@
   "titleId": "the-three-little-pigs",
   "status": "partial_art_staged_verified",
   "coverScene": "04-brick-house",
-  "assetCount": 1,
+  "assetCount": 2,
   "expectedCount": 7,
   "assets": [
     {
@@ -22,8 +22,26 @@
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "localSourcePath": "art/sh2-b02-the-three-little-pigs-01-building-advice-v01.png"
+    },
+    {
+      "scene": "02-straw-house",
+      "sourceName": "sh2-b02-the-three-little-pigs-02-straw-house-v01.png",
+      "sourceSizeBytes": 3714354,
+      "sourceGitBlobSha": "b2b50de4e9cd53d467d42c321ac9b6ee7b9290c2",
+      "sha256": "a989971f50299398b7cf8fd270465accfc34601274b17693c13d9d4334f0dea8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual visual inspection: same elder mustard waistcoat/satchel pig retreating safely behind straw cottage, new charcoal fur wolf cream muzzle and grey vest gently comic huff, autumn forest; clear straw distinct from leaves. Wolf identity becomes reference for later scenes. Independent root visual approval 29 Dec 15:35 UTC.",
+      "driveFileId": "1GQQ7J2OSwwr_Gmf28cinY8iagvyaYCC3",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-02-straw-house-v01.png"
     }
   ],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "note": "Actual source verified against Drive name, existing parent, size and SHA256. No manifest yet; wait until each full title is staged and independently reviewed. Resume after quota reset; no substitute or paid generation; source originals are in existing approved Drive, and unreferenced Git blobs for recovery only."
+  "note": "Production resumed after quota reset. Only missing planned scenes still to generate. Exact source PNG hashes, Drive metadata and parent verified; no WIF manifests until complete title. All listed assets reviewed by producer and independent root."
 }
