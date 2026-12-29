@@ -1,6 +1,6 @@
 {
   "titleId": "cinderella",
-  "status": "partial_quota_hold",
+  "status": "partial_in_progress",
   "coverScene": "03-ball",
   "assets": [
     {
@@ -20,17 +20,81 @@
       "driveSHA256": "7bb2536b709576cc02ebe508f77e352e8cae5e0e2f20cc23e34e2d945140a338",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "independentVisualReview": "pass"
+    },
+    {
+      "scene": "02-magic",
+      "sourceName": "sh2-b02-cinderella-02-magic-v01.png",
+      "localSourcePath": "art/sh2-b02-cinderella-02-magic-v01.png",
+      "sourceGitBlobSha": "b161800635a6e1038ed3b05f6a9a9d785296d9f8",
+      "sourceSizeBytes": 3770926,
+      "sha256": "055dd273479387fe9685d178c0c76373181be8f18391581fd641f15b87d8af07",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Exact same Ella and kitchen, white pearl gown, completed golden carriage, six grey horses, scarlet driver and two footmen, elderly fairy with pointed hat and wand. No duplicate people.",
+      "driveFileId": "1I-Xs57onehZUzr22HY4Sb6yTAytQHwwV",
+      "stagingVerified": true,
+      "driveMD5": "e236bcf4e1289e4ebc31d5ade65f1eed",
+      "driveSHA256": "055dd273479387fe9685d178c0c76373181be8f18391581fd641f15b87d8af07",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "03-ball",
+      "sourceName": "sh2-b02-cinderella-03-ball-v01.png",
+      "localSourcePath": "art/sh2-b02-cinderella-03-ball-v01.png",
+      "sourceGitBlobSha": "006d20f3eedae2bd823a8207b4a5f5abb91c5639",
+      "sourceSizeBytes": 3553650,
+      "sha256": "cb6be7a17bf04233e13a236e976a2ebd0fe94407db467c8a0e8ac389db03f5c6",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Same Ella face/freckles and white pearl gown, prince dark green embroidered coat, candlelit palace, plausible graceful dance; strong centre crop cover.",
+      "driveFileId": "1CHNIw7em0l7JBtXiuQNPjsIU_m35jrrs",
+      "stagingVerified": true,
+      "driveMD5": "ad1dcc67419c725aaf6d45a8c7747fe7",
+      "driveSHA256": "cb6be7a17bf04233e13a236e976a2ebd0fe94407db467c8a0e8ac389db03f5c6",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "04-midnight-road",
+      "sourceName": "sh2-b02-cinderella-04-midnight-road-v01.png",
+      "localSourcePath": "art/sh2-b02-cinderella-04-midnight-road-v01.png",
+      "sourceGitBlobSha": "75da5ad4fe9c2f40e0cddb4ff27e4ea92deae130",
+      "sourceSizeBytes": 3670125,
+      "sha256": "5e485150da4983c7610f8747f8bed86dcf74f9e8724c11ee890e552bda89e237",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Same plain work dress, chestnut braid and freckles; six small mice, one larger rat, two green lizards and pumpkin on moonlit lane; coach gone.",
+      "driveFileId": "1VJUkvc0Rq9sQuQY1g6pJZdWp2J8X0KjE",
+      "stagingVerified": true,
+      "driveMD5": "8a4ea26ceba1bd7cb0e94d0b87f2833c",
+      "driveSHA256": "5e485150da4983c7610f8747f8bed86dcf74f9e8724c11ee890e552bda89e237",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "06-fitting",
+      "sourceName": "sh2-b02-cinderella-06-fitting-v01.png",
+      "localSourcePath": "art/sh2-b02-cinderella-06-fitting-v01.png",
+      "sourceGitBlobSha": "35d2d7af479bc1c4f8ba17512fef4fabe4d11cb5",
+      "sourceSizeBytes": 3648675,
+      "sha256": "ad0d9dd930e390dc0086ff07710e87ebd8cfb84043e0ce77b38ace855019dc58",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Same three other women and kitchen, two matching glass slippers, one fitted and one held; messenger distinct blue uniform, not green prince.",
+      "driveFileId": "1Lo1L32o5GSKjdumxBHCl_0pjgr-un7Mu",
+      "stagingVerified": true,
+      "driveMD5": "e042749dcfe465cf4ad4adf2da7b63cb",
+      "driveSHA256": "ad0d9dd930e390dc0086ff07710e87ebd8cfb84043e0ce77b38ace855019dc58",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     }
   ],
-  "remainingScenes": [
-    "02-magic",
-    "03-ball",
-    "04-midnight-road",
-    "05-slipper",
-    "06-fitting",
-    "07-happy-ending"
-  ],
-  "quotaResetEpoch": 1798558169,
+  "remainingScenes": ["05-slipper", "07-happy-ending"],
   "generationMode": "Built-in imagegen, no paid alternate",
-  "note": "Producer and root independently visually inspected both exact images; Drive checksum, size, name and parent verified. No WIF manifests emitted while title incomplete. Source Git blobs are unreferenced transport only, not raw PNG files committed to public paths."
+  "note": "Quota reset passed; selected actual PNGs reviewed independently and staged with exact Drive checksum, name, size and parent readback. Remaining scenes generating. No WIF manifests until all scenes selected."
 }

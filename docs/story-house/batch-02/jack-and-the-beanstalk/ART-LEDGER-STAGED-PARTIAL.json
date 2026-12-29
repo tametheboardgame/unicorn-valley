@@ -1,6 +1,6 @@
 {
   "titleId": "jack-and-the-beanstalk",
-  "status": "partial_quota_hold",
+  "status": "partial_in_progress",
   "coverScene": "02-beanstalk",
   "assets": [
     {
@@ -20,10 +20,81 @@
       "driveSHA256": "148b8dbd4cb5483dc5b44b9dc15b6f56d775b93bda3b4465fe50402e46fe5739",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "independentVisualReview": "pass"
+    },
+    {
+      "scene": "02-beanstalk",
+      "sourceName": "sh2-b02-jack-02-beanstalk-v01.png",
+      "localSourcePath": "art/sh2-b02-jack-02-beanstalk-v01.png",
+      "sourceGitBlobSha": "f29df6d91f04834af928217baf4020b08b1fd7d4",
+      "sourceSizeBytes": 3440278,
+      "sha256": "8339d1bc3bcb8b6d9c50bf9e0e7757f39098e49de8f8bedacc51a6680d4a7e9a",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Same boy face freckles and outfit, secure grip on giant beanstalk, cottage and green meadows above clouds; strong centre crop cover.",
+      "driveFileId": "1hJEqE8gWKlxoDtdqglQsNXbei1OLdC0i",
+      "stagingVerified": true,
+      "driveMD5": "9ff3bdc1eb41deae6f5eaf2e7fb1dd6f",
+      "driveSHA256": "8339d1bc3bcb8b6d9c50bf9e0e7757f39098e49de8f8bedacc51a6680d4a7e9a",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "03-castle",
+      "sourceName": "sh2-b02-jack-03-castle-v01.png",
+      "localSourcePath": "art/sh2-b02-jack-03-castle-v01.png",
+      "sourceGitBlobSha": "be0ecf8a943e29cf95bb0f4e7e20c5623ec114e2",
+      "sourceSizeBytes": 3822515,
+      "sha256": "990eee47b4a058abf6433ea71cbbd5b5f0fa0af9b297b53262a6633d5f6e130a",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Same boy safely peeks from huge copper pot, giant counts exactly two moneybags, coherent beard, ochre shirt and giant scale, nailed door.",
+      "driveFileId": "1mm_c3ecrBPLIcbdqljAs6ax76J2Y4fXE",
+      "stagingVerified": true,
+      "driveMD5": "7666b8a5d07927851494e0498f5c176a",
+      "driveSHA256": "990eee47b4a058abf6433ea71cbbd5b5f0fa0af9b297b53262a6633d5f6e130a",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "04-hen",
+      "sourceName": "sh2-b02-jack-04-hen-v01.png",
+      "localSourcePath": "art/sh2-b02-jack-04-hen-v01.png",
+      "sourceGitBlobSha": "a6ed0919ef7ef28eb158c0f8bf0f2d57a520af71",
+      "sourceSizeBytes": 3540267,
+      "sha256": "750c53057ba55d825e60d2734245e5c5c1677ef4c27747279d3fcc3ef7cf53ac",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Same boy/boots and nailed giant door, a little russet red hen on golden nest with exactly three gold eggs, no giant or extra characters.",
+      "driveFileId": "1H2ZatrWYwJeb5opySA3dbxnQo2I_cT04",
+      "stagingVerified": true,
+      "driveMD5": "35eb7dbc7c6e4504ab41b28d0175ed3f",
+      "driveSHA256": "750c53057ba55d825e60d2734245e5c5c1677ef4c27747279d3fcc3ef7cf53ac",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "07-home",
+      "sourceName": "sh2-b02-jack-07-home-v01.png",
+      "localSourcePath": "art/sh2-b02-jack-07-home-v01.png",
+      "sourceGitBlobSha": "79bf294a7fd30badd9f79c381810b76e5764c9d2",
+      "sourceSizeBytes": 3895420,
+      "sha256": "a10fc45f721844b283e1b76b0721795da58ef1bf52e6a96b1a836430021770f4",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Same boy/cottage/rose lattice window, mother faded blue and cream cap, red hen, exact one golden harp, garden supper and sunset; no beanstalk.",
+      "driveFileId": "1wF52wI1HN-WKvqc4iJIpJqafPLE_3XFO",
+      "stagingVerified": true,
+      "driveMD5": "fa0842bd717edbd7ec669a80937bb93c",
+      "driveSHA256": "a10fc45f721844b283e1b76b0721795da58ef1bf52e6a96b1a836430021770f4",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     }
   ],
-  "remainingScenes": ["02-beanstalk", "03-castle", "04-hen", "05-harp", "06-escape", "07-home"],
-  "quotaResetEpoch": 1798558169,
+  "remainingScenes": ["05-harp", "06-escape"],
   "generationMode": "Built-in imagegen, no paid alternate",
-  "note": "Producer and root independently visually inspected both exact images; Drive checksum, size, name and parent verified. No WIF manifests emitted while title incomplete. Source Git blobs are unreferenced transport only, not raw PNG files committed to public paths."
+  "note": "Quota reset passed; selected actual PNGs reviewed independently and staged with exact Drive checksum, name, size and parent readback. Remaining scenes generating. No WIF manifests until all scenes selected."
 }

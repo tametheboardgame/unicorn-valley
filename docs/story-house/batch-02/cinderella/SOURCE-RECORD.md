@@ -35,4 +35,4 @@ Seven genuine picture-book pages of original retelling with durable stable conte
 - Extracted unabridged attributed narrative SHA-256: 0997e7cc007da896c53309e0af3fa3aad700f917a0103f350dafd7557069b153
 - Selected first actual generated PNG and verified Drive staging metadata: ART-LEDGER-STAGED-PARTIAL.json.
 
-Image generation quota hit 29 December; reset at unix 1798558169. Six scenes remain for this title. Keep title off public catalogue and do not create manifests until complete and root visual verification is done (both initial anchors independently approved). No production changes.
+Image generation quota hit 29 December; reset at unix 1798558169. See the partial asset ledger for the exact remaining scenes; all completed PNGs and their independent visual/Drive readback proofs are recorded there. Keep title off public catalogue and do not create manifests until complete and root visual verification is done (both initial anchors independently approved). No production changes.
