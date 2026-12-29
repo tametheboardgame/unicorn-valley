@@ -1,13 +1,15 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B02",
-  "status": "manuscripts_complete_art_paused",
+  "status": "manuscripts_complete_art_generation_resumed",
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "baseline": {
     "approvedBatchOnePR": 456,
     "head": "0f87dcda600e1232b3f5cc5b110ff6e862ba4edf",
-    "publicationCount": 27
+    "publicationCount": 27,
+    "releasedHead": "f5f4612b6defc7c0b5f7d3ef90f13779eb0c7ca6",
+    "releaseCI": 52537282106
   },
   "approval": {
     "date": "2026-12-29T12:46:57Z",
@@ -38,7 +40,7 @@
       },
       "estimatedModernPages": 4,
       "estimatedModernArt": 7,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-potter",
       "workerHead": "fbbfd7bcc0224b12758653a56902ff52fccffefe"
     },
@@ -56,7 +58,7 @@
       },
       "estimatedModernPages": 4,
       "estimatedModernArt": 7,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-potter",
       "workerHead": "fbbfd7bcc0224b12758653a56902ff52fccffefe"
     },
@@ -74,7 +76,7 @@
       },
       "estimatedModernPages": 6,
       "estimatedModernArt": 6,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-fairytales-a",
       "workerHead": "c1c0923395a38b55538e08e649d22b9fd25ea90f"
     },
@@ -92,7 +94,7 @@
       },
       "estimatedModernPages": 6,
       "estimatedModernArt": 6,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-fairytales-a",
       "workerHead": "c1c0923395a38b55538e08e649d22b9fd25ea90f"
     },
@@ -110,7 +112,7 @@
       },
       "estimatedModernPages": 6,
       "estimatedModernArt": 6,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-fairytales-b",
       "workerHead": "299f71ef1520bd1dd31711981a24b434dfb40bd2"
     },
@@ -128,7 +130,7 @@
       },
       "estimatedModernPages": 6,
       "estimatedModernArt": 6,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-fairytales-b",
       "workerHead": "299f71ef1520bd1dd31711981a24b434dfb40bd2"
     },
@@ -146,7 +148,7 @@
       },
       "estimatedModernPages": 5,
       "estimatedModernArt": 5,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-fairytales-b",
       "workerHead": "299f71ef1520bd1dd31711981a24b434dfb40bd2"
     },
@@ -164,7 +166,7 @@
       },
       "estimatedModernPages": 4,
       "estimatedModernArt": 7,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-wilde",
       "workerHead": "57eac24aeaebb8941fc005d2ca33b0a362ddc2fb"
     },
@@ -182,7 +184,7 @@
       },
       "estimatedModernPages": 4,
       "estimatedModernArt": 7,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-wilde",
       "workerHead": "57eac24aeaebb8941fc005d2ca33b0a362ddc2fb"
     },
@@ -200,20 +202,20 @@
       },
       "estimatedModernPages": 13,
       "estimatedModernArt": 26,
-      "stage": "manuscript_and_historic_art_ready_modern_generation_partial",
+      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-railway",
       "workerHead": "09bb03830164b2268755d53e106889e3f0af1f3b"
     }
   ],
   "checkpoint": {
-    "date": "2026-12-29T13:10:00Z",
+    "date": "2026-12-29T15:31:00Z",
     "modernStaged": 11,
     "modernPlanned": 89,
     "remainingModern": 78,
     "historicAssets": 99,
     "sourceTextTitles": 10,
     "quotaReset": "2026-12-29T15:29:29Z",
-    "note": "All ten Modern and complete Classic manuscripts are committed, attributed historical art and initial scene anchors independently source/visual reviewed. Actual PNG Drive stage verified for selected anchors. At quota reset resume remaining scenes from durable prompts/ledger, no repeat uploads. Complete WIF/reader qualification and grouped preview; no release.",
+    "note": "All ten manuscripts and 99 historical artworks remain prepared; 11 approved PNGs staged. Image quota reset elapsed; five title groups resumed generation, maintaining exact prior anchors. Integration branch refreshed to verified released main. Only merge group-specific final work into this draft after all assets verified. No production release.",
     "workers": {
       "agent/story-house-b02-potter": {
         "head": "fbbfd7bcc0224b12758653a56902ff52fccffefe",
@@ -255,6 +257,7 @@
         "remaining": 25,
         "notes": "Complete 1905 Macmillan US source 14 chapters/143 reader pages; separately attributed 1906 UK C.E. Brock historical art; one rejected image deliberately excluded."
       }
-    }
+    },
+    "quotaResetElapsed": true
   }
 }

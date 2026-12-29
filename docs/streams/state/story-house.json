@@ -8,5 +8,5 @@
   "prNumber": 456,
   "baseMainSha": "3a9b0b4856967425700a1863b2f47a87b1d3cc7e",
   "updatedOn": "2026-12-29",
-  "note": "Draft #456: David praised initial ten-title preview and asked for continuity, historical illustration ingestion and synthetic heading cleanup. 61 attributed historic assets, legacy scene/150 dimension corrections, reader and catalogue guard changes. Three modern source PNGs staged/reviewed; WIF and final exact candidate preview qualification pending. Explicit human review/release required."
+  "note": "David explicitly approved #456 revised ten-title preview at 12:46 GMT 29 Dec. Exact content head 0f87dcd passed full CI, WIF and both immutable previews; protected final ready-for-review release qualification and production smoke remain. No production publication claimed."
 }
