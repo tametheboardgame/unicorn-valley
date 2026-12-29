@@ -10,3 +10,6 @@ Complete named HTML chapter, all paragraphs and verse groups, excluding source t
 
 ## Art provenance
 Two actual historic image files were downloaded and visually inspected. The per-title HISTORIC-ILLUSTRATION-LEDGER records exact source and WebP hashes, dimensions and image-to-scene mapping; the shared illustration set will be composed only after generated-art verification. Historic art is separately credited and only used where it corresponds to the text. Any incompatible historical picture is excluded from the modern picture-book set.
+
+## Visual scan collation
+Actual PDF leaves 53 and 60 (printed 39 and 46) inspected: OCR “i ot” is the printed “not”; original transformed-couple tailpiece confirmed in scan. The colour garden plate is present in the named Gutenberg illustrated 1918 edition and matching table of illustrations (facing page 31); it is not present between PDF leaves 44 and 45 of the LoC scan. Record this precise source difference rather than falsely claiming same physical leaf. Both image files remain attributed to Pyle; from named PG copy. No later adaptation.

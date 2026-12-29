@@ -10,3 +10,6 @@ Complete named HTML chapter, all paragraphs and verse groups, excluding source t
 
 ## Art provenance
 Two actual historic image files were downloaded and visually inspected. The per-title HISTORIC-ILLUSTRATION-LEDGER records exact source and WebP hashes, dimensions and image-to-scene mapping; the shared illustration set will be composed only after generated-art verification. Historic art is separately credited and only used where it corresponds to the text. Any incompatible historical picture is excluded from the modern picture-book set.
+
+## Visual scan collation
+Actual PDF leaves 181 and 183 (printed 165,167) visually checked and confirmed both exact source illustrations. The headpiece shows princess holding frog in a distressed pose; reserve for classic holding scene, not modern kindness. Crowned frog is symbolic, original art suitable for Classic cover only.
