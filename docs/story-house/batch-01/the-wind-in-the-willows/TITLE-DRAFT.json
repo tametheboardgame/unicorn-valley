@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-wind-in-the-willows",
+  "title": "The Wind in the Willows",
+  "author": "Kenneth Grahame",
+  "modernByline": "Kenneth Grahame, retold by Quill",
+  "description": "Mole discovers a new home by the river with his friend Rat. Alongside wise Badger and wildly impulsive Toad, they explore the joys of friendship, the dangers of boasting and the comfort of coming home. A gentle illustrated retelling of Kenneth Grahame’s classic British countryside adventure.",
+  "catalogueBlurb": "A river, four friends and one very impulsive Toad.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Longer Read"
+  },
+  "series": null,
+  "tags": ["friendship", "animals", "river", "home", "adventure", "kindness"],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "mole-meets-rat",
+        "title": "The River Bank",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "toad-and-motorcars",
+        "title": "The Open Road",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "lost-in-wild-wood",
+        "title": "Lost in the Wild Wood",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "badgers-home",
+        "title": "Mr Badger’s Home",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "moles-home",
+        "title": "The Call of Home",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "toads-trouble",
+        "title": "Toad in Trouble",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "piper-at-dawn",
+        "title": "The Piper at Dawn",
+        "path": "chapters/07.md"
+      },
+      {
+        "id": "toad-escapes",
+        "title": "Toad’s Unusual Journey",
+        "path": "chapters/08.md"
+      },
+      {
+        "id": "wayfarers-all",
+        "title": "The Travelling Sea Rat",
+        "path": "chapters/09.md"
+      },
+      {
+        "id": "toads-return",
+        "title": "Toad’s Long Way Home",
+        "path": "chapters/10.md"
+      },
+      {
+        "id": "return-to-toad-hall",
+        "title": "A Plan for Toad Hall",
+        "path": "chapters/11.md"
+      },
+      {
+        "id": "the-reunion",
+        "title": "Home Together",
+        "path": "chapters/12.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-mole-emerges",
+      "chapterId": "mole-meets-rat",
+      "blockId": "mole-emerges",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Mole pushes out of his meadow burrow into spring sunshine, with his little cleaning brush left near the tunnel."
+    },
+    {
+      "scene": "02-river-boat",
+      "chapterId": "mole-meets-rat",
+      "blockId": "river-boat",
+      "classicChapterId": "chapter-01-page-04",
+      "classicBlockId": "c01-p028",
+      "alt": "Mole and Water Rat smile in a blue and white wooden boat between willow trees, with a picnic basket aboard.",
+      "preferredCover": true
+    },
+    {
+      "scene": "03-caravan",
+      "chapterId": "toad-and-motorcars",
+      "blockId": "caravan",
+      "classicChapterId": "chapter-02-page-05",
+      "classicBlockId": "c02-p036",
+      "alt": "A grey horse rests beside a yellow caravan with green shutters while Mole and his friends picnic beneath an oak."
+    },
+    {
+      "scene": "04-toads-car",
+      "chapterId": "toad-and-motorcars",
+      "blockId": "toads-car",
+      "classicChapterId": "chapter-02-page-07",
+      "classicBlockId": "c02-p046",
+      "alt": "Toad gazes after an early motorcar while Rat and Mole attend the startled horse and a tilted caravan beside the lane."
+    },
+    {
+      "scene": "05-wild-wood",
+      "chapterId": "lost-in-wild-wood",
+      "blockId": "wild-wood",
+      "classicChapterId": "chapter-03-page-05",
+      "classicBlockId": "c03-p025",
+      "alt": "Mole crouches in a hollow below a tree, with shadowy trunks and rustling leaves around him."
+    },
+    {
+      "scene": "06-wild-wood-snow",
+      "chapterId": "lost-in-wild-wood",
+      "blockId": "wild-wood-snow",
+      "classicChapterId": "chapter-03-page-09",
+      "classicBlockId": "c03-p075",
+      "alt": "Rat and Mole brush snow away from a small door in the hillside and discover Badger’s doorstep."
+    },
+    {
+      "scene": "07-badger-fireplace",
+      "chapterId": "badgers-home",
+      "blockId": "badger-fireplace",
+      "classicChapterId": "chapter-04-page-02",
+      "classicBlockId": "c04-p010",
+      "alt": "Badger welcomes Rat and Mole to a glowing underground kitchen, where blankets and a generous supper wait."
+    },
+    {
+      "scene": "08-badgers-tunnels",
+      "chapterId": "badgers-home",
+      "blockId": "badgers-tunnels",
+      "classicChapterId": "chapter-04-page-09",
+      "classicBlockId": "c04-p050",
+      "alt": "Badger and Mole walk through an old earthen passage with warm lamplight and traces of ancient stonework."
+    },
+    {
+      "scene": "09-moles-old-home",
+      "chapterId": "moles-home",
+      "blockId": "moles-old-home",
+      "classicChapterId": "chapter-05-page-06",
+      "classicBlockId": "c05-p029",
+      "alt": "Mole finds his small front door tucked under a hedgerow, while Rat holds a lantern in the frosty twilight."
+    },
+    {
+      "scene": "10-field-mice-supper",
+      "chapterId": "moles-home",
+      "blockId": "field-mice-supper",
+      "classicChapterId": "chapter-05-page-10",
+      "classicBlockId": "c05-p060",
+      "alt": "Field mice and the two friends share a cheerful supper in Mole’s bright little room, with lanterns and winter greenery."
+    },
+    {
+      "scene": "11-friends-intervene",
+      "chapterId": "toads-trouble",
+      "blockId": "friends-intervene",
+      "classicChapterId": "chapter-06-page-02",
+      "classicBlockId": "c06-p015",
+      "alt": "Badger, Rat and Mole speak seriously to Toad in his motorcar clothes outside the grand hall."
+    },
+    {
+      "scene": "12-toad-in-trouble",
+      "chapterId": "toads-trouble",
+      "blockId": "toad-in-trouble",
+      "classicChapterId": "chapter-06-page-10",
+      "classicBlockId": "c06-p083",
+      "alt": "A remorseful Toad sits alone in a castle room with a barred window, moonlight and a plain wooden stool."
+    },
+    {
+      "scene": "13-search-portly",
+      "chapterId": "piper-at-dawn",
+      "blockId": "search-portly",
+      "classicChapterId": "chapter-07-page-03",
+      "classicBlockId": "c07-p015",
+      "alt": "Rat and Mole search quiet silver reeds from their boat under a pale moon."
+    },
+    {
+      "scene": "14-piper-island",
+      "chapterId": "piper-at-dawn",
+      "blockId": "piper-island",
+      "classicChapterId": "chapter-07-page-05",
+      "classicBlockId": "c07-p029",
+      "alt": "A gentle horned woodland guardian sits among willow roots with sleeping Portly near his feet, as dawn colours the mist."
+    },
+    {
+      "scene": "15-gaolers-daughter",
+      "chapterId": "toad-escapes",
+      "blockId": "gaolers-daughter",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The gaoler’s daughter offers Toad a plain shawl and bonnet in his stone room."
+    },
+    {
+      "scene": "16-steam-train",
+      "chapterId": "toad-escapes",
+      "blockId": "steam-train",
+      "classicChapterId": "chapter-08-page-08",
+      "classicBlockId": "c08-p043",
+      "alt": "Toad rides beside the kind engine driver in the cab of a period steam train, with the countryside rolling past."
+    },
+    {
+      "scene": "17-wayfarers",
+      "chapterId": "wayfarers-all",
+      "blockId": "wayfarers",
+      "classicChapterId": "chapter-09-page-05",
+      "classicBlockId": "c09-p029",
+      "alt": "A sea rat in a weathered coat tells Water Rat stories beneath an autumn tree while swallows gather overhead."
+    },
+    {
+      "scene": "18-rat-poetry",
+      "chapterId": "wayfarers-all",
+      "blockId": "rat-poetry",
+      "classicChapterId": "chapter-09-page-13",
+      "classicBlockId": "c09-p072",
+      "alt": "Rat writes a poem at his window looking out over golden river water while Mole smiles quietly nearby."
+    },
+    {
+      "scene": "19-barge",
+      "chapterId": "toads-return",
+      "blockId": "barge",
+      "classicChapterId": "chapter-10-page-03",
+      "classicBlockId": "c10-p022",
+      "alt": "Toad in a bonnet looks bewildered at a washing tub on a narrow canal barge with a patient barge woman nearby."
+    },
+    {
+      "scene": "20-rat-rescues-toad",
+      "chapterId": "toads-return",
+      "blockId": "rat-rescues-toad",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Water Rat reaches a paw towards the bedraggled Toad at the river’s edge."
+    },
+    {
+      "scene": "21-toad-hall-occupied",
+      "chapterId": "return-to-toad-hall",
+      "blockId": "toad-hall-occupied",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Stoats and weasels occupy the great hall, with an untidy assembly of their belongings in the grand rooms."
+    },
+    {
+      "scene": "22-moles-clever-plan",
+      "chapterId": "return-to-toad-hall",
+      "blockId": "moles-clever-plan",
+      "classicChapterId": "chapter-11-page-12",
+      "classicBlockId": "c11-p099",
+      "alt": "Mole, dressed in a simple bonnet, talks with startled stoat guards at the gates of Toad Hall."
+    },
+    {
+      "scene": "23-hall-reclaimed",
+      "chapterId": "the-reunion",
+      "blockId": "hall-reclaimed",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Mole, Rat, Badger and Toad appear in the banquet hall as startled weasels scatter around chairs and a dropped pudding."
+    },
+    {
+      "scene": "24-reunion-banquet",
+      "chapterId": "the-reunion",
+      "blockId": "reunion-banquet",
+      "classicChapterId": "chapter-12-page-10",
+      "classicBlockId": "c12-p060",
+      "alt": "Toad sits quietly among his three closest friends and happy guests at a warmly lit banquet in the restored Toad Hall."
+    }
+  ],
+  "note": "Twelve modern chapters follow all twelve original chapter arcs; 24 planned scenes. Full Classic separately contains the attributed complete 1908 public-domain original narrative in the Project Gutenberg #289 transcription. Art remains to be generated and reviewed."
+}

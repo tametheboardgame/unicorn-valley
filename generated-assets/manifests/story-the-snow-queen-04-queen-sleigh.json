@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1J7kgY_hbbGbl58Mnwn6xaYScLqnje0rU"
+  },
+  "expectedSourceName": "sh2-b01-the-snow-queen-04-queen-sleigh-v1.png",
+  "destination": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-04-queen-sleigh.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

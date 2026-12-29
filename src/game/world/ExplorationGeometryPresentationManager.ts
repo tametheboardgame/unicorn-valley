@@ -1,3 +1,4 @@
+import { brookSign } from './BrookWaymarks';
 import Phaser from 'phaser';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { CRYSTAL_BROOK_GROTTO_CUE, CRYSTAL_BROOK_SHALLOW_STREAM_HINT } from './CrystalBrookMap';
@@ -111,6 +112,13 @@ function replaceLegacyHint(scene: Phaser.Scene): void {
 }
 
 function createBranchCue(scene: Phaser.Scene, cue: BranchCueDefinition): void {
+  if (cue.id === 'prism-grotto') {
+    scene.add
+      .container(cue.x, cue.y, brookSign(scene, cue.text))
+      .setName('region-branch-cue:' + cue.id)
+      .setDepth(worldDepthForY(cue.y, 0.45));
+    return;
+  }
   const post = scene.add.rectangle(0, 24, 12, 58, 0x785f47, 1);
   const board = scene.add
     .rectangle(0, -4, 220, 48, 0xf5e5bd, 0.96)

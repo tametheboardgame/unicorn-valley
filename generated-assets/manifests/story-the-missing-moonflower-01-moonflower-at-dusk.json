@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1S4lfz3nbpfIT201eEZLxF--mpXktg_3A"
+  },
+  "expectedSourceName": "sh2-b01-moonflower-01-moonflower-at-dusk-v01.png",
+  "destination": "public/stories/the-missing-moonflower/illustrations/generated/the-missing-moonflower-01-moonflower-at-dusk.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

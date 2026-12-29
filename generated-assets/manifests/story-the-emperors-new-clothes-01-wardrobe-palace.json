@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "12fVJ0r0poTGiONX5o6MCaB9qS3CFuzLt"
+  },
+  "expectedSourceName": "sh2-b01-the-emperors-new-clothes-01-wardrobe-palace-v1.png",
+  "destination": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

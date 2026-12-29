@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import {
   SHELL_COVE_DISCOVERY_ID,
   TIDE_POOLS_DISCOVERY_ID,
@@ -424,10 +425,17 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     this.body.add(frame);
     drawEnamel(frame, 640, 319, 1236, 422, 'pearl', 36);
     drawEnamel(frame, 640, 571, 1146, 94, 'panel', 43);
-    const texture = this.textures.exists(ART)
-      ? (this.textures.get(ART) as Phaser.Textures.CanvasTexture)
-      : this.textures.createCanvas(ART, WIDTH, BOARD_HEIGHT);
-    if (!texture) throw Error('Could not create Coral’s picture');
+    const alreadyRegistered = this.textures.exists(ART);
+    if (!alreadyRegistered) {
+      const art = this.art;
+      if (
+        !art ||
+        !createPaintedCanvasTexture(this, ART, WIDTH, BOARD_HEIGHT, (ctx) =>
+          paintPicture(ctx, art, picture, this.observed, this.focus),
+        )
+      )
+        throw Error('Could not create Coral’s picture');
+    }
     const scale = 1216 / WIDTH;
     this.body.add(this.add.image(32, 117, ART).setOrigin(0).setScale(scale));
     this.caption(151, 571, 'Find', 26, ENAMEL_INK);
@@ -490,7 +498,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
         zoom.append(button);
       }
     });
-    this.repaint();
+    this.repaint(alreadyRegistered);
   }
 
   private openBook(): void {
@@ -503,11 +511,13 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     this.renderRun();
   }
 
-  private repaint(): void {
+  private repaint(redrawTexture = true): void {
     if (!this.picture || !this.art) return;
     const texture = this.textures.get(ART) as Phaser.Textures.CanvasTexture;
-    paintPicture(texture.context, this.art, this.picture, this.observed, this.focus);
-    texture.refresh();
+    if (redrawTexture) {
+      paintPicture(texture.context, this.art, this.picture, this.observed, this.focus);
+      texture.refresh();
+    }
     const count = `${this.observed.size}/${this.picture.targets.length}`;
     this.targetLine?.setText(count).setName('coral-targets');
     if (this.phoneBoard && this.phoneList) {

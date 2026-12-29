@@ -129,8 +129,8 @@
                   "path": "illustrations/white-rabbit.webp",
                   "alt": "John Tenniel's illustration of the White Rabbit.",
                   "placement": "full-width",
-                  "width": 789,
-                  "height": 1207,
+                  "width": 784,
+                  "height": 1200,
                   "caption": "Illustration by John Tenniel."
                 }
               ]
@@ -159,8 +159,8 @@
                   "path": "illustrations/caterpillar.webp",
                   "alt": "John Tenniel's illustration of the Caterpillar on a mushroom.",
                   "placement": "full-width",
-                  "width": 1116,
-                  "height": 1492,
+                  "width": 898,
+                  "height": 1200,
                   "caption": "Illustration by John Tenniel."
                 }
               ]
@@ -204,8 +204,8 @@
                   "path": "illustrations/queen-croquet.webp",
                   "alt": "John Tenniel's illustration of Alice meeting the Queen of Hearts.",
                   "placement": "full-width",
-                  "width": 983,
-                  "height": 1203,
+                  "width": 900,
+                  "height": 1101,
                   "caption": "Illustration by John Tenniel."
                 }
               ]
@@ -275,8 +275,8 @@
                   "path": "illustrations/generated/alice-01-tiny-door.webp",
                   "alt": "Alice kneels in the dark-panelled door hall and peers through the tiny open door towards the bright garden beyond.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1448,
+                  "height": 1086,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -300,8 +300,8 @@
                   "path": "illustrations/generated/alice-02-giant-tears.webp",
                   "alt": "Giant Alice fills the door hall and cries huge tears that splash onto the tiled floor around her.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1448,
+                  "height": 1086,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -310,8 +310,8 @@
                   "path": "illustrations/generated/alice-02-pool-of-tears.webp",
                   "alt": "Alice and a small Mouse swim through the Pool of Tears as the flooded door hall glows around them.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1448,
+                  "height": 1086,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -325,8 +325,8 @@
                   "path": "illustrations/generated/alice-03-caucus-race.webp",
                   "alt": "Alice, the blue-grey Dodo and the soaked creatures dash chaotically in different directions around the fantastical shore.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1448,
+                  "height": 1086,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -335,8 +335,8 @@
                   "path": "illustrations/generated/alice-03-everybody-wins.webp",
                   "alt": "Alice hands out colourful sweets while the solemn Dodo presents her thimble as everybody celebrates winning.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1448,
+                  "height": 1086,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -345,8 +345,8 @@
                   "path": "illustrations/generated/alice-03-dinah-offends-everyone.webp",
                   "alt": "Alice is left puzzled on the Pool of Tears shore as the Dodo, Mouse and birds hurry away after hearing about Dinah.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1448,
+                  "height": 1086,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -698,8 +698,8 @@
               "path": "illustrations/white-rabbit.webp",
               "alt": "John Tenniel's illustration of the White Rabbit.",
               "placement": "full-width",
-              "width": 789,
-              "height": 1207,
+              "width": 784,
+              "height": 1200,
               "caption": "Illustration by John Tenniel."
             }
           ]
@@ -832,8 +832,8 @@
               "path": "illustrations/caterpillar.webp",
               "alt": "John Tenniel's illustration of the Caterpillar on a mushroom.",
               "placement": "full-width",
-              "width": 1116,
-              "height": 1492,
+              "width": 898,
+              "height": 1200,
               "caption": "Illustration by John Tenniel."
             }
           ]
@@ -963,8 +963,8 @@
               "path": "illustrations/queen-croquet.webp",
               "alt": "John Tenniel's illustration of Alice meeting the Queen of Hearts.",
               "placement": "full-width",
-              "width": 983,
-              "height": 1203,
+              "width": 900,
+              "height": 1101,
               "caption": "Illustration by John Tenniel."
             }
           ]

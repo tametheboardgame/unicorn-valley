@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 2,
+  "id": "goldilocks-and-the-three-bears",
+  "title": "Goldilocks and the Three Bears",
+  "description": "A little girl visits an empty woodland cottage, with three chairs, three bowls and three beds. Can she make things right when the bears return?",
+  "catalogueBlurb": "Goldilocks finds a cottage full of surprises, and three bears come home.",
+  "cover": {
+    "path": "illustrations/generated/goldilocks-and-the-three-bears-05-reunion.webp",
+    "alt": "Goldilocks offers her flowers to Baby Bear as the three bears listen."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/pyle-frontispiece.webp",
+        "alt": "The three bears discover a young Goldilocks sitting up in their bed."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical 1918 illustrations by Katharine Pyle",
+        "sourceUrl": "https://www.gutenberg.org/cache/epub/49001/pg49001-images.html",
+        "notes": "Original frontispiece to Mother’s Nursery Tales (1918), Pyle died 1938. Depicts a young girl discovered by the bears, matching the retelling; a different earlier story about an elderly visitor is not represented. UK and US public domain."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/goldilocks-and-the-three-bears-05-reunion.webp",
+        "alt": "Goldilocks offers her flowers to Baby Bear as the three bears listen."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "bears", "woodland", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on named historical source",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Based on Katharine Pyle's 1918 Mother's Nursery Tales, complete tale verified on pp207–213. Pyle died 1938; UK and US named-source rights cleared. New original retelling, modern only per editorial decision. Goldilocks uses the door, apologises and offers repair; Pyle's original window escape is changed. No original artwork or typography imported."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Based on Katharine Pyle's 1918 Mother's Nursery Tales, complete tale verified on pp207–213. Pyle died 1938; UK and US named-source rights cleared. New original retelling, modern only per editorial decision. Goldilocks uses the door, apologises and offers repair; Pyle's original window escape is changed. No original artwork or typography imported."
+      },
+      "chapters": [
+        {
+          "id": "the-little-house",
+          "title": "A Knock at the Door",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "three-chairs",
+          "title": "Three Chairs",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "three-bowls",
+          "title": "Three Bowls",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "three-beds",
+          "title": "Three Beds",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "making-it-right",
+          "title": "Making It Right",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-little-house",
+              "illustrations": [
+                {
+                  "id": "generated-01-cottage",
+                  "blockId": "the-cottage",
+                  "path": "illustrations/generated/goldilocks-and-the-three-bears-01-cottage.webp",
+                  "alt": "Goldilocks knocks on the blue door of a little woodland cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-chairs",
+              "illustrations": [
+                {
+                  "id": "generated-02-chairs",
+                  "blockId": "the-chairs",
+                  "path": "illustrations/generated/goldilocks-and-the-three-bears-02-chairs.webp",
+                  "alt": "Goldilocks sits on the rug beside the broken little rocking chair.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-bowls",
+              "illustrations": [
+                {
+                  "id": "generated-03-porridge",
+                  "blockId": "the-porridge",
+                  "path": "illustrations/generated/goldilocks-and-the-three-bears-03-porridge.webp",
+                  "alt": "Goldilocks tastes porridge from the smallest bowl with its silver spoon.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-beds",
+              "illustrations": [
+                {
+                  "id": "generated-04-beds",
+                  "blockId": "the-beds",
+                  "path": "illustrations/generated/goldilocks-and-the-three-bears-04-beds.webp",
+                  "alt": "Goldilocks sleeps in the smallest bed, with two larger beds beside her.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "making-it-right",
+              "illustrations": [
+                {
+                  "id": "generated-05-reunion",
+                  "blockId": "the-bears-return",
+                  "path": "illustrations/generated/goldilocks-and-the-three-bears-05-reunion.webp",
+                  "alt": "Goldilocks offers her flowers to Baby Bear as the three bears listen.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Modern Everhorn Story House artwork with one separately credited public-domain historic companion plate",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/49001/pg49001-images.html",
+            "notes": "Four existing modern illustrations remain unchanged; the final page displays Katharine Pyle’s original 1918 illustration, separately credited. The original historic cover is available as Classic Covers."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-little-house",
+              "illustrations": [
+                {
+                  "id": "generated-01-cottage",
+                  "blockId": "the-cottage",
+                  "path": "illustrations/generated/goldilocks-and-the-three-bears-01-cottage.webp",
+                  "alt": "Goldilocks knocks on the blue door of a little woodland cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-chairs",
+              "illustrations": [
+                {
+                  "id": "generated-02-chairs",
+                  "blockId": "the-chairs",
+                  "path": "illustrations/generated/goldilocks-and-the-three-bears-02-chairs.webp",
+                  "alt": "Goldilocks sits on the rug beside the broken little rocking chair.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-bowls",
+              "illustrations": [
+                {
+                  "id": "generated-03-porridge",
+                  "blockId": "the-porridge",
+                  "path": "illustrations/generated/goldilocks-and-the-three-bears-03-porridge.webp",
+                  "alt": "Goldilocks tastes porridge from the smallest bowl with its silver spoon.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-beds",
+              "illustrations": [
+                {
+                  "id": "generated-04-beds",
+                  "blockId": "the-beds",
+                  "path": "illustrations/generated/goldilocks-and-the-three-bears-04-beds.webp",
+                  "alt": "Goldilocks sleeps in the smallest bed, with two larger beds beside her.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "making-it-right",
+              "illustrations": [
+                {
+                  "id": "pyle-1",
+                  "blockId": "the-bears-return",
+                  "path": "illustrations/historic/pyle-frontispiece.webp",
+                  "alt": "The three bears discover a young Goldilocks sitting up in their bed.",
+                  "width": 452,
+                  "height": 600,
+                  "placement": "full-width",
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

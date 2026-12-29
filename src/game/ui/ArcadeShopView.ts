@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import type Phaser from 'phaser';
 import { type Brush, night } from '../activities/ArcadeArt';
 import { border } from '../activities/CabinetArt';
@@ -55,11 +56,9 @@ export class ArcadeShopView {
   }
   private paint(name: string, w: number, h: number, draw: (c: Brush) => void) {
     const key = this.prefix + '-' + name;
-    const texture = this.scene.textures.createCanvas(key, w, h);
-    if (!texture) throw new Error('Unable to draw ' + key);
+    if (!createPaintedCanvasTexture(this.scene, key, w, h, draw))
+      throw new Error('Unable to draw ' + key);
     this.textures.push(key);
-    draw(texture.context);
-    texture.refresh();
     return key;
   }
   public panel(title: string, tone: string) {

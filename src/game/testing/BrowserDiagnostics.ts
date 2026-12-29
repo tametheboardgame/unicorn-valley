@@ -726,6 +726,7 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
     !query.has('scene') &&
     (((visit === 'homes' ||
       visit === 'woods' ||
+      visit === 'brook' ||
       visit === 'finale' ||
       visit === 'bakery' ||
       visit === 'coral') &&
@@ -737,7 +738,7 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
     const enterPreview = () => {
       if (!game.scene.isActive('TitleScene')) return;
       game.events.off(Phaser.Core.Events.POST_STEP, enterPreview);
-      if (visit === 'homes' || visit === 'woods') {
+      if (visit === 'homes' || visit === 'woods' || visit === 'brook') {
         showWorldTour(game, api, visit);
       } else if (visit === 'finale') {
         const place = Number(query.get('place') ?? 1);

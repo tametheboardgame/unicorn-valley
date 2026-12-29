@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1lnF4gVxx8nbQvNIinZLPmjEgKon0z8xR"
+  },
+  "expectedSourceName": "sh2-b01-moonflower-02-missing-bloom-v01.png",
+  "destination": "public/stories/the-missing-moonflower/illustrations/generated/the-missing-moonflower-02-missing-bloom.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

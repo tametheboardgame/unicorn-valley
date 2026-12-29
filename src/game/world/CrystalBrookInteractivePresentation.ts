@@ -1,3 +1,4 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import Phaser from 'phaser';
 import type { CrystalBrookCollectableSpot, CrystalBrookSecretRoute } from './CrystalBrookMap';
 import { worldDepthForY } from './WorldDepth';
@@ -134,14 +135,15 @@ export function createCrystalBrookTreasurePresentation(
   glimmer.fillStyle(0xf6ffeb, 0.9);
   glimmer.fillEllipse(isCrystal ? 10 : -6, -40, 9, 3);
   glimmer.fillEllipse(isCrystal ? 14 : -2, -37, 3, 9);
-  scene.tweens.add({
-    targets: glimmer,
-    alpha: { from: 0.18, to: 0.75 },
-    duration: 1500,
-    yoyo: true,
-    repeat: -1,
-    ease: 'Sine.InOut',
-  });
+  if (!isReducedMotionEnabled())
+    scene.tweens.add({
+      targets: glimmer,
+      alpha: { from: 0.18, to: 0.75 },
+      duration: 1500,
+      yoyo: true,
+      repeat: -1,
+      ease: 'Sine.InOut',
+    });
 
   return scene.add
     .container(spot.position.x, spot.position.y, [bank, treasure, glimmer])

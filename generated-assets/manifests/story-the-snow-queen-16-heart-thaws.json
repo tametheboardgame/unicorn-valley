@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1lOWtp1vw4PpEg5STK9G8c1WcowvKfvly"
+  },
+  "expectedSourceName": "sh2-b01-the-snow-queen-16-heart-thaws-v1.png",
+  "destination": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-16-heart-thaws.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

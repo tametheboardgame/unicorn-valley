@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 2,
+  "id": "the-missing-moonflower",
+  "title": "The Missing Moonflower",
+  "description": "Rowan thinks a moonflower has lost its moon, but a patient search with Quill helps a little flower find the daylight and care it needs.",
+  "catalogueBlurb": "Rowan and Quill wonder why one little moonflower will not open.",
+  "cover": {
+    "path": "illustrations/generated/the-missing-moonflower-11-quiet-glow.webp",
+    "alt": "Rowan and Quill watch the little moonflower finally open its frosty petals around a golden centre."
+  },
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-missing-moonflower-11-quiet-glow.webp",
+        "alt": "Rowan and Quill watch the little moonflower finally open its frosty petals around a golden centre."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF revisions recorded in the SH2-B01 art ledger. New Modern illustration artwork is separate from attributed historical art; reuse only at compatible Classic-text passages."
+      }
+    }
+  ],
+  "series": {
+    "id": "quills-valley-tales",
+    "title": "Quill's Valley Tales",
+    "order": 2
+  },
+  "tags": ["valley-tale", "moonflowers", "glade", "friendship", "curiosity"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Adventure"],
+    "audiences": ["Independent Reader", "Read Together"],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Everhorn Story House original narrative by Quill, based on the approved SH2.9 premise and existing Everhorn setting",
+          "notes": "New wording, not adapted from an external work. Fictional book events are not a gameplay quest or a new world-state contract."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF revisions recorded in the SH2-B01 art ledger. New Modern illustration artwork is separate from attributed historical art; reuse only at compatible Classic-text passages."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House original edition"
+        },
+        "originalPublicationYear": 2026,
+        "curatorNotes": "New five-chapter Quill's Valley Tales story, series order 2. Twelve proposed semantic illustrations and one reused reader-image cover candidate; pending art and grouped owner review. No legacy or classic edition."
+      },
+      "chapters": [
+        {
+          "id": "a-flower-that-wouldnt-open",
+          "title": "A Flower That Wouldn't Open",
+          "path": "chapters/01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-moonflower-at-dusk",
+              "blockId": "moonflower-at-dusk",
+              "path": "illustrations/generated/the-missing-moonflower-01-moonflower-at-dusk.webp",
+              "alt": "Rowan watches the changing faces of the moonflowers from the field’s edge at dusk.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-02-missing-bloom",
+              "blockId": "missing-bloom",
+              "path": "illustrations/generated/the-missing-moonflower-02-missing-bloom.webp",
+              "alt": "Rowan peers at a small, closed moonflower in a clay pot sheltered by tall grass.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-03-unsuccessful-search",
+              "blockId": "a-not-so-good-guess",
+              "path": "illustrations/generated/the-missing-moonflower-03-unsuccessful-search.webp",
+              "alt": "Rowan finds a snail, a shiny stone and an empty nutshell while looking through the grass.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "ask-quill",
+          "title": "A Question for Quill",
+          "path": "chapters/02.md",
+          "illustrations": [
+            {
+              "id": "generated-04-question-for-quill",
+              "blockId": "quill-and-rowan-book",
+              "path": "illustrations/generated/the-missing-moonflower-04-question-for-quill.webp",
+              "alt": "Rowan asks Quill about the closed moonflower in the warm Story House library.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-05-a-better-question",
+              "blockId": "a-better-question",
+              "path": "illustrations/generated/the-missing-moonflower-05-a-better-question.webp",
+              "alt": "Quill shows Rowan a picture of a plant with leaves above the soil and roots below.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "following-the-light",
+          "title": "Following the Light",
+          "path": "chapters/03.md",
+          "illustrations": [
+            {
+              "id": "generated-06-streamside-clues",
+              "blockId": "streamside-clues",
+              "path": "illustrations/generated/the-missing-moonflower-06-streamside-clues.webp",
+              "alt": "Rowan and Quill pause beside the stream to compare plants in the damp bank and sunny grass.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-07-cottage-path",
+              "blockId": "cottage-path",
+              "path": "illustrations/generated/the-missing-moonflower-07-cottage-path.webp",
+              "alt": "Rowan and Quill meet a gardener tidying the flowerpots beside the cottage path.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-08-watching-the-shadows",
+              "blockId": "watching-the-shadows",
+              "path": "illustrations/generated/the-missing-moonflower-08-watching-the-shadows.webp",
+              "alt": "Rowan watches the leaf shadows fall across the little pot while the field lies in sunlight.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "the-sheltered-patch",
+          "title": "The Sheltered Patch",
+          "path": "chapters/04.md",
+          "illustrations": [
+            {
+              "id": "generated-09-flower-in-shadow",
+              "blockId": "flower-in-shadow",
+              "path": "illustrations/generated/the-missing-moonflower-09-flower-in-shadow.webp",
+              "alt": "Quill and Rowan examine the healthy leaves and slightly damp soil of the little potted moonflower.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-10-room-to-grow",
+              "blockId": "room-to-grow",
+              "path": "illustrations/generated/the-missing-moonflower-10-room-to-grow.webp",
+              "alt": "Rowan and Quill settle the same little pot in a sheltered, brighter part of the field’s edge.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "moonlight-returns",
+          "title": "Moonlight Returns",
+          "path": "chapters/05.md",
+          "illustrations": [
+            {
+              "id": "generated-11-quiet-glow",
+              "blockId": "quiet-glow",
+              "path": "illustrations/generated/the-missing-moonflower-11-quiet-glow.webp",
+              "alt": "Rowan and Quill watch the little moonflower finally open its frosty petals around a golden centre.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-12-return-home",
+              "blockId": "return-home",
+              "path": "illustrations/generated/the-missing-moonflower-12-return-home.webp",
+              "alt": "Rowan and Quill walk home beside the softly lit cottage and moonlit stream.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

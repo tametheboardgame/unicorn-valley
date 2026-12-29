@@ -1,0 +1,5 @@
+<!-- block:p04-b01 -->
+The vagabonds now asked for more money, and silk and gold, which they said they wanted to complete the work. However, they put everything in their bags; not a thread came on the looms, but they kept on weaving as before at the empty looms. The emperor soon sent another trusty councilor to see how the weaving was going on, and whether the cloth would soon be ready. It fared, however, with him as with the minister; he looked and looked, but there was nothing but the empty looms. He could see nothing at all.
+
+<!-- block:p04-b02 -->
+"Well, is not this a fine piece of cloth?" said the two vagabonds; and they pretended to show him the cloth, and described to him the fine pattern which did not exist at all. "I am not stupid," thought the councilor; "it is my good office I am not fit for. It is very provoking, but I must not let it out!" So he praised the cloth, which he did not see, and expressed his delight at the beautiful colors and the splendid pattern. "Yes, it is very charming," he said to the emperor.

@@ -54,7 +54,8 @@ If sources materially contradict each other, resolve durable state or surface th
 - audio uses `src/content/audioBindings.ts` plus `src/game/audio/**`;
 - mini-games use the independent `MG` platform contract in `MINIGAMES-ROADMAP.md` and `docs/architecture/MINI-GAME-PLATFORM.md`;
 - test scope is selected by `scripts/verification/verificationOwnership.mjs` and fails safe to full qualification for unmapped/cross-cutting changes;
-- loading/performance changes preserve `scripts/performance/performancePolicy.mjs` and stale dynamic-import recovery.
+- loading/performance changes preserve `scripts/performance/performancePolicy.mjs` and stale dynamic-import recovery;
+- initial runtime canvas artwork uses `src/game/visual/PaintedCanvasTexture.ts` or `PaintedGraphicsTexture.ts` to paint before registration where applicable. Preserve later dynamic refreshes, texture keys, seeded layout and existing asset lifetimes; avoid adding an unbounded cross-scene cache. Preserve save recovery and future-schema protection when optimising read paths.
 
 Do not create a competing scene registry, UI token set, overlay positioning system, dialogue stack, audio binding mechanism or ad hoc verification rule without an explicit architectural reason recorded in the active work package.
 

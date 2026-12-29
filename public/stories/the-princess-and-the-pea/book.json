@@ -105,21 +105,6 @@
           },
           "chapters": [
             {
-              "chapterId": "a-storm-at-the-palace",
-              "illustrations": [
-                {
-                  "id": "bayes-doorstep",
-                  "blockId": "the-door-opens",
-                  "path": "illustrations/doorstep.webp",
-                  "alt": "Alfred Walter Bayes' historic illustration for The Princess and the Pea.",
-                  "placement": "full-width",
-                  "width": 585,
-                  "height": 578,
-                  "caption": "Illustration by Alfred Walter Bayes, 1895."
-                }
-              ]
-            },
-            {
               "chapterId": "twenty-mattresses",
               "illustrations": [
                 {
@@ -128,8 +113,8 @@
                   "path": "illustrations/mattresses.webp",
                   "alt": "Edmund Dulac's illustration of the princess high upon the mattresses.",
                   "placement": "full-width",
-                  "width": 1760,
-                  "height": 2332,
+                  "width": 900,
+                  "height": 1193,
                   "caption": "Illustration by Edmund Dulac."
                 }
               ]
@@ -146,6 +131,16 @@
                   "width": 267,
                   "height": 500,
                   "caption": "Historic illustration by H. J. Ford."
+                },
+                {
+                  "id": "bayes-doorstep",
+                  "blockId": "morning-answer",
+                  "path": "illustrations/doorstep.webp",
+                  "alt": "The Queen, King and visitor gather beside the bed in the historic illustration.",
+                  "placement": "full-width",
+                  "width": 585,
+                  "height": 578,
+                  "caption": "Illustration by Alfred Walter Bayes, 1895."
                 }
               ]
             }
@@ -265,21 +260,6 @@
           },
           "chapters": [
             {
-              "chapterId": "page-01",
-              "illustrations": [
-                {
-                  "id": "full-bayes-doorstep",
-                  "path": "illustrations/doorstep.webp",
-                  "alt": "Alfred Walter Bayes' historic illustration for The Princess and the Pea.",
-                  "placement": "full-width",
-                  "width": 585,
-                  "height": 578,
-                  "caption": "Illustration by Alfred Walter Bayes, 1895.",
-                  "blockId": "p01-b03"
-                }
-              ]
-            },
-            {
               "chapterId": "page-02",
               "illustrations": [
                 {
@@ -287,8 +267,8 @@
                   "path": "illustrations/mattresses.webp",
                   "alt": "Edmund Dulac's illustration of the princess high upon the mattresses.",
                   "placement": "full-width",
-                  "width": 1760,
-                  "height": 2332,
+                  "width": 900,
+                  "height": 1193,
                   "caption": "Illustration by Edmund Dulac.",
                   "blockId": "p02-b01"
                 },
@@ -300,6 +280,16 @@
                   "width": 267,
                   "height": 500,
                   "caption": "Historic illustration by H. J. Ford.",
+                  "blockId": "p02-b03"
+                },
+                {
+                  "id": "full-bayes-doorstep",
+                  "path": "illustrations/doorstep.webp",
+                  "alt": "The Queen, King and visitor gather beside the bed in the historic illustration.",
+                  "placement": "full-width",
+                  "width": 585,
+                  "height": 578,
+                  "caption": "Illustration by Alfred Walter Bayes, 1895.",
                   "blockId": "p02-b03"
                 }
               ]

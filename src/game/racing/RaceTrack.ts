@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import type Phaser from 'phaser';
 import { CRYSTAL_CASCADE_RACE_ID, BROOK_BRIDGE_RUN_RACE_ID } from '../../content/r5RaceIds';
 import { getRaceScenery } from './RaceScenery';
@@ -111,15 +112,15 @@ export function paintTrack(
   for (let x = 0; x < width; ) {
     const size = Math.min(width - x, x === 0 ? start + 160 : 960);
     const key = 'race-surface-' + x;
-    const tile = scene.textures.createCanvas(key, size, 342);
-    if (!tile) throw new Error('Missing race surface');
-    const brush = tile.getContext();
-    for (let i = 0; i < size; i++) {
-      const y = 100 - raceRise(id, x + i - start);
-      const strip = bridge && isBridge(x + i - start, id) ? bridge : source;
-      brush.drawImage(strip, (x + i) % 1024, 0, 1, 320, i, y, 1, 320);
-    }
-    tile.refresh();
+    const painted = createPaintedCanvasTexture(scene, key, size, 342, (brush) => {
+      for (let i = 0; i < size; i++) {
+        const y = 100 - raceRise(id, x + i - start);
+        const strip = bridge && isBridge(x + i - start, id) ? bridge : source;
+        brush.drawImage(strip, (x + i) % 1024, 0, 1, 320, i, y, 1, 320);
+      }
+    });
+    if (!painted) throw new Error('Missing race surface');
+    const tile = painted.texture;
     const top = base - 173;
     if (x === 0) {
       // Expose the actual flat 138px starting lane separately from its shoulders.

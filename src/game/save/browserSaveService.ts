@@ -26,7 +26,10 @@ function createService(): SaveService {
   if (location && (import.meta.env.DEV || isPagesPreviewHost(location.hostname))) {
     const query = new URLSearchParams(location.search);
     const tour =
-      (query.get('visit') === 'homes' || query.get('visit') === 'woods') && !query.has('scene');
+      (query.get('visit') === 'homes' ||
+        query.get('visit') === 'woods' ||
+        query.get('visit') === 'brook') &&
+      !query.has('scene');
     const coral = query.get('visit') === 'coral' && !query.has('scene');
     const bakery = query.get('visit') === 'bakery' && !query.has('scene');
     const earnings = query.get('visit') === 'earnings' && query.get('scene') === 'race';

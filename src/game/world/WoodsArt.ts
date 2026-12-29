@@ -1,5 +1,7 @@
+import { scenery, seeds } from './WorldScenery';
+export { seeds } from './WorldScenery';
 import type Phaser from 'phaser';
-import { cream, honey, interiorPainting, type InteriorBrush as Brush } from './InteriorPainting';
+import { cream, honey, type InteriorBrush as Brush } from './InteriorPainting';
 import { worldDepthForY } from './WorldDepth';
 
 const ink = '#183f42',
@@ -21,17 +23,7 @@ export function woodPiece(
   draw: (p: Brush) => void,
   depth = 3.3,
 ) {
-  const prefix = 'woodland:' + scene.scene.key,
-    key = prefix + ':' + id;
-  if (scene.textures.exists(key)) return scene.add.image(x, y, key).setName(key).setDepth(depth);
-  return interiorPainting(scene, prefix)(id, x, y, w, h, depth, draw);
-}
-export function seeds(seed: number) {
-  let n = seed;
-  return () => {
-    n = (Math.imul(1664525, n) + 1013904223) | 0;
-    return (n >>> 0) / 4294967296;
-  };
+  return scenery(scene, 'woodland:' + scene.scene.key)(id, x, y, w, h, draw, depth);
 }
 export function sprig(p: Brush, x: number, y: number, r: number, angle: number = 0, colour = mint) {
   const c = p.c;
@@ -619,4 +611,43 @@ export function woodsHub(p: Brush) {
     p.box(111 - i * 12, 227 + 9 * i, 150 + 24 * i, 13, 6, '#d1985b', bark, 3);
   p.glow(186, 151, 36, '#ffd66885');
   p.star(186, 152, 21, light);
+}
+
+export function willowCrown(p: Brush, blue: boolean) {
+  const r = seeds(blue ? 46 : 123);
+  for (const [x, y, rx, ry] of [
+    [111, 93, 103, 53],
+    [62, 78, 58, 54],
+    [160, 80, 59, 53],
+    [113, 57, 70, 54],
+  ]) {
+    p.oval(x, y, rx, ry, '#144c51', ink, 4);
+    p.oval(x, y - 6, rx - 4, ry - 7, blue ? '#2c8473' : '#378258');
+  }
+  for (let i = 0; i < 48; i++) {
+    const x = 20 + r() * 182,
+      y = 21 + Math.abs(110 - x) * 0.46 + r() * 43;
+    p.oval(x, y, 16, 11, i % 2 ? '#5ea571' : '#62b37a');
+    p.oval(x - 4, y - 4, 8, 3, blue ? '#95dfb2' : '#b9dd70');
+  }
+  for (let i = 0; i < 15; i++) {
+    const x = 16 + i * 14,
+      y = 80 + Math.abs(i - 7) * 2 + r() * 18;
+    const h = r() * 32 + 18;
+    p.line(ink, 3, x, y, x - 4, y + h);
+    for (let j = 0; j < 6; j++) {
+      const u = x + (j % 2 ? -5 : 2),
+        v = y + (j * h) / 6;
+      p.oval(
+        u,
+        v,
+        8 - j * 0.5,
+        4,
+        j < 2 ? '#91cf68' : blue ? '#c3b2ff' : '#fee59c',
+        j < 2 ? '#16535a' : '#5a4f78',
+        1.5,
+        j % 2 ? 0.9 : -1,
+      );
+    }
+  }
 }

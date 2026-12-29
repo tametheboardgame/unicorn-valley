@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-velveteen-rabbit",
+  "title": "The Velveteen Rabbit",
+  "author": "Margery Williams",
+  "modernByline": "Margery Williams, retold by Quill",
+  "description": "A shy little toy discovers the magic of being loved, and learns that becoming real can happen in more than one way.",
+  "catalogueBlurb": "A well-loved toy rabbit discovers what it means to be real.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": ["classic-retelling", "rabbits", "friendship", "magic", "illustrated"],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "christmas-toy",
+        "title": "A Christmas Rabbit",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "a-favourite-friend",
+        "title": "A Favourite Friend",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "among-real-rabbits",
+        "title": "In the Bracken",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "a-very-ill-boy",
+        "title": "A Change of Plans",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "nursery-magic",
+        "title": "The Fairy's Gift",
+        "path": "chapters/05.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-christmas",
+      "chapterId": "christmas-toy",
+      "blockId": "christmas-stocking",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A soft spotted toy rabbit sits in a Christmas stocking among little presents."
+    },
+    {
+      "scene": "02-skin-horse",
+      "chapterId": "christmas-toy",
+      "blockId": "what-is-real",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A little toy rabbit listens to an old brown toy horse in the quiet nursery."
+    },
+    {
+      "scene": "03-garden-friends",
+      "chapterId": "a-favourite-friend",
+      "blockId": "garden-games",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The Boy takes his beloved toy rabbit for a ride in a garden wheelbarrow.",
+      "preferredCover": true
+    },
+    {
+      "scene": "04-wild-rabbits",
+      "chapterId": "among-real-rabbits",
+      "blockId": "wild-rabbits",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The toy rabbit sits in bracken as two lively wild rabbits hop nearby."
+    },
+    {
+      "scene": "05-illness",
+      "chapterId": "a-very-ill-boy",
+      "blockId": "bunny-keeps-watch",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The Boy rests in bed beside his much-loved worn toy rabbit."
+    },
+    {
+      "scene": "06-tear-flower",
+      "chapterId": "nursery-magic",
+      "blockId": "magic-flower",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A tiny fairy appears in a golden flower beside the lonely old toy rabbit."
+    },
+    {
+      "scene": "07-first-hop",
+      "chapterId": "nursery-magic",
+      "blockId": "first-hop",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The newly living rabbit leaps joyfully in a moonlit clearing with other rabbits."
+    },
+    {
+      "scene": "08-spring-return",
+      "chapterId": "nursery-magic",
+      "blockId": "spring-reunion",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The Boy smiles at two wild rabbits, one of whom looks like his old toy."
+    }
+  ],
+  "note": "Authoring handoff only. Reader art pending generation/review; no live catalogue, stream or release changes."
+}

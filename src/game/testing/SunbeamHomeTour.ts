@@ -7,19 +7,26 @@ import type { BrowserDiagnosticsApi } from './BrowserDiagnostics';
 export function showWorldTour(
   game: Phaser.Game,
   api: BrowserDiagnosticsApi,
-  visit: 'homes' | 'woods',
+  visit: 'homes' | 'woods' | 'brook',
 ) {
+  const brook = visit === 'brook';
   const woods = visit === 'woods';
   const panel = document.createElement('dialog');
   panel.style.cssText = `width:min(84vw,480px);max-height:85dvh;overflow:auto;padding:clamp(12px,3vmin,28px);background:#fff5df;color:#533055;border:4px solid #edb667;border-radius:26px;box-shadow:0 8px 40px #3b194c73;text-align:center;font:600 clamp(15px,2.6vmin,19px) ${UI_FONT}`;
   const title = document.createElement('strong');
-  title.textContent = woods ? 'A walk in Whispering Woods' : 'A visit to the Valley';
+  title.textContent = brook
+    ? 'Along Crystal Brook'
+    : woods
+      ? 'A walk in Whispering Woods'
+      : 'A visit to the Valley';
   title.style.cssText = 'display:block;font-size:1.5em;margin-bottom:8px';
   panel.append(
     title,
-    woods
-      ? 'Start with Fern to light the Grove. Reload to try another path.'
-      : 'Choose a doorstep. Reload to visit another.',
+    brook
+      ? 'Choose a place to explore. Reload to try another stop.'
+      : woods
+        ? 'Start with Fern to light the Grove. Reload to try another path.'
+        : 'Choose a doorstep. Reload to visit another.',
   );
   panel.setAttribute('aria-label', title.textContent);
   const grid = document.createElement('div');
@@ -27,9 +34,9 @@ export function showWorldTour(
   const label = document.createElement('label');
   const evening = document.createElement('input');
   evening.type = 'checkbox';
-  evening.checked = !woods;
+  evening.checked = visit === 'homes';
   evening.style.cssText = 'accent-color:#854077;width:22px;height:22px;vertical-align:middle';
-  label.append(evening, woods ? ' Sunset' : ' Sunset • friends at home');
+  label.append(evening, woods || brook ? ' Sunset' : ' Sunset • friends at home');
   label.style.cssText = 'display:block;padding:12px;cursor:pointer';
   panel.append(grid, label);
   const remove = () => {
@@ -38,31 +45,46 @@ export function showWorldTour(
   };
   game.events.once(Phaser.Core.Events.DESTROY, remove);
   panel.addEventListener('cancel', () => remove());
-  const stops: readonly [string, number, number, string][] = woods
+  const stops: readonly [string, number, number, string][] = brook
     ? [
-        ['Follow Fern', 2745, 1115, '#21685c'],
-        ['Brook entrance', 375, 1090, '#216879'],
-        ['Mooncap Grove', 1065, 720, '#505491'],
-        ['Glowfern Arch', 1770, 1090, '#854077'],
-        ['Mooncap Ring', 2040, 1510, '#76396e'],
-        ['Beach path', 2700, 1545, '#925020'],
+        ['Meadow gorge', 396, 1090, '#21685c'],
+        ['River crystals', 1290, 1340, '#216879'],
+        ['Upper spring', 1570, 745, '#505491'],
+        ['Ice bridges', 2220, 1367, '#216879'],
+        ['Waterfall mist', 3100, 960, '#21685c'],
+        ['Woods path', 3120, 1450, '#854077'],
+        ['Reflection Pool', 1940, 1710, '#505491'],
+        ['Prism Grotto', 2285, 1784, '#854077'],
+        ['Crystalarium', 1280, 1620, '#216879'],
+        ['Crystal Cup', 2810, 345, '#925020'],
       ]
-    : [
-        ['Windmill Lookout', 1080, 622, '#216879'],
-        ['Rosehip Cottage', 1630, 1695, '#983d5e'],
-        ['Bluebell Cottage', 2045, 1740, '#505491'],
-        ['Sunpetal Cottage', 2508, 1455, '#925020'],
-      ];
+    : woods
+      ? [
+          ['Follow Fern', 2745, 1115, '#21685c'],
+          ['Brook entrance', 375, 1090, '#216879'],
+          ['Mooncap Grove', 1065, 720, '#505491'],
+          ['Glowfern Arch', 1770, 1090, '#854077'],
+          ['Mooncap Ring', 2040, 1510, '#76396e'],
+          ['Beach path', 2700, 1545, '#925020'],
+        ]
+      : [
+          ['Windmill Lookout', 1080, 622, '#216879'],
+          ['Rosehip Cottage', 1630, 1695, '#983d5e'],
+          ['Bluebell Cottage', 2045, 1740, '#505491'],
+          ['Sunpetal Cottage', 2508, 1455, '#925020'],
+        ];
   for (const [name, x, y, colour] of stops) {
     const button = document.createElement('button');
     button.textContent = name;
     button.style.cssText = `font:inherit;min-height:62px;background:${colour};color:white;border:0;border-radius:15px;padding:10px;cursor:pointer;touch-action:manipulation`;
     button.onclick = () => {
-      const scene = woods
-        ? 'WhisperingWoodsScene'
-        : name === 'Windmill Lookout'
-          ? 'RainbowMeadowScene'
-          : 'SunbeamVillageScene';
+      const scene = brook
+        ? 'CrystalBrookScene'
+        : woods
+          ? 'WhisperingWoodsScene'
+          : name === 'Windmill Lookout'
+            ? 'RainbowMeadowScene'
+            : 'SunbeamVillageScene';
       getBrowserAtmosphericTimeService().setMode(evening.checked ? 'sunset' : 'morning');
       remove();
       const arrive = () => {

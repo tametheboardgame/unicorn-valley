@@ -154,7 +154,7 @@ function softenBends(points: readonly ExplorationPathPoint[]) {
   curved.push(points[points.length - 1]);
   return curved;
 }
-function drawRoundedStroke(scene: Phaser.Scene, stroke: Stroke): void {
+function drawRoundedStroke(scene: Phaser.Scene, stroke: Stroke, smooth = false): void {
   if (stroke.points.length < 2) {
     return;
   }
@@ -167,7 +167,10 @@ function drawRoundedStroke(scene: Phaser.Scene, stroke: Stroke): void {
   }
   graphics.strokePath();
   graphics.fillStyle(stroke.colour, stroke.alpha);
-  for (const point of stroke.points) {
+  // Sampled curves are continuous strokes. A disc at every sample makes WebGL
+  // triangulate hundreds of overlaid circles per frame. Only cap their ends.
+  const caps = smooth ? [stroke.points[0], stroke.points[stroke.points.length - 1]] : stroke.points;
+  for (const point of caps) {
     graphics.fillCircle(point.x, point.y, stroke.width / 2);
   }
 }
@@ -203,10 +206,10 @@ export class ExplorationPathPolishManager {
             [10, 0x805146, 2.16],
             [4, 0xf8d394, 2.33],
           ]) {
-            drawRoundedStroke(scene, { ...path, width: stroke.width + extra, colour, depth });
+            drawRoundedStroke(scene, { ...path, width: stroke.width + extra, colour, depth }, true);
           }
           trailDetails(scene, stroke.points, stroke.width);
-          drawRoundedStroke(scene, path);
+          drawRoundedStroke(scene, path, true);
           continue;
         }
         drawRoundedStroke(scene, stroke);

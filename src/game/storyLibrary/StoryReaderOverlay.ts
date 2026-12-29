@@ -10,6 +10,7 @@ import {
 import {
   buildStoryLibraryShelves,
   calculateStoryLibraryStats,
+  isArtificialContinuationHeading,
   type StoryLibraryShelfId,
   storiesForLibraryShelf,
 } from './StoryLibraryExperience';
@@ -962,7 +963,10 @@ export class StoryReaderOverlay {
     this.clearPositionRestore();
     this.currentChapter = null;
     const request = ++this.requestVersion;
-    root.replaceChildren(this.createLoading(`Opening “${chapter.title}”…`));
+    const loadingTitle = isArtificialContinuationHeading(edition.readingMode, chapter.title)
+      ? chapterLabel(edition, index)
+      : chapter.title;
+    root.replaceChildren(this.createLoading(`Opening “${loadingTitle}”…`));
 
     try {
       const content = await this.library.loadChapter(manifest.id, chapter.id, edition.id);
@@ -1133,19 +1137,21 @@ export class StoryReaderOverlay {
       }
       paper.append(pageCopy);
     } else {
-      const chapterHeading = document.createElement('header');
-      chapterHeading.className = 'story-reader-chapter-heading';
-      const eyebrow = document.createElement('p');
-      eyebrow.textContent =
-        manifest.editions.length > 1
-          ? `${edition.label} · ${edition.author}`
-          : manifest.series
-            ? `${manifest.series.title} · Book ${manifest.series.order}`
-            : `A Story House book · ${edition.author}`;
-      const heading = document.createElement('h1');
-      heading.textContent = chapter.title;
-      chapterHeading.append(eyebrow, heading);
-      paper.append(chapterHeading);
+      if (!isArtificialContinuationHeading(edition.readingMode, chapter.title)) {
+        const chapterHeading = document.createElement('header');
+        chapterHeading.className = 'story-reader-chapter-heading';
+        const eyebrow = document.createElement('p');
+        eyebrow.textContent =
+          manifest.editions.length > 1
+            ? `${edition.label} · ${edition.author}`
+            : manifest.series
+              ? `${manifest.series.title} · Book ${manifest.series.order}`
+              : `A Story House book · ${edition.author}`;
+        const heading = document.createElement('h1');
+        heading.textContent = chapter.title;
+        chapterHeading.append(eyebrow, heading);
+        paper.append(chapterHeading);
+      }
 
       for (const [blockIndex, block] of chapter.blocks.entries()) {
         paper.append(renderMarkdownBlock(block, blockIndex === 0 ? chapter.title : undefined));

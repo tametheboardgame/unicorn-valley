@@ -87,6 +87,7 @@ interface ScenePopulationRuntime {
   interactions: Map<string, SmallInteractionRuntime>;
   activeResidentId: SupportingResidentId | null;
   targetsDirty: boolean;
+  onShutdown: () => void;
 }
 
 function findPlayer(scene: Phaser.Scene): PositionedObject | null {
@@ -213,7 +214,14 @@ export class AmbientPopulationWorldManager {
       interactions: new Map(),
       activeResidentId: null,
       targetsDirty: true,
+      onShutdown: () => {
+        this.states.delete(scene.scene.key);
+        this.destroySceneState(state);
+      },
     };
+    // Phaser can restart the same Scene between two 90 ms population ticks.
+    // Its old sprites have already lost their Scene by the next refresh.
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, state.onShutdown);
     this.states.set(scene.scene.key, state);
     return state;
   }
@@ -772,6 +780,7 @@ export class AmbientPopulationWorldManager {
   }
 
   private destroySceneState(state: ScenePopulationRuntime): void {
+    state.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, state.onShutdown);
     state.activeResidentId = null;
     getSceneInteractionRegistry(state.scene).clearOwner(REGISTRY_OWNER);
     for (const runtime of state.residents.values()) {

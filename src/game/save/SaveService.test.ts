@@ -170,6 +170,49 @@ describe('SaveService', () => {
     expect(service.load()).toBeNull();
   });
 
+  it('does not write an already reconciled primary during repeated world reads', () => {
+    const repository = new MemorySaveRepository();
+    const service = new SaveService(repository);
+    const fixture = createR4LongRunningSaveFixture();
+    const saved = service.save(fixture);
+    const write = vi.spyOn(repository, 'write');
+    const decode = vi.spyOn(JSON, 'parse');
+    for (let i = 0; i < 24; i += 1) {
+      const loaded = service.load();
+      expect(loaded).toEqual(saved);
+      // Returning a new result still isolates callers that mutate their copy.
+      if (loaded) loaded.profile.name = 'Not persisted';
+    }
+    expect(write).not.toHaveBeenCalled();
+    // One schema inspection of the primary and one decode of the checkpoint.
+    expect(decode).toHaveBeenCalledTimes(48);
+    decode.mockRestore();
+    write.mockRestore();
+  });
+
+  it('keeps checkpoint repair on demand and blocks a future primary without writing', () => {
+    const repository = new MemorySaveRepository();
+    const service = new SaveService(repository);
+    const saved = service.save(createR4LongRunningSaveFixture());
+    const expected = repository.value;
+    const write = vi.spyOn(repository, 'write');
+    repository.value = '{broken-primary';
+    expect(service.loadWithResult({ repairStorage: false })).toEqual({
+      status: 'loaded',
+      save: saved,
+    });
+    expect(repository.value).toBe('{broken-primary');
+    expect(write).not.toHaveBeenCalled();
+    expect(service.load()).toEqual(saved);
+    expect(repository.value).toBe(expected);
+    expect(write).toHaveBeenCalledTimes(1);
+    const future = JSON.stringify({ schemaVersion: CURRENT_SAVE_SCHEMA_VERSION + 1 });
+    repository.value = future;
+    expect(service.loadWithResult().status).toBe('blocked-newer-version');
+    expect(repository.value).toBe(future);
+    expect(write).toHaveBeenCalledTimes(1);
+  });
+
   it('repairs a corrupt primary from the latest schema checkpoint', () => {
     const repository = new MemorySaveRepository();
     let now = '2026-08-25T18:00:00.000Z';

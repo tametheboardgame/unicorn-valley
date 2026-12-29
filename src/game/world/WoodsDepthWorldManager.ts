@@ -195,6 +195,7 @@ export class WoodsDepthWorldManager {
     state.interactions = INTERACTIONS.map((definition) =>
       this.createInteraction(state, definition),
     );
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     this.state = state;
     this.publishTargets(state);
     this.syncPersistent(state, true);
@@ -693,6 +694,7 @@ export class WoodsDepthWorldManager {
     if (!this.state) {
       return;
     }
+    this.state.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     getSceneInteractionRegistry(this.state.scene).clearOwner(REGISTRY_OWNER);
     for (const runtime of this.state.interactions) {
       runtime.container.destroy(true);

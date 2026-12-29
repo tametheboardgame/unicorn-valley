@@ -141,7 +141,14 @@ async function readJson(filePath) {
   }
 }
 
-async function validateChapter(storyDirectory, storyId, chapter, chapterIds, readingMode) {
+async function validateChapter(
+  storyDirectory,
+  storyId,
+  chapter,
+  chapterIds,
+  readingMode,
+  usesIllustrationSets = false,
+) {
   if (!chapter || typeof chapter !== 'object') {
     throw new Error(`Story catalogue rejected ${storyId}: chapter must be an object.`);
   }
@@ -185,6 +192,7 @@ async function validateChapter(storyDirectory, storyId, chapter, chapterIds, rea
 
   if (
     readingMode === 'paged-picture-book' &&
+    !usesIllustrationSets &&
     (!Array.isArray(chapter.illustrations) || chapter.illustrations.length !== 1)
   ) {
     throw new Error(
@@ -267,6 +275,8 @@ function normaliseLegacyEdition(manifest) {
     readingMode: manifest.readingMode ?? 'flowing',
     rights: manifest.rights,
     chapters: manifest.chapters,
+    illustrationSets: manifest.illustrationSets,
+    defaultIllustrationSetId: manifest.defaultIllustrationSetId,
   };
 }
 
@@ -296,8 +306,85 @@ async function validateEdition(storyDirectory, storyId, edition) {
   }
 
   const chapterIds = new Set();
+  const usesIllustrationSets = edition.illustrationSets !== undefined;
   for (const chapter of edition.chapters) {
-    await validateChapter(storyDirectory, storyId, chapter, chapterIds, readingMode);
+    await validateChapter(
+      storyDirectory,
+      storyId,
+      chapter,
+      chapterIds,
+      readingMode,
+      usesIllustrationSets,
+    );
+  }
+
+  // Explicit visual editions must validate the same assets and semantic anchors
+  // as legacy chapter-local art. A picture book must retain one picture per page
+  // in every selectable visual edition, including any historic companion set.
+  if (usesIllustrationSets) {
+    if (!Array.isArray(edition.illustrationSets) || edition.illustrationSets.length === 0) {
+      throw new Error(
+        `Story catalogue rejected ${storyId}/${edition.id}: invalid illustration sets.`,
+      );
+    }
+    if (edition.chapters.some((chapter) => (chapter.illustrations?.length ?? 0) > 0)) {
+      throw new Error(
+        `Story catalogue rejected ${storyId}/${edition.id}: cannot mix local illustrations with sets.`,
+      );
+    }
+    const setIds = new Set();
+    const chaptersById = new Map(edition.chapters.map((chapter) => [chapter.id, chapter]));
+    for (const set of edition.illustrationSets) {
+      assertString(set?.id, `${storyId}/${edition.id} illustration set id`);
+      if (!STORY_ID.test(set.id) || setIds.has(set.id)) {
+        throw new Error(
+          `Story catalogue rejected ${storyId}/${edition.id}: invalid or duplicate illustration set id ${set.id}.`,
+        );
+      }
+      setIds.add(set.id);
+      assertString(set.label, `${storyId}/${edition.id}/${set.id} illustration set label`);
+      if (set.rights !== undefined && set.rights !== null) {
+        assertRightsReference(set.rights, `${storyId}/${edition.id}/${set.id} rights`);
+      }
+      if (!Array.isArray(set.chapters) || set.chapters.length === 0) {
+        throw new Error(
+          `Story catalogue rejected ${storyId}/${edition.id}/${set.id}: illustration set needs mappings.`,
+        );
+      }
+      const mapped = new Set();
+      for (const mapping of set.chapters) {
+        const chapter = chaptersById.get(mapping.chapterId);
+        if (
+          !chapter ||
+          !Array.isArray(mapping.illustrations) ||
+          mapping.illustrations.length === 0
+        ) {
+          throw new Error(
+            `Story catalogue rejected ${storyId}/${edition.id}/${set.id}: invalid illustration mapping.`,
+          );
+        }
+        await validateChapter(
+          storyDirectory,
+          storyId,
+          { ...chapter, illustrations: mapping.illustrations },
+          mapped,
+          readingMode,
+        );
+      }
+      if (readingMode === 'paged-picture-book' && mapped.size !== chapterIds.size) {
+        throw new Error(
+          `Story catalogue rejected ${storyId}/${edition.id}/${set.id}: picture-book set must cover every page.`,
+        );
+      }
+    }
+    if (
+      edition.defaultIllustrationSetId !== undefined &&
+      !setIds.has(edition.defaultIllustrationSetId)
+    ) {
+      throw new Error(
+        `Story catalogue rejected ${storyId}/${edition.id}: invalid default illustration set.`,
+      );
+    }
   }
 
   return {

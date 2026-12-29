@@ -1,0 +1,11 @@
+<!-- block:s07-p02-b01 -->
+Little Kay was quite blue, almost black with cold, but he did not feel it, for had she not kissed away his susceptibility to cold, and was not his heart almost a lump of ice? He was dragging some flat pieces of ice which he placed in all manner of ways, as he wanted to form something out of them; just like when we arrange small pieces of wood into figures, which we call a Chinese puzzle. Kay was forming some very intricate figures: it was the ice game of reason. In his eyes the figures were very remarkable and of the highest importance; the cause of this was the piece of glass which stuck in his eye! He formed complete figures which represented a written word, but he was never able to form the word he most wanted. It was the word "Eternity," and the Snow Queen had said: "If you can solve that figure, you shall be your own master, and I will make you a present of the whole world and a pair of new skates." But he could not.
+
+<!-- block:s07-p02-b02 -->
+"I will now fly away to the hot countries!" said the Snow Queen. "I want to peep down into the black caldrons!" They were the volcanoes, Etna and Vesuvius, as they are called. "I want to whiten them a little! It's quite necessary; it will do good on the top of lemons and grapes!" And away flew the Snow Queen, and Kay sat quite alone in the large empty hall, which was many miles long, and looked at the pieces of ice and pondered and pondered till he groaned; he sat quite stiff and motionless, one would have thought he was frozen.
+
+<!-- block:s07-p02-b03 -->
+Just then little Gerda entered the castle through the great gate where a biting wind was raging, but she said her evening prayers, and the wind went down, as if it wanted to go to sleep. She stepped into the great, empty, cold rooms,—when suddenly she saw Kay; she knew him, flew to him, threw her arms round his neck and held him fast as she cried: "Kay! dear little Kay! So I have found you at last!"
+
+<!-- block:s07-p02-b04 -->
+But he sat quite motionless, stiff and cold. Then little Gerda began to cry and wept hot tears which fell upon his breast; they penetrated to his heart, and thawed the lump of ice and consumed the little piece of glass in there. He looked at her, and she sang:

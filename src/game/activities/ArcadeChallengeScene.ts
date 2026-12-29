@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import Phaser from 'phaser';
 import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
 import { type ArcadeDirection, ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
@@ -172,11 +173,9 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
   }
   protected texture(name: string, w: number, h: number, paint: (c: Brush) => void) {
     const key = `${this.id}-art-${name}`;
-    const tex = this.textures.createCanvas(key, Math.ceil(w), Math.ceil(h));
-    if (!tex) throw new Error(`Could not create ${key}`);
+    const painted = createPaintedCanvasTexture(this, key, Math.ceil(w), Math.ceil(h), paint);
+    if (!painted) throw new Error(`Could not create ${key}`);
     this.texturesOwned.push(key);
-    paint(tex.context);
-    tex.refresh();
     return key;
   }
   /** Keep illustrated pieces together in one GPU texture, including rotating sprites. */

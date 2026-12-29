@@ -1,3 +1,4 @@
+import { tapWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../src/content/r4EggArc';
 import {
@@ -341,4 +342,103 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   await waitForNamedObject(page, 'PipEggHatchScene', 'luma-hatch-reveal');
   await clickNamedObject(page, 'PipEggHatchScene', 'luma-hatch-welcome');
   await waitForScene(page, cottage);
+});
+
+test.describe('Crystal Brook art and touch', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('the north bridge leads to the chimes and returns with the same bounded scenery', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    await startScene(page, brook);
+    const inventory = async () => {
+      await waitForNamedObject(page, brook, 'r6-region-gateway-art:crystal-brook:east-woodland');
+      const { objects } = (await getDiagnosticSnapshot(page)).scenes.find(
+        (scene) => scene.key === brook,
+      )!;
+      const art = objects.filter(
+        (o) => o.textureKey?.startsWith('brook-art:') && o.name !== 'brook-depth:mist-rainbow',
+      );
+      const keys = [...new Set(art.map((o) => o.textureKey))].sort();
+      // Dense shoreline planting must share surfaces rather than upload per placement.
+      expect(art.length).toBeGreaterThan(keys.length * 3);
+      expect(keys).toContain('brook-art:bank:falls');
+      expect(keys).toContain('brook-art:bank:nursery');
+      expect(keys).toContain('brook-art:bank:keystone');
+      expect(keys).toContain('brook-art:bank:sky-mirror');
+      return { count: art.length, keys };
+    };
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 3100, 960);
+    await tapWorldPoint(page, brook, { x: 3320, y: 785 }, true);
+    await expect
+      .poll(async () =>
+        (await sceneSnapshot(page, brook)).objects.some(
+          (o) => o.visible && (o.text?.includes('Cool mist') || o.text?.includes('rainbow')),
+        ),
+      )
+      .toBe(true);
+    const first = await inventory();
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 2304, 1378);
+    await tapWorldPoint(page, brook, { x: 2440, y: 1110 }, true);
+    await expect
+      .poll(async () =>
+        (await sceneSnapshot(page, brook)).objects.some(
+          (o) => o.visible && o.text?.includes('river crystals chime'),
+        ),
+      )
+      .toBe(true);
+    await startScene(page, 'WhisperingWoodsScene');
+    await waitForNamedObject(page, 'WhisperingWoodsScene', 'woods-depth:firefly-grove-entrance');
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await startScene(page, brook);
+    expect(await inventory()).toEqual(first);
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 1290, 1340);
+    await tapWorldPoint(page, brook, { x: 1160, y: 1290 }, true);
+    await expect
+      .poll(async () =>
+        (await sceneSnapshot(page, brook)).objects.some(
+          (o) => o.visible && o.text?.includes('tiny pebble tower'),
+        ),
+      )
+      .toBe(true);
+    expect(errors).toEqual([]);
+  });
+});
+
+test('a quick Brook return rebuilds Echo and the touch targets before the next population refresh', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await waitForDiagnostics(page);
+  const brook = 'CrystalBrookScene';
+  await startScene(page, brook);
+  await waitForNamedObject(page, brook, 'supporting-resident:resident:echo');
+  // Warm up both areas, then leave and return without waiting a population tick.
+  await startScene(page, 'WhisperingWoodsScene');
+  await startScene(page, brook);
+  await waitForNamedObject(page, brook, 'supporting-resident:resident:echo');
+  await page.evaluate(async () => {
+    const api = (
+      window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__: { startScene: (key: string) => Promise<void> };
+      }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    await api.startScene('WhisperingWoodsScene');
+    await api.startScene('CrystalBrookScene');
+  });
+  await waitForNamedObject(page, brook, 'brook-depth:reflection-pool');
+  await waitForNamedObject(page, brook, 'supporting-resident:resident:echo');
+  const { objects } = await sceneSnapshot(page, brook);
+  for (const name of [
+    'supporting-resident:resident:echo',
+    'brook-depth:reflection-pool',
+    'interaction-direct-zone:interaction:brook-depth:singing-crystals',
+  ]) {
+    expect(objects.filter((o) => o.name === name)).toHaveLength(1);
+  }
+  expect(errors).toEqual([]);
 });

@@ -1,3 +1,4 @@
+import { generateGraphicsTextureOnce } from './PaintedGraphicsTexture';
 import type Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
@@ -620,7 +621,7 @@ export function ensureCoreNpcTexture(
   } else {
     drawUnicornNpc(graphics, id, expression);
   }
-  graphics.generateTexture(key, TEXTURE_WIDTH, TEXTURE_HEIGHT);
+  generateGraphicsTextureOnce(graphics, key, TEXTURE_WIDTH, TEXTURE_HEIGHT);
   graphics.destroy();
   return key;
 }

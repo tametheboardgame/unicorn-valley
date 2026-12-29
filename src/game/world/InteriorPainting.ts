@@ -3,6 +3,7 @@ import {
   type AtmosphericTimeState,
 } from '../atmosphere/AtmosphericTimeService';
 import type Phaser from 'phaser';
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import { bindSceneLifecycle } from '../scenes/SceneLifecycleScope';
 
 type Paint = string | CanvasGradient;
@@ -24,23 +25,32 @@ export function interiorPainting(scene: Phaser.Scene, prefix: string) {
     followClock = false,
   ) => {
     const name = prefix + ':' + part;
-    const texture = scene.textures.createCanvas(name, width, height);
-    if (!texture) throw new Error('Cannot paint ' + name);
-    scope.own(() => scene.textures.remove(name));
-    const c = texture.getContext();
-    const repaint = (time: AtmosphericTimeState) => {
+    // Reuse the global one-upload rule, while preserving scene ownership and clock repaints.
+    const paint = (c: CanvasRenderingContext2D, time: AtmosphericTimeState) => {
       c.save();
-      c.lineCap = 'round';
-      c.lineJoin = 'round';
-      draw(new InteriorBrush(c), time);
-      c.restore();
-      texture.refresh();
+      try {
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        draw(new InteriorBrush(c), time);
+      } finally {
+        c.restore();
+      }
     };
-    if (followClock) {
-      const clock = getBrowserAtmosphericTimeService();
-      repaint(clock.getState());
-      scope.own(clock.subscribe(repaint));
-    } else repaint('morning');
+    const clock = followClock ? getBrowserAtmosphericTimeService() : null;
+    const created = createPaintedCanvasTexture(scene, name, width, height, (c) =>
+      paint(c, clock?.getState() ?? 'morning'),
+    );
+    if (!created) throw new Error('Cannot paint ' + name);
+    const texture = created.texture;
+    scope.own(() => scene.textures.remove(name));
+    if (clock) {
+      scope.own(
+        clock.subscribe((time) => {
+          paint(texture.getContext(), time);
+          texture.refresh();
+        }),
+      );
+    }
     return scene.add.image(x, y, name).setName(name).setDepth(depth);
   };
 }

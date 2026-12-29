@@ -1,0 +1,45 @@
+{
+  "titleId": "the-tale-of-benjamin-bunny",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Beatrix Potter",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on Potter's public-domain 1904 story",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/14407",
+      "notes": "Original child-friendly wording. Underlying author died 1943; UK and US terms established in source register."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+      "notes": "Scene-level source and independent visual review in SH2-B01 art ledger; no historic or contemporary publisher artwork copied."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1904,
+    "curatorNotes": "Short new retelling in four chapters; seven new story illustrations. Gentle rescue and safety reminder replace original violence and corporal punishment."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Beatrix Potter, The Tale of Benjamin Bunny, Project Gutenberg #14407 complete narrative",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/14407",
+      "notes": "Frederick Warne copyright 1904, renewed 1932 (later US printing, exact printing date unknown). Full attributed Gutenberg narrative, no first-print collation claim; compared to LoC 1904 scan and validated Wikisource. All source paragraphs preserved. UK/US rights; no later publisher matter."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Six matching new Story House illustrations reused from modern edition",
+      "notes": "No modern rescue image included in Full Classic because it differs from the original rescue passage; no historic illustration claim."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete-text arrangement of the attributed Gutenberg transcription"
+    },
+    "originalPublicationYear": 1904,
+    "curatorNotes": "Complete 57 story paragraphs, 10 pages. Original historical wording includes punishment and tobacco references; modern is the child-friendly default. Original text unchanged; no first-print assertion."
+  }
+}

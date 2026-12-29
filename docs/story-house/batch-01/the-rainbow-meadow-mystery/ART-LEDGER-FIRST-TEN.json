@@ -1,0 +1,97 @@
+{
+  "titleId": "the-rainbow-meadow-mystery",
+  "coverScene": "02-a-sound-and-a-flash",
+  "generator": "built-in ImageGen, actual generated PNG",
+  "assets": [
+    {
+      "scene": "01-windmill-distance",
+      "file": "01-windmill-distance-v1.png",
+      "sha256": "c32e758439f71c8fca09709ce2297e0a7acc262cb080dac216457d1b65aeb5ef",
+      "dimensions": [1536, 1024],
+      "bytes": 2916953,
+      "review": "pass",
+      "notes": "Actual Rowan/Quill identity and scale match established Lantern and Moonflower assets; uniform cream child and dark-maned adult, exact small cream windmill, pond right separated by curved path, brass bell and small wicker bag."
+    },
+    {
+      "scene": "02-a-sound-and-a-flash",
+      "file": "02-a-sound-and-a-flash-v2.png",
+      "sha256": "cf42e1db14f2b38e438ee870a824921de28d406b57819fb2755cb63263dd186f",
+      "dimensions": [1536, 1024],
+      "bytes": 3186894,
+      "review": "pass",
+      "notes": "Corrected v1 wrong aspect to 1536x1024 3:2; both faces, ears, horns centrally readable, windmill and pond glint in background, 3:4 shelf cover crop passed independent root visual review."
+    },
+    {
+      "scene": "03-the-first-question",
+      "file": "03-the-first-question-v1.png",
+      "sha256": "c538249c67cfc0358dcda63ae8e745cc98e8df8da2a79794cb6b2346997bc088",
+      "dimensions": [1536, 1024],
+      "bytes": 2887379,
+      "review": "pass",
+      "notes": "Quill lowers nose to close same wicker bag; Rowan eagerly prances along meadow path towards pond, no extra limbs or props."
+    },
+    {
+      "scene": "04-rainbow-reflection",
+      "file": "04-rainbow-reflection-v1.png",
+      "sha256": "6ca1f6b8bb965f83c045a1f3daa5dd2aad15552b100077e9885f4d7cc0cd46b8",
+      "dimensions": [1536, 1024],
+      "bytes": 2968817,
+      "review": "pass",
+      "notes": "Exact two frogs and five pads, tiny rainbow only on reflective water, coherent inverted windmill reflection, unicorns on dry bank, same bag."
+    },
+    {
+      "scene": "05-listen-to-the-bank",
+      "file": "05-listen-to-the-bank-v1.png",
+      "sha256": "fb4cc554eb433c60a21705a1654a7472421087b80024e900a11b3861a964c4b8",
+      "dimensions": [1536, 1024],
+      "bytes": 2774670,
+      "review": "pass",
+      "notes": "Close nature shot: two separate green frogs on pads, five main lily pads, natural ripples, reeds bent toward mill, no rainbow."
+    },
+    {
+      "scene": "06-two-different-clues",
+      "file": "06-two-different-clues-v1.png",
+      "sha256": "0ebd149b359fec196ccfa8ed605db5c91f2b13afd3ad178af47bffa0a61787dc",
+      "dimensions": [1536, 1024],
+      "bytes": 2899939,
+      "review": "pass",
+      "notes": "Rowan nose points toward distinct windmill, Quill attentive, one frog captured mid hop above splash and other still on pad; correct dry bank and wicker bag."
+    },
+    {
+      "scene": "07-breeze-answers",
+      "file": "07-breeze-answers-v1.png",
+      "sha256": "c38fae6e69271e61cd8a41113d7b60595658eb9b77ed7576b998490c7cc4f529",
+      "dimensions": [1536, 1024],
+      "bytes": 3063167,
+      "review": "pass",
+      "notes": "Trio clearly distinct: Breeze icy aqua swept mane and tail, blue scarf, pale blue-lavender coat, bright aqua eyes, star-tip horn, gold hooves and star-dot flank; Quill dark mane, Rowan smaller uniform cream. Three ribbon knots beside canonical closed windmill and pond."
+    },
+    {
+      "scene": "08-three-soft-notes",
+      "file": "08-three-soft-notes-v1.png",
+      "sha256": "258d70cf7b1325952cd30e6705e331c10511630ae9b44dd23580df755d4c6dec",
+      "dimensions": [1536, 1024],
+      "bytes": 3211508,
+      "review": "pass",
+      "notes": "Three distinguishable faces watch visible brass bell and displaced clapper, no one touches it; same three fluttering ribbons and dry grass, bag. No lettering or magical effects."
+    },
+    {
+      "scene": "09-the-clue-that-remained",
+      "file": "09-the-clue-that-remained-v1.png",
+      "sha256": "3a26d42709be84607420f94911a82e127b59a728c98e4d23f6f9339861b12fc5",
+      "dimensions": [1536, 1024],
+      "bytes": 3152243,
+      "review": "pass",
+      "notes": "Three unicorns naturally walking together same direction, Rowan leads, Quill carries one exact wicker bag naturally by handle in mouth, Breeze scarf/identity consistent; small windmill and pond separated behind, path toward gentle hill."
+    },
+    {
+      "scene": "10-windmill-lookout",
+      "file": "10-windmill-lookout-v1.png",
+      "sha256": "6a351f841d94e7e7152e8e237959d5035358b2c2b09a4f823fede0bfce0713e7",
+      "dimensions": [1536, 1024],
+      "bytes": 3163189,
+      "review": "pass",
+      "notes": "Public grassy hill, all three seated naturally, identities, bag, silver-blue pond and mill left/north-west, curved paths; cloud shadow, no new stairs/interior/landmark or rainbow."
+    }
+  ]
+}

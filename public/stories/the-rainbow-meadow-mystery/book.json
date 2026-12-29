@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 2,
+  "id": "the-rainbow-meadow-mystery",
+  "title": "The Rainbow Meadow Mystery",
+  "description": "A young unicorn hears three puzzling notes in Rainbow Meadow. With Quill and Breeze, Rowan follows the wind, watches the pond and discovers that the loveliest mysteries sometimes have ordinary answers.",
+  "catalogueBlurb": "Rowan follows three mysterious notes across Rainbow Meadow with his friends.",
+  "cover": {
+    "path": "illustrations/generated/the-rainbow-meadow-mystery-02-a-sound-and-a-flash.webp",
+    "alt": "Rowan listens intently while Quill looks towards the windmill and a bright patch on the pond."
+  },
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-rainbow-meadow-mystery-02-a-sound-and-a-flash.webp",
+        "alt": "Rowan listens intently while Quill looks towards the windmill and a bright patch on the pond."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+      }
+    }
+  ],
+  "series": {
+    "id": "quills-valley-tales",
+    "title": "Quill's Valley Tales",
+    "order": 3
+  },
+  "tags": [
+    "valley-tale",
+    "rainbow-meadow",
+    "mystery",
+    "friendship",
+    "nature",
+    "wind",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Mystery", "Fantasy", "Adventure"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New original Everhorn Story House fiction written for SH2.10 / Quill's Valley Tales",
+          "notes": "No adaptation, no external copyrighted text or historical edition; original wording with continuity drawn only from the authorised project canon and published original Book 1. Quill is the in-world author and shelf byline."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House single original edition"
+        },
+        "originalPublicationYear": 2026,
+        "curatorNotes": "Original five-chapter illustrated mystery; proposed 13 new reader scenes and one reader-image cover reuse. Reassuring observation, friendship, wind and reflections; book-only narrative does not affect game quests, rewards, saves or locked locations. 2026 is intended publication year; update if released later."
+      },
+      "chapters": [
+        {
+          "id": "the-odd-meadow-sound",
+          "title": "The Odd Meadow Sound",
+          "path": "chapters/01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-windmill-distance",
+              "blockId": "windmill-distance",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-01-windmill-distance.webp",
+              "alt": "Rowan stops beside Quill as a distant windmill turns and the pond flashes in the afternoon sun.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-02-a-sound-and-a-flash",
+              "blockId": "a-sound-and-a-flash",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-02-a-sound-and-a-flash.webp",
+              "alt": "Rowan listens intently while Quill looks towards the windmill and a bright patch on the pond.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-03-the-first-question",
+              "blockId": "the-first-question",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-03-the-first-question.webp",
+              "alt": "Quill closes their little picnic bag while Rowan sets off along the flower-lined path to the pond.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "clues-by-the-pond",
+          "title": "Clues by the Pond",
+          "path": "chapters/02.md",
+          "illustrations": [
+            {
+              "id": "generated-04-rainbow-reflection",
+              "blockId": "rainbow-reflection",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-04-rainbow-reflection.webp",
+              "alt": "Rowan and Quill look from the dry pond bank at an upside-down windmill and a small rainbow reflected in the water.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-05-listen-to-the-bank",
+              "blockId": "listen-to-the-bank",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-05-listen-to-the-bank.webp",
+              "alt": "Two frogs sit on lily pads as ripples cross the pond and reeds lean towards the windmill.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-06-two-different-clues",
+              "blockId": "two-different-clues",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-06-two-different-clues.webp",
+              "alt": "Rowan points towards the windmill while Quill listens and a frog hops into the pond.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "breeze-and-the-bell",
+          "title": "Breeze and the Bell",
+          "path": "chapters/03.md",
+          "illustrations": [
+            {
+              "id": "generated-07-breeze-answers",
+              "blockId": "breeze-answers",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-07-breeze-answers.webp",
+              "alt": "Breeze, wearing a scarf, meets Rowan and Quill beside the small ribbon fence near the windmill.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-08-three-soft-notes",
+              "blockId": "three-soft-notes",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-08-three-soft-notes.webp",
+              "alt": "The friends watch a tiny hanging bell swing as the wind stirs nearby ribbons.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-09-the-clue-that-remained",
+              "blockId": "the-clue-that-remained",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-09-the-clue-that-remained.webp",
+              "alt": "Quill, Rowan and Breeze walk away from the windmill along a path towards Picnic Hill.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "a-view-from-the-hill",
+          "title": "A View from the Hill",
+          "path": "chapters/04.md",
+          "illustrations": [
+            {
+              "id": "generated-10-windmill-lookout",
+              "blockId": "windmill-lookout",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-10-windmill-lookout.webp",
+              "alt": "From Picnic Hill the three friends look across the meadow towards the pond, old windmill and curling paths.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-11-what-the-meadow-was-saying",
+              "blockId": "what-the-meadow-was-saying",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-11-what-the-meadow-was-saying.webp",
+              "alt": "Rowan smiles as sunlight returns to the rippling pond and Quill and Breeze watch with him.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "the-meadow-celebrates",
+          "title": "The Meadow Celebrates",
+          "path": "chapters/05.md",
+          "illustrations": [
+            {
+              "id": "generated-12-meadow-picnic",
+              "blockId": "meadow-picnic",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-12-meadow-picnic.webp",
+              "alt": "Rowan, Breeze and Quill share three buns on a little picnic cloth at the top of the hill.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-13-one-last-note",
+              "blockId": "one-last-note",
+              "path": "illustrations/generated/the-rainbow-meadow-mystery-13-one-last-note.webp",
+              "alt": "The three friends laugh together at the tin cup beside their picnic bag as evening light warms the meadow.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

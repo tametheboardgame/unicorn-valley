@@ -103,8 +103,8 @@
               "path": "illustrations/country.webp",
               "alt": "Richard Heighway's illustration of the country mouse welcoming the town mouse.",
               "placement": "inline",
-              "width": 435,
-              "height": 600,
+              "width": 869,
+              "height": 1200,
               "caption": "Illustration by Richard Heighway."
             },
             {
@@ -113,8 +113,8 @@
               "path": "illustrations/feast.webp",
               "alt": "Richard Heighway's illustration of the mice at the town feast.",
               "placement": "full-width",
-              "width": 800,
-              "height": 173,
+              "width": 1200,
+              "height": 259,
               "caption": "Illustration by Richard Heighway."
             },
             {
@@ -123,8 +123,8 @@
               "path": "illustrations/danger.webp",
               "alt": "Richard Heighway's illustration of the mice fleeing danger in the town house.",
               "placement": "full-width",
-              "width": 800,
-              "height": 186,
+              "width": 1200,
+              "height": 278,
               "caption": "Illustration by Richard Heighway."
             }
           ]
@@ -160,7 +160,7 @@
               "alt": "The two mice are startled during a lavish feast in a grand town dining room as danger appears at the doorway.",
               "placement": "full-width",
               "width": 1536,
-              "height": 345,
+              "height": 348,
               "caption": "Modern Story House illustration."
             },
             {

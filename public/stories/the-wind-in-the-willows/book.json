@@ -1,0 +1,1388 @@
+{
+  "schemaVersion": 2,
+  "id": "the-wind-in-the-willows",
+  "title": "The Wind in the Willows",
+  "description": "Mole discovers a new home by the river with his friend Rat. Alongside wise Badger and wildly impulsive Toad, they explore the joys of friendship, the dangers of boasting and the comfort of coming home. A gentle illustrated retelling of Kenneth Grahame’s classic British countryside adventure.",
+  "catalogueBlurb": "A river, four friends and one very impulsive Toad.",
+  "cover": {
+    "path": "illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
+    "alt": "Mole and Water Rat smile in a blue and white wooden boat between willow trees, with a picnic basket aboard."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "covers/robertson-1908.webp",
+        "alt": "Green first-edition cloth cover with gilt title and a pipe-playing woodland figure."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical 1908 illustrations by W. Graham Robertson",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Wind_in_the_Willows_cover.jpg",
+        "notes": "First edition cover design, credited to W. Graham Robertson, died 1948. Source PG289. UK and US public domain. The 1908 interior frontispiece was not independently retrieved and verified; Paul Bransom died in 1979 and his 1913 artwork is not UK cleared. No historic illustration set claimed."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
+        "alt": "Mole and Water Rat smile in a blue and white wooden boat between willow trees, with a picnic basket aboard."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["friendship", "animals", "river", "home", "adventure", "kindness"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Kenneth Grahame, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Kenneth Grahame’s public-domain 1908 work",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/289",
+          "notes": "Original wording and child-friendly adaptations. Author died 1932; original publication 1908. UK and US terms established in source register."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1908,
+        "curatorNotes": "Short accessible complete-arc retelling in twelve chapters. Safety conscious, no glamorisation of dangerous driving or violent confrontation; all twelve narrative themes retained, including the guardian and the Sea Rat."
+      },
+      "chapters": [
+        {
+          "id": "mole-meets-rat",
+          "title": "The River Bank",
+          "path": "chapters/01.md",
+          "illustrations": [
+            {
+              "id": "generated-01-mole-emerges",
+              "blockId": "mole-emerges",
+              "path": "illustrations/generated/the-wind-in-the-willows-01-mole-emerges.webp",
+              "alt": "Mole pushes out of his meadow burrow into spring sunshine, with his little cleaning brush left near the tunnel.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-02-river-boat",
+              "blockId": "river-boat",
+              "path": "illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
+              "alt": "Mole and Water Rat smile in a blue and white wooden boat between willow trees, with a picnic basket aboard.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "toad-and-motorcars",
+          "title": "The Open Road",
+          "path": "chapters/02.md",
+          "illustrations": [
+            {
+              "id": "generated-03-caravan",
+              "blockId": "caravan",
+              "path": "illustrations/generated/the-wind-in-the-willows-03-caravan.webp",
+              "alt": "A grey horse rests beside a yellow caravan with green shutters while Mole and his friends picnic beneath an oak.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-04-toads-car",
+              "blockId": "toads-car",
+              "path": "illustrations/generated/the-wind-in-the-willows-04-toads-car.webp",
+              "alt": "Toad gazes after an early motorcar while Rat and Mole attend the startled horse and a tilted caravan beside the lane.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "lost-in-wild-wood",
+          "title": "Lost in the Wild Wood",
+          "path": "chapters/03.md",
+          "illustrations": [
+            {
+              "id": "generated-05-wild-wood",
+              "blockId": "wild-wood",
+              "path": "illustrations/generated/the-wind-in-the-willows-05-wild-wood.webp",
+              "alt": "Mole crouches in a hollow below a tree, with shadowy trunks and rustling leaves around him.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-06-wild-wood-snow",
+              "blockId": "wild-wood-snow",
+              "path": "illustrations/generated/the-wind-in-the-willows-06-wild-wood-snow.webp",
+              "alt": "Rat and Mole brush snow away from a small door in the hillside and discover Badger’s doorstep.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "badgers-home",
+          "title": "Mr Badger’s Home",
+          "path": "chapters/04.md",
+          "illustrations": [
+            {
+              "id": "generated-07-badger-fireplace",
+              "blockId": "badger-fireplace",
+              "path": "illustrations/generated/the-wind-in-the-willows-07-badger-fireplace.webp",
+              "alt": "Badger welcomes Rat and Mole to a glowing underground kitchen, where blankets and a generous supper wait.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-08-badgers-tunnels",
+              "blockId": "badgers-tunnels",
+              "path": "illustrations/generated/the-wind-in-the-willows-08-badgers-tunnels.webp",
+              "alt": "Badger and Mole walk through an old earthen passage with warm lamplight and traces of ancient stonework.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "moles-home",
+          "title": "The Call of Home",
+          "path": "chapters/05.md",
+          "illustrations": [
+            {
+              "id": "generated-09-moles-old-home",
+              "blockId": "moles-old-home",
+              "path": "illustrations/generated/the-wind-in-the-willows-09-moles-old-home.webp",
+              "alt": "Mole finds his small front door tucked under a hedgerow, while Rat holds a lantern in the frosty twilight.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-10-field-mice-supper",
+              "blockId": "field-mice-supper",
+              "path": "illustrations/generated/the-wind-in-the-willows-10-field-mice-supper.webp",
+              "alt": "Field mice and the two friends share a cheerful supper in Mole’s bright little room, with lanterns and winter greenery.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "toads-trouble",
+          "title": "Toad in Trouble",
+          "path": "chapters/06.md",
+          "illustrations": [
+            {
+              "id": "generated-11-friends-intervene",
+              "blockId": "friends-intervene",
+              "path": "illustrations/generated/the-wind-in-the-willows-11-friends-intervene.webp",
+              "alt": "Badger, Rat and Mole speak seriously to Toad in his motorcar clothes outside the grand hall.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-12-toad-in-trouble",
+              "blockId": "toad-in-trouble",
+              "path": "illustrations/generated/the-wind-in-the-willows-12-toad-in-trouble.webp",
+              "alt": "A remorseful Toad sits alone in a castle room with a barred window, moonlight and a plain wooden stool.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "piper-at-dawn",
+          "title": "The Piper at Dawn",
+          "path": "chapters/07.md",
+          "illustrations": [
+            {
+              "id": "generated-13-search-portly",
+              "blockId": "search-portly",
+              "path": "illustrations/generated/the-wind-in-the-willows-13-search-portly.webp",
+              "alt": "Rat and Mole search quiet silver reeds from their boat under a pale moon.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-14-piper-island",
+              "blockId": "piper-island",
+              "path": "illustrations/generated/the-wind-in-the-willows-14-piper-island.webp",
+              "alt": "A gentle horned woodland guardian sits among willow roots with sleeping Portly near his feet, as dawn colours the mist.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "toad-escapes",
+          "title": "Toad’s Unusual Journey",
+          "path": "chapters/08.md",
+          "illustrations": [
+            {
+              "id": "generated-15-gaolers-daughter",
+              "blockId": "gaolers-daughter",
+              "path": "illustrations/generated/the-wind-in-the-willows-15-gaolers-daughter.webp",
+              "alt": "The gaoler’s daughter offers Toad a plain shawl and bonnet in his stone room.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-16-steam-train",
+              "blockId": "steam-train",
+              "path": "illustrations/generated/the-wind-in-the-willows-16-steam-train.webp",
+              "alt": "Toad rides beside the kind engine driver in the cab of a period steam train, with the countryside rolling past.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "wayfarers-all",
+          "title": "The Travelling Sea Rat",
+          "path": "chapters/09.md",
+          "illustrations": [
+            {
+              "id": "generated-17-wayfarers",
+              "blockId": "wayfarers",
+              "path": "illustrations/generated/the-wind-in-the-willows-17-wayfarers.webp",
+              "alt": "A sea rat in a weathered coat tells Water Rat stories beneath an autumn tree while swallows gather overhead.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-18-rat-poetry",
+              "blockId": "rat-poetry",
+              "path": "illustrations/generated/the-wind-in-the-willows-18-rat-poetry.webp",
+              "alt": "Rat writes a poem at his window looking out over golden river water while Mole smiles quietly nearby.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "toads-return",
+          "title": "Toad’s Long Way Home",
+          "path": "chapters/10.md",
+          "illustrations": [
+            {
+              "id": "generated-19-barge",
+              "blockId": "barge",
+              "path": "illustrations/generated/the-wind-in-the-willows-19-barge.webp",
+              "alt": "Toad in a bonnet looks bewildered at a washing tub on a narrow canal barge with a patient barge woman nearby.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-20-rat-rescues-toad",
+              "blockId": "rat-rescues-toad",
+              "path": "illustrations/generated/the-wind-in-the-willows-20-rat-rescues-toad.webp",
+              "alt": "Water Rat reaches a paw towards the bedraggled Toad at the river’s edge.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "return-to-toad-hall",
+          "title": "A Plan for Toad Hall",
+          "path": "chapters/11.md",
+          "illustrations": [
+            {
+              "id": "generated-21-toad-hall-occupied",
+              "blockId": "toad-hall-occupied",
+              "path": "illustrations/generated/the-wind-in-the-willows-21-toad-hall-occupied.webp",
+              "alt": "Stoats and weasels occupy the great hall, with an untidy assembly of their belongings in the grand rooms.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-22-moles-clever-plan",
+              "blockId": "moles-clever-plan",
+              "path": "illustrations/generated/the-wind-in-the-willows-22-moles-clever-plan.webp",
+              "alt": "Mole, dressed in a simple bonnet, talks with startled stoat guards at the gates of Toad Hall.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "the-reunion",
+          "title": "Home Together",
+          "path": "chapters/12.md",
+          "illustrations": [
+            {
+              "id": "generated-23-hall-reclaimed",
+              "blockId": "hall-reclaimed",
+              "path": "illustrations/generated/the-wind-in-the-willows-23-hall-reclaimed.webp",
+              "alt": "Mole, Rat, Badger and Toad appear in the banquet hall as startled weasels scatter around chairs and a dropped pudding.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            },
+            {
+              "id": "generated-24-reunion-banquet",
+              "blockId": "reunion-banquet",
+              "path": "illustrations/generated/the-wind-in-the-willows-24-reunion-banquet.webp",
+              "alt": "Toad sits quietly among his three closest friends and happy guests at a warmly lit banquet in the restored Toad Hall.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Kenneth Grahame",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Kenneth Grahame, The Wind in the Willows, Project Gutenberg #289 complete narrative",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/289",
+          "notes": "The 12-chapter Gutenberg transcription was compared with the validated 1908 Charles Scribner’s Sons American edition on Wikisource (no claim of exact first-print collation); full sequence preserved, no publisher material or later art."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF revisions recorded in the SH2-B01 art ledger. New Modern illustration artwork is separate from attributed historical art; reuse only at compatible Classic-text passages."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete-text arrangement of the attributed Gutenberg transcription"
+        },
+        "originalPublicationYear": 1908,
+        "curatorNotes": "Entire 899 narrative paragraphs, all twelve original chapters and three printed scene dividers; 130 pages. Historical diction, culture, tobacco, physical violence and penalties are unaltered; modern is child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "chapter-01-page-01",
+          "title": "1. The River Bank",
+          "path": "editions/full-classic/pages/chapter-01-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-01-page-02",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-01-page-03",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-01-page-04",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-04.md",
+          "illustrations": [
+            {
+              "id": "generated-02-river-boat",
+              "blockId": "c01-p028",
+              "path": "illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
+              "alt": "Mole and Water Rat smile in a blue and white wooden boat between willow trees, with a picnic basket aboard.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-01-page-05",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-05.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-01-page-06",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-01-page-07",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-01-page-08",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-01-page-09",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-01-page-10",
+          "title": "1. The River Bank (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-10.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-02-page-01",
+          "title": "2. The Open Road",
+          "path": "editions/full-classic/pages/chapter-02-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-02-page-02",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-02-page-03",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-02-page-04",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-02-page-05",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-05.md",
+          "illustrations": [
+            {
+              "id": "generated-03-caravan",
+              "blockId": "c02-p036",
+              "path": "illustrations/generated/the-wind-in-the-willows-03-caravan.webp",
+              "alt": "A grey horse rests beside a yellow caravan with green shutters while Mole and his friends picnic beneath an oak.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-02-page-06",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-02-page-07",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-02-page-08",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-02-page-09",
+          "title": "2. The Open Road (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-03-page-01",
+          "title": "3. The Wild Wood",
+          "path": "editions/full-classic/pages/chapter-03-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-03-page-02",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-03-page-03",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-03-page-04",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-03-page-05",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-05.md",
+          "illustrations": [
+            {
+              "id": "generated-05-wild-wood",
+              "blockId": "c03-p033",
+              "path": "illustrations/generated/the-wind-in-the-willows-05-wild-wood.webp",
+              "alt": "Mole crouches in a hollow below a tree, with shadowy trunks and rustling leaves around him.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-03-page-06",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-03-page-07",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-03-page-08",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-03-page-09",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-03-page-10",
+          "title": "3. The Wild Wood (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-10.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-04-page-01",
+          "title": "4. Mr. Badger",
+          "path": "editions/full-classic/pages/chapter-04-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-04-page-02",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-02.md",
+          "illustrations": [
+            {
+              "id": "generated-07-badger-fireplace",
+              "blockId": "c04-p010",
+              "path": "illustrations/generated/the-wind-in-the-willows-07-badger-fireplace.webp",
+              "alt": "Badger welcomes Rat and Mole to a glowing underground kitchen, where blankets and a generous supper wait.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-04-page-03",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-04-page-04",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-04-page-05",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-05.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-04-page-06",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-04-page-07",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-04-page-08",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-04-page-09",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-09.md",
+          "illustrations": [
+            {
+              "id": "generated-08-badgers-tunnels",
+              "blockId": "c04-p050",
+              "path": "illustrations/generated/the-wind-in-the-willows-08-badgers-tunnels.webp",
+              "alt": "Badger and Mole walk through an old earthen passage with warm lamplight and traces of ancient stonework.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-04-page-10",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-10.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-04-page-11",
+          "title": "4. Mr. Badger (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-11.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-01",
+          "title": "5. Dulce Domum",
+          "path": "editions/full-classic/pages/chapter-05-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-02",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-03",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-04",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-05",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-05.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-06",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-07",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-08",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-09",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-05-page-10",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-10.md",
+          "illustrations": [
+            {
+              "id": "generated-10-field-mice-supper",
+              "blockId": "c05-p060",
+              "path": "illustrations/generated/the-wind-in-the-willows-10-field-mice-supper.webp",
+              "alt": "Field mice and the two friends share a cheerful supper in Mole’s bright little room, with lanterns and winter greenery.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-05-page-11",
+          "title": "5. Dulce Domum (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-11.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-06-page-01",
+          "title": "6. Mr. Toad",
+          "path": "editions/full-classic/pages/chapter-06-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-06-page-02",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-02.md",
+          "illustrations": [
+            {
+              "id": "generated-11-friends-intervene",
+              "blockId": "c06-p015",
+              "path": "illustrations/generated/the-wind-in-the-willows-11-friends-intervene.webp",
+              "alt": "Badger, Rat and Mole speak seriously to Toad in his motorcar clothes outside the grand hall.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-06-page-03",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-06-page-04",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-06-page-05",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-05.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-06-page-06",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-06-page-07",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-06-page-08",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-06-page-09",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-06-page-10",
+          "title": "6. Mr. Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-10.md",
+          "illustrations": [
+            {
+              "id": "generated-12-toad-in-trouble",
+              "blockId": "c06-p083",
+              "path": "illustrations/generated/the-wind-in-the-willows-12-toad-in-trouble.webp",
+              "alt": "A remorseful Toad sits alone in a castle room with a barred window, moonlight and a plain wooden stool.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-07-page-01",
+          "title": "7. The Piper at the Gates of Dawn",
+          "path": "editions/full-classic/pages/chapter-07-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-07-page-02",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-07-page-03",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-03.md",
+          "illustrations": [
+            {
+              "id": "generated-13-search-portly",
+              "blockId": "c07-p015",
+              "path": "illustrations/generated/the-wind-in-the-willows-13-search-portly.webp",
+              "alt": "Rat and Mole search quiet silver reeds from their boat under a pale moon.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-07-page-04",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-07-page-05",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-05.md",
+          "illustrations": [
+            {
+              "id": "generated-14-piper-island",
+              "blockId": "c07-p029",
+              "path": "illustrations/generated/the-wind-in-the-willows-14-piper-island.webp",
+              "alt": "A gentle horned woodland guardian sits among willow roots with sleeping Portly near his feet, as dawn colours the mist.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-07-page-06",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-07-page-07",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-07-page-08",
+          "title": "7. The Piper at the Gates of Dawn (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-01",
+          "title": "8. Toad’s Adventures",
+          "path": "editions/full-classic/pages/chapter-08-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-02",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-03",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-04",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-05",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-05.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-06",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-07",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-08",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-08.md",
+          "illustrations": [
+            {
+              "id": "generated-16-steam-train",
+              "blockId": "c08-p043",
+              "path": "illustrations/generated/the-wind-in-the-willows-16-steam-train.webp",
+              "alt": "Toad rides beside the kind engine driver in the cab of a period steam train, with the countryside rolling past.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-08-page-09",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-10",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-10.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-08-page-11",
+          "title": "8. Toad’s Adventures (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-11.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-01",
+          "title": "9. Wayfarers All",
+          "path": "editions/full-classic/pages/chapter-09-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-02",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-03",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-04",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-05",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-05.md",
+          "illustrations": [
+            {
+              "id": "generated-17-wayfarers",
+              "blockId": "c09-p029",
+              "path": "illustrations/generated/the-wind-in-the-willows-17-wayfarers.webp",
+              "alt": "A sea rat in a weathered coat tells Water Rat stories beneath an autumn tree while swallows gather overhead.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-09-page-06",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-07",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-08",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-09",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-10",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-10.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-11",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-11.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-12",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-12.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-09-page-13",
+          "title": "9. Wayfarers All (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-13.md",
+          "illustrations": [
+            {
+              "id": "generated-18-rat-poetry",
+              "blockId": "c09-p072",
+              "path": "illustrations/generated/the-wind-in-the-willows-18-rat-poetry.webp",
+              "alt": "Rat writes a poem at his window looking out over golden river water while Mole smiles quietly nearby.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-10-page-01",
+          "title": "10. The Further Adventures of Toad",
+          "path": "editions/full-classic/pages/chapter-10-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-02",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-03",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-03.md",
+          "illustrations": [
+            {
+              "id": "generated-19-barge",
+              "blockId": "c10-p022",
+              "path": "illustrations/generated/the-wind-in-the-willows-19-barge.webp",
+              "alt": "Toad in a bonnet looks bewildered at a washing tub on a narrow canal barge with a patient barge woman nearby.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-10-page-04",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-05",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-05.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-06",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-07",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-08",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-09",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-10",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-10.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-11",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-11.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-12",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-12.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-10-page-13",
+          "title": "10. The Further Adventures of Toad (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-13.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-01",
+          "title": "11. “Like Summer Tempests Came His Tears”",
+          "path": "editions/full-classic/pages/chapter-11-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-02",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-03",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-04",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-05",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-05.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-06",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-07",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-08",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-09",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-10",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-10.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-11",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-11.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-11-page-12",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-12.md",
+          "illustrations": [
+            {
+              "id": "generated-22-moles-clever-plan",
+              "blockId": "c11-p099",
+              "path": "illustrations/generated/the-wind-in-the-willows-22-moles-clever-plan.webp",
+              "alt": "Mole, dressed in a simple bonnet, talks with startled stoat guards at the gates of Toad Hall.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-11-page-13",
+          "title": "11. “Like Summer Tempests Came His Tears” (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-13.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-01",
+          "title": "12. The Return of Ulysses",
+          "path": "editions/full-classic/pages/chapter-12-page-01.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-02",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-02.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-03",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-03.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-04",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-04.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-05",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-05.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-06",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-06.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-07",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-07.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-08",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-08.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-09",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-09.md",
+          "illustrations": []
+        },
+        {
+          "id": "chapter-12-page-10",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-10.md",
+          "illustrations": [
+            {
+              "id": "generated-24-reunion-banquet",
+              "blockId": "c12-p060",
+              "path": "illustrations/generated/the-wind-in-the-willows-24-reunion-banquet.webp",
+              "alt": "Toad sits quietly among his three closest friends and happy guests at a warmly lit banquet in the restored Toad Hall.",
+              "placement": "full-width",
+              "width": 1536,
+              "height": 1024,
+              "caption": "Generated for Everhorn Story House."
+            }
+          ]
+        },
+        {
+          "id": "chapter-12-page-11",
+          "title": "12. The Return of Ulysses (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-11.md",
+          "illustrations": []
+        }
+      ]
+    }
+  ]
+}

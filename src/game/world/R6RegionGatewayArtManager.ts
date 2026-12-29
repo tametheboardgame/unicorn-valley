@@ -1,4 +1,5 @@
-import { woodPiece, woodTree, groveArch, mushroom } from './WoodsArt';
+import { brookSign, cupArch } from './BrookWaymarks';
+import { willowCrown, woodPiece, woodTree, groveArch, mushroom } from './WoodsArt';
 import Phaser from 'phaser';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import {
@@ -352,7 +353,7 @@ function createBrookEastWoodland(scene: Phaser.Scene): void {
     [3470, 455, 1.04],
     [3610, 500, 0.88],
     [3710, 590, 1.16],
-    [3380, 720, 0.68],
+    [3492, 690, 0.68],
     [3505, 735, 1.08],
     [3655, 790, 0.94],
     [3750, 900, 1.2],
@@ -377,9 +378,6 @@ function createBrookEastWoodland(scene: Phaser.Scene): void {
   for (const [index, [x, y, scale]] of treePositions.entries()) {
     const trunkWidth = (index % 3 === 0 ? 34 : 39) * scale;
     const trunkHeight = (index % 4 === 0 ? 154 : 178) * scale;
-    const canopyA = index % 2 === 0 ? 0x2f5f48 : 0x28543f;
-    const canopyB = index % 3 === 0 ? 0x42745a : 0x37684f;
-    const canopyC = index % 4 === 0 ? 0x4e8261 : 0x46795a;
     const lean = index % 2 === 0 ? -5 : 4;
     const spread = 0.9 + (index % 5) * 0.05;
 
@@ -389,32 +387,21 @@ function createBrookEastWoodland(scene: Phaser.Scene): void {
         .setStrokeStyle(3, 0x3f372f, 0.84)
         .setAngle(lean),
     );
-    woodland.add([
-      scene.add.ellipse(
-        x - 42 * scale,
-        y - 82 * scale,
-        132 * scale * spread,
-        100 * scale,
-        canopyA,
-        0.98,
-      ),
-      scene.add.ellipse(
-        x + 34 * scale,
-        y - 100 * scale,
-        148 * scale * spread,
-        108 * scale,
-        canopyB,
-        0.97,
-      ),
-      scene.add.ellipse(
-        x + (index % 2 === 0 ? -8 : 12) * scale,
-        y - 136 * scale,
-        122 * scale,
-        92 * scale,
-        canopyC,
-        0.92,
-      ),
-    ]);
+    const blue = index % 2 === 0;
+    woodland.add(
+      woodPiece(
+        scene,
+        'willow-' + (index % 2),
+        x,
+        y - 98 * scale,
+        224,
+        184,
+        (p) => willowCrown(p, blue),
+        6.45,
+      )
+        .setScale(scale * spread, scale)
+        .setFlipX(index % 3 === 0),
+    );
   }
 
   // Keep low woodland undergrowth away from the actual walk-through exit.
@@ -434,45 +421,7 @@ function createBrookEastWoodland(scene: Phaser.Scene): void {
     .container(2975, 1490)
     .setDepth(worldDepthForY(1490, 0.42))
     .setAngle(-2);
-  const woodsSignRock = scene.add.graphics();
-  const woodsSignPoints = [
-    new Phaser.Math.Vector2(-122, -42),
-    new Phaser.Math.Vector2(-92, -55),
-    new Phaser.Math.Vector2(88, -48),
-    new Phaser.Math.Vector2(124, -22),
-    new Phaser.Math.Vector2(112, 38),
-    new Phaser.Math.Vector2(56, 50),
-    new Phaser.Math.Vector2(-88, 45),
-    new Phaser.Math.Vector2(-126, 16),
-  ];
-  woodsSignRock.fillStyle(0x687b76, 1);
-  woodsSignRock.fillPoints(woodsSignPoints, true);
-  woodsSignRock.lineStyle(5, 0x405552, 0.96);
-  woodsSignRock.strokePoints(woodsSignPoints, true);
-
-  woodsSign.add([
-    woodsSignRock,
-    scene.add
-      .text(2, 3, 'WHISPERING WOODS  →', {
-        color: '#243a38',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        align: 'center',
-      })
-      .setOrigin(0.5),
-    scene.add
-      .text(0, 0, 'WHISPERING WOODS  →', {
-        color: '#e4eeea',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '17px',
-        fontStyle: 'bold',
-        align: 'center',
-        stroke: '#405552',
-        strokeThickness: 2,
-      })
-      .setOrigin(0.5),
-  ]);
+  woodsSign.add(brookSign(scene, 'WHISPERING WOODS  →'));
   name(woodsSign, 'crystal-brook:whispering-woods-sign');
 
   // Semantic exit only: the visible language is trail + enclosing trees + stone waymarker.
@@ -488,44 +437,7 @@ function createBrookEastWoodland(scene: Phaser.Scene): void {
 }
 
 function createCrystalCupRacewayExit(scene: Phaser.Scene, x: number, y: number): void {
-  const objects: Phaser.GameObjects.GameObject[] = [];
-
-  objects.push(
-    scene.add.rectangle(-118, 28, 28, 176, 0x6ca9b3, 0.94).setStrokeStyle(4, 0xdffcff, 0.76),
-    scene.add.rectangle(118, 28, 28, 176, 0x6ca9b3, 0.94).setStrokeStyle(4, 0xdffcff, 0.76),
-    scene.add.rectangle(0, 92, 280, 42, 0x8bc9d1, 0.34).setStrokeStyle(3, 0xdffcff, 0.28),
-    scene.add.rectangle(0, -48, 300, 64, 0xe8fbff, 0.96).setStrokeStyle(6, 0x8ea7c8, 0.92),
-    scene.add
-      .text(0, -48, 'THE CRYSTAL CUP RACEWAY', {
-        color: '#365965',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '19px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5),
-    scene.add
-      .text(0, 112, '↑', {
-        color: '#eaffff',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '34px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5),
-  );
-
-  for (const [dx, dy, scale, colour] of [
-    [-146, 42, 1, 0xa6e9ef],
-    [-132, 104, 0.72, 0xcbbef1],
-    [145, 38, 0.9, 0xb8edf1],
-    [136, 104, 0.66, 0xd3c8f3],
-  ] as const) {
-    objects.push(
-      scene.add
-        .triangle(dx, dy, 0, 52 * scale, 19 * scale, 0, 38 * scale, 52 * scale, colour, 0.9)
-        .setStrokeStyle(3, 0xf4ffff, 0.78),
-    );
-  }
-
+  const objects = cupArch(scene);
   name(
     scene.add.container(x, y, objects).setDepth(worldDepthForY(y + 120, 0.82)),
     'crystal-cup-raceway:edge-exit',

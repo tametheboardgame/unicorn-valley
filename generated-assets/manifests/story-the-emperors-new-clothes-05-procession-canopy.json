@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1fNvnJsZLI5KeTQ2JSLPQmWdtB4gk-qu6"
+  },
+  "expectedSourceName": "sh2-b01-the-emperors-new-clothes-05-procession-canopy-v1.png",
+  "destination": "public/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-05-procession-canopy.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

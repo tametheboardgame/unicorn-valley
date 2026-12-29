@@ -166,8 +166,8 @@
                   "path": "illustrations/lost-in-the-house.webp",
                   "alt": "Jessie Willcox Smith's illustration of Princess Irene lost in the old house.",
                   "placement": "full-width",
-                  "width": 936,
-                  "height": 1375,
+                  "width": 429,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920."
                 }
               ]
@@ -181,23 +181,8 @@
                   "path": "illustrations/pigeons.webp",
                   "alt": "Jessie Willcox Smith's illustration of Irene and the white pigeons.",
                   "placement": "full-width",
-                  "width": 933,
-                  "height": 1378,
-                  "caption": "Illustration by Jessie Willcox Smith, 1920."
-                }
-              ]
-            },
-            {
-              "chapterId": "beneath-the-mountain",
-              "illustrations": [
-                {
-                  "id": "smith-goblins",
-                  "blockId": "goblins-in-the-dark",
-                  "path": "illustrations/goblins.webp",
-                  "alt": "Jessie Willcox Smith's illustration of goblins beneath the mountain.",
-                  "placement": "full-width",
-                  "width": 930,
-                  "height": 1386,
+                  "width": 429,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920."
                 }
               ]
@@ -211,8 +196,8 @@
                   "path": "illustrations/king-papa.webp",
                   "alt": "Jessie Willcox Smith's illustration of Princess Irene greeting her father the King.",
                   "placement": "full-width",
-                  "width": 926,
-                  "height": 1381,
+                  "width": 458,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920."
                 }
               ]
@@ -226,23 +211,8 @@
                   "path": "illustrations/grandmother.webp",
                   "alt": "Jessie Willcox Smith's illustration of Irene with her mysterious great-great-grandmother.",
                   "placement": "full-width",
-                  "width": 936,
-                  "height": 1378,
-                  "caption": "Illustration by Jessie Willcox Smith, 1920."
-                }
-              ]
-            },
-            {
-              "chapterId": "curdies-clue",
-              "illustrations": [
-                {
-                  "id": "smith-curdie-torch",
-                  "blockId": "following-the-goblins",
-                  "path": "illustrations/curdie-torch.webp",
-                  "alt": "Jessie Willcox Smith's illustration of Curdie exploring the goblin tunnels.",
-                  "placement": "full-width",
-                  "width": 936,
-                  "height": 1383,
+                  "width": 458,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920."
                 }
               ]
@@ -256,8 +226,8 @@
                   "path": "illustrations/curdie-follows.webp",
                   "alt": "Jessie Willcox Smith's illustration of Curdie following Irene underground.",
                   "placement": "full-width",
-                  "width": 936,
-                  "height": 1379,
+                  "width": 429,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920."
                 }
               ]
@@ -271,8 +241,38 @@
                   "path": "illustrations/safe-at-home.webp",
                   "alt": "Jessie Willcox Smith's illustration of Princess Irene safe with Curdie's mother.",
                   "placement": "full-width",
-                  "width": 936,
-                  "height": 1382,
+                  "width": 456,
+                  "height": 600,
+                  "caption": "Illustration by Jessie Willcox Smith, 1920."
+                }
+              ]
+            },
+            {
+              "chapterId": "curdie-the-miner",
+              "illustrations": [
+                {
+                  "id": "smith-curdie-torch",
+                  "blockId": "curdies-rhyme",
+                  "path": "illustrations/curdie-torch.webp",
+                  "alt": "Curdie and Princess Irene after he helps her and Lootie outside.",
+                  "placement": "full-width",
+                  "width": 454,
+                  "height": 600,
+                  "caption": "Illustration by Jessie Willcox Smith, 1920."
+                }
+              ]
+            },
+            {
+              "chapterId": "curdies-clue",
+              "illustrations": [
+                {
+                  "id": "smith-goblins",
+                  "blockId": "curdie-captured",
+                  "path": "illustrations/goblins.webp",
+                  "alt": "Goblins recoil as Curdie sings.",
+                  "placement": "full-width",
+                  "width": 450,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920."
                 }
               ]
@@ -297,8 +297,8 @@
                   "path": "illustrations/generated/lost-in-passages.webp",
                   "alt": "Princess Irene follows a mysterious warm light through the old upper passages of the mountain house.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -312,8 +312,8 @@
                   "path": "illustrations/generated/old-lady-upstairs.webp",
                   "alt": "Irene discovers her mysterious white-haired great-great-grandmother spinning in the hidden tower room.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -327,8 +327,8 @@
                   "path": "illustrations/generated/curdie-sings.webp",
                   "alt": "Curdie sings a ridiculous miner's rhyme on the mountainside while goblins recoil and Irene and Lootie watch.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -342,8 +342,8 @@
                   "path": "illustrations/generated/goblin-palace.webp",
                   "alt": "Curdie secretly observes the immense mineral-lit palace hall of the goblins and their royal family.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -357,8 +357,8 @@
                   "path": "illustrations/generated/king-papa.webp",
                   "alt": "Irene runs to her father as the King lifts her towards his white horse on his return to the mountain house.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -372,8 +372,8 @@
                   "path": "illustrations/generated/silver-thread.webp",
                   "alt": "Irene's great-great-grandmother shows her the ring, silver ball and impossibly fine guiding thread beside the spinning wheel.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -387,8 +387,8 @@
                   "path": "illustrations/generated/cobs-creatures.webp",
                   "alt": "Curdie hides among the glittering rocks while goblins lead bizarre hybrid domestic creatures through the underground passages.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -397,8 +397,8 @@
                   "path": "illustrations/generated/curdie-captured.webp",
                   "alt": "Curdie is surrounded and captured in the goblin royal cavern while the stone-shod Queen confronts him.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -412,8 +412,8 @@
                   "path": "illustrations/generated/thread-leads.webp",
                   "alt": "Irene follows the barely visible silver thread across the moonlit mountain towards the mine.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -427,8 +427,8 @@
                   "path": "illustrations/generated/behind-rock.webp",
                   "alt": "Deep underground, a dirty and exhausted Irene removes stones until she finds the astonished Curdie behind the blocked passage.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -442,8 +442,8 @@
                   "path": "illustrations/generated/trust-thread.webp",
                   "alt": "Irene leads Curdie past the sleeping Goblin King and stone-shod Queen while following the fine silver thread.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -457,8 +457,8 @@
                   "path": "illustrations/generated/house-attack.webp",
                   "alt": "Curdie and the household defenders resist goblins pouring into the King's house while Irene's room stands empty.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -467,8 +467,8 @@
                   "path": "illustrations/generated/curdies-guide.webp",
                   "alt": "At dawn Curdie reaches his cottage and finds Princess Irene sleeping safely in his mother's arms by the fire.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -482,8 +482,8 @@
                   "path": "illustrations/generated/flood.webp",
                   "alt": "Floodwater overwhelms the goblin kingdom as goblins and their strange creatures scramble towards higher passages.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -492,8 +492,8 @@
                   "path": "illustrations/generated/what-irene-kept.webp",
                   "alt": "At sunset Irene sits comfortably beside her great-great-grandmother, the spinning wheel and a white pigeon, holding the ring and silver thread.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1185,8 +1185,8 @@
                   "path": "illustrations/lost-in-the-house.webp",
                   "alt": "Jessie Willcox Smith's illustration of Princess Irene lost in the old house.",
                   "placement": "full-width",
-                  "width": 936,
-                  "height": 1375,
+                  "width": 429,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920.",
                   "blockId": "ch02-she-ran-for-some-distance-turned-several-c3232799"
                 }
@@ -1200,8 +1200,8 @@
                   "path": "illustrations/pigeons.webp",
                   "alt": "Jessie Willcox Smith's illustration of Irene and the white pigeons.",
                   "placement": "full-width",
-                  "width": 933,
-                  "height": 1378,
+                  "width": 429,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920.",
                   "blockId": "ch03-again-she-stopped-her-spinning-she-rose-bae82697"
                 }
@@ -1215,8 +1215,8 @@
                   "path": "illustrations/curdie-torch.webp",
                   "alt": "Jessie Willcox Smith's illustration of Curdie.",
                   "placement": "full-width",
-                  "width": 936,
-                  "height": 1383,
+                  "width": 454,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920.",
                   "blockId": "ch06-never-mind-princess-irene-he-said-you-dfabcfd6"
                 }
@@ -1230,8 +1230,8 @@
                   "path": "illustrations/king-papa.webp",
                   "alt": "Jessie Willcox Smith's illustration of Princess Irene greeting her father the King.",
                   "placement": "full-width",
-                  "width": 926,
-                  "height": 1381,
+                  "width": 458,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920.",
                   "blockId": "ch10-by-this-time-the-people-of-the-80564e6f"
                 }
@@ -1245,8 +1245,8 @@
                   "path": "illustrations/grandmother.webp",
                   "alt": "Jessie Willcox Smith's illustration of Irene with her mysterious great-great-grandmother.",
                   "placement": "full-width",
-                  "width": 936,
-                  "height": 1378,
+                  "width": 458,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920.",
                   "blockId": "ch15-but-grandmother-you-re-so-beautiful-and-5a81c204"
                 }
@@ -1260,25 +1260,10 @@
                   "path": "illustrations/goblins.webp",
                   "alt": "Jessie Willcox Smith's illustration of goblins beneath the mountain.",
                   "placement": "full-width",
-                  "width": 930,
-                  "height": 1386,
+                  "width": 450,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920.",
                   "blockId": "ch18-the-goblins-fell-back-a-little-when-965f106f"
-                }
-              ]
-            },
-            {
-              "chapterId": "ch21-and-when-he-turned-124bc38",
-              "illustrations": [
-                {
-                  "id": "full-smith-curdie-follows",
-                  "path": "illustrations/curdie-follows.webp",
-                  "alt": "Jessie Willcox Smith's illustration of Curdie following Irene underground.",
-                  "placement": "full-width",
-                  "width": 936,
-                  "height": 1379,
-                  "caption": "Illustration by Jessie Willcox Smith, 1920.",
-                  "blockId": "ch21-reasoning-thus-he-followed-her-a-few-cfda504d"
                 }
               ]
             },
@@ -1290,10 +1275,25 @@
                   "path": "illustrations/safe-at-home.webp",
                   "alt": "Jessie Willcox Smith's illustration of Princess Irene safe with Curdie's mother.",
                   "placement": "full-width",
-                  "width": 936,
-                  "height": 1382,
+                  "width": 456,
+                  "height": 600,
                   "caption": "Illustration by Jessie Willcox Smith, 1920.",
                   "blockId": "ch28-the-door-was-on-the-latch-and-2296565b"
+                }
+              ]
+            },
+            {
+              "chapterId": "ch21-we-soon-shall-be-94c3461",
+              "illustrations": [
+                {
+                  "id": "full-smith-curdie-follows",
+                  "path": "illustrations/curdie-follows.webp",
+                  "alt": "Curdie follows Irene underground with a torch.",
+                  "placement": "full-width",
+                  "width": 429,
+                  "height": 600,
+                  "caption": "Illustration by Jessie Willcox Smith, 1920.",
+                  "blockId": "ch21-in-a-few-moments-he-had-cleared-c2c4054f"
                 }
               ]
             }
@@ -1317,8 +1317,8 @@
                   "path": "illustrations/generated/lost-in-passages.webp",
                   "alt": "Princess Irene becomes lost among the silent passages and doors of the old house.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1332,8 +1332,8 @@
                   "path": "illustrations/generated/old-lady-upstairs.webp",
                   "alt": "Irene opens the door and discovers the mysterious old lady sitting at her spinning wheel.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1347,8 +1347,8 @@
                   "path": "illustrations/generated/curdie-sings.webp",
                   "alt": "Curdie sings his miner's rhyme while escorting Irene and Lootie away from the goblins.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1362,8 +1362,8 @@
                   "path": "illustrations/generated/cobs-creatures.webp",
                   "alt": "Curdie secretly follows the goblins and their bizarre household animals through the underground passages.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 },
                 {
@@ -1372,8 +1372,8 @@
                   "path": "illustrations/generated/goblin-palace.webp",
                   "alt": "Curdie peers into the immense torch-lit palace hall of the goblins.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1387,8 +1387,8 @@
                   "path": "illustrations/generated/king-papa.webp",
                   "alt": "Princess Irene greets her father as he arrives on his white horse.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1402,8 +1402,8 @@
                   "path": "illustrations/generated/silver-thread.webp",
                   "alt": "Irene learns how to follow the impossibly fine thread connected to her ring.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1417,8 +1417,8 @@
                   "path": "illustrations/generated/curdie-captured.webp",
                   "alt": "Curdie is overwhelmed by the goblins and their stone-shod Queen in the royal cavern.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1432,8 +1432,8 @@
                   "path": "illustrations/generated/thread-leads.webp",
                   "alt": "Irene follows her grandmother's thread out of the house and across the mountain.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1447,8 +1447,8 @@
                   "path": "illustrations/generated/behind-rock.webp",
                   "alt": "After removing stones from the barrier, Irene realises that Curdie is imprisoned on the other side.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1462,8 +1462,8 @@
                   "path": "illustrations/generated/trust-thread.webp",
                   "alt": "Irene leads Curdie past the sleeping Goblin King and Queen while following the thread.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1477,8 +1477,8 @@
                   "path": "illustrations/generated/house-attack.webp",
                   "alt": "Curdie reaches the ground floor and finds the King's house swarming with goblins.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1492,8 +1492,8 @@
                   "path": "illustrations/generated/curdies-guide.webp",
                   "alt": "Curdie follows the invisible thread home and finds Irene sleeping safely in his mother's arms.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]
@@ -1507,8 +1507,8 @@
                   "path": "illustrations/generated/flood.webp",
                   "alt": "The goblins' attempt to release underground water turns their own passages into a catastrophic flood.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1333,
+                  "height": 1000,
                   "caption": "Modern Story House illustration."
                 }
               ]

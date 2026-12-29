@@ -129,21 +129,6 @@
           },
           "chapters": [
             {
-              "chapterId": "the-girl-in-the-flower",
-              "illustrations": [
-                {
-                  "id": "pedersen-thumbelina",
-                  "blockId": "the-flower-opens",
-                  "path": "illustrations/pedersen-thumbelina.webp",
-                  "alt": "Vilhelm Pedersen's historic illustration of Thumbelina.",
-                  "placement": "full-width",
-                  "width": 500,
-                  "height": 634,
-                  "caption": "Illustration by Vilhelm Pedersen."
-                }
-              ]
-            },
-            {
               "chapterId": "the-river-escape",
               "illustrations": [
                 {
@@ -155,6 +140,16 @@
                   "width": 1056,
                   "height": 1382,
                   "caption": "Illustration by Eleanor Vere Boyle, 1872."
+                },
+                {
+                  "id": "pedersen-thumbelina",
+                  "blockId": "alone-on-the-river",
+                  "path": "illustrations/pedersen-thumbelina.webp",
+                  "alt": "Thumbelina stands on a floating lily leaf with her sash tied to a butterfly.",
+                  "placement": "full-width",
+                  "width": 500,
+                  "height": 634,
+                  "caption": "Illustration by Vilhelm Pedersen."
                 }
               ]
             },
@@ -399,21 +394,6 @@
           },
           "chapters": [
             {
-              "chapterId": "page-01",
-              "illustrations": [
-                {
-                  "id": "full-pedersen-thumbelina",
-                  "path": "illustrations/pedersen-thumbelina.webp",
-                  "alt": "Vilhelm Pedersen's historic illustration of Thumbelina.",
-                  "placement": "full-width",
-                  "width": 500,
-                  "height": 634,
-                  "caption": "Illustration by Vilhelm Pedersen.",
-                  "blockId": "p01-b04"
-                }
-              ]
-            },
-            {
               "chapterId": "page-02",
               "illustrations": [
                 {
@@ -440,6 +420,16 @@
                   "height": 648,
                   "caption": "Historic illustration by Bertall.",
                   "blockId": "p04-b02"
+                },
+                {
+                  "id": "full-pedersen-thumbelina",
+                  "path": "illustrations/pedersen-thumbelina.webp",
+                  "alt": "Thumbelina stands on a floating lily leaf with her sash tied to a butterfly.",
+                  "placement": "full-width",
+                  "width": 500,
+                  "height": 634,
+                  "caption": "Illustration by Vilhelm Pedersen.",
+                  "blockId": "p04-b01"
                 }
               ]
             },

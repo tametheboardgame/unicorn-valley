@@ -1,0 +1,26 @@
+{
+  "titleId": "the-rainbow-meadow-mystery",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": false,
+  "classicByline": null,
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New original Everhorn Story House fiction written for SH2.10 / Quill's Valley Tales",
+      "notes": "No adaptation, no external copyrighted text or historical edition; original wording with continuity drawn only from the authorised project canon and published original Book 1. Quill is the in-world author and shelf byline."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Planned new original artwork for Everhorn Story House",
+      "notes": "Art not generated or accepted at manuscript handoff. Reference the project's accepted original Rowan and Quill artwork and existing game appearance, with scene-by-scene source, actual independent criticism, Drive/WIF materialisation and owner approval recorded before publication. No historic or external publisher pictures."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House single original edition"
+    },
+    "originalPublicationYear": 2026,
+    "curatorNotes": "Original five-chapter illustrated mystery; proposed 13 new reader scenes and one reader-image cover reuse. Reassuring observation, friendship, wind and reflections; book-only narrative does not affect game quests, rewards, saves or locked locations. 2026 is intended publication year; update if released later."
+  },
+  "classicRights": null
+}

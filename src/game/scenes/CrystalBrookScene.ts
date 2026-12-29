@@ -1,3 +1,5 @@
+import { brookSign } from '../world/BrookWaymarks';
+import { brookBanks, brookCurrent, iceBridge, pathShoulder } from '../world/CrystalBrookArt';
 import { wiggle } from '../../content/valleyCritters';
 import { preloadCritter, visitCritter } from '../world/ValleyCritter';
 import Phaser from 'phaser';
@@ -32,7 +34,6 @@ import {
   CRYSTAL_BROOK_LOCAL_TRAILS,
   CRYSTAL_BROOK_REFLECTION_FEEDER,
   CRYSTAL_BROOK_REFLECTION_STONES,
-  CRYSTAL_BROOK_UPSTREAM_CASCADE,
   CRYSTAL_BROOK_WATER_GLINTS,
   CRYSTAL_BROOK_WATERCOURSE,
   type CrystalBrookWatercoursePoint,
@@ -92,7 +93,11 @@ function fillVariableRibbon(
 ): void {
   graphics.fillStyle(colour, alpha);
   graphics.fillPoints(
-    buildRibbonPolygon(points, (index) => points[index][widthKey] / 2),
+    buildRibbonPolygon(points, (index) => {
+      const width = points[index][widthKey];
+      const erosion = widthKey === 'outerWidth' ? 4 : 7;
+      return width / 2 + erosion * Math.sin(index * 1.57) * Math.cos(index * 0.37);
+    }),
     true,
   );
 }
@@ -397,7 +402,8 @@ export class CrystalBrookScene extends Phaser.Scene {
 
   private createEnvironment(): void {
     const map = CRYSTAL_BROOK_MAP;
-    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x95c9af).setDepth(0);
+    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x5cab89).setDepth(0);
+    brookBanks(this);
 
     const pathEdges = this.add.graphics().setName('crystal-brook:main-path').setDepth(2.84);
     const pathSurfaces = this.add.graphics().setName('crystal-brook:path-surfaces').setDepth(2.86);
@@ -422,7 +428,7 @@ export class CrystalBrookScene extends Phaser.Scene {
         graphics.lineTo(point.x, point.y);
       }
       graphics.strokePath();
-      for (const point of points) {
+      for (const point of [first, points[points.length - 1]]) {
         graphics.fillCircle(point.x, point.y, width / 2);
       }
     };
@@ -430,15 +436,18 @@ export class CrystalBrookScene extends Phaser.Scene {
     // H6.5 owns Brook paths locally. Trails terminate at bridge decks, activity approaches
     // and destination terrain instead of continuing underneath incompatible scenery.
     for (const trail of CRYSTAL_BROOK_LOCAL_TRAILS) {
-      drawTrail(pathEdges, trail.points, trail.width + 18, 0xd7c18f);
+      drawTrail(pathEdges, trail.points, trail.width + 18, 0x786553);
     }
     for (const trail of CRYSTAL_BROOK_LOCAL_TRAILS) {
-      drawTrail(pathSurfaces, trail.points, trail.width, 0xf0dfb2);
+      drawTrail(pathSurfaces, trail.points, trail.width, 0xf2c88c);
       const centreline = smoothPoints(trail.points);
       for (const [index, point] of centreline.entries()) {
         const next = centreline[index + 1];
         if (!next || index % 3 !== 0) continue;
         const heading = Math.atan2(next.y - point.y, next.x - point.x);
+        if (index > 0 && index < centreline.length - 4 && trail.width >= 72) {
+          pathShoulder(this, point.x, point.y, heading, trail.width, index);
+        }
         const edge = trail.width * (index % 2 === 0 ? 0.32 : -0.32);
         const x = point.x - Math.sin(heading) * edge;
         const y = point.y + Math.cos(heading) * edge;
@@ -466,19 +475,19 @@ export class CrystalBrookScene extends Phaser.Scene {
   private createWater(): void {
     const watercourse = smoothWatercourse(CRYSTAL_BROOK_WATERCOURSE);
     const outerWater = this.add.graphics().setName('crystal-brook:watercourse-outer').setDepth(3);
-    fillVariableRibbon(outerWater, watercourse, 'outerWidth', 0x559a9a, 0.83);
+    fillVariableRibbon(outerWater, watercourse, 'outerWidth', 0x227584, 1);
 
     const innerWater = this.add
       .graphics()
       .setName('crystal-brook:watercourse-inner')
       .setDepth(3.03);
-    fillVariableRibbon(innerWater, watercourse, 'innerWidth', 0xa0dbd1, 0.86);
+    fillVariableRibbon(innerWater, watercourse, 'innerWidth', 0x52d6ce, 1);
 
     const deepChannel = this.add
       .graphics()
       .setName('crystal-brook:watercourse-deep')
       .setDepth(3.06);
-    fillVariableRibbon(deepChannel, watercourse, 'deepWidth', 0x408ba0, 0.64);
+    fillVariableRibbon(deepChannel, watercourse, 'deepWidth', 0x2088bf, 0.76);
 
     const reflectionFeeder = this.add
       .graphics()
@@ -489,47 +498,22 @@ export class CrystalBrookScene extends Phaser.Scene {
       reflectionFeeder,
       CRYSTAL_BROOK_REFLECTION_FEEDER.points,
       CRYSTAL_BROOK_REFLECTION_FEEDER.outerWidth,
-      0x579da4,
-      0.42,
+      0x227584,
+      0.9,
       CRYSTAL_BROOK_REFLECTION_FEEDER.mouthTaperLength,
     );
     fillConfluenceRibbon(
       reflectionFeeder,
       CRYSTAL_BROOK_REFLECTION_FEEDER.points,
       CRYSTAL_BROOK_REFLECTION_FEEDER.innerWidth,
-      0x78cbd0,
-      0.72,
+      0x49d8d6,
+      0.92,
       CRYSTAL_BROOK_REFLECTION_FEEDER.mouthTaperLength,
     );
 
     createCrystalBrookReflectionPoolPresentation(this);
     this.createReflectionSteppingStones();
-
-    const cascade = this.add.graphics().setName('crystal-brook:upstream-cascade').setDepth(3.08);
-    const cascadeX = CRYSTAL_BROOK_UPSTREAM_CASCADE.x;
-    const cascadeY = CRYSTAL_BROOK_UPSTREAM_CASCADE.y;
-    cascade.fillStyle(0x78cbd0, 0.72);
-    cascade.fillPoints(
-      [
-        new Phaser.Math.Vector2(cascadeX - 62, cascadeY - 86),
-        new Phaser.Math.Vector2(cascadeX + 64, cascadeY - 92),
-        new Phaser.Math.Vector2(cascadeX + 52, cascadeY + 72),
-        new Phaser.Math.Vector2(cascadeX - 50, cascadeY + 80),
-      ],
-      true,
-    );
-    cascade.fillStyle(0xcdf5f1, 0.34);
-    for (const offset of [-34, -8, 20, 44]) {
-      cascade.fillRoundedRect(
-        cascadeX + offset - 6,
-        cascadeY - 74 + Math.abs(offset) * 0.14,
-        12,
-        132 - Math.abs(offset) * 0.28,
-        6,
-      );
-    }
-    cascade.fillStyle(0xe9ffff, 0.34);
-    cascade.fillEllipse(cascadeX, cascadeY + 82, 150, 34);
+    brookCurrent(this, watercourse);
 
     const glints = this.add.graphics().setName('crystal-brook:water-glints').setDepth(3.12);
     for (const glint of CRYSTAL_BROOK_WATER_GLINTS) {
@@ -799,42 +783,8 @@ export class CrystalBrookScene extends Phaser.Scene {
       .setAngle(sign.angle)
       .setDepth(worldDepthForY(sign.y, -1.4));
 
-    // Phaser offsets polygons built from negative local coordinates by their display origin.
-    // Keep the marker as one clean stone slab and place the carved lettering on its
-    // actual rendered face rather than at the container origin.
-    const signFaceCentre = { x: -138, y: -56 };
-
-    signContainer.add([
-      this.add
-        .polygon(
-          0,
-          0,
-          [-136, -42, -106, -58, 72, -54, 136, -24, 124, 36, 50, 54, -96, 48, -140, 14],
-          0x687b76,
-          1,
-        )
-        .setStrokeStyle(5, 0x405552, 0.96),
-      this.add
-        .text(signFaceCentre.x + 2, signFaceCentre.y + 3, `${sign.arrow}  ${sign.label}`, {
-          color: '#243a38',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-          align: 'center',
-        })
-        .setOrigin(0.5),
-      this.add
-        .text(signFaceCentre.x, signFaceCentre.y, `${sign.arrow}  ${sign.label}`, {
-          color: '#e4eeea',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-          align: 'center',
-          stroke: '#405552',
-          strokeThickness: 2,
-        })
-        .setOrigin(0.5),
-    ]);
+    // Centre the face at the actual marker, clear of the touch pad.
+    signContainer.add(brookSign(this, sign.arrow + '  ' + sign.label));
 
     this.add
       .zone(gorge.waterOpening.x, gorge.waterOpening.y, 2, 2)
@@ -845,125 +795,7 @@ export class CrystalBrookScene extends Phaser.Scene {
   }
 
   private createIceBridges(): void {
-    for (const bridge of CRYSTAL_BROOK_ICE_BRIDGES) {
-      const container = this.add
-        .container(bridge.centre.x, bridge.centre.y)
-        .setName(`crystal-brook:ice-bridge:${bridge.id}`)
-        .setAngle(bridge.angle)
-        .setDepth(3.5);
-
-      const shadow = this.add
-        .ellipse(8, 10, bridge.length + 26, bridge.deckWidth + 22, 0x31566a, 0.16)
-        .setOrigin(0.5);
-      const deck = this.add.graphics();
-      deck.fillStyle(0xa8e7f1, 0.78);
-      deck.fillRoundedRect(
-        -bridge.length / 2,
-        -bridge.deckWidth / 2,
-        bridge.length,
-        bridge.deckWidth,
-        bridge.deckWidth / 2,
-      );
-      deck.lineStyle(4, 0xedffff, 0.9);
-      deck.strokeRoundedRect(
-        -bridge.length / 2,
-        -bridge.deckWidth / 2,
-        bridge.length,
-        bridge.deckWidth,
-        bridge.deckWidth / 2,
-      );
-      deck.fillStyle(0xe8ffff, 0.32);
-      deck.fillRoundedRect(
-        -bridge.length / 2 + 18,
-        -bridge.deckWidth * 0.22,
-        bridge.length - 36,
-        bridge.deckWidth * 0.44,
-        bridge.deckWidth * 0.22,
-      );
-
-      container.add([shadow, deck]);
-
-      const facetCount = 7;
-      const facetSpacing = (bridge.length - 46) / facetCount;
-      for (let index = 0; index < facetCount; index += 1) {
-        const x = -bridge.length / 2 + 23 + facetSpacing * (index + 0.5);
-        const facetWidth = facetSpacing * 0.9;
-        container.add(
-          this.add
-            .polygon(
-              x,
-              index % 2 === 0 ? -4 : 4,
-              [
-                -facetWidth / 2,
-                0,
-                -facetWidth * 0.16,
-                -bridge.deckWidth * 0.38,
-                facetWidth / 2,
-                -bridge.deckWidth * 0.14,
-                facetWidth * 0.2,
-                bridge.deckWidth * 0.34,
-              ],
-              index % 2 === 0 ? 0xc9f5fa : 0x9fdce9,
-              0.34,
-            )
-            .setStrokeStyle(1, 0xf6ffff, 0.24),
-        );
-      }
-
-      for (const side of [-1, 1] as const) {
-        const railY = side * (bridge.deckWidth / 2 + 11);
-        const rail = this.add.graphics();
-        rail.lineStyle(5, 0xb7edf5, 0.92);
-        rail.beginPath();
-        rail.moveTo(-bridge.length / 2 + 12, railY);
-        rail.lineTo(bridge.length / 2 - 12, railY);
-        rail.strokePath();
-
-        rail.lineStyle(2, 0xeaffff, 0.72);
-        const postXs: number[] = [];
-        for (let x = -bridge.length / 2 + 26; x <= bridge.length / 2 - 20; x += 52) {
-          postXs.push(x);
-        }
-        for (let index = 0; index < postXs.length - 1; index += 1) {
-          const x1 = postXs[index];
-          const x2 = postXs[index + 1];
-          const braceOffset = side * 14;
-          rail.beginPath();
-          rail.moveTo(x1, railY);
-          rail.lineTo((x1 + x2) / 2, railY + braceOffset);
-          rail.lineTo(x2, railY);
-          rail.strokePath();
-        }
-        container.add(rail);
-
-        for (const [index, x] of postXs.entries()) {
-          const crystalHeight = index % 3 === 0 ? 42 : index % 2 === 0 ? 31 : 25;
-          container.add(
-            this.add
-              .triangle(
-                x,
-                railY,
-                0,
-                crystalHeight,
-                12,
-                0,
-                24,
-                crystalHeight,
-                index % 3 === 0 ? 0xa9edf4 : 0xc8bcf0,
-                0.92,
-              )
-              .setStrokeStyle(2, 0xf7ffff, 0.82)
-              .setAngle(side < 0 ? 180 : 0),
-          );
-        }
-      }
-
-      container.add(
-        this.add
-          .rectangle(0, -bridge.deckWidth * 0.12, bridge.length - 54, 4, 0xffffff, 0.34)
-          .setAngle(-1),
-      );
-    }
+    for (const bridge of CRYSTAL_BROOK_ICE_BRIDGES) iceBridge(this, bridge);
   }
 
   private createCollisionMap(): Phaser.Physics.Arcade.StaticGroup {

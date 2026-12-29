@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1Vh3nf-R_isALcldzHihAF5h_9W6z6CKA"
+  },
+  "expectedSourceName": "sh2-b01-little-red-riding-hood-05-second-wolf-v01.png",
+  "destination": "public/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-05-second-wolf.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
