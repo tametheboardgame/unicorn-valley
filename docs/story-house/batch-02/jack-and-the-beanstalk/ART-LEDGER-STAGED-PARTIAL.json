@@ -1,0 +1,29 @@
+{
+  "titleId": "jack-and-the-beanstalk",
+  "status": "partial_quota_hold",
+  "coverScene": "02-beanstalk",
+  "assets": [
+    {
+      "scene": "01-beans",
+      "sourceName": "sh2-b02-jack-01-beans-v01.png",
+      "localSourcePath": "art/sh2-b02-jack-01-beans-v01.png",
+      "sourceGitBlobSha": "5d2386b40a5369df698ef0855950f8bbc5708822",
+      "sourceSizeBytes": 3754130,
+      "sha256": "148b8dbd4cb5483dc5b44b9dc15b6f56d775b93bda3b4465fe50402e46fe5739",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual image producer review PASS: Jack chestnut hair, olive vest, cream sleeves, rusty breeches, red checked handkerchief; one black cow, rope, elderly bearded man and multicolour beans clearly shown; good anatomy, no text. Independent root visual review PASS 29 Dec: exact same SHA256 and 1536×1024, clear correct characters, costumes, setting and depicted scene.",
+      "driveFileId": "1pxs-rmM-75l7H1HHaIcStBfRLcekXQJ2",
+      "stagingVerified": true,
+      "driveMD5": "03e4c45f39936733a4a7e903b958af31",
+      "driveSHA256": "148b8dbd4cb5483dc5b44b9dc15b6f56d775b93bda3b4465fe50402e46fe5739",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "independentVisualReview": "pass"
+    }
+  ],
+  "remainingScenes": ["02-beanstalk", "03-castle", "04-hen", "05-harp", "06-escape", "07-home"],
+  "quotaResetEpoch": 1798558169,
+  "generationMode": "Built-in imagegen, no paid alternate",
+  "note": "Producer and root independently visually inspected both exact images; Drive checksum, size, name and parent verified. No WIF manifests emitted while title incomplete. Source Git blobs are unreferenced transport only, not raw PNG files committed to public paths."
+}

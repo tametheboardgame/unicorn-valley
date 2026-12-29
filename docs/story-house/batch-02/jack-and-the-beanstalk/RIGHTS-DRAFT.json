@@ -1,0 +1,46 @@
+{
+  "titleId": "jack-and-the-beanstalk",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Katharine Pyle",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on Katharine Pyle’s 1918 Mother’s Nursery Tales",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Retains Pyle’s Blackey cow, five bean colours, sky country and fairy testimony of the stolen family treasure, the copper pot, two moneybags, red hen with three gold eggs, and golden harp. Modern softens hitting, starvation and threats; substitutes a cupboard for the dangerous oven and lets the giant retreat safely to the sky rather than die. Jack apologises for his unnecessary third trip. Classic maintains the original harsher content."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "New original Story House generated illustrations",
+      "notes": "Actual selected artwork must pass art-ledger review and exact WIF output verification before publication."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House Edition"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Retains Pyle’s Blackey cow, five bean colours, sky country and fairy testimony of the stolen family treasure, the copper pot, two moneybags, red hen with three gold eggs, and golden harp. Modern softens hitting, starvation and threats; substitutes a cupboard for the dangerous oven and lets the giant retreat safely to the sky rather than die. Jack apologises for his unnecessary third trip. Classic maintains the original harsher content."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Katharine Pyle, Mother’s Nursery Tales (1918), JACK AND THE BEAN-STALK, complete named Gutenberg transcription",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Named historical transcription; all narrative paragraphs and verse lines preserved, without Gutenberg front/back matter or illustration captions. UK and US public domain; not a claim of exact first-print typography."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "Historic original Katharine Pyle illustrations, 1918",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+      "notes": "Independently verified source plates with original artist attribution. Modern artwork is separate, selectable where compatible."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete attributed Gutenberg text arrangement"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Original historical language and events are retained. Modern retelling is the child-friendly default."
+  }
+}

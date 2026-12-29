@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "cinderella",
+  "title": "Cinderella",
+  "author": "Katharine Pyle",
+  "modernByline": "Traditional tale, retold by Quill",
+  "description": "Ella dreams of going to a royal ball. A little magic gives her a chance to dance, but the clock is ticking.",
+  "catalogueBlurb": "Ella has three chances to dance at the palace before midnight.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "kindness", "illustrated"],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "paged-picture-book",
+    "chapters": [
+      {
+        "id": "the-invitation",
+        "title": "The Invitation",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "a-little-magic",
+        "title": "A Little Magic",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-first-ball",
+        "title": "The First Ball",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-second-ball",
+        "title": "The Second Ball",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-glass-slipper",
+        "title": "The Glass Slipper",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "a-visitor",
+        "title": "A Visitor",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "a-new-beginning",
+        "title": "A New Beginning",
+        "path": "chapters/07.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-kitchen",
+      "chapterId": "the-invitation",
+      "blockId": "the-kitchen",
+      "classicChapterId": "page-01",
+      "classicBlockId": "p001",
+      "alt": "Ella listens as her stepsisters show off their fine dresses in the kitchen.",
+      "preferredCover": false
+    },
+    {
+      "scene": "02-magic",
+      "chapterId": "a-little-magic",
+      "blockId": "the-coach",
+      "classicChapterId": "page-02",
+      "classicBlockId": "p012",
+      "alt": "The fairy godmother waves her wand beside Ella and a newly transformed golden coach.",
+      "preferredCover": false
+    },
+    {
+      "scene": "03-ball",
+      "chapterId": "the-first-ball",
+      "blockId": "the-dance",
+      "classicChapterId": "page-04",
+      "classicBlockId": "p027",
+      "alt": "Ella and the prince dance in the golden candlelit ballroom.",
+      "preferredCover": true
+    },
+    {
+      "scene": "04-midnight-road",
+      "chapterId": "the-second-ball",
+      "blockId": "pumpkin-road",
+      "classicChapterId": "page-06",
+      "classicBlockId": "p046",
+      "alt": "On a moonlit lane, a pumpkin and tiny animals appear as the coach spell ends.",
+      "preferredCover": false
+    },
+    {
+      "scene": "05-slipper",
+      "chapterId": "the-glass-slipper",
+      "blockId": "the-palace-stairs",
+      "classicChapterId": "page-08",
+      "classicBlockId": "p056",
+      "alt": "Ella flees down the palace staircase with one glass slipper left on a step.",
+      "preferredCover": false
+    },
+    {
+      "scene": "06-fitting",
+      "chapterId": "a-visitor",
+      "blockId": "trying-the-shoe",
+      "classicChapterId": "page-09",
+      "classicBlockId": "p063",
+      "alt": "Ella sits trying on a glass slipper as a palace messenger watches.",
+      "preferredCover": false
+    },
+    {
+      "scene": "07-happy-ending",
+      "chapterId": "a-new-beginning",
+      "blockId": "the-garden",
+      "classicChapterId": "page-10",
+      "classicBlockId": "p069",
+      "alt": "Ella and the prince stand side by side in a sunny palace garden.",
+      "preferredCover": false
+    }
+  ],
+  "note": "Modern original retelling and full attributed historical text; actual art review and WIF materialisation separately required."
+}

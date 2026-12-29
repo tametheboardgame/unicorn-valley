@@ -1,0 +1,36 @@
+{
+  "titleId": "cinderella",
+  "status": "partial_quota_hold",
+  "coverScene": "03-ball",
+  "assets": [
+    {
+      "scene": "01-kitchen",
+      "sourceName": "sh2-b02-cinderella-01-kitchen-v01.png",
+      "localSourcePath": "art/sh2-b02-cinderella-01-kitchen-v01.png",
+      "sourceGitBlobSha": "38f595b8d0a510e9cc4b2efa8b01b419927a6b49",
+      "sourceSizeBytes": 3697489,
+      "sha256": "7bb2536b709576cc02ebe508f77e352e8cae5e0e2f20cc23e34e2d945140a338",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual image producer review PASS: exact Ella hair/freckles and grey dress/cream apron, three distinct family members in burgundy rose teal and invitation, four anatomically plausible women beside cottage hearth; no text. Independent root visual review PASS 29 Dec: exact same SHA256 and 1536×1024, clear correct characters, costumes, setting and depicted scene.",
+      "driveFileId": "1zGjS1y2VbafcMT2zxVrI7DAIUabHnLUr",
+      "stagingVerified": true,
+      "driveMD5": "4b4844615517de1c0ca88c0ae3018a64",
+      "driveSHA256": "7bb2536b709576cc02ebe508f77e352e8cae5e0e2f20cc23e34e2d945140a338",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "independentVisualReview": "pass"
+    }
+  ],
+  "remainingScenes": [
+    "02-magic",
+    "03-ball",
+    "04-midnight-road",
+    "05-slipper",
+    "06-fitting",
+    "07-happy-ending"
+  ],
+  "quotaResetEpoch": 1798558169,
+  "generationMode": "Built-in imagegen, no paid alternate",
+  "note": "Producer and root independently visually inspected both exact images; Drive checksum, size, name and parent verified. No WIF manifests emitted while title incomplete. Source Git blobs are unreferenced transport only, not raw PNG files committed to public paths."
+}
