@@ -73,3 +73,9 @@ David approved the [combined preview](https://c49d43af.everhorn.pages.dev/?diagn
 Refreshed the approved four interiors against main #461 (`2b185156`). The shared painter now registers a completed surface once and still refreshes it for time changes. This is the World adaptation from the reviewed engineering probe, without its other branch changes. Scope disposal, room layouts and save isolation remain intact. The #459 Vite rules are retained. #457 also groups the scene lifecycle helper.
 
 On this integration, all four home and lookout browser journeys passed in Chromium with Canvas rendering. The 47 focused painting, lookout and save tests passed along with type checks, architecture, static smoke and the production budget (539.3 KiB gzip to first play). Keep the exact release candidate qualification, physical device check and production decision separate. The Story House catalogue is unchanged from main.
+
+### Sunpetal tablet correction, 29 December
+
+In [#453 CI shard 6](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52614133255/job/162812998215), the failure screenshot and input trace showed the up button covering Sunpetal after watering and turning the tablet. The tap landed at (66, 724) with a correctly resized canvas. The player moved and the expected conversation never appeared. This explains why waiting for the resize alone could still fail.
+
+Sunpetal’s camera now frames the seed shelf and seat together without following each step between them. The edges still pan, vertical follow is unchanged and all furniture, collision, control sizes and interaction points are intact. The test additionally checks clearance from the movement pad before the existing tap. The same visit and reload passed locally on both World branches. Replaying the failing camera height in portrait put the tap at (166, 724) and opened Sunpetal’s dialogue. The original deadlines and all conversation, re-entry and save assertions remain in force.
