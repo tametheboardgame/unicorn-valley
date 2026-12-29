@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B02",
-  "status": "manuscripts_complete_art_generation_resumed",
+  "status": "grouped_preview_integration_and_reader_qualification",
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "baseline": {
@@ -36,13 +36,17 @@
       "rightsCandidate": "Beatrix Potter (d. 1943)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 4,
       "estimatedModernArt": 7,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-potter",
-      "workerHead": "fbbfd7bcc0224b12758653a56902ff52fccffefe"
+      "workerHead": "6f08b0bac64cccf785e1ae1dd4e9dcf316c0855f",
+      "modernPages": 4,
+      "classicPages": 9,
+      "modernArt": 8,
+      "wifRun": 52557554821
     },
     {
       "order": 2,
@@ -54,13 +58,17 @@
       "rightsCandidate": "Beatrix Potter (d. 1943)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 4,
       "estimatedModernArt": 7,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-potter",
-      "workerHead": "fbbfd7bcc0224b12758653a56902ff52fccffefe"
+      "workerHead": "6f08b0bac64cccf785e1ae1dd4e9dcf316c0855f",
+      "modernPages": 5,
+      "classicPages": 9,
+      "modernArt": 8,
+      "wifRun": 52557554821
     },
     {
       "order": 3,
@@ -72,13 +80,17 @@
       "rightsCandidate": "Katharine Pyle (d. 1938)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 6,
       "estimatedModernArt": 6,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-fairytales-a",
-      "workerHead": "c1c0923395a38b55538e08e649d22b9fd25ea90f"
+      "workerHead": "e168ce60b637f21817830f1fbc32c31e2d9e5f30",
+      "modernPages": 7,
+      "classicPages": 10,
+      "modernArt": 7,
+      "wifRun": 52555420668
     },
     {
       "order": 4,
@@ -90,13 +102,17 @@
       "rightsCandidate": "Katharine Pyle (d. 1938)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 6,
       "estimatedModernArt": 6,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-fairytales-a",
-      "workerHead": "c1c0923395a38b55538e08e649d22b9fd25ea90f"
+      "workerHead": "e168ce60b637f21817830f1fbc32c31e2d9e5f30",
+      "modernPages": 7,
+      "classicPages": 14,
+      "modernArt": 7,
+      "wifRun": 52555420668
     },
     {
       "order": 5,
@@ -108,13 +124,17 @@
       "rightsCandidate": "Katharine Pyle (d. 1938)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 6,
       "estimatedModernArt": 6,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-fairytales-b",
-      "workerHead": "781019c5d3d1efe140094b2c0fef46b3f60509fc"
+      "workerHead": "31d35251216eeb73dcd72ef0bca4179638cfaf6f",
+      "modernPages": 7,
+      "classicPages": 11,
+      "modernArt": 7,
+      "wifRun": 52556181267
     },
     {
       "order": 6,
@@ -126,13 +146,17 @@
       "rightsCandidate": "Katharine Pyle (d. 1938)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 6,
       "estimatedModernArt": 6,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-fairytales-b",
-      "workerHead": "781019c5d3d1efe140094b2c0fef46b3f60509fc"
+      "workerHead": "31d35251216eeb73dcd72ef0bca4179638cfaf6f",
+      "modernPages": 7,
+      "classicPages": 8,
+      "modernArt": 7,
+      "wifRun": 52556181267
     },
     {
       "order": 7,
@@ -144,13 +168,17 @@
       "rightsCandidate": "Katharine Pyle (d. 1938)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 5,
       "estimatedModernArt": 5,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-fairytales-b",
-      "workerHead": "781019c5d3d1efe140094b2c0fef46b3f60509fc"
+      "workerHead": "31d35251216eeb73dcd72ef0bca4179638cfaf6f",
+      "modernPages": 6,
+      "classicPages": 5,
+      "modernArt": 6,
+      "wifRun": 52556181267
     },
     {
       "order": 8,
@@ -162,13 +190,17 @@
       "rightsCandidate": "Charles Robinson (1913 illustrated edition, 1920 reprint; d. 1937)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 4,
       "estimatedModernArt": 7,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-wilde",
-      "workerHead": "57eac24aeaebb8941fc005d2ca33b0a362ddc2fb"
+      "workerHead": "7d7a77d769c54ac70077739834c78add56899314",
+      "modernPages": 5,
+      "classicPages": 5,
+      "modernArt": 6,
+      "wifRun": 52556485950
     },
     {
       "order": 9,
@@ -180,13 +212,17 @@
       "rightsCandidate": "Charles Robinson (1913 illustrated edition, 1920 reprint; d. 1937)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 4,
       "estimatedModernArt": 7,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-wilde",
-      "workerHead": "57eac24aeaebb8941fc005d2ca33b0a362ddc2fb"
+      "workerHead": "7d7a77d769c54ac70077739834c78add56899314",
+      "modernPages": 5,
+      "classicPages": 9,
+      "modernArt": 7,
+      "wifRun": 52556485950
     },
     {
       "order": 10,
@@ -198,66 +234,38 @@
       "rightsCandidate": "C.E. Brock (d. 1938)",
       "editionPolicy": {
         "modern": true,
-        "classic": "conditional"
+        "classic": true
       },
       "estimatedModernPages": 13,
       "estimatedModernArt": 26,
-      "stage": "manuscript_historic_art_ready_modern_generation_resumed",
+      "stage": "complete_hidden_title_materialised",
       "workerBranch": "agent/story-house-b02-railway",
-      "workerHead": "0be416cec00f9be8ea94b3d9d2c80d143ccf9cce"
+      "workerHead": "dc07030fcaad7d88a9d6ce2baffc44d14b7474b3",
+      "modernPages": 13,
+      "classicPages": 143,
+      "modernArt": 26,
+      "wifRun": 52558571031
     }
   ],
   "checkpoint": {
-    "date": "2026-12-29T15:37:00Z",
-    "modernStaged": 18,
+    "date": "2026-12-29T16:05:00Z",
+    "modernStaged": 89,
     "modernPlanned": 89,
-    "remainingModern": 71,
+    "remainingModern": 0,
     "historicAssets": 99,
     "sourceTextTitles": 10,
-    "quotaReset": "2026-12-29T15:29:29Z",
-    "note": "All five groups active after allowance reset. Root independently verified 7 new staged PNGs/Drive exact: Tiggy washerwoman anchor plus six Pyle B scenes. Additional image outputs under worker review/staging are not counted yet. All manuscripts/99 historic assets prepared; exact final qualification pending.",
-    "workers": {
-      "agent/story-house-b02-potter": {
-        "head": "fbbfd7bcc0224b12758653a56902ff52fccffefe",
-        "modernPlanned": 16,
-        "modernStaged": 3,
-        "historicAssets": 54,
-        "remaining": 13,
-        "notes": "Complete 1903/1905 validated historical text, all 26 narrative plates plus frontispiece per title; Tiggy's later Gutenberg omission corrected using exact 1905 validated source. New selected Tiggy washerwoman anchor root verified (Drive 1f7AhhZ7e1zpaRxFZVUMqsKhmOION6hZS); worker commit pending."
-      },
-      "agent/story-house-b02-fairytales-a": {
-        "head": "c1c0923395a38b55538e08e649d22b9fd25ea90f",
-        "modernPlanned": 14,
-        "modernStaged": 2,
-        "historicAssets": 4,
-        "remaining": 12,
-        "notes": "Complete Pyle text and historical art; docs-stage manifests and art; actual anchor IDs verified."
-      },
-      "agent/story-house-b02-fairytales-b": {
-        "head": "781019c5d3d1efe140094b2c0fef46b3f60509fc",
-        "modernPlanned": 20,
-        "modernStaged": 9,
-        "historicAssets": 6,
-        "remaining": 11,
-        "notes": "Complete Pyle text, matching six original images, verified anchors; hidden draft public titles."
-      },
-      "agent/story-house-b02-wilde": {
-        "head": "57eac24aeaebb8941fc005d2ca33b0a362ddc2fb",
-        "modernPlanned": 13,
-        "modernStaged": 3,
-        "historicAssets": 14,
-        "remaining": 10,
-        "notes": "Full 1913 Charles Robinson edition reprint 1920; source and variants collated against 1910 PG902; verified actual three anchors."
-      },
-      "agent/story-house-b02-railway": {
-        "head": "0be416cec00f9be8ea94b3d9d2c80d143ccf9cce",
-        "modernPlanned": 26,
-        "modernStaged": 1,
-        "historicAssets": 21,
-        "remaining": 25,
-        "notes": "Complete 1905 Macmillan US source 14 chapters/143 reader pages; separately attributed 1906 UK C.E. Brock historical art; one rejected image deliberately excluded."
-      }
+    "modernPages": 66,
+    "classicPages": 223,
+    "materialisedModern": 89,
+    "verifiedTitleFiles": 487,
+    "publicationOnlyFlip": true,
+    "localCatalogue": {
+      "previousBooks": 27,
+      "books": 37,
+      "editions": 65,
+      "pages": 1313,
+      "priorCatalogueObjectsUnchanged": true
     },
-    "quotaResetElapsed": true
+    "note": "All 89 selected sources independently visually inspected and verified exact Drive metadata; all WIF runs successful; final 487 title files confirmed exact local Git identities excluding ten publication-only toggles for grouped provisional view. All title bundles have validated modern and complete classic texts. Cinderella and Jack exact actual Title/Adventure reader proof 114 pages/61 image placements, no errors, isolated Adventure unchanged. Remaining actual browser tests and immutable hosted grouped qualification ongoing. No production publication."
   }
 }

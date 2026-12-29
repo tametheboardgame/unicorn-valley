@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-railway-children",
+  "title": "The Railway Children",
+  "author": "E. Nesbit",
+  "modernByline": "E. Nesbit, retold by Quill",
+  "description": "When Father suddenly disappears, Bobbie, Peter and Phyllis move to a cottage in the countryside. Together they discover the railway, befriend their neighbours and learn that courage can mean asking for help. A warm illustrated retelling of E. Nesbit’s family adventure, with the complete historical text available separately.",
+  "catalogueBlurb": "Three children, a country railway and the hope of finding Father.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Family"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "series": null,
+  "tags": [
+    "family",
+    "railways",
+    "courage",
+    "friendship",
+    "kindness",
+    "countryside"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "a-new-life",
+        "title": "A New Life",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "discovering-the-railway",
+        "title": "Discovering the Railway",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "a-friendly-wave",
+        "title": "A Friendly Wave",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-mended-engine",
+        "title": "The Mended Engine",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "a-stranger-in-need",
+        "title": "A Stranger in Need",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "danger-in-the-valley",
+        "title": "Danger in the Valley",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "watches-and-a-wish",
+        "title": "Watches and a Wish",
+        "path": "chapters/07.md"
+      },
+      {
+        "id": "the-canal-adventure",
+        "title": "The Canal Adventure",
+        "path": "chapters/08.md"
+      },
+      {
+        "id": "perks-birthday",
+        "title": "A Birthday for Perks",
+        "path": "chapters/09.md"
+      },
+      {
+        "id": "the-secret",
+        "title": "Bobbie’s Secret",
+        "path": "chapters/10.md"
+      },
+      {
+        "id": "the-red-jersey",
+        "title": "The Boy in the Red Jersey",
+        "path": "chapters/11.md"
+      },
+      {
+        "id": "an-unexpected-visitor",
+        "title": "An Unexpected Visitor",
+        "path": "chapters/12.md"
+      },
+      {
+        "id": "home-again",
+        "title": "Home Again",
+        "path": "chapters/13.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-model-engine",
+      "chapterId": "a-new-life",
+      "blockId": "01-model-engine",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The family gathers around the broken model steam engine as Father examines its pieces in their comfortable parlour."
+    },
+    {
+      "scene": "02-three-chimneys",
+      "chapterId": "a-new-life",
+      "blockId": "02-three-chimneys",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Mother lights a candle in the bare kitchen of Three Chimneys as the three children gather among their luggage."
+    },
+    {
+      "scene": "03-first-railway",
+      "chapterId": "discovering-the-railway",
+      "blockId": "03-first-railway",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The three children enjoy their first glimpse of the railway from a safe fenced hillside in the beautiful countryside."
+    },
+    {
+      "scene": "04-coal-apology",
+      "chapterId": "discovering-the-railway",
+      "blockId": "04-coal-apology",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Peter apologises to the station master beside the coal bag, with his sisters listening nearby on the public platform."
+    },
+    {
+      "scene": "05-old-gentleman",
+      "chapterId": "a-friendly-wave",
+      "blockId": "05-old-gentleman",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The children wave from a fenced hillside to a white-haired gentleman in a passenger train window."
+    },
+    {
+      "scene": "06-basket-of-kindness",
+      "chapterId": "a-friendly-wave",
+      "blockId": "06-basket-of-kindness",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The children unpack the old gentleman’s hamper of nourishing food and grapes beside their mother's bed."
+    },
+    {
+      "scene": "07-bobbie-birthday",
+      "chapterId": "the-mended-engine",
+      "blockId": "07-bobbie-birthday",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Bobbie discovers her modest birthday celebration, flowers and a flower-shaped brooch among the handmade gifts."
+    },
+    {
+      "scene": "08-engine-repaired",
+      "chapterId": "the-mended-engine",
+      "blockId": "08-engine-repaired",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A friendly railway driver shows the repaired model steam engine to Bobbie and Peter on the platform as Phyllis watches."
+    },
+    {
+      "scene": "09-russian-stranger",
+      "chapterId": "a-stranger-in-need",
+      "blockId": "09-russian-stranger",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A tired Russian traveller sits in the station waiting room as the children ask staff for help and Mother arrives to translate."
+    },
+    {
+      "scene": "10-warm-welcome",
+      "chapterId": "a-stranger-in-need",
+      "blockId": "10-warm-welcome",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The Russian gentleman warms himself in Father’s old armchair beside the fire as Mother explains his story to Bobbie."
+    },
+    {
+      "scene": "11-landslide",
+      "chapterId": "danger-in-the-valley",
+      "blockId": "11-landslide",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "From a safe public footpath behind a fence, Bobbie waves a red cloth to a railway worker as the frightened children see fallen earth and trees blocking the distant railway."
+    },
+    {
+      "scene": "12-train-stopped",
+      "chapterId": "danger-in-the-valley",
+      "blockId": "12-train-stopped",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Railway workers safely stop the green passenger train well short of the fallen tree, as the children watch from behind a solid fence."
+    },
+    {
+      "scene": "13-watches",
+      "chapterId": "watches-and-a-wish",
+      "blockId": "13-watches",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "At a railway ceremony the old gentleman presents three beautiful pocket watches while the children and railway staff celebrate."
+    },
+    {
+      "scene": "14-find-family",
+      "chapterId": "watches-and-a-wish",
+      "blockId": "14-find-family",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Bobbie talks privately with the kind old gentleman in the station waiting room while a small tea tray sits nearby."
+    },
+    {
+      "scene": "15-canal",
+      "chapterId": "the-canal-adventure",
+      "blockId": "15-canal",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The siblings speak from the canal bank to a barge family, including a mother holding her baby, beside a painted narrow boat."
+    },
+    {
+      "scene": "16-barge-rescue",
+      "chapterId": "the-canal-adventure",
+      "blockId": "16-barge-rescue",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The rescued baby is safe in its mother's arms as barge people and the three children gather on the canal bank in evening light."
+    },
+    {
+      "scene": "17-gifts",
+      "chapterId": "perks-birthday",
+      "blockId": "17-gifts",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The children collect neighbourly parcels, flowers and cake for Perks's birthday in a little village shop."
+    },
+    {
+      "scene": "18-perks-party",
+      "chapterId": "perks-birthday",
+      "blockId": "18-perks-party",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Perks and his family smile with the children around a birthday table after reading the neighbours' kind messages."
+    },
+    {
+      "scene": "19-father-news",
+      "chapterId": "the-secret",
+      "blockId": "19-father-news",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Bobbie sits beside her mother's writing desk with a folded old newspaper on her lap, visibly distressed but gently comforted."
+    },
+    {
+      "scene": "20-letter",
+      "chapterId": "the-secret",
+      "blockId": "20-letter",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Bobbie writes a careful letter to the old gentleman at a small table, with Mother's reassuring hand resting on her shoulder."
+    },
+    {
+      "scene": "21-paper-chase",
+      "chapterId": "the-red-jersey",
+      "blockId": "21-paper-chase",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "From an authorised bridge above a railway cutting, the children follow a school paper chase and notice that a runner in a red jersey is missing."
+    },
+    {
+      "scene": "22-jim-home",
+      "chapterId": "the-red-jersey",
+      "blockId": "22-jim-home",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "With the doctor and grown-up helpers taking care of Jim, the children greet the injured boy in the bright parlour of Three Chimneys."
+    },
+    {
+      "scene": "23-jims-recovery",
+      "chapterId": "an-unexpected-visitor",
+      "blockId": "23-jims-recovery",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Jim rests with his bandaged leg while Bobbie reads and Peter and Phyllis keep him company at Three Chimneys."
+    },
+    {
+      "scene": "24-grandfather",
+      "chapterId": "an-unexpected-visitor",
+      "blockId": "24-grandfather",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The old gentleman stands beside Jim's bed, grateful to Mother and the three children, as Bobbie smiles in surprise."
+    },
+    {
+      "scene": "25-father-arrives",
+      "chapterId": "home-again",
+      "blockId": "25-father-arrives",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "At the village station Father steps from the passenger train and Bobbie runs to greet him on the safe platform."
+    },
+    {
+      "scene": "26-family-reunion",
+      "chapterId": "home-again",
+      "blockId": "26-family-reunion",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Father and Mother embrace outside the sunny cottage of Three Chimneys while Bobbie, Peter and Phyllis gather around in joy."
+    }
+  ]
+}

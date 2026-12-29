@@ -1,0 +1,52 @@
+{
+	"id": "full-classic",
+	"label": "Full Classic",
+	"readingMode": "paged-prose",
+	"chapters": [
+		{
+			"id": "page-01",
+			"title": "The Tale of Squirrel Nutkin",
+			"path": "editions/full-classic/pages/page-01.md"
+		},
+		{
+			"id": "page-02",
+			"title": "The Tale of Squirrel Nutkin (continued)",
+			"path": "editions/full-classic/pages/page-02.md"
+		},
+		{
+			"id": "page-03",
+			"title": "The Tale of Squirrel Nutkin (continued)",
+			"path": "editions/full-classic/pages/page-03.md"
+		},
+		{
+			"id": "page-04",
+			"title": "The Tale of Squirrel Nutkin (continued)",
+			"path": "editions/full-classic/pages/page-04.md"
+		},
+		{
+			"id": "page-05",
+			"title": "The Tale of Squirrel Nutkin (continued)",
+			"path": "editions/full-classic/pages/page-05.md"
+		},
+		{
+			"id": "page-06",
+			"title": "The Tale of Squirrel Nutkin (continued)",
+			"path": "editions/full-classic/pages/page-06.md"
+		},
+		{
+			"id": "page-07",
+			"title": "The Tale of Squirrel Nutkin (continued)",
+			"path": "editions/full-classic/pages/page-07.md"
+		},
+		{
+			"id": "page-08",
+			"title": "The Tale of Squirrel Nutkin (continued)",
+			"path": "editions/full-classic/pages/page-08.md"
+		},
+		{
+			"id": "page-09",
+			"title": "The Tale of Squirrel Nutkin (continued)",
+			"path": "editions/full-classic/pages/page-09.md"
+		}
+	]
+}

@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 2,
+  "id": "the-three-little-pigs",
+  "title": "The Three Little Pigs",
+  "description": "Three little pigs try different ways of building houses, and a wise little pig helps them face a determined wolf.",
+  "catalogueBlurb": "Three houses, one hungry wolf and a clever plan to stay safe.",
+  "cover": {
+    "path": "illustrations/generated/the-three-little-pigs-07-chimney-plan.webp",
+    "alt": "The puzzled wolf walks away from a brick cottage with its sturdy capped chimney while the pigs smile inside."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/pyle-apple-tree-half-title.webp",
+        "alt": "A little pig hides in an apple tree as the wolf looks up; original tale half-title lettering."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical 1918 illustrations by Katharine Pyle",
+        "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+        "notes": "Pyle (d. 1938), UK and US public domain. Both actual illustrations match the original 1918 scan and attributed Gutenberg edition; darker events and symbolic artwork reserved for compatible historical passages."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-three-little-pigs-07-chimney-plan.webp",
+        "alt": "The puzzled wolf walks away from a brick cottage with its sturdy capped chimney while the pigs smile inside."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "All selected original illustrations independently visually reviewed; exact source checksum, staging identity, expected deterministic WebP output and scene placement recorded. Separate historic art has its own provenance; not copied from protected modern adaptation."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "pigs",
+    "woodland",
+    "problem-solving",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Katharine Pyle, Mother’s Nursery Tales (1918)",
+          "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+          "notes": "Preserves Pyle’s straw, leaves (not sticks) and brick houses, turnip and apple tricks, fair and churn, and chimney motif. The two siblings escape harm and stay with the youngest. An empty churn rolls by itself; no child is encouraged to climb inside. Wolf is harmlessly deterred from entering a closed chimney and leaves rather than being boiled; no shared dangerous stunt or explicit violence in Modern."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "All selected original illustrations independently visually reviewed; exact source checksum, staging identity, expected deterministic WebP output and scene placement recorded. Separate historic art has its own provenance; not copied from protected modern adaptation."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Preserves Pyle’s straw, leaves (not sticks) and brick houses, turnip and apple tricks, fair and churn, and chimney motif. The two siblings escape harm and stay with the youngest. An empty churn rolls by itself; no child is encouraged to climb inside. Wolf is harmlessly deterred from entering a closed chimney and leaves rather than being boiled; no shared dangerous stunt or explicit violence in Modern."
+      },
+      "chapters": [
+        {
+          "id": "building-advice",
+          "title": "Three New Homes",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "straw-house",
+          "title": "A Snug Straw House",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "leaf-house",
+          "title": "A House of Leaves",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "brick-house",
+          "title": "Safe Behind Bricks",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "turnips-and-apples",
+          "title": "Turnips and Apples",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "fair-and-churn",
+          "title": "The Fair and the Churn",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "chimney-plan",
+          "title": "A Very Strong House",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "All selected original illustrations independently visually reviewed; exact source checksum, staging identity, expected deterministic WebP output and scene placement recorded. Separate historic art has its own provenance; not copied from protected modern adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "building-advice",
+              "illustrations": [
+                {
+                  "id": "generated-01-building-advice",
+                  "blockId": "building-advice",
+                  "path": "illustrations/generated/the-three-little-pigs-01-building-advice.webp",
+                  "alt": "A mother pig gives three differently dressed piglets advice near a brick wall.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "straw-house",
+              "illustrations": [
+                {
+                  "id": "generated-02-straw-house",
+                  "blockId": "straw-house",
+                  "path": "illustrations/generated/the-three-little-pigs-02-straw-house.webp",
+                  "alt": "The wolf huffs at a straw house while the yellow-waistcoated pig retreats along the path.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "leaf-house",
+              "illustrations": [
+                {
+                  "id": "generated-03-leaf-house",
+                  "blockId": "leaf-house",
+                  "path": "illustrations/generated/the-three-little-pigs-03-leaf-house.webp",
+                  "alt": "The wolf blows autumn leaves loose from the second pig’s leafy house.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "brick-house",
+              "illustrations": [
+                {
+                  "id": "generated-04-brick-house",
+                  "blockId": "brick-house",
+                  "path": "illustrations/generated/the-three-little-pigs-04-brick-house.webp",
+                  "alt": "The three little pigs watch from the small red brick cottage as the wolf huffs uselessly outside.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "turnips-and-apples",
+              "illustrations": [
+                {
+                  "id": "generated-05-turnips-and-apples",
+                  "blockId": "turnips-and-apples",
+                  "path": "illustrations/generated/the-three-little-pigs-05-turnips-and-apples.webp",
+                  "alt": "The red-dungarees pig picks apples in a low tree while the wolf watches from below.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "fair-and-churn",
+              "illustrations": [
+                {
+                  "id": "generated-06-fair-and-churn",
+                  "blockId": "fair-and-churn",
+                  "path": "illustrations/generated/the-three-little-pigs-06-fair-and-churn.webp",
+                  "alt": "An empty wooden butter churn rolls down a grassy hill while the three pigs watch safely from the level path and the startled wolf retreats.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chimney-plan",
+              "illustrations": [
+                {
+                  "id": "generated-07-chimney-plan",
+                  "blockId": "chimney-plan",
+                  "path": "illustrations/generated/the-three-little-pigs-07-chimney-plan.webp",
+                  "alt": "The puzzled wolf walks away from a brick cottage with its sturdy capped chimney while the pigs smile inside.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Modern Everhorn Story House artwork with separately credited historic public-domain companion plates by Katharine Pyle",
+            "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+            "notes": "1 applicable historical illustration replace matching Modern scene; all other pages keep original reviewed Modern artwork. Each historic illustration is separately credited and all picture pages retain exactly one picture."
+          },
+          "chapters": [
+            {
+              "chapterId": "building-advice",
+              "illustrations": [
+                {
+                  "id": "generated-01-building-advice",
+                  "blockId": "building-advice",
+                  "path": "illustrations/generated/the-three-little-pigs-01-building-advice.webp",
+                  "alt": "A mother pig gives three differently dressed piglets advice near a brick wall.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "straw-house",
+              "illustrations": [
+                {
+                  "id": "generated-02-straw-house",
+                  "blockId": "straw-house",
+                  "path": "illustrations/generated/the-three-little-pigs-02-straw-house.webp",
+                  "alt": "The wolf huffs at a straw house while the yellow-waistcoated pig retreats along the path.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "leaf-house",
+              "illustrations": [
+                {
+                  "id": "generated-03-leaf-house",
+                  "blockId": "leaf-house",
+                  "path": "illustrations/generated/the-three-little-pigs-03-leaf-house.webp",
+                  "alt": "The wolf blows autumn leaves loose from the second pig’s leafy house.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "brick-house",
+              "illustrations": [
+                {
+                  "id": "generated-04-brick-house",
+                  "blockId": "brick-house",
+                  "path": "illustrations/generated/the-three-little-pigs-04-brick-house.webp",
+                  "alt": "The three little pigs watch from the small red brick cottage as the wolf huffs uselessly outside.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "turnips-and-apples",
+              "illustrations": [
+                {
+                  "id": "historic-pyle-apple-tree-half-title",
+                  "blockId": "turnips-and-apples",
+                  "path": "illustrations/historic/pyle-apple-tree-half-title.webp",
+                  "alt": "A little pig hides in an apple tree as the wolf looks up; original tale half-title lettering.",
+                  "placement": "full-width",
+                  "width": 406,
+                  "height": 600,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            },
+            {
+              "chapterId": "fair-and-churn",
+              "illustrations": [
+                {
+                  "id": "generated-06-fair-and-churn",
+                  "blockId": "fair-and-churn",
+                  "path": "illustrations/generated/the-three-little-pigs-06-fair-and-churn.webp",
+                  "alt": "An empty wooden butter churn rolls down a grassy hill while the three pigs watch safely from the level path and the startled wolf retreats.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chimney-plan",
+              "illustrations": [
+                {
+                  "id": "generated-07-chimney-plan",
+                  "blockId": "chimney-plan",
+                  "path": "illustrations/generated/the-three-little-pigs-07-chimney-plan.webp",
+                  "alt": "The puzzled wolf walks away from a brick cottage with its sturdy capped chimney while the pigs smile inside.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Katharine Pyle",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales, E.P. Dutton, New York, 1918 (Gutenberg #49001 exact named source transcription)",
+          "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+          "notes": "Unabridged source narrative, 77 stable paragraph/verse blocks. Original author died 1938; UK/US public domain; historical wording and plot preserved, no modern publisher material."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Historical 1918 illustrations by Katharine Pyle",
+          "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+          "notes": "Pyle (d. 1938), UK and US public domain. Both actual illustrations match the original 1918 scan and attributed Gutenberg edition; darker events and symbolic artwork reserved for compatible historical passages."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete-text arrangement of attributed Pyle original"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Unabridged 1918 English source, including historical violence or dated attitudes. Modern is the child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Three Little Pigs",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical 1918 illustrations by Katharine Pyle",
+            "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+            "notes": "Pyle (d. 1938), UK and US public domain. Both actual illustrations match the original 1918 scan and attributed Gutenberg edition; darker events and symbolic artwork reserved for compatible historical passages."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "historic-pyle-apple-tree-half-title",
+                  "blockId": "source-051",
+                  "path": "illustrations/historic/pyle-apple-tree-half-title.webp",
+                  "alt": "A little pig hides in an apple tree as the wolf looks up; original tale half-title lettering.",
+                  "placement": "full-width",
+                  "width": 406,
+                  "height": 600,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "historic-pyle-wolf-in-pot",
+                  "blockId": "source-076",
+                  "path": "illustrations/historic/pyle-wolf-in-pot.webp",
+                  "alt": "A wolf splashes in a pot with its lid beside it; the historical tale’s darker ending.",
+                  "placement": "full-width",
+                  "width": 375,
+                  "height": 288,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

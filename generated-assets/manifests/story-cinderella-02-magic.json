@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1I-Xs57onehZUzr22HY4Sb6yTAytQHwwV"
+  },
+  "expectedSourceName": "sh2-b02-cinderella-02-magic-v01.png",
+  "destination": "public/stories/cinderella/illustrations/generated/cinderella-02-magic.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

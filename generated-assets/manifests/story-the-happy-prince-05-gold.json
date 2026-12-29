@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1REdPwhDWYacLyz4VfJCh3LNrtSoWsuz6"
+  },
+  "expectedSourceName": "sh2-b02-happy-prince-05-gold-v01.png",
+  "destination": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-05-gold.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

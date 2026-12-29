@@ -1,0 +1,2 @@
+<!-- block:c14-p098 -->
+He goes in and the door is shut. I think we will not open the door or follow him. I think that just now we are not wanted there. I think it will be best for us to go quickly and quietly away. At the end of the field, among the thin gold spikes of grass and the harebells and Gipsy roses and St. John's Wort, we may just take one last look, over our shoulders, at the white house where neither we nor any one else is wanted now.

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-selfish-giant",
+  "title": "The Selfish Giant",
+  "author": "Oscar Wilde",
+  "modernByline": "Oscar Wilde, retold by Quill",
+  "description": "A lonely giant learns why a garden is most beautiful when it is shared.",
+  "catalogueBlurb": "A giant’s frozen garden blooms again when he opens his heart.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": ["classic-retelling", "kindness", "sharing", "gardens", "fairy-tale", "illustrated"],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "the-locked-garden",
+        "title": "The Locked Garden",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "a-winter-that-stayed",
+        "title": "A Winter That Stayed",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-tiniest-child",
+        "title": "The Tiniest Child",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "everybodys-garden",
+        "title": "Everybody's Garden",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "a-garden-of-white-blossoms",
+        "title": "A Garden of White Blossoms",
+        "path": "chapters/05.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-orchard",
+      "chapterId": "the-locked-garden",
+      "blockId": "orchard",
+      "classicChapterId": "page-01",
+      "classicBlockId": "original-p002",
+      "alt": "Children play underneath pink peach blossom in the Giant’s garden."
+    },
+    {
+      "scene": "02-return",
+      "chapterId": "the-locked-garden",
+      "blockId": "the-giant-returns",
+      "classicChapterId": "page-01",
+      "classicBlockId": "original-p003",
+      "alt": "The grumpy Giant returns to his gate and sees the children still playing among the peach trees."
+    },
+    {
+      "scene": "03-winter",
+      "chapterId": "a-winter-that-stayed",
+      "blockId": "the-empty-garden",
+      "classicChapterId": "page-02",
+      "classicBlockId": "original-p010",
+      "alt": "The lonely Giant looks through a castle window over the snow-covered orchard."
+    },
+    {
+      "scene": "04-spring",
+      "chapterId": "the-tiniest-child",
+      "blockId": "spring-and-the-boy",
+      "classicChapterId": "page-04",
+      "classicBlockId": "original-p017",
+      "alt": "The Giant gently lifts a little boy into a blossoming peach tree as spring returns."
+    },
+    {
+      "scene": "05-shared",
+      "chapterId": "everybodys-garden",
+      "blockId": "the-gates-open",
+      "classicChapterId": "page-04",
+      "classicBlockId": "original-p023",
+      "alt": "The children play happily while the kind Giant watches in his open garden."
+    },
+    {
+      "scene": "06-white-blossoms",
+      "chapterId": "a-garden-of-white-blossoms",
+      "blockId": "winter-return",
+      "classicChapterId": "page-05",
+      "classicBlockId": "original-p025",
+      "alt": "The old Giant kneels beside the little boy under a magical white-blossomed tree."
+    }
+  ]
+}

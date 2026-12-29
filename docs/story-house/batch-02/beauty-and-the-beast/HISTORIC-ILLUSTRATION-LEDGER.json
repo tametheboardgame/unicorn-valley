@@ -1,0 +1,40 @@
+[
+  {
+    "book": "beauty-and-the-beast",
+    "path": "illustrations/historic/pyle-garden-plate.webp",
+    "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_031fp.jpg",
+    "artist": "Katharine Pyle",
+    "publication": 1918,
+    "sourceSha256": "55cbc15b98f53dc86d1c9765ecc87e70dcb4eefb486f73d4dabd0d8db4d21795",
+    "webpSha256": "ce5f31e85cc66afa1d45a630dac288f09999c3852bbe104fd58c722de6b9e925",
+    "width": 430,
+    "height": 607,
+    "alt": "Beauty sits on a stone bench as the large Beast leans towards her in the garden.",
+    "classicChapterId": "page-06",
+    "classicBlockId": "source-042",
+    "modernChapterId": "garden-friend",
+    "modernBlockId": "garden-friend",
+    "coverCandidate": true,
+    "placement": "full-width",
+    "caption": "Illustration by Katharine Pyle, 1918."
+  },
+  {
+    "book": "beauty-and-the-beast",
+    "path": "illustrations/historic/pyle-transformed-couple.webp",
+    "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_046.jpg",
+    "artist": "Katharine Pyle",
+    "publication": 1918,
+    "sourceSha256": "680dd8d54a6281060914aa1d30d02996b5520938980fef8a10ccab66578bf583",
+    "webpSha256": "75045493057e8ed3c1a684d9ee69973f21e4dcffab1ce2d68adc3faec54601a8",
+    "width": 259,
+    "height": 226,
+    "alt": "The transformed prince and Beauty face each other.",
+    "classicChapterId": "page-10",
+    "classicBlockId": "source-063",
+    "modernChapterId": "spell-unbroken",
+    "modernBlockId": "spell-unbroken",
+    "coverCandidate": false,
+    "placement": "full-width",
+    "caption": "Illustration by Katharine Pyle, 1918."
+  }
+]

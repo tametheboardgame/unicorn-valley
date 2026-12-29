@@ -1,0 +1,1755 @@
+{
+  "schemaVersion": 2,
+  "id": "the-railway-children",
+  "title": "The Railway Children",
+  "description": "When Father suddenly disappears, Bobbie, Peter and Phyllis move to a cottage in the countryside. Together they discover the railway, befriend their neighbours and learn that courage can mean asking for help. A warm illustrated retelling of E. Nesbit’s family adventure, with the complete historical text available separately.",
+  "catalogueBlurb": "Three children, a country railway and the hope of finding Father.",
+  "cover": {
+    "path": "illustrations/generated/the-railway-children-26-family-reunion.webp",
+    "alt": "Father and Mother embrace outside the sunny cottage of Three Chimneys while Bobbie, Peter and Phyllis gather around in joy."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/brock-title.webp",
+        "alt": "Original illustrated title page with the three railway children waving from a fence and a printed C.E. Brock credit."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "C. E. Brock (1870–1938), historical original artwork from 1906 Wells Gardner, Darton, London, UK edition",
+        "sourceUrl": "https://webapp1.dlib.indiana.edu/vwwp/view?docId=VAB7139",
+        "notes": "Source UK 1906 edition is distinct from validated 1905 US text. Actual plates from credited mirror; title page independently matched. All nineteen plates plus frontispiece mapped via original captions, not mirror page positions."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-railway-children-26-family-reunion.webp",
+        "alt": "Father and Mother embrace outside the sunny cottage of Three Chimneys while Bobbie, Peter and Phyllis gather around in joy."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New original artwork for Everhorn Story House",
+        "notes": "All 26 actual selected original artworks independently reviewed by producer and parent; exact Drive source names, checksums and WIF transform qualification in batch-02 art ledger. No film, TV or modern publisher designs."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "family",
+    "railways",
+    "courage",
+    "friendship",
+    "kindness",
+    "countryside"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Family"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "E. Nesbit, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New modern Story House retelling of E. Nesbit’s original historical novel",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/1874",
+          "notes": "Original retelling, family mystery and all main chapter arcs retained in 13 chapters. Railway, barge and tunnel emergencies explicitly adapted so adults/professional staff act, children raise alarm from safety. No later adaptation text or designs."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New original artwork for Everhorn Story House",
+          "notes": "All 26 actual selected original artworks independently reviewed by producer and parent; exact Drive source names, checksums and WIF transform qualification in batch-02 art ledger. No film, TV or modern publisher designs."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1905,
+        "curatorNotes": "Modern child-first wording. Read-aloud / independent readers; historic rail behaviour differs from modern safety conventions."
+      },
+      "chapters": [
+        {
+          "id": "a-new-life",
+          "title": "A New Life",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "discovering-the-railway",
+          "title": "Discovering the Railway",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "a-friendly-wave",
+          "title": "A Friendly Wave",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-mended-engine",
+          "title": "The Mended Engine",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "a-stranger-in-need",
+          "title": "A Stranger in Need",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "danger-in-the-valley",
+          "title": "Danger in the Valley",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "watches-and-a-wish",
+          "title": "Watches and a Wish",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "the-canal-adventure",
+          "title": "The Canal Adventure",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "perks-birthday",
+          "title": "A Birthday for Perks",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "the-secret",
+          "title": "Bobbie’s Secret",
+          "path": "chapters/10.md"
+        },
+        {
+          "id": "the-red-jersey",
+          "title": "The Boy in the Red Jersey",
+          "path": "chapters/11.md"
+        },
+        {
+          "id": "an-unexpected-visitor",
+          "title": "An Unexpected Visitor",
+          "path": "chapters/12.md"
+        },
+        {
+          "id": "home-again",
+          "title": "Home Again",
+          "path": "chapters/13.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "C. E. Brock (1870–1938), historical original artwork from 1906 Wells Gardner, Darton, London, UK edition",
+            "sourceUrl": "https://webapp1.dlib.indiana.edu/vwwp/view?docId=VAB7139",
+            "notes": "Source UK 1906 edition is distinct from validated 1905 US text. Actual plates from credited mirror; title page independently matched. All nineteen plates plus frontispiece mapped via original captions, not mirror page positions."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-new-life",
+              "illustrations": [
+                {
+                  "id": "brock-003-retelling",
+                  "blockId": "01-model-engine",
+                  "path": "illustrations/historic/brock-003.webp",
+                  "alt": "Peter recoils when the toy engine goes off with a bang.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "discovering-the-railway",
+              "illustrations": [
+                {
+                  "id": "brock-055-retelling",
+                  "blockId": "04-coal-apology",
+                  "path": "illustrations/historic/brock-055.webp",
+                  "alt": "The station master listens to Peter’s nervous confession.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-stranger-in-need",
+              "illustrations": [
+                {
+                  "id": "brock-104-retelling",
+                  "blockId": "09-russian-stranger",
+                  "path": "illustrations/historic/brock-104.webp",
+                  "alt": "The children and bewildered railway passengers meet the unfamiliar Russian traveller.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "danger-in-the-valley",
+              "illustrations": [
+                {
+                  "id": "brock-119-retelling",
+                  "blockId": "11-landslide",
+                  "path": "illustrations/historic/brock-119.webp",
+                  "alt": "Mother corrects proofs in the sunny garden near the Russian guest.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "watches-and-a-wish",
+              "illustrations": [
+                {
+                  "id": "brock-155-retelling",
+                  "blockId": "14-find-family",
+                  "path": "illustrations/historic/brock-155.webp",
+                  "alt": "Phyllis proudly offers the old gentleman afternoon tea.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "perks-birthday",
+              "illustrations": [
+                {
+                  "id": "brock-195-retelling",
+                  "blockId": "18-perks-party",
+                  "path": "illustrations/historic/brock-195.webp",
+                  "alt": "Perks speaks angrily to his wife about what he believes is charity.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-secret",
+              "illustrations": [
+                {
+                  "id": "brock-227-retelling",
+                  "blockId": "19-father-news",
+                  "path": "illustrations/historic/brock-227.webp",
+                  "alt": "Bobbie cuddles close to Mother as she learns the truth about Father.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "an-unexpected-visitor",
+              "illustrations": [
+                {
+                  "id": "brock-285-retelling",
+                  "blockId": "23-jims-recovery",
+                  "path": "illustrations/historic/brock-285.webp",
+                  "alt": "The children discover their own old gentleman in Father’s leather-covered armchair.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-again",
+              "illustrations": [
+                {
+                  "id": "brock-307-retelling",
+                  "blockId": "25-father-arrives",
+                  "path": "illustrations/historic/brock-307.webp",
+                  "alt": "Bobbie clings to Father after he steps off the train.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "All 26 actual selected original artworks independently reviewed by producer and parent; exact Drive source names, checksums and WIF transform qualification in batch-02 art ledger. No film, TV or modern publisher designs."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-new-life",
+              "illustrations": [
+                {
+                  "id": "generated-01-model-engine",
+                  "blockId": "01-model-engine",
+                  "path": "illustrations/generated/the-railway-children-01-model-engine.webp",
+                  "alt": "The family gathers around the broken model steam engine as Father examines its pieces in their comfortable parlour.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-three-chimneys",
+                  "blockId": "02-three-chimneys",
+                  "path": "illustrations/generated/the-railway-children-02-three-chimneys.webp",
+                  "alt": "Mother lights a candle in the bare kitchen of Three Chimneys as the three children gather among their luggage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "discovering-the-railway",
+              "illustrations": [
+                {
+                  "id": "generated-03-first-railway",
+                  "blockId": "03-first-railway",
+                  "path": "illustrations/generated/the-railway-children-03-first-railway.webp",
+                  "alt": "The three children enjoy their first glimpse of the railway from a safe fenced hillside in the beautiful countryside.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-coal-apology",
+                  "blockId": "04-coal-apology",
+                  "path": "illustrations/generated/the-railway-children-04-coal-apology.webp",
+                  "alt": "Peter apologises to the station master beside the coal bag, with his sisters listening nearby on the public platform.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-friendly-wave",
+              "illustrations": [
+                {
+                  "id": "generated-05-old-gentleman",
+                  "blockId": "05-old-gentleman",
+                  "path": "illustrations/generated/the-railway-children-05-old-gentleman.webp",
+                  "alt": "The children wave from a fenced hillside to a white-haired gentleman in a passenger train window.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-basket-of-kindness",
+                  "blockId": "06-basket-of-kindness",
+                  "path": "illustrations/generated/the-railway-children-06-basket-of-kindness.webp",
+                  "alt": "The children unpack the old gentleman’s hamper of nourishing food and grapes beside their mother's bed.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-mended-engine",
+              "illustrations": [
+                {
+                  "id": "generated-07-bobbie-birthday",
+                  "blockId": "07-bobbie-birthday",
+                  "path": "illustrations/generated/the-railway-children-07-bobbie-birthday.webp",
+                  "alt": "Bobbie discovers her modest birthday celebration, flowers and a flower-shaped brooch among the handmade gifts.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-engine-repaired",
+                  "blockId": "08-engine-repaired",
+                  "path": "illustrations/generated/the-railway-children-08-engine-repaired.webp",
+                  "alt": "A friendly railway driver shows the repaired model steam engine to Bobbie and Peter on the platform as Phyllis watches.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-stranger-in-need",
+              "illustrations": [
+                {
+                  "id": "generated-09-russian-stranger",
+                  "blockId": "09-russian-stranger",
+                  "path": "illustrations/generated/the-railway-children-09-russian-stranger.webp",
+                  "alt": "A tired Russian traveller sits in the station waiting room as the children ask staff for help and Mother arrives to translate.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-warm-welcome",
+                  "blockId": "10-warm-welcome",
+                  "path": "illustrations/generated/the-railway-children-10-warm-welcome.webp",
+                  "alt": "The Russian gentleman warms himself in Father’s old armchair beside the fire as Mother explains his story to Bobbie.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "danger-in-the-valley",
+              "illustrations": [
+                {
+                  "id": "generated-11-landslide",
+                  "blockId": "11-landslide",
+                  "path": "illustrations/generated/the-railway-children-11-landslide.webp",
+                  "alt": "From a safe public footpath behind a fence, Bobbie waves a red cloth to a railway worker as the frightened children see fallen earth and trees blocking the distant railway.",
+                  "placement": "full-width",
+                  "width": 1600,
+                  "height": 900,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-12-train-stopped",
+                  "blockId": "12-train-stopped",
+                  "path": "illustrations/generated/the-railway-children-12-train-stopped.webp",
+                  "alt": "Railway workers safely stop the green passenger train well short of the fallen tree, as the children watch from behind a solid fence.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "watches-and-a-wish",
+              "illustrations": [
+                {
+                  "id": "generated-13-watches",
+                  "blockId": "13-watches",
+                  "path": "illustrations/generated/the-railway-children-13-watches.webp",
+                  "alt": "At a railway ceremony the old gentleman presents three beautiful pocket watches while the children and railway staff celebrate.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-14-find-family",
+                  "blockId": "14-find-family",
+                  "path": "illustrations/generated/the-railway-children-14-find-family.webp",
+                  "alt": "Bobbie talks privately with the kind old gentleman in the station waiting room while a small tea tray sits nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-canal-adventure",
+              "illustrations": [
+                {
+                  "id": "generated-15-canal",
+                  "blockId": "15-canal",
+                  "path": "illustrations/generated/the-railway-children-15-canal.webp",
+                  "alt": "The siblings speak from the canal bank to a barge family, including a mother holding her baby, beside a painted narrow boat.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-16-barge-rescue",
+                  "blockId": "16-barge-rescue",
+                  "path": "illustrations/generated/the-railway-children-16-barge-rescue.webp",
+                  "alt": "The rescued baby is safe in its mother's arms as barge people and the three children gather on the canal bank in evening light.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "perks-birthday",
+              "illustrations": [
+                {
+                  "id": "generated-17-gifts",
+                  "blockId": "17-gifts",
+                  "path": "illustrations/generated/the-railway-children-17-gifts.webp",
+                  "alt": "The children collect neighbourly parcels, flowers and cake for Perks's birthday in a little village shop.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-18-perks-party",
+                  "blockId": "18-perks-party",
+                  "path": "illustrations/generated/the-railway-children-18-perks-party.webp",
+                  "alt": "Perks and his family smile with the children around a birthday table after reading the neighbours' kind messages.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-secret",
+              "illustrations": [
+                {
+                  "id": "generated-19-father-news",
+                  "blockId": "19-father-news",
+                  "path": "illustrations/generated/the-railway-children-19-father-news.webp",
+                  "alt": "Bobbie sits beside her mother's writing desk with a folded old newspaper on her lap, visibly distressed but gently comforted.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-20-letter",
+                  "blockId": "20-letter",
+                  "path": "illustrations/generated/the-railway-children-20-letter.webp",
+                  "alt": "Bobbie writes a careful letter to the old gentleman at a small table, with Mother's reassuring hand resting on her shoulder.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-red-jersey",
+              "illustrations": [
+                {
+                  "id": "generated-21-paper-chase",
+                  "blockId": "21-paper-chase",
+                  "path": "illustrations/generated/the-railway-children-21-paper-chase.webp",
+                  "alt": "From an authorised bridge above a railway cutting, the children follow a school paper chase and notice that a runner in a red jersey is missing.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-22-jim-home",
+                  "blockId": "22-jim-home",
+                  "path": "illustrations/generated/the-railway-children-22-jim-home.webp",
+                  "alt": "With the doctor and grown-up helpers taking care of Jim, the children greet the injured boy in the bright parlour of Three Chimneys.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "an-unexpected-visitor",
+              "illustrations": [
+                {
+                  "id": "generated-23-jims-recovery",
+                  "blockId": "23-jims-recovery",
+                  "path": "illustrations/generated/the-railway-children-23-jims-recovery.webp",
+                  "alt": "Jim rests with his bandaged leg while Bobbie reads and Peter and Phyllis keep him company at Three Chimneys.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-24-grandfather",
+                  "blockId": "24-grandfather",
+                  "path": "illustrations/generated/the-railway-children-24-grandfather.webp",
+                  "alt": "The old gentleman stands beside Jim's bed, grateful to Mother and the three children, as Bobbie smiles in surprise.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-again",
+              "illustrations": [
+                {
+                  "id": "generated-25-father-arrives",
+                  "blockId": "25-father-arrives",
+                  "path": "illustrations/generated/the-railway-children-25-father-arrives.webp",
+                  "alt": "At the village station Father steps from the passenger train and Bobbie runs to greet him on the safe platform.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-26-family-reunion",
+                  "blockId": "26-family-reunion",
+                  "path": "illustrations/generated/the-railway-children-26-family-reunion.webp",
+                  "alt": "Father and Mother embrace outside the sunny cottage of Three Chimneys while Bobbie, Peter and Phyllis gather around in joy.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "modern"
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "E. Nesbit",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "E. Nesbit, The Railway Children, 1905 Macmillan New York edition transcribed and validated on Wikisource",
+          "sourceUrl": "https://en.wikisource.org/wiki/The_Railway_Children",
+          "notes": "Complete validated transcription, all 14 historical chapters, 2,134 blocks, 59,450 whitespace-separated words; 143 paged-prose pages. Actual title and copyright leaves of the 334-leaf source scan read 1905, despite Commons metadata 1906. Complete source narrative preserved, including period diction. PG1874 compared but not selected because it omits some historical passages."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "C. E. Brock original 1906 Wells Gardner, Darton UK edition illustrations",
+          "sourceUrl": "https://webapp1.dlib.indiana.edu/vwwp/view?docId=VAB7139",
+          "notes": "Distinct illustrated UK edition; all 19 interior plates and frontispiece sourced from accessible mirror of attributed Indiana transcription; actual illustrated title page independently sourced and read. Caption-matched to validated American text, explicitly credited as artwork from a different historical edition."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete-text reading arrangement of 1905 Macmillan; restored 1906 UK illustrations independently mapped"
+        },
+        "originalPublicationYear": 1905,
+        "curatorNotes": "Historical text unchanged, including potentially unsafe rail/fire actions, era-specific prejudice and attitudes. Read alongside a trusted adult if helpful. Modern retelling clearly differs for railway safety."
+      },
+      "chapters": [
+        {
+          "id": "chapter-01-page-01",
+          "title": "1. The Beginning of Things",
+          "path": "editions/full-classic/pages/chapter-01-page-01.md"
+        },
+        {
+          "id": "chapter-01-page-02",
+          "title": "1. The Beginning of Things (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-02.md"
+        },
+        {
+          "id": "chapter-01-page-03",
+          "title": "1. The Beginning of Things (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-03.md"
+        },
+        {
+          "id": "chapter-01-page-04",
+          "title": "1. The Beginning of Things (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-04.md"
+        },
+        {
+          "id": "chapter-01-page-05",
+          "title": "1. The Beginning of Things (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-05.md"
+        },
+        {
+          "id": "chapter-01-page-06",
+          "title": "1. The Beginning of Things (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-06.md"
+        },
+        {
+          "id": "chapter-01-page-07",
+          "title": "1. The Beginning of Things (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-07.md"
+        },
+        {
+          "id": "chapter-01-page-08",
+          "title": "1. The Beginning of Things (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-08.md"
+        },
+        {
+          "id": "chapter-01-page-09",
+          "title": "1. The Beginning of Things (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-09.md"
+        },
+        {
+          "id": "chapter-01-page-10",
+          "title": "1. The Beginning of Things (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-10.md"
+        },
+        {
+          "id": "chapter-02-page-01",
+          "title": "2. Peter’s Coal Mine",
+          "path": "editions/full-classic/pages/chapter-02-page-01.md"
+        },
+        {
+          "id": "chapter-02-page-02",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-02.md"
+        },
+        {
+          "id": "chapter-02-page-03",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-03.md"
+        },
+        {
+          "id": "chapter-02-page-04",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-04.md"
+        },
+        {
+          "id": "chapter-02-page-05",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-05.md"
+        },
+        {
+          "id": "chapter-02-page-06",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-06.md"
+        },
+        {
+          "id": "chapter-02-page-07",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-07.md"
+        },
+        {
+          "id": "chapter-02-page-08",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-08.md"
+        },
+        {
+          "id": "chapter-02-page-09",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-09.md"
+        },
+        {
+          "id": "chapter-02-page-10",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-10.md"
+        },
+        {
+          "id": "chapter-02-page-11",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-11.md"
+        },
+        {
+          "id": "chapter-02-page-12",
+          "title": "2. Peter’s Coal Mine (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-12.md"
+        },
+        {
+          "id": "chapter-03-page-01",
+          "title": "3. The Old Gentleman",
+          "path": "editions/full-classic/pages/chapter-03-page-01.md"
+        },
+        {
+          "id": "chapter-03-page-02",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-02.md"
+        },
+        {
+          "id": "chapter-03-page-03",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-03.md"
+        },
+        {
+          "id": "chapter-03-page-04",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-04.md"
+        },
+        {
+          "id": "chapter-03-page-05",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-05.md"
+        },
+        {
+          "id": "chapter-03-page-06",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-06.md"
+        },
+        {
+          "id": "chapter-03-page-07",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-07.md"
+        },
+        {
+          "id": "chapter-03-page-08",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-08.md"
+        },
+        {
+          "id": "chapter-03-page-09",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-09.md"
+        },
+        {
+          "id": "chapter-03-page-10",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-10.md"
+        },
+        {
+          "id": "chapter-03-page-11",
+          "title": "3. The Old Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-11.md"
+        },
+        {
+          "id": "chapter-04-page-01",
+          "title": "4. The Engine Burglar",
+          "path": "editions/full-classic/pages/chapter-04-page-01.md"
+        },
+        {
+          "id": "chapter-04-page-02",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-02.md"
+        },
+        {
+          "id": "chapter-04-page-03",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-03.md"
+        },
+        {
+          "id": "chapter-04-page-04",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-04.md"
+        },
+        {
+          "id": "chapter-04-page-05",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-05.md"
+        },
+        {
+          "id": "chapter-04-page-06",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-06.md"
+        },
+        {
+          "id": "chapter-04-page-07",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-07.md"
+        },
+        {
+          "id": "chapter-04-page-08",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-08.md"
+        },
+        {
+          "id": "chapter-04-page-09",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-09.md"
+        },
+        {
+          "id": "chapter-04-page-10",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-10.md"
+        },
+        {
+          "id": "chapter-04-page-11",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-11.md"
+        },
+        {
+          "id": "chapter-04-page-12",
+          "title": "4. The Engine Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-12.md"
+        },
+        {
+          "id": "chapter-05-page-01",
+          "title": "5. Prisoners and Captives",
+          "path": "editions/full-classic/pages/chapter-05-page-01.md"
+        },
+        {
+          "id": "chapter-05-page-02",
+          "title": "5. Prisoners and Captives (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-02.md"
+        },
+        {
+          "id": "chapter-05-page-03",
+          "title": "5. Prisoners and Captives (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-03.md"
+        },
+        {
+          "id": "chapter-05-page-04",
+          "title": "5. Prisoners and Captives (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-04.md"
+        },
+        {
+          "id": "chapter-05-page-05",
+          "title": "5. Prisoners and Captives (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-05.md"
+        },
+        {
+          "id": "chapter-05-page-06",
+          "title": "5. Prisoners and Captives (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-06.md"
+        },
+        {
+          "id": "chapter-05-page-07",
+          "title": "5. Prisoners and Captives (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-07.md"
+        },
+        {
+          "id": "chapter-05-page-08",
+          "title": "5. Prisoners and Captives (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-08.md"
+        },
+        {
+          "id": "chapter-05-page-09",
+          "title": "5. Prisoners and Captives (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-09.md"
+        },
+        {
+          "id": "chapter-06-page-01",
+          "title": "6. Saviours of the Train",
+          "path": "editions/full-classic/pages/chapter-06-page-01.md"
+        },
+        {
+          "id": "chapter-06-page-02",
+          "title": "6. Saviours of the Train (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-02.md"
+        },
+        {
+          "id": "chapter-06-page-03",
+          "title": "6. Saviours of the Train (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-03.md"
+        },
+        {
+          "id": "chapter-06-page-04",
+          "title": "6. Saviours of the Train (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-04.md"
+        },
+        {
+          "id": "chapter-06-page-05",
+          "title": "6. Saviours of the Train (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-05.md"
+        },
+        {
+          "id": "chapter-06-page-06",
+          "title": "6. Saviours of the Train (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-06.md"
+        },
+        {
+          "id": "chapter-06-page-07",
+          "title": "6. Saviours of the Train (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-07.md"
+        },
+        {
+          "id": "chapter-06-page-08",
+          "title": "6. Saviours of the Train (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-08.md"
+        },
+        {
+          "id": "chapter-06-page-09",
+          "title": "6. Saviours of the Train (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-09.md"
+        },
+        {
+          "id": "chapter-07-page-01",
+          "title": "7. For Valour",
+          "path": "editions/full-classic/pages/chapter-07-page-01.md"
+        },
+        {
+          "id": "chapter-07-page-02",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-02.md"
+        },
+        {
+          "id": "chapter-07-page-03",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-03.md"
+        },
+        {
+          "id": "chapter-07-page-04",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-04.md"
+        },
+        {
+          "id": "chapter-07-page-05",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-05.md"
+        },
+        {
+          "id": "chapter-07-page-06",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-06.md"
+        },
+        {
+          "id": "chapter-07-page-07",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-07.md"
+        },
+        {
+          "id": "chapter-07-page-08",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-08.md"
+        },
+        {
+          "id": "chapter-07-page-09",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-09.md"
+        },
+        {
+          "id": "chapter-07-page-10",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-10.md"
+        },
+        {
+          "id": "chapter-07-page-11",
+          "title": "7. For Valour (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-11.md"
+        },
+        {
+          "id": "chapter-08-page-01",
+          "title": "8. The Amateur Firemen",
+          "path": "editions/full-classic/pages/chapter-08-page-01.md"
+        },
+        {
+          "id": "chapter-08-page-02",
+          "title": "8. The Amateur Firemen (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-02.md"
+        },
+        {
+          "id": "chapter-08-page-03",
+          "title": "8. The Amateur Firemen (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-03.md"
+        },
+        {
+          "id": "chapter-08-page-04",
+          "title": "8. The Amateur Firemen (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-04.md"
+        },
+        {
+          "id": "chapter-08-page-05",
+          "title": "8. The Amateur Firemen (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-05.md"
+        },
+        {
+          "id": "chapter-08-page-06",
+          "title": "8. The Amateur Firemen (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-06.md"
+        },
+        {
+          "id": "chapter-08-page-07",
+          "title": "8. The Amateur Firemen (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-07.md"
+        },
+        {
+          "id": "chapter-08-page-08",
+          "title": "8. The Amateur Firemen (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-08.md"
+        },
+        {
+          "id": "chapter-08-page-09",
+          "title": "8. The Amateur Firemen (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-09.md"
+        },
+        {
+          "id": "chapter-09-page-01",
+          "title": "9. The Pride of Perks",
+          "path": "editions/full-classic/pages/chapter-09-page-01.md"
+        },
+        {
+          "id": "chapter-09-page-02",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-02.md"
+        },
+        {
+          "id": "chapter-09-page-03",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-03.md"
+        },
+        {
+          "id": "chapter-09-page-04",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-04.md"
+        },
+        {
+          "id": "chapter-09-page-05",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-05.md"
+        },
+        {
+          "id": "chapter-09-page-06",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-06.md"
+        },
+        {
+          "id": "chapter-09-page-07",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-07.md"
+        },
+        {
+          "id": "chapter-09-page-08",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-08.md"
+        },
+        {
+          "id": "chapter-09-page-09",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-09.md"
+        },
+        {
+          "id": "chapter-09-page-10",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-10.md"
+        },
+        {
+          "id": "chapter-09-page-11",
+          "title": "9. The Pride of Perks (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-11.md"
+        },
+        {
+          "id": "chapter-10-page-01",
+          "title": "10. The Terrible Secret",
+          "path": "editions/full-classic/pages/chapter-10-page-01.md"
+        },
+        {
+          "id": "chapter-10-page-02",
+          "title": "10. The Terrible Secret (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-02.md"
+        },
+        {
+          "id": "chapter-10-page-03",
+          "title": "10. The Terrible Secret (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-03.md"
+        },
+        {
+          "id": "chapter-10-page-04",
+          "title": "10. The Terrible Secret (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-04.md"
+        },
+        {
+          "id": "chapter-10-page-05",
+          "title": "10. The Terrible Secret (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-05.md"
+        },
+        {
+          "id": "chapter-10-page-06",
+          "title": "10. The Terrible Secret (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-06.md"
+        },
+        {
+          "id": "chapter-10-page-07",
+          "title": "10. The Terrible Secret (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-07.md"
+        },
+        {
+          "id": "chapter-10-page-08",
+          "title": "10. The Terrible Secret (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-08.md"
+        },
+        {
+          "id": "chapter-10-page-09",
+          "title": "10. The Terrible Secret (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-09.md"
+        },
+        {
+          "id": "chapter-11-page-01",
+          "title": "11. The Hound in the Red Jersey",
+          "path": "editions/full-classic/pages/chapter-11-page-01.md"
+        },
+        {
+          "id": "chapter-11-page-02",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-02.md"
+        },
+        {
+          "id": "chapter-11-page-03",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-03.md"
+        },
+        {
+          "id": "chapter-11-page-04",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-04.md"
+        },
+        {
+          "id": "chapter-11-page-05",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-05.md"
+        },
+        {
+          "id": "chapter-11-page-06",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-06.md"
+        },
+        {
+          "id": "chapter-11-page-07",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-07.md"
+        },
+        {
+          "id": "chapter-11-page-08",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-08.md"
+        },
+        {
+          "id": "chapter-11-page-09",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-09.md"
+        },
+        {
+          "id": "chapter-11-page-10",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-10.md"
+        },
+        {
+          "id": "chapter-11-page-11",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-11.md"
+        },
+        {
+          "id": "chapter-11-page-12",
+          "title": "11. The Hound in the Red Jersey (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-12.md"
+        },
+        {
+          "id": "chapter-12-page-01",
+          "title": "12. What Bobbie Brought Home",
+          "path": "editions/full-classic/pages/chapter-12-page-01.md"
+        },
+        {
+          "id": "chapter-12-page-02",
+          "title": "12. What Bobbie Brought Home (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-02.md"
+        },
+        {
+          "id": "chapter-12-page-03",
+          "title": "12. What Bobbie Brought Home (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-03.md"
+        },
+        {
+          "id": "chapter-12-page-04",
+          "title": "12. What Bobbie Brought Home (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-04.md"
+        },
+        {
+          "id": "chapter-12-page-05",
+          "title": "12. What Bobbie Brought Home (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-05.md"
+        },
+        {
+          "id": "chapter-12-page-06",
+          "title": "12. What Bobbie Brought Home (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-06.md"
+        },
+        {
+          "id": "chapter-12-page-07",
+          "title": "12. What Bobbie Brought Home (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-07.md"
+        },
+        {
+          "id": "chapter-12-page-08",
+          "title": "12. What Bobbie Brought Home (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-08.md"
+        },
+        {
+          "id": "chapter-12-page-09",
+          "title": "12. What Bobbie Brought Home (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-09.md"
+        },
+        {
+          "id": "chapter-13-page-01",
+          "title": "13. The Hound’s Grandfather",
+          "path": "editions/full-classic/pages/chapter-13-page-01.md"
+        },
+        {
+          "id": "chapter-13-page-02",
+          "title": "13. The Hound’s Grandfather (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-02.md"
+        },
+        {
+          "id": "chapter-13-page-03",
+          "title": "13. The Hound’s Grandfather (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-03.md"
+        },
+        {
+          "id": "chapter-13-page-04",
+          "title": "13. The Hound’s Grandfather (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-04.md"
+        },
+        {
+          "id": "chapter-13-page-05",
+          "title": "13. The Hound’s Grandfather (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-05.md"
+        },
+        {
+          "id": "chapter-13-page-06",
+          "title": "13. The Hound’s Grandfather (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-06.md"
+        },
+        {
+          "id": "chapter-13-page-07",
+          "title": "13. The Hound’s Grandfather (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-07.md"
+        },
+        {
+          "id": "chapter-13-page-08",
+          "title": "13. The Hound’s Grandfather (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-08.md"
+        },
+        {
+          "id": "chapter-13-page-09",
+          "title": "13. The Hound’s Grandfather (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-09.md"
+        },
+        {
+          "id": "chapter-13-page-10",
+          "title": "13. The Hound’s Grandfather (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-10.md"
+        },
+        {
+          "id": "chapter-14-page-01",
+          "title": "14. The End",
+          "path": "editions/full-classic/pages/chapter-14-page-01.md"
+        },
+        {
+          "id": "chapter-14-page-02",
+          "title": "14. The End (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-02.md"
+        },
+        {
+          "id": "chapter-14-page-03",
+          "title": "14. The End (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-03.md"
+        },
+        {
+          "id": "chapter-14-page-04",
+          "title": "14. The End (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-04.md"
+        },
+        {
+          "id": "chapter-14-page-05",
+          "title": "14. The End (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-05.md"
+        },
+        {
+          "id": "chapter-14-page-06",
+          "title": "14. The End (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-06.md"
+        },
+        {
+          "id": "chapter-14-page-07",
+          "title": "14. The End (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-07.md"
+        },
+        {
+          "id": "chapter-14-page-08",
+          "title": "14. The End (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-08.md"
+        },
+        {
+          "id": "chapter-14-page-09",
+          "title": "14. The End (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-09.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "C. E. Brock (1870–1938), historical original artwork from 1906 Wells Gardner, Darton, London, UK edition",
+            "sourceUrl": "https://webapp1.dlib.indiana.edu/vwwp/view?docId=VAB7139",
+            "notes": "Source UK 1906 edition is distinct from validated 1905 US text. Actual plates from credited mirror; title page independently matched. All nineteen plates plus frontispiece mapped via original captions, not mirror page positions."
+          },
+          "chapters": [
+            {
+              "chapterId": "chapter-01-page-02",
+              "illustrations": [
+                {
+                  "id": "brock-003",
+                  "blockId": "c01-p008",
+                  "path": "illustrations/historic/brock-003.webp",
+                  "alt": "Peter recoils when the toy engine goes off with a bang.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-04",
+              "illustrations": [
+                {
+                  "id": "brock-031",
+                  "blockId": "c02-p053",
+                  "path": "illustrations/historic/brock-031.webp",
+                  "alt": "Mother finds the sleeping children together on the sunny hillside.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-03",
+              "illustrations": [
+                {
+                  "id": "brock-055",
+                  "blockId": "c03-p027",
+                  "path": "illustrations/historic/brock-055.webp",
+                  "alt": "The station master listens to Peter’s nervous confession.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-09",
+              "illustrations": [
+                {
+                  "id": "brock-069",
+                  "blockId": "c03-p133",
+                  "path": "illustrations/historic/brock-069.webp",
+                  "alt": "A child passes a letter to the old gentleman in the carriage.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-04-page-04",
+              "illustrations": [
+                {
+                  "id": "brock-080",
+                  "blockId": "c04-p052",
+                  "path": "illustrations/historic/brock-080.webp",
+                  "alt": "Bobbie speaks to the doctor in his horse-drawn conveyance.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-04-page-11",
+              "illustrations": [
+                {
+                  "id": "brock-000",
+                  "blockId": "c04-p135",
+                  "path": "illustrations/historic/brock-000.webp",
+                  "alt": "The engine driver and fireman examine Bobbie’s little toy engine.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-03",
+              "illustrations": [
+                {
+                  "id": "brock-104",
+                  "blockId": "c05-p029",
+                  "path": "illustrations/historic/brock-104.webp",
+                  "alt": "The children and bewildered railway passengers meet the unfamiliar Russian traveller.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-06-page-01",
+              "illustrations": [
+                {
+                  "id": "brock-119",
+                  "blockId": "c06-p002",
+                  "path": "illustrations/historic/brock-119.webp",
+                  "alt": "Mother corrects proofs in the sunny garden near the Russian guest.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                },
+                {
+                  "id": "brock-120",
+                  "blockId": "c06-p009",
+                  "path": "illustrations/historic/brock-120.webp",
+                  "alt": "Perks reads his newspaper while the children come to speak to him.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-06-page-08",
+              "illustrations": [
+                {
+                  "id": "brock-135",
+                  "blockId": "c06-p121",
+                  "path": "illustrations/historic/brock-135.webp",
+                  "alt": "In the original historic account, Bobbie still waves the red flags just as the engine stops.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-07-page-08",
+              "illustrations": [
+                {
+                  "id": "brock-155",
+                  "blockId": "c07-p115",
+                  "path": "illustrations/historic/brock-155.webp",
+                  "alt": "Phyllis proudly offers the old gentleman afternoon tea.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-08-page-03",
+              "illustrations": [
+                {
+                  "id": "brock-166",
+                  "blockId": "c08-p044",
+                  "path": "illustrations/historic/brock-166.webp",
+                  "alt": "The barge man catches Peter by the leg during their quarrel.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-04",
+              "illustrations": [
+                {
+                  "id": "brock-189",
+                  "blockId": "c09-p052",
+                  "path": "illustrations/historic/brock-189.webp",
+                  "alt": "Phyllis thanks the old lady who gives gooseberries for Perks’s children.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-06",
+              "illustrations": [
+                {
+                  "id": "brock-195",
+                  "blockId": "c09-p090",
+                  "path": "illustrations/historic/brock-195.webp",
+                  "alt": "Perks speaks angrily to his wife about what he believes is charity.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-10-page-03",
+              "illustrations": [
+                {
+                  "id": "brock-210",
+                  "blockId": "c10-p043",
+                  "path": "illustrations/historic/brock-210.webp",
+                  "alt": "The friendly farmer stands near his garden and poultry.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-11-page-02",
+              "illustrations": [
+                {
+                  "id": "brock-227",
+                  "blockId": "c11-p029",
+                  "path": "illustrations/historic/brock-227.webp",
+                  "alt": "Bobbie cuddles close to Mother as she learns the truth about Father.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-11-page-12",
+              "illustrations": [
+                {
+                  "id": "brock-231",
+                  "blockId": "c11-p171",
+                  "path": "illustrations/historic/brock-231.webp",
+                  "alt": "The three children find Jim in his red jersey in the tunnel in the historical account.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-12-page-05",
+              "illustrations": [
+                {
+                  "id": "brock-259",
+                  "blockId": "c12-p098",
+                  "path": "illustrations/historic/brock-259.webp",
+                  "alt": "Peter speaks sharply to the sleeping signalman in the historical account.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-13-page-08",
+              "illustrations": [
+                {
+                  "id": "brock-285",
+                  "blockId": "c13-p138",
+                  "path": "illustrations/historic/brock-285.webp",
+                  "alt": "The children discover their own old gentleman in Father’s leather-covered armchair.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-14-page-08",
+              "illustrations": [
+                {
+                  "id": "brock-307",
+                  "blockId": "c14-p085",
+                  "path": "illustrations/historic/brock-307.webp",
+                  "alt": "Bobbie clings to Father after he steps off the train.",
+                  "width": 370,
+                  "height": 570,
+                  "placement": "full-width",
+                  "caption": "Illustration by C. E. Brock, 1906."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "All 26 actual selected original artworks independently reviewed by producer and parent; exact Drive source names, checksums and WIF transform qualification in batch-02 art ledger. No film, TV or modern publisher designs."
+          },
+          "chapters": [
+            {
+              "chapterId": "chapter-05-page-05",
+              "illustrations": [
+                {
+                  "id": "generated-09-russian-stranger",
+                  "blockId": "c05-p063",
+                  "path": "illustrations/generated/the-railway-children-09-russian-stranger.webp",
+                  "alt": "A tired Russian traveller sits in the station waiting room as the children ask staff for help and Mother arrives to translate.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-06",
+              "illustrations": [
+                {
+                  "id": "generated-10-warm-welcome",
+                  "blockId": "c05-p078",
+                  "path": "illustrations/generated/the-railway-children-10-warm-welcome.webp",
+                  "alt": "The Russian gentleman warms himself in Father’s old armchair beside the fire as Mother explains his story to Bobbie.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-14-page-08",
+              "illustrations": [
+                {
+                  "id": "generated-25-father-arrives",
+                  "blockId": "c14-p085",
+                  "path": "illustrations/generated/the-railway-children-25-father-arrives.webp",
+                  "alt": "At the village station Father steps from the passenger train and Bobbie runs to greet him on the safe platform.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "classic"
+    }
+  ]
+}

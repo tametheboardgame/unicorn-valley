@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-three-little-pigs",
+  "title": "The Three Little Pigs",
+  "author": "Katharine Pyle",
+  "modernByline": "Traditional tale, retold by Quill",
+  "description": "Three little pigs try different ways of building houses, and a wise little pig helps them face a determined wolf.",
+  "catalogueBlurb": "Three houses, one hungry wolf and a clever plan to stay safe.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "pigs",
+    "woodland",
+    "problem-solving",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "paged-picture-book",
+    "chapters": [
+      {
+        "id": "building-advice",
+        "title": "Three New Homes",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "straw-house",
+        "title": "A Snug Straw House",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "leaf-house",
+        "title": "A House of Leaves",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "brick-house",
+        "title": "Safe Behind Bricks",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "turnips-and-apples",
+        "title": "Turnips and Apples",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "fair-and-churn",
+        "title": "The Fair and the Churn",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "chimney-plan",
+        "title": "A Very Strong House",
+        "path": "chapters/07.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-building-advice",
+      "chapterId": "building-advice",
+      "blockId": "building-advice",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A mother pig gives three differently dressed piglets advice near a brick wall."
+    },
+    {
+      "scene": "02-straw-house",
+      "chapterId": "straw-house",
+      "blockId": "straw-house",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The wolf huffs at a straw house while the yellow-waistcoated pig retreats along the path."
+    },
+    {
+      "scene": "03-leaf-house",
+      "chapterId": "leaf-house",
+      "blockId": "leaf-house",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The wolf blows autumn leaves loose from the second pig’s leafy house."
+    },
+    {
+      "scene": "04-brick-house",
+      "chapterId": "brick-house",
+      "blockId": "brick-house",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The three little pigs watch from the small red brick cottage as the wolf huffs uselessly outside."
+    },
+    {
+      "scene": "05-turnips-and-apples",
+      "chapterId": "turnips-and-apples",
+      "blockId": "turnips-and-apples",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The red-dungarees pig picks apples in a low tree while the wolf watches from below."
+    },
+    {
+      "scene": "06-fair-and-churn",
+      "chapterId": "fair-and-churn",
+      "blockId": "fair-and-churn",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "An empty wooden butter churn rolls down a grassy hill while the three pigs watch safely from the level path and the startled wolf retreats."
+    },
+    {
+      "scene": "07-chimney-plan",
+      "chapterId": "chimney-plan",
+      "blockId": "chimney-plan",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The puzzled wolf walks away from a brick cottage with its sturdy capped chimney while the pigs smile inside.",
+      "preferredCover": true
+    }
+  ],
+  "note": "All actual staged source and WIF output assets independently verified. Hidden final book manifest assembled; Modern paged picture-book and Classic paged-prose final reading modes, stable IDs, separate cover/illustration sets with historic artwork mapped only where applicable. Grouped gameplay replay and approval pending."
+}

@@ -1,0 +1,31 @@
+{
+  "titleId": "the-happy-prince",
+  "exactSource": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+  "htmlSha256": "7102049ec23e9c0d1616072d7ab60ba767bd062c00dc238378b0842e443a715a",
+  "comparisonSource": "https://www.gutenberg.org/cache/epub/902/pg902-images.html",
+  "comparisonHtmlSha256": "8926a499152ff25a236056bb41b9ac406cde4d1fa41b6a861da7be55180aa3f2",
+  "narrativeSha256": "8bf933e5cc1c5eae930bf553bdcc11716e4bbac8edb4a877ba925f091cbf47eb",
+  "storyParagraphs": 85,
+  "whitespaceWords": 3473,
+  "readerPages": 9,
+  "normalizedWordTokenSimilarity": 0.9997156667614444,
+  "collationDifferences": [
+    {
+      "op": "replace",
+      "edition1920": ["choose"],
+      "edition1910": ["chose"]
+    }
+  ],
+  "exactSourceBytes": 130902,
+  "comparisonSourceBytes": 124020,
+  "actualHistoricalScan": {
+    "url": "https://archive.org/download/happyprinceother00wild3/happyprinceother00wild3.pdf",
+    "sha256": "c19833f887baad2334e81d700bc6dbf4b67a26c905417458feabc2944d1235e4",
+    "bytes": 8337193,
+    "physicalPages": 166,
+    "titlePageLeaf": 11,
+    "copyrightPageLeaf": 12,
+    "narrativeLeaves": [21, 50],
+    "variantProof": "Printed leaf 29 explicitly reads “cannot choose but weep”"
+  }
+}
