@@ -17,4 +17,4 @@ All 26 narrative plates and frontispiece cover mapped and visually reviewed. Hig
 - Source image/PDF page crops, checksums, dimensions, matching text, alt: HISTORIC-ART-LEDGER.json
 - Explicit art-set mappings: HISTORIC-ILLUSTRATION-SETS-DRAFT.json
 
-Source text, historic art and modern manuscript verified. Eight original generated PNGs selected, exact Drive staging verified; local WIF transform decoded successfully. WIF output Git identities and grouped playable preview still required before release.
+Source text, historic art and modern manuscript verified. Eight original generated PNGs selected, exact Drive staging verified; local WIF transform decoded successfully. Canonical WIF success 52557554821 and all eight exact Git WebP hashes and byte sizes matched independent local transforms. Grouped playable preview and release approval still required.

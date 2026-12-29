@@ -5,8 +5,8 @@
 	"description": "Lucie loses her handkerchiefs and apron, then discovers a tiny woodland laundry and its extraordinary washerwoman.",
 	"catalogueBlurb": "Lucie follows tiny footprints to a wonderful little laundry in the hill.",
 	"cover": {
-		"path": "illustrations/full-classic/potter-frontispiece.webp",
-		"alt": "Original illustration by Beatrix Potter: Mrs Tiggy-winkle in her kitchen holding a warm iron."
+		"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-04-washerwoman.webp",
+		"alt": "Lucie meets prickly Mrs Tiggy-winkle in her tiny cosy stone kitchen."
 	},
 	"coverSets": [
 		{
@@ -21,6 +21,19 @@
 				"source": "Original 1905 illustrations by Beatrix Potter",
 				"sourceUrl": "https://www.loc.gov/item/05032528/",
 				"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+			}
+		},
+		{
+			"id": "modern",
+			"label": "Modern Covers",
+			"cover": {
+				"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-04-washerwoman.webp",
+				"alt": "Lucie meets prickly Mrs Tiggy-winkle in her tiny cosy stone kitchen."
+			},
+			"rights": {
+				"status": "original",
+				"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+				"notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
 			}
 		}
 	],
@@ -84,10 +97,9 @@
 					"notes": "New child-friendly wording and small gentle adaptations."
 				},
 				"illustrations": {
-					"status": "public-domain",
-					"source": "Original 1905 illustrations by Beatrix Potter",
-					"sourceUrl": "https://www.loc.gov/item/05032528/",
-					"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+					"status": "original",
+					"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+					"notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
 				},
 				"edition": {
 					"status": "original",
@@ -96,8 +108,124 @@
 				"originalPublicationYear": 1905,
 				"curatorNotes": "New illustrated child-friendly retelling. Complete source text separately available."
 			},
-			"defaultIllustrationSetId": "classic",
+			"defaultIllustrationSetId": "modern",
 			"illustrationSets": [
+				{
+					"id": "modern",
+					"label": "Modern Illustrations",
+					"rights": {
+						"status": "original",
+						"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+						"notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
+					},
+					"chapters": [
+						{
+							"chapterId": "three-lost-handkerchiefs",
+							"illustrations": [
+								{
+									"id": "generated-01-farm",
+									"blockId": "lost-at-little-town",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-01-farm.webp",
+									"alt": "Lucie searches for her missing things in the farmyard among the tabby kitten, hen and robin.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								},
+								{
+									"id": "generated-02-footprints",
+									"blockId": "tiny-footsteps",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-02-footprints.webp",
+									"alt": "Lucie pauses at the tiny tin can beside a spring and notices little footprints.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "a-door-in-the-hill",
+							"illustrations": [
+								{
+									"id": "generated-03-door",
+									"blockId": "a-secret-door",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-03-door.webp",
+									"alt": "Lucie finds miniature washing lines beside a little wooden door built into the hillside.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								},
+								{
+									"id": "generated-04-washerwoman",
+									"blockId": "the-washerwoman",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-04-washerwoman.webp",
+									"alt": "Lucie meets prickly Mrs Tiggy-winkle in her tiny cosy stone kitchen.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "a-wonderful-washing-day",
+							"illustrations": [
+								{
+									"id": "generated-05-laundry",
+									"blockId": "tiny-clothes",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-05-laundry.webp",
+									"alt": "Mrs Tiggy-winkle shows Lucie the clean apron and handkerchiefs with little animal clothes on the line.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								},
+								{
+									"id": "generated-06-tea",
+									"blockId": "a-cup-of-tea",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-06-tea.webp",
+									"alt": "Lucie and Mrs Tiggy-winkle sit together with teacups beside the kitchen fire.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "down-the-hill",
+							"illustrations": [
+								{
+									"id": "generated-07-delivery",
+									"blockId": "returning-the-washing",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-07-delivery.webp",
+									"alt": "Mrs Tiggy-winkle and Lucie deliver clean washing to Peter Rabbit and Benjamin Bunny on the path.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "a-little-surprise",
+							"illustrations": [
+								{
+									"id": "generated-08-hedgehog",
+									"blockId": "a-hedgehog-running-home",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-08-hedgehog.webp",
+									"alt": "Lucie looks back from the stile holding her clean washing as a little hedgehog runs uphill.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						}
+					]
+				},
 				{
 					"id": "classic",
 					"label": "Classic Illustrations",
@@ -783,6 +911,132 @@
 									"height": 566,
 									"placement": "full-width",
 									"caption": "Illustration by Beatrix Potter, 1905."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "modern",
+					"label": "Modern Illustrations",
+					"rights": {
+						"status": "original",
+						"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+						"notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
+					},
+					"chapters": [
+						{
+							"chapterId": "page-01",
+							"illustrations": [
+								{
+									"id": "generated-01-farm",
+									"blockId": "p01-b01",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-01-farm.webp",
+									"alt": "Lucie searches for her missing things in the farmyard among the tabby kitten, hen and robin.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-02",
+							"illustrations": [
+								{
+									"id": "generated-02-footprints",
+									"blockId": "p02-b02",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-02-footprints.webp",
+									"alt": "Lucie pauses at the tiny tin can beside a spring and notices little footprints.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								},
+								{
+									"id": "generated-03-door",
+									"blockId": "p02-b05",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-03-door.webp",
+									"alt": "Lucie finds miniature washing lines beside a little wooden door built into the hillside.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-03",
+							"illustrations": [
+								{
+									"id": "generated-04-washerwoman",
+									"blockId": "p03-b03",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-04-washerwoman.webp",
+									"alt": "Lucie meets prickly Mrs Tiggy-winkle in her tiny cosy stone kitchen.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-05",
+							"illustrations": [
+								{
+									"id": "generated-05-laundry",
+									"blockId": "p05-b01",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-05-laundry.webp",
+									"alt": "Mrs Tiggy-winkle shows Lucie the clean apron and handkerchiefs with little animal clothes on the line.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-07",
+							"illustrations": [
+								{
+									"id": "generated-06-tea",
+									"blockId": "p07-b02",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-06-tea.webp",
+									"alt": "Lucie and Mrs Tiggy-winkle sit together with teacups beside the kitchen fire.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-08",
+							"illustrations": [
+								{
+									"id": "generated-07-delivery",
+									"blockId": "p08-b01",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-07-delivery.webp",
+									"alt": "Mrs Tiggy-winkle and Lucie deliver clean washing to Peter Rabbit and Benjamin Bunny on the path.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-09",
+							"illustrations": [
+								{
+									"id": "generated-08-hedgehog",
+									"blockId": "p09-b03",
+									"path": "illustrations/generated/the-tale-of-mrs-tiggy-winkle-08-hedgehog.webp",
+									"alt": "Lucie looks back from the stile holding her clean washing as a little hedgehog runs uphill.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
 								}
 							]
 						}

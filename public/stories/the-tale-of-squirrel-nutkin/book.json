@@ -5,8 +5,8 @@
 	"description": "Nutkin and his cousins sail to Owl Island for autumn nuts, but his cheeky riddles get him into trouble.",
 	"catalogueBlurb": "A cheeky little squirrel sails to Owl Island and learns when to listen.",
 	"cover": {
-		"path": "illustrations/full-classic/potter-frontispiece.webp",
-		"alt": "Original illustration by Beatrix Potter: two squirrels collecting hazelnuts."
+		"path": "illustrations/generated/the-tale-of-squirrel-nutkin-01-shore.webp",
+		"alt": "Nutkin and Twinkleberry sit under hazel branches beside the lake, with Owl Island beyond."
 	},
 	"coverSets": [
 		{
@@ -21,6 +21,19 @@
 				"source": "Original 1903 illustrations by Beatrix Potter",
 				"sourceUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
 				"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+			}
+		},
+		{
+			"id": "modern",
+			"label": "Modern Covers",
+			"cover": {
+				"path": "illustrations/generated/the-tale-of-squirrel-nutkin-01-shore.webp",
+				"alt": "Nutkin and Twinkleberry sit under hazel branches beside the lake, with Owl Island beyond."
+			},
+			"rights": {
+				"status": "original",
+				"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+				"notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
 			}
 		}
 	],
@@ -79,10 +92,9 @@
 					"notes": "New child-friendly wording and small gentle adaptations."
 				},
 				"illustrations": {
-					"status": "public-domain",
-					"source": "Original 1903 illustrations by Beatrix Potter",
-					"sourceUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
-					"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+					"status": "original",
+					"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+					"notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
 				},
 				"edition": {
 					"status": "original",
@@ -91,8 +103,119 @@
 				"originalPublicationYear": 1903,
 				"curatorNotes": "New illustrated child-friendly retelling. Complete source text separately available."
 			},
-			"defaultIllustrationSetId": "classic",
+			"defaultIllustrationSetId": "modern",
 			"illustrationSets": [
+				{
+					"id": "modern",
+					"label": "Modern Illustrations",
+					"rights": {
+						"status": "original",
+						"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+						"notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
+					},
+					"chapters": [
+						{
+							"chapterId": "owl-island",
+							"illustrations": [
+								{
+									"id": "generated-01-shore",
+									"blockId": "the-lakeside-wood",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-01-shore.webp",
+									"alt": "Nutkin and Twinkleberry sit under hazel branches beside the lake, with Owl Island beyond.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								},
+								{
+									"id": "generated-03-riddle",
+									"blockId": "a-rude-riddle",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-03-riddle.webp",
+									"alt": "Nutkin hops cheekily while Twinkleberry politely greets Old Brown on his hollow oak doorstep.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								},
+								{
+									"id": "generated-02-rafts-home",
+									"blockId": "home-with-nuts",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-02-rafts-home.webp",
+									"alt": "The red squirrels paddle home on little twig rafts with sacks full of nuts.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "more-riddles",
+							"illustrations": [
+								{
+									"id": "generated-04-marbles",
+									"blockId": "oak-apple-marbles",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-04-marbles.webp",
+									"alt": "Nutkin plays marbles with oak-apples on a beech stump while his cousins gather nuts.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "honey-and-ninepins",
+							"illustrations": [
+								{
+									"id": "generated-05-honey",
+									"blockId": "the-honey-gift",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-05-honey.webp",
+									"alt": "Old Brown enjoys some honey while Nutkin buzzes and dances beside the oak.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								},
+								{
+									"id": "generated-06-ninepins",
+									"blockId": "pinecone-ninepins",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-06-ninepins.webp",
+									"alt": "Nutkin rolls a crabapple towards green fir-cones on a flat rock.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "a-tail-of-his-own",
+							"illustrations": [
+								{
+									"id": "generated-07-jump",
+									"blockId": "one-riddle-too-many",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-07-jump.webp",
+									"alt": "Nutkin makes one last daring leap towards Old Brown as the other squirrels look alarmed.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								},
+								{
+									"id": "generated-08-short-tail",
+									"blockId": "nutkin-and-his-short-tail",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-08-short-tail.webp",
+									"alt": "Nutkin, with a shorter tail, reunites with a relieved Twinkleberry by the lake.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						}
+					]
+				},
 				{
 					"id": "classic",
 					"label": "Classic Illustrations",
@@ -743,6 +866,102 @@
 									"height": 1122,
 									"placement": "full-width",
 									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "modern",
+					"label": "Modern Illustrations",
+					"rights": {
+						"status": "original",
+						"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+						"notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
+					},
+					"chapters": [
+						{
+							"chapterId": "page-01",
+							"illustrations": [
+								{
+									"id": "generated-01-shore",
+									"blockId": "p01-b01",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-01-shore.webp",
+									"alt": "Nutkin and Twinkleberry sit under hazel branches beside the lake, with Owl Island beyond.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-03",
+							"illustrations": [
+								{
+									"id": "generated-02-rafts-home",
+									"blockId": "p03-b01",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-02-rafts-home.webp",
+									"alt": "The red squirrels paddle home on little twig rafts with sacks full of nuts.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-04",
+							"illustrations": [
+								{
+									"id": "generated-04-marbles",
+									"blockId": "p04-b03",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-04-marbles.webp",
+									"alt": "Nutkin plays marbles with oak-apples on a beech stump while his cousins gather nuts.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-06",
+							"illustrations": [
+								{
+									"id": "generated-05-honey",
+									"blockId": "p06-b04",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-05-honey.webp",
+									"alt": "Old Brown enjoys some honey while Nutkin buzzes and dances beside the oak.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								},
+								{
+									"id": "generated-06-ninepins",
+									"blockId": "p06-b06",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-06-ninepins.webp",
+									"alt": "Nutkin rolls a crabapple towards green fir-cones on a flat rock.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
+								}
+							]
+						},
+						{
+							"chapterId": "page-08",
+							"illustrations": [
+								{
+									"id": "generated-07-jump",
+									"blockId": "p08-b01",
+									"path": "illustrations/generated/the-tale-of-squirrel-nutkin-07-jump.webp",
+									"alt": "Nutkin makes one last daring leap towards Old Brown as the other squirrels look alarmed.",
+									"placement": "full-width",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House."
 								}
 							]
 						}
