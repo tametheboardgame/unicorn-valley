@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B02",
+  "status": "production_started",
+  "reviewBatchSize": 10,
+  "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
+  "baseline": {
+    "approvedBatchOnePR": 456,
+    "head": "0f87dcda600e1232b3f5cc5b110ff6e862ba4edf",
+    "publicationCount": 27
+  },
+  "approval": {
+    "date": "2026-12-29T12:46:57Z",
+    "scope": "David approved releasing first ten and starting next ten through grouped production/review, not automatic production release of batch two."
+  },
+  "assetPipeline": "Existing Drive staging / WIF materialisation / WebP / preview; use exact verified assets, no new paid services",
+  "qualityGates": [
+    "Check named primary source and full text collation, UK and US public-domain rights; distinguish original from later adaptations",
+    "Modern readable original retelling faithful to the named source; Classic complete and correctly attributed when supported",
+    "Collect all appropriate cleared historic artwork, independently selectable where applicable, source/rights/scene ledger and clear mixed-set fallback labels",
+    "Generate and visually inspect actual coherent modern art; match text and characters/clothing/props/location; verify exact Drive readback and Git WebP",
+    "No decorative continuation headings; preserve genuine chapter/part headings and stable IDs",
+    "Validate all books and editions, exact assets and reader UX through both entrances, save/resume/reflow, mobile and Adventure isolation",
+    "Grouped preview and explicit human release approval; protected CI before production"
+  ],
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tale-of-squirrel-nutkin",
+      "title": "The Tale of Squirrel Nutkin",
+      "sourceEdition": "Beatrix Potter (1903)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/14872",
+      "historicalArtCandidate": "https://www.loc.gov/item/03020059/",
+      "rightsCandidate": "Beatrix Potter (d. 1943)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 7,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-potter"
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-mrs-tiggy-winkle",
+      "title": "The Tale of Mrs. Tiggy-Winkle",
+      "sourceEdition": "Beatrix Potter (1905)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/15137",
+      "historicalArtCandidate": "https://www.loc.gov/item/05032528/",
+      "rightsCandidate": "Beatrix Potter (d. 1943)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 7,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-potter"
+    },
+    {
+      "order": 3,
+      "id": "cinderella",
+      "title": "Cinderella",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 6,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-fairytales-a"
+    },
+    {
+      "order": 4,
+      "id": "jack-and-the-beanstalk",
+      "title": "Jack and the Beanstalk",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 6,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-fairytales-a"
+    },
+    {
+      "order": 5,
+      "id": "beauty-and-the-beast",
+      "title": "Beauty and the Beast",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 6,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-fairytales-b"
+    },
+    {
+      "order": 6,
+      "id": "the-three-little-pigs",
+      "title": "The Three Little Pigs",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 6,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-fairytales-b"
+    },
+    {
+      "order": 7,
+      "id": "the-frog-prince",
+      "title": "The Frog Prince",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 5,
+      "estimatedModernArt": 5,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-fairytales-b"
+    },
+    {
+      "order": 8,
+      "id": "the-selfish-giant",
+      "title": "The Selfish Giant",
+      "sourceEdition": "Oscar Wilde (1888)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/902",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/30120",
+      "rightsCandidate": "Charles Robinson (1910; d. 1937), edition and individual work to be checked",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 7,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-wilde"
+    },
+    {
+      "order": 9,
+      "id": "the-happy-prince",
+      "title": "The Happy Prince",
+      "sourceEdition": "Oscar Wilde (1888)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/902",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/30120",
+      "rightsCandidate": "Charles Robinson (1910; d. 1937), edition and individual work to be checked",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 7,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-wilde"
+    },
+    {
+      "order": 10,
+      "id": "the-railway-children",
+      "title": "The Railway Children",
+      "sourceEdition": "E. Nesbit (1906)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/1874",
+      "historicalArtCandidate": "https://archive.org/details/railwaychildren00nesb_1",
+      "rightsCandidate": "C.E. Brock (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": "conditional"
+      },
+      "estimatedModernPages": 13,
+      "estimatedModernArt": 26,
+      "stage": "production_assigned",
+      "workerBranch": "agent/story-house-b02-railway"
+    }
+  ]
+}
