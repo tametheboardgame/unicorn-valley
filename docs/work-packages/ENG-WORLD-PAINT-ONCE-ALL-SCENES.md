@@ -1,3 +1,16 @@
+---
+id: ENG-WORLD-PAINT-ONCE-ALL-SCENES
+title: Paint new canvases once across Everhorn
+status: in_progress
+autonomy: amber
+depends_on: []
+parallel_safe: true
+human_gate: Exact head qualification and explicit release approval
+mini_game_platform_impact: none
+test_impact_stage: provisional
+test_impact_scope: Cross-cutting initial texture upload, artwork, dynamic repaint, lifecycle and browser contracts
+---
+
 # ENG · Paint newly created canvas textures once across Everhorn
 
 **Status:** Draft implementation; local and protected qualification in progress.  
