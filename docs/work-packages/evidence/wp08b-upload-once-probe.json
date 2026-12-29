@@ -1,0 +1,255 @@
+{
+  "base": "f31402e4d48e6cec66f34952c4c2306a7a76b205",
+  "candidate": "exact baseline with InteriorPainting initial registration change only",
+  "date": "2026-12-29",
+  "viewport": [800, 1280],
+  "deviceScaleFactor": 1,
+  "touch": true,
+  "reducedMotionBrowserPreference": "reduce",
+  "rows": [
+    {
+      "scene": "WhisperingWoodsScene",
+      "data": null,
+      "visitIndex": 0,
+      "beforePixels": 8648210,
+      "afterPixels": 5873526,
+      "percentReduction": 32.08,
+      "beforeUploadCalls": 229,
+      "afterUploadCalls": 187,
+      "beforeEntryMs": 3618.300000000745,
+      "afterEntryMs": 4073.300000000745,
+      "beforeFrame": {
+        "sampleCount": 8,
+        "averageFrameMs": 395.88750000018626,
+        "p95FrameMs": 578,
+        "worstFrameMs": 578,
+        "longFrameCount": 7
+      },
+      "afterFrame": {
+        "sampleCount": 7,
+        "averageFrameMs": 494.37142857164145,
+        "p95FrameMs": 1012.9000000003725,
+        "worstFrameMs": 1012.9000000003725,
+        "longFrameCount": 6
+      },
+      "sameImageGeometry": false,
+      "imageCount": 232,
+      "identicalScreenshotPct": 99.9957,
+      "largerThan5ChannelDeltaPct": 0.0037,
+      "meanAbsoluteChannelDelta": 0.0015,
+      "errors": [],
+      "sameStaticImageGeometry": true,
+      "sameSceneObjectCount": true
+    },
+    {
+      "scene": "FireflyGroveScene",
+      "data": null,
+      "visitIndex": 1,
+      "beforePixels": 4203749,
+      "afterPixels": 2413813,
+      "percentReduction": 42.58,
+      "beforeUploadCalls": 80,
+      "afterUploadCalls": 72,
+      "beforeEntryMs": 1962.800000000745,
+      "afterEntryMs": 3111.4000000003725,
+      "beforeFrame": {
+        "sampleCount": 18,
+        "averageFrameMs": 178.9277777777364,
+        "p95FrameMs": 388.7000000011176,
+        "worstFrameMs": 388.7000000011176,
+        "longFrameCount": 17
+      },
+      "afterFrame": {
+        "sampleCount": 6,
+        "averageFrameMs": 499.7166666664804,
+        "p95FrameMs": 1229.300000000745,
+        "worstFrameMs": 1229.300000000745,
+        "longFrameCount": 5
+      },
+      "sameImageGeometry": false,
+      "imageCount": 19,
+      "identicalScreenshotPct": 99.0226,
+      "largerThan5ChannelDeltaPct": 0.7577,
+      "meanAbsoluteChannelDelta": 0.17522,
+      "errors": [],
+      "sameStaticImageGeometry": true,
+      "sameSceneObjectCount": true
+    },
+    {
+      "scene": "WindmillLookoutScene",
+      "data": null,
+      "visitIndex": 2,
+      "beforePixels": 4485383,
+      "afterPixels": 2555375,
+      "percentReduction": 43.03,
+      "beforeUploadCalls": 76,
+      "afterUploadCalls": 70,
+      "beforeEntryMs": 3269.4000000003725,
+      "afterEntryMs": 2780.4000000003725,
+      "beforeFrame": {
+        "sampleCount": 10,
+        "averageFrameMs": 351.3599999999627,
+        "p95FrameMs": 622,
+        "worstFrameMs": 622,
+        "longFrameCount": 9
+      },
+      "afterFrame": {
+        "sampleCount": 15,
+        "averageFrameMs": 225.75999999990066,
+        "p95FrameMs": 476,
+        "worstFrameMs": 476,
+        "longFrameCount": 14
+      },
+      "sameImageGeometry": true,
+      "imageCount": 7,
+      "identicalScreenshotPct": 99.782,
+      "largerThan5ChannelDeltaPct": 0.0674,
+      "meanAbsoluteChannelDelta": 0.00864,
+      "errors": [],
+      "sameStaticImageGeometry": true,
+      "sameSceneObjectCount": true
+    },
+    {
+      "scene": "VillageInteriorScene",
+      "data": {
+        "interiorId": "rosehip-cottage"
+      },
+      "visitIndex": 3,
+      "beforePixels": 5179403,
+      "afterPixels": 2941899,
+      "percentReduction": 43.2,
+      "beforeUploadCalls": 101,
+      "afterUploadCalls": 82,
+      "beforeEntryMs": 2119.60000000149,
+      "afterEntryMs": 1639.8999999985099,
+      "beforeFrame": {
+        "sampleCount": 13,
+        "averageFrameMs": 257.6923076923077,
+        "p95FrameMs": 378.5,
+        "worstFrameMs": 378.5,
+        "longFrameCount": 12
+      },
+      "afterFrame": {
+        "sampleCount": 7,
+        "averageFrameMs": 460.85714285714283,
+        "p95FrameMs": 822.7999999988824,
+        "worstFrameMs": 822.7999999988824,
+        "longFrameCount": 6
+      },
+      "sameImageGeometry": true,
+      "imageCount": 20,
+      "identicalScreenshotPct": 99.823,
+      "largerThan5ChannelDeltaPct": 0.0388,
+      "meanAbsoluteChannelDelta": 0.00606,
+      "errors": [],
+      "sameStaticImageGeometry": true,
+      "sameSceneObjectCount": true
+    },
+    {
+      "scene": "VillageInteriorScene",
+      "data": {
+        "interiorId": "bluebell-cottage"
+      },
+      "visitIndex": 4,
+      "beforePixels": 5404529,
+      "afterPixels": 3015018,
+      "percentReduction": 44.21,
+      "beforeUploadCalls": 98,
+      "afterUploadCalls": 80,
+      "beforeEntryMs": 1830.300000000745,
+      "afterEntryMs": 1568.5999999996275,
+      "beforeFrame": {
+        "sampleCount": 9,
+        "averageFrameMs": 364.01111111106974,
+        "p95FrameMs": 591.4000000003725,
+        "worstFrameMs": 591.4000000003725,
+        "longFrameCount": 8
+      },
+      "afterFrame": {
+        "sampleCount": 17,
+        "averageFrameMs": 196.65294117644868,
+        "p95FrameMs": 318,
+        "worstFrameMs": 318,
+        "longFrameCount": 16
+      },
+      "sameImageGeometry": true,
+      "imageCount": 19,
+      "identicalScreenshotPct": 99.8444,
+      "largerThan5ChannelDeltaPct": 0.0144,
+      "meanAbsoluteChannelDelta": 0.00257,
+      "errors": [],
+      "sameStaticImageGeometry": true,
+      "sameSceneObjectCount": true
+    },
+    {
+      "scene": "VillageInteriorScene",
+      "data": {
+        "interiorId": "sunpetal-cottage"
+      },
+      "visitIndex": 5,
+      "beforePixels": 5153085,
+      "afterPixels": 2889503,
+      "percentReduction": 43.93,
+      "beforeUploadCalls": 98,
+      "afterUploadCalls": 80,
+      "beforeEntryMs": 2512.9000000003725,
+      "afterEntryMs": 1962.5,
+      "beforeFrame": {
+        "sampleCount": 14,
+        "averageFrameMs": 229.52142857134874,
+        "p95FrameMs": 380.09999999962747,
+        "worstFrameMs": 380.09999999962747,
+        "longFrameCount": 13
+      },
+      "afterFrame": {
+        "sampleCount": 10,
+        "averageFrameMs": 336.7800000000745,
+        "p95FrameMs": 538,
+        "worstFrameMs": 538,
+        "longFrameCount": 9
+      },
+      "sameImageGeometry": true,
+      "imageCount": 19,
+      "identicalScreenshotPct": 99.8427,
+      "largerThan5ChannelDeltaPct": 0.0137,
+      "meanAbsoluteChannelDelta": 0.00257,
+      "errors": [],
+      "sameStaticImageGeometry": true,
+      "sameSceneObjectCount": true
+    },
+    {
+      "scene": "WhisperingWoodsScene",
+      "data": null,
+      "visitIndex": 6,
+      "beforePixels": 5715973,
+      "afterPixels": 2937907,
+      "percentReduction": 48.6,
+      "beforeUploadCalls": 205,
+      "afterUploadCalls": 158,
+      "beforeEntryMs": 4434.0999999996275,
+      "afterEntryMs": 2054.2000000011176,
+      "beforeFrame": {
+        "sampleCount": 4,
+        "averageFrameMs": 731.1499999999069,
+        "p95FrameMs": 1288.199999999255,
+        "worstFrameMs": 1288.199999999255,
+        "longFrameCount": 3
+      },
+      "afterFrame": {
+        "sampleCount": 8,
+        "averageFrameMs": 393.5625,
+        "p95FrameMs": 1178.199999999255,
+        "worstFrameMs": 1178.199999999255,
+        "longFrameCount": 7
+      },
+      "sameImageGeometry": false,
+      "imageCount": 232,
+      "identicalScreenshotPct": 99.8665,
+      "largerThan5ChannelDeltaPct": 0.0542,
+      "meanAbsoluteChannelDelta": 0.01637,
+      "errors": [],
+      "sameStaticImageGeometry": true,
+      "sameSceneObjectCount": true
+    }
+  ]
+}

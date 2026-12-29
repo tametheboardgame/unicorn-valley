@@ -2,7 +2,7 @@ import {
   getBrowserAtmosphericTimeService,
   type AtmosphericTimeState,
 } from '../atmosphere/AtmosphericTimeService';
-import type Phaser from 'phaser';
+import Phaser from 'phaser';
 import { bindSceneLifecycle } from '../scenes/SceneLifecycleScope';
 
 type Paint = string | CanvasGradient;
@@ -24,23 +24,46 @@ export function interiorPainting(scene: Phaser.Scene, prefix: string) {
     followClock = false,
   ) => {
     const name = prefix + ':' + part;
-    const texture = scene.textures.createCanvas(name, width, height);
-    if (!texture) throw new Error('Cannot paint ' + name);
-    scope.own(() => scene.textures.remove(name));
-    const c = texture.getContext();
-    const repaint = (time: AtmosphericTimeState) => {
+    // Paint before registering the CanvasTexture. Phaser uploads the canvas
+    // when addCanvas runs; creating a blank texture and then refreshing it
+    // submits the same surface twice. Keep the existing scene-owned lifetime.
+    const pool = Phaser.Display.Canvas.CanvasPool;
+    const canvas = pool.create(scene.textures, width, height, Phaser.CANVAS, true);
+    const c = canvas.getContext('2d', { willReadFrequently: true });
+    if (!c) {
+      pool.remove(canvas);
+      throw new Error('Cannot paint ' + name);
+    }
+    const paint = (time: AtmosphericTimeState) => {
       c.save();
-      c.lineCap = 'round';
-      c.lineJoin = 'round';
-      draw(new InteriorBrush(c), time);
-      c.restore();
-      texture.refresh();
+      try {
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        draw(new InteriorBrush(c), time);
+      } finally {
+        c.restore();
+      }
     };
-    if (followClock) {
-      const clock = getBrowserAtmosphericTimeService();
-      repaint(clock.getState());
-      scope.own(clock.subscribe(repaint));
-    } else repaint('morning');
+    const clock = followClock ? getBrowserAtmosphericTimeService() : null;
+    let texture: Phaser.Textures.CanvasTexture;
+    try {
+      paint(clock?.getState() ?? 'morning');
+      const registered = scene.textures.addCanvas(name, canvas);
+      if (!registered) throw new Error('Cannot paint ' + name);
+      texture = registered;
+    } catch (error) {
+      pool.remove(canvas);
+      throw error;
+    }
+    scope.own(() => scene.textures.remove(name));
+    if (clock) {
+      scope.own(
+        clock.subscribe((time) => {
+          paint(time);
+          texture.refresh();
+        }),
+      );
+    }
     return scene.add.image(x, y, name).setName(name).setDepth(depth);
   };
 }
