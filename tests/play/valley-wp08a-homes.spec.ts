@@ -1,15 +1,16 @@
-import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import {
   BREEZE_WINDMILL_QUEST_ID,
   WINDMILL_LOOKOUT_OPEN_FLAG,
   WINDMILL_SKY_PENNANT_ITEM_ID,
 } from '../../src/content/r6MeadowRunContent';
+import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
+import type { BrowserDiagnosticsApi } from '../../src/game/testing/BrowserDiagnostics';
 import {
-  clickNamedObject,
   type BrowserDiagnosticSnapshot,
+  clickNamedObject,
   waitForNamedObject,
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
@@ -86,7 +87,14 @@ async function preparePlayer(page: Page, region: typeof village | typeof meadow)
 async function resume(page: Page, region: string) {
   await page.goto('/?diagnostics=1');
   await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
-  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  const screen = page.viewportSize();
+  if (screen && screen.height > screen.width) {
+    // The portrait menu mounts after the canvas title is ready. Tap the
+    // visible button, never the canvas coordinates behind the overlay.
+    await page.locator('[data-title-action="title-menu-continue"]').tap();
+  } else {
+    await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  }
   await waitForNamedObject(page, region, player);
 }
 async function tap(page: Page, scene: string, [x, y]: readonly [number, number]) {
@@ -153,7 +161,11 @@ for (const home of homes) {
       await tap(page, village, home.door);
       await waitForNamedObject(page, room, prefix + 'room-shell');
       const resident = 'village-interior-resident:resident:' + id;
-      const arrival = await waitForReadySceneSnapshot(page, room, resident);
+      // The room owns the resident, but the HUD attaches on a later update.
+      // Check both in the same ready frame before the first touch.
+      await waitForNamedObject(page, room, resident);
+      const arrival = await waitForReadySceneSnapshot(page, room, 'exploration-location-title');
+      expect(arrival.objects.some((o) => o.visible && o.name === resident)).toBe(true);
       expect(
         arrival.objects.find((o) => o.name === 'exploration-location-title' && o.visible)?.text,
       ).toBe(home.name + ' Cottage');
@@ -164,6 +176,20 @@ for (const home of homes) {
       await turnTablet(page);
       const friend = await find(page, room, resident);
       if (!friend) throw new Error(home.name + ' vanished on rotation');
+      if (id === 'sunpetal') {
+        // Even if a particular path leaves her head above the up arrow,
+        // her seat must stay to the right of the whole movement pad.
+        const padRight = await page.evaluate((key) => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          const scene = api?.snapshot().scenes.find((s) => s.key === key);
+          const pad = scene?.objects.find((o) => o.visible && o.name === 'tablet-movement-pad');
+          if (!scene || !pad || !pad.displayWidth) throw new Error('Missing tablet movement pad');
+          return scene.camera.worldX + pad.x + pad.displayWidth / 2;
+        }, room);
+        expect(friend.x).toBeGreaterThan(padRight);
+      }
       await tap(page, room, [friend.x, friend.y - 22]);
       const dialogue = await waitForReadySceneSnapshot(
         page,

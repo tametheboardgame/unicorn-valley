@@ -220,6 +220,12 @@ export class VillageInteriorScene extends Phaser.Scene {
     });
     this.runtime.create();
     if (this.homeVisit) this.cameras.main.setBounds(0, 0, map.width, map.roomShell.bottom + 36);
+    if (this.interiorId === 'sunpetal-cottage') {
+      // Frame the nook and seed shelf together. Following every step to the
+      // planters put Sunpetal behind the movement pad on the far left.
+      // Keep vertical tracking and let the player pan to either side wall.
+      this.cameras.main.setDeadzone(840, 0).centerOnX(GAME_WIDTH / 2 + 54);
+    }
     this.renderInteriorOccupant();
     this.registerInteractions();
     this.timeUnsubscribe?.();
