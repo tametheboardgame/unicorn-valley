@@ -1,7 +1,7 @@
 ---
 id: ENG-WORLD-PAINT-ONCE-ALL-SCENES
 title: Paint new canvases once across Everhorn
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: []
 parallel_safe: true
@@ -13,7 +13,7 @@ test_impact_scope: Cross-cutting initial texture upload, artwork, dynamic repain
 
 # ENG · Paint newly created canvas textures once across Everhorn
 
-**Status:** Both rendering iterations individually qualified; approved for the combined performance-only release, see [ENG-WP5](ENG-WP5-PERFORMANCE-FOUNDATION.md).  
+**Status:** Both rendering iterations qualified, merged and deployed in the performance-only release, see [ENG-WP5](ENG-WP5-PERFORMANCE-FOUNDATION.md).  
 **User scope:** 29 December 2026: David tested the matched World previews and found the optimised version noticeably immediately better. He explicitly requested “Great, fix it in all the places”. This authorises implementation, not production deployment.
 
 ## Scope
@@ -37,3 +37,7 @@ Follow-on typecheck, production build and unchanged 112-chunk/11-startup-chunk b
 ## Release decision (29 December, 17:47 GMT)
 
 Exact graphics-inclusive `42cce887` passed [full CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52568103775), all six Chromium shards, compatibility, unchanged build budget, whole-game smoke and Merge Gate. The separately hosted smoke was skipped while draft; the combined performance-only final PR requires independent immutable smoke. David explicitly approved merging and deploying the two engineering fixes. The previously reviewed composite World preview is not the release target. No new World artwork or Story House batch B02 is included.
+
+## Release checkpoint
+
+Both rendering changes released in #459 at `75ef2bcca59be16a4c2a70b4bc8d60a9823a570d`, with exact combined protected CI, immutable candidate smoke, both production deployments and production smoke, and final main CI verified. See [ENG-WP5 release evidence](ENG-WP5-PERFORMANCE-FOUNDATION.md#verified-release-and-integration-checkpoint--29-december-2026). The scope is complete on the existing production game; WP08's additional InteriorPainting and physical-device acceptance remain independently owned.
