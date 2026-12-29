@@ -34,7 +34,7 @@
       "id": "story-house",
       "label": "Story House Edition",
       "author": "Traditional tale, retold by Quill",
-      "readingMode": "paged-picture-book",
+      "readingMode": "flowing",
       "rights": {
         "text": {
           "status": "original",
