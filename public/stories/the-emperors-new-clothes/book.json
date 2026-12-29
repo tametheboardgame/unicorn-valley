@@ -10,6 +10,20 @@
   },
   "coverSets": [
     {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/full-classic/tegner-leaf-506.webp",
+        "alt": "Ornamental royal collar, hat and shoes surrounding a blank space."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical 1900 illustrations by Hans Tegner",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Illustrations from the 1900 Brækstad/Tegner edition, exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner died in 1932; the source publication and artist are UK/US public domain. Crops retain original artwork and any integrated original captions; no body text or later art used."
+      }
+    },
+    {
       "id": "modern",
       "label": "Modern Covers",
       "cover": {
@@ -18,8 +32,8 @@
       },
       "rights": {
         "status": "original",
-        "source": "New ChatGPT-generated artwork created for Everhorn Story House",
-        "notes": "Scene-specific artwork pending independent visual review; no historic or contemporary publisher art copied."
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
       }
     }
   ],
@@ -50,8 +64,8 @@
         },
         "illustrations": {
           "status": "original",
-          "source": "New ChatGPT-generated artwork created for Everhorn Story House",
-          "notes": "Scene-specific artwork pending independent visual review; no historic or contemporary publisher art copied."
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
         },
         "edition": {
           "status": "original",
@@ -64,81 +78,161 @@
         {
           "id": "the-emperors-fashion",
           "title": "The Emperor’s Wardrobe",
-          "path": "chapters/01.md",
-          "illustrations": [
-            {
-              "id": "generated-01-wardrobe-palace",
-              "blockId": "wardrobe-palace",
-              "path": "illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
-              "alt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            },
-            {
-              "id": "generated-02-empty-looms",
-              "blockId": "empty-looms",
-              "path": "illustrations/generated/the-emperors-new-clothes-02-empty-looms.webp",
-              "alt": "Two pretended weavers work at empty wooden looms while hiding the silk and gold.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/01.md"
         },
         {
           "id": "invisible-cloth",
           "title": "A Most Unusual Fitting",
-          "path": "chapters/02.md",
-          "illustrations": [
-            {
-              "id": "generated-03-courtiers-pretend",
-              "blockId": "courtiers-pretend",
-              "path": "illustrations/generated/the-emperors-new-clothes-03-courtiers-pretend.webp",
-              "alt": "The minister peers through his spectacles at an empty loom and pretends to admire the cloth.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            },
-            {
-              "id": "generated-04-royal-visit",
-              "blockId": "royal-visit",
-              "path": "illustrations/generated/the-emperors-new-clothes-04-royal-visit.webp",
-              "alt": "The emperor and his courtiers admire the cloth that isn’t there.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/02.md"
         },
         {
           "id": "parade-of-honesty",
           "title": "The Little Voice in the Crowd",
-          "path": "chapters/03.md",
-          "illustrations": [
+          "path": "chapters/03.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical 1900 illustrations by Hans Tegner",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Illustrations from the 1900 Brækstad/Tegner edition, exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner died in 1932; the source publication and artist are UK/US public domain. Crops retain original artwork and any integrated original captions; no body text or later art used."
+          },
+          "chapters": [
             {
-              "id": "generated-05-procession-canopy",
-              "blockId": "procession-canopy",
-              "path": "illustrations/generated/the-emperors-new-clothes-05-procession-canopy.webp",
-              "alt": "The emperor walks beneath a splendid canopy while courtiers pretend to carry an invisible cloak.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "the-emperors-fashion",
+              "illustrations": [
+                {
+                  "id": "tegner-modern-506",
+                  "blockId": "wardrobe-palace",
+                  "path": "illustrations/full-classic/tegner-leaf-506.webp",
+                  "alt": "Ornamental royal collar, hat and shoes surrounding a blank space.",
+                  "width": 1021,
+                  "height": 1365,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
             },
             {
-              "id": "generated-06-child-speaks",
-              "blockId": "child-speaks",
-              "path": "illustrations/generated/the-emperors-new-clothes-06-child-speaks.webp",
-              "alt": "A child notices that the emperor has no new suit, and a surprised crowd begins to agree.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "invisible-cloth",
+              "illustrations": [
+                {
+                  "id": "tegner-modern-507",
+                  "blockId": "courtiers-pretend",
+                  "path": "illustrations/full-classic/tegner-leaf-507.webp",
+                  "alt": "A court official peers at the cloth that the weaver pretends is on the loom.",
+                  "width": 1125,
+                  "height": 903,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "parade-of-honesty",
+              "illustrations": [
+                {
+                  "id": "tegner-modern-509",
+                  "blockId": "procession-canopy",
+                  "path": "illustrations/full-classic/tegner-leaf-509.webp",
+                  "alt": "The Emperor’s procession beneath a magnificent canopy, watched by a crowd.",
+                  "width": 1108,
+                  "height": 1500,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-emperors-fashion",
+              "illustrations": [
+                {
+                  "id": "generated-01-wardrobe-palace",
+                  "blockId": "wardrobe-palace",
+                  "path": "illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+                  "alt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-empty-looms",
+                  "blockId": "empty-looms",
+                  "path": "illustrations/generated/the-emperors-new-clothes-02-empty-looms.webp",
+                  "alt": "Two pretended weavers work at empty wooden looms while hiding the silk and gold.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "invisible-cloth",
+              "illustrations": [
+                {
+                  "id": "generated-03-courtiers-pretend",
+                  "blockId": "courtiers-pretend",
+                  "path": "illustrations/generated/the-emperors-new-clothes-03-courtiers-pretend.webp",
+                  "alt": "The minister peers through his spectacles at an empty loom and pretends to admire the cloth.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-royal-visit",
+                  "blockId": "royal-visit",
+                  "path": "illustrations/generated/the-emperors-new-clothes-04-royal-visit.webp",
+                  "alt": "The emperor and his courtiers admire the cloth that isn’t there.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "parade-of-honesty",
+              "illustrations": [
+                {
+                  "id": "generated-05-procession-canopy",
+                  "blockId": "procession-canopy",
+                  "path": "illustrations/generated/the-emperors-new-clothes-05-procession-canopy.webp",
+                  "alt": "The emperor walks beneath a splendid canopy while courtiers pretend to carry an invisible cloak.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-child-speaks",
+                  "blockId": "child-speaks",
+                  "path": "illustrations/generated/the-emperors-new-clothes-06-child-speaks.webp",
+                  "alt": "A child notices that the emperor has no new suit, and a surprised crowd begins to agree.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
             }
           ]
         }
@@ -157,9 +251,10 @@
           "notes": "Full story transcribed from the exact historical edition; source transcluded printed pp. 471–478, all pages quality 4; comparison with scan OCR confirms full narrative and source boundaries. One paragraph joined across illustrated leaf. No text modernization, no later publisher matter. UK/US rights established."
         },
         "illustrations": {
-          "status": "original",
-          "source": "New matching Story House illustrations reused from modern edition",
-          "notes": "Artwork pending independent review, including modest fully clothed parade illustration, not a literal depiction of historical undress."
+          "status": "public-domain",
+          "source": "Historical 1900 illustrations by Hans Tegner",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Illustrations from the 1900 Brækstad/Tegner edition, exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner died in 1932; the source publication and artist are UK/US public domain. Crops retain original artwork and any integrated original captions; no body text or later art used."
         },
         "edition": {
           "status": "original",
@@ -172,53 +267,17 @@
         {
           "id": "page-01",
           "title": "The Emperor's New Clothes",
-          "path": "editions/full-classic/pages/page-01.md",
-          "illustrations": [
-            {
-              "id": "generated-01-wardrobe-palace",
-              "blockId": "p01-b01",
-              "path": "illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
-              "alt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-01.md"
         },
         {
           "id": "page-02",
           "title": "Continued (2)",
-          "path": "editions/full-classic/pages/page-02.md",
-          "illustrations": [
-            {
-              "id": "generated-02-empty-looms",
-              "blockId": "p02-b01",
-              "path": "illustrations/generated/the-emperors-new-clothes-02-empty-looms.webp",
-              "alt": "Two pretended weavers work at empty wooden looms while hiding the silk and gold.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-02.md"
         },
         {
           "id": "page-03",
           "title": "Continued (3)",
-          "path": "editions/full-classic/pages/page-03.md",
-          "illustrations": [
-            {
-              "id": "generated-03-courtiers-pretend",
-              "blockId": "p03-b01",
-              "path": "illustrations/generated/the-emperors-new-clothes-03-courtiers-pretend.webp",
-              "alt": "The minister peers through his spectacles at an empty loom and pretends to admire the cloth.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-03.md"
         },
         {
           "id": "page-04",
@@ -228,19 +287,7 @@
         {
           "id": "page-05",
           "title": "Continued (5)",
-          "path": "editions/full-classic/pages/page-05.md",
-          "illustrations": [
-            {
-              "id": "generated-04-royal-visit",
-              "blockId": "p05-b02",
-              "path": "illustrations/generated/the-emperors-new-clothes-04-royal-visit.webp",
-              "alt": "The emperor and his courtiers admire the cloth that isn’t there.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-05.md"
         },
         {
           "id": "page-06",
@@ -255,27 +302,146 @@
         {
           "id": "page-08",
           "title": "Continued (8)",
-          "path": "editions/full-classic/pages/page-08.md",
-          "illustrations": [
+          "path": "editions/full-classic/pages/page-08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical 1900 illustrations by Hans Tegner",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Illustrations from the 1900 Brækstad/Tegner edition, exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner died in 1932; the source publication and artist are UK/US public domain. Crops retain original artwork and any integrated original captions; no body text or later art used."
+          },
+          "chapters": [
             {
-              "id": "generated-05-procession-canopy",
-              "blockId": "p08-b01",
-              "path": "illustrations/generated/the-emperors-new-clothes-05-procession-canopy.webp",
-              "alt": "The emperor walks beneath a splendid canopy while courtiers pretend to carry an invisible cloak.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "tegner-original-506",
+                  "blockId": "p01-b01",
+                  "path": "illustrations/full-classic/tegner-leaf-506.webp",
+                  "alt": "Ornamental royal collar, hat and shoes surrounding a blank space.",
+                  "width": 1021,
+                  "height": 1365,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
             },
             {
-              "id": "generated-06-child-speaks",
-              "blockId": "p08-b02",
-              "path": "illustrations/generated/the-emperors-new-clothes-06-child-speaks.webp",
-              "alt": "A child notices that the emperor has no new suit, and a surprised crowd begins to agree.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "tegner-original-507",
+                  "blockId": "p03-b01",
+                  "path": "illustrations/full-classic/tegner-leaf-507.webp",
+                  "alt": "A court official peers at the cloth that the weaver pretends is on the loom.",
+                  "width": 1125,
+                  "height": 903,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "tegner-original-509",
+                  "blockId": "p08-b01",
+                  "path": "illustrations/full-classic/tegner-leaf-509.webp",
+                  "alt": "The Emperor’s procession beneath a magnificent canopy, watched by a crowd.",
+                  "width": 1108,
+                  "height": 1500,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                },
+                {
+                  "id": "tegner-original-512",
+                  "blockId": "p08-b02",
+                  "path": "illustrations/full-classic/tegner-leaf-512.webp",
+                  "alt": "Two richly dressed swindlers carrying their bundles in the original tailpiece.",
+                  "width": 903,
+                  "height": 844,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF revisions recorded in the SH2-B01 art ledger. New Modern illustration artwork is separate from attributed historical art; reuse only at compatible Classic-text passages."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-wardrobe-palace",
+                  "blockId": "p01-b01",
+                  "path": "illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
+                  "alt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-empty-looms",
+                  "blockId": "p02-b01",
+                  "path": "illustrations/generated/the-emperors-new-clothes-02-empty-looms.webp",
+                  "alt": "Two pretended weavers work at empty wooden looms while hiding the silk and gold.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-courtiers-pretend",
+                  "blockId": "p03-b01",
+                  "path": "illustrations/generated/the-emperors-new-clothes-03-courtiers-pretend.webp",
+                  "alt": "The minister peers through his spectacles at an empty loom and pretends to admire the cloth.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-04-royal-visit",
+                  "blockId": "p05-b02",
+                  "path": "illustrations/generated/the-emperors-new-clothes-04-royal-visit.webp",
+                  "alt": "The emperor and his courtiers admire the cloth that isn’t there.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
             }
           ]
         }

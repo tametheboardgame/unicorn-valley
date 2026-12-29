@@ -10,6 +10,20 @@
   },
   "coverSets": [
     {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/nicholson-christmas.webp",
+        "alt": "The toy rabbit sits in a Christmas stocking with other gifts."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical 1922 illustrations by William Nicholson",
+        "sourceUrl": "https://www.gutenberg.org/cache/epub/11757/pg11757-images.html",
+        "notes": "Original seven narrative plates from the 1922 edition; Nicholson died in 1949, UK and US public domain. Original plates are separately available with the retelling; this does not add a classic text edition. Decorative partial crop excluded."
+      }
+    },
+    {
       "id": "modern",
       "label": "Modern Covers",
       "cover": {
@@ -18,8 +32,8 @@
       },
       "rights": {
         "status": "original",
-        "source": "Planned new original Story House generated artwork",
-        "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
       }
     }
   ],
@@ -50,8 +64,8 @@
         },
         "illustrations": {
           "status": "original",
-          "source": "Planned new original Story House generated artwork",
-          "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
         },
         "edition": {
           "status": "original",
@@ -64,115 +78,251 @@
         {
           "id": "christmas-toy",
           "title": "A Christmas Rabbit",
-          "path": "chapters/01.md",
-          "illustrations": [
-            {
-              "id": "generated-01-christmas",
-              "blockId": "christmas-stocking",
-              "path": "illustrations/generated/the-velveteen-rabbit-01-christmas.webp",
-              "alt": "A soft spotted toy rabbit sits in a Christmas stocking among little presents.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            },
-            {
-              "id": "generated-02-skin-horse",
-              "blockId": "what-is-real",
-              "path": "illustrations/generated/the-velveteen-rabbit-02-skin-horse.webp",
-              "alt": "A little toy rabbit listens to an old brown toy horse in the quiet nursery.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/01.md"
         },
         {
           "id": "a-favourite-friend",
           "title": "A Favourite Friend",
-          "path": "chapters/02.md",
-          "illustrations": [
-            {
-              "id": "generated-03-garden-friends",
-              "blockId": "garden-games",
-              "path": "illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
-              "alt": "The Boy takes his beloved toy rabbit for a ride in a garden wheelbarrow.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/02.md"
         },
         {
           "id": "among-real-rabbits",
           "title": "In the Bracken",
-          "path": "chapters/03.md",
-          "illustrations": [
-            {
-              "id": "generated-04-wild-rabbits",
-              "blockId": "wild-rabbits",
-              "path": "illustrations/generated/the-velveteen-rabbit-04-wild-rabbits.webp",
-              "alt": "The toy rabbit sits in bracken as two lively wild rabbits hop nearby.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/03.md"
         },
         {
           "id": "a-very-ill-boy",
           "title": "A Change of Plans",
-          "path": "chapters/04.md",
-          "illustrations": [
-            {
-              "id": "generated-05-illness",
-              "blockId": "bunny-keeps-watch",
-              "path": "illustrations/generated/the-velveteen-rabbit-05-illness.webp",
-              "alt": "The Boy rests in bed beside his much-loved worn toy rabbit.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/04.md"
         },
         {
           "id": "nursery-magic",
           "title": "The Fairy's Gift",
-          "path": "chapters/05.md",
-          "illustrations": [
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical 1922 illustrations by William Nicholson",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/11757/pg11757-images.html",
+            "notes": "Original seven narrative plates from the 1922 edition; Nicholson died in 1949, UK and US public domain. Original plates are separately available with the retelling; this does not add a classic text edition. Decorative partial crop excluded."
+          },
+          "chapters": [
             {
-              "id": "generated-06-tear-flower",
-              "blockId": "magic-flower",
-              "path": "illustrations/generated/the-velveteen-rabbit-06-tear-flower.webp",
-              "alt": "A tiny fairy appears in a golden flower beside the lonely old toy rabbit.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "christmas-toy",
+              "illustrations": [
+                {
+                  "id": "nicholson-christmas",
+                  "blockId": "christmas-stocking",
+                  "path": "illustrations/historic/nicholson-christmas.webp",
+                  "alt": "The toy rabbit sits in a Christmas stocking with other gifts.",
+                  "width": 285,
+                  "height": 357,
+                  "placement": "full-width",
+                  "caption": "Illustration by William Nicholson, 1922."
+                },
+                {
+                  "id": "nicholson-horse",
+                  "blockId": "what-is-real",
+                  "path": "illustrations/historic/nicholson-horse.webp",
+                  "alt": "The old toy horse stands beside books and toys.",
+                  "width": 529,
+                  "height": 350,
+                  "placement": "full-width",
+                  "caption": "Illustration by William Nicholson, 1922."
+                }
+              ]
             },
             {
-              "id": "generated-07-first-hop",
-              "blockId": "first-hop",
-              "path": "illustrations/generated/the-velveteen-rabbit-07-first-hop.webp",
-              "alt": "The newly living rabbit leaps joyfully in a moonlit clearing with other rabbits.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "a-favourite-friend",
+              "illustrations": [
+                {
+                  "id": "nicholson-spring",
+                  "blockId": "garden-games",
+                  "path": "illustrations/historic/nicholson-spring.webp",
+                  "alt": "The toy rabbit sits alone outdoors in the spring.",
+                  "width": 285,
+                  "height": 349,
+                  "placement": "full-width",
+                  "caption": "Illustration by William Nicholson, 1922."
+                }
+              ]
             },
             {
-              "id": "generated-08-spring-return",
-              "blockId": "spring-reunion",
-              "path": "illustrations/generated/the-velveteen-rabbit-08-spring-return.webp",
-              "alt": "The Boy smiles at two wild rabbits, one of whom looks like his old toy.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "among-real-rabbits",
+              "illustrations": [
+                {
+                  "id": "nicholson-summer",
+                  "blockId": "wild-rabbits",
+                  "path": "illustrations/historic/nicholson-summer.webp",
+                  "alt": "The toy rabbit meets living rabbits outdoors.",
+                  "width": 533,
+                  "height": 365,
+                  "placement": "full-width",
+                  "caption": "Illustration by William Nicholson, 1922."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-very-ill-boy",
+              "illustrations": [
+                {
+                  "id": "nicholson-anxious",
+                  "blockId": "bunny-keeps-watch",
+                  "path": "illustrations/historic/nicholson-anxious.webp",
+                  "alt": "The worn toy rabbit stands beside furniture in the sickroom.",
+                  "width": 274,
+                  "height": 344,
+                  "placement": "full-width",
+                  "caption": "Illustration by William Nicholson, 1922."
+                }
+              ]
+            },
+            {
+              "chapterId": "nursery-magic",
+              "illustrations": [
+                {
+                  "id": "nicholson-fairy",
+                  "blockId": "magic-flower",
+                  "path": "illustrations/historic/nicholson-fairy.webp",
+                  "alt": "The nursery fairy appears in a flower.",
+                  "width": 278,
+                  "height": 345,
+                  "placement": "full-width",
+                  "caption": "Illustration by William Nicholson, 1922."
+                },
+                {
+                  "id": "nicholson-last",
+                  "blockId": "first-hop",
+                  "path": "illustrations/historic/nicholson-last.webp",
+                  "alt": "Two living rabbits in the woodland.",
+                  "width": 521,
+                  "height": 355,
+                  "placement": "full-width",
+                  "caption": "Illustration by William Nicholson, 1922."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+          },
+          "chapters": [
+            {
+              "chapterId": "christmas-toy",
+              "illustrations": [
+                {
+                  "id": "generated-01-christmas",
+                  "blockId": "christmas-stocking",
+                  "path": "illustrations/generated/the-velveteen-rabbit-01-christmas.webp",
+                  "alt": "A soft spotted toy rabbit sits in a Christmas stocking among little presents.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-skin-horse",
+                  "blockId": "what-is-real",
+                  "path": "illustrations/generated/the-velveteen-rabbit-02-skin-horse.webp",
+                  "alt": "A little toy rabbit listens to an old brown toy horse in the quiet nursery.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-favourite-friend",
+              "illustrations": [
+                {
+                  "id": "generated-03-garden-friends",
+                  "blockId": "garden-games",
+                  "path": "illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
+                  "alt": "The Boy takes his beloved toy rabbit for a ride in a garden wheelbarrow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "among-real-rabbits",
+              "illustrations": [
+                {
+                  "id": "generated-04-wild-rabbits",
+                  "blockId": "wild-rabbits",
+                  "path": "illustrations/generated/the-velveteen-rabbit-04-wild-rabbits.webp",
+                  "alt": "The toy rabbit sits in bracken as two lively wild rabbits hop nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-very-ill-boy",
+              "illustrations": [
+                {
+                  "id": "generated-05-illness",
+                  "blockId": "bunny-keeps-watch",
+                  "path": "illustrations/generated/the-velveteen-rabbit-05-illness.webp",
+                  "alt": "The Boy rests in bed beside his much-loved worn toy rabbit.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "nursery-magic",
+              "illustrations": [
+                {
+                  "id": "generated-06-tear-flower",
+                  "blockId": "magic-flower",
+                  "path": "illustrations/generated/the-velveteen-rabbit-06-tear-flower.webp",
+                  "alt": "A tiny fairy appears in a golden flower beside the lonely old toy rabbit.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-first-hop",
+                  "blockId": "first-hop",
+                  "path": "illustrations/generated/the-velveteen-rabbit-07-first-hop.webp",
+                  "alt": "The newly living rabbit leaps joyfully in a moonlit clearing with other rabbits.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-spring-return",
+                  "blockId": "spring-reunion",
+                  "path": "illustrations/generated/the-velveteen-rabbit-08-spring-return.webp",
+                  "alt": "The Boy smiles at two wild rabbits, one of whom looks like his old toy.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
             }
           ]
         }

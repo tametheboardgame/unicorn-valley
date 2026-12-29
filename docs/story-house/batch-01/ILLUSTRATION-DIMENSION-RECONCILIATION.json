@@ -1,0 +1,902 @@
+[
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/tin-woodman.webp",
+    "previous": [1283, 2937],
+    "actual": [524, 1200]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/lion.webp",
+    "previous": [2018, 2534],
+    "actual": [900, 1130]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/kansas-tornado.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/dorothy-arrives.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/meeting-scarecrow.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/tin-woodman.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/cowardly-lion.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/emerald-city.webp",
+    "previous": [1536, 1024],
+    "actual": [1600, 900]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/giant-wizard-face.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/witch-watches.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/wizard-revealed.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/gifts-from-oz.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/lion-king.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/glinda.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/home-to-kansas.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/tin-woodman.webp",
+    "previous": [1283, 2937],
+    "actual": [524, 1200]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/lion.webp",
+    "previous": [2018, 2534],
+    "actual": [900, 1130]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/kansas-tornado.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/dorothy-arrives.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/meeting-scarecrow.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/tin-woodman.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/cowardly-lion.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/emerald-city.webp",
+    "previous": [1536, 1024],
+    "actual": [1600, 900]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/giant-wizard-face.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/witch-watches.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/wizard-revealed.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/gifts-from-oz.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/lion-king.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/glinda.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-wonderful-wizard-of-oz",
+    "path": "illustrations/generated/home-to-kansas.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-ugly-duckling",
+    "path": "illustrations/little-house.webp",
+    "previous": [1262, 1600],
+    "actual": [900, 1141]
+  },
+  {
+    "book": "the-ugly-duckling",
+    "path": "illustrations/little-house.webp",
+    "previous": [1262, 1600],
+    "actual": [900, 1141]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/midnight-castle.webp",
+    "previous": [1827, 2563],
+    "actual": [898, 1260]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/secret-path.webp",
+    "previous": [1500, 1023],
+    "actual": [1200, 818]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/worn-out-shoes.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/hidden-bed-stair.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/silver-wood.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/midnight-ballroom.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/the-proof.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/midnight-castle.webp",
+    "previous": [1827, 2563],
+    "actual": [898, 1260]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/secret-path.webp",
+    "previous": [1500, 1023],
+    "actual": [1200, 818]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/worn-out-shoes.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/hidden-bed-stair.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/silver-wood.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/midnight-ballroom.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-twelve-dancing-princesses",
+    "path": "illustrations/generated/the-proof.webp",
+    "previous": [768, 512],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "the-town-mouse-and-the-country-mouse",
+    "path": "illustrations/country.webp",
+    "previous": [435, 600],
+    "actual": [869, 1200]
+  },
+  {
+    "book": "the-town-mouse-and-the-country-mouse",
+    "path": "illustrations/feast.webp",
+    "previous": [800, 173],
+    "actual": [1200, 259]
+  },
+  {
+    "book": "the-town-mouse-and-the-country-mouse",
+    "path": "illustrations/danger.webp",
+    "previous": [800, 186],
+    "actual": [1200, 278]
+  },
+  {
+    "book": "the-town-mouse-and-the-country-mouse",
+    "path": "illustrations/generated/town-feast-danger.webp",
+    "previous": [1536, 345],
+    "actual": [1536, 348]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-01-rabbit-family.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-02-forbidden-garden.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-03-under-the-gate.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-04-feast-mcgregor.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-05-chase.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-06-gooseberry-net.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-07-watering-can.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-08-lost-garden.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-09-sparrows.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-10-final-escape.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-tale-of-peter-rabbit",
+    "path": "illustrations/generated/peter-rabbit-11-safe-at-home.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "the-princess-and-the-pea",
+    "path": "illustrations/mattresses.webp",
+    "previous": [1760, 2332],
+    "actual": [900, 1193]
+  },
+  {
+    "book": "the-princess-and-the-pea",
+    "path": "illustrations/mattresses.webp",
+    "previous": [1760, 2332],
+    "actual": [900, 1193]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/lost-in-the-house.webp",
+    "previous": [936, 1375],
+    "actual": [429, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/pigeons.webp",
+    "previous": [933, 1378],
+    "actual": [429, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/king-papa.webp",
+    "previous": [926, 1381],
+    "actual": [458, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/grandmother.webp",
+    "previous": [936, 1378],
+    "actual": [458, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/curdie-follows.webp",
+    "previous": [936, 1379],
+    "actual": [429, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/safe-at-home.webp",
+    "previous": [936, 1382],
+    "actual": [456, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/curdie-torch.webp",
+    "previous": [936, 1383],
+    "actual": [454, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/goblins.webp",
+    "previous": [930, 1386],
+    "actual": [450, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/lost-in-passages.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/old-lady-upstairs.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/curdie-sings.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/goblin-palace.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/king-papa.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/silver-thread.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/cobs-creatures.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/curdie-captured.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/thread-leads.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/behind-rock.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/trust-thread.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/house-attack.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/curdies-guide.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/flood.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/what-irene-kept.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/lost-in-the-house.webp",
+    "previous": [936, 1375],
+    "actual": [429, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/pigeons.webp",
+    "previous": [933, 1378],
+    "actual": [429, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/curdie-torch.webp",
+    "previous": [936, 1383],
+    "actual": [454, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/king-papa.webp",
+    "previous": [926, 1381],
+    "actual": [458, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/grandmother.webp",
+    "previous": [936, 1378],
+    "actual": [458, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/goblins.webp",
+    "previous": [930, 1386],
+    "actual": [450, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/safe-at-home.webp",
+    "previous": [936, 1382],
+    "actual": [456, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/curdie-follows.webp",
+    "previous": [936, 1379],
+    "actual": [429, 600]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/lost-in-passages.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/old-lady-upstairs.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/curdie-sings.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/cobs-creatures.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/goblin-palace.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/king-papa.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/silver-thread.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/curdie-captured.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/thread-leads.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/behind-rock.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/trust-thread.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/house-attack.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/curdies-guide.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-princess-and-the-goblin",
+    "path": "illustrations/generated/flood.webp",
+    "previous": [1536, 1024],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-03.webp",
+    "previous": [320, 320],
+    "actual": [317, 320]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-06.webp",
+    "previous": [320, 320],
+    "actual": [316, 320]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-10.webp",
+    "previous": [320, 320],
+    "actual": [315, 320]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-13.webp",
+    "previous": [320, 320],
+    "actual": [316, 320]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-20.webp",
+    "previous": [320, 320],
+    "actual": [319, 320]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-23.webp",
+    "previous": [320, 320],
+    "actual": [317, 320]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-25.webp",
+    "previous": [320, 320],
+    "actual": [313, 320]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-26.webp",
+    "previous": [320, 320],
+    "actual": [319, 320]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-32.webp",
+    "previous": [320, 320],
+    "actual": [316, 320]
+  },
+  {
+    "book": "the-duck-bread-baker",
+    "path": "illustrations/page-37.webp",
+    "previous": [320, 320],
+    "actual": [319, 320]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/game-comes-to-life.webp",
+    "previous": [812, 1236],
+    "actual": [788, 1200]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/thing-in-the-sand.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/golden-guineas.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/into-the-sky.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/sunset-on-tower.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/house-becomes-castle.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/defend-castle.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/very-large-robert.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/jewels.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/last-favour.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/game-comes-to-life.webp",
+    "previous": [812, 1236],
+    "actual": [788, 1200]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/thing-in-the-sand.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/golden-guineas.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/into-the-sky.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/sunset-on-tower.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/house-becomes-castle.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/defend-castle.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/very-large-robert.webp",
+    "previous": [1448, 1086],
+    "actual": [1333, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/jewels.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "five-children-and-it",
+    "path": "illustrations/generated/last-favour.webp",
+    "previous": [1536, 1024],
+    "actual": [1500, 1000]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/white-rabbit.webp",
+    "previous": [789, 1207],
+    "actual": [784, 1200]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/caterpillar.webp",
+    "previous": [1116, 1492],
+    "actual": [898, 1200]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/queen-croquet.webp",
+    "previous": [983, 1203],
+    "actual": [900, 1101]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/generated/alice-01-tiny-door.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/generated/alice-02-giant-tears.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/generated/alice-02-pool-of-tears.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/generated/alice-03-caucus-race.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/generated/alice-03-everybody-wins.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/generated/alice-03-dinah-offends-everyone.webp",
+    "previous": [1536, 1024],
+    "actual": [1448, 1086]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/white-rabbit.webp",
+    "previous": [789, 1207],
+    "actual": [784, 1200]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/caterpillar.webp",
+    "previous": [1116, 1492],
+    "actual": [898, 1200]
+  },
+  {
+    "book": "alices-adventures-in-wonderland",
+    "path": "illustrations/queen-croquet.webp",
+    "previous": [983, 1203],
+    "actual": [900, 1101]
+  }
+]

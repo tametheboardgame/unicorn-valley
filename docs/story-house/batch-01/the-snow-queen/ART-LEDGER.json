@@ -161,14 +161,20 @@
     {
       "scene": "14-reindeer-through-snow",
       "sourceName": "sh2-b01-the-snow-queen-14-reindeer-through-snow-v1.png",
-      "localSourcePath": "art/14-reindeer-through-snow-v1.png",
-      "sha256": "594417f07aaf2421b53c11f8735c18e65224f65194988a829d8b6499ffac5ec7",
+      "sha256": "93fe8dbb834cbf63adf8ae0689647f24a12b3265cfe6cb1053a340c2dc347d02",
       "dimensions": [1536, 1024],
-      "revision": 1,
+      "revision": 2,
       "review": "pass",
-      "reviewEvidence": "Independent actual selected-scene visual review PASS. Gerda and reindeer part near berry bush, palace horizon, feet/hands discreetly covered/hidden; aurora. Cottage edge visible left; broad transitional landscape.",
+      "reviewEvidence": "29 December continuity review, actual regenerated 1536×1024 PNG visually inspected and exact in-place Drive replacement metadata independently verified. Gerda visibly barefoot and bare-handed; same reindeer, red berry bush and distant castle. Removed misleading nearby cottage, keeping the snowy transition consistent with the passage.",
       "driveFileId": "1m1H9j1-16eVHlYuWAgDOiRDJG7asE9vL",
-      "stagingVerified": true
+      "stagingVerified": true,
+      "previousRevision": {
+        "revision": 1,
+        "sha256": "594417f07aaf2421b53c11f8735c18e65224f65194988a829d8b6499ffac5ec7",
+        "reviewEvidence": "Independent actual selected-scene visual review PASS. Gerda and reindeer part near berry bush, palace horizon, feet/hands discreetly covered/hidden; aurora. Cottage edge visible left; broad transitional landscape."
+      },
+      "sourceSizeBytes": 3242042,
+      "continuityPassDate": "2026-12-29"
     },
     {
       "scene": "15-kay-ice-tiles",

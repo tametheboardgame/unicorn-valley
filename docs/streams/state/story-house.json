@@ -7,6 +7,6 @@
   "branch": "agent/story-house-b01-preview",
   "prNumber": 456,
   "baseMainSha": "3a9b0b4856967425700a1863b2f47a87b1d3cc7e",
-  "updatedOn": "2026-12-28",
-  "note": "Draft #456: all ten manuscripts and 132 final WIF illustrations exact verified, 27 catalogue entries; both real local reader routes, mobile reload, six shelf dimensions, discovery and cover fallback passed. Exact immutable hosted qualification underway; grouped human acceptance and separate release instruction mandatory."
+  "updatedOn": "2026-12-29",
+  "note": "Draft #456: David praised initial ten-title preview and asked for continuity, historical illustration ingestion and synthetic heading cleanup. 61 attributed historic assets, legacy scene/150 dimension corrections, reader and catalogue guard changes. Three modern source PNGs staged/reviewed; WIF and final exact candidate preview qualification pending. Explicit human review/release required."
 }

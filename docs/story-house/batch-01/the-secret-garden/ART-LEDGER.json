@@ -245,14 +245,20 @@
     {
       "scene": "21-stories-outside",
       "sourceName": "sh2-b01-the-secret-garden-21-stories-outside-v1.png",
-      "localSourcePath": "art/21-stories-outside-v1.png",
-      "sha256": "7b0f2d4d9c288ea8d594fbfc1af78f58f87e21f4c817c4854a90c85fbe02f523",
+      "sha256": "6416c9583b6a3ea481587fbf11a1a3dd806882a9031d264b6035d064fd373229",
       "dimensions": [1536, 1024],
-      "revision": 1,
-      "reviewEvidence": "Independent actual selected-art review PASS. Same established bedroom and faces, warm daytime storytelling and animated gestures distinguish from first meeting.",
+      "revision": 2,
+      "reviewEvidence": "29 December continuity review, actual regenerated 1536×1024 PNG visually inspected and exact in-place Drive replacement metadata independently verified. Same room, Mary and Colin, expressions and poses as approved; moonlit window replaces daytime view, consistent with the night conversation.",
       "driveFileId": "1jWZ6EKbjeClyEq5QMTi49E4AsOsCyIFo",
       "review": "pass",
-      "stagingVerified": true
+      "stagingVerified": true,
+      "previousRevision": {
+        "revision": 1,
+        "sha256": "7b0f2d4d9c288ea8d594fbfc1af78f58f87e21f4c817c4854a90c85fbe02f523",
+        "reviewEvidence": "Independent actual selected-art review PASS. Same established bedroom and faces, warm daytime storytelling and animated gestures distinguish from first meeting."
+      },
+      "sourceSizeBytes": 2740341,
+      "continuityPassDate": "2026-12-29"
     },
     {
       "scene": "22-comfort-colin",

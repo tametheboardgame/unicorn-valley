@@ -10,6 +10,20 @@
   },
   "coverSets": [
     {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/full-classic/potter-04.webp",
+        "alt": "Mrs Rabbit and her children in their shop beneath the fir tree."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Original 1904 illustrations by Beatrix Potter",
+        "sourceUrl": "https://www.gutenberg.org/cache/epub/14407/pg14407-images.html",
+        "notes": "The source edition reproduces Potter’s 1904 illustrations. Potter died in 1943; UK and US public domain. All 26 narrative plates appear in the Full Classic source sequence. The original illustrated frontispiece is available as a historic cover, not a duplicate story plate. The Modern text uses only matching scenes."
+      }
+    },
+    {
       "id": "modern",
       "label": "Modern Covers",
       "cover": {
@@ -64,98 +78,216 @@
         {
           "id": "benjamin-finds-peter",
           "title": "A Whisper in the Wood",
-          "path": "chapters/01.md",
-          "illustrations": [
-            {
-              "id": "generated-01-cousins",
-              "blockId": "benjamin-and-peter",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-01-cousins.webp",
-              "alt": "Benjamin Bunny meets Peter, who has lost his jacket and shoes, beside the fir-tree burrow.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            },
-            {
-              "id": "generated-02-garden-view",
-              "blockId": "garden-from-outside",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-02-garden-view.webp",
-              "alt": "The cousins spot Peter's clothes on a scarecrow from the wall above the garden.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/01.md"
         },
         {
           "id": "back-to-the-garden",
           "title": "Back in Mr McGregor's Garden",
-          "path": "chapters/02.md",
-          "illustrations": [
-            {
-              "id": "generated-03-scarecrow",
-              "blockId": "scarecrow-clothes",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
-              "alt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            },
-            {
-              "id": "generated-04-onion-path",
-              "blockId": "vegetable-paths",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-04-onion-path.webp",
-              "alt": "Peter and Benjamin carry onions through the garden while little mice watch from the wall.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/02.md"
         },
         {
           "id": "the-cat-and-the-basket",
           "title": "A Basket and a Cat",
-          "path": "chapters/03.md",
-          "illustrations": [
-            {
-              "id": "generated-05-cat-basket",
-              "blockId": "cat-on-basket",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-05-cat-basket.webp",
-              "alt": "The garden cat sits on a wicker basket, trapping the two rabbits underneath.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            },
-            {
-              "id": "generated-06-rescue",
-              "blockId": "old-benjamin-rescue",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-06-rescue.webp",
-              "alt": "Benjamin's father lifts the basket and frees the cousins after the cat leaves.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/03.md"
         },
         {
           "id": "home-again",
           "title": "Home Again",
-          "path": "chapters/04.md",
-          "illustrations": [
+          "path": "chapters/04.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1904 illustrations by Beatrix Potter",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/14407/pg14407-images.html",
+            "notes": "The source edition reproduces Potter’s 1904 illustrations. Potter died in 1943; UK and US public domain. All 26 narrative plates appear in the Full Classic source sequence. The original illustrated frontispiece is available as a historic cover, not a duplicate story plate. The Modern text uses only matching scenes."
+          },
+          "chapters": [
             {
-              "id": "generated-07-home",
-              "blockId": "safe-at-the-burrow",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-07-home.webp",
-              "alt": "Mrs Rabbit welcomes Peter and Benjamin home and hangs the onions beside dried herbs.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "benjamin-finds-peter",
+              "illustrations": [
+                {
+                  "id": "potter-retelling-19",
+                  "blockId": "benjamin-and-peter",
+                  "path": "illustrations/full-classic/potter-19.webp",
+                  "alt": "Benjamin meets Peter, who is wrapped in a red handkerchief.",
+                  "width": 1063,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-retelling-23",
+                  "blockId": "garden-from-outside",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Peter and Benjamin look over the wall into Mr McGregor’s garden.",
+                  "width": 939,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "back-to-the-garden",
+              "illustrations": [
+                {
+                  "id": "potter-retelling-28",
+                  "blockId": "scarecrow-clothes",
+                  "path": "illustrations/full-classic/potter-28.webp",
+                  "alt": "Peter wears his returned blue jacket and Benjamin tries on the scarecrow’s hat.",
+                  "width": 1109,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-retelling-32",
+                  "blockId": "vegetable-paths",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "The cousins carry onions past leafy vegetables.",
+                  "width": 1027,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-cat-and-the-basket",
+              "illustrations": [
+                {
+                  "id": "potter-retelling-47",
+                  "blockId": "cat-on-basket",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "The cat sits on top of the wicker basket.",
+                  "width": 1198,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-again",
+              "illustrations": [
+                {
+                  "id": "potter-retelling-58",
+                  "blockId": "safe-at-the-burrow",
+                  "path": "illustrations/full-classic/potter-58.webp",
+                  "alt": "Mrs Rabbit welcomes the cousins home beneath the fir tree.",
+                  "width": 980,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Scene-level source and independent visual review in SH2-B01 art ledger; no historic or contemporary publisher artwork copied."
+          },
+          "chapters": [
+            {
+              "chapterId": "benjamin-finds-peter",
+              "illustrations": [
+                {
+                  "id": "generated-01-cousins",
+                  "blockId": "benjamin-and-peter",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-01-cousins.webp",
+                  "alt": "Benjamin Bunny meets Peter, who has lost his jacket and shoes, beside the fir-tree burrow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-garden-view",
+                  "blockId": "garden-from-outside",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-02-garden-view.webp",
+                  "alt": "The cousins spot Peter's clothes on a scarecrow from the wall above the garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "back-to-the-garden",
+              "illustrations": [
+                {
+                  "id": "generated-03-scarecrow",
+                  "blockId": "scarecrow-clothes",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+                  "alt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-onion-path",
+                  "blockId": "vegetable-paths",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-04-onion-path.webp",
+                  "alt": "Peter and Benjamin carry onions through the garden while little mice watch from the wall.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-cat-and-the-basket",
+              "illustrations": [
+                {
+                  "id": "generated-05-cat-basket",
+                  "blockId": "cat-on-basket",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-05-cat-basket.webp",
+                  "alt": "The garden cat sits on a wicker basket, trapping the two rabbits underneath.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-rescue",
+                  "blockId": "old-benjamin-rescue",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-06-rescue.webp",
+                  "alt": "Benjamin's father lifts the basket and frees the cousins after the cat leaves.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-again",
+              "illustrations": [
+                {
+                  "id": "generated-07-home",
+                  "blockId": "safe-at-the-burrow",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-07-home.webp",
+                  "alt": "Mrs Rabbit welcomes Peter and Benjamin home and hangs the onions beside dried herbs.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
             }
           ]
         }
@@ -174,9 +306,10 @@
           "notes": "Frederick Warne copyright 1904, renewed 1932 (later US printing, exact printing date unknown). Full attributed Gutenberg narrative, no first-print collation claim; compared to LoC 1904 scan and validated Wikisource. All source paragraphs preserved. UK/US rights; no later publisher matter."
         },
         "illustrations": {
-          "status": "original",
-          "source": "Six matching new Story House illustrations reused from modern edition",
-          "notes": "No modern rescue image included in Full Classic because it differs from the original rescue passage; no historic illustration claim."
+          "status": "public-domain",
+          "source": "Original 1904 illustrations by Beatrix Potter",
+          "sourceUrl": "https://www.gutenberg.org/cache/epub/14407/pg14407-images.html",
+          "notes": "The source edition reproduces Potter’s 1904 illustrations. Potter died in 1943; UK and US public domain. All 26 narrative plates appear in the Full Classic source sequence. The original illustrated frontispiece is available as a historic cover, not a duplicate story plate. The Modern text uses only matching scenes."
         },
         "edition": {
           "status": "original",
@@ -194,87 +327,27 @@
         {
           "id": "page-02",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-02.md",
-          "illustrations": [
-            {
-              "id": "generated-01-cousins",
-              "blockId": "p02-b04",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-01-cousins.webp",
-              "alt": "Benjamin Bunny meets Peter, who has lost his jacket and shoes, beside the fir-tree burrow.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-02.md"
         },
         {
           "id": "page-03",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-03.md",
-          "illustrations": [
-            {
-              "id": "generated-02-garden-view",
-              "blockId": "p03-b04",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-02-garden-view.webp",
-              "alt": "The cousins spot Peter's clothes on a scarecrow from the wall above the garden.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-03.md"
         },
         {
           "id": "page-04",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-04.md",
-          "illustrations": [
-            {
-              "id": "generated-03-scarecrow",
-              "blockId": "p04-b07",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
-              "alt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-04.md"
         },
         {
           "id": "page-05",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-05.md",
-          "illustrations": [
-            {
-              "id": "generated-04-onion-path",
-              "blockId": "p05-b07",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-04-onion-path.webp",
-              "alt": "Peter and Benjamin carry onions through the garden while little mice watch from the wall.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-05.md"
         },
         {
           "id": "page-06",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-06.md",
-          "illustrations": [
-            {
-              "id": "generated-05-cat-basket",
-              "blockId": "p06-b07",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-05-cat-basket.webp",
-              "alt": "The garden cat sits on a wicker basket, trapping the two rabbits underneath.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-06.md"
         },
         {
           "id": "page-07",
@@ -294,17 +367,431 @@
         {
           "id": "page-10",
           "title": "The Tale of Benjamin Bunny (continued)",
-          "path": "editions/full-classic/pages/page-10.md",
-          "illustrations": [
+          "path": "editions/full-classic/pages/page-10.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1904 illustrations by Beatrix Potter",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/14407/pg14407-images.html",
+            "notes": "The source edition reproduces Potter’s 1904 illustrations. Potter died in 1943; UK and US public domain. All 26 narrative plates appear in the Full Classic source sequence. The original illustrated frontispiece is available as a historic cover, not a duplicate story plate. The Modern text uses only matching scenes."
+          },
+          "chapters": [
             {
-              "id": "generated-07-home",
-              "blockId": "p10-b04",
-              "path": "illustrations/generated/the-tale-of-benjamin-bunny-07-home.webp",
-              "alt": "Mrs Rabbit welcomes Peter and Benjamin home and hangs the onions beside dried herbs.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "potter-original-08",
+                  "blockId": "p01-b01",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "Benjamin Bunny sits beside a woodland bank.",
+                  "width": 993,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-11",
+                  "blockId": "p01-b04",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Benjamin runs through the woodland.",
+                  "width": 958,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-12",
+                  "blockId": "p01-b05",
+                  "path": "illustrations/full-classic/potter-12.webp",
+                  "alt": "Mrs Rabbit and her young rabbits sit at a table beneath a tree.",
+                  "width": 1046,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "potter-original-15",
+                  "blockId": "p02-b01",
+                  "path": "illustrations/full-classic/potter-15.webp",
+                  "alt": "Benjamin Bunny approaches the tree roots.",
+                  "width": 925,
+                  "height": 1201,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-16",
+                  "blockId": "p02-b03",
+                  "path": "illustrations/full-classic/potter-16.webp",
+                  "alt": "Peter Rabbit sits wrapped in a red handkerchief.",
+                  "width": 951,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-19",
+                  "blockId": "p02-b04",
+                  "path": "illustrations/full-classic/potter-19.webp",
+                  "alt": "Benjamin meets Peter, who is wrapped in a red handkerchief.",
+                  "width": 1063,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "potter-original-20",
+                  "blockId": "p03-b01",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "The cousins hurry away together.",
+                  "width": 1082,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-23",
+                  "blockId": "p03-b04",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Peter and Benjamin look over the wall into Mr McGregor’s garden.",
+                  "width": 939,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "potter-original-24",
+                  "blockId": "p04-b02",
+                  "path": "illustrations/full-classic/potter-24.webp",
+                  "alt": "A rabbit climbs down while Peter’s red handkerchief hangs above.",
+                  "width": 1025,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-27",
+                  "blockId": "p04-b04",
+                  "path": "illustrations/full-classic/potter-27.webp",
+                  "alt": "The cousins stand together in the garden.",
+                  "width": 977,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-28",
+                  "blockId": "p04-b07",
+                  "path": "illustrations/full-classic/potter-28.webp",
+                  "alt": "Peter wears his returned blue jacket and Benjamin tries on the scarecrow’s hat.",
+                  "width": 1109,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "potter-original-31",
+                  "blockId": "p05-b01",
+                  "path": "illustrations/full-classic/potter-31.webp",
+                  "alt": "Peter and Benjamin stand in the vegetable garden among onions.",
+                  "width": 1050,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-32",
+                  "blockId": "p05-b03",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "The cousins carry onions past leafy vegetables.",
+                  "width": 1027,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-35",
+                  "blockId": "p05-b06",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "Peter carries the bundle of onions.",
+                  "width": 912,
+                  "height": 1101,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-36",
+                  "blockId": "p05-b07",
+                  "path": "illustrations/full-classic/potter-36.webp",
+                  "alt": "Little mice watch the rabbits pass through the garden.",
+                  "width": 981,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-39",
+                  "blockId": "p05-b09",
+                  "path": "illustrations/full-classic/potter-39.webp",
+                  "alt": "Peter stands beside flowerpots and a path.",
+                  "width": 1007,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "potter-original-40",
+                  "blockId": "p06-b01",
+                  "path": "illustrations/full-classic/potter-40.webp",
+                  "alt": "The rabbits carry the red bundle beside garden tubs.",
+                  "width": 988,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-43",
+                  "blockId": "p06-b03",
+                  "path": "illustrations/full-classic/potter-43.webp",
+                  "alt": "The cousins see the garden cat lying in their path.",
+                  "width": 1027,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-44",
+                  "blockId": "p06-b05",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "The garden cat approaches the upturned basket.",
+                  "width": 1017,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "potter-original-47",
+                  "blockId": "p07-b01",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "The cat sits on top of the wicker basket.",
+                  "width": 1198,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "potter-original-48",
+                  "blockId": "p08-b02",
+                  "path": "illustrations/full-classic/potter-48.webp",
+                  "alt": "Old Mr Bunny searches for the cousins beside the garden wall.",
+                  "width": 1045,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-51",
+                  "blockId": "p08-b06",
+                  "path": "illustrations/full-classic/potter-51.webp",
+                  "alt": "Old Mr Bunny confronts the cat in the historical story.",
+                  "width": 1026,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "potter-original-52",
+                  "blockId": "p09-b02",
+                  "path": "illustrations/full-classic/potter-52.webp",
+                  "alt": "Old Mr Bunny scolds and disciplines the young rabbits in the historical story.",
+                  "width": 1006,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-55",
+                  "blockId": "p09-b04",
+                  "path": "illustrations/full-classic/potter-55.webp",
+                  "alt": "Old Mr Bunny brings the young rabbits home.",
+                  "width": 1075,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "potter-original-57",
+                  "blockId": "p10-b01",
+                  "path": "illustrations/full-classic/potter-57.webp",
+                  "alt": "Mr McGregor looks into his garden.",
+                  "width": 1022,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-58",
+                  "blockId": "p10-b04",
+                  "path": "illustrations/full-classic/potter-58.webp",
+                  "alt": "Mrs Rabbit welcomes the cousins home beneath the fir tree.",
+                  "width": 980,
+                  "height": 1200,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Six matching new Story House illustrations reused from modern edition",
+            "notes": "No modern rescue image included in Full Classic because it differs from the original rescue passage; no historic illustration claim."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-01-cousins",
+                  "blockId": "p02-b04",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-01-cousins.webp",
+                  "alt": "Benjamin Bunny meets Peter, who has lost his jacket and shoes, beside the fir-tree burrow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-02-garden-view",
+                  "blockId": "p03-b04",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-02-garden-view.webp",
+                  "alt": "The cousins spot Peter's clothes on a scarecrow from the wall above the garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-03-scarecrow",
+                  "blockId": "p04-b07",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+                  "alt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-04-onion-path",
+                  "blockId": "p05-b07",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-04-onion-path.webp",
+                  "alt": "Peter and Benjamin carry onions through the garden while little mice watch from the wall.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-05-cat-basket",
+                  "blockId": "p06-b07",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-05-cat-basket.webp",
+                  "alt": "The garden cat sits on a wicker basket, trapping the two rabbits underneath.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "generated-07-home",
+                  "blockId": "p10-b04",
+                  "path": "illustrations/generated/the-tale-of-benjamin-bunny-07-home.webp",
+                  "alt": "Mrs Rabbit welcomes Peter and Benjamin home and hangs the onions beside dried herbs.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
             }
           ]
         }

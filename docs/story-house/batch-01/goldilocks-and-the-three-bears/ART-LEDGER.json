@@ -53,14 +53,20 @@
     {
       "scene": "05-reunion",
       "sourceName": "sh2-b01-goldilocks-05-reunion-v03.png",
-      "localSourcePath": "art/goldilocks-05-reunion-v03.png",
-      "sha256": "67cb5468ca85cb2da3c608507a27de1b3725af312569955b5b8a66a9d2c5f625",
+      "sha256": "f8d770dcc6ce6655321a58138f04a04f4aa8ddfdeb78206fb14db01b76341de2",
       "dimensions": [1536, 1024],
-      "revision": 3,
+      "revision": 4,
       "review": "pass",
-      "reviewEvidence": "Independent actual review PASS: Three bears distinct scaling/fur/clothing, standing girl offering flowers to Baby, matching room, centre 3:4 crop retains four faces and exchange.",
+      "reviewEvidence": "29 December continuity review, actual regenerated 1536×1024 PNG visually inspected and exact in-place Drive replacement metadata independently verified. Same characters and flowers; upper landing has stairs descending and three consistent blue, red and yellow beds, no false downstairs staircase.",
       "driveFileId": "10F7BCNw5sXRhNryAS_csda2UL-bHlbOt",
-      "stagingVerified": true
+      "stagingVerified": true,
+      "previousRevision": {
+        "revision": 3,
+        "sha256": "67cb5468ca85cb2da3c608507a27de1b3725af312569955b5b8a66a9d2c5f625",
+        "reviewEvidence": "Independent actual review PASS: Three bears distinct scaling/fur/clothing, standing girl offering flowers to Baby, matching room, centre 3:4 crop retains four faces and exchange."
+      },
+      "sourceSizeBytes": 3395163,
+      "continuityPassDate": "2026-12-29"
     }
   ],
   "cumulativeReview": "All five actual original landscape PNGs independently passed; same character, setting, visible props and centred cover composition. Rejected truncated v01 and portrait v02 reunion excluded."

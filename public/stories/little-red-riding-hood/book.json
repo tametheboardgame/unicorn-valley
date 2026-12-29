@@ -10,6 +10,20 @@
   },
   "coverSets": [
     {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/full-classic/crane-151.webp",
+        "alt": "Little Red Riding Hood meets the wolf in the woodland."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical 1886 illustrations by Walter Crane",
+        "sourceUrl": "https://www.gutenberg.org/cache/epub/19068/pg19068-images.html",
+        "notes": "Original artwork from 1886 Household Stories, translated by Lucy Crane, illustrating the Grimm rescue-version tale. Walter Crane died 1915; UK and US public domain. Not attributed to the separate Hunt text edition. Later Dover paratext is excluded."
+      }
+    },
+    {
       "id": "modern",
       "label": "Modern Covers",
       "cover": {
@@ -18,8 +32,8 @@
       },
       "rights": {
         "status": "original",
-        "source": "Planned new original Story House generated artwork",
-        "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
       }
     }
   ],
@@ -50,8 +64,8 @@
         },
         "illustrations": {
           "status": "original",
-          "source": "Planned new original Story House generated artwork",
-          "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
         },
         "edition": {
           "status": "original",
@@ -64,88 +78,156 @@
         {
           "id": "grandmothers-gift",
           "title": "A Basket for Grandmother",
-          "path": "chapters/01.md",
-          "illustrations": [
-            {
-              "id": "generated-01-red-cap",
-              "blockId": "the-red-cap",
-              "path": "illustrations/generated/little-red-riding-hood-01-red-cap.webp",
-              "alt": "Little Red-Cap takes a basket of treats from her mother.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            },
-            {
-              "id": "generated-02-wood-path",
-              "blockId": "the-wolf-and-flowers",
-              "path": "illustrations/generated/little-red-riding-hood-02-wood-path.webp",
-              "alt": "A grey wolf points out flowers beside the woodland path while Red-Cap listens.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/01.md"
         },
         {
           "id": "a-strange-grandmother",
           "title": "What Big Ears!",
-          "path": "chapters/02.md",
-          "illustrations": [
-            {
-              "id": "generated-03-big-ears",
-              "blockId": "what-big-ears",
-              "path": "illustrations/generated/little-red-riding-hood-03-big-ears.webp",
-              "alt": "Red-Cap looks at the wolf wearing Grandmother's nightcap in bed.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/02.md"
         },
         {
           "id": "woodman-rescue",
           "title": "Help at the Cottage",
-          "path": "chapters/03.md",
-          "illustrations": [
-            {
-              "id": "generated-04-rescue",
-              "blockId": "the-rescue",
-              "path": "illustrations/generated/little-red-riding-hood-04-rescue.webp",
-              "alt": "Red-Cap hugs Grandmother after a kindly woodman arrives to help.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "chapters/03.md"
         },
         {
           "id": "another-wolf",
           "title": "A Second Clever Trick",
-          "path": "chapters/04.md",
-          "illustrations": [
+          "path": "chapters/04.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical 1886 illustrations by Walter Crane",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/19068/pg19068-images.html",
+            "notes": "Original artwork from 1886 Household Stories, translated by Lucy Crane, illustrating the Grimm rescue-version tale. Walter Crane died 1915; UK and US public domain. Not attributed to the separate Hunt text edition. Later Dover paratext is excluded."
+          },
+          "chapters": [
             {
-              "id": "generated-05-second-wolf",
-              "blockId": "a-second-wolf",
-              "path": "illustrations/generated/little-red-riding-hood-05-second-wolf.webp",
-              "alt": "Red-Cap walks on the path while a different dark-grey wolf tries to distract her.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "grandmothers-gift",
+              "illustrations": [
+                {
+                  "id": "crane-modern-151",
+                  "blockId": "the-wolf-and-flowers",
+                  "path": "illustrations/full-classic/crane-151.webp",
+                  "alt": "Little Red Riding Hood meets the wolf in the woodland.",
+                  "width": 640,
+                  "height": 213,
+                  "placement": "full-width",
+                  "caption": "Illustration by Walter Crane, 1886."
+                }
+              ]
             },
             {
-              "id": "generated-06-home-safe",
-              "blockId": "the-trough-and-home",
-              "path": "illustrations/generated/little-red-riding-hood-06-home-safe.webp",
-              "alt": "A soaked wolf scrambles out of a shallow stone trough as Red-Cap and her grandmother watch safely from inside.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "a-strange-grandmother",
+              "illustrations": [
+                {
+                  "id": "crane-modern-154",
+                  "blockId": "what-big-ears",
+                  "path": "illustrations/full-classic/crane-154.webp",
+                  "alt": "The wolf in a nightcap lies in Grandmother’s bed.",
+                  "width": 640,
+                  "height": 160,
+                  "placement": "full-width",
+                  "caption": "Illustration by Walter Crane, 1886."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF materialisation recorded in the SH2-B01 art ledger. Modern illustrations are new original work, separate from attributed historical art. Classic-text modern artwork is mapped only to compatible passages."
+          },
+          "chapters": [
+            {
+              "chapterId": "grandmothers-gift",
+              "illustrations": [
+                {
+                  "id": "generated-01-red-cap",
+                  "blockId": "the-red-cap",
+                  "path": "illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+                  "alt": "Little Red-Cap takes a basket of treats from her mother.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-wood-path",
+                  "blockId": "the-wolf-and-flowers",
+                  "path": "illustrations/generated/little-red-riding-hood-02-wood-path.webp",
+                  "alt": "A grey wolf points out flowers beside the woodland path while Red-Cap listens.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-strange-grandmother",
+              "illustrations": [
+                {
+                  "id": "generated-03-big-ears",
+                  "blockId": "what-big-ears",
+                  "path": "illustrations/generated/little-red-riding-hood-03-big-ears.webp",
+                  "alt": "Red-Cap looks at the wolf wearing Grandmother's nightcap in bed.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "woodman-rescue",
+              "illustrations": [
+                {
+                  "id": "generated-04-rescue",
+                  "blockId": "the-rescue",
+                  "path": "illustrations/generated/little-red-riding-hood-04-rescue.webp",
+                  "alt": "Red-Cap hugs Grandmother after a kindly woodman arrives to help.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "another-wolf",
+              "illustrations": [
+                {
+                  "id": "generated-05-second-wolf",
+                  "blockId": "a-second-wolf",
+                  "path": "illustrations/generated/little-red-riding-hood-05-second-wolf.webp",
+                  "alt": "Red-Cap walks on the path while a different dark-grey wolf tries to distract her.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-home-safe",
+                  "blockId": "the-trough-and-home",
+                  "path": "illustrations/generated/little-red-riding-hood-06-home-safe.webp",
+                  "alt": "A soaked wolf scrambles out of a shallow stone trough as Red-Cap and her grandmother watch safely from inside.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
             }
           ]
         }
@@ -164,9 +246,10 @@
           "notes": "Complete 33 source segments, 1376 words including entire second wolf episode. Preserves source transcription word-for-word; no first-print typography/punctuation equivalence claimed. UK/US rights; original footnote and later publisher matter excluded."
         },
         "illustrations": {
-          "status": "original",
-          "source": "Four matching planned new Story House illustrations reused from modern edition",
-          "notes": "Modern softened rescue and non-fatal second wolf ending art deliberately not attached to historical text. All actual assets independently reviewed before release."
+          "status": "public-domain",
+          "source": "Historical 1886 illustrations by Walter Crane",
+          "sourceUrl": "https://www.gutenberg.org/cache/epub/19068/pg19068-images.html",
+          "notes": "Original artwork from 1886 Household Stories, translated by Lucy Crane, illustrating the Grimm rescue-version tale. Walter Crane died 1915; UK and US public domain. Not attributed to the separate Hunt text edition. Later Dover paratext is excluded."
         },
         "edition": {
           "status": "original",
@@ -179,68 +262,136 @@
         {
           "id": "page-01",
           "title": "Little Red-Cap",
-          "path": "editions/full-classic/pages/page-01.md",
-          "illustrations": [
-            {
-              "id": "generated-01-red-cap",
-              "blockId": "p01-b02",
-              "path": "illustrations/generated/little-red-riding-hood-01-red-cap.webp",
-              "alt": "Little Red-Cap takes a basket of treats from her mother.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-01.md"
         },
         {
           "id": "page-02",
           "title": "Little Red-Cap (continued)",
-          "path": "editions/full-classic/pages/page-02.md",
-          "illustrations": [
-            {
-              "id": "generated-02-wood-path",
-              "blockId": "p02-b10",
-              "path": "illustrations/generated/little-red-riding-hood-02-wood-path.webp",
-              "alt": "A grey wolf points out flowers beside the woodland path while Red-Cap listens.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-02.md"
         },
         {
           "id": "page-03",
           "title": "Little Red-Cap (continued)",
-          "path": "editions/full-classic/pages/page-03.md",
-          "illustrations": [
-            {
-              "id": "generated-03-big-ears",
-              "blockId": "p03-b07",
-              "path": "illustrations/generated/little-red-riding-hood-03-big-ears.webp",
-              "alt": "Red-Cap looks at the wolf wearing Grandmother's nightcap in bed.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
-            }
-          ]
+          "path": "editions/full-classic/pages/page-03.md"
         },
         {
           "id": "page-04",
           "title": "Little Red-Cap (continued)",
-          "path": "editions/full-classic/pages/page-04.md",
-          "illustrations": [
+          "path": "editions/full-classic/pages/page-04.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical 1886 illustrations by Walter Crane",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/19068/pg19068-images.html",
+            "notes": "Original artwork from 1886 Household Stories, translated by Lucy Crane, illustrating the Grimm rescue-version tale. Walter Crane died 1915; UK and US public domain. Not attributed to the separate Hunt text edition. Later Dover paratext is excluded."
+          },
+          "chapters": [
             {
-              "id": "generated-05-second-wolf",
-              "blockId": "p04-b03",
-              "path": "illustrations/generated/little-red-riding-hood-05-second-wolf.webp",
-              "alt": "Red-Cap walks on the path while a different dark-grey wolf tries to distract her.",
-              "placement": "full-width",
-              "width": 1536,
-              "height": 1024,
-              "caption": "Generated for Everhorn Story House."
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "crane-original-151",
+                  "blockId": "p02-b10",
+                  "path": "illustrations/full-classic/crane-151.webp",
+                  "alt": "Little Red Riding Hood meets the wolf in the woodland.",
+                  "width": 640,
+                  "height": 213,
+                  "placement": "full-width",
+                  "caption": "Illustration by Walter Crane, 1886."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "crane-original-154",
+                  "blockId": "p03-b07",
+                  "path": "illustrations/full-classic/crane-154.webp",
+                  "alt": "The wolf in a nightcap lies in Grandmother’s bed.",
+                  "width": 640,
+                  "height": 160,
+                  "placement": "full-width",
+                  "caption": "Illustration by Walter Crane, 1886."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, with source identities and WIF revisions recorded in the SH2-B01 art ledger. New Modern illustration artwork is separate from attributed historical art; reuse only at compatible Classic-text passages."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-red-cap",
+                  "blockId": "p01-b02",
+                  "path": "illustrations/generated/little-red-riding-hood-01-red-cap.webp",
+                  "alt": "Little Red-Cap takes a basket of treats from her mother.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-wood-path",
+                  "blockId": "p02-b10",
+                  "path": "illustrations/generated/little-red-riding-hood-02-wood-path.webp",
+                  "alt": "A grey wolf points out flowers beside the woodland path while Red-Cap listens.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-big-ears",
+                  "blockId": "p03-b07",
+                  "path": "illustrations/generated/little-red-riding-hood-03-big-ears.webp",
+                  "alt": "Red-Cap looks at the wolf wearing Grandmother's nightcap in bed.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-05-second-wolf",
+                  "blockId": "p04-b03",
+                  "path": "illustrations/generated/little-red-riding-hood-05-second-wolf.webp",
+                  "alt": "Red-Cap walks on the path while a different dark-grey wolf tries to distract her.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
             }
           ]
         }

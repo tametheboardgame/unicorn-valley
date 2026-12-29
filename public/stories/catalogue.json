@@ -143,6 +143,12 @@
       "coverAlt": "Goldilocks offers her flowers to Baby Bear as the three bears listen.",
       "coverSets": [
         {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/goldilocks-and-the-three-bears/illustrations/historic/pyle-frontispiece.webp",
+          "coverAlt": "The three bears discover a young Goldilocks sitting up in their bed."
+        },
+        {
           "id": "modern",
           "label": "Modern Covers",
           "coverPath": "/stories/goldilocks-and-the-three-bears/illustrations/generated/goldilocks-and-the-three-bears-05-reunion.webp",
@@ -196,6 +202,12 @@
       "coverPath": "/stories/little-red-riding-hood/illustrations/generated/little-red-riding-hood-01-red-cap.webp",
       "coverAlt": "Little Red-Cap takes a basket of treats from her mother.",
       "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/little-red-riding-hood/illustrations/full-classic/crane-151.webp",
+          "coverAlt": "Little Red Riding Hood meets the wolf in the woodland."
+        },
         {
           "id": "modern",
           "label": "Modern Covers",
@@ -438,6 +450,12 @@
       "coverPath": "/stories/the-emperors-new-clothes/illustrations/generated/the-emperors-new-clothes-01-wardrobe-palace.webp",
       "coverAlt": "The emperor admires his splendid coats, crowns and hats in his royal dressing room.",
       "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-emperors-new-clothes/illustrations/full-classic/tegner-leaf-506.webp",
+          "coverAlt": "Ornamental royal collar, hat and shoes surrounding a blank space."
+        },
         {
           "id": "modern",
           "label": "Modern Covers",
@@ -922,6 +940,12 @@
       "coverAlt": "Mary parts the ivy and turns an iron key in the green garden door.",
       "coverSets": [
         {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-secret-garden/illustrations/full-classic/kirk-cover.webp",
+          "coverAlt": "1911 cover showing Mary looking through the ivy at the garden wall."
+        },
+        {
           "id": "modern",
           "label": "Modern Covers",
           "coverPath": "/stories/the-secret-garden/illustrations/generated/the-secret-garden-10-unlock-door.webp",
@@ -979,6 +1003,12 @@
       "coverPath": "/stories/the-snow-queen/illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
       "coverAlt": "Kay and Gerda share a picture book by the roses between their two rooftop windows.",
       "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-snow-queen/illustrations/full-classic/tegner-leaf-176.webp",
+          "coverAlt": "Two small roof windows and their shared garden among the roof tiles."
+        },
         {
           "id": "modern",
           "label": "Modern Covers",
@@ -1038,6 +1068,12 @@
       "coverPath": "/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
       "coverAlt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat.",
       "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-tale-of-benjamin-bunny/illustrations/full-classic/potter-04.webp",
+          "coverAlt": "Mrs Rabbit and her children in their shop beneath the fir tree."
+        },
         {
           "id": "modern",
           "label": "Modern Covers",
@@ -1425,6 +1461,12 @@
       "coverAlt": "The Boy takes his beloved toy rabbit for a ride in a garden wheelbarrow.",
       "coverSets": [
         {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-velveteen-rabbit/illustrations/historic/nicholson-christmas.webp",
+          "coverAlt": "The toy rabbit sits in a Christmas stocking with other gifts."
+        },
+        {
           "id": "modern",
           "label": "Modern Covers",
           "coverPath": "/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-03-garden-friends.webp",
@@ -1477,6 +1519,12 @@
       "coverPath": "/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
       "coverAlt": "Mole and Water Rat smile in a blue and white wooden boat between willow trees, with a picnic basket aboard.",
       "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-wind-in-the-willows/covers/robertson-1908.webp",
+          "coverAlt": "Green first-edition cloth cover with gilt title and a pipe-playing woodland figure."
+        },
         {
           "id": "modern",
           "label": "Modern Covers",

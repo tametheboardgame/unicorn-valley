@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildStoryLibraryShelves,
   calculateStoryLibraryStats,
+  isArtificialContinuationHeading,
   storiesForLibraryShelf,
   type StoryLibraryProgressSummary,
 } from './StoryLibraryExperience';
@@ -85,4 +86,24 @@ describe('Story Library experience', () => {
       catalogueCompletionPercent: 33,
     });
   });
+});
+
+describe('classic prose continuation headings', () => {
+  it.each([
+    'Continued (8)',
+    'Story 2 continued (3)',
+    'Down the Rabbit-Hole (continued)',
+    ' Chapter XI — The Last Wish (continued) ',
+  ])('hides only the artificial paginated heading %s', (title) => {
+    expect(isArtificialContinuationHeading('paged-prose', title)).toBe(true);
+    expect(isArtificialContinuationHeading('flowing', title)).toBe(false);
+    expect(isArtificialContinuationHeading('paged-picture-book', title)).toBe(false);
+  });
+
+  it.each(['Down the Rabbit-Hole', 'Story 2', 'Chapter XI — The Last Wish', 'The Story Continued'])(
+    'keeps authored headings: %s',
+    (title) => {
+      expect(isArtificialContinuationHeading('paged-prose', title)).toBe(false);
+    },
+  );
 });
