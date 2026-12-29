@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1mm_c3ecrBPLIcbdqljAs6ax76J2Y4fXE"
+  },
+  "expectedSourceName": "sh2-b02-jack-03-castle-v01.png",
+  "destination": "public/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-03-castle.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

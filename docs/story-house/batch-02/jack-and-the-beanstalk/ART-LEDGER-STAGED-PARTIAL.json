@@ -1,6 +1,6 @@
 {
   "titleId": "jack-and-the-beanstalk",
-  "status": "partial_in_progress",
+  "status": "superseded_by_complete_art_ledger",
   "coverScene": "02-beanstalk",
   "assets": [
     {
@@ -19,7 +19,15 @@
       "driveMD5": "03e4c45f39936733a4a7e903b958af31",
       "driveSHA256": "148b8dbd4cb5483dc5b44b9dc15b6f56d775b93bda3b4465fe50402e46fe5739",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "independentVisualReview": "pass"
+      "independentVisualReview": "pass",
+      "locallyExpectedOutput": {
+        "path": "public/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-01-beans.webp",
+        "gitSha": "dc357cb979d8de083f02a298f9e92f852757cd38",
+        "sha256": "e9e9e090109db933e96d98d6812b9b32564c2a4b2598ab56d5567d59e4d0f6a9",
+        "sizeBytes": 586380,
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 0.45363
+      }
     },
     {
       "scene": "02-beanstalk",
@@ -37,7 +45,15 @@
       "stagingVerified": true,
       "driveMD5": "9ff3bdc1eb41deae6f5eaf2e7fb1dd6f",
       "driveSHA256": "8339d1bc3bcb8b6d9c50bf9e0e7757f39098e49de8f8bedacc51a6680d4a7e9a",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "locallyExpectedOutput": {
+        "path": "public/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-02-beanstalk.webp",
+        "gitSha": "55aa69f4628d00cacd7743eb996f6f150f520082",
+        "sha256": "f12a8a8d73d309e9f27bea2d2b110598df45af21d1d54598270818d3b5605aa0",
+        "sizeBytes": 513112,
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 0.48407
+      }
     },
     {
       "scene": "03-castle",
@@ -55,7 +71,15 @@
       "stagingVerified": true,
       "driveMD5": "7666b8a5d07927851494e0498f5c176a",
       "driveSHA256": "990eee47b4a058abf6433ea71cbbd5b5f0fa0af9b297b53262a6633d5f6e130a",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "locallyExpectedOutput": {
+        "path": "public/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-03-castle.webp",
+        "gitSha": "9ecf397f36fb11a86e05b2957064f5b1a0d2642c",
+        "sha256": "6bf6fbf76d4dfd132c4bc121f32c0ef94d3671f1d087e2e189c7d24522c1efe7",
+        "sizeBytes": 618188,
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 0.47544
+      }
     },
     {
       "scene": "04-hen",
@@ -73,7 +97,67 @@
       "stagingVerified": true,
       "driveMD5": "35eb7dbc7c6e4504ab41b28d0175ed3f",
       "driveSHA256": "750c53057ba55d825e60d2734245e5c5c1677ef4c27747279d3fcc3ef7cf53ac",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "locallyExpectedOutput": {
+        "path": "public/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-04-hen.webp",
+        "gitSha": "635289d9979de2072332dc1b4380732969987faf",
+        "sha256": "98c140bc059682f24e404b8fc593877277fd66c08cbe06ff2dae8b6d7bda85ea",
+        "sizeBytes": 526652,
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 0.44517
+      }
+    },
+    {
+      "scene": "05-harp",
+      "sourceName": "sh2-b02-jack-05-harp-v01.png",
+      "localSourcePath": "art/sh2-b02-jack-05-harp-v01.png",
+      "sourceGitBlobSha": "397498a26e2c2baf18f8bc5445f07647fb6159f3",
+      "sourceSizeBytes": 3672251,
+      "sha256": "8be228caa82f75811cb52d0707245815ed211a84ad8268b3a364a3d20ef50736",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Exact giant ochre shirt, brown tied hair and beard, same giant stone kitchen/copper cookware/table/nailed door; wife asleep, Jack behind cupboard, one correctly shaped golden harp identical to cottage image. Modern-only because Classic hides in oven.",
+      "driveFileId": "1MEglzznrpo8uzyHYQShh65EqKf8aIBN5",
+      "stagingVerified": true,
+      "driveMD5": "bc42b19d7b4b2cede5fc1caa62f0ff7f",
+      "driveSHA256": "8be228caa82f75811cb52d0707245815ed211a84ad8268b3a364a3d20ef50736",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "locallyExpectedOutput": {
+        "path": "public/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-05-harp.webp",
+        "gitSha": "3089f2be7d3d2a13968ccd7b40961cfad93ed54d",
+        "sha256": "4f765532b8bd37f6b0683ede3a20b951bdd42ca96b29a26aa4c47e34a918e379",
+        "sizeBytes": 602448,
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 0.49019
+      }
+    },
+    {
+      "scene": "06-escape",
+      "sourceName": "sh2-b02-jack-06-escape-v01.png",
+      "localSourcePath": "art/sh2-b02-jack-06-escape-v01.png",
+      "sourceGitBlobSha": "c656ecc71bcac7752159d13d180f5819068517a5",
+      "sourceSizeBytes": 3720057,
+      "sha256": "3526d9b7911d64b92409c61bd516efdb6c71ecefdb95359b97dd6697ed0039d7",
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "independentVisualReview": "pass",
+      "reviewEvidence": "Producer and independent root actual visual PASS: Same mother blue dress and linen cap, Jack outfit and one golden harp identical to cottage/treasure table; same cottage and live intact vine with giant far above before chopping, no axe, no fall. Modern-only to avoid implying changed Classic ending.",
+      "driveFileId": "1WOaBXQXcEj4aKjFawILYiaHtH2mibhQV",
+      "stagingVerified": true,
+      "driveMD5": "434d1a302ab5bcfe83309a06d537d3f1",
+      "driveSHA256": "3526d9b7911d64b92409c61bd516efdb6c71ecefdb95359b97dd6697ed0039d7",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "locallyExpectedOutput": {
+        "path": "public/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-06-escape.webp",
+        "gitSha": "ddc477b908056f37506c73558b4d2d8771fc2352",
+        "sha256": "b13c3dbb95ebadeb653367dd7afe02752684ea6e74e6ddbb16ff90b1ff8e3a9c",
+        "sizeBytes": 608402,
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 0.55172
+      }
     },
     {
       "scene": "07-home",
@@ -91,10 +175,19 @@
       "stagingVerified": true,
       "driveMD5": "fa0842bd717edbd7ec669a80937bb93c",
       "driveSHA256": "a10fc45f721844b283e1b76b0721795da58ef1bf52e6a96b1a836430021770f4",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "locallyExpectedOutput": {
+        "path": "public/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-07-home.webp",
+        "gitSha": "6c61190bab76d947be84bf18c8237587d5769f93",
+        "sha256": "bf491a985782b96a4cfcdafd8db5b91ae064ecd4f708a49d9bc2641932975759",
+        "sizeBytes": 652272,
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 0.49559
+      }
     }
   ],
-  "remainingScenes": ["05-harp", "06-escape"],
+  "remainingScenes": [],
   "generationMode": "Built-in imagegen, no paid alternate",
-  "note": "Quota reset passed; selected actual PNGs reviewed independently and staged with exact Drive checksum, name, size and parent readback. Remaining scenes generating. No WIF manifests until all scenes selected."
+  "note": "All seven selected modern images independently visually passed, source and Drive exact checksum/name/size/parent verified. Historic art separately credited and mapped. WIF materialisation and exact final WebP verification pending. Modern cover selected from existing approved reader scene; centre crop independently reviewed by root.",
+  "cumulativeReview": "Independent root and producer inspected all seven actual selected images in order, preserving actor, place, costume and prop continuity. No rejected variants retained; original selected PNGs staged without duplicate uploads. Thumbnail cover chosen from actual reader art."
 }

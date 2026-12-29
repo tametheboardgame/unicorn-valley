@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1MEglzznrpo8uzyHYQShh65EqKf8aIBN5"
+  },
+  "expectedSourceName": "sh2-b02-jack-05-harp-v01.png",
+  "destination": "public/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-05-harp.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
