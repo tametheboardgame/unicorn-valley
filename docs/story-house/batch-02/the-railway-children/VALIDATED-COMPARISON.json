@@ -1,0 +1,4571 @@
+[
+  {
+    "chapter": 1,
+    "title": "The Beginning of Things",
+    "validatedBlocks": 149,
+    "validatedWords": 4083,
+    "pgTokens": 4273,
+    "wsTokens": 4282,
+    "sequenceSimilarity": 0.9902980713033314,
+    "differences": [
+      {
+        "tag": "delete",
+        "pg": [
+          "a"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "cook"
+        ],
+        "ws": [
+          "cooke"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "zoological"
+        ],
+        "ws": [
+          "zoölogical"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "nursemaid"
+        ],
+        "ws": [
+          "nurse",
+          "maid"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "very"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "the"
+        ],
+        "ws": [
+          "and"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "and"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "picked"
+        ],
+        "ws": [
+          "packed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "pen",
+          "knife"
+        ],
+        "ws": [
+          "penknife"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "it"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "shown"
+        ],
+        "ws": [
+          "shewn"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "them"
+        ],
+        "ws": [
+          "him"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bedtime"
+        ],
+        "ws": [
+          "bed",
+          "time"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "else"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "shown"
+        ],
+        "ws": [
+          "shewn"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showing"
+        ],
+        "ws": [
+          "shewing"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bedtime"
+        ],
+        "ws": [
+          "bed",
+          "time"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "tonight"
+        ],
+        "ws": [
+          "to",
+          "night"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "tonight"
+        ],
+        "ws": [
+          "to",
+          "night"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "egg",
+          "spoon"
+        ],
+        "ws": [
+          "eggspoon"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "arm",
+          "chair"
+        ],
+        "ws": [
+          "armchair"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "very"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "tomorrow"
+        ],
+        "ws": [
+          "to",
+          "morrow"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "abroad"
+        ],
+        "ws": [
+          "to",
+          "germany"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "a"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "whir"
+        ],
+        "ws": [
+          "whirr"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "foreign"
+        ],
+        "ws": [
+          "german"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "dusk"
+        ],
+        "ws": [
+          "dark"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "baggage"
+        ],
+        "ws": [
+          "luggage"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "shoe",
+          "laces"
+        ],
+        "ws": [
+          "shoelaces"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "uphill"
+        ],
+        "ws": [
+          "up",
+          "hill"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "and"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "oh"
+        ],
+        "ws": [
+          "o"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "title": "Peter’s Coal Mine",
+    "validatedBlocks": 191,
+    "validatedWords": 5154,
+    "pgTokens": 5395,
+    "wsTokens": 5409,
+    "sequenceSimilarity": 0.9911144020733061,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "and"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "and"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "were"
+        ],
+        "ws": [
+          "was"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "cake"
+        ],
+        "ws": [
+          "game"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "fashionable"
+        ],
+        "ws": [
+          "fashiouable"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "tablecloth"
+        ],
+        "ws": [
+          "table",
+          "cloth"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "tablecloth"
+        ],
+        "ws": [
+          "table",
+          "cloth"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "basin"
+        ],
+        "ws": [
+          "basiny"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "stonecrop"
+        ],
+        "ws": [
+          "stone",
+          "crop"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "wallflowers"
+        ],
+        "ws": [
+          "wall",
+          "flowers"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "far",
+          "and",
+          "away"
+        ],
+        "ws": [
+          "farandaway"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "grey"
+        ],
+        "ws": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "grey"
+        ],
+        "ws": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "peel",
+          "from"
+        ],
+        "ws": [
+          "peal",
+          "out",
+          "of"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "porters"
+        ],
+        "ws": [
+          "porter",
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "a",
+          "paper"
+        ],
+        "ws": [
+          "lloyd",
+          "s",
+          "weekly",
+          "news"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bricks"
+        ],
+        "ws": [
+          "brick"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "farmhouse"
+        ],
+        "ws": [
+          "farm",
+          "house"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "naturally"
+        ],
+        "ws": [
+          "of",
+          "course"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "shut"
+        ],
+        "ws": [
+          "locked"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "thought",
+          "and"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "and",
+          "thought"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "never"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "to",
+          "morrow"
+        ],
+        "ws": [
+          "tomorrow"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "black"
+        ],
+        "ws": [
+          "golden"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "gomorrah"
+        ],
+        "ws": [
+          "gomorrha"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "and"
+        ],
+        "ws": [
+          "e"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "held"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "held"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "agonised"
+        ],
+        "ws": [
+          "agonized"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "catechism"
+        ],
+        "ws": [
+          "catechisms"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "a"
+        ],
+        "ws": []
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "title": "The Old Gentleman",
+    "validatedBlocks": 158,
+    "validatedWords": 4606,
+    "pgTokens": 4759,
+    "wsTokens": 4763,
+    "sequenceSimilarity": 0.9899180844360429,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "peeping"
+        ],
+        "ws": [
+          "peeking"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "curtains"
+        ],
+        "ws": [
+          "curtain"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "it",
+          "was",
+          "the",
+          "old",
+          "gentleman",
+          "s",
+          "hand"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "be"
+        ],
+        "ws": [
+          "he"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "weather"
+        ],
+        "ws": [
+          "weathers"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "oh"
+        ],
+        "ws": [
+          "o"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "oh"
+        ],
+        "ws": [
+          "o"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "country"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "beautifulest"
+        ],
+        "ws": [
+          "beautifullest"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "read"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "never"
+        ],
+        "ws": [
+          "won",
+          "t"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "inside"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "gentleman"
+        ],
+        "ws": [
+          "gentlemen"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "offhand"
+        ],
+        "ws": [
+          "off",
+          "hand"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "coal"
+        ],
+        "ws": [
+          "coals"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "the"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "begin"
+        ],
+        "ws": [
+          "began"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "stationery"
+        ],
+        "ws": [
+          "stationary"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "roberta"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "roberta"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "years"
+        ],
+        "ws": [
+          "year"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "roberta"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "brand",
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "laying"
+        ],
+        "ws": [
+          "lying"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "for",
+          "beef"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "roberta"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "beef",
+          "tea"
+        ],
+        "ws": [
+          "brand",
+          "s",
+          "essence"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "to",
+          "morrow"
+        ],
+        "ws": [
+          "tomorrow"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "show",
+          "man"
+        ],
+        "ws": [
+          "showman"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "was"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "do",
+          "not"
+        ],
+        "ws": [
+          "don",
+          "t"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "do",
+          "not"
+        ],
+        "ws": [
+          "don",
+          "t"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "sir"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "at"
+        ],
+        "ws": [
+          "in"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "title": "The Engine Burglar",
+    "validatedBlocks": 155,
+    "validatedWords": 5070,
+    "pgTokens": 5336,
+    "wsTokens": 5355,
+    "sequenceSimilarity": 0.9868113366382939,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "the",
+          "children"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "very"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "afterwards"
+        ],
+        "ws": [
+          "afterward"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "they",
+          "were"
+        ],
+        "ws": [
+          "it",
+          "was"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "they"
+        ],
+        "ws": [
+          "it"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "porters"
+        ],
+        "ws": [
+          "porter",
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "shows"
+        ],
+        "ws": [
+          "shews"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "goods"
+        ],
+        "ws": [
+          "good"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "main",
+          "line"
+        ],
+        "ws": [
+          "mainline"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "main",
+          "line"
+        ],
+        "ws": [
+          "mainline"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "ind",
+          "and"
+        ],
+        "ws": [
+          "indand"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "o"
+        ],
+        "ws": [
+          "of"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "was"
+        ],
+        "ws": [
+          "were"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "coal"
+        ],
+        "ws": [
+          "coals"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "dogcart"
+        ],
+        "ws": [
+          "dog",
+          "cart"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "your",
+          "mother"
+        ],
+        "ws": [
+          "our",
+          "russian",
+          "friend"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "the",
+          "doctor"
+        ],
+        "ws": [
+          "he"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "bony"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "dogcart"
+        ],
+        "ws": [
+          "dog",
+          "cart"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "in",
+          "the"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "rather"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "road"
+        ],
+        "ws": [
+          "roads"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "red"
+        ],
+        "ws": [
+          "blue"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "blue"
+        ],
+        "ws": [
+          "red"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "show"
+        ],
+        "ws": [
+          "shew"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "had"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "fete"
+        ],
+        "ws": [
+          "fête"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "what",
+          "is",
+          "it",
+          "asked",
+          "roberta"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "brick"
+        ],
+        "ws": [
+          "darling"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "blindman"
+        ],
+        "ws": [
+          "blind",
+          "man"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "a",
+          "little"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "secretly"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "secretly"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "are"
+        ],
+        "ws": [
+          "is"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "get"
+        ],
+        "ws": [
+          "go"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "directly",
+          "minute"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "that"
+        ],
+        "ws": [
+          "hat"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "real"
+        ],
+        "ws": [
+          "rea"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "and",
+          "stopped"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "point"
+        ],
+        "ws": [
+          "pint"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "you",
+          "d"
+        ],
+        "ws": [
+          "youd"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "an"
+        ],
+        "ws": [
+          "a"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "ere"
+        ],
+        "ws": [
+          "here"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "honour"
+        ],
+        "ws": [
+          "honor"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "communication",
+          "cord"
+        ],
+        "ws": [
+          "handle"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "properly",
+          "or",
+          "improperly"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bye"
+        ],
+        "ws": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bye"
+        ],
+        "ws": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "its"
+        ],
+        "ws": [
+          "it",
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bye"
+        ],
+        "ws": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "self"
+        ],
+        "ws": [
+          "man"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "title": "Prisoners and Captives",
+    "validatedBlocks": 114,
+    "validatedWords": 3628,
+    "pgTokens": 3790,
+    "wsTokens": 3818,
+    "sequenceSimilarity": 0.9850157728706624,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "had"
+        ],
+        "ws": [
+          "has"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "said"
+        ],
+        "ws": [
+          "idas"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "great"
+        ],
+        "ws": [
+          "grand"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "advertisement"
+        ],
+        "ws": [
+          "advertisment"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "you",
+          "ask",
+          "me"
+        ],
+        "ws": [
+          "it",
+          "was",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "zeiten"
+        ],
+        "ws": [
+          "zeitin"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "remembered"
+        ],
+        "ws": [
+          "made",
+          "up"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "some"
+        ],
+        "ws": [
+          "a"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "words"
+        ],
+        "ws": [
+          "sentence"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "mere",
+          "parlez",
+          "francais"
+        ],
+        "ws": [
+          "mére",
+          "parleze",
+          "français"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "etre"
+        ],
+        "ws": [
+          "être"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "show"
+        ],
+        "ws": [
+          "shew"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "showed"
+        ],
+        "ws": [
+          "shewed"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "russia",
+          "s",
+          "an",
+          "awful",
+          "place",
+          "that",
+          "s",
+          "why",
+          "he",
+          "s",
+          "so",
+          "frightened",
+          "they",
+          "do",
+          "dreadful",
+          "things",
+          "to",
+          "you",
+          "there",
+          "just",
+          "for",
+          "nothing",
+          "at",
+          "all",
+          "mother",
+          "told",
+          "me"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "and"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "arm",
+          "chair"
+        ],
+        "ws": [
+          "armchair"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "i"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "it"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "but",
+          "you",
+          "know"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "at",
+          "the",
+          "time",
+          "of",
+          "the",
+          "czar",
+          "one",
+          "dared",
+          "not"
+        ],
+        "ws": [
+          "you",
+          "mustn",
+          "t"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "one",
+          "did",
+          "one",
+          "was",
+          "sent"
+        ],
+        "ws": [
+          "you",
+          "do",
+          "they",
+          "send",
+          "you"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "was"
+        ],
+        "ws": [
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "was"
+        ],
+        "ws": [
+          "is"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "did"
+        ],
+        "ws": [
+          "do"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "had"
+        ],
+        "ws": [
+          "has"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "title": "Saviours of the Train",
+    "validatedBlocks": 142,
+    "validatedWords": 3874,
+    "pgTokens": 3978,
+    "wsTokens": 4034,
+    "sequenceSimilarity": 0.9850224663005491,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "porters"
+        ],
+        "ws": [
+          "porter",
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "wewantedtotellyouonlywethoughtitwouldbestalenews"
+        ],
+        "ws": [
+          "we",
+          "wanted",
+          "to",
+          "tell",
+          "you",
+          "only",
+          "we",
+          "thought",
+          "it",
+          "would",
+          "be",
+          "stale",
+          "news"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "s",
+          "russian",
+          "sides",
+          "in",
+          "this",
+          "ere",
+          "war",
+          "an",
+          "i",
+          "m",
+          "jap",
+          "course",
+          "e"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "sir"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "cherries"
+        ],
+        "ws": [
+          "cheeries"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "been",
+          "there"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "she",
+          "said"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "grey"
+        ],
+        "ws": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "blossoms"
+        ],
+        "ws": [
+          "blossom"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "funeral"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "the"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "whir"
+        ],
+        "ws": [
+          "whirr"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "grey"
+        ],
+        "ws": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "grey"
+        ],
+        "ws": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "and",
+          "shivered"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "it",
+          "s",
+          "right",
+          "across",
+          "the",
+          "down",
+          "line",
+          "said",
+          "phyllis",
+          "that",
+          "ll",
+          "take",
+          "some",
+          "sweeping",
+          "up",
+          "said",
+          "bobbie",
+          "yes"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "29"
+        ],
+        "ws": [
+          "2"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "flagstaffs"
+        ],
+        "ws": [
+          "flag",
+          "staffs"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "to",
+          "wave"
+        ],
+        "ws": [
+          "if",
+          "we",
+          "waved"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "show"
+        ],
+        "ws": [
+          "shew"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "with"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "keep",
+          "off",
+          "the",
+          "line",
+          "you",
+          "silly",
+          "cuckoo",
+          "said",
+          "peter",
+          "fiercely"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "keep",
+          "off",
+          "the",
+          "line",
+          "you",
+          "silly",
+          "cuckoo",
+          "said",
+          "peter",
+          "fiercely"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "its"
+        ],
+        "ws": [
+          "it",
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "before"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "fireman"
+        ],
+        "ws": [
+          "firemen"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "had"
+        ],
+        "ws": [
+          "d"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "with",
+          "enjoyment"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "title": "For Valour",
+    "validatedBlocks": 159,
+    "validatedWords": 4485,
+    "pgTokens": 4672,
+    "wsTokens": 4686,
+    "sequenceSimilarity": 0.9914511647787989,
+    "differences": [
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "should"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "to",
+          "notice",
+          "about",
+          "you",
+          "if",
+          "you",
+          "were",
+          "my",
+          "little",
+          "girl"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "you",
+          "might",
+          "practise",
+          "doing"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "needs",
+          "practice"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "szezcpansky"
+        ],
+        "ws": [
+          "cschapansky"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "roberta"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "we"
+        ],
+        "ws": [
+          "you"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "engine",
+          "driver"
+        ],
+        "ws": [
+          "enginedriver"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "all"
+        ],
+        "ws": [
+          "al"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "of",
+          "writing",
+          "paper"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "mantelpiece"
+        ],
+        "ws": [
+          "mantlepiece"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "s"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "an"
+        ],
+        "ws": [
+          "on"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "oh"
+        ],
+        "ws": [
+          "o"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "grey"
+        ],
+        "ws": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "eyes"
+        ],
+        "ws": [
+          "eye"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "my",
+          "mouth"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "russian"
+        ],
+        "ws": [
+          "russia"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "entered",
+          "everyone"
+        ],
+        "ws": [
+          "came",
+          "in",
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "byes"
+        ],
+        "ws": [
+          "bys"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "were"
+        ],
+        "ws": [
+          "was"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "the"
+        ],
+        "ws": [
+          "her"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "title": "The Amateur Firemen",
+    "validatedBlocks": 149,
+    "validatedWords": 3943,
+    "pgTokens": 4137,
+    "wsTokens": 4147,
+    "sequenceSimilarity": 0.9881699661999034,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "porters"
+        ],
+        "ws": [
+          "porter",
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "missie"
+        ],
+        "ws": [
+          "missis"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "that",
+          "i",
+          "gave",
+          "him"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "grey"
+        ],
+        "ws": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "grey"
+        ],
+        "ws": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "towpath"
+        ],
+        "ws": [
+          "tow",
+          "path"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "last"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "last"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "baited"
+        ],
+        "ws": [
+          "bated"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "agonised"
+        ],
+        "ws": [
+          "agonized"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "do"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "show"
+        ],
+        "ws": [
+          "shew"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "than",
+          "is",
+          "at",
+          "all",
+          "comfortable"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "worse",
+          "n"
+        ],
+        "ws": [
+          "worsen"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "marlow"
+        ],
+        "ws": [
+          "marlowe"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "who"
+        ],
+        "ws": [
+          "why"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "for"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "p",
+          "ison"
+        ],
+        "ws": [
+          "pison"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "reg",
+          "lar"
+        ],
+        "ws": [
+          "reglar"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "perks"
+        ],
+        "ws": [
+          "perk"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "perks"
+        ],
+        "ws": [
+          "perk"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bedtime"
+        ],
+        "ws": [
+          "bed",
+          "time"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "with"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "smooth"
+        ],
+        "ws": [
+          "moth"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "knickerbocker"
+        ],
+        "ws": [
+          "knicker",
+          "bocker"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "twilight"
+        ],
+        "ws": [
+          "twilit"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "about"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "inside",
+          "hout"
+        ],
+        "ws": [
+          "insidehout"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "colour"
+        ],
+        "ws": [
+          "color"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "stem"
+        ],
+        "ws": [
+          "stern"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "a1"
+        ],
+        "ws": [
+          "a",
+          "1"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "great"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "marlow"
+        ],
+        "ws": [
+          "marlowe"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "show"
+        ],
+        "ws": [
+          "shew"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bedtime"
+        ],
+        "ws": [
+          "high",
+          "bed",
+          "time"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "oh"
+        ],
+        "ws": [
+          "o"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "title": "The Pride of Perks",
+    "validatedBlocks": 152,
+    "validatedWords": 4334,
+    "pgTokens": 4625,
+    "wsTokens": 4631,
+    "sequenceSimilarity": 0.993085566119274,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "saw"
+        ],
+        "ws": [
+          "said"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "gentleman"
+        ],
+        "ws": [
+          "gentlemen"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "it"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "woollen"
+        ],
+        "ws": [
+          "woolen"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "honeycomb"
+        ],
+        "ws": [
+          "honey",
+          "comb"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "in"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "hers"
+        ],
+        "ws": [
+          "her",
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "daisies"
+        ],
+        "ws": [
+          "daises"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "the"
+        ],
+        "ws": [
+          "a"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "the"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "things"
+        ],
+        "ws": [
+          "strings"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "heaps"
+        ],
+        "ws": [
+          "heap"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "w",
+          "ere"
+        ],
+        "ws": [
+          "were"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "what"
+        ],
+        "ws": [
+          "when"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "dare",
+          "say"
+        ],
+        "ws": [
+          "daresay"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "boot",
+          "laces"
+        ],
+        "ws": [
+          "bootlaces"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bye"
+        ],
+        "ws": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "a1"
+        ],
+        "ws": [
+          "a",
+          "1"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "humph"
+        ],
+        "ws": [
+          "hump"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "title": "The Terrible Secret",
+    "validatedBlocks": 148,
+    "validatedWords": 3755,
+    "pgTokens": 3937,
+    "wsTokens": 3949,
+    "sequenceSimilarity": 0.9941668780116663,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "mantelpiece"
+        ],
+        "ws": [
+          "mantlepiece"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "what",
+          "should",
+          "i",
+          "do",
+          "without",
+          "you",
+          "you",
+          "and",
+          "the",
+          "others"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "time"
+        ],
+        "ws": [
+          "home"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "south"
+        ],
+        "ws": [
+          "sunk"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "doornails"
+        ],
+        "ws": [
+          "door",
+          "nails"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "whiny"
+        ],
+        "ws": [
+          "whiney"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "indicating"
+        ],
+        "ws": [
+          "the",
+          "marking"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "on"
+        ],
+        "ws": [
+          "in"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "trug"
+        ],
+        "ws": [
+          "twig"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "show"
+        ],
+        "ws": [
+          "shew"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anxious"
+        ],
+        "ws": [
+          "ancious"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "priggishness"
+        ],
+        "ws": [
+          "prigginess"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "it"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "ll"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "came"
+        ],
+        "ws": [
+          "come"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "robbie"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "farther"
+        ],
+        "ws": [
+          "further"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "it"
+        ],
+        "ws": []
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "title": "The Hound in the Red Jersey",
+    "validatedBlocks": 180,
+    "validatedWords": 4882,
+    "pgTokens": 5068,
+    "wsTokens": 5102,
+    "sequenceSimilarity": 0.9903638151425762,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "its"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "show"
+        ],
+        "ws": [
+          "shew"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "her"
+        ],
+        "ws": [
+          "its"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "a",
+          "week",
+          "later"
+        ],
+        "ws": [
+          "next",
+          "day"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "he"
+        ],
+        "ws": [
+          "it"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "very"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "peter"
+        ],
+        "ws": [
+          "pete"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "letter"
+        ],
+        "ws": [
+          "letters"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "paperchase"
+        ],
+        "ws": [
+          "paper",
+          "chase"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "paperchase"
+        ],
+        "ws": [
+          "paper",
+          "chase"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "paperchase"
+        ],
+        "ws": [
+          "paper",
+          "chase"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "paperchase"
+        ],
+        "ws": [
+          "paper",
+          "chase"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "paperchase"
+        ],
+        "ws": [
+          "paper",
+          "chase"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "worry"
+        ],
+        "ws": [
+          "wrong"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "like"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "like"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "paperchase"
+        ],
+        "ws": [
+          "paper",
+          "chase"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "paperchase"
+        ],
+        "ws": [
+          "paper",
+          "chase"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "tree"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "nobody",
+          "knew"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "manhole"
+        ],
+        "ws": [
+          "man",
+          "hole"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "whiz"
+        ],
+        "ws": [
+          "whizz"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "by"
+        ],
+        "ws": [
+          "on"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "hung"
+        ],
+        "ws": [
+          "fell"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bathe"
+        ],
+        "ws": [
+          "bathed"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "and",
+          "say",
+          "oh",
+          "look",
+          "up",
+          "speak",
+          "to",
+          "me",
+          "for",
+          "my",
+          "sake",
+          "speak"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "title": "What Bobbie Brought Home",
+    "validatedBlocks": 161,
+    "validatedWords": 3683,
+    "pgTokens": 3905,
+    "wsTokens": 3911,
+    "sequenceSimilarity": 0.9946264073694985,
+    "differences": [
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "s"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "all"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "because"
+        ],
+        "ws": [
+          "becaused"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "you"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "as"
+        ],
+        "ws": [
+          "so"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "millions"
+        ],
+        "ws": [
+          "million"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "was"
+        ],
+        "ws": [
+          "were"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "it"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "downright"
+        ],
+        "ws": [
+          "down",
+          "right"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bye"
+        ],
+        "ws": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "eagerly"
+        ],
+        "ws": [
+          "angrily"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "is"
+        ],
+        "ws": [
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "sometimes"
+        ],
+        "ws": [
+          "some",
+          "times"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bobbie"
+        ],
+        "ws": [
+          "bobby"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "title": "The Hound’s Grandfather",
+    "validatedBlocks": 178,
+    "validatedWords": 4227,
+    "pgTokens": 4415,
+    "wsTokens": 4490,
+    "sequenceSimilarity": 0.987085906793936,
+    "differences": [
+      {
+        "tag": "replace",
+        "pg": [
+          "oneself"
+        ],
+        "ws": [
+          "one",
+          "s",
+          "self"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "boner"
+        ],
+        "ws": [
+          "bones"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "rope"
+        ],
+        "ws": [
+          "ropes"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "someone"
+        ],
+        "ws": [
+          "some",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "i",
+          "was",
+          "the",
+          "nurse",
+          "put",
+          "in",
+          "phyllis",
+          "cheerfully"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "s"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "said",
+          "the",
+          "doctor",
+          "you",
+          "know",
+          "men",
+          "have",
+          "to",
+          "do",
+          "the",
+          "work",
+          "of",
+          "the",
+          "world",
+          "and",
+          "not",
+          "be",
+          "afraid",
+          "of",
+          "anything",
+          "so",
+          "they",
+          "have",
+          "to",
+          "be",
+          "hardy",
+          "and",
+          "brave",
+          "but",
+          "women",
+          "have",
+          "to",
+          "take",
+          "care",
+          "of",
+          "their",
+          "babies",
+          "and",
+          "cuddle",
+          "them",
+          "and",
+          "nurse",
+          "them",
+          "and",
+          "be",
+          "very",
+          "patient",
+          "and",
+          "gentle",
+          "yes",
+          "said",
+          "peter",
+          "wondering",
+          "what",
+          "was",
+          "coming",
+          "next",
+          "well"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "grey"
+        ],
+        "ws": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "it"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "to"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "you"
+        ],
+        "ws": [
+          "your"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "they"
+        ],
+        "ws": [
+          "it"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "armchair"
+        ],
+        "ws": [
+          "arm",
+          "chair"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "a"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "of"
+        ],
+        "ws": [
+          "for"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "gentleman"
+        ],
+        "ws": [
+          "gentlemen"
+        ]
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "title": "The End",
+    "validatedBlocks": 98,
+    "validatedWords": 3726,
+    "pgTokens": 3852,
+    "wsTokens": 3861,
+    "sequenceSimilarity": 0.9915726695189939,
+    "differences": [
+      {
+        "tag": "delete",
+        "pg": [
+          "told",
+          "mother",
+          "they"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "they",
+          "told",
+          "mother"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "only"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "only"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "chimneys"
+        ],
+        "ws": [
+          "chimmeys"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "show"
+        ],
+        "ws": [
+          "shew"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "very"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "caesar"
+        ],
+        "ws": [
+          "cæsar"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "caesar"
+        ],
+        "ws": [
+          "cæsar"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "know"
+        ],
+        "ws": [
+          "knows"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "and"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "never"
+        ],
+        "ws": [
+          "not"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "to",
+          "morrow"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "halfway"
+        ],
+        "ws": [
+          "half",
+          "way"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "bootlace"
+        ],
+        "ws": [
+          "boot",
+          "lace"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "his",
+          "newspaper"
+        ],
+        "ws": [
+          "it"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "at"
+        ],
+        "ws": [
+          "in"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "extraordinarily"
+        ],
+        "ws": [
+          "extraordinary"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "breathlessly"
+        ],
+        "ws": [
+          "breathless"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "tortoiseshell"
+        ],
+        "ws": [
+          "tortoise",
+          "shell"
+        ]
+      },
+      {
+        "tag": "delete",
+        "pg": [
+          "days"
+        ],
+        "ws": []
+      },
+      {
+        "tag": "insert",
+        "pg": [],
+        "ws": [
+          "and"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "everyone"
+        ],
+        "ws": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "flagstones"
+        ],
+        "ws": [
+          "flag",
+          "stones"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "house",
+          "door"
+        ],
+        "ws": [
+          "housedoor"
+        ]
+      },
+      {
+        "tag": "replace",
+        "pg": [
+          "anyone"
+        ],
+        "ws": [
+          "any",
+          "one"
+        ]
+      }
+    ]
+  }
+]

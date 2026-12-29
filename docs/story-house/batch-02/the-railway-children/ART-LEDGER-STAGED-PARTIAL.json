@@ -1,0 +1,50 @@
+{
+  "titleId": "the-railway-children",
+  "state": "rate-limited-partial",
+  "coverScene": null,
+  "sourceStaging": "Actual original generated image bytes preserved as Git blobs in dedicated repo staging; parent will independently inspect, checksum, upload to authorised existing Drive folder, verify readback and manifest. Not yet staged/verified; no generated WebP or manifests.",
+  "quota": {
+    "type": "usage_limit_reached",
+    "resetsUnix": 1798558169,
+    "resetsAtGMT": "2026-12-29T15:29:29Z",
+    "attempted": [
+      "03-first-railway",
+      "04-coal-apology",
+      "05-old-gentleman"
+    ]
+  },
+  "assets": [
+    {
+      "scene": "01-model-engine",
+      "sourceName": "sh2-b02-railway-01-model-engine-v01.png",
+      "gitBlobSha": "5f44be7be5cb8f1eed3b7f68b298e5f0cd52d500",
+      "bytes": 3506656,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "producer-pass",
+      "reviewEvidence": "Actual full landscape inspected: Bobbie blue ribbon/blue dress, Peter green tweed, youngest Phyllis blonde braids and burgundy ribbons, affectionate parents, dismantled model engine on table; coherent period interior and anatomy. Root independent review + Drive checksum readback pending.",
+      "stagingVerified": false,
+      "sha256": "a6d0a60ec53a7a3105512602a3be04eb78504a3e206aa710a2f17681a71efdbe"
+    }
+  ],
+  "rejected": [
+    {
+      "scene": "02-three-chimneys",
+      "sourceName": "sh2-b02-railway-02-three-chimneys-v01-rejected.png",
+      "gitBlobSha": "27e152196c54e3a33e84db77b69571c59e064092",
+      "bytes": 3361192,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "rejected",
+      "reason": "Actually generated and inspected: identities match opening anchor, but another visible cottage with three chimneys outside the doorway implies the family is inside a different home. Redo interior only, closed outer door and moonlit fields through window; no second cottage visible. Not staged, no WIF or final art use.",
+      "sha256": "8f639878c7672820e1b2f2df97dd9a26ffaf367ccfc15475561286ad34a97b51"
+    }
+  ],
+  "remaining": 25
+}

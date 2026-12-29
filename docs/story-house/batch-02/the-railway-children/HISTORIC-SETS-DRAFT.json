@@ -1,0 +1,472 @@
+{
+  "titleId": "the-railway-children",
+  "notes": "Actual original art mapped to full historical text. Modern optional Classic art uses only matching non-hazardous passages, 9/20 plates; do not insert rail intrusion/unsafe historical rescue drawings in Modern. In Modern scene11 plate 119 illustrates opening paragraph about Russian guest resting outside rather than later landslip. Modern remains default.",
+  "coverSet": {
+    "id": "classic",
+    "label": "Classic Covers",
+    "cover": {
+      "path": "illustrations/historic/brock-title.webp",
+      "alt": "Original illustrated title page with the three railway children waving from a fence and a printed C.E. Brock credit."
+    },
+    "rights": {
+      "status": "public-domain",
+      "source": "C. E. Brock (1870–1938), historical original artwork from 1906 Wells Gardner, Darton, London, UK edition",
+      "sourceUrl": "https://webapp1.dlib.indiana.edu/vwwp/view?docId=VAB7139",
+      "notes": "Source UK 1906 edition is distinct from validated 1905 US text. Actual plates from credited mirror; title page independently matched. All nineteen plates plus frontispiece mapped via original captions, not mirror page positions."
+    }
+  },
+  "fullClassic": {
+    "id": "classic",
+    "label": "Classic Illustrations",
+    "rights": {
+      "status": "public-domain",
+      "source": "C. E. Brock (1870–1938), historical original artwork from 1906 Wells Gardner, Darton, London, UK edition",
+      "sourceUrl": "https://webapp1.dlib.indiana.edu/vwwp/view?docId=VAB7139",
+      "notes": "Source UK 1906 edition is distinct from validated 1905 US text. Actual plates from credited mirror; title page independently matched. All nineteen plates plus frontispiece mapped via original captions, not mirror page positions."
+    },
+    "chapters": [
+      {
+        "chapterId": "chapter-01-page-02",
+        "illustrations": [
+          {
+            "id": "brock-003",
+            "blockId": "c01-p008",
+            "path": "illustrations/historic/brock-003.webp",
+            "alt": "Peter recoils when the toy engine goes off with a bang.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-02-page-04",
+        "illustrations": [
+          {
+            "id": "brock-031",
+            "blockId": "c02-p053",
+            "path": "illustrations/historic/brock-031.webp",
+            "alt": "Mother finds the sleeping children together on the sunny hillside.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-03-page-03",
+        "illustrations": [
+          {
+            "id": "brock-055",
+            "blockId": "c03-p027",
+            "path": "illustrations/historic/brock-055.webp",
+            "alt": "The station master listens to Peter’s nervous confession.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-03-page-09",
+        "illustrations": [
+          {
+            "id": "brock-069",
+            "blockId": "c03-p133",
+            "path": "illustrations/historic/brock-069.webp",
+            "alt": "A child passes a letter to the old gentleman in the carriage.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-04-page-04",
+        "illustrations": [
+          {
+            "id": "brock-080",
+            "blockId": "c04-p052",
+            "path": "illustrations/historic/brock-080.webp",
+            "alt": "Bobbie speaks to the doctor in his horse-drawn conveyance.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-04-page-11",
+        "illustrations": [
+          {
+            "id": "brock-000",
+            "blockId": "c04-p135",
+            "path": "illustrations/historic/brock-000.webp",
+            "alt": "The engine driver and fireman examine Bobbie’s little toy engine.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-05-page-03",
+        "illustrations": [
+          {
+            "id": "brock-104",
+            "blockId": "c05-p029",
+            "path": "illustrations/historic/brock-104.webp",
+            "alt": "The children and bewildered railway passengers meet the unfamiliar Russian traveller.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-06-page-01",
+        "illustrations": [
+          {
+            "id": "brock-119",
+            "blockId": "c06-p002",
+            "path": "illustrations/historic/brock-119.webp",
+            "alt": "Mother corrects proofs in the sunny garden near the Russian guest.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          },
+          {
+            "id": "brock-120",
+            "blockId": "c06-p009",
+            "path": "illustrations/historic/brock-120.webp",
+            "alt": "Perks reads his newspaper while the children come to speak to him.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-06-page-08",
+        "illustrations": [
+          {
+            "id": "brock-135",
+            "blockId": "c06-p121",
+            "path": "illustrations/historic/brock-135.webp",
+            "alt": "In the original historic account, Bobbie still waves the red flags just as the engine stops.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-07-page-08",
+        "illustrations": [
+          {
+            "id": "brock-155",
+            "blockId": "c07-p115",
+            "path": "illustrations/historic/brock-155.webp",
+            "alt": "Phyllis proudly offers the old gentleman afternoon tea.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-08-page-03",
+        "illustrations": [
+          {
+            "id": "brock-166",
+            "blockId": "c08-p044",
+            "path": "illustrations/historic/brock-166.webp",
+            "alt": "The barge man catches Peter by the leg during their quarrel.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-09-page-04",
+        "illustrations": [
+          {
+            "id": "brock-189",
+            "blockId": "c09-p052",
+            "path": "illustrations/historic/brock-189.webp",
+            "alt": "Phyllis thanks the old lady who gives gooseberries for Perks’s children.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-09-page-06",
+        "illustrations": [
+          {
+            "id": "brock-195",
+            "blockId": "c09-p090",
+            "path": "illustrations/historic/brock-195.webp",
+            "alt": "Perks speaks angrily to his wife about what he believes is charity.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-10-page-03",
+        "illustrations": [
+          {
+            "id": "brock-210",
+            "blockId": "c10-p043",
+            "path": "illustrations/historic/brock-210.webp",
+            "alt": "The friendly farmer stands near his garden and poultry.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-11-page-02",
+        "illustrations": [
+          {
+            "id": "brock-227",
+            "blockId": "c11-p029",
+            "path": "illustrations/historic/brock-227.webp",
+            "alt": "Bobbie cuddles close to Mother as she learns the truth about Father.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-11-page-12",
+        "illustrations": [
+          {
+            "id": "brock-231",
+            "blockId": "c11-p171",
+            "path": "illustrations/historic/brock-231.webp",
+            "alt": "The three children find Jim in his red jersey in the tunnel in the historical account.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-12-page-05",
+        "illustrations": [
+          {
+            "id": "brock-259",
+            "blockId": "c12-p098",
+            "path": "illustrations/historic/brock-259.webp",
+            "alt": "Peter speaks sharply to the sleeping signalman in the historical account.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-13-page-08",
+        "illustrations": [
+          {
+            "id": "brock-285",
+            "blockId": "c13-p138",
+            "path": "illustrations/historic/brock-285.webp",
+            "alt": "The children discover their own old gentleman in Father’s leather-covered armchair.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "chapter-14-page-08",
+        "illustrations": [
+          {
+            "id": "brock-307",
+            "blockId": "c14-p085",
+            "path": "illustrations/historic/brock-307.webp",
+            "alt": "Bobbie clings to Father after he steps off the train.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      }
+    ]
+  },
+  "modern": {
+    "id": "classic",
+    "label": "Classic Illustrations",
+    "rights": {
+      "status": "public-domain",
+      "source": "C. E. Brock (1870–1938), historical original artwork from 1906 Wells Gardner, Darton, London, UK edition",
+      "sourceUrl": "https://webapp1.dlib.indiana.edu/vwwp/view?docId=VAB7139",
+      "notes": "Source UK 1906 edition is distinct from validated 1905 US text. Actual plates from credited mirror; title page independently matched. All nineteen plates plus frontispiece mapped via original captions, not mirror page positions."
+    },
+    "chapters": [
+      {
+        "chapterId": "a-new-life",
+        "illustrations": [
+          {
+            "id": "brock-003-retelling",
+            "blockId": "01-model-engine",
+            "path": "illustrations/historic/brock-003.webp",
+            "alt": "Peter recoils when the toy engine goes off with a bang.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "discovering-the-railway",
+        "illustrations": [
+          {
+            "id": "brock-055-retelling",
+            "blockId": "04-coal-apology",
+            "path": "illustrations/historic/brock-055.webp",
+            "alt": "The station master listens to Peter’s nervous confession.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "a-stranger-in-need",
+        "illustrations": [
+          {
+            "id": "brock-104-retelling",
+            "blockId": "09-russian-stranger",
+            "path": "illustrations/historic/brock-104.webp",
+            "alt": "The children and bewildered railway passengers meet the unfamiliar Russian traveller.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "danger-in-the-valley",
+        "illustrations": [
+          {
+            "id": "brock-119-retelling",
+            "blockId": "11-landslide",
+            "path": "illustrations/historic/brock-119.webp",
+            "alt": "Mother corrects proofs in the sunny garden near the Russian guest.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "watches-and-a-wish",
+        "illustrations": [
+          {
+            "id": "brock-155-retelling",
+            "blockId": "14-find-family",
+            "path": "illustrations/historic/brock-155.webp",
+            "alt": "Phyllis proudly offers the old gentleman afternoon tea.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "perks-birthday",
+        "illustrations": [
+          {
+            "id": "brock-195-retelling",
+            "blockId": "18-perks-party",
+            "path": "illustrations/historic/brock-195.webp",
+            "alt": "Perks speaks angrily to his wife about what he believes is charity.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "the-secret",
+        "illustrations": [
+          {
+            "id": "brock-227-retelling",
+            "blockId": "19-father-news",
+            "path": "illustrations/historic/brock-227.webp",
+            "alt": "Bobbie cuddles close to Mother as she learns the truth about Father.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "an-unexpected-visitor",
+        "illustrations": [
+          {
+            "id": "brock-285-retelling",
+            "blockId": "23-jims-recovery",
+            "path": "illustrations/historic/brock-285.webp",
+            "alt": "The children discover their own old gentleman in Father’s leather-covered armchair.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      },
+      {
+        "chapterId": "home-again",
+        "illustrations": [
+          {
+            "id": "brock-307-retelling",
+            "blockId": "25-father-arrives",
+            "path": "illustrations/historic/brock-307.webp",
+            "alt": "Bobbie clings to Father after he steps off the train.",
+            "width": 370,
+            "height": 570,
+            "placement": "full-width",
+            "caption": "Illustration by C. E. Brock, 1906."
+          }
+        ]
+      }
+    ]
+  }
+}
