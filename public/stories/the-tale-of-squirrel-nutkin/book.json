@@ -1,0 +1,754 @@
+{
+	"schemaVersion": 2,
+	"id": "the-tale-of-squirrel-nutkin",
+	"title": "The Tale of Squirrel Nutkin",
+	"description": "Nutkin and his cousins sail to Owl Island for autumn nuts, but his cheeky riddles get him into trouble.",
+	"catalogueBlurb": "A cheeky little squirrel sails to Owl Island and learns when to listen.",
+	"cover": {
+		"path": "illustrations/full-classic/potter-frontispiece.webp",
+		"alt": "Original illustration by Beatrix Potter: two squirrels collecting hazelnuts."
+	},
+	"coverSets": [
+		{
+			"id": "classic",
+			"label": "Classic Covers",
+			"cover": {
+				"path": "illustrations/full-classic/potter-frontispiece.webp",
+				"alt": "Original illustration by Beatrix Potter: two squirrels collecting hazelnuts."
+			},
+			"rights": {
+				"status": "public-domain",
+				"source": "Original 1903 illustrations by Beatrix Potter",
+				"sourceUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
+				"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+			}
+		}
+	],
+	"series": null,
+	"tags": [
+		"classic-retelling",
+		"squirrel",
+		"woodland",
+		"lake",
+		"adventure",
+		"illustrated"
+	],
+	"discovery": {
+		"format": "Picture Book",
+		"genres": ["Adventure", "Classics"],
+		"audiences": ["Read Together", "Early Reader", "Independent Reader"],
+		"length": "Quick Read"
+	},
+	"publication": {
+		"status": "draft"
+	},
+	"defaultEditionId": "story-house",
+	"editions": [
+		{
+			"id": "story-house",
+			"label": "Story House Edition",
+			"readingMode": "flowing",
+			"chapters": [
+				{
+					"id": "owl-island",
+					"title": "Owl Island",
+					"path": "chapters/01.md"
+				},
+				{
+					"id": "more-riddles",
+					"title": "More Riddles",
+					"path": "chapters/02.md"
+				},
+				{
+					"id": "honey-and-ninepins",
+					"title": "Honey and Ninepins",
+					"path": "chapters/03.md"
+				},
+				{
+					"id": "a-tail-of-his-own",
+					"title": "A Tale About a Tail",
+					"path": "chapters/04.md"
+				}
+			],
+			"author": "Beatrix Potter, retold by Quill",
+			"rights": {
+				"text": {
+					"status": "original",
+					"source": "Original Story House retelling based on Potter’s 1903 public-domain story",
+					"sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Squirrel_Nutkin",
+					"notes": "New child-friendly wording and small gentle adaptations."
+				},
+				"illustrations": {
+					"status": "public-domain",
+					"source": "Original 1903 illustrations by Beatrix Potter",
+					"sourceUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
+					"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+				},
+				"edition": {
+					"status": "original",
+					"source": "Everhorn Story House modern edition"
+				},
+				"originalPublicationYear": 1903,
+				"curatorNotes": "New illustrated child-friendly retelling. Complete source text separately available."
+			},
+			"defaultIllustrationSetId": "classic",
+			"illustrationSets": [
+				{
+					"id": "classic",
+					"label": "Classic Illustrations",
+					"rights": {
+						"status": "public-domain",
+						"source": "Original 1903 illustrations by Beatrix Potter",
+						"sourceUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
+						"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+					},
+					"chapters": [
+						{
+							"chapterId": "owl-island",
+							"illustrations": [
+								{
+									"id": "potter-original-08",
+									"blockId": "the-lakeside-wood",
+									"path": "illustrations/full-classic/potter-08.webp",
+									"alt": "Nutkin sits on a branch with a hazelnut and his long bushy tail.",
+									"width": 1068,
+									"height": 1194,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-11",
+									"blockId": "the-lakeside-wood",
+									"path": "illustrations/full-classic/potter-11.webp",
+									"alt": "Old Brown flies towards his hollow oak.",
+									"width": 1050,
+									"height": 1140,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-12",
+									"blockId": "a-rude-riddle",
+									"path": "illustrations/full-classic/potter-12.webp",
+									"alt": "The red squirrels gather beside the lake.",
+									"width": 1092,
+									"height": 1140,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-15",
+									"blockId": "a-rude-riddle",
+									"path": "illustrations/full-classic/potter-15.webp",
+									"alt": "The squirrels cross the lake on twig rafts with raised tails.",
+									"width": 1032,
+									"height": 1194,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-19",
+									"blockId": "a-rude-riddle",
+									"path": "illustrations/full-classic/potter-19.webp",
+									"alt": "Nutkin sings a riddle near stern Old Brown.",
+									"width": 996,
+									"height": 1140,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-20",
+									"blockId": "home-with-nuts",
+									"path": "illustrations/full-classic/potter-20.webp",
+									"alt": "The squirrels gather nuts together in the trees.",
+									"width": 1059,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "more-riddles",
+							"illustrations": [
+								{
+									"id": "potter-original-24",
+									"blockId": "the-second-day",
+									"path": "illustrations/full-classic/potter-24.webp",
+									"alt": "Nutkin teases Old Brown with a nettle.",
+									"width": 1029,
+									"height": 1176,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-27",
+									"blockId": "the-second-day",
+									"path": "illustrations/full-classic/potter-27.webp",
+									"alt": "Nutkin peers at the owl’s closed wooden door.",
+									"width": 972,
+									"height": 1191,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-28",
+									"blockId": "oak-apple-marbles",
+									"path": "illustrations/full-classic/potter-28.webp",
+									"alt": "Nutkin plays marbles with oak-apples beside a stump.",
+									"width": 1038,
+									"height": 843,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-31",
+									"blockId": "oak-apple-marbles",
+									"path": "illustrations/full-classic/potter-31.webp",
+									"alt": "The squirrels fish from a rock at the edge of the lake.",
+									"width": 1030,
+									"height": 868,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-32",
+									"blockId": "oak-apple-marbles",
+									"path": "illustrations/full-classic/potter-32.webp",
+									"alt": "The squirrels approach the oak in a line.",
+									"width": 1014,
+									"height": 1158,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-35",
+									"blockId": "oak-apple-marbles",
+									"path": "illustrations/full-classic/potter-35.webp",
+									"alt": "The squirrels unwrap their little leaf parcels.",
+									"width": 978,
+									"height": 888,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "honey-and-ninepins",
+							"illustrations": [
+								{
+									"id": "potter-original-39",
+									"blockId": "the-honey-gift",
+									"path": "illustrations/full-classic/potter-39.webp",
+									"alt": "The squirrels gather around a piece of wild honeycomb.",
+									"width": 996,
+									"height": 834,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-40",
+									"blockId": "the-honey-gift",
+									"path": "illustrations/full-classic/potter-40.webp",
+									"alt": "Old Brown tastes honey beside his window.",
+									"width": 1014,
+									"height": 1194,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-43",
+									"blockId": "pinecone-ninepins",
+									"path": "illustrations/full-classic/potter-43.webp",
+									"alt": "Nutkin plays ninepins with a crabapple and fir-cones.",
+									"width": 1003,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "a-tail-of-his-own",
+							"illustrations": [
+								{
+									"id": "potter-original-44",
+									"blockId": "one-riddle-too-many",
+									"path": "illustrations/full-classic/potter-44.webp",
+									"alt": "The squirrels carry their last little basket to the oak.",
+									"width": 1032,
+									"height": 834,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-47",
+									"blockId": "one-riddle-too-many",
+									"path": "illustrations/full-classic/potter-47.webp",
+									"alt": "Old Brown looks at the egg brought by the squirrels.",
+									"width": 996,
+									"height": 1104,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-48",
+									"blockId": "one-riddle-too-many",
+									"path": "illustrations/full-classic/potter-48.webp",
+									"alt": "Nutkin sings while Old Brown watches and other squirrels stand nearby.",
+									"width": 978,
+									"height": 834,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-51",
+									"blockId": "one-riddle-too-many",
+									"path": "illustrations/full-classic/potter-51.webp",
+									"alt": "Nutkin jumps towards the startled owl while the squirrels scatter.",
+									"width": 1039,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-52",
+									"blockId": "one-riddle-too-many",
+									"path": "illustrations/full-classic/potter-52.webp",
+									"alt": "The other squirrels anxiously peer around the oak.",
+									"width": 978,
+									"height": 1086,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-55",
+									"blockId": "nutkin-and-his-short-tail",
+									"path": "illustrations/full-classic/potter-55.webp",
+									"alt": "Old Brown looks down at Nutkin after catching him.",
+									"width": 1012,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-57",
+									"blockId": "nutkin-and-his-short-tail",
+									"path": "illustrations/full-classic/potter-57.webp",
+									"alt": "Nutkin escapes from the upper opening in the hollow oak.",
+									"width": 986,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-58",
+									"blockId": "nutkin-and-his-short-tail",
+									"path": "illustrations/full-classic/potter-58.webp",
+									"alt": "The short-tailed Nutkin meets the other squirrels among tree branches.",
+									"width": 960,
+									"height": 1122,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "full-classic",
+			"label": "Full Classic",
+			"readingMode": "paged-prose",
+			"chapters": [
+				{
+					"id": "page-01",
+					"title": "The Tale of Squirrel Nutkin",
+					"path": "editions/full-classic/pages/page-01.md"
+				},
+				{
+					"id": "page-02",
+					"title": "The Tale of Squirrel Nutkin (continued)",
+					"path": "editions/full-classic/pages/page-02.md"
+				},
+				{
+					"id": "page-03",
+					"title": "The Tale of Squirrel Nutkin (continued)",
+					"path": "editions/full-classic/pages/page-03.md"
+				},
+				{
+					"id": "page-04",
+					"title": "The Tale of Squirrel Nutkin (continued)",
+					"path": "editions/full-classic/pages/page-04.md"
+				},
+				{
+					"id": "page-05",
+					"title": "The Tale of Squirrel Nutkin (continued)",
+					"path": "editions/full-classic/pages/page-05.md"
+				},
+				{
+					"id": "page-06",
+					"title": "The Tale of Squirrel Nutkin (continued)",
+					"path": "editions/full-classic/pages/page-06.md"
+				},
+				{
+					"id": "page-07",
+					"title": "The Tale of Squirrel Nutkin (continued)",
+					"path": "editions/full-classic/pages/page-07.md"
+				},
+				{
+					"id": "page-08",
+					"title": "The Tale of Squirrel Nutkin (continued)",
+					"path": "editions/full-classic/pages/page-08.md"
+				},
+				{
+					"id": "page-09",
+					"title": "The Tale of Squirrel Nutkin (continued)",
+					"path": "editions/full-classic/pages/page-09.md"
+				}
+			],
+			"author": "Beatrix Potter",
+			"rights": {
+				"text": {
+					"status": "public-domain",
+					"source": "Beatrix Potter, The Tale of Squirrel Nutkin, original 1903 narrative in validated historical-source Wikisource transclusion",
+					"sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Squirrel_Nutkin",
+					"notes": "All 26 source text leaves and narrative blocks, verse and closing note retained. Printed pp8–59 validated, compared to PG #14872; no first-print typographical collation or modern printing matter. Potter died 1943; UK and US public domain."
+				},
+				"illustrations": {
+					"status": "public-domain",
+					"source": "Original 1903 illustrations by Beatrix Potter",
+					"sourceUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
+					"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+				},
+				"edition": {
+					"status": "original",
+					"source": "Everhorn complete-text arrangement of the attributed scan-validated transcription"
+				},
+				"originalPublicationYear": 1903,
+				"curatorNotes": "Complete 26 text leaves and nine reader pages. Historic mode uses all 26 original narrative plates."
+			},
+			"defaultIllustrationSetId": "classic",
+			"illustrationSets": [
+				{
+					"id": "classic",
+					"label": "Classic Illustrations",
+					"rights": {
+						"status": "public-domain",
+						"source": "Original 1903 illustrations by Beatrix Potter",
+						"sourceUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
+						"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+					},
+					"chapters": [
+						{
+							"chapterId": "page-01",
+							"illustrations": [
+								{
+									"id": "potter-original-08",
+									"blockId": "p01-b01",
+									"path": "illustrations/full-classic/potter-08.webp",
+									"alt": "Nutkin sits on a branch with a hazelnut and his long bushy tail.",
+									"width": 1068,
+									"height": 1194,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-11",
+									"blockId": "p01-b03",
+									"path": "illustrations/full-classic/potter-11.webp",
+									"alt": "Old Brown flies towards his hollow oak.",
+									"width": 1050,
+									"height": 1140,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-12",
+									"blockId": "p01-b04",
+									"path": "illustrations/full-classic/potter-12.webp",
+									"alt": "The red squirrels gather beside the lake.",
+									"width": 1092,
+									"height": 1140,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "page-02",
+							"illustrations": [
+								{
+									"id": "potter-original-15",
+									"blockId": "p02-b01",
+									"path": "illustrations/full-classic/potter-15.webp",
+									"alt": "The squirrels cross the lake on twig rafts with raised tails.",
+									"width": 1032,
+									"height": 1194,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-16",
+									"blockId": "p02-b03",
+									"path": "illustrations/full-classic/potter-16.webp",
+									"alt": "The squirrels greet Old Brown on the owl’s stone doorstep.",
+									"width": 1062,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-19",
+									"blockId": "p02-b06",
+									"path": "illustrations/full-classic/potter-19.webp",
+									"alt": "Nutkin sings a riddle near stern Old Brown.",
+									"width": 996,
+									"height": 1140,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "page-03",
+							"illustrations": [
+								{
+									"id": "potter-original-20",
+									"blockId": "p03-b01",
+									"path": "illustrations/full-classic/potter-20.webp",
+									"alt": "The squirrels gather nuts together in the trees.",
+									"width": 1059,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-23",
+									"blockId": "p03-b02",
+									"path": "illustrations/full-classic/potter-23.webp",
+									"alt": "The squirrels bring another gift to the owl in his hollow oak.",
+									"width": 1006,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-24",
+									"blockId": "p03-b04",
+									"path": "illustrations/full-classic/potter-24.webp",
+									"alt": "Nutkin teases Old Brown with a nettle.",
+									"width": 1029,
+									"height": 1176,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "page-04",
+							"illustrations": [
+								{
+									"id": "potter-original-27",
+									"blockId": "p04-b01",
+									"path": "illustrations/full-classic/potter-27.webp",
+									"alt": "Nutkin peers at the owl’s closed wooden door.",
+									"width": 972,
+									"height": 1191,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-28",
+									"blockId": "p04-b03",
+									"path": "illustrations/full-classic/potter-28.webp",
+									"alt": "Nutkin plays marbles with oak-apples beside a stump.",
+									"width": 1038,
+									"height": 843,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-31",
+									"blockId": "p04-b05",
+									"path": "illustrations/full-classic/potter-31.webp",
+									"alt": "The squirrels fish from a rock at the edge of the lake.",
+									"width": 1030,
+									"height": 868,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "page-05",
+							"illustrations": [
+								{
+									"id": "potter-original-32",
+									"blockId": "p05-b01",
+									"path": "illustrations/full-classic/potter-32.webp",
+									"alt": "The squirrels approach the oak in a line.",
+									"width": 1014,
+									"height": 1158,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-35",
+									"blockId": "p05-b04",
+									"path": "illustrations/full-classic/potter-35.webp",
+									"alt": "The squirrels unwrap their little leaf parcels.",
+									"width": 978,
+									"height": 888,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-36",
+									"blockId": "p05-b08",
+									"path": "illustrations/full-classic/potter-36.webp",
+									"alt": "Nutkin puts pine-needles into red pincushions.",
+									"width": 996,
+									"height": 996,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "page-06",
+							"illustrations": [
+								{
+									"id": "potter-original-39",
+									"blockId": "p06-b01",
+									"path": "illustrations/full-classic/potter-39.webp",
+									"alt": "The squirrels gather around a piece of wild honeycomb.",
+									"width": 996,
+									"height": 834,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-40",
+									"blockId": "p06-b04",
+									"path": "illustrations/full-classic/potter-40.webp",
+									"alt": "Old Brown tastes honey beside his window.",
+									"width": 1014,
+									"height": 1194,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-43",
+									"blockId": "p06-b06",
+									"path": "illustrations/full-classic/potter-43.webp",
+									"alt": "Nutkin plays ninepins with a crabapple and fir-cones.",
+									"width": 1003,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "page-07",
+							"illustrations": [
+								{
+									"id": "potter-original-44",
+									"blockId": "p07-b01",
+									"path": "illustrations/full-classic/potter-44.webp",
+									"alt": "The squirrels carry their last little basket to the oak.",
+									"width": 1032,
+									"height": 834,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-47",
+									"blockId": "p07-b04",
+									"path": "illustrations/full-classic/potter-47.webp",
+									"alt": "Old Brown looks at the egg brought by the squirrels.",
+									"width": 996,
+									"height": 1104,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-48",
+									"blockId": "p07-b05",
+									"path": "illustrations/full-classic/potter-48.webp",
+									"alt": "Nutkin sings while Old Brown watches and other squirrels stand nearby.",
+									"width": 978,
+									"height": 834,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "page-08",
+							"illustrations": [
+								{
+									"id": "potter-original-51",
+									"blockId": "p08-b01",
+									"path": "illustrations/full-classic/potter-51.webp",
+									"alt": "Nutkin jumps towards the startled owl while the squirrels scatter.",
+									"width": 1039,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-52",
+									"blockId": "p08-b06",
+									"path": "illustrations/full-classic/potter-52.webp",
+									"alt": "The other squirrels anxiously peer around the oak.",
+									"width": 978,
+									"height": 1086,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-55",
+									"blockId": "p08-b08",
+									"path": "illustrations/full-classic/potter-55.webp",
+									"alt": "Old Brown looks down at Nutkin after catching him.",
+									"width": 1012,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						},
+						{
+							"chapterId": "page-09",
+							"illustrations": [
+								{
+									"id": "potter-original-57",
+									"blockId": "p09-b01",
+									"path": "illustrations/full-classic/potter-57.webp",
+									"alt": "Nutkin escapes from the upper opening in the hollow oak.",
+									"width": 986,
+									"height": 1200,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								},
+								{
+									"id": "potter-original-58",
+									"blockId": "p09-b02",
+									"path": "illustrations/full-classic/potter-58.webp",
+									"alt": "The short-tailed Nutkin meets the other squirrels among tree branches.",
+									"width": 960,
+									"height": 1122,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1903."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,47 @@
+{
+	"titleId": "the-tale-of-mrs-tiggy-winkle",
+	"quotaResetAt": "2026-12-29T15:29:29Z",
+	"styleContinuity": "Warm realistic painterly storybook matching prior accepted Potter books. Source historical watercolours inform outfit colour and props, not exact artistic copy: 7-year-old Lucie russet hooded coat, gold curls, pale pink dress, brown shoes; missing apron occurs only as laundry parcel, not worn. Mrs Tiggy-winkle stout realistic hedgehog nose and visible prickles, pink printed gown, white cap, striped green skirt, large cream apron. Same faces and kitchen layout in all scenes. No text, logos, borders, anatomy errors. 1536×1024 landscape, cover-safe centre. Actual independent review, no live publisher adaptation.",
+	"scenes": [
+		{
+			"scene": "01-farm",
+			"prompt": "Lucie, child 7, pale skin and round cheeks, golden curls under small brown cap/bonnet, russet-brown hooded outdoor cloak over muted pink dress and pale apron (apron missing at this time; cloak over dress only), sturdy brown shoes, upset in Little-town farmyard. Brown tabby kitten white paws, speckled hen, robin visible. Cumbrian stone farm. No handkerchiefs or apron in her hands.",
+			"status": "pending_quota_reset"
+		},
+		{
+			"scene": "02-footprints",
+			"prompt": "Same Lucie with same russet cloak, muted pink dress and no apron (lost), pauses by a hillside bubbling spring and a miniature tin can overflowing, a trail of tiny pawprints in damp path. Farm far below, Cumbrian spring grass.",
+			"status": "pending_quota_reset"
+		},
+		{
+			"scene": "03-door",
+			"prompt": "Same Lucie in cloak peers at little round-topped wooden door under big rock in hillside, tiny bracken-stem poles and rush clotheslines and tiny pegs. Lucie tall compared with door but can stoop. No laundry visible outside, no Mrs Tiggy yet.",
+			"status": "pending_quota_reset"
+		},
+		{
+			"scene": "04-washerwoman",
+			"prompt": "Lucie opens tiny clean kitchen and meets Mrs Tiggy-winkle, realistic stout anthropomorphic European hedgehog, brown prickles and dark pointed nose, white frilled cap with prickles peeking out, pink/red printed tucked-up gown, striped muted green underskirt, large cream apron. Teacher-like welcoming calm. Wooden beams, flagstone floor, ironing table, copper pots kettle, warm hearth. Golden curled Lucie in russet cloak and muted pink dress, missing apron not yet worn. This is cover candidate.",
+			"status": "pending_quota_reset"
+		},
+		{
+			"scene": "05-laundry",
+			"prompt": "Same Mrs Tiggy-winkle and kitchen and Lucie. On table pale clean apron with exactly three small white handkerchiefs being collected. Hanging or folded animal clothes: tiny robin scarlet waistcoat, yellow hen stockings, white kitten mittens, red rabbit handkerchief, little shrunken blue Peter jacket, short red Nutkin coat. No hot iron held by child; Mrs Tiggy alone handles iron. Keep composition legible not cluttered.",
+			"status": "pending_quota_reset"
+		},
+		{
+			"scene": "06-tea",
+			"prompt": "Same hedgehog clothes/cap, same girl cloak/dress (without apron), seated on low bench by warm hearth sipping tiny teacups. Neatly tied bundles nearby, clean apron/three handkerchiefs folded in parcel. Retain same stone flag kitchen spatial layout and warm light.",
+			"status": "pending_quota_reset"
+		},
+		{
+			"scene": "07-delivery",
+			"prompt": "Same Lucie and washerwoman on grassy fern hillside carrying bundles. Peter Rabbit recognizable from previous accepted art: warm russet fur natural rabbit anatomy, blue jacket, brown shoes; Benjamin Bunny olive-green jacket and brown clogs, distinct rabbit face. Mrs Tiggy-winkle with white cap/pink dress/cream apron and bundles offers their freshly washed clothes; Lucie russet cloak, no apron worn, carries parcel. Use prior Peter and Benjamin references for continuity only.",
+			"status": "pending_quota_reset"
+		},
+		{
+			"scene": "08-hedgehog",
+			"prompt": "Same Lucie at bottom of hill, on wooden stile holding folded white apron/handkerchief bundle. She looks back with surprise at one ordinary small brown hedgehog running uphill among ferns, no clothes/cap. Gentle ambiguous magical ending; no anthropomorphic hedgehog duplicate, no handkerchiefs scattered.",
+			"status": "pending_quota_reset"
+		}
+	]
+}

@@ -1,0 +1,632 @@
+{
+	"titleId": "the-tale-of-mrs-tiggy-winkle",
+	"classicCoverSet": {
+		"id": "classic",
+		"label": "Classic Covers",
+		"cover": {
+			"path": "illustrations/full-classic/potter-frontispiece.webp",
+			"alt": "Original illustration by Beatrix Potter: Mrs Tiggy-winkle in her kitchen holding a warm iron."
+		},
+		"rights": {
+			"status": "public-domain",
+			"source": "Original 1905 illustrations by Beatrix Potter",
+			"sourceUrl": "https://www.loc.gov/item/05032528/",
+			"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+		}
+	},
+	"fullClassic": {
+		"id": "classic",
+		"label": "Classic Illustrations",
+		"rights": {
+			"status": "public-domain",
+			"source": "Original 1905 illustrations by Beatrix Potter",
+			"sourceUrl": "https://www.loc.gov/item/05032528/",
+			"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+		},
+		"chapters": [
+			{
+				"chapterId": "page-01",
+				"illustrations": [
+					{
+						"id": "potter-original-08",
+						"blockId": "p01-b01",
+						"path": "illustrations/full-classic/potter-08.webp",
+						"alt": "Lucie asks the tabby kitten in the farmyard at Little-town.",
+						"width": 510,
+						"height": 579,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-11",
+						"blockId": "p01-b03",
+						"path": "illustrations/full-classic/potter-11.webp",
+						"alt": "Lucie asks Sally Henny-penny beside the barn door.",
+						"width": 494,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-12",
+						"blockId": "p01-b07",
+						"path": "illustrations/full-classic/potter-12.webp",
+						"alt": "Lucie looks towards Cock Robin from the stile.",
+						"width": 544,
+						"height": 572,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "page-02",
+				"illustrations": [
+					{
+						"id": "potter-original-15",
+						"blockId": "p02-b01",
+						"path": "illustrations/full-classic/potter-15.webp",
+						"alt": "Lucie climbs the steep path above the farm.",
+						"width": 494,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-16",
+						"blockId": "p02-b02",
+						"path": "illustrations/full-classic/potter-16.webp",
+						"alt": "A small tin can stands at the little hillside spring.",
+						"width": 512,
+						"height": 577,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-19",
+						"blockId": "p02-b05",
+						"path": "illustrations/full-classic/potter-19.webp",
+						"alt": "Lucie finds tiny clotheslines and a door in the hillside.",
+						"width": 494,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "page-03",
+				"illustrations": [
+					{
+						"id": "potter-original-20",
+						"blockId": "p03-b01",
+						"path": "illustrations/full-classic/potter-20.webp",
+						"alt": "Lucie steps through the little wooden doorway.",
+						"width": 549,
+						"height": 575,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-23",
+						"blockId": "p03-b03",
+						"path": "illustrations/full-classic/potter-23.webp",
+						"alt": "The hedgehog washerwoman and Lucie meet beside a tiny kitchen table.",
+						"width": 486,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-24",
+						"blockId": "p03-b05",
+						"path": "illustrations/full-classic/potter-24.webp",
+						"alt": "Mrs Tiggy-winkle holds cloth beside her ironing basket.",
+						"width": 513,
+						"height": 571,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "page-04",
+				"illustrations": [
+					{
+						"id": "potter-original-27",
+						"blockId": "p04-b01",
+						"path": "illustrations/full-classic/potter-27.webp",
+						"alt": "Mrs Tiggy-winkle irons Cock Robin’s scarlet waistcoat as Lucie watches.",
+						"width": 490,
+						"height": 560,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-28",
+						"blockId": "p04-b04",
+						"path": "illustrations/full-classic/potter-28.webp",
+						"alt": "Mrs Tiggy-winkle handles Jenny Wren’s stained tablecloth.",
+						"width": 513,
+						"height": 573,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-31",
+						"blockId": "p04-b06",
+						"path": "illustrations/full-classic/potter-31.webp",
+						"alt": "Mrs Tiggy-winkle fetches a warm iron from beside the fire.",
+						"width": 494,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "page-05",
+				"illustrations": [
+					{
+						"id": "potter-original-32",
+						"blockId": "p05-b01",
+						"path": "illustrations/full-classic/potter-32.webp",
+						"alt": "Lucie admires the freshly ironed little apron.",
+						"width": 508,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-35",
+						"blockId": "p05-b04",
+						"path": "illustrations/full-classic/potter-35.webp",
+						"alt": "Mrs Tiggy-winkle shows Sally Henny-penny’s long yellow stockings.",
+						"width": 494,
+						"height": 562,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-36",
+						"blockId": "p05-b06",
+						"path": "illustrations/full-classic/potter-36.webp",
+						"alt": "Lucie looks at the red rabbit handkerchief and one of her own.",
+						"width": 505,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "page-06",
+				"illustrations": [
+					{
+						"id": "potter-original-39",
+						"blockId": "p06-b01",
+						"path": "illustrations/full-classic/potter-39.webp",
+						"alt": "Mrs Tiggy-winkle irons the kitten’s white mittens.",
+						"width": 494,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-40",
+						"blockId": "p06-b04",
+						"path": "illustrations/full-classic/potter-40.webp",
+						"alt": "Mrs Tiggy-winkle dips tiny shirt-fronts in a basin of starch.",
+						"width": 515,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-43",
+						"blockId": "p06-b06",
+						"path": "illustrations/full-classic/potter-43.webp",
+						"alt": "Lucie watches as Mrs Tiggy-winkle airs the woolly coats.",
+						"width": 489,
+						"height": 554,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "page-07",
+				"illustrations": [
+					{
+						"id": "potter-original-44",
+						"blockId": "p07-b01",
+						"path": "illustrations/full-classic/potter-44.webp",
+						"alt": "The washerwoman hangs animal clothes including Peter Rabbit’s blue jacket.",
+						"width": 515,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-47",
+						"blockId": "p07-b02",
+						"path": "illustrations/full-classic/potter-47.webp",
+						"alt": "Lucie and Mrs Tiggy-winkle share tea by the fire.",
+						"width": 485,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-48",
+						"blockId": "p07-b03",
+						"path": "illustrations/full-classic/potter-48.webp",
+						"alt": "Lucie and Mrs Tiggy-winkle carry their bundles outside the little door.",
+						"width": 515,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "page-08",
+				"illustrations": [
+					{
+						"id": "potter-original-51",
+						"blockId": "p08-b01",
+						"path": "illustrations/full-classic/potter-51.webp",
+						"alt": "The washerwoman gives Peter Rabbit and Benjamin Bunny their clean clothes.",
+						"width": 489,
+						"height": 562,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-52",
+						"blockId": "p08-b03",
+						"path": "illustrations/full-classic/potter-52.webp",
+						"alt": "Mrs Tiggy-winkle and Lucie deliver clothes to the little animals.",
+						"width": 513,
+						"height": 567,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-55",
+						"blockId": "p08-b04",
+						"path": "illustrations/full-classic/potter-55.webp",
+						"alt": "Only Lucie’s bundle remains as the pair walk downhill.",
+						"width": 492,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "page-09",
+				"illustrations": [
+					{
+						"id": "potter-original-57",
+						"blockId": "p09-b01",
+						"path": "illustrations/full-classic/potter-57.webp",
+						"alt": "Lucie turns by the stile with her clean washing.",
+						"width": 483,
+						"height": 562,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-58",
+						"blockId": "p09-b03",
+						"path": "illustrations/full-classic/potter-58.webp",
+						"alt": "A small brown hedgehog runs away up the grassy hillside.",
+						"width": 508,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			}
+		]
+	},
+	"storyHouse": {
+		"id": "classic",
+		"label": "Classic Illustrations",
+		"rights": {
+			"status": "public-domain",
+			"source": "Original 1905 illustrations by Beatrix Potter",
+			"sourceUrl": "https://www.loc.gov/item/05032528/",
+			"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+		},
+		"chapters": [
+			{
+				"chapterId": "three-lost-handkerchiefs",
+				"illustrations": [
+					{
+						"id": "potter-original-08",
+						"blockId": "lost-at-little-town",
+						"path": "illustrations/full-classic/potter-08.webp",
+						"alt": "Lucie asks the tabby kitten in the farmyard at Little-town.",
+						"width": 510,
+						"height": 579,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-11",
+						"blockId": "lost-at-little-town",
+						"path": "illustrations/full-classic/potter-11.webp",
+						"alt": "Lucie asks Sally Henny-penny beside the barn door.",
+						"width": 494,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-12",
+						"blockId": "lost-at-little-town",
+						"path": "illustrations/full-classic/potter-12.webp",
+						"alt": "Lucie looks towards Cock Robin from the stile.",
+						"width": 544,
+						"height": 572,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-15",
+						"blockId": "tiny-footsteps",
+						"path": "illustrations/full-classic/potter-15.webp",
+						"alt": "Lucie climbs the steep path above the farm.",
+						"width": 494,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-16",
+						"blockId": "tiny-footsteps",
+						"path": "illustrations/full-classic/potter-16.webp",
+						"alt": "A small tin can stands at the little hillside spring.",
+						"width": 512,
+						"height": 577,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "a-door-in-the-hill",
+				"illustrations": [
+					{
+						"id": "potter-original-19",
+						"blockId": "a-secret-door",
+						"path": "illustrations/full-classic/potter-19.webp",
+						"alt": "Lucie finds tiny clotheslines and a door in the hillside.",
+						"width": 494,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-20",
+						"blockId": "a-secret-door",
+						"path": "illustrations/full-classic/potter-20.webp",
+						"alt": "Lucie steps through the little wooden doorway.",
+						"width": 549,
+						"height": 575,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-23",
+						"blockId": "the-washerwoman",
+						"path": "illustrations/full-classic/potter-23.webp",
+						"alt": "The hedgehog washerwoman and Lucie meet beside a tiny kitchen table.",
+						"width": 486,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-24",
+						"blockId": "the-washerwoman",
+						"path": "illustrations/full-classic/potter-24.webp",
+						"alt": "Mrs Tiggy-winkle holds cloth beside her ironing basket.",
+						"width": 513,
+						"height": 571,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "a-wonderful-washing-day",
+				"illustrations": [
+					{
+						"id": "potter-original-27",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-27.webp",
+						"alt": "Mrs Tiggy-winkle irons Cock Robin’s scarlet waistcoat as Lucie watches.",
+						"width": 490,
+						"height": 560,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-28",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-28.webp",
+						"alt": "Mrs Tiggy-winkle handles Jenny Wren’s stained tablecloth.",
+						"width": 513,
+						"height": 573,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-31",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-31.webp",
+						"alt": "Mrs Tiggy-winkle fetches a warm iron from beside the fire.",
+						"width": 494,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-32",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-32.webp",
+						"alt": "Lucie admires the freshly ironed little apron.",
+						"width": 508,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-35",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-35.webp",
+						"alt": "Mrs Tiggy-winkle shows Sally Henny-penny’s long yellow stockings.",
+						"width": 494,
+						"height": 562,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-36",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-36.webp",
+						"alt": "Lucie looks at the red rabbit handkerchief and one of her own.",
+						"width": 505,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-39",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-39.webp",
+						"alt": "Mrs Tiggy-winkle irons the kitten’s white mittens.",
+						"width": 494,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-40",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-40.webp",
+						"alt": "Mrs Tiggy-winkle dips tiny shirt-fronts in a basin of starch.",
+						"width": 515,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-43",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-43.webp",
+						"alt": "Lucie watches as Mrs Tiggy-winkle airs the woolly coats.",
+						"width": 489,
+						"height": 554,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-44",
+						"blockId": "tiny-clothes",
+						"path": "illustrations/full-classic/potter-44.webp",
+						"alt": "The washerwoman hangs animal clothes including Peter Rabbit’s blue jacket.",
+						"width": 515,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-47",
+						"blockId": "a-cup-of-tea",
+						"path": "illustrations/full-classic/potter-47.webp",
+						"alt": "Lucie and Mrs Tiggy-winkle share tea by the fire.",
+						"width": 485,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-48",
+						"blockId": "a-cup-of-tea",
+						"path": "illustrations/full-classic/potter-48.webp",
+						"alt": "Lucie and Mrs Tiggy-winkle carry their bundles outside the little door.",
+						"width": 515,
+						"height": 564,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "down-the-hill",
+				"illustrations": [
+					{
+						"id": "potter-original-51",
+						"blockId": "returning-the-washing",
+						"path": "illustrations/full-classic/potter-51.webp",
+						"alt": "The washerwoman gives Peter Rabbit and Benjamin Bunny their clean clothes.",
+						"width": 489,
+						"height": 562,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-52",
+						"blockId": "returning-the-washing",
+						"path": "illustrations/full-classic/potter-52.webp",
+						"alt": "Mrs Tiggy-winkle and Lucie deliver clothes to the little animals.",
+						"width": 513,
+						"height": 567,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-55",
+						"blockId": "returning-the-washing",
+						"path": "illustrations/full-classic/potter-55.webp",
+						"alt": "Only Lucie’s bundle remains as the pair walk downhill.",
+						"width": 492,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			},
+			{
+				"chapterId": "a-little-surprise",
+				"illustrations": [
+					{
+						"id": "potter-original-57",
+						"blockId": "a-hedgehog-running-home",
+						"path": "illustrations/full-classic/potter-57.webp",
+						"alt": "Lucie turns by the stile with her clean washing.",
+						"width": 483,
+						"height": 562,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					},
+					{
+						"id": "potter-original-58",
+						"blockId": "a-hedgehog-running-home",
+						"path": "illustrations/full-classic/potter-58.webp",
+						"alt": "A small brown hedgehog runs away up the grassy hillside.",
+						"width": 508,
+						"height": 566,
+						"placement": "full-width",
+						"caption": "Illustration by Beatrix Potter, 1905."
+					}
+				]
+			}
+		]
+	},
+	"note": "Explicit illustrationSets per text edition, no chapter-local art. Add audited Modern set after WIF. Modern default modern; Full Classic default classic."
+}
