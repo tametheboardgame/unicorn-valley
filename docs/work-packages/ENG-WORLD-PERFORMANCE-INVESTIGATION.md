@@ -1,3 +1,16 @@
+---
+id: ENG-WORLD-PERFORMANCE-INVESTIGATION
+title: World performance investigation
+status: in_progress
+autonomy: amber
+depends_on: []
+parallel_safe: true
+human_gate: Separate exact-head technical qualification and explicit release approval
+mini_game_platform_impact: none
+test_impact_stage: provisional
+test_impact_scope: Save read and recovery contracts, comparative World rendering evidence, immutable save smoke
+---
+
 # World performance investigation · 29 December 2026
 
 **Status:** first comparative profile complete; bounded save-read optimisation proposed separately from the World branches. No production release or graphics downgrade is authorised by this record.
