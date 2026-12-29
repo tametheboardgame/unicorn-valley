@@ -198,6 +198,72 @@
       "driveFileId": "1b1-qUbCrk0NVBTaSf-2wBnWVhZwzLLbX",
       "driveMd5": "eeb20e360c74c8a86824187a28b542e4",
       "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "17-gifts",
+      "sourceName": "sh2-b02-railway-17-gifts-v01.png",
+      "gitBlobSha": "fa0917779497764fd4de0b0fea157caae7c65795",
+      "sha256": "7fbebe47c28480f46253941064462d835ea107addb3a7a8c42e4270bf1f77f87",
+      "bytes": 3580201,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: all three matching children with kind elderly grocer, paper parcels, tea, useful warm scarf and flowers; no parent or additional child. Scene coherent. Root independently inspected actual source, matching character and narrative.",
+      "stagingVerified": true,
+      "driveFileId": "1pe4gxneYne1tvP4UshS6CaWvVIv2-Mpq",
+      "driveMd5": "421d1fde8df127b6b6f72b38fc19a74f",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "19-father-news",
+      "sourceName": "sh2-b02-railway-19-father-news-v01.png",
+      "gitBlobSha": "91c698b0324587c9fff22ac767aad800847749cb",
+      "sha256": "11f67bad7792866c196b04ec3c2f46c0ac2586ad75459c4155451281283189ee",
+      "bytes": 3454437,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: Bobbie visibly upset with newspaper on lap, mother comforting her in bare stone cottage writing room, ink/papers; no other people; emotion correct. Root independently inspected actual source, matching character and narrative.",
+      "stagingVerified": true,
+      "driveFileId": "151ISS_wX-FETY6dpgm13btXakVDtsyAD",
+      "driveMd5": "f6cb30b0b530f4884788c6e6bd64f2d6",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "20-letter",
+      "sourceName": "sh2-b02-railway-20-letter-v01.png",
+      "gitBlobSha": "6d7111d583e3f7108b351ca2375aed70243fb524",
+      "sha256": "7b2fa582e160d80644bcd4e820195aaab0e259b8fed062a679071e114db69b96",
+      "bytes": 3404342,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: Bobbie writes with pen on simple table, mother encouraging over shoulder, cottage clear glass window and no other characters/father; correct continuity. Root independently inspected actual source, matching character and narrative.",
+      "stagingVerified": true,
+      "driveFileId": "1TWmSVJF75qfZWockJEwPb7Qti3W7xo5Y",
+      "driveMd5": "2d3a85a4033f4aabf13f1aa0a86778bf",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     }
   ],
   "rejected": [
@@ -216,5 +282,5 @@
       "sha256": "8f639878c7672820e1b2f2df97dd9a26ffaf367ccfc15475561286ad34a97b51"
     }
   ],
-  "remaining": 17
+  "remaining": 14
 }
