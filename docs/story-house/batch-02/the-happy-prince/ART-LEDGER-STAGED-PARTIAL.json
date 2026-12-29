@@ -1,6 +1,6 @@
 {
   "titleId": "the-happy-prince",
-  "status": "partial_art_verified",
+  "status": "superseded_by_ART-LEDGER.json",
   "coverScene": "01-statue",
   "assets": [
     {
@@ -36,5 +36,5 @@
   ],
   "remainingScenes": ["02-ruby", "04-match-girl", "05-gold", "06-farewell", "07-paradise"],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "checkpoint": "29 December: actual imagegen 429 usage_limit_reached; staged exact selected assets only after independent visual review and Drive name/parent/size/SHA256 readback. Do not regenerate staged scenes. No WIF manifests until all missing images independently verified. No paid or alternate provider."
+  "checkpoint": "29 December: actual imagegen 429 usage_limit_reached; staged exact selected assets only after independent visual review and Drive name/parent/size/SHA256 readback. Do not regenerate staged scenes. No WIF manifests until all missing images independently verified. No paid or alternate provider. Resume completed 29 December after quota reset. See complete scene ledger; do not regenerate or reupload."
 }

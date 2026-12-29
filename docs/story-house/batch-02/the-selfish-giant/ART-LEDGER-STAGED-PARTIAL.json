@@ -1,6 +1,6 @@
 {
   "titleId": "the-selfish-giant",
-  "status": "partial_art_verified",
+  "status": "superseded_by_ART-LEDGER.json",
   "coverScene": "01-orchard",
   "assets": [
     {
@@ -21,5 +21,5 @@
   ],
   "remainingScenes": ["02-return", "03-winter", "04-spring", "05-shared", "06-white-blossoms"],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "checkpoint": "29 December: actual imagegen 429 usage_limit_reached; staged exact selected assets only after independent visual review and Drive name/parent/size/SHA256 readback. Do not regenerate staged scenes. No WIF manifests until all missing images independently verified. No paid or alternate provider."
+  "checkpoint": "29 December: actual imagegen 429 usage_limit_reached; staged exact selected assets only after independent visual review and Drive name/parent/size/SHA256 readback. Do not regenerate staged scenes. No WIF manifests until all missing images independently verified. No paid or alternate provider. Resume completed 29 December after quota reset. See complete scene ledger; do not regenerate or reupload."
 }

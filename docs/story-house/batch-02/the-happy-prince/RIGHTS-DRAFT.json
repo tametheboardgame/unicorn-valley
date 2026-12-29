@@ -13,8 +13,8 @@
     },
     "illustrations": {
       "status": "original",
-      "source": "New original ChatGPT-generated Everhorn Story House artwork in preparation",
-      "notes": "Not all selected assets are generated; publication blocked pending complete independent visual and staging verification."
+      "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+      "notes": "Actual selected artwork independently visually reviewed, with source identities and exact Drive staging recorded in the batch 02 art ledger. Modern artwork is new original work. Actual WIF output verification pending at this checkpoint."
     },
     "edition": {
       "status": "original",
@@ -37,9 +37,8 @@
       "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
     },
     "edition": {
-      "status": "public-domain",
-      "source": "1920 reprint of the 1913 illustrated historical edition",
-      "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm"
+      "status": "original",
+      "source": "Everhorn Story House complete historical-text arrangement"
     },
     "originalPublicationYear": 1888,
     "curatorNotes": "Complete named reprint tale; line-wrap, page numerals and ornamental captions removed. Exact text retained, including dated language and religious ending. Compared against 1910 seventh-impression PG902. The first printing was 1888; no assertion this is first-print typesetting."
