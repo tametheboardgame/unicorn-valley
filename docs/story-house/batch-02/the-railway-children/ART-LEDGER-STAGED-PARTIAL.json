@@ -24,6 +24,94 @@
       "driveMd5": "21b08948122220a8c45c61fe83232974"
     },
     {
+      "scene": "02-three-chimneys",
+      "sourceName": "sh2-b02-railway-02-three-chimneys-v02.png",
+      "gitBlobSha": "ef5592aa4de63ae37c9636875308aec3c0c00ab8",
+      "sha256": "c23a73e0b959880324eb4a30fc14217797fb9323ec26401ec91563dcf1a5c6f7",
+      "bytes": 3326470,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Corrected actual review: completely closed cottage door and window shows only moonlit empty fields, no second cottage or father. Mother lights candle, exact three children and tiny mouse, luggage and plain stone walls. Root independently inspected and passed actual corrected/selected source.",
+      "stagingVerified": true,
+      "driveFileId": "1inayJqQCNGGFE9RYZUPsWS2Is0xSFE3p",
+      "driveMd5": "2f1765cc324686ce9cc8ff2470ffc55c",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "03-first-railway",
+      "sourceName": "sh2-b02-railway-03-first-railway-v01.png",
+      "gitBlobSha": "1579fb20fa493ee07b6ff29d0749052b216ee0c1",
+      "sha256": "42f3b47142cd5bc26dd3c98d8dfbca8e67895594006fa3f8c45243bc1a7bf1c1",
+      "bytes": 3831798,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: three established siblings, public meadow/home fence and another distant rail boundary, green steam train far below, no rail intrusion. Phyllis on safe meadow side, not on railway; joy and countryside match. Root independently inspected and passed actual corrected/selected source.",
+      "stagingVerified": true,
+      "driveFileId": "1TF-azvAQj9KOXrCOVoVQ8Qr0pLMwc2Vq",
+      "driveMd5": "93a73582af09b6a0c860ea42a2bb4f60",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "04-coal-apology",
+      "sourceName": "sh2-b02-railway-04-coal-apology-v01.png",
+      "gitBlobSha": "a38e9c86044bc5038d066e5f2455056bd98ae704",
+      "sha256": "3b17eb25108b7616cb6eecefc5c3ab36469db85d7850e5f29873ac812eefe706",
+      "bytes": 3404478,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: Peter green jacket remorseful, matching sisters, older distinct moustached uniformed station master, small coal sack. Wide public platform away from rail edge, no father. Root independently inspected and passed actual corrected/selected source.",
+      "stagingVerified": true,
+      "driveFileId": "1gjvzz-qKZvf1HAyOPy39W-6qD-cdZbLa",
+      "driveMd5": "56a776cf8b7518131d1b815a0070e8bb",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "05-old-gentleman",
+      "sourceName": "sh2-b02-railway-05-old-gentleman-v01.png",
+      "gitBlobSha": "f28f5e10fae1b95372bada9931d4267067fdc3af",
+      "sha256": "ab9b93e2b8b3e0a63d1af36e5ebbc646c809948554b637d8fb2b3fc24077eca1",
+      "bytes": 3702994,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: white-haired clean-shaven older gentleman in brown coat/hat waves from green carriage beyond meadow railway boundary. Three matching siblings wave; Mother accompanies this pre-illness moment and is not contradicted by prose. Father absent, safe fence separation. Root independently inspected and passed actual corrected/selected source.",
+      "stagingVerified": true,
+      "driveFileId": "1GfU_3NdOHLm4nMXxw0KqoSUcA_CdiMmq",
+      "driveMd5": "7ca36f04743b60c95834319e4103e145",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
       "scene": "06-basket-of-kindness",
       "sourceName": "sh2-b02-railway-06-basket-of-kindness-v01.png",
       "gitBlobSha": "461b825c8fcebb3430cb579284689ae411a4650b",
@@ -128,5 +216,5 @@
       "sha256": "8f639878c7672820e1b2f2df97dd9a26ffaf367ccfc15475561286ad34a97b51"
     }
   ],
-  "remaining": 21
+  "remaining": 17
 }
