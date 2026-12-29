@@ -130,14 +130,18 @@ export class SaveService {
       return { status: 'blocked-newer-version', save: null };
     }
 
-    const primary = this.decodeStored(serialisedPrimary);
     const checkpoint = this.readCurrentCheckpoint();
 
     if (checkpoint) {
-      if (repairStorage) this.tryWritePrimary(checkpoint.decoded.serialisedCurrent);
+      // The verified current checkpoint is authoritative. Do not decode an
+      // unused primary or rewrite a primary that is already in sync on reads.
+      if (repairStorage && serialisedPrimary !== checkpoint.decoded.serialisedCurrent) {
+        this.tryWritePrimary(checkpoint.decoded.serialisedCurrent);
+      }
       return { status: 'loaded', save: checkpoint.decoded.save };
     }
 
+    const primary = this.decodeStored(serialisedPrimary);
     if (primary) {
       if (repairStorage && primary.decoded.sourceVersion < CURRENT_SAVE_SCHEMA_VERSION) {
         this.persistMigrationBestEffort(primary.serialised, primary.decoded);

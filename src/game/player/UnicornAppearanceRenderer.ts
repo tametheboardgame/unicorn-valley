@@ -1,3 +1,4 @@
+import { generateGraphicsTextureOnce } from '../visual/PaintedGraphicsTexture';
 import { ENAMEL, METAL, STONES } from './OrnateHorn';
 import type Phaser from 'phaser';
 import { getPaintedUnicornArt } from './PaintedUnicornRuntime';
@@ -1091,7 +1092,7 @@ export function createUnicornAppearanceTexture(
 
     const graphics = scene.add.graphics();
     drawUnicornAppearance(graphics, drawX, drawY, appearance, drawScale, pose);
-    graphics.generateTexture(frameKey, textureWidth, textureHeight);
+    generateGraphicsTextureOnce(graphics, frameKey, textureWidth, textureHeight);
     graphics.destroy();
   }
 

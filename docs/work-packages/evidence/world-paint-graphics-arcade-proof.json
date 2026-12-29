@@ -1,0 +1,535 @@
+{
+  "base": "1fa111a28a129d5c2f5a2325bb216e46843704c5",
+  "scope": "Actual local full-game builds with disposable real createDefaultSave profile on Starlight Beach; separate exact Phaser art-module harness; software Chromium, upload pixels not FPS.",
+  "fullGame": [
+    {
+      "phase": "ground-cold",
+      "baselineCanvasPixels": 2766743,
+      "candidateCanvasPixels": 1572560,
+      "reductionPercent": 43.16,
+      "baselineCanvasCalls": 130,
+      "candidateCanvasCalls": 118,
+      "baselineTextureSources": 67,
+      "candidateTextureSources": 67,
+      "matchedExactRgbaHashes": 67,
+      "baselineReadbackErrors": 0,
+      "candidateReadbackErrors": 0,
+      "baselinePageErrors": 0,
+      "candidatePageErrors": 0
+    },
+    {
+      "phase": "upper-cold",
+      "baselineCanvasPixels": 2413085,
+      "candidateCanvasPixels": 1225345,
+      "reductionPercent": 49.22,
+      "baselineCanvasCalls": 56,
+      "candidateCanvasCalls": 52,
+      "baselineTextureSources": 27,
+      "candidateTextureSources": 27,
+      "matchedExactRgbaHashes": 27,
+      "baselineReadbackErrors": 0,
+      "candidateReadbackErrors": 0,
+      "baselinePageErrors": 0,
+      "candidatePageErrors": 0
+    },
+    {
+      "phase": "ground-warm",
+      "baselineCanvasPixels": 82641,
+      "candidateCanvasPixels": 82641,
+      "reductionPercent": 0.0,
+      "baselineCanvasCalls": 98,
+      "candidateCanvasCalls": 98,
+      "baselineTextureSources": 48,
+      "candidateTextureSources": 48,
+      "matchedExactRgbaHashes": 48,
+      "baselineReadbackErrors": 0,
+      "candidateReadbackErrors": 0,
+      "baselinePageErrors": 0,
+      "candidatePageErrors": 0
+    },
+    {
+      "phase": "upper-warm",
+      "baselineCanvasPixels": 37605,
+      "candidateCanvasPixels": 37605,
+      "reductionPercent": 0.0,
+      "baselineCanvasCalls": 48,
+      "candidateCanvasCalls": 48,
+      "baselineTextureSources": 23,
+      "candidateTextureSources": 23,
+      "matchedExactRgbaHashes": 23,
+      "baselineReadbackErrors": 0,
+      "candidateReadbackErrors": 0,
+      "baselinePageErrors": 0,
+      "candidatePageErrors": 0
+    }
+  ],
+  "staticArt": [
+    {
+      "phase": "ground-cold",
+      "baselineRegistrations": [
+        "starlight-arcade-interior:backdrop",
+        "starlight-arcade:wall:780x28",
+        "starlight-arcade:wall:28x436",
+        "starlight-arcade:wall:28x66",
+        "starlight-arcade:wall:28x262",
+        "starlight-arcade:wall:28x38",
+        "starlight-arcade:wall:28x310",
+        "starlight-arcade:wall:28x318",
+        "starlight-arcade:wall:28x274",
+        "starlight-arcade:wall:44x1432",
+        "starlight-arcade:wall:1140x66",
+        "starlight-arcade:wall:55x186"
+      ],
+      "candidateRegistrations": [
+        "starlight-arcade-interior:backdrop",
+        "starlight-arcade:wall:780x28",
+        "starlight-arcade:wall:28x436",
+        "starlight-arcade:wall:28x66",
+        "starlight-arcade:wall:28x262",
+        "starlight-arcade:wall:28x38",
+        "starlight-arcade:wall:28x310",
+        "starlight-arcade:wall:28x318",
+        "starlight-arcade:wall:28x274",
+        "starlight-arcade:wall:44x1432",
+        "starlight-arcade:wall:1140x66",
+        "starlight-arcade:wall:55x186"
+      ],
+      "baselineRefreshes": [
+        "starlight-arcade-interior:backdrop",
+        "starlight-arcade:wall:780x28",
+        "starlight-arcade:wall:28x436",
+        "starlight-arcade:wall:28x66",
+        "starlight-arcade:wall:28x262",
+        "starlight-arcade:wall:28x38",
+        "starlight-arcade:wall:28x310",
+        "starlight-arcade:wall:28x318",
+        "starlight-arcade:wall:28x274",
+        "starlight-arcade:wall:44x1432",
+        "starlight-arcade:wall:1140x66",
+        "starlight-arcade:wall:55x186"
+      ],
+      "candidateRefreshes": [],
+      "texturesExact": true,
+      "displayObjectsExact": true,
+      "textureFingerprints": [
+        {
+          "key": "starlight-arcade-interior:backdrop",
+          "width": 1360,
+          "height": 830,
+          "sha": "e5a45c2740285f78254c12b937a734264f64e4f3d6178127ad0be9123a8d0045"
+        },
+        {
+          "key": "starlight-arcade:wall:780x28",
+          "width": 393,
+          "height": 19,
+          "sha": "79b0efab881c4b56a0432bfa173486ac32581fac0ee5e0650ab0e47a9e09204d"
+        },
+        {
+          "key": "starlight-arcade:wall:28x436",
+          "width": 17,
+          "height": 223,
+          "sha": "51559c4e88a1f2679f39fd89654afd6c32f1d35cf97476dda7ed4fd10b766742"
+        },
+        {
+          "key": "starlight-arcade:wall:28x66",
+          "width": 17,
+          "height": 38,
+          "sha": "976788a514f1b5f4419a584493857248597e50f0f44b95dd7d4e636cadd26537"
+        },
+        {
+          "key": "starlight-arcade:wall:28x262",
+          "width": 17,
+          "height": 136,
+          "sha": "5520d0eab341e1b8664951109e7c3f6cc70f3fafb85406f7391f5334653f8eb1"
+        },
+        {
+          "key": "starlight-arcade:wall:28x38",
+          "width": 17,
+          "height": 24,
+          "sha": "ed501b005f8783c20b2b3dc942ee019ed635cd0c2f5a72a71ecd06e26c16b525"
+        },
+        {
+          "key": "starlight-arcade:wall:28x310",
+          "width": 17,
+          "height": 160,
+          "sha": "311bf2d97bf135f1152641704350edabb1a7767e17e56c1fdeb7d71fbb4efbd2"
+        },
+        {
+          "key": "starlight-arcade:wall:28x318",
+          "width": 17,
+          "height": 164,
+          "sha": "340dbdc66b008b3925f7b0b830ef406511a0510f2afc156974bdacd539b4ad66"
+        },
+        {
+          "key": "starlight-arcade:wall:28x274",
+          "width": 17,
+          "height": 142,
+          "sha": "d7da6b809062af9166b79649336853e4a6eb8e616783364c6911506483f8b106"
+        },
+        {
+          "key": "starlight-arcade:wall:44x1432",
+          "width": 25,
+          "height": 721,
+          "sha": "9e10384707b043cc5115ec5d8acdc3903a2ecd4396dbd369c7e5616f53b2ffb7"
+        },
+        {
+          "key": "starlight-arcade:wall:1140x66",
+          "width": 573,
+          "height": 38,
+          "sha": "78f9451f8052df032b674854016f2e2db2a295cc1f867fc3000127add5a4a94b"
+        },
+        {
+          "key": "starlight-arcade:wall:55x186",
+          "width": 31,
+          "height": 98,
+          "sha": "fe174bda955c63b43844827fe15e23feff396fd840f1379a29b89c033d67555c"
+        }
+      ],
+      "baselineErrors": [],
+      "candidateErrors": []
+    },
+    {
+      "phase": "upper-cold",
+      "baselineRegistrations": [
+        "starlight-arcade-upper:backdrop",
+        "starlight-arcade:wall:850x28",
+        "starlight-arcade:wall:28x330",
+        "starlight-arcade:wall:2516x66"
+      ],
+      "candidateRegistrations": [
+        "starlight-arcade-upper:backdrop",
+        "starlight-arcade:wall:850x28",
+        "starlight-arcade:wall:28x330",
+        "starlight-arcade:wall:2516x66"
+      ],
+      "baselineRefreshes": [
+        "starlight-arcade-upper:backdrop",
+        "starlight-arcade:wall:850x28",
+        "starlight-arcade:wall:28x330",
+        "starlight-arcade:wall:2516x66"
+      ],
+      "candidateRefreshes": [],
+      "texturesExact": true,
+      "displayObjectsExact": true,
+      "textureFingerprints": [
+        {
+          "key": "starlight-arcade-interior:backdrop",
+          "width": 1360,
+          "height": 830,
+          "sha": "e5a45c2740285f78254c12b937a734264f64e4f3d6178127ad0be9123a8d0045"
+        },
+        {
+          "key": "starlight-arcade:wall:780x28",
+          "width": 393,
+          "height": 19,
+          "sha": "79b0efab881c4b56a0432bfa173486ac32581fac0ee5e0650ab0e47a9e09204d"
+        },
+        {
+          "key": "starlight-arcade:wall:28x436",
+          "width": 17,
+          "height": 223,
+          "sha": "51559c4e88a1f2679f39fd89654afd6c32f1d35cf97476dda7ed4fd10b766742"
+        },
+        {
+          "key": "starlight-arcade:wall:28x66",
+          "width": 17,
+          "height": 38,
+          "sha": "976788a514f1b5f4419a584493857248597e50f0f44b95dd7d4e636cadd26537"
+        },
+        {
+          "key": "starlight-arcade:wall:28x262",
+          "width": 17,
+          "height": 136,
+          "sha": "5520d0eab341e1b8664951109e7c3f6cc70f3fafb85406f7391f5334653f8eb1"
+        },
+        {
+          "key": "starlight-arcade:wall:28x38",
+          "width": 17,
+          "height": 24,
+          "sha": "ed501b005f8783c20b2b3dc942ee019ed635cd0c2f5a72a71ecd06e26c16b525"
+        },
+        {
+          "key": "starlight-arcade:wall:28x310",
+          "width": 17,
+          "height": 160,
+          "sha": "311bf2d97bf135f1152641704350edabb1a7767e17e56c1fdeb7d71fbb4efbd2"
+        },
+        {
+          "key": "starlight-arcade:wall:28x318",
+          "width": 17,
+          "height": 164,
+          "sha": "340dbdc66b008b3925f7b0b830ef406511a0510f2afc156974bdacd539b4ad66"
+        },
+        {
+          "key": "starlight-arcade:wall:28x274",
+          "width": 17,
+          "height": 142,
+          "sha": "d7da6b809062af9166b79649336853e4a6eb8e616783364c6911506483f8b106"
+        },
+        {
+          "key": "starlight-arcade:wall:44x1432",
+          "width": 25,
+          "height": 721,
+          "sha": "9e10384707b043cc5115ec5d8acdc3903a2ecd4396dbd369c7e5616f53b2ffb7"
+        },
+        {
+          "key": "starlight-arcade:wall:1140x66",
+          "width": 573,
+          "height": 38,
+          "sha": "78f9451f8052df032b674854016f2e2db2a295cc1f867fc3000127add5a4a94b"
+        },
+        {
+          "key": "starlight-arcade:wall:55x186",
+          "width": 31,
+          "height": 98,
+          "sha": "fe174bda955c63b43844827fe15e23feff396fd840f1379a29b89c033d67555c"
+        },
+        {
+          "key": "starlight-arcade-upper:backdrop",
+          "width": 1360,
+          "height": 830,
+          "sha": "4701c357ec1e39fe584c519ca74c6498237118ed2ecfdec0058f628df6ade4a3"
+        },
+        {
+          "key": "starlight-arcade:wall:850x28",
+          "width": 428,
+          "height": 19,
+          "sha": "eae9e2f7fe6ba0cf8e4cbe822f37e9a572ab4d43ec55e7db4b554d68cc77884a"
+        },
+        {
+          "key": "starlight-arcade:wall:28x330",
+          "width": 17,
+          "height": 170,
+          "sha": "ac4c181480bdfdf6116be5ef6700f07a0c381f339cf22ca02a59029ba129a51a"
+        },
+        {
+          "key": "starlight-arcade:wall:2516x66",
+          "width": 1261,
+          "height": 38,
+          "sha": "3cae725f36dc851dc475a8f2360f6553dd3873a4e01d0a28cb9e418dc8b429a9"
+        }
+      ],
+      "baselineErrors": [],
+      "candidateErrors": []
+    },
+    {
+      "phase": "ground-warm",
+      "baselineRegistrations": [],
+      "candidateRegistrations": [],
+      "baselineRefreshes": [],
+      "candidateRefreshes": [],
+      "texturesExact": true,
+      "displayObjectsExact": true,
+      "textureFingerprints": [
+        {
+          "key": "starlight-arcade-interior:backdrop",
+          "width": 1360,
+          "height": 830,
+          "sha": "e5a45c2740285f78254c12b937a734264f64e4f3d6178127ad0be9123a8d0045"
+        },
+        {
+          "key": "starlight-arcade:wall:780x28",
+          "width": 393,
+          "height": 19,
+          "sha": "79b0efab881c4b56a0432bfa173486ac32581fac0ee5e0650ab0e47a9e09204d"
+        },
+        {
+          "key": "starlight-arcade:wall:28x436",
+          "width": 17,
+          "height": 223,
+          "sha": "51559c4e88a1f2679f39fd89654afd6c32f1d35cf97476dda7ed4fd10b766742"
+        },
+        {
+          "key": "starlight-arcade:wall:28x66",
+          "width": 17,
+          "height": 38,
+          "sha": "976788a514f1b5f4419a584493857248597e50f0f44b95dd7d4e636cadd26537"
+        },
+        {
+          "key": "starlight-arcade:wall:28x262",
+          "width": 17,
+          "height": 136,
+          "sha": "5520d0eab341e1b8664951109e7c3f6cc70f3fafb85406f7391f5334653f8eb1"
+        },
+        {
+          "key": "starlight-arcade:wall:28x38",
+          "width": 17,
+          "height": 24,
+          "sha": "ed501b005f8783c20b2b3dc942ee019ed635cd0c2f5a72a71ecd06e26c16b525"
+        },
+        {
+          "key": "starlight-arcade:wall:28x310",
+          "width": 17,
+          "height": 160,
+          "sha": "311bf2d97bf135f1152641704350edabb1a7767e17e56c1fdeb7d71fbb4efbd2"
+        },
+        {
+          "key": "starlight-arcade:wall:28x318",
+          "width": 17,
+          "height": 164,
+          "sha": "340dbdc66b008b3925f7b0b830ef406511a0510f2afc156974bdacd539b4ad66"
+        },
+        {
+          "key": "starlight-arcade:wall:28x274",
+          "width": 17,
+          "height": 142,
+          "sha": "d7da6b809062af9166b79649336853e4a6eb8e616783364c6911506483f8b106"
+        },
+        {
+          "key": "starlight-arcade:wall:44x1432",
+          "width": 25,
+          "height": 721,
+          "sha": "9e10384707b043cc5115ec5d8acdc3903a2ecd4396dbd369c7e5616f53b2ffb7"
+        },
+        {
+          "key": "starlight-arcade:wall:1140x66",
+          "width": 573,
+          "height": 38,
+          "sha": "78f9451f8052df032b674854016f2e2db2a295cc1f867fc3000127add5a4a94b"
+        },
+        {
+          "key": "starlight-arcade:wall:55x186",
+          "width": 31,
+          "height": 98,
+          "sha": "fe174bda955c63b43844827fe15e23feff396fd840f1379a29b89c033d67555c"
+        },
+        {
+          "key": "starlight-arcade-upper:backdrop",
+          "width": 1360,
+          "height": 830,
+          "sha": "4701c357ec1e39fe584c519ca74c6498237118ed2ecfdec0058f628df6ade4a3"
+        },
+        {
+          "key": "starlight-arcade:wall:850x28",
+          "width": 428,
+          "height": 19,
+          "sha": "eae9e2f7fe6ba0cf8e4cbe822f37e9a572ab4d43ec55e7db4b554d68cc77884a"
+        },
+        {
+          "key": "starlight-arcade:wall:28x330",
+          "width": 17,
+          "height": 170,
+          "sha": "ac4c181480bdfdf6116be5ef6700f07a0c381f339cf22ca02a59029ba129a51a"
+        },
+        {
+          "key": "starlight-arcade:wall:2516x66",
+          "width": 1261,
+          "height": 38,
+          "sha": "3cae725f36dc851dc475a8f2360f6553dd3873a4e01d0a28cb9e418dc8b429a9"
+        }
+      ],
+      "baselineErrors": [],
+      "candidateErrors": []
+    },
+    {
+      "phase": "upper-warm",
+      "baselineRegistrations": [],
+      "candidateRegistrations": [],
+      "baselineRefreshes": [],
+      "candidateRefreshes": [],
+      "texturesExact": true,
+      "displayObjectsExact": true,
+      "textureFingerprints": [
+        {
+          "key": "starlight-arcade-interior:backdrop",
+          "width": 1360,
+          "height": 830,
+          "sha": "e5a45c2740285f78254c12b937a734264f64e4f3d6178127ad0be9123a8d0045"
+        },
+        {
+          "key": "starlight-arcade:wall:780x28",
+          "width": 393,
+          "height": 19,
+          "sha": "79b0efab881c4b56a0432bfa173486ac32581fac0ee5e0650ab0e47a9e09204d"
+        },
+        {
+          "key": "starlight-arcade:wall:28x436",
+          "width": 17,
+          "height": 223,
+          "sha": "51559c4e88a1f2679f39fd89654afd6c32f1d35cf97476dda7ed4fd10b766742"
+        },
+        {
+          "key": "starlight-arcade:wall:28x66",
+          "width": 17,
+          "height": 38,
+          "sha": "976788a514f1b5f4419a584493857248597e50f0f44b95dd7d4e636cadd26537"
+        },
+        {
+          "key": "starlight-arcade:wall:28x262",
+          "width": 17,
+          "height": 136,
+          "sha": "5520d0eab341e1b8664951109e7c3f6cc70f3fafb85406f7391f5334653f8eb1"
+        },
+        {
+          "key": "starlight-arcade:wall:28x38",
+          "width": 17,
+          "height": 24,
+          "sha": "ed501b005f8783c20b2b3dc942ee019ed635cd0c2f5a72a71ecd06e26c16b525"
+        },
+        {
+          "key": "starlight-arcade:wall:28x310",
+          "width": 17,
+          "height": 160,
+          "sha": "311bf2d97bf135f1152641704350edabb1a7767e17e56c1fdeb7d71fbb4efbd2"
+        },
+        {
+          "key": "starlight-arcade:wall:28x318",
+          "width": 17,
+          "height": 164,
+          "sha": "340dbdc66b008b3925f7b0b830ef406511a0510f2afc156974bdacd539b4ad66"
+        },
+        {
+          "key": "starlight-arcade:wall:28x274",
+          "width": 17,
+          "height": 142,
+          "sha": "d7da6b809062af9166b79649336853e4a6eb8e616783364c6911506483f8b106"
+        },
+        {
+          "key": "starlight-arcade:wall:44x1432",
+          "width": 25,
+          "height": 721,
+          "sha": "9e10384707b043cc5115ec5d8acdc3903a2ecd4396dbd369c7e5616f53b2ffb7"
+        },
+        {
+          "key": "starlight-arcade:wall:1140x66",
+          "width": 573,
+          "height": 38,
+          "sha": "78f9451f8052df032b674854016f2e2db2a295cc1f867fc3000127add5a4a94b"
+        },
+        {
+          "key": "starlight-arcade:wall:55x186",
+          "width": 31,
+          "height": 98,
+          "sha": "fe174bda955c63b43844827fe15e23feff396fd840f1379a29b89c033d67555c"
+        },
+        {
+          "key": "starlight-arcade-upper:backdrop",
+          "width": 1360,
+          "height": 830,
+          "sha": "4701c357ec1e39fe584c519ca74c6498237118ed2ecfdec0058f628df6ade4a3"
+        },
+        {
+          "key": "starlight-arcade:wall:850x28",
+          "width": 428,
+          "height": 19,
+          "sha": "eae9e2f7fe6ba0cf8e4cbe822f37e9a572ab4d43ec55e7db4b554d68cc77884a"
+        },
+        {
+          "key": "starlight-arcade:wall:28x330",
+          "width": 17,
+          "height": 170,
+          "sha": "ac4c181480bdfdf6116be5ef6700f07a0c381f339cf22ca02a59029ba129a51a"
+        },
+        {
+          "key": "starlight-arcade:wall:2516x66",
+          "width": 1261,
+          "height": 38,
+          "sha": "3cae725f36dc851dc475a8f2360f6553dd3873a4e01d0a28cb9e418dc8b429a9"
+        }
+      ],
+      "baselineErrors": [],
+      "candidateErrors": []
+    }
+  ],
+  "allPageErrors": []
+}
