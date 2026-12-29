@@ -1,7 +1,7 @@
 ---
 id: ENG-WORLD-PERFORMANCE-INVESTIGATION
 title: World performance investigation
-status: in_progress
+status: complete
 autonomy: amber
 depends_on: []
 parallel_safe: true
@@ -13,7 +13,7 @@ test_impact_scope: Save read and recovery contracts, comparative World rendering
 
 # World performance investigation · 29 December 2026
 
-**Status:** Save-read fix individually qualified and approved for the performance-only integration release on 29 December 2026. See [ENG-WP5](ENG-WP5-PERFORMANCE-FOUNDATION.md). World artwork remains separate.
+**Status:** Bounded investigation and save-read repair complete, approved and released on 29 December 2026. See [ENG-WP5](ENG-WP5-PERFORMANCE-FOUNDATION.md). World artwork remains separate.
 
 David approved the WP08A homes/lookout and WP08B visual direction, then reported some lag. Before applying that quality standard across the Valley, preserve the art, establish the actual bottlenecks and qualify a scalable rendering route. [WP08A #453](https://github.com/tametheboardgame/unicorn-valley/pull/453), [WP08B #457](https://github.com/tametheboardgame/unicorn-valley/pull/457) remain separately owned drafts. This engineering proposal changes neither.
 
@@ -59,3 +59,7 @@ Seven exact-World paired scene captures, including all three Sunbeam homes and a
 ## Release decision (29 December, 17:47 GMT)
 
 David selected “Merge and deploy performance fixes”. Exact save candidate `9176b704` passed [full CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52552508231) on attempt 2. The two SaveService source/test blobs are included unchanged in the combined #459 release; the new integrated head must pass final protected CI and immutable smoke before release. The World prototype remains separate and physical-device acceptance of WP08 art is not inferred.
+
+## Release checkpoint
+
+Save-read repair released unchanged in #459 at `75ef2bcca59be16a4c2a70b4bc8d60a9823a570d`. Combined exact candidate CI, immutable candidate/production smoke and post-merge main CI passed; see [ENG-WP5 release evidence](ENG-WP5-PERFORMANCE-FOUNDATION.md#verified-release-and-integration-checkpoint--29-december-2026). Broader World optimisations, prototype adoption and physical-device acceptance remain independent; completion of this investigation does not claim those are done.
