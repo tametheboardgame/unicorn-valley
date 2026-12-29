@@ -45,7 +45,7 @@ The World draft builds on [#453](https://github.com/tametheboardgame/unicorn-val
 
 ## Representative review
 
-[Whispering Woods tour](https://agent-world-wp08b-whispering-woods.everhorn.pages.dev/?diagnostics=1&visit=woods) · [Draft #457](https://github.com/tametheboardgame/unicorn-valley/pull/457)
+[Whispering Woods tour](https://14176b18.everhorn.pages.dev/?diagnostics=1&visit=woods) · [Draft #457](https://github.com/tametheboardgame/unicorn-valley/pull/457)
 
 Choose **Follow Fern**. Tap the lantern among the ferns, then the waiting fireflies above it and the arch to the right. In the Grove, touch the pool, greet the old tree, then watch the flower. Leave by the steps and return to see the lights. Reload to choose a different starting point. Try Mooncap Ring at sunset. The chooser uses a temporary player only on dev and preview hosts. Reloading resets this tour. Normal save and Continue checks use separate disposable browser profiles.
 
@@ -71,7 +71,9 @@ The previous interior still used a plain clearing and four empty arches. Each ga
 
 ![The earlier and revised Mooncap race hub, at the same scale.](evidence/wp08b-lodge.jpg)
 
-At the earlier Woods commit `23df4e2` all six hosted starting points passed in an isolated touch browser. The route included portrait re-entry, the lit flower, sunset ring, both region transitions and the lodge entrance. The existing slot sentinel was unchanged at each stop. Recheck the hosted lodge on the current commit.
+Verified the linked immutable Cloudflare preview from [`6fdeddb`](https://github.com/tametheboardgame/unicorn-valley/commit/6fdeddb67a764a6a6691a1d8782e63de284dae0c). All six starting points passed in an isolated Chromium touch browser with no browser errors. Played the quest in landscape, re-entered in portrait, checked the open flower and repeated interaction, used the sunset ring, crossed to Brook and Beach, entered the new lodge and launched Mooncap Trail from its sign. A pre-existing test slot stayed byte-for-byte unchanged throughout. This is the reviewed build candidate, pending David’s visual decision.
+
+Across the three local browser selections there were 34 distinct passing cases. Both new journeys also passed using the default Chromium renderer. The gate and pool case took 42.8 seconds in the local software environment under the existing 45-second cap. Monitor the CI evidence. The earlier run on `23df4e2` was superseded. Full qualification and explicit release approval are separate from this checkpoint.
 
 ### Other areas inspected for the next pass
 
