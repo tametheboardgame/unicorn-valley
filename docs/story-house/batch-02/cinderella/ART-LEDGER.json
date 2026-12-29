@@ -1,6 +1,6 @@
 {
   "titleId": "cinderella",
-  "status": "art_ready",
+  "status": "assets_ready",
   "coverScene": "03-ball",
   "assets": [
     {
@@ -27,6 +27,17 @@
         "sizeBytes": 570970,
         "dimensions": [1536, 1024],
         "meanColourDifference": 0.43394
+      },
+      "materialisedOutput": {
+        "path": "public/stories/cinderella/illustrations/generated/cinderella-01-kitchen.webp",
+        "expectedGitSha": "0b33131879f9518e7f5349305ac85dbceafe2aa9",
+        "actualGitSha": "0b33131879f9518e7f5349305ac85dbceafe2aa9",
+        "sizeBytes": 570970,
+        "actualSizeBytes": 570970,
+        "sha256": "11c3411908e6b81f630bff2dbbb159ef8411ee5e960ee9606cdb21c8725bf391",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
       }
     },
     {
@@ -53,6 +64,17 @@
         "sizeBytes": 594038,
         "dimensions": [1536, 1024],
         "meanColourDifference": 0.4765
+      },
+      "materialisedOutput": {
+        "path": "public/stories/cinderella/illustrations/generated/cinderella-02-magic.webp",
+        "expectedGitSha": "71de0097fb049fb5f6e835c7b00751fb57d7637a",
+        "actualGitSha": "71de0097fb049fb5f6e835c7b00751fb57d7637a",
+        "sizeBytes": 594038,
+        "actualSizeBytes": 594038,
+        "sha256": "23d2f64847fbe6bae39369b9f1ee60c6caa342316b02e51f9f5c9a17231b0a68",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
       }
     },
     {
@@ -79,6 +101,17 @@
         "sizeBytes": 530868,
         "dimensions": [1536, 1024],
         "meanColourDifference": 0.4612
+      },
+      "materialisedOutput": {
+        "path": "public/stories/cinderella/illustrations/generated/cinderella-03-ball.webp",
+        "expectedGitSha": "f32cdbf4a3c2cbffb058b218d3ce19994b4610ad",
+        "actualGitSha": "f32cdbf4a3c2cbffb058b218d3ce19994b4610ad",
+        "sizeBytes": 530868,
+        "actualSizeBytes": 530868,
+        "sha256": "960097aed6b8b042602e71ae521462a2b30a7ec50ef78fa590a72e8dee8a2c37",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
       }
     },
     {
@@ -105,6 +138,17 @@
         "sizeBytes": 577712,
         "dimensions": [1536, 1024],
         "meanColourDifference": 0.44548
+      },
+      "materialisedOutput": {
+        "path": "public/stories/cinderella/illustrations/generated/cinderella-04-midnight-road.webp",
+        "expectedGitSha": "86fdb5f8aa2ccef61da494851409b62087d6bd98",
+        "actualGitSha": "86fdb5f8aa2ccef61da494851409b62087d6bd98",
+        "sizeBytes": 577712,
+        "actualSizeBytes": 577712,
+        "sha256": "d89052d0823c69b4875e98e29ec4ab84db63559e371e0422b9c0ac2abac1e202",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
       }
     },
     {
@@ -131,6 +175,17 @@
         "sizeBytes": 575896,
         "dimensions": [1536, 1024],
         "meanColourDifference": 0.49351
+      },
+      "materialisedOutput": {
+        "path": "public/stories/cinderella/illustrations/generated/cinderella-05-slipper.webp",
+        "expectedGitSha": "d360c37bc7ba2473bed9a8b6990909d644d7d34b",
+        "actualGitSha": "d360c37bc7ba2473bed9a8b6990909d644d7d34b",
+        "sizeBytes": 575896,
+        "actualSizeBytes": 575896,
+        "sha256": "8d5b6540b5e8f076583497fff2d2c4c65ef144676e7adb1da8e0f3745da57497",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
       }
     },
     {
@@ -157,6 +212,17 @@
         "sizeBytes": 566140,
         "dimensions": [1536, 1024],
         "meanColourDifference": 0.45089
+      },
+      "materialisedOutput": {
+        "path": "public/stories/cinderella/illustrations/generated/cinderella-06-fitting.webp",
+        "expectedGitSha": "66a031132e2a3ade034640e19f099c8e02811008",
+        "actualGitSha": "66a031132e2a3ade034640e19f099c8e02811008",
+        "sizeBytes": 566140,
+        "actualSizeBytes": 566140,
+        "sha256": "2a5dc5b3aacff3fbc721a18eaf083dd12c179cc1dbcab19dd530c00a9938c651",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
       }
     },
     {
@@ -183,11 +249,24 @@
         "sizeBytes": 556362,
         "dimensions": [1536, 1024],
         "meanColourDifference": 0.54138
+      },
+      "materialisedOutput": {
+        "path": "public/stories/cinderella/illustrations/generated/cinderella-07-happy-ending.webp",
+        "expectedGitSha": "b66cc82cb705e6099d608c9978591ce8c5c2e408",
+        "actualGitSha": "b66cc82cb705e6099d608c9978591ce8c5c2e408",
+        "sizeBytes": 556362,
+        "actualSizeBytes": 556362,
+        "sha256": "1c0ce36acd757ca55de4667ae60992c9db19afac33f37a5f02640b8a3510c37c",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
       }
     }
   ],
   "remainingScenes": [],
   "generationMode": "Built-in imagegen, no paid alternate",
-  "note": "All seven selected modern images independently visually passed, source and Drive exact checksum/name/size/parent verified. Historic art separately credited and mapped. WIF materialisation and exact final WebP verification pending. Modern cover selected from existing approved reader scene; centre crop independently reviewed by root.",
-  "cumulativeReview": "Independent root and producer inspected all seven actual selected images in order, preserving actor, place, costume and prop continuity. No rejected variants retained; original selected PNGs staged without duplicate uploads. Thumbnail cover chosen from actual reader art."
+  "note": "All seven actual selected PNGs and generated WebP Git output byte identities, decoded dimensions and WIF checks verified. Root independent visual review PASS. Group-specific draft book schema/catalogue validation passed; no published catalogue changes or production release.",
+  "cumulativeReview": "Independent root and producer inspected all seven actual selected images in order, preserving actor, place, costume and prop continuity. No rejected variants retained; original selected PNGs staged without duplicate uploads. Thumbnail cover chosen from actual reader art.",
+  "wifRun": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52555420668",
+  "materialisedCommit": "663b99a7f2e9c50bbdaa19592067ef2e94d896d4"
 }

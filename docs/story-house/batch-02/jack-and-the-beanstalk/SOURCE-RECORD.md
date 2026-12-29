@@ -35,4 +35,4 @@ Seven genuine picture-book pages of original retelling with durable stable conte
 - Extracted unabridged attributed narrative SHA-256: 52f2766878aacaa8aed73fba99c022f5f4e91dc677369fbc50f4bb1b6029fb5e
 - Selected first actual generated PNG and verified Drive staging metadata: ART-LEDGER-STAGED-PARTIAL.json.
 
-Image-generation quota reset on 29 December. All seven Modern images are now generated, independently visually reviewed and staged. Exact Drive/readback evidence and local deterministic expected WebP identities are in ART-LEDGER.json. WIF is next; no production changes.
+Image-generation quota reset on 29 December. All seven Modern images are now generated, independently visually reviewed and staged. Exact Drive/readback evidence and local deterministic expected WebP identities are in ART-LEDGER.json. Actual WIF run 52555420668 completed successfully. All seven materialised output Git blob hashes and byte counts exactly match independently transformed and decoded local output. See WIF-PROOF.json. Group draft is not public catalogue or production.
