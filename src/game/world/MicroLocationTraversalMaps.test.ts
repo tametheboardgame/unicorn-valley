@@ -4,6 +4,7 @@ import {
   CRYSTAL_GROTTO_MAP,
   CRYSTALARIUM_TABLE_APPROACH,
   FIREFLY_GROVE_MAP,
+  GROVE_STOPS,
   GROTTO_ECHO,
   GROTTO_EXIT,
   GROTTO_NOTES,
@@ -52,6 +53,17 @@ it('connects every grotto approach and the floor directly below the aqua crystal
     for (const to of stops) {
       if (from === to) continue;
       expect(findClickNavigationPath(map, from, to).at(-1)).toEqual(to);
+    }
+  }
+});
+
+it('connects the Grove steps, tree, flower and pool within tap arrival tolerance', () => {
+  const map = FIREFLY_GROVE_MAP;
+  const stops = Object.values(GROVE_STOPS);
+  for (const { approachPosition: to, position, interactionRadius } of stops) {
+    expect(Math.hypot(to.x - position.x, to.y - position.y) + 22).toBeLessThan(interactionRadius);
+    for (const from of [map.playerSpawn, ...stops.map((stop) => stop.approachPosition)]) {
+      if (from !== to) expect(findClickNavigationPath(map, from, to).at(-1)).toEqual(to);
     }
   }
 });

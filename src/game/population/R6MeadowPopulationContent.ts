@@ -22,9 +22,9 @@ export const R6_MEADOW_RESIDENT_PLACEMENTS = [
     interactionRadius: 126,
     priority: 24,
     waypoints: [
-      { id: 'breeze-windmill-a', x: 1000, y: 620, pauseMs: 1700 },
-      { id: 'breeze-windmill-b', x: 1080, y: 570, pauseMs: 2400 },
-      { id: 'breeze-windmill-c', x: 1130, y: 540, pauseMs: 2100 },
+      { id: 'breeze-windmill-a', x: 776, y: 612, pauseMs: 1700 },
+      { id: 'breeze-windmill-b', x: 813, y: 540, pauseMs: 2400 },
+      { id: 'breeze-windmill-c', x: 780, y: 465, pauseMs: 2100 },
     ],
   },
   {

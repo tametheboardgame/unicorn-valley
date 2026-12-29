@@ -1,3 +1,4 @@
+import { woodPiece, woodTree, groveArch, mushroom } from './WoodsArt';
 import Phaser from 'phaser';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import {
@@ -315,44 +316,22 @@ function createWoodlandThreshold(
   y: number,
   label: string,
 ): void {
-  const objects: Phaser.GameObjects.GameObject[] = [];
-  for (const side of [-1, 1]) {
-    const trunkX = side * 76;
-    objects.push(
-      scene.add
-        .rectangle(trunkX, 6, 54, 224, 0x5a4b3d, 1)
-        .setStrokeStyle(4, 0x40382f, 0.88)
-        .setAngle(side * 5),
-      scene.add.ellipse(trunkX + side * 18, -96, 166, 118, 0x315d49, 1),
-      scene.add.ellipse(trunkX - side * 30, -58, 142, 106, 0x3d7155, 0.96),
-      scene.add.ellipse(trunkX + side * 44, -38, 112, 88, 0x4b815e, 0.92),
-    );
-  }
-  objects.push(
-    scene.add.ellipse(0, 44, 126, 116, 0x17392f, 0.66),
-    scene.add.ellipse(0, 76, 154, 36, 0x9bc985, 0.18),
+  const arch = woodPiece(scene, 'western-gate', 16, -62, 330, 284, (p) =>
+    groveArch(p, true),
+  ).setScale(0.86);
+  const objects = [
+    arch,
     scene.add
-      .text(0, 134, label, {
-        color: '#eaffdf',
+      .text(15, -115, '← ' + label, {
+        color: '#fff4bf',
         fontFamily: 'system-ui, sans-serif',
-        fontSize: '18px',
         fontStyle: 'bold',
-        backgroundColor: '#294838ee',
-        padding: { x: 12, y: 6 },
+        fontSize: '19px',
+        backgroundColor: '#213840',
+        padding: { x: 13, y: 6 },
       })
       .setOrigin(0.5),
-  );
-  for (const [dx, dy] of [
-    [-118, 54],
-    [-94, 82],
-    [98, 66],
-    [126, 40],
-  ] as const) {
-    objects.push(
-      scene.add.ellipse(dx, dy, 38, 22, 0xb7d8f0, 0.82),
-      scene.add.rectangle(dx, dy + 18, 6, 30, 0x536d56, 0.78),
-    );
-  }
+  ];
   name(
     scene.add.container(x, y, objects).setDepth(worldDepthForY(y, 0.78)),
     `${id}:woodland-threshold`,
@@ -1047,32 +1026,22 @@ function decorateWoods(scene: Phaser.Scene): void {
     [1770, 380, 1.25],
     [2300, 390, 1.08],
     [3020, 420, 1.22],
-    [520, 1830, 1.18],
-    [1290, 1810, 1.04],
-    [2780, 1830, 1.16],
-  ] as const) {
-    forest.add([
-      scene.add.rectangle(x, y, 48 * scale, 240 * scale, 0x473d34, 1),
-      scene.add.ellipse(x - 58 * scale, y - 112 * scale, 190 * scale, 128 * scale, 0x214a3c, 0.96),
-      scene.add.ellipse(x + 50 * scale, y - 130 * scale, 210 * scale, 142 * scale, 0x2c5d47, 0.96),
-      scene.add.ellipse(x + 5 * scale, y - 182 * scale, 180 * scale, 126 * scale, 0x386c50, 0.9),
-    ]);
-  }
+  ] as const)
+    woodTree(scene, x, y, scale);
   for (const [x, y, colour] of [
     [850, 1340, 0xc5ddf4],
     [940, 1390, 0xd8c6f1],
     [1080, 1360, 0xb9edc5],
-    [2070, 1540, 0xc5ddf4],
-    [2160, 1600, 0xd8c6f1],
+    [1950, 1640, 0xc5ddf4],
+    [2350, 1700, 0xd8c6f1],
     [2880, 1440, 0xb9edc5],
   ] as const) {
-    forest.add([
-      scene.add.rectangle(x, y + 18, 7, 42, 0x526b55, 0.82),
-      scene.add.ellipse(x, y - 10, 58, 30, colour, 0.86),
-      scene.add.circle(x, y - 8, 48, colour, 0.08),
-    ]);
+    forest.add(
+      woodPiece(scene, 'edge-cap-' + colour, x, y, 124, 126, (p) =>
+        mushroom(p, 62, 91, 1.1, colour === 0xc5ddf4 ? 1 : 3),
+      ),
+    );
   }
-
   const light = name(scene.add.graphics().setDepth(5.7), 'whispering-woods:light-shafts');
   light.fillStyle(0xd9efc7, 0.075);
   light.fillTriangle(710, 0, 940, 0, 1250, 1180);

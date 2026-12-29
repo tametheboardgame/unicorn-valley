@@ -33,9 +33,9 @@ const HINTS: Readonly<Partial<Record<string, HintDefinition>>> = {
   },
   WhisperingWoodsScene: {
     startsWith: 'The little green lights always follow a safe path.',
-    replacement: 'Little green lights mark the safest woodland trail.',
-    x: 910,
-    y: 1010,
+    replacement: 'Follow the green lights',
+    x: 620,
+    y: 971,
   },
 };
 
@@ -59,7 +59,7 @@ const BRANCH_CUES: Readonly<Partial<Record<string, readonly BranchCueDefinition[
   WhisperingWoodsScene: [
     {
       id: 'lantern-clearing',
-      text: '🏮 Lantern Clearing ↗',
+      text: 'Lantern Clearing ↗',
       x: 2310,
       y: 880,
     },
@@ -80,6 +80,27 @@ function replaceLegacyHint(scene: Phaser.Scene): void {
     return;
   }
 
+  if (scene.scene.key === 'WhisperingWoodsScene') {
+    legacyHint.setStyle({
+      fontFamily: 'system-ui, sans-serif',
+      fontSize: '18px',
+      fontStyle: 'bold',
+      backgroundColor: '#174e4c',
+      color: '#fff1c9',
+      padding: { x: 12, y: 7 },
+    });
+    scene.add.rectangle(definition.x, definition.y + 27, 12, 40, 0x74413b).setDepth(12);
+    scene.add
+      .rectangle(
+        definition.x,
+        definition.y,
+        legacyHint.setText(definition.replacement).width + 12,
+        legacyHint.height + 9,
+        0x174e4c,
+      )
+      .setDepth(13)
+      .setStrokeStyle(4, 0xefba67);
+  }
   legacyHint
     .setText(definition.replacement)
     .setName('region-world-guidance')

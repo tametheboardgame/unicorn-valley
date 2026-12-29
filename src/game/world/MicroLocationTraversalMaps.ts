@@ -70,6 +70,33 @@ export const CRYSTAL_GROTTO_MAP = {
   ],
 } satisfies TraversalMapDefinition;
 
+// Touch the painted landmark, then walk to the clear bank beside it.
+export const GROVE_STOPS = {
+  exit: {
+    directArea: { width: 272, height: 90, offsetY: 1 },
+    approachPosition: { x: 640, y: 584 },
+    position: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 88 },
+    interactionRadius: 130,
+  },
+  'friendly-tree': {
+    directArea: { width: 176, height: 247, offsetY: -28 },
+    approachPosition: { x: 211, y: 336 },
+    position: { x: 335, y: 330 },
+    interactionRadius: 150,
+  },
+  heart: {
+    directArea: { width: 192, height: 185, offsetY: -12 },
+    approachPosition: { x: 951, y: 315 },
+    position: { x: 825, y: 315 },
+    interactionRadius: 150,
+  },
+  pool: {
+    directArea: { width: 484, height: 127, offsetY: 0 },
+    approachPosition: { x: 620, y: 578 },
+    position: { x: 620, y: 470 },
+    interactionRadius: 145,
+  },
+} as const;
 export const FIREFLY_GROVE_MAP = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,

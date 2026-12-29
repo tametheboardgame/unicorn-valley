@@ -1,3 +1,6 @@
+import { createHomeVisit } from './SunbeamHomeVisit';
+import { isHome } from '../world/SunbeamHomeArt';
+import { EXPLORATION_LOCATION_TITLE_DATA } from '../ui/ExplorationShellConfig';
 import { preloadHornsmith } from '../world/UnicornServiceArt';
 import { createServiceRoom } from './UnicornServiceRoom';
 import { formatShimmers } from '../economy/formatShimmers';
@@ -150,6 +153,7 @@ export class VillageInteriorScene extends Phaser.Scene {
   private interiorId: VillageInteriorId = 'accessory-shop';
   private returnScene = 'SunbeamVillageScene';
   private closing = false;
+  private homeVisit: ReturnType<typeof createHomeVisit> | null = null;
   private runtime: WalkableInteriorRuntime | null = null;
   private balanceText: Phaser.GameObjects.Text | null = null;
   private occupant: Phaser.GameObjects.Container | null = null;
@@ -202,15 +206,20 @@ export class VillageInteriorScene extends Phaser.Scene {
 
     const map = getVillageInteriorMap(this.interiorId);
     getVillageInteriorOccupancyService().enter(this.interiorId);
-    this.createEnvironment(map, PRESENTATION[this.interiorId]);
+    if (isHome(this.interiorId)) {
+      this.data.set(EXPLORATION_LOCATION_TITLE_DATA, map.title);
+      this.homeVisit = createHomeVisit(this, this.interiorId);
+    } else this.createEnvironment(map, PRESENTATION[this.interiorId]);
 
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: `player-unicorn-village-interior:${this.interiorId}`,
       map,
       colliderNamePrefix: `village-interior-collider:${this.interiorId}`,
       onBack: () => this.leaveInterior(),
+      playerPresentationScale: this.homeVisit ? 1.18 : 1,
     });
     this.runtime.create();
+    if (this.homeVisit) this.cameras.main.setBounds(0, 0, map.width, map.roomShell.bottom + 36);
     this.renderInteriorOccupant();
     this.registerInteractions();
     this.timeUnsubscribe?.();
@@ -282,12 +291,6 @@ export class VillageInteriorScene extends Phaser.Scene {
       this.createBakerySet();
     } else if (this.interiorId === 'library') {
       this.createStoryHouseSet();
-    } else if (this.interiorId === 'rosehip-cottage') {
-      this.createRosehipCottageSet();
-    } else if (this.interiorId === 'bluebell-cottage') {
-      this.createBluebellCottageSet();
-    } else if (this.interiorId === 'sunpetal-cottage') {
-      this.createSunpetalCottageSet();
     } else {
       this.createThreadSet();
     }
@@ -330,393 +333,6 @@ export class VillageInteriorScene extends Phaser.Scene {
       6,
       3,
     );
-  }
-
-  private createRosehipCottageSet(): void {
-    // Rosehip is deliberately a small lived-in home rather than another shop-shaped room:
-    // sleeping nook to the north-west, writing/garden corner to the west, and tea/hosting space east.
-    const rug = this.add.graphics().setName('village-interior:rosehip-cottage:rose-rug');
-    rug.fillStyle(0xc97b86, 0.42);
-    rug.fillEllipse(760, 735, 500, 300);
-    rug.lineStyle(5, 0xffe0d8, 0.72);
-    rug.strokeEllipse(760, 735, 500, 300);
-    rug.lineStyle(3, 0xa85f6c, 0.5);
-    rug.strokeEllipse(760, 735, 430, 240);
-    rug.setDepth(3.25);
-
-    const bed = this.add.graphics().setName('village-interior:rosehip-cottage:bed');
-    bed.fillStyle(0x8f6a58, 1);
-    bed.fillRoundedRect(205, 385, 370, 200, 26);
-    bed.fillStyle(0xfff5e8, 1);
-    bed.fillRoundedRect(220, 397, 340, 176, 22);
-    bed.fillStyle(0xe8a4ad, 1);
-    bed.fillRoundedRect(220, 492, 340, 81, 18);
-    bed.fillStyle(0xf8d7c7, 1);
-    bed.fillRoundedRect(242, 416, 128, 64, 20);
-    bed.fillRoundedRect(390, 416, 128, 64, 20);
-    bed.lineStyle(3, 0xb86d79, 0.65);
-    for (let x = 250; x <= 520; x += 54) {
-      bed.lineBetween(x, 512, x + 30, 550);
-    }
-    bed.setDepth(worldDepthForY(570, 0.15));
-
-    const bedside = this.add.graphics().setName('village-interior:rosehip-cottage:bedside');
-    bedside.fillStyle(0xa77a5e, 1);
-    bedside.fillRoundedRect(575, 430, 82, 92, 12);
-    bedside.fillStyle(0xf5cf82, 1);
-    bedside.fillCircle(616, 420, 24);
-    bedside.fillStyle(0x7b5b47, 1);
-    bedside.fillRoundedRect(611, 438, 10, 36, 5);
-    bedside.setDepth(worldDepthForY(520, 0.2));
-
-    const dresser = this.add.graphics().setName('village-interior:rosehip-cottage:tea-dresser');
-    dresser.fillStyle(0x9c725c, 1);
-    dresser.fillRoundedRect(985, 410, 270, 128, 16);
-    dresser.fillStyle(0xc99a79, 1);
-    dresser.fillRoundedRect(1002, 428, 236, 38, 8);
-    dresser.fillRoundedRect(1002, 477, 236, 38, 8);
-    dresser.fillStyle(0xfff0d8, 1);
-    for (const x of [1035, 1100, 1165]) {
-      dresser.fillCircle(x, 394, 20);
-      dresser.lineStyle(3, 0xb86d79, 0.7);
-      dresser.strokeCircle(x, 394, 20);
-    }
-    dresser.setDepth(worldDepthForY(535, 0.18));
-
-    const journalDesk = this.add
-      .graphics()
-      .setName('village-interior:rosehip-cottage:garden-journal');
-    journalDesk.fillStyle(0xa77a5e, 1);
-    journalDesk.fillRoundedRect(165, 625, 185, 94, 14);
-    journalDesk.fillStyle(0xf8e7c9, 1);
-    journalDesk.fillRoundedRect(195, 603, 126, 62, 8);
-    journalDesk.lineStyle(3, 0xc48775, 0.8);
-    journalDesk.lineBetween(258, 607, 258, 661);
-    journalDesk.fillStyle(0x769b69, 1);
-    journalDesk.fillEllipse(225, 620, 20, 10);
-    journalDesk.fillEllipse(288, 638, 18, 9);
-    journalDesk.setDepth(worldDepthForY(715, 0.18));
-
-    const tea = this.add.graphics().setName('village-interior:rosehip-cottage:tea-table');
-    tea.fillStyle(0xb68565, 1);
-    tea.fillEllipse(1030, 755, 220, 145);
-    tea.fillStyle(0xfff3dc, 1);
-    tea.fillEllipse(1030, 738, 186, 112);
-    tea.lineStyle(4, 0xd49a91, 0.7);
-    tea.strokeEllipse(1030, 738, 186, 112);
-    tea.fillStyle(0xd98991, 1);
-    tea.fillCircle(990, 720, 17);
-    tea.fillCircle(1070, 720, 17);
-    tea.fillStyle(0xf1c46e, 1);
-    tea.fillRoundedRect(1014, 744, 34, 28, 10);
-    tea.fillStyle(0x7aa56e, 1);
-    tea.fillEllipse(1030, 739, 24, 11);
-    tea.setDepth(worldDepthForY(820, 0.22));
-
-    const chair = this.add.graphics().setName('village-interior:rosehip-cottage:reading-chair');
-    chair.fillStyle(0x9d6b74, 1);
-    chair.fillRoundedRect(475, 740, 130, 135, 28);
-    chair.fillStyle(0xe9b4b6, 1);
-    chair.fillRoundedRect(490, 755, 100, 88, 24);
-    chair.fillStyle(0xf8d8c9, 1);
-    chair.fillRoundedRect(503, 780, 74, 45, 18);
-    chair.setDepth(worldDepthForY(875, 0.24));
-
-    // Foreground plant gives the lower-left edge depth and proves player/prop layering.
-    const plant = this.add.graphics().setName('village-interior:rosehip-cottage:foreground-plant');
-    plant.fillStyle(0xb8775f, 1);
-    plant.fillRoundedRect(115, 880, 105, 92, 18);
-    plant.fillStyle(0x6f9a68, 1);
-    for (const [dx, dy] of [
-      [0, -70],
-      [-32, -52],
-      [34, -48],
-      [-18, -92],
-      [24, -88],
-    ] as const) {
-      plant.fillEllipse(168 + dx, 905 + dy, 58, 30);
-    }
-    plant.fillStyle(0xe58c9b, 1);
-    plant.fillCircle(168, 805, 12);
-    plant.fillCircle(135, 833, 10);
-    plant.setDepth(worldDepthForY(970, 0.55));
-
-    this.add
-      .text(760, 345, 'ROSEHIP COTTAGE', {
-        color: '#80545b',
-        fontFamily: UI_FONT,
-        fontSize: '18px',
-        fontStyle: 'bold',
-        letterSpacing: 2,
-      })
-      .setOrigin(0.5)
-      .setDepth(6);
-  }
-
-  private createBluebellCottageSet(): void {
-    // Bluebell's home is intentionally more ordered and airy than Rosehip's:
-    // a long runner and central making table form the room's spine, with a daybed to the east
-    // and sky/bell projects gathered along the west and north edges.
-    const runner = this.add.graphics().setName('village-interior:bluebell-cottage:blue-runner');
-    runner.fillStyle(0x7898bd, 0.38);
-    runner.fillRoundedRect(600, 710, 340, 170, 72);
-    runner.lineStyle(5, 0xdcebf4, 0.72);
-    runner.strokeRoundedRect(600, 710, 340, 170, 72);
-    runner.lineStyle(3, 0x5f7899, 0.52);
-    runner.lineBetween(650, 742, 890, 742);
-    runner.lineBetween(650, 847, 890, 847);
-    runner.setDepth(3.25);
-
-    const bellCabinet = this.add
-      .graphics()
-      .setName('village-interior:bluebell-cottage:bell-cabinet');
-    bellCabinet.fillStyle(0x667b94, 1);
-    bellCabinet.fillRoundedRect(170, 400, 230, 150, 14);
-    bellCabinet.fillStyle(0xe7edf0, 1);
-    bellCabinet.fillRoundedRect(190, 420, 190, 104, 10);
-    bellCabinet.lineStyle(4, 0x8ba4bd, 0.78);
-    bellCabinet.lineBetween(253, 424, 253, 520);
-    bellCabinet.lineBetween(317, 424, 317, 520);
-    for (const [x, colour] of [
-      [221, 0xa5c9df],
-      [285, 0xd9c979],
-      [349, 0xb6a5d8],
-    ] as const) {
-      bellCabinet.fillStyle(colour, 1);
-      bellCabinet.fillCircle(x, 468, 17);
-      bellCabinet.fillStyle(0x5c6f86, 1);
-      bellCabinet.fillRoundedRect(x - 3, 440, 6, 20, 3);
-    }
-    bellCabinet.setDepth(worldDepthForY(550, 0.16));
-
-    const daybed = this.add.graphics().setName('village-interior:bluebell-cottage:daybed');
-    daybed.fillStyle(0x667b94, 1);
-    daybed.fillRoundedRect(1040, 400, 280, 180, 24);
-    daybed.fillStyle(0xf5f1e6, 1);
-    daybed.fillRoundedRect(1055, 415, 250, 148, 20);
-    daybed.fillStyle(0x9ab6d3, 1);
-    daybed.fillRoundedRect(1060, 500, 240, 63, 18);
-    daybed.fillStyle(0xd8e5ef, 1);
-    daybed.fillRoundedRect(1072, 430, 92, 54, 18);
-    daybed.fillStyle(0xb8a6d2, 1);
-    daybed.fillRoundedRect(1174, 430, 104, 54, 18);
-    daybed.setDepth(worldDepthForY(580, 0.16));
-
-    const skyDesk = this.add.graphics().setName('village-interior:bluebell-cottage:sky-desk');
-    skyDesk.fillStyle(0x6f8297, 1);
-    skyDesk.fillRoundedRect(195, 635, 230, 110, 14);
-    skyDesk.fillStyle(0xf4f0df, 1);
-    skyDesk.fillRoundedRect(215, 610, 190, 72, 9);
-    skyDesk.lineStyle(3, 0x7996b4, 0.78);
-    skyDesk.lineBetween(310, 615, 310, 677);
-    skyDesk.fillStyle(0x7395b8, 1);
-    skyDesk.fillCircle(253, 635, 8);
-    skyDesk.fillCircle(278, 652, 6);
-    skyDesk.fillStyle(0xd5bf72, 1);
-    skyDesk.fillCircle(350, 634, 7);
-    skyDesk.fillCircle(372, 650, 5);
-    skyDesk.setDepth(worldDepthForY(745, 0.18));
-
-    const chimeTable = this.add.graphics().setName('village-interior:bluebell-cottage:chime-table');
-    chimeTable.fillStyle(0x71849c, 1);
-    chimeTable.fillRoundedRect(620, 565, 300, 130, 20);
-    chimeTable.fillStyle(0xd9e8ef, 1);
-    chimeTable.fillRoundedRect(640, 580, 260, 92, 16);
-    chimeTable.lineStyle(4, 0x63809e, 0.75);
-    chimeTable.lineBetween(680, 607, 860, 607);
-    for (const [x, length, colour] of [
-      [692, 38, 0xa6c8dc],
-      [742, 50, 0xd7c777],
-      [792, 32, 0xb6a3d4],
-      [842, 44, 0x88b3ca],
-    ] as const) {
-      chimeTable.fillStyle(colour, 1);
-      chimeTable.fillRoundedRect(x - 6, 612, 12, length, 6);
-      chimeTable.fillCircle(x, 612 + length + 7, 6);
-    }
-    chimeTable.setDepth(worldDepthForY(695, 0.2));
-
-    const windowBench = this.add
-      .graphics()
-      .setName('village-interior:bluebell-cottage:window-bench');
-    windowBench.fillStyle(0x647990, 1);
-    windowBench.fillRoundedRect(1070, 735, 230, 120, 24);
-    windowBench.fillStyle(0xb8cfe0, 1);
-    windowBench.fillRoundedRect(1085, 748, 200, 72, 20);
-    windowBench.fillStyle(0xf0e8d7, 1);
-    windowBench.fillRoundedRect(1102, 760, 72, 46, 16);
-    windowBench.fillStyle(0xc5b4dc, 1);
-    windowBench.fillRoundedRect(1183, 760, 82, 46, 16);
-    windowBench.setDepth(worldDepthForY(855, 0.24));
-
-    const foregroundChimes = this.add
-      .graphics()
-      .setName('village-interior:bluebell-cottage:foreground-chimes');
-    foregroundChimes.lineStyle(8, 0x60758e, 1);
-    foregroundChimes.lineBetween(1255, 820, 1255, 955);
-    foregroundChimes.lineBetween(1208, 842, 1302, 842);
-    foregroundChimes.lineStyle(3, 0x718ca8, 0.9);
-    for (const [x, bottom, colour] of [
-      [1218, 908, 0x9fc5dc],
-      [1243, 930, 0xd7c978],
-      [1268, 900, 0xb7a6d7],
-      [1293, 920, 0x8eb7cc],
-    ] as const) {
-      foregroundChimes.lineBetween(x, 844, x, bottom - 18);
-      foregroundChimes.fillStyle(colour, 1);
-      foregroundChimes.fillRoundedRect(x - 7, bottom - 18, 14, 28, 6);
-      foregroundChimes.fillCircle(x, bottom + 15, 6);
-    }
-    foregroundChimes.setDepth(worldDepthForY(965, 0.55));
-
-    this.add
-      .text(760, 345, 'BLUEBELL COTTAGE', {
-        color: '#536b86',
-        fontFamily: UI_FONT,
-        fontSize: '18px',
-        fontStyle: 'bold',
-        letterSpacing: 2,
-      })
-      .setOrigin(0.5)
-      .setDepth(6);
-  }
-
-  private createSunpetalCottageSet(): void {
-    // Sunpetal's home is a warm, practical little sunroom built around growing things.
-    // The furniture hugs alternating corners and leaves a broad central sun rug, keeping the
-    // composition distinct from Rosehip's cosy bedroom and Bluebell's ordered worktable spine.
-    const sunRug = this.add.graphics().setName('village-interior:sunpetal-cottage:sun-rug');
-    sunRug.fillStyle(0xf2c75f, 0.48);
-    sunRug.fillCircle(790, 755, 185);
-    sunRug.lineStyle(6, 0xffe8a3, 0.78);
-    sunRug.strokeCircle(790, 755, 185);
-    sunRug.lineStyle(3, 0xd99349, 0.5);
-    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 8) {
-      sunRug.lineBetween(
-        790 + Math.cos(angle) * 72,
-        755 + Math.sin(angle) * 72,
-        790 + Math.cos(angle) * 158,
-        755 + Math.sin(angle) * 158,
-      );
-    }
-    sunRug.setDepth(3.25);
-
-    const seedShelf = this.add.graphics().setName('village-interior:sunpetal-cottage:seed-shelf');
-    seedShelf.fillStyle(0x9a6b45, 1);
-    seedShelf.fillRoundedRect(1040, 410, 250, 150, 16);
-    seedShelf.fillStyle(0xffefc8, 1);
-    seedShelf.fillRoundedRect(1058, 428, 214, 108, 10);
-    seedShelf.lineStyle(4, 0xbf8752, 0.8);
-    seedShelf.lineBetween(1128, 432, 1128, 532);
-    seedShelf.lineBetween(1200, 432, 1200, 532);
-    for (const [x, colour] of [
-      [1092, 0xe4a45d],
-      [1164, 0xeacb68],
-      [1236, 0x8fb36f],
-    ] as const) {
-      seedShelf.fillStyle(colour, 1);
-      seedShelf.fillRoundedRect(x - 19, 463, 38, 50, 6);
-      seedShelf.lineStyle(2, 0x8b674b, 0.62);
-      seedShelf.lineBetween(x - 12, 478, x + 12, 478);
-    }
-    seedShelf.setDepth(worldDepthForY(560, 0.16));
-
-    const sunTable = this.add.graphics().setName('village-interior:sunpetal-cottage:sun-table');
-    sunTable.fillStyle(0xb8794f, 1);
-    sunTable.fillEllipse(620, 560, 250, 150);
-    sunTable.fillStyle(0xffe9af, 1);
-    sunTable.fillEllipse(620, 548, 220, 122);
-    sunTable.lineStyle(4, 0xd3914c, 0.72);
-    sunTable.strokeEllipse(620, 548, 220, 122);
-    sunTable.fillStyle(0x8eb875, 1);
-    sunTable.fillCircle(575, 535, 17);
-    sunTable.fillCircle(598, 520, 15);
-    sunTable.fillStyle(0xf4b85d, 1);
-    sunTable.fillCircle(655, 538, 11);
-    sunTable.fillCircle(680, 555, 9);
-    sunTable.setDepth(worldDepthForY(635, 0.18));
-
-    const pottingBench = this.add
-      .graphics()
-      .setName('village-interior:sunpetal-cottage:potting-bench');
-    pottingBench.fillStyle(0x966843, 1);
-    pottingBench.fillRoundedRect(1030, 640, 270, 120, 14);
-    pottingBench.fillStyle(0xc58b55, 1);
-    pottingBench.fillRoundedRect(1048, 655, 234, 82, 10);
-    for (const [x, colour] of [
-      [1085, 0x95b96e],
-      [1150, 0xe3a053],
-      [1218, 0x79a165],
-    ] as const) {
-      pottingBench.fillStyle(0x8d5d3d, 1);
-      pottingBench.fillRoundedRect(x - 18, 690, 36, 30, 8);
-      pottingBench.fillStyle(colour, 1);
-      pottingBench.fillCircle(x - 8, 680, 13);
-      pottingBench.fillCircle(x + 7, 676, 14);
-    }
-    pottingBench.fillStyle(0xd9bb79, 1);
-    pottingBench.fillRoundedRect(1248, 668, 18, 58, 7);
-    pottingBench.setDepth(worldDepthForY(760, 0.2));
-
-    const breakfastNook = this.add
-      .graphics()
-      .setName('village-interior:sunpetal-cottage:breakfast-nook');
-    breakfastNook.fillStyle(0x9b6d49, 1);
-    breakfastNook.fillRoundedRect(170, 690, 250, 160, 26);
-    breakfastNook.fillStyle(0xf2cf7f, 1);
-    breakfastNook.fillRoundedRect(188, 706, 214, 56, 20);
-    breakfastNook.fillStyle(0xfff3cf, 1);
-    breakfastNook.fillEllipse(294, 796, 128, 78);
-    breakfastNook.lineStyle(3, 0xc8874d, 0.76);
-    breakfastNook.strokeEllipse(294, 796, 128, 78);
-    breakfastNook.fillStyle(0xd66f4d, 1);
-    breakfastNook.fillCircle(270, 786, 11);
-    breakfastNook.fillStyle(0xf2c86a, 1);
-    breakfastNook.fillRoundedRect(305, 777, 44, 25, 8);
-    breakfastNook.setDepth(worldDepthForY(850, 0.22));
-
-    const bootBench = this.add.graphics().setName('village-interior:sunpetal-cottage:boot-bench');
-    bootBench.fillStyle(0x8f6446, 1);
-    bootBench.fillRoundedRect(1110, 805, 220, 100, 18);
-    bootBench.fillStyle(0xe5b66c, 1);
-    bootBench.fillRoundedRect(1126, 818, 188, 34, 13);
-    bootBench.fillStyle(0x7e543b, 1);
-    bootBench.fillRoundedRect(1152, 860, 42, 37, 12);
-    bootBench.fillRoundedRect(1210, 860, 42, 37, 12);
-    bootBench.fillStyle(0xd8b65d, 1);
-    bootBench.fillRoundedRect(1274, 850, 18, 44, 7);
-    bootBench.setDepth(worldDepthForY(905, 0.28));
-
-    const foregroundHerbs = this.add
-      .graphics()
-      .setName('village-interior:sunpetal-cottage:foreground-herbs');
-    foregroundHerbs.lineStyle(8, 0x8b6548, 1);
-    foregroundHerbs.lineBetween(220, 845, 220, 965);
-    foregroundHerbs.lineBetween(150, 870, 290, 870);
-    for (const [x, colour] of [
-      [172, 0x7ba465],
-      [205, 0x9aaf63],
-      [238, 0x70985f],
-      [271, 0xa6b96d],
-    ] as const) {
-      foregroundHerbs.lineStyle(3, 0x8c684b, 0.82);
-      foregroundHerbs.lineBetween(x, 872, x, 910);
-      foregroundHerbs.fillStyle(colour, 1);
-      foregroundHerbs.fillEllipse(x - 8, 914, 16, 30);
-      foregroundHerbs.fillEllipse(x + 8, 918, 16, 30);
-    }
-    foregroundHerbs.setDepth(worldDepthForY(975, 0.55));
-
-    this.add
-      .text(760, 345, 'SUNPETAL COTTAGE', {
-        color: '#8a5d3f',
-        fontFamily: UI_FONT,
-        fontSize: '18px',
-        fontStyle: 'bold',
-        letterSpacing: 2,
-      })
-      .setOrigin(0.5)
-      .setDepth(6);
   }
 
   private createBakerySet(): void {
@@ -1700,11 +1316,7 @@ export class VillageInteriorScene extends Phaser.Scene {
   }
 
   private refreshInteriorOccupancy(): void {
-    if (
-      this.interiorId !== 'rosehip-cottage' &&
-      this.interiorId !== 'bluebell-cottage' &&
-      this.interiorId !== 'sunpetal-cottage'
-    ) {
+    if (!this.homeVisit) {
       return;
     }
 
@@ -1723,7 +1335,10 @@ export class VillageInteriorScene extends Phaser.Scene {
         label: 'Sunbeam Village',
         actionLabel: 'Go outside',
         actionKind: 'enter',
-        position: map.anchors.exit.approach,
+        position: this.homeVisit ? map.anchors.exit.position : map.anchors.exit.approach,
+        ...(this.homeVisit
+          ? { approachPosition: map.anchors.exit.approach, directArea: { width: 225, height: 78 } }
+          : {}),
         interactionRadius: 145,
         priority: 40,
         result: { type: 'callback', activate: () => this.leaveInterior() },
@@ -1734,12 +1349,11 @@ export class VillageInteriorScene extends Phaser.Scene {
       targets.push(...this.createBakeryInteractions());
     } else if (this.interiorId === 'library') {
       targets.push(...this.createStoryHouseInteractions());
-    } else if (this.interiorId === 'rosehip-cottage') {
-      targets.push(...this.createRosehipCottageInteractions());
-    } else if (this.interiorId === 'bluebell-cottage') {
-      targets.push(...this.createBluebellCottageInteractions());
-    } else if (this.interiorId === 'sunpetal-cottage') {
-      targets.push(...this.createSunpetalCottageInteractions());
+    } else if (this.homeVisit) {
+      targets.push(
+        ...this.homeVisit.targets(Boolean(this.occupant)),
+        ...this.createCottageResidentInteraction(this.interiorId),
+      );
     } else {
       targets.push(...this.createThreadInteractions());
     }
@@ -1885,7 +1499,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         actionKind: 'talk',
         position: worker.position,
         approachPosition: worker.approach,
-        interactionRadius: 190,
+        interactionRadius: 211,
         priority: 35,
         directArea: {
           width: 180,
@@ -1895,196 +1509,6 @@ export class VillageInteriorScene extends Phaser.Scene {
         result: { type: 'callback', activate: () => this.openStoryKeeperConversation() },
       });
     }
-    return targets;
-  }
-
-  private createRosehipCottageInteractions(): InteractionTarget[] {
-    const journal = getVillageInteriorAnchor('rosehip-cottage', 'primary-feature');
-    const teaTable = getVillageInteriorAnchor('rosehip-cottage', 'secondary-feature');
-    const targets: InteractionTarget[] = [
-      {
-        id: 'interaction:village-interior:rosehip-cottage:journal',
-        label: 'Garden journal',
-        actionLabel: 'Read',
-        actionKind: 'inspect',
-        position: journal.approach,
-        interactionRadius: 145,
-        priority: 24,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              'Rosehip has pressed tiny petals between the pages and written notes beside them: “best after rain”, “bees love this one”, and “do not let Bean water this again”.',
-              journal.approach,
-            ),
-        },
-      },
-      {
-        id: 'interaction:village-interior:rosehip-cottage:tea-table',
-        label: 'Tea table',
-        actionLabel: 'Inspect',
-        actionKind: 'inspect',
-        position: teaTable.approach,
-        interactionRadius: 150,
-        priority: 22,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              this.occupant
-                ? 'Two cups are set out beside a little pot of rosehip tea. Rosehip has already poured one and nudges the biscuit plate towards you.'
-                : 'Two cups are set out beside a little pot of rosehip tea. One place has a folded note: “Back after my valley walk. Help yourself to a biscuit.”',
-              teaTable.approach,
-            ),
-        },
-      },
-      {
-        id: 'interaction:village-interior:rosehip-cottage:reading-chair',
-        label: 'Rosehip’s reading chair',
-        actionLabel: 'Inspect',
-        actionKind: 'inspect',
-        position: { x: 625, y: 820 },
-        interactionRadius: 135,
-        priority: 18,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              'A soft blanket, a half-finished story and a basket of mending make this the sort of chair that is rarely empty for long.',
-              { x: 625, y: 820 },
-            ),
-        },
-      },
-    ];
-    targets.push(...this.createCottageResidentInteraction('rosehip-cottage'));
-    return targets;
-  }
-
-  private createBluebellCottageInteractions(): InteractionTarget[] {
-    const bellCabinet = getVillageInteriorAnchor('bluebell-cottage', 'counter');
-    const skyDesk = getVillageInteriorAnchor('bluebell-cottage', 'primary-feature');
-    const chimeTable = getVillageInteriorAnchor('bluebell-cottage', 'secondary-feature');
-    const targets: InteractionTarget[] = [
-      {
-        id: 'interaction:village-interior:bluebell-cottage:bells',
-        label: 'Listening bells',
-        actionLabel: 'Listen',
-        actionKind: 'inspect',
-        position: bellCabinet.approach,
-        interactionRadius: 145,
-        priority: 23,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              'Bluebell has arranged three tiny bells beneath handwritten labels: “rain”, “breeze” and “starlight”. Each one rings with a slightly different little voice.',
-              bellCabinet.approach,
-            ),
-        },
-      },
-      {
-        id: 'interaction:village-interior:bluebell-cottage:sky-desk',
-        label: 'Sky chart desk',
-        actionLabel: 'Read',
-        actionKind: 'inspect',
-        position: skyDesk.approach,
-        interactionRadius: 145,
-        priority: 24,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              'The pages are full of cloud shapes, moon phases and tiny star maps. Bluebell has circled the attic window with a note: “best view after sunset”.',
-              skyDesk.approach,
-            ),
-        },
-      },
-      {
-        id: 'interaction:village-interior:bluebell-cottage:chime-table',
-        label: 'Wind-chime worktable',
-        actionLabel: 'Inspect',
-        actionKind: 'inspect',
-        position: chimeTable.approach,
-        interactionRadius: 150,
-        priority: 22,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              this.occupant
-                ? 'The half-finished wind chime is back on the worktable. Bluebell has added one new ribbon after testing it in the evening breeze.'
-                : 'A half-finished wind chime waits beside ribbon, beads and a folded note: “Gone to find the right breeze. Back soon.”',
-              chimeTable.approach,
-            ),
-        },
-      },
-    ];
-    targets.push(...this.createCottageResidentInteraction('bluebell-cottage'));
-    return targets;
-  }
-
-  private createSunpetalCottageInteractions(): InteractionTarget[] {
-    const seedShelf = getVillageInteriorAnchor('sunpetal-cottage', 'counter');
-    const pottingBench = getVillageInteriorAnchor('sunpetal-cottage', 'primary-feature');
-    const breakfastNook = getVillageInteriorAnchor('sunpetal-cottage', 'npc-work');
-    const targets: InteractionTarget[] = [
-      {
-        id: 'interaction:village-interior:sunpetal-cottage:seed-shelf',
-        label: 'Seed shelf',
-        actionLabel: 'Inspect',
-        actionKind: 'inspect',
-        position: seedShelf.approach,
-        interactionRadius: 145,
-        priority: 23,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              'Every packet is sorted by colour and sunshine. One little bundle is labelled “for the playground edge” with a smiling flower drawn underneath.',
-              seedShelf.approach,
-            ),
-        },
-      },
-      {
-        id: 'interaction:village-interior:sunpetal-cottage:potting-bench',
-        label: 'Potting bench',
-        actionLabel: 'Inspect',
-        actionKind: 'inspect',
-        position: pottingBench.approach,
-        interactionRadius: 150,
-        priority: 24,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              this.occupant
-                ? 'Fresh soil, three tiny seedlings and a damp watering can have all made it back to the potting bench. Sunpetal seems pleased with the day’s work.'
-                : 'Fresh soil, three tiny seedlings and an empty hook where the watering can belongs. A note says: “Watering the village beds. Back before tea.”',
-              pottingBench.approach,
-            ),
-        },
-      },
-      {
-        id: 'interaction:village-interior:sunpetal-cottage:breakfast-nook',
-        label: 'Breakfast nook',
-        actionLabel: 'Inspect',
-        actionKind: 'inspect',
-        position: breakfastNook.approach,
-        interactionRadius: 145,
-        priority: 20,
-        result: {
-          type: 'callback',
-          activate: () =>
-            this.showFeedback(
-              this.occupant
-                ? 'A fresh mug sits beside the gardening book. Sunpetal has reopened it at “Flowers that love morning sun” after getting home.'
-                : 'A jammy toast crust, a warm mug and a gardening book left open at “Flowers that love morning sun” make the room feel only just vacated.',
-              breakfastNook.approach,
-            ),
-        },
-      },
-    ];
-    targets.push(...this.createCottageResidentInteraction('sunpetal-cottage'));
     return targets;
   }
 
@@ -2111,7 +1535,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         actionKind: 'talk',
         position: home.position,
         approachPosition: home.approach,
-        interactionRadius: 190,
+        interactionRadius: 211,
         priority: 35,
         directArea: {
           width: 175,
@@ -2129,7 +1553,11 @@ export class VillageInteriorScene extends Phaser.Scene {
   private openCottageResidentConversation(residentId: SupportingResidentId): void {
     const resident = supportingResident(residentId);
     const preferredLineIndex = this.timeService.getState() === 'night' ? 1 : 0;
-    const message = resident.talk.lines[preferredLineIndex] ?? resident.talk.lines[0] ?? 'Hello!';
+    const message =
+      this.homeVisit?.greeting() ??
+      resident.talk.lines[preferredLineIndex] ??
+      resident.talk.lines[0] ??
+      'Hello!';
     getWorldConversationPresenter().startShort(this, resident.id, resident.name, message);
   }
 
@@ -2199,7 +1627,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         actionKind: 'talk',
         position: worker.position,
         approachPosition: worker.approach,
-        interactionRadius: 190,
+        interactionRadius: 211,
         priority: 35,
         directArea: {
           width: 180,
@@ -3469,6 +2897,8 @@ export class VillageInteriorScene extends Phaser.Scene {
   }
 
   private shutdownInterior(): void {
+    this.homeVisit = null;
+    this.data.remove(EXPLORATION_LOCATION_TITLE_DATA);
     this.input.keyboard?.off('keydown-ESC', this.handleEscape, this);
     this.timeUnsubscribe?.();
     this.timeUnsubscribe = null;

@@ -1,7 +1,8 @@
+import { trailDetails } from './WoodsArt';
 import Phaser from 'phaser';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { EXPLORATION_MAIN_ROUTES, type ExplorationPathPoint } from './ExplorationPathRoutes';
-import { WOODS_CUP_PATH } from './WhisperingWoodsMap';
+import { WOODS_CUP_PATH, WOODS_BEACH_PASSAGE } from './WhisperingWoodsMap';
 
 const PATH_POLISH_ANCHOR = 'exploration-path-polish-anchor';
 const PATH_POLISH_NAME = 'exploration-path-polish';
@@ -93,33 +94,66 @@ const PATHS: Readonly<Partial<Record<string, readonly Stroke[]>>> = {
   ],
   WhisperingWoodsScene: [
     {
-      points: EXPLORATION_MAIN_ROUTES.WhisperingWoodsScene,
-      width: 104,
-      colour: 0x866f57,
-      alpha: 0.86,
+      points: [...EXPLORATION_MAIN_ROUTES.WhisperingWoodsScene, { x: 3130, y: 805 }],
+      width: 132,
+      colour: 0xdab075,
+      alpha: 1,
       depth: 2.42,
     },
     {
       points: WOODS_CUP_PATH.points,
       width: WOODS_CUP_PATH.width,
-      colour: 0x7b684f,
-      alpha: 0.68,
-      depth: 2.43,
+      colour: 0xdab075,
+      alpha: 1,
+      depth: 2.42,
     },
     {
       points: [
         { x: 2170, y: 1050 },
         { x: 2340, y: 1320 },
         { x: 2810, y: 1590 },
+        { x: WOODS_BEACH_PASSAGE.deckStart, y: WOODS_BEACH_PASSAGE.threshold.y },
       ],
-      width: 54,
-      colour: 0x7b684f,
-      alpha: 0.68,
-      depth: 2.43,
+      width: 80,
+      colour: 0xdab075,
+      alpha: 1,
+      depth: 2.42,
+    },
+    {
+      points: [
+        { x: 2340, y: 1320 },
+        { x: 2150, y: 1580 },
+      ],
+      width: 56,
+      colour: 0xdab075,
+      alpha: 1,
+      depth: 2.42,
     },
   ],
 };
 
+function softenBends(points: readonly ExplorationPathPoint[]) {
+  const curved = [points[0]];
+  for (let i = 1; i < points.length - 1; i++) {
+    const a = points[i - 1],
+      b = points[i],
+      c = points[i + 1];
+    const enter = Phaser.Math.Linear;
+    for (let j = 0; j <= 8; j++) {
+      const t = j / 8;
+      const axis = (k: 'x' | 'y') =>
+        Phaser.Math.Interpolation.QuadraticBezier(
+          t,
+          enter(b[k], a[k], 0.23),
+          b[k],
+          enter(b[k], c[k], 0.23),
+        );
+      curved.push({ x: axis('x'), y: axis('y') });
+    }
+  }
+  curved.push(points[points.length - 1]);
+  return curved;
+}
 function drawRoundedStroke(scene: Phaser.Scene, stroke: Stroke): void {
   if (stroke.points.length < 2) {
     return;
@@ -160,6 +194,21 @@ export class ExplorationPathPolishManager {
 
       scene.add.zone(-64, -64, 2, 2).setName(PATH_POLISH_ANCHOR).setVisible(false);
       for (const stroke of strokes) {
+        if (scene.scene.key === 'WhisperingWoodsScene') {
+          const path = { ...stroke, points: softenBends(stroke.points) };
+          // Group strokes by depth so side paths blend at the junctions.
+          for (const [extra, colour, depth] of [
+            [30, 0x215445, 2.01],
+            [21, 0x8db45c, 2.08],
+            [10, 0x805146, 2.16],
+            [4, 0xf8d394, 2.33],
+          ]) {
+            drawRoundedStroke(scene, { ...path, width: stroke.width + extra, colour, depth });
+          }
+          trailDetails(scene, stroke.points, stroke.width);
+          drawRoundedStroke(scene, path);
+          continue;
+        }
         drawRoundedStroke(scene, stroke);
       }
     }

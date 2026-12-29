@@ -17,6 +17,9 @@ export const WOODS_BEACH_PASSAGE = {
   ],
 } as const;
 
+// Approach from below so Fern can still stop on the trail at (2980,820).
+export const FIREFLY_GROVE_STEPS = { x: 3110, y: 902 } as const;
+
 export const WOODS_CUP_DOOR = {
   position: { x: 1180, y: 470 },
   returnPoint: { x: 1180, y: 525 },

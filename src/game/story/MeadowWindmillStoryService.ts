@@ -46,7 +46,7 @@ export class MeadowWindmillStoryService {
       return {
         state: 'started',
         message:
-          'Breeze tilts an ear towards the old windmill. “Hear that little bell? It only rings properly when the wind comes across the pond. Want to see where the sound is coming from?” 🌬️🔔',
+          'The ribbons flutter. Breeze calls, “Ring the gold bell beside the mill to open the lookout!”',
       };
     }
 
@@ -62,8 +62,7 @@ export class MeadowWindmillStoryService {
     if (progress.currentStepId === getQuestStepId(BREEZE_WINDMILL_QUEST_ID, 2)) {
       return {
         state: 'find-bell',
-        message:
-          'Breeze points towards the windmill bell. “Try it when you get close. Three notes should do it.”',
+        message: 'Breeze points to the gold bell. “One tap will play all three notes!”',
       };
     }
 
