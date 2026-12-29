@@ -1,7 +1,7 @@
 {
   "titleId": "the-tale-of-squirrel-nutkin",
   "coverScene": "01-shore",
-  "status": "partial_verified_drive_staged",
+  "status": "complete_drive_staged_reviewed",
   "assets": [
     {
       "scene": "01-shore",
@@ -17,7 +17,11 @@
       "driveFileId": "1C_kzZDGWYSxXpoFDN_ZFlAP_LkKMFYnh",
       "sha256": "8cfa6c974f1a359c6e50009a5fadfa3f312f77be0792d4b53d6f2c06b99fe160",
       "revision": 1,
-      "stagingVerified": true
+      "stagingVerified": true,
+      "expectedWebpSha": "93c9d02be5ca5662a5ee4fac111c369aec71e448",
+      "expectedWebpBytes": 539880,
+      "expectedWebpSha256": "c2bc38c7eba6d9ab32f24230c066b130f3f620f4d6bf3ba45686ea87dd9d49b1",
+      "localSourcePath": "generated-png/sh2-b02-nutkin-01-shore-v01.png"
     },
     {
       "scene": "02-rafts-home",
@@ -33,7 +37,11 @@
       "driveFileId": "1EMlA8ITGcsTPahI4h44C866LXLcRqFo9",
       "sha256": "bba150d87d47eca1bfe698dbfa714d9c4d3f02ae04ff129ba134638b74885ee7",
       "revision": 1,
-      "stagingVerified": true
+      "stagingVerified": true,
+      "expectedWebpSha": "9f5705203a0ef8e982079949292c3d2661b187fc",
+      "expectedWebpBytes": 537994,
+      "expectedWebpSha256": "30a5dbddc217642aecb48ff2399e8cbb0ab87b62f748f99ada45e356c5f0b2e7",
+      "localSourcePath": "generated-png/sh2-b02-nutkin-02-rafts-home-v01.png"
     },
     {
       "scene": "03-riddle",
@@ -50,9 +58,113 @@
       "stagingVerified": true,
       "reviewEvidence": "Selected v02 only: exact squirrel identity, one owl at single oak, closed eyes, polite gesture and covered food parcel. First v01 rejected for duplicated island oak.",
       "revision": 2,
-      "localSourcePath": "generated-png/sh2-b02-nutkin-03-riddle-v02.png"
+      "localSourcePath": "generated-png/sh2-b02-nutkin-03-riddle-v02.png",
+      "expectedWebpSha": "4138bc31ae7d8e81c85a81b461c2906f25367565",
+      "expectedWebpBytes": 508870,
+      "expectedWebpSha256": "9db1a345996a2884d283c906b901ffc4f91e451a656b08196c8d2202f77a8fde"
+    },
+    {
+      "scene": "04-marbles",
+      "review": "pass",
+      "gitSourceBlobSha": "70084b835f5ac71d22c4b67ff443b4ed87c58b25",
+      "sourceName": "sh2-b02-nutkin-04-marbles-v02.png",
+      "sourceBytes": 3491175,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "e5d16fb2a637934f0c8fbd121672ede1bbdc71a98a08c83acea80d7b081e4f42",
+      "driveFileId": "1-H8K6Fx-hqP2q_4nay3DcqiPhOLmSCHM",
+      "stagingVerified": true,
+      "reviewEvidence": "Selected v02: exact Nutkin with full red tail rolling yellow/scarlet oak-apples on stump, brother and cousin collect nuts; dense hazel wood only, duplicate island oak from v01 removed.",
+      "revision": 2,
+      "localSourcePath": "generated-png/sh2-b02-nutkin-04-marbles-v02.png",
+      "expectedWebpSha": "4d96d3c605bddc0c72af554b43c3ddaf963c075a",
+      "expectedWebpBytes": 509780,
+      "expectedWebpSha256": "a7eef0fef8fa78200d872782a951e94e71e05d4914232b74160fc45fe1f877f3"
+    },
+    {
+      "scene": "05-honey",
+      "review": "pass",
+      "gitSourceBlobSha": "b1d28d7ed87e5d2f0fec54d96b66896d96174a26",
+      "sourceName": "sh2-b02-nutkin-05-honey-v01.png",
+      "sourceBytes": 3406528,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "4864b145a441694db55bcc6a57d27978e98fca343cae2565fa0391886c1904c9",
+      "driveFileId": "148WHHPGat0sEYV-QAEPcexy7n1ho_BZ6",
+      "stagingVerified": true,
+      "reviewEvidence": "Matching owl in same waistcoat and doorway, same squirrel dancing in recurring riddle pose while owl now visibly enjoying honeycomb. Distinct narrative event.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-nutkin-05-honey-v01.png",
+      "expectedWebpSha": "afe3073acab15c1462f7e228930953316741b0dc",
+      "expectedWebpBytes": 504056,
+      "expectedWebpSha256": "e7dc4ce307a0df4393725d7eba552fcd184c199124e3ef886c355620e7f51e3c"
+    },
+    {
+      "scene": "06-ninepins",
+      "review": "pass",
+      "gitSourceBlobSha": "1ac2949293f4690a9993884fba68175d1f7ebae2",
+      "sourceName": "sh2-b02-nutkin-06-ninepins-v01.png",
+      "sourceBytes": 3539528,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "8cba2e7c6dda9556f79756755985cbad36010282a11e51ec9bb5d7208863ab4f",
+      "driveFileId": "1BJlpBJbDvLZUpChY-TqGkNqVFM9PfVr2",
+      "stagingVerified": true,
+      "reviewEvidence": "Nutkin full brush tail and cream chest, one crabapple rolling towards green upright fircones, Twinkleberry gathering in same woods. No duplicate island oak.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-nutkin-06-ninepins-v01.png",
+      "expectedWebpSha": "f4c318443fc61409b6fe45965bed1ce7de8efecc",
+      "expectedWebpBytes": 528206,
+      "expectedWebpSha256": "bf6843b3e7850476410f1a428c2f9a8294628a1af8e43d428b030c7fee0044c0"
+    },
+    {
+      "scene": "07-jump",
+      "review": "pass",
+      "gitSourceBlobSha": "4f900850f882c4fe82540cdd6c00c924c882c2d3",
+      "sourceName": "sh2-b02-nutkin-07-jump-v01.png",
+      "sourceBytes": 3535540,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "ba56a4c956a2bf0d261eecc756986935fdd6bc7cda2de0a1ae5afc7ac6e78aab",
+      "driveFileId": "1wyaPPvDyADbM81BHk1LNeAvmHo98n1Pz",
+      "stagingVerified": true,
+      "reviewEvidence": "Exact squirrel and owl identities, full tail before jump, same waistcoat/hollow oak, egg in wicker basket, startled squirrel cousins, no injury or contact.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-nutkin-07-jump-v01.png",
+      "expectedWebpSha": "b8e253333e62e011aab6c11a97a542e626010acf",
+      "expectedWebpBytes": 530760,
+      "expectedWebpSha256": "33f4a820eb43dc9739427e4de45bdf468146baae917b3433c2b2a83909a18a8a"
+    },
+    {
+      "scene": "08-short-tail",
+      "review": "pass",
+      "gitSourceBlobSha": "470417c86d92a9775f1062dcbd837f6e4e0ebb2a",
+      "sourceName": "sh2-b02-nutkin-08-short-tail-v01.png",
+      "sourceBytes": 3357903,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "416061033cb517ae196b48f571d6c1b772cadd993c6b9eb079a71d02743dcc8f",
+      "driveFileId": "1pBm55ACPJHC9sD87CEsD7lVZ6SuE2rFH",
+      "stagingVerified": true,
+      "reviewEvidence": "Precise before/after tail continuity: Nutkin visibly one short brush tail, Twinkleberry one full long tail; matching shore, distinct faces, relieved reunion, dusk.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-nutkin-08-short-tail-v01.png",
+      "expectedWebpSha": "b76254c4b97e9f88f4c7fb45c807e9332c663923",
+      "expectedWebpBytes": 482546,
+      "expectedWebpSha256": "908e6af9db07e4051700a1f5bbb8d8fdcc074cf58752a3b1caac2169ed5f9ffb"
     }
   ],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "next": "5 generated scenes remain; generation resumed after reset. No manifest trigger until complete."
+  "next": "Exact local transform, WIF materialisation, output identity check, grouped preview (no standalone production release).",
+  "independentReview": "All 16 selected actual PNGs independently visually reviewed and passed by parent across all five batches; canonical Drive name/parent/size/checksum verified. Two Nutkin earlier variants rejected for duplicated island oak; only v02 selected. No user preview approval inferred."
 }

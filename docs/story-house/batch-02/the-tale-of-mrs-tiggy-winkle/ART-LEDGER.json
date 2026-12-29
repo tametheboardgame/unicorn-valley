@@ -1,0 +1,170 @@
+{
+  "titleId": "the-tale-of-mrs-tiggy-winkle",
+  "coverScene": "04-washerwoman",
+  "status": "complete_drive_staged_reviewed",
+  "assets": [
+    {
+      "scene": "01-farm",
+      "review": "pass",
+      "gitSourceBlobSha": "3329b200993317572e9f3f271687ae1209379959",
+      "sourceName": "sh2-b02-tiggy-01-farm-v01.png",
+      "sourceBytes": 3401402,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "2b09572b78e3d1b5535d3165f028b194bd555b307ce193fa36b9c44e9f842099",
+      "driveFileId": "12ZlYWtQwQ3-0ks0M16kSz4tMHZ82lwgV",
+      "stagingVerified": true,
+      "reviewEvidence": "Same Lucie hooded rust coat, rose skirt, boots and golden curls, empty hands, white-paw tabby washing paw, speckled hen and robin, farm.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-01-farm-v01.png",
+      "expectedWebpSha": "206fabeab0c4d04e1dbed557c613e960708eebac",
+      "expectedWebpBytes": 492482,
+      "expectedWebpSha256": "16c45cacc34e3bd4f908edc838f983adfe818cf2804e5062ea6f354487bf836d"
+    },
+    {
+      "scene": "02-footprints",
+      "review": "pass",
+      "gitSourceBlobSha": "884fc97e547ce7b099277f90e9083e0d6511def7",
+      "sourceName": "sh2-b02-tiggy-02-footprints-v01.png",
+      "sourceBytes": 3538174,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "d986aa1e2d4b39b63c5d994ca8e64771f59fea55980fb2b741f22285f669e7ff",
+      "driveFileId": "1ctBjF1_IEqZsTHbdQvGpkA27v1fQx1VY",
+      "stagingVerified": true,
+      "reviewEvidence": "Same Lucie face and outdoor costume, tiny overflowing tin can and pawprints, farm far below Lake District hillside.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-02-footprints-v01.png",
+      "expectedWebpSha": "34ede0df539ba690f2761d7fab92a60344821248",
+      "expectedWebpBytes": 545628,
+      "expectedWebpSha256": "790470383222324d014f2e4c581ceed6f765e932cd6a2a55cdceb5e7a8762971"
+    },
+    {
+      "scene": "03-door",
+      "review": "pass",
+      "gitSourceBlobSha": "ae74250620e5b0ca5479fb11a21a22bcfd630da4",
+      "sourceName": "sh2-b02-tiggy-03-door-v01.png",
+      "sourceBytes": 3404960,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "b5f6ee91bdd442ab251b677276637e124d4cd549f6a51b5207fbf809b6184b72",
+      "driveFileId": "1HAnNxDJtkNAsp06uGjqXK50ZrjvO1ZGE",
+      "stagingVerified": true,
+      "reviewEvidence": "Same Lucie and hood, pink dress and boots, stoops knocking at tiny hillside door, two bare clothesline cords and pegs, no hedgehog.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-03-door-v01.png",
+      "expectedWebpSha": "908de6937c47c96c9bb167535410cb96c80decd3",
+      "expectedWebpBytes": 506000,
+      "expectedWebpSha256": "17c2f83da0e7ef4f4c4a7645547d903e56a2ca272b29ac0ed0efd35ce6f0c799"
+    },
+    {
+      "scene": "04-washerwoman",
+      "sourceName": "sh2-b02-tiggy-04-washerwoman-v01.png",
+      "sourceBytes": 2935878,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "2ec365bba97947679028ccd33aaab29025001b683c656534156bd43e48ee1d7c",
+      "driveFileId": "1f7AhhZ7e1zpaRxFZVUMqsKhmOION6hZS",
+      "gitSourceBlobSha": "b6863d7ba653e3ede4030325d67af9488a7aaada",
+      "review": "pass",
+      "reviewEvidence": "Root independently visually approved actual image; coherent Lucie hood/coat and golden curls, pink gown, matching striped skirt and white cap of hedgehog, cozy spatial kitchen.",
+      "stagingVerified": true,
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-04-washerwoman-v01.png",
+      "expectedWebpSha": "4968b199e5a3105f3ab56bc3d67c26192cc2cb02",
+      "expectedWebpBytes": 363786,
+      "expectedWebpSha256": "e4e0cda60d45275e182feaf4434abf832053af9caff00e43cc20dc2945541a8b"
+    },
+    {
+      "scene": "05-laundry",
+      "review": "pass",
+      "gitSourceBlobSha": "492df52baae7daeb11ca1b4645104b3bce15d98c",
+      "sourceName": "sh2-b02-tiggy-05-laundry-v01.png",
+      "sourceBytes": 3003630,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "6e61abbef6001675cbb28311db2b13a404417988d26920c5d234839bb7d9daaa",
+      "driveFileId": "1tyCmpnIASBKQkAqsRDe_-w53nQyJ9lsp",
+      "stagingVerified": true,
+      "reviewEvidence": "Same identities and kitchen, precisely three white handkerchiefs with lace and flowers plus frilled apron, mini robin waistcoat, Peter blue jacket, yellow stockings/white mittens; iron safely at washerwoman end.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-05-laundry-v01.png",
+      "expectedWebpSha": "58315f676a4250cd68f1e820a537119dc99fccfa",
+      "expectedWebpBytes": 398498,
+      "expectedWebpSha256": "e9c39148466966a218347439c2c5394a26dac40e53bd2896ae92761111bfee55"
+    },
+    {
+      "scene": "06-tea",
+      "review": "pass",
+      "gitSourceBlobSha": "cb6ad7b805be8d958141d224d0ab3684e7f86df6",
+      "sourceName": "sh2-b02-tiggy-06-tea-v01.png",
+      "sourceBytes": 2911296,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "2aa8821ef59c2e955f54686d594a35911c6a2865474c295d25b9ec29985415bd",
+      "driveFileId": "1h-8632RUP04Qe8NKZZOJvrATQT81wX_X",
+      "stagingVerified": true,
+      "reviewEvidence": "Same characters and wardrobe, sitting on bench holding two teacups, two tied parcels, same warm hearth/window/rafters and decor.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-06-tea-v01.png",
+      "expectedWebpSha": "0ac08682c5e5d46595a3b8e14bf505ac02e975a8",
+      "expectedWebpBytes": 376096,
+      "expectedWebpSha256": "a2ba69577447f125d12541ccb9078497f0c1086032fdc8c8f75d83f8fc88659a"
+    },
+    {
+      "scene": "07-delivery",
+      "review": "pass",
+      "gitSourceBlobSha": "b022a936054c5e6252f05f3712bdab8b17db954d",
+      "sourceName": "sh2-b02-tiggy-07-delivery-v01.png",
+      "sourceBytes": 3634510,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "6f2dcbf8d4d319df2fb474bc8fabe76b424569a4d8de1a37fec1ba56674cd15f",
+      "driveFileId": "1TzEkvbX9qfS0OSFgJ5twms8BGUEP6M_U",
+      "stagingVerified": true,
+      "reviewEvidence": "Same Lucie and hedgehog outfit, bundles, correct recognizable Peter accepts his single blue jacket, Benjamin already clothed in olive jacket/clogs, two rabbits only.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-07-delivery-v01.png",
+      "expectedWebpSha": "1f249b1bd7e782775bdbda8d4abb869b9cf1d711",
+      "expectedWebpBytes": 558894,
+      "expectedWebpSha256": "04dbbfb88d3847844c3345dbb810216afdde199d032168cb8bf6a9662a236aaf"
+    },
+    {
+      "scene": "08-hedgehog",
+      "review": "pass",
+      "gitSourceBlobSha": "73fd8eb4ab5efdf5e6a5d949232074d6d636266e",
+      "sourceName": "sh2-b02-tiggy-08-hedgehog-v01.png",
+      "sourceBytes": 3512256,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "341a8a43fbdab95f0d3a8833ffa53acea1aa87b76e9a99bd1e1dfe802274f664",
+      "driveFileId": "1vTioAm3tMTqNJ_S8YHaMQPlkVKW_P-Ce",
+      "stagingVerified": true,
+      "reviewEvidence": "Same Lucie coat/hood/curls and silhouette, one embroidered apron bundle pinned with three folded handkerchiefs, one ordinary tiny unclothed hedgehog running uphill, stile and same hillside.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-08-hedgehog-v01.png",
+      "expectedWebpSha": "2beadd250d0e7e21389a4225365b1f8eca3681ef",
+      "expectedWebpBytes": 544638,
+      "expectedWebpSha256": "55a06ff5eb92e034b671d754f595d1daf46e195cb4c92c0030bece5ff24513b4"
+    }
+  ],
+  "quotaResetAt": "2026-12-29T15:29:29Z",
+  "next": "Exact local transform, WIF materialisation, output identity check, grouped preview (no standalone production release).",
+  "independentReview": "All 16 selected actual PNGs independently visually reviewed and passed by parent across all five batches; canonical Drive name/parent/size/checksum verified. Two Nutkin earlier variants rejected for duplicated island oak; only v02 selected. No user preview approval inferred."
+}
