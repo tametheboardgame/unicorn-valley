@@ -1,3 +1,4 @@
+import { generateGraphicsTextureOnce } from '../visual/PaintedGraphicsTexture';
 import type Phaser from 'phaser';
 import type { UnicornAppearance } from './UnicornAppearance';
 import { HAIR_COLOURS, colourValue } from './UnicornAppearance';
@@ -72,7 +73,7 @@ function ensureCoverageTextures(scene: Phaser.Scene, appearance: UnicornAppearan
 
     const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
     drawCoverage(graphics, appearance, pose);
-    graphics.generateTexture(key, 244, 202);
+    generateGraphicsTextureOnce(graphics, key, 244, 202);
     graphics.destroy();
   }
 }
