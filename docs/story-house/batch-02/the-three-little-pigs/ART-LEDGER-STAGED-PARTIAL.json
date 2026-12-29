@@ -2,7 +2,7 @@
   "titleId": "the-three-little-pigs",
   "status": "partial_art_staged_verified",
   "coverScene": "04-brick-house",
-  "assetCount": 2,
+  "assetCount": 4,
   "expectedCount": 7,
   "assets": [
     {
@@ -40,8 +40,44 @@
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "localSourcePath": "art/sh2-b02-the-three-little-pigs-02-straw-house-v01.png"
+    },
+    {
+      "scene": "04-brick-house",
+      "sourceName": "sh2-b02-the-three-little-pigs-04-brick-house-v01.png",
+      "sourceSizeBytes": 3624779,
+      "sourceGitBlobSha": "8bdc3eba2581f1228c693e3f5e2f0445d40e09a7",
+      "sha256": "cf1ce075633cd68e5095b2eb523e58bcd298d5d8582c83974147a59410afcc72",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual inspection: same charcoal wolf huffs uselessly outside intact red bricks, blue arched door, square cream windows, dark roof; EXACTLY three pigs with correct yellow/green/red outfits safely at windows. No visible duplicate tails. Cottage identity reference; broad crop misses youngest, so alternative cover considered. Independent root visual approval 29 Dec 15:42 UTC.",
+      "driveFileId": "1z-a9qF5N1FS0bOmjFIFN6zeEXKC3jXdp",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-04-brick-house-v01.png"
+    },
+    {
+      "scene": "05-turnips-and-apples",
+      "sourceName": "sh2-b02-the-three-little-pigs-05-turnips-and-apples-v01.png",
+      "sourceSizeBytes": 3603521,
+      "sourceGitBlobSha": "079b41ba1077c2cb3d1a072ae267c664e2addf23",
+      "sha256": "a842032b661148d92024d6741123789d81ce8b75d72e5b31abf248cefaa15b56",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual inspection: exact three pigs, clearly same largest mustard and middle green holding baskets, youngest red on sturdy nearby branch picking apples, wolf chasing a single apple rolling down gentle slope. All identities and visible tails credible, no injury; Modern-specific brothers present. Independent root visual approval 29 Dec 15:42 UTC.",
+      "driveFileId": "1v3CN0NA3REu535cq5vxH4z4uuF8Skq13",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-05-turnips-and-apples-v01.png"
     }
   ],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "note": "Production resumed after quota reset. Only missing planned scenes still to generate. Exact source PNG hashes, Drive metadata and parent verified; no WIF manifests until complete title. All listed assets reviewed by producer and independent root."
+  "note": "All listed assets reviewed by producer and independent root; PNG SHA-256, name, size, existing staging parent exact. Await remaining selected scene assets and group WIF. Initial 01 anchor v01 identified two curled tails behind yellow pig's satchel, retained for provenance but rejected as final; v02 selected only after independent review. 03 and 06 first iterations also rejected."
 }

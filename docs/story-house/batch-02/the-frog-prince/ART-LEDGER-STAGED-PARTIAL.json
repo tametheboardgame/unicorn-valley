@@ -1,8 +1,8 @@
 {
   "titleId": "the-frog-prince",
-  "status": "partial_art_staged_verified",
-  "coverScene": "01-golden-ball",
-  "assetCount": 4,
+  "status": "all_art_staged_verified",
+  "coverScene": "04-cosy-basket",
+  "assetCount": 6,
   "expectedCount": 6,
   "assets": [
     {
@@ -76,8 +76,44 @@
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "localSourcePath": "art/sh2-b02-the-frog-prince-04-cosy-basket-v01.png"
+    },
+    {
+      "scene": "05-spell-breaks",
+      "sourceName": "sh2-b02-the-frog-prince-05-spell-breaks-v01.png",
+      "sourceSizeBytes": 3040002,
+      "sourceGitBlobSha": "5420cf5168fec8262da990b6583d6b8fa3236d59",
+      "sha256": "b2222cd65fef226eb7ec83cc77c6cd8ee4c5d3d79276aa162483ca9a4d6410f8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual visual review: identical princess, exact cream-lined basket/stool/window and bed, green-clad child prince with crown/emerald pendant, same age and delighted friendly waves. No remaining frog, no romance. Prince kneeling beside basket rather than standing in image; alt will be corrected. Independent root visual approval 29 Dec 15:42 UTC.",
+      "driveFileId": "1CFMzGOdbjnzz2slIT86ozhVQKH00YGfa",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-frog-prince-05-spell-breaks-v01.png"
+    },
+    {
+      "scene": "06-three-bands",
+      "sourceName": "sh2-b02-the-frog-prince-06-three-bands-v01.png",
+      "sourceSizeBytes": 3672601,
+      "sourceGitBlobSha": "ea6cfcd14ad314db10c4ccf5c74ed28deaf65adc",
+      "sha256": "ba1050a26fdf27c28b38e10c60fed7b643c0273e8611036a39c298f836a6efc2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual visual inspection: exact two CHILDREN rose dress/chestnut braids and green prince crown/emerald pendant peer from golden coach, cheerful elderly servant has three outer bands with one visibly broken, exactly eight distinct white horse heads in four pairs. No adult marriage imagery, corrected modern timeline. Warm landscape and matching painterly style. Independent root visual approval 29 Dec 15:42 UTC.",
+      "driveFileId": "1Mh1D8uwD8DKIPWEfYAZlRXy2NDBufO4F",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-frog-prince-06-three-bands-v01.png"
     }
   ],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "note": "Production resumed after quota reset. Only missing planned scenes still to generate. Exact source PNG hashes, Drive metadata and parent verified; no WIF manifests until complete title. All listed assets reviewed by producer and independent root."
+  "note": "All listed assets reviewed by producer and independent root; PNG SHA-256, name, size, existing staging parent exact. Await remaining selected scene assets and group WIF."
 }

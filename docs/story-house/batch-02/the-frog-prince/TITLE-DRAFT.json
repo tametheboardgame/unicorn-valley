@@ -72,8 +72,7 @@
       "blockId": "golden-ball",
       "classicChapterId": null,
       "classicBlockId": null,
-      "alt": "A princess looks at her golden ball in the fountain while a small green frog listens.",
-      "preferredCover": true
+      "alt": "A princess looks at her golden ball in the fountain while a small green frog listens."
     },
     {
       "scene": "02-frog-knocks",
@@ -97,7 +96,8 @@
       "blockId": "cosy-basket",
       "classicChapterId": null,
       "classicBlockId": null,
-      "alt": "The princess holds a green frog gently above a cosy separate sleeping basket."
+      "alt": "The princess holds a green frog gently above a cosy separate sleeping basket.",
+      "preferredCover": true
     },
     {
       "scene": "05-spell-breaks",
@@ -105,7 +105,7 @@
       "blockId": "spell-breaks",
       "classicChapterId": null,
       "classicBlockId": null,
-      "alt": "A young prince in green with a golden circlet and emerald necklace stands beside the basket, smiling at the princess."
+      "alt": "A young prince in green with a golden crown and emerald necklace appears beside the empty basket, smiling at the princess."
     },
     {
       "scene": "06-three-bands",

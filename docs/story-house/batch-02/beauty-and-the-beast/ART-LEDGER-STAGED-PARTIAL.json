@@ -2,7 +2,7 @@
   "titleId": "beauty-and-the-beast",
   "status": "partial_art_staged_verified",
   "coverScene": "04-garden-friend",
-  "assetCount": 3,
+  "assetCount": 5,
   "expectedCount": 7,
   "assets": [
     {
@@ -42,6 +42,24 @@
       "localSourcePath": "art/sh2-b02-beauty-and-the-beast-02-enchanted-castle-v01.png"
     },
     {
+      "scene": "03-priceless-rose",
+      "sourceName": "sh2-b02-beauty-and-the-beast-03-priceless-rose-v01.png",
+      "sourceSizeBytes": 3623412,
+      "sourceGitBlobSha": "6eb2fa186eeb60a1686330b2380b2fcab5564f2c",
+      "sha256": "eabada25be75b03def86938fbafe589c81d85a8332ed44776c9754a5156bba73",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual inspection: same salt-pepper father, coat/russet waistcoat, single crimson rose and apology gesture. New distinct giant golden-brown bear-type Beast with rounded ears, flowing russet mane, sad amber eyes, embroidered dark teal waistcoat; circular carved limestone fountain, curved stone bench, rose bush and same castle architecture. No modern adaptation motifs, no aggression. Independent root visual approval 29 Dec 15:42 UTC.",
+      "driveFileId": "1zXxRpCod36VldXfuLKZuRAjvRxIrj4KD",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-03-priceless-rose-v01.png"
+    },
+    {
       "scene": "05-mirror-and-ring",
       "sourceName": "sh2-b02-beauty-and-the-beast-05-mirror-and-ring-v01.png",
       "sourceSizeBytes": 3280755,
@@ -58,8 +76,26 @@
       "stagingVerified": true,
       "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "localSourcePath": "art/sh2-b02-beauty-and-the-beast-05-mirror-and-ring-v01.png"
+    },
+    {
+      "scene": "07-spell-unbroken",
+      "sourceName": "sh2-b02-beauty-and-the-beast-07-spell-unbroken-v01.png",
+      "sourceSizeBytes": 3467744,
+      "sourceGitBlobSha": "97f5ad37a6ba3e3243949b34ff198c7dde75c592",
+      "sha256": "de7bc9382e2636158c87b7b37d516ef1a00955a1c9a1a3a09909b7f534b7be96",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual inspection: Beauty exact blue/cream dress and black loose braid, white and silver tunic adult prince, father and two sisters ochre/plum clearly recognizable, joyous household. Compatible final celebration after spell; castle wing visible beyond doors. Independent root visual approval 29 Dec 15:42 UTC.",
+      "driveFileId": "15LKw_MPf1Sz3uXk8Kpm2G3_yv6KrzJHb",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-07-spell-unbroken-v01.png"
     }
   ],
   "quotaResetAt": "2026-12-29T15:29:29Z",
-  "note": "Production resumed after quota reset. Only missing planned scenes still to generate. Exact source PNG hashes, Drive metadata and parent verified; no WIF manifests until complete title. All listed assets reviewed by producer and independent root."
+  "note": "All listed assets reviewed by producer and independent root; PNG SHA-256, name, size, existing staging parent exact. Await remaining selected scene assets and group WIF."
 }
