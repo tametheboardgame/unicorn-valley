@@ -1,3 +1,4 @@
+import { generateGraphicsTextureOnce } from './PaintedGraphicsTexture';
 import type Phaser from 'phaser';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import type { UnicornAppearance } from '../player/UnicornAppearance';
@@ -126,7 +127,7 @@ function ensureNovaTexture(
     NOVA_PALETTE,
   );
   drawNovaRacingAccents(graphics, layout.drawX, layout.drawY, layout.drawScale);
-  graphics.generateTexture(key, layout.textureWidth, layout.textureHeight);
+  generateGraphicsTextureOnce(graphics, key, layout.textureWidth, layout.textureHeight);
   graphics.destroy();
   return key;
 }

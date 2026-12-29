@@ -1,3 +1,4 @@
+import { generateGraphicsTextureOnce } from '../visual/PaintedGraphicsTexture';
 import type Phaser from 'phaser';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import type { UnicornAppearance } from '../player/UnicornAppearance';
@@ -79,7 +80,8 @@ export function ensureResidentAppearanceTexture(
     pose,
     palette,
   );
-  graphics.generateTexture(
+  generateGraphicsTextureOnce(
+    graphics,
     key,
     SUPPORTING_RESIDENT_ART_LAYOUT.textureWidth,
     SUPPORTING_RESIDENT_ART_LAYOUT.textureHeight,
@@ -195,7 +197,8 @@ export function ensureSupportingResidentRoleTexture(
       SUPPORTING_RESIDENT_ART_LAYOUT.drawScale,
     );
   }
-  graphics.generateTexture(
+  generateGraphicsTextureOnce(
+    graphics,
     key,
     SUPPORTING_RESIDENT_ART_LAYOUT.textureWidth,
     SUPPORTING_RESIDENT_ART_LAYOUT.textureHeight,
