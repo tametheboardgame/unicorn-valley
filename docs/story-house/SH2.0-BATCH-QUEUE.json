@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B01",
-  "status": "active_preparation",
+  "status": "approved_for_release",
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "assetPipeline": "existing Drive staging / WIF materialisation / WebP / preview",
-  "nextAction": "All 132 actual WIF WebP Git blobs exactly verified; local 27-title build and catalogue integrity passed, each of the 16 new editions fully completed from normal mobile title route and actual Adventure Story House entry/return (403 visits and 194 decoded placements per route), persisted completion/reload, no JS/story network errors. Six shelf dimensions, title/series search, four filters and classic-cover fallback passed. Draft #456; exact immutable hosted reader qualification and grouped human review next. No production merge or release authorised.",
+  "nextAction": "David approved revised continuity preview and requested merge and deploy at 12:46 GMT 29 Dec. Exact content head 0f87dcd passed full CI 52512691467, WIF 52512357019 and both actual immutable preview checks. Final ready-for-review protected CI and production smoke remain; no production publication claimed.",
   "titles": [
     {
       "order": 1,
