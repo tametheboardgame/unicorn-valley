@@ -9,7 +9,7 @@ import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
 import {
   clickNamedObject,
-  getDiagnosticSnapshot,
+  type BrowserDiagnosticSnapshot,
   waitForNamedObject,
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
@@ -48,10 +48,23 @@ const homes = [
 ] as const;
 const readSave = (page: Page): Promise<SaveGame> =>
   page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), SAVE_STORAGE_KEY);
-const find = async (page: Page, key: string, name: string) =>
-  (await getDiagnosticSnapshot(page)).scenes
-    .find((s) => s.key === key)
-    ?.objects.find((o) => o.name === name && o.visible);
+// Keep large scene lists inside the page, especially the return to the Meadow.
+const find = (page: Page, key: string, name: string) =>
+  page.evaluate(
+    ({ key, name }) => {
+      const api = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      if (!api) throw new Error('Missing browser diagnostics');
+      return api
+        .snapshot()
+        .scenes.find((s) => s.key === key)
+        ?.objects.find((o) => o.name === name && o.visible);
+    },
+    { key, name },
+  );
 async function preparePlayer(page: Page, region: typeof village | typeof meadow) {
   const save = createDefaultSave();
   save.profile.name = 'Star';
@@ -76,7 +89,25 @@ async function resume(page: Page, region: string) {
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
   await waitForNamedObject(page, region, player);
 }
-function tap(page: Page, scene: string, [x, y]: readonly [number, number]) {
+async function tap(page: Page, scene: string, [x, y]: readonly [number, number]) {
+  // The lookout is one fixed screen. Project directly from the current canvas
+  // after each visible milestone. Only the scrolling maps need camera settling.
+  if (scene === mill) {
+    const point = await page.evaluate(
+      ({ x, y }) => {
+        const canvas = document.querySelector<HTMLCanvasElement>('#game-container canvas');
+        if (!canvas) throw new Error('No lookout canvas');
+        const bounds = canvas.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) throw new Error('Hidden lookout canvas');
+        return {
+          x: bounds.left + (x * bounds.width) / canvas.width,
+          y: bounds.top + (y * bounds.height) / canvas.height,
+        };
+      },
+      { x, y },
+    );
+    return page.touchscreen.tap(point.x, point.y);
+  }
   return tapWorldPoint(page, scene, { x, y }, true);
 }
 // The browser can report portrait before Phaser has re-fitted the canvas.

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "story-house",
-  "status": "in_progress",
-  "workPackage": "VALLEY-WP07C",
-  "workPackagePath": "docs/work-packages/VALLEY-WP07C-STORY-HOUSE-CLOSEOUT.md",
-  "branch": "agent/sh-wp07c-story-house-closeout",
-  "prNumber": 452,
-  "baseMainSha": "06640f013486ab1edb1cc45c6afff971403b4a4f",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-28",
-  "note": "Owner accepted exact WP07C preview and expressly authorised merge/deploy at 13:23 GMT. All 29 editions/621 visits per route, local and hosted smoke passed; final protected CI and immutable smoke pending. Separate next-ten editorial planning requested; no new content ingestion authorised."
+  "note": "Owner-approved WP07C #452 merged and deployed f83633c5; candidate full qualification and both production hosts passed. Main CI shard 3 repeats unrelated Firefly timing failures, bounded follow-up tracked in engineering checkpoint; SH2 B01 separately authorised for grouped draft review only."
 }

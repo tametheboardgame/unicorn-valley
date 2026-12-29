@@ -1,3 +1,8 @@
+import {
+  catchEightClockedFireflies,
+  freezeFireflyClock,
+  waitForClockedFireflyObject,
+} from '../support/fireflyClock';
 import { seedIntroducedPip } from '../support/gladeMovement';
 import { expect, type Page, test } from '@playwright/test';
 
@@ -105,33 +110,13 @@ test.describe('R5-WP5.10 final tightening', () => {
   });
 
   test('Firefly mode buttons stay inside their selector panel', async ({ page }) => {
+    await page.clock.install();
+    await freezeFireflyClock(page);
     await page.goto('/?scene=firefly-lantern&diagnostics=1');
-    await waitForScene(page, 'FireflyLanternScene');
-
-    for (let light = 0; light < 8; light += 1) {
-      await waitForNamedObject(page, 'FireflyLanternScene', 'firefly-lantern-target');
-      await page.keyboard.press('Enter', { delay: 50 });
-      await page.waitForFunction(() => {
-        const diagnostics = (
-          window as typeof window & {
-            __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): DiagnosticSnapshot };
-          }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        return (
-          diagnostics
-            ?.snapshot()
-            .scenes.find(({ key }) => key === 'FireflyLanternScene')
-            ?.objects.some(({ name, active }) => name === 'firefly-lantern-target' && active) ===
-          false
-        );
-      });
-    }
-
-    await waitForNamedObject(page, 'FireflyLanternScene', 'firefly-result-panel');
-    await page.keyboard.down('m');
-    await waitForNamedObject(page, 'FireflyLanternScene', 'firefly-mode-selector');
-    await page.keyboard.up('m');
-    await waitForNamedObject(page, 'FireflyLanternScene', 'r5-final-firefly-selector-button:3');
+    await catchEightClockedFireflies(page);
+    await page.keyboard.press('m');
+    await waitForClockedFireflyObject(page, 'firefly-mode-selector');
+    await waitForClockedFireflyObject(page, 'r5-final-firefly-selector-button:3');
 
     const firefly = sceneFrom(await snapshot(page), 'FireflyLanternScene');
     const panel = firefly.objects.find(
