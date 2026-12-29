@@ -1,18 +1,9 @@
 {
   "titleId": "the-railway-children",
-  "state": "rate-limited-partial",
+  "state": "in-progress-after-reset",
   "coverScene": null,
-  "sourceStaging": "First PNG independently visually reviewed and exact SHA256, size, name and parent verified in approved Generated Asset Staging folder. Remaining art paused to quota reset; no WIF manifest yet.",
-  "quota": {
-    "type": "usage_limit_reached",
-    "resetsUnix": 1798558169,
-    "resetsAtGMT": "2026-12-29T15:29:29Z",
-    "attempted": [
-      "03-first-railway",
-      "04-coal-apology",
-      "05-old-gentleman"
-    ]
-  },
+  "sourceStaging": "Exact approved staged Drive metadata/readback preserved; independent visual review completed for entries marked pass. Other scenes still being generated, no WIF manifests yet.",
+  "quota": null,
   "assets": [
     {
       "scene": "01-model-engine",
@@ -31,6 +22,94 @@
       "driveFileId": "1ycVlPWOkX6e0tIDAFqrNs9NF38NKsQ4N",
       "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "driveMd5": "21b08948122220a8c45c61fe83232974"
+    },
+    {
+      "scene": "06-basket-of-kindness",
+      "sourceName": "sh2-b02-railway-06-basket-of-kindness-v01.png",
+      "gitBlobSha": "461b825c8fcebb3430cb579284689ae411a4650b",
+      "sha256": "d6c18f6950315879d964388f6ad476cf26ecc4a5534e226414d5006d8ba87ac2",
+      "bytes": 3728720,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: three matching siblings delighted by nourishing hamper incl grapes, books and flowers, mother resting at modest cottage bedroom, all distinct correct faces/outfits, no father. Root independently inspected and passed actual source.",
+      "stagingVerified": true,
+      "driveFileId": "1a8TnS0HZ66_Ur9LZeiFH69cVC2xOfrN6",
+      "driveMd5": "ac1371226211b66b579902ac0225b663",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "09-russian-stranger",
+      "sourceName": "sh2-b02-railway-09-russian-stranger-v01.png",
+      "gitBlobSha": "9a0f5af8d395c216c6d82a3a4a70a262b9296d64",
+      "sha256": "ca60aaf695060a0271fc5f8806a964470bccd1d6074c6c17a25c8a0016f64dc9",
+      "bytes": 3524171,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: mother speaking kindly to weathered dark-bearded Russian guest at station waiting room, matching three children and distinct older moustached uniformed station master, rain and carriage outside, no father. Guest facial identity coheres scene10. Root independently inspected and passed actual source.",
+      "stagingVerified": true,
+      "driveFileId": "1EcYC5qQnwKKRiLuSaAezHStoOlIspcAG",
+      "driveMd5": "cf029ea185c1d75df69821769c3f560c",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "10-warm-welcome",
+      "sourceName": "sh2-b02-railway-10-warm-welcome-v01.png",
+      "gitBlobSha": "f4717c5fb7b1a44cb372ac6762bc4356b512d831",
+      "sha256": "202e433e22486497e0b852c35a14e53bdd9b958c58b30241e9dfba9bef481002",
+      "bytes": 3295635,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: bearded Russian guest in borrowed brown waistcoat distinct from father, warmly seated by fireplace, mother and Bobbie correct faces/clothing, no father or other unexpected characters. Root independently inspected actual source and passed character and railway-safe scene placement.",
+      "stagingVerified": true,
+      "driveFileId": "1tgkITyuUtHeHV1Sdspz_1feuuTENz1I-",
+      "driveMd5": "606ebc126641512b3595bdf922c29795",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "11-landslide",
+      "sourceName": "sh2-b02-railway-11-landslide-v01.png",
+      "gitBlobSha": "70a7a909448d887f2da3fbba82312ddd561ccab1",
+      "sha256": "113f34931b886b6f38b9e414b59f9a910831ef0ba3eae48bf2c86fb8bfe6bedc",
+      "bytes": 3560531,
+      "sourceDimensions": [
+        1672,
+        941
+      ],
+      "dimensions": [
+        1672,
+        941
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: exactly three siblings in safe fenced public spot, adult uniformed railway worker on path, distant railway blocked by fallen tree/earth, no train or child intrusion; red cloth motif and all character identities exact. Output wider than nominal but composition complete; WIF resize 1600 max. Root independently inspected actual source and passed character and railway-safe scene placement.",
+      "stagingVerified": true,
+      "driveFileId": "1b1-qUbCrk0NVBTaSf-2wBnWVhZwzLLbX",
+      "driveMd5": "eeb20e360c74c8a86824187a28b542e4",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     }
   ],
   "rejected": [
@@ -49,5 +128,5 @@
       "sha256": "8f639878c7672820e1b2f2df97dd9a26ffaf367ccfc15475561286ad34a97b51"
     }
   ],
-  "remaining": 25
+  "remaining": 21
 }
