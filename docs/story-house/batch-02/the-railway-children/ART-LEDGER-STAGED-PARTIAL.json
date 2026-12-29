@@ -1,7 +1,7 @@
 {
   "titleId": "the-railway-children",
   "state": "in-progress-after-reset",
-  "coverScene": null,
+  "coverScene": "26-family-reunion",
   "sourceStaging": "Exact approved staged Drive metadata/readback preserved; independent visual review completed for entries marked pass. Other scenes still being generated, no WIF manifests yet.",
   "quota": null,
   "assets": [
@@ -134,6 +134,50 @@
       "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     },
     {
+      "scene": "07-bobbie-birthday",
+      "sourceName": "sh2-b02-railway-07-bobbie-birthday-v02.png",
+      "gitBlobSha": "d2bb75a6927d9cb7a0cb4887b8805fe759b7b25f",
+      "sha256": "337111eb3d8e7ec7fd7b1e740d4d3562e7998603eaaca1aa4e030ec88553fa81",
+      "bytes": 3518074,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected review: clearly modest rough stone cottage and clear-glass window, small cake, buttercup brooch and handmade needle-book, matching siblings and mother, Father absent. No affluent suburban decor. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1YFsMP57RECuJ66Z8y-Y8NAjmtdTEeGZX",
+      "driveMd5": "c235d43c740e085a11a68a8a3563e3b3",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "08-engine-repaired",
+      "sourceName": "sh2-b02-railway-08-engine-repaired-v02.png",
+      "gitBlobSha": "f494fca4fb9f32b24eba300dde3463f56bd67a57",
+      "sha256": "5baf2851212df184dc4e9d8f5077568732554aeb62509201b1ec17a488698495",
+      "bytes": 3436873,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected review: exact three siblings and distinct gray-haired clean-shaven driver in work clothes, restored opening black/brass red-wheeled scale model, safely on wide public platform, no Father or invented station sign. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1J-GIdcbePD2sgFYGMbqt4kzcVQEsjx_7",
+      "driveMd5": "0cfba862e60566c3e49171033c32272e",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
       "scene": "09-russian-stranger",
       "sourceName": "sh2-b02-railway-09-russian-stranger-v01.png",
       "gitBlobSha": "9a0f5af8d395c216c6d82a3a4a70a262b9296d64",
@@ -200,6 +244,72 @@
       "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     },
     {
+      "scene": "12-train-stopped",
+      "sourceName": "sh2-b02-railway-12-train-stopped-v02.png",
+      "gitBlobSha": "718fd9e75c9fc4a9bf94fa954e1cd1fe144db2b8",
+      "sha256": "597397a3d8d54aba2b400bc1a63e707be863d4828363d60168a105f62426acd2",
+      "bytes": 3755578,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Corrected actual review: exactly three siblings, no Father or Mother. Bobbie red folded cloth, train halted before obstruction facing landslide, adult workers in distant valley, children separated by public fence. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1NwlBmYjeK0HEtepPFwsbGlnUNV-sa0KL",
+      "driveMd5": "4791a5000fc6833f8cd97d67b05cfd58",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "13-watches",
+      "sourceName": "sh2-b02-railway-13-watches-v02.png",
+      "gitBlobSha": "41dd82056f48025ea7e881fa7650b7d7efd168ff",
+      "sha256": "102a4b775b51f792544882790d5f518442fdbceed22f90bef84db997e34a4b98",
+      "bytes": 3458709,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Corrected actual review: each child holds one pocket watch in blue leather case, elderly white-haired clean-shaven gentleman, mother and older uniformed station master, no Father. Public station concourse. Central three siblings make possible portrait-safe crop. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1vyiSIpWCMsMyd0QqukTadrEnOzk1xHuM",
+      "driveMd5": "e0ccb5bfa22658ab401ca9e4fa23432a",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "14-find-family",
+      "sourceName": "sh2-b02-railway-14-find-family-v01.png",
+      "gitBlobSha": "f6300d70f8c9a322c7074c67a238e428c7772638",
+      "sha256": "331aa8dd8db8ed34fcac0b73b9d97197d6b9f9c72fd1c528100d27e0d12812c1",
+      "bytes": 3441256,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: matching Bobbie and same white-haired clean-shaven gentleman share private conversation with bread-and-butter and tea, safe station waiting room, no family or unrelated characters. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1Yu9ggm6rrcvsn4NLVbWwUp01_PVjaimI",
+      "driveMd5": "0df50b0428f414732d765b344c63c27f",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
       "scene": "17-gifts",
       "sourceName": "sh2-b02-railway-17-gifts-v01.png",
       "gitBlobSha": "fa0917779497764fd4de0b0fea157caae7c65795",
@@ -219,6 +329,28 @@
       "stagingVerified": true,
       "driveFileId": "1pe4gxneYne1tvP4UshS6CaWvVIv2-Mpq",
       "driveMd5": "421d1fde8df127b6b6f72b38fc19a74f",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "18-perks-party",
+      "sourceName": "sh2-b02-railway-18-perks-party-v02.png",
+      "gitBlobSha": "60c8368e411c50570aad8f42529db2b765ad2e5d",
+      "sha256": "6cac65699ede243df5ca706fb32c2a0c35fd2d03f9f05144f3384a20d0fc77dc",
+      "bytes": 3713577,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected version: distinguish Perks as clean-shaven ginger freckled porter; wife and two young children plus exactly the three visiting siblings, no Father or Mother. Modest cake, flowers, paper parcels and plain crockery. Matching children's identities and warm reconciliation. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1mHOCIXDUa37-UvIxy5nkPk9ZCY7MFxP1",
+      "driveMd5": "36b25a886d5c39cd2843b6d593ff7748",
       "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     },
     {
@@ -264,6 +396,116 @@
       "driveFileId": "1TWmSVJF75qfZWockJEwPb7Qti3W7xo5Y",
       "driveMd5": "2d3a85a4033f4aabf13f1aa0a86778bf",
       "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "22-jim-home",
+      "sourceName": "sh2-b02-railway-22-jim-home-v01.png",
+      "gitBlobSha": "940e3282263dc758383ca17cf99d601d9b922264",
+      "sha256": "95f8873a8a97e232644858a4a83a67bbabc06f1c70d081db12e82970049a3447",
+      "bytes": 3557116,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: older dark-haired Jim in red jersey with wrapped lower leg, blankets on sofa, older doctor with medical bag, Mother and exact three siblings offering help, no Father. Coherent humble cottage. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1zopQzmC1Ih11Fk8P37zQY5JnrcKGm5aS",
+      "driveMd5": "af00520da08a9c2b0d5ee37a69bbcbcc",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "23-jims-recovery",
+      "sourceName": "sh2-b02-railway-23-jims-recovery-v01.png",
+      "gitBlobSha": "ec48b3a9f207ffdcc2d93052db8fd0572fae4d3a",
+      "sha256": "8fbf41e81b9687eec3d35e36586eb8805b30615766c99eba779bf4a3abc4ba99",
+      "bytes": 3502387,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: older Jim in matching dark hair/red knitted jersey and one lower-leg bandage, same floral sofa, Bobbie reads book, Peter and Phyllis listen, no extra characters. Quiet cottage continuity. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1LEjeDDBDhfn9vcXX7MuCefZNMzM8t0ul",
+      "driveMd5": "7d2a0cbd9717611df70b286e78943bae",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "24-grandfather",
+      "sourceName": "sh2-b02-railway-24-grandfather-v01.png",
+      "gitBlobSha": "6e7ce6a342895bb7837589d7f36711042e132742",
+      "sha256": "3d1e2f58dcb669a554c3fe590bf0db8c88903efdd0d6c0da8e604072d5e1ca53",
+      "bytes": 3580265,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: same clean-shaven white-haired old gentleman, Mother, Jim with bandage and red jersey, exact three siblings. Six characters, cottage stone wall/plaid blanket/floral sofa coherent, Father absent. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1AUrNr55tuxy_BOCdEvOyzYAVBB5J5mEc",
+      "driveMd5": "23bd4c55c311bad1578d320762a10b34",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "25-father-arrives",
+      "sourceName": "sh2-b02-railway-25-father-arrives-v01.png",
+      "gitBlobSha": "8b0ff9428fb557395584a7a7442b679b08aaec9a",
+      "sha256": "ad76f0d3f771d9895438932b0e1047328a50afad83173f1f23a26bdb0d1231f4",
+      "bytes": 3226691,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: Father identity precisely matches anchor moustache and parted brown hair, period brown overcoat; Bobbie joyful tearful embrace on safe public platform, stationary green carriage behind, no premature additional family. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1xWtjSsQu_Q8JlJloLI0nn1Rn1sg8axpa",
+      "driveMd5": "051e0f04cfcf32635e593430c98761e2",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "26-family-reunion",
+      "sourceName": "sh2-b02-railway-26-family-reunion-v01.png",
+      "gitBlobSha": "d3819d6ea6b100da7c95072fdeea72c2d20e5874",
+      "sha256": "e14d50dc5b0459b79581b6a47aa6ce281ff5cc758bc45fb2ef159bd7be807792",
+      "bytes": 3686089,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: exact family of five reunited, Father matched opening anchor/25, cottage with three chimney stacks in background, all five faces within central portrait crop; joyful sunny garden. Potential cover candidate (or earlier 13 for no final reveal). Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1G0qBWWvmBVi112zaChvko03sW4wDdxh0",
+      "driveMd5": "608188e4726ae1dd9e9b8300c777cd27",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     }
   ],
   "rejected": [
@@ -282,5 +524,6 @@
       "sha256": "8f639878c7672820e1b2f2df97dd9a26ffaf367ccfc15475561286ad34a97b51"
     }
   ],
-  "remaining": 14
+  "remaining": 3,
+  "coverReview": "Root independently approved actual scene26 as cover, all five family faces within portrait crop, coherent cottage."
 }
