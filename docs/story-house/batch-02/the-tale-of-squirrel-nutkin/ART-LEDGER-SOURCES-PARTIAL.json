@@ -1,35 +1,58 @@
 {
-	"titleId": "the-tale-of-squirrel-nutkin",
-	"coverScene": "01-shore",
-	"status": "partial_verified_drive_staged",
-	"assets": [
-		{
-			"scene": "01-shore",
-			"sourceName": "sh2-b02-nutkin-01-shore-v01.png",
-			"gitSourceBlobSha": "0cc7db6bbe51ece36162baca6cfba10db3ddc551",
-			"sourceBytes": 3603324,
-			"dimensions": [1536, 1024],
-			"review": "pass",
-			"reviewEvidence": "Parent independently inspected actual image: distinct red squirrel brothers, natural anatomy each full tail, golden lake and oak; cohesive cover. Drive verified exact checksum, size, name and existing Generated Asset Staging parent.",
-			"driveFileId": "1C_kzZDGWYSxXpoFDN_ZFlAP_LkKMFYnh",
-			"sha256": "8cfa6c974f1a359c6e50009a5fadfa3f312f77be0792d4b53d6f2c06b99fe160",
-			"revision": 1,
-			"stagingVerified": true
-		},
-		{
-			"scene": "02-rafts-home",
-			"sourceName": "sh2-b02-nutkin-02-rafts-home-v01.png",
-			"gitSourceBlobSha": "e65d849e74149c95fd08efe6b0dd9008e3929475",
-			"sourceBytes": 3444457,
-			"dimensions": [1536, 1024],
-			"review": "pass",
-			"reviewEvidence": "Parent independently inspected actual art. Matching brothers and same lake/oak, twig rafts and oars; sacks full, mapped to returning home at end of first day. Drive verified exact checksum, size, name, parent.",
-			"driveFileId": "1EMlA8ITGcsTPahI4h44C866LXLcRqFo9",
-			"sha256": "bba150d87d47eca1bfe698dbfa714d9c4d3f02ae04ff129ba134638b74885ee7",
-			"revision": 1,
-			"stagingVerified": true
-		}
-	],
-	"quotaResetAt": "2026-12-29T15:29:29Z",
-	"next": "Resume six remaining original scenes after quota reset; not yet WIF-ready."
+  "titleId": "the-tale-of-squirrel-nutkin",
+  "coverScene": "01-shore",
+  "status": "partial_verified_drive_staged",
+  "assets": [
+    {
+      "scene": "01-shore",
+      "sourceName": "sh2-b02-nutkin-01-shore-v01.png",
+      "gitSourceBlobSha": "0cc7db6bbe51ece36162baca6cfba10db3ddc551",
+      "sourceBytes": 3603324,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Parent independently inspected actual image: distinct red squirrel brothers, natural anatomy each full tail, golden lake and oak; cohesive cover. Drive verified exact checksum, size, name and existing Generated Asset Staging parent.",
+      "driveFileId": "1C_kzZDGWYSxXpoFDN_ZFlAP_LkKMFYnh",
+      "sha256": "8cfa6c974f1a359c6e50009a5fadfa3f312f77be0792d4b53d6f2c06b99fe160",
+      "revision": 1,
+      "stagingVerified": true
+    },
+    {
+      "scene": "02-rafts-home",
+      "sourceName": "sh2-b02-nutkin-02-rafts-home-v01.png",
+      "gitSourceBlobSha": "e65d849e74149c95fd08efe6b0dd9008e3929475",
+      "sourceBytes": 3444457,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "review": "pass",
+      "reviewEvidence": "Parent independently inspected actual art. Matching brothers and same lake/oak, twig rafts and oars; sacks full, mapped to returning home at end of first day. Drive verified exact checksum, size, name, parent.",
+      "driveFileId": "1EMlA8ITGcsTPahI4h44C866LXLcRqFo9",
+      "sha256": "bba150d87d47eca1bfe698dbfa714d9c4d3f02ae04ff129ba134638b74885ee7",
+      "revision": 1,
+      "stagingVerified": true
+    },
+    {
+      "scene": "03-riddle",
+      "review": "pass",
+      "gitSourceBlobSha": "3e410c7e36f6ab5b0f151fd02cc4909cef85cdbd",
+      "sourceName": "sh2-b02-nutkin-03-riddle-v02.png",
+      "sourceBytes": 3495599,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "a7941fe29debabd5368aab496ffbf4bdf652e4d86dcd2ba3a3a6cb94b660c20a",
+      "driveFileId": "17mrYHDZbDtZu9VLSCZpT0qHZCYORDffG",
+      "stagingVerified": true,
+      "reviewEvidence": "Selected v02 only: exact squirrel identity, one owl at single oak, closed eyes, polite gesture and covered food parcel. First v01 rejected for duplicated island oak.",
+      "revision": 2,
+      "localSourcePath": "generated-png/sh2-b02-nutkin-03-riddle-v02.png"
+    }
+  ],
+  "quotaResetAt": "2026-12-29T15:29:29Z",
+  "next": "5 generated scenes remain; generation resumed after reset. No manifest trigger until complete."
 }

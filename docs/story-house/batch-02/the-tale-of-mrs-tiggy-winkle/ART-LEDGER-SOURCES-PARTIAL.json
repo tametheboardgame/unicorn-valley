@@ -1,8 +1,77 @@
 {
-	"titleId": "the-tale-of-mrs-tiggy-winkle",
-	"coverScene": "04-washerwoman",
-	"status": "no_generated_art_yet_quota_blocked",
-	"assets": [],
-	"quotaResetAt": "2026-12-29T15:29:29Z",
-	"next": "Generate eight planned original scenes after quota reset; do not use substitute art, and do not WIF until all actual selected scenes verified."
+  "titleId": "the-tale-of-mrs-tiggy-winkle",
+  "coverScene": "04-washerwoman",
+  "status": "partial_verified_drive_staged",
+  "assets": [
+    {
+      "scene": "01-farm",
+      "review": "pass",
+      "gitSourceBlobSha": "3329b200993317572e9f3f271687ae1209379959",
+      "sourceName": "sh2-b02-tiggy-01-farm-v01.png",
+      "sourceBytes": 3401402,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "2b09572b78e3d1b5535d3165f028b194bd555b307ce193fa36b9c44e9f842099",
+      "driveFileId": "12ZlYWtQwQ3-0ks0M16kSz4tMHZ82lwgV",
+      "stagingVerified": true,
+      "reviewEvidence": "Same Lucie hooded rust coat, rose skirt, boots and golden curls, empty hands, white-paw tabby washing paw, speckled hen and robin, farm.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-01-farm-v01.png"
+    },
+    {
+      "scene": "02-footprints",
+      "review": "pass",
+      "gitSourceBlobSha": "884fc97e547ce7b099277f90e9083e0d6511def7",
+      "sourceName": "sh2-b02-tiggy-02-footprints-v01.png",
+      "sourceBytes": 3538174,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "d986aa1e2d4b39b63c5d994ca8e64771f59fea55980fb2b741f22285f669e7ff",
+      "driveFileId": "1ctBjF1_IEqZsTHbdQvGpkA27v1fQx1VY",
+      "stagingVerified": true,
+      "reviewEvidence": "Same Lucie face and outdoor costume, tiny overflowing tin can and pawprints, farm far below Lake District hillside.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-02-footprints-v01.png"
+    },
+    {
+      "scene": "03-door",
+      "review": "pass",
+      "gitSourceBlobSha": "ae74250620e5b0ca5479fb11a21a22bcfd630da4",
+      "sourceName": "sh2-b02-tiggy-03-door-v01.png",
+      "sourceBytes": 3404960,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "b5f6ee91bdd442ab251b677276637e124d4cd549f6a51b5207fbf809b6184b72",
+      "driveFileId": "1HAnNxDJtkNAsp06uGjqXK50ZrjvO1ZGE",
+      "stagingVerified": true,
+      "reviewEvidence": "Same Lucie and hood, pink dress and boots, stoops knocking at tiny hillside door, two bare clothesline cords and pegs, no hedgehog.",
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-03-door-v01.png"
+    },
+    {
+      "scene": "04-washerwoman",
+      "sourceName": "sh2-b02-tiggy-04-washerwoman-v01.png",
+      "sourceBytes": 2935878,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "2ec365bba97947679028ccd33aaab29025001b683c656534156bd43e48ee1d7c",
+      "driveFileId": "1f7AhhZ7e1zpaRxFZVUMqsKhmOION6hZS",
+      "gitSourceBlobSha": "b6863d7ba653e3ede4030325d67af9488a7aaada",
+      "review": "pass",
+      "reviewEvidence": "Root independently visually approved actual image; coherent Lucie hood/coat and golden curls, pink gown, matching striped skirt and white cap of hedgehog, cozy spatial kitchen.",
+      "stagingVerified": true,
+      "revision": 1,
+      "localSourcePath": "generated-png/sh2-b02-tiggy-04-washerwoman-v01.png"
+    }
+  ],
+  "quotaResetAt": "2026-12-29T15:29:29Z",
+  "next": "4 generated scenes remain; generation resumed after reset. No manifest trigger until complete."
 }
