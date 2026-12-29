@@ -14,7 +14,7 @@
     "illustrations": {
       "status": "original",
       "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
-      "notes": "Actual selected artwork independently visually reviewed, with source identities and exact Drive staging recorded in the batch 02 art ledger. Modern artwork is new original work. Actual WIF output verification pending at this checkpoint."
+      "notes": "Actual selected artwork independently visually reviewed, exact source identities and Drive staging metadata verified, and all exact WIF-materialised WebP blob hashes and byte sizes matched independent local transforms. Modern illustrations are new original work, separate from historical credited artwork."
     },
     "edition": {
       "status": "original",

@@ -1,6 +1,6 @@
 {
   "titleId": "the-happy-prince",
-  "status": "all_selected_actual_art_staged_and_independently_reviewed",
+  "status": "all_selected_actual_art_staged_and_WIF_verified",
   "coverScene": "01-statue",
   "assets": [
     {
@@ -109,5 +109,5 @@
       "gitSourceBlob": "81a751a754b8c69f2825f6aaff5f5f3912a0aa3c"
     }
   ],
-  "cumulativeReview": "All actual images reviewed by producer and root independently; exact scene identity, visual continuity, verified PNG identity and Drive staging readback. No duplicate assets. Selected 04-spring and 05-shared valid 1086×1448 portrait reader illustrations; actual dimensions recorded. 04-spring selected Giant shelf cover, exact 3:4 native aspect; Prince01 golden statue centre 3:4 crop reviewed. No new cover-only image. WIF verification remains pending."
+  "cumulativeReview": "All actual images reviewed by producer and root independently; exact scene identity, visual continuity, verified PNG identity and Drive staging readback. No duplicate assets. All seven 1536×1024 scene images decoded; golden statue 01 centred 3:4 crop reviewed. No new cover-only image. WIF run 52556485950 succeeded and exact Git blob/byte identities of all independently transformed outputs verified. See WIF-RECEIPT.json."
 }

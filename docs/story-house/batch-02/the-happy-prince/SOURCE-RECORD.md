@@ -1,6 +1,6 @@
 # SH2-B02 / The Happy Prince — source, rights and editorial record
 
-**Title ID:** `the-happy-prince`. **Author:** Oscar Wilde (1854–1900), first publication May 1888. **Prepared:** 29 December 2026. **Status:** original Modern and complete named-edition Classic manuscripts ready for independent review; historic art mapped; all Modern actual art independently reviewed and Drive staging verified; exact WIF output qualification pending. Not a publication or rights-holder warranty.
+**Title ID:** `the-happy-prince`. **Author:** Oscar Wilde (1854–1900), first publication May 1888. **Prepared:** 29 December 2026. **Status:** original Modern and complete named-edition Classic manuscripts ready for independent review; historic art mapped; all Modern actual art independently reviewed and Drive staging verified; exact WIF output qualification passed; see WIF-RECEIPT.json. Not a publication or rights-holder warranty.
 
 ## Named historical editions and exact evidence
 

@@ -1,0 +1,95 @@
+{
+  "titleId": "the-happy-prince",
+  "status": "WIF_materialisation_pass_exact_outputs",
+  "runId": 52556485950,
+  "runUrl": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52556485950",
+  "manifestInputHead": "6589ddcaeb740076f038767113426865880f4f3a",
+  "materialisedBotHead": "ce6f17c65be54b2dc50e829944760e3d5652cf09",
+  "assets": [
+    {
+      "scene": "01-statue",
+      "path": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-01-statue.webp",
+      "sha256": "e0cbb754f01410c784cccd1fbb6daf65e437483f6a69b2ef441f659f1d32224d",
+      "gitBlobSha": "5d48b95adb1c10547e69f5379882e0d9c4b2d93c",
+      "byteSize": 475286,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.488,
+      "actualGitBlobSha": "5d48b95adb1c10547e69f5379882e0d9c4b2d93c",
+      "actualByteSize": 475286,
+      "match": true
+    },
+    {
+      "scene": "02-ruby",
+      "path": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-02-ruby.webp",
+      "sha256": "8d81a2ca1fde0489c6649dc9a84c59474969e076632ec9923319099d14a28500",
+      "gitBlobSha": "0438ef2b0d5779df2338d61b5f4c2df9b3c9e49a",
+      "byteSize": 524626,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.486,
+      "actualGitBlobSha": "0438ef2b0d5779df2338d61b5f4c2df9b3c9e49a",
+      "actualByteSize": 524626,
+      "match": true
+    },
+    {
+      "scene": "03-student",
+      "path": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-03-student.webp",
+      "sha256": "eee2cdd5dc3b715fac7597b5305679049fee429fcca8cd5cf37dec9792c754f9",
+      "gitBlobSha": "7660dc5c6195d44945bca666b08e192e8a410f4b",
+      "byteSize": 508280,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.468,
+      "actualGitBlobSha": "7660dc5c6195d44945bca666b08e192e8a410f4b",
+      "actualByteSize": 508280,
+      "match": true
+    },
+    {
+      "scene": "04-match-girl",
+      "path": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-04-match-girl.webp",
+      "sha256": "c3e9c6147517fd14ec647e156d11f34b4e27613286cca58dcab2817604bfa0ed",
+      "gitBlobSha": "de15cabb36a916bbf30ed0d52ca3b82641c18702",
+      "byteSize": 554500,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.492,
+      "actualGitBlobSha": "de15cabb36a916bbf30ed0d52ca3b82641c18702",
+      "actualByteSize": 554500,
+      "match": true
+    },
+    {
+      "scene": "05-gold",
+      "path": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-05-gold.webp",
+      "sha256": "3202123232ae6d7398b7e71c678eea324f9a0d670cd8f892766147fc7fbfba1d",
+      "gitBlobSha": "621ef96244a40891a211ac22aadb3933f0d4ee57",
+      "byteSize": 494138,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.493,
+      "actualGitBlobSha": "621ef96244a40891a211ac22aadb3933f0d4ee57",
+      "actualByteSize": 494138,
+      "match": true
+    },
+    {
+      "scene": "06-farewell",
+      "path": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-06-farewell.webp",
+      "sha256": "f6ea83bfc35a0751c88073c563c0596522c6fcb167fd0bdde125e20845f4e4f2",
+      "gitBlobSha": "aeee56e2228431459a1b943a961d6668ef0a4da9",
+      "byteSize": 434382,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.462,
+      "actualGitBlobSha": "aeee56e2228431459a1b943a961d6668ef0a4da9",
+      "actualByteSize": 434382,
+      "match": true
+    },
+    {
+      "scene": "07-paradise",
+      "path": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-07-paradise.webp",
+      "sha256": "bbc8b5dba17d323fcda3fae0763e7886f6485890f10dde83175c11ada6bd7c4e",
+      "gitBlobSha": "983e58a652dcf800344b88769b619027d3b4b3b1",
+      "byteSize": 522446,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.565,
+      "actualGitBlobSha": "983e58a652dcf800344b88769b619027d3b4b3b1",
+      "actualByteSize": 522446,
+      "match": true
+    }
+  ],
+  "evidence": "Bot run completed success; actual exact Git tree blob identity and byte size for every WebP matched independently transformed actual selected Drive PNG, previously decoded at exact dimensions and reviewed. No direct generated WebP upload. Publication draft; grouped approval required."
+}
