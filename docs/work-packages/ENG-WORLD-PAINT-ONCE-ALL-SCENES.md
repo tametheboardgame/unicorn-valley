@@ -7,13 +7,13 @@ depends_on: []
 parallel_safe: true
 human_gate: Exact head qualification and explicit release approval
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Cross-cutting initial texture upload, artwork, dynamic repaint, lifecycle and browser contracts
 ---
 
 # ENG · Paint newly created canvas textures once across Everhorn
 
-**Status:** Draft implementation; local and protected qualification in progress.  
+**Status:** Both rendering iterations individually qualified; approved for the combined performance-only release, see [ENG-WP5](ENG-WP5-PERFORMANCE-FOUNDATION.md).  
 **User scope:** 29 December 2026: David tested the matched World previews and found the optimised version noticeably immediately better. He explicitly requested “Great, fix it in all the places”. This authorises implementation, not production deployment.
 
 ## Scope
@@ -33,3 +33,7 @@ The pinned Phaser string-key `Graphics.generateTexture` path delegates to blank 
 The exact pinned Phaser production-art harness tested both Starlight Arcade floors cold and warm: 12 then 4 new registrations on both builds, baseline 12 then 4 refreshes vs candidate zero; warm returns zero new registrations or refreshes on both. All sixteen final artwork canvas SHA-256 fingerprints, dimensions, registration order and static display object snapshots identical. The real local game using disposable default save at Starlight Beach separately verified all four scene entries, 43.2% and 49.2% fewer initial canvas upload pixels ground/upper; identical warm upload counts/pixels. All 165 final canvas hashes matched across entries, no browser/readback errors. [Exact benchmark evidence](evidence/world-paint-graphics-arcade-proof.json). These are measured upload work reductions, not FPS or native-device benchmarks.
 
 Follow-on typecheck, production build and unchanged 112-chunk/11-startup-chunk budget passed. 219 unit files/1,330 tests passed; the one local-only missing-docs fixture was corrected and its 3 tests passed separately (220 files/1,333 tests). No assertions weakened. Full qualification must be repeated after incorporating this follow-on into #459. #458 exact full CI previously passed on attempt 2; no production release authorised.
+
+## Release decision (29 December, 17:47 GMT)
+
+Exact graphics-inclusive `42cce887` passed [full CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52568103775), all six Chromium shards, compatibility, unchanged build budget, whole-game smoke and Merge Gate. The separately hosted smoke was skipped while draft; the combined performance-only final PR requires independent immutable smoke. David explicitly approved merging and deploying the two engineering fixes. The previously reviewed composite World preview is not the release target. No new World artwork or Story House batch B02 is included.

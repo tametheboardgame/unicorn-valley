@@ -1,15 +1,18 @@
 # Project Status
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 ## Current direction: finish the existing game
 
 - The Everhorn rebrand and technical address migration shipped; [Everhorn](https://everhorn.pages.dev/) is live and [the original address](https://unicorn-valley.pages.dev/) remains playable. Desktop transfer passed. Native tablet transfer and device acceptance remain open under [EH1B](docs/work-packages/EH1B-SAVE-TRANSFER.md).
 - [WP07A Crystalarium](docs/work-packages/VALLEY-WP07A-CRYSTALARIUM-COMPLETION.md) C24 confirmation, recovery and Grotto return contrast shipped through #432 at `371ca6a9`. Extended physical observation remains open.
 - [WP07B mini-game portfolio](docs/work-packages/VALLEY-WP07B-MINI-GAME-PORTFOLIO.md) is released: all 18 families reviewed, 13 updated and accepted, five retained. [Release ledger](docs/work-packages/VALLEY-WP07B-LEDGER.md#released--28-december-2026).
-- [WP07C Story House](docs/work-packages/VALLEY-WP07C-STORY-HOUSE-CLOSEOUT.md) is released. David accepted the preview and authorised merge/deploy. World WP08A is independently underway: Windmill Lookout and three Sunbeam homes, then WP08B/C/D/T. Separate SH2 batch 01 is draft-only, authorised for grouped review; no new books are published. Then WP09 Candylane and final Map/Wonderbook, WP19I, WP18H and WP17. The completion programme remains controlling; R7 is not yet authorised.
+- [WP07C Story House](docs/work-packages/VALLEY-WP07C-STORY-HOUSE-CLOSEOUT.md) is released. David accepted the preview and authorised merge/deploy. World WP08A is independently underway: Windmill Lookout and three Sunbeam homes, then WP08B/C/D/T. SH2 batch 01 is released; ten further titles in SH2 batch 02 await grouped review. Then WP09 Candylane and final Map/Wonderbook, WP19I, WP18H and WP17. The completion programme remains controlling; R7 is not yet authorised.
 
 ## Current integrated main
+
+- [SH2 batch 01 #456](https://github.com/tametheboardgame/unicorn-valley/pull/456) is released at `f5f4612b6defc7c0b5f7d3ef90f13779eb0c7ca6`; [main CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52537282106) and [production smoke](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52537282044) passed. 27 titles are live. B02 #460 and WP08A/B #453/#457 are independent drafts.
+- [ENG-WP5 performance foundation](docs/work-packages/ENG-WP5-PERFORMANCE-FOUNDATION.md): owner approved the performance-only release at 17:47 GMT. Save-read and cumulative rendering exact candidates passed separately. Combined #459 qualification and immutable smoke required before merge; the released baseline above remains authoritative until real merge/deployment evidence is recorded. No World artwork or B02 books are part of this release.
 
 - [WP07C #452](https://github.com/tametheboardgame/unicorn-valley/pull/452) merged at `f83633c5ba3fab3f31d437fdfd2163d6e65576c2` on 28 December 14:41 GMT. Candidate [52311964313](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52311964313) passed all six Chromium shards, compatibility, protected Merge Gate and independent reconciliation; [52311907412](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52311907412) immutable smoke passed. Both production hosts and [52317576715](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52317576715) startup/save/reload/Continue passed. [Main CI 52317576650](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52317576650) did **not** pass: shard 3 repeated the Firefly selector and Swift pause timing failures already observed on #451, despite a green exact candidate. This pointer records the released candidate rather than claiming main CI green. This checkpoint proposes a bounded test-only Firefly clock repair and narrow shelf layout correction; qualification required before merge. No thresholds or gameplay rules changed; World WP08A and ten-book batch remain independently owned.
 
