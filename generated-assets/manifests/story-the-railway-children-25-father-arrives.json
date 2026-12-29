@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1xWtjSsQu_Q8JlJloLI0nn1Rn1sg8axpa"
+  },
+  "expectedSourceName": "sh2-b02-railway-25-father-arrives-v01.png",
+  "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-25-father-arrives.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

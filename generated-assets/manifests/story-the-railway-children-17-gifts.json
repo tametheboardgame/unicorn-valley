@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1pe4gxneYne1tvP4UshS6CaWvVIv2-Mpq"
+  },
+  "expectedSourceName": "sh2-b02-railway-17-gifts-v01.png",
+  "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-17-gifts.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

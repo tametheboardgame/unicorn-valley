@@ -1,6 +1,6 @@
 {
   "titleId": "the-railway-children",
-  "state": "in-progress-after-reset",
+  "state": "awaiting_wif",
   "coverScene": "26-family-reunion",
   "sourceStaging": "Exact approved staged Drive metadata/readback preserved; independent visual review completed for entries marked pass. Other scenes still being generated, no WIF manifests yet.",
   "quota": null,
@@ -21,7 +21,18 @@
       "sha256": "a6d0a60ec53a7a3105512602a3be04eb78504a3e206aa710a2f17681a71efdbe",
       "driveFileId": "1ycVlPWOkX6e0tIDAFqrNs9NF38NKsQ4N",
       "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "driveMd5": "21b08948122220a8c45c61fe83232974"
+      "driveMd5": "21b08948122220a8c45c61fe83232974",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "localSourcePath": "art/sh2-b02-railway-01-model-engine-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-01-model-engine.webp",
+      "wifExpected": {
+        "bytes": 526240,
+        "sha256": "e5c1a15c00c193fb1de3276c15824b321f1f51afc60946d5fd512a6042175f05",
+        "gitBlobSha": "6f3cc2c00c987f47ae3d84f076bba36bb8cd45ac"
+      }
     },
     {
       "scene": "02-three-chimneys",
@@ -43,7 +54,14 @@
       "stagingVerified": true,
       "driveFileId": "1inayJqQCNGGFE9RYZUPsWS2Is0xSFE3p",
       "driveMd5": "2f1765cc324686ce9cc8ff2470ffc55c",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-02-three-chimneys-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-02-three-chimneys.webp",
+      "wifExpected": {
+        "bytes": 484140,
+        "sha256": "506304d62959f1d825ef31e360a83ef9982683b33667e250c7b833f75be3cab6",
+        "gitBlobSha": "812b178db6dea3d515f0585443601824757edaa1"
+      }
     },
     {
       "scene": "03-first-railway",
@@ -65,7 +83,14 @@
       "stagingVerified": true,
       "driveFileId": "1TF-azvAQj9KOXrCOVoVQ8Qr0pLMwc2Vq",
       "driveMd5": "93a73582af09b6a0c860ea42a2bb4f60",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-03-first-railway-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-03-first-railway.webp",
+      "wifExpected": {
+        "bytes": 644914,
+        "sha256": "782efe972b08a4e29de38d1053a2d3638de074d58b0efa6a572192739b1f856b",
+        "gitBlobSha": "d900001a62bb1f3de69bf443adddf09fa7b6ecd4"
+      }
     },
     {
       "scene": "04-coal-apology",
@@ -87,7 +112,14 @@
       "stagingVerified": true,
       "driveFileId": "1gjvzz-qKZvf1HAyOPy39W-6qD-cdZbLa",
       "driveMd5": "56a776cf8b7518131d1b815a0070e8bb",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-04-coal-apology-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-04-coal-apology.webp",
+      "wifExpected": {
+        "bytes": 488434,
+        "sha256": "f01006f9483166a9cc422e0cef14783fddfbefa9cf6ea5110a00873acfcd6fe1",
+        "gitBlobSha": "a052d722cafac4cd7ff1c0dc9f17e6044bc1afc8"
+      }
     },
     {
       "scene": "05-old-gentleman",
@@ -109,7 +141,14 @@
       "stagingVerified": true,
       "driveFileId": "1GfU_3NdOHLm4nMXxw0KqoSUcA_CdiMmq",
       "driveMd5": "7ca36f04743b60c95834319e4103e145",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-05-old-gentleman-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-05-old-gentleman.webp",
+      "wifExpected": {
+        "bytes": 599660,
+        "sha256": "80274c595780c97ab12fd8adb1a03e1dac267e90839c8013caa13205ee7f7e43",
+        "gitBlobSha": "9771464f2bf0772b40f163057785e3ab221acb70"
+      }
     },
     {
       "scene": "06-basket-of-kindness",
@@ -131,7 +170,14 @@
       "stagingVerified": true,
       "driveFileId": "1a8TnS0HZ66_Ur9LZeiFH69cVC2xOfrN6",
       "driveMd5": "ac1371226211b66b579902ac0225b663",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-06-basket-of-kindness-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-06-basket-of-kindness.webp",
+      "wifExpected": {
+        "bytes": 596734,
+        "sha256": "fb958bcf994d6208c53ff70790153d3bfe2767f322d640bfbe99c595ed6efae0",
+        "gitBlobSha": "bef5e41a9f814b29e8ae4a3e4ec63bb2346fded4"
+      }
     },
     {
       "scene": "07-bobbie-birthday",
@@ -153,7 +199,14 @@
       "stagingVerified": true,
       "driveFileId": "1YFsMP57RECuJ66Z8y-Y8NAjmtdTEeGZX",
       "driveMd5": "c235d43c740e085a11a68a8a3563e3b3",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-07-bobbie-birthday-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-07-bobbie-birthday.webp",
+      "wifExpected": {
+        "bytes": 517496,
+        "sha256": "3429e7106df85f570015e652de75d705237f5aaa4dc0e209ebacb660209556b8",
+        "gitBlobSha": "37953e5ed7f688d39be91b6dd614d9a284754a52"
+      }
     },
     {
       "scene": "08-engine-repaired",
@@ -175,7 +228,14 @@
       "stagingVerified": true,
       "driveFileId": "1J-GIdcbePD2sgFYGMbqt4kzcVQEsjx_7",
       "driveMd5": "0cfba862e60566c3e49171033c32272e",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-08-engine-repaired-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-08-engine-repaired.webp",
+      "wifExpected": {
+        "bytes": 498306,
+        "sha256": "ac6dac5e2f87d04a9d3a7ba672d7720a0b46f2db2f8aa75b8d6d85aa175ca6c4",
+        "gitBlobSha": "6d06e6f60bd301bb97d700cfdc13a8b88992401e"
+      }
     },
     {
       "scene": "09-russian-stranger",
@@ -197,7 +257,14 @@
       "stagingVerified": true,
       "driveFileId": "1EcYC5qQnwKKRiLuSaAezHStoOlIspcAG",
       "driveMd5": "cf029ea185c1d75df69821769c3f560c",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-09-russian-stranger-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-09-russian-stranger.webp",
+      "wifExpected": {
+        "bytes": 542922,
+        "sha256": "2c5b3df1726fa4aba802747dc58b67063613d2c18eea5724d504f50332b470ea",
+        "gitBlobSha": "fbecd1eae12a0f41810c0ebb14c798dc85f416f9"
+      }
     },
     {
       "scene": "10-warm-welcome",
@@ -219,7 +286,14 @@
       "stagingVerified": true,
       "driveFileId": "1tgkITyuUtHeHV1Sdspz_1feuuTENz1I-",
       "driveMd5": "606ebc126641512b3595bdf922c29795",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-10-warm-welcome-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-10-warm-welcome.webp",
+      "wifExpected": {
+        "bytes": 483404,
+        "sha256": "7c5e38c63d9c5641fd8320fcd104eb986e4fdc32d63ae0ad9bce7bdbbff7bf73",
+        "gitBlobSha": "f2b0507618527dc9be5fa390636a7721ea9202ab"
+      }
     },
     {
       "scene": "11-landslide",
@@ -232,8 +306,8 @@
         941
       ],
       "dimensions": [
-        1672,
-        941
+        1600,
+        900
       ],
       "revision": 1,
       "review": "pass",
@@ -241,7 +315,14 @@
       "stagingVerified": true,
       "driveFileId": "1b1-qUbCrk0NVBTaSf-2wBnWVhZwzLLbX",
       "driveMd5": "eeb20e360c74c8a86824187a28b542e4",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-11-landslide-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-11-landslide.webp",
+      "wifExpected": {
+        "bytes": 490356,
+        "sha256": "d7df2f4699aea0e4002125b64ecf81bc121cdff6f71a4ed442147bc1147bd8d0",
+        "gitBlobSha": "d044d483a6e8018ac4f7662b13da071bad9cb94a"
+      }
     },
     {
       "scene": "12-train-stopped",
@@ -263,7 +344,14 @@
       "stagingVerified": true,
       "driveFileId": "1NwlBmYjeK0HEtepPFwsbGlnUNV-sa0KL",
       "driveMd5": "4791a5000fc6833f8cd97d67b05cfd58",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-12-train-stopped-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-12-train-stopped.webp",
+      "wifExpected": {
+        "bytes": 623290,
+        "sha256": "50f044588ec32fafb33ee7de6697728c6523795dc11f1f455125aaa31bc8874e",
+        "gitBlobSha": "98930844921e14f42f07248b9aa1d970c3f365c1"
+      }
     },
     {
       "scene": "13-watches",
@@ -285,7 +373,14 @@
       "stagingVerified": true,
       "driveFileId": "1vyiSIpWCMsMyd0QqukTadrEnOzk1xHuM",
       "driveMd5": "e0ccb5bfa22658ab401ca9e4fa23432a",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-13-watches-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-13-watches.webp",
+      "wifExpected": {
+        "bytes": 502922,
+        "sha256": "7231b6cc20fd509f326e1e7b4195c4f3791cb0960a81c70f72a40d13afb8dd17",
+        "gitBlobSha": "d6de40c50286783153a63d64b5c52e1a5902e6f7"
+      }
     },
     {
       "scene": "14-find-family",
@@ -307,7 +402,72 @@
       "stagingVerified": true,
       "driveFileId": "1Yu9ggm6rrcvsn4NLVbWwUp01_PVjaimI",
       "driveMd5": "0df50b0428f414732d765b344c63c27f",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-14-find-family-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-14-find-family.webp",
+      "wifExpected": {
+        "bytes": 507522,
+        "sha256": "be2e4ecca50037668f6bf7be6217f883a6778057675774b72ab677bee4b51035",
+        "gitBlobSha": "b2c8fc165bbb0706ad2e5906c91f35e1a32daf66"
+      }
+    },
+    {
+      "scene": "15-canal",
+      "sourceName": "sh2-b02-railway-15-canal-v02.png",
+      "gitBlobSha": "c37b0b32a92b0443d020e002636071cdad019b57",
+      "sha256": "f7cb2c0eeb9bf087ccd3dfa5353620279ba80cdc81f4c1a5afa1629ceae939f6",
+      "bytes": 3943938,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected review: all three siblings and separate bearded barge man, red-haired green-plaid-shawl mother with baby visible on solid grassy towpath, boat floating behind, no one standing in water. Distinct adults and exact character continuity. Root independently PASS actual scene pair and continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1-LpR3QC3FoVj1x0imGPQrQVNx3QtGTRd",
+      "driveMd5": "cfaf59f3f896701eaf7a39e544331204",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-15-canal-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-15-canal.webp",
+      "wifExpected": {
+        "bytes": 666356,
+        "sha256": "f144a30bec8f9e1ee6045e1a3aaca2932ad8cb844ea4ebee2978342fd991784b",
+        "gitBlobSha": "793207b56c15a4472f5dc2e63df7310911d085b2"
+      }
+    },
+    {
+      "scene": "16-barge-rescue",
+      "sourceName": "sh2-b02-railway-16-barge-rescue-v02.png",
+      "gitBlobSha": "1841f82fb79618a0113843b329c8d536b080519a",
+      "sha256": "997976208748c2eb915846044677fa9df30a54c8ef3356643b5109a01acafa1c",
+      "bytes": 3690440,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected review: same barge family and child in cream wrap safely on dry bank, recognizable red/yellow/green boat behind, two adult helpers manage tiny residual wisp far away, siblings safely near mother and baby. No child or baby in boat during fire, no extra animals. Root independently PASS actual scene pair and continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1y2CkZ1GHz7fkUBPI26TrXJn71MQwjnP0",
+      "driveMd5": "0db2f6eff5b4b52f9d79015beabf6634",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-16-barge-rescue-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-16-barge-rescue.webp",
+      "wifExpected": {
+        "bytes": 589662,
+        "sha256": "82b2dd6ff9852d6d50a7eabe31f9cc971546fdd863770fe36d4be793435f589e",
+        "gitBlobSha": "cb11befc8c02afe427b715d206bb7f291862c0bb"
+      }
     },
     {
       "scene": "17-gifts",
@@ -329,7 +489,14 @@
       "stagingVerified": true,
       "driveFileId": "1pe4gxneYne1tvP4UshS6CaWvVIv2-Mpq",
       "driveMd5": "421d1fde8df127b6b6f72b38fc19a74f",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-17-gifts-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-17-gifts.webp",
+      "wifExpected": {
+        "bytes": 566508,
+        "sha256": "bf7d7b875f7c94c83bce755b8fbf02bd3f36fd7e0094009364f44ddad0bbc432",
+        "gitBlobSha": "5a0211e28d719a1d14db89cb32b34ca2e2727185"
+      }
     },
     {
       "scene": "18-perks-party",
@@ -351,7 +518,14 @@
       "stagingVerified": true,
       "driveFileId": "1mHOCIXDUa37-UvIxy5nkPk9ZCY7MFxP1",
       "driveMd5": "36b25a886d5c39cd2843b6d593ff7748",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-18-perks-party-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-18-perks-party.webp",
+      "wifExpected": {
+        "bytes": 574738,
+        "sha256": "297e3a18f2aed02b4e4f76e54c54bb4e9787cd7c6845eb221d949a4e0acabc28",
+        "gitBlobSha": "e95e4677a2c37bfef8dc4cabc6e3213c11631719"
+      }
     },
     {
       "scene": "19-father-news",
@@ -373,7 +547,14 @@
       "stagingVerified": true,
       "driveFileId": "151ISS_wX-FETY6dpgm13btXakVDtsyAD",
       "driveMd5": "f6cb30b0b530f4884788c6e6bd64f2d6",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-19-father-news-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-19-father-news.webp",
+      "wifExpected": {
+        "bytes": 498542,
+        "sha256": "19d9766edfdede73d7de977f11a619ea53b3246f63fa40867dd4941465a6edbf",
+        "gitBlobSha": "a84f20a073ec72ef7312cfd101e9585538c3def5"
+      }
     },
     {
       "scene": "20-letter",
@@ -395,7 +576,43 @@
       "stagingVerified": true,
       "driveFileId": "1TWmSVJF75qfZWockJEwPb7Qti3W7xo5Y",
       "driveMd5": "2d3a85a4033f4aabf13f1aa0a86778bf",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-20-letter-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-20-letter.webp",
+      "wifExpected": {
+        "bytes": 503152,
+        "sha256": "9fb65bf502dcc0a3f51b366c3635f554df06974822391dec266fe600aa1c1cdd",
+        "gitBlobSha": "fdeef3a30696a2d7e7ed8948fc13cc0ab8d51eb7"
+      }
+    },
+    {
+      "scene": "21-paper-chase",
+      "sourceName": "sh2-b02-railway-21-paper-chase-v03.png",
+      "gitBlobSha": "8731ea81b8d9a81175b27afa3678b255271f7a57",
+      "sha256": "9e8ffb7538d500c17c6204f895e0c4e8f7ea69115c45d2c133391787674ac6b7",
+      "bytes": 3811572,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 3,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected v03: exactly three siblings, all on same side of uninterrupted solid public stone parapet, safe view from behind and profile; schoolboy paper chase on separate fenced footpath, no red-jerseyed boy, distant green railway below, no parents or intrusion; anatomically coherent. Root independently PASS final 21 v03: clean continuous parapet, correct trio and safe schoolboys.",
+      "stagingVerified": true,
+      "driveFileId": "1NLx2SNjgk05YmXIsbRQkratA5EL7m3Ce",
+      "driveMd5": "ea0a95ba6321cae0067ece812078b964",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-21-paper-chase-v03.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-21-paper-chase.webp",
+      "wifExpected": {
+        "bytes": 633358,
+        "sha256": "f2d6c9f33d4d81492d523d287d33a281d6e2f62246d38456c60074bb44219ca5",
+        "gitBlobSha": "a08587c548c46d001354a7ce79749c447cc8d25c"
+      }
     },
     {
       "scene": "22-jim-home",
@@ -417,7 +634,14 @@
       "stagingVerified": true,
       "driveFileId": "1zopQzmC1Ih11Fk8P37zQY5JnrcKGm5aS",
       "driveMd5": "af00520da08a9c2b0d5ee37a69bbcbcc",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-22-jim-home-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-22-jim-home.webp",
+      "wifExpected": {
+        "bytes": 525872,
+        "sha256": "7f06bcaccc5a3c9e9f841808a185ddf95631c8f846c798b078a16854f48f3f4b",
+        "gitBlobSha": "00fd9e4fd895f8d3085760f2675e5300384f2dc1"
+      }
     },
     {
       "scene": "23-jims-recovery",
@@ -439,7 +663,14 @@
       "stagingVerified": true,
       "driveFileId": "1LEjeDDBDhfn9vcXX7MuCefZNMzM8t0ul",
       "driveMd5": "7d2a0cbd9717611df70b286e78943bae",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-23-jims-recovery-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-23-jims-recovery.webp",
+      "wifExpected": {
+        "bytes": 522096,
+        "sha256": "294b9954874faabc9b554d5d26678c5b78c48066a14462beb3a63e91a394ee60",
+        "gitBlobSha": "8ceec494f8ecf0519ceb1f7ec0a7d3969b0b6248"
+      }
     },
     {
       "scene": "24-grandfather",
@@ -461,7 +692,14 @@
       "stagingVerified": true,
       "driveFileId": "1AUrNr55tuxy_BOCdEvOyzYAVBB5J5mEc",
       "driveMd5": "23bd4c55c311bad1578d320762a10b34",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-24-grandfather-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-24-grandfather.webp",
+      "wifExpected": {
+        "bytes": 544646,
+        "sha256": "b942b08ab46cdcd2e8cb2bf58b82130a17d66c700f9a7b05440ca81a67f7f3b5",
+        "gitBlobSha": "71f235aa09fd3cbc1f5b1ed9f0bfb40915030fc9"
+      }
     },
     {
       "scene": "25-father-arrives",
@@ -483,7 +721,14 @@
       "stagingVerified": true,
       "driveFileId": "1xWtjSsQu_Q8JlJloLI0nn1Rn1sg8axpa",
       "driveMd5": "051e0f04cfcf32635e593430c98761e2",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-25-father-arrives-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-25-father-arrives.webp",
+      "wifExpected": {
+        "bytes": 421136,
+        "sha256": "f9a8376791b4501f5506d28576f3269df74e3f4f8cbb1380abf63a6faf75ce72",
+        "gitBlobSha": "e7f32d38ea28cf3127eb9c5bd0e53f0abdf6e049"
+      }
     },
     {
       "scene": "26-family-reunion",
@@ -505,7 +750,14 @@
       "stagingVerified": true,
       "driveFileId": "1G0qBWWvmBVi112zaChvko03sW4wDdxh0",
       "driveMd5": "608188e4726ae1dd9e9b8300c777cd27",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-26-family-reunion-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-26-family-reunion.webp",
+      "wifExpected": {
+        "bytes": 586428,
+        "sha256": "5d33836740612a4436132408add3a31139b67a81b21de7ca8b5382ec63be733d",
+        "gitBlobSha": "08f56d9dfaa56949a5d02869a96e2d75669a743a"
+      }
     }
   ],
   "rejected": [
@@ -522,8 +774,62 @@
       "review": "rejected",
       "reason": "Actually generated and inspected: identities match opening anchor, but another visible cottage with three chimneys outside the doorway implies the family is inside a different home. Redo interior only, closed outer door and moonlit fields through window; no second cottage visible. Not staged, no WIF or final art use.",
       "sha256": "8f639878c7672820e1b2f2df97dd9a26ffaf367ccfc15475561286ad34a97b51"
+    },
+    {
+      "scene": "07-bobbie-birthday",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "wrong house"
+    },
+    {
+      "scene": "08-engine-repaired",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "premature Father and invented station name"
+    },
+    {
+      "scene": "12-train-stopped",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "premature Father"
+    },
+    {
+      "scene": "13-watches",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "premature Father"
+    },
+    {
+      "scene": "15-canal",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "barge family standing in water"
+    },
+    {
+      "scene": "16-barge-rescue",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "baby reboarded smoky barge"
+    },
+    {
+      "scene": "18-perks-party",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "Perks resembled Father"
+    },
+    {
+      "scene": "21-paper-chase",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "Mother appeared before arrival"
+    },
+    {
+      "scene": "21-paper-chase",
+      "revision": 2,
+      "review": "rejected",
+      "reason": "impossible parapet / overlapping legs"
     }
   ],
-  "remaining": 3,
-  "coverReview": "Root independently approved actual scene26 as cover, all five family faces within portrait crop, coherent cottage."
+  "remaining": 0,
+  "coverReview": "Root independently approved scene 26 as cover: full five-person family reunion, centred portrait crop."
 }
