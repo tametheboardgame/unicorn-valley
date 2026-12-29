@@ -14,10 +14,7 @@
       "expectedSize": 442260,
       "pass": true,
       "sha256": "7599e28f33c81baea1d052c6cd249ea612f7af660ec192966d532caf83b897a8",
-      "dimensions": [
-        1448,
-        1086
-      ]
+      "dimensions": [1448, 1086]
     },
     {
       "title": "beauty-and-the-beast",
@@ -29,10 +26,7 @@
       "expectedSize": 495918,
       "pass": true,
       "sha256": "c6c384985078479728f167241bdc0e847aa9afa8b677cc5786baef538fc88c2c",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "beauty-and-the-beast",
@@ -44,10 +38,7 @@
       "expectedSize": 567050,
       "pass": true,
       "sha256": "247a11964379149bc53807d5433ae4cde5bc80eb912294bb616713022e7da15b",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "beauty-and-the-beast",
@@ -59,10 +50,7 @@
       "expectedSize": 555176,
       "pass": true,
       "sha256": "cbf84f6a5ba8b0a6bb7f4189494fc3898fcec70d48c8bf233f3de1e96bb48746",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "beauty-and-the-beast",
@@ -74,10 +62,7 @@
       "expectedSize": 468272,
       "pass": true,
       "sha256": "6eb373152e54424e82dd35a1ce06c73cf9e2176a3c471b44cbc503d20ab9ac04",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "beauty-and-the-beast",
@@ -89,10 +74,7 @@
       "expectedSize": 549528,
       "pass": true,
       "sha256": "58a06553f30d1dd2c0100d98d7e55e3a088ca3821cf799dd06161c0e8502708f",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "beauty-and-the-beast",
@@ -104,10 +86,7 @@
       "expectedSize": 518636,
       "pass": true,
       "sha256": "90dc49149808c12a96d28f02ebe6b2976fde5560459f8f4631cd23ae66ac1a2b",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-frog-prince",
@@ -119,10 +98,7 @@
       "expectedSize": 589854,
       "pass": true,
       "sha256": "3889dea498d572ea6282b4c3292f8a9cc7a4a1c0d2e0c82b0f293c251e3c84de",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-frog-prince",
@@ -134,10 +110,7 @@
       "expectedSize": 497268,
       "pass": true,
       "sha256": "99d80f552099ac92e809f1360f0ec23439d76927ae685a36446ba237ec71ecf8",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-frog-prince",
@@ -149,10 +122,7 @@
       "expectedSize": 473680,
       "pass": true,
       "sha256": "4191cfabe20822d9d79f44705c0ffce2b7dca59289968f346a8ba06cac3865d1",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-frog-prince",
@@ -164,10 +134,7 @@
       "expectedSize": 412886,
       "pass": true,
       "sha256": "23e09867d1c99ec2d76f0f97dc9623567143b0b3f1cd3802f87f3b9ffc9f557c",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-frog-prince",
@@ -179,10 +146,7 @@
       "expectedSize": 401134,
       "pass": true,
       "sha256": "bbb7ff89d7e589882158a2b69b2236218baa5b0f1e58b35669bd800fb0bbf6c8",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-frog-prince",
@@ -194,10 +158,7 @@
       "expectedSize": 616672,
       "pass": true,
       "sha256": "ca66a6d903db6414a668225f5efedf20ac2d719716d167c91c4e4fd592bf25fb",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-three-little-pigs",
@@ -209,10 +170,7 @@
       "expectedSize": 378452,
       "pass": true,
       "sha256": "b040e42df9b5bf23567d6efa1272b7b88ae1ed8221d85fe6bfddace65ac2d170",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-three-little-pigs",
@@ -224,10 +182,7 @@
       "expectedSize": 584526,
       "pass": true,
       "sha256": "029f972f3d96ee61d492e5fab6a08e1195cbbaed98970e8285efbab5ac5b671f",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-three-little-pigs",
@@ -239,10 +194,7 @@
       "expectedSize": 424136,
       "pass": true,
       "sha256": "74828ec0dffdedd8b9f9c5e85372b7d8251a5093ed78783b38b992ecbeccbab3",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-three-little-pigs",
@@ -254,10 +206,7 @@
       "expectedSize": 591502,
       "pass": true,
       "sha256": "89867ffd0c847eae7f5bc2a6c723bde83e8c01e39bcaff036864854a8aff0bcc",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-three-little-pigs",
@@ -269,10 +218,7 @@
       "expectedSize": 561248,
       "pass": true,
       "sha256": "e8f26b1c4963e9fd8775a0f4f433a7e9c8e7e5259df3e879654abfc62e1890e5",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-three-little-pigs",
@@ -284,10 +230,7 @@
       "expectedSize": 493938,
       "pass": true,
       "sha256": "4eb7ec5136f304ce92f87956193e766858383dacbc2a52b3a9815031e5c0d8cc",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     {
       "title": "the-three-little-pigs",
@@ -299,10 +242,7 @@
       "expectedSize": 573424,
       "pass": true,
       "sha256": "1856e2d2d1f23e4f40b92b60858882cd27ed6097db7ad9e6fb51a73f53b92009",
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     }
   ],
   "localValidation": {

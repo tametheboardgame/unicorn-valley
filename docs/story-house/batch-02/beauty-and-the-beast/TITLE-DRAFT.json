@@ -9,25 +9,12 @@
   "catalogueBlurb": "A rose, a magical castle, and a friendship that changes everything.",
   "discovery": {
     "format": "Picture Book",
-    "genres": [
-      "Adventure",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Early Reader",
-      "Independent Reader"
-    ],
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
     "length": "Quick Read"
   },
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "magic",
-    "kindness",
-    "castle",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "magic", "kindness", "castle", "illustrated"],
   "modern": {
     "id": "story-house",
     "label": "Story House Edition",

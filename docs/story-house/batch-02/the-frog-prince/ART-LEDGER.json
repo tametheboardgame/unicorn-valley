@@ -9,10 +9,7 @@
       "sourceSizeBytes": 3720364,
       "sourceGitBlobSha": "f2ed357c9386e779cab5f1cef6c1b81509568f9b",
       "sha256": "6d6cf74dbcf91d44a3d96c8788448eb8305b7db853a82afaba9185ea9f508e9b",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Root independent actual image approved: rose dress with gold trim, two chestnut braids with cream bows, circlet, natural olive frog, ball visible at fountain surface. Girl sits safely beside fountain. The modern text says ball drops into water, not sinks to bottom; alt updated accurately.",
@@ -24,10 +21,7 @@
         "gitBlobSha": "cfb00262c8eeecf4507d601c452f4b2a5d4ccd85",
         "sha256": "3889dea498d572ea6282b4c3292f8a9cc7a4a1c0d2e0c82b0f293c251e3c84de",
         "bytes": 589854,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourError": 0.5192
       },
       "localSelectedFile": "frog-01.png",
@@ -35,10 +29,7 @@
         "gitBlobSha": "cfb00262c8eeecf4507d601c452f4b2a5d4ccd85",
         "sha256": "3889dea498d572ea6282b4c3292f8a9cc7a4a1c0d2e0c82b0f293c251e3c84de",
         "bytes": 589854,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "exactExpectedMatch": true
       }
     },
@@ -48,10 +39,7 @@
       "sourceSizeBytes": 3320659,
       "sourceGitBlobSha": "a34bb50022ce3f6dea8d6e8c1fa5d4efa95d7ed8",
       "sha256": "1595b613684f001939588b8c5625b0a5f677a55c55a96f96043b4cb490a873c7",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual inspection: matching rose dress, gold trim, twin chestnut braids and bows, small natural green frog at top step, dusk palace dining interior and carved door; no distress, no duplicate characters. Independent root visual approval 29 Dec 15:35 UTC.",
@@ -63,10 +51,7 @@
         "gitBlobSha": "5cab62a5411fc6b4d01e33bf87141fd9d5003d62",
         "sha256": "99d80f552099ac92e809f1360f0ec23439d76927ae685a36446ba237ec71ecf8",
         "bytes": 497268,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourError": 0.4965
       },
       "localSelectedFile": "frog-02.png",
@@ -74,10 +59,7 @@
         "gitBlobSha": "5cab62a5411fc6b4d01e33bf87141fd9d5003d62",
         "sha256": "99d80f552099ac92e809f1360f0ec23439d76927ae685a36446ba237ec71ecf8",
         "bytes": 497268,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "exactExpectedMatch": true
       }
     },
@@ -87,10 +69,7 @@
       "sourceSizeBytes": 3297824,
       "sourceGitBlobSha": "7a4a54bb2d41c2896972a16e8a43e57f4ab46cb4",
       "sha256": "56e003345f5e4962874d6ea6f02c4ea148d50787aff7c905d998a86064fa041e",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual inspection: princess with two braids and pink/gold dress, matching frog, separate tiny dish and cup versus her larger golden plate; king kindly smiling, matching dining room. Modern-only separate plates; not mapped to Classic. Independent root visual approval 29 Dec 15:35 UTC.",
@@ -102,10 +81,7 @@
         "gitBlobSha": "8d23134882f595a7258e9481bd051d71520cad99",
         "sha256": "4191cfabe20822d9d79f44705c0ffce2b7dca59289968f346a8ba06cac3865d1",
         "bytes": 473680,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourError": 0.5379
       },
       "localSelectedFile": "frog-03.png",
@@ -113,10 +89,7 @@
         "gitBlobSha": "8d23134882f595a7258e9481bd051d71520cad99",
         "sha256": "4191cfabe20822d9d79f44705c0ffce2b7dca59289968f346a8ba06cac3865d1",
         "bytes": 473680,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "exactExpectedMatch": true
       }
     },
@@ -126,10 +99,7 @@
       "sourceSizeBytes": 3130917,
       "sourceGitBlobSha": "63193d3817b1961c018539d50d6f78c8f9276ac0",
       "sha256": "2395a8b5ea5826275ecddce871aa561d248f01bd69abd26bcc6dc9bd6b8d0b1a",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual inspection: exact princess and green palm-sized frog, cradled with natural hands, woven basket cream lining on carved low stool beside moonlit window, separate own white bed in background. No violence or distress. Modern only. Independent root visual approval 29 Dec 15:35 UTC.",
@@ -141,10 +111,7 @@
         "gitBlobSha": "dbe5cd14b7f55aca79aac8e15b90e33433435d00",
         "sha256": "23e09867d1c99ec2d76f0f97dc9623567143b0b3f1cd3802f87f3b9ffc9f557c",
         "bytes": 412886,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourError": 0.4674
       },
       "localSelectedFile": "frog-04.png",
@@ -152,10 +119,7 @@
         "gitBlobSha": "dbe5cd14b7f55aca79aac8e15b90e33433435d00",
         "sha256": "23e09867d1c99ec2d76f0f97dc9623567143b0b3f1cd3802f87f3b9ffc9f557c",
         "bytes": 412886,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "exactExpectedMatch": true
       }
     },
@@ -165,10 +129,7 @@
       "sourceSizeBytes": 3040002,
       "sourceGitBlobSha": "5420cf5168fec8262da990b6583d6b8fa3236d59",
       "sha256": "b2222cd65fef226eb7ec83cc77c6cd8ee4c5d3d79276aa162483ca9a4d6410f8",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual visual review: identical princess, exact cream-lined basket/stool/window and bed, green-clad child prince with crown/emerald pendant, same age and delighted friendly waves. No remaining frog, no romance. Prince kneeling beside basket rather than standing in image; alt will be corrected. Independent root visual approval 29 Dec 15:42 UTC.",
@@ -180,10 +141,7 @@
         "gitBlobSha": "a9d2b72d1fa354cfdf8a7371ea9e6136333c3a3f",
         "sha256": "bbb7ff89d7e589882158a2b69b2236218baa5b0f1e58b35669bd800fb0bbf6c8",
         "bytes": 401134,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourError": 0.4801
       },
       "localSelectedFile": "frog-05.png",
@@ -191,10 +149,7 @@
         "gitBlobSha": "a9d2b72d1fa354cfdf8a7371ea9e6136333c3a3f",
         "sha256": "bbb7ff89d7e589882158a2b69b2236218baa5b0f1e58b35669bd800fb0bbf6c8",
         "bytes": 401134,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "exactExpectedMatch": true
       }
     },
@@ -204,10 +159,7 @@
       "sourceSizeBytes": 3672601,
       "sourceGitBlobSha": "ea6cfcd14ad314db10c4ccf5c74ed28deaf65adc",
       "sha256": "ba1050a26fdf27c28b38e10c60fed7b643c0273e8611036a39c298f836a6efc2",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual visual inspection: exact two CHILDREN rose dress/chestnut braids and green prince crown/emerald pendant peer from golden coach, cheerful elderly servant has three outer bands with one visibly broken, exactly eight distinct white horse heads in four pairs. No adult marriage imagery, corrected modern timeline. Warm landscape and matching painterly style. Independent root visual approval 29 Dec 15:42 UTC.",
@@ -219,10 +171,7 @@
         "gitBlobSha": "7dc0492c46c5e12442ce2b78d5114043ef7ce7ff",
         "sha256": "ca66a6d903db6414a668225f5efedf20ac2d719716d167c91c4e4fd592bf25fb",
         "bytes": 616672,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourError": 0.6848
       },
       "localSelectedFile": "frog-06.png",
@@ -230,10 +179,7 @@
         "gitBlobSha": "7dc0492c46c5e12442ce2b78d5114043ef7ce7ff",
         "sha256": "ca66a6d903db6414a668225f5efedf20ac2d719716d167c91c4e4fd592bf25fb",
         "bytes": 616672,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "exactExpectedMatch": true
       }
     }

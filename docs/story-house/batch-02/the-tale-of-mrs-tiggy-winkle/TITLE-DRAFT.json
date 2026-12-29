@@ -1,124 +1,124 @@
 {
-	"schemaVersion": 1,
-	"status": "manuscript_ready",
-	"titleId": "the-tale-of-mrs-tiggy-winkle",
-	"title": "The Tale of Mrs. Tiggy-Winkle",
-	"author": "Beatrix Potter",
-	"modernByline": "Beatrix Potter, retold by Quill",
-	"description": "Lucie loses her handkerchiefs and apron, then discovers a tiny woodland laundry and its extraordinary washerwoman.",
-	"catalogueBlurb": "Lucie follows tiny footprints to a wonderful little laundry in the hill.",
-	"discovery": {
-		"format": "Picture Book",
-		"genres": ["Adventure", "Classics"],
-		"audiences": ["Read Together", "Early Reader", "Independent Reader"],
-		"length": "Quick Read"
-	},
-	"series": null,
-	"tags": [
-		"classic-retelling",
-		"hedgehog",
-		"woodland",
-		"friendship",
-		"picture-book",
-		"illustrated"
-	],
-	"modern": {
-		"id": "story-house",
-		"label": "Story House Edition",
-		"readingMode": "flowing",
-		"chapters": [
-			{
-				"id": "three-lost-handkerchiefs",
-				"title": "Three Lost Handkerchiefs",
-				"path": "chapters/01.md"
-			},
-			{
-				"id": "a-door-in-the-hill",
-				"title": "A Door in the Hill",
-				"path": "chapters/02.md"
-			},
-			{
-				"id": "a-wonderful-washing-day",
-				"title": "A Wonderful Washing Day",
-				"path": "chapters/03.md"
-			},
-			{
-				"id": "down-the-hill",
-				"title": "Down the Hill",
-				"path": "chapters/04.md"
-			},
-			{
-				"id": "a-little-surprise",
-				"title": "A Little Surprise",
-				"path": "chapters/05.md"
-			}
-		]
-	},
-	"sceneMap": [
-		{
-			"scene": "01-farm",
-			"chapterId": "three-lost-handkerchiefs",
-			"blockId": "lost-at-little-town",
-			"classicChapterId": "page-01",
-			"classicBlockId": "p01-b01",
-			"alt": "Lucie searches for her missing things in the farmyard among the tabby kitten, hen and robin."
-		},
-		{
-			"scene": "02-footprints",
-			"chapterId": "three-lost-handkerchiefs",
-			"blockId": "tiny-footsteps",
-			"classicChapterId": "page-02",
-			"classicBlockId": "p02-b02",
-			"alt": "Lucie pauses at the tiny tin can beside a spring and notices little footprints."
-		},
-		{
-			"scene": "03-door",
-			"chapterId": "a-door-in-the-hill",
-			"blockId": "a-secret-door",
-			"classicChapterId": "page-02",
-			"classicBlockId": "p02-b05",
-			"alt": "Lucie finds miniature washing lines beside a little wooden door built into the hillside."
-		},
-		{
-			"scene": "04-washerwoman",
-			"chapterId": "a-door-in-the-hill",
-			"blockId": "the-washerwoman",
-			"classicChapterId": "page-03",
-			"classicBlockId": "p03-b03",
-			"alt": "Lucie meets prickly Mrs Tiggy-winkle in her tiny cosy stone kitchen.",
-			"preferredCover": true
-		},
-		{
-			"scene": "05-laundry",
-			"chapterId": "a-wonderful-washing-day",
-			"blockId": "tiny-clothes",
-			"classicChapterId": "page-05",
-			"classicBlockId": "p05-b01",
-			"alt": "Mrs Tiggy-winkle shows Lucie the clean apron and handkerchiefs with little animal clothes on the line."
-		},
-		{
-			"scene": "06-tea",
-			"chapterId": "a-wonderful-washing-day",
-			"blockId": "a-cup-of-tea",
-			"classicChapterId": "page-07",
-			"classicBlockId": "p07-b02",
-			"alt": "Lucie and Mrs Tiggy-winkle sit together with teacups beside the kitchen fire."
-		},
-		{
-			"scene": "07-delivery",
-			"chapterId": "down-the-hill",
-			"blockId": "returning-the-washing",
-			"classicChapterId": "page-08",
-			"classicBlockId": "p08-b01",
-			"alt": "Mrs Tiggy-winkle and Lucie deliver clean washing to Peter Rabbit and Benjamin Bunny on the path."
-		},
-		{
-			"scene": "08-hedgehog",
-			"chapterId": "a-little-surprise",
-			"blockId": "a-hedgehog-running-home",
-			"classicChapterId": "page-09",
-			"classicBlockId": "p09-b03",
-			"alt": "Lucie looks back from the stile holding her clean washing as a little hedgehog runs uphill."
-		}
-	]
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-tale-of-mrs-tiggy-winkle",
+  "title": "The Tale of Mrs. Tiggy-Winkle",
+  "author": "Beatrix Potter",
+  "modernByline": "Beatrix Potter, retold by Quill",
+  "description": "Lucie loses her handkerchiefs and apron, then discovers a tiny woodland laundry and its extraordinary washerwoman.",
+  "catalogueBlurb": "Lucie follows tiny footprints to a wonderful little laundry in the hill.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "hedgehog",
+    "woodland",
+    "friendship",
+    "picture-book",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "three-lost-handkerchiefs",
+        "title": "Three Lost Handkerchiefs",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "a-door-in-the-hill",
+        "title": "A Door in the Hill",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "a-wonderful-washing-day",
+        "title": "A Wonderful Washing Day",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "down-the-hill",
+        "title": "Down the Hill",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "a-little-surprise",
+        "title": "A Little Surprise",
+        "path": "chapters/05.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-farm",
+      "chapterId": "three-lost-handkerchiefs",
+      "blockId": "lost-at-little-town",
+      "classicChapterId": "page-01",
+      "classicBlockId": "p01-b01",
+      "alt": "Lucie searches for her missing things in the farmyard among the tabby kitten, hen and robin."
+    },
+    {
+      "scene": "02-footprints",
+      "chapterId": "three-lost-handkerchiefs",
+      "blockId": "tiny-footsteps",
+      "classicChapterId": "page-02",
+      "classicBlockId": "p02-b02",
+      "alt": "Lucie pauses at the tiny tin can beside a spring and notices little footprints."
+    },
+    {
+      "scene": "03-door",
+      "chapterId": "a-door-in-the-hill",
+      "blockId": "a-secret-door",
+      "classicChapterId": "page-02",
+      "classicBlockId": "p02-b05",
+      "alt": "Lucie finds miniature washing lines beside a little wooden door built into the hillside."
+    },
+    {
+      "scene": "04-washerwoman",
+      "chapterId": "a-door-in-the-hill",
+      "blockId": "the-washerwoman",
+      "classicChapterId": "page-03",
+      "classicBlockId": "p03-b03",
+      "alt": "Lucie meets prickly Mrs Tiggy-winkle in her tiny cosy stone kitchen.",
+      "preferredCover": true
+    },
+    {
+      "scene": "05-laundry",
+      "chapterId": "a-wonderful-washing-day",
+      "blockId": "tiny-clothes",
+      "classicChapterId": "page-05",
+      "classicBlockId": "p05-b01",
+      "alt": "Mrs Tiggy-winkle shows Lucie the clean apron and handkerchiefs with little animal clothes on the line."
+    },
+    {
+      "scene": "06-tea",
+      "chapterId": "a-wonderful-washing-day",
+      "blockId": "a-cup-of-tea",
+      "classicChapterId": "page-07",
+      "classicBlockId": "p07-b02",
+      "alt": "Lucie and Mrs Tiggy-winkle sit together with teacups beside the kitchen fire."
+    },
+    {
+      "scene": "07-delivery",
+      "chapterId": "down-the-hill",
+      "blockId": "returning-the-washing",
+      "classicChapterId": "page-08",
+      "classicBlockId": "p08-b01",
+      "alt": "Mrs Tiggy-winkle and Lucie deliver clean washing to Peter Rabbit and Benjamin Bunny on the path."
+    },
+    {
+      "scene": "08-hedgehog",
+      "chapterId": "a-little-surprise",
+      "blockId": "a-hedgehog-running-home",
+      "classicChapterId": "page-09",
+      "classicBlockId": "p09-b03",
+      "alt": "Lucie looks back from the stile holding her clean washing as a little hedgehog runs uphill."
+    }
+  ]
 }

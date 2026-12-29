@@ -1,15 +1,15 @@
 {
-	"schemaVersion": 1,
-	"source": {
-		"provider": "google-drive",
-		"fileId": "12ZlYWtQwQ3-0ks0M16kSz4tMHZ82lwgV"
-	},
-	"expectedSourceName": "sh2-b02-tiggy-01-farm-v01.png",
-	"destination": "public/stories/the-tale-of-mrs-tiggy-winkle/illustrations/generated/the-tale-of-mrs-tiggy-winkle-01-farm.webp",
-	"transform": {
-		"maxWidth": 1600,
-		"maxHeight": 1600,
-		"quality": 88
-	},
-	"revision": 1
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "12ZlYWtQwQ3-0ks0M16kSz4tMHZ82lwgV"
+  },
+  "expectedSourceName": "sh2-b02-tiggy-01-farm-v01.png",
+  "destination": "public/stories/the-tale-of-mrs-tiggy-winkle/illustrations/generated/the-tale-of-mrs-tiggy-winkle-01-farm.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
 }

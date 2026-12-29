@@ -38,24 +38,11 @@
     }
   ],
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "kindness",
-    "sharing",
-    "gardens",
-    "fairy-tale",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "kindness", "sharing", "gardens", "fairy-tale", "illustrated"],
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Fantasy",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Independent Reader"
-    ],
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
     "length": "Quick Read"
   },
   "publication": {

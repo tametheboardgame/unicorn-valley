@@ -1,48 +1,48 @@
 {
-	"titleId": "the-tale-of-squirrel-nutkin",
-	"quotaResetAt": "2026-12-29T15:29:29Z",
-	"styleContinuity": "Warm realistic painterly storybook animal fur and tactile Lake District woodland, golden autumn light. Reuse exact accepted Nutkin shore and raft references: Nutkin is small bright russet with cream chest and ear tufts, brother Twinkleberry is larger muted chestnut with pale chest; both natural unclothed real red squirrels, one tail each. Tail remains full until last scene. Old Brown large tawny owl, use real owl anatomy. Avoid text, borders, watermarks, injury. 1536×1024 landscape, central focal area, actual art inspect every scene.",
-	"scenes": [
-		{
-			"scene": "01-shore",
-			"prompt": "Already selected and independently reviewed; preserve existing Git/Drive asset, do not regenerate.",
-			"status": "selected_drive_staged"
-		},
-		{
-			"scene": "02-rafts-home",
-			"prompt": "Already selected and independently reviewed; loaded sacks establish returning home, preserve existing Git/Drive asset.",
-			"status": "selected_drive_staged"
-		},
-		{
-			"scene": "03-riddle",
-			"prompt": "Old Brown sits on his oak threshold, eyes firmly closed, with real mottled tawny owl anatomy; elderly tawny owl in natural feathers which include waistcoat-like chest and a subtle brown pocket as required by original tale. Nutkin hops cheekily while larger darker Twinkleberry politely bows. A covered food parcel on flat stone, no prey. Same forest and shore.",
-			"status": "selected_drive_staged"
-		},
-		{
-			"scene": "04-marbles",
-			"prompt": "Nutkin plays marbles with small yellow and scarlet oak-apples, on a low beech stump. Twinkleberry and cousins fill sacks among distant hazel bushes; discreet smoke from hollow oak. No glass marbles.",
-			"status": "selected_drive_staged"
-		},
-		{
-			"scene": "05-honey",
-			"prompt": "Old Brown tastes a piece of wild honeycomb on his oak stone threshold; Nutkin dances like a bumblebee beside him and Twinkleberry watches. Owl same as scene03, no bees in danger.",
-			"status": "selected_drive_staged"
-		},
-		{
-			"scene": "06-ninepins",
-			"prompt": "Nutkin, same full fluffy russet tail, rolls a crabapple towards upright green fir-cones on a flat mossy rock. Bigger darker Twinkleberry gathers nuts in hazel thicket beyond.",
-			"status": "selected_drive_staged"
-		},
-		{
-			"scene": "07-jump",
-			"prompt": "Show moment immediately before leap: Nutkin springs from the mossy oak roots towards the startled seated tawny owl; squirrels scatter into golden foliage. No caught tail, injury, blood or cruelty. Full tail still visible.",
-			"status": "selected_drive_staged"
-		},
-		{
-			"scene": "08-short-tail",
-			"prompt": "Nutkin safely beside his brother at lake shore after escape: distinctive tail now short blunt fluffy brush, no wounds, relaxed relieved. Twinkleberry long tail unchanged, same smaller/larger and face identities. Golden dusk.",
-			"status": "selected_drive_staged"
-		}
-	],
-	"quotaStatus": "Resumed; all eight selected original images generated and exact Drive staging verified, no further generation needed."
+  "titleId": "the-tale-of-squirrel-nutkin",
+  "quotaResetAt": "2026-12-29T15:29:29Z",
+  "styleContinuity": "Warm realistic painterly storybook animal fur and tactile Lake District woodland, golden autumn light. Reuse exact accepted Nutkin shore and raft references: Nutkin is small bright russet with cream chest and ear tufts, brother Twinkleberry is larger muted chestnut with pale chest; both natural unclothed real red squirrels, one tail each. Tail remains full until last scene. Old Brown large tawny owl, use real owl anatomy. Avoid text, borders, watermarks, injury. 1536×1024 landscape, central focal area, actual art inspect every scene.",
+  "scenes": [
+    {
+      "scene": "01-shore",
+      "prompt": "Already selected and independently reviewed; preserve existing Git/Drive asset, do not regenerate.",
+      "status": "selected_drive_staged"
+    },
+    {
+      "scene": "02-rafts-home",
+      "prompt": "Already selected and independently reviewed; loaded sacks establish returning home, preserve existing Git/Drive asset.",
+      "status": "selected_drive_staged"
+    },
+    {
+      "scene": "03-riddle",
+      "prompt": "Old Brown sits on his oak threshold, eyes firmly closed, with real mottled tawny owl anatomy; elderly tawny owl in natural feathers which include waistcoat-like chest and a subtle brown pocket as required by original tale. Nutkin hops cheekily while larger darker Twinkleberry politely bows. A covered food parcel on flat stone, no prey. Same forest and shore.",
+      "status": "selected_drive_staged"
+    },
+    {
+      "scene": "04-marbles",
+      "prompt": "Nutkin plays marbles with small yellow and scarlet oak-apples, on a low beech stump. Twinkleberry and cousins fill sacks among distant hazel bushes; discreet smoke from hollow oak. No glass marbles.",
+      "status": "selected_drive_staged"
+    },
+    {
+      "scene": "05-honey",
+      "prompt": "Old Brown tastes a piece of wild honeycomb on his oak stone threshold; Nutkin dances like a bumblebee beside him and Twinkleberry watches. Owl same as scene03, no bees in danger.",
+      "status": "selected_drive_staged"
+    },
+    {
+      "scene": "06-ninepins",
+      "prompt": "Nutkin, same full fluffy russet tail, rolls a crabapple towards upright green fir-cones on a flat mossy rock. Bigger darker Twinkleberry gathers nuts in hazel thicket beyond.",
+      "status": "selected_drive_staged"
+    },
+    {
+      "scene": "07-jump",
+      "prompt": "Show moment immediately before leap: Nutkin springs from the mossy oak roots towards the startled seated tawny owl; squirrels scatter into golden foliage. No caught tail, injury, blood or cruelty. Full tail still visible.",
+      "status": "selected_drive_staged"
+    },
+    {
+      "scene": "08-short-tail",
+      "prompt": "Nutkin safely beside his brother at lake shore after escape: distinctive tail now short blunt fluffy brush, no wounds, relaxed relieved. Twinkleberry long tail unchanged, same smaller/larger and face identities. Golden dusk.",
+      "status": "selected_drive_staged"
+    }
+  ],
+  "quotaStatus": "Resumed; all eight selected original images generated and exact Drive staging verified, no further generation needed."
 }

@@ -1,15 +1,15 @@
 {
-	"schemaVersion": 1,
-	"source": {
-		"provider": "google-drive",
-		"fileId": "1-H8K6Fx-hqP2q_4nay3DcqiPhOLmSCHM"
-	},
-	"expectedSourceName": "sh2-b02-nutkin-04-marbles-v02.png",
-	"destination": "public/stories/the-tale-of-squirrel-nutkin/illustrations/generated/the-tale-of-squirrel-nutkin-04-marbles.webp",
-	"transform": {
-		"maxWidth": 1600,
-		"maxHeight": 1600,
-		"quality": 88
-	},
-	"revision": 2
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1-H8K6Fx-hqP2q_4nay3DcqiPhOLmSCHM"
+  },
+  "expectedSourceName": "sh2-b02-nutkin-04-marbles-v02.png",
+  "destination": "public/stories/the-tale-of-squirrel-nutkin/illustrations/generated/the-tale-of-squirrel-nutkin-04-marbles.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
 }

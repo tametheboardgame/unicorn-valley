@@ -1,23 +1,23 @@
 {
-	"title": "The Tale of Squirrel Nutkin",
-	"source": "fully validated Wikisource transcription of named historical source scan, printed narrative pp8–59",
-	"wsIndex": "Taleofsquirrelnu00pottuoft.djvu",
-	"wsPageQualityAll": "4",
-	"wsTextPages": [
-		9, 10, 13, 14, 17, 18, 21, 22, 25, 26, 29, 30, 33, 34, 37, 38, 41, 42, 45,
-		46, 49, 50, 53, 54, 56, 59
-	],
-	"artPages": [
-		8, 11, 12, 15, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 36, 39, 40, 43, 44,
-		47, 48, 51, 52, 55, 57, 58
-	],
-	"storyBlocks": 59,
-	"normalisedWSTokens": 1242,
-	"normalisedPGTokens": 1242,
-	"sequenceSimilarity": 1.0,
-	"differences": [],
-	"sourceHtmlSHA256": "d1eb85ed35648d9ecb91237a62760cf80e7daaf3ed617c2105c67877ddba531f",
-	"pgHtmlSHA256": "5d06abdaacd8a872239dca900349591dc447b5d1dacadb3835d43e256c82873e",
-	"actualSourceTextSHA256": "ea12282b24a0a8c1e186f1bc2ad0b79ae678b5461fd0127912b0ef3c26456103",
-	"notes": "Source spelling and punctuation retained in complete scan-validated transclusion; PG collation corroborates narrative coverage but not necessarily exact printing. Verse line breaks and final parenthetical note retained; THE END decorative closing omitted, no missing narrative. No modern impression typography or publisher matter."
+  "title": "The Tale of Squirrel Nutkin",
+  "source": "fully validated Wikisource transcription of named historical source scan, printed narrative pp8–59",
+  "wsIndex": "Taleofsquirrelnu00pottuoft.djvu",
+  "wsPageQualityAll": "4",
+  "wsTextPages": [
+    9, 10, 13, 14, 17, 18, 21, 22, 25, 26, 29, 30, 33, 34, 37, 38, 41, 42, 45, 46, 49, 50, 53, 54,
+    56, 59
+  ],
+  "artPages": [
+    8, 11, 12, 15, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 36, 39, 40, 43, 44, 47, 48, 51, 52, 55,
+    57, 58
+  ],
+  "storyBlocks": 59,
+  "normalisedWSTokens": 1242,
+  "normalisedPGTokens": 1242,
+  "sequenceSimilarity": 1.0,
+  "differences": [],
+  "sourceHtmlSHA256": "d1eb85ed35648d9ecb91237a62760cf80e7daaf3ed617c2105c67877ddba531f",
+  "pgHtmlSHA256": "5d06abdaacd8a872239dca900349591dc447b5d1dacadb3835d43e256c82873e",
+  "actualSourceTextSHA256": "ea12282b24a0a8c1e186f1bc2ad0b79ae678b5461fd0127912b0ef3c26456103",
+  "notes": "Source spelling and punctuation retained in complete scan-validated transclusion; PG collation corroborates narrative coverage but not necessarily exact printing. Verse line breaks and final parenthetical note retained; THE END decorative closing omitted, no missing narrative. No modern impression typography or publisher matter."
 }

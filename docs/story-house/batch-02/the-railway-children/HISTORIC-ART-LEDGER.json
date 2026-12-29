@@ -14,10 +14,7 @@
     "sourceEdition": "Illustrated title page of UK 1906 Wells Gardner, Darton, London; credits C.E. Brock directly",
     "destination": "public/stories/the-railway-children/illustrations/historic/brock-title.webp",
     "webpSha256": "b6d05e0a55d1d754508fd6cebdb44f267882093e4cbc5d0219012e67297b29b8",
-    "dimensions": [
-      449,
-      690
-    ],
+    "dimensions": [449, 690],
     "alt": "Original illustrated title page with the three railway children waving from a fence and a printed C.E. Brock credit.",
     "visualReview": "Actual GIF decoded; readable historical title and illustrator credit. Separate historic cover option; not a modern publisher cover."
   },
@@ -30,10 +27,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-000.webp",
       "webpSha256": "854818a8167fd65d82a09b53e9a6ff29ce1dd920186b58d40f81262bb4c4f967",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "The engine driver and fireman examine Bobbie’s little toy engine.",
       "caption": "The engine-driver took the little engine and looked at it.",
       "chapterId": "chapter-04-page-11",
@@ -49,10 +43,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-003.webp",
       "webpSha256": "07cc851adf37f6c10b7b38c80a8623fa319fa80666cb7830cdc6301e8fd27fa3",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Peter recoils when the toy engine goes off with a bang.",
       "caption": "The Engine suddenly went off with a bang.",
       "chapterId": "chapter-01-page-02",
@@ -68,10 +59,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-031.webp",
       "webpSha256": "c3d2b9719945c649c5db137515b1ec4180c762926a169914e2ba4db506511748",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Mother finds the sleeping children together on the sunny hillside.",
       "caption": "She found them deeply asleep.",
       "chapterId": "chapter-02-page-04",
@@ -87,10 +75,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-055.webp",
       "webpSha256": "7cfb9c842f10b0a3e7c7a5b8f83eceed3b91e609b46b2802e0825986b2e565f8",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "The station master listens to Peter’s nervous confession.",
       "caption": "“Eh?” said the Station Master.",
       "chapterId": "chapter-03-page-03",
@@ -106,10 +91,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-069.webp",
       "webpSha256": "175b5773cdd8fac4138a75b856d8bf0420588af65bdd538f735fe588a9fbbf58",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "A child passes a letter to the old gentleman in the carriage.",
       "caption": "“Here, take it.”",
       "chapterId": "chapter-03-page-09",
@@ -125,10 +107,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-080.webp",
       "webpSha256": "db08949049ce4328a0a953ae999e1201cf38e4acba20fa37f0ccd98a3d218b4a",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Bobbie speaks to the doctor in his horse-drawn conveyance.",
       "caption": "“Now, then, what’s the trouble?”",
       "chapterId": "chapter-04-page-04",
@@ -144,10 +123,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-104.webp",
       "webpSha256": "5ca4742b64abbdb77d2257a1cbc49acc97cf44d06688e5df92adc988257e814c",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "The children and bewildered railway passengers meet the unfamiliar Russian traveller.",
       "caption": "“There!” said he. “That’s French.”",
       "chapterId": "chapter-05-page-03",
@@ -163,10 +139,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-119.webp",
       "webpSha256": "3953484c3df246902ec9375b8d8f29e2a12ee2282898373ada3ef0b7d869b887",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Mother corrects proofs in the sunny garden near the Russian guest.",
       "caption": "Only corrected proofs as she sat in the sun near the Russian.",
       "chapterId": "chapter-06-page-01",
@@ -182,10 +155,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-120.webp",
       "webpSha256": "343fc0d4d29f293ed4cf1c2e78fe834f922b6b45923db6048fa9775f29df3485",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Perks reads his newspaper while the children come to speak to him.",
       "caption": "“’Ighly honoured, I’m sure,” he said.",
       "chapterId": "chapter-06-page-01",
@@ -201,10 +171,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-135.webp",
       "webpSha256": "e1bc502949855d249e8c00519cc3dfd155ce756f0f921a901335dbad85375dad",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "In the original historic account, Bobbie still waves the red flags just as the engine stops.",
       "caption": "Bobbie still waved the flags.",
       "chapterId": "chapter-06-page-08",
@@ -220,10 +187,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-155.webp",
       "webpSha256": "d4f7eff121f2e07ab8b19ad33c67fcc0ad0a6d9480cc9f7a20eda9981f002c49",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Phyllis proudly offers the old gentleman afternoon tea.",
       "caption": "“Afternoon tea,” she announced proudly.",
       "chapterId": "chapter-07-page-08",
@@ -239,10 +203,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-166.webp",
       "webpSha256": "04bb05de9f4f6c24b8fd1281b7f72ee17bed4f13d07648776da5c959e1fc9bf7",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "The barge man catches Peter by the leg during their quarrel.",
       "caption": "He made one spring up the bank and caught Peter by the leg.",
       "chapterId": "chapter-08-page-03",
@@ -258,10 +219,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-189.webp",
       "webpSha256": "9967231926038f5253f9d27f8e24772c913dc810b4e796041112bfe95e254b04",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Phyllis thanks the old lady who gives gooseberries for Perks’s children.",
       "caption": "“You are an old dear,” said Phyllis.",
       "chapterId": "chapter-09-page-04",
@@ -277,10 +235,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-195.webp",
       "webpSha256": "1bc1f2af3ca90ba0a3e8010fdac5b76994a7ceca419b36f1ed3dcdb69821a9a9",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Perks speaks angrily to his wife about what he believes is charity.",
       "caption": "“I’m not going to begin these sort o’ charity goings-on.”",
       "chapterId": "chapter-09-page-06",
@@ -296,10 +251,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-210.webp",
       "webpSha256": "a5660de76599e1eb29b5b129a1c965da935efc77b399b970fffac745ffdbd36a",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "The friendly farmer stands near his garden and poultry.",
       "caption": "A most amiable man.",
       "chapterId": "chapter-10-page-03",
@@ -315,10 +267,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-227.webp",
       "webpSha256": "e1be0a23e3c26df5c8c48a9368e2e30c31f94d2d3ae495e68a782542ee3664a2",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Bobbie cuddles close to Mother as she learns the truth about Father.",
       "caption": "So then Bobbie heard all about it.",
       "chapterId": "chapter-11-page-02",
@@ -334,10 +283,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-231.webp",
       "webpSha256": "6116acc148a516f3166d390f686260d9cba2a2a16ed2324c06c7e5b13281023c",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "The three children find Jim in his red jersey in the tunnel in the historical account.",
       "caption": "“What on earth are we to do?”",
       "chapterId": "chapter-11-page-12",
@@ -353,10 +299,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-259.webp",
       "webpSha256": "865a3a010f0d049820ffa6d4d5388e310b02a7483e80ca46a7425c18da372d35",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Peter speaks sharply to the sleeping signalman in the historical account.",
       "caption": "“My hat!” cried Peter. “Wake up!”",
       "chapterId": "chapter-12-page-05",
@@ -372,10 +315,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-285.webp",
       "webpSha256": "158882f0e4ea350fd5a0ad2d58b2a0594bbb99cba46cf865a21bd2db05f6028e",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "The children discover their own old gentleman in Father’s leather-covered armchair.",
       "caption": "In the leather-covered arm-chair… sat THEIR OWN OLD GENTLEMAN!",
       "chapterId": "chapter-13-page-08",
@@ -391,10 +331,7 @@
       "sourceEdition": "1906 Wells Gardner, Darton, London; C.E. Brock; Indiana University VWWP scan mirrored as GraceToRead",
       "destination": "public/stories/the-railway-children/illustrations/historic/brock-307.webp",
       "webpSha256": "5b5f617d38b06accc3bc193c471612f287f0a3bdd05399480e0e263626b871be",
-      "dimensions": [
-        370,
-        570
-      ],
+      "dimensions": [370, 570],
       "alt": "Bobbie clings to Father after he steps off the train.",
       "caption": "“Oh! my Daddy, my Daddy!”",
       "chapterId": "chapter-14-page-08",

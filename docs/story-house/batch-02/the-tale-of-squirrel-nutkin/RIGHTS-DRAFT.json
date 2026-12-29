@@ -1,46 +1,46 @@
 {
-	"titleId": "the-tale-of-squirrel-nutkin",
-	"rightsVerified": true,
-	"sourceRecord": "SOURCE-RECORD.md",
-	"includeClassic": true,
-	"classicByline": "Beatrix Potter",
-	"modernRights": {
-		"text": {
-			"status": "original",
-			"source": "Original Story House retelling based on Potter’s 1903 public-domain story",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Squirrel_Nutkin",
-			"notes": "New child-friendly wording and small gentle adaptations."
-		},
-		"illustrations": {
-			"status": "original",
-			"source": "New ChatGPT-generated artwork created for Everhorn Story House",
-			"notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
-		},
-		"edition": {
-			"status": "original",
-			"source": "Everhorn Story House modern edition"
-		},
-		"originalPublicationYear": 1903,
-		"curatorNotes": "New illustrated child-friendly retelling. Complete source text separately available."
-	},
-	"classicRights": {
-		"text": {
-			"status": "public-domain",
-			"source": "Beatrix Potter, The Tale of Squirrel Nutkin, original 1903 narrative in validated historical-source Wikisource transclusion",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Squirrel_Nutkin",
-			"notes": "All 26 source text leaves and narrative blocks, verse and closing note retained. Printed pp8–59 validated, compared to PG #14872; no first-print typographical collation or modern printing matter. Potter died 1943; UK and US public domain."
-		},
-		"illustrations": {
-			"status": "public-domain",
-			"source": "Original 1903 illustrations by Beatrix Potter",
-			"sourceUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
-			"notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
-		},
-		"edition": {
-			"status": "original",
-			"source": "Everhorn complete-text arrangement of the attributed scan-validated transcription"
-		},
-		"originalPublicationYear": 1903,
-		"curatorNotes": "Complete 26 text leaves and nine reader pages. Historic mode uses all 26 original narrative plates."
-	}
+  "titleId": "the-tale-of-squirrel-nutkin",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Beatrix Potter",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "Original Story House retelling based on Potter’s 1903 public-domain story",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Squirrel_Nutkin",
+      "notes": "New child-friendly wording and small gentle adaptations."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+      "notes": "Scene-level original generation, exact Drive staging and independent visual review required before final preview."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1903,
+    "curatorNotes": "New illustrated child-friendly retelling. Complete source text separately available."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Beatrix Potter, The Tale of Squirrel Nutkin, original 1903 narrative in validated historical-source Wikisource transclusion",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Squirrel_Nutkin",
+      "notes": "All 26 source text leaves and narrative blocks, verse and closing note retained. Printed pp8–59 validated, compared to PG #14872; no first-print typographical collation or modern printing matter. Potter died 1943; UK and US public domain."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "Original 1903 illustrations by Beatrix Potter",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/14872/pg14872-images.html",
+      "notes": "All 26 story plates plus frontispiece as historic cover. All plates visually reviewed and mapped to facing text pages. Historic art in the Modern text is only matching scenes. Rights UK and US only."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn complete-text arrangement of the attributed scan-validated transcription"
+    },
+    "originalPublicationYear": 1903,
+    "curatorNotes": "Complete 26 text leaves and nine reader pages. Historic mode uses all 26 original narrative plates."
+  }
 }

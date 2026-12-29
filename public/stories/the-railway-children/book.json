@@ -38,25 +38,11 @@
     }
   ],
   "series": null,
-  "tags": [
-    "family",
-    "railways",
-    "courage",
-    "friendship",
-    "kindness",
-    "countryside"
-  ],
+  "tags": ["family", "railways", "courage", "friendship", "kindness", "countryside"],
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Adventure",
-      "Classics",
-      "Family"
-    ],
-    "audiences": [
-      "Read Together",
-      "Independent Reader"
-    ],
+    "genres": ["Adventure", "Classics", "Family"],
+    "audiences": ["Read Together", "Independent Reader"],
     "length": "Longer Read"
   },
   "publication": {
