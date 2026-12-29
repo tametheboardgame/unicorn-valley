@@ -1,3 +1,4 @@
+import { woodPiece, mushroom } from '../world/WoodsArt';
 import Phaser from 'phaser';
 import { SUNBEAM_VILLAGE_LAYERS, SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
 import { worldDepthForY } from '../world/WorldDepth';
@@ -329,10 +330,12 @@ function createWhisperingWoodsProduction(scene: Phaser.Scene): void {
     [2820, 1510, 0xc6e6ff],
     [2910, 1560, 0xd8c6f4],
   ] as const) {
-    const stem = scene.add.rectangle(x, y, 8, 44, 0x547863, 0.8);
-    const cap = scene.add.ellipse(x, y - 24, 54, 28, colour, 0.82);
-    const glow = scene.add.circle(x, y - 22, 40, colour, 0.08);
-    signature.add([stem, cap, glow]);
+    signature.add(
+      woodPiece(scene, 'bank-caps-' + colour, x, y, 144, 118, (p) => {
+        mushroom(p, 74, 82, 0.98, colour % 4);
+        mushroom(p, 44, 92, 0.51, 1);
+      }),
+    );
   }
   signature.setDepth(6.5);
 

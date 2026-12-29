@@ -25,7 +25,8 @@ function createService(): SaveService {
   const location = globalThis.location;
   if (location && (import.meta.env.DEV || isPagesPreviewHost(location.hostname))) {
     const query = new URLSearchParams(location.search);
-    const homes = query.get('visit') === 'homes' && !query.has('scene');
+    const tour =
+      (query.get('visit') === 'homes' || query.get('visit') === 'woods') && !query.has('scene');
     const coral = query.get('visit') === 'coral' && !query.has('scene');
     const bakery = query.get('visit') === 'bakery' && !query.has('scene');
     const earnings = query.get('visit') === 'earnings' && query.get('scene') === 'race';
@@ -37,7 +38,7 @@ function createService(): SaveService {
       query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
     if (
       query.get('diagnostics') === '1' &&
-      (homes || coral || bakery || earnings || grotto || bag || flowers || garden || cove)
+      (tour || coral || bakery || earnings || grotto || bag || flowers || garden || cove)
     ) {
       let data: string | null = null;
       const service = new BrowserSaveService({
@@ -79,7 +80,7 @@ function createService(): SaveService {
         save.inventory.itemQuantities['item:berry-bun'] = 3;
         save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 6;
       }
-      if (homes || coral || bakery || earnings || flowers || garden || cove) {
+      if (tour || coral || bakery || earnings || flowers || garden || cove) {
         if (garden) {
           if (query.has('prepared')) save.inventory.itemQuantities['item:willow-moonflower'] = 3;
           else save.world.flags['flag:willow-garden-planted'] = true;

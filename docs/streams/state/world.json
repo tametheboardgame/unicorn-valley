@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "waiting_human",
-  "workPackage": "VALLEY-WP08A",
-  "workPackagePath": "docs/work-packages/VALLEY-WP08A-LOOKOUT-AND-HOMES.md",
-  "branch": "agent/world-wp08a-sunbeam",
-  "prNumber": 453,
+  "workPackage": "VALLEY-WP08B",
+  "workPackagePath": "docs/work-packages/VALLEY-WP08B-WORLD-ART.md",
+  "branch": "agent/world-wp08b-whispering-woods",
+  "prNumber": 457,
   "baseMainSha": "3a9b0b4856967425700a1863b2f47a87b1d3cc7e",
   "updatedOn": "2026-12-29",
-  "note": "WP08A #453 visual baseline approved for all four locations on 28 December. Verify refreshed CI and hold release for explicit approval. WP08B starts with Whispering Woods. Apply the same quality standard to every area. Dot retains Story House."
+  "note": "WP08A #453 approved visually. WP08B #457 presents Whispering Woods and Firefly Grove for the first outdoor review. Crystal Brook is next, then the whole-area register and Coral. No release approval. Dot owns #456."
 }

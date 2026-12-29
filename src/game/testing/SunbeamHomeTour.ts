@@ -3,23 +3,33 @@ import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeS
 import { UI_FONT } from '../ui/uiTheme';
 import type { BrowserDiagnosticsApi } from './BrowserDiagnostics';
 
-// One-shot chooser on the isolated homes preview. Use the real doors, bell and quest.
-export function showHomeTour(game: Phaser.Game, api: BrowserDiagnosticsApi) {
+// One-shot chooser on the isolated preview. Real interactions, no story flags granted.
+export function showWorldTour(
+  game: Phaser.Game,
+  api: BrowserDiagnosticsApi,
+  visit: 'homes' | 'woods',
+) {
+  const woods = visit === 'woods';
   const panel = document.createElement('dialog');
   panel.style.cssText = `width:min(84vw,480px);max-height:85dvh;overflow:auto;padding:clamp(12px,3vmin,28px);background:#fff5df;color:#533055;border:4px solid #edb667;border-radius:26px;box-shadow:0 8px 40px #3b194c73;text-align:center;font:600 clamp(15px,2.6vmin,19px) ${UI_FONT}`;
   const title = document.createElement('strong');
-  title.textContent = 'A visit to the Valley';
+  title.textContent = woods ? 'A walk in Whispering Woods' : 'A visit to the Valley';
   title.style.cssText = 'display:block;font-size:1.5em;margin-bottom:8px';
-  panel.append(title, 'Choose a doorstep. Reload to visit another.');
-  panel.setAttribute('aria-label', 'A visit to the Valley');
+  panel.append(
+    title,
+    woods
+      ? 'Start with Fern to light the Grove. Reload to try another path.'
+      : 'Choose a doorstep. Reload to visit another.',
+  );
+  panel.setAttribute('aria-label', title.textContent);
   const grid = document.createElement('div');
   grid.style.cssText = 'display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0';
   const label = document.createElement('label');
   const evening = document.createElement('input');
   evening.type = 'checkbox';
-  evening.checked = true;
+  evening.checked = !woods;
   evening.style.cssText = 'accent-color:#854077;width:22px;height:22px;vertical-align:middle';
-  label.append(evening, ' Sunset • friends at home');
+  label.append(evening, woods ? ' Sunset' : ' Sunset • friends at home');
   label.style.cssText = 'display:block;padding:12px;cursor:pointer';
   panel.append(grid, label);
   const remove = () => {
@@ -28,17 +38,31 @@ export function showHomeTour(game: Phaser.Game, api: BrowserDiagnosticsApi) {
   };
   game.events.once(Phaser.Core.Events.DESTROY, remove);
   panel.addEventListener('cancel', () => remove());
-  for (const [name, x, y, colour] of [
-    ['Windmill Lookout', 1080, 622, '#216879'],
-    ['Rosehip Cottage', 1630, 1695, '#983d5e'],
-    ['Bluebell Cottage', 2045, 1740, '#505491'],
-    ['Sunpetal Cottage', 2508, 1455, '#925020'],
-  ] as const) {
+  const stops: readonly [string, number, number, string][] = woods
+    ? [
+        ['Follow Fern', 2745, 1115, '#21685c'],
+        ['Brook entrance', 375, 1090, '#216879'],
+        ['Mooncap Grove', 1065, 720, '#505491'],
+        ['Glowfern Arch', 1770, 1090, '#854077'],
+        ['Mooncap Ring', 2040, 1510, '#76396e'],
+        ['Beach path', 2700, 1545, '#925020'],
+      ]
+    : [
+        ['Windmill Lookout', 1080, 622, '#216879'],
+        ['Rosehip Cottage', 1630, 1695, '#983d5e'],
+        ['Bluebell Cottage', 2045, 1740, '#505491'],
+        ['Sunpetal Cottage', 2508, 1455, '#925020'],
+      ];
+  for (const [name, x, y, colour] of stops) {
     const button = document.createElement('button');
     button.textContent = name;
     button.style.cssText = `font:inherit;min-height:62px;background:${colour};color:white;border:0;border-radius:15px;padding:10px;cursor:pointer;touch-action:manipulation`;
     button.onclick = () => {
-      const scene = name === 'Windmill Lookout' ? 'RainbowMeadowScene' : 'SunbeamVillageScene';
+      const scene = woods
+        ? 'WhisperingWoodsScene'
+        : name === 'Windmill Lookout'
+          ? 'RainbowMeadowScene'
+          : 'SunbeamVillageScene';
       getBrowserAtmosphericTimeService().setMode(evening.checked ? 'sunset' : 'morning');
       remove();
       const arrive = () => {

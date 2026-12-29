@@ -1,7 +1,7 @@
 ---
 id: VALLEY-WP08B
 title: World art and interaction quality
-status: in_progress
+status: waiting_human
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
@@ -42,3 +42,24 @@ This inventory follows the scene manifest, room definitions, race hubs and share
 ## Scope and ownership
 
 The World draft builds on [#453](https://github.com/tametheboardgame/unicorn-valley/pull/453) at `8317d801` including main `3a9b0b48`. Main includes #452 and #454. The new work uses the same scene-owned drawing tools as WP08A. No catalogue, reader, book, economy, mini-game rule or save schema changes. The Firefly Lantern post is a world launch point only. Keep both World drafts out of production until authorised. Reconcile #453 and current main before final qualification.
+
+## Representative review
+
+[Whispering Woods tour](https://agent-world-wp08b-whispering-woods.everhorn.pages.dev/?diagnostics=1&visit=woods) · [Draft #457](https://github.com/tametheboardgame/unicorn-valley/pull/457)
+
+Choose **Follow Fern**. Tap the lantern among the ferns, then the waiting fireflies above it and the arch to the right. In the Grove, touch the pool, greet the old tree, then watch the flower. Leave by the steps and return to see the lights. Reload to choose a different starting point. Try Mooncap Ring at sunset. The chooser uses a temporary player only on dev and preview hosts. Reloading resets this tour. Normal save and Continue checks use separate disposable browser profiles.
+
+![In-game captures with the earlier view on the left and the new view on the right. Brook threshold, Mooncap Grove, Glowfern Arch, Lantern Clearing, boardwalk and Firefly Grove.](evidence/wp08b-woods.jpg)
+
+### What changed and what failed during play
+
+- One continuous path and side routes lead to the race lodge, the ring, the boardwalk and the Grove. Reused painted textures cover all 18 existing tree roots. The canopy at the ring hid the player, so nearby crowns now fade. The old rectangular Brook portal showed beneath the new threshold, so the old gateway retains only its travel behaviour.
+- Mushroom lights, a startled beetle, ferns, tracks, the log and trail respond locally. The lantern in the ferns was treated as a second solid speaker. Fern herself is still solid. The new eastward route avoids her stopping point. Touch testing previously stalled at (2979, 902). The same walk now enters and returns to (3110, 902).
+- The Grove uses fixed approaches beside the banks. The tree sends lights to the plant, the pool ripples and the bud opens with the saved story flag. Local effects replace full-screen flashes. Re-entry uses the original one-lantern reward and lit state.
+- The first build emitted 113 JS files against a limit of 112. The small scene lifetime helper now shares the existing core module group. The resulting build uses 112 files and 544.8 KiB gzip for initial play against 560 KiB. No limit or test timeout changed.
+
+### Local verification
+
+- Format, type, lint error check, architecture, project contract, 106 policy checks, 1,319 unit tests across 219 files, production build, performance budgets and static smoke passed.
+- The first 17 browser checks covered Woods boot, shared HUD, gateway art, path and lighting, Tiny Tracks and Fern. The second 12 include a repeat of the four Woods depth journeys, five recovery cases, two gateway checks and the new touch route. Both sets passed in Chromium Canvas. The saved journey checks the flower and lantern after reload. The new approach checks every Grove stop against every other stop.
+- Also walked from Fern’s clue through the real gate, rippled the water, touched the tree, opened the flower and used the exit with emulated touch. Only the starting approach was positioned for that walk. Native tablet feel, owner outdoor review, full CI, wider areas and release remain open.

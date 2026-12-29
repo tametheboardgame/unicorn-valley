@@ -1,3 +1,5 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { woodPiece, sprig } from '../world/WoodsArt';
 import Phaser from 'phaser';
 import { getFireflyLanternProgress } from './FireflyLanternActivity';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
@@ -51,13 +53,31 @@ export class FireflyLanternWorldManager {
     }
     this.clearState();
 
-    const post = scene.add.rectangle(0, 55, 18, 120, 0x625344, 1);
-    const hook = scene.add.rectangle(25, -8, 58, 12, 0x625344, 1);
-    const lanternGlow = scene.add.circle(52, 28, 56, 0xf7efa3, 0.14);
-    const lantern = scene.add.rectangle(52, 28, 52, 66, 0x6d5d45, 1).setStrokeStyle(5, 0xd6c789, 1);
-    const light = scene.add.rectangle(52, 28, 30, 42, 0xffed91, 0.88);
+    const frame = woodPiece(scene, 'lantern-post', 14, 27, 210, 216, (p) => {
+      p.oval(93, 181, 77, 13, '#0a313d66');
+      p.path(
+        'M33 183 Q64 169 58 95 L54 33 Q69 16 84 35 L87 63 L137 63 L137 79 L88 79 Q84 163 110 180 L73 175Z',
+        '#945137',
+        '#472b34',
+        5,
+      );
+      p.path('M69 163 Q86 126 67 76 L69 40 M85 104 L119 74', 'transparent', '#eca85c', 6);
+      sprig(p, 48, 181, 38, -0.79);
+      sprig(p, 84, 179, 51, 0.62);
+      p.flower(91, 176, 11, '#ffa692');
+      p.line('#edc981', 4, 124, 76, 124, 94);
+      p.path('M96 94 L125 74 L154 94 L150 151 L125 169 L99 151Z', '#854238', '#ffcb7e', 5);
+      p.glow(126, 128, 67, '#ffd76297');
+    });
+    const lanternGlow = scene.add.circle(35, 43, 56, 0xf7efa3, 0.14);
+    const lantern = scene.add.rectangle(35, 43, 45, 55, 0x6d5d45, 1).setStrokeStyle(5, 0xd6c789, 1);
+    const light = scene.add.rectangle(35, 43, 30, 42, 0xffed91, 0.88);
+    const sparkle = woodPiece(scene, 'lantern-star', 35, 43, 65, 60, (p) => {
+      p.glow(32, 30, 30, '#ffbe57a6');
+      p.star(32, 30, 15, '#ffffdc');
+    });
     const label = scene.add
-      .text(0, 132, 'Firefly Lantern', {
+      .text(0, -73, 'Firefly Lantern', {
         color: '#dcefd6',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '17px',
@@ -67,8 +87,10 @@ export class FireflyLanternWorldManager {
       })
       .setOrigin(0.5);
     const status = scene.add
-      .text(0, 160, '', {
+      .text(0, -43, '', {
         color: '#eff7aa',
+        backgroundColor: '#203b38',
+        padding: { x: 8, y: 3 },
         fontFamily: 'system-ui, sans-serif',
         fontSize: '13px',
         fontStyle: 'bold',
@@ -77,11 +99,11 @@ export class FireflyLanternWorldManager {
       .setName('firefly-lantern-world-status');
     const container = scene.add
       .container(LANTERN_POSITION.x, LANTERN_POSITION.y, [
-        post,
-        hook,
+        frame,
         lanternGlow,
         lantern,
         light,
+        sparkle,
         label,
         status,
       ])
@@ -95,27 +117,29 @@ export class FireflyLanternWorldManager {
     ].entries()) {
       const mote = scene.add.circle(x, y, 5, 0xfff2a1, 0.9);
       container.add(mote);
+      if (!isReducedMotionEnabled())
+        scene.tweens.add({
+          targets: mote,
+          x: x + (index % 2 === 0 ? 24 : -22),
+          y: y - 26,
+          alpha: { from: 0.35, to: 1 },
+          duration: 950 + index * 170,
+          yoyo: true,
+          repeat: -1,
+          ease: 'Sine.InOut',
+        });
+    }
+
+    if (!isReducedMotionEnabled())
       scene.tweens.add({
-        targets: mote,
-        x: x + (index % 2 === 0 ? 24 : -22),
-        y: y - 26,
-        alpha: { from: 0.35, to: 1 },
-        duration: 950 + index * 170,
+        targets: lanternGlow,
+        alpha: { from: 0.08, to: 0.32 },
+        scale: { from: 0.92, to: 1.12 },
+        duration: 1150,
         yoyo: true,
         repeat: -1,
         ease: 'Sine.InOut',
       });
-    }
-
-    scene.tweens.add({
-      targets: lanternGlow,
-      alpha: { from: 0.08, to: 0.32 },
-      scale: { from: 0.92, to: 1.12 },
-      duration: 1150,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.InOut',
-    });
 
     this.state = {
       scene,
@@ -133,6 +157,7 @@ export class FireflyLanternWorldManager {
         actionKind: 'start',
         position: LANTERN_POSITION,
         interactionRadius: 170,
+        directArea: { width: 183, height: 210, offsetY: 12 },
         priority: 20,
         visible: () => container.active,
         result: { type: 'callback', activate: () => this.openActivity(scene) },
