@@ -1,0 +1,17 @@
+{"status":"pass","test":"title-search","id":"the-tale-of-benjamin-bunny"}
+{"status":"pass","test":"title-search","id":"goldilocks-and-the-three-bears"}
+{"status":"pass","test":"title-search","id":"the-velveteen-rabbit"}
+{"status":"pass","test":"title-search","id":"little-red-riding-hood"}
+{"status":"pass","test":"title-search","id":"the-emperors-new-clothes"}
+{"status":"pass","test":"title-search","id":"the-snow-queen"}
+{"status":"pass","test":"title-search","id":"the-wind-in-the-willows"}
+{"status":"pass","test":"title-search","id":"the-secret-garden"}
+{"status":"pass","test":"title-search","id":"the-missing-moonflower"}
+{"status":"pass","test":"title-search","id":"the-rainbow-meadow-mystery"}
+{"status":"pass","test":"series search and order metadata","ids":["the-lantern-at-the-edge-of-the-woods","the-missing-moonflower","the-rainbow-meadow-mystery"]}
+{"status":"pass","test":"filter formats","value":"Picture Book","count":10}
+{"status":"pass","test":"filter genres","value":"Mystery","count":2}
+{"status":"pass","test":"filter reading","value":"Early Reader","count":13}
+{"status":"pass","test":"filter lengths","value":"Longer Read","count":14}
+{"status":"pass","test":"classic cover preference falls back to 10 new modern images"}
+{"status":"all-pass","errors":[]}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1y9sbXukerPipEi2Lw1AZvGyivIKNKgN5"
+  },
+  "expectedSourceName": "sh2-b01-benjamin-bunny-03-scarecrow-v01.png",
+  "destination": "public/stories/the-tale-of-benjamin-bunny/illustrations/generated/the-tale-of-benjamin-bunny-03-scarecrow.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

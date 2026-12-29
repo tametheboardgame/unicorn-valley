@@ -1,0 +1,5 @@
+<!-- block:p01-b01 -->
+MANY years ago there lived an emperor who was so fond of fine new clothes that he spent all his money on finery and dresses. He did not care anything about his soldiers, nor did he care about going to the play, or driving in the park, except when he wanted to show off his new clothes. He had a dress for every hour of the day; and just as we should say of a king that he is in the council-room, so they always used to say the emperor was in his dressing-room.
+
+<!-- block:p01-b02 -->
+In the great city where he lived there was always great merriment going on; every day a number of strangers arrived there. One day two vagabonds came to the city; they called themselves weavers, and said they knew how to weave the most splendid cloth one could imagine. Not only were the colors and the patterns something out of the common, but the clothes which were made from these materials possessed the wonderful property of becoming invisible to every one that was not fit for his office, or was hopelessly stupid.

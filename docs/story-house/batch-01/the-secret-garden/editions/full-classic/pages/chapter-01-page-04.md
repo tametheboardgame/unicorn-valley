@@ -1,0 +1,2 @@
+<!-- block:ch01-p04-b01 -->
+It was in that strange and sudden way that Mary found out that she had neither father nor mother left; that they had died and been carried away in the night, and that the few native servants who had not died also had left the house as quickly as they could get out of it, none of them even remembering that there was a Missie Sahib. That was why the place was so quiet. It was true that there was no one in the bungalow but herself and the little rustling snake.

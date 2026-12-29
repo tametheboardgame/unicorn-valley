@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-tale-of-benjamin-bunny",
+  "title": "The Tale of Benjamin Bunny",
+  "author": "Beatrix Potter",
+  "modernByline": "Beatrix Potter, retold by Quill",
+  "description": "Benjamin Bunny helps his cousin Peter fetch his lost clothes, but a cat and a basket turn their visit into an unexpected adventure.",
+  "catalogueBlurb": "Peter and Benjamin return to Mr McGregor’s garden to find Peter’s clothes.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": ["classic-retelling", "rabbit", "garden", "friendship", "adventure", "illustrated"],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "benjamin-finds-peter",
+        "title": "A Whisper in the Wood",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "back-to-the-garden",
+        "title": "Back in Mr McGregor's Garden",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-cat-and-the-basket",
+        "title": "A Basket and a Cat",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "home-again",
+        "title": "Home Again",
+        "path": "chapters/04.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-cousins",
+      "chapterId": "benjamin-finds-peter",
+      "blockId": "benjamin-and-peter",
+      "classicChapterId": "page-02",
+      "classicBlockId": "p02-b04",
+      "alt": "Benjamin Bunny meets Peter, who has lost his jacket and shoes, beside the fir-tree burrow."
+    },
+    {
+      "scene": "02-garden-view",
+      "chapterId": "benjamin-finds-peter",
+      "blockId": "garden-from-outside",
+      "classicChapterId": "page-03",
+      "classicBlockId": "p03-b04",
+      "alt": "The cousins spot Peter's clothes on a scarecrow from the wall above the garden."
+    },
+    {
+      "scene": "03-scarecrow",
+      "chapterId": "back-to-the-garden",
+      "blockId": "scarecrow-clothes",
+      "classicChapterId": "page-04",
+      "classicBlockId": "p04-b07",
+      "alt": "Peter gets his clothes back, while Benjamin tries on the scarecrow's enormous woollen hat.",
+      "preferredCover": true
+    },
+    {
+      "scene": "04-onion-path",
+      "chapterId": "back-to-the-garden",
+      "blockId": "vegetable-paths",
+      "classicChapterId": "page-05",
+      "classicBlockId": "p05-b07",
+      "alt": "Peter and Benjamin carry onions through the garden while little mice watch from the wall."
+    },
+    {
+      "scene": "05-cat-basket",
+      "chapterId": "the-cat-and-the-basket",
+      "blockId": "cat-on-basket",
+      "classicChapterId": "page-06",
+      "classicBlockId": "p06-b07",
+      "alt": "The garden cat sits on a wicker basket, trapping the two rabbits underneath."
+    },
+    {
+      "scene": "06-rescue",
+      "chapterId": "the-cat-and-the-basket",
+      "blockId": "old-benjamin-rescue",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Benjamin's father lifts the basket and frees the cousins after the cat leaves.",
+      "classicNote": "Do not use in classic; depicts deliberately softened modern ending action."
+    },
+    {
+      "scene": "07-home",
+      "chapterId": "home-again",
+      "blockId": "safe-at-the-burrow",
+      "classicChapterId": "page-10",
+      "classicBlockId": "p10-b04",
+      "alt": "Mrs Rabbit welcomes Peter and Benjamin home and hangs the onions beside dried herbs."
+    }
+  ],
+  "note": "Authoring handoff metadata only, not a live book manifest. All paths, display rights and visual claims require verification by integration owner; classic optional. No catalogue or stream changes."
+}

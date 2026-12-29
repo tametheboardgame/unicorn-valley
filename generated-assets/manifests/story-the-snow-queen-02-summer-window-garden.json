@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1dVrj8lSo9iny7btf3ab3taig17F7OM7d"
+  },
+  "expectedSourceName": "sh2-b01-the-snow-queen-02-summer-window-garden-v1.png",
+  "destination": "public/stories/the-snow-queen/illustrations/generated/the-snow-queen-02-summer-window-garden.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

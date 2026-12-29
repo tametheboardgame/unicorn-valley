@@ -1,0 +1,5 @@
+<!-- block:p02-b01 -->
+"They must be fine clothes indeed!" thought the emperor; "by wearing them I could find out which men in my empire are not fit for their places. I should be able to know the wise from the stupid. Yes; I must have that cloth made for me at once." And he gave the two vagabonds a lot of money on account, so that they should begin with their work at once. They put up two looms, and pretended that they were working, but they had really nothing at all on the looms. They kept on ordering the finest silk and the costliest gold; this they put in their own bags, and worked away at the empty looms till late at night.
+
+<!-- block:p02-b02 -->
+"I should like to know how much of the cloth they have ready now," thought the emperor; but he felt a little uneasy at the thought that whoever was stupid or not suited for his place could not see the cloth. He thought, of course, that he need not be afraid for his own part; but he would send somebody first to see how they were getting on. Everybody knew about the wonderful property which the cloth possessed, and all were anxious to find out how bad or stupid their neighbors were.

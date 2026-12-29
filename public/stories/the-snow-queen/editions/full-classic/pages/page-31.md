@@ -1,0 +1,5 @@
+<!-- block:s06-p04-b01 -->
+Little Gerda then said the Lord's Prayer; the cold was so great that she could see her own breath, it seemed like a jet of steam issuing from her mouth; her breath grew thicker and thicker and formed itself into little bright angels, who grew larger and larger as soon as they touched the ground. They all had helmets on their heads, and spears and shields in their hands; their numbers increased every moment, and when Gerda had finished her prayer there was a whole legion around her. They struck at the terrible snowflakes with their spears and shattered them into a hundred pieces, and little Gerda could then proceed safely and cheerfully on her way. The angels patted her feet and hands so that she did not feel the cold so much, and she walked on rapidly toward the Snow Queen's castle.
+
+<!-- block:s06-p04-b02 -->
+But we will now first see how Kay is faring. He certainly was not thinking of little Gerda, and least of all that she might be standing outside the castle.

@@ -1,0 +1,1194 @@
+{
+  "title": "The Snow Queen",
+  "editionId": "full-classic",
+  "readingMode": "paged-prose",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The First Story: Which Treats of the Mirror and the Broken Pieces",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "The Second Story: A Little Boy and a Little Girl",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Story 2 continued (2)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Story 2 continued (3)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Story 2 continued (4)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Story 2 continued (5)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "Story 2 continued (6)",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "The Third Story: The Witch’s Flower Garden",
+      "path": "editions/full-classic/pages/page-08.md"
+    },
+    {
+      "id": "page-09",
+      "title": "Story 3 continued (2)",
+      "path": "editions/full-classic/pages/page-09.md"
+    },
+    {
+      "id": "page-10",
+      "title": "Story 3 continued (3)",
+      "path": "editions/full-classic/pages/page-10.md"
+    },
+    {
+      "id": "page-11",
+      "title": "Story 3 continued (4)",
+      "path": "editions/full-classic/pages/page-11.md"
+    },
+    {
+      "id": "page-12",
+      "title": "Story 3 continued (5)",
+      "path": "editions/full-classic/pages/page-12.md"
+    },
+    {
+      "id": "page-13",
+      "title": "Story 3 continued (6)",
+      "path": "editions/full-classic/pages/page-13.md"
+    },
+    {
+      "id": "page-14",
+      "title": "Story 3 continued (7)",
+      "path": "editions/full-classic/pages/page-14.md"
+    },
+    {
+      "id": "page-15",
+      "title": "Story 3 continued (8)",
+      "path": "editions/full-classic/pages/page-15.md"
+    },
+    {
+      "id": "page-16",
+      "title": "The Fourth Story: The Prince and Princess",
+      "path": "editions/full-classic/pages/page-16.md"
+    },
+    {
+      "id": "page-17",
+      "title": "Story 4 continued (2)",
+      "path": "editions/full-classic/pages/page-17.md"
+    },
+    {
+      "id": "page-18",
+      "title": "Story 4 continued (3)",
+      "path": "editions/full-classic/pages/page-18.md"
+    },
+    {
+      "id": "page-19",
+      "title": "Story 4 continued (4)",
+      "path": "editions/full-classic/pages/page-19.md"
+    },
+    {
+      "id": "page-20",
+      "title": "Story 4 continued (5)",
+      "path": "editions/full-classic/pages/page-20.md"
+    },
+    {
+      "id": "page-21",
+      "title": "Story 4 continued (6)",
+      "path": "editions/full-classic/pages/page-21.md"
+    },
+    {
+      "id": "page-22",
+      "title": "Story 4 continued (7)",
+      "path": "editions/full-classic/pages/page-22.md"
+    },
+    {
+      "id": "page-23",
+      "title": "The Fifth Story: The Little Robber Girl",
+      "path": "editions/full-classic/pages/page-23.md"
+    },
+    {
+      "id": "page-24",
+      "title": "Story 5 continued (2)",
+      "path": "editions/full-classic/pages/page-24.md"
+    },
+    {
+      "id": "page-25",
+      "title": "Story 5 continued (3)",
+      "path": "editions/full-classic/pages/page-25.md"
+    },
+    {
+      "id": "page-26",
+      "title": "Story 5 continued (4)",
+      "path": "editions/full-classic/pages/page-26.md"
+    },
+    {
+      "id": "page-27",
+      "title": "Story 5 continued (5)",
+      "path": "editions/full-classic/pages/page-27.md"
+    },
+    {
+      "id": "page-28",
+      "title": "The Sixth Story: The Lapwoman and the Finwoman",
+      "path": "editions/full-classic/pages/page-28.md"
+    },
+    {
+      "id": "page-29",
+      "title": "Story 6 continued (2)",
+      "path": "editions/full-classic/pages/page-29.md"
+    },
+    {
+      "id": "page-30",
+      "title": "Story 6 continued (3)",
+      "path": "editions/full-classic/pages/page-30.md"
+    },
+    {
+      "id": "page-31",
+      "title": "Story 6 continued (4)",
+      "path": "editions/full-classic/pages/page-31.md"
+    },
+    {
+      "id": "page-32",
+      "title": "The Seventh Story: What Had Happened in the Snow Queen’s Castle and What Happened Later On",
+      "path": "editions/full-classic/pages/page-32.md"
+    },
+    {
+      "id": "page-33",
+      "title": "Story 7 continued (2)",
+      "path": "editions/full-classic/pages/page-33.md"
+    },
+    {
+      "id": "page-34",
+      "title": "Story 7 continued (3)",
+      "path": "editions/full-classic/pages/page-34.md"
+    },
+    {
+      "id": "page-35",
+      "title": "Story 7 continued (4)",
+      "path": "editions/full-classic/pages/page-35.md"
+    },
+    {
+      "id": "page-36",
+      "title": "Story 7 continued (5)",
+      "path": "editions/full-classic/pages/page-36.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "1": {
+      "chapterId": "page-01",
+      "blockId": "s01-p01-b01",
+      "sourceStory": 1
+    },
+    "2": {
+      "chapterId": "page-02",
+      "blockId": "s02-p01-b01",
+      "sourceStory": 2
+    },
+    "3": {
+      "chapterId": "page-02",
+      "blockId": "s02-p01-b02",
+      "sourceStory": 2
+    },
+    "4": {
+      "chapterId": "page-02",
+      "blockId": "s02-p01-b03",
+      "sourceStory": 2
+    },
+    "5": {
+      "chapterId": "page-02",
+      "blockId": "s02-p01-b04",
+      "sourceStory": 2
+    },
+    "6": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b01",
+      "sourceStory": 2
+    },
+    "7": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b02",
+      "sourceStory": 2
+    },
+    "8": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b03",
+      "sourceStory": 2
+    },
+    "9": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b04",
+      "sourceStory": 2
+    },
+    "10": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b05",
+      "sourceStory": 2
+    },
+    "11": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b06",
+      "sourceStory": 2
+    },
+    "12": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b07",
+      "sourceStory": 2
+    },
+    "13": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b08",
+      "sourceStory": 2
+    },
+    "14": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b09",
+      "sourceStory": 2
+    },
+    "15": {
+      "chapterId": "page-03",
+      "blockId": "s02-p02-b10",
+      "sourceStory": 2
+    },
+    "16": {
+      "chapterId": "page-04",
+      "blockId": "s02-p03-b01",
+      "sourceStory": 2
+    },
+    "17": {
+      "chapterId": "page-04",
+      "blockId": "s02-p03-b02",
+      "sourceStory": 2
+    },
+    "18": {
+      "chapterId": "page-04",
+      "blockId": "s02-p03-b03",
+      "sourceStory": 2
+    },
+    "19": {
+      "chapterId": "page-04",
+      "blockId": "s02-p03-b04",
+      "sourceStory": 2
+    },
+    "20": {
+      "chapterId": "page-04",
+      "blockId": "s02-p03-b05",
+      "sourceStory": 2
+    },
+    "21": {
+      "chapterId": "page-04",
+      "blockId": "s02-p03-b06",
+      "sourceStory": 2
+    },
+    "22": {
+      "chapterId": "page-05",
+      "blockId": "s02-p04-b01",
+      "sourceStory": 2
+    },
+    "23": {
+      "chapterId": "page-05",
+      "blockId": "s02-p04-b02",
+      "sourceStory": 2
+    },
+    "24": {
+      "chapterId": "page-05",
+      "blockId": "s02-p04-b03",
+      "sourceStory": 2
+    },
+    "25": {
+      "chapterId": "page-05",
+      "blockId": "s02-p04-b04",
+      "sourceStory": 2
+    },
+    "26": {
+      "chapterId": "page-05",
+      "blockId": "s02-p04-b05",
+      "sourceStory": 2
+    },
+    "27": {
+      "chapterId": "page-06",
+      "blockId": "s02-p05-b01",
+      "sourceStory": 2
+    },
+    "28": {
+      "chapterId": "page-06",
+      "blockId": "s02-p05-b02",
+      "sourceStory": 2
+    },
+    "29": {
+      "chapterId": "page-06",
+      "blockId": "s02-p05-b03",
+      "sourceStory": 2
+    },
+    "30": {
+      "chapterId": "page-07",
+      "blockId": "s02-p06-b01",
+      "sourceStory": 2
+    },
+    "31": {
+      "chapterId": "page-07",
+      "blockId": "s02-p06-b02",
+      "sourceStory": 2
+    },
+    "32": {
+      "chapterId": "page-07",
+      "blockId": "s02-p06-b03",
+      "sourceStory": 2
+    },
+    "33": {
+      "chapterId": "page-07",
+      "blockId": "s02-p06-b04",
+      "sourceStory": 2
+    },
+    "34": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b01",
+      "sourceStory": 3
+    },
+    "35": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b02",
+      "sourceStory": 3
+    },
+    "36": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b03",
+      "sourceStory": 3
+    },
+    "37": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b04",
+      "sourceStory": 3
+    },
+    "38": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b05",
+      "sourceStory": 3
+    },
+    "39": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b06",
+      "sourceStory": 3
+    },
+    "40": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b07",
+      "sourceStory": 3
+    },
+    "41": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b08",
+      "sourceStory": 3
+    },
+    "42": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b09",
+      "sourceStory": 3
+    },
+    "43": {
+      "chapterId": "page-08",
+      "blockId": "s03-p01-b10",
+      "sourceStory": 3
+    },
+    "44": {
+      "chapterId": "page-09",
+      "blockId": "s03-p02-b01",
+      "sourceStory": 3
+    },
+    "45": {
+      "chapterId": "page-09",
+      "blockId": "s03-p02-b02",
+      "sourceStory": 3
+    },
+    "46": {
+      "chapterId": "page-09",
+      "blockId": "s03-p02-b03",
+      "sourceStory": 3
+    },
+    "47": {
+      "chapterId": "page-09",
+      "blockId": "s03-p02-b04",
+      "sourceStory": 3
+    },
+    "48": {
+      "chapterId": "page-09",
+      "blockId": "s03-p02-b05",
+      "sourceStory": 3
+    },
+    "49": {
+      "chapterId": "page-09",
+      "blockId": "s03-p02-b06",
+      "sourceStory": 3
+    },
+    "50": {
+      "chapterId": "page-09",
+      "blockId": "s03-p02-b07",
+      "sourceStory": 3
+    },
+    "51": {
+      "chapterId": "page-09",
+      "blockId": "s03-p02-b08",
+      "sourceStory": 3
+    },
+    "52": {
+      "chapterId": "page-10",
+      "blockId": "s03-p03-b01",
+      "sourceStory": 3
+    },
+    "53": {
+      "chapterId": "page-10",
+      "blockId": "s03-p03-b02",
+      "sourceStory": 3
+    },
+    "54": {
+      "chapterId": "page-10",
+      "blockId": "s03-p03-b03",
+      "sourceStory": 3
+    },
+    "55": {
+      "chapterId": "page-11",
+      "blockId": "s03-p04-b01",
+      "sourceStory": 3
+    },
+    "56": {
+      "chapterId": "page-11",
+      "blockId": "s03-p04-b02",
+      "sourceStory": 3
+    },
+    "57": {
+      "chapterId": "page-11",
+      "blockId": "s03-p04-b03",
+      "sourceStory": 3
+    },
+    "58": {
+      "chapterId": "page-11",
+      "blockId": "s03-p04-b04",
+      "sourceStory": 3
+    },
+    "59": {
+      "chapterId": "page-11",
+      "blockId": "s03-p04-b05",
+      "sourceStory": 3
+    },
+    "60": {
+      "chapterId": "page-11",
+      "blockId": "s03-p04-b06",
+      "sourceStory": 3
+    },
+    "61": {
+      "chapterId": "page-11",
+      "blockId": "s03-p04-b07",
+      "sourceStory": 3
+    },
+    "62": {
+      "chapterId": "page-11",
+      "blockId": "s03-p04-b08",
+      "sourceStory": 3
+    },
+    "63": {
+      "chapterId": "page-11",
+      "blockId": "s03-p04-b09",
+      "sourceStory": 3
+    },
+    "64": {
+      "chapterId": "page-12",
+      "blockId": "s03-p05-b01",
+      "sourceStory": 3
+    },
+    "65": {
+      "chapterId": "page-12",
+      "blockId": "s03-p05-b02",
+      "sourceStory": 3
+    },
+    "66": {
+      "chapterId": "page-12",
+      "blockId": "s03-p05-b03",
+      "sourceStory": 3
+    },
+    "67": {
+      "chapterId": "page-12",
+      "blockId": "s03-p05-b04",
+      "sourceStory": 3
+    },
+    "68": {
+      "chapterId": "page-12",
+      "blockId": "s03-p05-b05",
+      "sourceStory": 3
+    },
+    "69": {
+      "chapterId": "page-12",
+      "blockId": "s03-p05-b06",
+      "sourceStory": 3
+    },
+    "70": {
+      "chapterId": "page-12",
+      "blockId": "s03-p05-b07",
+      "sourceStory": 3
+    },
+    "71": {
+      "chapterId": "page-12",
+      "blockId": "s03-p05-b08",
+      "sourceStory": 3
+    },
+    "72": {
+      "chapterId": "page-12",
+      "blockId": "s03-p05-b09",
+      "sourceStory": 3
+    },
+    "73": {
+      "chapterId": "page-13",
+      "blockId": "s03-p06-b01",
+      "sourceStory": 3
+    },
+    "74": {
+      "chapterId": "page-13",
+      "blockId": "s03-p06-b02",
+      "sourceStory": 3
+    },
+    "75": {
+      "chapterId": "page-13",
+      "blockId": "s03-p06-b03",
+      "sourceStory": 3
+    },
+    "76": {
+      "chapterId": "page-13",
+      "blockId": "s03-p06-b04",
+      "sourceStory": 3
+    },
+    "77": {
+      "chapterId": "page-13",
+      "blockId": "s03-p06-b05",
+      "sourceStory": 3
+    },
+    "78": {
+      "chapterId": "page-13",
+      "blockId": "s03-p06-b06",
+      "sourceStory": 3
+    },
+    "79": {
+      "chapterId": "page-13",
+      "blockId": "s03-p06-b07",
+      "sourceStory": 3
+    },
+    "80": {
+      "chapterId": "page-14",
+      "blockId": "s03-p07-b01",
+      "sourceStory": 3
+    },
+    "81": {
+      "chapterId": "page-14",
+      "blockId": "s03-p07-b02",
+      "sourceStory": 3
+    },
+    "82": {
+      "chapterId": "page-14",
+      "blockId": "s03-p07-b03",
+      "sourceStory": 3
+    },
+    "83": {
+      "chapterId": "page-14",
+      "blockId": "s03-p07-b04",
+      "sourceStory": 3
+    },
+    "84": {
+      "chapterId": "page-14",
+      "blockId": "s03-p07-b05",
+      "sourceStory": 3
+    },
+    "85": {
+      "chapterId": "page-14",
+      "blockId": "s03-p07-b06",
+      "sourceStory": 3
+    },
+    "86": {
+      "chapterId": "page-15",
+      "blockId": "s03-p08-b01",
+      "sourceStory": 3
+    },
+    "87": {
+      "chapterId": "page-16",
+      "blockId": "s04-p01-b01",
+      "sourceStory": 4
+    },
+    "88": {
+      "chapterId": "page-16",
+      "blockId": "s04-p01-b02",
+      "sourceStory": 4
+    },
+    "89": {
+      "chapterId": "page-16",
+      "blockId": "s04-p01-b03",
+      "sourceStory": 4
+    },
+    "90": {
+      "chapterId": "page-16",
+      "blockId": "s04-p01-b04",
+      "sourceStory": 4
+    },
+    "91": {
+      "chapterId": "page-16",
+      "blockId": "s04-p01-b05",
+      "sourceStory": 4
+    },
+    "92": {
+      "chapterId": "page-16",
+      "blockId": "s04-p01-b06",
+      "sourceStory": 4
+    },
+    "93": {
+      "chapterId": "page-16",
+      "blockId": "s04-p01-b07",
+      "sourceStory": 4
+    },
+    "94": {
+      "chapterId": "page-16",
+      "blockId": "s04-p01-b08",
+      "sourceStory": 4
+    },
+    "95": {
+      "chapterId": "page-16",
+      "blockId": "s04-p01-b09",
+      "sourceStory": 4
+    },
+    "96": {
+      "chapterId": "page-17",
+      "blockId": "s04-p02-b01",
+      "sourceStory": 4
+    },
+    "97": {
+      "chapterId": "page-17",
+      "blockId": "s04-p02-b02",
+      "sourceStory": 4
+    },
+    "98": {
+      "chapterId": "page-17",
+      "blockId": "s04-p02-b03",
+      "sourceStory": 4
+    },
+    "99": {
+      "chapterId": "page-17",
+      "blockId": "s04-p02-b04",
+      "sourceStory": 4
+    },
+    "100": {
+      "chapterId": "page-18",
+      "blockId": "s04-p03-b01",
+      "sourceStory": 4
+    },
+    "101": {
+      "chapterId": "page-18",
+      "blockId": "s04-p03-b02",
+      "sourceStory": 4
+    },
+    "102": {
+      "chapterId": "page-18",
+      "blockId": "s04-p03-b03",
+      "sourceStory": 4
+    },
+    "103": {
+      "chapterId": "page-18",
+      "blockId": "s04-p03-b04",
+      "sourceStory": 4
+    },
+    "104": {
+      "chapterId": "page-18",
+      "blockId": "s04-p03-b05",
+      "sourceStory": 4
+    },
+    "105": {
+      "chapterId": "page-18",
+      "blockId": "s04-p03-b06",
+      "sourceStory": 4
+    },
+    "106": {
+      "chapterId": "page-18",
+      "blockId": "s04-p03-b07",
+      "sourceStory": 4
+    },
+    "107": {
+      "chapterId": "page-18",
+      "blockId": "s04-p03-b08",
+      "sourceStory": 4
+    },
+    "108": {
+      "chapterId": "page-18",
+      "blockId": "s04-p03-b09",
+      "sourceStory": 4
+    },
+    "109": {
+      "chapterId": "page-19",
+      "blockId": "s04-p04-b01",
+      "sourceStory": 4
+    },
+    "110": {
+      "chapterId": "page-19",
+      "blockId": "s04-p04-b02",
+      "sourceStory": 4
+    },
+    "111": {
+      "chapterId": "page-19",
+      "blockId": "s04-p04-b03",
+      "sourceStory": 4
+    },
+    "112": {
+      "chapterId": "page-19",
+      "blockId": "s04-p04-b04",
+      "sourceStory": 4
+    },
+    "113": {
+      "chapterId": "page-19",
+      "blockId": "s04-p04-b05",
+      "sourceStory": 4
+    },
+    "114": {
+      "chapterId": "page-19",
+      "blockId": "s04-p04-b06",
+      "sourceStory": 4
+    },
+    "115": {
+      "chapterId": "page-19",
+      "blockId": "s04-p04-b07",
+      "sourceStory": 4
+    },
+    "116": {
+      "chapterId": "page-19",
+      "blockId": "s04-p04-b08",
+      "sourceStory": 4
+    },
+    "117": {
+      "chapterId": "page-20",
+      "blockId": "s04-p05-b01",
+      "sourceStory": 4
+    },
+    "118": {
+      "chapterId": "page-20",
+      "blockId": "s04-p05-b02",
+      "sourceStory": 4
+    },
+    "119": {
+      "chapterId": "page-20",
+      "blockId": "s04-p05-b03",
+      "sourceStory": 4
+    },
+    "120": {
+      "chapterId": "page-20",
+      "blockId": "s04-p05-b04",
+      "sourceStory": 4
+    },
+    "121": {
+      "chapterId": "page-20",
+      "blockId": "s04-p05-b05",
+      "sourceStory": 4
+    },
+    "122": {
+      "chapterId": "page-20",
+      "blockId": "s04-p05-b06",
+      "sourceStory": 4
+    },
+    "123": {
+      "chapterId": "page-20",
+      "blockId": "s04-p05-b07",
+      "sourceStory": 4
+    },
+    "124": {
+      "chapterId": "page-21",
+      "blockId": "s04-p06-b01",
+      "sourceStory": 4
+    },
+    "125": {
+      "chapterId": "page-21",
+      "blockId": "s04-p06-b02",
+      "sourceStory": 4
+    },
+    "126": {
+      "chapterId": "page-21",
+      "blockId": "s04-p06-b03",
+      "sourceStory": 4
+    },
+    "127": {
+      "chapterId": "page-21",
+      "blockId": "s04-p06-b04",
+      "sourceStory": 4
+    },
+    "128": {
+      "chapterId": "page-21",
+      "blockId": "s04-p06-b05",
+      "sourceStory": 4
+    },
+    "129": {
+      "chapterId": "page-21",
+      "blockId": "s04-p06-b06",
+      "sourceStory": 4
+    },
+    "130": {
+      "chapterId": "page-21",
+      "blockId": "s04-p06-b07",
+      "sourceStory": 4
+    },
+    "131": {
+      "chapterId": "page-22",
+      "blockId": "s04-p07-b01",
+      "sourceStory": 4
+    },
+    "132": {
+      "chapterId": "page-22",
+      "blockId": "s04-p07-b02",
+      "sourceStory": 4
+    },
+    "133": {
+      "chapterId": "page-23",
+      "blockId": "s05-p01-b01",
+      "sourceStory": 5
+    },
+    "134": {
+      "chapterId": "page-23",
+      "blockId": "s05-p01-b02",
+      "sourceStory": 5
+    },
+    "135": {
+      "chapterId": "page-23",
+      "blockId": "s05-p01-b03",
+      "sourceStory": 5
+    },
+    "136": {
+      "chapterId": "page-23",
+      "blockId": "s05-p01-b04",
+      "sourceStory": 5
+    },
+    "137": {
+      "chapterId": "page-23",
+      "blockId": "s05-p01-b05",
+      "sourceStory": 5
+    },
+    "138": {
+      "chapterId": "page-23",
+      "blockId": "s05-p01-b06",
+      "sourceStory": 5
+    },
+    "139": {
+      "chapterId": "page-23",
+      "blockId": "s05-p01-b07",
+      "sourceStory": 5
+    },
+    "140": {
+      "chapterId": "page-23",
+      "blockId": "s05-p01-b08",
+      "sourceStory": 5
+    },
+    "141": {
+      "chapterId": "page-24",
+      "blockId": "s05-p02-b01",
+      "sourceStory": 5
+    },
+    "142": {
+      "chapterId": "page-24",
+      "blockId": "s05-p02-b02",
+      "sourceStory": 5
+    },
+    "143": {
+      "chapterId": "page-24",
+      "blockId": "s05-p02-b03",
+      "sourceStory": 5
+    },
+    "144": {
+      "chapterId": "page-24",
+      "blockId": "s05-p02-b04",
+      "sourceStory": 5
+    },
+    "145": {
+      "chapterId": "page-25",
+      "blockId": "s05-p03-b01",
+      "sourceStory": 5
+    },
+    "146": {
+      "chapterId": "page-25",
+      "blockId": "s05-p03-b02",
+      "sourceStory": 5
+    },
+    "147": {
+      "chapterId": "page-25",
+      "blockId": "s05-p03-b03",
+      "sourceStory": 5
+    },
+    "148": {
+      "chapterId": "page-25",
+      "blockId": "s05-p03-b04",
+      "sourceStory": 5
+    },
+    "149": {
+      "chapterId": "page-25",
+      "blockId": "s05-p03-b05",
+      "sourceStory": 5
+    },
+    "150": {
+      "chapterId": "page-26",
+      "blockId": "s05-p04-b01",
+      "sourceStory": 5
+    },
+    "151": {
+      "chapterId": "page-26",
+      "blockId": "s05-p04-b02",
+      "sourceStory": 5
+    },
+    "152": {
+      "chapterId": "page-26",
+      "blockId": "s05-p04-b03",
+      "sourceStory": 5
+    },
+    "153": {
+      "chapterId": "page-26",
+      "blockId": "s05-p04-b04",
+      "sourceStory": 5
+    },
+    "154": {
+      "chapterId": "page-26",
+      "blockId": "s05-p04-b05",
+      "sourceStory": 5
+    },
+    "155": {
+      "chapterId": "page-26",
+      "blockId": "s05-p04-b06",
+      "sourceStory": 5
+    },
+    "156": {
+      "chapterId": "page-26",
+      "blockId": "s05-p04-b07",
+      "sourceStory": 5
+    },
+    "157": {
+      "chapterId": "page-26",
+      "blockId": "s05-p04-b08",
+      "sourceStory": 5
+    },
+    "158": {
+      "chapterId": "page-26",
+      "blockId": "s05-p04-b09",
+      "sourceStory": 5
+    },
+    "159": {
+      "chapterId": "page-27",
+      "blockId": "s05-p05-b01",
+      "sourceStory": 5
+    },
+    "160": {
+      "chapterId": "page-27",
+      "blockId": "s05-p05-b02",
+      "sourceStory": 5
+    },
+    "161": {
+      "chapterId": "page-27",
+      "blockId": "s05-p05-b03",
+      "sourceStory": 5
+    },
+    "162": {
+      "chapterId": "page-27",
+      "blockId": "s05-p05-b04",
+      "sourceStory": 5
+    },
+    "163": {
+      "chapterId": "page-27",
+      "blockId": "s05-p05-b05",
+      "sourceStory": 5
+    },
+    "164": {
+      "chapterId": "page-27",
+      "blockId": "s05-p05-b06",
+      "sourceStory": 5
+    },
+    "165": {
+      "chapterId": "page-27",
+      "blockId": "s05-p05-b07",
+      "sourceStory": 5
+    },
+    "166": {
+      "chapterId": "page-28",
+      "blockId": "s06-p01-b01",
+      "sourceStory": 6
+    },
+    "167": {
+      "chapterId": "page-28",
+      "blockId": "s06-p01-b02",
+      "sourceStory": 6
+    },
+    "168": {
+      "chapterId": "page-28",
+      "blockId": "s06-p01-b03",
+      "sourceStory": 6
+    },
+    "169": {
+      "chapterId": "page-28",
+      "blockId": "s06-p01-b04",
+      "sourceStory": 6
+    },
+    "170": {
+      "chapterId": "page-28",
+      "blockId": "s06-p01-b05",
+      "sourceStory": 6
+    },
+    "171": {
+      "chapterId": "page-29",
+      "blockId": "s06-p02-b01",
+      "sourceStory": 6
+    },
+    "172": {
+      "chapterId": "page-29",
+      "blockId": "s06-p02-b02",
+      "sourceStory": 6
+    },
+    "173": {
+      "chapterId": "page-29",
+      "blockId": "s06-p02-b03",
+      "sourceStory": 6
+    },
+    "174": {
+      "chapterId": "page-29",
+      "blockId": "s06-p02-b04",
+      "sourceStory": 6
+    },
+    "175": {
+      "chapterId": "page-29",
+      "blockId": "s06-p02-b05",
+      "sourceStory": 6
+    },
+    "176": {
+      "chapterId": "page-30",
+      "blockId": "s06-p03-b01",
+      "sourceStory": 6
+    },
+    "177": {
+      "chapterId": "page-30",
+      "blockId": "s06-p03-b02",
+      "sourceStory": 6
+    },
+    "178": {
+      "chapterId": "page-30",
+      "blockId": "s06-p03-b03",
+      "sourceStory": 6
+    },
+    "179": {
+      "chapterId": "page-31",
+      "blockId": "s06-p04-b01",
+      "sourceStory": 6
+    },
+    "180": {
+      "chapterId": "page-31",
+      "blockId": "s06-p04-b02",
+      "sourceStory": 6
+    },
+    "181": {
+      "chapterId": "page-32",
+      "blockId": "s07-p01-b01",
+      "sourceStory": 7
+    },
+    "182": {
+      "chapterId": "page-33",
+      "blockId": "s07-p02-b01",
+      "sourceStory": 7
+    },
+    "183": {
+      "chapterId": "page-33",
+      "blockId": "s07-p02-b02",
+      "sourceStory": 7
+    },
+    "184": {
+      "chapterId": "page-33",
+      "blockId": "s07-p02-b03",
+      "sourceStory": 7
+    },
+    "185": {
+      "chapterId": "page-33",
+      "blockId": "s07-p02-b04",
+      "sourceStory": 7
+    },
+    "186": {
+      "chapterId": "page-34",
+      "blockId": "s07-p03-b01",
+      "sourceStory": 7
+    },
+    "187": {
+      "chapterId": "page-34",
+      "blockId": "s07-p03-b02",
+      "sourceStory": 7
+    },
+    "188": {
+      "chapterId": "page-34",
+      "blockId": "s07-p03-b03",
+      "sourceStory": 7
+    },
+    "189": {
+      "chapterId": "page-34",
+      "blockId": "s07-p03-b04",
+      "sourceStory": 7
+    },
+    "190": {
+      "chapterId": "page-35",
+      "blockId": "s07-p04-b01",
+      "sourceStory": 7
+    },
+    "191": {
+      "chapterId": "page-35",
+      "blockId": "s07-p04-b02",
+      "sourceStory": 7
+    },
+    "192": {
+      "chapterId": "page-35",
+      "blockId": "s07-p04-b03",
+      "sourceStory": 7
+    },
+    "193": {
+      "chapterId": "page-35",
+      "blockId": "s07-p04-b04",
+      "sourceStory": 7
+    },
+    "194": {
+      "chapterId": "page-35",
+      "blockId": "s07-p04-b05",
+      "sourceStory": 7
+    },
+    "195": {
+      "chapterId": "page-35",
+      "blockId": "s07-p04-b06",
+      "sourceStory": 7
+    },
+    "196": {
+      "chapterId": "page-35",
+      "blockId": "s07-p04-b07",
+      "sourceStory": 7
+    },
+    "197": {
+      "chapterId": "page-36",
+      "blockId": "s07-p05-b01",
+      "sourceStory": 7
+    },
+    "198": {
+      "chapterId": "page-36",
+      "blockId": "s07-p05-b02",
+      "sourceStory": 7
+    },
+    "199": {
+      "chapterId": "page-36",
+      "blockId": "s07-p05-b03",
+      "sourceStory": 7
+    },
+    "200": {
+      "chapterId": "page-36",
+      "blockId": "s07-p05-b04",
+      "sourceStory": 7
+    },
+    "201": {
+      "chapterId": "page-36",
+      "blockId": "s07-p05-b05",
+      "sourceStory": 7
+    }
+  }
+}

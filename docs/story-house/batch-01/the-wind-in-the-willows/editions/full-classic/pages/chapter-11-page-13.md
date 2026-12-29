@@ -1,0 +1,8 @@
+<!-- block:c11-p106 -->
+The Toad was simply wild with jealousy, more especially as he couldn’t make out for the life of him what the Mole had done that was so particularly clever; but, fortunately for him, before he could show temper or expose himself to the Badger’s sarcasm, the bell rang for luncheon.
+
+<!-- block:c11-p107 -->
+It was a simple but sustaining meal—bacon and broad beans, and a macaroni pudding; and when they had quite done, the Badger settled himself into an arm-chair, and said, “Well, we’ve got our work cut out for us to-night, and it will probably be pretty late before we’re quite through with it; so I’m just going to take forty winks, while I can.” And he drew a handkerchief over his face and was soon snoring.
+
+<!-- block:c11-p108 -->
+The anxious and laborious Rat at once resumed his preparations, and started running between his four little heaps, muttering, “Here’s-a-belt-for-the-Rat, here’s-a-belt-for-the-Mole, here’s-a-belt-for-the-Toad, here’s-a-belt-for-the-Badger!” and so on, with every fresh accoutrement he produced, to which there seemed really no end; so the Mole drew his arm through Toad’s, led him out into the open air, shoved him into a wicker chair, and made him tell him all his adventures from beginning to end, which Toad was only too willing to do. The Mole was a good listener, and Toad, with no one to check his statements or to criticise in an unfriendly spirit, rather let himself go. Indeed, much that he related belonged more properly to the category of what-might-have-happened-had-I-only-thought-of-it-in-time-instead-of ten-minutes-afterwards. Those are always the best and the raciest adventures; and why should they not be truly ours, as much as the somewhat inadequate things that really come off?

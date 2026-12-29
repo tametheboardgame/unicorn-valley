@@ -1,0 +1,25 @@
+{
+  "titleId": "goldilocks-and-the-three-bears",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": false,
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on named historical source",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Based on Katharine Pyle's 1918 Mother's Nursery Tales, complete tale verified on pp207–213. Pyle died 1938; UK and US named-source rights cleared. New original retelling, modern only per editorial decision. Goldilocks uses the door, apologises and offers repair; Pyle's original window escape is changed. No original artwork or typography imported."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Planned new original Story House generated artwork",
+      "notes": "Not generated or accepted yet; do not materialise or publish before actual asset ledger and independent visual review."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Based on Katharine Pyle's 1918 Mother's Nursery Tales, complete tale verified on pp207–213. Pyle died 1938; UK and US named-source rights cleared. New original retelling, modern only per editorial decision. Goldilocks uses the door, apologises and offers repair; Pyle's original window escape is changed. No original artwork or typography imported."
+  }
+}

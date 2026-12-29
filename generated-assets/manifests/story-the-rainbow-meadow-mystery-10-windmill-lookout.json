@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1kfjxWRgG5Obs6jQTnh5vXUtHPiGlQFgl"
+  },
+  "expectedSourceName": "sh2-b01-the-rainbow-meadow-mystery-10-windmill-lookout-v1.png",
+  "destination": "public/stories/the-rainbow-meadow-mystery/illustrations/generated/the-rainbow-meadow-mystery-10-windmill-lookout.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

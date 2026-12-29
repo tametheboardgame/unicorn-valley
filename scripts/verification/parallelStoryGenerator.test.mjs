@@ -56,3 +56,49 @@ test('real Story House catalogue generator preserves both branches in either int
   );
   assert.equal(new Set(catalogue.stories.map((story) => story.id)).size, 3);
 });
+
+test('explicit picture-book illustration sets require one valid picture on every page', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'unicorn-picture-sets-'));
+  try {
+    addStory(root, 'picture-book', 'Picture Book');
+    const dir = path.join(root, 'public', 'stories', 'picture-book');
+    const manifestPath = path.join(dir, 'book.json');
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    manifest.readingMode = 'paged-picture-book';
+    writeFileSync(path.join(dir, 'chapters', 'two.md'), '<!-- block:next -->\nSecond page.\n');
+    manifest.chapters.push({ id: 'two', title: 'Next', path: 'chapters/two.md' });
+    mkdirSync(path.join(dir, 'illustrations'));
+    writeFileSync(path.join(dir, 'illustrations', 'fixture.webp'), 'fixture asset');
+    const illustration = (blockId) => ({
+      id: 'image',
+      blockId,
+      path: 'illustrations/fixture.webp',
+      alt: 'A fixture illustration.',
+      placement: 'full-width',
+      width: 40,
+      height: 40,
+    });
+    manifest.illustrationSets = [
+      {
+        id: 'modern',
+        label: 'Modern',
+        chapters: [
+          { chapterId: 'one', illustrations: [illustration('opening')] },
+          { chapterId: 'two', illustrations: [illustration('next')] },
+        ],
+      },
+    ];
+    manifest.defaultIllustrationSetId = 'modern';
+    const saveAndGenerate = () => {
+      writeFileSync(manifestPath, JSON.stringify(manifest));
+      return execFileSync(process.execPath, [generator], { cwd: root, stdio: 'pipe' });
+    };
+    assert.doesNotThrow(saveAndGenerate);
+    manifest.illustrationSets[0].chapters[1].illustrations[0].blockId = 'wrong-block';
+    assert.throws(saveAndGenerate, /unknown block id "wrong-block"/);
+    manifest.illustrationSets[0].chapters.pop();
+    assert.throws(saveAndGenerate, /picture-book set must cover every page/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

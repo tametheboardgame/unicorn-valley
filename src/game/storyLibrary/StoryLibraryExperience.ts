@@ -1,4 +1,4 @@
-import type { StoryCatalogueEntry } from './StoryLibraryTypes';
+import type { StoryCatalogueEntry, StoryReadingMode } from './StoryLibraryTypes';
 
 export type StoryLibraryShelfId =
   | 'all'
@@ -127,4 +127,13 @@ export function calculateStoryLibraryStats(
     catalogueCompletionPercent:
       stories.length === 0 ? 0 : Math.round((completed / stories.length) * 100),
   };
+}
+
+/**
+ * Historic prose is divided into reader-sized pages. The synthetic page labels
+ * identify source segments, not authored chapter headings. The page counter
+ * already supplies navigation context, so a continuation needs no paper header.
+ */
+export function isArtificialContinuationHeading(mode: StoryReadingMode, title: string): boolean {
+  return mode === 'paged-prose' && /(?:\(continued\)|\bcontinued\s*\(\d+\))$/i.test(title.trim());
 }

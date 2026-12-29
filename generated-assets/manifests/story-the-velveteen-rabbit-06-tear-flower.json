@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "13LANLNqlPyzaTReHqx3nD5U0iJO6ovRo"
+  },
+  "expectedSourceName": "sh2-b01-the-velveteen-rabbit-06-tear-flower-v02.png",
+  "destination": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-06-tear-flower.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

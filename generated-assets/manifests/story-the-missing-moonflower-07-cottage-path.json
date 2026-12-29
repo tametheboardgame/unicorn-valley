@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1OJ1xeuna72vVqqvQKRNzjsNd5Iieu1ZZ"
+  },
+  "expectedSourceName": "sh2-b01-moonflower-07-cottage-path-v01.png",
+  "destination": "public/stories/the-missing-moonflower/illustrations/generated/the-missing-moonflower-07-cottage-path.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

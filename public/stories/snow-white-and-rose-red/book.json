@@ -124,43 +124,13 @@
           },
           "chapters": [
             {
-              "chapterId": "the-winter-visitor",
-              "illustrations": [
-                {
-                  "id": "ubbelohde-bear-at-cottage",
-                  "blockId": "a-knock-at-the-door",
-                  "path": "illustrations/bear-at-cottage.webp",
-                  "alt": "Otto Ubbelohde's illustration of the sisters meeting the bear.",
-                  "placement": "full-width",
-                  "width": 640,
-                  "height": 345,
-                  "caption": "Illustration by Otto Ubbelohde, 1909."
-                }
-              ]
-            },
-            {
-              "chapterId": "the-dwarf-in-trouble",
-              "illustrations": [
-                {
-                  "id": "ubbelohde-dwarf",
-                  "blockId": "the-caught-beard",
-                  "path": "illustrations/dwarf.webp",
-                  "alt": "Otto Ubbelohde's illustration of Snow-White and Rose-Red finding the dwarf in trouble.",
-                  "placement": "full-width",
-                  "width": 518,
-                  "height": 400,
-                  "caption": "Illustration by Otto Ubbelohde, 1909."
-                }
-              ]
-            },
-            {
               "chapterId": "the-forest-secret",
               "illustrations": [
                 {
                   "id": "ubbelohde-forest",
-                  "blockId": "again-and-again",
+                  "blockId": "the-eagle",
                   "path": "illustrations/forest.webp",
-                  "alt": "Otto Ubbelohde's illustration from Snow-White and Rose-Red.",
+                  "alt": "Two girls watch an eagle flying over the rocky heath.",
                   "placement": "inline",
                   "width": 325,
                   "height": 400,
@@ -173,11 +143,41 @@
               "illustrations": [
                 {
                   "id": "ubbelohde-ending",
-                  "blockId": "the-spell-breaks",
+                  "blockId": "back-to-the-cottage",
                   "path": "illustrations/ending.webp",
-                  "alt": "Otto Ubbelohde's illustration for the ending of Snow-White and Rose-Red.",
+                  "alt": "The sisters’ mother looks out of the cottage window between two rose trees.",
                   "placement": "full-width",
                   "width": 418,
+                  "height": 400,
+                  "caption": "Illustration by Otto Ubbelohde, 1909."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-two-rose-trees",
+              "illustrations": [
+                {
+                  "id": "ubbelohde-bear-at-cottage",
+                  "blockId": "the-lonely-cottage",
+                  "path": "illustrations/bear-at-cottage.webp",
+                  "alt": "The cottage façade with two rose trees beside the entrance.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 345,
+                  "caption": "Illustration by Otto Ubbelohde, 1909."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-winter-visitor",
+              "illustrations": [
+                {
+                  "id": "ubbelohde-dwarf",
+                  "blockId": "a-new-friend",
+                  "path": "illustrations/dwarf.webp",
+                  "alt": "The two sisters ride on the friendly bear’s back.",
+                  "placement": "full-width",
+                  "width": 518,
                   "height": 400,
                   "caption": "Illustration by Otto Ubbelohde, 1909."
                 }
@@ -344,62 +344,62 @@
           },
           "chapters": [
             {
-              "chapterId": "page-03",
-              "illustrations": [
-                {
-                  "id": "full-ubbelohde-bear-at-cottage",
-                  "path": "illustrations/bear-at-cottage.webp",
-                  "alt": "Otto Ubbelohde's illustration of the sisters meeting the bear.",
-                  "placement": "full-width",
-                  "width": 640,
-                  "height": 345,
-                  "caption": "Illustration by Otto Ubbelohde, 1909.",
-                  "blockId": "p03-b01"
-                }
-              ]
-            },
-            {
-              "chapterId": "page-06",
-              "illustrations": [
-                {
-                  "id": "full-ubbelohde-dwarf",
-                  "path": "illustrations/dwarf.webp",
-                  "alt": "Otto Ubbelohde's illustration of Snow-White and Rose-Red finding the dwarf in trouble.",
-                  "placement": "full-width",
-                  "width": 518,
-                  "height": 400,
-                  "caption": "Illustration by Otto Ubbelohde, 1909.",
-                  "blockId": "p06-b01"
-                }
-              ]
-            },
-            {
-              "chapterId": "page-08",
-              "illustrations": [
-                {
-                  "id": "full-ubbelohde-forest",
-                  "path": "illustrations/forest.webp",
-                  "alt": "Otto Ubbelohde's illustration from Snow-White and Rose-Red.",
-                  "placement": "inline",
-                  "width": 325,
-                  "height": 400,
-                  "caption": "Illustration by Otto Ubbelohde, 1909.",
-                  "blockId": "p08-b02"
-                }
-              ]
-            },
-            {
               "chapterId": "page-09",
               "illustrations": [
                 {
                   "id": "full-ubbelohde-ending",
                   "path": "illustrations/ending.webp",
-                  "alt": "Otto Ubbelohde's illustration for the ending of Snow-White and Rose-Red.",
+                  "alt": "The sisters’ mother looks out of the cottage window between two rose trees.",
                   "placement": "full-width",
                   "width": 418,
                   "height": 400,
                   "caption": "Illustration by Otto Ubbelohde, 1909.",
-                  "blockId": "p09-b01"
+                  "blockId": "p09-b02"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "full-ubbelohde-bear-at-cottage",
+                  "path": "illustrations/bear-at-cottage.webp",
+                  "alt": "The cottage façade with two rose trees beside the entrance.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 345,
+                  "caption": "Illustration by Otto Ubbelohde, 1909.",
+                  "blockId": "p01-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "full-ubbelohde-dwarf",
+                  "path": "illustrations/dwarf.webp",
+                  "alt": "The two sisters ride on the friendly bear’s back.",
+                  "placement": "full-width",
+                  "width": 518,
+                  "height": 400,
+                  "caption": "Illustration by Otto Ubbelohde, 1909.",
+                  "blockId": "p04-b02"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "full-ubbelohde-forest",
+                  "path": "illustrations/forest.webp",
+                  "alt": "Two girls watch an eagle flying over the rocky heath.",
+                  "placement": "inline",
+                  "width": 325,
+                  "height": 400,
+                  "caption": "Illustration by Otto Ubbelohde, 1909.",
+                  "blockId": "p07-b02"
                 }
               ]
             }

@@ -1,0 +1,291 @@
+{
+  "title": "The Tale of Benjamin Bunny",
+  "editionId": "full-classic",
+  "readingMode": "paged-prose",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Tale of Benjamin Bunny",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "The Tale of Benjamin Bunny (continued)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "The Tale of Benjamin Bunny (continued)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "The Tale of Benjamin Bunny (continued)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "The Tale of Benjamin Bunny (continued)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "The Tale of Benjamin Bunny (continued)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "The Tale of Benjamin Bunny (continued)",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "The Tale of Benjamin Bunny (continued)",
+      "path": "editions/full-classic/pages/page-08.md"
+    },
+    {
+      "id": "page-09",
+      "title": "The Tale of Benjamin Bunny (continued)",
+      "path": "editions/full-classic/pages/page-09.md"
+    },
+    {
+      "id": "page-10",
+      "title": "The Tale of Benjamin Bunny (continued)",
+      "path": "editions/full-classic/pages/page-10.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "14": {
+      "page": "page-01",
+      "blockId": "p01-b01"
+    },
+    "15": {
+      "page": "page-01",
+      "blockId": "p01-b02"
+    },
+    "16": {
+      "page": "page-01",
+      "blockId": "p01-b03"
+    },
+    "18": {
+      "page": "page-01",
+      "blockId": "p01-b04"
+    },
+    "20": {
+      "page": "page-01",
+      "blockId": "p01-b05"
+    },
+    "21": {
+      "page": "page-01",
+      "blockId": "p01-b06"
+    },
+    "23": {
+      "page": "page-02",
+      "blockId": "p02-b01"
+    },
+    "24": {
+      "page": "page-02",
+      "blockId": "p02-b02"
+    },
+    "26": {
+      "page": "page-02",
+      "blockId": "p02-b03"
+    },
+    "28": {
+      "page": "page-02",
+      "blockId": "p02-b04"
+    },
+    "29": {
+      "page": "page-02",
+      "blockId": "p02-b05"
+    },
+    "30": {
+      "page": "page-02",
+      "blockId": "p02-b06"
+    },
+    "32": {
+      "page": "page-03",
+      "blockId": "p03-b01"
+    },
+    "33": {
+      "page": "page-03",
+      "blockId": "p03-b02"
+    },
+    "34": {
+      "page": "page-03",
+      "blockId": "p03-b03"
+    },
+    "36": {
+      "page": "page-03",
+      "blockId": "p03-b04"
+    },
+    "38": {
+      "page": "page-04",
+      "blockId": "p04-b01"
+    },
+    "39": {
+      "page": "page-04",
+      "blockId": "p04-b02"
+    },
+    "40": {
+      "page": "page-04",
+      "blockId": "p04-b03"
+    },
+    "42": {
+      "page": "page-04",
+      "blockId": "p04-b04"
+    },
+    "44": {
+      "page": "page-04",
+      "blockId": "p04-b05"
+    },
+    "45": {
+      "page": "page-04",
+      "blockId": "p04-b06"
+    },
+    "46": {
+      "page": "page-04",
+      "blockId": "p04-b07"
+    },
+    "48": {
+      "page": "page-05",
+      "blockId": "p05-b01"
+    },
+    "49": {
+      "page": "page-05",
+      "blockId": "p05-b02"
+    },
+    "51": {
+      "page": "page-05",
+      "blockId": "p05-b03"
+    },
+    "52": {
+      "page": "page-05",
+      "blockId": "p05-b04"
+    },
+    "53": {
+      "page": "page-05",
+      "blockId": "p05-b05"
+    },
+    "55": {
+      "page": "page-05",
+      "blockId": "p05-b06"
+    },
+    "57": {
+      "page": "page-05",
+      "blockId": "p05-b07"
+    },
+    "58": {
+      "page": "page-05",
+      "blockId": "p05-b08"
+    },
+    "60": {
+      "page": "page-05",
+      "blockId": "p05-b09"
+    },
+    "62": {
+      "page": "page-06",
+      "blockId": "p06-b01"
+    },
+    "63": {
+      "page": "page-06",
+      "blockId": "p06-b02"
+    },
+    "65": {
+      "page": "page-06",
+      "blockId": "p06-b03"
+    },
+    "66": {
+      "page": "page-06",
+      "blockId": "p06-b04"
+    },
+    "68": {
+      "page": "page-06",
+      "blockId": "p06-b05"
+    },
+    "69": {
+      "page": "page-06",
+      "blockId": "p06-b06"
+    },
+    "70": {
+      "page": "page-06",
+      "blockId": "p06-b07"
+    },
+    "72": {
+      "page": "page-07",
+      "blockId": "p07-b01"
+    },
+    "73": {
+      "page": "page-07",
+      "blockId": "p07-b02"
+    },
+    "74": {
+      "page": "page-07",
+      "blockId": "p07-b03"
+    },
+    "76": {
+      "page": "page-08",
+      "blockId": "p08-b01"
+    },
+    "77": {
+      "page": "page-08",
+      "blockId": "p08-b02"
+    },
+    "78": {
+      "page": "page-08",
+      "blockId": "p08-b03"
+    },
+    "79": {
+      "page": "page-08",
+      "blockId": "p08-b04"
+    },
+    "81": {
+      "page": "page-08",
+      "blockId": "p08-b05"
+    },
+    "82": {
+      "page": "page-08",
+      "blockId": "p08-b06"
+    },
+    "83": {
+      "page": "page-08",
+      "blockId": "p08-b07"
+    },
+    "85": {
+      "page": "page-09",
+      "blockId": "p09-b01"
+    },
+    "86": {
+      "page": "page-09",
+      "blockId": "p09-b02"
+    },
+    "87": {
+      "page": "page-09",
+      "blockId": "p09-b03"
+    },
+    "89": {
+      "page": "page-09",
+      "blockId": "p09-b04"
+    },
+    "91": {
+      "page": "page-10",
+      "blockId": "p10-b01"
+    },
+    "92": {
+      "page": "page-10",
+      "blockId": "p10-b02"
+    },
+    "93": {
+      "page": "page-10",
+      "blockId": "p10-b03"
+    },
+    "95": {
+      "page": "page-10",
+      "blockId": "p10-b04"
+    }
+  },
+  "narrativeSha256": "e37eb880ca5c0f874227dca569374e199f0a4de9e456527fc7703337ca0ce893",
+  "sourceParagraphs": 57,
+  "words": 1118,
+  "verification": "All 57 source paragraphs in exact order, content parity after removing only Markdown markers, separator and emphasis. Story-only exact PG transcription, not claim exact 1904 US first printing typographical collation. Classic rescue scene art differs from modern softened narrative, omit rescue image from classic."
+}

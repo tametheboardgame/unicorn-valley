@@ -1,0 +1,5 @@
+<!-- block:p08-b01 -->
+And thus the emperor went in the procession, under the splendid canopy. And all the people in the streets and in the windows said, "Dear me! what matchless new clothes the emperor has! What a splendid train he has to his cloak! How beautifully they fit him!" Nobody would admit that he saw nothing, because in that case he had not been fit for his office, or he must be very stupid. No other clothes of the emperor had been such a success.
+
+<!-- block:p08-b02 -->
+"But he hasn't got anything on!" cried a little child. "Dear me! just listen to what the little innocent says," said the father; and the people whispered to each other what the child had said. "He hasn't got anything on!" shouted all the people at last. This made the emperor's flesh creep, because he thought they were right; but he thought, "I must keep it up through the procession, anyhow." And he walked on still more majestically, and the chamberlains walked behind and carried the train, which did not exist at all.

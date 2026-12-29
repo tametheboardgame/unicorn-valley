@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1X3N7U5LkcOx_v81jzJNBQvaHxyOkwZWe"
+  },
+  "expectedSourceName": "sh2-b01-wind-willows-02-river-boat-v01.png",
+  "destination": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-02-river-boat.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

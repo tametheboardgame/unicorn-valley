@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-rainbow-meadow-mystery",
+  "title": "The Rainbow Meadow Mystery",
+  "author": "Quill",
+  "modernByline": "Quill",
+  "description": "A young unicorn hears three puzzling notes in Rainbow Meadow. With Quill and Breeze, Rowan follows the wind, watches the pond and discovers that the loveliest mysteries sometimes have ordinary answers.",
+  "catalogueBlurb": "Rowan follows three mysterious notes across Rainbow Meadow with his friends.",
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Mystery", "Fantasy", "Adventure"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Longer Read"
+  },
+  "series": { "id": "quills-valley-tales", "title": "Quill's Valley Tales", "order": 3 },
+  "tags": [
+    "valley-tale",
+    "rainbow-meadow",
+    "mystery",
+    "friendship",
+    "nature",
+    "wind",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      { "id": "the-odd-meadow-sound", "title": "The Odd Meadow Sound", "path": "chapters/01.md" },
+      { "id": "clues-by-the-pond", "title": "Clues by the Pond", "path": "chapters/02.md" },
+      { "id": "breeze-and-the-bell", "title": "Breeze and the Bell", "path": "chapters/03.md" },
+      { "id": "a-view-from-the-hill", "title": "A View from the Hill", "path": "chapters/04.md" },
+      { "id": "the-meadow-celebrates", "title": "The Meadow Celebrates", "path": "chapters/05.md" }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-windmill-distance",
+      "chapterId": "the-odd-meadow-sound",
+      "blockId": "windmill-distance",
+      "alt": "Rowan stops beside Quill as a distant windmill turns and the pond flashes in the afternoon sun."
+    },
+    {
+      "scene": "02-a-sound-and-a-flash",
+      "chapterId": "the-odd-meadow-sound",
+      "blockId": "a-sound-and-a-flash",
+      "alt": "Rowan listens intently while Quill looks towards the windmill and a bright patch on the pond.",
+      "preferredCover": true
+    },
+    {
+      "scene": "03-the-first-question",
+      "chapterId": "the-odd-meadow-sound",
+      "blockId": "the-first-question",
+      "alt": "Quill closes their little picnic bag while Rowan sets off along the flower-lined path to the pond."
+    },
+    {
+      "scene": "04-rainbow-reflection",
+      "chapterId": "clues-by-the-pond",
+      "blockId": "rainbow-reflection",
+      "alt": "Rowan and Quill look from the dry pond bank at an upside-down windmill and a small rainbow reflected in the water."
+    },
+    {
+      "scene": "05-listen-to-the-bank",
+      "chapterId": "clues-by-the-pond",
+      "blockId": "listen-to-the-bank",
+      "alt": "Two frogs sit on lily pads as ripples cross the pond and reeds lean towards the windmill."
+    },
+    {
+      "scene": "06-two-different-clues",
+      "chapterId": "clues-by-the-pond",
+      "blockId": "two-different-clues",
+      "alt": "Rowan points towards the windmill while Quill listens and a frog hops into the pond."
+    },
+    {
+      "scene": "07-breeze-answers",
+      "chapterId": "breeze-and-the-bell",
+      "blockId": "breeze-answers",
+      "alt": "Breeze, wearing a scarf, meets Rowan and Quill beside the small ribbon fence near the windmill."
+    },
+    {
+      "scene": "08-three-soft-notes",
+      "chapterId": "breeze-and-the-bell",
+      "blockId": "three-soft-notes",
+      "alt": "The friends watch a tiny hanging bell swing as the wind stirs nearby ribbons."
+    },
+    {
+      "scene": "09-the-clue-that-remained",
+      "chapterId": "breeze-and-the-bell",
+      "blockId": "the-clue-that-remained",
+      "alt": "Quill, Rowan and Breeze walk away from the windmill along a path towards Picnic Hill."
+    },
+    {
+      "scene": "10-windmill-lookout",
+      "chapterId": "a-view-from-the-hill",
+      "blockId": "windmill-lookout",
+      "alt": "From Picnic Hill the three friends look across the meadow towards the pond, old windmill and curling paths."
+    },
+    {
+      "scene": "11-what-the-meadow-was-saying",
+      "chapterId": "a-view-from-the-hill",
+      "blockId": "what-the-meadow-was-saying",
+      "alt": "Rowan smiles as sunlight returns to the rippling pond and Quill and Breeze watch with him."
+    },
+    {
+      "scene": "12-meadow-picnic",
+      "chapterId": "the-meadow-celebrates",
+      "blockId": "meadow-picnic",
+      "alt": "Rowan, Breeze and Quill share three buns on a little picnic cloth at the top of the hill."
+    },
+    {
+      "scene": "13-one-last-note",
+      "chapterId": "the-meadow-celebrates",
+      "blockId": "one-last-note",
+      "alt": "The three friends laugh together at the tin cup beside their picnic bag as evening light warms the meadow."
+    }
+  ],
+  "note": "Original single Story House edition. Draft manuscript and illustration placement metadata only; no Classic edition, no generated or approved art, no live book manifest and no runtime, save, quest, catalogue or stream changes."
+}

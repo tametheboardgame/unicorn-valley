@@ -1,0 +1,45 @@
+{
+  "titleId": "the-wind-in-the-willows",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Kenneth Grahame",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on Kenneth Grahame’s public-domain 1908 work",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/289",
+      "notes": "Original wording and child-friendly adaptations. Author died 1932; original publication 1908. UK and US terms established in source register."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Planned new artwork for Everhorn Story House, no historic art used",
+      "notes": "Draft only; requires generation and independent scene-level review before integration. Do not imitate any specific film or historic illustrated edition."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1908,
+    "curatorNotes": "Short accessible complete-arc retelling in twelve chapters. Safety conscious, no glamorisation of dangerous driving or violent confrontation; all twelve narrative themes retained, including the guardian and the Sea Rat."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Kenneth Grahame, The Wind in the Willows, Project Gutenberg #289 complete narrative",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/289",
+      "notes": "The 12-chapter Gutenberg transcription was compared with the validated 1908 Charles Scribner’s Sons American edition on Wikisource (no claim of exact first-print collation); full sequence preserved, no publisher material or later art."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Matching newly commissioned Story House illustrations planned for reuse",
+      "notes": "Only scenes compatible with the original are mapped. Art not yet generated; no Paul Bransom, E. H. Shepard, publisher or adaptation illustrations."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete-text arrangement of the attributed Gutenberg transcription"
+    },
+    "originalPublicationYear": 1908,
+    "curatorNotes": "Entire 899 narrative paragraphs, all twelve original chapters and three printed scene dividers; 130 pages. Historical diction, culture, tobacco, physical violence and penalties are unaltered; modern is child-friendly default."
+  }
+}

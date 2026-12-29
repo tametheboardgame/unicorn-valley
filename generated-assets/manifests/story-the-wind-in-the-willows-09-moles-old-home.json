@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1HqpLL0kJ-yasRpma1Sd4QZ_rRpWM2A6H"
+  },
+  "expectedSourceName": "sh2-b01-wind-willows-09-moles-old-home-v01.png",
+  "destination": "public/stories/the-wind-in-the-willows/illustrations/generated/the-wind-in-the-willows-09-moles-old-home.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

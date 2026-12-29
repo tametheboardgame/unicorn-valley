@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "story-house",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
-  "updatedOn": "2026-12-28",
-  "note": "Owner-approved WP07C #452 merged and deployed f83633c5; candidate full qualification and both production hosts passed. Main CI shard 3 repeats unrelated Firefly timing failures, bounded follow-up tracked in engineering checkpoint; SH2 B01 separately authorised for grouped draft review only."
+  "status": "in_progress",
+  "workPackage": "R6.5-WP19SH2",
+  "workPackagePath": "docs/work-packages/R6.5-WP19SH2-STORY-HOUSE-LIBRARY-EXPANSION.md",
+  "branch": "agent/story-house-b01-preview",
+  "prNumber": 456,
+  "baseMainSha": "3a9b0b4856967425700a1863b2f47a87b1d3cc7e",
+  "updatedOn": "2026-12-29",
+  "note": "David explicitly approved #456 revised ten-title preview at 12:46 GMT 29 Dec. Exact content head 0f87dcd passed full CI, WIF and both immutable previews; protected final ready-for-review release qualification and production smoke remain. No production publication claimed."
 }

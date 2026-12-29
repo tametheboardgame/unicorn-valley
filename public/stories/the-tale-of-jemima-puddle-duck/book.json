@@ -90,12 +90,12 @@
               "illustrations": [
                 {
                   "id": "potter-jemima",
-                  "blockId": "a-quiet-nest",
-                  "path": "illustrations/jemima.webp",
-                  "alt": "Beatrix Potter's original illustration of Jemima Puddle-Duck.",
+                  "blockId": "a-farmyard-problem",
+                  "path": "illustrations/full-classic/original-01.webp",
+                  "alt": "Jemima and other ducks beside the farmyard door.",
                   "placement": "full-width",
-                  "width": 1012,
-                  "height": 1200,
+                  "width": 347,
+                  "height": 400,
                   "caption": "Illustration by Beatrix Potter, 1908."
                 }
               ]
@@ -106,11 +106,11 @@
                 {
                   "id": "potter-fox",
                   "blockId": "the-sandy-whiskered-gentleman",
-                  "path": "illustrations/gentleman.webp",
-                  "alt": "An original Beatrix Potter illustration from The Tale of Jemima Puddle-Duck.",
+                  "path": "illustrations/full-classic/original-08.webp",
+                  "alt": "Jemima meets the fox reading his newspaper in the wood.",
                   "placement": "full-width",
-                  "width": 347,
-                  "height": 400,
+                  "width": 400,
+                  "height": 373,
                   "caption": "Illustration by Beatrix Potter, 1908."
                 }
               ]
@@ -121,11 +121,11 @@
                 {
                   "id": "potter-woodland",
                   "blockId": "nine-eggs",
-                  "path": "illustrations/woodland.webp",
-                  "alt": "An original Beatrix Potter illustration from Jemima's woodland nesting adventure.",
+                  "path": "illustrations/full-classic/original-12.webp",
+                  "alt": "Jemima sits on her nest in the feather shed.",
                   "placement": "full-width",
-                  "width": 904,
-                  "height": 844,
+                  "width": 311,
+                  "height": 400,
                   "caption": "Illustration by Beatrix Potter, 1908."
                 }
               ]
@@ -136,11 +136,11 @@
                 {
                   "id": "potter-rescue",
                   "blockId": "back-to-safety",
-                  "path": "illustrations/rescue.webp",
-                  "alt": "An original Beatrix Potter illustration from the end of The Tale of Jemima Puddle-Duck.",
+                  "path": "illustrations/full-classic/original-23.webp",
+                  "alt": "Kep opens the door and lets Jemima out of the shed.",
                   "placement": "full-width",
-                  "width": 400,
-                  "height": 380,
+                  "width": 329,
+                  "height": 400,
                   "caption": "Illustration by Beatrix Potter, 1908."
                 }
               ]
@@ -632,9 +632,9 @@
             },
             {
               "id": "full-potter-original-25",
-              "blockId": "p10-b06",
+              "blockId": "p10-b07",
               "path": "illustrations/full-classic/original-25.webp",
-              "alt": "Original Beatrix Potter illustration from The Tale of Jemima Puddle-Duck.",
+              "alt": "Jemima walks across the farm with her four ducklings.",
               "placement": "full-width",
               "width": 309,
               "height": 400,

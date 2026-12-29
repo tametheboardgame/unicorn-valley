@@ -1,0 +1,113 @@
+{
+  "title": "The Emperor's New Clothes",
+  "editionId": "full-classic",
+  "readingMode": "paged-prose",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Emperor's New Clothes",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Continued (6)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "Continued (7)",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "Continued (8)",
+      "path": "editions/full-classic/pages/page-08.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "1": {
+      "chapterId": "page-01",
+      "blockId": "p01-b01"
+    },
+    "2": {
+      "chapterId": "page-01",
+      "blockId": "p01-b02"
+    },
+    "3": {
+      "chapterId": "page-02",
+      "blockId": "p02-b01"
+    },
+    "4": {
+      "chapterId": "page-02",
+      "blockId": "p02-b02"
+    },
+    "5": {
+      "chapterId": "page-03",
+      "blockId": "p03-b01"
+    },
+    "6": {
+      "chapterId": "page-04",
+      "blockId": "p04-b01"
+    },
+    "7": {
+      "chapterId": "page-04",
+      "blockId": "p04-b02"
+    },
+    "8": {
+      "chapterId": "page-05",
+      "blockId": "p05-b01"
+    },
+    "9": {
+      "chapterId": "page-05",
+      "blockId": "p05-b02"
+    },
+    "10": {
+      "chapterId": "page-06",
+      "blockId": "p06-b01"
+    },
+    "11": {
+      "chapterId": "page-06",
+      "blockId": "p06-b02"
+    },
+    "12": {
+      "chapterId": "page-07",
+      "blockId": "p07-b01"
+    },
+    "13": {
+      "chapterId": "page-07",
+      "blockId": "p07-b02"
+    },
+    "14": {
+      "chapterId": "page-07",
+      "blockId": "p07-b03"
+    },
+    "15": {
+      "chapterId": "page-08",
+      "blockId": "p08-b01"
+    },
+    "16": {
+      "chapterId": "page-08",
+      "blockId": "p08-b02"
+    }
+  }
+}

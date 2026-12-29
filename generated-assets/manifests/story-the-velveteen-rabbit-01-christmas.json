@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1bECuPRV4WodhpvDitgeQz07C_u0ZAem4"
+  },
+  "expectedSourceName": "sh2-b01-the-velveteen-rabbit-01-christmas-v01.png",
+  "destination": "public/stories/the-velveteen-rabbit/illustrations/generated/the-velveteen-rabbit-01-christmas.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
