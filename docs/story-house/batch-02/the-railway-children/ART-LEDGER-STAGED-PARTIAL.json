@@ -1,6 +1,6 @@
 {
   "titleId": "the-railway-children",
-  "state": "awaiting_wif",
+  "state": "wif_verified",
   "coverScene": "26-family-reunion",
   "sourceStaging": "Exact approved staged Drive metadata/readback preserved; independent visual review completed for entries marked pass. Other scenes still being generated, no WIF manifests yet.",
   "quota": null,
@@ -32,6 +32,16 @@
         "bytes": 526240,
         "sha256": "e5c1a15c00c193fb1de3276c15824b321f1f51afc60946d5fd512a6042175f05",
         "gitBlobSha": "6f3cc2c00c987f47ae3d84f076bba36bb8cd45ac"
+      },
+      "wif": {
+        "bytes": 526240,
+        "sha256": "e5c1a15c00c193fb1de3276c15824b321f1f51afc60946d5fd512a6042175f05",
+        "gitBlobSha": "6f3cc2c00c987f47ae3d84f076bba36bb8cd45ac",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -61,6 +71,16 @@
         "bytes": 484140,
         "sha256": "506304d62959f1d825ef31e360a83ef9982683b33667e250c7b833f75be3cab6",
         "gitBlobSha": "812b178db6dea3d515f0585443601824757edaa1"
+      },
+      "wif": {
+        "bytes": 484140,
+        "sha256": "506304d62959f1d825ef31e360a83ef9982683b33667e250c7b833f75be3cab6",
+        "gitBlobSha": "812b178db6dea3d515f0585443601824757edaa1",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -90,6 +110,16 @@
         "bytes": 644914,
         "sha256": "782efe972b08a4e29de38d1053a2d3638de074d58b0efa6a572192739b1f856b",
         "gitBlobSha": "d900001a62bb1f3de69bf443adddf09fa7b6ecd4"
+      },
+      "wif": {
+        "bytes": 644914,
+        "sha256": "782efe972b08a4e29de38d1053a2d3638de074d58b0efa6a572192739b1f856b",
+        "gitBlobSha": "d900001a62bb1f3de69bf443adddf09fa7b6ecd4",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -119,6 +149,16 @@
         "bytes": 488434,
         "sha256": "f01006f9483166a9cc422e0cef14783fddfbefa9cf6ea5110a00873acfcd6fe1",
         "gitBlobSha": "a052d722cafac4cd7ff1c0dc9f17e6044bc1afc8"
+      },
+      "wif": {
+        "bytes": 488434,
+        "sha256": "f01006f9483166a9cc422e0cef14783fddfbefa9cf6ea5110a00873acfcd6fe1",
+        "gitBlobSha": "a052d722cafac4cd7ff1c0dc9f17e6044bc1afc8",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -148,6 +188,16 @@
         "bytes": 599660,
         "sha256": "80274c595780c97ab12fd8adb1a03e1dac267e90839c8013caa13205ee7f7e43",
         "gitBlobSha": "9771464f2bf0772b40f163057785e3ab221acb70"
+      },
+      "wif": {
+        "bytes": 599660,
+        "sha256": "80274c595780c97ab12fd8adb1a03e1dac267e90839c8013caa13205ee7f7e43",
+        "gitBlobSha": "9771464f2bf0772b40f163057785e3ab221acb70",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -177,6 +227,16 @@
         "bytes": 596734,
         "sha256": "fb958bcf994d6208c53ff70790153d3bfe2767f322d640bfbe99c595ed6efae0",
         "gitBlobSha": "bef5e41a9f814b29e8ae4a3e4ec63bb2346fded4"
+      },
+      "wif": {
+        "bytes": 596734,
+        "sha256": "fb958bcf994d6208c53ff70790153d3bfe2767f322d640bfbe99c595ed6efae0",
+        "gitBlobSha": "bef5e41a9f814b29e8ae4a3e4ec63bb2346fded4",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -206,6 +266,16 @@
         "bytes": 517496,
         "sha256": "3429e7106df85f570015e652de75d705237f5aaa4dc0e209ebacb660209556b8",
         "gitBlobSha": "37953e5ed7f688d39be91b6dd614d9a284754a52"
+      },
+      "wif": {
+        "bytes": 517496,
+        "sha256": "3429e7106df85f570015e652de75d705237f5aaa4dc0e209ebacb660209556b8",
+        "gitBlobSha": "37953e5ed7f688d39be91b6dd614d9a284754a52",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -235,6 +305,16 @@
         "bytes": 498306,
         "sha256": "ac6dac5e2f87d04a9d3a7ba672d7720a0b46f2db2f8aa75b8d6d85aa175ca6c4",
         "gitBlobSha": "6d06e6f60bd301bb97d700cfdc13a8b88992401e"
+      },
+      "wif": {
+        "bytes": 498306,
+        "sha256": "ac6dac5e2f87d04a9d3a7ba672d7720a0b46f2db2f8aa75b8d6d85aa175ca6c4",
+        "gitBlobSha": "6d06e6f60bd301bb97d700cfdc13a8b88992401e",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -264,6 +344,16 @@
         "bytes": 542922,
         "sha256": "2c5b3df1726fa4aba802747dc58b67063613d2c18eea5724d504f50332b470ea",
         "gitBlobSha": "fbecd1eae12a0f41810c0ebb14c798dc85f416f9"
+      },
+      "wif": {
+        "bytes": 542922,
+        "sha256": "2c5b3df1726fa4aba802747dc58b67063613d2c18eea5724d504f50332b470ea",
+        "gitBlobSha": "fbecd1eae12a0f41810c0ebb14c798dc85f416f9",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -293,6 +383,16 @@
         "bytes": 483404,
         "sha256": "7c5e38c63d9c5641fd8320fcd104eb986e4fdc32d63ae0ad9bce7bdbbff7bf73",
         "gitBlobSha": "f2b0507618527dc9be5fa390636a7721ea9202ab"
+      },
+      "wif": {
+        "bytes": 483404,
+        "sha256": "7c5e38c63d9c5641fd8320fcd104eb986e4fdc32d63ae0ad9bce7bdbbff7bf73",
+        "gitBlobSha": "f2b0507618527dc9be5fa390636a7721ea9202ab",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -322,6 +422,16 @@
         "bytes": 490356,
         "sha256": "d7df2f4699aea0e4002125b64ecf81bc121cdff6f71a4ed442147bc1147bd8d0",
         "gitBlobSha": "d044d483a6e8018ac4f7662b13da071bad9cb94a"
+      },
+      "wif": {
+        "bytes": 490356,
+        "sha256": "d7df2f4699aea0e4002125b64ecf81bc121cdff6f71a4ed442147bc1147bd8d0",
+        "gitBlobSha": "d044d483a6e8018ac4f7662b13da071bad9cb94a",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "verified": true
       }
     },
     {
@@ -351,6 +461,16 @@
         "bytes": 623290,
         "sha256": "50f044588ec32fafb33ee7de6697728c6523795dc11f1f455125aaa31bc8874e",
         "gitBlobSha": "98930844921e14f42f07248b9aa1d970c3f365c1"
+      },
+      "wif": {
+        "bytes": 623290,
+        "sha256": "50f044588ec32fafb33ee7de6697728c6523795dc11f1f455125aaa31bc8874e",
+        "gitBlobSha": "98930844921e14f42f07248b9aa1d970c3f365c1",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -380,6 +500,16 @@
         "bytes": 502922,
         "sha256": "7231b6cc20fd509f326e1e7b4195c4f3791cb0960a81c70f72a40d13afb8dd17",
         "gitBlobSha": "d6de40c50286783153a63d64b5c52e1a5902e6f7"
+      },
+      "wif": {
+        "bytes": 502922,
+        "sha256": "7231b6cc20fd509f326e1e7b4195c4f3791cb0960a81c70f72a40d13afb8dd17",
+        "gitBlobSha": "d6de40c50286783153a63d64b5c52e1a5902e6f7",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -409,6 +539,16 @@
         "bytes": 507522,
         "sha256": "be2e4ecca50037668f6bf7be6217f883a6778057675774b72ab677bee4b51035",
         "gitBlobSha": "b2c8fc165bbb0706ad2e5906c91f35e1a32daf66"
+      },
+      "wif": {
+        "bytes": 507522,
+        "sha256": "be2e4ecca50037668f6bf7be6217f883a6778057675774b72ab677bee4b51035",
+        "gitBlobSha": "b2c8fc165bbb0706ad2e5906c91f35e1a32daf66",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -438,6 +578,16 @@
         "bytes": 666356,
         "sha256": "f144a30bec8f9e1ee6045e1a3aaca2932ad8cb844ea4ebee2978342fd991784b",
         "gitBlobSha": "793207b56c15a4472f5dc2e63df7310911d085b2"
+      },
+      "wif": {
+        "bytes": 666356,
+        "sha256": "f144a30bec8f9e1ee6045e1a3aaca2932ad8cb844ea4ebee2978342fd991784b",
+        "gitBlobSha": "793207b56c15a4472f5dc2e63df7310911d085b2",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -467,6 +617,16 @@
         "bytes": 589662,
         "sha256": "82b2dd6ff9852d6d50a7eabe31f9cc971546fdd863770fe36d4be793435f589e",
         "gitBlobSha": "cb11befc8c02afe427b715d206bb7f291862c0bb"
+      },
+      "wif": {
+        "bytes": 589662,
+        "sha256": "82b2dd6ff9852d6d50a7eabe31f9cc971546fdd863770fe36d4be793435f589e",
+        "gitBlobSha": "cb11befc8c02afe427b715d206bb7f291862c0bb",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -496,6 +656,16 @@
         "bytes": 566508,
         "sha256": "bf7d7b875f7c94c83bce755b8fbf02bd3f36fd7e0094009364f44ddad0bbc432",
         "gitBlobSha": "5a0211e28d719a1d14db89cb32b34ca2e2727185"
+      },
+      "wif": {
+        "bytes": 566508,
+        "sha256": "bf7d7b875f7c94c83bce755b8fbf02bd3f36fd7e0094009364f44ddad0bbc432",
+        "gitBlobSha": "5a0211e28d719a1d14db89cb32b34ca2e2727185",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -525,6 +695,16 @@
         "bytes": 574738,
         "sha256": "297e3a18f2aed02b4e4f76e54c54bb4e9787cd7c6845eb221d949a4e0acabc28",
         "gitBlobSha": "e95e4677a2c37bfef8dc4cabc6e3213c11631719"
+      },
+      "wif": {
+        "bytes": 574738,
+        "sha256": "297e3a18f2aed02b4e4f76e54c54bb4e9787cd7c6845eb221d949a4e0acabc28",
+        "gitBlobSha": "e95e4677a2c37bfef8dc4cabc6e3213c11631719",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -554,6 +734,16 @@
         "bytes": 498542,
         "sha256": "19d9766edfdede73d7de977f11a619ea53b3246f63fa40867dd4941465a6edbf",
         "gitBlobSha": "a84f20a073ec72ef7312cfd101e9585538c3def5"
+      },
+      "wif": {
+        "bytes": 498542,
+        "sha256": "19d9766edfdede73d7de977f11a619ea53b3246f63fa40867dd4941465a6edbf",
+        "gitBlobSha": "a84f20a073ec72ef7312cfd101e9585538c3def5",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -583,6 +773,16 @@
         "bytes": 503152,
         "sha256": "9fb65bf502dcc0a3f51b366c3635f554df06974822391dec266fe600aa1c1cdd",
         "gitBlobSha": "fdeef3a30696a2d7e7ed8948fc13cc0ab8d51eb7"
+      },
+      "wif": {
+        "bytes": 503152,
+        "sha256": "9fb65bf502dcc0a3f51b366c3635f554df06974822391dec266fe600aa1c1cdd",
+        "gitBlobSha": "fdeef3a30696a2d7e7ed8948fc13cc0ab8d51eb7",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -612,6 +812,16 @@
         "bytes": 633358,
         "sha256": "f2d6c9f33d4d81492d523d287d33a281d6e2f62246d38456c60074bb44219ca5",
         "gitBlobSha": "a08587c548c46d001354a7ce79749c447cc8d25c"
+      },
+      "wif": {
+        "bytes": 633358,
+        "sha256": "f2d6c9f33d4d81492d523d287d33a281d6e2f62246d38456c60074bb44219ca5",
+        "gitBlobSha": "a08587c548c46d001354a7ce79749c447cc8d25c",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -641,6 +851,16 @@
         "bytes": 525872,
         "sha256": "7f06bcaccc5a3c9e9f841808a185ddf95631c8f846c798b078a16854f48f3f4b",
         "gitBlobSha": "00fd9e4fd895f8d3085760f2675e5300384f2dc1"
+      },
+      "wif": {
+        "bytes": 525872,
+        "sha256": "7f06bcaccc5a3c9e9f841808a185ddf95631c8f846c798b078a16854f48f3f4b",
+        "gitBlobSha": "00fd9e4fd895f8d3085760f2675e5300384f2dc1",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -670,6 +890,16 @@
         "bytes": 522096,
         "sha256": "294b9954874faabc9b554d5d26678c5b78c48066a14462beb3a63e91a394ee60",
         "gitBlobSha": "8ceec494f8ecf0519ceb1f7ec0a7d3969b0b6248"
+      },
+      "wif": {
+        "bytes": 522096,
+        "sha256": "294b9954874faabc9b554d5d26678c5b78c48066a14462beb3a63e91a394ee60",
+        "gitBlobSha": "8ceec494f8ecf0519ceb1f7ec0a7d3969b0b6248",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -699,6 +929,16 @@
         "bytes": 544646,
         "sha256": "b942b08ab46cdcd2e8cb2bf58b82130a17d66c700f9a7b05440ca81a67f7f3b5",
         "gitBlobSha": "71f235aa09fd3cbc1f5b1ed9f0bfb40915030fc9"
+      },
+      "wif": {
+        "bytes": 544646,
+        "sha256": "b942b08ab46cdcd2e8cb2bf58b82130a17d66c700f9a7b05440ca81a67f7f3b5",
+        "gitBlobSha": "71f235aa09fd3cbc1f5b1ed9f0bfb40915030fc9",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -728,6 +968,16 @@
         "bytes": 421136,
         "sha256": "f9a8376791b4501f5506d28576f3269df74e3f4f8cbb1380abf63a6faf75ce72",
         "gitBlobSha": "e7f32d38ea28cf3127eb9c5bd0e53f0abdf6e049"
+      },
+      "wif": {
+        "bytes": 421136,
+        "sha256": "f9a8376791b4501f5506d28576f3269df74e3f4f8cbb1380abf63a6faf75ce72",
+        "gitBlobSha": "e7f32d38ea28cf3127eb9c5bd0e53f0abdf6e049",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     },
     {
@@ -757,6 +1007,16 @@
         "bytes": 586428,
         "sha256": "5d33836740612a4436132408add3a31139b67a81b21de7ca8b5382ec63be733d",
         "gitBlobSha": "08f56d9dfaa56949a5d02869a96e2d75669a743a"
+      },
+      "wif": {
+        "bytes": 586428,
+        "sha256": "5d33836740612a4436132408add3a31139b67a81b21de7ca8b5382ec63be733d",
+        "gitBlobSha": "08f56d9dfaa56949a5d02869a96e2d75669a743a",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "verified": true
       }
     }
   ],
@@ -831,5 +1091,11 @@
     }
   ],
   "remaining": 0,
-  "coverReview": "Root independently approved scene 26 as cover: full five-person family reunion, centred portrait crop."
+  "coverReview": "Root independently approved scene 26 as cover: full five-person family reunion, centred portrait crop.",
+  "wif": {
+    "runId": 52558571031,
+    "botHead": "a521be0551228e61d54555c642a6e75202a8b6b9",
+    "verifiedAssets": 26,
+    "allByteIdentical": true
+  }
 }
