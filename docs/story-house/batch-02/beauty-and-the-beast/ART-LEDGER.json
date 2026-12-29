@@ -1,6 +1,6 @@
 {
   "titleId": "beauty-and-the-beast",
-  "status": "art_ready_wif_pending",
+  "status": "assets_ready_wif_verified",
   "coverScene": "04-garden-friend",
   "assets": [
     {
@@ -30,7 +30,17 @@
         ],
         "meanColourError": 0.462
       },
-      "localSelectedFile": "beauty-01.png"
+      "localSelectedFile": "beauty-01.png",
+      "materialisedWebP": {
+        "gitBlobSha": "c04199f4325824261779e6df2228afc048e9986e",
+        "sha256": "7599e28f33c81baea1d052c6cd249ea612f7af660ec192966d532caf83b897a8",
+        "bytes": 442260,
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "02-enchanted-castle",
@@ -59,7 +69,17 @@
         ],
         "meanColourError": 0.4639
       },
-      "localSelectedFile": "beauty-02.png"
+      "localSelectedFile": "beauty-02.png",
+      "materialisedWebP": {
+        "gitBlobSha": "70a98d0ffcd35df16bc2cd3d708950f7c6ebdb13",
+        "sha256": "c6c384985078479728f167241bdc0e847aa9afa8b677cc5786baef538fc88c2c",
+        "bytes": 495918,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "03-priceless-rose",
@@ -88,7 +108,17 @@
         ],
         "meanColourError": 0.4859
       },
-      "localSelectedFile": "beauty-03.png"
+      "localSelectedFile": "beauty-03.png",
+      "materialisedWebP": {
+        "gitBlobSha": "59ecfb8ef8713634ed5728779221adf67ddd5dc2",
+        "sha256": "247a11964379149bc53807d5433ae4cde5bc80eb912294bb616713022e7da15b",
+        "bytes": 567050,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "04-garden-friend",
@@ -117,7 +147,17 @@
         ],
         "meanColourError": 0.5066
       },
-      "localSelectedFile": "beauty-04.png"
+      "localSelectedFile": "beauty-04.png",
+      "materialisedWebP": {
+        "gitBlobSha": "8760b5eb1b8b2a17c564579ed9e867fa1b4ee6f8",
+        "sha256": "cbf84f6a5ba8b0a6bb7f4189494fc3898fcec70d48c8bf233f3de1e96bb48746",
+        "bytes": 555176,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "05-mirror-and-ring",
@@ -146,7 +186,17 @@
         ],
         "meanColourError": 0.5138
       },
-      "localSelectedFile": "beauty-05.png"
+      "localSelectedFile": "beauty-05.png",
+      "materialisedWebP": {
+        "gitBlobSha": "f6a169c54c05b5a2b2aab6f6eea282c702360441",
+        "sha256": "6eb373152e54424e82dd35a1ce06c73cf9e2176a3c471b44cbc503d20ab9ac04",
+        "bytes": 468272,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "06-back-to-the-garden",
@@ -175,7 +225,17 @@
         ],
         "meanColourError": 0.5074
       },
-      "localSelectedFile": "beauty-06.png"
+      "localSelectedFile": "beauty-06.png",
+      "materialisedWebP": {
+        "gitBlobSha": "0abe6733d42dceceb28be919ef73a25c8bb2b6ad",
+        "sha256": "58a06553f30d1dd2c0100d98d7e55e3a088ca3821cf799dd06161c0e8502708f",
+        "bytes": 549528,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "07-spell-unbroken",
@@ -204,10 +264,27 @@
         ],
         "meanColourError": 0.4601
       },
-      "localSelectedFile": "beauty-07.png"
+      "localSelectedFile": "beauty-07.png",
+      "materialisedWebP": {
+        "gitBlobSha": "a470af2fac91a03ddeef4efa39d5e382298f7862",
+        "sha256": "90dc49149808c12a96d28f02ebe6b2976fde5560459f8f4631cd23ae66ac1a2b",
+        "bytes": 518636,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     }
   ],
   "expectedCount": 7,
   "assetCount": 7,
-  "cumulativeReview": "All actual selected PNGs independently reviewed by producer and root, source SHA256/name/size and existing Drive staging parent read back exactly. Actual centre-safe 3:4 cover crop checked. Local deterministic WebP output independently decoded, all <2 MiB, exact source identity and expected Git blob hash/size recorded. Actual WIF verification pending."
+  "cumulativeReview": "Twenty final artwork selections across the three titles were independently visually reviewed; all source SHA-256/name/size/staging-parent readbacks matched. Actual WIF succeeded and every generated Git blob SHA and byte size exactly matched its independently generated, decoded WebP, under 2 MiB, and correct dimensions. Centre-safe covers verified. Hidden final titles wired; grouped preview and real browser replay still required.",
+  "wif": {
+    "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52556181267",
+    "manifestHead": "322688a25525da01c6532241efc476d22a012a9a",
+    "botHead": "4144ee09e35e042a58cfe832b2eb2a7e79052e69",
+    "allExactGitBlobs": true,
+    "assetCount": 7
+  }
 }

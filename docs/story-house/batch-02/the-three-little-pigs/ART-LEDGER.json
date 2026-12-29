@@ -1,6 +1,6 @@
 {
   "titleId": "the-three-little-pigs",
-  "status": "art_ready_wif_pending",
+  "status": "assets_ready_wif_verified",
   "coverScene": "07-chimney-plan",
   "assets": [
     {
@@ -30,7 +30,17 @@
         ],
         "meanColourError": 0.4661
       },
-      "localSelectedFile": "pigs-01-v02.png"
+      "localSelectedFile": "pigs-01-v02.png",
+      "materialisedWebP": {
+        "gitBlobSha": "5a7a16c0c01e7b214c5a7eca14c12ba1f2b77c16",
+        "sha256": "b040e42df9b5bf23567d6efa1272b7b88ae1ed8221d85fe6bfddace65ac2d170",
+        "bytes": 378452,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "02-straw-house",
@@ -59,7 +69,17 @@
         ],
         "meanColourError": 0.5501
       },
-      "localSelectedFile": "pigs-02.png"
+      "localSelectedFile": "pigs-02.png",
+      "materialisedWebP": {
+        "gitBlobSha": "75b687337bec5621be0defe97771ce555adfd9a1",
+        "sha256": "029f972f3d96ee61d492e5fab6a08e1195cbbaed98970e8285efbab5ac5b671f",
+        "bytes": 584526,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "03-leaf-house",
@@ -88,7 +108,17 @@
         ],
         "meanColourError": 0.5591
       },
-      "localSelectedFile": "pigs-03-v02.png"
+      "localSelectedFile": "pigs-03-v02.png",
+      "materialisedWebP": {
+        "gitBlobSha": "a1cdf4bc5ffa441d053b9e6c5080784454d254ae",
+        "sha256": "74828ec0dffdedd8b9f9c5e85372b7d8251a5093ed78783b38b992ecbeccbab3",
+        "bytes": 424136,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "04-brick-house",
@@ -117,7 +147,17 @@
         ],
         "meanColourError": 0.6021
       },
-      "localSelectedFile": "pigs-04.png"
+      "localSelectedFile": "pigs-04.png",
+      "materialisedWebP": {
+        "gitBlobSha": "00b83f23de6b7b81bd8b54e5175b3dd9f046b3db",
+        "sha256": "89867ffd0c847eae7f5bc2a6c723bde83e8c01e39bcaff036864854a8aff0bcc",
+        "bytes": 591502,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "05-turnips-and-apples",
@@ -146,7 +186,17 @@
         ],
         "meanColourError": 0.5408
       },
-      "localSelectedFile": "pigs-05.png"
+      "localSelectedFile": "pigs-05.png",
+      "materialisedWebP": {
+        "gitBlobSha": "c7d7d6a730310d698ee823f18c60247f1f06825f",
+        "sha256": "e8f26b1c4963e9fd8775a0f4f433a7e9c8e7e5259df3e879654abfc62e1890e5",
+        "bytes": 561248,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "06-fair-and-churn",
@@ -175,7 +225,17 @@
         ],
         "meanColourError": 0.5214
       },
-      "localSelectedFile": "pigs-06-v02.png"
+      "localSelectedFile": "pigs-06-v02.png",
+      "materialisedWebP": {
+        "gitBlobSha": "95510e1f63fb2634655e75786bc8925909785a52",
+        "sha256": "4eb7ec5136f304ce92f87956193e766858383dacbc2a52b3a9815031e5c0d8cc",
+        "bytes": 493938,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "07-chimney-plan",
@@ -204,12 +264,22 @@
         ],
         "meanColourError": 0.5928
       },
-      "localSelectedFile": "pigs-07.png"
+      "localSelectedFile": "pigs-07.png",
+      "materialisedWebP": {
+        "gitBlobSha": "f3f87c1cb28c633000cf857299e0dd36a318c508",
+        "sha256": "1856e2d2d1f23e4f40b92b60858882cd27ed6097db7ad9e6fb51a73f53b92009",
+        "bytes": 573424,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     }
   ],
   "expectedCount": 7,
   "assetCount": 7,
-  "cumulativeReview": "All actual selected PNGs independently reviewed by producer and root, source SHA256/name/size and existing Drive staging parent read back exactly. Actual centre-safe 3:4 cover crop checked. Local deterministic WebP output independently decoded, all <2 MiB, exact source identity and expected Git blob hash/size recorded. Actual WIF verification pending.",
+  "cumulativeReview": "Twenty final artwork selections across the three titles were independently visually reviewed; all source SHA-256/name/size/staging-parent readbacks matched. Actual WIF succeeded and every generated Git blob SHA and byte size exactly matched its independently generated, decoded WebP, under 2 MiB, and correct dimensions. Centre-safe covers verified. Hidden final titles wired; grouped preview and real browser replay still required.",
   "supersededSources": [
     {
       "scene": "01-building-advice",
@@ -233,5 +303,12 @@
   "rejectedNotStaged": [
     "03-leaf-house-v01: duplicate tail",
     "06-fair-and-churn-v01: duplicate tail and wrong slope motion"
-  ]
+  ],
+  "wif": {
+    "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52556181267",
+    "manifestHead": "322688a25525da01c6532241efc476d22a012a9a",
+    "botHead": "4144ee09e35e042a58cfe832b2eb2a7e79052e69",
+    "allExactGitBlobs": true,
+    "assetCount": 7
+  }
 }

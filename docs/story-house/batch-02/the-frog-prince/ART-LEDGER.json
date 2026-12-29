@@ -1,6 +1,6 @@
 {
   "titleId": "the-frog-prince",
-  "status": "art_ready_wif_pending",
+  "status": "assets_ready_wif_verified",
   "coverScene": "04-cosy-basket",
   "assets": [
     {
@@ -30,7 +30,17 @@
         ],
         "meanColourError": 0.5192
       },
-      "localSelectedFile": "frog-01.png"
+      "localSelectedFile": "frog-01.png",
+      "materialisedWebP": {
+        "gitBlobSha": "cfb00262c8eeecf4507d601c452f4b2a5d4ccd85",
+        "sha256": "3889dea498d572ea6282b4c3292f8a9cc7a4a1c0d2e0c82b0f293c251e3c84de",
+        "bytes": 589854,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "02-frog-knocks",
@@ -59,7 +69,17 @@
         ],
         "meanColourError": 0.4965
       },
-      "localSelectedFile": "frog-02.png"
+      "localSelectedFile": "frog-02.png",
+      "materialisedWebP": {
+        "gitBlobSha": "5cab62a5411fc6b4d01e33bf87141fd9d5003d62",
+        "sha256": "99d80f552099ac92e809f1360f0ec23439d76927ae685a36446ba237ec71ecf8",
+        "bytes": 497268,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "03-golden-plate",
@@ -88,7 +108,17 @@
         ],
         "meanColourError": 0.5379
       },
-      "localSelectedFile": "frog-03.png"
+      "localSelectedFile": "frog-03.png",
+      "materialisedWebP": {
+        "gitBlobSha": "8d23134882f595a7258e9481bd051d71520cad99",
+        "sha256": "4191cfabe20822d9d79f44705c0ffce2b7dca59289968f346a8ba06cac3865d1",
+        "bytes": 473680,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "04-cosy-basket",
@@ -117,7 +147,17 @@
         ],
         "meanColourError": 0.4674
       },
-      "localSelectedFile": "frog-04.png"
+      "localSelectedFile": "frog-04.png",
+      "materialisedWebP": {
+        "gitBlobSha": "dbe5cd14b7f55aca79aac8e15b90e33433435d00",
+        "sha256": "23e09867d1c99ec2d76f0f97dc9623567143b0b3f1cd3802f87f3b9ffc9f557c",
+        "bytes": 412886,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "05-spell-breaks",
@@ -146,7 +186,17 @@
         ],
         "meanColourError": 0.4801
       },
-      "localSelectedFile": "frog-05.png"
+      "localSelectedFile": "frog-05.png",
+      "materialisedWebP": {
+        "gitBlobSha": "a9d2b72d1fa354cfdf8a7371ea9e6136333c3a3f",
+        "sha256": "bbb7ff89d7e589882158a2b69b2236218baa5b0f1e58b35669bd800fb0bbf6c8",
+        "bytes": 401134,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     },
     {
       "scene": "06-three-bands",
@@ -175,10 +225,27 @@
         ],
         "meanColourError": 0.6848
       },
-      "localSelectedFile": "frog-06.png"
+      "localSelectedFile": "frog-06.png",
+      "materialisedWebP": {
+        "gitBlobSha": "7dc0492c46c5e12442ce2b78d5114043ef7ce7ff",
+        "sha256": "ca66a6d903db6414a668225f5efedf20ac2d719716d167c91c4e4fd592bf25fb",
+        "bytes": 616672,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "exactExpectedMatch": true
+      }
     }
   ],
   "expectedCount": 6,
   "assetCount": 6,
-  "cumulativeReview": "All actual selected PNGs independently reviewed by producer and root, source SHA256/name/size and existing Drive staging parent read back exactly. Actual centre-safe 3:4 cover crop checked. Local deterministic WebP output independently decoded, all <2 MiB, exact source identity and expected Git blob hash/size recorded. Actual WIF verification pending."
+  "cumulativeReview": "Twenty final artwork selections across the three titles were independently visually reviewed; all source SHA-256/name/size/staging-parent readbacks matched. Actual WIF succeeded and every generated Git blob SHA and byte size exactly matched its independently generated, decoded WebP, under 2 MiB, and correct dimensions. Centre-safe covers verified. Hidden final titles wired; grouped preview and real browser replay still required.",
+  "wif": {
+    "run": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52556181267",
+    "manifestHead": "322688a25525da01c6532241efc476d22a012a9a",
+    "botHead": "4144ee09e35e042a58cfe832b2eb2a7e79052e69",
+    "allExactGitBlobs": true,
+    "assetCount": 6
+  }
 }
