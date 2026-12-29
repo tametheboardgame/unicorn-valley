@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "id": "the-three-little-pigs",
+  "title": "The Three Little Pigs",
+  "description": "Three little pigs try different ways of building houses, and a wise little pig helps them face a determined wolf.",
+  "catalogueBlurb": "Three houses, one hungry wolf and a clever plan to stay safe.",
+  "publication": {
+    "status": "draft"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "pigs",
+    "woodland",
+    "problem-solving",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Katharine Pyle, Mother’s Nursery Tales (1918)",
+          "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+          "notes": "Preserves Pyle’s straw, leaves (not sticks) and brick houses, turnip and apple tricks, fair and churn, and chimney motif. The two siblings escape harm and stay with the youngest. An empty churn rolls by itself; no child is encouraged to climb inside. Wolf is harmlessly deterred from entering a closed chimney and leaves rather than being boiled; no shared dangerous stunt or explicit violence in Modern."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original Everhorn Story House generated illustrations, pending actual independent review and verification"
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Preserves Pyle’s straw, leaves (not sticks) and brick houses, turnip and apple tricks, fair and churn, and chimney motif. The two siblings escape harm and stay with the youngest. An empty churn rolls by itself; no child is encouraged to climb inside. Wolf is harmlessly deterred from entering a closed chimney and leaves rather than being boiled; no shared dangerous stunt or explicit violence in Modern."
+      },
+      "chapters": [
+        {
+          "id": "building-advice",
+          "title": "Three New Homes",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "straw-house",
+          "title": "A Snug Straw House",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "leaf-house",
+          "title": "A House of Leaves",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "brick-house",
+          "title": "Safe Behind Bricks",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "turnips-and-apples",
+          "title": "Turnips and Apples",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "fair-and-churn",
+          "title": "The Fair and the Churn",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "chimney-plan",
+          "title": "A Very Strong House",
+          "path": "chapters/07.md"
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Katharine Pyle",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales, E.P. Dutton, New York, 1918 (Gutenberg #49001 exact named source transcription)",
+          "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+          "notes": "Unabridged source narrative, 77 stable paragraph/verse blocks. Original author died 1938; UK/US public domain; historical wording and plot preserved, no modern publisher material."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Original Katharine Pyle artwork from the 1918 source edition",
+          "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+          "notes": "Original captions and appropriate scene placement; no later artwork. Modern art only mapped where separately verified."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete-text arrangement of attributed Pyle original"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Unabridged 1918 English source, including historical violence or dated attitudes. Modern is the child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Three Little Pigs",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Three Little Pigs (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        }
+      ]
+    }
+  ]
+}

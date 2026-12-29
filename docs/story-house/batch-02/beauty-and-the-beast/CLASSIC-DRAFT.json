@@ -1,0 +1,65 @@
+{
+  "title": "Beauty and the Beast",
+  "editionId": "full-classic",
+  "label": "Full Classic",
+  "readingMode": "paged-prose",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "Beauty and the Beast",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-08.md"
+    },
+    {
+      "id": "page-09",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-09.md"
+    },
+    {
+      "id": "page-10",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-10.md"
+    },
+    {
+      "id": "page-11",
+      "title": "Beauty and the Beast (continued)",
+      "path": "editions/full-classic/pages/page-11.md"
+    }
+  ],
+  "sourceRecord": "SOURCE-RECORD.md",
+  "note": "Unabridged named-source transcription; original wording and preserved emphasis/verse. Genuine title only; semantic continuation metadata hidden by existing reader."
+}

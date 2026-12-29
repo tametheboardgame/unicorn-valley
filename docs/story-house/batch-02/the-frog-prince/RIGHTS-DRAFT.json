@@ -1,0 +1,45 @@
+{
+  "titleId": "the-frog-prince",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on Katharine Pyle, Mother’s Nursery Tales (1918)",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+      "notes": "Pyle’s fearful princess shares supper; the modern father helps her keep a fair promise without demanding that the frog share her bed. Throwing the frog against the wall becomes an agreement to offer a comfortable basket and a magical transformation. Retains green-clothed prince, eight-horse coach and three bands of joy; marriage is a later freely chosen event, not a childhood promise."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Original Everhorn Story House generated illustrations, pending actual independent review and verification"
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Pyle’s fearful princess shares supper; the modern father helps her keep a fair promise without demanding that the frog share her bed. Throwing the frog against the wall becomes an agreement to offer a comfortable basket and a magical transformation. Retains green-clothed prince, eight-horse coach and three bands of joy; marriage is a later freely chosen event, not a childhood promise."
+  },
+  "classicByline": "Katharine Pyle",
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Katharine Pyle, Mother’s Nursery Tales, E.P. Dutton, New York, 1918 (Gutenberg #49001 exact named source transcription)",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+      "notes": "Unabridged source narrative, 53 stable paragraph/verse blocks. Original author died 1938; UK/US public domain; historical wording and plot preserved, no modern publisher material."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "Original Katharine Pyle artwork from the 1918 source edition",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+      "notes": "Original captions and appropriate scene placement; no later artwork. Modern art only mapped where separately verified."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete-text arrangement of attributed Pyle original"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Unabridged 1918 English source, including historical violence or dated attitudes. Modern is the child-friendly default."
+  }
+}
