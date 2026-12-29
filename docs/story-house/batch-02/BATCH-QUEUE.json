@@ -114,7 +114,7 @@
       "estimatedModernArt": 6,
       "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-fairytales-b",
-      "workerHead": "299f71ef1520bd1dd31711981a24b434dfb40bd2"
+      "workerHead": "781019c5d3d1efe140094b2c0fef46b3f60509fc"
     },
     {
       "order": 6,
@@ -132,7 +132,7 @@
       "estimatedModernArt": 6,
       "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-fairytales-b",
-      "workerHead": "299f71ef1520bd1dd31711981a24b434dfb40bd2"
+      "workerHead": "781019c5d3d1efe140094b2c0fef46b3f60509fc"
     },
     {
       "order": 7,
@@ -150,7 +150,7 @@
       "estimatedModernArt": 5,
       "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-fairytales-b",
-      "workerHead": "299f71ef1520bd1dd31711981a24b434dfb40bd2"
+      "workerHead": "781019c5d3d1efe140094b2c0fef46b3f60509fc"
     },
     {
       "order": 8,
@@ -204,26 +204,26 @@
       "estimatedModernArt": 26,
       "stage": "manuscript_historic_art_ready_modern_generation_resumed",
       "workerBranch": "agent/story-house-b02-railway",
-      "workerHead": "09bb03830164b2268755d53e106889e3f0af1f3b"
+      "workerHead": "0be416cec00f9be8ea94b3d9d2c80d143ccf9cce"
     }
   ],
   "checkpoint": {
-    "date": "2026-12-29T15:31:00Z",
-    "modernStaged": 11,
+    "date": "2026-12-29T15:37:00Z",
+    "modernStaged": 18,
     "modernPlanned": 89,
-    "remainingModern": 78,
+    "remainingModern": 71,
     "historicAssets": 99,
     "sourceTextTitles": 10,
     "quotaReset": "2026-12-29T15:29:29Z",
-    "note": "All ten manuscripts and 99 historical artworks remain prepared; 11 approved PNGs staged. Image quota reset elapsed; five title groups resumed generation, maintaining exact prior anchors. Integration branch refreshed to verified released main. Only merge group-specific final work into this draft after all assets verified. No production release.",
+    "note": "All five groups active after allowance reset. Root independently verified 7 new staged PNGs/Drive exact: Tiggy washerwoman anchor plus six Pyle B scenes. Additional image outputs under worker review/staging are not counted yet. All manuscripts/99 historic assets prepared; exact final qualification pending.",
     "workers": {
       "agent/story-house-b02-potter": {
         "head": "fbbfd7bcc0224b12758653a56902ff52fccffefe",
         "modernPlanned": 16,
-        "modernStaged": 2,
+        "modernStaged": 3,
         "historicAssets": 54,
-        "remaining": 14,
-        "notes": "Complete 1903/1905 validated historical text, all 26 narrative plates plus frontispiece per title; Tiggy's later Gutenberg omission corrected using exact 1905 validated source."
+        "remaining": 13,
+        "notes": "Complete 1903/1905 validated historical text, all 26 narrative plates plus frontispiece per title; Tiggy's later Gutenberg omission corrected using exact 1905 validated source. New selected Tiggy washerwoman anchor root verified (Drive 1f7AhhZ7e1zpaRxFZVUMqsKhmOION6hZS); worker commit pending."
       },
       "agent/story-house-b02-fairytales-a": {
         "head": "c1c0923395a38b55538e08e649d22b9fd25ea90f",
@@ -234,11 +234,11 @@
         "notes": "Complete Pyle text and historical art; docs-stage manifests and art; actual anchor IDs verified."
       },
       "agent/story-house-b02-fairytales-b": {
-        "head": "299f71ef1520bd1dd31711981a24b434dfb40bd2",
+        "head": "781019c5d3d1efe140094b2c0fef46b3f60509fc",
         "modernPlanned": 20,
-        "modernStaged": 3,
+        "modernStaged": 9,
         "historicAssets": 6,
-        "remaining": 17,
+        "remaining": 11,
         "notes": "Complete Pyle text, matching six original images, verified anchors; hidden draft public titles."
       },
       "agent/story-house-b02-wilde": {
@@ -250,7 +250,7 @@
         "notes": "Full 1913 Charles Robinson edition reprint 1920; source and variants collated against 1910 PG902; verified actual three anchors."
       },
       "agent/story-house-b02-railway": {
-        "head": "09bb03830164b2268755d53e106889e3f0af1f3b",
+        "head": "0be416cec00f9be8ea94b3d9d2c80d143ccf9cce",
         "modernPlanned": 26,
         "modernStaged": 1,
         "historicAssets": 21,
