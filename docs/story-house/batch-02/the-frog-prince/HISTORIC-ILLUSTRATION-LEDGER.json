@@ -12,11 +12,12 @@
     "alt": "A princess holds the frog in one hand.",
     "classicChapterId": "page-03",
     "classicBlockId": "source-032",
-    "modernChapterId": "cosy-basket",
-    "modernBlockId": "cosy-basket",
-    "coverCandidate": true,
+    "modernChapterId": null,
+    "modernBlockId": null,
+    "coverCandidate": false,
     "placement": "full-width",
-    "caption": "Illustration by Katharine Pyle, 1918."
+    "caption": "Illustration by Katharine Pyle, 1918.",
+    "reviewNote": "Actual drawing matches forceful historical holding scene; princess looks distressed, therefore excluded from gentle modern basket scene."
   },
   {
     "book": "the-frog-prince",
@@ -31,10 +32,11 @@
     "alt": "A fanciful crowned frog stands upright, a symbolic portrait of the enchanted prince.",
     "classicChapterId": "page-01",
     "classicBlockId": "source-010",
-    "modernChapterId": "golden-ball",
-    "modernBlockId": "golden-ball",
-    "coverCandidate": false,
+    "modernChapterId": null,
+    "modernBlockId": null,
+    "coverCandidate": true,
     "placement": "full-width",
-    "caption": "Illustration by Katharine Pyle, 1918."
+    "caption": "Illustration by Katharine Pyle, 1918.",
+    "reviewNote": "Crowned upright frog is symbolic original vignette; usable as separately credited Classic cover and original tale only, not modern natural frog's appearance."
   }
 ]

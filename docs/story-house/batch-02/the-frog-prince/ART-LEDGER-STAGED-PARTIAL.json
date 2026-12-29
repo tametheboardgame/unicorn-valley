@@ -1,0 +1,29 @@
+{
+  "titleId": "the-frog-prince",
+  "status": "partial_art_staged_verified",
+  "coverScene": "01-golden-ball",
+  "assetCount": 1,
+  "expectedCount": 6,
+  "assets": [
+    {
+      "scene": "01-golden-ball",
+      "sourceName": "sh2-b02-the-frog-prince-01-golden-ball-v01.png",
+      "sourceSizeBytes": 3720364,
+      "sourceGitBlobSha": "f2ed357c9386e779cab5f1cef6c1b81509568f9b",
+      "sha256": "6d6cf74dbcf91d44a3d96c8788448eb8305b7db853a82afaba9185ea9f508e9b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Root independent actual image approved: rose dress with gold trim, two chestnut braids with cream bows, circlet, natural olive frog, ball visible at fountain surface. Girl sits safely beside fountain. The modern text says ball drops into water, not sinks to bottom; alt updated accurately.",
+      "driveFileId": "14smpdelKXnsP8lomzjJ0pUfD2lzqbECc",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-frog-prince-01-golden-ball-v01.png"
+    }
+  ],
+  "quotaResetAt": "2026-12-29T15:29:29Z",
+  "note": "Actual source verified against Drive name, existing parent, size and SHA256. No manifest yet; wait until each full title is staged and independently reviewed. Resume after quota reset; no substitute or paid generation; source originals are in existing approved Drive, and unreferenced Git blobs for recovery only."
+}

@@ -1,0 +1,29 @@
+{
+  "titleId": "beauty-and-the-beast",
+  "status": "partial_art_staged_verified",
+  "coverScene": "04-garden-friend",
+  "assetCount": 1,
+  "expectedCount": 7,
+  "assets": [
+    {
+      "scene": "01-one-rose",
+      "sourceName": "sh2-b02-beauty-and-the-beast-01-one-rose-v01.png",
+      "sourceSizeBytes": 3224220,
+      "sourceGitBlobSha": "e62629bfcb0e2963dea4ece7dc61f3d09ec3faf7",
+      "sha256": "00c99b11c36e2ea55cd9944088d98df7029d5df602d64169a0ea94498198c956",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Root independent actual image approved: adult Beauty, black loose braid, blue dress cream pinafore, father grey coat russet waistcoat, sisters ochre/plum, rose window, separate jewellery and embroidery. Accurate garden-facing gesture, natural expressions, warm composition. 1448×1086 actual source within transform bounds.",
+      "driveFileId": "1Cd4b4r3OSvJdLEnaHmEBCGS2cRMol2_A",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-beauty-and-the-beast-01-one-rose-v01.png"
+    }
+  ],
+  "quotaResetAt": "2026-12-29T15:29:29Z",
+  "note": "Actual source verified against Drive name, existing parent, size and SHA256. No manifest yet; wait until each full title is staged and independently reviewed. Resume after quota reset; no substitute or paid generation; source originals are in existing approved Drive, and unreferenced Git blobs for recovery only."
+}

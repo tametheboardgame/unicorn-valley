@@ -1,0 +1,29 @@
+{
+  "titleId": "the-three-little-pigs",
+  "status": "partial_art_staged_verified",
+  "coverScene": "04-brick-house",
+  "assetCount": 1,
+  "expectedCount": 7,
+  "assets": [
+    {
+      "scene": "01-building-advice",
+      "sourceName": "sh2-b02-the-three-little-pigs-01-building-advice-v01.png",
+      "sourceSizeBytes": 3497697,
+      "sourceGitBlobSha": "844e13c37061b5633eb9cd96958554c4bb02c7cb",
+      "sha256": "eb6bd717cc519138391f6df6b01118bec06a8a7ff09526612ac4bf514501b678",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Root independent actual image approved: exactly three distinct sizes/outfits, eldest mustard vest and satchel, middle green scarf, youngest red dungarees, mother indigo apron and blue dress, autumn cottage brick wall. Warm naturalistic anthropomorphic pig faces and hands/hooves.",
+      "driveFileId": "1mqI4DNdgWFF0AiniDwyqxctw1l1oEEt2",
+      "stagingVerified": true,
+      "stagingParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-the-three-little-pigs-01-building-advice-v01.png"
+    }
+  ],
+  "quotaResetAt": "2026-12-29T15:29:29Z",
+  "note": "Actual source verified against Drive name, existing parent, size and SHA256. No manifest yet; wait until each full title is staged and independently reviewed. Resume after quota reset; no substitute or paid generation; source originals are in existing approved Drive, and unreferenced Git blobs for recovery only."
+}
