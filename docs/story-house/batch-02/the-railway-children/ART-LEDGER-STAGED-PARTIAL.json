@@ -2,7 +2,7 @@
   "titleId": "the-railway-children",
   "state": "rate-limited-partial",
   "coverScene": null,
-  "sourceStaging": "Actual original generated image bytes preserved as Git blobs in dedicated repo staging; parent will independently inspect, checksum, upload to authorised existing Drive folder, verify readback and manifest. Not yet staged/verified; no generated WebP or manifests.",
+  "sourceStaging": "First PNG independently visually reviewed and exact SHA256, size, name and parent verified in approved Generated Asset Staging folder. Remaining art paused to quota reset; no WIF manifest yet.",
   "quota": {
     "type": "usage_limit_reached",
     "resetsUnix": 1798558169,
@@ -24,10 +24,13 @@
         1024
       ],
       "revision": 1,
-      "review": "producer-pass",
-      "reviewEvidence": "Actual full landscape inspected: Bobbie blue ribbon/blue dress, Peter green tweed, youngest Phyllis blonde braids and burgundy ribbons, affectionate parents, dismantled model engine on table; coherent period interior and anatomy. Root independent review + Drive checksum readback pending.",
-      "stagingVerified": false,
-      "sha256": "a6d0a60ec53a7a3105512602a3be04eb78504a3e206aa710a2f17681a71efdbe"
+      "review": "pass",
+      "reviewEvidence": "Actual full landscape inspected: Bobbie blue ribbon/blue dress, Peter green tweed, youngest Phyllis blonde braids and burgundy ribbons, affectionate parents, dismantled model engine on table; coherent period interior and anatomy. Root independently viewed actual PNG; father, Bobbie blue ribbon, Peter green tweed, youngest Phyllis blond braids and burgundy ribbons, mother behind, model steam engine and loose wheels/parts match opening scene.",
+      "stagingVerified": true,
+      "sha256": "a6d0a60ec53a7a3105512602a3be04eb78504a3e206aa710a2f17681a71efdbe",
+      "driveFileId": "1ycVlPWOkX6e0tIDAFqrNs9NF38NKsQ4N",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "21b08948122220a8c45c61fe83232974"
     }
   ],
   "rejected": [
