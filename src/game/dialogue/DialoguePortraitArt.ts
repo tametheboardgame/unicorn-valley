@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import type Phaser from 'phaser';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 
@@ -41,15 +42,18 @@ function createHeadTexture(
 ): boolean {
   if (!(source instanceof HTMLCanvasElement || source instanceof HTMLImageElement)) return false;
 
-  const texture = scene.textures.createCanvas(key, HEAD_TEXTURE_SIZE, HEAD_TEXTURE_SIZE);
-  if (!texture) return false;
-  const context = texture.getContext();
-  const radius = HEAD_TEXTURE_SIZE / 2;
-  context.imageSmoothingQuality = 'high';
-  context.beginPath();
-  context.arc(radius, radius, radius, 0, Math.PI * 2);
-  context.clip();
-  context.drawImage(source, x, y, size, size, 0, 0, HEAD_TEXTURE_SIZE, HEAD_TEXTURE_SIZE);
-  texture.refresh();
-  return true;
+  return !!createPaintedCanvasTexture(
+    scene,
+    key,
+    HEAD_TEXTURE_SIZE,
+    HEAD_TEXTURE_SIZE,
+    (context) => {
+      const radius = HEAD_TEXTURE_SIZE / 2;
+      context.imageSmoothingQuality = 'high';
+      context.beginPath();
+      context.arc(radius, radius, radius, 0, Math.PI * 2);
+      context.clip();
+      context.drawImage(source, x, y, size, size, 0, 0, HEAD_TEXTURE_SIZE, HEAD_TEXTURE_SIZE);
+    },
+  );
 }

@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import { nextStep, practiceRow, type PracticeStep } from './TablePractice';
 import Phaser from 'phaser';
 import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
@@ -213,11 +214,9 @@ export class PierPuckScene extends Phaser.Scene {
 
   private texture(name: string, w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) {
     const id = `pier-puck-art-${name}`;
-    const texture = this.textures.createCanvas(id, w, h);
-    if (!texture) throw new Error('Could not prepare Pier Puck artwork');
+    if (!createPaintedCanvasTexture(this, id, w, h, draw))
+      throw new Error('Could not prepare Pier Puck artwork');
     this.texturesOwned.push(id);
-    draw(texture.context);
-    texture.refresh();
     return id;
   }
 

@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import type Phaser from 'phaser';
 import { getBrowserAccessibilitySettingsStore } from '../accessibility/AccessibilitySettings';
 import { bagDuration, bagPose } from '../inventory/BagTiming';
@@ -98,8 +99,17 @@ export function playBagSummon(
   const cam = world.cameras.main;
   const x = cam.x + (player.x - cam.worldView.x) * cam.zoom;
   const y = cam.y + (player.y - cam.worldView.y) * cam.zoom;
-  const texture = scene.textures.createCanvas('bag-summon-pose', 244, 202);
-  if (!texture) return false;
+  const paintFrame = (ctx: Brush, progress: number) => {
+    ctx.clearRect(0, 0, 244, 202);
+    const pose = bagPose(progress, closing);
+    drawLook(ctx, source, pose.bow);
+    satchel(ctx, pose);
+  };
+  const created = createPaintedCanvasTexture(scene, 'bag-summon-pose', 244, 202, (context) =>
+    paintFrame(context, 0),
+  );
+  if (!created) return false;
+  const texture = created.texture;
   const width = player.displayWidth * cam.zoom;
   const facingLeft = x + width * 0.5 > cam.width || (player.flipX && x > width * 0.5);
   const image = scene.add
@@ -109,11 +119,7 @@ export function playBagSummon(
     .setDisplaySize(width, player.displayHeight * cam.zoom)
     .setFlipX(facingLeft);
   const draw = (progress: number) => {
-    const ctx = texture.getContext();
-    ctx.clearRect(0, 0, 244, 202);
-    const pose = bagPose(progress, closing);
-    drawLook(ctx, source, pose.bow);
-    satchel(ctx, pose);
+    paintFrame(texture.getContext(), progress);
     texture.refresh();
   };
   const cleanup = () => {
@@ -123,7 +129,6 @@ export function playBagSummon(
     scene.textures.remove(texture.key);
   };
   scene.events.once('shutdown', cleanup);
-  draw(0);
   player.setVisible(false);
   scene.tweens.addCounter({
     from: 0,
