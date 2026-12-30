@@ -297,10 +297,7 @@
     "productionSmoke": 52741023817,
     "mainCI": 52741023920,
     "mainAttempt": 2,
-    "productionHosts": [
-      "https://everhorn.pages.dev/",
-      "https://unicorn-valley.pages.dev/"
-    ],
+    "productionHosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
     "productionReader": "Title Story House 37 books; Cinderella Full Classic/Modern page 3 generated-02-magic decoded at 1536 pixels immediately after p023, no synthetic heading",
     "books": 37,
     "editions": 65,
