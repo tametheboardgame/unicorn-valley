@@ -502,7 +502,7 @@
               "illustrations": [
                 {
                   "id": "generated-01-kitchen",
-                  "blockId": "p001",
+                  "blockId": "p005",
                   "path": "illustrations/generated/cinderella-01-kitchen.webp",
                   "alt": "Ella listens as her stepsisters show off their fine dresses in the kitchen.",
                   "placement": "full-width",
@@ -513,11 +513,11 @@
               ]
             },
             {
-              "chapterId": "page-02",
+              "chapterId": "page-03",
               "illustrations": [
                 {
                   "id": "generated-02-magic",
-                  "blockId": "p012",
+                  "blockId": "p023",
                   "path": "illustrations/generated/cinderella-02-magic.webp",
                   "alt": "The fairy godmother waves her wand beside Ella and a newly transformed golden coach.",
                   "placement": "full-width",
@@ -573,23 +573,18 @@
               ]
             },
             {
-              "chapterId": "page-09",
+              "chapterId": "page-10",
               "illustrations": [
                 {
                   "id": "generated-06-fitting",
-                  "blockId": "p063",
+                  "blockId": "p066",
                   "path": "illustrations/generated/cinderella-06-fitting.webp",
                   "alt": "Ella sits trying on a glass slipper while the blue-uniformed royal messenger watches; her stepmother and two stepsisters stand behind.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
                   "caption": "Generated for Everhorn Story House."
-                }
-              ]
-            },
-            {
-              "chapterId": "page-10",
-              "illustrations": [
+                },
                 {
                   "id": "generated-07-happy-ending",
                   "blockId": "p069",

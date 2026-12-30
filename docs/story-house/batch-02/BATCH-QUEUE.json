@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B02",
-  "status": "grouped_preview_integration_and_reader_qualification",
+  "status": "approved_continuity_reviewed_release_qualification",
   "reviewBatchSize": 10,
   "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
   "baseline": {
@@ -267,5 +267,22 @@
       "priorCatalogueObjectsUnchanged": true
     },
     "note": "All 89 selected sources independently visually inspected and verified exact Drive metadata; all WIF runs successful; final 487 title files confirmed exact local Git identities excluding ten publication-only toggles for grouped provisional view. All title bundles have validated modern and complete classic texts. Cinderella and Jack exact actual Title/Adventure reader proof 114 pages/61 image placements, no errors, isolated Adventure unchanged. Remaining actual browser tests and immutable hosted grouped qualification ongoing. No production publication."
+  },
+  "releaseApproval": {
+    "date": "2026-12-30T09:55:16Z",
+    "scope": "David accepted B02 and explicitly authorised merge after satisfactory continuity and placement review and technical qualification. No B03 or World release."
+  },
+  "continuityReview": {
+    "date": "2026-12-30",
+    "reviewedPreviewHead": "f234f60614a13c0ab5dd8ddc158228b6a8e5b480",
+    "baseMainSha": "2b185156d9d48b571fe87b4e8c8bde2221c1b107",
+    "assetsReviewed": 188,
+    "modern": 89,
+    "historic": 99,
+    "placementsReviewed": 331,
+    "placementRepairs": 10,
+    "imageBytesChanged": 0,
+    "evidence": "CONTINUITY-REVIEW.md",
+    "qualification": "requires final exact-head protected CI and immutable smoke"
   }
 }

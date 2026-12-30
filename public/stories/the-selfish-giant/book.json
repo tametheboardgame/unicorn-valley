@@ -369,6 +369,16 @@
                   "width": 1003,
                   "height": 371,
                   "caption": "Illustration credited to Crane and Jacomb Hood, 1910 seventh impression."
+                },
+                {
+                  "id": "robinson-giant",
+                  "blockId": "original-p004",
+                  "path": "illustrations/historic/robinson-giant.webp",
+                  "alt": "A stern-looking black-and-white portrait of the Giant in profile.",
+                  "placement": "full-width",
+                  "width": 107,
+                  "height": 159,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
                 }
               ]
             },
@@ -414,16 +424,6 @@
                   "width": 1028,
                   "height": 1216,
                   "caption": "Illustration credited to Crane and Jacomb Hood, 1910 seventh impression."
-                },
-                {
-                  "id": "robinson-giant",
-                  "blockId": "original-p018",
-                  "path": "illustrations/historic/robinson-giant.webp",
-                  "alt": "A stern-looking black-and-white portrait of the Giant in profile.",
-                  "placement": "full-width",
-                  "width": 107,
-                  "height": 159,
-                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
                 }
               ]
             },

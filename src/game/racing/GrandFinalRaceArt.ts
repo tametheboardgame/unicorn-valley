@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import { KIT, type parts, preparePart } from '../visual/VisualTighteningManager';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { MOONCAP_TRAIL_RACE_ID, PETAL_PARADE_RACE_ID } from '../../content/r65RaceExpansion';
@@ -204,35 +205,41 @@ export class GrandFinalScenery {
       let entry = this.tiles.get(slot);
       if (!entry) {
         const key = 'final-ground-' + slot;
-        const tile = this.scene.textures.createCanvas(key, 512, 480);
-        if (!tile) throw new Error('Missing finale surface');
+        const painted = createPaintedCanvasTexture(this.scene, key, 512, 480, (ctx) =>
+          this.paintLandTile(ctx, start),
+        );
+        if (!painted) throw new Error('Missing finale surface');
+        const tile = painted.texture;
         const image = this.scene.add
           .image(0, 340, key)
           .setOrigin(0)
           .setDepth(-0.5)
           .setName('grand-final-ground');
         this.scene.events.once('shutdown', () => this.scene.textures.remove(key));
-        entry = { tile, image, start: NaN };
+        entry = { tile, image, start };
         this.tiles.set(slot, entry);
       }
       entry.image.setVisible(true).setX(Math.round(start - scroll));
       if (entry.start === start) continue;
       entry.start = start;
-      const ctx = entry.tile.getContext();
-      ctx.clearRect(0, 0, 512, 480);
-      for (let i = 0; i < 512; i++) {
-        const p = start + i;
-        const y = Math.round(106 - sampleGrandFinalLand(p).height);
-        const theme = grandFinalThemeBlend(p, GRAND_FINAL_LAND_LENGTH / 3, 3);
-        const column = wrap(p, 1024);
-        ctx.globalAlpha = 1;
-        ctx.drawImage(this.strips[theme.from], column, 0, 1, 320, i, y, 1, 320);
-        if (theme.mix > 0) {
-          ctx.globalAlpha = theme.mix;
-          ctx.drawImage(this.strips[theme.to], column, 0, 1, 320, i, y, 1, 320);
-        }
-      }
+      this.paintLandTile(entry.tile.getContext(), start);
       entry.tile.refresh();
+    }
+  }
+
+  private paintLandTile(ctx: CanvasRenderingContext2D, start: number): void {
+    ctx.clearRect(0, 0, 512, 480);
+    for (let i = 0; i < 512; i++) {
+      const p = start + i;
+      const y = Math.round(106 - sampleGrandFinalLand(p).height);
+      const theme = grandFinalThemeBlend(p, GRAND_FINAL_LAND_LENGTH / 3, 3);
+      const column = wrap(p, 1024);
+      ctx.globalAlpha = 1;
+      ctx.drawImage(this.strips[theme.from], column, 0, 1, 320, i, y, 1, 320);
+      if (theme.mix > 0) {
+        ctx.globalAlpha = theme.mix;
+        ctx.drawImage(this.strips[theme.to], column, 0, 1, 320, i, y, 1, 320);
+      }
     }
   }
 
@@ -333,88 +340,86 @@ function paintStand(
   portraits: readonly HTMLCanvasElement[],
 ): void {
   const { width, height, columns, face } = STAND_LAYOUTS[kind];
-  const texture = scene.textures.createCanvas(standKey(kind), width, height);
-  if (!texture) return;
-  const ctx = texture.getContext();
-  ctx.imageSmoothingQuality = 'high';
+  createPaintedCanvasTexture(scene, standKey(kind), width, height, (ctx) => {
+    ctx.imageSmoothingQuality = 'high';
 
-  const facade = ctx.createLinearGradient(0, 0, 0, height);
-  facade.addColorStop(0, '#685179');
-  facade.addColorStop(0.45, '#ad93ba');
-  facade.addColorStop(1, '#624c74');
-  ctx.fillStyle = facade;
-  ctx.fillRect(4, 12, width - 8, height - 12);
-  const canopy = ctx.createLinearGradient(0, 0, 0, 26);
-  canopy.addColorStop(0, '#9c7ab1');
-  canopy.addColorStop(0.35, '#74588e');
-  canopy.addColorStop(1, '#493854');
-  ctx.fillStyle = canopy;
-  ctx.fillRect(0, 0, width, 23);
-  ctx.fillStyle = '#e5c28b';
-  ctx.fillRect(0, 21, width, 4);
+    const facade = ctx.createLinearGradient(0, 0, 0, height);
+    facade.addColorStop(0, '#685179');
+    facade.addColorStop(0.45, '#ad93ba');
+    facade.addColorStop(1, '#624c74');
+    ctx.fillStyle = facade;
+    ctx.fillRect(4, 12, width - 8, height - 12);
+    const canopy = ctx.createLinearGradient(0, 0, 0, 26);
+    canopy.addColorStop(0, '#9c7ab1');
+    canopy.addColorStop(0.35, '#74588e');
+    canopy.addColorStop(1, '#493854');
+    ctx.fillStyle = canopy;
+    ctx.fillRect(0, 0, width, 23);
+    ctx.fillStyle = '#e5c28b';
+    ctx.fillRect(0, 21, width, 4);
 
-  const rowHeight = (height - 56) / 3;
-  const bay = (width - 24) / columns;
-  for (let row = 0; row < 3; row++) {
-    const floor = 26 + (row + 1) * rowHeight;
-    ctx.fillStyle = '#574463';
-    ctx.fillRect(12, floor - rowHeight + 3, width - 24, rowHeight - 4);
-    for (let col = 0; col < columns; col++) {
-      const index = row * 5 + col * 3;
-      const x = 12 + (col + 0.5) * bay;
-      const size = face * (0.94 + ((row + col) % 3) * 0.03);
-      const y = floor - size - 5 + ((col + row) % 3) * 2;
-      const portrait = portraits[index % portraits.length];
-      if (portrait) {
-        ctx.save();
-        ctx.translate(x, y);
-        if ((row + col) % 2 === 0) ctx.scale(-1, 1);
-        ctx.drawImage(portrait, -size / 2, 0, size, size);
-        ctx.restore();
-      } else {
-        // The loader normally provides painted art; retain a visible crowd if it fails.
-        ctx.fillStyle = CROWD_COLOURS[index % CROWD_COLOURS.length];
-        ctx.beginPath();
-        ctx.ellipse(x, floor - size * 0.35, size * 0.3, size * 0.35, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#e5c28b';
-        ctx.beginPath();
-        ctx.moveTo(x - size * 0.08, floor - size * 0.6);
-        ctx.lineTo(x + size * 0.08, floor - size * 0.6);
-        ctx.lineTo(x, floor - size * 0.94);
-        ctx.fill();
+    const rowHeight = (height - 56) / 3;
+    const bay = (width - 24) / columns;
+    for (let row = 0; row < 3; row++) {
+      const floor = 26 + (row + 1) * rowHeight;
+      ctx.fillStyle = '#574463';
+      ctx.fillRect(12, floor - rowHeight + 3, width - 24, rowHeight - 4);
+      for (let col = 0; col < columns; col++) {
+        const index = row * 5 + col * 3;
+        const x = 12 + (col + 0.5) * bay;
+        const size = face * (0.94 + ((row + col) % 3) * 0.03);
+        const y = floor - size - 5 + ((col + row) % 3) * 2;
+        const portrait = portraits[index % portraits.length];
+        if (portrait) {
+          ctx.save();
+          ctx.translate(x, y);
+          if ((row + col) % 2 === 0) ctx.scale(-1, 1);
+          ctx.drawImage(portrait, -size / 2, 0, size, size);
+          ctx.restore();
+        } else {
+          // The loader normally provides painted art; retain a visible crowd if it fails.
+          ctx.fillStyle = CROWD_COLOURS[index % CROWD_COLOURS.length];
+          ctx.beginPath();
+          ctx.ellipse(x, floor - size * 0.35, size * 0.3, size * 0.35, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#e5c28b';
+          ctx.beginPath();
+          ctx.moveTo(x - size * 0.08, floor - size * 0.6);
+          ctx.lineTo(x + size * 0.08, floor - size * 0.6);
+          ctx.lineTo(x, floor - size * 0.94);
+          ctx.fill();
+        }
       }
+      // The front of each tier naturally hides the shoulders below the painted heads.
+      const tier = ctx.createLinearGradient(0, floor - 8, 0, floor + 8);
+      tier.addColorStop(0, '#c5a9cb');
+      tier.addColorStop(0.3, '#94769f');
+      tier.addColorStop(1, '#695476');
+      ctx.fillStyle = tier;
+      ctx.fillRect(8, floor - 8, width - 16, 15);
+      ctx.fillStyle = '#e5cfde';
+      ctx.fillRect(8, floor - 8, width - 16, 2);
     }
-    // The front of each tier naturally hides the shoulders below the painted heads.
-    const tier = ctx.createLinearGradient(0, floor - 8, 0, floor + 8);
-    tier.addColorStop(0, '#c5a9cb');
-    tier.addColorStop(0.3, '#94769f');
-    tier.addColorStop(1, '#695476');
-    ctx.fillStyle = tier;
-    ctx.fillRect(8, floor - 8, width - 16, 15);
-    ctx.fillStyle = '#e5cfde';
-    ctx.fillRect(8, floor - 8, width - 16, 2);
-  }
-  for (const x of [4, width - 16]) {
-    ctx.fillStyle = '#5c476c';
-    ctx.fillRect(x, 25, 12, height - 25);
-    ctx.fillStyle = '#a389b3';
-    ctx.fillRect(x + 2, 25, 3, height - 25);
-  }
-  ctx.fillStyle = '#51405f';
-  ctx.fillRect(0, height - 29, width, 29);
-  ctx.fillStyle = '#e9c78f';
-  ctx.fillRect(0, height - 29, width, 6);
-  for (let i = 0; i < columns; i += 2) {
-    const x = 12 + (i + 0.5) * bay;
-    ctx.fillStyle = CROWD_COLOURS[i % CROWD_COLOURS.length];
-    ctx.beginPath();
-    ctx.moveTo(x - 10, 23);
-    ctx.lineTo(x + 14, 23);
-    ctx.lineTo(x + 2, 40);
-    ctx.fill();
-  }
-  texture.refresh();
+    for (const x of [4, width - 16]) {
+      ctx.fillStyle = '#5c476c';
+      ctx.fillRect(x, 25, 12, height - 25);
+      ctx.fillStyle = '#a389b3';
+      ctx.fillRect(x + 2, 25, 3, height - 25);
+    }
+    ctx.fillStyle = '#51405f';
+    ctx.fillRect(0, height - 29, width, 29);
+    ctx.fillStyle = '#e9c78f';
+    ctx.fillRect(0, height - 29, width, 6);
+    for (let i = 0; i < columns; i += 2) {
+      const x = 12 + (i + 0.5) * bay;
+      ctx.fillStyle = CROWD_COLOURS[i % CROWD_COLOURS.length];
+      ctx.beginPath();
+      ctx.moveTo(x - 10, 23);
+      ctx.lineTo(x + 14, 23);
+      ctx.lineTo(x + 2, 40);
+      ctx.fill();
+    }
+  });
 }
 
 /** Cached grandstand textures and a bounded pool of projected images. */
@@ -1030,107 +1035,106 @@ export function createGrandPrixKartTexture(
   style?: UnicartStyle,
 ): string {
   if (scene.textures.exists(key)) scene.textures.remove(key);
-  const texture = scene.textures.createCanvas(key, 192, 208);
-  if (!texture) throw new Error('Could not create Grand Prix kart texture');
-  const ctx = texture.getContext();
-  const body = style?.body ?? tint;
-  ctx.imageSmoothingQuality = 'high';
-  const rounded = (
-    x: number,
-    y: number,
-    w: number,
-    h: number,
-    radius: number,
-    colour: string | CanvasGradient,
-  ) => {
+  const painted = createPaintedCanvasTexture(scene, key, 192, 208, (ctx) => {
+    const body = style?.body ?? tint;
+    ctx.imageSmoothingQuality = 'high';
+    const rounded = (
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      radius: number,
+      colour: string | CanvasGradient,
+    ) => {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, radius);
+      ctx.fillStyle = colour;
+      ctx.fill();
+    };
+    ctx.fillStyle = 'rgba(44, 35, 57, 0.25)';
     ctx.beginPath();
-    ctx.roundRect(x, y, w, h, radius);
-    ctx.fillStyle = colour;
+    ctx.ellipse(96, 184, 80, 13, 0, 0, Math.PI * 2);
     ctx.fill();
-  };
-  ctx.fillStyle = 'rgba(44, 35, 57, 0.25)';
-  ctx.beginPath();
-  ctx.ellipse(96, 184, 80, 13, 0, 0, Math.PI * 2);
-  ctx.fill();
-  for (const x of [14, 142]) {
-    const tyre = ctx.createLinearGradient(x, 0, x + 36, 0);
-    tyre.addColorStop(0, '#262c3b');
-    tyre.addColorStop(0.48, '#51596a');
-    tyre.addColorStop(1, '#303545');
-    rounded(x, 121, 36, 63, 10, tyre);
-    for (let y = 131; y <= 174; y += 10) {
-      rounded(x + 5, y, 26, 3, 1, '#343a48');
-    }
-  }
-  rounded(31, 90, 130, 94, 24, '#473b58');
-  const shell = ctx.createLinearGradient(40, 90, 145, 184);
-  shell.addColorStop(0, kartShade(body, 0xfff8df, 0.58));
-  shell.addColorStop(0.48, kartShade(body, 0xffffff, 0.09));
-  shell.addColorStop(1, kartShade(body, 0x594361, 0.35));
-  rounded(36, 95, 120, 83, 20, shell);
-  rounded(53, 76, 86, 62, 21, '#594560');
-  rounded(58, 79, 76, 53, 19, '#42364c');
-
-  const painter = getPaintedUnicornArt(scene);
-  if (painter) {
-    const rearKey = `${key}:rear`;
-    const maneKey = `${key}:mane`;
-    painter.paintUnicornTexture(scene, rearKey, appearance, 'rear', 1, palette);
-    painter.paintUnicornTexture(scene, maneKey, appearance, 'rear-mane', 1, palette);
-    for (const layer of [rearKey, maneKey]) {
-      const source = scene.textures.get(layer).getSourceImage();
-      if (source instanceof HTMLCanvasElement || source instanceof HTMLImageElement) {
-        ctx.drawImage(source, 44, 0, 156, 178, 48, 4, 96, 110);
+    for (const x of [14, 142]) {
+      const tyre = ctx.createLinearGradient(x, 0, x + 36, 0);
+      tyre.addColorStop(0, '#262c3b');
+      tyre.addColorStop(0.48, '#51596a');
+      tyre.addColorStop(1, '#303545');
+      rounded(x, 121, 36, 63, 10, tyre);
+      for (let y = 131; y <= 174; y += 10) {
+        rounded(x + 5, y, 26, 3, 1, '#343a48');
       }
-      scene.textures.remove(layer);
     }
-  } else {
-    // Degraded loader fallback only; the normal path always uses painted art.
-    const coat = palette?.body ?? colourValue(BODY_COLOURS, appearance.bodyColour);
-    const mane = palette?.mane ?? colourValue(HAIR_COLOURS, appearance.maneColour);
-    rounded(71, 31, 50, 79, 23, kartShade(coat, 0xffffff, 0.1));
-    rounded(78, 38, 36, 67, 17, kartShade(mane, 0x49304d, 0.1));
-    ctx.fillStyle = '#f2cc79';
-    ctx.beginPath();
-    ctx.moveTo(87, 36);
-    ctx.lineTo(105, 36);
-    ctx.lineTo(96, 4);
-    ctx.closePath();
-    ctx.fill();
-  }
+    rounded(31, 90, 130, 94, 24, '#473b58');
+    const shell = ctx.createLinearGradient(40, 90, 145, 184);
+    shell.addColorStop(0, kartShade(body, 0xfff8df, 0.58));
+    shell.addColorStop(0.48, kartShade(body, 0xffffff, 0.09));
+    shell.addColorStop(1, kartShade(body, 0x594361, 0.35));
+    rounded(36, 95, 120, 83, 20, shell);
+    rounded(53, 76, 86, 62, 21, '#594560');
+    rounded(58, 79, 76, 53, 19, '#42364c');
 
-  // The seat lip and bodywork cover the lower shoulders so the unicorn sits in,
-  // rather than floats above, the kart. Shiny trim and lights remain personalised.
-  rounded(39, 112, 114, 64, 19, shell);
-  rounded(47, 116, 98, 7, 3, 'rgba(255, 255, 255, 0.48)');
-  rounded(67, 137, 58, 27, 10, '#6b526e');
-  rounded(74, 141, 44, 19, 7, '#fff1ca');
-  if (style?.decal === 'stripe') {
-    const colour = kartShade(style.trim, 0xffffff, 0.2);
-    rounded(60, 114, 5, 48, 2, colour);
-    rounded(127, 114, 5, 48, 2, colour);
-  } else if (style?.decal === 'star') {
-    ctx.beginPath();
-    for (let index = 0; index < 10; index++) {
-      const angle = (index * Math.PI) / 5 - Math.PI / 2;
-      const radius = index % 2 ? 4 : 9;
-      ctx.lineTo(96 + Math.cos(angle) * radius, 151 + Math.sin(angle) * radius);
+    const painter = getPaintedUnicornArt(scene);
+    if (painter) {
+      const rearKey = `${key}:rear`;
+      const maneKey = `${key}:mane`;
+      painter.paintUnicornTexture(scene, rearKey, appearance, 'rear', 1, palette);
+      painter.paintUnicornTexture(scene, maneKey, appearance, 'rear-mane', 1, palette);
+      for (const layer of [rearKey, maneKey]) {
+        const source = scene.textures.get(layer).getSourceImage();
+        if (source instanceof HTMLCanvasElement || source instanceof HTMLImageElement) {
+          ctx.drawImage(source, 44, 0, 156, 178, 48, 4, 96, 110);
+        }
+        scene.textures.remove(layer);
+      }
+    } else {
+      // Degraded loader fallback only; the normal path always uses painted art.
+      const coat = palette?.body ?? colourValue(BODY_COLOURS, appearance.bodyColour);
+      const mane = palette?.mane ?? colourValue(HAIR_COLOURS, appearance.maneColour);
+      rounded(71, 31, 50, 79, 23, kartShade(coat, 0xffffff, 0.1));
+      rounded(78, 38, 36, 67, 17, kartShade(mane, 0x49304d, 0.1));
+      ctx.fillStyle = '#f2cc79';
+      ctx.beginPath();
+      ctx.moveTo(87, 36);
+      ctx.lineTo(105, 36);
+      ctx.lineTo(96, 4);
+      ctx.closePath();
+      ctx.fill();
     }
-    ctx.closePath();
-    ctx.fillStyle = kartShade(style.trim, 0x80592d, 0.35);
-    ctx.fill();
-  }
-  for (const x of [51, 141]) {
-    rounded(x - 9, 142, 18, 13, 6, '#985d71');
-    rounded(x - 7, 144, 14, 8, 4, '#ffd5bd');
-  }
-  const bumper = ctx.createLinearGradient(0, 163, 0, 179);
-  bumper.addColorStop(0, '#fff0b9');
-  bumper.addColorStop(0.55, '#e9bf74');
-  bumper.addColorStop(1, '#ab805c');
-  const trim = style && style.decal !== 'none' ? kartShade(style.trim, 0x6d4760, 0.15) : bumper;
-  rounded(25, 163, 142, 16, 7, trim);
-  texture.refresh();
+
+    // The seat lip and bodywork cover the lower shoulders so the unicorn sits in,
+    // rather than floats above, the kart. Shiny trim and lights remain personalised.
+    rounded(39, 112, 114, 64, 19, shell);
+    rounded(47, 116, 98, 7, 3, 'rgba(255, 255, 255, 0.48)');
+    rounded(67, 137, 58, 27, 10, '#6b526e');
+    rounded(74, 141, 44, 19, 7, '#fff1ca');
+    if (style?.decal === 'stripe') {
+      const colour = kartShade(style.trim, 0xffffff, 0.2);
+      rounded(60, 114, 5, 48, 2, colour);
+      rounded(127, 114, 5, 48, 2, colour);
+    } else if (style?.decal === 'star') {
+      ctx.beginPath();
+      for (let index = 0; index < 10; index++) {
+        const angle = (index * Math.PI) / 5 - Math.PI / 2;
+        const radius = index % 2 ? 4 : 9;
+        ctx.lineTo(96 + Math.cos(angle) * radius, 151 + Math.sin(angle) * radius);
+      }
+      ctx.closePath();
+      ctx.fillStyle = kartShade(style.trim, 0x80592d, 0.35);
+      ctx.fill();
+    }
+    for (const x of [51, 141]) {
+      rounded(x - 9, 142, 18, 13, 6, '#985d71');
+      rounded(x - 7, 144, 14, 8, 4, '#ffd5bd');
+    }
+    const bumper = ctx.createLinearGradient(0, 163, 0, 179);
+    bumper.addColorStop(0, '#fff0b9');
+    bumper.addColorStop(0.55, '#e9bf74');
+    bumper.addColorStop(1, '#ab805c');
+    const trim = style && style.decal !== 'none' ? kartShade(style.trim, 0x6d4760, 0.15) : bumper;
+    rounded(25, 163, 142, 16, 7, trim);
+  });
+  if (!painted) throw new Error('Could not create Grand Prix kart texture');
   return key;
 }
 

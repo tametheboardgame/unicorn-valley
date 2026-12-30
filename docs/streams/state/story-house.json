@@ -6,7 +6,7 @@
   "workPackagePath": "docs/work-packages/R6.5-WP19SH2-STORY-HOUSE-LIBRARY-EXPANSION.md",
   "branch": "agent/story-house-b02-preview",
   "prNumber": 460,
-  "baseMainSha": "f5f4612b6defc7c0b5f7d3ef90f13779eb0c7ca6",
-  "updatedOn": "2026-12-29",
-  "note": "First batch #456 released and verified. SH2-B02 #460 has all ten exact hidden title packages, 20 editions, 289 pages, 89 verified new and 99 historical assets. Grouped provisional publication only, 37 catalogue titles; actual reader, immutable preview and explicit David approval pending. No production release."
+  "baseMainSha": "2b185156d9d48b571fe87b4e8c8bde2221c1b107",
+  "updatedOn": "2026-12-30",
+  "note": "David accepted SH2-B02 preview and authorised release after continuity review. All 188 actual WebPs reviewed, ten Full Classic placements corrected, unchanged image bytes and manuscript IDs. Current main ENG-WP5 incorporated without World overlap. Final exact-head CI and immutable smoke required before merge; no B03 authorised."
 }

@@ -1,3 +1,4 @@
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import type { Color, PieceSymbol } from 'chess.js';
 import type Phaser from 'phaser';
 
@@ -26,36 +27,36 @@ export function sunbeamPieceTexture(
 ): string {
   const key = 'sunbeam-token-' + colour + '-' + piece;
   if (scene.textures.exists(key)) return key;
-  const texture = scene.textures.createCanvas(key, 144, 144);
-  if (!texture) throw new Error('Unable to draw Sunbeam Chess piece');
-  const ctx = texture.getContext();
-  ctx.scale(3, 3);
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  const light = colour === 'w';
-  const ink = light ? '#4c2e4b' : '#241934';
-  const trim = light ? '#ffffff' : '#ffe9ba';
-  const shade = ctx.createLinearGradient(10, 0, 38, 0);
-  shade.addColorStop(0, light ? '#f4bb67' : '#49356e');
-  shade.addColorStop(0.35, light ? '#ffffff' : '#72548a');
-  shade.addColorStop(0.78, light ? '#fff2d4' : '#38224f');
-  shade.addColorStop(1, light ? '#df9b58' : '#251737');
-  const shape = new Path2D(silhouettes[piece]);
-  if (piece === 'k') shape.addPath(new Path2D('M22 16 V11 H18 V7 H22 V3 H26 V7 H30 V11 H26 V16 Z'));
-  const base = new Path2D('M10 37 Q24 34 38 37 L40 42 Q24 45 8 42 Z');
-  for (const path of [shape, base]) {
-    ctx.strokeStyle = trim;
-    ctx.lineWidth = 4.5;
-    ctx.stroke(path);
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.6;
-    ctx.stroke(path);
-    ctx.fillStyle = shade;
-    ctx.fill(path);
-  }
-  ctx.strokeStyle = light ? '#67435b' : '#f5d3a3';
-  ctx.lineWidth = 1.9;
-  ctx.stroke(new Path2D(details[piece]));
-  texture.refresh();
+  const painted = createPaintedCanvasTexture(scene, key, 144, 144, (ctx) => {
+    ctx.scale(3, 3);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const light = colour === 'w';
+    const ink = light ? '#4c2e4b' : '#241934';
+    const trim = light ? '#ffffff' : '#ffe9ba';
+    const shade = ctx.createLinearGradient(10, 0, 38, 0);
+    shade.addColorStop(0, light ? '#f4bb67' : '#49356e');
+    shade.addColorStop(0.35, light ? '#ffffff' : '#72548a');
+    shade.addColorStop(0.78, light ? '#fff2d4' : '#38224f');
+    shade.addColorStop(1, light ? '#df9b58' : '#251737');
+    const shape = new Path2D(silhouettes[piece]);
+    if (piece === 'k')
+      shape.addPath(new Path2D('M22 16 V11 H18 V7 H22 V3 H26 V7 H30 V11 H26 V16 Z'));
+    const base = new Path2D('M10 37 Q24 34 38 37 L40 42 Q24 45 8 42 Z');
+    for (const path of [shape, base]) {
+      ctx.strokeStyle = trim;
+      ctx.lineWidth = 4.5;
+      ctx.stroke(path);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.6;
+      ctx.stroke(path);
+      ctx.fillStyle = shade;
+      ctx.fill(path);
+    }
+    ctx.strokeStyle = light ? '#67435b' : '#f5d3a3';
+    ctx.lineWidth = 1.9;
+    ctx.stroke(new Path2D(details[piece]));
+  });
+  if (!painted) throw new Error('Unable to draw Sunbeam Chess piece');
   return key;
 }

@@ -63,7 +63,7 @@
       "chapterId": "the-invitation",
       "blockId": "the-kitchen",
       "classicChapterId": "page-01",
-      "classicBlockId": "p001",
+      "classicBlockId": "p005",
       "alt": "Ella listens as her stepsisters show off their fine dresses in the kitchen.",
       "preferredCover": false
     },
@@ -71,8 +71,8 @@
       "scene": "02-magic",
       "chapterId": "a-little-magic",
       "blockId": "the-coach",
-      "classicChapterId": "page-02",
-      "classicBlockId": "p012",
+      "classicChapterId": "page-03",
+      "classicBlockId": "p023",
       "alt": "The fairy godmother waves her wand beside Ella and a newly transformed golden coach.",
       "preferredCover": false
     },
@@ -107,8 +107,8 @@
       "scene": "06-fitting",
       "chapterId": "a-visitor",
       "blockId": "trying-the-shoe",
-      "classicChapterId": "page-09",
-      "classicBlockId": "p063",
+      "classicChapterId": "page-10",
+      "classicBlockId": "p066",
       "alt": "Ella sits trying on a glass slipper while the blue-uniformed royal messenger watches; her stepmother and two stepsisters stand behind.",
       "preferredCover": false
     },
