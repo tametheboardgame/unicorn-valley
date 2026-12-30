@@ -1,6 +1,6 @@
 {
   "titleId": "snow-white",
-  "status": "all_actual_WIF_outputs_exact",
+  "status": "all_actual_WIF_outputs_exact_and_independent_visual_review_passed",
   "coverScene": "04-seven-friends",
   "assets": [
     {
@@ -53,7 +53,7 @@
         "sha256_checksum": "fd3da202948f4b8b5228e1dd696bc7942665b87a6085814030154cbe242cc4a0"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "PASS root actual source check",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "One queen and reflection; garnet dress emerald clasp and tall carved mirror, distinct face.",
       "materialisedOutput": {
         "scene": "01-mirror",
@@ -123,7 +123,7 @@
         "sha256_checksum": "06a3fec7046d04201d6343a0a77f19c02cad8aa2bea0e2aa9ea63897ddcbf287"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "PASS root actual source check",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "Only Snow and kind huntsman, no weapon, forest cloak and exact face.",
       "materialisedOutput": {
         "scene": "02-huntsman",
@@ -193,7 +193,7 @@
         "sha256_checksum": "9477fd6bfe54a98bac91242dc400c9e21cbcb5a91110ed4a1fe3fe1aab6a1c07"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "PASS root actual source check",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "Exactly 7 wooden plates and 7 cups; one adult Snow alone; same stone timber setting.",
       "materialisedOutput": {
         "scene": "03-house-for-seven",
@@ -263,7 +263,7 @@
         "sha256_checksum": "6d36f21936fdfa11d83694d48aa623b94d53116991e4e801305caf7b54a9fe80"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "PASS root actual source check",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "Exactly seven distinct adult miners plus Snow; all eight faces visible; center safe Snow.",
       "materialisedOutput": {
         "scene": "04-seven-friends",
@@ -333,7 +333,7 @@
         "sha256_checksum": "b0d759e7af1deb31ef343da9c677924f73c32384bdeef75a1c6383f13a4fb62c"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "PASS root actual source check",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "Two exact miners elder/navy and glasses/grey, Snow safely awake, loose ribbon on table.",
       "materialisedOutput": {
         "scene": "05-ribbon",
@@ -403,7 +403,7 @@
         "sha256_checksum": "b833d16007cab882bacc5a8310b3c392437d24f5f74f9b366f39d42fd3e00107"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "PASS root actual source check",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "Two exact miners copper and rust cap, Snow awake and matching clothing, one decorated comb.",
       "materialisedOutput": {
         "scene": "06-comb",
@@ -473,7 +473,7 @@
         "sha256_checksum": "3c4d0824102cc5e63544f1f8dd4dba24ce954ae5e6e05a92a6cda5e5c87d427a"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "PASS root actual source check",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "Corrected reversed window positions; Snow inside, disguised queen outside, red-ivory apple held, no ingestion.",
       "materialisedOutput": {
         "scene": "07-apple",
@@ -543,7 +543,7 @@
         "sha256_checksum": "bb76b9b310ab1a9f96e538a368ffb5911701e04c5fc1494f4cd23b45b54ad332"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "PASS root actual source check",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "Two exact adult miners watch fully clothed sleeping Snow in ornate curved clear dome with golden flower finial.",
       "materialisedOutput": {
         "scene": "08-glass-rest",
@@ -613,7 +613,7 @@
         "sha256_checksum": "362c8bcc012468dd6bb2d473d39bec91ed1d445b3dfc5db5145fd57382b355dc"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "pending root",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "v02 revises first straight lid to exact curved glass dome, gold finial, ornate base matching previous scene; same 4 waking people, no kiss.",
       "materialisedOutput": {
         "scene": "09-spell-breaks",
@@ -683,7 +683,7 @@
         "sha256_checksum": "8fb9d94edfa2c20e2016d97f3fb622642975708bee307d12fa1bc578ac91aa89"
       },
       "visualReview": "PASS actual source generated PNG",
-      "independentVisualReview": "pending root",
+      "independentVisualReview": "PASS root actual selected source review",
       "reviewEvidence": "Adult couple freely choosing relationship in palace garden; matching prince and Snow faces/clothes.",
       "materialisedOutput": {
         "scene": "10-happy-ever-after",
