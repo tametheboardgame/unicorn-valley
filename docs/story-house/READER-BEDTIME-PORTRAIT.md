@@ -2,7 +2,7 @@
 
 ## Scope and acceptance
 
-David requested a dark eReader mode for reading bedtime stories to Eleanor and a good mobile-portrait reading experience on 30 December 2026. This is a bounded Story House reader UX change, separate from B04/B05 title production and World/Just Games. The base is released B03 main `a31e7c7a79caa70ab0d2910395ce592f8a298ab5`, with all 47 books, 85 editions and their existing page/block/asset IDs preserved. No catalogue, source text, illustration files, Adventure save schema, global style file or other streams changed. Existing reader contracts remain authoritative. The explicit 100-title approval is not approval for this shared UX release. Keep the PR draft and preview-only until David approves the visual and functional result; final protected exact-head CI and deployment are separate gates.
+David requested a dark eReader mode for reading bedtime stories to Eleanor and a good mobile-portrait reading experience on 30 December 2026. This is a bounded Story House reader UX change, separate from B04/B05 title production and World/Just Games. The base is released B03 main `a31e7c7a79caa70ab0d2910395ce592f8a298ab5`, with all 47 books, 85 editions and their existing page/block/asset IDs preserved. No catalogue, source text, illustration files, Adventure save schema, global style file or other streams changed. Existing reader contracts remain authoritative. The explicit 100-title approval is not approval for this shared UX release. The exact compact preview was reviewed and explicitly approved for merge and deploy by David on 30 December at 19:00 GMT; final protected exact-head CI and deployment remain separate gates.
 
 ## Implementation
 
@@ -27,4 +27,10 @@ No file overlap was found with the active PRs at implementation start (#465, #45
 
 ## Next gate
 
-Provide actual preview URL to David for a bedtime/mobile visual review. Do not merge or deploy to live merely because local checks pass. Preserve the 100-title programme and current batch branches untouched.
+After the now-approved visual review, reconcile the current main and qualify the exact final head before deploying. Preserve the 100-title programme and current batch branches untouched.
+
+## Approved preview and integration reconciliation · 30 December 2026
+
+David reviewed the exact compact preview [54800dd1](https://54800dd1.everhorn.pages.dev/) at `caae66c1d712b4130782b6b314ba0c8195d64b35` and explicitly replied “thats amazing - merge and deploy that” at 19:00 GMT. Both preview Pages succeeded. The release owner independently reviewed the actual final compact phone and tablet visual receipts, source and full diff, and actual hosted Title → Story House (47 books), selected Dark, verified two decoded 1536×1024 illustrations per Black Beauty chapter 1 and 2, dark page RGB 41,39,45, actual Next and Library → Continue reopened chapter 2 dark. No actual Adventure save used. Local full route/size and regression evidence remains exact; the preview is device-browser local, not an Adventure setting.
+
+Integration checkpoint #465 has merged at `9789770961f94974be35ddb0edbd51c13457a8a3` (documentation only, no product change). Reconcile against that exact main using the seven existing reader source/test/evidence blobs unchanged, with this one approval note. All original title assets and prior 47 catalogue entries remain unchanged. Review the full test impact with the final PR; protected final-head CI/immutable preview and actual production qualification must still pass before release.
