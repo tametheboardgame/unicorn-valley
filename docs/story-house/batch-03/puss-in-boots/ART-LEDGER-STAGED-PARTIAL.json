@@ -35,12 +35,43 @@
       "driveMD5": "42ba5add6cc60ccbca3e637dfdaf901c",
       "driveSHA256": "91f7f7ed929b2b6e4d8225697de6d86802bc2adcc293f3e8fc3f002fe0cf648c",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "04-fields",
+      "sourceName": "sh2-b03-puss-in-boots-04-fields-v01.png",
+      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-puss-in-boots-04-fields-v01.png",
+      "sourceGitBlobSha": "2f16070888a46d623ba7de24ccc0f24e889a77c8",
+      "sourceSizeBytes": 3749467,
+      "sha256": "d7e553623abfcd3dc9e6e9426be86a8ee6e2c7cbc13afa7a0a18ab8aebef582a",
+      "md5": "a23bab7f7b9692388e13719bf0fea1af",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "locallyExpectedOutput": {
+        "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+        "gitSha": "4beb891d658349491f9367a4e9f850a03bb1b395",
+        "sha256": "396b2b70134af2e9f964e3739f4b09b8f657964a33656364bd32bfb39d009c47",
+        "sizeBytes": 607928,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 3.61061
+      },
+      "review": "pass",
+      "reviewEvidence": "Actual image inspected: exact tabby identity and two boots, white chest, green eyes, one striped tail, beige bag, worried two harvesters holding bundles in golden wheat, cattle and sheep distant, limestone castle with slate roof on hill. No Jack, no carriage, no text, correctly matches scene and compatible Classic p026.",
+      "stagingVerified": true,
+      "driveFileId": "1O6hbLre3O7hJ-qUELucsD1o5hXxjXvu4",
+      "driveMD5": "a23bab7f7b9692388e13719bf0fea1af",
+      "driveSHA256": "d7e553623abfcd3dc9e6e9426be86a8ee6e2c7cbc13afa7a0a18ab8aebef582a",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     }
   ],
   "remaining": [
     "02-court",
     "03-river",
-    "04-fields",
     "05-lion",
     "06-mouse",
     "07-hearth"

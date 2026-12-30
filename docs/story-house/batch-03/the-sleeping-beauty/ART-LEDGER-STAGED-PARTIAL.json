@@ -1,26 +1,75 @@
 {
   "titleId": "the-sleeping-beauty",
-  "status": "modern_anchor_candidates_reviewed_repairs_required",
+  "status": "partial_modern_art_staged",
   "expectedModernImages": 7,
-  "selectedAnchor": null,
-  "assets": [],
-  "provisionalReferences": [
+  "selectedAnchor": "sh2-b03-the-sleeping-beauty-01-fairies-v02.png",
+  "assets": [
     {
       "scene": "01-fairies",
-      "sourceGitBlobSha": "283fd2b4eaacbae7b8415aee488dd7d9cc0c4de0",
-      "sha256": "acbd888b690adf4c28582b529f2648ccf2e781ff51be789e3088b04d1ef8aa48",
-      "sourceSizeBytes": 3934550,
-      "localSourcePath": "/tmp/b03-pyle/art/sleep01-raw.png",
-      "reason": "Exactly six fairy women, baby and royal couple; goblets are gold, not cut jewels. Repair cups only before staging."
+      "sourceName": "sh2-b03-the-sleeping-beauty-01-fairies-v02.png",
+      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-the-sleeping-beauty-01-fairies-v02.png",
+      "sourceGitBlobSha": "1618af58774cbc67b4617598b93673c6458d14c3",
+      "sourceSizeBytes": 3703176,
+      "sha256": "156dee25dc68f5c0c4e539a3528b2f815f61901a7b98402bb8c121c615c68ff7",
+      "md5": "66663f7ab87354e16e93aaff482d7d89",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+        "gitSha": "25a880fb609afc76226f9cb68693b8de4cd1ffcb",
+        "sha256": "90c2cb4bab02522cd8cbe328fb4fefa824c0d7f498294c0f8bce33a37bf08a10",
+        "sizeBytes": 598538,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 3.24659
+      },
+      "review": "pass",
+      "reviewEvidence": "Actual v2 visual inspection PASS: EXACTLY six fairy women with distinct lavender/gold/green/coral/navy/silver-teal robes, royal couple and single infant, six faceted jewel goblets diamond/sapphire/ruby/emerald/amethyst/topaz; corrected gold cups while preserving approved faces and composition. No text.",
+      "stagingVerified": true,
+      "driveFileId": "1lmDO7MOyH5fqywtanx-Ztfi4tugzS0JJ",
+      "driveMD5": "66663f7ab87354e16e93aaff482d7d89",
+      "driveSHA256": "156dee25dc68f5c0c4e539a3528b2f815f61901a7b98402bb8c121c615c68ff7",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     },
     {
       "scene": "03-spindle",
-      "sourceGitBlobSha": "81940f9e60766a584ef3a91613014d067b38c6b4",
-      "sha256": "5f491bd01384b829170754e92d43db62de4bd7b6d491b9cb3c665ef34eb2cfef",
-      "sourceSizeBytes": 3635561,
-      "localSourcePath": "/tmp/b03-pyle/art/sleep03-raw.png",
-      "reason": "Princess and tower furnishings excellent, but distant castle visible from her own castle tower. Repair window view only."
-    },
+      "sourceName": "sh2-b03-the-sleeping-beauty-03-spindle-v02.png",
+      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-the-sleeping-beauty-03-spindle-v02.png",
+      "sourceGitBlobSha": "be537cab71f9a29edd49adbf81d8f1e01dfb3363",
+      "sourceSizeBytes": 3415603,
+      "sha256": "d3af2c338195652e40b77fe750228001409a1fa367631c3e9de72098eb441ee1",
+      "md5": "9ca83860596d9a0264ebd0347aacbc15",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+        "gitSha": "04529c74c1de4953204c2bdfa32b5aa2e055eac2",
+        "sha256": "b232f50d6f3f37219806891a3543824d7b97f4998cd6191102512819fd4153a6",
+        "sizeBytes": 479656,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 2.67217
+      },
+      "review": "pass",
+      "reviewEvidence": "Actual v2 visual inspection PASS: same design of princess auburn braid, pale blue dress, ivory sleeves, green ribbon, exact same spinner and green couch/ivory embroidered throw, iron door and spinning wheel. Corrected distant castle to village/rolling hills; no duplicate palace visible through tower window. Safe before spindle incident.",
+      "stagingVerified": true,
+      "driveFileId": "1tlqm3wD5HIcOiEHRWA5q0nIoWmhdUfvY",
+      "driveMD5": "9ca83860596d9a0264ebd0347aacbc15",
+      "driveSHA256": "d3af2c338195652e40b77fe750228001409a1fa367631c3e9de72098eb441ee1",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    }
+  ],
+  "provisionalReferences": [
     {
       "scene": "05-roses",
       "sourceGitBlobSha": "36e47679694975f3e2a241c708eb5f8b9a5fd3c8",
@@ -30,5 +79,5 @@
       "reason": "Prince, grey mare and castle design consistent; horse facing away from castle though plot requires approach. Repair perspective preserving character/castle."
     }
   ],
-  "notes": "Three reference images intentionally not uploaded to Drive; repairs pending. All other scenes use the references to lock character designs."
+  "notes": "Repaired and verified jewel cups and spinner tower window; selected source images staged. Other visual candidates remain subject to corrections/byte staging."
 }
