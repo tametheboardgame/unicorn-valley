@@ -159,7 +159,7 @@
       },
       "editorialNote": "The Three Billy-goats Gruff",
       "kind": "short-form/poetry",
-      "stage": "source_and_manuscript_reviewed_original_art_production"
+      "stage": "hidden_title_complete_pending_grouped_reader"
     },
     {
       "order": 9,
@@ -196,31 +196,37 @@
     }
   ],
   "productionCheckpoint": {
-    "utc": "2026-12-30T20:00:00Z",
+    "utc": "2026-12-30T20:11:00Z",
     "manuscriptsReviewed": 10,
     "qualifiedHistoricAssets": 76,
     "plannedOriginals": 109,
     "groups": [
       {
         "branch": "agent/story-house-b04-potter",
-        "head": "d6a3ccf15ff1eb1adf582e5b1d626e3154ab1179",
+        "head": "c231e460cdd811dfb9df65828966726da028325b",
         "titles": 2,
         "originals": 18,
-        "historic": 54
+        "historic": 54,
+        "selectedOriginals": 6,
+        "exactDriveReceipts": 4
       },
       {
         "branch": "agent/story-house-b04-grimm",
         "head": "212e43ea72474f9c5c35e101a8e63c1ce97085a0",
-        "titles": 3,
-        "originals": 29,
-        "historic": 10
+        "titles": 2,
+        "originals": 19,
+        "historic": 10,
+        "status": "Hansel nine accepted, Snow next; Golden Goose handed off"
       },
       {
         "branch": "agent/story-house-b04-andersen",
         "head": "3b9e7a007c65f9fa7d07a447ca3dd73268c1f82e",
         "titles": 2,
         "originals": 21,
-        "historic": 9
+        "historic": 9,
+        "selectedOriginals": 21,
+        "exactDriveReceipts": 17,
+        "rootSourceVisualPass": 11
       },
       {
         "branch": "agent/story-house-b04-pyle",
@@ -238,19 +244,31 @@
       },
       {
         "branch": "agent/story-house-b04-norse",
-        "head": "4384b1f075387c1a47cc88f8d50a8451a31ee75f",
+        "head": "34f5ade71e0875a3c17aed0f18daf81bf4219dc1",
         "titles": 1,
         "originals": 6,
         "historic": 1,
         "selectedOriginals": 6,
         "rootSourceVisualPass": 6,
-        "finalWifPending": true
+        "finalWifPending": false,
+        "wifRun": 52828920319,
+        "rootFinalWifVisualAndExactRemotePass": 6,
+        "status": "hidden_title_complete_pending_grouped_reader"
+      },
+      {
+        "branch": "agent/story-house-b04-goose",
+        "base": "212e43ea72474f9c5c35e101a8e63c1ce97085a0",
+        "titles": 1,
+        "originals": 10,
+        "status": "independent production started; inherit only scoped Goose title paths, not other Grimm content"
       }
     ],
     "notes": [
       "Exact prior historical asset branches reviewed; local source and preflight receipts retained. All ten modern manuscripts root-reviewed.",
       "All six groups resumed after 19:49:09 quota reset. Norse six selected sources independently visually checked; WIF pending.",
-      "Do not integrate before approved reader #466 has completed release qualification. Reconcile latest main; do not publish until all title assets, reader journeys, and protected checks pass."
+      "Do not integrate before approved reader #466 has completed release qualification. Reconcile latest main; do not publish until all title assets, reader journeys, and protected checks pass.",
+      "Reader #466 merged at 97cd9627dcde31aeb2a3d33d2930658963e15c39; production qualification in progress, grouped book integration still gated.",
+      "Norse actual source and final output checked independently, all six exact remote Git blob SHA/size. All eleven Wild Swans source images independently inspected; W11 alt correction requested."
     ]
   }
 }
