@@ -1,0 +1,142 @@
+{
+  "titleId": "rapunzel",
+  "status": "all_actual_art_wif_materialised_exact_qualified",
+  "imagegenResetEpoch": 1798642041,
+  "imagegenResetUtc": "2026-12-30T14:47:21Z",
+  "plannedModernImages": 7,
+  "coverScene": "02-tower-songs",
+  "referenceOrder": [
+    "02-tower-songs",
+    "01-garden-bargain",
+    "03-a-new-friend",
+    "04-silken-ladder",
+    "05-far-from-home",
+    "06-long-search",
+    "07-home-at-last"
+  ],
+  "notes": "All actual source artwork selected, Drive and exact WIF Git WebPs verified, producer and root independent visual pass. Actual reader paths passed both entrances and every edition/art mapping; no remaining art to generate. Root owns grouped integration.",
+  "visualBible": "Rapunzel: pale warm complexion, long golden honey-brown hair shining gold (not bright yellow); dark hazel eyes, round face, narrow brown eyebrows, deep moss-green long dress over ivory linen sleeves, muted blue waist ribbon, small simple brown shoes. At 12 show her visibly young and smaller, later adult around 20, same face; years later after hair cut she has shoulder-length golden hair, same green outfit with blue ribbon and cream apron if outdoors. Gothel: older woman with prominent angular nose, grey hair in a low bun, dark plum hooded wool cloak and weathered staff, non-monster. Prince: adult young man, brown skin, dark curled hair, navy tunic over light linen, dark trousers, brown boots, mustard cloak clasp, no crown during travel, chestnut horse with white star. Tower: solitary tall pale grey cylindrical stone tower, conical weathered blue-slate roof, one open high window (no ground-level door or ladder), forest ring of ash/birch, small winding stream. Before exile, tawny long braid can hang below tower window. After cut no long braid on Rapunzel. Story is original retelling, modern and classic art independent.",
+  "scenes": [
+    {
+      "scene": "01-garden-bargain",
+      "chapterId": "garden-bargain",
+      "blockId": "the-rampion",
+      "title": "A Secret Garden",
+      "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Rapunzel: pale warm complexion, long golden honey-brown hair shining gold (not bright yellow); dark hazel eyes, round face, narrow brown eyebrows, deep moss-green long dress over ivory linen sleeves, muted blue waist ribbon, small simple brown shoes. At 12 show her visibly young and smaller, later adult around 20, same face; years later after hair cut she has shoulder-length golden hair, same green outfit with blue ribbon and cream apron if outdoors. Gothel: older woman with prominent angular nose, grey hair in a low bun, dark plum hooded wool cloak and weathered staff, non-monster. Prince: adult young man, brown skin, dark curled hair, navy tunic over light linen, dark trousers, brown boots, mustard cloak clasp, no crown during travel, chestnut horse with white star. Tower: solitary tall pale grey cylindrical stone tower, conical weathered blue-slate roof, one open high window (no ground-level door or ladder), forest ring of ash/birch, small winding stream. Before exile, tawny long braid can hang below tower window. After cut no long braid on Rapunzel. Story is original retelling, modern and classic art independent. Scene: The father, a young fair-skinned farmer with chestnut hair, dark tan waistcoat and a cream shirt, stands on garden path just inside a low section of the otherwise high stone wall, a small handful of leafy rampion in hands; Gothel bars his path. Rich vegetables, purple wildflower spikes and twilight. Show bargaining expression, not a frightening attack. No Rapunzel (not born at this instant).",
+      "sourceName": "sh2-b03-rapunzel-01-garden-bargain-v01.png",
+      "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+      "classicPlacement": {
+        "chapterId": "page-02",
+        "blockId": "p005"
+      },
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
+      "driveFileId": "1vmZ_vrFXmqJSP7N5mL2WQgVGC-FD0Btb"
+    },
+    {
+      "scene": "02-tower-songs",
+      "chapterId": "tower-songs",
+      "blockId": "the-tower",
+      "title": "The Tower in the Wood",
+      "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Rapunzel: pale warm complexion, long golden honey-brown hair shining gold (not bright yellow); dark hazel eyes, round face, narrow brown eyebrows, deep moss-green long dress over ivory linen sleeves, muted blue waist ribbon, small simple brown shoes. At 12 show her visibly young and smaller, later adult around 20, same face; years later after hair cut she has shoulder-length golden hair, same green outfit with blue ribbon and cream apron if outdoors. Gothel: older woman with prominent angular nose, grey hair in a low bun, dark plum hooded wool cloak and weathered staff, non-monster. Prince: adult young man, brown skin, dark curled hair, navy tunic over light linen, dark trousers, brown boots, mustard cloak clasp, no crown during travel, chestnut horse with white star. Tower: solitary tall pale grey cylindrical stone tower, conical weathered blue-slate roof, one open high window (no ground-level door or ladder), forest ring of ash/birch, small winding stream. Before exile, tawny long braid can hang below tower window. After cut no long braid on Rapunzel. Story is original retelling, modern and classic art independent. Scene: Adult Rapunzel now about 20 leaning out of the small tower window, face and thick long braid visible winding downward close to wall; body inside, safe, no falling, hands resting on sill, forest alive with birds. Composition entire tower centered, recognizable woman in green, no ladder/door, no prince or witch. Bright late-afternoon sun. Cover candidate; center-safe.",
+      "sourceName": "sh2-b03-rapunzel-02-tower-songs-v01.png",
+      "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+      "classicPlacement": {
+        "chapterId": "page-03",
+        "blockId": "p012"
+      },
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": true,
+      "selectedSourceSHA256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
+      "driveFileId": "1XArNGQDQshqw6KlC5tEq736Luyq-kFGc"
+    },
+    {
+      "scene": "03-a-new-friend",
+      "chapterId": "a-new-friend",
+      "blockId": "the-princes-visit",
+      "title": "A New Friend",
+      "alt": "The prince reaches the tower window as the adult Rapunzel greets him; his chestnut horse waits below.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Rapunzel: pale warm complexion, long golden honey-brown hair shining gold (not bright yellow); dark hazel eyes, round face, narrow brown eyebrows, deep moss-green long dress over ivory linen sleeves, muted blue waist ribbon, small simple brown shoes. At 12 show her visibly young and smaller, later adult around 20, same face; years later after hair cut she has shoulder-length golden hair, same green outfit with blue ribbon and cream apron if outdoors. Gothel: older woman with prominent angular nose, grey hair in a low bun, dark plum hooded wool cloak and weathered staff, non-monster. Prince: adult young man, brown skin, dark curled hair, navy tunic over light linen, dark trousers, brown boots, mustard cloak clasp, no crown during travel, chestnut horse with white star. Tower: solitary tall pale grey cylindrical stone tower, conical weathered blue-slate roof, one open high window (no ground-level door or ladder), forest ring of ash/birch, small winding stream. Before exile, tawny long braid can hang below tower window. After cut no long braid on Rapunzel. Story is original retelling, modern and classic art independent. Scene: Dusk, same stone tower seen as close-medium view; Rapunzel's golden braid over stone sill, only adult prince climbed and now grasps sill, Rapunzel warmly greeting him and offering a hand. Show joyful friendship, no precarious dangling, horse chestnut with white star far below if visible. No Gothel.",
+      "sourceName": "sh2-b03-rapunzel-03-a-new-friend-v01.png",
+      "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+      "classicPlacement": {
+        "chapterId": "page-04",
+        "blockId": "p017"
+      },
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
+      "driveFileId": "1lGvC5Nxsk_QT0xDrvxihEIyopxr6mOjo"
+    },
+    {
+      "scene": "04-silken-ladder",
+      "chapterId": "silken-ladder",
+      "blockId": "a-plan-to-leave",
+      "title": "The Silken Ladder",
+      "alt": "Rapunzel works on her silken escape ladder inside the tower by window light.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Rapunzel: pale warm complexion, long golden honey-brown hair shining gold (not bright yellow); dark hazel eyes, round face, narrow brown eyebrows, deep moss-green long dress over ivory linen sleeves, muted blue waist ribbon, small simple brown shoes. At 12 show her visibly young and smaller, later adult around 20, same face; years later after hair cut she has shoulder-length golden hair, same green outfit with blue ribbon and cream apron if outdoors. Gothel: older woman with prominent angular nose, grey hair in a low bun, dark plum hooded wool cloak and weathered staff, non-monster. Prince: adult young man, brown skin, dark curled hair, navy tunic over light linen, dark trousers, brown boots, mustard cloak clasp, no crown during travel, chestnut horse with white star. Tower: solitary tall pale grey cylindrical stone tower, conical weathered blue-slate roof, one open high window (no ground-level door or ladder), forest ring of ash/birch, small winding stream. Before exile, tawny long braid can hang below tower window. After cut no long braid on Rapunzel. Story is original retelling, modern and classic art independent. Scene: Adult Rapunzel sits at a small wooden worktable or on floor beside simple bed, tying chunky ivory silk rope knots into short incomplete ladder with evenly spaced loops (not a finished usable construction diagram); bundle of ropes and book nearby, the long golden braid coiled beside her chair, moss-green dress and blue ribbon. Daylight from high window; peaceful clever planning, no prince/Gothel, no instructions for climbing.",
+      "sourceName": "sh2-b03-rapunzel-04-silken-ladder-v01.png",
+      "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+      "classicPlacement": {
+        "chapterId": "page-04",
+        "blockId": "p020"
+      },
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
+      "driveFileId": "14y9XHnxtqymq-kLuHaXu6uqRAa8lPC_r"
+    },
+    {
+      "scene": "05-far-from-home",
+      "chapterId": "far-from-home",
+      "blockId": "banished",
+      "title": "Far from Home",
+      "alt": "Rapunzel, her hair now short, walks into a dry, lonely valley, leaving the forest behind.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Rapunzel: pale warm complexion, long golden honey-brown hair shining gold (not bright yellow); dark hazel eyes, round face, narrow brown eyebrows, deep moss-green long dress over ivory linen sleeves, muted blue waist ribbon, small simple brown shoes. At 12 show her visibly young and smaller, later adult around 20, same face; years later after hair cut she has shoulder-length golden hair, same green outfit with blue ribbon and cream apron if outdoors. Gothel: older woman with prominent angular nose, grey hair in a low bun, dark plum hooded wool cloak and weathered staff, non-monster. Prince: adult young man, brown skin, dark curled hair, navy tunic over light linen, dark trousers, brown boots, mustard cloak clasp, no crown during travel, chestnut horse with white star. Tower: solitary tall pale grey cylindrical stone tower, conical weathered blue-slate roof, one open high window (no ground-level door or ladder), forest ring of ash/birch, small winding stream. Before exile, tawny long braid can hang below tower window. After cut no long braid on Rapunzel. Story is original retelling, modern and classic art independent. Scene: Adult Rapunzel with newly cut shoulder-length golden honey-brown hair, no long braid anywhere, alone walking into dry stony country with low grasses, distant forest falling away, simple green dress and ivory sleeves blue ribbon still intact, small cloth travel bundle, determined sad face. No witch, no injury, no prince, no tower close by. Soft cloudy late-afternoon.",
+      "sourceName": "sh2-b03-rapunzel-05-far-from-home-v01.png",
+      "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+      "classicPlacement": null,
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
+      "driveFileId": "1lHh-jty2Y8VaOrKuGBU33kTY3McrVweQ"
+    },
+    {
+      "scene": "06-long-search",
+      "chapterId": "the-long-search",
+      "blockId": "wandering",
+      "title": "The Long Search",
+      "alt": "The older prince pauses on a dry country path, listening towards the distant cottage.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Rapunzel: pale warm complexion, long golden honey-brown hair shining gold (not bright yellow); dark hazel eyes, round face, narrow brown eyebrows, deep moss-green long dress over ivory linen sleeves, muted blue waist ribbon, small simple brown shoes. At 12 show her visibly young and smaller, later adult around 20, same face; years later after hair cut she has shoulder-length golden hair, same green outfit with blue ribbon and cream apron if outdoors. Gothel: older woman with prominent angular nose, grey hair in a low bun, dark plum hooded wool cloak and weathered staff, non-monster. Prince: adult young man, brown skin, dark curled hair, navy tunic over light linen, dark trousers, brown boots, mustard cloak clasp, no crown during travel, chestnut horse with white star. Tower: solitary tall pale grey cylindrical stone tower, conical weathered blue-slate roof, one open high window (no ground-level door or ladder), forest ring of ash/birch, small winding stream. Before exile, tawny long braid can hang below tower window. After cut no long braid on Rapunzel. Story is original retelling, modern and classic art independent. Scene: Adult prince a few years later, same brown skin dark curly hair and navy tunic but worn, mustard cloak, eyes gently closed or naturally unfocused with no graphic injuries, walking stick in hand on dry stony path looking toward a small distant modest cottage and garden. No horse, no tower, no other people; early warm sun, a suggestion of hope.",
+      "sourceName": "sh2-b03-rapunzel-06-long-search-v01.png",
+      "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+      "classicPlacement": null,
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "e6679dffe3effa3a9788e83f6c288bc7d9d69b24d4f6e187cd2223aec9392639",
+      "driveFileId": "1Q-QHg92aWgphNH3nWdTbOnKVhfBF1-3F"
+    },
+    {
+      "scene": "07-home-at-last",
+      "chapterId": "home-at-last",
+      "blockId": "reunited",
+      "title": "Home at Last",
+      "alt": "Rapunzel and the prince embrace outside her little home as their two children gather near.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Rapunzel: pale warm complexion, long golden honey-brown hair shining gold (not bright yellow); dark hazel eyes, round face, narrow brown eyebrows, deep moss-green long dress over ivory linen sleeves, muted blue waist ribbon, small simple brown shoes. At 12 show her visibly young and smaller, later adult around 20, same face; years later after hair cut she has shoulder-length golden hair, same green outfit with blue ribbon and cream apron if outdoors. Gothel: older woman with prominent angular nose, grey hair in a low bun, dark plum hooded wool cloak and weathered staff, non-monster. Prince: adult young man, brown skin, dark curled hair, navy tunic over light linen, dark trousers, brown boots, mustard cloak clasp, no crown during travel, chestnut horse with white star. Tower: solitary tall pale grey cylindrical stone tower, conical weathered blue-slate roof, one open high window (no ground-level door or ladder), forest ring of ash/birch, small winding stream. Before exile, tawny long braid can hang below tower window. After cut no long braid on Rapunzel. Story is original retelling, modern and classic art independent. Scene: Same dry-country cottage garden in warm sunlight, adult Rapunzel golden honey-brown hair now shoulder-length (grown since cut), green dress with muted blue waist ribbon and cream apron; same adult prince in worn navy tunic/mustard cloak, brown skin dark curls, reunited with her, exactly two children, one boy one girl approximately age 5–6, gentle family embrace, no one else. His eyes open naturally with no injury. Distant hills, simple cottage, growing herbs. Centre all four faces.",
+      "sourceName": "sh2-b03-rapunzel-07-home-at-last-v01.png",
+      "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+      "classicPlacement": {
+        "chapterId": "page-06",
+        "blockId": "p029"
+      },
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "124196ad31b5425d9704a91d7ecfcd86fe682d070fd36fe0dd3c35f1d1c15f7c",
+      "driveFileId": "1QjfpydU8LE7UrMP1mlYAECpJEqjOcGbO"
+    }
+  ],
+  "actualModernImages": 7
+}

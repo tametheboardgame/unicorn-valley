@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1EYqU-H4lSaP8O7mr6cUMyvAQUe617NEt"
+  },
+  "expectedSourceName": "sh2-b03-the-sleeping-beauty-07-garden-v01.png",
+  "destination": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

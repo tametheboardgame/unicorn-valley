@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1yTS61Z1bLUQrlZEvz4r_iH4K8riBZbFE"
+  },
+  "expectedSourceName": "sh2-b03-rumpelstiltskin-06-last-guess-v01.png",
+  "destination": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,611 @@
+{
+  "titleId": "rumpelstiltskin",
+  "status": "success",
+  "candidateScope": "Isolated disposable local 39-title candidate, exact WIF-matching WebP bytes, identical chapter/edition/illustration manifests except publication visibility and final rights evidence prose. Actual title entrance and physical Story House book interaction via diagnostic positioning and Enter. Never real Adventure save. Protected integrated CI/hosted verification remains root-owned.",
+  "pageVisits": 44,
+  "placements": 38,
+  "browserErrors": [],
+  "existing37CatalogueEntriesUnchanged": true,
+  "routes": [
+    {
+      "entrance": "title",
+      "viewport": [800, 1280],
+      "adventureUnchanged": true,
+      "pageVisits": 22,
+      "placements": 19,
+      "book": {
+        "id": "rumpelstiltskin",
+        "editionSets": [
+          {
+            "edition": "story-house",
+            "set": "modern",
+            "pages": [
+              {
+                "id": "a-boast",
+                "images": [
+                  {
+                    "id": "generated-01-a-boast",
+                    "block": "a-foolish-boast",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel."
+                  }
+                ]
+              },
+              {
+                "id": "the-first-night",
+                "images": [
+                  {
+                    "id": "generated-02-first-night",
+                    "block": "a-necklace-for-gold",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise."
+                  }
+                ]
+              },
+              {
+                "id": "three-impossible-nights",
+                "images": [
+                  {
+                    "id": "generated-03-third-night",
+                    "block": "the-third-bargain",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The miller's daughter has nothing left to offer as the little man returns to the largest straw-filled chamber."
+                  }
+                ]
+              },
+              {
+                "id": "the-promise",
+                "images": [
+                  {
+                    "id": "generated-04-the-promise",
+                    "block": "the-three-days",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery."
+                  }
+                ]
+              },
+              {
+                "id": "the-hidden-name",
+                "images": [
+                  {
+                    "id": "generated-05-hidden-name",
+                    "block": "the-messengers-discovery",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire."
+                  }
+                ]
+              },
+              {
+                "id": "the-last-guess",
+                "images": [
+                  {
+                    "id": "generated-06-last-guess",
+                    "block": "a-name-at-last",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen smiles as Rumpelstiltskin stomps away after she guesses his name; her baby is safe in her arms."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "story-house",
+            "set": "historic-companion",
+            "pages": [
+              {
+                "id": "a-boast",
+                "images": [
+                  {
+                    "id": "generated-01-a-boast",
+                    "block": "a-foolish-boast",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel."
+                  }
+                ]
+              },
+              {
+                "id": "the-first-night",
+                "images": [
+                  {
+                    "id": "crane-spinning-headpiece",
+                    "block": "a-necklace-for-gold",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-spinning-headpiece.webp",
+                    "width": 640,
+                    "height": 218,
+                    "alt": "The miller’s daughter sits beside a spinning wheel as the little man approaches."
+                  }
+                ]
+              },
+              {
+                "id": "three-impossible-nights",
+                "images": [
+                  {
+                    "id": "generated-03-third-night",
+                    "block": "the-third-bargain",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The miller's daughter has nothing left to offer as the little man returns to the largest straw-filled chamber."
+                  }
+                ]
+              },
+              {
+                "id": "the-promise",
+                "images": [
+                  {
+                    "id": "generated-04-the-promise",
+                    "block": "the-three-days",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery."
+                  }
+                ]
+              },
+              {
+                "id": "the-hidden-name",
+                "images": [
+                  {
+                    "id": "crane-name-tailpiece",
+                    "block": "the-messengers-discovery",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-name-tailpiece.webp",
+                    "width": 640,
+                    "height": 344,
+                    "alt": "The little man dances amid scattered letters inside a circular decorative design."
+                  }
+                ]
+              },
+              {
+                "id": "the-last-guess",
+                "images": [
+                  {
+                    "id": "generated-06-last-guess",
+                    "block": "a-name-at-last",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen smiles as Rumpelstiltskin stomps away after she guesses his name; her baby is safe in her arms."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "full-classic",
+            "set": "classic",
+            "pages": [
+              {
+                "id": "page-01",
+                "images": [
+                  {
+                    "id": "crane-miller-initial",
+                    "block": "p001",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-miller-initial.webp",
+                    "width": 118,
+                    "height": 120,
+                    "alt": "Decorated initial T showing the miller and crowned king in conversation."
+                  },
+                  {
+                    "id": "crane-spinning-headpiece",
+                    "block": "p009",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-spinning-headpiece.webp",
+                    "width": 640,
+                    "height": 218,
+                    "alt": "The miller’s daughter sits beside a spinning wheel as the little man approaches."
+                  }
+                ]
+              },
+              {
+                "id": "page-02",
+                "images": []
+              },
+              {
+                "id": "page-03",
+                "images": []
+              },
+              {
+                "id": "page-04",
+                "images": [
+                  {
+                    "id": "crane-name-tailpiece",
+                    "block": "p034",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-name-tailpiece.webp",
+                    "width": 640,
+                    "height": 344,
+                    "alt": "The little man dances amid scattered letters inside a circular decorative design."
+                  }
+                ]
+              },
+              {
+                "id": "page-05",
+                "images": []
+              }
+            ]
+          },
+          {
+            "edition": "full-classic",
+            "set": "modern",
+            "pages": [
+              {
+                "id": "page-01",
+                "images": [
+                  {
+                    "id": "generated-01-a-boast",
+                    "block": "p004",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel."
+                  }
+                ]
+              },
+              {
+                "id": "page-02",
+                "images": [
+                  {
+                    "id": "generated-02-first-night",
+                    "block": "p011",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise."
+                  }
+                ]
+              },
+              {
+                "id": "page-03",
+                "images": [
+                  {
+                    "id": "generated-04-the-promise",
+                    "block": "p026",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery."
+                  }
+                ]
+              },
+              {
+                "id": "page-04",
+                "images": [
+                  {
+                    "id": "generated-05-hidden-name",
+                    "block": "p034",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire."
+                  }
+                ]
+              },
+              {
+                "id": "page-05",
+                "images": []
+              }
+            ]
+          }
+        ],
+        "reopenBookmarkMatches": {
+          "edition": "full-classic",
+          "set": "modern",
+          "chapter": "page-05"
+        },
+        "orientationAndSizeKeptChapter": true
+      }
+    },
+    {
+      "entrance": "physical",
+      "viewport": [800, 1280],
+      "adventureUnchanged": true,
+      "pageVisits": 22,
+      "placements": 19,
+      "book": {
+        "id": "rumpelstiltskin",
+        "editionSets": [
+          {
+            "edition": "story-house",
+            "set": "modern",
+            "pages": [
+              {
+                "id": "a-boast",
+                "images": [
+                  {
+                    "id": "generated-01-a-boast",
+                    "block": "a-foolish-boast",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel."
+                  }
+                ]
+              },
+              {
+                "id": "the-first-night",
+                "images": [
+                  {
+                    "id": "generated-02-first-night",
+                    "block": "a-necklace-for-gold",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise."
+                  }
+                ]
+              },
+              {
+                "id": "three-impossible-nights",
+                "images": [
+                  {
+                    "id": "generated-03-third-night",
+                    "block": "the-third-bargain",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The miller's daughter has nothing left to offer as the little man returns to the largest straw-filled chamber."
+                  }
+                ]
+              },
+              {
+                "id": "the-promise",
+                "images": [
+                  {
+                    "id": "generated-04-the-promise",
+                    "block": "the-three-days",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery."
+                  }
+                ]
+              },
+              {
+                "id": "the-hidden-name",
+                "images": [
+                  {
+                    "id": "generated-05-hidden-name",
+                    "block": "the-messengers-discovery",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire."
+                  }
+                ]
+              },
+              {
+                "id": "the-last-guess",
+                "images": [
+                  {
+                    "id": "generated-06-last-guess",
+                    "block": "a-name-at-last",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen smiles as Rumpelstiltskin stomps away after she guesses his name; her baby is safe in her arms."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "story-house",
+            "set": "historic-companion",
+            "pages": [
+              {
+                "id": "a-boast",
+                "images": [
+                  {
+                    "id": "generated-01-a-boast",
+                    "block": "a-foolish-boast",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel."
+                  }
+                ]
+              },
+              {
+                "id": "the-first-night",
+                "images": [
+                  {
+                    "id": "crane-spinning-headpiece",
+                    "block": "a-necklace-for-gold",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-spinning-headpiece.webp",
+                    "width": 640,
+                    "height": 218,
+                    "alt": "The miller’s daughter sits beside a spinning wheel as the little man approaches."
+                  }
+                ]
+              },
+              {
+                "id": "three-impossible-nights",
+                "images": [
+                  {
+                    "id": "generated-03-third-night",
+                    "block": "the-third-bargain",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The miller's daughter has nothing left to offer as the little man returns to the largest straw-filled chamber."
+                  }
+                ]
+              },
+              {
+                "id": "the-promise",
+                "images": [
+                  {
+                    "id": "generated-04-the-promise",
+                    "block": "the-three-days",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery."
+                  }
+                ]
+              },
+              {
+                "id": "the-hidden-name",
+                "images": [
+                  {
+                    "id": "crane-name-tailpiece",
+                    "block": "the-messengers-discovery",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-name-tailpiece.webp",
+                    "width": 640,
+                    "height": 344,
+                    "alt": "The little man dances amid scattered letters inside a circular decorative design."
+                  }
+                ]
+              },
+              {
+                "id": "the-last-guess",
+                "images": [
+                  {
+                    "id": "generated-06-last-guess",
+                    "block": "a-name-at-last",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen smiles as Rumpelstiltskin stomps away after she guesses his name; her baby is safe in her arms."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "full-classic",
+            "set": "classic",
+            "pages": [
+              {
+                "id": "page-01",
+                "images": [
+                  {
+                    "id": "crane-miller-initial",
+                    "block": "p001",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-miller-initial.webp",
+                    "width": 118,
+                    "height": 120,
+                    "alt": "Decorated initial T showing the miller and crowned king in conversation."
+                  },
+                  {
+                    "id": "crane-spinning-headpiece",
+                    "block": "p009",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-spinning-headpiece.webp",
+                    "width": 640,
+                    "height": 218,
+                    "alt": "The miller’s daughter sits beside a spinning wheel as the little man approaches."
+                  }
+                ]
+              },
+              {
+                "id": "page-02",
+                "images": []
+              },
+              {
+                "id": "page-03",
+                "images": []
+              },
+              {
+                "id": "page-04",
+                "images": [
+                  {
+                    "id": "crane-name-tailpiece",
+                    "block": "p034",
+                    "src": "/stories/rumpelstiltskin/illustrations/historic/crane-name-tailpiece.webp",
+                    "width": 640,
+                    "height": 344,
+                    "alt": "The little man dances amid scattered letters inside a circular decorative design."
+                  }
+                ]
+              },
+              {
+                "id": "page-05",
+                "images": []
+              }
+            ]
+          },
+          {
+            "edition": "full-classic",
+            "set": "modern",
+            "pages": [
+              {
+                "id": "page-01",
+                "images": [
+                  {
+                    "id": "generated-01-a-boast",
+                    "block": "p004",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel."
+                  }
+                ]
+              },
+              {
+                "id": "page-02",
+                "images": [
+                  {
+                    "id": "generated-02-first-night",
+                    "block": "p011",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise."
+                  }
+                ]
+              },
+              {
+                "id": "page-03",
+                "images": [
+                  {
+                    "id": "generated-04-the-promise",
+                    "block": "p026",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery."
+                  }
+                ]
+              },
+              {
+                "id": "page-04",
+                "images": [
+                  {
+                    "id": "generated-05-hidden-name",
+                    "block": "p034",
+                    "src": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire."
+                  }
+                ]
+              },
+              {
+                "id": "page-05",
+                "images": []
+              }
+            ]
+          }
+        ],
+        "reopenBookmarkMatches": {
+          "edition": "full-classic",
+          "set": "modern",
+          "chapter": "page-05"
+        },
+        "orientationAndSizeKeptChapter": true
+      }
+    }
+  ]
+}

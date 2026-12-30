@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1DuMRVqHKSLvnYK-1lhKlp7E9gI9v2Djd"
+  },
+  "expectedSourceName": "sh2-b03-kitten-08-pond-v02.png",
+  "destination": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-08-pond.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

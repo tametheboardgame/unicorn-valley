@@ -1,0 +1,648 @@
+{
+  "title": "The Little Mermaid",
+  "id": "the-little-mermaid",
+  "stage": "qualified_hidden_draft_ready_for_batch_integration",
+  "modern": {
+    "chapters": [
+      {
+        "id": "beneath-the-waves",
+        "title": "Beneath the Waves",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "the-birthday-ship",
+        "title": "The Birthday Ship",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-shore",
+        "title": "The Shore",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-wish-for-a-soul",
+        "title": "The Wish for a Soul",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-witchs-bargain",
+        "title": "The Witch's Bargain",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "life-on-land",
+        "title": "Life on Land",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "the-princes-choice",
+        "title": "The Prince's Choice",
+        "path": "chapters/07.md"
+      },
+      {
+        "id": "the-daughters-of-the-air",
+        "title": "The Daughters of the Air",
+        "path": "chapters/08.md"
+      }
+    ],
+    "wordCount": 1808
+  },
+  "classic": {
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Little Mermaid",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "Continued (2)",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "Continued (3)",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "Continued (4)",
+        "path": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "Continued (5)",
+        "path": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "Continued (6)",
+        "path": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "Continued (7)",
+        "path": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "Continued (8)",
+        "path": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "Continued (9)",
+        "path": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "Continued (10)",
+        "path": "editions/full-classic/pages/page-10.md"
+      },
+      {
+        "id": "page-11",
+        "title": "Continued (11)",
+        "path": "editions/full-classic/pages/page-11.md"
+      },
+      {
+        "id": "page-12",
+        "title": "Continued (12)",
+        "path": "editions/full-classic/pages/page-12.md"
+      },
+      {
+        "id": "page-13",
+        "title": "Continued (13)",
+        "path": "editions/full-classic/pages/page-13.md"
+      },
+      {
+        "id": "page-14",
+        "title": "Continued (14)",
+        "path": "editions/full-classic/pages/page-14.md"
+      },
+      {
+        "id": "page-15",
+        "title": "Continued (15)",
+        "path": "editions/full-classic/pages/page-15.md"
+      },
+      {
+        "id": "page-16",
+        "title": "Continued (16)",
+        "path": "editions/full-classic/pages/page-16.md"
+      },
+      {
+        "id": "page-17",
+        "title": "Continued (17)",
+        "path": "editions/full-classic/pages/page-17.md"
+      },
+      {
+        "id": "page-18",
+        "title": "Continued (18)",
+        "path": "editions/full-classic/pages/page-18.md"
+      },
+      {
+        "id": "page-19",
+        "title": "Continued (19)",
+        "path": "editions/full-classic/pages/page-19.md"
+      },
+      {
+        "id": "page-20",
+        "title": "Continued (20)",
+        "path": "editions/full-classic/pages/page-20.md"
+      },
+      {
+        "id": "page-21",
+        "title": "Continued (21)",
+        "path": "editions/full-classic/pages/page-21.md"
+      },
+      {
+        "id": "page-22",
+        "title": "Continued (22)",
+        "path": "editions/full-classic/pages/page-22.md"
+      },
+      {
+        "id": "page-23",
+        "title": "Continued (23)",
+        "path": "editions/full-classic/pages/page-23.md"
+      },
+      {
+        "id": "page-24",
+        "title": "Continued (24)",
+        "path": "editions/full-classic/pages/page-24.md"
+      },
+      {
+        "id": "page-25",
+        "title": "Continued (25)",
+        "path": "editions/full-classic/pages/page-25.md"
+      },
+      {
+        "id": "page-26",
+        "title": "Continued (26)",
+        "path": "editions/full-classic/pages/page-26.md"
+      },
+      {
+        "id": "page-27",
+        "title": "Continued (27)",
+        "path": "editions/full-classic/pages/page-27.md"
+      },
+      {
+        "id": "page-28",
+        "title": "Continued (28)",
+        "path": "editions/full-classic/pages/page-28.md"
+      },
+      {
+        "id": "page-29",
+        "title": "Continued (29)",
+        "path": "editions/full-classic/pages/page-29.md"
+      },
+      {
+        "id": "page-30",
+        "title": "Continued (30)",
+        "path": "editions/full-classic/pages/page-30.md"
+      },
+      {
+        "id": "page-31",
+        "title": "Continued (31)",
+        "path": "editions/full-classic/pages/page-31.md"
+      },
+      {
+        "id": "page-32",
+        "title": "Continued (32)",
+        "path": "editions/full-classic/pages/page-32.md"
+      },
+      {
+        "id": "page-33",
+        "title": "Continued (33)",
+        "path": "editions/full-classic/pages/page-33.md"
+      },
+      {
+        "id": "page-34",
+        "title": "Continued (34)",
+        "path": "editions/full-classic/pages/page-34.md"
+      }
+    ],
+    "wordCount": 9225,
+    "sourceParagraphMap": {
+      "1": {
+        "chapterId": "page-01",
+        "blockId": "original-p001"
+      },
+      "2": {
+        "chapterId": "page-01",
+        "blockId": "original-p002"
+      },
+      "3": {
+        "chapterId": "page-01",
+        "blockId": "original-p003"
+      },
+      "4": {
+        "chapterId": "page-01",
+        "blockId": "original-p004"
+      },
+      "5": {
+        "chapterId": "page-02",
+        "blockId": "original-p005"
+      },
+      "6": {
+        "chapterId": "page-02",
+        "blockId": "original-p006"
+      },
+      "7": {
+        "chapterId": "page-02",
+        "blockId": "original-p007"
+      },
+      "8": {
+        "chapterId": "page-03",
+        "blockId": "original-p008"
+      },
+      "9": {
+        "chapterId": "page-03",
+        "blockId": "original-p009"
+      },
+      "10": {
+        "chapterId": "page-04",
+        "blockId": "original-p010"
+      },
+      "11": {
+        "chapterId": "page-04",
+        "blockId": "original-p011"
+      },
+      "12": {
+        "chapterId": "page-04",
+        "blockId": "original-p012"
+      },
+      "13": {
+        "chapterId": "page-04",
+        "blockId": "original-p013"
+      },
+      "14": {
+        "chapterId": "page-05",
+        "blockId": "original-p014"
+      },
+      "15": {
+        "chapterId": "page-05",
+        "blockId": "original-p015"
+      },
+      "16": {
+        "chapterId": "page-05",
+        "blockId": "original-p016"
+      },
+      "17": {
+        "chapterId": "page-06",
+        "blockId": "original-p017"
+      },
+      "18": {
+        "chapterId": "page-06",
+        "blockId": "original-p018"
+      },
+      "19": {
+        "chapterId": "page-07",
+        "blockId": "original-p019"
+      },
+      "20": {
+        "chapterId": "page-07",
+        "blockId": "original-p020"
+      },
+      "21": {
+        "chapterId": "page-08",
+        "blockId": "original-p021"
+      },
+      "22": {
+        "chapterId": "page-08",
+        "blockId": "original-p022"
+      },
+      "23": {
+        "chapterId": "page-08",
+        "blockId": "original-p023"
+      },
+      "24": {
+        "chapterId": "page-08",
+        "blockId": "original-p024"
+      },
+      "25": {
+        "chapterId": "page-08",
+        "blockId": "original-p025"
+      },
+      "26": {
+        "chapterId": "page-08",
+        "blockId": "original-p026"
+      },
+      "27": {
+        "chapterId": "page-08",
+        "blockId": "original-p027"
+      },
+      "28": {
+        "chapterId": "page-08",
+        "blockId": "original-p028"
+      },
+      "29": {
+        "chapterId": "page-09",
+        "blockId": "original-p029"
+      },
+      "30": {
+        "chapterId": "page-09",
+        "blockId": "original-p030"
+      },
+      "31": {
+        "chapterId": "page-10",
+        "blockId": "original-p031"
+      },
+      "32": {
+        "chapterId": "page-10",
+        "blockId": "original-p032"
+      },
+      "33": {
+        "chapterId": "page-11",
+        "blockId": "original-p033"
+      },
+      "34": {
+        "chapterId": "page-12",
+        "blockId": "original-p034"
+      },
+      "35": {
+        "chapterId": "page-12",
+        "blockId": "original-p035"
+      },
+      "36": {
+        "chapterId": "page-12",
+        "blockId": "original-p036"
+      },
+      "37": {
+        "chapterId": "page-13",
+        "blockId": "original-p037"
+      },
+      "38": {
+        "chapterId": "page-13",
+        "blockId": "original-p038"
+      },
+      "39": {
+        "chapterId": "page-13",
+        "blockId": "original-p039"
+      },
+      "40": {
+        "chapterId": "page-13",
+        "blockId": "original-p040"
+      },
+      "41": {
+        "chapterId": "page-14",
+        "blockId": "original-p041"
+      },
+      "42": {
+        "chapterId": "page-14",
+        "blockId": "original-p042"
+      },
+      "43": {
+        "chapterId": "page-14",
+        "blockId": "original-p043"
+      },
+      "44": {
+        "chapterId": "page-14",
+        "blockId": "original-p044"
+      },
+      "45": {
+        "chapterId": "page-14",
+        "blockId": "original-p045"
+      },
+      "46": {
+        "chapterId": "page-15",
+        "blockId": "original-p046"
+      },
+      "47": {
+        "chapterId": "page-15",
+        "blockId": "original-p047"
+      },
+      "48": {
+        "chapterId": "page-15",
+        "blockId": "original-p048"
+      },
+      "49": {
+        "chapterId": "page-16",
+        "blockId": "original-p049"
+      },
+      "50": {
+        "chapterId": "page-16",
+        "blockId": "original-p050"
+      },
+      "51": {
+        "chapterId": "page-16",
+        "blockId": "original-p051"
+      },
+      "52": {
+        "chapterId": "page-16",
+        "blockId": "original-p052"
+      },
+      "53": {
+        "chapterId": "page-17",
+        "blockId": "original-p053"
+      },
+      "54": {
+        "chapterId": "page-17",
+        "blockId": "original-p054"
+      },
+      "55": {
+        "chapterId": "page-17",
+        "blockId": "original-p055"
+      },
+      "56": {
+        "chapterId": "page-17",
+        "blockId": "original-p056"
+      },
+      "57": {
+        "chapterId": "page-18",
+        "blockId": "original-p057"
+      },
+      "58": {
+        "chapterId": "page-19",
+        "blockId": "original-p058"
+      },
+      "59": {
+        "chapterId": "page-20",
+        "blockId": "original-p059"
+      },
+      "60": {
+        "chapterId": "page-20",
+        "blockId": "original-p060"
+      },
+      "61": {
+        "chapterId": "page-21",
+        "blockId": "original-p061"
+      },
+      "62": {
+        "chapterId": "page-21",
+        "blockId": "original-p062"
+      },
+      "63": {
+        "chapterId": "page-21",
+        "blockId": "original-p063"
+      },
+      "64": {
+        "chapterId": "page-21",
+        "blockId": "original-p064"
+      },
+      "65": {
+        "chapterId": "page-22",
+        "blockId": "original-p065"
+      },
+      "66": {
+        "chapterId": "page-22",
+        "blockId": "original-p066"
+      },
+      "67": {
+        "chapterId": "page-22",
+        "blockId": "original-p067"
+      },
+      "68": {
+        "chapterId": "page-22",
+        "blockId": "original-p068"
+      },
+      "69": {
+        "chapterId": "page-22",
+        "blockId": "original-p069"
+      },
+      "70": {
+        "chapterId": "page-23",
+        "blockId": "original-p070"
+      },
+      "71": {
+        "chapterId": "page-23",
+        "blockId": "original-p071"
+      },
+      "72": {
+        "chapterId": "page-24",
+        "blockId": "original-p072"
+      },
+      "73": {
+        "chapterId": "page-25",
+        "blockId": "original-p073"
+      },
+      "74": {
+        "chapterId": "page-25",
+        "blockId": "original-p074"
+      },
+      "75": {
+        "chapterId": "page-25",
+        "blockId": "original-p075"
+      },
+      "76": {
+        "chapterId": "page-26",
+        "blockId": "original-p076"
+      },
+      "77": {
+        "chapterId": "page-26",
+        "blockId": "original-p077"
+      },
+      "78": {
+        "chapterId": "page-26",
+        "blockId": "original-p078"
+      },
+      "79": {
+        "chapterId": "page-26",
+        "blockId": "original-p079"
+      },
+      "80": {
+        "chapterId": "page-27",
+        "blockId": "original-p080"
+      },
+      "81": {
+        "chapterId": "page-27",
+        "blockId": "original-p081"
+      },
+      "82": {
+        "chapterId": "page-27",
+        "blockId": "original-p082"
+      },
+      "83": {
+        "chapterId": "page-28",
+        "blockId": "original-p083"
+      },
+      "84": {
+        "chapterId": "page-28",
+        "blockId": "original-p084"
+      },
+      "85": {
+        "chapterId": "page-28",
+        "blockId": "original-p085"
+      },
+      "86": {
+        "chapterId": "page-29",
+        "blockId": "original-p086"
+      },
+      "87": {
+        "chapterId": "page-29",
+        "blockId": "original-p087"
+      },
+      "88": {
+        "chapterId": "page-29",
+        "blockId": "original-p088"
+      },
+      "89": {
+        "chapterId": "page-29",
+        "blockId": "original-p089"
+      },
+      "90": {
+        "chapterId": "page-29",
+        "blockId": "original-p090"
+      },
+      "91": {
+        "chapterId": "page-30",
+        "blockId": "original-p091"
+      },
+      "92": {
+        "chapterId": "page-30",
+        "blockId": "original-p092"
+      },
+      "93": {
+        "chapterId": "page-30",
+        "blockId": "original-p093"
+      },
+      "94": {
+        "chapterId": "page-31",
+        "blockId": "original-p094"
+      },
+      "95": {
+        "chapterId": "page-31",
+        "blockId": "original-p095"
+      },
+      "96": {
+        "chapterId": "page-32",
+        "blockId": "original-p096"
+      },
+      "97": {
+        "chapterId": "page-32",
+        "blockId": "original-p097"
+      },
+      "98": {
+        "chapterId": "page-32",
+        "blockId": "original-p098"
+      },
+      "99": {
+        "chapterId": "page-33",
+        "blockId": "original-p099"
+      },
+      "100": {
+        "chapterId": "page-33",
+        "blockId": "original-p100"
+      },
+      "101": {
+        "chapterId": "page-33",
+        "blockId": "original-p101"
+      },
+      "102": {
+        "chapterId": "page-34",
+        "blockId": "original-p102"
+      }
+    }
+  },
+  "art": {
+    "planned": 11,
+    "selectedNew": 11,
+    "historic": 3,
+    "modernCoverSceneId": "01-coral-palace",
+    "classicCover": {
+      "path": "illustrations/historic/tegner-leaf-413.webp",
+      "alt": "A sailing ship struggles amid stormy waves and lightning."
+    },
+    "generatedPlacementCount": 22
+  },
+  "draftBook": "public/stories/the-little-mermaid/book.json",
+  "notes": "Both Modern and complete Full Classic text editions and independent modern and historical illustration and cover sets complete. Hidden from generated catalogue until batch integration. Exact art identities, source proof, WIF output hashes and corrected mapping recorded alongside this title. Root owns collective publish gate."
+}

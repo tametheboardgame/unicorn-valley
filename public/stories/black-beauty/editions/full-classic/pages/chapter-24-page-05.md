@@ -1,0 +1,2 @@
+<!-- block:c24-p029 -->
+Two days after the accident, Blantyre paid me a visit: he patted me and praised me very much, he told Lord George that he was sure the horse knew of Annie's danger as well as he did. "I could not have held him in, if I would," said he; "she ought never to ride any other horse." I found by their conversation, that my young mistress was now out of danger, and would soon be able to ride again. This was good news to me, and I looked forward to a happy life.

@@ -8,7 +8,7 @@ parallel_safe: false
 human_gate: Woods approved, positive Brook and Grotto feedback, resident and wayfinding review, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns and village scenery at camera edges.
 ---
 
 # World art and interaction quality
@@ -78,6 +78,18 @@ On the #457 Everhorn preview open `?diagnostics=1&visit=brook` and choose **Ripp
 The [0a56e973](https://github.com/tametheboardgame/unicorn-valley/commit/0a56e9737c0e6117d8ea14cf0f8223f6d4aef0f0) preview passed real touch events on simulated 1024 × 768, 768 × 1024 and 915 × 412 screens. Taps on Ripple’s face, name and body from both banks opened the painted portrait. Walking around her, stopping at the Woods sign, routing around it and entering the Woods kept the local save sentinel unchanged. A separate ordinary Continue and reload with reduced motion migrated a synthetic version 2 save to version 13, retaining Starlight, Crystal Brook and 18 Shimmers.
 
 The Splash panel briefly obscured Starlight when tapping from upstream. Place the clue on the clear side of the water at activation and leave it anchored there. Check its edges against the player, name and viewport, including repeat taps. In alternating Canvas runs the transition test passed once on the integrated build, then missed the Village entry limit. Both comparison runs on 7f821018 missed the Glade baseline. Keep the performance gate open.
+
+### Rescue checks and main refresh
+
+- Reconciled the [Splash fix](https://github.com/tametheboardgame/unicorn-valley/commit/22a73cd82a2e5257849bb37a5f09bcae1cf0a63b) with main #465. All Story House assets and records match the released batch. The Splash layout passed four local touch approaches, both keyboard directions, repeated reactions and the build budgets.
+- [Run 52790411728](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52790411728) showed both rescues completing. Position polls transferred about 540 to 710 KB per sample. Wiggle reached x 749 in the last trace frame and Pipkin was moving towards x 914. Check inside the page for exactly one visible critter at the same rounded destination within the original six seconds. Leave rescue behaviour, reloads and rewards unchanged.
+- Sunbeam Village movement measured 181 ms at p95 on that run (limit 180). The two Cup journeys and Story House bookmark journey timed out. Retest those journeys without extending their deadlines. Preserve the separate physical performance and production gates.
+
+### Sunbeam movement and scenery
+
+- Both Cup journeys, both rescues and the bookmark journey passed on local rerun. The rescues also passed after moving position observation into the browser. Sunbeam movement still missed p95 before the camera change.
+- A camera at the west entrance was submitting the chess table’s 101 parts even with the entire set off screen. Fifteen fixed groups now skip drawing when their full painted reach is outside the camera. This covers the table, shop fronts, homes, playground, Willow’s garden, flower beds and trees. Preserve their scene objects, depth, interactions and collisions. Unusual transforms use the original Phaser behaviour. If extending any art, check the outermost stroke including graphics children, shadows, text and roof ornaments.
+- At each of 54 camera centres across six rows of the village, render the same frame twice, once with normal bounds and once with every group in range. At 1280 × 720, every Canvas pixel matched. Mean fill calls fell from 599 to 444 and arcs from 714 to 566. From three to ten groups were in range. This adds no textures. The startup bundle is 554.5 KiB gzip over 11 requests. The first local timing run with culling missed Village entry at 1,093 ms against 1,000. Retain the timing gate and repeat on a tablet.
 
 ## Water and waymarks
 
@@ -168,7 +180,7 @@ This inventory follows the scene manifest, room definitions, race hubs and share
 
 ## Scope and ownership
 
-The World draft includes [#453](https://github.com/tametheboardgame/unicorn-valley/pull/453) through `53ef0f1d` and main #462 (`fc002a0e`), including the engineering work recorded in #461. The Story House release, its stream record and root integration files come unchanged from main. The first refresh joined `5892bc9e` to the original #457 head `f31402e4`. The engineering preview was used for its reviewed painter adaptation only. The new work uses the same scene-owned drawing tools as WP08A. No catalogue, reader, book, economy, mini-game rule or save schema changes. The Firefly Lantern post is a world launch point only. Keep both World drafts out of production until authorised. Recheck both heads and the integrated diff before release qualification.
+The World draft includes [#453](https://github.com/tametheboardgame/unicorn-valley/pull/453) through `53ef0f1d` and main #465 (`97897709`), including the engineering work recorded in #461. The Story House release, its stream record and root integration files come unchanged from main. The first refresh joined `5892bc9e` to the original #457 head `f31402e4`. The engineering preview was used for its reviewed painter adaptation only. The new work uses the same scene-owned drawing tools as WP08A. No catalogue, reader, book, economy, mini-game rule or save schema changes. The Firefly Lantern post is a world launch point only. Keep both World drafts out of production until authorised. Recheck both heads and the integrated diff before release qualification.
 
 ## Approved Woods review
 

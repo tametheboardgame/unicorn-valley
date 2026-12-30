@@ -1,0 +1,713 @@
+{
+  "titleId": "rapunzel",
+  "status": "success",
+  "candidateScope": "Isolated disposable local 39-title candidate, exact WIF-matching WebP bytes, identical chapter/edition/illustration manifests except publication visibility and final rights evidence prose. Actual title entrance and physical Story House book interaction via diagnostic positioning and Enter. Never real Adventure save. Protected integrated CI/hosted verification remains root-owned.",
+  "pageVisits": 52,
+  "placements": 46,
+  "browserErrors": [],
+  "existing37CatalogueEntriesUnchanged": true,
+  "routes": [
+    {
+      "entrance": "title",
+      "viewport": [800, 1280],
+      "adventureUnchanged": true,
+      "pageVisits": 26,
+      "placements": 23,
+      "book": {
+        "id": "rapunzel",
+        "editionSets": [
+          {
+            "edition": "story-house",
+            "set": "modern",
+            "pages": [
+              {
+                "id": "garden-bargain",
+                "images": [
+                  {
+                    "id": "generated-01-garden-bargain",
+                    "block": "the-rampion",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind."
+                  }
+                ]
+              },
+              {
+                "id": "tower-songs",
+                "images": [
+                  {
+                    "id": "generated-02-tower-songs",
+                    "block": "the-tower",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window."
+                  }
+                ]
+              },
+              {
+                "id": "a-new-friend",
+                "images": [
+                  {
+                    "id": "generated-03-a-new-friend",
+                    "block": "the-princes-visit",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The prince reaches the tower window as the adult Rapunzel greets him; his chestnut horse waits below."
+                  }
+                ]
+              },
+              {
+                "id": "silken-ladder",
+                "images": [
+                  {
+                    "id": "generated-04-silken-ladder",
+                    "block": "a-plan-to-leave",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel works on her silken escape ladder inside the tower by window light."
+                  }
+                ]
+              },
+              {
+                "id": "far-from-home",
+                "images": [
+                  {
+                    "id": "generated-05-far-from-home",
+                    "block": "banished",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel, her hair now short, walks into a dry, lonely valley, leaving the forest behind."
+                  }
+                ]
+              },
+              {
+                "id": "the-long-search",
+                "images": [
+                  {
+                    "id": "generated-06-long-search",
+                    "block": "wandering",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The older prince pauses on a dry country path, listening towards the distant cottage."
+                  }
+                ]
+              },
+              {
+                "id": "home-at-last",
+                "images": [
+                  {
+                    "id": "generated-07-home-at-last",
+                    "block": "reunited",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel and the prince embrace outside her little home as their two children gather near."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "story-house",
+            "set": "historic-companion",
+            "pages": [
+              {
+                "id": "garden-bargain",
+                "images": [
+                  {
+                    "id": "generated-01-garden-bargain",
+                    "block": "the-rampion",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind."
+                  }
+                ]
+              },
+              {
+                "id": "tower-songs",
+                "images": [
+                  {
+                    "id": "generated-02-tower-songs",
+                    "block": "the-tower",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window."
+                  }
+                ]
+              },
+              {
+                "id": "a-new-friend",
+                "images": [
+                  {
+                    "id": "crane-tower-plate",
+                    "block": "the-princes-visit",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-tower-plate.webp",
+                    "width": 628,
+                    "height": 1011,
+                    "alt": "The prince climbs Rapunzel’s hair to the high tower window."
+                  }
+                ]
+              },
+              {
+                "id": "silken-ladder",
+                "images": [
+                  {
+                    "id": "generated-04-silken-ladder",
+                    "block": "a-plan-to-leave",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel works on her silken escape ladder inside the tower by window light."
+                  }
+                ]
+              },
+              {
+                "id": "far-from-home",
+                "images": [
+                  {
+                    "id": "generated-05-far-from-home",
+                    "block": "banished",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel, her hair now short, walks into a dry, lonely valley, leaving the forest behind."
+                  }
+                ]
+              },
+              {
+                "id": "the-long-search",
+                "images": [
+                  {
+                    "id": "generated-06-long-search",
+                    "block": "wandering",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The older prince pauses on a dry country path, listening towards the distant cottage."
+                  }
+                ]
+              },
+              {
+                "id": "home-at-last",
+                "images": [
+                  {
+                    "id": "crane-twins-headpiece",
+                    "block": "reunited",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-twins-headpiece.webp",
+                    "width": 640,
+                    "height": 223,
+                    "alt": "Rapunzel rests with her two children, framed by portraits of Gothel and the prince."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "full-classic",
+            "set": "classic",
+            "pages": [
+              {
+                "id": "page-01",
+                "images": []
+              },
+              {
+                "id": "page-02",
+                "images": [
+                  {
+                    "id": "crane-garden-initial",
+                    "block": "p004",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-garden-initial.webp",
+                    "width": 120,
+                    "height": 120,
+                    "alt": "Decorated initial T showing the rampion thief climbing the garden wall."
+                  }
+                ]
+              },
+              {
+                "id": "page-03",
+                "images": []
+              },
+              {
+                "id": "page-04",
+                "images": [
+                  {
+                    "id": "crane-tower-plate",
+                    "block": "p017",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-tower-plate.webp",
+                    "width": 628,
+                    "height": 1011,
+                    "alt": "The prince climbs Rapunzel’s hair to the high tower window."
+                  }
+                ]
+              },
+              {
+                "id": "page-05",
+                "images": []
+              },
+              {
+                "id": "page-06",
+                "images": [
+                  {
+                    "id": "crane-twins-headpiece",
+                    "block": "p029",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-twins-headpiece.webp",
+                    "width": 640,
+                    "height": 223,
+                    "alt": "Rapunzel rests with her two children, framed by portraits of Gothel and the prince."
+                  },
+                  {
+                    "id": "crane-rampion-tailpiece",
+                    "block": "p030",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-rampion-tailpiece.webp",
+                    "width": 640,
+                    "height": 258,
+                    "alt": "A decorative design of leafy rampion plants with twisting roots."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "full-classic",
+            "set": "modern",
+            "pages": [
+              {
+                "id": "page-01",
+                "images": []
+              },
+              {
+                "id": "page-02",
+                "images": [
+                  {
+                    "id": "generated-01-garden-bargain",
+                    "block": "p005",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind."
+                  }
+                ]
+              },
+              {
+                "id": "page-03",
+                "images": [
+                  {
+                    "id": "generated-02-tower-songs",
+                    "block": "p012",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window."
+                  }
+                ]
+              },
+              {
+                "id": "page-04",
+                "images": [
+                  {
+                    "id": "generated-03-a-new-friend",
+                    "block": "p017",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The prince reaches the tower window as the adult Rapunzel greets him; his chestnut horse waits below."
+                  },
+                  {
+                    "id": "generated-04-silken-ladder",
+                    "block": "p020",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel works on her silken escape ladder inside the tower by window light."
+                  }
+                ]
+              },
+              {
+                "id": "page-05",
+                "images": []
+              },
+              {
+                "id": "page-06",
+                "images": [
+                  {
+                    "id": "generated-07-home-at-last",
+                    "block": "p029",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel and the prince embrace outside her little home as their two children gather near."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reopenBookmarkMatches": {
+          "edition": "full-classic",
+          "set": "modern",
+          "chapter": "page-06"
+        },
+        "orientationAndSizeKeptChapter": true
+      }
+    },
+    {
+      "entrance": "physical",
+      "viewport": [800, 1280],
+      "adventureUnchanged": true,
+      "pageVisits": 26,
+      "placements": 23,
+      "book": {
+        "id": "rapunzel",
+        "editionSets": [
+          {
+            "edition": "story-house",
+            "set": "modern",
+            "pages": [
+              {
+                "id": "garden-bargain",
+                "images": [
+                  {
+                    "id": "generated-01-garden-bargain",
+                    "block": "the-rampion",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind."
+                  }
+                ]
+              },
+              {
+                "id": "tower-songs",
+                "images": [
+                  {
+                    "id": "generated-02-tower-songs",
+                    "block": "the-tower",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window."
+                  }
+                ]
+              },
+              {
+                "id": "a-new-friend",
+                "images": [
+                  {
+                    "id": "generated-03-a-new-friend",
+                    "block": "the-princes-visit",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The prince reaches the tower window as the adult Rapunzel greets him; his chestnut horse waits below."
+                  }
+                ]
+              },
+              {
+                "id": "silken-ladder",
+                "images": [
+                  {
+                    "id": "generated-04-silken-ladder",
+                    "block": "a-plan-to-leave",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel works on her silken escape ladder inside the tower by window light."
+                  }
+                ]
+              },
+              {
+                "id": "far-from-home",
+                "images": [
+                  {
+                    "id": "generated-05-far-from-home",
+                    "block": "banished",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel, her hair now short, walks into a dry, lonely valley, leaving the forest behind."
+                  }
+                ]
+              },
+              {
+                "id": "the-long-search",
+                "images": [
+                  {
+                    "id": "generated-06-long-search",
+                    "block": "wandering",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The older prince pauses on a dry country path, listening towards the distant cottage."
+                  }
+                ]
+              },
+              {
+                "id": "home-at-last",
+                "images": [
+                  {
+                    "id": "generated-07-home-at-last",
+                    "block": "reunited",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel and the prince embrace outside her little home as their two children gather near."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "story-house",
+            "set": "historic-companion",
+            "pages": [
+              {
+                "id": "garden-bargain",
+                "images": [
+                  {
+                    "id": "generated-01-garden-bargain",
+                    "block": "the-rampion",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind."
+                  }
+                ]
+              },
+              {
+                "id": "tower-songs",
+                "images": [
+                  {
+                    "id": "generated-02-tower-songs",
+                    "block": "the-tower",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window."
+                  }
+                ]
+              },
+              {
+                "id": "a-new-friend",
+                "images": [
+                  {
+                    "id": "crane-tower-plate",
+                    "block": "the-princes-visit",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-tower-plate.webp",
+                    "width": 628,
+                    "height": 1011,
+                    "alt": "The prince climbs Rapunzel’s hair to the high tower window."
+                  }
+                ]
+              },
+              {
+                "id": "silken-ladder",
+                "images": [
+                  {
+                    "id": "generated-04-silken-ladder",
+                    "block": "a-plan-to-leave",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel works on her silken escape ladder inside the tower by window light."
+                  }
+                ]
+              },
+              {
+                "id": "far-from-home",
+                "images": [
+                  {
+                    "id": "generated-05-far-from-home",
+                    "block": "banished",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel, her hair now short, walks into a dry, lonely valley, leaving the forest behind."
+                  }
+                ]
+              },
+              {
+                "id": "the-long-search",
+                "images": [
+                  {
+                    "id": "generated-06-long-search",
+                    "block": "wandering",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The older prince pauses on a dry country path, listening towards the distant cottage."
+                  }
+                ]
+              },
+              {
+                "id": "home-at-last",
+                "images": [
+                  {
+                    "id": "crane-twins-headpiece",
+                    "block": "reunited",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-twins-headpiece.webp",
+                    "width": 640,
+                    "height": 223,
+                    "alt": "Rapunzel rests with her two children, framed by portraits of Gothel and the prince."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "full-classic",
+            "set": "classic",
+            "pages": [
+              {
+                "id": "page-01",
+                "images": []
+              },
+              {
+                "id": "page-02",
+                "images": [
+                  {
+                    "id": "crane-garden-initial",
+                    "block": "p004",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-garden-initial.webp",
+                    "width": 120,
+                    "height": 120,
+                    "alt": "Decorated initial T showing the rampion thief climbing the garden wall."
+                  }
+                ]
+              },
+              {
+                "id": "page-03",
+                "images": []
+              },
+              {
+                "id": "page-04",
+                "images": [
+                  {
+                    "id": "crane-tower-plate",
+                    "block": "p017",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-tower-plate.webp",
+                    "width": 628,
+                    "height": 1011,
+                    "alt": "The prince climbs Rapunzel’s hair to the high tower window."
+                  }
+                ]
+              },
+              {
+                "id": "page-05",
+                "images": []
+              },
+              {
+                "id": "page-06",
+                "images": [
+                  {
+                    "id": "crane-twins-headpiece",
+                    "block": "p029",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-twins-headpiece.webp",
+                    "width": 640,
+                    "height": 223,
+                    "alt": "Rapunzel rests with her two children, framed by portraits of Gothel and the prince."
+                  },
+                  {
+                    "id": "crane-rampion-tailpiece",
+                    "block": "p030",
+                    "src": "/stories/rapunzel/illustrations/historic/crane-rampion-tailpiece.webp",
+                    "width": 640,
+                    "height": 258,
+                    "alt": "A decorative design of leafy rampion plants with twisting roots."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "edition": "full-classic",
+            "set": "modern",
+            "pages": [
+              {
+                "id": "page-01",
+                "images": []
+              },
+              {
+                "id": "page-02",
+                "images": [
+                  {
+                    "id": "generated-01-garden-bargain",
+                    "block": "p005",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind."
+                  }
+                ]
+              },
+              {
+                "id": "page-03",
+                "images": [
+                  {
+                    "id": "generated-02-tower-songs",
+                    "block": "p012",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window."
+                  }
+                ]
+              },
+              {
+                "id": "page-04",
+                "images": [
+                  {
+                    "id": "generated-03-a-new-friend",
+                    "block": "p017",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "The prince reaches the tower window as the adult Rapunzel greets him; his chestnut horse waits below."
+                  },
+                  {
+                    "id": "generated-04-silken-ladder",
+                    "block": "p020",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel works on her silken escape ladder inside the tower by window light."
+                  }
+                ]
+              },
+              {
+                "id": "page-05",
+                "images": []
+              },
+              {
+                "id": "page-06",
+                "images": [
+                  {
+                    "id": "generated-07-home-at-last",
+                    "block": "p029",
+                    "src": "/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+                    "width": 1536,
+                    "height": 1024,
+                    "alt": "Rapunzel and the prince embrace outside her little home as their two children gather near."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reopenBookmarkMatches": {
+          "edition": "full-classic",
+          "set": "modern",
+          "chapter": "page-06"
+        },
+        "orientationAndSizeKeptChapter": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<!-- block:original-p019 -->
+
+Now came the fifth sister's turn; her birthday was in the winter, and therefore she saw what the others had not seen the first time. The sea looked quite green, and great icebergs were floating about, each looking like a pearl, she said, and yet they were much larger than the church towers built by men. They were of the most wonderful shapes, and glittered like diamonds. She had settled herself on one of the largest of them, and all the ships with their terror-stricken crews eluded the place where she sat, and let the wind play with her long hair. But toward evening the sky became overcast with clouds; it thundered and lightened, and the dark waves lifted the big ice blocks high up, while they shone brightly at every flash of lightning. All the ships' sails were reefed, the minds of those on board were filled with fear and anxiety; but she sat quietly on her floating iceberg, and saw the blue flashes of forked lightning strike down into the glittering sea.
+
+<!-- block:original-p020 -->
+
+When the sisters came to the surface of the water the first time, they were always delighted with all the new and beautiful sights they saw; but now, when they, as grown-up girls, were allowed to go up when they liked, they became indifferent and longed to be home again, and after a month had passed they said it was best, after all, down at their place, and, besides, it was much more pleasant at home.

@@ -1,0 +1,224 @@
+{
+  "title": "The Sleeping Beauty",
+  "editionId": "full-classic",
+  "readingMode": "paged-prose",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Sleeping Beauty",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Continued (6)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "Continued (7)",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "Continued (8)",
+      "path": "editions/full-classic/pages/page-08.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "1": {
+      "chapterId": "page-01",
+      "blockId": "p001"
+    },
+    "2": {
+      "chapterId": "page-01",
+      "blockId": "p002"
+    },
+    "3": {
+      "chapterId": "page-01",
+      "blockId": "p003"
+    },
+    "4": {
+      "chapterId": "page-02",
+      "blockId": "p004"
+    },
+    "5": {
+      "chapterId": "page-02",
+      "blockId": "p005"
+    },
+    "6": {
+      "chapterId": "page-02",
+      "blockId": "p006"
+    },
+    "7": {
+      "chapterId": "page-02",
+      "blockId": "p007"
+    },
+    "8": {
+      "chapterId": "page-02",
+      "blockId": "p008"
+    },
+    "9": {
+      "chapterId": "page-02",
+      "blockId": "p009"
+    },
+    "10": {
+      "chapterId": "page-03",
+      "blockId": "p010"
+    },
+    "11": {
+      "chapterId": "page-03",
+      "blockId": "p011"
+    },
+    "12": {
+      "chapterId": "page-03",
+      "blockId": "p012"
+    },
+    "13": {
+      "chapterId": "page-03",
+      "blockId": "p013"
+    },
+    "14": {
+      "chapterId": "page-03",
+      "blockId": "p014"
+    },
+    "15": {
+      "chapterId": "page-03",
+      "blockId": "p015"
+    },
+    "16": {
+      "chapterId": "page-03",
+      "blockId": "p016"
+    },
+    "17": {
+      "chapterId": "page-03",
+      "blockId": "p017"
+    },
+    "18": {
+      "chapterId": "page-03",
+      "blockId": "p018"
+    },
+    "19": {
+      "chapterId": "page-04",
+      "blockId": "p019"
+    },
+    "20": {
+      "chapterId": "page-04",
+      "blockId": "p020"
+    },
+    "21": {
+      "chapterId": "page-04",
+      "blockId": "p021"
+    },
+    "22": {
+      "chapterId": "page-04",
+      "blockId": "p022"
+    },
+    "23": {
+      "chapterId": "page-04",
+      "blockId": "p023"
+    },
+    "24": {
+      "chapterId": "page-04",
+      "blockId": "p024"
+    },
+    "25": {
+      "chapterId": "page-04",
+      "blockId": "p025"
+    },
+    "26": {
+      "chapterId": "page-04",
+      "blockId": "p026"
+    },
+    "27": {
+      "chapterId": "page-04",
+      "blockId": "p027"
+    },
+    "28": {
+      "chapterId": "page-04",
+      "blockId": "p028"
+    },
+    "29": {
+      "chapterId": "page-05",
+      "blockId": "p029"
+    },
+    "30": {
+      "chapterId": "page-05",
+      "blockId": "p030"
+    },
+    "31": {
+      "chapterId": "page-05",
+      "blockId": "p031"
+    },
+    "32": {
+      "chapterId": "page-06",
+      "blockId": "p032"
+    },
+    "33": {
+      "chapterId": "page-06",
+      "blockId": "p033"
+    },
+    "34": {
+      "chapterId": "page-06",
+      "blockId": "p034"
+    },
+    "35": {
+      "chapterId": "page-06",
+      "blockId": "p035"
+    },
+    "36": {
+      "chapterId": "page-06",
+      "blockId": "p036"
+    },
+    "37": {
+      "chapterId": "page-06",
+      "blockId": "p037"
+    },
+    "38": {
+      "chapterId": "page-07",
+      "blockId": "p038"
+    },
+    "39": {
+      "chapterId": "page-07",
+      "blockId": "p039"
+    },
+    "40": {
+      "chapterId": "page-07",
+      "blockId": "p040"
+    },
+    "41": {
+      "chapterId": "page-08",
+      "blockId": "p041"
+    },
+    "42": {
+      "chapterId": "page-08",
+      "blockId": "p042"
+    }
+  },
+  "sourceParagraphs": 42,
+  "sourceWords": 2051,
+  "sourceLexicalTokens": 2060,
+  "lexicalAgreement": 1.0,
+  "sourceTextSha256": "eb71c2179613d8729deb127e996c67a9fc8f73930420703295da3d7556a528cc",
+  "sourceEdition": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+  "publicationNote": "Continued (N) metadata is required for stable pages, hidden by the shared paged-prose continuation helper. Not an authored heading."
+}

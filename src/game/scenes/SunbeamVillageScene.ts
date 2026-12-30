@@ -34,6 +34,7 @@ import {
   SUNBEAM_VILLAGE_LAYOUT,
 } from '../world/SunbeamVillageLayout';
 import { SUNBEAM_VILLAGE_LOCATION_ID, SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
+import { villageScenery } from '../world/VillageScenery';
 import { worldDepthForY } from '../world/WorldDepth';
 
 const COLLISION_TEXTURE_KEY = 'village-collision-pixel';
@@ -477,8 +478,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
       }
     }
 
-    this.add
-      .container(table.x, table.y, tableObjects)
+    villageScenery(this, table.x, table.y, tableObjects, 144)
       .setName('sunbeam-composition:chess-plaza:table')
       .setDepth(worldDepthForY(table.y + 46, 0.25));
 
@@ -703,8 +703,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
       this.add.circle(142, -116, 8, 0xf5b269, 0.96),
     );
 
-    this.add
-      .container(building.x, building.y, objects)
+    villageScenery(this, building.x, building.y, objects, 420)
       .setName('village-shopfront:bakery:wall')
       .setDepth(SUNBEAM_VILLAGE_LAYERS.structure);
   }
@@ -824,8 +823,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
         .setOrigin(0.5),
     );
 
-    this.add
-      .container(building.x, building.y, objects)
+    villageScenery(this, building.x, building.y, objects, 420)
       .setName('village-shopfront:accessory-shop:wall')
       .setDepth(SUNBEAM_VILLAGE_LAYERS.structure);
   }
@@ -918,8 +916,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
         .setOrigin(0.5),
     );
 
-    this.add
-      .container(building.x, building.y, objects)
+    villageScenery(this, building.x, building.y, objects, 420)
       .setName('village-shopfront:library:wall')
       .setDepth(SUNBEAM_VILLAGE_LAYERS.structure);
   }
@@ -1110,8 +1107,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
       this.add.circle(sign.x + 126, sign.y, 8, 0xffe48b, 0.96),
     );
 
-    this.add
-      .container(x, y, objects)
+    villageScenery(this, x, y, objects, 380)
       .setName('sunbeam-composition:willow-garden')
       .setDepth(SUNBEAM_VILLAGE_LAYERS.groundDetail);
   }
@@ -1313,8 +1309,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
         ),
       );
 
-      this.add
-        .container(residence.x, residence.y, objects)
+      villageScenery(this, residence.x, residence.y, objects, 350)
         .setName(`sunbeam-residence:${residence.id}`)
         .setDepth(SUNBEAM_VILLAGE_LAYERS.structure);
     }
@@ -1431,8 +1426,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
       playObjects.push(this.add.circle(x, y, 7, colour, 0.96));
     }
 
-    this.add
-      .container(playground.x, playground.y, playObjects)
+    villageScenery(this, playground.x, playground.y, playObjects, 320)
       .setName('sunbeam-composition:unicorn-playground')
       .setDepth(SUNBEAM_VILLAGE_LAYERS.groundDetail + 0.2);
 
@@ -1512,8 +1506,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
         this.add.circle(-18, -6, tree.canopyHeight * 0.3, tree.leafB, 0.96),
       ];
 
-      this.add
-        .container(tree.x, tree.y, objects)
+      villageScenery(this, tree.x, tree.y, objects, 150)
         .setName(`sunbeam-landscaping:tree:${tree.id}`)
         .setDepth(worldDepthForY(tree.y + 56, -0.7));
     }
@@ -1574,8 +1567,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
         );
       }
 
-      this.add
-        .container(bed.x, bed.y, objects)
+      villageScenery(this, bed.x, bed.y, objects, 150)
         .setName(`sunbeam-landscaping:flower-bed:${bed.id}`)
         .setDepth(worldDepthForY(bed.y + bed.height / 2, -0.5));
     }

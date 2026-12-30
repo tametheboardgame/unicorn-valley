@@ -1,0 +1,8 @@
+# Draft validation — the-little-mermaid
+
+30 December 2026. Exact clone of source/asset checkpoint `5c3c9732be3bf28c6f48ac8682b1f9a9a2521121` verified. `node scripts/generateStoryCatalogue.mjs --check` passes: existing 37 catalogue entries remain unchanged; unpublished drafts validated but not listed. All 3 historical WebPs decoded in independent exact clone; Git blobs, SHA-256, file byte size and pixel dimensions all match fully inspected native crop files and historical ledger. Both Modern and Full Classic have complete text and exact paragraph anchors (8 and 34 chapters/pages). Format-only correction applied by installed Biome to selected source/draft JSON and semantic equality independently checked; selected format check passes. No generated art/imagegen call after shared limit at 13:50 GMT (reset 14:47:21 GMT); actual browser review of final book editions and modern art remains pending. Draft is deliberately hidden, no production or catalogue promotion.
+
+
+## Completed illustration qualification
+
+All selected original illustration sources were individually viewed, verified as exact Drive staged PNGs and materialised via successful WIF run [52778219487](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52778219487). Independent local WebP transforms match the exact committed Git blob IDs and byte lengths at materialised commit `55f19d813361740ca97a98ff939ab639057731f4`; decoded dimensions and SHA-256 are in WIF-RECEIPT.json. Both modern and historical cover/illustration sets are selectable independently of text edition. Hidden title draft only; root integration, actual browser acceptance and publishing remain separate.

@@ -1,0 +1,908 @@
+{
+  "titleId": "the-sleeping-beauty",
+  "status": "passed",
+  "exactDraftContentCommit": "416f3721ab22fa2937fc892a3aa428120db2888d",
+  "wifRun": 52780004259,
+  "sourceBrowserBuild": "Independent local Story House reader build f234f60614a13c0ab5dd8ddc158228b6a8e5b480 with exact title files, local-only publication flag enabled for test; branch draft stays hidden. Current-base full integrated qualification still required.",
+  "actualLocalPublicTitleFilesExactGitBlobAndByteSize": 24,
+  "deviceViewport": [800, 1280],
+  "disposableAdventureUnchanged": true,
+  "appErrors": [],
+  "titleRoute": {
+    "pages": 30,
+    "imagePlacements": 21,
+    "visits": [
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-fairy-feast",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-forgotten-fairy",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-tower-door",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "a-hundred-years",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-blossoming-path",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-gentle-awakening",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "a-new-morning",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-fairy-feast",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-forgotten-fairy",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-tower-door",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "a-hundred-years",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-blossoming-path",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-gentle-awakening",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "a-new-morning",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-01",
+        "count": 0
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-02",
+        "count": 0
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-03",
+        "count": 0
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-04",
+        "count": 0
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-05",
+        "count": 0
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-06",
+        "count": 0
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-07",
+        "count": 0
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-08",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-01",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-02",
+        "count": 0
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-03",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-04",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-05",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-06",
+        "count": 0
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-07",
+        "count": 1
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-08",
+        "count": 1
+      }
+    ],
+    "placements": [
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-fairy-feast",
+        "asset": "generated-01-fairies",
+        "block": "six-goblets",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-forgotten-fairy",
+        "asset": "generated-02-curse",
+        "block": "the-sixth-fairy",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-tower-door",
+        "asset": "generated-03-spindle",
+        "block": "the-spinning-wheel",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "a-hundred-years",
+        "asset": "generated-04-forest",
+        "block": "the-enchanted-forest",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "A dark magical forest grows up around the quiet castle as the years pass."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-blossoming-path",
+        "asset": "generated-05-roses",
+        "block": "the-rose-path",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-gentle-awakening",
+        "asset": "generated-06-waking",
+        "block": "the-princess-wakes",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-06-waking.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The newly awakened princess sits up on the green couch while the prince offers a friendly greeting from beside it."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "a-new-morning",
+        "asset": "generated-07-garden",
+        "block": "the-garden-friends",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-fairy-feast",
+        "asset": "generated-01-fairies",
+        "block": "six-goblets",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-forgotten-fairy",
+        "asset": "generated-02-curse",
+        "block": "the-sixth-fairy",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-tower-door",
+        "asset": "generated-03-spindle",
+        "block": "the-spinning-wheel",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "a-hundred-years",
+        "asset": "generated-04-forest",
+        "block": "the-enchanted-forest",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "A dark magical forest grows up around the quiet castle as the years pass."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-blossoming-path",
+        "asset": "generated-05-roses",
+        "block": "the-rose-path",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-gentle-awakening",
+        "asset": "pyle-waking",
+        "block": "the-princess-wakes",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/historic/pyle-waking.webp",
+        "width": 372,
+        "height": 331,
+        "alt": "Pyle's original drawing of the newly awake princess sitting on her couch with the prince standing beside her."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "a-new-morning",
+        "asset": "generated-07-garden",
+        "block": "the-garden-friends",
+        "layout": "picture-first",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-08",
+        "asset": "pyle-waking",
+        "block": "p041",
+        "layout": "after-semantic-block",
+        "src": "/stories/the-sleeping-beauty/illustrations/historic/pyle-waking.webp",
+        "width": 372,
+        "height": 331,
+        "alt": "Pyle's original drawing of the newly awake princess sitting on her couch with the prince standing beside her."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-01",
+        "asset": "generated-01-fairies",
+        "block": "p003",
+        "layout": "after-semantic-block",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-03",
+        "asset": "generated-02-curse",
+        "block": "p015",
+        "layout": "after-semantic-block",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-04",
+        "asset": "generated-03-spindle",
+        "block": "p023",
+        "layout": "after-semantic-block",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-05",
+        "asset": "generated-04-forest",
+        "block": "p030",
+        "layout": "after-semantic-block",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "A dark magical forest grows up around the quiet castle as the years pass."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-07",
+        "asset": "generated-05-roses",
+        "block": "p038",
+        "layout": "after-semantic-block",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches."
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-08",
+        "asset": "generated-06-waking",
+        "block": "p041",
+        "layout": "after-semantic-block",
+        "src": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-06-waking.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The newly awakened princess sits up on the green couch while the prince offers a friendly greeting from beside it."
+      }
+    ]
+  },
+  "physicalRoute": {
+    "pages": 30,
+    "imagePlacements": 21,
+    "visits": [
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "the-fairy-feast",
+        "images": [
+          {
+            "id": "generated-01-fairies",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+            "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "the-forgotten-fairy",
+        "images": [
+          {
+            "id": "generated-02-curse",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
+            "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "the-tower-door",
+        "images": [
+          {
+            "id": "generated-03-spindle",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+            "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "a-hundred-years",
+        "images": [
+          {
+            "id": "generated-04-forest",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
+            "alt": "A dark magical forest grows up around the quiet castle as the years pass.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "the-blossoming-path",
+        "images": [
+          {
+            "id": "generated-05-roses",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
+            "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "the-gentle-awakening",
+        "images": [
+          {
+            "id": "generated-06-waking",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-06-waking.webp",
+            "alt": "The newly awakened princess sits up on the green couch while the prince offers a friendly greeting from beside it.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "a-new-morning",
+        "images": [
+          {
+            "id": "generated-07-garden",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+            "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "a-new-morning",
+        "images": [
+          {
+            "id": "generated-07-garden",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+            "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "the-gentle-awakening",
+        "images": [
+          {
+            "id": "pyle-waking",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/historic/pyle-waking.webp",
+            "alt": "Pyle's original drawing of the newly awake princess sitting on her couch with the prince standing beside her.",
+            "width": 372,
+            "height": 331
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "the-blossoming-path",
+        "images": [
+          {
+            "id": "generated-05-roses",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
+            "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "a-hundred-years",
+        "images": [
+          {
+            "id": "generated-04-forest",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
+            "alt": "A dark magical forest grows up around the quiet castle as the years pass.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "the-tower-door",
+        "images": [
+          {
+            "id": "generated-03-spindle",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+            "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "the-forgotten-fairy",
+        "images": [
+          {
+            "id": "generated-02-curse",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
+            "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "the-fairy-feast",
+        "images": [
+          {
+            "id": "generated-01-fairies",
+            "block": null,
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+            "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-01",
+        "images": []
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-02",
+        "images": []
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-03",
+        "images": []
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-04",
+        "images": []
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-05",
+        "images": []
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-06",
+        "images": []
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-07",
+        "images": []
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-08",
+        "images": [
+          {
+            "id": "pyle-waking",
+            "block": "p041",
+            "path": "/stories/the-sleeping-beauty/illustrations/historic/pyle-waking.webp",
+            "alt": "Pyle's original drawing of the newly awake princess sitting on her couch with the prince standing beside her.",
+            "width": 372,
+            "height": 331
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-08",
+        "images": [
+          {
+            "id": "generated-06-waking",
+            "block": "p041",
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-06-waking.webp",
+            "alt": "The newly awakened princess sits up on the green couch while the prince offers a friendly greeting from beside it.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-07",
+        "images": [
+          {
+            "id": "generated-05-roses",
+            "block": "p038",
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
+            "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-06",
+        "images": []
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-05",
+        "images": [
+          {
+            "id": "generated-04-forest",
+            "block": "p030",
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
+            "alt": "A dark magical forest grows up around the quiet castle as the years pass.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-04",
+        "images": [
+          {
+            "id": "generated-03-spindle",
+            "block": "p023",
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+            "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-03",
+        "images": [
+          {
+            "id": "generated-02-curse",
+            "block": "p015",
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
+            "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-02",
+        "images": []
+      },
+      {
+        "id": "the-sleeping-beauty",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-01",
+        "images": [
+          {
+            "id": "generated-01-fairies",
+            "block": "p003",
+            "path": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+            "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      }
+    ]
+  },
+  "visualSequenceReview": "All seven final WIF-identical WebPs reviewed in full actual images and ordered contact sheet; historic source and selected centre-crop cover independently reviewed. Modern picture-book layout image-first, Classic prose exact semantic after-block anchors. No synthetic continuation headings presented."
+}

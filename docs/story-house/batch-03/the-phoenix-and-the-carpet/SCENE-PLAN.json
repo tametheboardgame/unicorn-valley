@@ -1,0 +1,307 @@
+{
+  "titleId": "the-phoenix-and-the-carpet",
+  "status": "planned-only; no generation before account reset 14:47:21 GMT",
+  "reference": "Actual prior Five Children and It images thing-in-the-sand.webp, jewels.webp, everybody-wants-lamb.webp; use continuity bible. Original golden phoenix and consistent carpet. No text, modern-media design, or duplicate people.",
+  "scenes": [
+    {
+      "id": "01-egg-discovery",
+      "modernAfterBlockId": "01-egg-discovery",
+      "prompt": "Four older siblings gathered around the newly unrolled patterned carpet, Cyril catching radiant golden egg, nursery fireplace and wooden table. No firework, no fire.",
+      "alt": "Four children discover a golden egg which has rolled from their new patterned carpet.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c01-p039",
+        "chapterId": "chapter-01-page-04"
+      },
+      "sourceName": "sh2-b03-phoenix-01-egg-discovery-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-01-egg-discovery.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "02-phoenix-hatches",
+      "modernAfterBlockId": "02-phoenix-hatches",
+      "prompt": "The four children watch in wonder from a safe distance as a small, magnificent golden crested phoenix rises from the slate fireplace in a wreath of warm magic; patterned carpet beneath. Center subjects for possible cover.",
+      "alt": "A small golden phoenix rises from the hearth while Cyril, Anthea, Robert and Jane watch in amazement.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c01-p091",
+        "chapterId": "chapter-01-page-09"
+      },
+      "sourceName": "sh2-b03-phoenix-02-phoenix-hatches-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-02-phoenix-hatches.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "03-flight-to-france",
+      "modernAfterBlockId": "03-flight-to-france",
+      "prompt": "Four siblings only, seated securely on the square rigid magic carpet above sea and French countryside; phoenix perched at front; cream fringe. Open sweep of sky.",
+      "alt": "The four children fly above the sea and France on their magic carpet, accompanied by the phoenix.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c02-p057",
+        "chapterId": "chapter-02-page-05"
+      },
+      "sourceName": "sh2-b03-phoenix-03-flight-to-france-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-03-flight-to-france.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "04-tower-rescue",
+      "modernAfterBlockId": "04-tower-rescue",
+      "prompt": "Phoenix descending with tiny basket of chestnuts towards four siblings inside square stone ruined tower; each child's feet securely on ground; no danger poses.",
+      "alt": "The phoenix brings a basket of chestnuts to the children inside the roofless tower.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c02-p112",
+        "chapterId": "chapter-02-page-09"
+      },
+      "sourceName": "sh2-b03-phoenix-04-tower-rescue-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-04-tower-rescue.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "05-sunny-shore",
+      "modernAfterBlockId": "05-sunny-shore",
+      "prompt": "Four older siblings, cook and Lamb on carpet, Anthea holds cream-clad blond toddler beside tropical sunny shore, safe in shade. Cook sturdy adult with auburn bun cream blouse and teal skirt/apron.",
+      "alt": "The children, baby and cook arrive beside a sunny shore on their magic carpet.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c03-p073",
+        "chapterId": "chapter-03-page-07"
+      },
+      "sourceName": "sh2-b03-phoenix-05-sunny-shore-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-05-sunny-shore.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "06-flower-crown",
+      "modernAfterBlockId": "06-flower-crown",
+      "prompt": "Dignified smiling island community of adults offer the cook a white-flower crown at garden celebration, lovely period island architecture and flowering gardens; cook chooses freely to stay. No stereotypes, no servitude.",
+      "alt": "The delighted cook accepts a crown of white flowers from her new friends on the island.",
+      "classicCompatibilityCandidate": null,
+      "sourceName": "sh2-b03-phoenix-06-flower-crown-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-06-flower-crown.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "07-rani-gifts",
+      "modernAfterBlockId": "07-rani-gifts",
+      "prompt": "Beautiful authentic early 1900s Indian market courtyard, dignified adult rani offers brass vessels and woven fabric to four children. Respectful people, no caricature, no exotic fantasy palace.",
+      "alt": "A generous rani offers the children crafted gifts for their mother's charity bazaar.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c04-p086",
+        "chapterId": "chapter-04-page-06"
+      },
+      "sourceName": "sh2-b03-phoenix-07-rani-gifts-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-07-rani-gifts.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "08-bazaar-kindness",
+      "modernAfterBlockId": "08-bazaar-kindness",
+      "prompt": "Kindly middle-aged Mrs Biddle hands rolled patterned carpet to four children in charity hall, cheerful stalls with donated craftwork, grateful faces.",
+      "alt": "Mrs Biddle smiles as she helps the children roll up their recovered carpet.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c04-p178",
+        "chapterId": "chapter-04-page-13"
+      },
+      "sourceName": "sh2-b03-phoenix-08-bazaar-kindness-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-08-bazaar-kindness.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "09-fire-office",
+      "modernAfterBlockId": "09-fire-office",
+      "prompt": "Four siblings stand outside imposing Victorian London insurance office, brass stylized phoenix emblem above entrance, little phoenix with Robert. No lettering.",
+      "alt": "The children look up at the phoenix emblem outside a London fire insurance office.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c05-p103",
+        "chapterId": "chapter-05-page-06"
+      },
+      "sourceName": "sh2-b03-phoenix-09-fire-office-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-09-fire-office.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "10-boardroom-song",
+      "modernAfterBlockId": "10-boardroom-song",
+      "prompt": "Gilded mantelpiece in wood-panelled Edwardian boardroom, tiny golden bird on mantel, smiling staff sing, four children together observing. No lettering.",
+      "alt": "The staff gather around the phoenix and sing a song in its honour.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c05-p184",
+        "chapterId": "chapter-05-page-11"
+      },
+      "sourceName": "sh2-b03-phoenix-10-boardroom-song-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-10-boardroom-song.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "11-secret-passage",
+      "modernAfterBlockId": "11-secret-passage",
+      "prompt": "Four siblings and golden Phoenix in dim, magical stone passage, small pile of antique coins clearly discovered, rolled patterned carpet nearby, fascinated faces, no open flame or climbing.",
+      "alt": "The children and the phoenix discover old coins inside a stone passage.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c06-p054",
+        "chapterId": "chapter-06-page-04"
+      },
+      "sourceName": "sh2-b03-phoenix-11-secret-passage-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-11-secret-passage.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "12-french-family",
+      "modernAfterBlockId": "12-french-family",
+      "prompt": "Henri and his mother in white house with green shutters, small tabletop evergreen Christmas tree, little golden bird perched on top, children watch kindly. No dangerous candles.",
+      "alt": "Henri and his mother admire the golden phoenix perched on their little Christmas tree.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c06-p101",
+        "chapterId": "chapter-06-page-08"
+      },
+      "sourceName": "sh2-b03-phoenix-12-french-family-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-12-french-family.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "13-mysterious-delivery",
+      "modernAfterBlockId": "13-mysterious-delivery",
+      "prompt": "Cyril carefully writes a note at nursery table, siblings and phoenix watch carpet nearby, no readable text.",
+      "alt": "Cyril writes a wish on paper as the other children and the phoenix watch.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c07-p070",
+        "chapterId": "chapter-07-page-08"
+      },
+      "sourceName": "sh2-b03-phoenix-13-mysterious-delivery-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-13-mysterious-delivery.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "14-sea-of-cats",
+      "modernAfterBlockId": "14-sea-of-cats",
+      "prompt": "Fluffy Persian cats in abundance fill cream-walled nursery, children peer in from doorway with startled delighted faces, carpet partly visible.",
+      "alt": "The children peer through the nursery door at an extraordinary number of fluffy Persian cats.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c07-p093",
+        "chapterId": "chapter-07-page-10"
+      },
+      "sourceName": "sh2-b03-phoenix-14-sea-of-cats-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-14-sea-of-cats.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "15-unexpected-cow",
+      "modernAfterBlockId": "15-unexpected-cow",
+      "prompt": "A lifelike friendly-sized brown cow appears unexpectedly among cats in nursery; children give space and raise astonished eyebrows. No grabbing horns.",
+      "alt": "A large brown cow stands among the surprised Persian cats while the children keep a safe distance.",
+      "classicCompatibilityCandidate": null,
+      "sourceName": "sh2-b03-phoenix-15-unexpected-cow-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-15-unexpected-cow.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "16-burglar-milks-cow",
+      "modernAfterBlockId": "16-burglar-milks-cow",
+      "prompt": "Reformed burglar plain worn grey coat and brown flat cap milks patient cow with bucket, children and responsible adult neighbour watch from safe distance; cats comfortably nearby.",
+      "alt": "A former farm worker helps the children care for the cow and the cats.",
+      "classicCompatibilityCandidate": null,
+      "sourceName": "sh2-b03-phoenix-16-burglar-milks-cow-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-16-burglar-milks-cow.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "17-darning-the-carpet",
+      "modernAfterBlockId": "17-darning-the-carpet",
+      "prompt": "Anthea and Jane darn tears and scratches in patterned carpet using visible ordinary wool, phoenix perched near old slate fireplace, midday nursery. Pattern recognizable and now worn.",
+      "alt": "Anthea and Jane use ordinary wool to mend their worn magical carpet as the phoenix watches.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c09-p065",
+        "chapterId": "chapter-09-page-06"
+      },
+      "sourceName": "sh2-b03-phoenix-17-darning-the-carpet-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-17-darning-the-carpet.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "18-flower-wedding",
+      "modernAfterBlockId": "18-flower-wedding",
+      "prompt": "Warm dignified island garden wedding; cook in simple white linen crown of flowers and former burglar now tidy grey jacket; clergyman gently translucent (not terrifying), siblings and community smiling. No hierarchy caricatures.",
+      "alt": "The cook and gardener celebrate their wedding with the children and a magically translucent clergyman.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c09-p128",
+        "chapterId": "chapter-09-page-11"
+      },
+      "sourceName": "sh2-b03-phoenix-18-flower-wedding-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-18-flower-wedding.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "19-rooftop-separation",
+      "modernAfterBlockId": "19-rooftop-separation",
+      "prompt": "Robert and Jane safely seated on flat rooftop, Cyril and Anthea above on patterned carpet with visible patched hole, phoenix perched, no falling/dangling; safe fantasy scene.",
+      "alt": "Robert and Jane sit safely on a rooftop while Cyril and Anthea fly past on the damaged carpet.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c10-p046",
+        "chapterId": "chapter-10-page-03"
+      },
+      "sourceName": "sh2-b03-phoenix-19-rooftop-separation-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-19-rooftop-separation.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "20-home-and-presents",
+      "modernAfterBlockId": "20-home-and-presents",
+      "prompt": "All four siblings home again arranging small gifts on wooden table, Anthea with ribbon, Cyril and Robert tidy, Jane smiles; Mother in lilac gown arrives, phoenix partially hidden.",
+      "alt": "All four children arrange small presents for Mother's welcome home.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c10-p164",
+        "chapterId": "chapter-10-page-10"
+      },
+      "sourceName": "sh2-b03-phoenix-20-home-and-presents-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-20-home-and-presents.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "21-tired-phoenix",
+      "modernAfterBlockId": "21-tired-phoenix",
+      "prompt": "Tired small golden bird crouched beside hearth, drooping crest; Robert kneels nearby and comforts bird gently, nursery worn carpet.",
+      "alt": "Robert comforts the tired phoenix beside the hearth.",
+      "classicCompatibilityCandidate": null,
+      "sourceName": "sh2-b03-phoenix-21-tired-phoenix-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-21-tired-phoenix.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "22-theatre-rescue",
+      "modernAfterBlockId": "22-theatre-rescue",
+      "prompt": "The golden phoenix arrives with the carpet near four children in gilded theatre box, distant mild smoke, responsible theatre staff guide patrons at exits, no flame contact, clear safe magical rescue.",
+      "alt": "The phoenix brings the carpet to help the children leave the theatre safely.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c11-p104",
+        "chapterId": "chapter-11-page-08"
+      },
+      "sourceName": "sh2-b03-phoenix-22-theatre-rescue-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-22-theatre-rescue.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "23-baby-safe-again",
+      "modernAfterBlockId": "23-baby-safe-again",
+      "prompt": "Blond cream-clad Lamb safely seated on badly worn carpet in nursery, Robert/Cyril/Jane and newly returning Anthea gathered, phoenix hovering, warm relief.",
+      "alt": "The Lamb is safely back in the nursery with his brothers and sisters.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c12-p100",
+        "chapterId": "chapter-12-page-06"
+      },
+      "sourceName": "sh2-b03-phoenix-23-baby-safe-again-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-23-baby-safe-again.webp",
+      "status": "awaiting-imagegen"
+    },
+    {
+      "id": "24-farewell-and-gifts",
+      "modernAfterBlockId": "24-farewell-and-gifts",
+      "prompt": "Robert tenderly says goodbye as small golden phoenix rests on his shoulder, four children emotional, carpet gone protecting egg, warm golden glow. No fire handling.",
+      "alt": "The phoenix rests on Robert's shoulder and bids the children a tender farewell.",
+      "classicCompatibilityCandidate": {
+        "afterBlockId": "c12-p160",
+        "chapterId": "chapter-12-page-10"
+      },
+      "sourceName": "sh2-b03-phoenix-24-farewell-and-gifts-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-24-farewell-and-gifts.webp",
+      "status": "awaiting-imagegen"
+    }
+  ]
+}

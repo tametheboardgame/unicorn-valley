@@ -1,0 +1,46 @@
+{
+  "titleId": "puss-in-boots",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Katharine Pyle",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on Katharine Pyle’s 1918 Mother’s Nursery Tales",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Follows Pyle’s Jack, three silver coins, boots and bag, invented Marquis of Carrabas, royal gifts, riverside rescue, fields and livestock, lion and mouse trick, grand castle feast and warmest cushion. Modern gifts are orchard fruit rather than game; the river mishap is accidental, fully clothed and non-instructional. Puss does not threaten farmers, and the ogre mouse is freed on a promise rather than swallowed. Jack admits the invented title, farmers keep their land and marriage is a later mutual choice. These deliberate child-friendly changes are not imposed on the complete historic text."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "New original Story House generated illustrations",
+      "notes": "All actual selected seven original PNGs visually reviewed; exact source Drive metadata and WIF output hashes verified in ART-LEDGER.json and WIF-PROOF.json."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House Edition"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Follows Pyle’s Jack, three silver coins, boots and bag, invented Marquis of Carrabas, royal gifts, riverside rescue, fields and livestock, lion and mouse trick, grand castle feast and warmest cushion. Modern gifts are orchard fruit rather than game; the river mishap is accidental, fully clothed and non-instructional. Puss does not threaten farmers, and the ogre mouse is freed on a promise rather than swallowed. Jack admits the invented title, farmers keep their land and marriage is a later mutual choice. These deliberate child-friendly changes are not imposed on the complete historic text."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Katharine Pyle, Mother’s Nursery Tales (1918), PUSS IN BOOTS, complete named Gutenberg transcription",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Complete attributed Gutenberg narrative, paragraph order retained and collated against the 1918 physical scan. UK and US public domain; not a claim of exact first-print typography."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "Historic original Katharine Pyle illustration, 1918",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+      "notes": "Original illustration independently matched to its physical scan leaf; modern artwork separate where appropriate."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete attributed Gutenberg text arrangement"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Original 1918 wording and events preserved. The Modern adaptation is child-friendly default; sensitive differences are explained in the title editorial record."
+  }
+}

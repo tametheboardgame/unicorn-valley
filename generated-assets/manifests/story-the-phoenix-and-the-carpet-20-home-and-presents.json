@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1MpO3UXgW2y77-ccHXfr9FtKMPL5yGIHa"
+  },
+  "expectedSourceName": "sh2-b03-phoenix-20-home-and-presents-v01.png",
+  "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-20-home-and-presents.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1C1RXkMOS4m8cE_wqaxTf6DVKsWuj-bfU"
+  },
+  "expectedSourceName": "sh2-b03-the-nightingale-01-forest-song-v01.png",
+  "destination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-01-forest-song.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

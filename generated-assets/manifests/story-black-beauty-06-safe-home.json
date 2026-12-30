@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1vx09qCJTK0PemuVvRO-0cmfmfn663d0d"
+  },
+  "expectedSourceName": "sh2-b03-black-beauty-06-safe-home-v01.png",
+  "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-06-safe-home.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
