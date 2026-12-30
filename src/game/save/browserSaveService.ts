@@ -83,17 +83,6 @@ function createService(): SaveService {
         save.inventory.itemQuantities['item:berry-bun'] = 3;
         save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 6;
       }
-      if (tour || coral || bakery || earnings || flowers || garden || cove) {
-        if (garden) {
-          if (query.has('prepared')) save.inventory.itemQuantities['item:willow-moonflower'] = 3;
-          else save.world.flags['flag:willow-garden-planted'] = true;
-        }
-        save.world.flags['flag:pip-intro-appeared'] = true;
-        save.world.flags['flag:pip-welcome-complete'] = true;
-        save.profile.name = 'Starlight';
-        data = JSON.stringify(save);
-        return service;
-      }
       if (bag) {
         save.profile.name = 'Starlight';
         save.profile.appearance = { accessory: 'crown', marking: 'star', bodyColour: 'peach' };
@@ -107,10 +96,20 @@ function createService(): SaveService {
         data = JSON.stringify(save);
         return service;
       }
-      data = JSON.stringify({
-        ...save,
-        world: { ...save.world, flags: { ...save.world.flags, [CRYSTAL_GROTTO_OPEN_FLAG]: true } },
-      });
+      if (grotto) {
+        // Fund a fitting for the temporary named player. Keep Echo's song and
+        // the workshop door locked until the player earns them.
+        save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 12;
+        save.world.flags[CRYSTAL_GROTTO_OPEN_FLAG] = true;
+      }
+      if (garden) {
+        if (query.has('prepared')) save.inventory.itemQuantities['item:willow-moonflower'] = 3;
+        else save.world.flags['flag:willow-garden-planted'] = true;
+      }
+      save.world.flags['flag:pip-intro-appeared'] = true;
+      save.world.flags['flag:pip-welcome-complete'] = true;
+      save.profile.name = 'Starlight';
+      data = JSON.stringify(save);
       return service;
     }
   }

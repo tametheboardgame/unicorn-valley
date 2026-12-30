@@ -5,10 +5,10 @@ status: waiting_human
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
-human_gate: Woods direction approved, Crystal Brook outdoor review, combined world review and separate release approval
+human_gate: Woods approved, positive Brook feedback, Grotto and Hornsmith review, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, startup and texture lifetime.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, startup and texture lifetime.
 ---
 
 # World art and interaction quality
@@ -31,9 +31,9 @@ A tick records owner visual approval only. Keep physical performance and product
 - [x] Rainbow Meadow, Windmill Lookout interior, bell, telescope and pennant.
 - [x] Sunbeam Village, Rosehip, Bluebell and Sunpetal interiors, both occupied and empty.
 - [x] Whispering Woods, both approaches, Mooncap Lodge, Fern, Firefly Grove and return.
-- [ ] **In review** Crystal Brook outdoors, from the Meadow gorge to the Woods, cascade, pools, ice bridges, cup gate, nursery, Echo and Grotto approach.
-- [ ] **Next** Crystal Grotto chamber, Echo in both locations, singing pool, plinths, Crystalarium table, Hornsmith workshop, side door and returns.
-- [ ] Moonflower Glade, seeds, pond, growing plots, garden entrance, Hollow Tree Nook and routes.
+- [ ] **Positive feedback, proceeding indoors** Crystal Brook outdoors, from the Meadow gorge to the Woods, cascade, pools, ice bridges, cup gate, nursery, Echo and Grotto approach.
+- [ ] **In review** Crystal Grotto chamber, Echo in both locations, singing pool, plinths, Crystalarium table, Hornsmith workshop, side door and returns.
+- [ ] **Next** Moonflower Glade, seeds, pond, growing plots, garden entrance, Hollow Tree Nook and routes.
 - [ ] Player cottage inside and out, decoration, styling, egg, hatch, nest, companions and visits.
 - [ ] Sunbeam Village, streets, plaza, garden, all frontages and gates. Inspect Story House from outside and record any issues for Dot.
 - [ ] Bakery and Twinkle & Thread interiors, counters, activities, purchase and return.
@@ -47,6 +47,32 @@ A tick records owner visual approval only. Keep physical performance and product
 - [ ] Grand Final Express, arrival, rooms, venue, gallop, surf, kart, champion ceremony and journey home.
 - [ ] Every activity and Just Games entry, in-world access and returns. Use the activity list below and the WP07B ledger, respecting separate owners.
 - [ ] Title, Continue, loading, maker, menus, HUD, dialogue, settings, shop, Bag, Map and Wonderbook. Carry quest, Bag and integrated checks through WP08C, D and T. No Candylane implementation.
+
+## Crystal Grotto and Hornsmith review
+
+Use the #457 Everhorn Pages build with `?diagnostics=1&visit=grotto`. Greet Echo by the pool. Follow the gold ring to the broad blue, tall aqua and little lavender crystals in order. Each answer sets a light in the pool rim. Talk to the Hornsmith at the left and tap the open door. Try Star Tip with rose enamel, a gold band and a ruby. The mirror enlarges the actual horn. Leave by the arrow and come back to see it again.
+
+[Compare the two playable builds](evidence/wp08b-grotto.jpg). The previous room is on the left in each row. The rows show arrival, the finished song, the workshop and the fitting. These captures use a 1024 × 768 touch viewport with the surrounding letterbox cropped out.
+
+- The vault, lit seams and reflections, cut prisms, hanging lamps, numbered plinths, stepped exit and the 7 by 6 Crystalarium board follow the existing map. A still ring marks the next instrument. The lights follow quest progress, resume after reload and remain visible with reduced motion. Reduced motion also suppresses the camera flash and travelling glints. In ordinary play the short bursts use shapes instead of making a text texture for each glint.
+- The crossed hammers over the door repeat on the workshop carpet. The furnace, tools, enamel bottles and six samples share the lighting. Both the samples and the magnifier use the equipped horn artwork. The mirror draws straight into the dialog canvas, avoiding a separate game texture on every change. The option buttons measure 46 by 44 CSS pixels and the selected values are announced.
+- The disposable visitor originally had insufficient Shimmers and a blank profile name. The first funded fitting correctly hit the adventure-change guard. The preview now gives Starlight a name and 12 Shimmers, opens only the existing Grotto entrance and still requires the song and door conversation. No change to the five-Shimmer charge, atomic purchase checks, rewards, normal storage, map, collision or progression. Refresh resets only the temporary guest.
+- In a reduced-motion touch run, played the song, cancelled a fitting, reopened with no previous edits, changed all four options, forged at 15 Shimmers, returned with 10, verified the ruby on re-entry and walked out to Brook. An existing storage sentinel survived unchanged. The fitting panel fitted at 1024 × 768, 768 × 1024 and 390 × 844 without internal scrolling. These are browser checks. A physical tablet and release still need owner review.
+
+### Rendering and transitions
+
+Matched instrumented Chromium production builds against the outdoor checkpoint `47c01623`. These samples cover the room art during movement and at rest, before the final guest fixture correction and the change to transient glints. They exclude the fitting panel. Neither renderer is a hardware benchmark.
+
+- Canvas, 54 frames per sample. While moving in the Grotto, median game work fell from 6.3 to 2.8 ms per frame and the 95th percentile from 22.1 to 7.0 ms. In the workshop the same measures rose from 3.6 to 4.1 ms and 9.2 to 14.5 ms. A sampled moving frame in the two rooms respectively went from 754 to 61 and 166 to 64 fill calls.
+- Software WebGL, ten frames per sample. The sampled movement frames submitted 666 KB instead of 1,059 KB in the Grotto and 653 KB instead of 917 KB in the workshop. Check real devices separately. Software frame pacing varied substantially.
+- Entry costs more. Canvas cold entry to the Grotto changed from 470 to 495 ms. Warm Grotto entries rose from 43 and 47 to 134 and 158 ms. A workshop revisit rose from 49 to 95 ms. Software WebGL warm Grotto entries took 111 and 112 ms and a workshop revisit took 80 ms. Measure the door round trip again on the target tablet. Avoid a permanent cache.
+- The scene owns 15 Grotto surfaces totalling 1,408,680 pixels or one 921,600-pixel workshop surface. The counts held across returns and fell to zero at the title. All use the ENG-WP5 painter. The floor omits 200 hidden rows behind the vault, saving 256,000 pixels per entry.
+
+### Regression checks
+
+The previous [combined draft run](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52621357417) reached its 45-second cap during the second telescope visit. The touch helper now projects against the canvas rectangle on the same frame as the settled camera. The camera tolerance, visibility margins, real touch sequence, reward and reload assertions and deadlines are unchanged. All four homes and lookout journeys passed locally. The Windmill replay took 17.3 seconds on the first Canvas rerun.
+
+The transition test missed Sunbeam Village entry by 7.9 ms against its 1,000 ms limit before the new rooms loaded. It passed unchanged in isolation. Added coverage of the individual pool lights, their restored state, the magnified finish, touch sizes and the named preview's isolation. The final production build passed the unchanged budgets with 494.9 KiB raw entry, 551.6 KiB gzip for first play, 31.4 KiB gzip for the largest lazy chunk and 111 JavaScript chunks. Static smoke passed for 13 assets. Keep draft checks, physical acceptance and release qualification separate.
 
 ## Crystal Brook outdoor review
 
@@ -72,16 +98,16 @@ Compared local production builds in Chromium at 1,024 × 768 with touch enabled.
 
 ### Touch checks after the first build
 
-The first combined test returned about 680 KB of scene data on every poll. On software WebGL, the failure screenshot showed the chime text but the assertion missed it. The new check observes the same visible phrases in the browser with the same six-second deadline. The route and the portrait revisit have independent tests under the normal 45-second limit. The cascade and chimes, portrait return and pebble stack, and rapid return with Echo all passed on local Chromium with software WebGL. The separate Hornsmith journey verified style persistence and the door return, and Echo’s song still opened the Grotto and survived a reload. The interior art review remains outstanding.
+The first combined test returned about 680 KB of scene data on every poll. On software WebGL, the failure screenshot showed the chime text but the assertion missed it. The new check observes the same visible phrases in the browser with the same six-second deadline. The route and the portrait revisit have independent tests under the normal 45-second limit. The cascade and chimes, portrait return and pebble stack, and rapid return with Echo all passed on local Chromium with software WebGL. The separate Hornsmith journey verified style persistence and the door return, and Echo’s song still opened the Grotto and survived a reload. The newer interior review is recorded above.
 
 At `29b67d75` all 15 hosted starts passed (ten Brook stops, Fern’s complete Grove route, the three homes and Windmill Lookout) with an untouched storage sentinel. A separate non-diagnostic Continue test in reduced motion migrated a synthetic version 2 Brook save, preserved its 18 Shimmers and reloaded back into Brook. [Draft checks](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52619215389) passed on that revision. The subsequent [Sunpetal correction](VALLEY-WP08A-LOOKOUT-AND-HOMES.md#sunpetal-tablet-correction-29-december) follows #453. Qualify the cumulative head separately before release.
 
 ## Area register
 
-This inventory follows the scene manifest, room definitions, race hubs and shared mini-game catalogue. The four interiors and the Woods have owner visual acceptance.
+This inventory follows the scene manifest, room definitions, race hubs and shared mini-game catalogue. The four interiors and the Woods have owner visual acceptance. David welcomed the outdoor Brook pass and asked to continue on 30 December.
 
 - **Whispering Woods and Firefly Grove** are visually approved. Cover the Brook entrance, Pipkin, Mooncap Grove, race lodge, Tiny Tracks, hollow log, Glowfern Arch, Lantern Clearing, Fern, ring and the Beach boardwalk. Include both states of the Grove.
-- **Crystal Brook** is the current outdoor checkpoint. The original entry, middle and eastern captures showed flat parallel bands of water, large empty banks and isolated crystals. Use the water as a guide to the crossing, Grotto and cup. Preserve the actual shallow and deep water boundaries, cascade access and bridge footprints. Review Crystal Grotto, Echo, Crystalarium, the Hornsmith workshop and its side door together.
+- **Crystal Brook** now leads into the Grotto and Hornsmith review. The original entry, middle and eastern captures showed flat parallel bands of water, large empty banks and isolated crystals. Use the water as a guide to the crossing, Grotto and cup. Preserve the actual shallow and deep water boundaries, cascade access and bridge footprints. Review Crystal Grotto, Echo, Crystalarium, the Hornsmith workshop and its side door together.
 - **Moonflower Glade** entry has flat fence and tree shapes and little depth between the garden and path. Review the garden gate, farm, flowers, pond, Hollow Tree Nook, player cottage, egg and hatch, decoration and styling rooms, friend visits and return. Preserve the approved seeds and growth cues.
 - **Sunbeam Village** entry relies heavily on signs across a large clearing. Connect the streets to Willow’s garden, chess plaza, bakery, Twinkle & Thread, the Story House entrance and the three cottage fronts. Check the shops and service counters inside. Preserve approved Rosehip, Bluebell and Sunpetal rooms. Dot owns the reader and new books under #456. Route any reading issues to that stream.
 - **Rainbow Meadow** entry shows a detailed den beside sparse verges and rectangular signposts. Cover the pond, practice and match areas, fairways, Mane Attraction and salon, race entrance, waterfall basin, windmill exterior and bell. Preserve the approved lookout and its quest.

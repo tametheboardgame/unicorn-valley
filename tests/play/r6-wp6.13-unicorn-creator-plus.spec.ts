@@ -421,9 +421,29 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
       await waitForScene(page, 'VillageInteriorScene');
     } else {
+      const mirror = dialog.getByRole('img', { name: /close-up/ });
+      // Compare the magnifier in the browser, without sending pixel buffers through the trace.
+      const detail = () =>
+        mirror.evaluateHandle((canvas: HTMLCanvasElement) => {
+          const c = canvas.getContext('2d');
+          if (!c) throw new Error('Missing mirror context');
+          return c.getImageData(50, 32, 104, 138).data;
+        });
+      let last = await detail();
       for (const name of ['Next Enamel', 'Next Bands', 'Next Jewel']) {
-        await dialog.getByRole('button', { name }).click();
+        const option = dialog.getByRole('button', { name });
+        const box = await option.boundingBox();
+        expect(box?.width).toBeGreaterThanOrEqual(44);
+        expect(box?.height).toBeGreaterThanOrEqual(44);
+        await option.click();
+        const next = await detail();
+        expect(
+          await next.evaluate((pixels, before) => pixels.some((v, i) => v !== before[i]), last),
+        ).toBe(true);
+        await last.dispose();
+        last = next;
       }
+      await last.dispose();
       await dialog.getByText('Forge for 5 Shimmers').click();
       await expect(dialog).toHaveCount(0);
       await afterDismissal();

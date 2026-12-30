@@ -270,6 +270,12 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
     );
   await expect.poll(getStoryState).toEqual({ open: true, progress: 'active', chimes: 0 });
   const glow = 'crystal-grotto:completed-glow';
+  const jewels = async () =>
+    (await sceneSnapshot(page, grotto)).objects
+      .filter((o) => o.visible && o.name.startsWith('crystal-grotto:echo-'))
+      .map((o) => o.name.slice('crystal-grotto:echo-'.length));
+  const played: string[] = [];
+  expect(await jewels()).toEqual([]);
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(false);
 
   // Walk around the pool to the floor that used to be cut off by the aqua crystal.
@@ -311,6 +317,8 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
         { timeout: 12000 },
       )
       .toBe(true);
+    played.push(note);
+    expect(await jewels()).toEqual(played);
     await expect
       .poll(
         async () =>
@@ -329,6 +337,7 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   await startScene(page, grotto);
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(true);
 
+  expect(await jewels()).toEqual(['low', 'bright', 'bell']);
   const cottage = 'CottageInteriorScene';
   await startScene(page, cottage, { playerPosition: { x: 520, y: 885 } });
   await waitForNamedObject(page, cottage, 'cottage-story:egg-nest:cracking');
