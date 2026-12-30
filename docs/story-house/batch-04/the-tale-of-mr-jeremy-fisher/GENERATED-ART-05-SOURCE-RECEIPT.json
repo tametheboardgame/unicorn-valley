@@ -9,14 +9,8 @@
   "sourceName": "everhorn-story-house-b04-the-tale-of-mr-jeremy-fisher-05-stickleback.png",
   "destination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/generated/the-tale-of-mr-jeremy-fisher-05-stickleback.webp",
   "visualReview": "Accepted: same frog coat/boots, single fishing rod lifting small silver-green spiny stickleback, surprised expression, panier and both intact boots. No extra fish, gore or anatomical errors.",
-  "sourceSize": [
-    1536,
-    1024
-  ],
+  "sourceSize": [1536, 1024],
   "webpBytes": 440650,
   "webpSha256": "bb853ec52e0ea75affbf9f911cdf6a99cedc961899e52c03f0482c9eea507c6e",
-  "webpSize": [
-    1536,
-    1024
-  ]
+  "webpSize": [1536, 1024]
 }

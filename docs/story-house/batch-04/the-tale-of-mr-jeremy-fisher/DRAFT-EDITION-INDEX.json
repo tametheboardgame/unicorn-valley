@@ -28,90 +28,55 @@
       "id": "page-01",
       "title": "The Tale of Mr. Jeremy Fisher",
       "path": "editions/full-classic/pages/page-01.md",
-      "sourcePrintedPages": [
-        9,
-        10,
-        15
-      ]
+      "sourcePrintedPages": [9, 10, 15]
     },
     {
       "id": "page-02",
       "title": "The Tale of Mr. Jeremy Fisher (continued)",
       "path": "editions/full-classic/pages/page-02.md",
-      "sourcePrintedPages": [
-        16,
-        21,
-        22
-      ]
+      "sourcePrintedPages": [16, 21, 22]
     },
     {
       "id": "page-03",
       "title": "The Tale of Mr. Jeremy Fisher (continued)",
       "path": "editions/full-classic/pages/page-03.md",
-      "sourcePrintedPages": [
-        27,
-        28,
-        33
-      ]
+      "sourcePrintedPages": [27, 28, 33]
     },
     {
       "id": "page-04",
       "title": "The Tale of Mr. Jeremy Fisher (continued)",
       "path": "editions/full-classic/pages/page-04.md",
-      "sourcePrintedPages": [
-        34,
-        39,
-        40
-      ]
+      "sourcePrintedPages": [34, 39, 40]
     },
     {
       "id": "page-05",
       "title": "The Tale of Mr. Jeremy Fisher (continued)",
       "path": "editions/full-classic/pages/page-05.md",
-      "sourcePrintedPages": [
-        45,
-        46,
-        51
-      ]
+      "sourcePrintedPages": [45, 46, 51]
     },
     {
       "id": "page-06",
       "title": "The Tale of Mr. Jeremy Fisher (continued)",
       "path": "editions/full-classic/pages/page-06.md",
-      "sourcePrintedPages": [
-        52,
-        57,
-        58
-      ]
+      "sourcePrintedPages": [52, 57, 58]
     },
     {
       "id": "page-07",
       "title": "The Tale of Mr. Jeremy Fisher (continued)",
       "path": "editions/full-classic/pages/page-07.md",
-      "sourcePrintedPages": [
-        63,
-        64,
-        69
-      ]
+      "sourcePrintedPages": [63, 64, 69]
     },
     {
       "id": "page-08",
       "title": "The Tale of Mr. Jeremy Fisher (continued)",
       "path": "editions/full-classic/pages/page-08.md",
-      "sourcePrintedPages": [
-        70,
-        75,
-        76
-      ]
+      "sourcePrintedPages": [70, 75, 76]
     },
     {
       "id": "page-09",
       "title": "The Tale of Mr. Jeremy Fisher (continued)",
       "path": "editions/full-classic/pages/page-09.md",
-      "sourcePrintedPages": [
-        80,
-        85
-      ]
+      "sourcePrintedPages": [80, 85]
     }
   ],
   "coverPlan": {

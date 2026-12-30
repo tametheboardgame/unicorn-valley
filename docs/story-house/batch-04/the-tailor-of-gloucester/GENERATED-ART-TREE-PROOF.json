@@ -1,10 +1,7 @@
 {
   "status": "all_10_exact",
   "verifiedAtCommit": "330f4eb1b6a040a9306e4158b45e4eadfc0ec3c5",
-  "workflowRuns": [
-    52832918372,
-    52836197748
-  ],
+  "workflowRuns": [52832918372, 52836197748],
   "assets": [
     {
       "scene": "cover-tailor",
@@ -14,10 +11,7 @@
       "actualGitBlobSha": "1cdcd92474c515e87910c327913cea186d3111d7",
       "expectedBytes": 547202,
       "actualBytes": 547202,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     },
     {
@@ -28,10 +22,7 @@
       "actualGitBlobSha": "4ed10d6f4fe3006e7bf57b369a4545c727f69817",
       "expectedBytes": 534754,
       "actualBytes": 534754,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     },
     {
@@ -42,10 +33,7 @@
       "actualGitBlobSha": "3bacae90c48d684bcc7ca3e8f4a65916d9bed311",
       "expectedBytes": 513800,
       "actualBytes": 513800,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     },
     {
@@ -56,10 +44,7 @@
       "actualGitBlobSha": "654bd7c6d2b59f6f0958da81ae9d1b51d44a70f8",
       "expectedBytes": 456134,
       "actualBytes": 456134,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     },
     {
@@ -70,10 +55,7 @@
       "actualGitBlobSha": "e5d6c249bd54ad327355bcf78ad6002f47ca96e0",
       "expectedBytes": 492934,
       "actualBytes": 492934,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     },
     {
@@ -84,10 +66,7 @@
       "actualGitBlobSha": "d0c841424a8809bf427a932a69517bc30d3f56fe",
       "expectedBytes": 528324,
       "actualBytes": 528324,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     },
     {
@@ -98,10 +77,7 @@
       "actualGitBlobSha": "1a2f16c56985dad917bbeb0735906ceb2b72f570",
       "expectedBytes": 487304,
       "actualBytes": 487304,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     },
     {
@@ -112,10 +88,7 @@
       "actualGitBlobSha": "369602556571be368cafe59237c2e43bc4c7960a",
       "expectedBytes": 529574,
       "actualBytes": 529574,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     },
     {
@@ -126,10 +99,7 @@
       "actualGitBlobSha": "939fb7b7debc4eba112d6d1d600a03a6f5fa246d",
       "expectedBytes": 488540,
       "actualBytes": 488540,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     },
     {
@@ -140,10 +110,7 @@
       "actualGitBlobSha": "e7b6d3147dfa7b48f013fc807396d4dba844ebb2",
       "expectedBytes": 598146,
       "actualBytes": 598146,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "verified": true
     }
   ]

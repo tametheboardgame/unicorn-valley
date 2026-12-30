@@ -5,16 +5,7 @@
   "sourceHtmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
   "printedEditionScan": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
   "printedScanSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
-  "printedScanPhysicalLeaves": [
-    109,
-    110,
-    111,
-    112,
-    113,
-    114,
-    115,
-    116
-  ],
+  "printedScanPhysicalLeaves": [109, 110, 111, 112, 113, 114, 115, 116],
   "printedPages": "85–92",
   "narrativeBlocks": 85,
   "transcriptionLexicalTokens": 2858,
@@ -23,42 +14,26 @@
   "visuallyCheckedDifferences": [
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "tossing"
-      ],
-      "scanOCRTokens": [
-        "tos",
-        "sing"
-      ],
+      "transcriptionTokens": ["tossing"],
+      "scanOCRTokens": ["tos", "sing"],
       "printedFormVerified": "tos-sing on p85"
     },
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "filled"
-      ],
-      "scanOCRTokens": [
-        "rilled"
-      ],
+      "transcriptionTokens": ["filled"],
+      "scanOCRTokens": ["rilled"],
       "printedFormVerified": "filled on p86"
     },
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "weariness"
-      ],
-      "scanOCRTokens": [
-        "weari",
-        "ness"
-      ],
+      "transcriptionTokens": ["weariness"],
+      "scanOCRTokens": ["weari", "ness"],
       "printedFormVerified": "weari-ness on p87"
     },
     {
       "type": "insert",
       "transcriptionTokens": [],
-      "scanOCRTokens": [
-        "j"
-      ],
+      "scanOCRTokens": ["j"],
       "printedFormVerified": "stray OCR j after grating; printed semicolon p90"
     }
   ],

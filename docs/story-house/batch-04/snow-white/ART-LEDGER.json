@@ -9,10 +9,7 @@
       "sourceName": "sh2-b04-snow-white-01-mirror-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-01-mirror-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-01-mirror.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "fd3da202948f4b8b5228e1dd696bc7942665b87a6085814030154cbe242cc4a0",
       "md5": "b4c5821d2ddcaa194f5685096a2576cb",
       "sizeBytes": 3386025,
@@ -20,10 +17,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-01-mirror.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-01-mirror.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 2.8685304853651257,
         "sha256": "278d2ef0316f7c1f51b4480f4daf46a34ed0b272d80a276594d73e6b459a2388",
         "md5": "672171fb340753273082a33125989811",
@@ -40,9 +34,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -63,14 +55,9 @@
         "exact": true,
         "sourceSHA256": "fd3da202948f4b8b5228e1dd696bc7942665b87a6085814030154cbe242cc4a0",
         "expectedWebPSHA256": "278d2ef0316f7c1f51b4480f4daf46a34ed0b272d80a276594d73e6b459a2388",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     },
     {
@@ -79,10 +66,7 @@
       "sourceName": "sh2-b04-snow-white-02-huntsman-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-02-huntsman-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-02-huntsman.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "06a3fec7046d04201d6343a0a77f19c02cad8aa2bea0e2aa9ea63897ddcbf287",
       "md5": "a4e1f5776ec479522be7f599d7f60092",
       "sizeBytes": 3525254,
@@ -90,10 +74,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-02-huntsman.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-02-huntsman.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 2.912737316555447,
         "sha256": "dc2742f5c0ef0b622f809e7848c5c8f79fa7507642947e9e0cdb59eb975e96a0",
         "md5": "f472c33ea01049770061361902d1ce18",
@@ -110,9 +91,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -133,14 +112,9 @@
         "exact": true,
         "sourceSHA256": "06a3fec7046d04201d6343a0a77f19c02cad8aa2bea0e2aa9ea63897ddcbf287",
         "expectedWebPSHA256": "dc2742f5c0ef0b622f809e7848c5c8f79fa7507642947e9e0cdb59eb975e96a0",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     },
     {
@@ -149,10 +123,7 @@
       "sourceName": "sh2-b04-snow-white-03-house-for-seven-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-03-house-for-seven-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-03-house-for-seven.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "9477fd6bfe54a98bac91242dc400c9e21cbcb5a91110ed4a1fe3fe1aab6a1c07",
       "md5": "b170dde907e12ed44cf38213cb4554fb",
       "sizeBytes": 3700194,
@@ -160,10 +131,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-03-house-for-seven.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-03-house-for-seven.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.0545181698269315,
         "sha256": "5adb4f367c611e10cf1c2fea8ab37f801c56c58d0f9dbdf02492a652cfe8ae2a",
         "md5": "5952216a877c26c743e49f24e6a45377",
@@ -180,9 +148,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -203,14 +169,9 @@
         "exact": true,
         "sourceSHA256": "9477fd6bfe54a98bac91242dc400c9e21cbcb5a91110ed4a1fe3fe1aab6a1c07",
         "expectedWebPSHA256": "5adb4f367c611e10cf1c2fea8ab37f801c56c58d0f9dbdf02492a652cfe8ae2a",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     },
     {
@@ -219,10 +180,7 @@
       "sourceName": "sh2-b04-snow-white-04-seven-friends-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-04-seven-friends-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-04-seven-friends.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "6d36f21936fdfa11d83694d48aa623b94d53116991e4e801305caf7b54a9fe80",
       "md5": "39789a24fe1da5c94db0b3de46107115",
       "sizeBytes": 3663794,
@@ -230,10 +188,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-04-seven-friends.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-04-seven-friends.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.0880237155490455,
         "sha256": "c35491e02972b9b5e787e717efd9267dd0b49b5726df9aafa7a89bcbdf06528f",
         "md5": "b8d6ef00365bccc9b2fd0537aa20c184",
@@ -250,9 +205,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -273,14 +226,9 @@
         "exact": true,
         "sourceSHA256": "6d36f21936fdfa11d83694d48aa623b94d53116991e4e801305caf7b54a9fe80",
         "expectedWebPSHA256": "c35491e02972b9b5e787e717efd9267dd0b49b5726df9aafa7a89bcbdf06528f",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     },
     {
@@ -289,10 +237,7 @@
       "sourceName": "sh2-b04-snow-white-05-ribbon-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-05-ribbon-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-05-ribbon.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "b0d759e7af1deb31ef343da9c677924f73c32384bdeef75a1c6383f13a4fb62c",
       "md5": "fd83a1a4b5724e89528c2a9665dfe927",
       "sizeBytes": 3831414,
@@ -300,10 +245,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-05-ribbon.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-05-ribbon.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.349404440985786,
         "sha256": "90ad60d9dc311eef98f380c2575cbe853d2578da6b5685bf078eedc18258c67a",
         "md5": "5807d049629aac53fb19a69a84b913c9",
@@ -320,9 +262,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -343,14 +283,9 @@
         "exact": true,
         "sourceSHA256": "b0d759e7af1deb31ef343da9c677924f73c32384bdeef75a1c6383f13a4fb62c",
         "expectedWebPSHA256": "90ad60d9dc311eef98f380c2575cbe853d2578da6b5685bf078eedc18258c67a",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     },
     {
@@ -359,10 +294,7 @@
       "sourceName": "sh2-b04-snow-white-06-comb-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-06-comb-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-06-comb.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "b833d16007cab882bacc5a8310b3c392437d24f5f74f9b366f39d42fd3e00107",
       "md5": "bd78b462bb81c86168641bbdc21184b9",
       "sizeBytes": 3579877,
@@ -370,10 +302,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-06-comb.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-06-comb.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.003648969862196,
         "sha256": "e4962a3007b854bb1411b73713080e8b2846018cf4e50a1c6b036f353e9a8a20",
         "md5": "0ff2ed8d35b802ac90f476b0097f6c9d",
@@ -390,9 +319,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -413,14 +340,9 @@
         "exact": true,
         "sourceSHA256": "b833d16007cab882bacc5a8310b3c392437d24f5f74f9b366f39d42fd3e00107",
         "expectedWebPSHA256": "e4962a3007b854bb1411b73713080e8b2846018cf4e50a1c6b036f353e9a8a20",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     },
     {
@@ -429,10 +351,7 @@
       "sourceName": "sh2-b04-snow-white-07-apple-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-07-apple-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-07-apple.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "3c4d0824102cc5e63544f1f8dd4dba24ce954ae5e6e05a92a6cda5e5c87d427a",
       "md5": "634777393ed077937085db416b3d1387",
       "sizeBytes": 3701515,
@@ -440,10 +359,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-07-apple.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-07-apple.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.3670431772867837,
         "sha256": "6ef82e1579eb268656a5202d9fba47033a90a9402ad192518b79f0ae9223fed4",
         "md5": "60989930eed28fe9d3ae8b01d4e96431",
@@ -460,9 +376,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -483,14 +397,9 @@
         "exact": true,
         "sourceSHA256": "3c4d0824102cc5e63544f1f8dd4dba24ce954ae5e6e05a92a6cda5e5c87d427a",
         "expectedWebPSHA256": "6ef82e1579eb268656a5202d9fba47033a90a9402ad192518b79f0ae9223fed4",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     },
     {
@@ -499,10 +408,7 @@
       "sourceName": "sh2-b04-snow-white-08-glass-rest-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-08-glass-rest-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-08-glass-rest.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "bb76b9b310ab1a9f96e538a368ffb5911701e04c5fc1494f4cd23b45b54ad332",
       "md5": "04b60b7c00880c6c701061d70a966deb",
       "sizeBytes": 3531938,
@@ -510,10 +416,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-08-glass-rest.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-08-glass-rest.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 2.7844704522026915,
         "sha256": "11dd699baf564deda210dd081bc1b864d7488c0912b4358ecaaf3b575e045843",
         "md5": "e186c189c1dd7cebb222df710578ee44",
@@ -530,9 +433,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -553,14 +454,9 @@
         "exact": true,
         "sourceSHA256": "bb76b9b310ab1a9f96e538a368ffb5911701e04c5fc1494f4cd23b45b54ad332",
         "expectedWebPSHA256": "11dd699baf564deda210dd081bc1b864d7488c0912b4358ecaaf3b575e045843",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     },
     {
@@ -569,10 +465,7 @@
       "sourceName": "sh2-b04-snow-white-09-spell-breaks-v02.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-09-spell-breaks-v02.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-09-v02.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "362c8bcc012468dd6bb2d473d39bec91ed1d445b3dfc5db5145fd57382b355dc",
       "md5": "16cc2ac6e363a5fc6af0690c8ccd7297",
       "sizeBytes": 3676873,
@@ -580,10 +473,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-09-spell-breaks.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-09-spell-breaks.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.2062197791205516,
         "sha256": "593150f5d82b8245ed807e6e3c73baf2aafe873996b851eca8f921e83f58d15d",
         "md5": "8dbe8fca320dd1ff94b1a1105f6544c9",
@@ -600,9 +490,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -623,14 +511,9 @@
         "exact": true,
         "sourceSHA256": "362c8bcc012468dd6bb2d473d39bec91ed1d445b3dfc5db5145fd57382b355dc",
         "expectedWebPSHA256": "593150f5d82b8245ed807e6e3c73baf2aafe873996b851eca8f921e83f58d15d",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     },
     {
@@ -639,10 +522,7 @@
       "sourceName": "sh2-b04-snow-white-10-happy-ever-after-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-snow-white-10-happy-ever-after-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/snow-10-happy-ever-after.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "8fb9d94edfa2c20e2016d97f3fb622642975708bee307d12fa1bc578ac91aa89",
       "md5": "66119c9fbaa4d8a7b855ecd128c93ddd",
       "sizeBytes": 3677384,
@@ -650,10 +530,7 @@
       "expectedOutput": {
         "path": "public/stories/snow-white/illustrations/generated/snow-white-10-happy-ever-after.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/snow-white/illustrations/generated/snow-white-10-happy-ever-after.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.399055692884657,
         "sha256": "f09f54db1ffea5f6e6a998f6a56fb2fa4722ab53680df5287eb878d4e1a28ab3",
         "md5": "0f64bee487206c42fc840cad0852dbe3",
@@ -670,9 +547,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -693,14 +568,9 @@
         "exact": true,
         "sourceSHA256": "8fb9d94edfa2c20e2016d97f3fb622642975708bee307d12fa1bc578ac91aa89",
         "expectedWebPSHA256": "f09f54db1ffea5f6e6a998f6a56fb2fa4722ab53680df5287eb878d4e1a28ab3",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52838269166
-        ]
+        "sourceRuns": [52838269166]
       }
     }
   ],

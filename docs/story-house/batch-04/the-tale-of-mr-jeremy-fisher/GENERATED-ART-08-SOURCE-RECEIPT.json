@@ -9,15 +9,9 @@
   "sourceName": "sh2-b04-the-tale-of-mr-jeremy-fisher-08-friends-dinner-v01.png",
   "destination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/generated/the-tale-of-mr-jeremy-fisher-08-friends-dinner.webp",
   "visualReview": "Accepted: dry clean russet coat and green waistcoat; exactly three guests/host, Jeremy frog, elderly golden-brown shelled tortoise Ptolemy with basket and salad, dark olive slender newt Sir Isaac Newton in black and gold waistcoat and visible tail. Warm fire, symbolic intact non-graphic grasshopper, no extra characters.",
-  "sourceSize": [
-    1536,
-    1024
-  ],
+  "sourceSize": [1536, 1024],
   "webpBytes": 591924,
   "webpSha256": "3d8c4dba17c79849efa46db4084b7719f6c04cd88f79598d8938db23e0e27044",
-  "webpSize": [
-    1536,
-    1024
-  ],
+  "webpSize": [1536, 1024],
   "gitBlobSha": "620775d329b21e24c6af25d701fd8f6ca4bbd151"
 }

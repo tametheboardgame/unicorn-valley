@@ -5,17 +5,7 @@
   "sourceHtmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
   "printedEditionScan": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
   "printedScanSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
-  "printedScanPhysicalLeaves": [
-    249,
-    250,
-    251,
-    252,
-    253,
-    254,
-    255,
-    256,
-    257
-  ],
+  "printedScanPhysicalLeaves": [249, 250, 251, 252, 253, 254, 255, 256, 257],
   "printedPages": "213–221, plate facing 213",
   "narrativeBlocks": 102,
   "transcriptionLexicalTokens": 3106,
@@ -25,30 +15,19 @@
     {
       "type": "insert",
       "transcriptionTokens": [],
-      "scanOCRTokens": [
-        "j"
-      ],
+      "scanOCRTokens": ["j"],
       "printedFormVerified": "stray OCR j after door; no printed j on pp217–218"
     },
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "time"
-      ],
-      "scanOCRTokens": [
-        "tinie"
-      ],
+      "transcriptionTokens": ["time"],
+      "scanOCRTokens": ["tinie"],
       "printedFormVerified": "time on p219"
     },
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "beautiful"
-      ],
-      "scanOCRTokens": [
-        "beau",
-        "tiful"
-      ],
+      "transcriptionTokens": ["beautiful"],
+      "scanOCRTokens": ["beau", "tiful"],
       "printedFormVerified": "beau-tiful line break p220"
     }
   ],

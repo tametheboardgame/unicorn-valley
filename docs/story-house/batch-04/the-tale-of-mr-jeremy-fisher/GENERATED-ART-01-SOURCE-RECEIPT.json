@@ -5,18 +5,12 @@
   "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
   "sourceBytes": 3687057,
   "sourceSha256": "c7c0a29915c33aa65837a14bf68eb67407f7d394a3cf4bc8207f829b37b0c568",
-  "sourceSize": [
-    1536,
-    1024
-  ],
+  "sourceSize": [1536, 1024],
   "driveId": "1cxypC4w848vwYfRYyVZlnSmVHOVTAAkS",
   "sourceName": "everhorn-story-house-b04-the-tale-of-mr-jeremy-fisher-01-pond-cottage.png",
   "webpBytes": 565436,
   "webpSha256": "c3750d392b98cdf08c498d381abdbba6dc08163434fa1e18aa34b80a6526106f",
-  "webpSize": [
-    1536,
-    1024
-  ],
+  "webpSize": [1536, 1024],
   "destination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/generated/the-tale-of-mr-jeremy-fisher-01-pond-cottage.webp",
   "visualReview": "Visual anchor accepted: natural golden olive frog, cream throat, amber eyes, russet raincoat and brass buttons, moss green waistcoat, glossy black goloshes, warm tiny cottage, rain and buttercups. No additional animal."
 }

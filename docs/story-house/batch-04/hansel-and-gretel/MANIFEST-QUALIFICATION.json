@@ -369,109 +369,73 @@
       "sha256": "8a308feae9553c92db95aa2874ff5a38439a64cd93abbcd2f2a8171fa7cbdfe7",
       "gitBlobSha": "1b57bfe1b8baaf6b533e2ab37f648b621d9e772a",
       "sizeBytes": 645994,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/hansel-and-gretel-02-silver-trail.webp": {
       "sha256": "4970cf6af9b2e2b9ac19be99fc94f2d1007318ac07c9a18c00a2a0e3dbe5906f",
       "gitBlobSha": "8ce09aab4f1f4410c8e3e3265dd4add975e1d15d",
       "sizeBytes": 578006,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp": {
       "sha256": "ac1ad1975bbd1cb27b693d956a6a7e6a9858b27d0bd0c2fbb7aa134040321ea5",
       "gitBlobSha": "b38a8bdb828a14a9ed827ce120c132e7c717f91a",
       "sizeBytes": 651716,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/hansel-and-gretel-04-edible-house.webp": {
       "sha256": "5f34e60f88cbeb90b1f1f62693639ac6606faf1b57a42131270ff6503e9db2fc",
       "gitBlobSha": "b93ee7c107f380658567ad69e540efbe9a5d6295",
       "sizeBytes": 622288,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp": {
       "sha256": "eaca343866031f234808aff5c1f20b09d5832b2f18a4a8328c9b14a687ff9795",
       "gitBlobSha": "5aa35183cab850a061a41819d008bc1470f4ef39",
       "sizeBytes": 636316,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/hansel-and-gretel-06-clever-trick.webp": {
       "sha256": "f25cd71bbf77dbca116aa781626cc6dfe017f4e9ce1bc945129d9cea2de86e10",
       "gitBlobSha": "15eebc9c9bf522a9dccb72069387298bd1491142",
       "sizeBytes": 600838,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/hansel-and-gretel-07-brave-escape.webp": {
       "sha256": "59d823839347422bc29b7079c44acba9a8e5d102d66c55c33d6f1fd4a4ca17ee",
       "gitBlobSha": "2afcdd87394e564428f0a7bcf2260c75f7391e6d",
       "sizeBytes": 549190,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/hansel-and-gretel-08-river.webp": {
       "sha256": "0090d175141d2e6621989e1526b296956d423d130037399fc14548bb913eb8c7",
       "gitBlobSha": "f09f14e21d1b4ab5b9cbd2e5d06e4dfaaf0c8ad8",
       "sizeBytes": 583648,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/hansel-and-gretel-09-home-again.webp": {
       "sha256": "f86ba1958351cf6fe5ea4cf744c299bf02e27cbd9d7c7729505d0d18d216c8c7",
       "gitBlobSha": "611b1fcfa503f5cff68009dc215072d28f49298b",
       "sizeBytes": 608942,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/historic/crane-duck-headpiece.webp": {
       "sha256": "ee98954ac270dafee5dda3d081e794b07351992363eca7a889e0767e6704fb90",
       "gitBlobSha": "9bc10f9622f654006445f788f40b0590f2a26b6d",
       "sizeBytes": 65482,
-      "dimensions": [
-        640,
-        217
-      ]
+      "dimensions": [640, 217]
     },
     "illustrations/historic/crane-cottage-initial.webp": {
       "sha256": "1c6245945cac654be6a78aef80f18a3b19ae8de66fc213d26e73f4897cb02e23",
       "gitBlobSha": "98427920249d437072d42547e4a062e86cb6a620",
       "sizeBytes": 6248,
-      "dimensions": [
-        120,
-        118
-      ]
+      "dimensions": [120, 118]
     },
     "illustrations/historic/crane-mouse-verse.webp": {
       "sha256": "782e13364153fada51b747129a6e35157c354e8df17411e27184bc9b2c5fa521",
       "gitBlobSha": "e160f60ee459771fe6f04eeec17cf63b63d86cde",
       "sizeBytes": 86608,
-      "dimensions": [
-        800,
-        490
-      ]
+      "dimensions": [800, 490]
     }
   },
   "covers": [
@@ -481,10 +445,7 @@
       "sha256": "ee98954ac270dafee5dda3d081e794b07351992363eca7a889e0767e6704fb90",
       "gitBlobSha": "9bc10f9622f654006445f788f40b0590f2a26b6d",
       "sizeBytes": 65482,
-      "dimensions": [
-        640,
-        217
-      ]
+      "dimensions": [640, 217]
     },
     {
       "coverSet": "modern",
@@ -492,10 +453,7 @@
       "sha256": "5f34e60f88cbeb90b1f1f62693639ac6606faf1b57a42131270ff6503e9db2fc",
       "gitBlobSha": "b93ee7c107f380658567ad69e540efbe9a5d6295",
       "sizeBytes": 622288,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     }
   ],
   "browserQualification": "Pending root grouped exact reader qualification; not claimed",

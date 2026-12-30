@@ -12,10 +12,7 @@
       "sha256": "1be277994809dbee5ede96fb59aab25f9ac4a9f8de297f78ecdef2e1cd3769e0",
       "bytes": 526068,
       "gitBlobSha": "b0ebcea6ba6d90509bc3a5faec1beefae9ef68ab",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "matchesExpectedDecodedWebp": true
     },
     {
@@ -24,10 +21,7 @@
       "sha256": "949d615c3696eb438a7b9691d37337f3619ca26da4ca73d64209f134cf82323a",
       "bytes": 574774,
       "gitBlobSha": "ecd9919d70d4476a1fb4a1575f90974060187745",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "matchesExpectedDecodedWebp": true
     },
     {
@@ -36,10 +30,7 @@
       "sha256": "a3ddeecc9098f0a2b08f7f5089bea20344435e34059f3797d8fdc189d6eea19e",
       "bytes": 605228,
       "gitBlobSha": "4c825544ee75fab7c070f35f69d6b920153d0f06",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "matchesExpectedDecodedWebp": true
     },
     {
@@ -48,10 +39,7 @@
       "sha256": "05af8af500fd7fc79960b5f62c2539f46782cd67fdd6fa4c86038f632f17d2c5",
       "bytes": 573746,
       "gitBlobSha": "21d58b3c2c3671b3082ef6d4bc39fca9876e4181",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "matchesExpectedDecodedWebp": true
     },
     {
@@ -60,10 +48,7 @@
       "sha256": "d437ba7e8f781e6ac8e28a6e73b452d4909e2670393338d6bdbd8980ba22b866",
       "bytes": 638946,
       "gitBlobSha": "b71542b2ae72f6f508cd747db70a764670905d5d",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "matchesExpectedDecodedWebp": true
     },
     {
@@ -72,10 +57,7 @@
       "sha256": "eada2a2258ea36c5d41782ee4f52194b339e93ee541d6ce5790c2cef8c0028e3",
       "bytes": 541112,
       "gitBlobSha": "bcfcb3b8e52ef83acfbfb7dddc05427d67113043",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "matchesExpectedDecodedWebp": true
     },
     {
@@ -84,10 +66,7 @@
       "sha256": "9f9393527ba3a9292a233d9595c4d960ab7bdefa139b4ff0e65894316e882d86",
       "bytes": 572288,
       "gitBlobSha": "8ebd137201de33e1443d7ce0441613c127b8afe5",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "matchesExpectedDecodedWebp": true
     }
   ],

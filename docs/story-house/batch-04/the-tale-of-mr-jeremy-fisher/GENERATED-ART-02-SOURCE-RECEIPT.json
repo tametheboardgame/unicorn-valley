@@ -9,14 +9,8 @@
   "sourceName": "everhorn-story-house-b04-the-tale-of-mr-jeremy-fisher-02-going-fishing.png",
   "destination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/generated/the-tale-of-mr-jeremy-fisher-02-going-fishing.webp",
   "visualReview": "Accepted: identical frog, intact dark goloshes, single grass fishing rod plus basket, lily-leaf boat tied to reed, rainy meadow.",
-  "sourceSize": [
-    1536,
-    1024
-  ],
+  "sourceSize": [1536, 1024],
   "webpBytes": 541678,
   "webpSha256": "04278dac4816b7a7d3b2e0b762579be600d767f959f199f736b860f38daa6b20",
-  "webpSize": [
-    1536,
-    1024
-  ]
+  "webpSize": [1536, 1024]
 }

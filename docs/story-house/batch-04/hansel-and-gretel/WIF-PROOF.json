@@ -1,10 +1,7 @@
 {
   "titleId": "hansel-and-gretel",
   "actualWifHead": "249ebf0d97a8b25e3c6dd4b1fc2d88e79634d445",
-  "sourceRuns": [
-    52832044837,
-    52834670877
-  ],
+  "sourceRuns": [52832044837, 52834670877],
   "results": [
     {
       "scene": "01-moonlit-stones",
@@ -14,10 +11,7 @@
       "exact": true,
       "sourceSHA256": "ffaaa4b58b2db4cf156f750a2742604dba35da92a552c1ca69d40663dc6d3fed",
       "expectedWebPSHA256": "8a308feae9553c92db95aa2874ff5a38439a64cd93abbcd2f2a8171fa7cbdfe7",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "02-silver-trail",
@@ -27,10 +21,7 @@
       "exact": true,
       "sourceSHA256": "770bc7db1c9cc81b95bb0d257a9e1b28f8c9df85d24dff61a6665820eb0789e3",
       "expectedWebPSHA256": "4970cf6af9b2e2b9ac19be99fc94f2d1007318ac07c9a18c00a2a0e3dbe5906f",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "03-missing-crumbs",
@@ -40,10 +31,7 @@
       "exact": true,
       "sourceSHA256": "b80aea94e6329ce64c5fe1324d2336c924b8ca9087aeac55983458df4f7d5c3f",
       "expectedWebPSHA256": "ac1ad1975bbd1cb27b693d956a6a7e6a9858b27d0bd0c2fbb7aa134040321ea5",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "04-edible-house",
@@ -53,10 +41,7 @@
       "exact": true,
       "sourceSHA256": "85227c1e139c190676bc891e841b960aae77b4b65fa0bcdb53e61bb2f3d2b052",
       "expectedWebPSHA256": "5f34e60f88cbeb90b1f1f62693639ac6606faf1b57a42131270ff6503e9db2fc",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "05-strangers-welcome",
@@ -66,10 +51,7 @@
       "exact": true,
       "sourceSHA256": "bd7aeeb01a1aa41563f18cbcc52c4c27a5d8e51deb49ce6a19f1623539a3b29c",
       "expectedWebPSHA256": "eaca343866031f234808aff5c1f20b09d5832b2f18a4a8328c9b14a687ff9795",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "06-clever-trick",
@@ -79,10 +61,7 @@
       "exact": true,
       "sourceSHA256": "f97e8e182909f91dc1ee4489aedbdd9818a37bd92d224cc4fde31c9ff2e48718",
       "expectedWebPSHA256": "f25cd71bbf77dbca116aa781626cc6dfe017f4e9ce1bc945129d9cea2de86e10",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "07-brave-escape",
@@ -92,10 +71,7 @@
       "exact": true,
       "sourceSHA256": "72829a66a0aa2eb17a11f0c55dc8c2a6252817951427c1c15691e5bbabef985a",
       "expectedWebPSHA256": "59d823839347422bc29b7079c44acba9a8e5d102d66c55c33d6f1fd4a4ca17ee",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "08-river",
@@ -105,10 +81,7 @@
       "exact": true,
       "sourceSHA256": "782c5bf73935d317f47438edc342019e6faf021b7ddf94744e8236931132403e",
       "expectedWebPSHA256": "0090d175141d2e6621989e1526b296956d423d130037399fc14548bb913eb8c7",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "09-home-again",
@@ -118,10 +91,7 @@
       "exact": true,
       "sourceSHA256": "cae1b4539b936bca6de204af05ba089b06ddfdb9e13c6fe997f7830a308ca30b",
       "expectedWebPSHA256": "f86ba1958351cf6fe5ea4cf744c299bf02e27cbd9d7c7729505d0d18d216c8c7",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     }
   ],
   "status": "success_exact_actual_git_webp_matches_independent_local_decode"

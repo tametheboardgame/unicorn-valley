@@ -341,127 +341,85 @@
       "sha256": "278d2ef0316f7c1f51b4480f4daf46a34ed0b272d80a276594d73e6b459a2388",
       "gitBlobSha": "5f131520f41fd942163b4a0133fcaf40542cd397",
       "sizeBytes": 479942,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/snow-white-02-huntsman.webp": {
       "sha256": "dc2742f5c0ef0b622f809e7848c5c8f79fa7507642947e9e0cdb59eb975e96a0",
       "gitBlobSha": "ee9e791013421c3faba40e92743a8d020f5b96ec",
       "sizeBytes": 517064,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/snow-white-03-house-for-seven.webp": {
       "sha256": "5adb4f367c611e10cf1c2fea8ab37f801c56c58d0f9dbdf02492a652cfe8ae2a",
       "gitBlobSha": "ac40e80182681a2f7bfed4f2f97b13d3741f7703",
       "sizeBytes": 579112,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/snow-white-04-seven-friends.webp": {
       "sha256": "c35491e02972b9b5e787e717efd9267dd0b49b5726df9aafa7a89bcbdf06528f",
       "gitBlobSha": "3247cd7e8fc39fa43f15325420251bed63cf49fe",
       "sizeBytes": 566998,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/snow-white-05-ribbon.webp": {
       "sha256": "90ad60d9dc311eef98f380c2575cbe853d2578da6b5685bf078eedc18258c67a",
       "gitBlobSha": "ad7018b47b1ccd11e3a2ac5a033d9cdd74945ae9",
       "sizeBytes": 617294,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/snow-white-06-comb.webp": {
       "sha256": "e4962a3007b854bb1411b73713080e8b2846018cf4e50a1c6b036f353e9a8a20",
       "gitBlobSha": "858af6f68e0a75242cb0bc2244492410ca9f9077",
       "sizeBytes": 536394,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/snow-white-07-apple.webp": {
       "sha256": "6ef82e1579eb268656a5202d9fba47033a90a9402ad192518b79f0ae9223fed4",
       "gitBlobSha": "11110d44f462f7e3434a18d9743a7ecaafc6e8ac",
       "sizeBytes": 602708,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/snow-white-08-glass-rest.webp": {
       "sha256": "11dd699baf564deda210dd081bc1b864d7488c0912b4358ecaaf3b575e045843",
       "gitBlobSha": "240f7666c70f5085ef1ea3cc93c49957cb5de3e8",
       "sizeBytes": 514858,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/snow-white-09-spell-breaks.webp": {
       "sha256": "593150f5d82b8245ed807e6e3c73baf2aafe873996b851eca8f921e83f58d15d",
       "gitBlobSha": "8c897652e10dae429a5de28cbfbba5b38ac11849",
       "sizeBytes": 578930,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/generated/snow-white-10-happy-ever-after.webp": {
       "sha256": "f09f54db1ffea5f6e6a998f6a56fb2fa4722ab53680df5287eb878d4e1a28ab3",
       "gitBlobSha": "d64373d80a3eb9d524f308466fb8b67e3d971e11",
       "sizeBytes": 574928,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     },
     "illustrations/historic/crane-mirror-tailpiece.webp": {
       "sha256": "28a193b5dbe52cd7215cf4d54d45544f98a030b3dc5e88ec5a7739712fae53dc",
       "gitBlobSha": "04117a31cc766b6ecd9d08d3643980874c10f912",
       "sizeBytes": 67606,
-      "dimensions": [
-        640,
-        345
-      ]
+      "dimensions": [640, 345]
     },
     "illustrations/historic/crane-apple-plate.webp": {
       "sha256": "427a18530c57f0e2ab816609c3f1662ef66bd597b8baccbaf3b0e066902d73c1",
       "gitBlobSha": "39990256f14f67dd1a71e398cb9369214a1b2120",
       "sizeBytes": 266478,
-      "dimensions": [
-        645,
-        1019
-      ]
+      "dimensions": [645, 1019]
     },
     "illustrations/historic/crane-coffin-headpiece.webp": {
       "sha256": "d47639492d19e28a75a392c6622db1e5281004cdd46284b00a6ab69323739e4d",
       "gitBlobSha": "8cf5a1333ec2132fa707a345eb68ed2ed29eb4be",
       "sizeBytes": 60440,
-      "dimensions": [
-        640,
-        221
-      ]
+      "dimensions": [640, 221]
     },
     "illustrations/historic/crane-winter-initial.webp": {
       "sha256": "34a3137d9bba6879f874aa2a3a773bb99adab15a4b1a87fe3b2e781adb987490",
       "gitBlobSha": "44bf631120f658162eeab11f4c13a7f1fa89ba8d",
       "sizeBytes": 6626,
-      "dimensions": [
-        120,
-        120
-      ]
+      "dimensions": [120, 120]
     }
   },
   "covers": [
@@ -471,10 +429,7 @@
       "sha256": "427a18530c57f0e2ab816609c3f1662ef66bd597b8baccbaf3b0e066902d73c1",
       "gitBlobSha": "39990256f14f67dd1a71e398cb9369214a1b2120",
       "sizeBytes": 266478,
-      "dimensions": [
-        645,
-        1019
-      ]
+      "dimensions": [645, 1019]
     },
     {
       "coverSet": "modern",
@@ -482,10 +437,7 @@
       "sha256": "c35491e02972b9b5e787e717efd9267dd0b49b5726df9aafa7a89bcbdf06528f",
       "gitBlobSha": "3247cd7e8fc39fa43f15325420251bed63cf49fe",
       "sizeBytes": 566998,
-      "dimensions": [
-        1536,
-        1024
-      ]
+      "dimensions": [1536, 1024]
     }
   ],
   "browserQualification": "Pending root grouped exact reader qualification; not claimed",

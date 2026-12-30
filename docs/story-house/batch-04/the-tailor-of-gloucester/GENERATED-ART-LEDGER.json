@@ -6,18 +6,12 @@
     "status": "exact_selected_Drive_PNG_and_remote_WIF_WebP_verified",
     "sourceBytes": 3652043,
     "sourceSha256": "a70f858b8a71a08c1efc7a8b15c59a617f280fb9956a3307b385fa1752fc8cb6",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "driveId": "1senlfccPhiSEvzrJJaIDeJD9cGCBszdg",
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-01-cover-tailor.png",
     "webpBytes": 547202,
     "webpSha256": "1cd28eede21d42c5ba718ffca38ef22176375b301abefb09b755fd8c95d2116f",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-01-cover-tailor.webp",
     "visualReview": "Visual anchor accepted: elderly white-haired tailor round spectacles, patched blue-grey frock coat and ochre waistcoat, unassembled cherry silk/cream satin/yellow taffeta, snowy Gloucester. No completed garment.",
     "gitBlobSha": "1cdcd92474c515e87910c327913cea186d3111d7",
@@ -39,16 +33,10 @@
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-02-cut-pattern.png",
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-02-cut-pattern.webp",
     "visualReview": "Accepted: identical tailor and workshop, cut but separate red silk, cream satin and yellow lining pieces, searches basket; no red thread or finished garment.",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "webpBytes": 534754,
     "webpSha256": "8bb9fd656778f8f240f93f90dbeaa942babeec7553f7b47ee44175ce385627d0",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "gitBlobSha": "4ed10d6f4fe3006e7bf57b369a4545c727f69817",
     "actualGitBlobSha": "4ed10d6f4fe3006e7bf57b369a4545c727f69817",
     "actualBytes": 534754,
@@ -68,16 +56,10 @@
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-03-last-fourpence.png",
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-03-last-fourpence.webp",
     "visualReview": "Accepted: unmistakably same tailor; single small silver coin and white milk jug with one natural brown-grey striped, cream-chinned/cream-breasted Simpkin, inverted tea-cups, dusk snow and warm hearth.",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "webpBytes": 513800,
     "webpSha256": "44f4bed07ee42d5b0a3d74801eb9b5f9afc3501b36df903f19c93c14130b9699",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "gitBlobSha": "3bacae90c48d684bcc7ca3e8f4a65916d9bed311",
     "actualGitBlobSha": "3bacae90c48d684bcc7ca3e8f4a65916d9bed311",
     "actualBytes": 513800,
@@ -97,16 +79,10 @@
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-04-free-mice.png",
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-04-free-mice.webp",
     "visualReview": "Accepted: exact elderly tailor, tiny grey-blue-robed natural brown mouse with one thin tail emerges under lifted cream floral tea-cup, other inverted cups visible. No cat or extra mouse; warm winter cottage.",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "webpBytes": 456134,
     "webpSha256": "ca3622b5c64ffc5cdd7be780ae53fbc0b78b5b5cf6fe7a1ab0dcafde008aa250",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "gitBlobSha": "654bd7c6d2b59f6f0958da81ae9d1b51d44a70f8",
     "actualGitBlobSha": "654bd7c6d2b59f6f0958da81ae9d1b51d44a70f8",
     "actualBytes": 456134,
@@ -126,16 +102,10 @@
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-05-hidden-twist.png",
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-05-hidden-twist.webp",
     "visualReview": "Accepted: exact brown-grey cream-chinned striped Simpkin (natural cat), one red-tied silk packet dropped into white floral teapot, loose lid, groceries and milk jug, worried tailor behind. No mouse; snowy dusk.",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "webpBytes": 492934,
     "webpSha256": "ff1107502ab5d39178ef054827cc7c7f66cac24c7c3897e36acfd3e35423c26e",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "gitBlobSha": "e5d6c249bd54ad327355bcf78ad6002f47ca96e0",
     "actualGitBlobSha": "e5d6c249bd54ad327355bcf78ad6002f47ca96e0",
     "actualBytes": 492934,
@@ -155,16 +125,10 @@
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-06-sick-tailor.png",
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-06-sick-tailor.webp",
     "visualReview": "Accepted: identical elderly white-haired tailor asleep under patchwork quilt in nightshirt, spectacles and worn coat nearby, exact cream-chinned Simpkin sitting quietly, Christmas snow through window.",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "webpBytes": 528324,
     "webpSha256": "7069df3f78b9f6de3f665cc2f7f6c1a8c8c9004bbf6986c0de7423ae1d730558",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "gitBlobSha": "d0c841424a8809bf427a932a69517bc30d3f56fe",
     "actualGitBlobSha": "d0c841424a8809bf427a932a69517bc30d3f56fe",
     "actualBytes": 528324,
@@ -184,16 +148,10 @@
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-07-singers-in-snow-v02.png",
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-07-singers-in-snow.webp",
     "visualReview": "Revision 2 accepted. Revision 1 rejected: mannequin displayed finished red garment prematurely. Corrected exact scene preserves moonlit Gloucester, Simpkin, birds and distant dancers, now only flat unstitched red silk/cream satin/yellow pieces and bolts inside locked shop; no mannequin/finished coat.",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "webpBytes": 487304,
     "webpSha256": "6a00397494f00ac048f3d160e0a4ddeed4dc7dafdeaaa68bc5127ee5e61a580d",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "gitBlobSha": "1a2f16c56985dad917bbeb0735906ceb2b72f570",
     "actualGitBlobSha": "1a2f16c56985dad917bbeb0735906ceb2b72f570",
     "actualBytes": 487304,
@@ -213,16 +171,10 @@
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-08-sewing-mice-v02.png",
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-08-sewing-mice.webp",
     "visualReview": "Revision 2 accepted. Rejected v1 full spool red silk despite plot: replaced with nearly empty spool, short red offcut, one unfinished buttonhole. Six distinct little mice tirelessly sew one cherry-red pansy/rose coat with yellow lining and one cream poppy/cornflower waistcoat. Same free grey-blue-robed mouse; no cat inside, clear candlelit snowy workplace.",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "webpBytes": 529574,
     "webpSha256": "becd93e8fdf88f67037c3feeda020fd9e78c7e20134949a3fcf79576da74876e",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "gitBlobSha": "369602556571be368cafe59237c2e43bc4c7960a",
     "actualGitBlobSha": "369602556571be368cafe59237c2e43bc4c7960a",
     "actualBytes": 529574,
@@ -242,16 +194,10 @@
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-09-repentant-simpkin.png",
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-09-repentant-simpkin.webp",
     "visualReview": "Accepted: same bed/patchwork, morning sunlight, tailor awake smiling and wearing spectacles, same Simpkin holds one returned cherry-red silk skein; no extra animal or completed garment.",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "webpBytes": 488540,
     "webpSha256": "1a369c57a41d873a7854ca83f8be0407f22734974575548e17e982034ef91853",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "gitBlobSha": "939fb7b7debc4eba112d6d1d600a03a6f5fa246d",
     "actualGitBlobSha": "939fb7b7debc4eba112d6d1d600a03a6f5fa246d",
     "actualBytes": 488540,
@@ -271,16 +217,10 @@
     "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-10-finished-coat.png",
     "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-10-finished-coat.webp",
     "visualReview": "Accepted: same tailor now dressed in patched frock coat, recognizable Simpkin with one tail, matching cherry-red embroidered coat/pansies/roses/yellow lining and cream satin embroidered poppies/cornflowers, cherry-red buttonholes with one unstitched pale buttonhole. Returned skein held by tailor; small plain note, no mice/extra garment, snowy dawn. Strong continuity with corrected sewing scene.",
-    "sourceSize": [
-      1536,
-      1024
-    ],
+    "sourceSize": [1536, 1024],
     "webpBytes": 598146,
     "webpSha256": "b28c459ddf0a065f9bd23338d50d2aff419a4d8c8bbc66f7631ff53f914bd212",
-    "webpSize": [
-      1536,
-      1024
-    ],
+    "webpSize": [1536, 1024],
     "gitBlobSha": "e7b6d3147dfa7b48f013fc807396d4dba844ebb2",
     "actualGitBlobSha": "e7b6d3147dfa7b48f013fc807396d4dba844ebb2",
     "actualBytes": 598146,

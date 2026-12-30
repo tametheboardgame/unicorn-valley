@@ -33,97 +33,61 @@
       "id": "page-01",
       "title": "The Tailor of Gloucester",
       "path": "editions/full-classic/pages/page-01.md",
-      "sourcePrintedPages": [
-        9,
-        10,
-        15,
-        16
-      ]
+      "sourcePrintedPages": [9, 10, 15, 16]
     },
     {
       "id": "page-02",
       "title": "The Tailor of Gloucester (continued)",
       "path": "editions/full-classic/pages/page-02.md",
-      "sourcePrintedPages": [
-        21,
-        22
-      ]
+      "sourcePrintedPages": [21, 22]
     },
     {
       "id": "page-03",
       "title": "The Tailor of Gloucester (continued)",
       "path": "editions/full-classic/pages/page-03.md",
-      "sourcePrintedPages": [
-        27,
-        28
-      ]
+      "sourcePrintedPages": [27, 28]
     },
     {
       "id": "page-04",
       "title": "The Tailor of Gloucester (continued)",
       "path": "editions/full-classic/pages/page-04.md",
-      "sourcePrintedPages": [
-        33,
-        34,
-        39,
-        40
-      ]
+      "sourcePrintedPages": [33, 34, 39, 40]
     },
     {
       "id": "page-05",
       "title": "The Tailor of Gloucester (continued)",
       "path": "editions/full-classic/pages/page-05.md",
-      "sourcePrintedPages": [
-        45,
-        46
-      ]
+      "sourcePrintedPages": [45, 46]
     },
     {
       "id": "page-06",
       "title": "The Tailor of Gloucester (continued)",
       "path": "editions/full-classic/pages/page-06.md",
-      "sourcePrintedPages": [
-        51,
-        52
-      ]
+      "sourcePrintedPages": [51, 52]
     },
     {
       "id": "page-07",
       "title": "The Tailor of Gloucester (continued)",
       "path": "editions/full-classic/pages/page-07.md",
-      "sourcePrintedPages": [
-        57,
-        58,
-        63
-      ]
+      "sourcePrintedPages": [57, 58, 63]
     },
     {
       "id": "page-08",
       "title": "The Tailor of Gloucester (continued)",
       "path": "editions/full-classic/pages/page-08.md",
-      "sourcePrintedPages": [
-        64,
-        69,
-        70
-      ]
+      "sourcePrintedPages": [64, 69, 70]
     },
     {
       "id": "page-09",
       "title": "The Tailor of Gloucester (continued)",
       "path": "editions/full-classic/pages/page-09.md",
-      "sourcePrintedPages": [
-        75,
-        76
-      ]
+      "sourcePrintedPages": [75, 76]
     },
     {
       "id": "page-10",
       "title": "The Tailor of Gloucester (continued)",
       "path": "editions/full-classic/pages/page-10.md",
-      "sourcePrintedPages": [
-        80,
-        85
-      ]
+      "sourcePrintedPages": [80, 85]
     }
   ],
   "coverPlan": {

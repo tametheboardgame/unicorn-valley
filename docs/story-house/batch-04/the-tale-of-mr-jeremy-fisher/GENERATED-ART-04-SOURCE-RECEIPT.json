@@ -9,14 +9,8 @@
   "sourceName": "everhorn-story-house-b04-the-tale-of-mr-jeremy-fisher-04-beetle.png",
   "destination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/generated/the-tale-of-mr-jeremy-fisher-04-beetle.webp",
   "visualReview": "Accepted: same Jeremy and lily boat, both glossy boots intact; small water beetle touches boot toe, butterfly-shaped sandwich, wicker basket and one rod/float. No large fish or rat.",
-  "sourceSize": [
-    1536,
-    1024
-  ],
+  "sourceSize": [1536, 1024],
   "webpBytes": 436816,
   "webpSha256": "047b5a631daf93c5743309e4102bf5a1ed8a357ed8241a420cc9541afd263b1a",
-  "webpSize": [
-    1536,
-    1024
-  ]
+  "webpSize": [1536, 1024]
 }

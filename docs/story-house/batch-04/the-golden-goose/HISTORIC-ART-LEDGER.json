@@ -7,20 +7,14 @@
       "id": "crane-procession-headpiece",
       "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-294.jpg",
       "sourceSha256": "166f7be230f191ba8383f0d5971ab6059a656a0788bc2e5424bd095262265e6d",
-      "sourceDimensions": [
-        640,
-        218
-      ],
+      "sourceDimensions": [640, 218],
       "sourcePhysicalLeaf": 303,
       "printedPage": 265,
       "artist": "Walter Crane (1845–1915)",
       "publicationYear": 1882,
       "alt": "The youngest son carries the goose; the first five followers are the three women, parson and sexton, before the two farmers join.",
       "path": "historic/crane-procession-headpiece.webp",
-      "dimensions": [
-        640,
-        218
-      ],
+      "dimensions": [640, 218],
       "outputSha256": "75c2a270742261a0dc8a0c9d96ef814add608d5d4169bda051744ce0198833dd",
       "outputGitBlobSha": "ff8c5a55d7842388c5004660f7cedd75c58fc210",
       "sizeBytes": 59068,
@@ -36,20 +30,14 @@
       "id": "crane-gift-initial",
       "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-294t.jpg",
       "sourceSha256": "6233d6752fddac50114c1637ecd138b8d4fb098588ca2d68308ad0b802753c32",
-      "sourceDimensions": [
-        119,
-        120
-      ],
+      "sourceDimensions": [119, 120],
       "sourcePhysicalLeaf": 303,
       "printedPage": 265,
       "artist": "Walter Crane (1845–1915)",
       "publicationYear": 1882,
       "alt": "Ornamental initial T framing two figures.",
       "path": "historic/crane-gift-initial.webp",
-      "dimensions": [
-        119,
-        120
-      ],
+      "dimensions": [119, 120],
       "outputSha256": "cded366cf4875745a937d2cdda3fadbadf3acf9a0e9fc8677e2912cd214f732a",
       "outputGitBlobSha": "c17b70e962cef9bec89f13342d1e06e3c3d19688",
       "sizeBytes": 6610,
@@ -65,20 +53,14 @@
       "id": "crane-magic-ship",
       "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-298.jpg",
       "sourceSha256": "a6cae838907f9bf52e91f7e205037d5faa4932d3467815bab3b5bbcfbba9dbb3",
-      "sourceDimensions": [
-        480,
-        484
-      ],
+      "sourceDimensions": [480, 484],
       "sourcePhysicalLeaf": 307,
       "printedPage": 269,
       "artist": "Walter Crane (1845–1915)",
       "publicationYear": 1882,
       "alt": "Decorative ship with sails and wheels, able to travel on land and water.",
       "path": "historic/crane-magic-ship.webp",
-      "dimensions": [
-        480,
-        484
-      ],
+      "dimensions": [480, 484],
       "outputSha256": "7b7e5fd2c9fe2b52be3c251e0124b4e14909c71eb6efae0f2c7b5b73844bb037",
       "outputGitBlobSha": "00c3a54e98ea019c1d515c68bb72b6683530c1f1",
       "sizeBytes": 35386,

@@ -9,14 +9,8 @@
   "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-06-sick-tailor.png",
   "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-06-sick-tailor.webp",
   "visualReview": "Accepted: identical elderly white-haired tailor asleep under patchwork quilt in nightshirt, spectacles and worn coat nearby, exact cream-chinned Simpkin sitting quietly, Christmas snow through window.",
-  "sourceSize": [
-    1536,
-    1024
-  ],
+  "sourceSize": [1536, 1024],
   "webpBytes": 528324,
   "webpSha256": "7069df3f78b9f6de3f665cc2f7f6c1a8c8c9004bbf6986c0de7423ae1d730558",
-  "webpSize": [
-    1536,
-    1024
-  ]
+  "webpSize": [1536, 1024]
 }

@@ -1,9 +1,7 @@
 {
   "titleId": "snow-white",
   "actualWifHead": "70a1bb48487d2c40c3fe00f8dc36140b6c29fd6b",
-  "sourceRuns": [
-    52838269166
-  ],
+  "sourceRuns": [52838269166],
   "results": [
     {
       "scene": "01-mirror",
@@ -13,10 +11,7 @@
       "exact": true,
       "sourceSHA256": "fd3da202948f4b8b5228e1dd696bc7942665b87a6085814030154cbe242cc4a0",
       "expectedWebPSHA256": "278d2ef0316f7c1f51b4480f4daf46a34ed0b272d80a276594d73e6b459a2388",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "02-huntsman",
@@ -26,10 +21,7 @@
       "exact": true,
       "sourceSHA256": "06a3fec7046d04201d6343a0a77f19c02cad8aa2bea0e2aa9ea63897ddcbf287",
       "expectedWebPSHA256": "dc2742f5c0ef0b622f809e7848c5c8f79fa7507642947e9e0cdb59eb975e96a0",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "03-house-for-seven",
@@ -39,10 +31,7 @@
       "exact": true,
       "sourceSHA256": "9477fd6bfe54a98bac91242dc400c9e21cbcb5a91110ed4a1fe3fe1aab6a1c07",
       "expectedWebPSHA256": "5adb4f367c611e10cf1c2fea8ab37f801c56c58d0f9dbdf02492a652cfe8ae2a",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "04-seven-friends",
@@ -52,10 +41,7 @@
       "exact": true,
       "sourceSHA256": "6d36f21936fdfa11d83694d48aa623b94d53116991e4e801305caf7b54a9fe80",
       "expectedWebPSHA256": "c35491e02972b9b5e787e717efd9267dd0b49b5726df9aafa7a89bcbdf06528f",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "05-ribbon",
@@ -65,10 +51,7 @@
       "exact": true,
       "sourceSHA256": "b0d759e7af1deb31ef343da9c677924f73c32384bdeef75a1c6383f13a4fb62c",
       "expectedWebPSHA256": "90ad60d9dc311eef98f380c2575cbe853d2578da6b5685bf078eedc18258c67a",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "06-comb",
@@ -78,10 +61,7 @@
       "exact": true,
       "sourceSHA256": "b833d16007cab882bacc5a8310b3c392437d24f5f74f9b366f39d42fd3e00107",
       "expectedWebPSHA256": "e4962a3007b854bb1411b73713080e8b2846018cf4e50a1c6b036f353e9a8a20",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "07-apple",
@@ -91,10 +71,7 @@
       "exact": true,
       "sourceSHA256": "3c4d0824102cc5e63544f1f8dd4dba24ce954ae5e6e05a92a6cda5e5c87d427a",
       "expectedWebPSHA256": "6ef82e1579eb268656a5202d9fba47033a90a9402ad192518b79f0ae9223fed4",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "08-glass-rest",
@@ -104,10 +81,7 @@
       "exact": true,
       "sourceSHA256": "bb76b9b310ab1a9f96e538a368ffb5911701e04c5fc1494f4cd23b45b54ad332",
       "expectedWebPSHA256": "11dd699baf564deda210dd081bc1b864d7488c0912b4358ecaaf3b575e045843",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "09-spell-breaks",
@@ -117,10 +91,7 @@
       "exact": true,
       "sourceSHA256": "362c8bcc012468dd6bb2d473d39bec91ed1d445b3dfc5db5145fd57382b355dc",
       "expectedWebPSHA256": "593150f5d82b8245ed807e6e3c73baf2aafe873996b851eca8f921e83f58d15d",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     },
     {
       "scene": "10-happy-ever-after",
@@ -130,10 +101,7 @@
       "exact": true,
       "sourceSHA256": "8fb9d94edfa2c20e2016d97f3fb622642975708bee307d12fa1bc578ac91aa89",
       "expectedWebPSHA256": "f09f54db1ffea5f6e6a998f6a56fb2fa4722ab53680df5287eb878d4e1a28ab3",
-      "decodedDimensions": [
-        1536,
-        1024
-      ]
+      "decodedDimensions": [1536, 1024]
     }
   ],
   "status": "success_exact_actual_git_webp_matches_independent_local_decode"

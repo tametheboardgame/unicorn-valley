@@ -23,17 +23,11 @@
       "expectedWebpBytes": 479790,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicAnchor": [
-        2,
-        17
-      ],
+      "classicAnchor": [2, 17],
       "classicMappingReason": "Matthew meets Anne at the station, carpetbag in hand.",
       "actualWebpSha256": "303e085d5d0052ec692ddabe72e7d0b2f4fff3be28b14b567e153bc4cea72953",
       "actualWebpBytes": 479790,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "26b3693b1f952224d18cb6ae155a5c5de11726be",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -56,17 +50,11 @@
       "expectedWebpBytes": 475410,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicAnchor": [
-        3,
-        1
-      ],
+      "classicAnchor": [3, 1],
       "classicMappingReason": "Marilla meets Matthew and Anne at the doorway, surprised there was no boy.",
       "actualWebpSha256": "8af0d66745f8999355159f480a4a1ceb951564d5b2f2d5a9a189a0a494506fb3",
       "actualWebpBytes": 475410,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "ecbca5569d3085f6f4a314f2151c15d4c877844b",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -92,10 +80,7 @@
       "classicExclusionReason": "Modern compressed warm three-person parlour meeting; exact Classic has Mrs Blewett, Mrs Spencer and the darker parlour at the crucial decision.",
       "actualWebpSha256": "9ba6676d1b724d8dd826e5b574b0b4db3a8fcec80125966139b1960e9e990665",
       "actualWebpBytes": 539062,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "e3f870feba21b19c6beeb5a79053c5556f847e79",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -121,10 +106,7 @@
       "classicExclusionReason": "Modern new-dress, joyful home scene; original opening window scene shows her before adoption in night attire.",
       "actualWebpSha256": "195fa6ab9db963d3877c2aaf417dcddbd059ea0bfbb6b56d16f4a633c07c89f8",
       "actualWebpBytes": 513010,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "22181b5a38c97fe5cdefd8ef5e5fba6d49b43dba",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -150,10 +132,7 @@
       "classicExclusionReason": "Modern apology is standing; Classic explicitly kneels and Rachel knits in kitchen.",
       "actualWebpSha256": "e920a581a978db15a41e1c1322cc1531a81d1f8a1d10ffa6caf760b21a5590da",
       "actualWebpBytes": 540340,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "0f9f92f0e38b2384c06543f5b4aa3e4edc741929",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -176,17 +155,11 @@
       "expectedWebpBytes": 581090,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicAnchor": [
-        12,
-        36
-      ],
+      "classicAnchor": [12, 36],
       "classicMappingReason": "Anne and Diana clasp hands during the solemn friendship promise in Barry’s garden.",
       "actualWebpSha256": "9a6967a27c4a0c86ce0ee3c5e0231c3d172b22f83c75ccee84d5fe7a00a6e767",
       "actualWebpBytes": 581090,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "9fdff39dfb7dca60e3c186427b0af42fa09809a0",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -212,10 +185,7 @@
       "classicExclusionReason": "Modern kitchen and grey shawl; original black lace shawl, upstairs room.",
       "actualWebpSha256": "4406f74d81fd89329ed5d01794baf1d32d4dbbb298207faa2121852d38a01657",
       "actualWebpBytes": 527748,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "873b64f3bb170a503c1ee596311efa6c1ed8dc36",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -241,10 +211,7 @@
       "classicExclusionReason": "Modern intact slate safety choice; original central confrontation cracks slate.",
       "actualWebpSha256": "2a0d5b7d30978766c86d1635bdf8f66f8cc0eb9346813efc01b7daaa6be1efc2",
       "actualWebpBytes": 362650,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "d4716d608da61df709ac812878c3caf0eb01bdf7",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -270,10 +237,7 @@
       "classicExclusionReason": "Modern safe, seated teatime with closed bottle; do not imply exact opening/pouring in Classic.",
       "actualWebpSha256": "c51c5cb195edec184b2a88ec839b90d08b98b37a1c3fc64318b00e2523220ebe",
       "actualWebpBytes": 552630,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "8eb3f23c86d4d86c55defadaef7edc04cf00fb31",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -299,10 +263,7 @@
       "classicExclusionReason": "Modern safe recovery and no child medical treatment; original doctor arrives after Minnie sleeps.",
       "actualWebpSha256": "aabd150197dfa469ab1b689dd354e7f520198984d1134fb7bcd039f7c1d93a2f",
       "actualWebpBytes": 374848,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "32c0c26df1411f38dbe2d048b2e60a338f97f290",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -328,10 +289,7 @@
       "classicExclusionReason": "Modern Diana beside Anne; original apology scene not identical.",
       "actualWebpSha256": "b37adfd0ba8cd7949d529ab0006e052064ced50b1b8ed19e7280d706ea7fee51",
       "actualWebpBytes": 514302,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "248e35756e8a0e8609eee1e4f7237ff8843dec82",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -357,10 +315,7 @@
       "classicExclusionReason": "Modern cake-table reassurance; Classic Mrs Allan visits Anne upstairs.",
       "actualWebpSha256": "403bc1eaa0cd2c37f5536d98ef248ef0fb563549d2e9fe2bee8a09f9f643c94b",
       "actualWebpBytes": 486398,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "e2e7c7bd5cabb1b09c95b13576ae1fca4db1468f",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -386,10 +341,7 @@
       "classicExclusionReason": "Modern safe resting scene; no literal hazardous dare in Classic.",
       "actualWebpSha256": "c9c1392adbbd35d6e2ffb0132e027d76c04ece838752a1fd3abba39e0b8830a6",
       "actualWebpBytes": 588882,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "c9c3ce8dcc6955f24f3db642c5a5d65ea7a83031",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -412,17 +364,11 @@
       "expectedWidth": 1536,
       "expectedHeight": 1024,
       "alt": "Anne delights in her new brown dress with large puffed sleeves as Matthew and Marilla look on.",
-      "classicAnchor": [
-        25,
-        36
-      ],
+      "classicAnchor": [25, 36],
       "classicMappingReason": "Christmas brown-gloria dress and puffed sleeves admired with Matthew and Marilla present.",
       "actualWebpSha256": "e9af9a4009772dc75d9196ac2d36d62b70368887ce8e94202c37a326934e1a29",
       "actualWebpBytes": 467860,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "2d5aeb69addca7a1d38236c5f906732f243caec8",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -445,17 +391,11 @@
       "expectedWidth": 1536,
       "expectedHeight": 1024,
       "alt": "Anne, Diana and their friends share stories in the orchard.",
-      "classicAnchor": [
-        26,
-        21
-      ],
+      "classicAnchor": [26, 21],
       "classicMappingReason": "The girls establish their club and share handwritten stories.",
       "actualWebpSha256": "2aed0ab28fba13b6a0fbd04f6d2bdda069ace43dbad45f4309a728c1c6f6fb8a",
       "actualWebpBytes": 591252,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "a169c5d6de622cc55285f691d90620319da369c8",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -481,10 +421,7 @@
       "classicExclusionReason": "Modern kitchen/revealed scarf; Classic candlelit upstairs bedroom.",
       "actualWebpSha256": "3f99ee7c9989cd8978cdf57cf7f9013794449e025bfc6e01168b3287fe19f6ec",
       "actualWebpBytes": 476944,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "38e5c8ec0bb450b11c096e1f72e3ae3a9248950a",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -510,10 +447,7 @@
       "classicExclusionReason": "Modern safe riverbank rescue aftermath, no literal water rescue or erroneous child group.",
       "actualWebpSha256": "1ec10bc232a9d8f6c012c8d2a70a99347627cad80430950fbfec29e18de3b876",
       "actualWebpBytes": 487768,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "572e92a55e3e97993a99b6f59edfb34c13d8ac99",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -536,17 +470,11 @@
       "expectedWebpBytes": 547754,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicAnchor": [
-        28,
-        33
-      ],
+      "classicAnchor": [28, 33],
       "classicMappingReason": "After landing unhurt, Anne and Gilbert talk; she remains reluctant to be friends.",
       "actualWebpSha256": "75c9a7e1a098621343cdd66980bbc9c152fa0bd651d7b8ed7e2666b8a64a4d68",
       "actualWebpBytes": 547754,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "97c814ef40a626bac04dbd6126757c1eae24f88c",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -569,17 +497,11 @@
       "expectedWebpBytes": 564580,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicAnchor": [
-        29,
-        25
-      ],
+      "classicAnchor": [29, 25],
       "classicMappingReason": "Miss Barry takes Anne and Diana to the Exhibition grounds.",
       "actualWebpSha256": "a79e8599015fad53d368d977b71b1aa6eb8d8ef676b37cf985a3167e76741edb",
       "actualWebpBytes": 564580,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "d31fc9da2f7d7337fd9d8fba1d6d6118c3bc45ea",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -602,17 +524,11 @@
       "expectedWebpBytes": 363010,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicAnchor": [
-        30,
-        21
-      ],
+      "classicAnchor": [30, 21],
       "classicMappingReason": "Queen’s class is organised, with Anne/Gilbert and other eligible pupils; not Diana.",
       "actualWebpSha256": "ef41e80c55bff155a6dd1111f2e8292559d2d8b7dd5ab891adc07ef84f107b43",
       "actualWebpBytes": 363010,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "b908c38a8bdd588c5336131670bfbdcbf3697e7c",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -638,10 +554,7 @@
       "classicExclusionReason": "Modern outdoors announcement with guardians; original newspaper announced upstairs to Anne then hayfield.",
       "actualWebpSha256": "7dd8a7e0c16b160fa6bcd6253462c6bfa015cb61a53e672bca288c00ccb32f6a",
       "actualWebpBytes": 500860,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "48452950a92411b3d0c64848cec9a1da8289ec21",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -664,17 +577,11 @@
       "expectedWebpBytes": 348642,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicAnchor": [
-        33,
-        35
-      ],
+      "classicAnchor": [33, 35],
       "classicMappingReason": "Anne recites at White Sands Hotel concert.",
       "actualWebpSha256": "b87007959ce282d52b4150a6ffb204b4158d654fbf66bfbafda7ed4b71ef007d",
       "actualWebpBytes": 348642,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "f13da87afe51df1343402856084600b43b2ca64e",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -700,10 +607,7 @@
       "classicExclusionReason": "Illustrative Modern study setting; opening Classic boarding scene is homesickness and bare room.",
       "actualWebpSha256": "32800c33d69a9744a76fd3219be89f92f703fbe6b60ca6be54ac6f6f23b4bf09",
       "actualWebpBytes": 386764,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "44d54edf97ef6a1d72097e8325b4595d1f147012",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -729,10 +633,7 @@
       "classicExclusionReason": "Modern condensed triumphant return; Classic sequence and precise moments differ.",
       "actualWebpSha256": "3ea40bc69b3c10af518bfb6237940ed6b35afd066608b230fa74828774fda907",
       "actualWebpBytes": 486886,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "76d540fdf17e66f0f5e0f84529ccaff4080eacaf",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -758,10 +659,7 @@
       "classicExclusionReason": "Modern consoling grief scene; Classic no exact three-person composition and depicts death offscreen differently.",
       "actualWebpSha256": "5d84fc2fca1468c9e3089c93b980b99a929ec99bbe38cf94186c452f37d0b9be",
       "actualWebpBytes": 448028,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "4d1ebc4424b1d2ad18085d791cfee5f61f8c195d",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -787,10 +685,7 @@
       "classicExclusionReason": "Modern planning table; original precise conversation window setting differs.",
       "actualWebpSha256": "ec34cd199647598ff3cb1c8bb77ecbcda2f9ea6276ae943d698bbb0e5c7c3e92",
       "actualWebpBytes": 503540,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "21d06b3d02af92a4ee2b2ab0e64c16c5af64bf5a",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -813,17 +708,11 @@
       "expectedWebpBytes": 530296,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicAnchor": [
-        38,
-        51
-      ],
+      "classicAnchor": [38, 51],
       "classicMappingReason": "Anne meets Gilbert on Barry’s hill and thanks him for giving up the school.",
       "actualWebpSha256": "bb503bb40f6c704fa8f49a5b233e7c7a2fa2c1696829ebc783bf6293e959eab5",
       "actualWebpBytes": 530296,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "27c01b31f513bf6a17f5ef554e6595a92b3a2acc",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."
@@ -846,17 +735,11 @@
       "expectedWebpBytes": 459566,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicAnchor": [
-        38,
-        62
-      ],
+      "classicAnchor": [38, 62],
       "classicMappingReason": "Anne sits at her east gable window at night, cherry boughs outside.",
       "actualWebpSha256": "e2f33c005f7b56f5d9bb70aeaadf80973a58990fb5cef1d753796d4c81b37ae5",
       "actualWebpBytes": 459566,
-      "actualWebpDimensions": [
-        1536,
-        1024
-      ],
+      "actualWebpDimensions": [1536, 1024],
       "actualWebpGitBlob": "8af08f7f2adef01a5ac78c352fdea3bf99ed7c12",
       "exactWifMatch": true,
       "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after materialisation; matches accepted source identity and placement."

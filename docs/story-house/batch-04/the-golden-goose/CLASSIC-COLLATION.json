@@ -5,13 +5,7 @@
   "sourceHtmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
   "printedEditionScan": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
   "printedScanSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
-  "printedScanPhysicalLeaves": [
-    303,
-    304,
-    305,
-    306,
-    307
-  ],
+  "printedScanPhysicalLeaves": [303, 304, 305, 306, 307],
   "printedPages": "265–269",
   "narrativeBlocks": 35,
   "transcriptionLexicalTokens": 1629,
@@ -20,57 +14,32 @@
   "visuallyCheckedDifferences": [
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "if",
-        "they"
-      ],
-      "scanOCRTokens": [
-        "ifthey"
-      ],
+      "transcriptionTokens": ["if", "they"],
+      "scanOCRTokens": ["ifthey"],
       "printedFormVerified": "If they printed separately p267"
     },
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "whoever"
-      ],
-      "scanOCRTokens": [
-        "who",
-        "ever"
-      ],
+      "transcriptionTokens": ["whoever"],
+      "scanOCRTokens": ["who", "ever"],
       "printedFormVerified": "who-ever line break p267"
     },
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "simpleton"
-      ],
-      "scanOCRTokens": [
-        "simple",
-        "ton"
-      ],
+      "transcriptionTokens": ["simpleton"],
+      "scanOCRTokens": ["simple", "ton"],
       "printedFormVerified": "Simple-ton page break pp267–268"
     },
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "countenance"
-      ],
-      "scanOCRTokens": [
-        "counte",
-        "nance"
-      ],
+      "transcriptionTokens": ["countenance"],
+      "scanOCRTokens": ["counte", "nance"],
       "printedFormVerified": "counte-nance line break p268"
     },
     {
       "type": "replace",
-      "transcriptionTokens": [
-        "simpleton"
-      ],
-      "scanOCRTokens": [
-        "simple",
-        "ton"
-      ],
+      "transcriptionTokens": ["simpleton"],
+      "scanOCRTokens": ["simple", "ton"],
       "printedFormVerified": "Simple-ton line break p268"
     }
   ],

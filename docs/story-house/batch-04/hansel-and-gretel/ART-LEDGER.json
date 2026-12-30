@@ -9,10 +9,7 @@
       "sourceName": "sh2-b04-hansel-and-gretel-01-moonlit-stones-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-01-moonlit-stones-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/01-moonlit-stones.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "ffaaa4b58b2db4cf156f750a2742604dba35da92a552c1ca69d40663dc6d3fed",
       "md5": "01ce131467ad93e99bd0234cbe80178e",
       "sizeBytes": 3905614,
@@ -20,10 +17,7 @@
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.518906699286567,
         "sha256": "8a308feae9553c92db95aa2874ff5a38439a64cd93abbcd2f2a8171fa7cbdfe7",
         "md5": "744ee8297625ceb5fc0d92fcf52bb726",
@@ -40,9 +34,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -63,15 +55,9 @@
         "exact": true,
         "sourceSHA256": "ffaaa4b58b2db4cf156f750a2742604dba35da92a552c1ca69d40663dc6d3fed",
         "expectedWebPSHA256": "8a308feae9553c92db95aa2874ff5a38439a64cd93abbcd2f2a8171fa7cbdfe7",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52832044837,
-          52834670877
-        ]
+        "sourceRuns": [52832044837, 52834670877]
       }
     },
     {
@@ -80,10 +66,7 @@
       "sourceName": "sh2-b04-hansel-and-gretel-02-silver-trail-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-02-silver-trail-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/02-silver-trail.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "770bc7db1c9cc81b95bb0d257a9e1b28f8c9df85d24dff61a6665820eb0789e3",
       "md5": "e0e80ce0f498168f06c4ecb4ae393401",
       "sizeBytes": 3708344,
@@ -91,10 +74,7 @@
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-02-silver-trail.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-02-silver-trail.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.0313635932074656,
         "sha256": "4970cf6af9b2e2b9ac19be99fc94f2d1007318ac07c9a18c00a2a0e3dbe5906f",
         "md5": "fc2eeaf0ef6b2cd7d3484a99e66cdcd3",
@@ -111,9 +91,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -134,15 +112,9 @@
         "exact": true,
         "sourceSHA256": "770bc7db1c9cc81b95bb0d257a9e1b28f8c9df85d24dff61a6665820eb0789e3",
         "expectedWebPSHA256": "4970cf6af9b2e2b9ac19be99fc94f2d1007318ac07c9a18c00a2a0e3dbe5906f",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52832044837,
-          52834670877
-        ]
+        "sourceRuns": [52832044837, 52834670877]
       }
     },
     {
@@ -151,10 +123,7 @@
       "sourceName": "sh2-b04-hansel-and-gretel-03-missing-crumbs-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-03-missing-crumbs-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/03-missing-crumbs.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "b80aea94e6329ce64c5fe1324d2336c924b8ca9087aeac55983458df4f7d5c3f",
       "md5": "0c6c3078a9d23bead02c1bf76310579d",
       "sizeBytes": 3948159,
@@ -162,10 +131,7 @@
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.7332182990180125,
         "sha256": "ac1ad1975bbd1cb27b693d956a6a7e6a9858b27d0bd0c2fbb7aa134040321ea5",
         "md5": "2b61d7abf87f74193c4d8d7fb4925c30",
@@ -182,9 +148,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -205,15 +169,9 @@
         "exact": true,
         "sourceSHA256": "b80aea94e6329ce64c5fe1324d2336c924b8ca9087aeac55983458df4f7d5c3f",
         "expectedWebPSHA256": "ac1ad1975bbd1cb27b693d956a6a7e6a9858b27d0bd0c2fbb7aa134040321ea5",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52832044837,
-          52834670877
-        ]
+        "sourceRuns": [52832044837, 52834670877]
       }
     },
     {
@@ -222,10 +180,7 @@
       "sourceName": "sh2-b04-hansel-and-gretel-04-edible-house-v02.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-04-edible-house-v02.png",
       "sourceOriginalPath": "/tmp/b04-grimm/hansel-04-day.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "85227c1e139c190676bc891e841b960aae77b4b65fa0bcdb53e61bb2f3d2b052",
       "md5": "46afe7c11c303e4115fbfdf3d14f3858",
       "sizeBytes": 3811234,
@@ -233,10 +188,7 @@
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-04-edible-house.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-04-edible-house.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.7218492296006946,
         "sha256": "5f34e60f88cbeb90b1f1f62693639ac6606faf1b57a42131270ff6503e9db2fc",
         "md5": "e59604e8a92f2646508903e98c4a52c7",
@@ -253,9 +205,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -275,15 +225,9 @@
         "exact": true,
         "sourceSHA256": "85227c1e139c190676bc891e841b960aae77b4b65fa0bcdb53e61bb2f3d2b052",
         "expectedWebPSHA256": "5f34e60f88cbeb90b1f1f62693639ac6606faf1b57a42131270ff6503e9db2fc",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52832044837,
-          52834670877
-        ]
+        "sourceRuns": [52832044837, 52834670877]
       },
       "independentVisualReview": "PASS root actual selected source review"
     },
@@ -293,10 +237,7 @@
       "sourceName": "sh2-b04-hansel-and-gretel-05-strangers-welcome-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-05-strangers-welcome-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/05-strangers-welcome.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "bd7aeeb01a1aa41563f18cbcc52c4c27a5d8e51deb49ce6a19f1623539a3b29c",
       "md5": "d167a5e52ad6ab280094c39b318bb541",
       "sizeBytes": 3868892,
@@ -304,10 +245,7 @@
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.4941141340467667,
         "sha256": "eaca343866031f234808aff5c1f20b09d5832b2f18a4a8328c9b14a687ff9795",
         "md5": "366a63b5d3070520e13fa2778bfa5cc1",
@@ -324,9 +262,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -347,15 +283,9 @@
         "exact": true,
         "sourceSHA256": "bd7aeeb01a1aa41563f18cbcc52c4c27a5d8e51deb49ce6a19f1623539a3b29c",
         "expectedWebPSHA256": "eaca343866031f234808aff5c1f20b09d5832b2f18a4a8328c9b14a687ff9795",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52832044837,
-          52834670877
-        ]
+        "sourceRuns": [52832044837, 52834670877]
       }
     },
     {
@@ -364,10 +294,7 @@
       "sourceName": "sh2-b04-hansel-and-gretel-06-clever-trick-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-06-clever-trick-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/06-clever-trick.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "f97e8e182909f91dc1ee4489aedbdd9818a37bd92d224cc4fde31c9ff2e48718",
       "md5": "211414248791fb47126275f3a4721c6a",
       "sizeBytes": 3833151,
@@ -375,10 +302,7 @@
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-06-clever-trick.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-06-clever-trick.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.1410369873046875,
         "sha256": "f25cd71bbf77dbca116aa781626cc6dfe017f4e9ce1bc945129d9cea2de86e10",
         "md5": "ab24bda30e682599435b19094145fc69",
@@ -395,9 +319,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -418,15 +340,9 @@
         "exact": true,
         "sourceSHA256": "f97e8e182909f91dc1ee4489aedbdd9818a37bd92d224cc4fde31c9ff2e48718",
         "expectedWebPSHA256": "f25cd71bbf77dbca116aa781626cc6dfe017f4e9ce1bc945129d9cea2de86e10",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52832044837,
-          52834670877
-        ]
+        "sourceRuns": [52832044837, 52834670877]
       }
     },
     {
@@ -435,10 +351,7 @@
       "sourceName": "sh2-b04-hansel-and-gretel-07-brave-escape-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-07-brave-escape-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/07-brave-escape.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "72829a66a0aa2eb17a11f0c55dc8c2a6252817951427c1c15691e5bbabef985a",
       "md5": "18541508981a467876e3c4081ab9fa19",
       "sizeBytes": 3594420,
@@ -446,10 +359,7 @@
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-07-brave-escape.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-07-brave-escape.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.02985488043891,
         "sha256": "59d823839347422bc29b7079c44acba9a8e5d102d66c55c33d6f1fd4a4ca17ee",
         "md5": "c22da0b9e11c114f14a82015940cca1c",
@@ -466,9 +376,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -489,15 +397,9 @@
         "exact": true,
         "sourceSHA256": "72829a66a0aa2eb17a11f0c55dc8c2a6252817951427c1c15691e5bbabef985a",
         "expectedWebPSHA256": "59d823839347422bc29b7079c44acba9a8e5d102d66c55c33d6f1fd4a4ca17ee",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52832044837,
-          52834670877
-        ]
+        "sourceRuns": [52832044837, 52834670877]
       }
     },
     {
@@ -506,10 +408,7 @@
       "sourceName": "sh2-b04-hansel-and-gretel-08-river-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-08-river-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/08-river.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "782c5bf73935d317f47438edc342019e6faf021b7ddf94744e8236931132403e",
       "md5": "066e990a0ce752ddfe24a71964f72491",
       "sizeBytes": 3654975,
@@ -517,10 +416,7 @@
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-08-river.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-08-river.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.2776194678412547,
         "sha256": "0090d175141d2e6621989e1526b296956d423d130037399fc14548bb913eb8c7",
         "md5": "ddbbb664fb96290f1d28b526708a89c0",
@@ -537,9 +433,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -560,15 +454,9 @@
         "exact": true,
         "sourceSHA256": "782c5bf73935d317f47438edc342019e6faf021b7ddf94744e8236931132403e",
         "expectedWebPSHA256": "0090d175141d2e6621989e1526b296956d423d130037399fc14548bb913eb8c7",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52832044837,
-          52834670877
-        ]
+        "sourceRuns": [52832044837, 52834670877]
       }
     },
     {
@@ -577,10 +465,7 @@
       "sourceName": "sh2-b04-hansel-and-gretel-09-home-again-v01.png",
       "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-09-home-again-v01.png",
       "sourceOriginalPath": "/tmp/b04-grimm/09-home-again.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "cae1b4539b936bca6de204af05ba089b06ddfdb9e13c6fe997f7830a308ca30b",
       "md5": "dfdc8735f74e4e15b64a38dad0aef76d",
       "sizeBytes": 3782717,
@@ -588,10 +473,7 @@
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-09-home-again.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-09-home-again.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.26030773586697,
         "sha256": "f86ba1958351cf6fe5ea4cf744c299bf02e27cbd9d7c7729505d0d18d216c8c7",
         "md5": "78c089ec2e9e0d5d7a390ed911e42052",
@@ -608,9 +490,7 @@
         "file_or_folder": "file",
         "created_time": null,
         "modified_time": null,
-        "parent_ids": [
-          "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
-        ],
+        "parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
         "drive_id": null,
         "current_user_can_share": null,
         "has_augmented_permissions": null,
@@ -631,15 +511,9 @@
         "exact": true,
         "sourceSHA256": "cae1b4539b936bca6de204af05ba089b06ddfdb9e13c6fe997f7830a308ca30b",
         "expectedWebPSHA256": "f86ba1958351cf6fe5ea4cf744c299bf02e27cbd9d7c7729505d0d18d216c8c7",
-        "decodedDimensions": [
-          1536,
-          1024
-        ],
+        "decodedDimensions": [1536, 1024],
         "actualWifOutputVerified": true,
-        "sourceRuns": [
-          52832044837,
-          52834670877
-        ]
+        "sourceRuns": [52832044837, 52834670877]
       }
     }
   ],

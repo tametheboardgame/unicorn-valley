@@ -3,60 +3,12 @@
   "sourceScan": "https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016juv27353/2016juv27353.pdf",
   "sourceSha256": "21b05e7e620173b0b3b510a2d38566b455c92860754a108078595e6815a8d59e",
   "sourcePrintedPages": [
-    9,
-    10,
-    15,
-    16,
-    21,
-    22,
-    27,
-    28,
-    33,
-    34,
-    39,
-    40,
-    45,
-    46,
-    51,
-    52,
-    57,
-    58,
-    63,
-    64,
-    69,
-    70,
-    75,
-    76,
-    80,
-    85
+    9, 10, 15, 16, 21, 22, 27, 28, 33, 34, 39, 40, 45, 46, 51, 52, 57, 58, 63, 64, 69, 70, 75, 76,
+    80, 85
   ],
   "sourcePdfLeaves": [
-    18,
-    19,
-    24,
-    25,
-    30,
-    31,
-    36,
-    37,
-    42,
-    43,
-    48,
-    49,
-    54,
-    55,
-    60,
-    61,
-    66,
-    67,
-    72,
-    73,
-    78,
-    79,
-    84,
-    85,
-    89,
-    94
+    18, 19, 24, 25, 30, 31, 36, 37, 42, 43, 48, 49, 54, 55, 60, 61, 66, 67, 72, 73, 78, 79, 84, 85,
+    89, 94
   ],
   "originalLeaves": 26,
   "sourceFragmentsIncludingClosing": 34,
@@ -75,32 +27,14 @@
     "differences": [
       {
         "op": "replace",
-        "reference": [
-          "macintosh"
-        ],
-        "original": [
-          "mackintosh"
-        ],
-        "originalContext": [
-          "jeremy",
-          "put",
-          "on",
-          "a",
-          "mackintosh",
-          "and",
-          "a",
-          "pair",
-          "of"
-        ]
+        "reference": ["macintosh"],
+        "original": ["mackintosh"],
+        "originalContext": ["jeremy", "put", "on", "a", "mackintosh", "and", "a", "pair", "of"]
       },
       {
         "op": "replace",
-        "reference": [
-          "macintosh"
-        ],
-        "original": [
-          "mackintosh"
-        ],
+        "reference": ["macintosh"],
+        "original": ["mackintosh"],
         "originalContext": [
           "not",
           "been",
@@ -115,53 +49,20 @@
       },
       {
         "op": "replace",
-        "reference": [
-          "ker",
-          "pflop"
-        ],
-        "original": [
-          "kerpflop"
-        ],
-        "originalContext": [
-          "enormous",
-          "trout",
-          "came",
-          "up",
-          "kerpflop",
-          "p",
-          "p",
-          "p",
-          "with"
-        ]
+        "reference": ["ker", "pflop"],
+        "original": ["kerpflop"],
+        "originalContext": ["enormous", "trout", "came", "up", "kerpflop", "p", "p", "p", "with"]
       },
       {
         "op": "replace",
-        "reference": [
-          "macintosh"
-        ],
-        "original": [
-          "mackintosh"
-        ],
-        "originalContext": [
-          "the",
-          "taste",
-          "of",
-          "the",
-          "mackintosh",
-          "that",
-          "in",
-          "less",
-          "than"
-        ]
+        "reference": ["macintosh"],
+        "original": ["mackintosh"],
+        "originalContext": ["the", "taste", "of", "the", "mackintosh", "that", "in", "less", "than"]
       },
       {
         "op": "replace",
-        "reference": [
-          "macintosh"
-        ],
-        "original": [
-          "mackintosh"
-        ],
+        "reference": ["macintosh"],
+        "original": ["mackintosh"],
         "originalContext": [
           "the",
           "meadow",
@@ -183,32 +84,14 @@
     "differences": [
       {
         "op": "replace",
-        "reference": [
-          "macintosh"
-        ],
-        "original": [
-          "mackintosh"
-        ],
-        "originalContext": [
-          "jeremy",
-          "put",
-          "on",
-          "a",
-          "mackintosh",
-          "and",
-          "a",
-          "pair",
-          "of"
-        ]
+        "reference": ["macintosh"],
+        "original": ["mackintosh"],
+        "originalContext": ["jeremy", "put", "on", "a", "mackintosh", "and", "a", "pair", "of"]
       },
       {
         "op": "replace",
-        "reference": [
-          "macintosh"
-        ],
-        "original": [
-          "mackintosh"
-        ],
+        "reference": ["macintosh"],
+        "original": ["mackintosh"],
         "originalContext": [
           "not",
           "been",
@@ -223,32 +106,14 @@
       },
       {
         "op": "replace",
-        "reference": [
-          "macintosh"
-        ],
-        "original": [
-          "mackintosh"
-        ],
-        "originalContext": [
-          "the",
-          "taste",
-          "of",
-          "the",
-          "mackintosh",
-          "that",
-          "in",
-          "less",
-          "than"
-        ]
+        "reference": ["macintosh"],
+        "original": ["mackintosh"],
+        "originalContext": ["the", "taste", "of", "the", "mackintosh", "that", "in", "less", "than"]
       },
       {
         "op": "replace",
-        "reference": [
-          "macintosh"
-        ],
-        "original": [
-          "mackintosh"
-        ],
+        "reference": ["macintosh"],
+        "original": ["mackintosh"],
         "originalContext": [
           "the",
           "meadow",

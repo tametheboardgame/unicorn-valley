@@ -9,14 +9,8 @@
   "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-02-cut-pattern.png",
   "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-02-cut-pattern.webp",
   "visualReview": "Accepted: identical tailor and workshop, cut but separate red silk, cream satin and yellow lining pieces, searches basket; no red thread or finished garment.",
-  "sourceSize": [
-    1536,
-    1024
-  ],
+  "sourceSize": [1536, 1024],
   "webpBytes": 534754,
   "webpSha256": "8bb9fd656778f8f240f93f90dbeaa942babeec7553f7b47ee44175ce385627d0",
-  "webpSize": [
-    1536,
-    1024
-  ]
+  "webpSize": [1536, 1024]
 }
