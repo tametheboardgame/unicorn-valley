@@ -1,0 +1,46 @@
+{
+  "titleId": "the-old-woman-and-her-pig",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Katharine Pyle",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "Original Story House retelling based on Katharine Pyle, Mother’s Nursery Tales, 1918",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Retain Pyle's silver shilling, tin pail of fine ripe blackberries, market pig with one black ear and curliest tail, the stile, accumulating repeated pleas in the exact original order, haymakers-water-hay-cow-milk-cat exchange and brisk journey home before midday. Change chain of threats and actual inflicted harm into a chain of helpful magical actions. No forced animal handling or rescue instructions; the pig willingly crosses and keeps his own healthy treat in the story. Traditional fantasy animals/objects talk; no modern adaptations. Classic preserves Pyle's explicit historic threats and actions separately, with a gentle content note."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "Original Everhorn Story House artwork",
+      "notes": "Pending generated artwork and specific visual qualification; do not publish."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House Edition"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Retain Pyle's silver shilling, tin pail of fine ripe blackberries, market pig with one black ear and curliest tail, the stile, accumulating repeated pleas in the exact original order, haymakers-water-hay-cow-milk-cat exchange and brisk journey home before midday. Change chain of threats and actual inflicted harm into a chain of helpful magical actions. No forced animal handling or rescue instructions; the pig willingly crosses and keeps his own healthy treat in the story. Traditional fantasy animals/objects talk; no modern adaptations. Classic preserves Pyle's explicit historic threats and actions separately, with a gentle content note."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Complete named Gutenberg transcription of Katharine Pyle, Mother’s Nursery Tales, 1918",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Complete attributed narrative, paragraph order retained and collated against 1918 physical scan. UK and US public domain, not claim of exact first-print typography."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "Original Katharine Pyle illustration, 1918",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Original illustration independently matched to physical scan; new artwork separate."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn complete attributed Gutenberg text arrangement"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Historic source includes threats and harm to animals and people. Read child-friendly Modern text by default; historic wording preserved independently."
+  }
+}
