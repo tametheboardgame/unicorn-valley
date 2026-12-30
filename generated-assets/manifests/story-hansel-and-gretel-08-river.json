@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1PaMwNdmicUiXf2czc-8fphTF_rOkqg9D"
+  },
+  "expectedSourceName": "sh2-b04-hansel-and-gretel-08-river-v01.png",
+  "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-08-river.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

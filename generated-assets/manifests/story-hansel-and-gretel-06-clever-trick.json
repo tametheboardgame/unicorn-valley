@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1Pn2ZPSifkNx4l7slsGhhzhGwCwOPETzr"
+  },
+  "expectedSourceName": "sh2-b04-hansel-and-gretel-06-clever-trick-v01.png",
+  "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-06-clever-trick.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

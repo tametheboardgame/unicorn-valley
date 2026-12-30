@@ -1,0 +1,2 @@
+<!-- block:c32-p049 -->
+That night Anne, who had wound up a delightful evening by a serious little talk with Mrs. Allan at the manse, knelt sweetly by her open window in a great sheen of moonshine and murmured a prayer of gratitude and aspiration that came straight from her heart. There was in it thankfulness for the past and reverent petition for the future; and when she slept on her white pillow her dreams were as fair and bright and beautiful as maidenhood might desire.

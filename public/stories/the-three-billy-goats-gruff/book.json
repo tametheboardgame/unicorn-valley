@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 2,
+  "id": "the-three-billy-goats-gruff",
+  "title": "The Three Billy Goats Gruff",
+  "description": "Three hungry goat brothers cross a bridge guarded by a greedy troll, hoping to reach a hillside full of sweet grass.",
+  "catalogueBlurb": "Three brothers, one bridge and a troll with a very big appetite.",
+  "cover": {
+    "path": "illustrations/generated/the-three-billy-goats-gruff-06-meadow-feast.webp",
+    "alt": "Three goat brothers of different sizes graze together in a sunny Norwegian hillside meadow."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/sinding-goat-portrait.webp",
+        "alt": "Original 1879 Norwegian wood engraving of a bearded goat with two long horns."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Otto Sinding (1842–1909), engraving from F. Hendriksen workshop (1847–1938), original Norwegian Norske folke- og huldre-eventyr (1879), opening illustration p150",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Norske_folke-_og_huldre-eventyr_-_De_tre_bukkerne_Bruse.jpg",
+        "notes": "Historical illustration independently verified via Danish National Gallery inventory KKS9646g, public domain and dated 1879, and matching actual 1896 reprint p158 opening portrait. The Norwegian art is distinct from the 1859 English text, not claimed as an illustration of that English edition. Both makers credited. Native-size 427×606, no enlargement. Blackburn/Corner 1862 art excluded because engraver’s death date unverified."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-three-billy-goats-gruff-06-meadow-feast.webp",
+        "alt": "Three goat brothers of different sizes graze together in a sunny Norwegian hillside meadow."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Six original modern illustrations with consistent goat, troll and landscape designs. Each actual selected source and final WebP visually checked; exact original Drive metadata and deterministic Git WebP hashes recorded in title art ledger. Four images corrected for excess horn anatomy. No protected contemporary adaptation or publisher art."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "animals", "adventure", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional Norwegian tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Everhorn Story House retelling based on G. W. Dasent’s 1859 Popular Tales from the Norse, second edition enlarged",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/8933",
+          "notes": "Preserves three brothers and ordered crossings, repeated trip-trap refrain, greedy troll and satisfying meadow feast. The troll is pushed into the shallow stream unharmed, avoiding original graphic violence. Child-friendly default; Classic complete."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Six original modern illustrations with consistent goat, troll and landscape designs. Each actual selected source and final WebP visually checked; exact original Drive metadata and deterministic Git WebP hashes recorded in title art ledger. Four images corrected for excess horn anatomy. No protected contemporary adaptation or publisher art."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1859,
+        "curatorNotes": "Preserves three brothers and ordered crossings, repeated trip-trap refrain, greedy troll and satisfying meadow feast. The troll is pushed into the shallow stream unharmed, avoiding original graphic violence. Child-friendly default; Classic complete."
+      },
+      "chapters": [
+        {
+          "id": "m-01",
+          "title": "Across the Stream",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "m-02",
+          "title": "The Littlest Gruff",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "m-03",
+          "title": "The Middle Gruff",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "m-04",
+          "title": "The Biggest Gruff",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "m-05",
+          "title": "A Very Big Splash",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "m-06",
+          "title": "A Meadow for Three",
+          "path": "chapters/06.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Six original modern illustrations with consistent goat, troll and landscape designs. Each actual selected source and final WebP visually checked; exact original Drive metadata and deterministic Git WebP hashes recorded in title art ledger. Four images corrected for excess horn anatomy. No protected contemporary adaptation or publisher art."
+          },
+          "chapters": [
+            {
+              "chapterId": "m-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-hungry-hillside",
+                  "blockId": "m01-p02",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-01-hungry-hillside.webp",
+                  "alt": "Three goat brothers look towards a lush green meadow across the rocky stream and timber bridge.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-little-gruff",
+                  "blockId": "m02-p03",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-02-little-gruff.webp",
+                  "alt": "The smallest golden goat crosses the bridge while the mossy troll peers up at him; his brothers wait behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-middle-gruff",
+                  "blockId": "m03-p03",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-03-middle-gruff.webp",
+                  "alt": "The chestnut middle goat crosses as the smallest waits on the far bank and the large grey goat waits behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-04",
+              "illustrations": [
+                {
+                  "id": "generated-04-big-gruff",
+                  "blockId": "m04-p06",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-04-big-gruff.webp",
+                  "alt": "The biggest silver-grey goat stands his ground opposite the troll on the plank bridge; his brothers are safe on the far bank.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-05",
+              "illustrations": [
+                {
+                  "id": "generated-05-splash",
+                  "blockId": "m05-p03",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-05-splash.webp",
+                  "alt": "The troll splashes into the stream as the biggest goat crosses towards his waiting brothers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-06",
+              "illustrations": [
+                {
+                  "id": "generated-06-meadow-feast",
+                  "blockId": "m06-p01",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-06-meadow-feast.webp",
+                  "alt": "All three goats graze together in a sunny meadow, the bridge and stream behind them.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Peter Christen Asbjørnsen and Jørgen Moe, translated by G. W. Dasent",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Asbjørnsen and Moe, translated by G. W. Dasent, Popular Tales from the Norse, second edition enlarged, Edmonston & Douglas, Edinburgh, 1859, pp303–305",
+          "sourceUrl": "https://archive.org/details/populartalesfrom001812",
+          "notes": "Complete named 1859 printed story (24 stable paragraph and verse blocks, 461 lexical tokens), physically collated against all three original printed pages and Project Gutenberg no. 8933. Dasent and collectors died during nineteenth century, UK and US public domain. Original violent ending unchanged."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Otto Sinding (1842–1909), engraving from F. Hendriksen workshop (1847–1938), original Norwegian Norske folke- og huldre-eventyr (1879), opening illustration p150",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Norske_folke-_og_huldre-eventyr_-_De_tre_bukkerne_Bruse.jpg",
+          "notes": "Historical illustration independently verified via Danish National Gallery inventory KKS9646g, public domain and dated 1879, and matching actual 1896 reprint p158 opening portrait. The Norwegian art is distinct from the 1859 English text, not claimed as an illustration of that English edition. Both makers credited. Native-size 427×606, no enlargement. Blackburn/Corner 1862 art excluded because engraver’s death date unverified."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed source text arrangement"
+        },
+        "originalPublicationYear": 1859,
+        "curatorNotes": "The complete original tale includes a graphic fairy-tale defeat of the troll. The modern age-appropriate retelling has a non-graphic ending. Classic art is a separate 1879 Norwegian opening portrait; modern art options use only five scenes compatible with the unaltered Classic narrative."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Three Billy-Goats Gruff",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Three Billy-Goats Gruff (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Three Billy-Goats Gruff (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Otto Sinding (1842–1909), engraving from F. Hendriksen workshop (1847–1938), original Norwegian Norske folke- og huldre-eventyr (1879), opening illustration p150",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Norske_folke-_og_huldre-eventyr_-_De_tre_bukkerne_Bruse.jpg",
+            "notes": "Historical illustration independently verified via Danish National Gallery inventory KKS9646g, public domain and dated 1879, and matching actual 1896 reprint p158 opening portrait. The Norwegian art is distinct from the 1859 English text, not claimed as an illustration of that English edition. Both makers credited. Native-size 427×606, no enlargement. Blackburn/Corner 1862 art excluded because engraver’s death date unverified."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "sinding-goat-portrait",
+                  "blockId": "c-p001",
+                  "path": "illustrations/historic/sinding-goat-portrait.webp",
+                  "alt": "Original 1879 Norwegian wood engraving of a bearded goat with two long horns.",
+                  "placement": "full-width",
+                  "width": 427,
+                  "height": 606,
+                  "caption": "Otto Sinding; wood engraving from the workshop of F. Hendriksen, original Norwegian publication 1879."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Six original modern illustrations with consistent goat, troll and landscape designs. Each actual selected source and final WebP visually checked; exact original Drive metadata and deterministic Git WebP hashes recorded in title art ledger. Four images corrected for excess horn anatomy. No protected contemporary adaptation or publisher art."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-hungry-hillside",
+                  "blockId": "c-p001",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-01-hungry-hillside.webp",
+                  "alt": "Three goat brothers look towards a lush green meadow across the rocky stream and timber bridge.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-little-gruff",
+                  "blockId": "c-p008",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-02-little-gruff.webp",
+                  "alt": "The smallest golden goat crosses the bridge while the mossy troll peers up at him; his brothers wait behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-03-middle-gruff",
+                  "blockId": "c-p015",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-03-middle-gruff.webp",
+                  "alt": "The chestnut middle goat crosses as the smallest waits on the far bank and the large grey goat waits behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-04-big-gruff",
+                  "blockId": "c-p021",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-04-big-gruff.webp",
+                  "alt": "The biggest silver-grey goat stands his ground opposite the troll on the plank bridge; his brothers are safe on the far bank.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-meadow-feast",
+                  "blockId": "c-p023",
+                  "path": "illustrations/generated/the-three-billy-goats-gruff-06-meadow-feast.webp",
+                  "alt": "All three goats graze together in a sunny meadow, the bridge and stream behind them.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

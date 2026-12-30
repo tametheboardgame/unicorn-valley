@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1dKr4fbcshyRIUUADJLDL5E6h2OoMNo-w"
+  },
+  "expectedSourceName": "sh2-b04-old-woman-05-haymakers-v01.png",
+  "destination": "public/stories/the-old-woman-and-her-pig/illustrations/generated/05-a-pail-of-water.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

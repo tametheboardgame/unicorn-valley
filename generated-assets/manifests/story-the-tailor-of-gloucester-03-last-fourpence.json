@@ -1,0 +1,15 @@
+{
+    "schemaVersion": 1,
+    "source": {
+        "provider": "google-drive",
+        "fileId": "18LsmAUBXHxxcTnx6NQC9xClBCfAzKRtK"
+    },
+    "expectedSourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-03-last-fourpence.png",
+    "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-03-last-fourpence.webp",
+    "transform": {
+        "maxWidth": 1600,
+        "maxHeight": 1600,
+        "quality": 88
+    },
+    "revision": 1
+}

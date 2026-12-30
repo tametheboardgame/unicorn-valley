@@ -1,0 +1,324 @@
+{
+  "publication": 1906,
+  "source": "https://www.loc.gov/item/06027353/",
+  "scan": "https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016juv27353/2016juv27353.pdf",
+  "scanFile": "jeremy-loc.pdf",
+  "edition": "Frederick Warne & Co., New York, 36 East 22d Street, 1906, LoC copyright deposit received July 27 1906",
+  "originalTitlePdfPage": 14,
+  "originalCopyrightPdfPage": 15,
+  "originalDedicationPdfPage": 11,
+  "frontispiecePdfPage": 13,
+  "pgId": 15077,
+  "pgAlternateEdition": "later Warne impression; original print uses mackintosh rather than PG macintosh, no first-edition claim for PG",
+  "wsAlternateEdition": "later Warne impression with 1934 renewal, validated but not original print",
+  "validatedWS": "https://en.wikisource.org/wiki/The_Tale_of_Mr._Jeremy_Fisher",
+  "wsIndex": "https://en.wikisource.org/wiki/Index:Beatrix_Potter_-_The_Tale_of_Mr_Jeremy_Fisher.djvu",
+  "laterTextDifference": "810 PG vs 809 WS normalized word tokens 99.8147%; compound ker-pflop vs kerpflop. LoC original printed mackintosh (not macintosh), original p85 closing comma rather than later dash after minnows. Full visual correction of LoC original required.",
+  "pgArtworkFileNames": [
+    "jf03",
+    "jf04",
+    "jf05",
+    "jf06",
+    "jf07",
+    "jf08",
+    "jf09",
+    "jf10",
+    "jf11",
+    "jf12",
+    "jf13",
+    "jf14",
+    "jf15",
+    "jf16",
+    "jf17",
+    "jf18",
+    "jf19",
+    "jf20",
+    "jf21",
+    "jf22",
+    "jf23",
+    "jf24",
+    "jf25",
+    "jf26",
+    "jf27",
+    "jf28",
+    "jf29"
+  ],
+  "artPdfPages": [
+    13,
+    17,
+    20,
+    23,
+    26,
+    29,
+    32,
+    35,
+    38,
+    41,
+    44,
+    47,
+    50,
+    53,
+    56,
+    59,
+    62,
+    65,
+    68,
+    71,
+    74,
+    77,
+    80,
+    83,
+    86,
+    90,
+    93
+  ],
+  "textPdfPages": [
+    18,
+    19,
+    24,
+    25,
+    30,
+    31,
+    36,
+    37,
+    42,
+    43,
+    48,
+    49,
+    54,
+    55,
+    60,
+    61,
+    66,
+    67,
+    72,
+    73,
+    78,
+    79,
+    84,
+    85,
+    89,
+    94
+  ],
+  "modernPlan": [
+    [
+      "pond-cottage",
+      "A Rainy-Day Plan",
+      "Natural green-brown frog with warm russet jacket, at snug damp cottage door, buttercups, water droplets, pond. Align character to original golden-green frog with cream belly, expressive eyes.",
+      "9/10/15"
+    ],
+    [
+      "going-fishing",
+      "A Rainy-Day Plan",
+      "Same natural golden-green frog wearing russet-brown waterproof raincoat and shiny goloshes, carrying his single grass-stalk fishing rod and wicker basket as he hops beside the pond toward the round green lily-leaf boat tied to reeds. One frog only; no extra limbs or second action/figure.",
+      "16/21/22"
+    ],
+    [
+      "lily-boat",
+      "Lunch on the Pond",
+      "Frog seated cross-legged on broad floating green lily-leaf, reed pole in mud, fishing rod single thin grass stem, white line and red float. Rain and green reeds, no fish caught.",
+      "27/28/33"
+    ],
+    [
+      "beetle",
+      "Lunch on the Pond",
+      "Frog eating butterfly sandwich, surprised by water beetle gently pinching toe of one glossy boot; all other clothing/gear intact, no large rat close; focus on beetle incident.",
+      "34/39/40"
+    ],
+    [
+      "stickleback",
+      "A Very Big Splash",
+      "Frog pulls spiny little Jack Sharp from water, shocked and sore fingers; stickleback small and natural not big trout, no gory injuries, rod and basket still present.",
+      "45/46/51/52"
+    ],
+    [
+      "trout-escape",
+      "A Very Big Splash",
+      "Huge trout breaches pond mid-splash, frog just escaped and swimming toward shore; dignified action, ripped waterproof coat, both goloshes missing, no rod or basket, no swallowing/gore; keep jeopardy and rescue faithful.",
+      "57/58/63/64"
+    ],
+    [
+      "home-safe",
+      "Dinner with Friends",
+      "Unbooted Jeremy with tattered raincoat reaches meadow cottage door, looking relieved. One frog only, rod and basket gone, raincoat visibly torn, no boots. Warm buttercups and meadow; no dinner guests yet.",
+      "69/70/75"
+    ],
+    [
+      "friends-dinner",
+      "Dinner with Friends",
+      "Jeremy in dry russet jacket hosts elderly yellow-brown shelled Ptolemy tortoise with salad basket, slender newt Sir Isaac Newton in black and gold waistcoat, three distinct characters at cosy dinner table; plate with symbolic cooked grasshopper and sauce rather than detail.",
+      "75/76/80/85"
+    ]
+  ],
+  "scanSha256": "21b05e7e620173b0b3b510a2d38566b455c92860754a108078595e6815a8d59e",
+  "printedPageOffset": 9,
+  "historicalPlateCrosswalk": [
+    {
+      "role": "frontispiece",
+      "pdfPage": 13,
+      "printedPage": null,
+      "pgImageStem": "jf03"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 17,
+      "printedPage": 8,
+      "pgImageStem": "jf04"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 20,
+      "printedPage": 11,
+      "pgImageStem": "jf05"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 23,
+      "printedPage": 14,
+      "pgImageStem": "jf06"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 26,
+      "printedPage": 17,
+      "pgImageStem": "jf07"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 29,
+      "printedPage": 20,
+      "pgImageStem": "jf08"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 32,
+      "printedPage": 23,
+      "pgImageStem": "jf09"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 35,
+      "printedPage": 26,
+      "pgImageStem": "jf10"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 38,
+      "printedPage": 29,
+      "pgImageStem": "jf11"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 41,
+      "printedPage": 32,
+      "pgImageStem": "jf12"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 44,
+      "printedPage": 35,
+      "pgImageStem": "jf13"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 47,
+      "printedPage": 38,
+      "pgImageStem": "jf14"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 50,
+      "printedPage": 41,
+      "pgImageStem": "jf15"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 53,
+      "printedPage": 44,
+      "pgImageStem": "jf16"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 56,
+      "printedPage": 47,
+      "pgImageStem": "jf17"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 59,
+      "printedPage": 50,
+      "pgImageStem": "jf18"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 62,
+      "printedPage": 53,
+      "pgImageStem": "jf19"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 65,
+      "printedPage": 56,
+      "pgImageStem": "jf20"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 68,
+      "printedPage": 59,
+      "pgImageStem": "jf21"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 71,
+      "printedPage": 62,
+      "pgImageStem": "jf22"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 74,
+      "printedPage": 65,
+      "pgImageStem": "jf23"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 77,
+      "printedPage": 68,
+      "pgImageStem": "jf24"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 80,
+      "printedPage": 71,
+      "pgImageStem": "jf25"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 83,
+      "printedPage": 74,
+      "pgImageStem": "jf26"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 86,
+      "printedPage": 77,
+      "pgImageStem": "jf27"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 90,
+      "printedPage": 81,
+      "pgImageStem": "jf28"
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 93,
+      "printedPage": 84,
+      "pgImageStem": "jf29"
+    }
+  ],
+  "rights": "Beatrix Potter, author and illustrator, died 22 December 1943. Original title text and illustrations 1903/1906 in US public domain (published over 95 years ago) and UK public domain (life+70 expired end 2013). Only verified original artwork reused; later publisher covers/endpaper designs and typesetting excluded. Modern original text/art separately attributed.",
+  "sourceStatus": "source scans and all plate placement crosswalk identified; no final text/asset release qualification claimed. Raw OCR in local subfolder for subsequent human-minded correction.",
+  "modernStyle": "Warm luminous watercolour and ink, natural anatomy; historical Edwardian-style book feel appropriate to story period (Tailor Georgian/18th-century costumes); all identity continuity anchored on first approved image and compare every actual candidate. 1536x1024 landscape centre-safe cover crop. No text, watermark, lettering.",
+  "stage": "text_and_historic_source_qualified_local_assets_pending_integration",
+  "generatedArtworkStatus": "blocked until actual ImageGen quota resets at 1798660149 (2026-12-30 19:49:09 UTC); no alternate provider or charge"
+}

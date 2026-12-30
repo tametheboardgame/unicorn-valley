@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "11Ai6NrDjEpmL_HCMFiwUcRWE9nD5dZoF"
+  },
+  "expectedSourceName": "everhorn-story-house-b04-anne-of-green-gables-09-tea.png",
+  "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-09-tea.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

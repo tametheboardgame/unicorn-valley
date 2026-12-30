@@ -1,0 +1,22 @@
+{
+  "title": "the-tale-of-mr-jeremy-fisher",
+  "scene": "lily-boat",
+  "revision": 1,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3359917,
+  "sourceSha256": "58304c4fc69a264f377f655765127655d1032b680741e4bd499d62bc222c6572",
+  "driveId": "1m8x4YGzfZOiz5VYMl1ZJ95fYZZCBpGoF",
+  "sourceName": "everhorn-story-house-b04-the-tale-of-mr-jeremy-fisher-03-lily-boat.png",
+  "destination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/generated/the-tale-of-mr-jeremy-fisher-03-lily-boat.webp",
+  "visualReview": "Accepted: same frog/boots/clothing and lily-leaf boat, cross-legged, moored with one rod and red float, wicker basket, light rain.",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "webpBytes": 489744,
+  "webpSha256": "1f4fdf8818c6b10dbfe055ab1f921c11ca9e9a7dc62a9d95a576327f43ba34c8",
+  "webpSize": [
+    1536,
+    1024
+  ]
+}

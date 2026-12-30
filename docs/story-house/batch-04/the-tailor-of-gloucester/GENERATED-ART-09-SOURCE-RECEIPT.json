@@ -1,0 +1,22 @@
+{
+  "title": "the-tailor-of-gloucester",
+  "scene": "repentant-simpkin",
+  "revision": 1,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3312427,
+  "sourceSha256": "252c7fe6dc421f0f73a4d96c431bb587cc7e7ffe1c68ebf5e6bbddc7f2a22989",
+  "driveId": "19XsKXKlZmcKUi5wO6R_3KuHyUmjXACR9",
+  "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-09-repentant-simpkin.png",
+  "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-09-repentant-simpkin.webp",
+  "visualReview": "Accepted: same bed/patchwork, morning sunlight, tailor awake smiling and wearing spectacles, same Simpkin holds one returned cherry-red silk skein; no extra animal or completed garment.",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "webpBytes": 488540,
+  "webpSha256": "1a369c57a41d873a7854ca83f8be0407f22734974575548e17e982034ef91853",
+  "webpSize": [
+    1536,
+    1024
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1p4jB2RRIq07FavI787GNT5AU4zmrWMmz"
+  },
+  "expectedSourceName": "sh2-b04-the-wild-swans-01-queen-arrives-v01.png",
+  "destination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-01-queen-arrives.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

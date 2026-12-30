@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1dqX1UxTVS8t2ygZ9519fQeF96lvngoyt"
+  },
+  "expectedSourceName": "sh2-b04-norse-06-meadow-feast-v02.png",
+  "destination": "public/stories/the-three-billy-goats-gruff/illustrations/generated/the-three-billy-goats-gruff-06-meadow-feast.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

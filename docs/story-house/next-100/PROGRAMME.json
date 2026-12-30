@@ -362,7 +362,7 @@
           },
           "editorialNote": "1903",
           "kind": "short-form/poetry",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         },
         {
           "order": 2,
@@ -379,7 +379,7 @@
           },
           "editorialNote": "1906",
           "kind": "short-form/poetry",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         },
         {
           "order": 3,
@@ -396,7 +396,7 @@
           },
           "editorialNote": "Hansel and Grethel",
           "kind": "short-form/poetry",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         },
         {
           "order": 4,
@@ -413,7 +413,7 @@
           },
           "editorialNote": "Snow-white (not Snow-White and Rose-Red)",
           "kind": "short-form/poetry",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         },
         {
           "order": 5,
@@ -430,7 +430,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         },
         {
           "order": 6,
@@ -447,7 +447,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         },
         {
           "order": 7,
@@ -464,7 +464,7 @@
           },
           "editorialNote": "The Tinder-box",
           "kind": "short-form/poetry",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         },
         {
           "order": 8,
@@ -481,7 +481,7 @@
           },
           "editorialNote": "The Three Billy-goats Gruff",
           "kind": "short-form/poetry",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         },
         {
           "order": 9,
@@ -498,7 +498,7 @@
           },
           "editorialNote": "The Little Old Woman and Her Pig",
           "kind": "short-form/poetry",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         },
         {
           "order": 10,
@@ -514,11 +514,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "approved_queued"
+          "stage": "qualified_candidate_pending_protected_ci"
         }
       ],
       "targetAfterBatch": 57,
-      "status": "approved_queued"
+      "status": "qualified_candidate_pending_protected_ci"
     },
     {
       "id": "SH2-B05",

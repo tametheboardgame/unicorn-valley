@@ -1,0 +1,507 @@
+{
+  "titleId": "hansel-and-gretel",
+  "status": "narrow_title_manifest_and_asset_anchors_passed",
+  "chapterCount": 21,
+  "chapters": [
+    {
+      "edition": "story-house",
+      "chapter": "moonlit-stones",
+      "path": "chapters/01.md",
+      "blockCount": 1,
+      "gitBlobSha": "4691784d6d23b23815ac3fd5e2fec96c09ae0b94"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "silver-trail",
+      "path": "chapters/02.md",
+      "blockCount": 1,
+      "gitBlobSha": "6cb34f5cec1061531f4c578f55ceda84a749753f"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "missing-crumbs",
+      "path": "chapters/03.md",
+      "blockCount": 1,
+      "gitBlobSha": "506fa2d71d0653100c0045f239e3f77cfb533c1e"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "edible-house",
+      "path": "chapters/04.md",
+      "blockCount": 1,
+      "gitBlobSha": "4e2e4ce7eb24f24d0d65e68b2bc44778604ae614"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "strangers-welcome",
+      "path": "chapters/05.md",
+      "blockCount": 1,
+      "gitBlobSha": "26343ed9b311cfbaf2dca9cdd0a6e775e370ca07"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "clever-trick",
+      "path": "chapters/06.md",
+      "blockCount": 1,
+      "gitBlobSha": "0b3b81785bb4c4286b72ce18481f090c9c6e6f45"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "brave-escape",
+      "path": "chapters/07.md",
+      "blockCount": 1,
+      "gitBlobSha": "3a2c9308442634cfd263d6618236d449c62d85d5"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "river",
+      "path": "chapters/08.md",
+      "blockCount": 1,
+      "gitBlobSha": "408a30935b2687f249398d265e7a2bc87ab75941"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "home-again",
+      "path": "chapters/09.md",
+      "blockCount": 1,
+      "gitBlobSha": "7f9f665b760ce73ede45bdbad637cdff4b43353a"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-01",
+      "path": "editions/full-classic/pages/page-01.md",
+      "blockCount": 8,
+      "gitBlobSha": "8cdef52bbef7dda060cec6ec31848a2ee1da89d4"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-02",
+      "path": "editions/full-classic/pages/page-02.md",
+      "blockCount": 10,
+      "gitBlobSha": "1e86823a5f8ddec9cd3c766b1400327e8eeb65b7"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-03",
+      "path": "editions/full-classic/pages/page-03.md",
+      "blockCount": 6,
+      "gitBlobSha": "0b0a786823a95c2711a21c9c40ad414ec8df7efa"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-04",
+      "path": "editions/full-classic/pages/page-04.md",
+      "blockCount": 8,
+      "gitBlobSha": "40494f2e4c6f92695493cbca60fc74c92282a6f1"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-05",
+      "path": "editions/full-classic/pages/page-05.md",
+      "blockCount": 9,
+      "gitBlobSha": "f285b8bae9cd1b90d2c254e7c636ccfcda95107d"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-06",
+      "path": "editions/full-classic/pages/page-06.md",
+      "blockCount": 3,
+      "gitBlobSha": "ae04a82f52eec264b0c0ec74bf4c8483a55bd77e"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-07",
+      "path": "editions/full-classic/pages/page-07.md",
+      "blockCount": 6,
+      "gitBlobSha": "faba52f08f3289f39ff7bd45882ef4e4333011dd"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-08",
+      "path": "editions/full-classic/pages/page-08.md",
+      "blockCount": 5,
+      "gitBlobSha": "23e74e5a6ac2cdaeea957fd7cc11da1153b4b939"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-09",
+      "path": "editions/full-classic/pages/page-09.md",
+      "blockCount": 9,
+      "gitBlobSha": "7cd9d5fb599e5ecfce1354aa834e20129f06ca48"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-10",
+      "path": "editions/full-classic/pages/page-10.md",
+      "blockCount": 11,
+      "gitBlobSha": "39c45ba1c67d50e5440c1fe3000bcfb028063dfd"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-11",
+      "path": "editions/full-classic/pages/page-11.md",
+      "blockCount": 9,
+      "gitBlobSha": "9d5716eb63a32d932e88f790a6a0cc53ba972311"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-12",
+      "path": "editions/full-classic/pages/page-12.md",
+      "blockCount": 2,
+      "gitBlobSha": "e1dc1fc99e327360bae1118b3e302ba0e8d78170"
+    }
+  ],
+  "illustrationPlacementCount": 30,
+  "placements": [
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "moonlit-stones",
+      "block": "moonlit-stones",
+      "asset": "illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "silver-trail",
+      "block": "silver-trail",
+      "asset": "illustrations/generated/hansel-and-gretel-02-silver-trail.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "missing-crumbs",
+      "block": "missing-crumbs",
+      "asset": "illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "edible-house",
+      "block": "edible-house",
+      "asset": "illustrations/generated/hansel-and-gretel-04-edible-house.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "strangers-welcome",
+      "block": "strangers-welcome",
+      "asset": "illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "clever-trick",
+      "block": "clever-trick",
+      "asset": "illustrations/generated/hansel-and-gretel-06-clever-trick.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "brave-escape",
+      "block": "brave-escape",
+      "asset": "illustrations/generated/hansel-and-gretel-07-brave-escape.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "river",
+      "block": "river",
+      "asset": "illustrations/generated/hansel-and-gretel-08-river.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "home-again",
+      "block": "home-again",
+      "asset": "illustrations/generated/hansel-and-gretel-09-home-again.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "moonlit-stones",
+      "block": "moonlit-stones",
+      "asset": "illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "silver-trail",
+      "block": "silver-trail",
+      "asset": "illustrations/generated/hansel-and-gretel-02-silver-trail.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "missing-crumbs",
+      "block": "missing-crumbs",
+      "asset": "illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "edible-house",
+      "block": "edible-house",
+      "asset": "illustrations/generated/hansel-and-gretel-04-edible-house.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "strangers-welcome",
+      "block": "strangers-welcome",
+      "asset": "illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "clever-trick",
+      "block": "clever-trick",
+      "asset": "illustrations/generated/hansel-and-gretel-06-clever-trick.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "brave-escape",
+      "block": "brave-escape",
+      "asset": "illustrations/generated/hansel-and-gretel-07-brave-escape.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "river",
+      "block": "river",
+      "asset": "illustrations/historic/crane-duck-headpiece.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "home-again",
+      "block": "home-again",
+      "asset": "illustrations/generated/hansel-and-gretel-09-home-again.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-11",
+      "block": "p084",
+      "asset": "illustrations/historic/crane-duck-headpiece.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-01",
+      "block": "p001",
+      "asset": "illustrations/historic/crane-cottage-initial.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-12",
+      "block": "p086",
+      "asset": "illustrations/historic/crane-mouse-verse.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-02",
+      "block": "p009",
+      "asset": "illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-04",
+      "block": "p025",
+      "asset": "illustrations/generated/hansel-and-gretel-02-silver-trail.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-06",
+      "block": "p044",
+      "asset": "illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-07",
+      "block": "p047",
+      "asset": "illustrations/generated/hansel-and-gretel-04-edible-house.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-08",
+      "block": "p053",
+      "asset": "illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-09",
+      "block": "p063",
+      "asset": "illustrations/generated/hansel-and-gretel-06-clever-trick.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-11",
+      "block": "p076",
+      "asset": "illustrations/generated/hansel-and-gretel-07-brave-escape.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-11",
+      "block": "p084",
+      "asset": "illustrations/generated/hansel-and-gretel-08-river.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-12",
+      "block": "p085",
+      "asset": "illustrations/generated/hansel-and-gretel-09-home-again.webp"
+    }
+  ],
+  "assets": {
+    "illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp": {
+      "sha256": "8a308feae9553c92db95aa2874ff5a38439a64cd93abbcd2f2a8171fa7cbdfe7",
+      "gitBlobSha": "1b57bfe1b8baaf6b533e2ab37f648b621d9e772a",
+      "sizeBytes": 645994,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/hansel-and-gretel-02-silver-trail.webp": {
+      "sha256": "4970cf6af9b2e2b9ac19be99fc94f2d1007318ac07c9a18c00a2a0e3dbe5906f",
+      "gitBlobSha": "8ce09aab4f1f4410c8e3e3265dd4add975e1d15d",
+      "sizeBytes": 578006,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp": {
+      "sha256": "ac1ad1975bbd1cb27b693d956a6a7e6a9858b27d0bd0c2fbb7aa134040321ea5",
+      "gitBlobSha": "b38a8bdb828a14a9ed827ce120c132e7c717f91a",
+      "sizeBytes": 651716,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/hansel-and-gretel-04-edible-house.webp": {
+      "sha256": "5f34e60f88cbeb90b1f1f62693639ac6606faf1b57a42131270ff6503e9db2fc",
+      "gitBlobSha": "b93ee7c107f380658567ad69e540efbe9a5d6295",
+      "sizeBytes": 622288,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp": {
+      "sha256": "eaca343866031f234808aff5c1f20b09d5832b2f18a4a8328c9b14a687ff9795",
+      "gitBlobSha": "5aa35183cab850a061a41819d008bc1470f4ef39",
+      "sizeBytes": 636316,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/hansel-and-gretel-06-clever-trick.webp": {
+      "sha256": "f25cd71bbf77dbca116aa781626cc6dfe017f4e9ce1bc945129d9cea2de86e10",
+      "gitBlobSha": "15eebc9c9bf522a9dccb72069387298bd1491142",
+      "sizeBytes": 600838,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/hansel-and-gretel-07-brave-escape.webp": {
+      "sha256": "59d823839347422bc29b7079c44acba9a8e5d102d66c55c33d6f1fd4a4ca17ee",
+      "gitBlobSha": "2afcdd87394e564428f0a7bcf2260c75f7391e6d",
+      "sizeBytes": 549190,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/hansel-and-gretel-08-river.webp": {
+      "sha256": "0090d175141d2e6621989e1526b296956d423d130037399fc14548bb913eb8c7",
+      "gitBlobSha": "f09f14e21d1b4ab5b9cbd2e5d06e4dfaaf0c8ad8",
+      "sizeBytes": 583648,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/hansel-and-gretel-09-home-again.webp": {
+      "sha256": "f86ba1958351cf6fe5ea4cf744c299bf02e27cbd9d7c7729505d0d18d216c8c7",
+      "gitBlobSha": "611b1fcfa503f5cff68009dc215072d28f49298b",
+      "sizeBytes": 608942,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/historic/crane-duck-headpiece.webp": {
+      "sha256": "ee98954ac270dafee5dda3d081e794b07351992363eca7a889e0767e6704fb90",
+      "gitBlobSha": "9bc10f9622f654006445f788f40b0590f2a26b6d",
+      "sizeBytes": 65482,
+      "dimensions": [
+        640,
+        217
+      ]
+    },
+    "illustrations/historic/crane-cottage-initial.webp": {
+      "sha256": "1c6245945cac654be6a78aef80f18a3b19ae8de66fc213d26e73f4897cb02e23",
+      "gitBlobSha": "98427920249d437072d42547e4a062e86cb6a620",
+      "sizeBytes": 6248,
+      "dimensions": [
+        120,
+        118
+      ]
+    },
+    "illustrations/historic/crane-mouse-verse.webp": {
+      "sha256": "782e13364153fada51b747129a6e35157c354e8df17411e27184bc9b2c5fa521",
+      "gitBlobSha": "e160f60ee459771fe6f04eeec17cf63b63d86cde",
+      "sizeBytes": 86608,
+      "dimensions": [
+        800,
+        490
+      ]
+    }
+  },
+  "covers": [
+    {
+      "coverSet": "classic",
+      "path": "illustrations/historic/crane-duck-headpiece.webp",
+      "sha256": "ee98954ac270dafee5dda3d081e794b07351992363eca7a889e0767e6704fb90",
+      "gitBlobSha": "9bc10f9622f654006445f788f40b0590f2a26b6d",
+      "sizeBytes": 65482,
+      "dimensions": [
+        640,
+        217
+      ]
+    },
+    {
+      "coverSet": "modern",
+      "path": "illustrations/generated/hansel-and-gretel-04-edible-house.webp",
+      "sha256": "5f34e60f88cbeb90b1f1f62693639ac6606faf1b57a42131270ff6503e9db2fc",
+      "gitBlobSha": "b93ee7c107f380658567ad69e540efbe9a5d6295",
+      "sizeBytes": 622288,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "browserQualification": "Pending root grouped exact reader qualification; not claimed",
+  "existingCatalogue": "Untouched",
+  "exactBranchTreeHead": "70a1bb48487d2c40c3fe00f8dc36140b6c29fd6b",
+  "actualGitChapterMatches": 21,
+  "actualGitAssetMatches": 12,
+  "officialCatalogueGenerator": "Isolated temporary published two-title probe generated and --check passed (real manuscripts remain draft)."
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1sjy7LxWHSdcWq4qcQVrtjQBCe5yVm1wZ"
+  },
+  "expectedSourceName": "sh2-b04-the-golden-goose-06-princess-laughs-v01.png",
+  "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-06-princess-laughs.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

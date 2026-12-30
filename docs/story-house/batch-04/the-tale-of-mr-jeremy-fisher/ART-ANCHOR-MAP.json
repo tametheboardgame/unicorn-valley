@@ -1,0 +1,828 @@
+{
+  "historicCover": {
+    "role": "historic cover frontispiece",
+    "pdfPage": 13,
+    "printedPage": null,
+    "pgImageStem": "jf03",
+    "sourceImage": "OEBPS/689942052243036218_jf03.jpg",
+    "sourceSHA256": "9b44028f377148f8fbbffe7dc93024f6742c445b1259952441c7c7bf12fb9221",
+    "sourceBytes": 99371,
+    "webpPath": "jeremy-historic-candidates/potter-frontispiece.webp",
+    "width": 407,
+    "height": 501,
+    "bytes": 19800,
+    "webpSha256": "b4c6761a47b1fe24ed1e054465defe14c8224dcd9cfede8ff0d9a0894499a770",
+    "gitBlobSha": "be58b9f5a3450059166d717e625d631251a66ee3",
+    "review": "candidate: PG art matches the corresponding original physical LoC print plate order, exact reader placement and alt pending production",
+    "alt": "Jeremy Fisher sits on a lily leaf holding his fishing rod, in the original frontispiece."
+  },
+  "historicalStoryPlates": [
+    {
+      "role": "story-plate",
+      "pdfPage": 17,
+      "printedPage": 8,
+      "pgImageStem": "jf04",
+      "sourceImage": "OEBPS/689942052243036218_jf04.jpg",
+      "sourceSHA256": "44459d3ed63f0f19d02f5325883a6a0f712210eeec2654a36a60543cc8279625",
+      "sourceBytes": 129616,
+      "webpPath": "jeremy-historic-candidates/potter-08.webp",
+      "width": 432,
+      "height": 501,
+      "bytes": 26536,
+      "webpSha256": "f959d1d270723c2ee2a50f654e93a044d4a52f038c941bc128b4eab3ac8e04df",
+      "gitBlobSha": "a085b7b6bc5feaa5430076a2dfb68906ba5b551b",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p09-b01",
+        "sourceTextPage": 9
+      },
+      "modernAnchor": {
+        "chapterId": "a-rainy-day-plan",
+        "blockId": "pond-cottage"
+      },
+      "alt": "Jeremy Fisher stands at his cottage doorway beside the buttercups."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 20,
+      "printedPage": 11,
+      "pgImageStem": "jf05",
+      "sourceImage": "OEBPS/689942052243036218_jf05.jpg",
+      "sourceSHA256": "4c0a311b6d1717aa12c6f1dbff3dd8a5a34d2dc2b6515dfbdf45d3ab527a2d9d",
+      "sourceBytes": 112598,
+      "webpPath": "jeremy-historic-candidates/potter-11.webp",
+      "width": 443,
+      "height": 505,
+      "bytes": 20280,
+      "webpSha256": "f84680c1017e7ce25284870d7d12bf86806a14bc0d3f50775586b8e7138aeb39",
+      "gitBlobSha": "f3f7ca3acfe2dcfe9f018b359d5a1351f11db7dc",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p10-b02",
+        "sourceTextPage": 10
+      },
+      "modernAnchor": {
+        "chapterId": "a-rainy-day-plan",
+        "blockId": "pond-cottage"
+      },
+      "alt": "Jeremy waddles happily through the water in his damp house."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 23,
+      "printedPage": 14,
+      "pgImageStem": "jf06",
+      "sourceImage": "OEBPS/689942052243036218_jf06.jpg",
+      "sourceSHA256": "4486ce59b900a03431f5735acfbf5ea02844c863be8fd3cf9fc501a53bbac7f3",
+      "sourceBytes": 136444,
+      "webpPath": "jeremy-historic-candidates/potter-14.webp",
+      "width": 425,
+      "height": 501,
+      "bytes": 25042,
+      "webpSha256": "a18d5544814234558e9e3cff1c58e15ba138c0c0987c424c3e159e6f987ef6da",
+      "gitBlobSha": "911aa34a56c542251e22d616e87390d101c42e2e",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p15-b01",
+        "sourceTextPage": 15
+      },
+      "modernAnchor": {
+        "chapterId": "a-rainy-day-plan",
+        "blockId": "pond-cottage"
+      },
+      "alt": "Jeremy looks out of his doorway at the rainy pond."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 26,
+      "printedPage": 17,
+      "pgImageStem": "jf07",
+      "sourceImage": "OEBPS/689942052243036218_jf07.jpg",
+      "sourceSHA256": "139f46aa2d34d790d351ded394c5d09ebb3b1dd94d8dc133bb9042f07d13a8dc",
+      "sourceBytes": 120302,
+      "webpPath": "jeremy-historic-candidates/potter-17.webp",
+      "width": 439,
+      "height": 508,
+      "bytes": 20178,
+      "webpSha256": "619912f05a8b7b856b44d371d73aa70c312baa258376f2e17d7b85992ccb2e0c",
+      "gitBlobSha": "8975d94eda50922804ea31793781b4fedbbc899b",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p16-b01",
+        "sourceTextPage": 16
+      },
+      "modernAnchor": {
+        "chapterId": "a-rainy-day-plan",
+        "blockId": "going-fishing"
+      },
+      "alt": "Jeremy digs for worms before going fishing."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 29,
+      "printedPage": 20,
+      "pgImageStem": "jf08",
+      "sourceImage": "OEBPS/689942052243036218_jf08.jpg",
+      "sourceSHA256": "ca6f140ca96a18ee40dd3850f462ded8929dbb80e2dd012bd777283944b08284",
+      "sourceBytes": 153815,
+      "webpPath": "jeremy-historic-candidates/potter-20.webp",
+      "width": 440,
+      "height": 510,
+      "bytes": 32054,
+      "webpSha256": "5e34873c431c08600ed6a8f2c74fb7eebab206b6e372ff354c31cf07dfd5b8aa",
+      "gitBlobSha": "0382d2a9f962cb92f768dc26d272e547dc8af265",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p21-b01",
+        "sourceTextPage": 21
+      },
+      "modernAnchor": {
+        "chapterId": "a-rainy-day-plan",
+        "blockId": "going-fishing"
+      },
+      "alt": "Jeremy makes enormous hops with his fishing gear."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 32,
+      "printedPage": 23,
+      "pgImageStem": "jf09",
+      "sourceImage": "OEBPS/689942052243036218_jf09.jpg",
+      "sourceSHA256": "2ad038d74a52a5864b6be800fc1702d892bee6cde10516288785fd73786779cf",
+      "sourceBytes": 137719,
+      "webpPath": "jeremy-historic-candidates/potter-23.webp",
+      "width": 428,
+      "height": 508,
+      "bytes": 24010,
+      "webpSha256": "22f6c1d7a8d4433d6a36af42c29f9d3de4a2caf710e0ddc81de0b0782340026b",
+      "gitBlobSha": "8fb89785d194f7800505bf0e989e836e4f4d1dff",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p22-b01",
+        "sourceTextPage": 22
+      },
+      "modernAnchor": {
+        "chapterId": "a-rainy-day-plan",
+        "blockId": "going-fishing"
+      },
+      "alt": "Jeremy sits beside the water plants on his round green lily-leaf boat."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 35,
+      "printedPage": 26,
+      "pgImageStem": "jf10",
+      "sourceImage": "OEBPS/689942052243036218_jf10.jpg",
+      "sourceSHA256": "b1fba24f0cccd590cebbc3beac2dd7674ec6932987c61a6436ebe39adfc8336c",
+      "sourceBytes": 117225,
+      "webpPath": "jeremy-historic-candidates/potter-26.webp",
+      "width": 446,
+      "height": 505,
+      "bytes": 18498,
+      "webpSha256": "020089c6c6982d0b073318a67c719cab67dbf203b9e7cedd87a467570615a7f0",
+      "gitBlobSha": "1dceab675c29bc032d955a1b96f661d3824e58d4",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p27-b01",
+        "sourceTextPage": 27
+      },
+      "modernAnchor": {
+        "chapterId": "a-rainy-day-plan",
+        "blockId": "going-fishing"
+      },
+      "alt": "Jeremy uses a reed pole to push out into open water."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 38,
+      "printedPage": 29,
+      "pgImageStem": "jf11",
+      "sourceImage": "OEBPS/689942052243036218_jf11.jpg",
+      "sourceSHA256": "ecad0bdf36cd4f3217b12e15167f269adea6668e7bc14640218a03f8d6723fc2",
+      "sourceBytes": 124037,
+      "webpPath": "jeremy-historic-candidates/potter-29.webp",
+      "width": 452,
+      "height": 502,
+      "bytes": 19406,
+      "webpSha256": "e98d156d6374cfef4003d2c3ec3f236e82ace412e6397a2b4e6f2b0b103554cf",
+      "gitBlobSha": "09924c2889adebaad860de1a54cd4df4304dcf32",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p28-b02",
+        "sourceTextPage": 28
+      },
+      "modernAnchor": {
+        "chapterId": "lunch-on-the-pond",
+        "blockId": "lily-boat"
+      },
+      "alt": "Jeremy sits cross-legged arranging his fishing tackle on his lily leaf."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 41,
+      "printedPage": 32,
+      "pgImageStem": "jf12",
+      "sourceImage": "OEBPS/689942052243036218_jf12.jpg",
+      "sourceSHA256": "6c93475dc720e9c312cddb55eca0e605b42ddff74fe1dd0ac50c85eaf0853ff7",
+      "sourceBytes": 105090,
+      "webpPath": "jeremy-historic-candidates/potter-32.webp",
+      "width": 446,
+      "height": 501,
+      "bytes": 14046,
+      "webpSha256": "36a69988c9aba6d0312a026c3e6e15a65cfcd9db8e58e8d08971881041c8707c",
+      "gitBlobSha": "efc10d00fbde9e567ce5b598be3c6845d4099aef",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p33-b01",
+        "sourceTextPage": 33
+      },
+      "modernAnchor": {
+        "chapterId": "lunch-on-the-pond",
+        "blockId": "lily-boat"
+      },
+      "alt": "Jeremy watches the little float as rain falls on his back."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 44,
+      "printedPage": 35,
+      "pgImageStem": "jf13",
+      "sourceImage": "OEBPS/689942052243036218_jf13.jpg",
+      "sourceSHA256": "24d819a2b77c5f3271458989624a0514c8605c507024f60d89f970b7911aecda",
+      "sourceBytes": 124206,
+      "webpPath": "jeremy-historic-candidates/potter-35.webp",
+      "width": 446,
+      "height": 510,
+      "bytes": 17320,
+      "webpSha256": "280490ccab4ee9a2ddfae818891f86423c88e0e8e72f24ef8b8088e98306e63a",
+      "gitBlobSha": "d936bc34a60ccb72292ae6cc61bea817bb8b479a",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p34-b02",
+        "sourceTextPage": 34
+      },
+      "modernAnchor": {
+        "chapterId": "lunch-on-the-pond",
+        "blockId": "beetle"
+      },
+      "alt": "Jeremy takes a sandwich out of his basket amongst the water plants."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 47,
+      "printedPage": 38,
+      "pgImageStem": "jf14",
+      "sourceImage": "OEBPS/689942052243036218_jf14.jpg",
+      "sourceSHA256": "5811cbdccefcb31a4546afcde161f6594e3f537d23fe8c6d79188149122fb947",
+      "sourceBytes": 129346,
+      "webpPath": "jeremy-historic-candidates/potter-38.webp",
+      "width": 448,
+      "height": 509,
+      "bytes": 22672,
+      "webpSha256": "b06fc590e054cd9a1dc78476cb66a9f12452f2b55217b98b62c6f70217c4dbf0",
+      "gitBlobSha": "090bc816693f4625f471a8a05e53e3341492db9a",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p39-b01",
+        "sourceTextPage": 39
+      },
+      "modernAnchor": {
+        "chapterId": "lunch-on-the-pond",
+        "blockId": "beetle"
+      },
+      "alt": "A large water beetle tweaks the toe of Jeremy's rubber boot beneath the lily leaf."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 50,
+      "printedPage": 41,
+      "pgImageStem": "jf15",
+      "sourceImage": "OEBPS/689942052243036218_jf15.jpg",
+      "sourceSHA256": "c994263169b9e6b68de3c169a10d36b0c301fdad1c9c20cb719e688378424864",
+      "sourceBytes": 137473,
+      "webpPath": "jeremy-historic-candidates/potter-41.webp",
+      "width": 444,
+      "height": 502,
+      "bytes": 24316,
+      "webpSha256": "2e213d4f67abe96f6b85b5e7e9e1694ed0fcc06970382938729ca1c7a19ede75",
+      "gitBlobSha": "27570f4f7633e971d74f31c4aad65740bedb1a51",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p40-b02",
+        "sourceTextPage": 40
+      },
+      "modernAnchor": {
+        "chapterId": "lunch-on-the-pond",
+        "blockId": "beetle"
+      },
+      "alt": "A splash and a small animal's head amongst the rushes alarm Jeremy."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 53,
+      "printedPage": 44,
+      "pgImageStem": "jf16",
+      "sourceImage": "OEBPS/689942052243036218_jf16.jpg",
+      "sourceSHA256": "33cd97a07ac7768d4f3f8e14386a66ae27b29ded3d63ce3cc59fc5a720ee6fdd",
+      "sourceBytes": 133753,
+      "webpPath": "jeremy-historic-candidates/potter-44.webp",
+      "width": 451,
+      "height": 510,
+      "bytes": 23762,
+      "webpSha256": "3157d4e597d9043cb2080dd3a4aa090a275041ada8171e25f21e04ecada84bb6",
+      "gitBlobSha": "c9023e5d8969e977d6445c6676983d3acd0566b8",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p45-b01",
+        "sourceTextPage": 45
+      },
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "stickleback"
+      },
+      "alt": "Jeremy watches as the red float gives a sudden bob."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 56,
+      "printedPage": 47,
+      "pgImageStem": "jf17",
+      "sourceImage": "OEBPS/689942052243036218_jf17.jpg",
+      "sourceSHA256": "f23f5431afd23d4f441161336431e24f5538328c356916b6d8d6b019975f6776",
+      "sourceBytes": 130049,
+      "webpPath": "jeremy-historic-candidates/potter-47.webp",
+      "width": 437,
+      "height": 503,
+      "bytes": 24356,
+      "webpSha256": "6e52bf07497798b6c16d1f136ebc854b0537a51f3410653f6141acf5a68904c5",
+      "gitBlobSha": "f3324ed5cb3f2ff8001b41ab6b23a83092eea148",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p46-b01",
+        "sourceTextPage": 46
+      },
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "stickleback"
+      },
+      "alt": "Jeremy jerks his rod upwards to catch the prickly stickleback."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 59,
+      "printedPage": 50,
+      "pgImageStem": "jf18",
+      "sourceImage": "OEBPS/689942052243036218_jf18.jpg",
+      "sourceSHA256": "c562656739dac0c5eae7fcc5647f6baacb04589c6b70ca97582c1674164b406b",
+      "sourceBytes": 125935,
+      "webpPath": "jeremy-historic-candidates/potter-50.webp",
+      "width": 459,
+      "height": 504,
+      "bytes": 21934,
+      "webpSha256": "ff879d0d1d2ee2874cf54612691e9c1cc1ae8fd5099242fa839c69df3b645b7e",
+      "gitBlobSha": "d112e76889c0b025898c5e7bc07952292b9ec493",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p51-b01",
+        "sourceTextPage": 51
+      },
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "stickleback"
+      },
+      "alt": "The stickleback flaps and pricks Jeremy on the lily leaf."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 62,
+      "printedPage": 53,
+      "pgImageStem": "jf19",
+      "sourceImage": "OEBPS/689942052243036218_jf19.jpg",
+      "sourceSHA256": "ea2420e9f32b1988d22944ba0a87c57d57b5f20e31019e521216a8e3b99a0197",
+      "sourceBytes": 105665,
+      "webpPath": "jeremy-historic-candidates/potter-53.webp",
+      "width": 434,
+      "height": 510,
+      "bytes": 16642,
+      "webpSha256": "0f6ff619e2f0afbca6defcc574b242ee94c4093fb0b0d79833b5b3dabcef951a",
+      "gitBlobSha": "04523f69c2f08d94e944b28f839c7ed1f3e63171",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p52-b01",
+        "sourceTextPage": 52
+      },
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "stickleback"
+      },
+      "alt": "Little fish gather around Jeremy's leaf and laugh at him."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 65,
+      "printedPage": 56,
+      "pgImageStem": "jf20",
+      "sourceImage": "OEBPS/689942052243036218_jf20.jpg",
+      "sourceSHA256": "950c3959c810932a01016886989c3397e7685a60379514cc8948675b38d477a9",
+      "sourceBytes": 117295,
+      "webpPath": "jeremy-historic-candidates/potter-56.webp",
+      "width": 442,
+      "height": 510,
+      "bytes": 22664,
+      "webpSha256": "ea5e7bf05b73188419cbb71dd884ca47f90f639382f5e5fd09a1fb1594c6c5a3",
+      "gitBlobSha": "e586b98dd097dc93058db7aadad7c8163e61d549",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p57-b01",
+        "sourceTextPage": 57
+      },
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "stickleback"
+      },
+      "alt": "A disconsolate Jeremy sits on the lily leaf with his sore fingers."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 68,
+      "printedPage": 59,
+      "pgImageStem": "jf21",
+      "sourceImage": "OEBPS/689942052243036218_jf21.jpg",
+      "sourceSHA256": "4a2c6ff439052f21d0a8d81fcf96ce16dec5564f16c394e23a8e0d02fdc1e059",
+      "sourceBytes": 118107,
+      "webpPath": "jeremy-historic-candidates/potter-59.webp",
+      "width": 453,
+      "height": 500,
+      "bytes": 20134,
+      "webpSha256": "efcc1675247f5b454e9dfaff04083ec2bb9a3930426f2006bb02ae9eb5737c67",
+      "gitBlobSha": "d1caf50f88e96f567173ed1808ca888501206f77",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p58-b01",
+        "sourceTextPage": 58
+      },
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "trout-escape"
+      },
+      "alt": "A huge trout leaps up to seize Jeremy Fisher."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 71,
+      "printedPage": 62,
+      "pgImageStem": "jf22",
+      "sourceImage": "OEBPS/689942052243036218_jf22.jpg",
+      "sourceSHA256": "52d34abdf5b6fa77014584ce9f57bc03d979adba64ac5bad81356a9c05930910",
+      "sourceBytes": 117204,
+      "webpPath": "jeremy-historic-candidates/potter-62.webp",
+      "width": 450,
+      "height": 506,
+      "bytes": 18594,
+      "webpSha256": "d77d5bb2df22b5e4e9dec397c9d5e8bb7c985c844d14e30d9bd407515cd7d14f",
+      "gitBlobSha": "78cd416bf85d8dbc523bc3c3d2135768b55f59b0",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p63-b01",
+        "sourceTextPage": 63
+      },
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "trout-escape"
+      },
+      "alt": "The trout spits Jeremy back out, his coat saving him."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 74,
+      "printedPage": 65,
+      "pgImageStem": "jf23",
+      "sourceImage": "OEBPS/689942052243036218_jf23.jpg",
+      "sourceSHA256": "e63e0f00f88f4f11774b3249254fed6df2e5348654875b1dc4b0355b8ef88c7d",
+      "sourceBytes": 127071,
+      "webpPath": "jeremy-historic-candidates/potter-65.webp",
+      "width": 452,
+      "height": 501,
+      "bytes": 21538,
+      "webpSha256": "f3663a897d36c1dd94f31bc7e4e4944a562ed381dcb62a408f2290c33d385861",
+      "gitBlobSha": "62ff3498d2d6ef08f3944a994e1c3c10def00316",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p64-b01",
+        "sourceTextPage": 64
+      },
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "trout-escape"
+      },
+      "alt": "Jeremy swims towards the bank past the lily leaves and bubbles."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 77,
+      "printedPage": 68,
+      "pgImageStem": "jf24",
+      "sourceImage": "OEBPS/689942052243036218_jf24.jpg",
+      "sourceSHA256": "e232324372b0bcb2b62a9aea29a30ebadc1562905623aadeffa9fcbbadaf765c",
+      "sourceBytes": 132445,
+      "webpPath": "jeremy-historic-candidates/potter-68.webp",
+      "width": 450,
+      "height": 505,
+      "bytes": 26034,
+      "webpSha256": "2de8ab5a97e3a59f8ae5eb58157f9204cde2176c2d69dbcc053d997ba2e9fb31",
+      "gitBlobSha": "f0925a0a264f12131b31848545f8fc854a87dfea",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p69-b01",
+        "sourceTextPage": 69
+      },
+      "modernAnchor": {
+        "chapterId": "dinner-with-friends",
+        "blockId": "home-safe"
+      },
+      "alt": "Jeremy scrambles out of the pond and onto the grassy bank."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 80,
+      "printedPage": 71,
+      "pgImageStem": "jf25",
+      "sourceImage": "OEBPS/689942052243036218_jf25.jpg",
+      "sourceSHA256": "8c8718cda887aa52b5ee87622aa885ce6c1aa9eafac262e12081a995694de1ec",
+      "sourceBytes": 134989,
+      "webpPath": "jeremy-historic-candidates/potter-71.webp",
+      "width": 451,
+      "height": 505,
+      "bytes": 22844,
+      "webpSha256": "8bc145fca04e3d4b8079a87d2a4fc4b2aef9749e30389fc7e20e492a6eb33d1b",
+      "gitBlobSha": "7da123f6ececde7a8d9ffd273bf43afa2305352f",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p70-b01",
+        "sourceTextPage": 70
+      },
+      "modernAnchor": {
+        "chapterId": "dinner-with-friends",
+        "blockId": "home-safe"
+      },
+      "alt": "Jeremy hops home through the meadow with his torn coat."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 83,
+      "printedPage": 74,
+      "pgImageStem": "jf26",
+      "sourceImage": "OEBPS/689942052243036218_jf26.jpg",
+      "sourceSHA256": "7361b473c542b703d56374625536034b8a118d6fa929b7035a09e66f25f33962",
+      "sourceBytes": 140344,
+      "webpPath": "jeremy-historic-candidates/potter-74.webp",
+      "width": 449,
+      "height": 507,
+      "bytes": 27352,
+      "webpSha256": "9b52edf9191256d1940bb50934e6e7f465d6519e4a944b7fe38b554d4b59ebcc",
+      "gitBlobSha": "43462fdbe01f10c9da814a8e88680dd229eb734c",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p75-b01",
+        "sourceTextPage": 75
+      },
+      "modernAnchor": {
+        "chapterId": "dinner-with-friends",
+        "blockId": "friends-dinner"
+      },
+      "alt": "Jeremy greets Ptolemy Tortoise outside his cottage."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 86,
+      "printedPage": 77,
+      "pgImageStem": "jf27",
+      "sourceImage": "OEBPS/689942052243036218_jf27.jpg",
+      "sourceSHA256": "c09100087df380531235b59d67a1ce3c2004f4972978fa276708b65a0ecb545f",
+      "sourceBytes": 137576,
+      "webpPath": "jeremy-historic-candidates/potter-77.webp",
+      "width": 436,
+      "height": 502,
+      "bytes": 26420,
+      "webpSha256": "cd853f38794f512366c829218a5250e24fd8f9315a10e3a7d07e6fecf39baf2c",
+      "gitBlobSha": "4be8f566afe447b01f3ed668af039dadbd4f618c",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p76-b01",
+        "sourceTextPage": 76
+      },
+      "modernAnchor": {
+        "chapterId": "dinner-with-friends",
+        "blockId": "friends-dinner"
+      },
+      "alt": "Jeremy greets Sir Isaac Newton, the newt in his black and gold waistcoat."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 90,
+      "printedPage": 81,
+      "pgImageStem": "jf28",
+      "sourceImage": "OEBPS/689942052243036218_jf28.jpg",
+      "sourceSHA256": "e21788af8a7ee0f63dafffc53900d50050c8d4d7b05aaf7a5e84665184b8ab28",
+      "sourceBytes": 132656,
+      "webpPath": "jeremy-historic-candidates/potter-81.webp",
+      "width": 437,
+      "height": 506,
+      "bytes": 26592,
+      "webpSha256": "3ea3bd8fa97dd40736c5b2961e542a437b3d183083fdb1b008c78b0284873161",
+      "gitBlobSha": "0460997ddae20ee1d21f9e1b38177d0ee707170f",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p80-b01",
+        "sourceTextPage": 80
+      },
+      "modernAnchor": {
+        "chapterId": "dinner-with-friends",
+        "blockId": "friends-dinner"
+      },
+      "alt": "Ptolemy Tortoise arrives carrying salad in a string bag, with Jeremy and Sir Isaac Newton."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 93,
+      "printedPage": 84,
+      "pgImageStem": "jf29",
+      "sourceImage": "OEBPS/689942052243036218_jf29.jpg",
+      "sourceSHA256": "bac65026d1cce07a9c6c22281b6e8db671c731989559cb07646a67f4078df96f",
+      "sourceBytes": 137165,
+      "webpPath": "jeremy-historic-candidates/potter-84.webp",
+      "width": 454,
+      "height": 504,
+      "bytes": 26674,
+      "webpSha256": "26a8828ab3f14823c03c8decb88c56e0b4462eb629004c8f88199a8431ccbcc8",
+      "gitBlobSha": "4f8a362bfe11dbc255bca3e8a84dad42d7133212",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p85-b01",
+        "sourceTextPage": 85
+      },
+      "modernAnchor": {
+        "chapterId": "dinner-with-friends",
+        "blockId": "friends-dinner"
+      },
+      "alt": "Jeremy and both friends eat dinner at a little table."
+    }
+  ],
+  "generatedPlan": [
+    {
+      "id": "generated-01-pond-cottage",
+      "filename": "the-tale-of-mr-jeremy-fisher-01-pond-cottage.webp",
+      "modernAnchor": {
+        "chapterId": "a-rainy-day-plan",
+        "blockId": "pond-cottage"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p09-b01",
+        "sourceTextPage": 9
+      },
+      "prompt": "Natural green-brown frog with warm russet jacket, at snug damp cottage door, buttercups, water droplets, pond. Align character to original golden-green frog with cream belly, expressive eyes.",
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy Fisher looks out from his damp cottage at the rain falling on the buttercup-lined pond."
+    },
+    {
+      "id": "generated-02-going-fishing",
+      "filename": "the-tale-of-mr-jeremy-fisher-02-going-fishing.webp",
+      "modernAnchor": {
+        "chapterId": "a-rainy-day-plan",
+        "blockId": "going-fishing"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p21-b01",
+        "sourceTextPage": 21
+      },
+      "prompt": "Same natural golden-green frog wearing russet-brown waterproof raincoat and shiny goloshes, carrying his single grass-stalk fishing rod and wicker basket as he hops beside the pond toward the round green lily-leaf boat tied to reeds. One frog only; no extra limbs or second action/figure.",
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy, wearing a raincoat and shiny boots, hops towards his lily-leaf boat carrying his rod and basket."
+    },
+    {
+      "id": "generated-03-lily-boat",
+      "filename": "the-tale-of-mr-jeremy-fisher-03-lily-boat.webp",
+      "modernAnchor": {
+        "chapterId": "lunch-on-the-pond",
+        "blockId": "lily-boat"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p28-b02",
+        "sourceTextPage": 28
+      },
+      "prompt": "Frog seated cross-legged on broad floating green lily-leaf, reed pole in mud, fishing rod single thin grass stem, white line and red float. Rain and green reeds, no fish caught.",
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy sits cross-legged on the lily-leaf boat, watching the red float bob in the rain."
+    },
+    {
+      "id": "generated-04-beetle",
+      "filename": "the-tale-of-mr-jeremy-fisher-04-beetle.webp",
+      "modernAnchor": {
+        "chapterId": "lunch-on-the-pond",
+        "blockId": "beetle"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p39-b01",
+        "sourceTextPage": 39
+      },
+      "prompt": "Frog eating butterfly sandwich, surprised by water beetle gently pinching toe of one glossy boot; all other clothing/gear intact, no large rat close; focus on beetle incident.",
+      "status": "planned_only_no_generation",
+      "plannedAlt": "A water beetle gently tweaks Jeremy’s boot as he eats his lunch on the lily leaf."
+    },
+    {
+      "id": "generated-05-stickleback",
+      "filename": "the-tale-of-mr-jeremy-fisher-05-stickleback.webp",
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "stickleback"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p46-b01",
+        "sourceTextPage": 46
+      },
+      "prompt": "Frog pulls spiny little Jack Sharp from water, shocked and sore fingers; stickleback small and natural not big trout, no gory injuries, rod and basket still present.",
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy is surprised by a prickly stickleback flapping on his boat."
+    },
+    {
+      "id": "generated-06-trout-escape",
+      "filename": "the-tale-of-mr-jeremy-fisher-06-trout-escape.webp",
+      "modernAnchor": {
+        "chapterId": "a-very-big-splash",
+        "blockId": "trout-escape"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p64-b01",
+        "sourceTextPage": 64
+      },
+      "prompt": "Huge trout breaches pond mid-splash, frog just escaped and swimming toward shore; dignified action, ripped waterproof coat, both goloshes missing, no rod or basket, no swallowing/gore; keep jeopardy and rescue faithful.",
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy swims to the bank after escaping the enormous trout, his raincoat torn and boots lost."
+    },
+    {
+      "id": "generated-07-home-safe",
+      "filename": "the-tale-of-mr-jeremy-fisher-07-home-safe.webp",
+      "modernAnchor": {
+        "chapterId": "dinner-with-friends",
+        "blockId": "home-safe"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p69-b01",
+        "sourceTextPage": 69
+      },
+      "prompt": "Unbooted Jeremy with tattered raincoat reaches meadow cottage door, looking relieved. One frog only, rod and basket gone, raincoat visibly torn, no boots. Warm buttercups and meadow; no dinner guests yet.",
+      "status": "planned_only_no_generation",
+      "plannedAlt": "A relieved, wet and unbooted Jeremy hops towards his cottage through the meadow."
+    },
+    {
+      "id": "generated-08-friends-dinner",
+      "filename": "the-tale-of-mr-jeremy-fisher-08-friends-dinner.webp",
+      "modernAnchor": {
+        "chapterId": "dinner-with-friends",
+        "blockId": "friends-dinner"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p85-b01",
+        "sourceTextPage": 85
+      },
+      "prompt": "Jeremy in dry russet jacket hosts elderly yellow-brown shelled Ptolemy tortoise with salad basket, slender newt Sir Isaac Newton in black and gold waistcoat, three distinct characters at cosy dinner table; plate with symbolic cooked grasshopper and sauce rather than detail.",
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy Fisher, Ptolemy Tortoise and Sir Isaac Newton sit at the dinner table together."
+    }
+  ],
+  "referenceNote": "Same frog identity throughout, shiny boots present before trout escape; missing thereafter. No swallowing or graphic injury in modern art."
+}

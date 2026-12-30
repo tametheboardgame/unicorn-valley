@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B04",
-  "status": "all_ten_hidden_titles_exact_art_reviewed_pending_reader",
+  "status": "qualified_candidate_pending_protected_ci",
   "reviewBatchSize": 10,
   "releasePolicy": "approved_programme_autonomous_visual_editorial_source_reader_and_protected_CI_gates",
   "baseline": {
-    "releasedHead": "9789770961f94974be35ddb0edbd51c13457a8a3",
+    "releasedHead": "97cd9627dcde31aeb2a3d33d2930658963e15c39",
     "publicationCount": 47,
     "editions": 85,
     "pages": 1764,
@@ -40,7 +40,7 @@
       },
       "editorialNote": "1903",
       "kind": "short-form/poetry",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     },
     {
       "order": 2,
@@ -57,7 +57,7 @@
       },
       "editorialNote": "1906",
       "kind": "short-form/poetry",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     },
     {
       "order": 3,
@@ -74,7 +74,7 @@
       },
       "editorialNote": "Hansel and Grethel",
       "kind": "short-form/poetry",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     },
     {
       "order": 4,
@@ -91,7 +91,7 @@
       },
       "editorialNote": "Snow-white (not Snow-White and Rose-Red)",
       "kind": "short-form/poetry",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     },
     {
       "order": 5,
@@ -108,7 +108,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     },
     {
       "order": 6,
@@ -125,7 +125,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     },
     {
       "order": 7,
@@ -142,7 +142,7 @@
       },
       "editorialNote": "The Tinder-box",
       "kind": "short-form/poetry",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     },
     {
       "order": 8,
@@ -159,7 +159,7 @@
       },
       "editorialNote": "The Three Billy-goats Gruff",
       "kind": "short-form/poetry",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     },
     {
       "order": 9,
@@ -176,7 +176,7 @@
       },
       "editorialNote": "The Little Old Woman and Her Pig",
       "kind": "short-form/poetry",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     },
     {
       "order": 10,
@@ -192,11 +192,11 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "long-form/collection",
-      "stage": "hidden_title_complete_pending_grouped_reader"
+      "stage": "qualified_candidate_pending_protected_ci"
     }
   ],
   "productionCheckpoint": {
-    "utc": "2026-12-30T21:03:00Z",
+    "utc": "2026-12-30T21:25:00Z",
     "manuscriptsReviewed": 10,
     "qualifiedHistoricAssets": 76,
     "plannedOriginals": 109,
@@ -213,10 +213,7 @@
         "tailorOriginals": 10,
         "rootTailorSourceVisualPass": 10,
         "rootTailorFinalWifVisualAndExactRemotePass": 10,
-        "tailorWifRuns": [
-          52832918372,
-          52836197748
-        ]
+        "tailorWifRuns": [52832918372, 52836197748]
       },
       {
         "branch": "agent/story-house-b04-grimm",
@@ -229,11 +226,7 @@
         "rootSourceVisualPass": 19,
         "rootRevisionRequested": null,
         "rootFinalWifVisualAndExactRemotePass": 19,
-        "wifRuns": [
-          52832044837,
-          52834670877,
-          52838269166
-        ]
+        "wifRuns": [52832044837, 52834670877, 52838269166]
       },
       {
         "branch": "agent/story-house-b04-andersen",
@@ -298,10 +291,7 @@
         "rootSourceVisualPass": 10,
         "rootRevisionRequested": null,
         "rootFinalWifVisualAndExactRemotePass": 10,
-        "wifRuns": [
-          52832355332,
-          52833175778
-        ]
+        "wifRuns": [52832355332, 52833175778]
       },
       {
         "branch": "agent/story-house-b04-jeremy-final",
@@ -312,10 +302,7 @@
         "status": "hidden complete across two scoped heads; root merge path-by-path",
         "head": "c16b156f1d9f33b73f394780e20c858a2a7d1634",
         "source01to05Head": "4f2e006892c3f042f9025b39a7a6124d97a2c213",
-        "wifRuns": [
-          52832918372,
-          52832860781
-        ],
+        "wifRuns": [52832918372, 52832860781],
         "rootSourceVisualPass": 8,
         "rootFinalWifVisualAndExactRemotePass": 8
       }
@@ -331,7 +318,23 @@
       "Six hidden titles complete. Goose revised procession passed actual root source and final remote output; Jeremy eight outputs from two scoped heads root exact verified. 52 root-verified modern outputs total. Anne 01–08/17 and Tailor01–05 actual source visual pass; final output pending. Do not integrate until reader full main qualifies.",
       "Seven hidden titles complete; 62 original exact WIF output root checks. Tailor all 10 and final modern manuscript independently verified. Anne 28 selected exact and source visual reviewed, combined WIF run active. Snow 09 glass cover continuity correction requested; 10 final transfer. Reader main final CI had aggregate bookmark test budget timeout (all actual actions/assertions eventually passed trace), targeted retry shard5 in progress; no B04 remote grouped integration before main green.",
       "All ten title drafts complete with actual root review of 109 new selected PNGs and 109 WIF-matching WebPs; 76 historic source/output preflight passed. Scoped exact remote tree list 812 paths includes 185 WebPs and 109 manifests; excluded legacy Snow-White and Rose-Red manifests, used separate Jeremy selected paths, six Norse prefix manifests, excluded inherited Goose from Grimm.",
-      "Disposable local fixture only reconstructed all 10 public title paths from exact Git blobs. Publication validator surfaced three >80-character blurbs and Norse incorrect picture-book mode with multiple stable blocks; root shortened blurbs and switched Norse modern to paged-prose preserving all chapter/anchor text. Actual local catalogue now 57, all 47 old entries byte-equivalent. No remote product change before reader release qualification."
-    ]
+      "Disposable local fixture only reconstructed all 10 public title paths from exact Git blobs. Publication validator surfaced three >80-character blurbs and Norse incorrect picture-book mode with multiple stable blocks; root shortened blurbs and switched Norse modern to paged-prose preserving all chapter/anchor text. Actual local catalogue now 57, all 47 old entries byte-equivalent. No remote product change before reader release qualification.",
+      "Reader #466 exact main 97cd9627 fully qualified on CI 52830348486 attempt 2; local both-entrance sweep complete, 535 visits / 353 decoded placements each, no browser errors or Adventure change. All 20 cover choices physically viewed; refined Hansel cover scene 07 and both routes passed, old Tom Kitten full 26 visits /68 placements and dark portrait-to-landscape bookmark return verified. No story text/placement changes from the exact qualified local fixture."
+    ],
+    "completedOriginals": 109,
+    "rootReview": {
+      "modernManuscripts": 10,
+      "originalSources": 109,
+      "exactFinalWebPs": 109,
+      "historicSourcesAndWebPs": 76,
+      "readerPageVisits": 1070,
+      "decodedImagePlacements": 706,
+      "separateOlderBookPages": 26,
+      "priorCatalogueIdentical": 47,
+      "candidateCatalogueTitles": 57,
+      "candidateEditions": 105,
+      "candidatePages": 2152,
+      "status": "local_pass_pending_exact_remote_protected_ci"
+    }
   }
 }

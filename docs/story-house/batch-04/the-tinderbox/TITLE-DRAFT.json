@@ -1,0 +1,141 @@
+{
+  "id": "the-tinderbox",
+  "title": "The Tinderbox",
+  "status": "qualified_hidden_title_draft_pending_batch_integration",
+  "modern": {
+    "chapters": [
+      { "id": "the-hollow-tree", "title": "The Hollow Tree", "path": "chapters/01.md" },
+      { "id": "one-two-three", "title": "One, Two, Three", "path": "chapters/02.md" },
+      { "id": "the-copper-palace", "title": "The Copper Palace", "path": "chapters/03.md" },
+      { "id": "the-shoemakers-boy", "title": "The Shoemaker’s Boy", "path": "chapters/04.md" },
+      { "id": "a-fairer-kingdom", "title": "A Fairer Kingdom", "path": "chapters/05.md" }
+    ],
+    "wordCount": 756
+  },
+  "classic": {
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Tinderbox",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "Continued (2)",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "Continued (3)",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "Continued (4)",
+        "path": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "Continued (5)",
+        "path": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "Continued (6)",
+        "path": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "Continued (7)",
+        "path": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "Continued (8)",
+        "path": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "Continued (9)",
+        "path": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "Continued (10)",
+        "path": "editions/full-classic/pages/page-10.md"
+      }
+    ],
+    "wordCount": 2890,
+    "sourceParagraphMap": {
+      "original-p001": "page-01",
+      "original-p002": "page-01",
+      "original-p003": "page-01",
+      "original-p004": "page-01",
+      "original-p005": "page-01",
+      "original-p006": "page-02",
+      "translator-note-01": "page-02",
+      "original-p007": "page-02",
+      "original-p008": "page-02",
+      "original-p009": "page-03",
+      "original-p010": "page-03",
+      "original-p011": "page-03",
+      "original-p012": "page-03",
+      "original-p013": "page-03",
+      "original-p014": "page-03",
+      "original-p015": "page-03",
+      "original-p016": "page-03",
+      "original-p017": "page-04",
+      "original-p018": "page-04",
+      "original-p019": "page-04",
+      "original-p020": "page-04",
+      "original-p021": "page-04",
+      "original-p022": "page-04",
+      "original-p023": "page-04",
+      "original-p024": "page-04",
+      "original-p025": "page-04",
+      "original-p026": "page-04",
+      "original-p027": "page-04",
+      "original-p028": "page-05",
+      "original-p029": "page-05",
+      "original-p030": "page-05",
+      "original-p031": "page-05",
+      "original-p032": "page-05",
+      "original-p033": "page-06",
+      "original-p034": "page-06",
+      "original-p035": "page-06",
+      "original-p036": "page-06",
+      "original-p037": "page-06",
+      "original-p038": "page-06",
+      "original-p039": "page-07",
+      "original-p040": "page-07",
+      "original-p041": "page-07",
+      "original-p042": "page-07",
+      "original-p043": "page-07",
+      "original-p044": "page-08",
+      "original-p045": "page-08",
+      "original-p046": "page-08",
+      "original-p047": "page-08",
+      "original-p048": "page-08",
+      "original-p049": "page-08",
+      "original-p050": "page-08",
+      "original-p051": "page-09",
+      "original-p052": "page-09",
+      "original-p053": "page-09",
+      "original-p054": "page-09",
+      "original-p055": "page-09",
+      "original-p056": "page-10",
+      "original-p057": "page-10",
+      "original-p058": "page-10"
+    }
+  },
+  "art": {
+    "planned": 10,
+    "historic": 5,
+    "selectedNew": 10,
+    "coverSceneId": "02-three-chests",
+    "historicCoverLeaf": 133,
+    "remaining": 0
+  },
+  "editorialSafeguards": "Modern omits violent killing, coerced intimacy and tobacco, adds reciprocal choice, return of tinderbox and accountability for broken bargain. Three magical dogs, copper/silver/gold chambers, copper palace, chalk crosses, grain trail, boy and final royal carriage all preserved. Full Classic retains violence, nonconsensual kissing, tobacco and abrupt traditional ending; recommend adult co-reading.",
+  "notes": "Actual source art, exact approved Drive staging and WIF outputs verified. Modern and Classic text/art independently selectable. Root integrates and qualifies reader before release."
+}
