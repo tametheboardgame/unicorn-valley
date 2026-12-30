@@ -79,16 +79,16 @@
       "title": "The House You Could Eat",
       "alt": "Both children facing bread cottage surrounded by trees and white songbird, clear sugary windows and cakes on roof, center-safe foreground.",
       "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: both children facing bread cottage surrounded by trees and white songbird, clear sugary windows and cakes on roof, center-safe foreground. p047.",
-      "sourceName": "sh2-b04-hansel-and-gretel-04-edible-house-v01.png",
+      "sourceName": "sh2-b04-hansel-and-gretel-04-edible-house-v02.png",
       "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-04-edible-house.webp",
       "classicPlacement": {
         "chapterId": "page-07",
         "blockId": "p047"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "revised_daylight_source_verified",
       "coverCandidate": true,
-      "selectedSourceSHA256": "8b99503e49d885dbbd96cd17994b883592a497c473d6290b7abc18ef4891b8a2",
-      "driveFileId": "1ePzf6mtLm8IKCOX59ypsVx-wbLUZ45mh"
+      "selectedSourceSHA256": "85227c1e139c190676bc891e841b960aae77b4b65fa0bcdb53e61bb2f3d2b052",
+      "driveFileId": "1xknsgnHcycHGtwlM1uRnAZ45zSCi4Kii"
     },
     {
       "scene": "05-strangers-welcome",
@@ -181,6 +181,6 @@
       "driveFileId": "16csE-DnQK1jRQBCAbVG0HpBNYRuyPPdy"
     }
   ],
-  "notes": "All actual selected sources visually inspected, 3 rejected variants not staged; independent root review and exact WIF output verification pending.",
+  "notes": "Three rejected scene variants repaired before staging; independent root visual check requested daylight correction to scene04, v02 replaces v01. All exact sources staged; WIF and revised root review pending.",
   "actualModernImages": 9
 }

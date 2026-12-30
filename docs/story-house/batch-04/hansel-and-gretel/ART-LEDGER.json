@@ -53,7 +53,8 @@
         "sha256_checksum": "ffaaa4b58b2db4cf156f750a2742604dba35da92a552c1ca69d40663dc6d3fed"
       },
       "visualReview": "PASS actual source generated PNG",
-      "reviewEvidence": "Ordinary woodcutter stone/slate home, exact siblings; original candy house contamination rejected."
+      "reviewEvidence": "Ordinary woodcutter stone/slate home, exact siblings; original candy house contamination rejected.",
+      "independentVisualReview": "PASS root actual source check"
     },
     {
       "title": "hansel-and-gretel",
@@ -105,7 +106,8 @@
         "sha256_checksum": "770bc7db1c9cc81b95bb0d257a9e1b28f8c9df85d24dff61a6665820eb0789e3"
       },
       "visualReview": "PASS actual source generated PNG",
-      "reviewEvidence": "Only siblings following white stones at night, no adult or candy-house; prior contaminated scene rejected."
+      "reviewEvidence": "Only siblings following white stones at night, no adult or candy-house; prior contaminated scene rejected.",
+      "independentVisualReview": "PASS root actual source check"
     },
     {
       "title": "hansel-and-gretel",
@@ -157,22 +159,23 @@
         "sha256_checksum": "b80aea94e6329ce64c5fe1324d2336c924b8ca9087aeac55983458df4f7d5c3f"
       },
       "visualReview": "PASS actual source generated PNG",
-      "reviewEvidence": "Sharing bread, sparrows eating crumbs, no flint, consistent costumes."
+      "reviewEvidence": "Sharing bread, sparrows eating crumbs, no flint, consistent costumes.",
+      "independentVisualReview": "PASS root actual source check"
     },
     {
       "title": "hansel-and-gretel",
       "scene": "04-edible-house",
-      "sourceName": "sh2-b04-hansel-and-gretel-04-edible-house-v01.png",
-      "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-04-edible-house-v01.png",
-      "sourceOriginalPath": "/tmp/b04-grimm/04-edible-house.png",
+      "sourceName": "sh2-b04-hansel-and-gretel-04-edible-house-v02.png",
+      "localSourcePath": "/tmp/b04-grimm/selected/sh2-b04-hansel-and-gretel-04-edible-house-v02.png",
+      "sourceOriginalPath": "/tmp/b04-grimm/hansel-04-day.png",
       "dimensions": [
         1536,
         1024
       ],
-      "sha256": "8b99503e49d885dbbd96cd17994b883592a497c473d6290b7abc18ef4891b8a2",
-      "md5": "9f7a75206550c1d4fa86f24feb486a84",
-      "sizeBytes": 3909530,
-      "gitBlobSha": "755fee218fdbd23c07372e9b1467b7c9049c8e4d",
+      "sha256": "85227c1e139c190676bc891e841b960aae77b4b65fa0bcdb53e61bb2f3d2b052",
+      "md5": "46afe7c11c303e4115fbfdf3d14f3858",
+      "sizeBytes": 3811234,
+      "gitBlobSha": "bc8c0e8d29e7bc089ac27f5176c04a0c93f2e595",
       "expectedOutput": {
         "path": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-04-edible-house.webp",
         "localPath": "/tmp/b04-grimm/expected/public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-04-edible-house.webp",
@@ -180,18 +183,18 @@
           1536,
           1024
         ],
-        "meanColourDifference": 3.514075597127279,
-        "sha256": "06a62e683cc2064bf42a85512852778b2ceb689c30f71928c17737ed606a8203",
-        "md5": "56c100567e1b55be2a239193c08f5042",
-        "sizeBytes": 642610,
-        "gitBlobSha": "697e0e57ba4631e5ab5c474b6fb63b913e4eeda3"
+        "meanColourDifference": 3.7218492296006946,
+        "sha256": "5f34e60f88cbeb90b1f1f62693639ac6606faf1b57a42131270ff6503e9db2fc",
+        "md5": "e59604e8a92f2646508903e98c4a52c7",
+        "sizeBytes": 622288,
+        "gitBlobSha": "b93ee7c107f380658567ad69e540efbe9a5d6295"
       },
-      "driveFileId": "1ePzf6mtLm8IKCOX59ypsVx-wbLUZ45mh",
+      "driveFileId": "1xknsgnHcycHGtwlM1uRnAZ45zSCi4Kii",
       "verifiedDrive": {
-        "id": "1ePzf6mtLm8IKCOX59ypsVx-wbLUZ45mh",
-        "title": "sh2-b04-hansel-and-gretel-04-edible-house-v01.png",
+        "id": "1xknsgnHcycHGtwlM1uRnAZ45zSCi4Kii",
+        "title": "sh2-b04-hansel-and-gretel-04-edible-house-v02.png",
         "mime_type": "image/png",
-        "size": "3909530",
+        "size": "3811234",
         "url": null,
         "file_or_folder": "file",
         "created_time": null,
@@ -205,11 +208,11 @@
         "shared": null,
         "permissions": null,
         "source_visibility_status": "access_not_verified",
-        "md5_checksum": "9f7a75206550c1d4fa86f24feb486a84",
-        "sha256_checksum": "8b99503e49d885dbbd96cd17994b883592a497c473d6290b7abc18ef4891b8a2"
+        "md5_checksum": "46afe7c11c303e4115fbfdf3d14f3858",
+        "sha256_checksum": "85227c1e139c190676bc891e841b960aae77b4b65fa0bcdb53e61bb2f3d2b052"
       },
-      "visualReview": "PASS actual source generated PNG",
-      "reviewEvidence": "Both recognisable children and sugar-window bread cottage, cakes, bird; center-safe shelf image."
+      "reviewEvidence": "Exact anchor composition relit to late morning; both children and white bird match; no moon. Root independent revised image review pending.",
+      "visualReview": "PASS actual source generated PNG"
     },
     {
       "title": "hansel-and-gretel",
@@ -261,7 +264,8 @@
         "sha256_checksum": "bd7aeeb01a1aa41563f18cbcc52c4c27a5d8e51deb49ce6a19f1623539a3b29c"
       },
       "visualReview": "PASS actual source generated PNG",
-      "reviewEvidence": "Exact two children and elderly plum hood woman, welcoming pancakes/milk fruit/nuts."
+      "reviewEvidence": "Exact two children and elderly plum hood woman, welcoming pancakes/milk fruit/nuts.",
+      "independentVisualReview": "PASS root actual source check"
     },
     {
       "title": "hansel-and-gretel",
@@ -313,7 +317,8 @@
         "sha256_checksum": "f97e8e182909f91dc1ee4489aedbdd9818a37bd92d224cc4fde31c9ff2e48718"
       },
       "visualReview": "PASS actual source generated PNG",
-      "reviewEvidence": "Corrected duplicate tiny bone; only one in Hansel's hand, woman shades eyes, Gretel worried."
+      "reviewEvidence": "Corrected duplicate tiny bone; only one in Hansel's hand, woman shades eyes, Gretel worried.",
+      "independentVisualReview": "PASS root actual source check"
     },
     {
       "title": "hansel-and-gretel",
@@ -365,7 +370,8 @@
         "sha256_checksum": "72829a66a0aa2eb17a11f0c55dc8c2a6252817951427c1c15691e5bbabef985a"
       },
       "visualReview": "PASS actual source generated PNG",
-      "reviewEvidence": "Same stable door open and siblings hug, no violent event, same costumes."
+      "reviewEvidence": "Same stable door open and siblings hug, no violent event, same costumes.",
+      "independentVisualReview": "PASS root actual source check"
     },
     {
       "title": "hansel-and-gretel",
@@ -417,7 +423,8 @@
         "sha256_checksum": "782c5bf73935d317f47438edc342019e6faf021b7ddf94744e8236931132403e"
       },
       "visualReview": "PASS actual source generated PNG",
-      "reviewEvidence": "Only Gretel on large white duck, Hansel waiting shore, no extra bird or person."
+      "reviewEvidence": "Only Gretel on large white duck, Hansel waiting shore, no extra bird or person.",
+      "independentVisualReview": "PASS root actual source check"
     },
     {
       "title": "hansel-and-gretel",
@@ -469,7 +476,17 @@
         "sha256_checksum": "cae1b4539b936bca6de204af05ba089b06ddfdb9e13c6fe997f7830a308ca30b"
       },
       "visualReview": "PASS actual source generated PNG",
-      "reviewEvidence": "Father and two children reunited outside ordinary stone/slate cottage, jewel chest present."
+      "reviewEvidence": "Father and two children reunited outside ordinary stone/slate cottage, jewel chest present.",
+      "independentVisualReview": "PASS root actual source check"
+    }
+  ],
+  "rejectedRevisions": [
+    {
+      "scene": "04-edible-house",
+      "sourceName": "sh2-b04-hansel-and-gretel-04-edible-house-v01.png",
+      "sha256": "8b99503e49d885dbbd96cd17994b883592a497c473d6290b7abc18ef4891b8a2",
+      "driveFileId": "1ePzf6mtLm8IKCOX59ypsVx-wbLUZ45mh",
+      "reason": "Root visual check found first cover's moon contradicted noon discovery; v02 daylight replaces this exact selected source."
     }
   ]
 }
