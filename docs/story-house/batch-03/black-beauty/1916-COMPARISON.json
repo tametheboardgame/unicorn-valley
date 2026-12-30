@@ -1,0 +1,582 @@
+{
+  "edition": "PG271 corrected transcription of 1911 American print, independently compared with illustrated 1916 Boots edition OCR. Differences include scan OCR artifacts, line-break/hyphenation, British vs American spelling and editorial variant.",
+  "sourceSha256": {
+    "pg271.txt": "493a70f2cd5580db12ba0bfee8d8fe74daa578f927c3db81afe285b31391d5a5",
+    "aldIN1916.pdf": "1aabebf484a096d3c15eb63ff51de2dac1514baa0bcd25f462ec99d2edcd26f7",
+    "aldIN1916.txt": "e093058cb8f1eb0fcd093ffd5856d5fbf37727718fe4a2fd9649715523156606"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "My Early Home",
+      "pgWords": 786,
+      "scanOcrWords": 786,
+      "ratio": 0.96183,
+      "scanLeaves": [29, 36],
+      "longDifferences": [],
+      "differenceCount": 34
+    },
+    {
+      "chapter": 2,
+      "title": "The Hunt",
+      "pgWords": 1030,
+      "scanOcrWords": 1039,
+      "ratio": 0.94055,
+      "scanLeaves": [37, 45],
+      "longDifferences": [],
+      "differenceCount": 59
+    },
+    {
+      "chapter": 3,
+      "title": "My Breaking In",
+      "pgWords": 1461,
+      "scanOcrWords": 1480,
+      "ratio": 0.93166,
+      "scanLeaves": [46, 55],
+      "longDifferences": [
+        {
+          "op": "replace",
+          "pg": "then",
+          "scan": "he made the girths fast under my body",
+          "pgContext": "to me all the time then i had a few oats"
+        }
+      ],
+      "differenceCount": 82
+    },
+    {
+      "chapter": 4,
+      "title": "Birtwick Park",
+      "pgWords": 993,
+      "scanOcrWords": 990,
+      "ratio": 0.93293,
+      "scanLeaves": [56, 59],
+      "longDifferences": [
+        {
+          "op": "replace",
+          "pg": "iron rails that were at the top he",
+          "scan": "man",
+          "pgContext": "that went on through the iron rails that were at the top he gave me some very nice"
+        }
+      ],
+      "differenceCount": 50
+    },
+    {
+      "chapter": 5,
+      "title": "A Fair Start",
+      "pgWords": 1260,
+      "scanOcrWords": 1279,
+      "ratio": 0.96022,
+      "scanLeaves": [60, 65],
+      "longDifferences": [
+        {
+          "op": "replace",
+          "pg": "his",
+          "scan": "so and that is how i got my",
+          "pgContext": "you like it shall be his name and so it was"
+        }
+      ],
+      "differenceCount": 41
+    },
+    {
+      "chapter": 6,
+      "title": "Liberty",
+      "pgWords": 562,
+      "scanOcrWords": 565,
+      "ratio": 0.94232,
+      "scanLeaves": [66, 68],
+      "longDifferences": [
+        {
+          "op": "delete",
+          "pg": "it was a very good time for talking",
+          "scan": "",
+          "pgContext": "nibble the sweet grass then it was a very good time for talking as we stood together under"
+        }
+      ],
+      "differenceCount": 33
+    },
+    {
+      "chapter": 7,
+      "title": "Ginger",
+      "pgWords": 1594,
+      "scanOcrWords": 1580,
+      "ratio": 0.93825,
+      "scanLeaves": [69, 79],
+      "longDifferences": [],
+      "differenceCount": 90
+    },
+    {
+      "chapter": 8,
+      "title": "Ginger's Story Continued",
+      "pgWords": 1315,
+      "scanOcrWords": 1327,
+      "ratio": 0.95231,
+      "scanLeaves": [80, 85],
+      "longDifferences": [],
+      "differenceCount": 57
+    },
+    {
+      "chapter": 9,
+      "title": "Merrylegs",
+      "pgWords": 1002,
+      "scanOcrWords": 988,
+      "ratio": 0.95879,
+      "scanLeaves": [86, 90],
+      "longDifferences": [],
+      "differenceCount": 37
+    },
+    {
+      "chapter": 10,
+      "title": "A Talk in the Orchard",
+      "pgWords": 1960,
+      "scanOcrWords": 1969,
+      "ratio": 0.96208,
+      "scanLeaves": [91, 99],
+      "longDifferences": [],
+      "differenceCount": 76
+    },
+    {
+      "chapter": 11,
+      "title": "Plain Speaking",
+      "pgWords": 1071,
+      "scanOcrWords": 1085,
+      "ratio": 0.96382,
+      "scanLeaves": [100, 104],
+      "longDifferences": [],
+      "differenceCount": 39
+    },
+    {
+      "chapter": 12,
+      "title": "A Stormy Day",
+      "pgWords": 1165,
+      "scanOcrWords": 1179,
+      "ratio": 0.96672,
+      "scanLeaves": [105, 113],
+      "longDifferences": [],
+      "differenceCount": 42
+    },
+    {
+      "chapter": 13,
+      "title": "The Devil's Trade Mark",
+      "pgWords": 1014,
+      "scanOcrWords": 1027,
+      "ratio": 0.96717,
+      "scanLeaves": [114, 122],
+      "longDifferences": [],
+      "differenceCount": 37
+    },
+    {
+      "chapter": 14,
+      "title": "James Howard",
+      "pgWords": 970,
+      "scanOcrWords": 978,
+      "ratio": 0.95893,
+      "scanLeaves": [123, 127],
+      "longDifferences": [],
+      "differenceCount": 41
+    },
+    {
+      "chapter": 15,
+      "title": "The Old Hostler",
+      "pgWords": 1014,
+      "scanOcrWords": 1023,
+      "ratio": 0.95336,
+      "scanLeaves": [128, 132],
+      "longDifferences": [],
+      "differenceCount": 48
+    },
+    {
+      "chapter": 16,
+      "title": "The Fire",
+      "pgWords": 1345,
+      "scanOcrWords": 1365,
+      "ratio": 0.95867,
+      "scanLeaves": [133, 142],
+      "longDifferences": [],
+      "differenceCount": 59
+    },
+    {
+      "chapter": 17,
+      "title": "John Manly's Talk",
+      "pgWords": 1300,
+      "scanOcrWords": 1314,
+      "ratio": 0.95945,
+      "scanLeaves": [143, 148],
+      "longDifferences": [],
+      "differenceCount": 51
+    },
+    {
+      "chapter": 18,
+      "title": "Going for the Doctor",
+      "pgWords": 1324,
+      "scanOcrWords": 1342,
+      "ratio": 0.96324,
+      "scanLeaves": [149, 154],
+      "longDifferences": [],
+      "differenceCount": 54
+    },
+    {
+      "chapter": 19,
+      "title": "Only Ignorance",
+      "pgWords": 770,
+      "scanOcrWords": 777,
+      "ratio": 0.98125,
+      "scanLeaves": [155, 162],
+      "longDifferences": [],
+      "differenceCount": 15
+    },
+    {
+      "chapter": 20,
+      "title": "Joe Green",
+      "pgWords": 931,
+      "scanOcrWords": 933,
+      "ratio": 0.96674,
+      "scanLeaves": [163, 167],
+      "longDifferences": [],
+      "differenceCount": 26
+    },
+    {
+      "chapter": 21,
+      "title": "The Parting",
+      "pgWords": 926,
+      "scanOcrWords": 922,
+      "ratio": 0.95563,
+      "scanLeaves": [168, 171],
+      "longDifferences": [],
+      "differenceCount": 35
+    },
+    {
+      "chapter": 22,
+      "title": "Earlshall",
+      "pgWords": 1366,
+      "scanOcrWords": 1377,
+      "ratio": 0.96318,
+      "scanLeaves": [172, 177],
+      "longDifferences": [],
+      "differenceCount": 53
+    },
+    {
+      "chapter": 23,
+      "title": "A Strike for Liberty",
+      "pgWords": 1116,
+      "scanOcrWords": 1113,
+      "ratio": 0.96366,
+      "scanLeaves": [178, 186],
+      "longDifferences": [],
+      "differenceCount": 41
+    },
+    {
+      "chapter": 24,
+      "title": "The Lady Anne, or a Runaway Horse",
+      "pgWords": 2055,
+      "scanOcrWords": 2067,
+      "ratio": 0.97137,
+      "scanLeaves": [187, 203],
+      "longDifferences": [],
+      "differenceCount": 57
+    },
+    {
+      "chapter": 25,
+      "title": "Reuben Smith",
+      "pgWords": 1226,
+      "scanOcrWords": 1228,
+      "ratio": 0.9617,
+      "scanLeaves": [204, 209],
+      "longDifferences": [],
+      "differenceCount": 46
+    },
+    {
+      "chapter": 26,
+      "title": "How it Ended",
+      "pgWords": 943,
+      "scanOcrWords": 950,
+      "ratio": 0.96778,
+      "scanLeaves": [210, 213],
+      "longDifferences": [],
+      "differenceCount": 39
+    },
+    {
+      "chapter": 27,
+      "title": "Ruined and Going Downhill",
+      "pgWords": 931,
+      "scanOcrWords": 934,
+      "ratio": 0.98123,
+      "scanLeaves": [214, 221],
+      "longDifferences": [],
+      "differenceCount": 21
+    },
+    {
+      "chapter": 28,
+      "title": "A Job Horse and His Drivers",
+      "pgWords": 1229,
+      "scanOcrWords": 1242,
+      "ratio": 0.9656,
+      "scanLeaves": [222, 231],
+      "longDifferences": [],
+      "differenceCount": 40
+    },
+    {
+      "chapter": 29,
+      "title": "Cockneys",
+      "pgWords": 2211,
+      "scanOcrWords": 2224,
+      "ratio": 0.97768,
+      "scanLeaves": [232, 240],
+      "longDifferences": [],
+      "differenceCount": 57
+    },
+    {
+      "chapter": 30,
+      "title": "A Thief",
+      "pgWords": 847,
+      "scanOcrWords": 844,
+      "ratio": 0.96274,
+      "scanLeaves": [241, 244],
+      "longDifferences": [],
+      "differenceCount": 28
+    },
+    {
+      "chapter": 31,
+      "title": "A Humbug",
+      "pgWords": 963,
+      "scanOcrWords": 974,
+      "ratio": 0.95199,
+      "scanLeaves": [245, 249],
+      "longDifferences": [],
+      "differenceCount": 36
+    },
+    {
+      "chapter": 32,
+      "title": "A Horse Fair",
+      "pgWords": 1183,
+      "scanOcrWords": 1182,
+      "ratio": 0.94968,
+      "scanLeaves": [250, 259],
+      "longDifferences": [],
+      "differenceCount": 60
+    },
+    {
+      "chapter": 33,
+      "title": "A London Cab Horse",
+      "pgWords": 1364,
+      "scanOcrWords": 1384,
+      "ratio": 0.94978,
+      "scanLeaves": [260, 265],
+      "longDifferences": [],
+      "differenceCount": 61
+    },
+    {
+      "chapter": 34,
+      "title": "An Old War Horse",
+      "pgWords": 1684,
+      "scanOcrWords": 1731,
+      "ratio": 0.94758,
+      "scanLeaves": [266, 277],
+      "longDifferences": [
+        {
+          "op": "insert",
+          "pg": "",
+          "scan": "all clouded in white smoke while the red fire flashed through it",
+          "pgContext": "as we neared the cannon my master my dear master"
+        },
+        {
+          "op": "insert",
+          "pg": "",
+          "scan": "their groans were piteous to hear and the beseeching look in their eyes as those who escaped passed by and left them to their fate i shall never forget",
+          "pgContext": "had been shattered by shot after the battle the wounded"
+        }
+      ],
+      "differenceCount": 78
+    },
+    {
+      "chapter": 35,
+      "title": "Jerry Barker",
+      "pgWords": 1905,
+      "scanOcrWords": 1901,
+      "ratio": 0.96479,
+      "scanLeaves": [278, 286],
+      "longDifferences": [
+        {
+          "op": "delete",
+          "pg": "but i must go back to my story",
+          "scan": "",
+          "pgContext": "was no need for whipping but i must go back to my story the streets were very full"
+        }
+      ],
+      "differenceCount": 55
+    },
+    {
+      "chapter": 36,
+      "title": "The Sunday Cab",
+      "pgWords": 1629,
+      "scanOcrWords": 1635,
+      "ratio": 0.95895,
+      "scanLeaves": [287, 293],
+      "longDifferences": [
+        {
+          "op": "delete",
+          "pg": "a few years since the annual charge for a cab license was very much reduced and the difference between the six and seven days cabs was abolished",
+          "scan": "",
+          "pgContext": "it would not be legal a few years since the annual charge for a cab license was very much reduced and the difference between the six and seven days cabs was abolished oh said the other i"
+        },
+        {
+          "op": "insert",
+          "pg": "",
+          "scan": "some years since the annual charge for a cab licence was very much reduced and the difference between the six and",
+          "pgContext": "sir but i had a seven days license once and"
+        }
+      ],
+      "differenceCount": 46
+    },
+    {
+      "chapter": 37,
+      "title": "The Golden Rule",
+      "pgWords": 1174,
+      "scanOcrWords": 1174,
+      "ratio": 0.96508,
+      "scanLeaves": [294, 298],
+      "longDifferences": [],
+      "differenceCount": 42
+    },
+    {
+      "chapter": 38,
+      "title": "Dolly and a Real Gentleman",
+      "pgWords": 1335,
+      "scanOcrWords": 1343,
+      "ratio": 0.96117,
+      "scanLeaves": [299, 304],
+      "longDifferences": [],
+      "differenceCount": 54
+    },
+    {
+      "chapter": 39,
+      "title": "Seedy Sam",
+      "pgWords": 1260,
+      "scanOcrWords": 1272,
+      "ratio": 0.95814,
+      "scanLeaves": [305, 310],
+      "longDifferences": [],
+      "differenceCount": 50
+    },
+    {
+      "chapter": 40,
+      "title": "Poor Ginger",
+      "pgWords": 729,
+      "scanOcrWords": 734,
+      "ratio": 0.96651,
+      "scanLeaves": [311, 313],
+      "longDifferences": [],
+      "differenceCount": 27
+    },
+    {
+      "chapter": 41,
+      "title": "The Butcher",
+      "pgWords": 1028,
+      "scanOcrWords": 1035,
+      "ratio": 0.95007,
+      "scanLeaves": [314, 318],
+      "longDifferences": [
+        {
+          "op": "delete",
+          "pg": "with my silver mounted harness and high feeding",
+          "scan": "",
+          "pgContext": "countess of w s carriage with my silver mounted harness and high feeding it often went to my"
+        }
+      ],
+      "differenceCount": 44
+    },
+    {
+      "chapter": 42,
+      "title": "The Election",
+      "pgWords": 564,
+      "scanOcrWords": 567,
+      "ratio": 0.96729,
+      "scanLeaves": [319, 321],
+      "longDifferences": [],
+      "differenceCount": 18
+    },
+    {
+      "chapter": 43,
+      "title": "A Friend in Need",
+      "pgWords": 1412,
+      "scanOcrWords": 1442,
+      "ratio": 0.95515,
+      "scanLeaves": [322, 327],
+      "longDifferences": [
+        {
+          "op": "replace",
+          "pg": "day came at last",
+          "scan": "jerry would not let his cab to either party but",
+          "pgContext": "the election day came at last there was no lack of"
+        }
+      ],
+      "differenceCount": 53
+    },
+    {
+      "chapter": 44,
+      "title": "Old Captain and His Successor",
+      "pgWords": 1501,
+      "scanOcrWords": 1504,
+      "ratio": 0.96972,
+      "scanLeaves": [328, 334],
+      "longDifferences": [],
+      "differenceCount": 43
+    },
+    {
+      "chapter": 45,
+      "title": "Jerry's New Year",
+      "pgWords": 1989,
+      "scanOcrWords": 2005,
+      "ratio": 0.96645,
+      "scanLeaves": [335, 343],
+      "longDifferences": [],
+      "differenceCount": 70
+    },
+    {
+      "chapter": 46,
+      "title": "Jakes and the Lady",
+      "pgWords": 1231,
+      "scanOcrWords": 1234,
+      "ratio": 0.96389,
+      "scanLeaves": [344, 349],
+      "longDifferences": [],
+      "differenceCount": 45
+    },
+    {
+      "chapter": 47,
+      "title": "Hard Times",
+      "pgWords": 1477,
+      "scanOcrWords": 1486,
+      "ratio": 0.97199,
+      "scanLeaves": [350, 360],
+      "longDifferences": [],
+      "differenceCount": 47
+    },
+    {
+      "chapter": 48,
+      "title": "Farmer Thoroughgood and His Grandson Willie",
+      "pgWords": 1251,
+      "scanOcrWords": 1256,
+      "ratio": 0.95333,
+      "scanLeaves": [361, 366],
+      "longDifferences": [],
+      "differenceCount": 58
+    },
+    {
+      "chapter": 49,
+      "title": "My Last Home",
+      "pgWords": 1071,
+      "scanOcrWords": 929,
+      "ratio": 0.889,
+      "scanLeaves": [367, 374],
+      "longDifferences": [
+        {
+          "op": "delete",
+          "pg": "was quite decided to keep me and call me by my old name of black beauty i have now lived in this happy place a whole year joe is the best and kindest of grooms my work is easy and pleasant and i feel my strength and spirits all coming back again mr thoroughgood said to joe the other day in your place he will last till he is twenty years old perhaps more willie always speaks to me when he can and treats me as his special friend my ladies have promised that i shall never be sold and so i have nothing to fear and here my story ends my troubles are all over and i am at home and often before i am quite awake i fancy i am still in the orchard at birtwick standing with my old friends under the apple trees",
+          "scan": "",
+          "pgContext": "close carriage after this it was quite decided to keep me and call me by my old name of black beauty i have now lived in this happy place a whole year joe is the best and kindest of grooms my work is easy and pleasant and i feel my strength and spirits all coming back again mr thoroughgood said to joe the other day in your place he will last till he is twenty years old perhaps more willie always speaks to me when he can and treats me as his special friend my ladies have promised that i shall never be sold and so i have nothing to fear and here my story ends my troubles are all over and i am at home and often before i am quite awake i fancy i am still in the orchard at birtwick standing with my old friends under the apple trees"
+        }
+      ],
+      "differenceCount": 37
+    }
+  ]
+}

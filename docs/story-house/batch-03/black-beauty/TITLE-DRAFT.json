@@ -1,0 +1,641 @@
+{
+  "id": "black-beauty",
+  "status": "draft awaiting generated modern illustrations; do not publish",
+  "modernSceneInventory": [
+    {
+      "id": "01-meadow",
+      "alt": "A small black foal with a white forehead star and a white right hind foot rests beside his brown mother Duchess beside a clear meadow pond.",
+      "text": "My first home was a green meadow with a clear pond. I lived there with my mother, Duchess. On warm mornings the sun turned the grass golden, and I chased the other young horses until my legs felt like springs.\n\nMother taught me how to mind my manners. 'Be gentle with people and other horses,' she said. 'Do your best, and never forget that you deserve kindness too.' Farmer Grey, our owner, was a patient man. When he came to the gate, we knew that he might bring a treat or a friendly scratch on the neck.\n\nI had a black coat, a little white star on my forehead and one white right hind foot, and a little white patch of hair on my back. I did not know where these legs would carry me, but I was quite sure I would always remember my mother's voice.",
+      "chapterId": "a-meadow-full-of-sunshine",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-01-meadow.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "02-growing-up",
+      "alt": "Farmer Grey calmly supports the young adult Black Beauty as he learns to wear a bridle in a quiet green farmyard.",
+      "text": "When I grew stronger, I learned to wear a saddle and bridle and to pull a cart. Farmer Grey never hurried me. He let me sniff the leather harness and become used to its touch. A passing railway train once made me jump, but with time and a patient companion I learned not to fear its noise.\n\nNot everything in the world was kind. When I was still very young, I had watched a hunt and saw how much danger could come from chasing animals for sport. My mother reminded me that every creature feels fear. I hoped the people I would meet would understand this.\n\nAt last a gentleman named Squire Gordon bought me. Mother nuzzled my neck before I left. 'Remember what you have learned, little one,' she told me.",
+      "chapterId": "a-meadow-full-of-sunshine",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-02-growing-up.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "03-birtwick",
+      "alt": "Black Beauty, now a handsome black adult horse with his star and white right hind foot, stands in a sunlit stone stable yard while Squire Gordon and groom John Manly welcome him.",
+      "text": "My new home was called Birtwick Park. It had clean stables, sweet hay and a broad paddock where I could stretch my legs. Squire Gordon thought my glossy coat and little white star were so handsome that he named me Black Beauty.\n\nThere I met John Manly, who looked after the horses, and his helper James Howard. They understood that a horse is not a piece of machinery. They brushed me gently, checked my shoes and let me rest when I was tired. In the evenings I could hear them laugh together while they worked.\n\nLife at Birtwick was wonderful. I discovered there was something even better than a full manger: being able to trust the person who filled it.",
+      "chapterId": "birtwick-park",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-03-birtwick.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "04-friends",
+      "alt": "Black Beauty, chestnut mare Ginger and small round grey pony Merrylegs stand together in the Birtwick orchard.",
+      "text": "Two horses soon became my dearest friends. Merrylegs was a small, cheerful grey pony who liked carrying children, provided they were kind. Ginger was a tall chestnut mare with a bright, intelligent face. At first she seemed angry whenever someone came near her.\n\nOne afternoon Ginger told me why. People had once forced her to work through pain and had punished her when she was frightened. She had learnt to defend herself because nobody would listen. 'I wish they had asked what was wrong,' she said.\n\nAt Birtwick, John gave her time. Little by little, she discovered that not every hand would hurt her. We grazed together in the orchard, while Merrylegs made jokes about having the shortest legs and the biggest appetite of us all.",
+      "chapterId": "birtwick-park",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-04-friends.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "05-storm",
+      "alt": "In heavy rain, Black Beauty stops the dog-cart on a dark country lane before a damaged flooded bridge, with Squire Gordon and John Manly looking ahead from the cart.",
+      "text": "One autumn day I was pulling Squire Gordon and John home in a little dog-cart. Rain drummed on the road, branches swayed and the river grew louder with every step. We took shelter for a while, then continued towards home.\n\nAt the bridge I stopped. Something about the ground, water and movement ahead told me that it was not safe. John asked me to move, but I stood still. I was not being stubborn. I was frightened, and I needed him to listen.\n\nA man near the bridge shouted that part of it had been swept away. John understood at once. Had we gone any farther, we could all have been hurt. He stroked my neck, turned the cart round and found another way home.",
+      "chapterId": "the-bridge-in-the-storm",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-05-storm.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "06-safe-home",
+      "alt": "Back in a warm Birtwick stable, John Manly rubs Black Beauty dry with a towel as Squire Gordon looks gratefully on.",
+      "text": "When we arrived safely, John dried me and gave me fresh food and water. Squire Gordon told his family how I had saved them by refusing to move. I was very glad to stand in my quiet stall with a deep bed of straw.\n\nJohn understood something important: animals cannot explain everything in words. We try to tell people things with our ears, our eyes, our feet and our bodies. A good friend pays attention.\n\nLater, when he saw a boy treating a pony roughly on the road, John stopped to help. He explained that a pony who is hurting needs care, not a punishment. I liked knowing he stood up for horses that could not speak for themselves.",
+      "chapterId": "the-bridge-in-the-storm",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-06-safe-home.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "07-inn",
+      "alt": "Black Beauty and Ginger rest in a lantern-lit inn stable while young groom James checks their hay before leaving for the night.",
+      "text": "One winter our master and mistress went on a long visit. James came with us, and we spent a night at an inn. He settled Ginger and me comfortably in the stable. When he left, I listened to the unfamiliar horses moving around and settled down to sleep.\n\nThen I smelled smoke. It grew thicker and made my eyes sting. We stamped our feet and called to one another, but the noisy, frightened men who rushed in could not easily persuade us to leave.\n\nI was scared of the smoky doorway. Everything told me to stay where I knew the walls were, even though that was no longer safe. I longed for a familiar voice.",
+      "chapterId": "a-night-of-smoke",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-07-inn.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "08-rescue",
+      "alt": "James gently leads Ginger away from a smoky inn stable into the open inn yard, where Black Beauty waits safely with another adult.",
+      "text": "That familiar voice belonged to James, the trained young groom. He came to me calmly, spoke softly and guided me out. Then he went back for Ginger. At last she emerged beside him through the smoky doorway and stood trembling in the yard.\n\nThe adults fought the fire and helped the other horses. James stayed close until we were calm again. He had understood that we needed someone we could trust.\n\nThe next day, our journey continued. The master spoke proudly about James. Before long James moved away to a good new job. John welcomed a younger helper named Joe Green. Joe was eager to learn, though he still had much to discover about caring for horses.",
+      "chapterId": "a-night-of-smoke",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-08-rescue.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "09-doctor",
+      "alt": "At night, Black Beauty stands with John outside a warmly lit doctor's house after hurrying there on a country lane.",
+      "text": "When our mistress became suddenly ill, John and I had to fetch the doctor in the middle of the night. I ran quickly over the familiar roads, and the doctor reached Birtwick in time to help her. I had never worked so hard.\n\nBut when I returned, my sides were steaming and my legs were shaking. Joe, who had not yet learnt how to care for a horse after such a journey, did not understand what I needed. Soon I became ill myself.\n\nI cannot tell you how many days passed while I lay in my stall. The horse doctor came. John watched over me, and Joe was terribly sorry.",
+      "chapterId": "learning-to-care",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-09-doctor.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "10-joe",
+      "alt": "A recovered Black Beauty stands in his straw-filled stall while young Joe Green brings fresh water under John Manly's kind guidance.",
+      "text": "Joe stayed, listened and learned. He never meant to hurt me. He became very careful about keeping our stables clean, bringing water and checking how we were feeling. When he practised with John, his hands became gentle and sure.\n\nI recovered, and soon I could feel the sunshine on my back again. Joe had made a mistake, but he had chosen to learn from it. That made all the difference.\n\nSadly, our mistress remained too weak to live at Birtwick. The Gordons had to move somewhere warmer. Merrylegs went to a kind home nearby. Ginger and I were sold together to a great house called Earlshall. I was glad we would not have to face the change alone.",
+      "chapterId": "learning-to-care",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-10-joe.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "11-earlshall",
+      "alt": "Black Beauty and Ginger pull a grand carriage outside Earlshall, their harness neat but their heads held unnaturally high by tight bearing reins.",
+      "text": "Earlshall was grander than Birtwick, with fine carriages, shining harness and proud halls. The lady of the house wanted her horses to hold their heads high because she thought it looked elegant. The groom York tightened a special strap called a bearing rein to keep our heads in that position.\n\nLittle by little our necks began to ache. Imagine having to walk and work all day while someone holds your head in an awkward position. That was how Ginger and I felt. Even when we tried to relax, the strap would not let us.\n\nI remembered the freedom of Birtwick and wished the people at Earlshall could understand that looking fashionable was not worth hurting a horse.",
+      "chapterId": "a-fashion-that-hurt",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-11-earlshall.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "12-ginger",
+      "alt": "Ginger tosses her chestnut head in distress while York and another groom calmly release the tightly fitted harness; Black Beauty stands nearby.",
+      "text": "One day Ginger could bear it no longer. As her head was pulled even higher, she struggled. The grooms had to remove her harness and calm her. Some people called her a bad-tempered horse, but I knew she was only trying to escape pain.\n\nI was separated from Ginger for a while and became a riding horse. A young lady called Anne sometimes rode me. One afternoon her other horse became frightened and galloped away. Her companion helped her to safety. I was glad that she was not hurt.\n\nThe best riders listened and rode thoughtfully. The worst expected horses to do anything they demanded, without thinking whether it might be safe or comfortable.",
+      "chapterId": "a-fashion-that-hurt",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-12-ginger.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "13-fall",
+      "alt": "At moonrise on an empty country road, Black Beauty stands with tired lowered head as two adults arrive to help him after a fall.",
+      "text": "A groom named Reuben Smith was left in charge of us. Sometimes he was a good horseman, but one night he made a reckless choice. He rode me fast along a rough road, even though one of my shoes was loose. I could no longer keep my balance and fell.\n\nI was hurt, and Reuben did not survive the accident. People eventually came and helped me home. The horse doctor cared for my injured knees until I could walk again. I would always carry scars from that night.\n\nThe people who had admired my beautiful black coat now valued me less because of those scars. They sold me to a place which hired horses out to different drivers. I had learnt how quickly a horse's comfortable world could change.",
+      "chapterId": "a-hard-road",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-13-fall.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "14-hired-horse",
+      "alt": "Black Beauty waits beside a modest hired carriage while a thoughtful driver crouches to check his raised hoof on a quiet road.",
+      "text": "Some of the people who hired me were kind and careful. Others forgot to let me rest, crowded their luggage into the carriage or pulled on my mouth because they had not learnt to drive. One man noticed that I had picked up a stone in my hoof. He stopped and had it removed. How grateful I was!\n\nI later went to live with a businessman named Mr Barry. Although he wanted me to be well looked after, he trusted two grooms who did not do their jobs properly. One stole the food meant for me; another neglected my stable. At last Mr Barry realised what had happened. He gave me proper care before selling me at a horse fair.\n\nI stood among many horses, wondering if anyone would notice what I really needed.",
+      "chapterId": "a-hard-road",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-14-hired-horse.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "15-horse-fair",
+      "alt": "At a bustling Victorian horse fair, kind cabman Jerry Barker gently studies Black Beauty's face and sound legs.",
+      "text": "A cheerful cabman named Jerry Barker came to the horse fair. He saw my scars, but he looked at my eyes and watched me walk. He recognised that I was still a willing, capable horse and bought me.\n\nHe took me to his little stable in London. His wife Polly and their children, Harry and Dolly, welcomed me as part of the family. Jerry gave me a new name, Jack, but I never forgot the name Black Beauty.\n\nIn the next stall lived Captain, a wise older horse who had once served in the army. He told me that he had seen terrible things during a war. He still remembered the good people who had cared for him, and I was glad that he had found peace with Jerry.",
+      "chapterId": "jerry-barker",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-15-horse-fair.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "16-london-cab",
+      "alt": "Black Beauty pulls Jerry Barker's dark Victorian cab along a busy London street of brick shops and horse-drawn vehicles.",
+      "text": "London was unlike any place I had known. Its streets echoed with wheels, footsteps, voices and the clip-clop of hundreds of hooves. I learnt to stop gently in traffic, pull a cab round corners and find my way through busy roads with Jerry's help.\n\nJerry never made me work beyond my strength. He refused to race another cab merely for extra money. He kept a day of rest for himself and his horses whenever he could. He believed that being fair and earning enough was better than earning more by being cruel.\n\nI was proud to pull his cab, and happy to see him greet his family each evening.",
+      "chapterId": "jerry-barker",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-16-london-cab.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "17-polly",
+      "alt": "Polly Barker opens the door of the family's modest brick London home to welcome Jerry and Black Beauty after a long day.",
+      "text": "Jerry's family did not have much money, but their kindness reached far beyond their door. He sometimes carried someone who was ill or in trouble even when it meant losing a better fare. Once a poor woman needed to reach the hospital, and Jerry made sure she got there.\n\nA little later, Jerry noticed a cab horse that had become terribly thin. He said that a tired horse could not live well on shouting and hard work. The driver explained that he had so little money and so much rent to pay that every day was a struggle. Jerry listened without judging.\n\nThat made me think about the people who owned and drove us. Kindness to horses matters, but so does kindness to people. Exhaustion and worry can make it harder for everyone to do the right thing.",
+      "chapterId": "small-acts-of-courage",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-17-polly.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "18-dolly",
+      "alt": "Dolly Barker carries a warm parcel to her father Jerry near the cab stand, where a well-dressed gentleman speaks politely to them.",
+      "text": "One cold day, little Dolly brought her father a warm meal. A well-dressed gentleman saw how hard cabmen worked in the freezing rain. Instead of treating Jerry as if he were part of the furniture, the gentleman asked whether he was warm enough and spoke to him with respect.\n\nJerry always said that the best people were those who treated others well, whatever their clothes or money. Once, during a busy election, he even risked missing customers to offer help to a person who needed him.\n\nI wished every horse had a driver with a heart like Jerry's. London would have been a gentler place if that were true.",
+      "chapterId": "small-acts-of-courage",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-18-dolly.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "19-ginger-london",
+      "alt": "Black Beauty and his now tired chestnut friend Ginger recognise each other across a quiet London cab stand.",
+      "text": "One day at a cab stand, I saw a chestnut mare who looked strangely familiar. Her coat was dull, and she was very tired. I called to her. She lifted her head. It was Ginger!\n\nShe told me how she had been worked too hard and sold again and again. Her old courage was there, but her body had become weak. I wished more than anything that I could take her back to the sunny orchard at Birtwick. We stood together as long as our drivers would allow.\n\nNot long afterwards, I learnt that Ginger had died. I missed her terribly. I remembered the friend who had laughed with Merrylegs and grazed beside me in the shade. She should have had a comfortable home and long days of peace.",
+      "chapterId": "seeing-ginger-again",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-19-ginger-london.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "20-kindness",
+      "alt": "Jerry pauses beside his cab to offer Black Beauty fresh water, while other horses stand resting in the distance.",
+      "text": "Many London horses struggled, like Ginger. I saw what happened when people hurried too much or failed to check that a horse was safe and well. The saddest part was that so much of the suffering could have been prevented.\n\nJerry always explained his choices to his family. Treat animals as you would wish to be treated, he told them. If an animal depends on you, you must take responsibility for its food, comfort and safety.\n\nCaptain had grown old and, after an accident, could no longer work. Jerry made sure that he did not have to suffer. I felt lonely again, and thought of all the friends I had known.",
+      "chapterId": "seeing-ginger-again",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-20-kindness.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "21-winter",
+      "alt": "A cold winter London evening, with Black Beauty and Jerry waiting beside the cab under a glowing street lamp in falling snow.",
+      "text": "At Christmas and New Year, London glittered with lights, and people rushed from one celebration to another. Cabmen and their horses spent long hours waiting in bitter weather. Jerry was kept waiting very late one night, and afterwards he became seriously ill.\n\nPolly and the children cared for him. At last the doctor told Jerry that he must not return to his old outdoor work. A kindly lady who had once travelled in his cab offered him a new job in the countryside. It was a wonderful chance for the family.\n\nJerry had to sell his horses, and I had to leave once again. He stroked my forehead and told me I had been a good friend.",
+      "chapterId": "jerrys-new-year",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-21-winter.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "22-hard-times",
+      "alt": "A weary Black Beauty, still recognisable by his star, lowers his head beside an overloaded city cab while a concerned woman sees his tired expression.",
+      "text": "My next owner worked me pulling a heavy cart. A driver named Jakes pushed me too hard, until a thoughtful lady persuaded him to loosen my bearing rein and give me a chance to pull comfortably. I was grateful to her.\n\nThen I was sold to a man who hired out cab horses. He cared much more about money than our rest. My legs grew weak, and one day I simply could not take another step. The men finally removed my harness and took me away.\n\nI was so worn out that I thought my working days might be over. I waited at another horse sale among other tired animals, dreaming of green grass and quiet mornings.",
+      "chapterId": "jerrys-new-year",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-22-hard-times.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "23-farmer",
+      "alt": "Farmer Thoroughgood and his grandson Willie gently welcome the tired Black Beauty to a peaceful rural paddock.",
+      "text": "At the sale, an old gentleman named Farmer Thoroughgood and his grandson Willie stopped beside me. Willie loved horses. He looked at my trembling legs and said that I deserved a chance to get better. His grandfather agreed and bought me.\n\nThey took me to a quiet farm. I had good food, clean water, rest and all the time I needed to recover. Willie visited every day. He never asked me to do more than I could manage. Gradually my coat became glossy once more, and I found that I wanted to trot across the field.\n\nThe farmer could see that I might still enjoy a little gentle work with the right people. He arranged for me to visit a nearby home where three kind ladies were looking for a horse.",
+      "chapterId": "a-place-to-rest",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-23-farmer.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "24-last-home",
+      "alt": "In a sunny paddock, Black Beauty stands comfortably beside grown-up Joe Green, who recognises his white star and white right hind foot, as the kind ladies watch.",
+      "text": "At the ladies' home, their groom studied my white star and my white right hind foot and the little patch of white hair on my back. His face lit up. 'Why, it's Black Beauty!' he cried. It was Joe Green, the boy who had learnt to care for me at Birtwick. He was a grown man now, and one of the kindest grooms I could have wished for.\n\nJoe told the ladies about my old home. They promised I would never be sent away again. I had a roomy stall, a friendly companion and a lovely field. My legs were older now, and my knees still bore their scars, but I was safe.\n\nSometimes I stand under the trees and think of my mother. She taught me that every creature deserves gentleness. Jerry, John and Joe showed me that people can learn to give it. I hope that anyone who hears my story will remember it too. My name is Black Beauty, and at last I am home.",
+      "chapterId": "a-place-to-rest",
+      "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-24-last-home.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    }
+  ],
+  "historicArtSelected": [
+    {
+      "leaf": 1,
+      "path": "historic/aldin-leaf-001.webp",
+      "width": 937,
+      "height": 1351,
+      "bytes": 276100,
+      "sha256": "f3adcbc7f3842c7020e5656bbcbff6a0dd48bbc82c124e379b6ed8752ee892e5",
+      "orientation": "unchanged",
+      "crop": "full scanned original publisher cover",
+      "description": "Original navy binding with gold title, horse and foal at pond, and author and illustrator credits.",
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n0/mode/1up",
+      "visualReview": "Original 1916 period publisher cover decoded and visually reviewed; actual gold author and artist credits."
+    },
+    {
+      "leaf": 8,
+      "path": "historic/aldin-leaf-008.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 95952,
+      "sha256": "9fd70b85eae092db3b70db6cfd09ef029743cfeb7ae23aa8430bcbc0bb28567b",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "Frontispiece",
+      "chapterNumber": 15,
+      "paragraphNumber": 2,
+      "description": "A bustling market square with horses, carriages, sheep, dogs and the inn where Beauty stopped at sundown.",
+      "captionLeaf": 10,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n7/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-15-page-01",
+        "blockId": "c15-p002"
+      },
+      "modernPlacement": {
+        "chapterId": "a-night-of-smoke",
+        "blockId": "07-inn"
+      }
+    },
+    {
+      "leaf": 33,
+      "path": "historic/aldin-leaf-033.webp",
+      "width": 631,
+      "height": 965,
+      "bytes": 108458,
+      "sha256": "caafe78cedb628ab1859818c25b00d43ab1e9578350aa5aaae0c0a741c924208",
+      "orientation": "unchanged",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "13",
+      "chapterNumber": 1,
+      "paragraphNumber": 1,
+      "description": "Black foal and chestnut mother beside a clear pond under a leafy tree.",
+      "captionLeaf": 31,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n32/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-01-page-01",
+        "blockId": "c01-p001"
+      },
+      "modernPlacement": {
+        "chapterId": "a-meadow-full-of-sunshine",
+        "blockId": "01-meadow"
+      }
+    },
+    {
+      "leaf": 41,
+      "path": "historic/aldin-leaf-041.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 85910,
+      "sha256": "25f50334a3769eea3e956313f05ac03e541450cb1828fd6bf44167b9c3abcaae",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "19",
+      "chapterNumber": 2,
+      "paragraphNumber": 7,
+      "description": "Scarlet-coated riders on horseback and hounds pursuing a hare across a field.",
+      "captionLeaf": 39,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n40/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-02-page-01",
+        "blockId": "c02-p007"
+      },
+      "modernPlacement": {
+        "chapterId": "a-meadow-full-of-sunshine",
+        "blockId": "02-growing-up"
+      }
+    },
+    {
+      "leaf": 53,
+      "path": "historic/aldin-leaf-053.webp",
+      "width": 631,
+      "height": 965,
+      "bytes": 57586,
+      "sha256": "8572e524ac01e4fde3e48bb9cc0a232dd7fa5361ce53f68a1edc3fb631f1e1ec",
+      "orientation": "unchanged",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "26",
+      "chapterNumber": 3,
+      "paragraphNumber": 9,
+      "description": "A young dark horse raises his head beside a railway as a train goes past.",
+      "captionLeaf": 51,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n52/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-03-page-03",
+        "blockId": "c03-p009"
+      },
+      "modernPlacement": {
+        "chapterId": "a-meadow-full-of-sunshine",
+        "blockId": "02-growing-up"
+      }
+    },
+    {
+      "leaf": 75,
+      "path": "historic/aldin-leaf-075.webp",
+      "width": 631,
+      "height": 965,
+      "bytes": 81064,
+      "sha256": "ddaaef320a7904c6ff9d118362a01149be0164719a856734a93f7d8180ea5e34",
+      "orientation": "unchanged",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "44",
+      "chapterNumber": 7,
+      "paragraphNumber": 5,
+      "description": "Chestnut Ginger rears while Samson pulls the reins hard.",
+      "captionLeaf": 73,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n74/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-07-page-02",
+        "blockId": "c07-p005"
+      },
+      "modernPlacement": null
+    },
+    {
+      "leaf": 109,
+      "path": "historic/aldin-leaf-109.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 96398,
+      "sha256": "1422b94956510324904d14200a1c5019c72a1981a3394444c4e7d840cd5ea8f4",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "74",
+      "chapterNumber": 12,
+      "paragraphNumber": 4,
+      "description": "A dark stormy wood where Beauty and the dog-cart stop at a fallen tree.",
+      "captionLeaf": 107,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n108/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-12-page-01",
+        "blockId": "c12-p004"
+      },
+      "modernPlacement": null
+    },
+    {
+      "leaf": 117,
+      "path": "historic/aldin-leaf-117.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 84548,
+      "sha256": "28db60e5e0fb6d8cc09c9cfc5be5be480c0c0753bbdad8ae333e4248e0f9a044",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "78",
+      "chapterNumber": 13,
+      "paragraphNumber": 1,
+      "description": "A boy angrily pulls at the reins of a chestnut pony beside a gate while a dog stands nearby.",
+      "captionLeaf": 115,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n116/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-13-page-01",
+        "blockId": "c13-p001"
+      },
+      "modernPlacement": null
+    },
+    {
+      "leaf": 139,
+      "path": "historic/aldin-leaf-139.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 69788,
+      "sha256": "6774f221c67a72439a772b8e030690e43f79292970a7b775d61351ee0d70e701",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "96",
+      "chapterNumber": 16,
+      "paragraphNumber": 12,
+      "description": "James brings Ginger safely out through the smoke of the inn fire.",
+      "captionLeaf": 137,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n138/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-16-page-02",
+        "blockId": "c16-p012"
+      },
+      "modernPlacement": {
+        "chapterId": "a-night-of-smoke",
+        "blockId": "08-rescue"
+      }
+    },
+    {
+      "leaf": 161,
+      "path": "historic/aldin-leaf-161.webp",
+      "width": 631,
+      "height": 965,
+      "bytes": 95184,
+      "sha256": "4dcb67d7fe963ef6b4975d1e50322da57d6a30f9e85e81276de6758a08c1e5ac",
+      "orientation": "unchanged",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "115",
+      "chapterNumber": 20,
+      "paragraphNumber": 2,
+      "description": "Two horses strain to pull a heavily loaded brick cart from ruts in a muddy road.",
+      "captionLeaf": 159,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n160/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-20-page-01",
+        "blockId": "c20-p002"
+      },
+      "modernPlacement": null
+    },
+    {
+      "leaf": 181,
+      "path": "historic/aldin-leaf-181.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 126158,
+      "sha256": "ceafcd655ecc834f3b1925183a884e4edd5cb8a8b6e2c019de99596545740245",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "131",
+      "chapterNumber": 23,
+      "paragraphNumber": 3,
+      "description": "York and the grooms attend the fallen chestnut mare Ginger and the standing dark horse beside the carriage.",
+      "captionLeaf": 179,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n180/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-23-page-01",
+        "blockId": "c23-p003"
+      },
+      "modernPlacement": null
+    },
+    {
+      "leaf": 195,
+      "path": "historic/aldin-leaf-195.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 84672,
+      "sha256": "149264ee2f5ac9f77e18e44e678c16b98d563bb2af029114fcc34442e81dba61",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "140",
+      "chapterNumber": 24,
+      "paragraphNumber": 15,
+      "description": "A rider on Beauty leaps the dyke and earth bank after the runaway horse Lizzie.",
+      "captionLeaf": 193,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n194/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-24-page-03",
+        "blockId": "c24-p015"
+      },
+      "modernPlacement": null
+    },
+    {
+      "leaf": 201,
+      "path": "historic/aldin-leaf-201.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 68758,
+      "sha256": "06efb38706c6db441efb4e19b9a75fe182de5bef2192e29072e3dfcb6c6e2414",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "142",
+      "chapterNumber": 24,
+      "paragraphNumber": 27,
+      "description": "Lord George jumps chestnut Ginger over a ditch during a hunt.",
+      "captionLeaf": 199,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n200/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-24-page-04",
+        "blockId": "c24-p027"
+      },
+      "modernPlacement": null
+    },
+    {
+      "leaf": 217,
+      "path": "historic/aldin-leaf-217.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 70926,
+      "sha256": "e57d6d312b41a7e0b461748aed03645675696d409a820d1e028a7b970f0f1236",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "155",
+      "chapterNumber": 27,
+      "paragraphNumber": 2,
+      "description": "Two racehorses jump during the steeplechase; Ginger strains to keep up.",
+      "captionLeaf": 215,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n216/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-27-page-01",
+        "blockId": "c27-p002"
+      },
+      "modernPlacement": null
+    },
+    {
+      "leaf": 229,
+      "path": "historic/aldin-leaf-229.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 91944,
+      "sha256": "911afac77f623f819f0bdedb34c37850594ae026326096e4f9b2f2a721dcdc91",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "162",
+      "chapterNumber": 28,
+      "paragraphNumber": 13,
+      "description": "A man lifts a hoof to remove a stone while a carriage and a rider on a white horse wait.",
+      "captionLeaf": 227,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n228/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-28-page-03",
+        "blockId": "c28-p013"
+      },
+      "modernPlacement": {
+        "chapterId": "a-hard-road",
+        "blockId": "14-hired-horse"
+      }
+    },
+    {
+      "leaf": 253,
+      "path": "historic/aldin-leaf-253.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 107728,
+      "sha256": "02bf6fedaa3623201bff9e022d0f4ecd16720aa7eb1ac9e31ea5a66e7d46c4fd",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "183",
+      "chapterNumber": 32,
+      "paragraphNumber": 3,
+      "description": "At a busy horse fair, men examine horses near tents and flags.",
+      "captionLeaf": 251,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n252/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-32-page-01",
+        "blockId": "c32-p003"
+      },
+      "modernPlacement": {
+        "chapterId": "jerry-barker",
+        "blockId": "15-horse-fair"
+      }
+    },
+    {
+      "leaf": 273,
+      "path": "historic/aldin-leaf-273.webp",
+      "width": 631,
+      "height": 965,
+      "bytes": 83552,
+      "sha256": "5bcd397dd58076f340a2f3aae36bfd9bd15aa02c5d772a5df1db0f143199d620",
+      "orientation": "unchanged",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "199",
+      "chapterNumber": 34,
+      "paragraphNumber": 14,
+      "description": "Captain, a white army horse with an empty saddle, gallops across the battlefield after losing his rider.",
+      "captionLeaf": 271,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n272/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-34-page-03",
+        "blockId": "c34-p014"
+      },
+      "modernPlacement": null
+    },
+    {
+      "leaf": 359,
+      "path": "historic/aldin-leaf-359.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 79812,
+      "sha256": "7520d8331ada9d3cb2d7653580329e02540168ce160090eafd25c8cf5e2114b1",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "281",
+      "chapterNumber": 48,
+      "paragraphNumber": 1,
+      "description": "Men look over old and tired horses near a red-roofed building at a sale.",
+      "captionLeaf": 357,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n358/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-48-page-01",
+        "blockId": "c48-p001"
+      },
+      "modernPlacement": {
+        "chapterId": "jerrys-new-year",
+        "blockId": "22-hard-times"
+      }
+    },
+    {
+      "leaf": 373,
+      "path": "historic/aldin-leaf-373.webp",
+      "width": 917,
+      "height": 663,
+      "bytes": 78870,
+      "sha256": "b6d0951ccca6680271338b2d642d7805aa04efdc1324e5934afd2f19d04da402",
+      "orientation": "90 degrees clockwise",
+      "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+      "printedCaptionPage": "290",
+      "chapterNumber": 49,
+      "paragraphNumber": 12,
+      "description": "A black horse pulls a small carriage with a lady seated inside along a quiet country road.",
+      "captionLeaf": 371,
+      "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n372/mode/1up",
+      "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+      "classicPlacement": {
+        "chapterId": "chapter-49-page-02",
+        "blockId": "c49-p012"
+      },
+      "modernPlacement": null
+    }
+  ],
+  "chapterCountModern": 12,
+  "chapterCountOriginal": 49,
+  "classicReaderPages": 139,
+  "modernTextWords": 2981,
+  "classicTextParagraphs": 817,
+  "classicTextWords": 59618,
+  "plannedModernArt": 24,
+  "selectionPolicy": "Original generation after quota reset; preserve individual actual outputs, dimensions, SHA and Drive manifest, add modern cover/art sets and review matched modern images with complete Classic. No publish until all 24 images and final gates."
+}

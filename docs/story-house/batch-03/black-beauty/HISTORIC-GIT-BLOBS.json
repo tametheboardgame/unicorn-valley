@@ -1,0 +1,119 @@
+{
+  "all19BlobsMatchLocalGitHash": true,
+  "paths": [
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-001.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fff1ae378a8b54a23d06e207ae326fbd74e25c8"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-008.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78926253389ac93ebc9e27ad0e4337fc1ce4bc2c"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-033.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbaa006aaaaae64a73eebaac2bad4c31e0beb06c"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-041.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "840bdd5b23120db4cdf323bf42ae10f516158e02"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-053.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71e0c83179456b0fd426c43ef7092e4d3597d675"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-075.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e132a5db36ff4ccf5014a835c6ee7838f67fd4f"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-109.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "316f5c3c29b8f362de54ed16af982c8787c8111a"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-117.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "212dc582d96ccf770e6bd9056ee5861e5586553c"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-139.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f6ae0d0d90e153b1d5543367cefeeabd206d7ed"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-161.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a866e22adf06ce6d87b69df9877e97ca12dd6190"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-181.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "753b7798de1c9762d532c08bf09fde6c127a2333"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-195.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "497db24524d152d54b503b2b1bb38c9739d1cecc"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-201.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c19659769e1f911cd5f70da78824138ba2af762"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-217.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afc0ed82c707204d1ffa6a65c990d5592f3fea74"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-229.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6f7d0dd7d31eae2ea8a0075d40d46efc5603dda"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-253.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00a53dee913eddb4e22c95eae0793eaee02842b4"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-273.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "684963e495efe92af5047b9976238a2064007396"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-359.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ad0c201a40bced6b33815c821bc3211972cd73b"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/historic/aldin-leaf-373.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55046e6cb1a8185e9791a875635e720ba434aebc"
+    }
+  ]
+}
