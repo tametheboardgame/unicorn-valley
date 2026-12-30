@@ -1,0 +1,267 @@
+{
+  "id": "anne-of-green-gables",
+  "status": "hidden text draft; 28 original art scenes pending 2026-12-30T19:49:09Z quota and historical cover authorised repository transport; do not publish",
+  "modernSceneInventory": [
+    {
+      "id": "01-station",
+      "chapterId": "the-girl-at-the-station",
+      "text": "On Prince Edward Island, the red roads wound between farms and apple orchards. At Green Gables, Matthew Cuthbert and his sister Marilla had decided to adopt a boy who could help on the farm. But when quiet Matthew reached the little station, he found a girl sitting on a heap of luggage.\n\nShe had two thin red braids, freckles across her nose and a very old carpetbag.\n\n\"Are you Mr Cuthbert?\" she cried. \"I'm Anne Shirley. Anne with an e, please. I've been imagining what it would be like to have a home!\"\n\nMatthew was not good at talking to strangers. Anne was wonderfully good at talking to anybody. She filled the ride home with tales of imagined castles and fairies. A flowering avenue became the White Way of Delight, and a shining pond became the Lake of Shining Waters. Matthew listened as the evening settled over the island. He had never known a journey to pass so quickly.",
+      "classicContext": "ch II",
+      "plannedVisual": "At dusk, 11-year-old Anne with red braids, straw hat, carpetbag, shy bearded Matthew at little Bright River railway platform; centre focus on Anne, scenery secondary.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-01-station.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "02-green-gables",
+      "chapterId": "the-girl-at-the-station",
+      "text": "At Green Gables, Marilla stared at the little girl in the doorway.\n\n\"A girl? But we asked for a boy!\"\n\nAnne's lovely dream seemed to vanish. Tears slipped down her cheeks. Marilla was practical and Matthew was quiet, but neither sent her out into the night.\n\nAfter supper, Anne was shown upstairs to a clean little room. Outside her window stood a cherry tree. She named it the Snow Queen.\n\nEven while she worried about tomorrow, she could hardly believe a tree that beautiful was real.",
+      "classicContext": "ch III",
+      "plannedVisual": "Farmhouse doorway, Marilla startled but not threatening, Matthew beside Anne holding carpetbag, green-trimmed white clapboard, evening.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-02-green-gables.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "03-marillas-choice",
+      "chapterId": "a-real-home",
+      "text": "In the morning Anne told Marilla a little of her life. Her parents had died when she was a baby. She had lived with families where she worked hard and had little time to play, and then she had gone to an orphanage. Sometimes imagination had been the only place she could find a friend.\n\nMarilla took her to speak with the woman who had arranged the adoption. Another person offered to take Anne to work in a busy household. The thought made Marilla uneasy. She could see how much Anne needed a proper childhood and a home where she was loved.\n\nBack at Green Gables, Matthew told his sister that perhaps they did need a girl after all.\n\nSo Marilla made up her mind.",
+      "classicContext": "ch V–VI",
+      "plannedVisual": "Marilla considers listening to Anne on a country bench/buggy or in Mrs Spencer's parlour, another adult present, child safe and calm.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-03-marillas-choice.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "04-home-cherry",
+      "chapterId": "a-real-home",
+      "text": "\"You may stay,\" she said.\n\nAnne flung her arms around Marilla. It was not at all the kind of thing Marilla expected, but she was beginning to learn that Anne rarely did what anyone expected.\n\nMarilla made Anne simple new dresses. She taught her how to help with the household, and Anne practised listening instead of letting her thoughts wander into wonderful stories. Sometimes she forgot what she was meant to be doing, because a sunset or a cloud had carried her imagination away.\n\nOutside, the orchard burst into blossom. Inside, a once-quiet house was filled with conversation. Matthew often hid a little smile behind his beard.\n\nAnne had a home at last.",
+      "classicContext": "ch IV–VIII",
+      "plannedVisual": "Joyful Anne at open upstairs gable window with white cherry blossom, warm sunlight, home and orchard, cover candidate with face centre safe.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-04-home-cherry.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "05-rachel",
+      "chapterId": "a-terrible-temper-and-a-true-friend",
+      "text": "Marilla tried teaching Anne the kinds of prayers and customs that were familiar to their family. Anne had lots of questions, and her first visit to Sunday-school was full of interesting discoveries.\n\nTheir neighbour Rachel Lynde had opinions about absolutely everything. When she met Anne, she remarked on the child's thin figure, freckles and bright red hair.\n\nAnne's face burned. She shouted that Rachel was unkind, then said some unkind things herself.\n\nMarilla explained that people could disagree without hurting one another. Anne understood that she ought to apologise for her words, even though Rachel's words had hurt her too. With Matthew's gentle encouragement, Anne went to see Rachel and offered a rather dramatic apology.\n\nRachel was surprised. She softened towards Anne, and the quarrel began to mend.",
+      "classicContext": "ch IX–X",
+      "plannedVisual": "Anne sincerely apologising to Rachel in tidy sitting room, Marilla companion nearby, no depiction of shouting or humiliation.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-05-rachel.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "06-diana",
+      "chapterId": "a-terrible-temper-and-a-true-friend",
+      "text": "Next came a much happier meeting. Diana Barry lived across the fields. She had dark hair, rosy cheeks and a merry laugh. Anne decided that Diana must be her kindred spirit.\n\nThey met in an orchard full of apple trees and promised to be friends. Together they explored the woods, invented kingdoms and made a tiny playhouse in a leafy hiding place. There was never enough time for all their adventures.\n\nMarilla was glad, though she did not say so in quite the way Anne hoped. And Matthew thought how nice it was to see a child running home with that much happiness in her step.",
+      "classicContext": "ch XII",
+      "plannedVisual": "Two contrasting young girls at orchard friendship meeting, red and black braids, blossoms, green leaves, hands and anatomy sensible.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-06-diana.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "07-brooch",
+      "chapterId": "school-and-the-missing-brooch",
+      "text": "There was to be a picnic by the water. Anne had never been to a picnic and could hardly sleep for excitement.\n\nBut Marilla's treasured amethyst brooch went missing. Anne admitted that she had tried it on when she had not been given permission. Marilla believed Anne must have lost it and insisted on hearing what had happened before she could go to the picnic.\n\nDesperate to be allowed out, Anne invented a confession. It was not the truth at all. Marilla was upset and told Anne to stay home.\n\nLater she found the brooch caught in her own shawl. Realising her mistake, she went to Anne. Anne admitted why she had invented the story, and Marilla admitted she had been wrong. At last Anne was able to join her friends.",
+      "classicContext": "ch XIII–XIV",
+      "plannedVisual": "Marilla discovers small amethyst oval brooch caught in shawl, Anne beside her; picnic sunshine beyond window.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-07-brooch.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "08-school",
+      "chapterId": "school-and-the-missing-brooch",
+      "text": "School brought new adventures. Anne loved lessons, especially when they gave her something interesting to imagine. She also met a clever boy named Gilbert Blythe.\n\nGilbert wanted to get Anne's attention. He tugged one of her braids and called her \"Carrots!\"\n\nAnne was furious. In her anger she broke her slate against his head. Gilbert was startled, and the teacher was cross. Anne should not have hit him, and Gilbert knew he should not have teased her.\n\nAlthough he tried to apologise, Anne declared she would never forgive him. From then on they competed to be best in class. Neither realised how much they could learn from the other.",
+      "classicContext": "ch XV",
+      "plannedVisual": "Period one-room school, Anne holding intact slate, curly-haired Gilbert across bench, teacher and pupils behind; depict aftermath/awkward conversation, no violence.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-08-school.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "09-tea",
+      "chapterId": "the-disastrous-tea-party",
+      "text": "One afternoon Anne invited Diana to tea. She wanted to be an elegant hostess, so she laid out the cups, cakes and what she thought was a bottle of raspberry cordial.\n\nBut the bottle contained Marilla's homemade wine, not cordial. Diana liked the taste and drank several glasses before she began to feel ill.\n\nWhen Diana returned home, her mother was terribly upset. She believed Anne had done it on purpose and forbade the girls to play together.\n\nAnne was heartbroken. She had made a mistake, not planned a cruel trick! Marilla explained the mix-up, but Mrs Barry would not change her mind.\n\nThe two friends still cared about one another. Anne returned to school after a spell away and discovered that studying could keep her thoughts busy while she missed Diana.",
+      "classicContext": "ch XVI",
+      "plannedVisual": "Two friends at tea, cups and cake, simple cottage kitchen, bottle of dark red cordial mistaken identity, no drinking action/endorsement, safe framing.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-09-tea.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "10-minnie-may",
+      "chapterId": "the-disastrous-tea-party",
+      "text": "Then, on a frightening winter evening, Diana hurried to Green Gables. Her little sister Minnie May was very ill and the grown-ups who usually helped were away.\n\nAnne recognised that Minnie May needed help. Matthew went to fetch the doctor, and Anne stayed calmly with Diana and the little girl while they waited. She helped the adults in the household, using the experience she had gained looking after younger children before she came to Green Gables.\n\nThe doctor arrived and Minnie May recovered. Everyone was relieved.\n\nMrs Barry realised she had judged Anne too harshly. She thanked her and invited her to be Diana's friend again.\n\nThe girls could hardly stop smiling.",
+      "classicContext": "ch XVIII",
+      "plannedVisual": "Winter evening, doctor attending ill younger child tucked in bed, Anne/Diana reassuring nearby and Matthew outside/at doorway; no medical procedure, no child administering medicines.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-10-minnie-may.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "11-aunt-josephine",
+      "chapterId": "imaginations-and-cake",
+      "text": "Diana's birthday was followed by a wonderful evening of music and games. When the girls returned to the Barry house, they raced upstairs and leaped onto a large bed.\n\nUnfortunately, someone was already asleep in it: Diana's great-aunt Josephine!\n\nShe gave a very loud cry. The girls tumbled away in alarm.\n\nAnne was mortified and made a proper apology. Aunt Josephine discovered that Anne's quick mind and sincere conversation were a delight. Before long the little girl who had accidentally landed on her became one of her favourite visitors.\n\nAnne sometimes wondered how an adventure that began so badly could end so well.",
+      "classicContext": "ch XIX",
+      "plannedVisual": "Anne apologising to silver-haired Aunt Josephine in cosy parlour, Diana embarrassed nearby; no child jumping/bedding impact.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-11-aunt-josephine.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "12-vanilla",
+      "chapterId": "imaginations-and-cake",
+      "text": "Anne and Diana had also invented a haunted wood. Their stories grew so frightening that Anne began to dread the ordinary path after dark. She eventually understood that the trees were no more dangerous than they had been before she invented the ghosts.\n\nA kind new minister and his wife, Mrs Allan, moved to Avonlea. Anne wanted to make an impressive cake for Mrs Allan's tea visit. She measured and stirred with great pride.\n\nThen she used a bottle from the cupboard that she thought held vanilla. It was medicine instead.\n\nThe cake was a disaster. Anne rushed upstairs, embarrassed and certain that she had ruined everything.\n\nMrs Allan came to find her. She was not angry. Accidents happened, and it was better to laugh at a disappointing cake than to let disappointment spoil the whole day.\n\nAnne's happiness returned. She had found another grown-up who understood her.",
+      "classicContext": "ch XXI",
+      "plannedVisual": "Mrs Allan kindly speaking to downcast Anne, cake on table, Marilla nearby; no medical container instructions or text.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-12-vanilla.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "13-dare",
+      "chapterId": "a-very-special-dress",
+      "text": "Anne could be very brave when someone dared her. At a gathering of friends, Josie Pye challenged her to walk along a roof ridge. Anne climbed up without stopping to think how dangerous it was. She fell and hurt her ankle.\n\nMarilla was terribly worried, and Anne had to spend weeks resting while the ankle healed. Diana came to visit and they shared stories.\n\nAnne learned that accepting a foolish dare did not prove courage. Sometimes courage was deciding not to do a dangerous thing, even when somebody might laugh.\n\nThat autumn a wonderful teacher, Miss Stacy, arrived. She encouraged her pupils to observe the world, write stories and put on performances. Anne's imagination, once so often a trouble, could help her to learn.",
+      "classicContext": "ch XXIII–XXIV",
+      "plannedVisual": "Anne resting with wrapped ankle indoors and Diana visiting; no rooftop depiction or dangerous imitation.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-13-dare.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "14-puffed-sleeves",
+      "chapterId": "a-very-special-dress",
+      "text": "Matthew noticed that Anne admired dresses with large fashionable sleeves. His sister made sensible dresses, and Anne had never asked for anything expensive. But Matthew wanted her to have something just for the joy of it.\n\nHe was too shy to order the dress himself, so Rachel Lynde helped him arrange one.\n\nOn Christmas morning Anne opened the parcel and gasped. It was a beautiful soft brown dress with the puffed sleeves she had dreamed of.\n\nShe wore it proudly to see her friends and perform in the school concert. Beneath the cheerful lights, Matthew saw how much his small surprise had meant.\n\nMarilla understood too, although she preferred not to make a fuss.",
+      "classicContext": "ch XXV",
+      "plannedVisual": "Christmas morning soft brown dress with voluminous puffed sleeves, delighted Anne holding it up or wearing it, Matthew's quiet smile, Marilla nearby, snowy window.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-14-puffed-sleeves.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "15-story-club",
+      "chapterId": "the-story-club-and-green-hair",
+      "text": "Anne and her friends formed a story club. They wrote tales of heroes, mysterious houses and faraway places, then read them aloud. Sometimes their stories grew so complicated that even the writers could not quite remember how to finish them.\n\nMarilla was amused by Anne's great enthusiasm. Storytelling helped Anne notice details and find words for her feelings. Miss Stacy encouraged her to keep writing, but also to pay close attention to real people and real places. Anne was discovering that the world around Avonlea held enough adventures for a hundred stories.",
+      "classicContext": "ch XXVI",
+      "plannedVisual": "Anne with Diana and friends reading handwritten story papers in grassy/apple orchard clearing, no legible text, varied faces and compositions.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-15-story-club.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "16-green-hair",
+      "chapterId": "the-story-club-and-green-hair",
+      "text": "Anne still wished she could change her red hair. One day she bought a bottle of hair dye from a travelling salesman who promised it would turn her hair black.\n\nIt turned it green instead.\n\nMarilla was astonished when Anne appeared with an old scarf tightly wrapped around her head. The hair colour would not wash out, and much of it had to be cut short.\n\nAnne was upset. But as her hair grew back, it became a lovely deeper auburn. Her friends had not stopped liking her when her hair was green or short. Her hair was part of who she was, not a problem she had to solve.",
+      "classicContext": "ch XXVII",
+      "plannedVisual": "Anne in cottage kitchen, remove scarf to reveal muted bronzy green hair with red strands, Marilla astonished but supportive, no product bottle or chemical details.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-16-green-hair.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "17-lily-maid",
+      "chapterId": "the-unfortunate-river-adventure",
+      "text": "The girls loved poetry as much as stories. One summer day they decided to pretend an old boat was carrying a tragic heroine along the river.\n\nAnne lay in the boat, imagining herself in a grand tale. But the little boat had a leak. Water began to come in, and the story was suddenly not a game any more.\n\nAnne was frightened. She managed to reach a safe support by the bridge, and her friends ran to get help.\n\nA familiar boat appeared. Gilbert Blythe had noticed her trouble and came to help her safely ashore.\n\nNo one should have been playing in an unsafe boat. Anne was very grateful to be on dry land.",
+      "classicContext": "ch XXVIII",
+      "plannedVisual": "Post-rescue on safe riverbank: short auburn regrowth Anne damp but safe, Gilbert steady boat secured to shore, friends returning in distance; no danger or rescue instruction.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-17-lily-maid.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "18-gilbert",
+      "chapterId": "the-unfortunate-river-adventure",
+      "text": "Gilbert was kind. He told Anne he was sorry about the awful teasing at school, and asked if they could be friends.\n\nAnne was tempted to say yes. But the old hurt still stood in her way. She said no and walked home, feeling less triumphant than she had expected.\n\nThat evening, she admitted to herself that pride had made her miss a chance to forgive someone.\n\nHer friends were sorry about their foolish game, and Anne understood that her own imagination had carried her away again. She would still dream of wonderful adventures. But she would be more careful about the difference between imagined dangers and real ones.",
+      "classicContext": "ch XXVIII",
+      "plannedVisual": "Same afternoon on leafy bank, Anne and Gilbert awkwardly talking after rescue, short auburn hair, same childhood faces and clothes.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-18-gilbert.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "19-aunt-josephine-town",
+      "chapterId": "new-worlds-to-explore",
+      "text": "Aunt Josephine invited Anne and Diana to visit her in Charlottetown. Their days were full of new sights: elegant houses, bright shop windows, an exhibition and a grand concert.\n\nAnne had never experienced such excitement. At night they looked down at the town's lights and talked about how lovely it was to see something new.\n\nYet when they returned, Anne was delighted to find the red roads and fields of Avonlea waiting for her. The farm was not a palace, but it was hers in a way that no palace could ever be.",
+      "classicContext": "ch XXIX",
+      "plannedVisual": "Older Anne and Diana with Aunt Josephine strolling Charlottetown exhibition, flags, period buildings and horse-drawn carriage, no identifiable modern attraction.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-19-aunt-josephine-town.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "20-queens-class",
+      "chapterId": "new-worlds-to-explore",
+      "text": "Miss Stacy gathered a small group of pupils who wanted to take examinations for Queen's Academy. Anne worked hard, dreaming of becoming a teacher. She and Gilbert were still rivals, and each did their best to beat the other.\n\nYears slipped past. Anne grew taller and quieter, though her imagination was as bright as ever. She could see that Marilla was growing older too. Matthew's beard had become greyer, and he sometimes tired more easily.\n\nShe loved both of them dearly. Their once-quiet house was now a place full of years of shared memories.",
+      "classicContext": "ch XXX–XXXI",
+      "plannedVisual": "Miss Stacy guiding older student group in schoolroom; Anne and Gilbert similarly determined, dignified posture, books and slates.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-20-queens-class.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "21-exams",
+      "chapterId": "news-from-the-pass-list",
+      "text": "At last the day of the examinations arrived. Anne and the other pupils travelled to Charlottetown with butterflies in their stomachs. She had studied very hard, but she worried about disappointing the people who believed in her.\n\nWhen they came home, waiting for the results felt even harder than sitting the examinations.\n\nThen Diana rushed up the lane with a newspaper. Anne and Gilbert had both come first!\n\nAnne's delight was enormous. Matthew had always believed in her. Marilla was proud of her too, though she sometimes found it difficult to put strong feelings into words.",
+      "classicContext": "ch XXXII",
+      "plannedVisual": "Diana excitedly arrives holding folded newspaper (unreadable text) at Green Gables with older Anne, orchard summer, Matthew/Marilla proud.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-21-exams.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "22-hotel-concert",
+      "chapterId": "news-from-the-pass-list",
+      "text": "Anne was asked to recite a poem at a hotel concert. At first she was frightened by the beautifully dressed audience and the size of the room.\n\nBut she remembered her love of the words. She looked up and spoke clearly. The poem filled the hall, and when she finished the audience applauded.\n\nIt was a wonderful evening. Anne noticed her old rival Gilbert, who had heard her perform. The days of being the little girl with the slate suddenly seemed very far away.\n\nSoon she would leave her beloved village for Queen's Academy. She felt both excited and homesick before she had even gone.",
+      "classicContext": "ch XXXIII",
+      "plannedVisual": "Teen Anne reciting poem on modest period hotel platform; electric lamps, attentive audience, age-consistent attire, no printed text.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-22-hotel-concert.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "23-queens",
+      "chapterId": "queens-academy",
+      "text": "At Queen's, Anne lived away from Green Gables for the first time. She had a small room of her own in a boarding house and worked through busy days of classes and revision. Some evenings she missed Marilla's familiar kitchen, Matthew's quiet smile and the cherry tree outside her old window.\n\nShe made new friends, but she never forgot Diana, who was still living in Avonlea. Their letters kept their friendship strong.\n\nAnne wanted to earn a teacher's certificate and perhaps even a scholarship to study at college. The work was difficult, but her curiosity and determination carried her through.",
+      "classicContext": "ch XXXIV–XXXV",
+      "plannedVisual": "Anne studying alone in small boarding room with simple iron bedstead and books, warm lamplight, home letter beside window.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-23-queens.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "24-scholarship",
+      "chapterId": "queens-academy",
+      "text": "At the end of the year, the good news arrived. Gilbert had won the medal, and Anne had earned the Avery Scholarship, which could help her go to college.\n\nShe returned to Green Gables full of plans for the future.\n\nMatthew told her how proud he was. He and Marilla had once thought they needed a boy to help on the farm. Now they could not imagine life without Anne.\n\nFor a while they enjoyed the lovely summer days together. Anne felt as if all the roads of the world stretched out before her.",
+      "classicContext": "ch XXXVI",
+      "plannedVisual": "Young Anne returns home with diploma/letter (no text), older Matthew and Marilla quietly proud in farmyard, vivid summer orchard.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-24-scholarship.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "25-matthew",
+      "chapterId": "a-difficult-change",
+      "text": "One day terrible news arrived: the bank where Matthew and Marilla kept their savings had failed. Matthew's health was already fragile, and the shock was too much for him.\n\nMatthew died.\n\nAnne could hardly bear the thought that she would not hear his gentle voice again. She and Marilla grieved together. Diana came to comfort her, and friends helped with the work at Green Gables.\n\nAt first Anne felt that laughing or enjoying anything would mean she had forgotten Matthew. But she learned that loving someone who had died did not mean she had to stop living. She could remember the good days, and she could still smile when a memory made her happy.",
+      "classicContext": "ch XXXVII",
+      "plannedVisual": "Marilla and Anne grieving together seated at farmhouse window, Matthew's empty chair, Diana offers comforting presence, no corpse, hopeful gentle light.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-25-matthew.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "26-marilla",
+      "chapterId": "a-difficult-change",
+      "text": "Then Marilla learned that her eyesight was becoming worse. Without Matthew, she feared she might have to sell Green Gables.\n\nAnne thought for a long time about her own plans. She had earned her scholarship and looked forward to studying, but she loved Marilla and wanted her to keep the home they shared.\n\nSo Anne chose to become a teacher nearby and continue her studies when she could. Marilla did not want Anne to give up all her dreams, but she understood that Anne's new plan was her own choice.\n\nThey would work things out together, one day at a time.",
+      "classicContext": "ch XXXVIII",
+      "plannedVisual": "Anne and Marilla planning life together at green-gables kitchen table, older Marilla with greying bun; Anne grown teen, folded papers/books, no legible text.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-26-marilla.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "27-gilberts-kindness",
+      "chapterId": "the-bend-in-the-road",
+      "text": "There was one more surprise. Gilbert heard that Anne needed a teaching job near Green Gables. The Avonlea school had offered its position to him, but he gave it up so Anne could teach there. He had found another school a little farther away.\n\nWhen Anne learned what he had done, she went to thank him. This time she set her pride aside, and Gilbert was glad.\n\nThe two old rivals walked home together. They discovered that they shared a love of learning and had a great deal to talk about. Their friendship had finally begun.",
+      "classicContext": "ch XXXVIII",
+      "plannedVisual": "Anne and Gilbert, young teacher-age teens, meet on path overlooking Lake/Shining Waters fields, walk home as friends. No romance framing beyond shy friendship.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-27-gilberts-kindness.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    },
+    {
+      "id": "28-bend",
+      "chapterId": "the-bend-in-the-road",
+      "text": "That night Anne sat by her window. The cherry tree was still there, and Diana's light shone across the fields. She thought of the little girl who had waited at the station with a carpetbag and no idea whether anybody would want her.\n\nNow she had a home, a friend, a future and people to love.\n\nHer plans had changed. She could not see all the way down the road ahead. But she knew there would be beautiful things she had yet to discover, just around its bend.\n\nAnd she was still Anne Shirley, with an e.",
+      "classicContext": "ch XXXVIII",
+      "plannedVisual": "Anne at same upstairs gable window as scene04, auburn hair now neatly gathered, moon/starlight on cherry tree, Diana's warm light across fields, simple hopeful finale.",
+      "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-28-bend.webp",
+      "state": "awaiting_actual_imagegen_after_quota_reset"
+    }
+  ],
+  "classicReaderPages": 221,
+  "chapterCountModern": 14,
+  "chapterCountOriginal": 38,
+  "modernTextWords": 3106,
+  "classicTextBlocks": 1802,
+  "classicNormalisedWords": 106850,
+  "modernGenerationPending": 28,
+  "classicCoverPendingRepositoryTransport": true,
+  "historicInteriorPlatesExcluded": 8
+}

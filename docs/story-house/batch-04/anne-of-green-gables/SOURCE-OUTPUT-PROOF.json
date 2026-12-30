@@ -1,0 +1,42 @@
+{
+  "chapters": 38,
+  "blocks": 1802,
+  "verseBlocks": 9,
+  "normalisedTokens": 106850,
+  "allChapterTokenSequencesEqualExactFourthAfterTwoPhysicalCorrections": true,
+  "frontMatterBlocks": 2,
+  "terminalMarkerIncluded": true,
+  "sourceSha256": {
+    "pg64365.html": "4d5b63fe38c129d852e8b5467bb3c0e02ca6d02f52faad7e00307375dc5c9be9",
+    "fourth-impression.pdf": "e6f17e434ed8ea3e367353512185ec327014f07d40e66063b6eb75c263ef2323",
+    "proofreader-4th.zip": "b251781e1881b7feacec6a8949039afc13609d21cb1ad478d45f1a3e689612f7",
+    "classic-qualified.json": "a5439c3518c0cf60c5be39301049944ffd27a96e8889140fcfbb6b50d3ace414"
+  },
+  "variantCorrections": [
+    {
+      "chapter": 1,
+      "pg": "asylum over in Hopeton in the spring",
+      "physical": "asylum over in Hopetown in the spring",
+      "pdfLeaf": 24,
+      "printedPage": 8,
+      "visualScanVerified": true
+    },
+    {
+      "chapter": 20,
+      "pg": "Bitterly did she repent the license",
+      "physical": "Bitterly did she resent the license",
+      "pdfLeaf": 255,
+      "printedPage": 231,
+      "visualScanVerified": true
+    }
+  ],
+  "sourceQualification": "PG structure/typographic punctuation retained with those two original lexical variants restored. Word-token equality is not a claim of identical facsimile typography or punctuation. CC0 exact-fourth transcription independently checked against named scan by same proofreader; separate Wikisource 11th impression corroborates content.",
+  "classicReaderPagesIncludingFrontMatter": 221,
+  "outputNarrativeBlocksEqualExactSourceOrder": true,
+  "modernChapters": 14,
+  "modernSceneCount": 28,
+  "modernGenerationPending": 28,
+  "historicCoverQualifiedLocal": true,
+  "historicCoverTransportPending": true,
+  "historicInteriorArtExcluded": 8
+}

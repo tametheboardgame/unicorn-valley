@@ -1,0 +1,5 @@
+<!-- block:c01-p032 -->
+“Well, of all things that ever were or will be!” ejaculated Mrs. Rachel when she was safely out in the lane. “It does really seem as if I must be dreaming. Well, I’m sorry for that poor young one and no mistake. Matthew and Marilla don’t know anything about children and they’ll expect him to be wiser and steadier than his own grandfather, if so be’s he ever had a grandfather, which is doubtful. It seems uncanny to think of a child at Green Gables somehow; there’s never been one there, for Matthew and Marilla were grown up when the new house was built—if they ever *were* children, which is hard to believe when one looks at them. I wouldn’t be in that orphan’s shoes for anything. My, but I pity him, that’s what.”
+
+<!-- block:c01-p033 -->
+So said Mrs. Rachel to the wild rose bushes out of the fulness of her heart; but if she could have seen the child who was waiting patiently at the Bright River station at that very moment her pity would have been still deeper and more profound.
