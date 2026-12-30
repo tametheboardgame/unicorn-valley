@@ -201,8 +201,8 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "87 actual modern source PNGs and 52 exact Git WebPs independently visually reviewed. Six final hidden titles fully WIF materialised: Potter 16, Grimm 13, Andersen 19; first 4 Phoenix exact reviewed. All 110 historical images independently reviewed previously. Root local base exact main fc002a0e and 43-title disposable catalogue (six additions, non-public), exact 231 public title file nodes with book manifests publication-only change. Independent both title + physical Grimm reader tests 96 pages/84 images, Adventure unchanged. Potter/Andersen actual route sweep underway. Remaining Pyle last source, Black Beauty all selected/staging, Phoenix generation and staging; no grouped publication or production claim. Generated image transfer strictly approved local source → Drive → WIF.",
-    "checkedAt": "2026-12-30T15:22:00Z",
+    "note": "Nine titles final hidden and individually integrated in disposable exact-main 46-title candidate. 103 source images and 95 final Git WebPs independently visually reviewed; 110 historical assets previously reviewed. Root actual both entrances all edition/art combos on 9 titles passed 1,160 page visits/670 decoded placements, no Adventure changes. Further semantic anchor review found/locally corrected Puss Classic lion p046→p045 and Black Beauty Classic doctor chapter18-page04 c18-p013→chapter18-page02 c18-p009; focused actual both entrance verification in progress. All art unchanged. Phoenix last seven staging and final two benign revisions ongoing. No grouped production or publication.",
+    "checkedAt": "2026-12-30T15:51:00Z",
     "status": "six_independent_title_groups_running",
     "imageGeneration": {
       "state": "active_after_quota_reset",
@@ -236,8 +236,8 @@
         "puss-in-boots",
         "the-sleeping-beauty"
       ],
-      "head": "d03370af6dd6e4aad219e62a14e2d35cb806fd2f",
-      "state": "modern_art_production_and_qualification_in_progress",
+      "head": "464c6e46258217f18bb6da2d7b520798e7cf1762",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
       "modernScenes": 14,
       "historicImages": 2
     },
@@ -271,8 +271,8 @@
       "titleIds": [
         "black-beauty"
       ],
-      "head": "329e65f77bc0ebc95606527ccf24b7c69388c697",
-      "state": "modern_art_production_and_qualification_in_progress",
+      "head": "666c5a916e13adcbb2d710eea776ebea157f27cd",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
       "modernScenes": 24,
       "historicImages": 19
     },
@@ -282,8 +282,8 @@
       "titleIds": [
         "the-phoenix-and-the-carpet"
       ],
-      "head": "d9af90c791ec06d0d1780f9399d21025fc8f79f6",
-      "state": "modern_art_production_and_qualification_in_progress",
+      "head": "6c9a16e64152ad3441e8e5636424f73b03540785",
+      "state": "last_source_transfers_WIF_finalisation_pending",
       "modernScenes": 24,
       "historicImages": 21
     }

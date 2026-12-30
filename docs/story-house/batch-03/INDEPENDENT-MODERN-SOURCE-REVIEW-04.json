@@ -1,0 +1,2195 @@
+{
+  "reviewedAt": "2026-12-30T15:51:00Z",
+  "scope": "Independent actual source and exact materialised image review; final batch placement QA pending",
+  "sources": [
+    {
+      "filename": "sh2-b03-black-beauty-03-birtwick-v01.png",
+      "bytes": 3363201,
+      "sha256": "77cfd79df759cafdc26cbb8371490b88a8cf3588a769e38488a094b0d01a5550",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Birtwick: black horse with white star, right hind stocking and back patch, anatomically coherent, John and Gordon distinct, warm stables. Good anchor.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-kitten-01-kittens-v01.png",
+      "bytes": 3715565,
+      "sha256": "f857026d54375ec491070219344a3ae31d6aae5d398a6761106b34a77332de63",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Exactly three distinct kittens, blue cottage door, green foliage and two distant ducks; paws and tails plausible, playful opening scene.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-nightingale-01-forest-song-v01.png",
+      "bytes": 3542706,
+      "sha256": "2044db1c11600cc840985f645a084d38f7ec88ddd95160b1f2dfd38d62cfe6f9",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Girl olive robe, dark buns, basket; small brown nightingale on branch at sunset, palace at distance. Good anchors.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-nightingale-02-emperor-reads-v01.png",
+      "bytes": 3363893,
+      "sha256": "e52a53f631927d05f7bcaaa2d2dbde9e02cd07396440aa501a008d115d494dba",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Emperor amber dragon robes, black gold headwear, thin beard, assistant ruby robes in richly painted palace; book legible as object without fake prose.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-01-coral-palace-v01.png",
+      "bytes": 3749333,
+      "sha256": "1206db25ef98d456ef09d7d54f29c0a9386fcd6a934bf5c921c392995599e04a",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "observed": "Young mermaid teal scale tail, long brown curls, red flower, green blouse, garden and statue. Portrait center-safe.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-mice-01-doorstep-v02.png",
+      "bytes": 3381763,
+      "sha256": "f1e95288c685eac73804bc4816e9a7efc16753a2da0793001fc5056c82d2ddd9",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Two distinct brown and golden-grey mice approach red brick dollhouse, cream bay windows, open front door, floral rug, no empty pram.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-kitten-04-wall-v02.png",
+      "bytes": 3880525,
+      "sha256": "01241726d32f5bf4f79c2db1224047a480a7782642c24a9e812d90a1ccfb3f2c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Three kittens in correct slate/white clothing, Tom blue suit buttons and straw hat falling beside stone cottage and pond, identity consistent.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-puss-in-boots-01-boots-v01.png",
+      "bytes": 3525358,
+      "sha256": "91f7f7ed929b2b6e4d8225697de6d86802bc2adcc293f3e8fc3f002fe0cf648c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Puss grey tabby upright, brown boots, sack handed by tailor, three coins, Jack and mill in background.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-07-bargain-v02.png",
+      "bytes": 3492945,
+      "sha256": "db9f673cb5744366fef2c14bee6359042f9d0ccde10d47068ba87e5a98cf6223",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Bargain: same red flower, green blouse, teal tail, remote kelp cave, serpent-tailed elder and glowing potion; no palace.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-01-egg-discovery-v01.png",
+      "bytes": 3006395,
+      "sha256": "2f3b0bba6dc18483116b8e9df91f9737934f5f623f956dcc47aa1f1c3bd8312d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Four siblings in brown/blue/green/pink, carpet dark blue floral border, golden glowing egg, fireplace and Edwardian room.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-02-phoenix-hatches-v01.png",
+      "bytes": 3055217,
+      "sha256": "22ed27699fc350295e4aff38b339ae0728113ca8a83cadb2b2ee59a6b741a10f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same four siblings, clothes, room, carpet, bird hatching in fireplace with golden swirl; no redundant egg.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-rapunzel-01-garden-bargain-v01.png",
+      "bytes": 3711758,
+      "sha256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Garden bargain: greens, father, witch and distant stone tower.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rapunzel-02-tower-songs-v01.png",
+      "bytes": 3913221,
+      "sha256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Rapunzel green dress/gold braid blue tie; high doorless round tower and birds.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rapunzel-03-a-new-friend-v01.png",
+      "bytes": 3326003,
+      "sha256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Corrected rope-free tower wall, prince navy/gold cloak reaches Rapunzel, no sword; same braid and tower.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rapunzel-04-silken-ladder-v01.png",
+      "bytes": 3706649,
+      "sha256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Corrected braid visible continuously from head down dress and to floor; knotting silk ladder, same room and clothes.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rapunzel-05-far-from-home-v01.png",
+      "bytes": 3457293,
+      "sha256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Short hair after cut, same green dress and blue sash, bundle, dry hills.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rapunzel-06-long-search-v01.png",
+      "bytes": 3516137,
+      "sha256": "e6679dffe3effa3a9788e83f6c288bc7d9d69b24d4f6e187cd2223aec9392639",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Prince worn gold cloak, cane, closed eyes and listening towards cottage in same dry landscape.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rapunzel-07-home-at-last-v01.png",
+      "bytes": 3621491,
+      "sha256": "124196ad31b5425d9704a91d7ecfcd86fe682d070fd36fe0dd3c35f1d1c15f7c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Short-haired Rapunzel, same prince now sighted, exactly two children at cottage with garden.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rumpelstiltskin-01-a-boast-v01.png",
+      "bytes": 3474753,
+      "sha256": "e7b5040fbed4834470eccde0ee592fe980e950aa722a4d4f36f4ff54517d7ab3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Miller daughter red dress/white apron gold necklace, king purple, straw and empty spindle.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rumpelstiltskin-02-first-night-v01.png",
+      "bytes": 3522556,
+      "sha256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "First night necklace on chest, gold strands, matching man and daughter and spinning wheel.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rumpelstiltskin-03-third-night-v01.png",
+      "bytes": 3559826,
+      "sha256": "e7f72b0e9dd19c5cd02ce954646b95a7e8880a914d396892aab4c929b1919731",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Third night no jewellery, straw, same little man, apprehensive miller daughter.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rumpelstiltskin-04-the-promise-v01.png",
+      "bytes": 3663837,
+      "sha256": "52f16c4da049f24358e160252730e164db4ad98cc5861698505306f4a9fe91db",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Queen same facial identity dark hair, new teal gold robes, one baby, little man confronts her, same nursery next scene.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rumpelstiltskin-05-hidden-name-v01.png",
+      "bytes": 3538382,
+      "sha256": "38c80976ca389cdc12f3bf0f8ca796d5a7771b9cb42eb32c92654f9542cb4862",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Messenger woman and horse observe little man dancing at cottage fire at dusk; coherent and centre-safe cover.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-rumpelstiltskin-06-last-guess-v01.png",
+      "bytes": 3654847,
+      "sha256": "8520ad5aae77b91e37d0c40bc44e640484def12283c40b062360533db7c4ee79",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Queen and baby same on chair in same nursery, little man exits whole and angry, gentle resolution.",
+      "result": "final selected source visual pass; exact WebP and actual placement pending"
+    },
+    {
+      "filename": "sh2-b03-kitten-02-tea-clothes-v01.png",
+      "bytes": 3676845,
+      "sha256": "5ba55b3c35ca4d5f6b4cf8e8d0e182057f2f571afa661d82af054a5a53ca105e",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Mrs Twitchit in pink dressing Tom in blue and two sisters white pinafores; straw hat on stool, correct three kittens.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-kitten-03-spills-v01.png",
+      "bytes": 3770649,
+      "sha256": "731c6c9501b4f4502581a29adae65da5d6eb850c78a0df65060357d55abe1874",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Three kittens outside same blue doorway, Tom hat still on, sisters show green stains.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-kitten-05-ducks-v02.png",
+      "bytes": 3786602,
+      "sha256": "f4bf894fb8af4a1cd5e2c3f36724cf579ee313b69d83ae43612ed3c49e321000",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Three white Puddle-Ducks beneath wall, bonnet and collar only starting to use clothes; correct progression.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-kitten-06-drake-v02.png",
+      "bytes": 3548215,
+      "sha256": "f93cd62f494f2c0c012da44b523945f3be9f16390cf57f2283f5b60c86239ccd",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Three white ducks marching: drake blue suit, female ducks white pinafores and hat, no extra ducks.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-kitten-08-pond-v02.png",
+      "bytes": 3568135,
+      "sha256": "4f4567385f93894f7ed95d9b93e85108619b40292d8ba6c37d5c9a1ec972d756",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Three white ducks in pond, same two pinafores, blue suit and straw hat floating; accurate finale.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-mice-06-dolls-return-v02.png",
+      "bytes": 3479855,
+      "sha256": "e003648aa59e8344da669b6bcb00e49e695166dd7a9dbc48f88a42e7602d1c8c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Two porcelain dolls (blue blonde and pink dark-haired), toppled furniture and broken plaster feast; no animate mice in frame.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-02-five-sisters-v01.png",
+      "bytes": 3885282,
+      "sha256": "d1c79f6d126e55b901a92b2a18c4b743e6f47febf6ba97e17dc511bbfe3f637c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Exactly five older mermaid sisters plus main girl in teal with red flower; differentiated tails and same coral palace.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-03-first-sky-v02.png",
+      "bytes": 3219337,
+      "sha256": "b33984c03f286556395fa749718afa1c5cdcab7a1dbb6a881f9206104709ed40",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Mermaid peeks from sea observing distant ship prince under fireworks, no direct contact or surface palace; white flowers appropriate ceremonial wreath.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-05-rescue-shore-v01.png",
+      "bytes": 3539278,
+      "sha256": "6d745ff2f6d88452fd4bbf0c5cdfaa854903e969fac969c754aa0223d249544f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Mermaid hidden behind rocks while dark-haired young woman calls help near unconscious prince on shore; dawn and distant mountain buildings.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-06-grandmother-story-v01.png",
+      "bytes": 3652908,
+      "sha256": "02111329a2055070376c1222ae5ca9807a9ade6e97d891cc96a0a2adb839a824",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same teal-tail red-flower girl and silver-haired grandmother purple tail, pearl jewellery in familiar palace garden.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-nightingale-03-branch-singer-v02.png",
+      "bytes": 3618228,
+      "sha256": "5695387f962ae9c7187d08696ecdccca4dc26d3993e88b67fd9c791237953fc7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same girl green robe, basket and three court visitors, small brown real bird now pointed out among willows.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-nightingale-04-golden-perch-v02.png",
+      "bytes": 3353470,
+      "sha256": "bb18d23e23333b7ec4c0bce02255965c0f58f1d8b69fb212c66efd98be27c39a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same emperor/throne/robe, actual brown bird on golden perch, girl once at far right, no premature mechanical bird.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-03-flight-to-france-v01.png",
+      "bytes": 3080584,
+      "sha256": "dc6d0facc249474de0ddfc47ff55ba95bdd30d034223d25c7a5e160ff3567196",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same four siblings and patterned carpet flying above cliffs and French countryside, golden phoenix at front.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-04-tower-rescue-v01.png",
+      "bytes": 3320240,
+      "sha256": "608f775f83bcda92257e3e08d21592e7cb4ab470bbf04c081121ca62a16d50af",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same children and rug in stone tower, phoenix flying with food basket, warm happy faces, correct rescue.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-09-doctor-v01.png",
+      "bytes": 3299685,
+      "sha256": "db4c244022e19d941d2b0899753962b25a47db170785ed4f761d54b75a422bd7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Black horse star, single right hind sock, white patch, John recognisable, doctor at door with lamp moonlit urgency.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-17-polly-v01.png",
+      "bytes": 3311215,
+      "sha256": "40b74673dfe6f316ec071e5401fdb44c4a1eeec295f9b91b59646d83e920847a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Black horse retained star, right hind white sock and back patch; Jerry moustache/cap and Polly at city doorway, carriage; distinct from John.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-kitten-07-upstairs-v01.png",
+      "bytes": 3466379,
+      "sha256": "bb0a58d8808ab0889a10008afa07ad1cd5a5399be5663f1d551cd86b0d7e06cf",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Exactly three undressed kittens on four-poster bed, same grey and gold coats, pink curtains, no remaining clothes.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-mice-05-bolster-v01.png",
+      "bytes": 3351851,
+      "sha256": "dc2fc7d4f2fa94703229c12671dbeb89e0efc6edf270bab70a9e5cf2c15861e2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Two recognisable mice carry blue-striped bolster outside same red-brick dollhouse and floral carpet, feathers strewn.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-puss-in-boots-04-fields-v01.png",
+      "bytes": 3749467,
+      "sha256": "d7e553623abfcd3dc9e6e9426be86a8ee6e2c7cbc13afa7a0a18ab8aebef582a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same grey Puss with brown boots and sack, workers holding wheat, distant castle and cattle; no franchise styling.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-nightingale-05-mechanical-gift-v01.png",
+      "bytes": 3413708,
+      "sha256": "e80e5bd6bacb4f272f663a243580a37af399bfa8bfb3d9f8e8a40f028e9ffe32",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Brown real bird and distinct gold jeweled wind-up bird, court characters retained, matching palace and one girl.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-nightingale-06-open-window-v01.png",
+      "bytes": 3306192,
+      "sha256": "5e1bd10297a4a398a2821611ca5c8bdcd9a71b935be464b2629d3cb2b931832e",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Brown bird flying outside palace window as court applauds mechanical jeweled bird on golden perch; age-appropriate mood.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-nightingale-08-free-friend-v01.png",
+      "bytes": 3487509,
+      "sha256": "7ebd7f7226c7b53fcce1cc55d2a7194aa29166c9104643ad36ad67abd4000148",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Restored emperor joyfully welcomes flying real bird, same mechanical toy rested on table, girl/court and gold robe.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-05-sunny-shore-v01.png",
+      "bytes": 3358146,
+      "sha256": "caa9e6f75730fe7494a4bbe8e99a8788c5f431153cf6ff176885de6f66e22aa6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Four siblings, familiar carpet patterns and clothes, infant held by elder sister and smiling adult beside tropical shore.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-19-ginger-london-v01.png",
+      "bytes": 3280096,
+      "sha256": "d84b81e43d6e05934b00efc80817c2a9d0ec56aeb78aa92ff74faaccdaa8159a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Black Beauty has star/back patch/right hind white sock; Ginger chestnut with no white blaze, narrower build, London cab stand.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-mice-02-feast-v02.png",
+      "bytes": 3591018,
+      "sha256": "6e0f8f3337390f46d42cfd0e945c460ab561992387dd54edb31125d5e100c393",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Pair of mice at miniature feast; distinct two coats, correct tiny red ham and toy banquet with intact food.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-mice-03-plaster-v02.png",
+      "bytes": 3696172,
+      "sha256": "f2364c5e85213c0c37a102ba28d528adc55d6ca30d2a0ebfb1ddd5ae58f264e6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same two mice, broken plaster ham revealing pale interior, small shovel, dining chairs/wallpaper; no real injury.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-mice-08-sweeping-v01.png",
+      "bytes": 3184389,
+      "sha256": "d55ea4b8f752c910aa6bb333322eecf0d31b62cc86cf554b40bdb7a315aa46d7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Hunca Munca tawny in pink dress/apron sweeping same dollhouse threshold, tiny mouse hole and floral rug.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-sleeping-beauty-01-fairies-v02.png",
+      "bytes": 3703176,
+      "sha256": "156dee25dc68f5c0c4e539a3528b2f815f61901a7b98402bb8c121c615c68ff7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Exactly six invited fairy godmothers with differentiated dresses, six jewel goblets, royal parents and one baby; no seventh yet.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-sleeping-beauty-03-spindle-v02.png",
+      "bytes": 3415603,
+      "sha256": "d3af2c338195652e40b77fe750228001409a1fa367631c3e9de72098eb441ee1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Princess pale blue/cream wearing long auburn braid approaching old woman and spindle, tower room view of countryside.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-04-storm-rescue-v01.png",
+      "bytes": 3369420,
+      "sha256": "18988fe942cbd22dc09f35054d58b8eebfd497a293b7ad2a81de6aa7c5cbacc6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same teal-tailed young mermaid in storm supports unconscious prince, wreck in distance; non-graphic danger.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-08-human-feet-v01.png",
+      "bytes": 3369277,
+      "sha256": "18b33fff4619a4f3d2c495cbc08cd10d7cca2ccb742544143ad49c5ffb389825",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "New human legs/cloth and cloak, same brown hair and red flower, prince navy/gold helps at marble stairs; shoes plausible after clothing.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-09-sisters-visit-v01.png",
+      "bytes": 3252265,
+      "sha256": "dd5e56bc79e78d8d691f85592949c86aa330f02b2c8f4c1800eb47e6025a9605",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Main girl in teal dress with bare human feet at water edge, all five distinct sisters matched to initial colors and ornaments.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-10-wedding-ship-v01.png",
+      "bytes": 3431615,
+      "sha256": "0a041897ac31f6f8239a692e2966b2c8784c2b3700a6b67b7dcfa5524bfaf2ce",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same mermaid teal dress, prince navy/gold with dark-haired bride in lilac, on decorated wedding ship at night, no duplicate bride.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-little-mermaid-11-dawn-air-v01.png",
+      "bytes": 3038661,
+      "sha256": "140ee36247a343f8bcdc7c9d0e42a27b5fe45b9d85600b5e095a79dc1df8db65",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Air-daughter peaceful transformation, main girl teal translucent dress with same long brown hair, three friendly air spirits and distant ship at dawn.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-nightingale-07-night-of-illness-v02.png",
+      "bytes": 3029342,
+      "sha256": "f7cbc1e855a20975b28e594a1215c27092b545a80023db01bd0f44100c1f94cc",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Sick emperor with grey temples, same face/moustache, brown nightingale on window branch at night, gold toy inert on bedside table, gentle atmosphere.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-21-winter-v01.png",
+      "bytes": 3254705,
+      "sha256": "7329ab7c541740668880126a2310821490a04b5073278feb8ba4d50353fdf70e",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same black horse and Jerry cap/coat/mustache, carriage and snow at Christmas London, right hind sock.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-23-farmer-v01.png",
+      "bytes": 3383164,
+      "sha256": "0e69795922822c593fcf695501eede10ea3914770d7e57d93815c456a6446c25",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Farmer and boy in meadow greet rescued horse, exact star/back patch/right hind sock, knee scars visible.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-24-last-home-v01.png",
+      "bytes": 3440531,
+      "sha256": "3c86211bc77df165183ab8c9019f4cf9e081491acc1049f7abe218b147f4f00e",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Three ladies behind fence, adult Joe greeting horse on green pasture, coat star/back patch/sock and knee scars retained.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-mice-04-paper-fire-v02.png",
+      "bytes": 3527985,
+      "sha256": "c893b8b3b8e96a7404f0750bc51319ab9160c803a58f86fb5cc738d522395440",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Toy stove visibly red crumpled paper, not real flames; same mice, fake fish and spilled glass beads.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-mice-07-christmas-coin-v02.png",
+      "bytes": 3538117,
+      "sha256": "9971c31759580b0233956ebff40b6b7f53aeb1e584c6a91578eec933ec90fac2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same two porcelain dolls asleep pink/blue, two mice returning silver coin to stocking at bedside, lamplight.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-puss-in-boots-02-court-v02.png",
+      "bytes": 3191134,
+      "sha256": "e563543d06b496f42d5f1a064317f8594528361d1972a220474da16b523522c5",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same gray tabby boots, alone bows before King with apples in sack; court no Jack or tailor.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-puss-in-boots-03-river-v01.png",
+      "bytes": 3723905,
+      "sha256": "36e8843eeb7ee8dc8d0a9fd10c991d3128a457292b50c19978bee1ac3909bef3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Jack now borrowed blue gold coat at riverbank with King and Princess, carriage and Puss racing ahead; no active danger.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-puss-in-boots-05-lion-v03.png",
+      "bytes": 3133899,
+      "sha256": "46332e6d8c47f818220cf988ccfdb4f86387f69d627818032a33847653177e80",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Puss same coat, brown boots, castle room with giant lion in vest, non-graphic confrontation.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-puss-in-boots-06-mouse-v02.png",
+      "bytes": 3218796,
+      "sha256": "35110017f7e05f9b5c608322ed2f03f93d77d11f0e56b267209a421f58baea73",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Puss holds basket near open gate, single brown mouse with one tail intact leaves safely; sack and castle architecture.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-sleeping-beauty-02-curse-v02.png",
+      "bytes": 3649539,
+      "sha256": "0fc20e86439ffd202e84b137313950fcf627ee90622ee7f2a51a4efa431e38a4",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Six gemstone goblets same colors; queen, king, baby and sixth kind silver-haired fairy, seventh dark robed fairy distinct in background.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-sleeping-beauty-04-forest-v02.png",
+      "bytes": 3566608,
+      "sha256": "783af801bc136599ed32ac46536c61dcbe9fa7d8805bd5db82eef45e3813dab2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Dark impenetrable thorn forest with distant tower, no open path before spell.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-sleeping-beauty-05-roses-v02.png",
+      "bytes": 3754117,
+      "sha256": "6c70571f5f8b53669e7c3e3bafdb828fa80181dddd4a970cf97a6f6f6d2520da",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Prince rides white horse toward castle through open rose path, correct coat and direction.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-sleeping-beauty-06-waking-v01.png",
+      "bytes": 3506605,
+      "sha256": "e76d9d8796189801778c8c621a2f3f140a0703b5c2fcbff33c4216022152f767",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same auburn braided heroine seated green sofa in same spindle room awake, prince politely extends hand, no kiss.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-the-sleeping-beauty-07-garden-v01.png",
+      "bytes": 3824378,
+      "sha256": "dac9d6cd34de833755281c42acfdbfc04cd918c7c198a4df7a3c127e53bfbae1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Same pair clothes, rose walkway and castle, friendly conversation and center-safe composition.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-06-flower-crown-v01.png",
+      "bytes": 3576539,
+      "sha256": "ff8845fe21ef2893a5f389844cb393d2d35d58b809b981771afa69b2d0ca8339",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Cook receives flower crown willingly from warm island hosts, two sisters visible nearby, dignified community.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-07-rani-gifts-v01.png",
+      "bytes": 3565288,
+      "sha256": "607f7c97708a450e7a09ebb5f424d5f72c4f8b3725a3f89c108c5c7c2fdbf5bf",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Rani offers brassware and textiles to same four children on exact blue/red carpet, respectful market context.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-08-bazaar-kindness-v01.png",
+      "bytes": 3171343,
+      "sha256": "b783b1f0bbe28d1947ccbf3d3531997b889b08d39a5f39336797cd7e9988252e",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Four children carry rolled carpet at bazaar with Mrs Biddle handing it back, familiar medallion and fringe.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-01-meadow-v02.png",
+      "bytes": 3427497,
+      "sha256": "45b52ea38695644044937f3c1d8d3d2298e73c682366e46e5fa95bb25de34957",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Black foal with single visible right hind stocking, star and faint back patch; mare brown, meadow.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-02-growing-up-v01.png",
+      "bytes": 3408452,
+      "sha256": "336d4f2362532a124af27a674ae899ff40724abda225dea46e2babe2742f05fc",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Grown black horse with correct star, back patch, sock; handler introduces bridle beside cottage.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-05-storm-v01.png",
+      "bytes": 3747268,
+      "sha256": "a573b308f7bd2e96422d81146a10fa8f742422f6d1a0449545c46118333ab1dc",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Storm: Beauty harnessed correctly, John on ground and Squire in carriage, broken bridge ahead, right hind sock.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-06-safe-home-v01.png",
+      "bytes": 3470931,
+      "sha256": "b7b177361772e956dd36826413b582d0bd641a92474b169268a0410122592d5f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Safe stable: John dries horse with towel, Squire beside, storm clearing, no added characters.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-10-joe-v01.png",
+      "bytes": 3243762,
+      "sha256": "8da02eb7378df3a6d14e818374638b2b5b86fc6b58ed291852d9505b1413e32a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Young Joe and Squire Gordon, same black horse drinks from bucket, markings consistent.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-11-earlshall-v01.png",
+      "bytes": 3596229,
+      "sha256": "735e5fd855e704c21315ce481034046022851628b5a7540c00d60f0dcab08e8b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Earlshall carriage with black Beauty and chestnut Ginger, reins and formal livery, correct noble house.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-15-horse-fair-v02.png",
+      "bytes": 3471100,
+      "sha256": "8c7c5a1e3625e6feb5777dce4c6e8752b6030c838b7f84e9c96cc9d05ac82989",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Jerry examines knee at fair, both horse front knees visibly scarred, same correct coat and cap.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-16-london-cab-v02.png",
+      "bytes": 3270322,
+      "sha256": "a953bbe1372e350a3db9bca16c6baad46041b80e1468903cd61d2dfe1d4721f8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "London black cab correctly behind horse; Jerry driving, star and sock retained.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-18-dolly-v02.png",
+      "bytes": 3618759,
+      "sha256": "88099462f6db1e7545e078a75606a1cf2ff5e6b71799abba2000c36d877e387c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Dolly hands parcel to Jerry under rainy cab shelter, older man and horse visible; same coat/people.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-20-kindness-v02.png",
+      "bytes": 3422797,
+      "sha256": "fa98c6b7bbe86799f471b01bc203f506066ea8f2852dc322220141b1b141835d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Jerry gently holds bucket for horse, markings and London stable setting maintained, no duplicate person.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-22-hard-times-v03.png",
+      "bytes": 3567049,
+      "sha256": "52b26d1d1156e5ecafdf89664a7ec9be2feeb0ab59594574a10235f4566a1bed",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Corrected hard times: loaded cart distinctly behind black horse, Jakes and burgundy-clad woman, knees scarred, same star/sock.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-puss-in-boots-07-hearth-v02.png",
+      "bytes": 3314782,
+      "sha256": "981d9740f46b845b28f5eee618c7f6b0961cbf465bff895e7409653d9bba69ef",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Puss same grey-tabby face, resting on cushion beside safe hearth with matched pair of brown boots; gentle exact closing motif.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-09-fire-office-v01.png",
+      "bytes": 3162234,
+      "sha256": "5432f79c1396cd92aba510b0edd662a1c99c3acff1cb4fe6a84723bef4cd5fb8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Four siblings same colours, phoenix perched on boy arm outside fire-insurance office, no carpet, correct period street.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-10-boardroom-song-v01.png",
+      "bytes": 2888627,
+      "sha256": "38c95bb8bfb9237526970257104312217b26ad9f6fbe1916adb9279d41f8593b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Four siblings watch adult clerks singing with songbooks, phoenix on mantel, no rug/carpet in office.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-11-secret-passage-v01.png",
+      "bytes": 3183601,
+      "sha256": "56311f3870a9e580f64f465b62c7aa9646a720abc86662cfa772ac3eacba119b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Four siblings, same golden phoenix and rolled carpet inspecting coin hoard in vaulted passage, accurate identities.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-12-french-family-v01.png",
+      "bytes": 3122944,
+      "sha256": "7455c02fa92d1909ba1a4d0c6a4d5a1b50277372c44aa94c891e90981c4735b1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Four siblings plus Henri and his mother at decorated Christmas tree, same outfits, phoenix atop tree.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-13-mysterious-delivery-v01.png",
+      "bytes": 3258733,
+      "sha256": "bafb321bc9514681b2eb68ede83e3c651d0afc0ab4a5e72d954453830814dc92",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Four children in familiar Edwardian room writing wish together, same carpet and fireplace, phoenix perched above.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-04-friends-v02.png",
+      "bytes": 3563488,
+      "sha256": "049dcaa12b407956e5d97d5b974419fbf586a74ec4ee9c3f27077e12d5fcc938",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Three horses together in orchard: black Beauty right hind sock and back patch, pure chestnut Ginger, dappled grey pony.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-07-inn-v02.png",
+      "bytes": 3456592,
+      "sha256": "06e5b846df81a1d5d3175e08f659ad8a8025fb149b4b6bb5d825bf1461ef9553",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Black Beauty and Ginger in stable at night, single stocking and no Ginger blaze, stable attendant feeding hay, cozy atmosphere.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-08-rescue-v02.png",
+      "bytes": 3284226,
+      "sha256": "65830573bb02926d65e6b0947754b9ac739febc2ed7d92ea787d463ed9a0be66",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Night rescue: rescued Beauty foreground and Ginger being led from smoky stable, Squire and younger worker; no graphic fire peril.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-12-ginger-v02.png",
+      "bytes": 3482657,
+      "sha256": "91af7909c7dbccbd30ca91a46c134c617253c2ebe66bb9163c1b5ae733f1c31d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Ginger chestnut, bearing rein, distressed but unharmed visible, two new handlers distinct, Beauty watching from side; noble house.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-13-fall-v02.png",
+      "bytes": 3225372,
+      "sha256": "b9c42a65ae6a435cc5b906482ad3659c0d02396727fc85e81e4e056bbfc28aef",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "After the fall, Beauty standing with new grey knee marks, correct star and single sock, helpers illuminate lane; no graphic injury.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-black-beauty-14-hired-horse-v02.png",
+      "bytes": 3410129,
+      "sha256": "2b80f97b233ad82dc9a2b3675c40c8e331c128dc6298b223676ab54d6ccb06c7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Hired horse scene with handler and seated farrier checking raised hoof, scars visible; carriage correctly behind horse, same markings.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-14-sea-of-cats-v01.png",
+      "bytes": 3299523,
+      "sha256": "ff4f15b8b4d08ba27b4cf43bc5abcb06115a3bbd1de4ff7ecff4a626ef0052cc",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Crowded nursery with a sea of fluffy Persian cats (illustrates the 199, not claiming every animal visible), same four siblings at doorway and rug/room.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-16-burglar-milks-cow-v01.png",
+      "bytes": 3231720,
+      "sha256": "11e0b6e04f38928b00d6e90827116e338cbfdf9e3359db6b08db17dd5c661add",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Brown cow milked by kind helper under adult supervision; four siblings, phoenix, numerous cats and same medallion rug, safe whimsical scene.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-17-darning-the-carpet-v01.png",
+      "bytes": 3255450,
+      "sha256": "e410c9f67178ea4f9453efd5ebb52bee6be7a10edbaaad7a94c573c426160218",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Anthea and Jane same blue/pink clothes repairing torn rug with thread and needles, phoenix on mantel.",
+      "result": "source visual pass; final WebP and placement pending"
+    },
+    {
+      "filename": "sh2-b03-phoenix-18-flower-wedding-v01.png",
+      "bytes": 3538259,
+      "sha256": "a010db3e7a958b101301ff2c099e2010124d836bd38aad7b79d8aad069b1af11",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "observed": "Island wedding: cook in white with same face/flower crown, former burglar groom, dignified island community and four children, no duplicate sibling.",
+      "result": "source visual pass; final WebP and placement pending"
+    }
+  ],
+  "webps": [
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+      "sha": "288fa7110fb20898d71f3d735fa35e6238d53048",
+      "size": 545556,
+      "sha256": "602b47f28a50852b108b885a1a4f09be7d98eee26665cd8bedbd626945c7e717",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-02-tea-clothes.webp",
+      "sha": "7eada746e25ca3ea29b5255c9f0bf7b94f1bbcf0",
+      "size": 534722,
+      "sha256": "b580a2cb5424d7a8ba3b56a452bed92efd34d59bf9d2486b823e1fac1a9a5f56",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-03-spills.webp",
+      "sha": "f728e944fa32f353a44d8651b031a88c453db3ad",
+      "size": 566004,
+      "sha256": "d6cf8d5bc51f1cd6feab3752d8a8e5de4603679d098b13cdd78eb9357c874f79",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-04-wall.webp",
+      "sha": "f4452e067c37e04e7267b9342c4ef1e68d6c78a9",
+      "size": 598492,
+      "sha256": "7b1a4694dc457ba3eb156fb2b3185aadc488eb0c65b5a412ba5c0bbc13d1dc15",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-05-ducks.webp",
+      "sha": "f057c3a65fbbfd3e9c76eee5960d4ea4b0fa0480",
+      "size": 575818,
+      "sha256": "dd06f82adf655b2f6be24840fb1d9ab81a6b4dc8d6507282878f9330ef4adf80",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-06-drake.webp",
+      "sha": "4a959dcc45ef8ca092db3c394d56b8b0d32d0aa9",
+      "size": 487204,
+      "sha256": "1b73e1954e624e5f516852d73e69c017315ffd21ec6d2b7152ae64765396125f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-07-upstairs.webp",
+      "sha": "4aa1a57dbe167d13698b04f20e7d6e393c8f23e6",
+      "size": 486000,
+      "sha256": "89abd71a9a465d69d440e124aaa8b9fe1c96ace038a87a57ca3f3f5366de5623",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-08-pond.webp",
+      "sha": "59b18560dd3781971a23bc2f55b708a5507ee179",
+      "size": 520604,
+      "sha256": "aac32a212da8383f6f44ea727e2b07dd2624046deb163baa6a23b5965b4c9baa",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-01-doorstep.webp",
+      "sha": "7e7bc8d9c4ecf55c1b76444aa8e157c22d798043",
+      "size": 471634,
+      "sha256": "517693be0ba5f5a08a3725069aa7cc9e657fa024dc11138c6cde710908079707",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-02-feast.webp",
+      "sha": "8304bebd464b002d98eabb01212fd7fe7ff47e43",
+      "size": 546040,
+      "sha256": "95e90405db4aed89d0774433db899a7769259fd7b2151a1f2981c0453de975c4",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-03-plaster.webp",
+      "sha": "ec2f0fc5b80eca5368df5a7439530a18c59e3421",
+      "size": 544530,
+      "sha256": "8bd7636076df8fe3b09617575f3cb9e39448ce1e0e87ef13d7db712d8b35e065",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-04-paper-fire.webp",
+      "sha": "1baa6061d83a36d1ff0c51738a48d48c34e7e285",
+      "size": 483594,
+      "sha256": "19bea36348d067368d2d3a0ca5e42e697c05a54775124f142ed749297c673013",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-05-bolster.webp",
+      "sha": "67c34be76f49de6c6d49649eb021f30d23cceb63",
+      "size": 466386,
+      "sha256": "a75bd79320d508c8243bddb20083b3d9df0a791f379dea663940728b681f052f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-06-dolls-return.webp",
+      "sha": "0085454727fc23585b80d9123aa3cf85873f5c6f",
+      "size": 491592,
+      "sha256": "d251c7ab656b9be9871db326957a67477a7aa8e5251a81bb43e2a3454d80c4f9",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-07-christmas-coin.webp",
+      "sha": "17cf00c6daac916db75a2d16a334c1198d964be1",
+      "size": 501712,
+      "sha256": "1c535dab064f91faa3ebe86fd92c0858206eb1b4a396b604f53d2c5a331f5574",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-08-sweeping.webp",
+      "sha": "553a57d0f093aeec9d30f90ba5dc92f1223ed804",
+      "size": 431006,
+      "sha256": "e2576a53aa6d92f911587a78ebc9153a47367bb97f383936366934db0264b92a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+      "sha": "0b013414c1ddd1456ab78c9114baed1a1ea5bc48",
+      "size": 574044,
+      "sha256": "731698733a1292571147ba7c5a9b94acee40e6321d2b55c593e571bcbc30b763",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+      "sha": "417ecbadb68bc91ba6321fd8b5b647176e9dda75",
+      "size": 642290,
+      "sha256": "4ee98a03d25755dbfbb76c6b5acc413c137fd7c699a371d464be5a13dea2a416",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+      "sha": "1ec4435ce9ae7557e75c0d19040cdbda6cc9b7f4",
+      "size": 483278,
+      "sha256": "b13b3c7617d56366bbb8bfd723a5879ef19a188c1fb768caff12ae4dc6d68d61",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+      "sha": "10cc6fe99ace393fa6e217d68e6e027abf498ce3",
+      "size": 589390,
+      "sha256": "1da47bb1bab4071b50b355a31170a3fb570f99d5839d141fbf6eb968d50174c8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+      "sha": "cefd545797442245c0d164f2f302db6218b84971",
+      "size": 491502,
+      "sha256": "9e7e28282ab16163faae032a41f91bda77d776fdcf1af16b6ea7438ad54bc589",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+      "sha": "d52f51547cf6bf638ef928ca4c9944adfc81f3e7",
+      "size": 538310,
+      "sha256": "d374cbc630162bfa984ecf8fa84a6aa3c65e8ab84f599c04604535b669403808",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+      "sha": "4a714ec1ca4bcf276fe1cae5fcc563e579194bbe",
+      "size": 561698,
+      "sha256": "b658696248a06f9329e0ec757703b34ad3fd5cd5c44c0528818ef83bb0981178",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+      "sha": "0fbb0e306dcf936701bed165f067cad90a534398",
+      "size": 516798,
+      "sha256": "38f2b701ed7ec721ecc764f519e17a4ae103afdb3ce9798788c264fba842266b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+      "sha": "9d1e57e3e37c05b93d3dad08f2ebdbd3db40c7a7",
+      "size": 540708,
+      "sha256": "5c481f1feb441295f9bc99b6838839fb92982c270c39e20d9040a03ee598140c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
+      "sha": "6aab3337ebdd0b0420d7a7df36138802d1b0f4c4",
+      "size": 548410,
+      "sha256": "ed6c56b2beb4615bae65ea7b43113d85e228eb251374daa077cfa10c5577437d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+      "sha": "c743183f83cc934d897a6aafb6a44f81f16c9ec7",
+      "size": 578716,
+      "sha256": "f319610b597b21ff82ec823693bcfd5c4aeb1f35718dffee5f25db9b938361d3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+      "sha": "2b551f86ca30728fc7b20a57d079381c82656378",
+      "size": 548992,
+      "sha256": "579e39771393bf1d9ebccb2d01f7ef8ea431454c33e481dab827a732554dfc43",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+      "sha": "2cda738ce07e6252fb0e12eaca5e78ffb5b95e07",
+      "size": 588438,
+      "sha256": "0743b07af73ca368d55851309d9467fba8e279f87d1ab5d5b476f5d2d64d7677",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-01-coral-palace.webp",
+      "sha": "1acddb3279db1413d4acc3567a5ea567448dfae4",
+      "size": 575302,
+      "sha256": "7768bc4fa821c2eb3f7cdd4715eaa68ebee6985f4b4bd084600e9e81c852ffe7",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-02-five-sisters.webp",
+      "sha": "52bb53d4b58ff8918539584f53889bdca4f19edf",
+      "size": 623800,
+      "sha256": "3cca8b45ef1d29011121018ca72c23e6cd2a118eaf51a8e461b886933582fc56",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-03-first-sky.webp",
+      "sha": "67267da69a038b5c5d0a47b2975ecadf1b9d0736",
+      "size": 464980,
+      "sha256": "1a505ff07fd32f8b8f49f51aaacf38a4078585e951c8a1fd4f11e533f443ef78",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-04-storm-rescue.webp",
+      "sha": "0d8daa85a8ca27754ae1ae5e105295703628c400",
+      "size": 465634,
+      "sha256": "b972f066d3a958d6a274b118327acfd0751d2e758bb425e254f9cb0c9313090d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-05-rescue-shore.webp",
+      "sha": "68b33f0486e1a1f158c08d70776c06c1b3782bbb",
+      "size": 533146,
+      "sha256": "a95b79f376b064a58cd14d57a6b5ec9a4ebf720d37afa7ee050999e83ec77fa2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-06-grandmother-story.webp",
+      "sha": "52bbbbf80e85b658361ceea391fb3a47d3c9ecaa",
+      "size": 563848,
+      "sha256": "865187aa607a3adf23a17145f7488a353d831433e26490a08396cb3166777cf6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-07-bargain.webp",
+      "sha": "e71354c9207bfa19f73d2f94838e6911ca81af4d",
+      "size": 503342,
+      "sha256": "93944b82ac84bc1a19fe2c77fd3041ed67d8990d4259ba188a88021114cb8b13",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-08-human-feet.webp",
+      "sha": "0b703261d238cdfe149f7d1f32d09129d01e40e0",
+      "size": 497180,
+      "sha256": "5c160811a7367106719c57c1e74d94601b2080ca64290ef45b1664bba0114b00",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-09-sisters-visit.webp",
+      "sha": "c01847336a816bb0e7dfea2eab3eae00d4688665",
+      "size": 463408,
+      "sha256": "b64c4ab570ce6dc7d52377d91ec245d749845edf8bb691ae04745d0c9a5e9b55",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-10-wedding-ship.webp",
+      "sha": "ec88979d8094217072d8f14d86862311c94337bd",
+      "size": 518278,
+      "sha256": "6a4a8c5d7e194a8f22f7caf05c431469a0cb937c608219a0061234dd6fc68cc5",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-11-dawn-air.webp",
+      "sha": "f113dae84794378351542326b0f8b1df55219629",
+      "size": 373136,
+      "sha256": "a631528506af971da5d6b0efa1569adc8ff9dcf47afa0982163101176facb7b7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-01-forest-song.webp",
+      "sha": "180376e3819c76a417e586e32f9ba93c861f2b8d",
+      "size": 504578,
+      "sha256": "8b17e9ccedc867ad0aa33f1bf71ba26707d29de8baa24c7f7803631f2c949628",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-02-emperor-reads.webp",
+      "sha": "181c6e26a95876d19e287ad03dbde0a1411121a2",
+      "size": 469912,
+      "sha256": "a947e9edc2950dfd8ff984f6a19144ab70a59454f8a22a31c631d044e6074ed4",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-03-branch-singer.webp",
+      "sha": "68311608194514a22437028ee376cb6bf97c6799",
+      "size": 556226,
+      "sha256": "5d19e2c2c9f76d73bf184d34a13b0061efea75a823841d6387752a0259507679",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-04-golden-perch.webp",
+      "sha": "71ce3f087c9618e14819935e8868fe3fca046fdb",
+      "size": 480358,
+      "sha256": "a10e25111c098435a1192dd873303bd18786453d5342ea988a999f304bc3bd72",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-05-mechanical-gift.webp",
+      "sha": "a9a16d4aa175269e98577953b470a7653c09edf3",
+      "size": 488992,
+      "sha256": "3b2da616e2e7f794b594f422f57715b1fd81f6061823dd195cad56a35f545941",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-06-open-window.webp",
+      "sha": "463b0404492b8cdc7f62183ef20d2f286ffdec9d",
+      "size": 469132,
+      "sha256": "46e3d3b1b1603bddb8413bd2bc825e486d4d6d7836213087da043d5d1722edc0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-07-night-of-illness.webp",
+      "sha": "1169badc4d0e94301f279b8d7168cbaff69f6d5c",
+      "size": 344190,
+      "sha256": "36afd3f8b936b59361a7376bb09e2999fee9b0cd43d32910a39b9bcd95c2a4d8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-08-free-friend.webp",
+      "sha": "1d759f50bffe4f9051a4a501f1d21392fff938d8",
+      "size": 533386,
+      "sha256": "0024b0b63c1c6516bd3cfed0e8f4705cd805509e627ad4a9e42761baae0b3a2b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+      "sha": "200dd8490ff8b587e74b8e52323d68d0b1341484",
+      "size": 522068,
+      "sha256": "82811fd4ece999ddb367fed07cd041fdd35e4f550d731a32d695be380e136081",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-02-court.webp",
+      "sha": "be29321d4dd5e7cec4b6c30dbb78cf269a6f6b70",
+      "size": 428366,
+      "sha256": "3b95285c1e842ff3fa2f5cbe017a550ca45dea165e355ed105a62269850c895f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-03-river.webp",
+      "sha": "00baa43e43b9a41655abc5495770b29654d7585f",
+      "size": 602796,
+      "sha256": "3e6132bf0a1d2069502e5747c627a700823c2821ae580d759e39e9b84da78666",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+      "sha": "4beb891d658349491f9367a4e9f850a03bb1b395",
+      "size": 607928,
+      "sha256": "396b2b70134af2e9f964e3739f4b09b8f657964a33656364bd32bfb39d009c47",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-05-lion.webp",
+      "sha": "2447c0254faebccde01794a8e71315663f9e85c7",
+      "size": 437512,
+      "sha256": "b43ecc1be2bc44080d2fb605c7a72c3eadb5228a14a695e05c73d17488775f84",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-06-mouse.webp",
+      "sha": "8fb8f409e6e0833faab33890512a2305b80a86c0",
+      "size": 464964,
+      "sha256": "823abb09c0541a42f8f7df0f210ef1536d25b26b934aa62c6ccb9844782e1a27",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-07-hearth.webp",
+      "sha": "573b5ced42b2b7ff60aa4f64e3c35d365c01587b",
+      "size": 463668,
+      "sha256": "55151c56d1b34ef267780138d126a3891918db6ed6de8fc4beee53a9542bebe1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+      "sha": "25a880fb609afc76226f9cb68693b8de4cd1ffcb",
+      "size": 598538,
+      "sha256": "90c2cb4bab02522cd8cbe328fb4fefa824c0d7f498294c0f8bce33a37bf08a10",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
+      "sha": "33ef141a805b7fdb2e1fcc17ebd528157d6deaa8",
+      "size": 595052,
+      "sha256": "2ef993d24a37338c5f95b29ec1e4b15aa3c48f782f04358e94d949f1b1065724",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+      "sha": "04529c74c1de4953204c2bdfa32b5aa2e055eac2",
+      "size": 479656,
+      "sha256": "b232f50d6f3f37219806891a3543824d7b97f4998cd6191102512819fd4153a6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
+      "sha": "4b2e9500c41ce4719136e126f274f5c27ebdd61b",
+      "size": 538126,
+      "sha256": "eac9623cdb915a1dca671870a4f420516062d01b4654d33f9bb668b2d84ff864",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
+      "sha": "dd936d1da0ae32b900a8fc6c86d7f21da6687221",
+      "size": 594586,
+      "sha256": "3de3c11cb962b20fcd6c11fed3097c2cb4c00f258c2597e9df2b2ba0e34bf61c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-06-waking.webp",
+      "sha": "45c1d673841ac55ead3e2c4e7079bd86b1152259",
+      "size": 514242,
+      "sha256": "246f0b2d812dc171536aba80a7ee03745e4c72386e02c4ae349f7750e50b09f6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+      "sha": "94c9b137468e27b34c7de79f8ec5a07359afa839",
+      "size": 639230,
+      "sha256": "b2573e9035c801d9b8d789531088ca8d68aa3e7ea69ebec8efefaa89c0017744",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-01-meadow.webp",
+      "sha": "e5744583702c5e51f5290ac50b855afbeff9c540",
+      "size": 475578,
+      "sha256": "ea58d5b03b889fd91421e317e2cf3a61cddcad1347e7b9afd1ea39e31678e712",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-02-growing-up.webp",
+      "sha": "5c6125a6593f279e5742ce5c7b911906cbefa1ae",
+      "size": 494052,
+      "sha256": "72f3db3f936dff68e12c538bb0909fb93624d622e21aebda973fb73a41048647",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-03-birtwick.webp",
+      "sha": "925aa06b451bbbb45375788da6feec2d7e2ec6a2",
+      "size": 473038,
+      "sha256": "94b87b3a6aca911d5f3d7672006de584782086c9f8e6b6b72dd6b07b37955dee",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-04-friends.webp",
+      "sha": "2fa91eb1cd7159154dac5d8eb490360424f1f1f4",
+      "size": 530720,
+      "sha256": "7110a11fa6d5eb104c005b0e8b579afa6df6f2a997b0d3d9e72bf8c94ff2b75c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-05-storm.webp",
+      "sha": "5f54a1faccb514328487bf75ade85a135ab24d91",
+      "size": 583292,
+      "sha256": "db2cc7550bde26cd619b8135e03179243cae34ebed04bb1f4e360e885ae08eb3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-06-safe-home.webp",
+      "sha": "151cbe1984f088cba1b0bf7e19cfc0f8aafccf72",
+      "size": 533706,
+      "sha256": "1181a15d215baf2c60813dba77a1037e0bf426c5e4c7c2f44ba713f71fbf0e0c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-07-inn.webp",
+      "sha": "ae78141eff77c6afa24a4aea31a48d2bb0a58ee0",
+      "size": 513604,
+      "sha256": "7b2835cf9b281cd9d479c308a3e37541f15762bd9b5f4125bb0ece0189093e23",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-08-rescue.webp",
+      "sha": "81174904979dcbfb4c8dd5cb3d96d51eaf9abdc6",
+      "size": 456628,
+      "sha256": "4d5d2c892d127b42bc3ab888c54498cdd3df147e91e9a0ed6146f6b4d572e306",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-09-doctor.webp",
+      "sha": "7f2329ce65ee9f722f3b03a1738b8302b842043f",
+      "size": 462252,
+      "sha256": "cb74ef437369835d9dafad41b291fe8a6aefdfb13b47cbc8c703d9d8d7f21dba",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-10-joe.webp",
+      "sha": "80f4e070864f5934f622c48ece5147e9f793807d",
+      "size": 441916,
+      "sha256": "9013bc44542ba3a313ce2504b0d3226bc7573c5c1bd55d7165f8a6ed5797843e",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-11-earlshall.webp",
+      "sha": "d81a68f4b7a480218d298ce5626db1fac8d6fbce",
+      "size": 547410,
+      "sha256": "631e01399fd461b9ad034cd7007aa95b804400d17b85e254814e933f67f88fac",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-12-ginger.webp",
+      "sha": "a6ceed7e76b432542afb24964951598f208efb3a",
+      "size": 520050,
+      "sha256": "bd9b49ddd79c83e6dedb057f686738df31a3a6d1a3a413aad663ee6dc8afbdc3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-13-fall.webp",
+      "sha": "91ea845f8051dab8d06831be8b0812048093b57a",
+      "size": 429544,
+      "sha256": "6b446a92c9a5629855f7d8498a5ee9f17615a7625dc3e4be4c72585656409282",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-14-hired-horse.webp",
+      "sha": "71c444afec41e8a1f4b8d6ee2fc393bc69e51d4c",
+      "size": 489866,
+      "sha256": "0d39378e78e26a33e61d30782ff3e5bf5f443d7a658485efb6d1a33b6856401b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-15-horse-fair.webp",
+      "sha": "80638c533e0ecd500fbe435decd910e34ba4640c",
+      "size": 531854,
+      "sha256": "9e86ffc39ced18cc39b6aa47730cd9873e4ee50c2c0cb102a1c3048ad850802d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-16-london-cab.webp",
+      "sha": "e9c77c0759fa81bc9941739806d0264cb3ccc510",
+      "size": 456446,
+      "sha256": "a1f4e4f46891bc03f66872f6877efef850e72a1d21dd3d6c2f6e176aabfb2904",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-17-polly.webp",
+      "sha": "dd9a7cbd3093480a460296575c0e5bddceb36185",
+      "size": 473338,
+      "sha256": "a427a9459d1eccb6f5fd0f6636f557acbcdecea9e9c6607c8ea6671bf13f65ab",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-18-dolly.webp",
+      "sha": "5e07318a5e29e6278b1869772a7dd9c858914354",
+      "size": 569568,
+      "sha256": "82702b636e7d8607ab07d60a4dd6543bc95900730fbf46d694daff09f4b98be4",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-19-ginger-london.webp",
+      "sha": "a9c69f1f166cb96cee7e4de31e6926e6cb9532b7",
+      "size": 440844,
+      "sha256": "debd8f5ba94fafd6cc77fe1e72ef30ab9ade6f68c5f7d16832c9202ab86344ee",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-20-kindness.webp",
+      "sha": "b358983db8d7c6733975694ac575c1f34b80d3cf",
+      "size": 515114,
+      "sha256": "d7f00b7c11f4481355456096c0536f0c7f165031c70ed27ea63ef900efcc99da",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-21-winter.webp",
+      "sha": "0785b404dbd9fa4ec3f2ce93dda9ea616cf8031a",
+      "size": 428346,
+      "sha256": "e5f59d29d864b2fd5a890b059293aba04ec692af61caeedd57dd84f5891b98d2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-22-hard-times.webp",
+      "sha": "643285c232c2cdc713b1b0a7435870a2d5b5ae67",
+      "size": 531066,
+      "sha256": "416566e10fe20ffc6daa95c87bef7cbeabccb30a7fafa515de7443e4fa52acc6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-23-farmer.webp",
+      "sha": "7739a3ddbd1f287d80bb8f53ad5df07baeca69a3",
+      "size": 488508,
+      "sha256": "2b02eee1a421682b9329be1c47f81d1406c8de4824409810167274c61a7f6eb1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-24-last-home.webp",
+      "sha": "1496fb4349101878304bc0675dfe5d630ca28c60",
+      "size": 487840,
+      "sha256": "137965af1c60a0c3194506451b43101976acb024637869489c812db64d872990",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-01-egg-discovery.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b358c78336f73515284c6fe9f28024c6031fca94",
+      "size": 408482,
+      "url": "https://api.github.com/repos/tametheboardgame/unicorn-valley/git/blobs/b358c78336f73515284c6fe9f28024c6031fca94",
+      "sha256": "743e32331e48896d49a05465563144f4c969127d36e88f7206fad3440c1207f7",
+      "width": 1536,
+      "height": 1024,
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-02-phoenix-hatches.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e433500b79594988e4fb7df150bfa076ae65d8e",
+      "size": 449526,
+      "url": "https://api.github.com/repos/tametheboardgame/unicorn-valley/git/blobs/5e433500b79594988e4fb7df150bfa076ae65d8e",
+      "sha256": "cbac12383f126e1662adda14c1fe5c9b659d755c66aa2f4828bd0e5e7643a939",
+      "width": 1536,
+      "height": 1024,
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-03-flight-to-france.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59c1c1e0ab6d6d0b2e308c17e2b99577fa95de7b",
+      "size": 465286,
+      "url": "https://api.github.com/repos/tametheboardgame/unicorn-valley/git/blobs/59c1c1e0ab6d6d0b2e308c17e2b99577fa95de7b",
+      "sha256": "26882957f445b2c9781e58f05dfb329033d0ca8abfd98fda990d238dfcb2503b",
+      "width": 1536,
+      "height": 1024,
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-04-tower-rescue.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3db1247ba4924e9609d2899013ee830d1601e60a",
+      "size": 499176,
+      "url": "https://api.github.com/repos/tametheboardgame/unicorn-valley/git/blobs/3db1247ba4924e9609d2899013ee830d1601e60a",
+      "sha256": "f75f935c7b78de11dd6ba0b8c4bbabb976e87e0f91dba375db539ab201ffb21d",
+      "width": 1536,
+      "height": 1024,
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-05-sunny-shore.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8e565053321e5b5d1d6d8322d3ab528ba871ecb",
+      "size": 505376,
+      "url": "https://api.github.com/repos/tametheboardgame/unicorn-valley/git/blobs/d8e565053321e5b5d1d6d8322d3ab528ba871ecb",
+      "sha256": "2c5ec0f45b14b69a24391871a07a5f07ee14fa8554cb3c589e53e0a70dc0c344",
+      "width": 1536,
+      "height": 1024,
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-06-flower-crown.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0689d1b9af5ee6b90185d0457538a7d67eaeeb79",
+      "size": 528028,
+      "url": "https://api.github.com/repos/tametheboardgame/unicorn-valley/git/blobs/0689d1b9af5ee6b90185d0457538a7d67eaeeb79",
+      "sha256": "1c232427a064c697e488efed73c50c37fd8847ec5b2eb87725f562fb38fb0c44",
+      "width": 1536,
+      "height": 1024,
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-07-rani-gifts.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73f0fd0205b612ca7266b8e76aff99de3c3df108",
+      "size": 546822,
+      "url": "https://api.github.com/repos/tametheboardgame/unicorn-valley/git/blobs/73f0fd0205b612ca7266b8e76aff99de3c3df108",
+      "sha256": "1e7fa491946f614f47cfae49fdec33a02135df0fabd9a0de43d9ebc7b799a9a2",
+      "width": 1536,
+      "height": 1024,
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-08-bazaar-kindness.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a40e80ff66b42010e4918ef9c2bdfce33ada3769",
+      "size": 456924,
+      "url": "https://api.github.com/repos/tametheboardgame/unicorn-valley/git/blobs/a40e80ff66b42010e4918ef9c2bdfce33ada3769",
+      "sha256": "16fbed7989a6a1cefc8c399fd4421ff82b1107fd8c483fdc9e0aaa842c52758a",
+      "width": 1536,
+      "height": 1024,
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-11-secret-passage.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec7d7dedc8348bd9d2e6ae3c37741455a9c81788",
+      "size": 451262,
+      "url": "https://api.github.com/repos/tametheboardgame/unicorn-valley/git/blobs/ec7d7dedc8348bd9d2e6ae3c37741455a9c81788",
+      "sha256": "989df585dc8c7fdcb27d4ed82d382143d6e87b2a1b4e6428c683cc484a61e5bc",
+      "width": 1536,
+      "height": 1024,
+      "visualReview": "PASS actual decoded image, coherent sequence; Git SHA and length exact"
+    }
+  ]
+}
