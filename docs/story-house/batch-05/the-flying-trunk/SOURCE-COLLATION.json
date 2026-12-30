@@ -1,0 +1,131 @@
+{
+  "title": "The Flying Trunk",
+  "historicalTitle": "The Flying Trunk",
+  "edition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900",
+  "scanUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+  "scanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+  "physicalPageRange": "pp. 235–244; text pp. 237–238 and 241–244, plate p. 239 and blank p. 240",
+  "pdfLeaves": "267–276",
+  "bodyLeaves": [269, 270, 273, 274, 275, 276],
+  "physicalLeafIndexNote": "PDF index +32 vs printed page; actual title and boundaries verified.",
+  "transcriptUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Flying_Trunk",
+  "transcriptBytes": 93499,
+  "transcriptSha256": "a3592fb3c4412bfc3a0f70c790701dc4e40d10bda872ab0c34f3d3d23fd84b3d",
+  "transclusionPageQuality": "Eight validated pages, one proofread, zero unproofread pages.",
+  "primaryTextMethod": "Full exact-edition Wikisource text compared against all physical printed body leaves, raw scan OCR and high-resolution images; removed plate captions from narrative and corrected single observed OCR transcription typo.",
+  "rawAlignment": {
+    "sourceTokens": 2270,
+    "scanOcrTokens": 2302,
+    "ratioBeforeCorrection": 0.9641294838145232,
+    "notes": "Differences are scan OCR substitutions/reordered lines/caption fragments and normal typography; all text and ending visually present; actual physical page was source of truth."
+  },
+  "sourceParagraphs": 49,
+  "paragraphBlocks": 50,
+  "classicWordCount": 2248,
+  "pageCount": 8,
+  "verseIncluded": false,
+  "reflowNotes": "Whole story complete; paragraph 2 split at sentence boundary to align delivery with image. Source text word sequence preserved after one scan-confirmed correction and reflow.",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Flying Trunk",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Continued (6)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "Continued (7)",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "Continued (8)",
+      "path": "editions/full-classic/pages/page-08.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "original-p001": "page-01",
+    "original-p002a": "page-01",
+    "original-p002b": "page-01",
+    "original-p003": "page-01",
+    "original-p004": "page-01",
+    "original-p005": "page-02",
+    "original-p006": "page-02",
+    "original-p007": "page-02",
+    "original-p008": "page-02",
+    "original-p009": "page-02",
+    "original-p010": "page-02",
+    "original-p011": "page-02",
+    "original-p012": "page-03",
+    "original-p013": "page-03",
+    "original-p014": "page-03",
+    "original-p015": "page-03",
+    "original-p016": "page-03",
+    "original-p017": "page-03",
+    "original-p018": "page-03",
+    "original-p019": "page-04",
+    "original-p020": "page-05",
+    "original-p021": "page-05",
+    "original-p022": "page-05",
+    "original-p023": "page-05",
+    "original-p024": "page-05",
+    "original-p025": "page-05",
+    "original-p026": "page-06",
+    "original-p027": "page-06",
+    "original-p028": "page-06",
+    "original-p029": "page-06",
+    "original-p030": "page-06",
+    "original-p031": "page-06",
+    "original-p032": "page-06",
+    "original-p033": "page-06",
+    "original-p034": "page-07",
+    "original-p035": "page-07",
+    "original-p036": "page-07",
+    "original-p037": "page-07",
+    "original-p038": "page-07",
+    "original-p039": "page-07",
+    "original-p040": "page-07",
+    "original-p041": "page-07",
+    "original-p042": "page-08",
+    "original-p043": "page-08",
+    "original-p044": "page-08",
+    "original-p045": "page-08",
+    "original-p046": "page-08",
+    "original-p047": "page-08",
+    "original-p048": "page-08",
+    "original-p049": "page-08"
+  },
+  "explicitCorrections": [
+    {
+      "paragraph": 32,
+      "fromText": "it vas only affectation",
+      "toText": "it was only affectation",
+      "pdfLeaf": 274
+    }
+  ],
+  "visualReview": "All physical tale leaves visually opened, including title, frontispiece, body and blank verso. Each body leaf opened at 3x for exact collation. All selected history actual crops viewed and decoded; no other translation or adaptation used."
+}
