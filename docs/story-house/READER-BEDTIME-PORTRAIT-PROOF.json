@@ -1,0 +1,1062 @@
+{
+  "schemaVersion": 1,
+  "status": "local_pass_preview_pending_user_review",
+  "baseMainSha": "a31e7c7a79caa70ab0d2910395ce592f8a298ab5",
+  "preservedCatalogueGitBlobSha": "8228554fef7e176b3a506f2899693fc31399781b",
+  "sourceFiles": {
+    "src/game/storyLibrary/StoryReaderOverlay.ts": {
+      "sha256": "4673b6b9b1ca9cb0cacdf3f49eb393986d788e33a0bd0d73407d376aeb11b46b",
+      "gitBlobSha": "2d8651139f6ec50fcf9c8be4ba7a7e71b152fd9c",
+      "sizeBytes": 64480
+    },
+    "src/game/storyLibrary/StoryReaderAppearance.css": {
+      "sha256": "8961218052598e62a97f089bd5be71750cadd5f00d10094772730f25ca300e6e",
+      "gitBlobSha": "2c4e3538cb2ef0adf97b333109da5a4e938ac7b3",
+      "sizeBytes": 11428
+    },
+    "src/game/storyLibrary/StoryReaderTheme.ts": {
+      "sha256": "2e88d980da275f057dafdf38352b4b951558083fe83b1633fad40f86561374cf",
+      "gitBlobSha": "f8f5536cdcde784cfd3aeff82ea869db9695a2f7",
+      "sizeBytes": 1569
+    },
+    "src/game/storyLibrary/StoryReaderTheme.test.ts": {
+      "sha256": "8a9e560dca9c5ee8a757235216dcfe4cfe147b97b9c5752d1fe5933969ad37ac",
+      "gitBlobSha": "85c652a55965c4c573e86c19d40a23b2f32cff37",
+      "sizeBytes": 1979
+    },
+    "tests/play/r6.5-wp19h0.5-home-screen-polish.spec.ts": {
+      "sha256": "fd0f8b2cb97817e618b1f488eb808bbc40d5dae57b526535b6ec7ce44fd3927f",
+      "gitBlobSha": "cb93ed3d7d4164c0e2871a23c3d072b1ced96f4e",
+      "sizeBytes": 37080
+    },
+    "tests/play/r6.5-wp19h3.11.1-village-interiors.spec.ts": {
+      "sha256": "fe7540774528f74a7790215ee2279e3c5a7d4d8baa99148fcad5621d02a9ab7e",
+      "gitBlobSha": "6d09246ccffb201ac049f6d518d10d673dbe6365",
+      "sizeBytes": 24333
+    }
+  },
+  "browser": {
+    "results": [
+      {
+        "route": "title",
+        "width": 320,
+        "height": 640,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 293,
+            "toolbarHeight": null,
+            "body": 320,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 293,
+            "toolbarHeight": null,
+            "body": 320,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark filters",
+            "errors": [],
+            "surfaceHeight": 158.609375,
+            "toolbarHeight": null,
+            "body": 320,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 423.21875,
+            "toolbarHeight": 156,
+            "body": 320,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 423.21875,
+            "toolbarHeight": 156,
+            "body": 320,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 423.21875,
+            "toolbarHeight": 156,
+            "body": 320,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "title",
+        "width": 360,
+        "height": 780,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 464.59375,
+            "toolbarHeight": null,
+            "body": 360,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 464.59375,
+            "toolbarHeight": null,
+            "body": 360,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 563.21875,
+            "toolbarHeight": 156,
+            "body": 360,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 563.21875,
+            "toolbarHeight": 156,
+            "body": 360,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 566,
+            "toolbarHeight": 156,
+            "body": 360,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "title",
+        "width": 390,
+        "height": 844,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 524.40625,
+            "toolbarHeight": null,
+            "body": 390,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 524.40625,
+            "toolbarHeight": null,
+            "body": 390,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark filters",
+            "errors": [],
+            "surfaceHeight": 344.40625,
+            "toolbarHeight": null,
+            "body": 390,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 630,
+            "toolbarHeight": 156,
+            "body": 390,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 630,
+            "toolbarHeight": 156,
+            "body": 390,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 630,
+            "toolbarHeight": 156,
+            "body": 390,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "loadingBackground": "rgb(34, 35, 44)",
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "title",
+        "width": 412,
+        "height": 915,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 592.3125,
+            "toolbarHeight": null,
+            "body": 412,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 592.3125,
+            "toolbarHeight": null,
+            "body": 412,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 701,
+            "toolbarHeight": 156,
+            "body": 412,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 701,
+            "toolbarHeight": 156,
+            "body": 412,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 701,
+            "toolbarHeight": 156,
+            "body": 412,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "title",
+        "width": 800,
+        "height": 1280,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 1029.75,
+            "toolbarHeight": null,
+            "body": 800,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 1029.75,
+            "toolbarHeight": null,
+            "body": 800,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 1079,
+            "toolbarHeight": 107,
+            "body": 800,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 1079,
+            "toolbarHeight": 107,
+            "body": 800,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 1079,
+            "toolbarHeight": 107,
+            "body": 800,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "title",
+        "width": 1280,
+        "height": 800,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 523,
+            "toolbarHeight": null,
+            "body": 1280,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 523,
+            "toolbarHeight": null,
+            "body": 1280,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 650,
+            "toolbarHeight": 56,
+            "body": 1280,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 650,
+            "toolbarHeight": 56,
+            "body": 1280,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 650,
+            "toolbarHeight": 56,
+            "body": 1280,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "keyboardFocus": {
+          "outline": "solid",
+          "colour": "rgb(242, 201, 130)",
+          "width": "3px"
+        },
+        "toggleContrast": 7.7768013645919325,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "physical",
+        "width": 320,
+        "height": 640,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 293,
+            "toolbarHeight": null,
+            "body": 320,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 293,
+            "toolbarHeight": null,
+            "body": 320,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark filters",
+            "errors": [],
+            "surfaceHeight": 158.609375,
+            "toolbarHeight": null,
+            "body": 320,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 423.21875,
+            "toolbarHeight": 156,
+            "body": 320,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 423.21875,
+            "toolbarHeight": 156,
+            "body": 320,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 423.21875,
+            "toolbarHeight": 156,
+            "body": 320,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "physical",
+        "width": 360,
+        "height": 780,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 464.59375,
+            "toolbarHeight": null,
+            "body": 360,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 464.59375,
+            "toolbarHeight": null,
+            "body": 360,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 563.21875,
+            "toolbarHeight": 156,
+            "body": 360,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 563.21875,
+            "toolbarHeight": 156,
+            "body": 360,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 566,
+            "toolbarHeight": 156,
+            "body": 360,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "physical",
+        "width": 390,
+        "height": 844,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 524.40625,
+            "toolbarHeight": null,
+            "body": 390,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 524.40625,
+            "toolbarHeight": null,
+            "body": 390,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark filters",
+            "errors": [],
+            "surfaceHeight": 344.40625,
+            "toolbarHeight": null,
+            "body": 390,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 630,
+            "toolbarHeight": 156,
+            "body": 390,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 630,
+            "toolbarHeight": 156,
+            "body": 390,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 630,
+            "toolbarHeight": 156,
+            "body": 390,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "physical",
+        "width": 412,
+        "height": 915,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 592.3125,
+            "toolbarHeight": null,
+            "body": 412,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 592.3125,
+            "toolbarHeight": null,
+            "body": 412,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 701,
+            "toolbarHeight": 156,
+            "body": 412,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 701,
+            "toolbarHeight": 156,
+            "body": 412,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 701,
+            "toolbarHeight": 156,
+            "body": 412,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "physical",
+        "width": 800,
+        "height": 1280,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 1029.75,
+            "toolbarHeight": null,
+            "body": 800,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 1029.75,
+            "toolbarHeight": null,
+            "body": 800,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 1079,
+            "toolbarHeight": 107,
+            "body": 800,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 1079,
+            "toolbarHeight": 107,
+            "body": 800,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 1079,
+            "toolbarHeight": 107,
+            "body": 800,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "toggleContrast": 7.556621164568626,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      },
+      {
+        "route": "physical",
+        "width": 1280,
+        "height": 800,
+        "checks": [
+          {
+            "where": "light shelf",
+            "errors": [],
+            "surfaceHeight": 523,
+            "toolbarHeight": null,
+            "body": 1280,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark shelf",
+            "errors": [],
+            "surfaceHeight": 523,
+            "toolbarHeight": null,
+            "body": 1280,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": null,
+            "paperBackground": null
+          },
+          {
+            "where": "dark modern picture",
+            "errors": [],
+            "surfaceHeight": 650,
+            "toolbarHeight": 56,
+            "body": 1280,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          },
+          {
+            "where": "light reader",
+            "errors": [],
+            "surfaceHeight": 650,
+            "toolbarHeight": 56,
+            "body": 1280,
+            "theme": "light",
+            "background": "rgba(0, 0, 0, 0)",
+            "paperColour": "rgb(71, 63, 69)",
+            "paperBackground": "rgb(255, 253, 245)"
+          },
+          {
+            "where": "dark classic prose",
+            "errors": [],
+            "surfaceHeight": 650,
+            "toolbarHeight": 56,
+            "body": 1280,
+            "theme": "dark",
+            "background": "rgb(19, 21, 28)",
+            "paperColour": "rgb(234, 220, 195)",
+            "paperBackground": "rgb(41, 39, 45)"
+          }
+        ],
+        "keyboardFocus": {
+          "outline": "solid",
+          "colour": "rgb(242, 201, 130)",
+          "width": "3px"
+        },
+        "toggleContrast": 7.7768013645919325,
+        "paperContrast": 10.91392953393655,
+        "bookmark": "page-02",
+        "passed": true
+      }
+    ],
+    "errors": [],
+    "candidate": "B03 exact 47-title product data, isolated production Vite build with read-only exact public asset links; disposable browser contexts only.",
+    "status": "pass"
+  },
+  "regressionTests": {
+    "result": "4 passed (1.5m)",
+    "tests": [
+      "bedtime reader theme persists independently and keeps portrait controls and pages usable",
+      "all Story House shelf cards keep wrapped descriptions clear of reading progress",
+      "edition bookmarks survive text resizing, orientation and reload while controls remain visible",
+      "bedtime appearance works in the physical Story House without changing Adventure state"
+    ]
+  },
+  "unit": "27 tests in 5 Story House files passed",
+  "typecheck": "pass",
+  "architecture": "748 game source files passed",
+  "format": "changed six source/test files pass",
+  "lint": "no errors; one pre-existing noNonNullAssertion warning in original bookmark test",
+  "staticSmoke": "13 referenced assets with deployment cache policy pass",
+  "performanceBudget": "pass; initial graph 539.3 KiB gzip; JS chunk count 112/112; largest lazy 31.4 KiB gzip; entry raw 479.9 KiB",
+  "screenshots": {
+    "contact-phone-dark.jpg": {
+      "sha256": "6c153bfeb4eb5adc9c02814be35cef06e840bf3100b60de5351dc4aa26d86b75",
+      "gitBlobSha": "6a9b0d46075aac3d49f3c3c31f17cea9466e1162",
+      "sizeBytes": 252881
+    },
+    "contact-shelf-classic-loading.jpg": {
+      "sha256": "462a3e4fc7ae216367a1094eb142a2af505d867c675a95a53d3d6870d200f612",
+      "gitBlobSha": "bc248e6714853cf2bb341a3af669673c020a7f83",
+      "sizeBytes": 204760
+    },
+    "contact-tablet-desktop-dark.jpg": {
+      "sha256": "b272788eea1aee046e9318438ba17e81000f443c57f88dae28f633edabfc06c9",
+      "gitBlobSha": "f4a1fadbd3780c7e653e32e30a3d0a9203d52a9c",
+      "sizeBytes": 168331
+    },
+    "physical-1280-reader-light.png": {
+      "sha256": "ac435ffe806954691bcb79f8d768f0b90699b9e034234ca55436b6a099f54eb5",
+      "gitBlobSha": "b46e32002f83e43231b2c68847d48d4861868645",
+      "sizeBytes": 656492
+    },
+    "physical-390-reader-light.png": {
+      "sha256": "03cf60b1c3b11ca5b8f08cbc9dcfcf43e3e94a7fec3d7330fb11bb16f1e2448f",
+      "gitBlobSha": "5203f3d177b3019f62ff18824cd5447f63c5410f",
+      "sizeBytes": 260221
+    },
+    "physical-800-classic-dark.png": {
+      "sha256": "db77109a07f110d9ca97f2cfeaa71e86f104c302c1cac2147c68f90a32580cf3",
+      "gitBlobSha": "027e8e70cf9cc8f3d0caea29319b912aad8d101d",
+      "sizeBytes": 112871
+    },
+    "physical-800-reader-dark.png": {
+      "sha256": "ba55da9163bd4824d871cc8f761f3a1ec1c2823b2a79dab7c1108d156f832f4d",
+      "gitBlobSha": "7f09b18a04930e29960b8fc7063afc22e446db7d",
+      "sizeBytes": 528913
+    },
+    "physical-800-reader-light.png": {
+      "sha256": "cc417fd3cc6b61f9e97ab97ebc119313a105383ad0ca5edaa8a76ea9a8aaf892",
+      "gitBlobSha": "fc2bd0a95c99f9e1fb61a09b6c1eaf6870590973",
+      "sizeBytes": 653140
+    },
+    "title-1280-classic-dark.png": {
+      "sha256": "1bc3982a44b3ce560ea613872082ed4038633e30c12d143f72c8f734b3bffc5c",
+      "gitBlobSha": "0871c2207ef8495f2911b16ffa13897cf3f543b3",
+      "sizeBytes": 81787
+    },
+    "title-1280-reader-dark.png": {
+      "sha256": "471e34dce0ccfb2ca9a2806a3352f20c80f4cdf91c8db00901597a94d2116d4a",
+      "gitBlobSha": "c898d794de79b791a7f42bd6c9d23f1b51ca33db",
+      "sizeBytes": 516995
+    },
+    "title-1280-reader-light.png": {
+      "sha256": "fbe57f596af535aeaff0bd1f8372a4ce9ff13a0248763e7d225b5da35477dfd5",
+      "gitBlobSha": "7e1bd5bc7dc46457905bacf1be06ad1c513314a4",
+      "sizeBytes": 702528
+    },
+    "title-1280-shelf-dark.png": {
+      "sha256": "5258b740fabdbe28712995c1cd1b0688e6f54d0343aa01782ff9ab5c23e9623c",
+      "gitBlobSha": "f8dc8cf7ff7f5ed8345d1f3cd4321321968b3355",
+      "sizeBytes": 274912
+    },
+    "title-320-classic-dark.png": {
+      "sha256": "51791cabd086d96c90ef7cf21fc1a629b1547050bbada2a51e5d8d082e1faf34",
+      "gitBlobSha": "f1da666604f46b93db9fd4880e448df48417152f",
+      "sizeBytes": 42330
+    },
+    "title-320-reader-dark.png": {
+      "sha256": "0a52c37c2f6c8b692c02f1f7798206bf4c22aa68191ec150bba8c9026f61a5b8",
+      "gitBlobSha": "6490b509bae20b1b216ef217b55ae0aef04eedca",
+      "sizeBytes": 154260
+    },
+    "title-320-shelf-dark.png": {
+      "sha256": "b8f25f778ae1401328add5a114a4535d47bcf2a3e9955a9d6b15e2dc59aedfc5",
+      "gitBlobSha": "67b0e4d0cc06d200ce1e88cb1663e062f1340647",
+      "sizeBytes": 65115
+    },
+    "title-360-classic-dark.png": {
+      "sha256": "7aa7a31be6a4ffaa82862a717c8dee73e326f9130f218fcec3df11120f136fef",
+      "gitBlobSha": "040691cf4d6c320ec65342704644d453a61318d3",
+      "sizeBytes": 53367
+    },
+    "title-360-reader-dark.png": {
+      "sha256": "bdf19ab90f1214358975c65e777a9be6508d95b51268dc6bd7864e26e36572cd",
+      "gitBlobSha": "b31e11b0ed70915f3034cf2048b86d792631256e",
+      "sizeBytes": 197478
+    },
+    "title-360-shelf-dark.png": {
+      "sha256": "978d003e5fd3f1c3baa7e97d95ab25ecbee7c40a579fd2ad930cb0e774cfb4eb",
+      "gitBlobSha": "a59cd8f02ade733f03b70fc71866bcdc879a3ed5",
+      "sizeBytes": 102302
+    },
+    "title-390-classic-dark.png": {
+      "sha256": "666112cfbfe6b68ebe59835e97ec72a90c674bdf327c31a51dfe3e45bea90a67",
+      "gitBlobSha": "7771e0b9a176706f852c980baf60e65d8049c572",
+      "sizeBytes": 63037
+    },
+    "title-390-loading-dark.png": {
+      "sha256": "80da686c9f777b812a2b203b0fbfd82165b731b0b37fee58c7494f50ecb5d0fe",
+      "gitBlobSha": "2f37743d65b0fe3cb05b54295b2d512da9199110",
+      "sizeBytes": 15537
+    },
+    "title-390-reader-dark.png": {
+      "sha256": "4f438944072a36a16128abbc2ba269c0261331b343f25ad092127e1aee3534b3",
+      "gitBlobSha": "bcfb2cebba6d32d966d7ca4b88d2fb38c40592fb",
+      "sizeBytes": 223237
+    },
+    "title-390-reader-light.png": {
+      "sha256": "bf002d3c5465ab2464c4a75e6c734c12876a4b614469404fcf14b048a50d4d1c",
+      "gitBlobSha": "8b8b5fe55ac74cf18db98038738ed0c25ebe7c80",
+      "sizeBytes": 261014
+    },
+    "title-390-shelf-dark.png": {
+      "sha256": "c4009c3321f0f4b3cd1a79266b5d75936e889d50f1460359a1c942a9ec5d700c",
+      "gitBlobSha": "bcc28a6c53e20ed366158c8ea4f7e97c25f27041",
+      "sizeBytes": 131841
+    },
+    "title-412-classic-dark.png": {
+      "sha256": "c6f99d4ec0450af2ad5d181ce4a086dee25cf52a09bb882bd7bcfa5ee20f87aa",
+      "gitBlobSha": "da331c558079539be95335545c5563f398777926",
+      "sizeBytes": 69884
+    },
+    "title-412-reader-dark.png": {
+      "sha256": "b681fe128643e52d1e5ba18b36c5bbda50cab5a5a58af31cf1fcf794d2fd47b4",
+      "gitBlobSha": "71224fcd4fffadad6e4d346348bbdd5816f562bf",
+      "sizeBytes": 247475
+    },
+    "title-412-shelf-dark.png": {
+      "sha256": "78ec19b1c0dd929f9960eca1b5779deee925be49c9f5685ec404ca401f620622",
+      "gitBlobSha": "f534ffd55876fa12a5b86eb879fb25a3b09a7e78",
+      "sizeBytes": 141483
+    },
+    "title-800-classic-dark.png": {
+      "sha256": "db77109a07f110d9ca97f2cfeaa71e86f104c302c1cac2147c68f90a32580cf3",
+      "gitBlobSha": "027e8e70cf9cc8f3d0caea29319b912aad8d101d",
+      "sizeBytes": 112871
+    },
+    "title-800-reader-dark.png": {
+      "sha256": "baf58c354ee2bdd0dda341a01914b689bd032e7eea274f53c767db211e72404a",
+      "gitBlobSha": "bda2f3ed9a0ec2fc7d0a4d5b1e8a3a79864562de",
+      "sizeBytes": 531549
+    },
+    "title-800-reader-light.png": {
+      "sha256": "76a40e90a7607055dcd722fac06a85e0d5b3cd4791567cf7a9bc650eee20a10e",
+      "gitBlobSha": "ead86dedc01085380008c448b6496ceda948c737",
+      "sizeBytes": 681648
+    },
+    "title-800-shelf-dark.png": {
+      "sha256": "0626b2225a3a2bc735535b4c1594c6359ba67f6cc01a034d96dd8e6b2eec4dce",
+      "gitBlobSha": "0b91dcddc36384f98e3b10441d9aef089cd2068c",
+      "sizeBytes": 303283
+    }
+  },
+  "visualReview": "Actual phone dark-reader contact sheet at 320/360/390/412, tablet/desktop contact, shelf/Classic/loading/Light contact, physical tablet Modern and Classic individual captures inspected. All readable with no clipping; art shows original source framing and CSS-only dimming. No bright delayed load. Full 800 portrait page and nav fit. Screenshots retained locally for independent review; no binary screenshot commit.",
+  "limits": "Browser-emulated viewports and disposable seeded Adventure only; native hardware, Safari/Firefox protected CI and actual immutable hosted candidate review pending. 47 catalogue entries verified; representative Rapunzel Modern/Classic/art switch used in all 12 cases, not full re-read of unchanged 47 books. Local Chromium fonts required disposable fontconfig cache because default cache unwritable; no project font change. No release or production action."
+}

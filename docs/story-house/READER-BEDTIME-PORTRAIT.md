@@ -1,0 +1,30 @@
+# Story House reader — bedtime dark mode and portrait layout
+
+## Scope and acceptance
+
+David requested a dark eReader mode for reading bedtime stories to Eleanor and a good mobile-portrait reading experience on 30 December 2026. This is a bounded Story House reader UX change, separate from B04/B05 title production and World/Just Games. The base is released B03 main `a31e7c7a79caa70ab0d2910395ce592f8a298ab5`, with all 47 books, 85 editions and their existing page/block/asset IDs preserved. No catalogue, source text, illustration files, Adventure save schema, global style file or other streams changed. Existing reader contracts remain authoritative. The explicit 100-title approval is not approval for this shared UX release. Keep the PR draft and preview-only until David approves the visual and functional result; final protected exact-head CI and deployment are separate gates.
+
+## Implementation
+
+- Light is the default. A consistently labelled **Dark mode** button is visible on the library shelf and always available in the reading toolbar. Its real button state is exposed by `aria-pressed`; the selected styling is visibly distinct. A device-local `unicorn-valley:story-reader-theme:v1` key stores only the light/dark selection, independent of Adventure save/StoryReading progress, with an in-memory fallback for blocked browser storage. No changes to the Adventure save format. Theme does not force system dark mode or alter other game surfaces.
+- Warm muted ink on deep charcoal paper, dark shelf, toolbar, background, native search/filter controls, loading/error card, page controls, quotations, headings, source captions, focus, progress and card states. Dark overlay is opaque and receives the selected theme before DOM mounting: no bright shelf or loading card appears between pages. Original artwork layout and bytes are unchanged; CSS-only 0.77 brightness in dark mode gently reduces bright artwork on screen. Existing light colour palette retained.
+- Reader-specific responsive CSS, isolated from the global game stylesheet. Phone portrait controls wrap without sideways clipping, 44px minimum touch targets, bounded scrollable filters, safe-area spacing, flexible title, readable picture-book paragraph spacing and responsive un-cropped reader artwork. Wider portrait tablets use their available height rather than a desktop-height card; desktop layout unchanged apart from the extra theme control. No consumer of authored IDs or bookmark geometry changed.
+- Native button activation stays inside the modal for Space/Enter. An actual desktop Chromium test found that the canvased game's key handler swallowed Space before the button's browser default click. The scoped dialog stops propagation of those two button key events, leaving native default actions and existing Escape/back behaviour intact; exact rebuilt check verified one native click per Space/Enter.
+- Dark-mode turn animation is disabled, and the reader honours reduced-motion preference; no animated theme transitions.
+
+## Parallel integration
+
+No file overlap was found with the active PRs at implementation start (#465, #457, #455, #453, #433, #411, #396, #348, #339, #338, #289). Reader tests and the new stylesheet/theme module are isolated; the Story House content stream continues its batches independently. Do not change global state or active batch status from this branch. Reconcile latest main prior to final qualification.
+
+## Technical qualification
+
+- Local isolated production Vite compilation (shared original public files linked read-only to avoid duplicate storage); `tsc --noEmit` passed.
+- Reader-focused unit suite: 5 files, 27 tests passed, including the new theme store defaults, independent storage, persistence, malformed value and disabled-storage fallback.
+- Architecture boundaries: 748 game source files checked, passed. Changed-file Biome format and lint passed (one existing non-null assertion warning in unrelated original bookmark test only).
+- Existing performance architecture budgets passed: 479.9 KiB raw entry, 539.3 KiB gzip initial graph, 112 JavaScript chunks (budget 112), largest lazy chunk 31.4 KiB gzip (budget 32).
+- Actual Chromium qualification uses disposable contexts, the real title-screen Story House button and actual physical library interaction (diagnostic placement at existing shelf followed by ordinary Enter interaction). No genuine user save. Exact compiled candidate passed 12/12 route × viewport sessions (320×640, 360×780, 390×844, 412×915, 800×1280, 1280×800 on **both** entry routes), zero page errors; all 47 catalogue entries seen, representative Rapunzel navigation on both editions and art choices, font/spacing, light/dark switching, reopening bookmark, and theme-only no-save write. Physical-route Adventure state remained unchanged after reading actions except existing reading progress. Measured 10.91:1 text-on-paper contrast and 7.56+:1 theme-button contrast, 3px solid amber keyboard focus, 800×1280 readable surface expanded from 714 to 1,079 CSS px. At 320×640 the reading surface is 423 CSS px with all toolbar buttons at least 44×44. Dark delayed page status card background #22232c. Actual captured phone/tablet/desktop/shelf/Classic/light/loading screenshots inspected, both physical tablet pictures inspected. Four targeted real-entry Playwright regressions passed (new title/physical bedtime tests plus existing bookmark/orientation/reload and all shelf card layout). Static build smoke passed for 13 referenced assets. Exact results and screenshot hashes in [receipt](READER-BEDTIME-PORTRAIT-PROOF.json). 
+- No native Android/iOS device, physical brightness or eye-strain medical claim. Browser-emulated phone/tablet viewports are not a physical-device test. Protected CI, compatibility and immutable preview review must still be completed for release.
+
+## Next gate
+
+Provide actual preview URL to David for a bedtime/mobile visual review. Do not merge or deploy to live merely because local checks pass. Preserve the 100-title programme and current batch branches untouched.

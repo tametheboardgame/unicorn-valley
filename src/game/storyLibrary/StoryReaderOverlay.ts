@@ -24,6 +24,8 @@ import type {
   StoryLibraryManifest,
 } from './StoryLibraryTypes';
 import { type StoryReadingPosition, StoryReadingService } from './StoryReadingService';
+import { getBrowserStoryReaderThemeStore, type StoryReaderTheme } from './StoryReaderTheme';
+import './StoryReaderAppearance.css';
 
 export interface StoryReaderOverlayOptions {
   onClose: () => void;
@@ -186,6 +188,8 @@ export class StoryReaderOverlay {
   private readonly library = new StoryLibraryService();
   private readonly reading = new StoryReadingService(getBrowserSaveService());
   private readonly storyHouse = new StoryHouseService(getBrowserSaveService());
+  private readonly themeStore = getBrowserStoryReaderThemeStore();
+  private theme: StoryReaderTheme = this.themeStore.load();
   private root: HTMLDivElement | null = null;
   private manifest: StoryLibraryManifest | null = null;
   private activeEditionId: string | null = null;
@@ -223,9 +227,23 @@ export class StoryReaderOverlay {
     const root = document.createElement('div');
     root.className = 'story-reader-overlay';
     root.dataset.storyReaderOverlay = 'true';
+    // Apply before mounting: every loading and reading surface inherits the chosen theme.
+    root.dataset.readerTheme = this.theme;
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-modal', 'true');
     root.setAttribute('aria-label', 'Story House Library');
+    // Keep native button activation inside the DOM dialog. The canvas keyboard
+    // listener otherwise consumes Space before the browser can click a focused button.
+    const protectButtonActivation = (event: KeyboardEvent): void => {
+      if (
+        event.target instanceof HTMLButtonElement &&
+        (event.key === ' ' || event.key === 'Enter')
+      ) {
+        event.stopPropagation();
+      }
+    };
+    root.addEventListener('keydown', protectButtonActivation);
+    root.addEventListener('keyup', protectButtonActivation);
     this.root = root;
     document.body.append(root);
     globalThis.addEventListener('keydown', this.onKeyDown, true);
@@ -508,7 +526,7 @@ export class StoryReaderOverlay {
         coverToggle.setAttribute('aria-pressed', String(modern));
       };
       updateCoverToggle();
-      controlToggles.append(categoryToggle, coverToggle);
+      controlToggles.append(categoryToggle, coverToggle, this.createThemeToggle());
       controls.append(shelfTabs);
 
       const statsPanel = document.createElement('section');
@@ -1028,6 +1046,7 @@ export class StoryReaderOverlay {
     toolbar.className = 'story-reader-toolbar';
     toolbar.setAttribute('role', 'toolbar');
     toolbar.setAttribute('aria-label', 'Reading controls');
+    toolbar.append(this.createThemeToggle());
 
     if (manifest.editions.length > 1) {
       const textSwitch = document.createElement('span');
@@ -1348,6 +1367,23 @@ export class StoryReaderOverlay {
     if (shell) this.applyReadingPreferences(shell);
     this.reading.updatePreferences({ lineHeight: this.lineHeight });
     if (anchor) this.queuePositionRestore(anchor);
+  }
+
+  private createThemeToggle(): HTMLButtonElement {
+    const toggle = button('☾ Dark mode', 'story-reader-theme-toggle', () => {
+      this.theme = this.themeStore.save(this.theme === 'dark' ? 'light' : 'dark');
+      if (this.root) {
+        this.root.dataset.readerTheme = this.theme;
+        for (const control of this.root.querySelectorAll<HTMLButtonElement>(
+          '.story-reader-theme-toggle',
+        )) {
+          control.setAttribute('aria-pressed', String(this.theme === 'dark'));
+        }
+      }
+    });
+    toggle.setAttribute('aria-label', 'Dark mode');
+    toggle.setAttribute('aria-pressed', String(this.theme === 'dark'));
+    return toggle;
   }
 
   private applyReadingPreferences(shell: HTMLElement): void {

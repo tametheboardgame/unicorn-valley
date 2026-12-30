@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { READER_THEME_STORAGE_KEY } from '../../src/game/storyLibrary/StoryReaderTheme';
 import { clickNamedObject } from '../support/browserDiagnostics';
 
 const SAVE_KEY = 'unicorn-valley.save';
@@ -379,6 +380,150 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
 
 test.describe('VALLEY-WP07C Story House reading contracts', () => {
   test.use({ viewport: { width: 800, height: 1280 }, hasTouch: true, reducedMotion: 'reduce' });
+
+  test('bedtime reader theme persists independently and keeps portrait controls and pages usable', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await openTitle(page);
+    await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+    const overlay = page.locator('.story-reader-overlay');
+    const toggle = page.getByRole('button', { name: 'Dark mode', exact: true });
+    const shelf = page.getByRole('heading', { name: 'Story House Library', exact: true });
+    const card = page.locator('.story-library-book[data-story-id="rapunzel"]');
+    const paper = page.locator('.story-reader-paper');
+    await expect(shelf).toBeVisible();
+    await expect(overlay).toHaveAttribute('data-reader-theme', 'light');
+    const initialSave = await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY);
+    await toggle.tap();
+    await expect(overlay).toHaveAttribute('data-reader-theme', 'dark');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBe(initialSave);
+    expect(await page.evaluate((key) => localStorage.getItem(key), READER_THEME_STORAGE_KEY)).toBe(
+      'dark',
+    );
+    await card.tap();
+    await expect(paper).toHaveAttribute('data-story-edition-id', 'story-house');
+    await expect(paper).toHaveAttribute('data-chapter-id', 'garden-bargain');
+    await expect(paper).toHaveCSS('background-color', 'rgb(41, 39, 45)');
+    await expect(paper.locator('img').first()).toBeVisible();
+    await expect
+      .poll(() =>
+        paper
+          .locator('img')
+          .first()
+          .evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+
+    for (const viewport of [
+      { width: 320, height: 640 },
+      { width: 360, height: 780 },
+      { width: 390, height: 844 },
+      { width: 412, height: 915 },
+      { width: 800, height: 1280 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(viewport);
+      const geometry = () =>
+        overlay.evaluate(
+          (element, mobile) => {
+            const toolbar = element.querySelector('.story-reader-toolbar');
+            const scroller = element.querySelector('.story-reader-scroller');
+            const article = element.querySelector('.story-reader-paper');
+            if (!toolbar || !scroller || !article) return ['Missing reader geometry'];
+            const bounds = toolbar.getBoundingClientRect();
+            const issues: string[] = [];
+            for (const button of toolbar.querySelectorAll('button')) {
+              const rect = button.getBoundingClientRect();
+              if (
+                rect.left < bounds.left - 1 ||
+                rect.right > bounds.right + 1 ||
+                rect.top < bounds.top - 1 ||
+                rect.bottom > bounds.bottom + 1 ||
+                (mobile && (rect.width < 43.9 || rect.height < 43.9))
+              ) {
+                issues.push(button.textContent ?? '');
+              }
+            }
+            for (const node of [element, toolbar, scroller, article]) {
+              if (node.scrollWidth > node.clientWidth + 2) issues.push(node.className);
+            }
+            const paperBounds = article.getBoundingClientRect();
+            for (const image of article.querySelectorAll('img')) {
+              const rect = image.getBoundingClientRect();
+              if (rect.left < paperBounds.left - 1 || rect.right > paperBounds.right + 1) {
+                issues.push(image.alt);
+              }
+            }
+            return issues;
+          },
+          viewport.width <= 700 || (viewport.width <= 1000 && viewport.height > viewport.width),
+        );
+      await expect.poll(geometry).toEqual([]);
+    }
+
+    // Deliberately hold a real page request to ensure the loading surface stays dark.
+    let release!: () => void;
+    const ready = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const routePattern = '**/stories/rapunzel/chapters/02.md';
+    await page.route(routePattern, async (route) => {
+      await ready;
+      await route.continue();
+    });
+    try {
+      await page.getByRole('button', { name: 'Next page' }).tap();
+      await expect(page.locator('.story-reader-status-card')).toBeVisible();
+      await expect(overlay).toHaveAttribute('data-reader-theme', 'dark');
+      await expect(page.locator('.story-reader-status-card')).toHaveCSS(
+        'background-color',
+        'rgb(34, 35, 44)',
+      );
+    } finally {
+      release();
+    }
+    await expect(paper).toHaveAttribute('data-chapter-id', 'tower-songs');
+    await page.unroute(routePattern);
+    await page.getByRole('button', { name: 'Make text larger' }).tap();
+    await page.getByRole('button', { name: 'Increase line spacing' }).tap();
+    await expect(paper).toHaveAttribute('data-chapter-id', 'tower-songs');
+    await toggle.focus();
+    await page.keyboard.press('Space');
+    await expect(overlay).toHaveAttribute('data-reader-theme', 'light');
+    await page.keyboard.press('Enter');
+    await expect(overlay).toHaveAttribute('data-reader-theme', 'dark');
+    await page
+      .locator('.story-reader-illustration-switch')
+      .getByRole('button', { name: 'Historic + Modern', exact: true })
+      .tap();
+    await expect(paper).toHaveAttribute('data-story-illustration-set-id', 'historic-companion');
+    await expect(paper).toHaveAttribute('data-chapter-id', 'tower-songs');
+    await page
+      .locator('.story-reader-text-switch')
+      .getByRole('button', { name: 'Classic', exact: true })
+      .tap();
+    await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+    await expect(overlay).toHaveAttribute('data-reader-theme', 'dark');
+    await page.getByRole('button', { name: 'Next page' }).tap();
+    await expect(paper).toHaveAttribute('data-chapter-id', 'page-02');
+
+    await page.getByRole('button', { name: 'Library' }).tap();
+    await expect(shelf).toBeVisible();
+    await expect(overlay).toHaveAttribute('data-reader-theme', 'dark');
+    await card.tap();
+    await expect(paper).toHaveAttribute('data-chapter-id', 'page-02');
+    await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+    await openTitle(page);
+    await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+    await expect(shelf).toBeVisible();
+    await expect(overlay).toHaveAttribute('data-reader-theme', 'dark');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Close Story House Library' }).tap();
+    await expect(overlay).toHaveCount(0);
+    expect((await snapshot(page)).activeScenes).toContain('TitleScene');
+  });
 
   test('all Story House shelf cards keep wrapped descriptions clear of reading progress', async ({
     page,
