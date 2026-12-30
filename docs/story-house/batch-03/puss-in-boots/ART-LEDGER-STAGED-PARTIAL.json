@@ -99,13 +99,76 @@
       "driveMD5": "a23bab7f7b9692388e13719bf0fea1af",
       "driveSHA256": "d7e553623abfcd3dc9e6e9426be86a8ee6e2c7cbc13afa7a0a18ab8aebef582a",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "05-lion",
+      "sourceName": "sh2-b03-puss-in-boots-05-lion-v03.png",
+      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-puss-in-boots-05-lion-v03.png",
+      "sourceGitBlobSha": "a4534104ef3427e31e99e8383bff7e4bd72c2cc7",
+      "sourceSizeBytes": 3133899,
+      "sha256": "46332e6d8c47f818220cf988ccfdb4f86387f69d627818032a33847653177e80",
+      "md5": "4890a735e35ffe298901aa80c778ce83",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 3,
+      "locallyExpectedOutput": {
+        "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-05-lion.webp",
+        "gitSha": "2447c0254faebccde01794a8e71315663f9e85c7",
+        "sha256": "b43ecc1be2bc44080d2fb605c7a72c3eadb5228a14a695e05c73d17488775f84",
+        "sizeBytes": 437512,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 2.96231
+      },
+      "review": "pass",
+      "reviewEvidence": "Actual v3 pass after two repairs: correct tiny grey tabby in two boots on low window ledge, large natural tawny lion complete in russet vest, broad belt, one tail; no Jack, no tailor shop, correctly amber stone castle hall and meadow view (removed duplicate castle outside its own window). Same cat identity; source classic plate compatible.",
+      "stagingVerified": true,
+      "driveFileId": "1_ROI4zdL2XGOiNQITruAAMu-k_qiOWMa",
+      "driveMD5": "4890a735e35ffe298901aa80c778ce83",
+      "driveSHA256": "46332e6d8c47f818220cf988ccfdb4f86387f69d627818032a33847653177e80",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
+      "scene": "06-mouse",
+      "sourceName": "sh2-b03-puss-in-boots-06-mouse-v02.png",
+      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-puss-in-boots-06-mouse-v02.png",
+      "sourceGitBlobSha": "9cb775fd326f31c67cb835e2f936a9d60b9a042f",
+      "sourceSizeBytes": 3218796,
+      "sha256": "35110017f7e05f9b5c608322ed2f03f93d77d11f0e56b267209a421f58baea73",
+      "md5": "42d7e8dbef2fe951882d8a637f44d162",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "locallyExpectedOutput": {
+        "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-06-mouse.webp",
+        "gitSha": "8fb8f409e6e0833faab33890512a2305b80a86c0",
+        "sha256": "823abb09c0541a42f8f7df0f210ef1536d25b26b934aa62c6ccb9844782e1a27",
+        "sizeBytes": 464964,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 2.93714
+      },
+      "review": "pass",
+      "reviewEvidence": "Actual v2 pass: same tabby green-eyed grey/white fur, brown boot pair, separate beige bag, lifts wicker basket in stone castle hall; single live mouse with anatomically coherent one tail runs safely into courtyard. Corrected duplicate tail-like mark, no other characters, no violence. Excluded from Classic where mouse is swallowed.",
+      "stagingVerified": true,
+      "driveFileId": "1vlEN1kHpxCNeuqBon_91fdhipC6Tk5Ul",
+      "driveMD5": "42d7e8dbef2fe951882d8a637f44d162",
+      "driveSHA256": "35110017f7e05f9b5c608322ed2f03f93d77d11f0e56b267209a421f58baea73",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     }
   ],
   "remaining": [
     "03-river",
-    "05-lion",
-    "06-mouse",
     "07-hearth"
   ],
-  "notes": "Actual source-PNG review and Drive exact readback verified. No WIF or publication until all selected title images ready."
+  "notes": "Five selected exact PNGs visually reviewed and Drive metadata verified. Earlier incorrect court or lion scene copies rejected; lion corrected window duplication, mouse corrected duplicate tail. River pending byte staging, hearth generation in progress.",
+  "coverScene": "01-boots"
 }
