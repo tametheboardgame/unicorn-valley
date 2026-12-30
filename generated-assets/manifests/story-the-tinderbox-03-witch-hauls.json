@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1I2dlmhcZAC5pqiG0P_mUT2r34rkYSVj6"
+  },
+  "expectedSourceName": "sh2-b04-the-tinderbox-03-witch-hauls-v01.png",
+  "destination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-03-witch-hauls.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

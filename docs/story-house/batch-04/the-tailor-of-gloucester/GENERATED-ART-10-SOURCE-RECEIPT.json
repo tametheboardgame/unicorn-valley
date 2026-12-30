@@ -1,0 +1,16 @@
+{
+  "title": "the-tailor-of-gloucester",
+  "scene": "finished-coat",
+  "revision": 1,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3635407,
+  "sourceSha256": "8674845e508ea63ebf6bb4fa63234546512707eb22bb1d7b687f35dfc266f867",
+  "driveId": "1_db5ELOeD-2OSfn2mD1_d6lt7UD01-R2",
+  "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-10-finished-coat.png",
+  "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-10-finished-coat.webp",
+  "visualReview": "Accepted: same tailor now dressed in patched frock coat, recognizable Simpkin with one tail, matching cherry-red embroidered coat/pansies/roses/yellow lining and cream satin embroidered poppies/cornflowers, cherry-red buttonholes with one unstitched pale buttonhole. Returned skein held by tailor; small plain note, no mice/extra garment, snowy dawn. Strong continuity with corrected sewing scene.",
+  "sourceSize": [1536, 1024],
+  "webpBytes": 598146,
+  "webpSha256": "b28c459ddf0a065f9bd23338d50d2aff419a4d8c8bbc66f7631ff53f914bd212",
+  "webpSize": [1536, 1024]
+}

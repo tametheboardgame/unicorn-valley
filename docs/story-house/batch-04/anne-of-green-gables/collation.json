@@ -1,0 +1,629 @@
+[
+  {
+    "number": 1,
+    "roman": "I",
+    "title": "MRS. RACHEL LYNDE IS SURPRISED",
+    "pgWords": 2965,
+    "wsWords": 2970,
+    "blocks": 33,
+    "verseBlocks": 0,
+    "ratio": 0.998821,
+    "differences": [
+      {
+        "operation": "insert",
+        "pg": "",
+        "ws": "mrs rachel lynde is surprised",
+        "context": "",
+        "after": "mrs rachel lynde lived just"
+      },
+      {
+        "operation": "replace",
+        "pg": "hopeton",
+        "ws": "hopetown",
+        "context": "from the asylum over in",
+        "after": "in the spring her cousin"
+      }
+    ],
+    "pgChapterSha256": "5a814f9b4400cd5b5c91e9daf2c2a38863006e6c17123c10ea9a67ad53c3d6f1",
+    "wsHtmlSha256": "64dacde3f27e33a0d8772f3051ec7abddcdb66ff28749a1de5ceea0088b8d292"
+  },
+  {
+    "number": 2,
+    "roman": "II",
+    "title": "MATTHEW CUTHBERT IS SURPRISED",
+    "pgWords": 5163,
+    "wsWords": 5165,
+    "blocks": 79,
+    "verseBlocks": 1,
+    "ratio": 0.999419,
+    "differences": [
+      {
+        "operation": "replace",
+        "pg": "seasick",
+        "ws": "sea sick",
+        "context": "it kept her from being",
+        "after": "it s a mercy i"
+      },
+      {
+        "operation": "replace",
+        "pg": "tiptoeing",
+        "ws": "tip toeing",
+        "context": "like a white clad girl",
+        "after": "to her own reflection from"
+      }
+    ],
+    "pgChapterSha256": "2daa424873c3cd693d07877a35070511569d92510ce1a976f90178dc19db5db8",
+    "wsHtmlSha256": "3ca87737cac0e7ce7340775ec6dffa4dd36c047ce41b527789427fae0b9755e6"
+  },
+  {
+    "number": 3,
+    "roman": "III",
+    "title": "MARILLA CUTHBERT IS SURPRISED",
+    "pgWords": 2269,
+    "wsWords": 2269,
+    "blocks": 69,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "6a3a0be77b5c4c0b251e6affc4798d64c9fc1c312b5cedc55d4554af127d5bd6",
+    "wsHtmlSha256": "7102bde2736e4ec39c8648b75116b981468fec4220ff025f6894bb7b8dfc3bee"
+  },
+  {
+    "number": 4,
+    "roman": "IV",
+    "title": "MORNING AT GREEN GABLES",
+    "pgWords": 2403,
+    "wsWords": 2403,
+    "blocks": 45,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "524049479a6bdbc6f1222fc959abe0c827fb50aee66ae5dec47138038ac10a2e",
+    "wsHtmlSha256": "25e0158718e8c0c85dcf3077c06af9d44350dc16ed062a31bcf37d691b21274d"
+  },
+  {
+    "number": 5,
+    "roman": "V",
+    "title": "ANNE’S HISTORY",
+    "pgWords": 2201,
+    "wsWords": 2201,
+    "blocks": 27,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "153db2559e702e82537eb62daee5e93e4e49af4de8bd456cd2e9e025512c1e45",
+    "wsHtmlSha256": "f7c461a5481660f8e1e9d4e126e0a253d06673ec8032a7e8e8f9598bc72c2120"
+  },
+  {
+    "number": 6,
+    "roman": "VI",
+    "title": "MARILLA MAKES UP HER MIND",
+    "pgWords": 2022,
+    "wsWords": 2022,
+    "blocks": 38,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "72947468bc9ff9ccfdffde5d60c88b493882b95a6e70c2ffc9d2b6bc2806f2dd",
+    "wsHtmlSha256": "ddbed5d0508cb07f76357c29db971a99bdd988db234ab42d0c612586db743ce5"
+  },
+  {
+    "number": 7,
+    "roman": "VII",
+    "title": "ANNE SAYS HER PRAYERS",
+    "pgWords": 1266,
+    "wsWords": 1266,
+    "blocks": 31,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "2855cb74e5a2f131d2bad199c79ab76c6aa803df68782828a1f028763d6292ad",
+    "wsHtmlSha256": "f8533e95c8cdd44346a92672aae57bf5a9257fc291f76ea6299a9b7ecfe578b0"
+  },
+  {
+    "number": 8,
+    "roman": "VIII",
+    "title": "ANNE’S BRINGING-UP IS BEGUN",
+    "pgWords": 3068,
+    "wsWords": 3066,
+    "blocks": 60,
+    "verseBlocks": 0,
+    "ratio": 0.999022,
+    "differences": [
+      {
+        "operation": "replace",
+        "pg": "finger tips",
+        "ws": "fingertips",
+        "context": "of airy kisses from her",
+        "after": "past the cherry blossoms and"
+      },
+      {
+        "operation": "replace",
+        "pg": "day dreams",
+        "ws": "daydreams",
+        "context": "out on a sea of",
+        "after": ""
+      }
+    ],
+    "pgChapterSha256": "4b5b63af967ddb7484792b8205f58b970ecafc320800ca82a121910598349f0a",
+    "wsHtmlSha256": "19e0ed1c3d61d2f7de61f3c9f911c7e882c99e25d2cf4b7d9fa0489a72539692"
+  },
+  {
+    "number": 9,
+    "roman": "IX",
+    "title": "MRS. RACHEL LYNDE IS PROPERLY HORRIFIED",
+    "pgWords": 2491,
+    "wsWords": 2506,
+    "blocks": 51,
+    "verseBlocks": 0,
+    "ratio": 0.996998,
+    "differences": [
+      {
+        "operation": "insert",
+        "pg": "",
+        "ws": "i hate you she cried in a choked voice stamping her foot on the floor",
+        "context": "discouraged was marilla s dry",
+        "after": "response when i make up"
+      }
+    ],
+    "pgChapterSha256": "68ba5b0e8582cf5b97b3c082733958f25bf94c4ba79988a9b98b66fa488b0c6d",
+    "wsHtmlSha256": "7a35d5aae0b22aca36ff5eb036a05e157ce375ce459ed71de5c95a8ce3f7b676"
+  },
+  {
+    "number": 10,
+    "roman": "X",
+    "title": "ANNE’S APOLOGY",
+    "pgWords": 2607,
+    "wsWords": 2607,
+    "blocks": 56,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "70c351e3ca8af76dbf7c8fab3ec3599678218ba708077ffbf38b3a55c9736873",
+    "wsHtmlSha256": "2f2521046ecf7318e2ed5c1315ee29a60239325cbd8b69ab16b96aec44a9b433"
+  },
+  {
+    "number": 11,
+    "roman": "XI",
+    "title": "ANNE’S IMPRESSIONS OF SUNDAY-SCHOOL",
+    "pgWords": 1860,
+    "wsWords": 1869,
+    "blocks": 35,
+    "verseBlocks": 1,
+    "ratio": 0.997586,
+    "differences": [
+      {
+        "operation": "insert",
+        "pg": "",
+        "ws": "they looked at her and whispered to each other",
+        "context": "she thought ought to answer",
+        "after": "the question she looked very"
+      }
+    ],
+    "pgChapterSha256": "ed634010f76bad978fd09d59b1c21cb32d8c72e6db9655a338ce6971959ba4ad",
+    "wsHtmlSha256": "b97badac03f6d95c95b62b007f51866f16ba16cbbf5128705c095b08b1c02844"
+  },
+  {
+    "number": 12,
+    "roman": "XII",
+    "title": "A SOLEMN VOW AND PROMISE",
+    "pgWords": 2134,
+    "wsWords": 2134,
+    "blocks": 47,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "00ea55eddef8a91d6af6a3cdfb3bad99a945c1a8ec2f1d02d59fc2b7f0515779",
+    "wsHtmlSha256": "57716dc962f8ee9ebd11b25bb5cd68a355b317bd2da2e66ed4ff8cd3a63b45e6"
+  },
+  {
+    "number": 13,
+    "roman": "XIII",
+    "title": "THE DELIGHTS OF ANTICIPATION",
+    "pgWords": 1931,
+    "wsWords": 1932,
+    "blocks": 23,
+    "verseBlocks": 0,
+    "ratio": 0.999223,
+    "differences": [
+      {
+        "operation": "replace",
+        "pg": "playhouse",
+        "ws": "play house",
+        "context": "diana and i have our",
+        "after": "there we call it idlewild"
+      }
+    ],
+    "pgChapterSha256": "0896ae0afd0e2c7652094999b69b5ac5636de6004851ff8368a648527026fef1",
+    "wsHtmlSha256": "432b3f332df0990ab2029a8ee277aa12894d96944b0f3557442bef9ea08d5391"
+  },
+  {
+    "number": 14,
+    "roman": "XIV",
+    "title": "ANNE’S CONFESSION",
+    "pgWords": 3206,
+    "wsWords": 3206,
+    "blocks": 71,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "f381e72ba64d8d63221fb9230a878e09f8f90f5e7da6c7fe8a2f882a275f3f6c",
+    "wsHtmlSha256": "4d1371d531b04508025444918783b6453816260c22856327c9f141e88f0da9c8"
+  },
+  {
+    "number": 15,
+    "roman": "XV",
+    "title": "A TEMPEST IN THE SCHOOL TEAPOT",
+    "pgWords": 5474,
+    "wsWords": 5485,
+    "blocks": 102,
+    "verseBlocks": 0,
+    "ratio": 0.998996,
+    "differences": [
+      {
+        "operation": "insert",
+        "pg": "",
+        "ws": "thwack anne had brought her slate down on gilbert s head",
+        "context": "diana gasped ruby gillis who",
+        "after": "was inclined to be hysterical"
+      }
+    ],
+    "pgChapterSha256": "e21f994578bb718ac4bc78cfadfc5c44eac692b1520c96841c6902c3bdd2f7e5",
+    "wsHtmlSha256": "905c504dd561128036a9b6c98f4706147db81d14bea17293c0dc5a77235e46ef"
+  },
+  {
+    "number": 16,
+    "roman": "XVI",
+    "title": "DIANA IS INVITED TO TEA WITH TRAGIC RESULTS",
+    "pgWords": 4146,
+    "wsWords": 4146,
+    "blocks": 73,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "1c0e2ca58cd28a0a07125f64f80fcb27701b1cc9f167673a95f107c0f6d750c2",
+    "wsHtmlSha256": "cdc2883ccac8cfb0c4e532cd295e05941fcbda80e0ef3c7b31db8b12c64c9c9b"
+  },
+  {
+    "number": 17,
+    "roman": "XVII",
+    "title": "A NEW INTEREST IN LIFE",
+    "pgWords": 2087,
+    "wsWords": 2087,
+    "blocks": 42,
+    "verseBlocks": 2,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "1c3767bf8d202f339f37beb7ff9e260d72de502e150666265d3de727d5d005f6",
+    "wsHtmlSha256": "952758290c9d614b404c09d8de1eb762621afcbe1f03ccde59e5571f66c25a9f"
+  },
+  {
+    "number": 18,
+    "roman": "XVIII",
+    "title": "ANNE TO THE RESCUE",
+    "pgWords": 3571,
+    "wsWords": 3572,
+    "blocks": 53,
+    "verseBlocks": 1,
+    "ratio": 0.99958,
+    "differences": [
+      {
+        "operation": "replace",
+        "pg": "southwest",
+        "ws": "south west",
+        "context": "snowy places afar in the",
+        "after": "was the great shimmering pearl"
+      }
+    ],
+    "pgChapterSha256": "cb1ebc85bf96f96eb4cc77b802beb637e8506ed0064ac7028dc8803f410d63a1",
+    "wsHtmlSha256": "03c9692ef8e37beb086936c30dec260bc903dc46d6a1225bb1d2068e6ae36d73"
+  },
+  {
+    "number": 19,
+    "roman": "XIX",
+    "title": "A CONCERT, A CATASTROPHE, AND A CONFESSION",
+    "pgWords": 4213,
+    "wsWords": 4213,
+    "blocks": 98,
+    "verseBlocks": 1,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "cc054853916ed5dbe0042c49528e8fbdceb9b10f25d60c6d2e017f6e5694e2ce",
+    "wsHtmlSha256": "78d595d958a8970bf6afed55e88e83a0ca6abbf15699ff65b414b4964a970426"
+  },
+  {
+    "number": 20,
+    "roman": "XX",
+    "title": "A GOOD IMAGINATION GONE WRONG",
+    "pgWords": 2315,
+    "wsWords": 2315,
+    "blocks": 37,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "0cbc071e0e4abb397754c7135c4cbc80e79afe8177437d72751aa422b160633d",
+    "wsHtmlSha256": "77053ed53b7dfaf3a0cb0081e2a222c680abe2c8ac7b3584a244341ee0a86169"
+  },
+  {
+    "number": 21,
+    "roman": "XXI",
+    "title": "A NEW DEPARTURE IN FLAVOURINGS",
+    "pgWords": 3795,
+    "wsWords": 3795,
+    "blocks": 60,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "e27f35437e4b19eaf8ef9fdb9267cf7e2cf639247152e5f8c86f8e26ab5230fa",
+    "wsHtmlSha256": "0db245f8dcc9493502b5be70278170d3f6af3e66e8701007c454a80bb27db11d"
+  },
+  {
+    "number": 22,
+    "roman": "XXII",
+    "title": "ANNE IS INVITED OUT TO TEA",
+    "pgWords": 1534,
+    "wsWords": 1534,
+    "blocks": 13,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "bfd5b8dd1645f1f75d6a1a7165b29e4fb194e1182673259be05d57d607ce0741",
+    "wsHtmlSha256": "85571c1cec7c0e79061e86c2c3762151de1d49e632c09479794a691a2341f1c8"
+  },
+  {
+    "number": 23,
+    "roman": "XXIII",
+    "title": "ANNE COMES TO GRIEF IN AN AFFAIR OF HONOUR",
+    "pgWords": 2404,
+    "wsWords": 2411,
+    "blocks": 45,
+    "verseBlocks": 0,
+    "ratio": 0.998546,
+    "differences": [
+      {
+        "operation": "insert",
+        "pg": "",
+        "ws": "balanced herself uprightly on that precarious footing",
+        "context": "the ladder amid breathless silence",
+        "after": "gained the ridge pole balanced"
+      }
+    ],
+    "pgChapterSha256": "d628e7d6c9945875aff00eb9da89c02ebda533ccaf606d1ea81f3c8ecde87691",
+    "wsHtmlSha256": "14018c3719061fcf88f20aacc47b94bd6e762358ab1e26a3803c99fb53928a28"
+  },
+  {
+    "number": 24,
+    "roman": "XXIV",
+    "title": "MISS STACY AND HER PUPILS GET UP A CONCERT",
+    "pgWords": 1591,
+    "wsWords": 1591,
+    "blocks": 18,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "0b1d52bce7ec088fcb0864f539028d9f38e0cf7775a03e23456e9760e03ab8ee",
+    "wsHtmlSha256": "1833cb5dfa8a4da271145e8104a08302f0eab3a4477f112075379cddef906f2e"
+  },
+  {
+    "number": 25,
+    "roman": "XXV",
+    "title": "MATTHEW INSISTS ON PUFFED SLEEVES",
+    "pgWords": 3623,
+    "wsWords": 3623,
+    "blocks": 64,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "3172cce82ab6f835e6a839464b3527cef65523d2e3de4ff96b99c7b477227e50",
+    "wsHtmlSha256": "76e8435d3fff2747ae796310e6c04add187ce0c9d85828845ecb757c9307e02f"
+  },
+  {
+    "number": 26,
+    "roman": "XXVI",
+    "title": "THE STORY CLUB IS FORMED",
+    "pgWords": 2755,
+    "wsWords": 2755,
+    "blocks": 27,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "ecc53b7a941116d68fdc7f28cdf48844b15b1563c30d1f1624cba0f86ac2d9dd",
+    "wsHtmlSha256": "bd3cf1d67c806403e2cf1186e4b4fe45f757ab5ffa032a0b9e84c041a2724617"
+  },
+  {
+    "number": 27,
+    "roman": "XXVII",
+    "title": "VANITY AND VEXATION OF SPIRIT",
+    "pgWords": 2627,
+    "wsWords": 2627,
+    "blocks": 44,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "3f8cd715f676e02bdd62c9a18fb8fc7bef2339d7f47723bff0b607b8710c14c6",
+    "wsHtmlSha256": "c353ff1fcfe0efcf27315173b6b10fb9439af1e9ff2397975aad09b2faa4b81e"
+  },
+  {
+    "number": 28,
+    "roman": "XXVIII",
+    "title": "AN UNFORTUNATE LILY MAID",
+    "pgWords": 2925,
+    "wsWords": 2935,
+    "blocks": 49,
+    "verseBlocks": 0,
+    "ratio": 0.998294,
+    "differences": [
+      {
+        "operation": "insert",
+        "pg": "",
+        "ws": "he pulled close to the pile and extended his hand",
+        "context": "lower headland saw it disappear",
+        "after": "before their very eyes and"
+      }
+    ],
+    "pgChapterSha256": "b7e5001fe572954658690a306707fcbf8a6ce262597e7f77b81531573dbed6f8",
+    "wsHtmlSha256": "ce88a784278fa0ee81f16349f7781843aa9f3a39d5d02c96ba6d28901b2c62c2"
+  },
+  {
+    "number": 29,
+    "roman": "XXIX",
+    "title": "AN EPOCH IN ANNE’S LIFE",
+    "pgWords": 3333,
+    "wsWords": 3333,
+    "blocks": 42,
+    "verseBlocks": 1,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "d399932e076eda5b4a4cf9577cff15596a506730694c50fb4ae2e199c4ba9010",
+    "wsHtmlSha256": "842f2fbab05fa0a87ede9109ec62ee06b3b58d412d1f4ba09392d6ee8939454b"
+  },
+  {
+    "number": 30,
+    "roman": "XXX",
+    "title": "THE QUEEN’S CLASS IS ORGANIZED",
+    "pgWords": 4451,
+    "wsWords": 4451,
+    "blocks": 44,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "a3b15a177e13af49cf77a1c016754c4801a2027277c71aecdc65861eba1d6673",
+    "wsHtmlSha256": "e776617a194ddcfe17bcc6042ef50dc18ff4831b62a5515dd1a8f7457c7d0086"
+  },
+  {
+    "number": 31,
+    "roman": "XXXI",
+    "title": "WHERE THE BROOK AND RIVER MEET",
+    "pgWords": 2380,
+    "wsWords": 2380,
+    "blocks": 32,
+    "verseBlocks": 1,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "6c63fa47584aaf5b4c62bbeb65fa9147c739b2ff28923aa04b6857ee4b3c01e6",
+    "wsHtmlSha256": "a9229751094cacfaceee7078b13a71d1f251df7522811fef62a63e7730d68fa5"
+  },
+  {
+    "number": 32,
+    "roman": "XXXII",
+    "title": "THE PASS LIST IS OUT",
+    "pgWords": 2797,
+    "wsWords": 2798,
+    "blocks": 49,
+    "verseBlocks": 0,
+    "ratio": 0.999464,
+    "differences": [
+      {
+        "operation": "replace",
+        "pg": "schoolhouse",
+        "ws": "school house",
+        "context": "diana looked back at the",
+        "after": "from the foot of the"
+      }
+    ],
+    "pgChapterSha256": "5f8072857fdc3f00cf81ac9b1a67ebf03593bea2f66ea61e926d4f29812ec021",
+    "wsHtmlSha256": "0b34821671a150bb59a282ca138e1c5c37255af7537cfa23d12881788492ea15"
+  },
+  {
+    "number": 33,
+    "roman": "XXXIII",
+    "title": "THE HOTEL CONCERT",
+    "pgWords": 3431,
+    "wsWords": 3430,
+    "blocks": 49,
+    "verseBlocks": 1,
+    "ratio": 0.999563,
+    "differences": [
+      {
+        "operation": "replace",
+        "pg": "sun rising",
+        "ws": "sunrising",
+        "context": "window looks east into the",
+        "after": "said anne going over to"
+      }
+    ],
+    "pgChapterSha256": "b7e7dfdc75a04358f8c3f2cfed34f83240e080598aca9b1416ea18c69087b21d",
+    "wsHtmlSha256": "21d7840781f1f9d365ac3993452e8d4c2e873b9c027e3dd380c0e48bbc5538cc"
+  },
+  {
+    "number": 34,
+    "roman": "XXXIV",
+    "title": "A QUEEN’S GIRL",
+    "pgWords": 2631,
+    "wsWords": 2631,
+    "blocks": 28,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "92b462c9166e7965781070c63846f82f3c2522acc12c29bc7b7b13a8f17fbf2a",
+    "wsHtmlSha256": "f8f13f53dbd20bbacb0f4fb1c2f44dc113a70b8be16f7e110a7037f129ade621"
+  },
+  {
+    "number": 35,
+    "roman": "XXXV",
+    "title": "THE WINTER AT QUEEN’S",
+    "pgWords": 1673,
+    "wsWords": 1672,
+    "blocks": 18,
+    "verseBlocks": 0,
+    "ratio": 0.999103,
+    "differences": [
+      {
+        "operation": "replace",
+        "pg": "pre eminence",
+        "ws": "preeminence",
+        "context": "josie pye attained a certain",
+        "after": "as the sharpest tongued young"
+      }
+    ],
+    "pgChapterSha256": "38480c744c9dd42c3dd3c09035d127d17d6e217f9eede42374aed2d5828e6c47",
+    "wsHtmlSha256": "57b75f30d96b7b4e2c20b2f005f2747a9e3da04174b9ff8bcbf973290e6b5c71"
+  },
+  {
+    "number": 36,
+    "roman": "XXXVI",
+    "title": "THE GLORY AND THE DREAM",
+    "pgWords": 2006,
+    "wsWords": 2006,
+    "blocks": 43,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "d93b712c1a4aa0acd1731e47e7ff4516cb12cdc49166e098849090456bfed7ec",
+    "wsHtmlSha256": "b46d464351bbc0b20620146b034e9e04885f6ea40220fe5aac07e77a342aa512"
+  },
+  {
+    "number": 37,
+    "roman": "XXXVII",
+    "title": "THE REAPER WHOSE NAME IS DEATH",
+    "pgWords": 2429,
+    "wsWords": 2429,
+    "blocks": 43,
+    "verseBlocks": 0,
+    "ratio": 1.0,
+    "differences": [],
+    "pgChapterSha256": "a8faf066570775d67fcf6ddca8f034543843de52772b69b43ae959ea98c1c2be",
+    "wsHtmlSha256": "0e1e4584f20848478d8c0a76b6b9479e54cd43b08065a9cc7ab0798cec0a9f78"
+  },
+  {
+    "number": 38,
+    "roman": "XXXVIII",
+    "title": "THE BEND IN THE ROAD",
+    "pgWords": 3073,
+    "wsWords": 3082,
+    "blocks": 64,
+    "verseBlocks": 0,
+    "ratio": 0.998538,
+    "differences": [
+      {
+        "operation": "insert",
+        "pg": "",
+        "ws": "come i m going to walk home with you",
+        "context": "the pointed firs in the",
+        "after": "hollow and diana s light"
+      }
+    ],
+    "pgChapterSha256": "e4b8b87831f5185050728808519fbaaece84c0f1dc0614249cb515ca6a7ae298",
+    "wsHtmlSha256": "b938a92a7e51241def104d344ffdb0510de0b33c97b9e5f8809711193869327d"
+  }
+]

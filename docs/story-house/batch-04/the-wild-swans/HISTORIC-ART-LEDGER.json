@@ -1,0 +1,145 @@
+[
+  {
+    "titleId": "the-wild-swans",
+    "pdfLeaf": 296,
+    "printPage": 264,
+    "cropFractions": [0.07, 0.255, 0.96, 0.61],
+    "path": "the-wild-swans/illustrations/historic/tegner-leaf-296.webp",
+    "alt": "White wild swans fly together with outstretched wings.",
+    "paragraph": 5,
+    "modernBlock": "swans-fly",
+    "outputSha256": "7067cf63c96405daaa9e9b9a0d134098695e572034aec8ba0fce3cfd3346233e",
+    "bytes": 45166,
+    "dimensions": [873, 535],
+    "status": "visual_pass",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "note": "Original caption is embedded between swans and correctly identifies them; preserve complete drawing without digitally changing historical illustration.",
+    "gitBlobSha": "c4d9cb465a59727ef2d5000d6c88fdc09498bb15",
+    "visualEvidence": "Actual cropped WebP opened and checked at native dimensions; no embedded modern text, no objectionable visible content. Historical crop retains original caption when integral to drawing.",
+    "classicPlacement": {
+      "chapterId": "page-01",
+      "blockId": "original-p005"
+    },
+    "modernPlacement": {
+      "chapterId": "eleven-brothers",
+      "blockId": "swans-fly"
+    }
+  },
+  {
+    "titleId": "the-wild-swans",
+    "pdfLeaf": 297,
+    "printPage": 265,
+    "cropFractions": [0.085, 0.085, 0.87, 0.595],
+    "path": "the-wild-swans/illustrations/historic/tegner-leaf-297.webp",
+    "alt": "The king sits while the newly married queen stands at the window.",
+    "paragraph": 3,
+    "modernBlock": "queen-arrives",
+    "outputSha256": "89733f14738e709322b5f8f93a601bed206658fb84419d59f110ddc8aa0411fe",
+    "bytes": 140440,
+    "dimensions": [770, 768],
+    "status": "visual_pass",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "gitBlobSha": "514f14a28d409dd2c667c1a866b9ce3a59784ae2",
+    "visualEvidence": "Actual cropped WebP opened and checked at native dimensions; no embedded modern text, no objectionable visible content. Historical crop retains original caption when integral to drawing.",
+    "classicPlacement": {
+      "chapterId": "page-01",
+      "blockId": "original-p003"
+    },
+    "modernPlacement": {
+      "chapterId": "eleven-brothers",
+      "blockId": "queen-arrives"
+    }
+  },
+  {
+    "titleId": "the-wild-swans",
+    "pdfLeaf": 303,
+    "printPage": 271,
+    "cropFractions": [0.06, 0.295, 0.855, 0.62],
+    "path": "excluded-historic-proof/tegner-leaf-303.webp",
+    "alt": "Elisa and her brothers stand together on a rock amid waves.",
+    "paragraph": 37,
+    "modernBlock": "rock-at-sunset",
+    "outputSha256": "8eda8f41d47203aa4f0fa0677e58bed4ec8045e9de2f0bd83f25ca8d25077643",
+    "bytes": 62724,
+    "dimensions": [780, 490],
+    "status": "excluded_age_appropriate",
+    "reason": "Nude transformed princes on rock",
+    "classicPlacement": {
+      "chapterId": "page-12",
+      "blockId": "original-p037"
+    }
+  },
+  {
+    "titleId": "the-wild-swans",
+    "pdfLeaf": 305,
+    "printPage": 273,
+    "cropFractions": [0.08, 0.095, 0.85, 0.8],
+    "path": "the-wild-swans/illustrations/historic/tegner-leaf-305.webp",
+    "alt": "Swans carrying Elisa fly over an ocean before a fantastical palace.",
+    "paragraph": 39,
+    "modernBlock": "mirage",
+    "outputSha256": "ae4fe06e726ddf1bc0820df491b246af1eafedbab48e4b92094f83bc0ffcbc80",
+    "bytes": 107376,
+    "dimensions": [756, 1062],
+    "status": "visual_pass",
+    "classicOnly": false,
+    "coverCandidate": true,
+    "gitBlobSha": "3337a9ebe1861c1c1b5e2e0c22bf207726cbdcef",
+    "visualEvidence": "Actual cropped WebP opened and checked at native dimensions; no embedded modern text, no objectionable visible content. Historical crop retains original caption when integral to drawing.",
+    "classicPlacement": {
+      "chapterId": "page-13",
+      "blockId": "original-p039"
+    },
+    "modernPlacement": {
+      "chapterId": "across-the-sea",
+      "blockId": "mirage"
+    }
+  },
+  {
+    "titleId": "the-wild-swans",
+    "pdfLeaf": 309,
+    "printPage": 277,
+    "cropFractions": [0.077, 0.075, 0.835, 0.8],
+    "path": "excluded-historic-proof/tegner-leaf-309.webp",
+    "alt": "Elisa gathers nettles in a churchyard while strange figures sit among the tombstones.",
+    "paragraph": 60,
+    "modernBlock": "churchyard",
+    "outputSha256": "334931a6ccb476daa0225c0ebdbdb4abf83bf8ad3a6caa3fb90694f11d52d183",
+    "bytes": 199290,
+    "dimensions": [744, 1092],
+    "status": "excluded_age_appropriate",
+    "reason": "Partially unclothed witches, skulls and explicit corpse imagery",
+    "classicPlacement": {
+      "chapterId": "page-19",
+      "blockId": "original-p060"
+    }
+  },
+  {
+    "titleId": "the-wild-swans",
+    "pdfLeaf": 313,
+    "printPage": 281,
+    "cropFractions": [0.075, 0.23, 0.843, 0.555],
+    "path": "the-wild-swans/illustrations/historic/tegner-leaf-313.webp",
+    "alt": "Wild swans fly down to surround Elisa on a cart.",
+    "paragraph": 72,
+    "modernBlock": "swans-return",
+    "outputSha256": "4e4e8956743aaf0a02ccf90576bb7ffb6df36e4fe28a23bea210a4d3aaaab3bb",
+    "bytes": 97306,
+    "dimensions": [754, 490],
+    "status": "visual_pass",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "gitBlobSha": "131adeaf209dc8ccbfed8fa44a091db620492c43",
+    "visualEvidence": "Actual cropped WebP opened and checked at native dimensions; no embedded modern text, no objectionable visible content. Historical crop retains original caption when integral to drawing.",
+    "classicPlacement": {
+      "chapterId": "page-22",
+      "blockId": "original-p072"
+    },
+    "modernPlacement": {
+      "chapterId": "the-last-sleeve",
+      "blockId": "swans-return"
+    }
+  }
+]

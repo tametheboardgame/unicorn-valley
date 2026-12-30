@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1JpmWig95p4GPbJYB0Gaq8FjnwLmUOP7C"
+  },
+  "expectedSourceName": "sh2-b04-the-tinderbox-07-groats-trail-v01.png",
+  "destination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-07-groats-trail.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

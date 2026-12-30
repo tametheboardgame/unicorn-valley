@@ -1,0 +1,98 @@
+{
+  "status": "local_only_no_publish",
+  "title": "The Tale of Mr. Jeremy Fisher",
+  "modernChapters": [
+    {
+      "id": "a-rainy-day-plan",
+      "title": "A Rainy-Day Plan",
+      "path": "chapters/01.md"
+    },
+    {
+      "id": "lunch-on-the-pond",
+      "title": "Lunch on the Pond",
+      "path": "chapters/02.md"
+    },
+    {
+      "id": "a-very-big-splash",
+      "title": "A Very Big Splash",
+      "path": "chapters/03.md"
+    },
+    {
+      "id": "dinner-with-friends",
+      "title": "Dinner with Friends",
+      "path": "chapters/04.md"
+    }
+  ],
+  "classicChapters": [
+    {
+      "id": "page-01",
+      "title": "The Tale of Mr. Jeremy Fisher",
+      "path": "editions/full-classic/pages/page-01.md",
+      "sourcePrintedPages": [9, 10, 15]
+    },
+    {
+      "id": "page-02",
+      "title": "The Tale of Mr. Jeremy Fisher (continued)",
+      "path": "editions/full-classic/pages/page-02.md",
+      "sourcePrintedPages": [16, 21, 22]
+    },
+    {
+      "id": "page-03",
+      "title": "The Tale of Mr. Jeremy Fisher (continued)",
+      "path": "editions/full-classic/pages/page-03.md",
+      "sourcePrintedPages": [27, 28, 33]
+    },
+    {
+      "id": "page-04",
+      "title": "The Tale of Mr. Jeremy Fisher (continued)",
+      "path": "editions/full-classic/pages/page-04.md",
+      "sourcePrintedPages": [34, 39, 40]
+    },
+    {
+      "id": "page-05",
+      "title": "The Tale of Mr. Jeremy Fisher (continued)",
+      "path": "editions/full-classic/pages/page-05.md",
+      "sourcePrintedPages": [45, 46, 51]
+    },
+    {
+      "id": "page-06",
+      "title": "The Tale of Mr. Jeremy Fisher (continued)",
+      "path": "editions/full-classic/pages/page-06.md",
+      "sourcePrintedPages": [52, 57, 58]
+    },
+    {
+      "id": "page-07",
+      "title": "The Tale of Mr. Jeremy Fisher (continued)",
+      "path": "editions/full-classic/pages/page-07.md",
+      "sourcePrintedPages": [63, 64, 69]
+    },
+    {
+      "id": "page-08",
+      "title": "The Tale of Mr. Jeremy Fisher (continued)",
+      "path": "editions/full-classic/pages/page-08.md",
+      "sourcePrintedPages": [70, 75, 76]
+    },
+    {
+      "id": "page-09",
+      "title": "The Tale of Mr. Jeremy Fisher (continued)",
+      "path": "editions/full-classic/pages/page-09.md",
+      "sourcePrintedPages": [80, 85]
+    }
+  ],
+  "coverPlan": {
+    "id": "generated-01-pond-cottage",
+    "filename": "the-tale-of-mr-jeremy-fisher-01-pond-cottage.webp",
+    "modernAnchor": {
+      "chapterId": "a-rainy-day-plan",
+      "blockId": "pond-cottage"
+    },
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p09-b01",
+      "sourceTextPage": 9
+    },
+    "prompt": "Natural green-brown frog with warm russet jacket, at snug damp cottage door, buttercups, water droplets, pond. Align character to original golden-green frog with cream belly, expressive eyes.",
+    "status": "planned_only_no_generation"
+  },
+  "sourceAttribution": "Frederick Warne & Co., New York, 36 East 22d Street, 1906, LoC copyright deposit received July 27 1906"
+}

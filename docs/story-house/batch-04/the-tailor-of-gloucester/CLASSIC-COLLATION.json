@@ -1,0 +1,472 @@
+{
+  "edition": "Frederick Warne & Co., New York, 36 East 22d Street, 1903, LoC copyright-deposit copy A (received Oct 20 1903)",
+  "sourceScan": "https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016juv26374c2/2016juv26374c2.pdf",
+  "sourceSha256": "76b6880a657c2a3c82b36564581144a65ba955d78c0138e0335485c922c362db",
+  "sourcePrintedPages": [
+    9, 10, 15, 16, 21, 22, 27, 28, 33, 34, 39, 40, 45, 46, 51, 52, 57, 58, 63, 64, 69, 70, 75, 76,
+    80, 85
+  ],
+  "sourcePdfLeaves": [
+    14, 15, 20, 21, 26, 27, 32, 33, 38, 39, 44, 45, 50, 51, 56, 57, 62, 63, 68, 69, 74, 75, 80, 81,
+    85, 90
+  ],
+  "originalLeaves": 26,
+  "sourceFragmentsIncludingClosing": 114,
+  "narrativeNormalizedTokensExcludingClosing": 2799,
+  "classicReaderPages": 10,
+  "modernChapters": 5,
+  "modernWords": 831,
+  "historicalStoryPlates": 26,
+  "historicCover": 1,
+  "plannedGeneratedScenes": 10,
+  "exactNarrativeReconstruction": true,
+  "comparisonPG": {
+    "referenceTokens": 2810,
+    "sourceTokens": 2799,
+    "sequenceMatcherRatio": 0.9891246211445891,
+    "differences": [
+      {
+        "op": "replace",
+        "reference": ["snippeted"],
+        "original": ["snippetted"],
+        "originalContext": [
+          "lasted",
+          "he",
+          "sewed",
+          "and",
+          "snippetted",
+          "piecing",
+          "out",
+          "his",
+          "satin"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["thread", "bare"],
+        "original": ["threadbare"],
+        "originalContext": ["and", "a", "suit", "of", "threadbare", "clothes", "he", "cut", "his"]
+      },
+      {
+        "op": "replace",
+        "reference": ["christmastime"],
+        "original": ["christmas", "time"],
+        "originalContext": [
+          "bitter",
+          "cold",
+          "day",
+          "near",
+          "christmas",
+          "time",
+          "the",
+          "tailor",
+          "began",
+          "to"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["button", "holes"],
+        "original": ["buttonholes"],
+        "originalContext": [
+          "taffeta",
+          "and",
+          "for",
+          "the",
+          "buttonholes",
+          "of",
+          "the",
+          "waistcoat",
+          "there"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["coloured"],
+        "original": ["colored"],
+        "originalContext": [
+          "single",
+          "skein",
+          "of",
+          "cherry",
+          "colored",
+          "twisted",
+          "silk",
+          "the",
+          "tailor"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["night"],
+        "original": ["nights"],
+        "originalContext": [
+          "one",
+          "lived",
+          "there",
+          "at",
+          "nights",
+          "but",
+          "little",
+          "brown",
+          "mice"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["run"],
+        "original": ["ran"],
+        "originalContext": ["brown", "mice", "and", "they", "ran", "in", "and", "out", "without"]
+      },
+      {
+        "op": "replace",
+        "reference": ["curtsey"],
+        "original": ["curtesy"],
+        "originalContext": ["mouse", "and", "made", "a", "curtesy", "to", "the", "tailor", "then"]
+      },
+      {
+        "op": "replace",
+        "reference": ["button", "holes"],
+        "original": ["buttonholes"],
+        "originalContext": [
+          "simpkin",
+          "one",
+          "and",
+          "twenty",
+          "buttonholes",
+          "of",
+          "cherry",
+          "colored",
+          "twist"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["coloured"],
+        "original": ["colored"],
+        "originalContext": [
+          "twenty",
+          "buttonholes",
+          "of",
+          "cherry",
+          "colored",
+          "twist",
+          "but",
+          "all",
+          "at"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["all", "at", "once"],
+        "original": ["suddenly"],
+        "originalContext": [
+          "mouse",
+          "tippets",
+          "and",
+          "then",
+          "suddenly",
+          "they",
+          "all",
+          "ran",
+          "away"
+        ]
+      },
+      {
+        "op": "insert",
+        "reference": [],
+        "original": ["and"],
+        "originalContext": [
+          "found",
+          "never",
+          "a",
+          "mouse",
+          "and",
+          "whenever",
+          "the",
+          "tailor",
+          "muttered"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["button", "holes"],
+        "original": ["buttonholes"],
+        "originalContext": [
+          "table",
+          "one",
+          "and",
+          "twenty",
+          "buttonholes",
+          "and",
+          "who",
+          "should",
+          "come"
+        ]
+      },
+      {
+        "op": "delete",
+        "reference": ["he"],
+        "original": [],
+        "originalContext": ["wanted", "his", "mice", "and", "mewed", "as", "he", "stood"]
+      },
+      {
+        "op": "replace",
+        "reference": ["jack", "daws"],
+        "original": ["jackdaws"],
+        "originalContext": ["of", "christmas", "pies", "the", "jackdaws", "woke", "up", "in", "the"]
+      },
+      {
+        "op": "replace",
+        "reference": ["buz"],
+        "original": ["buzz"],
+        "originalContext": [
+          "mysterious",
+          "that",
+          "sounded",
+          "like",
+          "buzz",
+          "quoth",
+          "the",
+          "blue",
+          "fly"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["buz"],
+        "original": ["buzz"],
+        "originalContext": ["hum", "quoth", "the", "bee", "buzz", "and", "hum", "they", "cry"]
+      },
+      {
+        "op": "replace",
+        "reference": ["button", "hole"],
+        "original": ["buttonhole"],
+        "originalContext": [
+          "make",
+          "me",
+          "one",
+          "single",
+          "buttonhole",
+          "for",
+          "this",
+          "is",
+          "christmas"
+        ]
+      },
+      {
+        "op": "insert",
+        "reference": [],
+        "original": ["and"],
+        "originalContext": [
+          "the",
+          "boards",
+          "were",
+          "swept",
+          "and",
+          "clean",
+          "the",
+          "little",
+          "ends"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["button", "hole"],
+        "original": ["buttonhole"],
+        "originalContext": [
+          "one",
+          "single",
+          "cherry",
+          "coloured",
+          "buttonhole",
+          "and",
+          "where",
+          "that",
+          "buttonhole"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["button", "hole"],
+        "original": ["buttonhole"],
+        "originalContext": [
+          "buttonhole",
+          "and",
+          "where",
+          "that",
+          "buttonhole",
+          "was",
+          "wanting",
+          "there",
+          "was"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["button", "holes"],
+        "original": ["buttonholes"],
+        "originalContext": [
+          "and",
+          "lappets",
+          "but",
+          "his",
+          "buttonholes",
+          "were",
+          "the",
+          "greatest",
+          "triumph"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["those", "button", "holes"],
+        "original": ["thsoe", "buttonholes"],
+        "originalContext": [
+          "all",
+          "the",
+          "stitches",
+          "of",
+          "thsoe",
+          "buttonholes",
+          "were",
+          "so",
+          "neat",
+          "so"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["button", "holes"],
+        "original": ["buttonholes"],
+        "originalContext": [
+          "the",
+          "stitches",
+          "of",
+          "those",
+          "buttonholes",
+          "were",
+          "so",
+          "small",
+          "so"
+        ]
+      }
+    ]
+  },
+  "comparisonWS": {
+    "referenceTokens": 2797,
+    "sourceTokens": 2799,
+    "sequenceMatcherRatio": 0.9971408148677627,
+    "differences": [
+      {
+        "op": "replace",
+        "reference": ["coloured"],
+        "original": ["colored"],
+        "originalContext": [
+          "single",
+          "skein",
+          "of",
+          "cherry",
+          "colored",
+          "twisted",
+          "silk",
+          "the",
+          "tailor"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["teacup"],
+        "original": ["tea", "cup"],
+        "originalContext": [
+          "again",
+          "from",
+          "under",
+          "a",
+          "tea",
+          "cup",
+          "came",
+          "those",
+          "funny",
+          "little"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["courtesy"],
+        "original": ["curtesy"],
+        "originalContext": ["mouse", "and", "made", "a", "curtesy", "to", "the", "tailor", "then"]
+      },
+      {
+        "op": "replace",
+        "reference": ["coloured"],
+        "original": ["colored"],
+        "originalContext": [
+          "twenty",
+          "buttonholes",
+          "of",
+          "cherry",
+          "colored",
+          "twist",
+          "but",
+          "all",
+          "at"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["aid"],
+        "original": ["said"],
+        "originalContext": [
+          "this",
+          "is",
+          "passing",
+          "extraordinary",
+          "said",
+          "the",
+          "tailor",
+          "of",
+          "gloucester"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["buttonholes"],
+        "original": ["button", "holes"],
+        "originalContext": [
+          "lamenting",
+          "one",
+          "and",
+          "twenty",
+          "button",
+          "holes",
+          "of",
+          "cherry",
+          "coloured",
+          "silk"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["those"],
+        "original": ["thsoe"],
+        "originalContext": [
+          "all",
+          "the",
+          "stitches",
+          "of",
+          "thsoe",
+          "buttonholes",
+          "were",
+          "so",
+          "neat"
+        ]
+      }
+    ]
+  },
+  "method": "All 26 original LoC narrative leaves read line-by-line visually at enlarged scan size and manually transcribed, compared to original OCR and independent later PG/validated WS, then blocked by original anchor. Reflow line wrapping and dropcap typography only; printed variants retained. Exact reader body token order audited. Dedication scanned and separately transcribed, title-page epigraph preserved for Tailor. All title-local narrative anchors validated; hidden runtime book assembled with exact artwork. Host/browser qualification and publication remain separately gated.",
+  "sourceEditorialNotes": [
+    "Original first deposit printed variants preserved: snippetted, curtesy, mixed cherry-colored/cherry-coloured, suddenly, printed typo thsoe at p85 (original, not OCR). Source small caps represented as capitals, spacing around punctuation normalized."
+  ],
+  "confirmedGeneratedScenes": 10
+}

@@ -1,0 +1,16 @@
+{
+  "title": "the-tailor-of-gloucester",
+  "scene": "cover-tailor",
+  "revision": 1,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3652043,
+  "sourceSha256": "a70f858b8a71a08c1efc7a8b15c59a617f280fb9956a3307b385fa1752fc8cb6",
+  "sourceSize": [1536, 1024],
+  "driveId": "1senlfccPhiSEvzrJJaIDeJD9cGCBszdg",
+  "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-01-cover-tailor.png",
+  "webpBytes": 547202,
+  "webpSha256": "1cd28eede21d42c5ba718ffca38ef22176375b301abefb09b755fd8c95d2116f",
+  "webpSize": [1536, 1024],
+  "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-01-cover-tailor.webp",
+  "visualReview": "Visual anchor accepted: elderly white-haired tailor round spectacles, patched blue-grey frock coat and ochre waistcoat, unassembled cherry silk/cream satin/yellow taffeta, snowy Gloucester. No completed garment."
+}

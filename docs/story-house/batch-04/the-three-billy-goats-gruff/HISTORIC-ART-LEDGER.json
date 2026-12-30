@@ -1,0 +1,27 @@
+{
+  "included": [
+    {
+      "id": "sinding-goat-portrait",
+      "path": "illustrations/historic/sinding-goat-portrait.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Norske_folke-_og_huldre-eventyr_-_De_tre_bukkerne_Bruse.jpg",
+      "museumRecord": "https://open.smk.dk/en/artwork/image/KKS9646g",
+      "artist": "Otto Sinding (1842–1909); engraving from F. Hendriksen workshop (1847–1938)",
+      "publication": "Norske folke- og huldre-eventyr (1879), p150; corroborated 1896 reprint p158, leaf178",
+      "sourceSHA256": "0482338983ca112a83b6e260893ad362ec31dc68d976b6017c4aa3fd36a372cc",
+      "width": 427,
+      "height": 606,
+      "bytes": 61766,
+      "sha256": "0a66da26c2751a0f83e0a78795e67471c24b265b00ecea19fd66f20a443214a1",
+      "gitBlobSHA": "4ea8aa76cb46350a36c746bd4cdb9637031a542f",
+      "classicAnchor": "c-p001",
+      "role": "opening portrait and cover; contain",
+      "visual": "root and worker independently inspected source and physical identity; selected WebP inspected"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "blackburn-corner-1862",
+      "reason": "Engraver J. M. Corner death date unresolved; source retained for research, not released"
+    }
+  ]
+}

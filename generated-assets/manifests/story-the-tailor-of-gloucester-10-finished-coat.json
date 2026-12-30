@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1_db5ELOeD-2OSfn2mD1_d6lt7UD01-R2"
+  },
+  "expectedSourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-10-finished-coat.png",
+  "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-10-finished-coat.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,22 @@
+{
+  "sourceFile": "gibbs-1909-11th-cover.png",
+  "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Anne_of_Green_Gables_-_cover.png",
+  "sourceScan": "https://archive.org/details/anneofgreengable00mont_11/",
+  "sourceSha256": "bd872edb6465d11cde829ad592158266e5a857f9bd1955d51f051909161b8902",
+  "sourceWidth": 1600,
+  "sourceHeight": 2329,
+  "webpSha256": "3cdbf255058bfc1f00402bcf1730bcad5f1f6eee4f1fecf6c91154f868b8aa98",
+  "webpWidth": 1000,
+  "webpHeight": 1456,
+  "webpBytes": 496442,
+  "destPath": "public/stories/anne-of-green-gables/illustrations/historic/gibbs-1909-cover.webp",
+  "visualReview": "PASS actual original scan and exact exported WebP visually inspected; title, gilt lettering and portrait intact; natural wear retained",
+  "right": {
+    "status": "public-domain",
+    "source": "George Fort Gibbs (1870–1942), original 1908 cover design; scan of Boston L. C. Page first edition, eleventh impression, August 1909, Thomas Fisher Rare Book Library",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anne_of_Green_Gables_-_cover.png",
+    "notes": "Original cover attribution established separately from M.A. and W.A.J. Claus; no disputed interior plates used. Authentic 1909 impression binding, not represented as exact September 1908 fourth impression."
+  },
+  "transport": "Exact 496442-byte historical WebP accepted through ordinary verified historic-source Git blob route, not generated WIF.",
+  "webpGitBlobSha": "a73ec4c81f44c7b71ef96542d20f4a5acea194fd"
+}

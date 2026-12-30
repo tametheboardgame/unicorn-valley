@@ -1,0 +1,16 @@
+{
+  "title": "the-tailor-of-gloucester",
+  "scene": "free-mice",
+  "revision": 1,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3294368,
+  "sourceSha256": "077ab86b12c43f1d863706dbb75361721df8cb3a6f275051b563dc0b1962491e",
+  "driveId": "1Ap6xUanTJQ0xT3RZ7iE6NDKAqFAM5oA7",
+  "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-04-free-mice.png",
+  "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-04-free-mice.webp",
+  "visualReview": "Accepted: exact elderly tailor, tiny grey-blue-robed natural brown mouse with one thin tail emerges under lifted cream floral tea-cup, other inverted cups visible. No cat or extra mouse; warm winter cottage.",
+  "sourceSize": [1536, 1024],
+  "webpBytes": 456134,
+  "webpSha256": "ca3622b5c64ffc5cdd7be780ae53fbc0b78b5b5cf6fe7a1ab0dcafde008aa250",
+  "webpSize": [1536, 1024]
+}

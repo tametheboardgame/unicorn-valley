@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B04",
+  "reviewed": 76,
+  "records": [
+    {
+      "path": "public/stories/anne-of-green-gables/illustrations/historic/gibbs-1909-cover.webp",
+      "gitBlobSha": "a73ec4c81f44c7b71ef96542d20f4a5acea194fd",
+      "sha256": "3cdbf255058bfc1f00402bcf1730bcad5f1f6eee4f1fecf6c91154f868b8aa98",
+      "bytes": 496442,
+      "dimensions": [1000, 1456],
+      "workerCommit": "b13fd73ec673be20e486b0b265bb7e3141cbe7a6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/hansel-and-gretel/illustrations/historic/crane-cottage-initial.webp",
+      "gitBlobSha": "98427920249d437072d42547e4a062e86cb6a620",
+      "sha256": "1c6245945cac654be6a78aef80f18a3b19ae8de66fc213d26e73f4897cb02e23",
+      "bytes": 6248,
+      "dimensions": [120, 118],
+      "workerCommit": "7b5348a6f623620c9b575a4bce8bc6c4c20612f6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/hansel-and-gretel/illustrations/historic/crane-duck-headpiece.webp",
+      "gitBlobSha": "9bc10f9622f654006445f788f40b0590f2a26b6d",
+      "sha256": "ee98954ac270dafee5dda3d081e794b07351992363eca7a889e0767e6704fb90",
+      "bytes": 65482,
+      "dimensions": [640, 217],
+      "workerCommit": "7b5348a6f623620c9b575a4bce8bc6c4c20612f6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/hansel-and-gretel/illustrations/historic/crane-mouse-verse.webp",
+      "gitBlobSha": "e160f60ee459771fe6f04eeec17cf63b63d86cde",
+      "sha256": "782e13364153fada51b747129a6e35157c354e8df17411e27184bc9b2c5fa521",
+      "bytes": 86608,
+      "dimensions": [800, 490],
+      "workerCommit": "7b5348a6f623620c9b575a4bce8bc6c4c20612f6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/snow-white/illustrations/historic/crane-apple-plate.webp",
+      "gitBlobSha": "39990256f14f67dd1a71e398cb9369214a1b2120",
+      "sha256": "427a18530c57f0e2ab816609c3f1662ef66bd597b8baccbaf3b0e066902d73c1",
+      "bytes": 266478,
+      "dimensions": [645, 1019],
+      "workerCommit": "7b5348a6f623620c9b575a4bce8bc6c4c20612f6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/snow-white/illustrations/historic/crane-coffin-headpiece.webp",
+      "gitBlobSha": "8cf5a1333ec2132fa707a345eb68ed2ed29eb4be",
+      "sha256": "d47639492d19e28a75a392c6622db1e5281004cdd46284b00a6ab69323739e4d",
+      "bytes": 60440,
+      "dimensions": [640, 221],
+      "workerCommit": "7b5348a6f623620c9b575a4bce8bc6c4c20612f6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/snow-white/illustrations/historic/crane-mirror-tailpiece.webp",
+      "gitBlobSha": "04117a31cc766b6ecd9d08d3643980874c10f912",
+      "sha256": "28a193b5dbe52cd7215cf4d54d45544f98a030b3dc5e88ec5a7739712fae53dc",
+      "bytes": 67606,
+      "dimensions": [640, 345],
+      "workerCommit": "7b5348a6f623620c9b575a4bce8bc6c4c20612f6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/snow-white/illustrations/historic/crane-winter-initial.webp",
+      "gitBlobSha": "44bf631120f658162eeab11f4c13a7f1fa89ba8d",
+      "sha256": "34a3137d9bba6879f874aa2a3a773bb99adab15a4b1a87fe3b2e781adb987490",
+      "bytes": 6626,
+      "dimensions": [120, 120],
+      "workerCommit": "7b5348a6f623620c9b575a4bce8bc6c4c20612f6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-goose/illustrations/historic/crane-gift-initial.webp",
+      "gitBlobSha": "c17b70e962cef9bec89f13342d1e06e3c3d19688",
+      "sha256": "cded366cf4875745a937d2cdda3fadbadf3acf9a0e9fc8677e2912cd214f732a",
+      "bytes": 6610,
+      "dimensions": [119, 120],
+      "workerCommit": "0ba9e99c801ed3904bebb6fafa9199f6921b0951",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-goose/illustrations/historic/crane-magic-ship.webp",
+      "gitBlobSha": "00c3a54e98ea019c1d515c68bb72b6683530c1f1",
+      "sha256": "7b7e5fd2c9fe2b52be3c251e0124b4e14909c71eb6efae0f2c7b5b73844bb037",
+      "bytes": 35386,
+      "dimensions": [480, 484],
+      "workerCommit": "0ba9e99c801ed3904bebb6fafa9199f6921b0951",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-goose/illustrations/historic/crane-procession-headpiece.webp",
+      "gitBlobSha": "ff8c5a55d7842388c5004660f7cedd75c58fc210",
+      "sha256": "75c2a270742261a0dc8a0c9d96ef814add608d5d4169bda051744ce0198833dd",
+      "bytes": 59068,
+      "dimensions": [640, 218],
+      "workerCommit": "0ba9e99c801ed3904bebb6fafa9199f6921b0951",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/illustrations/historic/pyle-pig-at-stile.webp",
+      "gitBlobSha": "0e5dfb9074f97dcbebcf07c3c4194099cd22a44c",
+      "sha256": "be22024fc5b38440d4372be3ec7abacc63591d08f38504c188558839a5e057a9",
+      "bytes": 35300,
+      "dimensions": [467, 469],
+      "workerCommit": "93eb654de534ac7d96e1813fdf16d73329aeb975",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-08.webp",
+      "gitBlobSha": "b18f16ee3b76bb23321c088da81a02f4de022234",
+      "sha256": "cd16151956b75fef896ee07fe512b8fd4e867215224f09dd0151cc95f290892b",
+      "bytes": 85148,
+      "dimensions": [815, 975],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-11.webp",
+      "gitBlobSha": "80c30a20b7748d55d8c00ffb3903cf2e45970343",
+      "sha256": "d23a0a1c84b2f67714c364758c354a64018d680e05a89b8011cf52a211962189",
+      "bytes": 68434,
+      "dimensions": [975, 825],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-14.webp",
+      "gitBlobSha": "0901654c9c4bb71e0d967b5859cc9e1abf24191a",
+      "sha256": "eddb479979c4d7922e6e38950bbda979e167191bfe6a0c1b321001f669970533",
+      "bytes": 102368,
+      "dimensions": [800, 960],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-17.webp",
+      "gitBlobSha": "225246b96fc8d00f1fe50238290f3da0136df2c5",
+      "sha256": "e7d79e79fbbdfebc81a78b7606f78d8438abcece75bf77ad16e632a96637f783",
+      "bytes": 85650,
+      "dimensions": [800, 980],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-20.webp",
+      "gitBlobSha": "bc542a45fdd79b6efa8b90b8afd8c9106bdc2199",
+      "sha256": "c6998288e6e8da5bacb6af4246129b17c0ea88a748a70bde7c33452ec85e2df9",
+      "bytes": 65430,
+      "dimensions": [950, 990],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-23.webp",
+      "gitBlobSha": "79b555785415d81dae5e303ae0c0d023801c4342",
+      "sha256": "334131977c82ddcd28e1fabcad303c4832e44e13453af22c381a38536860306c",
+      "bytes": 97012,
+      "dimensions": [825, 990],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-26.webp",
+      "gitBlobSha": "ca9b2f6911861ed14250fbaf1355c5d880750b5e",
+      "sha256": "c10a48ed8ba1a918da4de89d9f7c1299a767a4101e52f5c1107f67bfdf0e2d13",
+      "bytes": 83220,
+      "dimensions": [825, 990],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-29.webp",
+      "gitBlobSha": "319d267456fe1bcf1dd9c5929853e07557d17a91",
+      "sha256": "c9c95de73645f5743d7ce4da48c5bc4db996b612bd5355028995266aa7cad530",
+      "bytes": 82726,
+      "dimensions": [825, 975],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-32.webp",
+      "gitBlobSha": "95bed266debaf103dbeb0522f08b7725b61b1bba",
+      "sha256": "7fb6fe936f10d449684b8d9285d3c9643e789a0a3a45b22741aeb5c7c7e3f0cd",
+      "bytes": 41142,
+      "dimensions": [800, 950],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-35.webp",
+      "gitBlobSha": "b441f911254c43af850b695457c36929231a3205",
+      "sha256": "32323b240de51bf77a98825afeacbadecdd8a1d208ef4f90cb0b73aa3e2a979a",
+      "bytes": 43866,
+      "dimensions": [810, 960],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-38.webp",
+      "gitBlobSha": "4ac2034d3a663a931ab9e9a080f7985fa6514762",
+      "sha256": "5a4287149f47f7458df3d5ceebd67206ea65a809e709d8c3e6ac679c50ed7d5a",
+      "bytes": 69520,
+      "dimensions": [815, 975],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-41.webp",
+      "gitBlobSha": "cbc5e232e6b875a50276beab092c39c1f79c8e9d",
+      "sha256": "d52dc7b34714320b918c51c759a07e2cf0d88b1d1f01f5f39fea240c5282f7ca",
+      "bytes": 55390,
+      "dimensions": [806, 952],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-44.webp",
+      "gitBlobSha": "58e715f5b985d4638c836671bab5cb7fdccd7726",
+      "sha256": "17045b7ead4b48f3ac0fcf1ae66b83d1a7f617a05ea06abec211eaa8bba2f09b",
+      "bytes": 80672,
+      "dimensions": [800, 975],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-47.webp",
+      "gitBlobSha": "dd489d9f36f47909f3c1c4b11d61362930f9af9a",
+      "sha256": "e750cf0fb5c088afa49c266c115183cb41a8100dfd23a58e9f1de8c3ad3b1171",
+      "bytes": 90584,
+      "dimensions": [815, 965],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-50.webp",
+      "gitBlobSha": "3cd295c465c2b92ae4bfe3f68711ed121802eaa6",
+      "sha256": "27293e1195830b2734539700d739ce91b1d9ffca15f8013d5eb47a836ba35174",
+      "bytes": 42606,
+      "dimensions": [825, 950],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-53.webp",
+      "gitBlobSha": "f8ba39d63273aaba36d03388427c6681c9acaea0",
+      "sha256": "7a3d03e55c500c7bb99dcaf078764aa13726e8a01ab5007fbe5bd083f467ad89",
+      "bytes": 72538,
+      "dimensions": [800, 975],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-56.webp",
+      "gitBlobSha": "defa7ac78d368a138e887b978f29761083fd2bb1",
+      "sha256": "ef7cc4d92e7a8997187b0eccf8498a7cdb1fcb517a75edd241fa65667a686737",
+      "bytes": 65458,
+      "dimensions": [815, 975],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-59.webp",
+      "gitBlobSha": "c02ac4c634d875b88d4f59f8f5e558b48b172387",
+      "sha256": "6953f47a01f251f9cd96dd62b7e04975d7489f85e5ceeae33a4a9ca5a42e4205",
+      "bytes": 57506,
+      "dimensions": [825, 1000],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-62.webp",
+      "gitBlobSha": "b64ae49e4260ba018c21fe2e02c23d3c4e520b7d",
+      "sha256": "e75aa476d8f0f694cd8e9e4d8a4ee7814d7d4e263381615736609edd7715eb6b",
+      "bytes": 84350,
+      "dimensions": [975, 825],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-65.webp",
+      "gitBlobSha": "48f0997fac677b0b9090d144d15d68d35840fa48",
+      "sha256": "f3be2a811cf295395867ea4d0f98b23979a43f36b2baae0940b00dd0bae6f069",
+      "bytes": 71518,
+      "dimensions": [975, 825],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-68.webp",
+      "gitBlobSha": "3f9c754a5dd433ce09e25b840267b937bb77179a",
+      "sha256": "9b40d8dbe2e8d2c342977889bd7f016403a7d1f5f07b8dda832681d8f3df18ee",
+      "bytes": 80536,
+      "dimensions": [975, 825],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-71.webp",
+      "gitBlobSha": "777d101723e99614dec271eba0597023ed6bce80",
+      "sha256": "a8da1505a26f8443205b327edd17ff3464583c596f79fa6a3c69d90155f22579",
+      "bytes": 75434,
+      "dimensions": [815, 965],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-74.webp",
+      "gitBlobSha": "a2b9f2b3f00006f3ff07a741b4c490571e7bcf07",
+      "sha256": "635e85e4be6ed69d4ed86191b22a4bd5bfa82f8b851b13573626d8656eaa8cf1",
+      "bytes": 80196,
+      "dimensions": [791, 976],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-77.webp",
+      "gitBlobSha": "9f275c4cb376be481a25d28ec3d02cd59f4da994",
+      "sha256": "15b50a718986842d049c9ae2316f367ff4bf841e4568abf523cae01b3e6a32e3",
+      "bytes": 88726,
+      "dimensions": [825, 980],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-81.webp",
+      "gitBlobSha": "8ebf7eef53289029ba25b86a5ce3bc7c6be6e9f8",
+      "sha256": "b2cba34a4053039e1fa8863b35d6980e2cb6bea2d9de63a83f6b755b47310187",
+      "bytes": 109504,
+      "dimensions": [800, 962],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-84.webp",
+      "gitBlobSha": "57d99df7930ad4a389c4c2d5e08266ae91ba80f6",
+      "sha256": "66b3f3e4a290ed3838a6fe7f869b2ac3a2a573f1309de0284b345cb45c22e5b6",
+      "bytes": 94686,
+      "dimensions": [788, 952],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-frontispiece.webp",
+      "gitBlobSha": "f3eb099c4b36abaadcb2b7f92cc18a8baaa5fe36",
+      "sha256": "0d059f2990a89815b647c91e6679dbc791c82b642e6ea8cd70bd95986875253e",
+      "bytes": 61490,
+      "dimensions": [825, 975],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-08.webp",
+      "gitBlobSha": "a085b7b6bc5feaa5430076a2dfb68906ba5b551b",
+      "sha256": "f959d1d270723c2ee2a50f654e93a044d4a52f038c941bc128b4eab3ac8e04df",
+      "bytes": 26536,
+      "dimensions": [432, 501],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-11.webp",
+      "gitBlobSha": "f3f7ca3acfe2dcfe9f018b359d5a1351f11db7dc",
+      "sha256": "f84680c1017e7ce25284870d7d12bf86806a14bc0d3f50775586b8e7138aeb39",
+      "bytes": 20280,
+      "dimensions": [443, 505],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-14.webp",
+      "gitBlobSha": "911aa34a56c542251e22d616e87390d101c42e2e",
+      "sha256": "a18d5544814234558e9e3cff1c58e15ba138c0c0987c424c3e159e6f987ef6da",
+      "bytes": 25042,
+      "dimensions": [425, 501],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-17.webp",
+      "gitBlobSha": "8975d94eda50922804ea31793781b4fedbbc899b",
+      "sha256": "619912f05a8b7b856b44d371d73aa70c312baa258376f2e17d7b85992ccb2e0c",
+      "bytes": 20178,
+      "dimensions": [439, 508],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-20.webp",
+      "gitBlobSha": "0382d2a9f962cb92f768dc26d272e547dc8af265",
+      "sha256": "5e34873c431c08600ed6a8f2c74fb7eebab206b6e372ff354c31cf07dfd5b8aa",
+      "bytes": 32054,
+      "dimensions": [440, 510],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-23.webp",
+      "gitBlobSha": "8fb89785d194f7800505bf0e989e836e4f4d1dff",
+      "sha256": "22f6c1d7a8d4433d6a36af42c29f9d3de4a2caf710e0ddc81de0b0782340026b",
+      "bytes": 24010,
+      "dimensions": [428, 508],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-26.webp",
+      "gitBlobSha": "1dceab675c29bc032d955a1b96f661d3824e58d4",
+      "sha256": "020089c6c6982d0b073318a67c719cab67dbf203b9e7cedd87a467570615a7f0",
+      "bytes": 18498,
+      "dimensions": [446, 505],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-29.webp",
+      "gitBlobSha": "09924c2889adebaad860de1a54cd4df4304dcf32",
+      "sha256": "e98d156d6374cfef4003d2c3ec3f236e82ace412e6397a2b4e6f2b0b103554cf",
+      "bytes": 19406,
+      "dimensions": [452, 502],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-32.webp",
+      "gitBlobSha": "efc10d00fbde9e567ce5b598be3c6845d4099aef",
+      "sha256": "36a69988c9aba6d0312a026c3e6e15a65cfcd9db8e58e8d08971881041c8707c",
+      "bytes": 14046,
+      "dimensions": [446, 501],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-35.webp",
+      "gitBlobSha": "d936bc34a60ccb72292ae6cc61bea817bb8b479a",
+      "sha256": "280490ccab4ee9a2ddfae818891f86423c88e0e8e72f24ef8b8088e98306e63a",
+      "bytes": 17320,
+      "dimensions": [446, 510],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-38.webp",
+      "gitBlobSha": "090bc816693f4625f471a8a05e53e3341492db9a",
+      "sha256": "b06fc590e054cd9a1dc78476cb66a9f12452f2b55217b98b62c6f70217c4dbf0",
+      "bytes": 22672,
+      "dimensions": [448, 509],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-41.webp",
+      "gitBlobSha": "27570f4f7633e971d74f31c4aad65740bedb1a51",
+      "sha256": "2e213d4f67abe96f6b85b5e7e9e1694ed0fcc06970382938729ca1c7a19ede75",
+      "bytes": 24316,
+      "dimensions": [444, 502],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-44.webp",
+      "gitBlobSha": "c9023e5d8969e977d6445c6676983d3acd0566b8",
+      "sha256": "3157d4e597d9043cb2080dd3a4aa090a275041ada8171e25f21e04ecada84bb6",
+      "bytes": 23762,
+      "dimensions": [451, 510],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-47.webp",
+      "gitBlobSha": "f3324ed5cb3f2ff8001b41ab6b23a83092eea148",
+      "sha256": "6e52bf07497798b6c16d1f136ebc854b0537a51f3410653f6141acf5a68904c5",
+      "bytes": 24356,
+      "dimensions": [437, 503],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-50.webp",
+      "gitBlobSha": "d112e76889c0b025898c5e7bc07952292b9ec493",
+      "sha256": "ff879d0d1d2ee2874cf54612691e9c1cc1ae8fd5099242fa839c69df3b645b7e",
+      "bytes": 21934,
+      "dimensions": [459, 504],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-53.webp",
+      "gitBlobSha": "04523f69c2f08d94e944b28f839c7ed1f3e63171",
+      "sha256": "0f6ff619e2f0afbca6defcc574b242ee94c4093fb0b0d79833b5b3dabcef951a",
+      "bytes": 16642,
+      "dimensions": [434, 510],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-56.webp",
+      "gitBlobSha": "e586b98dd097dc93058db7aadad7c8163e61d549",
+      "sha256": "ea5e7bf05b73188419cbb71dd884ca47f90f639382f5e5fd09a1fb1594c6c5a3",
+      "bytes": 22664,
+      "dimensions": [442, 510],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-59.webp",
+      "gitBlobSha": "d1caf50f88e96f567173ed1808ca888501206f77",
+      "sha256": "efcc1675247f5b454e9dfaff04083ec2bb9a3930426f2006bb02ae9eb5737c67",
+      "bytes": 20134,
+      "dimensions": [453, 500],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-62.webp",
+      "gitBlobSha": "78cd416bf85d8dbc523bc3c3d2135768b55f59b0",
+      "sha256": "d77d5bb2df22b5e4e9dec397c9d5e8bb7c985c844d14e30d9bd407515cd7d14f",
+      "bytes": 18594,
+      "dimensions": [450, 506],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-65.webp",
+      "gitBlobSha": "62ff3498d2d6ef08f3944a994e1c3c10def00316",
+      "sha256": "f3663a897d36c1dd94f31bc7e4e4944a562ed381dcb62a408f2290c33d385861",
+      "bytes": 21538,
+      "dimensions": [452, 501],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-68.webp",
+      "gitBlobSha": "f0925a0a264f12131b31848545f8fc854a87dfea",
+      "sha256": "2de8ab5a97e3a59f8ae5eb58157f9204cde2176c2d69dbcc053d997ba2e9fb31",
+      "bytes": 26034,
+      "dimensions": [450, 505],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-71.webp",
+      "gitBlobSha": "7da123f6ececde7a8d9ffd273bf43afa2305352f",
+      "sha256": "8bc145fca04e3d4b8079a87d2a4fc4b2aef9749e30389fc7e20e492a6eb33d1b",
+      "bytes": 22844,
+      "dimensions": [451, 505],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-74.webp",
+      "gitBlobSha": "43462fdbe01f10c9da814a8e88680dd229eb734c",
+      "sha256": "9b52edf9191256d1940bb50934e6e7f465d6519e4a944b7fe38b554d4b59ebcc",
+      "bytes": 27352,
+      "dimensions": [449, 507],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-77.webp",
+      "gitBlobSha": "4be8f566afe447b01f3ed668af039dadbd4f618c",
+      "sha256": "cd853f38794f512366c829218a5250e24fd8f9315a10e3a7d07e6fecf39baf2c",
+      "bytes": 26420,
+      "dimensions": [436, 502],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-81.webp",
+      "gitBlobSha": "0460997ddae20ee1d21f9e1b38177d0ee707170f",
+      "sha256": "3ea3bd8fa97dd40736c5b2961e542a437b3d183083fdb1b008c78b0284873161",
+      "bytes": 26592,
+      "dimensions": [437, 506],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-84.webp",
+      "gitBlobSha": "4f8a362bfe11dbc255bca3e8a84dad42d7133212",
+      "sha256": "26a8828ab3f14823c03c8decb88c56e0b4462eb629004c8f88199a8431ccbcc8",
+      "bytes": 26674,
+      "dimensions": [454, 504],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-frontispiece.webp",
+      "gitBlobSha": "be58b9f5a3450059166d717e625d631251a66ee3",
+      "sha256": "b4c6761a47b1fe24ed1e054465defe14c8224dcd9cfede8ff0d9a0894499a770",
+      "bytes": 19800,
+      "dimensions": [407, 501],
+      "workerCommit": "da0adf6a6ded8b9af3575198660b8899b2975138",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-three-billy-goats-gruff/illustrations/historic/sinding-goat-portrait.webp",
+      "gitBlobSha": "4ea8aa76cb46350a36c746bd4cdb9637031a542f",
+      "sha256": "0a66da26c2751a0f83e0a78795e67471c24b265b00ecea19fd66f20a443214a1",
+      "bytes": 61766,
+      "dimensions": [427, 606],
+      "workerCommit": "34f5ade71e0875a3c17aed0f18daf81bf4219dc1",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tinderbox/illustrations/historic/tegner-leaf-130.webp",
+      "gitBlobSha": "bd9467e49cd5ad1e3a663e0cce0afe887e34afb1",
+      "sha256": "c8a4c8c70ab235d36251c91eeb88d08d48363fdb9275a270e706d0287511c015",
+      "bytes": 59202,
+      "dimensions": [863, 583],
+      "workerCommit": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tinderbox/illustrations/historic/tegner-leaf-131.webp",
+      "gitBlobSha": "ed06c5c2912dcd4fd88708ed737572d5011f44f6",
+      "sha256": "c2c1ecbf5c1fc995697b029f1b3a17cf513e9630ca7b4444d59425f2999fa2da",
+      "bytes": 100050,
+      "dimensions": [765, 738],
+      "workerCommit": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tinderbox/illustrations/historic/tegner-leaf-133.webp",
+      "gitBlobSha": "6c987a80d9110bef252fc49ec9ad4ffd1a2e23be",
+      "sha256": "09f75d9a82fd5ac48bdfeecf7e1d87ecb32583e44cb0614ac2c9f210ac273889",
+      "bytes": 205480,
+      "dimensions": [741, 1117],
+      "workerCommit": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tinderbox/illustrations/historic/tegner-leaf-137.webp",
+      "gitBlobSha": "03af7c0ab6aeb70e74cc6609f1128ba8e485512b",
+      "sha256": "c1297db260aafa4484cf03e0231a3d9c1093d163d50d9498ae95340d7d7080b6",
+      "bytes": 208812,
+      "dimensions": [765, 1167],
+      "workerCommit": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tinderbox/illustrations/historic/tegner-leaf-140.webp",
+      "gitBlobSha": "272008f2a0ca840e05576297b209f731fc175051",
+      "sha256": "d2c425f6df1bfaaccb8a4fcd469efe501c99af875922593b6677fad3f9ebea92",
+      "bytes": 63478,
+      "dimensions": [716, 686],
+      "workerCommit": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-wild-swans/illustrations/historic/tegner-leaf-296.webp",
+      "gitBlobSha": "c4d9cb465a59727ef2d5000d6c88fdc09498bb15",
+      "sha256": "7067cf63c96405daaa9e9b9a0d134098695e572034aec8ba0fce3cfd3346233e",
+      "bytes": 45166,
+      "dimensions": [873, 535],
+      "workerCommit": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-wild-swans/illustrations/historic/tegner-leaf-297.webp",
+      "gitBlobSha": "514f14a28d409dd2c667c1a866b9ce3a59784ae2",
+      "sha256": "89733f14738e709322b5f8f93a601bed206658fb84419d59f110ddc8aa0411fe",
+      "bytes": 140440,
+      "dimensions": [770, 768],
+      "workerCommit": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-wild-swans/illustrations/historic/tegner-leaf-305.webp",
+      "gitBlobSha": "3337a9ebe1861c1c1b5e2e0c22bf207726cbdcef",
+      "sha256": "ae4fe06e726ddf1bc0820df491b246af1eafedbab48e4b92094f83bc0ffcbc80",
+      "bytes": 107376,
+      "dimensions": [756, 1062],
+      "workerCommit": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-wild-swans/illustrations/historic/tegner-leaf-313.webp",
+      "gitBlobSha": "131adeaf209dc8ccbfed8fa44a091db620492c43",
+      "sha256": "4e4e8956743aaf0a02ccf90576bb7ffb6df36e4fe28a23bea210a4d3aaaab3bb",
+      "bytes": 97306,
+      "dimensions": [754, 490],
+      "workerCommit": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+      "actualSourceAndOutputVisual": "pass"
+    }
+  ]
+}

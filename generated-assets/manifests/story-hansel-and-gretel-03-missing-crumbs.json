@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1SSeEXcZnIV_bW1eg7tGR7WHNJMy4qt-i"
+  },
+  "expectedSourceName": "sh2-b04-hansel-and-gretel-03-missing-crumbs-v01.png",
+  "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

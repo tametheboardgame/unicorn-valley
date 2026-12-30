@@ -1,0 +1,26 @@
+<!-- block:c16-p019 -->
+The orchard, with its great sweeping boughs that bent to the ground with fruit, proved so delightful that the little girls spent most of the afternoon in it, sitting in a grassy corner where the frost had spared the green and the mellow autumn sunshine lingered warmly, eating apples and talking as hard as they could. Diana had much to tell Anne of what went on in school. She had to sit with Gertie Pye and she hated it; Gertie squeaked her pencil all the time and it just made her—Diana’s—blood run cold; Ruby Gillis had charmed all her warts away, true’s you live, with a magic pebble that old Mary Joe from the Creek gave her. You had to rub the warts with the pebble and then throw it away over your left shoulder at the time of the new moon and the warts would all go. Charlie Sloane’s name was written up with Em White’s on the porch wall and Em White was *awful mad* about it; Sam Boulter had “sassed” Mr. Phillips in class and Mr. Phillips whipped him and Sam’s father came down to the school and dared Mr. Phillips to lay a hand on one of his children again; and Mattie Andrews had a new red hood and a blue crossover with tassels on it and the airs she put on about it were perfectly sickening; and Lizzie Wright didn’t speak to Mamie Wilson because Mamie Wilson’s grown-up sister had cut out Lizzie Wright’s grown-up sister with her beau; and everybody missed Anne so and wished she’d come to school again; and Gilbert Blythe—
+
+<!-- block:c16-p020 -->
+But Anne didn’t want to hear about Gilbert Blythe. She jumped up hurriedly and said suppose they go in and have some raspberry cordial.
+
+<!-- block:c16-p021 -->
+Anne looked on the second shelf of the room pantry but there was no bottle of raspberry cordial there. Search revealed it away back on the top shelf. Anne put it on a tray and set it on the table with a tumbler.
+
+<!-- block:c16-p022 -->
+“Now, please help yourself, Diana,” she said politely. “I don’t believe I’ll have any just now. I don’t feel as if I wanted any after all those apples.”
+
+<!-- block:c16-p023 -->
+Diana poured herself out a tumblerful, looked at its bright red hue admiringly, and then sipped it daintily.
+
+<!-- block:c16-p024 -->
+“That’s awfully nice raspberry cordial, Anne,” she said. “I didn’t know raspberry cordial was so nice.”
+
+<!-- block:c16-p025 -->
+“I’m real glad you like it. Take as much as you want. I’m going to run out and stir the fire up. There are so many responsibilities on a person’s mind when they’re keeping house, isn’t there?”
+
+<!-- block:c16-p026 -->
+When Anne came back from the kitchen Diana was drinking her second glassful of cordial; and, being entreated thereto by Anne, she offered no particular objection to the drinking of a third. The tumblerfuls were generous ones and the raspberry cordial was certainly very nice.
+
+<!-- block:c16-p027 -->
+“The nicest I ever drank,” said Diana. “It’s ever so much nicer than Mrs. Lynde’s although she brags of hers so much. It doesn’t taste a bit like hers.”

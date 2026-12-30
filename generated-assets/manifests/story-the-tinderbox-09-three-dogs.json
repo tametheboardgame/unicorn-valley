@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "13jh0_1ap_nkxn7s6Ji6C_rEXqeVh7SIg"
+  },
+  "expectedSourceName": "sh2-b04-the-tinderbox-09-three-dogs-v02.png",
+  "destination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-09-three-dogs.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

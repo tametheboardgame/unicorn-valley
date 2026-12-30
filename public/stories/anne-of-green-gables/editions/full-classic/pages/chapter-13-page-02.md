@@ -1,0 +1,2 @@
+<!-- block:c13-p013 -->
+“There, there, never mind your kissing nonsense. I’d sooner see you doing strictly as you’re told. As for cooking, I mean to begin giving you lessons in that some of these days. But you’re so feather-brained, Anne, I’ve been waiting to see if you’d sober down a little and learn to be steady before I begin. You’ve got to keep your wits about you in cooking and not stop in the middle of things to let your thoughts rove over all creation. Now, get out your patchwork and have your square done before tea-time.”

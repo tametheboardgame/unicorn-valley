@@ -1,0 +1,12 @@
+{
+  "title": "The Tale of Mr. Jeremy Fisher",
+  "status": "complete_eight_WIF_verified_hidden_pending_batch_integration",
+  "selectedNewArt": 8,
+  "remaining": 0,
+  "resetEpoch": null,
+  "resetUtc": null,
+  "sourcePipeline": "actual imagegen → exact approved Drive staging → approved WIF → verified Git bytes",
+  "historical": 27,
+  "coverSceneId": "generated-01-pond-cottage",
+  "notes": "Root integrates and qualifies actual reader. Original historical and modern text are separately attributed and complete."
+}

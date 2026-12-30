@@ -1,0 +1,47 @@
+{
+  "id": "the-three-billy-goats-gruff",
+  "status": "draft-ready-for-batch-integration",
+  "classic": {
+    "edition": "G. W. Dasent, 1859 second edition enlarged, Edinburgh, pp303–305",
+    "pages": 3,
+    "sourceBlocks": 24,
+    "normalizedLexicalTokens": 461,
+    "exactLexicalMatch": true
+  },
+  "modern": {
+    "pages": 6,
+    "lexicalTokens": 403,
+    "generatedIllustrations": 6
+  },
+  "historic": {
+    "files": 1,
+    "artist": "Otto Sinding and F. Hendriksen workshop, 1879 Norwegian edition",
+    "sourceProof": "SOURCE-RECORD.md and HISTORIC-ART-LEDGER.json"
+  },
+  "placements": {
+    "modern": 6,
+    "classicHistoric": 1,
+    "classicModern": 5,
+    "covers": {
+      "default": "scene06",
+      "classic": "sinding-goat-portrait",
+      "modern": "scene06"
+    },
+    "staticAnchorFileDimensionCheck": "passed",
+    "readerRoute": "pending parent integrated QA"
+  },
+  "materialisation": {
+    "workflowRunId": 52828920319,
+    "botHead": "686e6181f65ca0077f197f7cfa7adff1e9edf5ef",
+    "result": "success",
+    "actualWebPsExactReferenceMatches": 6,
+    "allDecodedVisuallyReviewed": true
+  },
+  "visualReview": {
+    "sourcePNGs": "all six title worker and root independently reviewed and passed",
+    "historical": "actual artwork and source proofs title worker and root independently reviewed",
+    "corrected": "four extra-horn rejects 01,02,03,06; v02 final retained",
+    "sequence": "consistent three goats and troll, same bridge and stream; surviving-troll splash modern only; centered meadow cover"
+  },
+  "publication": "draft; root owns catalogue, reader integration and release"
+}
