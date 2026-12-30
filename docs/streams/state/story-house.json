@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "story-house",
-  "status": "in_progress",
-  "workPackage": "R6.5-WP19SH2",
-  "workPackagePath": "docs/work-packages/R6.5-WP19SH2-STORY-HOUSE-LIBRARY-EXPANSION.md",
-  "branch": "agent/story-house-b02-preview",
-  "prNumber": 460,
-  "baseMainSha": "2b185156d9d48b571fe87b4e8c8bde2221c1b107",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-30",
-  "note": "David accepted SH2-B02 preview and authorised release after continuity review. All 188 actual WebPs reviewed, ten Full Classic placements corrected, unchanged image bytes and manuscript IDs. Current main ENG-WP5 incorporated without World overlap. Final exact-head CI and immutable smoke required before merge; no B03 authorised."
+  "note": "SH2-B02 #460 released at af70fa10ba9e93cb4c784ce849e6e5034acec43a; candidate CI 52727667847 attempt 2, immutable smoke 52727667860, production smoke 52741023817 and final main CI 52741023920 attempt 2 all passed. Both hosts live, corrected Cinderella placement verified. 37 books, 65 editions, 1,313 pages. Separate B03 title queue proposed at 28635e36; no ingestion or publication authorised."
 }
