@@ -1,0 +1,21 @@
+{
+  "title": "black-beauty",
+  "state": "partial",
+  "planned": 24,
+  "staged": 1,
+  "selected": [
+    {
+      "id": "03-birtwick",
+      "filename": "sh2-b03-black-beauty-03-birtwick-v01.png",
+      "driveId": "1YdoCOKU-U6_ub19itbTdpY2I4UIojyRo",
+      "sourceSha256": "77cfd79df759cafdc26cbb8371490b88a8cf3588a769e38488a094b0d01a5550",
+      "sourceBytes": 3363201,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Black adult horse with small star, one white right hind sock and back patch visibly exact; correct anatomy; John and Squire Gordon distinct and consistent, centre-safe composition.",
+      "sourceDriveVerified": true
+    }
+  ],
+  "remaining": 23
+}
