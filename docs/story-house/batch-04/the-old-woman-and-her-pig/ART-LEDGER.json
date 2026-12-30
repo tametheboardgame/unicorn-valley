@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "titleId": "the-old-woman-and-her-pig",
-  "status": "all_7_modern_sources_staged_verified_pending_WIF",
-  "reviewMethod": "Actual selected scene-by-scene visual review, exact original PNG references, sequence/contact sheet and shelf cover at 3:4 crop; source identity and local deterministic WebP verification, final WIF verification pending.",
+  "status": "all_7_modern_visual_source_WIF_verified",
+  "reviewMethod": "Actual selected scene-by-scene visual review, exact original PNG references, sequence/contact sheet and shelf cover at 3:4 crop; source identity and local deterministic WebP verification, final WIF verification pending. Actual WIF complete; 7 exact committed output blob hashes and byte counts matched independent local decoded outputs.",
   "assets": [
     {
       "scene": "01-silver-shilling",
@@ -32,7 +32,10 @@
         ],
         "sha256": "1be277994809dbee5ede96fb59aab25f9ac4a9f8de297f78ecdef2e1cd3769e0",
         "gitBlobSha": "b0ebcea6ba6d90509bc3a5faec1beefae9ef68ab"
-      }
+      },
+      "materializedGitBlobSha": "b0ebcea6ba6d90509bc3a5faec1beefae9ef68ab",
+      "materializedBytes": 526068,
+      "materializedExactMatch": true
     },
     {
       "scene": "02-not-over-the-stile",
@@ -52,7 +55,7 @@
       "revision": 1,
       "alt": "The little pig stands firmly by a low wooden stile while the woman holds her blackberry pail.",
       "visualReview": "pass",
-      "reviewEvidence": "Stile: exact same woman, black-left-ear pink pig, one tail, brown-white collie blue collar, tin pail full of blackberries. Pig on safe near side. Same rural stone cottage/field path. Cover checked at center 3:4 crop for grandmother and pig faces, dog partly cropped as expected.",
+      "reviewEvidence": "Stile: exact same woman, black-left-ear pink pig, one tail, brown-white collie blue collar, tin pail full of blackberries. Pig on safe near side. Same rural stone cottage/field path. Cover checked at center 3:4 crop for grandmother and pig faces, dog outside crop as expected.",
       "locallyExpectedOutput": {
         "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/02-not-over-the-stile.webp",
         "bytes": 574774,
@@ -62,7 +65,10 @@
         ],
         "sha256": "949d615c3696eb438a7b9691d37337f3619ca26da4ca73d64209f134cf82323a",
         "gitBlobSha": "ecd9919d70d4476a1fb4a1575f90974060187745"
-      }
+      },
+      "materializedGitBlobSha": "ecd9919d70d4476a1fb4a1575f90974060187745",
+      "materializedBytes": 574774,
+      "materializedExactMatch": true
     },
     {
       "scene": "03-not-one-would-help",
@@ -92,7 +98,10 @@
         ],
         "sha256": "a3ddeecc9098f0a2b08f7f5089bea20344435e34059f3797d8fdc189d6eea19e",
         "gitBlobSha": "4c825544ee75fab7c070f35f69d6b920153d0f06"
-      }
+      },
+      "materializedGitBlobSha": "4c825544ee75fab7c070f35f69d6b920153d0f06",
+      "materializedBytes": 605228,
+      "materializedExactMatch": true
     },
     {
       "scene": "04-cat-on-the-gatepost",
@@ -122,7 +131,10 @@
         ],
         "sha256": "05af8af500fd7fc79960b5f62c2539f46782cd67fdd6fa4c86038f632f17d2c5",
         "gitBlobSha": "21d58b3c2c3671b3082ef6d4bc39fca9876e4181"
-      }
+      },
+      "materializedGitBlobSha": "21d58b3c2c3671b3082ef6d4bc39fca9876e4181",
+      "materializedBytes": 573746,
+      "materializedExactMatch": true
     },
     {
       "scene": "05-a-pail-of-water",
@@ -152,7 +164,10 @@
         ],
         "sha256": "d437ba7e8f781e6ac8e28a6e73b452d4909e2670393338d6bdbd8980ba22b866",
         "gitBlobSha": "b71542b2ae72f6f508cd747db70a764670905d5d"
-      }
+      },
+      "materializedGitBlobSha": "b71542b2ae72f6f508cd747db70a764670905d5d",
+      "materializedBytes": 638946,
+      "materializedExactMatch": true
     },
     {
       "scene": "06-the-helpful-chain",
@@ -182,7 +197,10 @@
         ],
         "sha256": "eada2a2258ea36c5d41782ee4f52194b339e93ee541d6ce5790c2cef8c0028e3",
         "gitBlobSha": "bcfcb3b8e52ef83acfbfb7dddc05427d67113043"
-      }
+      },
+      "materializedGitBlobSha": "bcfcb3b8e52ef83acfbfb7dddc05427d67113043",
+      "materializedBytes": 541112,
+      "materializedExactMatch": true
     },
     {
       "scene": "07-home-before-midday",
@@ -212,7 +230,11 @@
         ],
         "sha256": "9f9393527ba3a9292a233d9595c4d960ab7bdefa139b4ff0e65894316e882d86",
         "gitBlobSha": "8ebd137201de33e1443d7ce0441613c127b8afe5"
-      }
+      },
+      "materializedGitBlobSha": "8ebd137201de33e1443d7ce0441613c127b8afe5",
+      "materializedBytes": 572288,
+      "materializedExactMatch": true
     }
-  ]
+  ],
+  "coverCropReview": "Actual 3:4 centre crop retains grandmother face/outfit, pail, pig face, black left ear and curl. Dog outside crop, not required to identify title. Historical cover separate and uncropped image original."
 }
