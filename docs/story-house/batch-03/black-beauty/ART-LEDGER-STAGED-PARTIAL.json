@@ -2,7 +2,7 @@
   "title": "black-beauty",
   "state": "partial",
   "planned": 24,
-  "staged": 13,
+  "staged": 16,
   "selected": [
     {
       "id": "02-growing-up",
@@ -50,6 +50,22 @@
       "actualAlt": "In heavy rain, Black Beauty stops the dog-cart before a damaged flooded bridge. Squire Gordon sits in the cart while John Manly gently holds the reins."
     },
     {
+      "id": "06-safe-home",
+      "filename": "sh2-b03-black-beauty-06-safe-home-v01.png",
+      "driveId": "1vx09qCJTK0PemuVvRO-0cmfmfn663d0d",
+      "sourceSha256": "b7b177361772e956dd36826413b582d0bd641a92474b169268a0410122592d5f",
+      "sourceBytes": 3470931,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: warm straw-floored stable after storm, exact adult Beauty markings, familiar John and Squire, towel and wet yard support narrative.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [
+        12,
+        12
+      ]
+    },
+    {
       "id": "09-doctor",
       "filename": "sh2-b03-black-beauty-09-doctor-v01.png",
       "driveId": "1eAQuao1C735YrGK9CAi6QX7oqRxVNCXW",
@@ -65,6 +81,19 @@
         9
       ],
       "actualAlt": "John Manly gently strokes Black Beauty outside the doctor’s warmly lit house at night."
+    },
+    {
+      "id": "10-joe",
+      "filename": "sh2-b03-black-beauty-10-joe-v01.png",
+      "driveId": "1CP-sLVdDNDFDOUbmZu9fSmMhEpzUpNPK",
+      "sourceSha256": "8da02eb7378df3a6d14e818374638b2b5b86fc6b58ed291852d9505b1413e32a",
+      "sourceBytes": 3243762,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Joe clearly young with green vest and tan jacket, offering fresh water; Squire Gordon visible supervising rather than John, matching character anchor; alt corrected. Exact horse markings and safe stable.",
+      "sourceDriveVerified": true,
+      "actualAlt": "Young Joe Green offers Black Beauty clean water in the Birtwick stable while Squire Gordon looks on."
     },
     {
       "id": "15-horse-fair",
@@ -175,6 +204,23 @@
       ]
     },
     {
+      "id": "22-hard-times",
+      "filename": "sh2-b03-black-beauty-22-hard-times-v03.png",
+      "driveId": "1q0N8zKoBi-H_maZvfB01sL4mxOBG-CYP",
+      "sourceSha256": "52b26d1d1156e5ecafdf89664a7ec9be2feeb0ab59594574a10235f4566a1bed",
+      "sourceBytes": 3567049,
+      "width": 1536,
+      "height": 1024,
+      "revision": 3,
+      "actualVisualReview": "PASS revision3: wagon correctly BEHIND horse, Jakes bald distinctly different from John, kind lady burgundy; Beauty has exact white star/right hind sock, visible healed front knees, grey muzzle; no distress graphic.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [
+        46,
+        15
+      ],
+      "actualAlt": "A weary black horse with a white star stands beside a heavily loaded delivery wagon. A concerned woman strokes him while driver Jakes listens."
+    },
+    {
       "id": "23-farmer",
       "filename": "sh2-b03-black-beauty-23-farmer-v01.png",
       "driveId": "1qDeq4v3gUMA89MQeWhuhW6zEMsykdabd",
@@ -203,7 +249,7 @@
       "sourceDriveVerified": true
     }
   ],
-  "remaining": 11,
+  "remaining": 8,
   "rejectedV1": [
     {
       "id": "01-meadow",
@@ -254,7 +300,7 @@
       "reason": "Jakes visually copied John"
     }
   ],
-  "active": "All 24 actual selected images visually accepted. 13 exact source uploads verified. Remaining source byte transfer only; selected image generation COMPLETE; do not regenerate any pending image. Remaining direct chunk transfers active.",
+  "active": "All 24 actual selected images visually accepted. 16 exact source uploads verified. 8 remain local direct source transfer only; no more generation. Do not regenerate pending images.",
   "rejectedV2": [
     {
       "id": "22-hard-times",
