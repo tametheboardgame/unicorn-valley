@@ -1,7 +1,7 @@
 {
   "titleId": "the-little-mermaid",
-  "status": "partial_actual_generated_anchors_verified_on_Drive",
-  "selected": 1,
+  "status": "partial_actual_generated_images_verified_on_Drive",
+  "selected": 6,
   "assets": [
     {
       "k": "m01",
@@ -22,6 +22,118 @@
       "review": "pass",
       "reviewEvidence": "PASS: original mermaid dark wavy brown hair, blue eyes, red flower clip, opaque teal woven long-sleeve top, turquoise tail with cream fin; coral palace amber windows, red flowers, white marble statue. 1024x1536 portrait output centre-safe for cover; native portrait reader artwork accepted for composition, not falsely described as landscape.",
       "revision": 1
+    },
+    {
+      "k": "m02",
+      "id": "the-little-mermaid",
+      "scene": "02-five-sisters",
+      "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-02-five-sisters-v01.png",
+      "sourceSizeBytes": 3885282,
+      "sha256": "d1c79f6d126e55b901a92b2a18c4b743e6f47febf6ba97e17dc511bbfe3f637c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "gitSourceBlob": "b2697a34d6ba5c55db381f654e01d874f46065c7",
+      "sourceName": "sh2-b03-the-little-mermaid-02-five-sisters-v01.png",
+      "driveFileId": "1VRIKwel7IMEhPvp0hF2tfgB11QfTVB7Y",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "PASS with exact placement/alt refined: six visible distinct princesses in palace garden, youngest same reference dark hair/red clip/teal top/cream fin; each of the five older has distinct pearl, coral, lavender, moss and cobalt modest costumes and varied hair. They gather to share stories after visiting surface, not literally ascending; anchor Modern five-sisters earlier paragraph and Classic original p020 (return home)."
+    },
+    {
+      "k": "m03v02",
+      "id": "the-little-mermaid",
+      "scene": "03-first-sky",
+      "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-03-first-sky-v02.png",
+      "sourceSizeBytes": 3219337,
+      "sha256": "b33984c03f286556395fa749718afa1c5cdcab7a1dbb6a881f9206104709ed40",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "localGitBlobHash": "5e257e96241f2eb7a452020a7bdc4634f0cb9cf3",
+      "sourceName": "sh2-b03-the-little-mermaid-03-first-sky-v02.png",
+      "driveFileId": "15Um-X5eX2Qq3aER-q49AR9SEGAVYzugR",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "PASS corrected v02: white sea-lily pearl wreath, heroine secretly peeking behind wave in foreground, three masts and blue-gold hull; dark-haired prince speaks with others on ship completely unaware. Open sea, no palace, gifts or contact. Rejected v01 had erroneous gift and surfaced underwater palace."
+    },
+    {
+      "k": "m05",
+      "id": "the-little-mermaid",
+      "scene": "05-rescue-shore",
+      "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-05-rescue-shore-v01.png",
+      "sourceSizeBytes": 3539278,
+      "sha256": "6d745ff2f6d88452fd4bbf0c5cdfaa854903e969fac969c754aa0223d249544f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "localGitBlobHash": "b8db7cb681d4f33fcb2fa76141332a0adb1723f2",
+      "sourceName": "sh2-b03-the-little-mermaid-05-rescue-shore-v01.png",
+      "driveFileId": "1j6BR0-SHLJLd9DGO9Ie_gEkjyiADuLnn",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "PASS: young mermaid partly hidden by dark rock, dark wet hair, same blue eyes and opaque woven teal top, birthday wreath gone. Prince with dark wavy hair/navy tunic/cream sleeves rests on sand; black-haired woman in pale-blue dress calls for help. Neither sees mermaid. White temples and snow mountains ashore, open sea, no underwater palace or injury."
+    },
+    {
+      "k": "m06",
+      "id": "the-little-mermaid",
+      "scene": "06-grandmother-story",
+      "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-06-grandmother-story-v01.png",
+      "sourceSizeBytes": 3652908,
+      "sha256": "02111329a2055070376c1222ae5ca9807a9ade6e97d891cc96a0a2adb839a824",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "gitSourceBlob": "0dbe10f8bd09bc7a71fda6f60ba284b45281316e",
+      "sourceName": "sh2-b03-the-little-mermaid-06-grandmother-story-v01.png",
+      "driveFileId": "1MtZrICHweTWhmv0r8Pk-glq6bsaXiHwt",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "PASS: same heroine and palace garden, grandmother silver hair bun and lilac tail, violet pearl-trim clothing. They converse while handling shell beads, both fully modestly clothed, no film design."
+    },
+    {
+      "k": "m07v02",
+      "id": "the-little-mermaid",
+      "scene": "07-bargain",
+      "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-07-bargain-v02.png",
+      "sourceSizeBytes": 3492945,
+      "sha256": "db9f673cb5744366fef2c14bee6359042f9d0ccde10d47068ba87e5a98cf6223",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "gitSourceBlob": "aede29faab39284c48e5540f19df5548bc829dee",
+      "sourceName": "sh2-b03-the-little-mermaid-07-bargain-v02.png",
+      "driveFileId": "1pMMntFckeh0s-rx79iujU7QHtRAL3_lU",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Second actual output accepted: same heroine hair/red clip/blue eyes/turquoise tail and opaque woven teal top; old witch in modest plum robe and single dark green eel tail offers single glowing bottle in distant dark kelp forest. No palace visible, no gore, no violence; v01 rejected because palace garden incorrectly persisted."
+    }
+  ],
+  "rejectedUnstaged": [
+    {
+      "scene": "03-first-sky",
+      "version": "v01",
+      "reason": "Wrong prince/mermaid interaction and palace at surface."
+    },
+    {
+      "scene": "07-bargain",
+      "version": "v01",
+      "reason": "Witch dwelling incorrectly depicted in palace garden."
     }
   ]
 }

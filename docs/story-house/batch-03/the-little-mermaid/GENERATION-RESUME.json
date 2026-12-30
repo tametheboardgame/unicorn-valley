@@ -1,10 +1,10 @@
 {
   "title": "The Little Mermaid",
-  "status": "modern_art_generation_in_progress",
+  "status": "modern_art_generation_and_transfer_in_progress",
   "resetEpoch": 1798642041,
   "resetUtc": "2026-12-30T14:47:21Z",
-  "selectedNewArt": 1,
-  "remaining": 10,
+  "selectedNewArt": 6,
+  "remaining": 5,
   "approvedDriveStagingFolder": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
   "sourcePipeline": "actual imagegen → verified exact staged PNG → generated-assets manifest → WIF exact WebP",
   "coverSceneId": "01-coral-palace",
@@ -53,15 +53,36 @@
         "blockId": "five-sisters"
       },
       "classic": {
-        "chapterId": "page-08",
-        "blockId": "original-p021",
-        "sourceParagraph": 21
+        "chapterId": "page-07",
+        "blockId": "original-p020",
+        "sourceParagraph": 20
       },
-      "alt": "Five older mermaid sisters swim upwards together while the youngest watches from below.",
+      "alt": "The five older mermaid sisters gather in the palace garden to share their stories with the youngest.",
       "continuityPrompt": "Exactly six princesses total: youngest in lower foreground as anchor 01, five older sisters grouped clearly above in varying muted pearl, coral, lavender, moss and cobalt modest tops and distinct matching tails. No duplicate youngest or extra mermaids. Sunlight through ocean, family-sized scales.",
       "expectedSourceName": "sh2-b03-the-little-mermaid-02-five-sisters-v01.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-02-five-sisters.webp",
-      "status": "generation_pending_or_running"
+      "status": "selected_visual_pass_drive_verified_WIF_pending",
+      "sourceRecord": {
+        "k": "m02",
+        "id": "the-little-mermaid",
+        "scene": "02-five-sisters",
+        "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-02-five-sisters-v01.png",
+        "sourceSizeBytes": 3885282,
+        "sha256": "d1c79f6d126e55b901a92b2a18c4b743e6f47febf6ba97e17dc511bbfe3f637c",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "gitSourceBlob": "b2697a34d6ba5c55db381f654e01d874f46065c7",
+        "sourceName": "sh2-b03-the-little-mermaid-02-five-sisters-v01.png",
+        "driveFileId": "1VRIKwel7IMEhPvp0hF2tfgB11QfTVB7Y",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "PASS with exact placement/alt refined: six visible distinct princesses in palace garden, youngest same reference dark hair/red clip/teal top/cream fin; each of the five older has distinct pearl, coral, lavender, moss and cobalt modest costumes and varied hair. They gather to share stories after visiting surface, not literally ascending; anchor Modern five-sisters earlier paragraph and Classic original p020 (return home)."
+      },
+      "continuityNote": "Actual art depicts sisters gathering at home and recounting adventures rather than upward journey; match earlier paragraph and Classic p020, when they return home. All six distinct identities and costumes visible. This preserves image-story truth."
     },
     {
       "id": "03-first-sky",
@@ -76,9 +97,29 @@
       },
       "alt": "The little mermaid watches lanterns and birthday fireworks on a three-masted ship.",
       "continuityPrompt": "Same youngest, now fifteen, white sea-lily pearl wreath replaces red clip for birthday; blue eyes and dark-brown hair, teal top, turquoise tail mostly submerged, calm pink-gold sky, exactly three ship masts, lanterns. Young male prince dark slightly wavy hair, black eyes, navy tunic and cream shirt, dignified teen, smiling among friends on deck, no romance focus.",
-      "expectedSourceName": "sh2-b03-the-little-mermaid-03-first-sky-v01.png",
+      "expectedSourceName": "sh2-b03-the-little-mermaid-03-first-sky-v02.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-03-first-sky.webp",
-      "status": "generation_pending_or_running"
+      "status": "selected_visual_pass_drive_verified_WIF_pending",
+      "sourceRecord": {
+        "k": "m03v02",
+        "id": "the-little-mermaid",
+        "scene": "03-first-sky",
+        "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-03-first-sky-v02.png",
+        "sourceSizeBytes": 3219337,
+        "sha256": "b33984c03f286556395fa749718afa1c5cdcab7a1dbb6a881f9206104709ed40",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "localGitBlobHash": "5e257e96241f2eb7a452020a7bdc4634f0cb9cf3",
+        "sourceName": "sh2-b03-the-little-mermaid-03-first-sky-v02.png",
+        "driveFileId": "15Um-X5eX2Qq3aER-q49AR9SEGAVYzugR",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "PASS corrected v02: white sea-lily pearl wreath, heroine secretly peeking behind wave in foreground, three masts and blue-gold hull; dark-haired prince speaks with others on ship completely unaware. Open sea, no palace, gifts or contact. Rejected v01 had erroneous gift and surfaced underwater palace."
+      }
     },
     {
       "id": "04-storm-rescue",
@@ -95,7 +136,7 @@
       "continuityPrompt": "Same youngest with teal top and dark wet hair, wreath now lost, turquoise tail visible in water, securely holds the prince's head above waves from behind; prince navy cream clothing damp; broken three-masted vessel in distance, non-graphic storm and hopeful dawn light, no danger instructions.",
       "expectedSourceName": "sh2-b03-the-little-mermaid-04-storm-rescue-v01.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-04-storm-rescue.webp",
-      "status": "generation_pending_or_running"
+      "status": "generation_or_transfer_in_progress"
     },
     {
       "id": "05-rescue-shore",
@@ -112,7 +153,27 @@
       "continuityPrompt": "Same mermaid with dark hair and teal top hiding safely behind rock, tail below water, prince resting on sand in navy and cream, young woman with black hair in pale blue long dress calls for help, white temple buildings, snow mountains, golden dawn. One prince, one rescuer, no medical depiction.",
       "expectedSourceName": "sh2-b03-the-little-mermaid-05-rescue-shore-v01.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-05-rescue-shore.webp",
-      "status": "generation_pending_or_running"
+      "status": "selected_visual_pass_drive_verified_WIF_pending",
+      "sourceRecord": {
+        "k": "m05",
+        "id": "the-little-mermaid",
+        "scene": "05-rescue-shore",
+        "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-05-rescue-shore-v01.png",
+        "sourceSizeBytes": 3539278,
+        "sha256": "6d745ff2f6d88452fd4bbf0c5cdfaa854903e969fac969c754aa0223d249544f",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "localGitBlobHash": "b8db7cb681d4f33fcb2fa76141332a0adb1723f2",
+        "sourceName": "sh2-b03-the-little-mermaid-05-rescue-shore-v01.png",
+        "driveFileId": "1j6BR0-SHLJLd9DGO9Ie_gEkjyiADuLnn",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "PASS: young mermaid partly hidden by dark rock, dark wet hair, same blue eyes and opaque woven teal top, birthday wreath gone. Prince with dark wavy hair/navy tunic/cream sleeves rests on sand; black-haired woman in pale-blue dress calls for help. Neither sees mermaid. White temples and snow mountains ashore, open sea, no underwater palace or injury."
+      }
     },
     {
       "id": "06-grandmother-story",
@@ -129,7 +190,27 @@
       "continuityPrompt": "Same youngest mermaid back in ocean, no wreath, red flower clip and teal top, grandmother silver hair in bun, deep violet modest robe and lilac-tail fin, small shell beads, warm amber interior and sea garden beyond, grandmother kind rather than disapproving.",
       "expectedSourceName": "sh2-b03-the-little-mermaid-06-grandmother-story-v01.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-06-grandmother-story.webp",
-      "status": "generation_pending_or_running"
+      "status": "selected_visual_pass_drive_verified_WIF_pending",
+      "sourceRecord": {
+        "k": "m06",
+        "id": "the-little-mermaid",
+        "scene": "06-grandmother-story",
+        "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-06-grandmother-story-v01.png",
+        "sourceSizeBytes": 3652908,
+        "sha256": "02111329a2055070376c1222ae5ca9807a9ade6e97d891cc96a0a2adb839a824",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "gitSourceBlob": "0dbe10f8bd09bc7a71fda6f60ba284b45281316e",
+        "sourceName": "sh2-b03-the-little-mermaid-06-grandmother-story-v01.png",
+        "driveFileId": "1MtZrICHweTWhmv0r8Pk-glq6bsaXiHwt",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "PASS: same heroine and palace garden, grandmother silver hair bun and lilac tail, violet pearl-trim clothing. They converse while handling shell beads, both fully modestly clothed, no film design."
+      }
     },
     {
       "id": "07-bargain",
@@ -144,9 +225,29 @@
       },
       "alt": "The sea witch offers a glowing draught in her strange underwater home.",
       "continuityPrompt": "Same teen mermaid dark hair, teal top and blue tail, witch as older woman with grey green hair, moss and plum modest robes, translucent dark green eel-like tail, kindly stern expression, seaweed forest and old shell dwelling, glowing magical bottle on table; no knives, blood, bones, nudity, scary faces.",
-      "expectedSourceName": "sh2-b03-the-little-mermaid-07-bargain-v01.png",
+      "expectedSourceName": "sh2-b03-the-little-mermaid-07-bargain-v02.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-07-bargain.webp",
-      "status": "generation_pending_or_running"
+      "status": "selected_visual_pass_drive_verified_WIF_pending",
+      "sourceRecord": {
+        "k": "m07v02",
+        "id": "the-little-mermaid",
+        "scene": "07-bargain",
+        "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-07-bargain-v02.png",
+        "sourceSizeBytes": 3492945,
+        "sha256": "db9f673cb5744366fef2c14bee6359042f9d0ccde10d47068ba87e5a98cf6223",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "gitSourceBlob": "aede29faab39284c48e5540f19df5548bc829dee",
+        "sourceName": "sh2-b03-the-little-mermaid-07-bargain-v02.png",
+        "driveFileId": "1pMMntFckeh0s-rx79iujU7QHtRAL3_lU",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Second actual output accepted: same heroine hair/red clip/blue eyes/turquoise tail and opaque woven teal top; old witch in modest plum robe and single dark green eel tail offers single glowing bottle in distant dark kelp forest. No palace visible, no gore, no violence; v01 rejected because palace garden incorrectly persisted."
+      }
     },
     {
       "id": "08-human-feet",
@@ -163,7 +264,7 @@
       "continuityPrompt": "Same recognizable mermaid dark wavy hair and blue eyes, wearing modest cream cloak over simple teal land dress which extends past knees, two human feet (no tail), prince same dark hair and navy/cream clothes supports her by offering a hand; marble steps beside dawn sea. Not unclothed. She looks surprised, steady, hopeful.",
       "expectedSourceName": "sh2-b03-the-little-mermaid-08-human-feet-v01.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-08-human-feet.webp",
-      "status": "generation_pending_or_running"
+      "status": "generation_or_transfer_in_progress"
     },
     {
       "id": "09-sisters-visit",
@@ -180,7 +281,7 @@
       "continuityPrompt": "Same mermaid several years older but identifiable hair/eyes, modest teal day dress with long sleeves, exactly two feet in water, five older sisters at varying distances in their same original colours with long hair intact, tail silhouettes below water, softly lit palace stairs.",
       "expectedSourceName": "sh2-b03-the-little-mermaid-09-sisters-visit-v01.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-09-sisters-visit.webp",
-      "status": "generation_pending_or_running"
+      "status": "generation_or_transfer_in_progress"
     },
     {
       "id": "10-wedding-ship",
@@ -197,7 +298,7 @@
       "continuityPrompt": "Same prince now older in navy formal coat; same young woman from 05 older, dark hair, pale blue dress with cream lace and pearl hair braid, no veil obscuring identity, mermaid in teal long dress and dark loose hair watching at dignified distance, quiet sadness and kindness, flags, lanterns and stars.",
       "expectedSourceName": "sh2-b03-the-little-mermaid-10-wedding-ship-v01.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-10-wedding-ship.webp",
-      "status": "generation_pending_or_running"
+      "status": "generation_or_transfer_in_progress"
     },
     {
       "id": "11-dawn-air",
@@ -214,8 +315,20 @@
       "continuityPrompt": "Same mermaid with recognizable dark wavy hair and blue eyes, modest translucent teal full dress with a softly trailing hem, no tail or wings, luminous air-spirit companions with flowing modest translucent garments, no undressed bodies; soft gold sunrise over ship below; her experience is a gentle magical transition, not literal fall or harm; hopeful bittersweet expression, peaceful.",
       "expectedSourceName": "sh2-b03-the-little-mermaid-11-dawn-air-v01.png",
       "expectedDestination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-11-dawn-air.webp",
-      "status": "generation_pending_or_running"
+      "status": "generation_or_transfer_in_progress"
     }
   ],
-  "notes": "Use accepted visual anchor references as subsequent imagegen inputs, validate exact source PNG SHA256/size/dimensions and Drive readback, final Git WebP SHA/size/decoded dimensions. Update draft book only after all new art exists on branch. Root integrates, qualifies and releases. Do not re-call generation before exact reset."
+  "notes": "Use accepted visual anchor references as subsequent imagegen inputs, validate exact source PNG SHA256/size/dimensions and Drive readback, final Git WebP SHA/size/decoded dimensions. Update draft book only after all new art exists on branch. Root integrates, qualifies and releases. Do not re-call generation before exact reset.",
+  "rejectedUnstaged": [
+    {
+      "scene": "03-first-sky",
+      "version": "v01",
+      "reason": "Wrong prince/mermaid interaction and palace at surface."
+    },
+    {
+      "scene": "07-bargain",
+      "version": "v01",
+      "reason": "Witch dwelling incorrectly depicted in palace garden."
+    }
+  ]
 }

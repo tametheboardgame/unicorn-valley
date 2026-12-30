@@ -1,10 +1,10 @@
 {
   "title": "The Nightingale",
-  "status": "modern_art_generation_in_progress",
+  "status": "modern_art_generation_and_transfer_in_progress",
   "resetEpoch": 1798642041,
   "resetUtc": "2026-12-30T14:47:21Z",
-  "selectedNewArt": 2,
-  "remaining": 6,
+  "selectedNewArt": 4,
+  "remaining": 4,
   "approvedDriveStagingFolder": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
   "sourcePipeline": "actual imagegen → verified exact staged PNG → generated-assets manifest → WIF exact WebP",
   "coverSceneId": "01-forest-song",
@@ -96,9 +96,29 @@
       },
       "alt": "The kitchen girl points the courtiers towards the tiny bird on a branch.",
       "continuityPrompt": "Same kitchen girl/bird as scene 01, simple moss-green robe, several rather stiff officials in muted russet/teal robes; their surprise at ordinary bird, forest path and cow/frogs only far background if present.",
-      "expectedSourceName": "sh2-b03-the-nightingale-03-branch-singer-v01.png",
+      "expectedSourceName": "sh2-b03-the-nightingale-03-branch-singer-v02.png",
       "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-03-branch-singer.webp",
-      "status": "generation_pending_or_running"
+      "status": "selected_visual_pass_drive_verified_WIF_pending",
+      "sourceRecord": {
+        "k": "n03v02",
+        "id": "the-nightingale",
+        "scene": "03-branch-singer",
+        "path": "/tmp/ev-b03-andersen/sh2-b03-the-nightingale-03-branch-singer-v02.png",
+        "sourceSizeBytes": 3618228,
+        "sha256": "5695387f962ae9c7187d08696ecdccca4dc26d3993e88b67fd9c791237953fc7",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "localGitBlobHash": "00a521e15ced40e1c39b63c80c30ecdcab0946fe",
+        "sourceName": "sh2-b03-the-nightingale-03-branch-singer-v02.png",
+        "driveFileId": "1OVbIJxUW1LnYP_u53e_CwwpnlepMxvTo",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "PASS v02: exact outdoor forest/sea setting, one girl in moss robe and three court officials, natural songbird on branch; previous v01 palace/early mechanical bird rejected."
+      }
     },
     {
       "id": "04-golden-perch",
@@ -113,9 +133,29 @@
       },
       "alt": "The nightingale sings from a golden perch while tears glisten in the emperor’s eyes.",
       "continuityPrompt": "Same emperor as 02 in ochre robe with stand-up hat, bird on distinct golden perch, kitchen girl near doorway, warm lamps and pale celadon hall, one subtle tear.",
-      "expectedSourceName": "sh2-b03-the-nightingale-04-golden-perch-v01.png",
+      "expectedSourceName": "sh2-b03-the-nightingale-04-golden-perch-v02.png",
       "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-04-golden-perch.webp",
-      "status": "generation_pending_or_running"
+      "status": "selected_visual_pass_drive_verified_WIF_pending",
+      "sourceRecord": {
+        "k": "n04v02",
+        "id": "the-nightingale",
+        "scene": "04-golden-perch",
+        "path": "/tmp/ev-b03-andersen/sh2-b03-the-nightingale-04-golden-perch-v02.png",
+        "sourceSizeBytes": 3353470,
+        "sha256": "bb18d23e23333b7ec4c0bce02255965c0f58f1d8b69fb212c66efd98be27c39a",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "localGitBlobHash": "cd8cf6782517b94c3adbb03745ae2b02221b2c18",
+        "sourceName": "sh2-b03-the-nightingale-04-golden-perch-v02.png",
+        "driveFileId": "13FF9jmslyCGpuRgf_bwXmiuNGjX4dsqX",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "PASS v02: one natural songbird on plain golden perch, emperor visually moved with one tear, same imperial robe, one kitchen girl at doorway, respectful courtiers. Prior v01 duplicate girl and premature mechanical bird rejected."
+      }
     },
     {
       "id": "05-mechanical-gift",
@@ -132,7 +172,7 @@
       "continuityPrompt": "Both birds separate and small, same natural nightingale clearly grey-brown, mechanical identical silhouette as engraved gold and ivory with ruby and sapphire jewels and winding key, emperor and chief musician watching; no extra birds.",
       "expectedSourceName": "sh2-b03-the-nightingale-05-mechanical-gift-v01.png",
       "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-05-mechanical-gift.webp",
-      "status": "generation_pending_or_running"
+      "status": "generation_or_transfer_in_progress"
     },
     {
       "id": "06-open-window",
@@ -149,7 +189,7 @@
       "continuityPrompt": "Same small natural bird in flight, wings anatomically plausible, distant forest in window; jewelled mechanical bird stationary on golden perch with applauding court behind, evening.",
       "expectedSourceName": "sh2-b03-the-nightingale-06-open-window-v01.png",
       "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-06-open-window.webp",
-      "status": "generation_pending_or_running"
+      "status": "generation_or_transfer_in_progress"
     },
     {
       "id": "07-night-of-illness",
@@ -166,7 +206,7 @@
       "continuityPrompt": "Same emperor older with a little more grey in beard, face peaceful but tired, jewelled bird silent nearby, soft purple-grey mist retreating at window, no skeleton, sword not raised or held against him, warm gold moonlight from living bird.",
       "expectedSourceName": "sh2-b03-the-nightingale-07-night-of-illness-v01.png",
       "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-07-night-of-illness.webp",
-      "status": "generation_pending_or_running"
+      "status": "generation_or_transfer_in_progress"
     },
     {
       "id": "08-free-friend",
@@ -183,8 +223,25 @@
       "continuityPrompt": "Same older emperor standing at open window, light robes, gold crown nearby or worn, little bird flying out toward forest, surprised attendants respectfully behind, joyous but quiet.",
       "expectedSourceName": "sh2-b03-the-nightingale-08-free-friend-v01.png",
       "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-08-free-friend.webp",
-      "status": "generation_pending_or_running"
+      "status": "generation_or_transfer_in_progress"
     }
   ],
-  "notes": "Use accepted visual anchor references as subsequent imagegen inputs, validate exact source PNG SHA256/size/dimensions and Drive readback, final Git WebP SHA/size/decoded dimensions. Update draft book only after all new art exists on branch. Root integrates, qualifies and releases. Do not re-call generation before exact reset."
+  "notes": "Use accepted visual anchor references as subsequent imagegen inputs, validate exact source PNG SHA256/size/dimensions and Drive readback, final Git WebP SHA/size/decoded dimensions. Update draft book only after all new art exists on branch. Root integrates, qualifies and releases. Do not re-call generation before exact reset.",
+  "rejectedUnstaged": [
+    {
+      "scene": "03-branch-singer",
+      "version": "v01",
+      "reason": "Incorrect palace interior and premature mechanical bird."
+    },
+    {
+      "scene": "04-golden-perch",
+      "version": "v01",
+      "reason": "Incorrect presence of premature mechanical bird and duplicate girl."
+    },
+    {
+      "scene": "07-night-of-illness",
+      "version": "v01",
+      "reason": "Wrong room, attendants present and living bird missing."
+    }
+  ]
 }
