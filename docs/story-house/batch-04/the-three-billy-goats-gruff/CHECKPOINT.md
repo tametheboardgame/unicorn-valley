@@ -1,4 +1,6 @@
-# B04 title production checkpoint
-- Complete 1859 Classic and six modern manuscript pages; verified 1879 historic portrait; Blackburn/Corner excluded.
-- Six selected modern PNGs independently decoded and visually reviewed. Corrected 01/02/03/06 to two horns per goat; 04/05 pass. All six exact Drive SHA-256/MD5/bytes/parent verified, native dimensions and reference outputs computed. Manifest commit triggers approved Drive→WIF asset materialisation.
-- WIF verification and draft book manifest remain pending. No publication/catalogue edits.
+# B04 Billy Goats title checkpoint — completed candidate
+- Complete named 1859 Classic (24 stable blocks, 461 normalized lexical tokens, 3 pages) plus 6 original modern manuscript pages (403 tokens).
+- Qualified distinct 1879 Norwegian Sinding/Hendriksen historic portrait; original Blackburn/Corner engraving disqualified for unresolved engraver life dates.
+- Actual six selected original PNGs reviewed by worker and root; all exact Drive checksums/bytes and approved staging parent verified. Corrected extra horn anatomy on scenes 01, 02, 03 and 06; scene 06 centered for modern cover.
+- Approved Drive→WIF run 52828920319 succeeded, bot head 686e6181f65ca0077f197f7cfa7adff1e9edf5ef. All six immutable actual WebPs decoded, visually inspected, and exact bytes matched independent local transform and SHA-256. All chapter and picture paths, dimensions and 12 stable block anchors checked.
+- Hidden book manifest is draft; root owns independent hosted reader/physical Story House route QA, catalogue generation and release. No main/global changes or deploy.

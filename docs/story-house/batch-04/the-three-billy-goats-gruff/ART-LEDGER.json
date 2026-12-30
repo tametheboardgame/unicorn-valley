@@ -1,4 +1,5 @@
 {
+  "status": "qualified-draft",
   "selected": [
     {
       "scene": "01-hungry-hillside",
@@ -20,8 +21,13 @@
       "driveBytes": 3048028,
       "manifest": "generated-assets/manifests/sh2-b04-norse-01-hungry-hillside.json",
       "destination": "public/stories/the-three-billy-goats-gruff/illustrations/generated/the-three-billy-goats-gruff-01-hungry-hillside.webp",
-      "visualReview": "Selected source PNG individually viewed and continuity inspected; corrected 01/02/03/06 after rejecting extra horns",
-      "materialisation": "pending WIF verification"
+      "visualReview": "Source reviewed independently by worker and root; final exact WebP decoded and visually reviewed by worker",
+      "materialisation": "success, immutable Git WebP exact bytes match independent reference",
+      "actualWebpSHA256": "eb45daf60c458f2d6736d22cf3761952670322ccd79e48276dec5916719ac4df",
+      "actualWebpBytes": 383950,
+      "actualGitBlobSHA": "9d65d986db39b7fcd3788d873c26bb599885ec1f",
+      "actualWidth": 1536,
+      "actualHeight": 1024
     },
     {
       "scene": "02-little-gruff",
@@ -43,8 +49,13 @@
       "driveBytes": 3254255,
       "manifest": "generated-assets/manifests/sh2-b04-norse-02-little-gruff.json",
       "destination": "public/stories/the-three-billy-goats-gruff/illustrations/generated/the-three-billy-goats-gruff-02-little-gruff.webp",
-      "visualReview": "Selected source PNG individually viewed and continuity inspected; corrected 01/02/03/06 after rejecting extra horns",
-      "materialisation": "pending WIF verification"
+      "visualReview": "Source reviewed independently by worker and root; final exact WebP decoded and visually reviewed by worker",
+      "materialisation": "success, immutable Git WebP exact bytes match independent reference",
+      "actualWebpSHA256": "987cca5cefd29e716c912bd59a155081aabc6a9df39c38feb734cb4ad1e02cc8",
+      "actualWebpBytes": 465280,
+      "actualGitBlobSHA": "ca8979bef2949ac71deaf870c7f204e1793636de",
+      "actualWidth": 1536,
+      "actualHeight": 1024
     },
     {
       "scene": "03-middle-gruff",
@@ -66,8 +77,13 @@
       "driveBytes": 3183382,
       "manifest": "generated-assets/manifests/sh2-b04-norse-03-middle-gruff.json",
       "destination": "public/stories/the-three-billy-goats-gruff/illustrations/generated/the-three-billy-goats-gruff-03-middle-gruff.webp",
-      "visualReview": "Selected source PNG individually viewed and continuity inspected; corrected 01/02/03/06 after rejecting extra horns",
-      "materialisation": "pending WIF verification"
+      "visualReview": "Source reviewed independently by worker and root; final exact WebP decoded and visually reviewed by worker",
+      "materialisation": "success, immutable Git WebP exact bytes match independent reference",
+      "actualWebpSHA256": "8960bf940fa48b641d72cf2528b4d030f6618e708eb8e4ec8dabb8f900c9c335",
+      "actualWebpBytes": 456132,
+      "actualGitBlobSHA": "692ffdc68f30b2a4757fa5a1f1d4384345844a1f",
+      "actualWidth": 1536,
+      "actualHeight": 1024
     },
     {
       "scene": "04-big-gruff",
@@ -89,8 +105,13 @@
       "driveBytes": 3370547,
       "manifest": "generated-assets/manifests/sh2-b04-norse-04-big-gruff.json",
       "destination": "public/stories/the-three-billy-goats-gruff/illustrations/generated/the-three-billy-goats-gruff-04-big-gruff.webp",
-      "visualReview": "Selected source PNG individually viewed and continuity inspected; corrected 01/02/03/06 after rejecting extra horns",
-      "materialisation": "pending WIF verification"
+      "visualReview": "Source reviewed independently by worker and root; final exact WebP decoded and visually reviewed by worker",
+      "materialisation": "success, immutable Git WebP exact bytes match independent reference",
+      "actualWebpSHA256": "30cc9942bc7fea4f499d1c8bba931c16a9d59901afc44557c483847b8b206b5f",
+      "actualWebpBytes": 494606,
+      "actualGitBlobSHA": "be6b08f5aa477bbf9ec289b5d3c5110a4f58be9c",
+      "actualWidth": 1536,
+      "actualHeight": 1024
     },
     {
       "scene": "05-splash",
@@ -112,8 +133,13 @@
       "driveBytes": 3372709,
       "manifest": "generated-assets/manifests/sh2-b04-norse-05-splash.json",
       "destination": "public/stories/the-three-billy-goats-gruff/illustrations/generated/the-three-billy-goats-gruff-05-splash.webp",
-      "visualReview": "Selected source PNG individually viewed and continuity inspected; corrected 01/02/03/06 after rejecting extra horns",
-      "materialisation": "pending WIF verification"
+      "visualReview": "Source reviewed independently by worker and root; final exact WebP decoded and visually reviewed by worker",
+      "materialisation": "success, immutable Git WebP exact bytes match independent reference",
+      "actualWebpSHA256": "aed86bb5894ab9f8723f6411b766181acb8dbd86b6f5e7850433a455565ea575",
+      "actualWebpBytes": 499412,
+      "actualGitBlobSHA": "c96468ed8dd748d3f724d1e8fce4c063ff533b1c",
+      "actualWidth": 1536,
+      "actualHeight": 1024
     },
     {
       "scene": "06-meadow-feast",
@@ -135,15 +161,26 @@
       "driveBytes": 3167332,
       "manifest": "generated-assets/manifests/sh2-b04-norse-06-meadow-feast.json",
       "destination": "public/stories/the-three-billy-goats-gruff/illustrations/generated/the-three-billy-goats-gruff-06-meadow-feast.webp",
-      "visualReview": "Selected source PNG individually viewed and continuity inspected; corrected 01/02/03/06 after rejecting extra horns",
-      "materialisation": "pending WIF verification"
+      "visualReview": "Source reviewed independently by worker and root; final exact WebP decoded and visually reviewed by worker",
+      "materialisation": "success, immutable Git WebP exact bytes match independent reference",
+      "actualWebpSHA256": "1f1e94d91489e3b7be18ecd0610ff1cedd7d129b564139a2a4007d27fe671447",
+      "actualWebpBytes": 418014,
+      "actualGitBlobSHA": "26df021adc43d853f93b3638142f88732dad4a52",
+      "actualWidth": 1536,
+      "actualHeight": 1024
     }
   ],
   "rejected": [
-    "01-v01 extra horn; staged on Drive but never used in manifest",
+    "01-v01 extra horn; staged but never used in any manifest",
     "02-v01 extra horn",
     "03-v01 extra horn",
     "06-v01 extra horns"
   ],
-  "status": "staged-exact; awaiting WIF materialisation"
+  "wif": {
+    "workflowRunId": 52828920319,
+    "botHead": "686e6181f65ca0077f197f7cfa7adff1e9edf5ef",
+    "result": "success",
+    "exactMatches": 6
+  },
+  "illustrationPolicy": "All six modern; Classic modern set excludes surviving-troll splash scene05 because inconsistent with original violent ending."
 }
