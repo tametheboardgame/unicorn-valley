@@ -2,7 +2,7 @@
   "title": "anne-of-green-gables",
   "state": "partial",
   "planned": 28,
-  "staged": 2,
+  "staged": 5,
   "selected": [
     {
       "id": "01-station",
@@ -29,6 +29,45 @@
       "sourceDriveVerified": true,
       "actualVisualReview": "PASS: established same Anne double braids, orphan dress, carpetbag and Matthew beard/grey hair as scene 01, surprised older grey-bunned Marilla in slate dress and cream apron, white clapboard green trim, all three distinct, no text.",
       "alt": "Anne and Matthew stand at the farmhouse doorway while an astonished Marilla looks at them."
+    },
+    {
+      "id": "03-marillas-choice",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-03-marillas-choice.png",
+      "driveId": "1pSaCKCNv2r57bXfwDIysTATDAAvUUFk6",
+      "sourceSha256": "70ef8d6ca5733521c970f233242d1aa3257a6b3eca123470574335053c38ad27",
+      "sourceBytes": 3464788,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: same Anne and Marilla seated in period parlour with distinct third adult, consistent braids and clothing before adoption; natural expressions and hands, no text.",
+      "alt": "Anne looks hopefully at Marilla as they sit with Mrs Spencer in a sunny parlour."
+    },
+    {
+      "id": "04-home-cherry",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-04-home-cherry.png",
+      "driveId": "1LDLz706iiMNmOOCbBfCyogk-PYpaCZq1",
+      "sourceSha256": "9ecd88fdb1f7fffa6aac14bf93c87dfe741614834c79f97b8374403d4617585b",
+      "sourceBytes": 3301643,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: Anne exact face and double copper braids, first new brown dress and cream pinafore. White clapboard green gable window and white blossom, bedroom furniture visible; centred face ideal Modern cover, no text.",
+      "alt": "Anne smiles from her green-trimmed bedroom window surrounded by white cherry blossom."
+    },
+    {
+      "id": "05-rachel",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-05-rachel.png",
+      "driveId": "1MrZguiKPwuISgibbBD64rkHrYUb1SF4y",
+      "sourceSha256": "1a39db831359f5b9ba5f407466462db69c90004938926b20262bf5f137e52fd1",
+      "sourceBytes": 3455252,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: same Anne in new brown dress/pinafore, consistent mature Marilla and new distinct broader grey-bunned Rachel in patterned shawl, affectionate apology, respectful expressions, no text.",
+      "alt": "Anne offers Rachel Lynde an apology while Marilla supports her."
     }
   ]
 }
