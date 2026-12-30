@@ -201,8 +201,8 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "Eight modern/Classic texts producer-complete, four exact worker heads committed. Root independently reviewed 63 exact historic images and six modern texts; final placement and generated art review pending. Two long-form groups progressing. Imagegen 429 until 14:47:21 GMT.",
-    "checkedAt": "2026-12-30T14:03:00Z",
+    "note": "Eight modern/Classic texts and 70 historical images independently reviewed, four exact partial heads. Two long-form groups progressing. Imagegen still rate limited until 14:47:21. No final reader/visual release sign-off yet.",
+    "checkedAt": "2026-12-30T14:05:00Z",
     "status": "six_independent_title_groups_started",
     "imageGeneration": {
       "state": "rate_limited",
@@ -260,8 +260,8 @@
         "the-nightingale",
         "the-little-mermaid"
       ],
-      "head": "5c3c9732be3bf28c6f48ac8682b1f9a9a2521121",
-      "state": "producer_draft_text_historic_verified_waiting_image_quota",
+      "head": "9e425bc43e80a5ecebf149dc279d2a91e0c761ab",
+      "state": "draft_text_historic_verified_waiting_image_quota",
       "modernScenes": 19,
       "historicImages": 7
     },

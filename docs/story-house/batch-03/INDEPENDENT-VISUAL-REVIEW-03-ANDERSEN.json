@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-30",
+  "scope": "Independent Andersen historical-illustration/Modern manuscript review; final generated images and actual reader pending",
+  "reviewedHead": "9e425bc43e80a5ecebf149dc279d2a91e0c761ab",
+  "assets": [
+    {
+      "titleId": "the-nightingale",
+      "assetId": "tegner-leaf-34",
+      "path": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-34.webp",
+      "sha256": "3418ffd3b13628d857086bdc625c7a9f160270d1887a362173629d66681e55f7",
+      "gitBlob": "f5b0e92eafaec6a1c13085ce1b03c1300650deeb",
+      "bytes": 134836,
+      "dimensions": [
+        697,
+        949
+      ],
+      "scanLeaf": 34,
+      "classicAnchor": 37,
+      "modernAnchor": "golden-perch",
+      "actualVisualReview": "Opened actual final WebP alongside exact 1900 printed page; composition and subject match, no new clipping or incorrect scene. Final actual reader test remains pending."
+    },
+    {
+      "titleId": "the-nightingale",
+      "assetId": "tegner-leaf-37",
+      "path": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-37.webp",
+      "sha256": "f9e683e0722df6f5b282858173e9536ce0d799f34c288a7df216c724a835a9ae",
+      "gitBlob": "a03dc5934ed549bfe18ccd28d77b88ae062f5811",
+      "bytes": 75020,
+      "dimensions": [
+        401,
+        1054
+      ],
+      "scanLeaf": 37,
+      "classicAnchor": 18,
+      "modernAnchor": "kitchen-girl",
+      "actualVisualReview": "Opened actual final WebP alongside exact 1900 printed page; composition and subject match, no new clipping or incorrect scene. Final actual reader test remains pending."
+    },
+    {
+      "titleId": "the-nightingale",
+      "assetId": "tegner-leaf-41",
+      "path": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-41.webp",
+      "sha256": "11f312f26319d46952b07197ed04ad0b622823e3fea4bd8bdecee1b56ac463fe",
+      "gitBlob": "06c6b2b516a4292ae5a2d22eaeb8abb813296f1c",
+      "bytes": 100132,
+      "dimensions": [
+        761,
+        1204
+      ],
+      "scanLeaf": 41,
+      "classicAnchor": 61,
+      "modernAnchor": null,
+      "actualVisualReview": "Opened actual final WebP alongside exact 1900 printed page; composition and subject match, no new clipping or incorrect scene. Final actual reader test remains pending."
+    },
+    {
+      "titleId": "the-nightingale",
+      "assetId": "tegner-leaf-44",
+      "path": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-44.webp",
+      "sha256": "169368f4bb5994536a50cc0e21b11f1a004a31d7d8b7cbc3e8de6d20d0c55c03",
+      "gitBlob": "72e34ee8b498c5b65f26c001971baf1ae2457416",
+      "bytes": 57310,
+      "dimensions": [
+        746,
+        407
+      ],
+      "scanLeaf": 44,
+      "classicAnchor": 78,
+      "modernAnchor": "free-friend",
+      "actualVisualReview": "Opened actual final WebP alongside exact 1900 printed page; composition and subject match, no new clipping or incorrect scene. Final actual reader test remains pending."
+    },
+    {
+      "titleId": "the-little-mermaid",
+      "assetId": "tegner-leaf-407",
+      "path": "public/stories/the-little-mermaid/illustrations/historic/tegner-leaf-407.webp",
+      "sha256": "71c9873c5d0bfc9a9fc1af1db31a8e95b76f20d3b92c9f09be49052aa90b5454",
+      "gitBlob": "d393be534fc446e48b3d35a988c5e72e494659c1",
+      "bytes": 64256,
+      "dimensions": [
+        766,
+        299
+      ],
+      "scanLeaf": 407,
+      "classicAnchor": 21,
+      "modernAnchor": null,
+      "actualVisualReview": "Opened actual final WebP alongside exact 1900 printed page; composition and subject match, no new clipping or incorrect scene. Final actual reader test remains pending."
+    },
+    {
+      "titleId": "the-little-mermaid",
+      "assetId": "tegner-leaf-413",
+      "path": "public/stories/the-little-mermaid/illustrations/historic/tegner-leaf-413.webp",
+      "sha256": "e839377b68e96128b0cdcdf6358967e649f2c898552e3ae8ebeb8529d640fd8c",
+      "gitBlob": "c93415e18aa5bbdb2eb905becb074a7fb6960b60",
+      "bytes": 123936,
+      "dimensions": [
+        780,
+        1212
+      ],
+      "scanLeaf": 413,
+      "classicAnchor": 33,
+      "modernAnchor": "storm-rescue",
+      "actualVisualReview": "Opened actual final WebP alongside exact 1900 printed page; composition and subject match, no new clipping or incorrect scene. Final actual reader test remains pending."
+    },
+    {
+      "titleId": "the-little-mermaid",
+      "assetId": "tegner-leaf-419",
+      "path": "public/stories/the-little-mermaid/illustrations/historic/tegner-leaf-419.webp",
+      "sha256": "a4da2e0a3dc2bc8f6ec46b507a6a0854217bddcd92574e60038bda0c7a16e2c2",
+      "gitBlob": "1f522a5aa949c42d9d34baf05640508d730a786d",
+      "bytes": 95220,
+      "dimensions": [
+        804,
+        1175
+      ],
+      "scanLeaf": 419,
+      "classicAnchor": 59,
+      "modernAnchor": "witchs-forest",
+      "actualVisualReview": "Opened actual final WebP alongside exact 1900 printed page; composition and subject match, no new clipping or incorrect scene. Final actual reader test remains pending."
+    }
+  ],
+  "editorialReview": {
+    "nightingale": "Five Modern chapters read: kitchen girl's discovery, genuine bird versus jewel bird, freedom, illness and recovery consistent. Period Death plate retained Classic only; correct visual and source page.",
+    "littleMermaid": "Eight Modern chapters read: youngest princess, five sisters, gradual human transition, hair sacrifice, sunrise and daughters of air coherent. Historic storm and witch scenes match actual plates; period first decorative mermaid illustration omitted per age-aware policy, source text complete."
+  }
+}
