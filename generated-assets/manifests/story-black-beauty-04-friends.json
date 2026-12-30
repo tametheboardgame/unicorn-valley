@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "154v4gCuUWfpMGtROUkUB4GB0W78PuhsM"
+  },
+  "expectedSourceName": "sh2-b03-black-beauty-04-friends-v02.png",
+  "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-04-friends.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}
