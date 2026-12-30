@@ -1,9 +1,45 @@
 {
   "titleId": "rapunzel",
-  "status": "in_production_anchors_staged",
+  "status": "in_production_selected_staged_partial",
   "planned": 7,
-  "ready": 1,
+  "ready": 5,
   "assets": [
+    {
+      "title": "rapunzel",
+      "scene": "01-garden-bargain",
+      "sourceName": "sh2-b03-rapunzel-01-garden-bargain-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-01-garden-bargain-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-01-garden-bargain.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
+      "md5": "fd40d79904aa6b1ad3a559a9ce055089",
+      "sizeBytes": 3711758,
+      "gitBlobSha": "c5c000547a044cea5c931016c16d623769ca0bde",
+      "expectedOutput": {
+        "path": "public/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 3.0120025210910377,
+        "sha256": "731698733a1292571147ba7c5a9b94acee40e6321d2b55c593e571bcbc30b763",
+        "md5": "c0bef4b9fd7babfbeefe672d74633bd0",
+        "sizeBytes": 574044,
+        "gitBlobSha": "0b013414c1ddd1456ab78c9114baed1a1ea5bc48"
+      },
+      "driveFileId": "1vmZ_vrFXmqJSP7N5mL2WQgVGC-FD0Btb",
+      "driveSHA256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
+      "driveMD5": "fd40d79904aa6b1ad3a559a9ce055089",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Exact image visually passed: father holds leafy rampion, elderly Gothel in plum cloak/grey bun with staff in twilight garden; no child prematurely present. Distant tower foreshadows isolated forest location, no door or visible stairs."
+    },
     {
       "title": "rapunzel",
       "scene": "02-tower-songs",
@@ -38,8 +74,117 @@
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "PASS: exact adult Rapunzel face, golden honey-brown braid and moss green dress/ivory sleeves; solitary pale cylindrical tower, single high window, no door; forest stream/birds and centred 3:4 cover crop. No extraneous human, text or limbs."
+      "reviewEvidence": "Exact image visually passed: adult Rapunzel, honey-gold continuous braid and moss-green dress/ivory sleeve, solitary cylindrical stone tower with single high window and no ground access, forest stream/birds. Centre-safe 3:4 modern cover."
+    },
+    {
+      "title": "rapunzel",
+      "scene": "03-a-new-friend",
+      "sourceName": "sh2-b03-rapunzel-03-a-new-friend-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-03-a-new-friend-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-03-a-new-friend.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
+      "md5": "8e840fd45961b22a495fd43d72914a2b",
+      "sizeBytes": 3326003,
+      "gitBlobSha": "334189b782879c075dcff7de9850506f8634aa25",
+      "expectedOutput": {
+        "path": "public/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 3.0025363498263893,
+        "sha256": "b13b3c7617d56366bbb8bfd723a5879ef19a188c1fb768caff12ae4dc6d68d61",
+        "md5": "e7908efb9cd7b85b9c7ac839f8067292",
+        "sizeBytes": 483278,
+        "gitBlobSha": "1ec4435ce9ae7557e75c0d19040cdbda6cc9b7f4"
+      },
+      "driveFileId": "1lGvC5Nxsk_QT0xDrvxihEIyopxr6mOjo",
+      "driveSHA256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
+      "driveMD5": "8e840fd45961b22a495fd43d72914a2b",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Rejected v1 for added projecting stone steps and visible sword. Selected corrected image visually passed: smooth tower masonry, no footholds/ladder/door, prince holds attached golden braid and Rapunzel's offered hand; correct adult faces/navy tunic/mustard cloak; chestnut horse below, dusk."
+    },
+    {
+      "title": "rapunzel",
+      "scene": "04-silken-ladder",
+      "sourceName": "sh2-b03-rapunzel-04-silken-ladder-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-04-silken-ladder-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-04-silken-ladder.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
+      "md5": "aa95de76aaee9db16398717b831cc95d",
+      "sizeBytes": 3706649,
+      "gitBlobSha": "ffcdbe42447279149dc4e753e230f49286c6c577",
+      "expectedOutput": {
+        "path": "public/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 3.193730672200521,
+        "sha256": "1da47bb1bab4071b50b355a31170a3fb570f99d5839d141fbf6eb968d50174c8",
+        "md5": "3af8b5eb488af997ca2d27cfac1f34d1",
+        "sizeBytes": 589390,
+        "gitBlobSha": "10cc6fe99ace393fa6e217d68e6e027abf498ce3"
+      },
+      "driveFileId": "14y9XHnxtqymq-kLuHaXu6uqRAa8lPC_r",
+      "driveSHA256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
+      "driveMD5": "aa95de76aaee9db16398717b831cc95d",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Rejected v1 because hair looked short with a detached braid on chair. Selected corrected version visibly continuous huge gold braid from scalp across shoulder/lap to coiled end; separate ivory ladder and rope, same adult face/dress, sunlight tower room."
+    },
+    {
+      "title": "rapunzel",
+      "scene": "05-far-from-home",
+      "sourceName": "sh2-b03-rapunzel-05-far-from-home-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-05-far-from-home-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-05-far-from-home.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
+      "md5": "adb6a0a378583d64d8c78090c2f74be4",
+      "sizeBytes": 3457293,
+      "gitBlobSha": "a5d130964537198bcd423701a60c48b18e1cf828",
+      "expectedOutput": {
+        "path": "public/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 2.7009732988145614,
+        "sha256": "9e7e28282ab16163faae032a41f91bda77d776fdcf1af16b6ea7438ad54bc589",
+        "md5": "b356b4be853c333fa332356b9f5b6cf7",
+        "sizeBytes": 491502,
+        "gitBlobSha": "cefd545797442245c0d164f2f302db6218b84971"
+      },
+      "driveFileId": "1lHh-jty2Y8VaOrKuGBU33kTY3McrVweQ",
+      "driveSHA256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
+      "driveMD5": "adb6a0a378583d64d8c78090c2f74be4",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Exact selected image visually passed: short shoulder-length honey-gold hair only (post-haircut), same adult face/green dress/cream sleeve/blue sash, simple cloth bundle, walking through dry stone landscape, no tower, no injury or other characters."
     }
   ],
-  "next": "Continue remaining original imagery, exact staging readback, complete source and local WIF output identities. No branch manifests until entire assigned group ready."
+  "next": "Two final scenes generated next (search and reunion).",
+  "coverScene": "02-tower-songs"
 }
