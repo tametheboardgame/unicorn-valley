@@ -201,8 +201,8 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "48 source PNGs independently visually reviewed, including all final 13 Grimm and all 8 Tom Kitten; all 13 Grimm WIF output WebPs and first 4 Phoenix WIF WebPs actual decoded images independently reviewed and Git blob SHA/bytes matched. Six workers active, at least 44 exact staged sources based on worker reports; no complete grouped publication. B02 docs #462 main fc002a0e fully qualified at 15:01 (six shards, both production hosts, smoke). Local disposable checkout now exact main fc002a0e. Continue remaining final art verification, actual reader/placements and CI; no generated image binary connector use.",
-    "checkedAt": "2026-12-30T15:10:00Z",
+    "note": "87 actual modern source PNGs and 52 exact Git WebPs independently visually reviewed. Six final hidden titles fully WIF materialised: Potter 16, Grimm 13, Andersen 19; first 4 Phoenix exact reviewed. All 110 historical images independently reviewed previously. Root local base exact main fc002a0e and 43-title disposable catalogue (six additions, non-public), exact 231 public title file nodes with book manifests publication-only change. Independent both title + physical Grimm reader tests 96 pages/84 images, Adventure unchanged. Potter/Andersen actual route sweep underway. Remaining Pyle last source, Black Beauty all selected/staging, Phoenix generation and staging; no grouped publication or production claim. Generated image transfer strictly approved local source → Drive → WIF.",
+    "checkedAt": "2026-12-30T15:22:00Z",
     "status": "six_independent_title_groups_running",
     "imageGeneration": {
       "state": "active_after_quota_reset",
@@ -224,8 +224,8 @@
         "the-tale-of-two-bad-mice",
         "the-tale-of-tom-kitten"
       ],
-      "head": "e5b164b9a0202bd34a8057b2ea2a6b7ebf84daa8",
-      "state": "modern_art_production_and_qualification_in_progress",
+      "head": "10b3065eba818c4ac267e38bbd41cbe706a8cee4",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
       "modernScenes": 16,
       "historicImages": 54
     },
@@ -236,7 +236,7 @@
         "puss-in-boots",
         "the-sleeping-beauty"
       ],
-      "head": "ccb0aeb56936c3bbedfdd32417f366a19214723e",
+      "head": "d03370af6dd6e4aad219e62a14e2d35cb806fd2f",
       "state": "modern_art_production_and_qualification_in_progress",
       "modernScenes": 14,
       "historicImages": 2
@@ -248,8 +248,8 @@
         "rapunzel",
         "rumpelstiltskin"
       ],
-      "head": "c1243c9ad095bcdf08341c304c95b0191480f414",
-      "state": "all_13_exact_WebP_materialised_and_reader_qualification_finalising",
+      "head": "0bbe615275331cfcb4a1572651e6e40bffa2b041",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
       "modernScenes": 13,
       "historicImages": 7
     },
@@ -260,8 +260,8 @@
         "the-nightingale",
         "the-little-mermaid"
       ],
-      "head": "25eaa407e5b87fcfac03e8dc044d7d548f676cca",
-      "state": "modern_art_production_and_qualification_in_progress",
+      "head": "970332fed045c02ce61bdec647403678e287399f",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
       "modernScenes": 19,
       "historicImages": 7
     },
@@ -271,7 +271,7 @@
       "titleIds": [
         "black-beauty"
       ],
-      "head": "2ae83fe919bae46fe3da56ad5c284f41a3b818cf",
+      "head": "329e65f77bc0ebc95606527ccf24b7c69388c697",
       "state": "modern_art_production_and_qualification_in_progress",
       "modernScenes": 24,
       "historicImages": 19
@@ -282,7 +282,7 @@
       "titleIds": [
         "the-phoenix-and-the-carpet"
       ],
-      "head": "fd709ac8f4e942e580b9ff38cca4b0de053c4bd2",
+      "head": "d9af90c791ec06d0d1780f9399d21025fc8f79f6",
       "state": "modern_art_production_and_qualification_in_progress",
       "modernScenes": 24,
       "historicImages": 21
