@@ -1,10 +1,10 @@
 {
   "titleId": "rumpelstiltskin",
-  "status": "unpublished_draft_source_historic_qualified_modern_art_pending",
+  "status": "ready_for_grouped_integration_unpublished",
   "classicManifestValid": true,
-  "dualManifestPlanned": true,
+  "dualManifestPlanned": false,
   "bookJsonDraftOnly": true,
-  "normalCatalogueCheck": "PASS: isolated copy of existing 37-book catalogue plus two draft-only Classic books; node scripts/generateStoryCatalogue.mjs --check exits 0. No existing catalogue change.",
+  "normalCatalogueCheck": "39-title isolated probe passes; all old 37 catalogue objects exact unchanged. Real manifests are draft and remain excluded until root grouped publication.",
   "exactClassicNarrativeMatchesSourceDigest": true,
   "editionChecks": [
     {
@@ -21,5 +21,16 @@
     }
   ],
   "historicAssetsDecodedAndHashVerified": 3,
-  "openBlockers": "Imagegen HTTP 429 until 14:47:21 UTC; 0 selected modern images. Actual final reader route QA pending completed art sets; no publication."
+  "openBlockers": "None title-local; grouped current-main catalogue, protected CI and actual production verification root-owned.",
+  "dualManifestValid": true,
+  "modernAssetsExactWifVerified": 6,
+  "wifSuccessRun": 52777007812,
+  "actualReaderQualification": {
+    "entrances": ["title", "physical"],
+    "pages": 44,
+    "placements": 38,
+    "bookmarksTextSizeOrientationPassed": true,
+    "browserErrors": [],
+    "adventureUnchangedBothRoutes": true
+  }
 }

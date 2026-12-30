@@ -1,6 +1,6 @@
 {
   "titleId": "rumpelstiltskin",
-  "status": "all_selected_sources_staged_and_verified_wif_pending",
+  "status": "all_actual_WIF_outputs_exact_and_reviewed",
   "planned": 6,
   "ready": 6,
   "coverScene": "05-hidden-name",
@@ -34,7 +34,21 @@
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Exact image visually passed: daughter same black curly low bun, warm brown skin, red/cream outfit, amber necklace and copper ring still worn; king points from door, same wheel empty bobbin, no little man or gold spools. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
-      "independentVisualReview": "pass"
+      "independentVisualReview": "pass",
+      "materialisedOutput": {
+        "title": "rumpelstiltskin",
+        "scene": "01-a-boast",
+        "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+        "expectedGitBlob": "0fbb0e306dcf936701bed165f067cad90a534398",
+        "actualGitBlob": "0fbb0e306dcf936701bed165f067cad90a534398",
+        "expectedSize": 516798,
+        "actualSize": 516798,
+        "dimensions": [1536, 1024],
+        "sha256": "38f2b701ed7ec721ecc764f519e17a4ae103afdb3ce9798788c264fba842266b",
+        "exact": true,
+        "actualWifOutputVerified": true,
+        "sourceRun": 52777007812
+      }
     },
     {
       "title": "rumpelstiltskin",
@@ -65,7 +79,21 @@
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Exact image visually passed: same adult daughter identity, necklace removed and lying on table, little man copper beard and soft cap/green tunic/blue scarf, gold thread and bobbins with straw, night lighting. Centre crop loses both faces, choose dance image for cover. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
-      "independentVisualReview": "pass"
+      "independentVisualReview": "pass",
+      "materialisedOutput": {
+        "title": "rumpelstiltskin",
+        "scene": "02-first-night",
+        "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+        "expectedGitBlob": "9d1e57e3e37c05b93d3dad08f2ebdbd3db40c7a7",
+        "actualGitBlob": "9d1e57e3e37c05b93d3dad08f2ebdbd3db40c7a7",
+        "expectedSize": 540708,
+        "actualSize": 540708,
+        "dimensions": [1536, 1024],
+        "sha256": "5c481f1feb441295f9bc99b6838839fb92982c270c39e20d9040a03ee598140c",
+        "exact": true,
+        "actualWifOutputVerified": true,
+        "sourceRun": 52777007812
+      }
     },
     {
       "title": "rumpelstiltskin",
@@ -96,7 +124,21 @@
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Exact image visually passed: both prior people same identity/clothing; daughter open empty hands with no necklace or ring, larger heaps of straw, idle empty wheel; serious expression non-graphic. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
-      "independentVisualReview": "pass"
+      "independentVisualReview": "pass",
+      "materialisedOutput": {
+        "title": "rumpelstiltskin",
+        "scene": "03-third-night",
+        "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
+        "expectedGitBlob": "6aab3337ebdd0b0420d7a7df36138802d1b0f4c4",
+        "actualGitBlob": "6aab3337ebdd0b0420d7a7df36138802d1b0f4c4",
+        "expectedSize": 548410,
+        "actualSize": 548410,
+        "dimensions": [1536, 1024],
+        "sha256": "ed6c56b2beb4615bae65ea7b43113d85e228eb251374daa077cfa10c5577437d",
+        "exact": true,
+        "actualWifOutputVerified": true,
+        "sourceRun": 52777007812
+      }
     },
     {
       "title": "rumpelstiltskin",
@@ -127,7 +169,21 @@
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Exact image visually passed: same adult woman now queen in teal and gold circlet, exactly one cream swaddled baby safe in arms; same small man expression, keeps respectful distance; cradle and nursery. Wheel/gold spools in background as non-spinning continuity props. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
-      "independentVisualReview": "pass"
+      "independentVisualReview": "pass",
+      "materialisedOutput": {
+        "title": "rumpelstiltskin",
+        "scene": "04-the-promise",
+        "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+        "expectedGitBlob": "c743183f83cc934d897a6aafb6a44f81f16c9ec7",
+        "actualGitBlob": "c743183f83cc934d897a6aafb6a44f81f16c9ec7",
+        "expectedSize": 578716,
+        "actualSize": 578716,
+        "dimensions": [1536, 1024],
+        "sha256": "f319610b597b21ff82ec823693bcfd5c4aeb1f35718dffee5f25db9b938361d3",
+        "exact": true,
+        "actualWifOutputVerified": true,
+        "sourceRun": 52777007812
+      }
     },
     {
       "title": "rumpelstiltskin",
@@ -158,7 +214,21 @@
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Exact image visually passed: same copper-bearded small man in cap/scarf/tunic dancing on one foot beside cottage fire, clothed messenger peering from behind tree with pale horse, magical figure centered in cover crop, no writing, no queen/child. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
-      "independentVisualReview": "pass"
+      "independentVisualReview": "pass",
+      "materialisedOutput": {
+        "title": "rumpelstiltskin",
+        "scene": "05-hidden-name",
+        "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+        "expectedGitBlob": "2b551f86ca30728fc7b20a57d079381c82656378",
+        "actualGitBlob": "2b551f86ca30728fc7b20a57d079381c82656378",
+        "expectedSize": 548992,
+        "actualSize": 548992,
+        "dimensions": [1536, 1024],
+        "sha256": "579e39771393bf1d9ebccb2d01f7ef8ea431454c33e481dab827a732554dfc43",
+        "exact": true,
+        "actualWifOutputVerified": true,
+        "sourceRun": 52777007812
+      }
     },
     {
       "title": "rumpelstiltskin",
@@ -189,8 +259,22 @@
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Exact image visually passed: same queen, circlet, teal gown, one cream-swaddled baby safely held, same wood cradle/window/rug/props as nursery scene; same little man's copper beard cap and scarf, whole body walking crossly through door, no injury or other child. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
-      "independentVisualReview": "pass"
+      "independentVisualReview": "pass",
+      "materialisedOutput": {
+        "title": "rumpelstiltskin",
+        "scene": "06-last-guess",
+        "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+        "expectedGitBlob": "2cda738ce07e6252fb0e12eaca5e78ffb5b95e07",
+        "actualGitBlob": "2cda738ce07e6252fb0e12eaca5e78ffb5b95e07",
+        "expectedSize": 588438,
+        "actualSize": 588438,
+        "dimensions": [1536, 1024],
+        "sha256": "0743b07af73ca368d55851309d9467fba8e279f87d1ab5d5b476f5d2d64d7677",
+        "exact": true,
+        "actualWifOutputVerified": true,
+        "sourceRun": 52777007812
+      }
     }
   ],
-  "next": "WIF materialise the 13 exact verified source manifests on this isolated development branch; compare exact Git blob hashes, size and expected decoded dimensions; then finalise dual-edition unpublished book manifests and reader evidence."
+  "next": "All assets and title-specific visual/actual reader gates passed. Root may integrate disjoint title/manifest/doc files, preserve catalogue and full protected CI release gate. No independent publication."
 }

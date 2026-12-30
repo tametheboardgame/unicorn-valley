@@ -5,8 +5,8 @@
   "description": "Locked away in a tower by a witch, Rapunzel uses songs, patience and courage to find a way to freedom and family.",
   "catalogueBlurb": "A young woman in a lonely tower finds hope, courage and freedom.",
   "cover": {
-    "path": "illustrations/historic/crane-tower-plate.webp",
-    "alt": "The prince climbs Rapunzel’s hair to the high tower window."
+    "path": "illustrations/generated/rapunzel-02-tower-songs.webp",
+    "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window."
   },
   "coverSets": [
     {
@@ -22,6 +22,19 @@
         "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
         "notes": "Actual original 1882 printed scan compared image-by-image against the matching 1886 public-domain artwork reproduced by Project Gutenberg; no later publisher design. UK/US public domain."
       }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/rapunzel-02-tower-songs.webp",
+        "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Original ChatGPT image generation selected for Everhorn Story House. Each actual original image and sequence visually reviewed by title worker and independently by root. Exact source SHA, Drive metadata and all materialised Git WebPs verified byte-for-byte against independently decoded deterministic outputs. Historic art credited separately."
+      }
     }
   ],
   "series": null,
@@ -35,8 +48,306 @@
   "publication": {
     "status": "draft"
   },
-  "defaultEditionId": "full-classic",
+  "defaultEditionId": "story-house",
   "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Everhorn Story House retelling based on Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Retain rampion bargain, age twelve confinement then adult friendship and chosen love, gold hair/doorless tower, silk rope ladder, haircut, exile, sight loss and eventual reunion with twins. Modern avoids depiction of physical assault and a deliberate tower leap (accidental fall while escaping), no graphic injury, no coercive intimacy. Rapunzel’s courage and autonomy foregrounded. Complete Classic retains original events and historical language; adult readers can choose it independently."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Original ChatGPT image generation selected for Everhorn Story House. Each actual original image and sequence visually reviewed by title worker and independently by root. Exact source SHA, Drive metadata and all materialised Git WebPs verified byte-for-byte against independently decoded deterministic outputs. Historic art credited separately."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Retain rampion bargain, age twelve confinement then adult friendship and chosen love, gold hair/doorless tower, silk rope ladder, haircut, exile, sight loss and eventual reunion with twins. Modern avoids depiction of physical assault and a deliberate tower leap (accidental fall while escaping), no graphic injury, no coercive intimacy. Rapunzel’s courage and autonomy foregrounded. Complete Classic retains original events and historical language; adult readers can choose it independently."
+      },
+      "chapters": [
+        {
+          "id": "garden-bargain",
+          "title": "A Secret Garden",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "tower-songs",
+          "title": "The Tower in the Wood",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "a-new-friend",
+          "title": "A New Friend",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "silken-ladder",
+          "title": "The Silken Ladder",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "far-from-home",
+          "title": "Far from Home",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "the-long-search",
+          "title": "The Long Search",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "home-at-last",
+          "title": "Home at Last",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Original ChatGPT image generation selected for Everhorn Story House. Each actual original image and sequence visually reviewed by title worker and independently by root. Exact source SHA, Drive metadata and all materialised Git WebPs verified byte-for-byte against independently decoded deterministic outputs. Historic art credited separately."
+          },
+          "chapters": [
+            {
+              "chapterId": "garden-bargain",
+              "illustrations": [
+                {
+                  "id": "generated-01-garden-bargain",
+                  "blockId": "the-rampion",
+                  "path": "illustrations/generated/rapunzel-01-garden-bargain.webp",
+                  "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "tower-songs",
+              "illustrations": [
+                {
+                  "id": "generated-02-tower-songs",
+                  "blockId": "the-tower",
+                  "path": "illustrations/generated/rapunzel-02-tower-songs.webp",
+                  "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-new-friend",
+              "illustrations": [
+                {
+                  "id": "generated-03-a-new-friend",
+                  "blockId": "the-princes-visit",
+                  "path": "illustrations/generated/rapunzel-03-a-new-friend.webp",
+                  "alt": "The prince reaches the tower window as the adult Rapunzel greets him; his chestnut horse waits below.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "silken-ladder",
+              "illustrations": [
+                {
+                  "id": "generated-04-silken-ladder",
+                  "blockId": "a-plan-to-leave",
+                  "path": "illustrations/generated/rapunzel-04-silken-ladder.webp",
+                  "alt": "Rapunzel works on her silken escape ladder inside the tower by window light.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "far-from-home",
+              "illustrations": [
+                {
+                  "id": "generated-05-far-from-home",
+                  "blockId": "banished",
+                  "path": "illustrations/generated/rapunzel-05-far-from-home.webp",
+                  "alt": "Rapunzel, her hair now short, walks into a dry, lonely valley, leaving the forest behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-long-search",
+              "illustrations": [
+                {
+                  "id": "generated-06-long-search",
+                  "blockId": "wandering",
+                  "path": "illustrations/generated/rapunzel-06-long-search.webp",
+                  "alt": "The older prince pauses on a dry country path, listening towards the distant cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-at-last",
+              "illustrations": [
+                {
+                  "id": "generated-07-home-at-last",
+                  "blockId": "reunited",
+                  "path": "illustrations/generated/rapunzel-07-home-at-last.webp",
+                  "alt": "Rapunzel and the prince embrace outside her little home as their two children gather near.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Modern images with separately attributed 1882 Walter Crane illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Historic + Modern is an explicitly mixed alternate: source images replace only page-compatible Modern images, all others still Modern. Historical source credited per image."
+          },
+          "chapters": [
+            {
+              "chapterId": "garden-bargain",
+              "illustrations": [
+                {
+                  "id": "generated-01-garden-bargain",
+                  "blockId": "the-rampion",
+                  "path": "illustrations/generated/rapunzel-01-garden-bargain.webp",
+                  "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "tower-songs",
+              "illustrations": [
+                {
+                  "id": "generated-02-tower-songs",
+                  "blockId": "the-tower",
+                  "path": "illustrations/generated/rapunzel-02-tower-songs.webp",
+                  "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-new-friend",
+              "illustrations": [
+                {
+                  "id": "crane-tower-plate",
+                  "path": "illustrations/historic/crane-tower-plate.webp",
+                  "alt": "The prince climbs Rapunzel’s hair to the high tower window.",
+                  "placement": "full-width",
+                  "width": 628,
+                  "height": 1011,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "the-princes-visit"
+                }
+              ]
+            },
+            {
+              "chapterId": "silken-ladder",
+              "illustrations": [
+                {
+                  "id": "generated-04-silken-ladder",
+                  "blockId": "a-plan-to-leave",
+                  "path": "illustrations/generated/rapunzel-04-silken-ladder.webp",
+                  "alt": "Rapunzel works on her silken escape ladder inside the tower by window light.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "far-from-home",
+              "illustrations": [
+                {
+                  "id": "generated-05-far-from-home",
+                  "blockId": "banished",
+                  "path": "illustrations/generated/rapunzel-05-far-from-home.webp",
+                  "alt": "Rapunzel, her hair now short, walks into a dry, lonely valley, leaving the forest behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-long-search",
+              "illustrations": [
+                {
+                  "id": "generated-06-long-search",
+                  "blockId": "wandering",
+                  "path": "illustrations/generated/rapunzel-06-long-search.webp",
+                  "alt": "The older prince pauses on a dry country path, listening towards the distant cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-at-last",
+              "illustrations": [
+                {
+                  "id": "crane-twins-headpiece",
+                  "path": "illustrations/historic/crane-twins-headpiece.webp",
+                  "alt": "Rapunzel rests with her two children, framed by portraits of Gothel and the prince.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 223,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "reunited"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "full-classic",
       "label": "Full Classic Text",
@@ -158,6 +469,87 @@
                   "height": 258,
                   "caption": "Illustration by Walter Crane, originally published 1882.",
                   "blockId": "p030"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Original ChatGPT image generation selected for Everhorn Story House. Each actual original image and sequence visually reviewed by title worker and independently by root. Exact source SHA, Drive metadata and all materialised Git WebPs verified byte-for-byte against independently decoded deterministic outputs. Historic art credited separately."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-01-garden-bargain",
+                  "blockId": "p005",
+                  "path": "illustrations/generated/rapunzel-01-garden-bargain.webp",
+                  "alt": "In the dusk garden, the frightened father holds just a handful of rampion greens as Gothel stands before him; a garden wall behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-02-tower-songs",
+                  "blockId": "p012",
+                  "path": "illustrations/generated/rapunzel-02-tower-songs.webp",
+                  "alt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-03-a-new-friend",
+                  "blockId": "p017",
+                  "path": "illustrations/generated/rapunzel-03-a-new-friend.webp",
+                  "alt": "The prince reaches the tower window as the adult Rapunzel greets him; his chestnut horse waits below.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-silken-ladder",
+                  "blockId": "p020",
+                  "path": "illustrations/generated/rapunzel-04-silken-ladder.webp",
+                  "alt": "Rapunzel works on her silken escape ladder inside the tower by window light.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-07-home-at-last",
+                  "blockId": "p029",
+                  "path": "illustrations/generated/rapunzel-07-home-at-last.webp",
+                  "alt": "Rapunzel and the prince embrace outside her little home as their two children gather near.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
                 }
               ]
             }
