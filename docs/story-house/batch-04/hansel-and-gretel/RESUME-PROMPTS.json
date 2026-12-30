@@ -1,0 +1,167 @@
+{
+  "titleId": "hansel-and-gretel",
+  "status": "pending_imagegen_quota_reset",
+  "imagegenResetEpoch": 1798660149,
+  "imagegenResetUtc": "2026-12-30T19:49:09Z",
+  "plannedModernImages": 9,
+  "coverScene": "04-edible-house",
+  "referenceOrder": [
+    "04-edible-house",
+    "01-moonlit-stones",
+    "02-silver-trail",
+    "03-missing-crumbs",
+    "05-strangers-welcome",
+    "06-clever-trick",
+    "07-brave-escape",
+    "08-river",
+    "09-home-again"
+  ],
+  "visualBible": "**Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety.",
+  "scenes": [
+    {
+      "scene": "01-moonlit-stones",
+      "chapterId": "moonlit-stones",
+      "blockId": "moonlit-stones",
+      "title": "The Moonlit Stones",
+      "alt": "Hansel pocketing white flints in light of moon beside family cottage, gretel visible from safe doorway, no adults.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: Hansel pocketing white flints in light of moon beside family cottage, Gretel visible from safe doorway, no adults. Classic anchor p009.",
+      "sourceName": "sh2-b04-hansel-and-gretel-01-moonlit-stones-v01.png",
+      "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp",
+      "classicPlacement": {
+        "chapterId": "page-02",
+        "blockId": "p009"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "02-silver-trail",
+      "chapterId": "silver-trail",
+      "blockId": "silver-trail",
+      "title": "A Trail of Silver",
+      "alt": "Both siblings following scattered white flints through moonlit trees; recognisable matching clothes.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: both siblings following scattered white flints through moonlit trees; recognisable matching clothes. p025.",
+      "sourceName": "sh2-b04-hansel-and-gretel-02-silver-trail-v01.png",
+      "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-02-silver-trail.webp",
+      "classicPlacement": {
+        "chapterId": "page-04",
+        "blockId": "p025"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "03-missing-crumbs",
+      "chapterId": "missing-crumbs",
+      "blockId": "missing-crumbs",
+      "title": "The Missing Breadcrumbs",
+      "alt": "Bird eating crumbs on forest path, gretel sharing bread with hansel; no flints on ground.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: bird eating crumbs on forest path, Gretel sharing bread with Hansel; no flints on ground. p044.",
+      "sourceName": "sh2-b04-hansel-and-gretel-03-missing-crumbs-v01.png",
+      "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp",
+      "classicPlacement": {
+        "chapterId": "page-06",
+        "blockId": "p044"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "04-edible-house",
+      "chapterId": "edible-house",
+      "blockId": "edible-house",
+      "title": "The House You Could Eat",
+      "alt": "Both children facing bread cottage surrounded by trees and white songbird, clear sugary windows and cakes on roof, center-safe foreground.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: both children facing bread cottage surrounded by trees and white songbird, clear sugary windows and cakes on roof, center-safe foreground. p047.",
+      "sourceName": "sh2-b04-hansel-and-gretel-04-edible-house-v01.png",
+      "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-04-edible-house.webp",
+      "classicPlacement": {
+        "chapterId": "page-07",
+        "blockId": "p047"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": true
+    },
+    {
+      "scene": "05-strangers-welcome",
+      "chapterId": "strangers-welcome",
+      "blockId": "strangers-welcome",
+      "title": "The Stranger's Welcome",
+      "alt": "Witch welcoming both children at rustic kitchen table, pancakes/milk/apples/nuts, cozy surface, subtle unease.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: witch welcoming both children at rustic kitchen table, pancakes/milk/apples/nuts, cozy surface, subtle unease. p053.",
+      "sourceName": "sh2-b04-hansel-and-gretel-05-strangers-welcome-v01.png",
+      "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp",
+      "classicPlacement": {
+        "chapterId": "page-08",
+        "blockId": "p053"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "06-clever-trick",
+      "chapterId": "clever-trick",
+      "blockId": "clever-trick",
+      "title": "A Clever Trick",
+      "alt": "Safe small wooden stable door with grating; hansel behind, gretel nearby, witch inspecting tiny bone from safe distance.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: safe small wooden stable door with grating; Hansel behind, Gretel nearby, witch inspecting tiny bone from safe distance. No violence. p063.",
+      "sourceName": "sh2-b04-hansel-and-gretel-06-clever-trick-v01.png",
+      "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-06-clever-trick.webp",
+      "classicPlacement": {
+        "chapterId": "page-09",
+        "blockId": "p063"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "07-brave-escape",
+      "chapterId": "brave-escape",
+      "blockId": "brave-escape",
+      "title": "Gretel's Brave Escape",
+      "alt": "Gretel opens stable door, siblings reunited in morning, no oven, no fire or witch harming anyone; compatible classic p076 release.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: Gretel opens stable door, siblings reunited in morning, no oven, no fire or witch harming anyone; compatible Classic p076 release.",
+      "sourceName": "sh2-b04-hansel-and-gretel-07-brave-escape-v01.png",
+      "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-07-brave-escape.webp",
+      "classicPlacement": {
+        "chapterId": "page-11",
+        "blockId": "p076"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "08-river",
+      "chapterId": "river",
+      "blockId": "river",
+      "title": "Over the Water",
+      "alt": "White duck carrying gretel alone, hansel waiting on bank; clear intended action, sibling count exact, matching 1882 headpiece p084.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: white duck carrying Gretel alone, Hansel waiting on bank; clear intended action, sibling count exact, matching 1882 headpiece p084.",
+      "sourceName": "sh2-b04-hansel-and-gretel-08-river-v01.png",
+      "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-08-river.webp",
+      "classicPlacement": {
+        "chapterId": "page-11",
+        "blockId": "p084"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "09-home-again",
+      "chapterId": "home-again",
+      "blockId": "home-again",
+      "title": "Home Again",
+      "alt": "Father embraces two children, warm cottage doorway, chest of jewels nearby; no witch or stepmother.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Hansel (9, chestnut hair, cream shirt, ochre vest, forest-green trousers, rust satchel), Gretel (7, auburn braid, blue-teal dress, ivory apron), woodcutter father brown beard and plain worn brown coat; stepmother stern burgundy dress; witch elderly grey with dark plum hood, wooden crutch—not a grotesque appearance-based villain. Cottage near forest; bread-house roof cakes, bread walls, clear sugar windows, not a modern gingerbread brand. White singing bird distinct from big white duck. Hold character size/clothes, moon lighting and crumb chronology. In modern: safe magical escape, no enactable oven/harm detail; father explicitly apologises and commits to safety. Scene: father embraces two children, warm cottage doorway, chest of jewels nearby; no witch or stepmother. p085.",
+      "sourceName": "sh2-b04-hansel-and-gretel-09-home-again-v01.png",
+      "destination": "public/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-09-home-again.webp",
+      "classicPlacement": {
+        "chapterId": "page-12",
+        "blockId": "p085"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    }
+  ],
+  "notes": "All original scenes generated only after quota reset, visually inspect and independently verify actual originals; planned dimensions provisional. No dummy image. Full Classic Modern mapping only compatible scenes. Snow-white explicitly a child in historic text, so adult Modern scenes are not mapped to Classic."
+}

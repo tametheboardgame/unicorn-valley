@@ -1,0 +1,9 @@
+{
+  "titleId": "hansel-and-gretel",
+  "status": "blocked_imagegen_429_pending_reset",
+  "resetEpoch": 1798660149,
+  "planned": 9,
+  "ready": 0,
+  "assets": [],
+  "next": "Wait exact reset, generate and visually inspect scene artwork. Stage selected originals using Drive→WIF only; verify actual exact byte and reader QA. No publication."
+}

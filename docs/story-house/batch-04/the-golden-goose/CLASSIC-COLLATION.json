@@ -1,0 +1,119 @@
+{
+  "title": "The Golden Goose",
+  "sourceTitle": "The Golden Goose",
+  "sourceHtml": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+  "sourceHtmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+  "printedEditionScan": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+  "printedScanSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+  "printedScanPhysicalLeaves": [
+    303,
+    304,
+    305,
+    306,
+    307
+  ],
+  "printedPages": "265–269",
+  "narrativeBlocks": 35,
+  "transcriptionLexicalTokens": 1629,
+  "rawScanOCRLexicalTokens": 1632,
+  "rawLexicalAgreementRatio": 0.9954001839926403,
+  "visuallyCheckedDifferences": [
+    {
+      "type": "replace",
+      "transcriptionTokens": [
+        "if",
+        "they"
+      ],
+      "scanOCRTokens": [
+        "ifthey"
+      ],
+      "printedFormVerified": "If they printed separately p267"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": [
+        "whoever"
+      ],
+      "scanOCRTokens": [
+        "who",
+        "ever"
+      ],
+      "printedFormVerified": "who-ever line break p267"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": [
+        "simpleton"
+      ],
+      "scanOCRTokens": [
+        "simple",
+        "ton"
+      ],
+      "printedFormVerified": "Simple-ton page break pp267–268"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": [
+        "countenance"
+      ],
+      "scanOCRTokens": [
+        "counte",
+        "nance"
+      ],
+      "printedFormVerified": "counte-nance line break p268"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": [
+        "simpleton"
+      ],
+      "scanOCRTokens": [
+        "simple",
+        "ton"
+      ],
+      "printedFormVerified": "Simple-ton line break p268"
+    }
+  ],
+  "lexicalAgreementAfterScanOcrCorrections": 1.0,
+  "comparisonMethod": "Complete PG 1886 named print text versus 1882 named Macmillan print. Normalize lexical tokens only, inspect each OCR discrepancy against visible original print. Keep PG spelling and punctuation; not a claim of facsimile typography.",
+  "pageCount": 7,
+  "completeBlocks": 35,
+  "completeNarrativeSha256": "4fd1b8c87e7d74a5510656ec8202715bdf8dc0b361d66ef7fab3618075e1fce4",
+  "blockPageMap": {
+    "p001": "page-01",
+    "p002": "page-01",
+    "p003": "page-01",
+    "p004": "page-01",
+    "p005": "page-01",
+    "p006": "page-01",
+    "p007": "page-01",
+    "p008": "page-02",
+    "p009": "page-02",
+    "p010": "page-02",
+    "p011": "page-02",
+    "p012": "page-02",
+    "p013": "page-02",
+    "p014": "page-02",
+    "p015": "page-02",
+    "p016": "page-02",
+    "p017": "page-03",
+    "p018": "page-03",
+    "p019": "page-03",
+    "p020": "page-04",
+    "p021": "page-04",
+    "p022": "page-05",
+    "p023": "page-05",
+    "p024": "page-05",
+    "p025": "page-05",
+    "p026": "page-06",
+    "p027": "page-06",
+    "p028": "page-06",
+    "p029": "page-06",
+    "p030": "page-06",
+    "p031": "page-06",
+    "p032": "page-06",
+    "p033": "page-07",
+    "p034": "page-07",
+    "p035": "page-07"
+  }
+}

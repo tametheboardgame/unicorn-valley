@@ -1,0 +1,725 @@
+{
+  "schemaVersion": 2,
+  "id": "hansel-and-gretel",
+  "title": "Hansel and Gretel",
+  "description": "Two children lose their way in the forest and find a magical house, but their greatest treasures are courage and kindness.",
+  "catalogueBlurb": "Two children lose their way in the forest and find a magical house, but their greatest treasures are courage and kindness.",
+  "cover": {
+    "path": "illustrations/generated/hansel-and-gretel-04-edible-house.webp",
+    "alt": "Both children facing bread cottage surrounded by trees and white songbird, clear sugary windows and cakes on roof, center-safe foreground."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-duck-headpiece.webp",
+        "alt": "Grethel rides a large white duck while Hansel waits on the bank."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/hansel-and-gretel-04-edible-house.webp",
+        "alt": "Both children facing bread cottage surrounded by trees and white songbird, clear sugary windows and cakes on roof, center-safe foreground."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
+        "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "magic",
+    "courage",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Fantasy"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original age-seven Everhorn retelling based on Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
+          "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+      },
+      "chapters": [
+        {
+          "id": "moonlit-stones",
+          "title": "The Moonlit Stones",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "silver-trail",
+          "title": "A Trail of Silver",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "missing-crumbs",
+          "title": "The Missing Breadcrumbs",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "edible-house",
+          "title": "The House You Could Eat",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "strangers-welcome",
+          "title": "The Stranger's Welcome",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "clever-trick",
+          "title": "A Clever Trick",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "brave-escape",
+          "title": "Gretel's Brave Escape",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "river",
+          "title": "Over the Water",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "home-again",
+          "title": "Home Again",
+          "path": "chapters/09.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
+            "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+          },
+          "chapters": [
+            {
+              "chapterId": "moonlit-stones",
+              "illustrations": [
+                {
+                  "id": "generated-01-moonlit-stones",
+                  "blockId": "moonlit-stones",
+                  "path": "illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp",
+                  "alt": "Hansel pocketing white flints in light of moon beside family cottage, gretel visible from safe doorway, no adults.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "silver-trail",
+              "illustrations": [
+                {
+                  "id": "generated-02-silver-trail",
+                  "blockId": "silver-trail",
+                  "path": "illustrations/generated/hansel-and-gretel-02-silver-trail.webp",
+                  "alt": "Both siblings following scattered white flints through moonlit trees; recognisable matching clothes.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "missing-crumbs",
+              "illustrations": [
+                {
+                  "id": "generated-03-missing-crumbs",
+                  "blockId": "missing-crumbs",
+                  "path": "illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp",
+                  "alt": "Bird eating crumbs on forest path, gretel sharing bread with hansel; no flints on ground.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "edible-house",
+              "illustrations": [
+                {
+                  "id": "generated-04-edible-house",
+                  "blockId": "edible-house",
+                  "path": "illustrations/generated/hansel-and-gretel-04-edible-house.webp",
+                  "alt": "Both children facing bread cottage surrounded by trees and white songbird, clear sugary windows and cakes on roof, center-safe foreground.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "strangers-welcome",
+              "illustrations": [
+                {
+                  "id": "generated-05-strangers-welcome",
+                  "blockId": "strangers-welcome",
+                  "path": "illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp",
+                  "alt": "Witch welcoming both children at rustic kitchen table, pancakes/milk/apples/nuts, cozy surface, subtle unease.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "clever-trick",
+              "illustrations": [
+                {
+                  "id": "generated-06-clever-trick",
+                  "blockId": "clever-trick",
+                  "path": "illustrations/generated/hansel-and-gretel-06-clever-trick.webp",
+                  "alt": "Safe small wooden stable door with grating; hansel behind, gretel nearby, witch inspecting tiny bone from safe distance.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "brave-escape",
+              "illustrations": [
+                {
+                  "id": "generated-07-brave-escape",
+                  "blockId": "brave-escape",
+                  "path": "illustrations/generated/hansel-and-gretel-07-brave-escape.webp",
+                  "alt": "Gretel opens stable door, siblings reunited in morning, no oven, no fire or witch harming anyone; compatible classic p076 release.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "river",
+              "illustrations": [
+                {
+                  "id": "generated-08-river",
+                  "blockId": "river",
+                  "path": "illustrations/generated/hansel-and-gretel-08-river.webp",
+                  "alt": "White duck carrying gretel alone, hansel waiting on bank; clear intended action, sibling count exact, matching 1882 headpiece p084.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-again",
+              "illustrations": [
+                {
+                  "id": "generated-09-home-again",
+                  "blockId": "home-again",
+                  "path": "illustrations/generated/hansel-and-gretel-09-home-again.webp",
+                  "alt": "Father embraces two children, warm cottage doorway, chest of jewels nearby; no witch or stepmother.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Modern images with separately attributed 1882 Walter Crane illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Historic + Modern alternate uses actual compatible source artwork; historical credit displayed per image."
+          },
+          "chapters": [
+            {
+              "chapterId": "moonlit-stones",
+              "illustrations": [
+                {
+                  "id": "generated-01-moonlit-stones",
+                  "blockId": "moonlit-stones",
+                  "path": "illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp",
+                  "alt": "Hansel pocketing white flints in light of moon beside family cottage, gretel visible from safe doorway, no adults.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "silver-trail",
+              "illustrations": [
+                {
+                  "id": "generated-02-silver-trail",
+                  "blockId": "silver-trail",
+                  "path": "illustrations/generated/hansel-and-gretel-02-silver-trail.webp",
+                  "alt": "Both siblings following scattered white flints through moonlit trees; recognisable matching clothes.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "missing-crumbs",
+              "illustrations": [
+                {
+                  "id": "generated-03-missing-crumbs",
+                  "blockId": "missing-crumbs",
+                  "path": "illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp",
+                  "alt": "Bird eating crumbs on forest path, gretel sharing bread with hansel; no flints on ground.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "edible-house",
+              "illustrations": [
+                {
+                  "id": "generated-04-edible-house",
+                  "blockId": "edible-house",
+                  "path": "illustrations/generated/hansel-and-gretel-04-edible-house.webp",
+                  "alt": "Both children facing bread cottage surrounded by trees and white songbird, clear sugary windows and cakes on roof, center-safe foreground.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "strangers-welcome",
+              "illustrations": [
+                {
+                  "id": "generated-05-strangers-welcome",
+                  "blockId": "strangers-welcome",
+                  "path": "illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp",
+                  "alt": "Witch welcoming both children at rustic kitchen table, pancakes/milk/apples/nuts, cozy surface, subtle unease.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "clever-trick",
+              "illustrations": [
+                {
+                  "id": "generated-06-clever-trick",
+                  "blockId": "clever-trick",
+                  "path": "illustrations/generated/hansel-and-gretel-06-clever-trick.webp",
+                  "alt": "Safe small wooden stable door with grating; hansel behind, gretel nearby, witch inspecting tiny bone from safe distance.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "brave-escape",
+              "illustrations": [
+                {
+                  "id": "generated-07-brave-escape",
+                  "blockId": "brave-escape",
+                  "path": "illustrations/generated/hansel-and-gretel-07-brave-escape.webp",
+                  "alt": "Gretel opens stable door, siblings reunited in morning, no oven, no fire or witch harming anyone; compatible classic p076 release.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "river",
+              "illustrations": [
+                {
+                  "id": "crane-duck-headpiece",
+                  "path": "illustrations/historic/crane-duck-headpiece.webp",
+                  "alt": "Grethel rides a large white duck while Hansel waits on the bank.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 217,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "river"
+                }
+              ]
+            },
+            {
+              "chapterId": "home-again",
+              "illustrations": [
+                {
+                  "id": "generated-09-home-again",
+                  "blockId": "home-again",
+                  "path": "illustrations/generated/hansel-and-gretel-09-home-again.webp",
+                  "alt": "Father embraces two children, warm cottage doorway, chest of jewels nearby; no witch or stepmother.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Jacob and Wilhelm Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan, complete Hansel and Grethel text",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "All attributed source prose and verse retained, visually compared to original print; punctuation from named PG transcription. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Historical language and original events remain unchanged, including coercion, threatening events and historical punishments. The Modern edition is age-appropriate default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Hansel and Gretel",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "Hansel and Gretel (continued)",
+          "path": "editions/full-classic/pages/page-12.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "crane-duck-headpiece",
+                  "path": "illustrations/historic/crane-duck-headpiece.webp",
+                  "alt": "Grethel rides a large white duck while Hansel waits on the bank.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 217,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p084"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-cottage-initial",
+                  "path": "illustrations/historic/crane-cottage-initial.webp",
+                  "alt": "Decorative initial N with a little cottage.",
+                  "placement": "full-width",
+                  "width": 120,
+                  "height": 118,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p001"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-12",
+              "illustrations": [
+                {
+                  "id": "crane-mouse-verse",
+                  "path": "illustrations/historic/crane-mouse-verse.webp",
+                  "alt": "Handwritten closing verse with a drawing of a man chasing a mouse. The verse is separately transcribed for accessibility.",
+                  "placement": "full-width",
+                  "width": 800,
+                  "height": 490,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p086"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
+            "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-01-moonlit-stones",
+                  "blockId": "p009",
+                  "path": "illustrations/generated/hansel-and-gretel-01-moonlit-stones.webp",
+                  "alt": "Hansel pocketing white flints in light of moon beside family cottage, gretel visible from safe doorway, no adults.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-02-silver-trail",
+                  "blockId": "p025",
+                  "path": "illustrations/generated/hansel-and-gretel-02-silver-trail.webp",
+                  "alt": "Both siblings following scattered white flints through moonlit trees; recognisable matching clothes.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-03-missing-crumbs",
+                  "blockId": "p044",
+                  "path": "illustrations/generated/hansel-and-gretel-03-missing-crumbs.webp",
+                  "alt": "Bird eating crumbs on forest path, gretel sharing bread with hansel; no flints on ground.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-04-edible-house",
+                  "blockId": "p047",
+                  "path": "illustrations/generated/hansel-and-gretel-04-edible-house.webp",
+                  "alt": "Both children facing bread cottage surrounded by trees and white songbird, clear sugary windows and cakes on roof, center-safe foreground.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-05-strangers-welcome",
+                  "blockId": "p053",
+                  "path": "illustrations/generated/hansel-and-gretel-05-strangers-welcome.webp",
+                  "alt": "Witch welcoming both children at rustic kitchen table, pancakes/milk/apples/nuts, cozy surface, subtle unease.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-06-clever-trick",
+                  "blockId": "p063",
+                  "path": "illustrations/generated/hansel-and-gretel-06-clever-trick.webp",
+                  "alt": "Safe small wooden stable door with grating; hansel behind, gretel nearby, witch inspecting tiny bone from safe distance.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "generated-07-brave-escape",
+                  "blockId": "p076",
+                  "path": "illustrations/generated/hansel-and-gretel-07-brave-escape.webp",
+                  "alt": "Gretel opens stable door, siblings reunited in morning, no oven, no fire or witch harming anyone; compatible classic p076 release.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-river",
+                  "blockId": "p084",
+                  "path": "illustrations/generated/hansel-and-gretel-08-river.webp",
+                  "alt": "White duck carrying gretel alone, hansel waiting on bank; clear intended action, sibling count exact, matching 1882 headpiece p084.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-12",
+              "illustrations": [
+                {
+                  "id": "generated-09-home-again",
+                  "blockId": "p085",
+                  "path": "illustrations/generated/hansel-and-gretel-09-home-again.webp",
+                  "alt": "Father embraces two children, warm cottage doorway, chest of jewels nearby; no witch or stepmother.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

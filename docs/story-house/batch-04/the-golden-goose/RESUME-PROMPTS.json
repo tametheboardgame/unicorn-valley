@@ -1,0 +1,172 @@
+{
+  "titleId": "the-golden-goose",
+  "status": "pending_imagegen_quota_reset",
+  "imagegenResetEpoch": 1798660149,
+  "imagegenResetUtc": "2026-12-30T19:49:09Z",
+  "plannedModernImages": 10,
+  "coverScene": "03-discovery",
+  "referenceOrder": [
+    "03-discovery",
+    "01-grey-man",
+    "02-shared-lunch",
+    "04-sticky-sisters",
+    "05-procession",
+    "06-princess-laughs",
+    "07-magical-thirst",
+    "08-bread-mountain",
+    "09-ship",
+    "10-kindness"
+  ],
+  "visualBible": "**Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance.",
+  "scenes": [
+    {
+      "scene": "01-grey-man",
+      "chapterId": "grey-man",
+      "blockId": "grey-man",
+      "title": "The Little Grey Man",
+      "alt": "Little grey man asking eldest for food, older son turning away with small basket; forest, no axe in motion.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: little grey man asking eldest for food, older son turning away with small basket; forest, no axe in motion. p001–08.",
+      "sourceName": "sh2-b04-the-golden-goose-01-grey-man-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-01-grey-man.webp",
+      "classicPlacement": {
+        "chapterId": "page-02",
+        "blockId": "p008"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "02-shared-lunch",
+      "chapterId": "shared-lunch",
+      "blockId": "shared-lunch",
+      "title": "A Shared Lunch",
+      "alt": "Young man and old grey man sharing cake and juice on woodland log, warm sunlight, no extra characters.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: young man and old grey man sharing cake and juice on woodland log, warm sunlight, no extra characters. p009–15.",
+      "sourceName": "sh2-b04-the-golden-goose-02-shared-lunch-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-02-shared-lunch.webp",
+      "classicPlacement": {
+        "chapterId": "page-02",
+        "blockId": "p015"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "03-discovery",
+      "chapterId": "discovery",
+      "blockId": "discovery",
+      "title": "A Golden Discovery",
+      "alt": "Hero gently lifting golden goose from ancient tree roots, no tools in motion, face and goose center-safe.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: hero gently lifting golden goose from ancient tree roots, no tools in motion, face and goose center-safe. p017.",
+      "sourceName": "sh2-b04-the-golden-goose-03-discovery-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-03-discovery.webp",
+      "classicPlacement": {
+        "chapterId": "page-03",
+        "blockId": "p017"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": true
+    },
+    {
+      "scene": "04-sticky-sisters",
+      "chapterId": "sticky-sisters",
+      "blockId": "sticky-sisters",
+      "title": "Three Sticky Sisters",
+      "alt": "Exactly three adult sisters gently stuck by hands, eldest touches goose, two linked behind, hero sleeps elsewhere/offscreen.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: exactly three adult sisters gently stuck by hands, eldest touches goose, two linked behind, hero sleeps elsewhere/offscreen. p017–19.",
+      "sourceName": "sh2-b04-the-golden-goose-04-sticky-sisters-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-04-sticky-sisters.webp",
+      "classicPlacement": {
+        "chapterId": "page-03",
+        "blockId": "p019"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "05-procession",
+      "chapterId": "procession",
+      "blockId": "procession",
+      "title": "A Very Peculiar Parade",
+      "alt": "Wide landscape exact ordered eight adults total: hero holding goose → three distinct sisters → parson → sexton → two farmers, connected single-file hands or clothing; no extra people, no doubled heads.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: wide landscape exact ordered eight adults total: hero holding goose → three distinct sisters → parson → sexton → two farmers, connected single-file hands or clothing; no extra people, no doubled heads. Historic art partial chain original only five as described earlier in paragraph. p021.",
+      "sourceName": "sh2-b04-the-golden-goose-05-procession-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-05-procession.webp",
+      "classicPlacement": {
+        "chapterId": "page-04",
+        "blockId": "p021"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "06-princess-laughs",
+      "chapterId": "princess-laughs",
+      "blockId": "princess-laughs",
+      "title": "The Princess Laughs",
+      "alt": "Adult princess laughter at palace balcony, hero/goose visible, chain now released people dispersed or off-camera, no implied exact number.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: adult princess laughter at palace balcony, hero/goose visible, chain now released people dispersed or off-camera, no implied exact number. p022.",
+      "sourceName": "sh2-b04-the-golden-goose-06-princess-laughs-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-06-princess-laughs.webp",
+      "classicPlacement": null,
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "07-magical-thirst",
+      "chapterId": "magical-thirst",
+      "blockId": "magical-thirst",
+      "title": "The Magical Thirst",
+      "alt": "Fantastical magical swirling ruby cordial vanishing from wooden barrels at respectful distance, glowing magical helper and hero; no drinking excess depicted.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: fantastical magical swirling ruby cordial vanishing from wooden barrels at respectful distance, glowing magical helper and hero; no drinking excess depicted. p026.",
+      "sourceName": "sh2-b04-the-golden-goose-07-magical-thirst-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-07-magical-thirst.webp",
+      "classicPlacement": null,
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "08-bread-mountain",
+      "chapterId": "bread-mountain",
+      "blockId": "bread-mountain",
+      "title": "A Mountain of Bread",
+      "alt": "Huge mountain of bread in courtyard disappearing in safe, clearly magical glow; helper and hero watch, no gluttony or eating imitation.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: huge mountain of bread in courtyard disappearing in safe, clearly magical glow; helper and hero watch, no gluttony or eating imitation. p030.",
+      "sourceName": "sh2-b04-the-golden-goose-08-bread-mountain-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-08-bread-mountain.webp",
+      "classicPlacement": null,
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "09-ship",
+      "chapterId": "ship",
+      "blockId": "ship",
+      "title": "The Ship That Sailed Anywhere",
+      "alt": "Magical wooden sailing ship on wheels transitioning from shallow river to meadow, hero, old grey man and golden goose safely aboard, not a weapon.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: magical wooden sailing ship on wheels transitioning from shallow river to meadow, hero, old grey man and golden goose safely aboard, not a weapon. Historic alternate actual ship p035.",
+      "sourceName": "sh2-b04-the-golden-goose-09-ship-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-09-ship.webp",
+      "classicPlacement": {
+        "chapterId": "page-07",
+        "blockId": "p035"
+      },
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    },
+    {
+      "scene": "10-kindness",
+      "chapterId": "kindness",
+      "blockId": "kindness",
+      "title": "Kindness Is the Treasure",
+      "alt": "Same adult hero and princess strolling palace garden with golden goose, warm gentle ending; later freely chosen marriage.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: same adult hero and princess strolling palace garden with golden goose, warm gentle ending; later freely chosen marriage. p035.\nHistoric headpiece p021 / scene05 (explicit first five before two farmers), initial p001 Classic only, decorative magic ship p035/scene09, historic cover candidate ship.",
+      "sourceName": "sh2-b04-the-golden-goose-10-kindness-v01.png",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-10-kindness.webp",
+      "classicPlacement": null,
+      "stage": "pending_imagegen_quota_reset",
+      "coverCandidate": false
+    }
+  ],
+  "notes": "All original scenes generated only after quota reset, visually inspect and independently verify actual originals; planned dimensions provisional. No dummy image. Full Classic Modern mapping only compatible scenes. Snow-white explicitly a child in historic text, so adult Modern scenes are not mapped to Classic."
+}
