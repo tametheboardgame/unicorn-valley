@@ -3,10 +3,10 @@
   "id": "snow-white",
   "title": "Snow White",
   "description": "A kind young woman finds seven friends in the forest and learns that goodness matters more than appearances.",
-  "catalogueBlurb": "A kind young woman finds seven friends in the forest and learns that goodness matters more than appearances.",
+  "catalogueBlurb": "A brave young woman finds seven friends and outwits a jealous queen.",
   "cover": {
     "path": "illustrations/generated/snow-white-04-seven-friends.webp",
-    "alt": "Seven distinct adult miners and snow white sharing welcoming meal, exactly eight people total, center-safe snow white face, no duplicates or film designs."
+    "alt": "Snow White shares supper with seven cheerful miners in their cosy cottage."
   },
   "coverSets": [
     {
@@ -28,12 +28,12 @@
       "label": "Modern Covers",
       "cover": {
         "path": "illustrations/generated/snow-white-04-seven-friends.webp",
-        "alt": "Seven distinct adult miners and snow white sharing welcoming meal, exactly eight people total, center-safe snow white face, no duplicates or film designs."
+        "alt": "Snow White shares supper with seven cheerful miners in their cosy cottage."
       },
       "rights": {
         "status": "original",
-        "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-        "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+        "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+        "notes": "Original selected illustrations visually reviewed for story and character continuity. Exact source PNG and Drive metadata verified; WIF WebPs independently decoded and exact Git blob/size matched. Historic art separately attributed. Grouped reader qualification before publication."
       }
     }
   ],
@@ -78,8 +78,8 @@
         },
         "illustrations": {
           "status": "original",
-          "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-          "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+          "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+          "notes": "Original selected illustrations visually reviewed for story and character continuity. Exact source PNG and Drive metadata verified; WIF WebPs independently decoded and exact Git blob/size matched. Historic art separately attributed. Grouped reader qualification before publication."
         },
         "edition": {
           "status": "original",
@@ -147,8 +147,8 @@
           "label": "Modern",
           "rights": {
             "status": "original",
-            "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-            "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Original selected illustrations visually reviewed for story and character continuity. Exact source PNG and Drive metadata verified; WIF WebPs independently decoded and exact Git blob/size matched. Historic art separately attributed. Grouped reader qualification before publication."
           },
           "chapters": [
             {
@@ -158,7 +158,7 @@
                   "id": "generated-01-mirror",
                   "blockId": "mirror",
                   "path": "illustrations/generated/snow-white-01-mirror.webp",
-                  "alt": "Vain queen stands before tall carved mirror in castle; mirror may reflect same woman, not physically duplicated; historic alternate p004.",
+                  "alt": "The queen in a garnet gown admires her reflection in a carved oval mirror.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -173,7 +173,7 @@
                   "id": "generated-02-huntsman",
                   "blockId": "huntsman",
                   "path": "illustrations/generated/snow-white-02-huntsman.webp",
-                  "alt": "Kindly huntsman in olive cloak directs snow towards safe wooded trail, no weapon or injury.",
+                  "alt": "The kindly huntsman points Snow White towards a safe path through the woods.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -188,7 +188,7 @@
                   "id": "generated-03-house-for-seven",
                   "blockId": "house-for-seven",
                   "path": "illustrations/generated/snow-white-03-house-for-seven.webp",
-                  "alt": "Cottage table with exactly seven place settings, snow white sees them; beds not necessary to count here; safe cover candidate but scene04 preferred.",
+                  "alt": "Snow White discovers seven wooden plates and seven cups in the little forest cottage.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -203,7 +203,7 @@
                   "id": "generated-04-seven-friends",
                   "blockId": "seven-friends",
                   "path": "illustrations/generated/snow-white-04-seven-friends.webp",
-                  "alt": "Seven distinct adult miners and snow white sharing welcoming meal, exactly eight people total, center-safe snow white face, no duplicates or film designs.",
+                  "alt": "Snow White shares supper with seven cheerful miners in their cosy cottage.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -218,7 +218,7 @@
                   "id": "generated-05-ribbon",
                   "blockId": "ribbon",
                   "path": "illustrations/generated/snow-white-05-ribbon.webp",
-                  "alt": "Snow white now awake, sitting safely while two miners examine loose colourful ribbon on table, no constriction or injury.",
+                  "alt": "Snow White sits safely at the table as two miners inspect the colourful ribbon.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -233,7 +233,7 @@
                   "id": "generated-06-comb",
                   "blockId": "comb",
                   "path": "illustrations/generated/snow-white-06-comb.webp",
-                  "alt": "Snow white awake, same hair and clothes, one miner holding removed decorated comb and another relieved.",
+                  "alt": "Two miners smile with relief as one holds the decorated comb and Snow White sits awake.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -248,7 +248,7 @@
                   "id": "generated-07-apple",
                   "blockId": "apple",
                   "path": "illustrations/generated/snow-white-07-apple.webp",
-                  "alt": "Older disguised queen at cottage window offers red-and-white apple; snow white hesitates; no poison preparation, no mouth contact.",
+                  "alt": "From the garden, the disguised queen offers a red-and-white apple through the open cottage window to Snow White inside.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -263,7 +263,7 @@
                   "id": "generated-08-glass-rest",
                   "blockId": "glass-rest",
                   "path": "illustrations/generated/snow-white-08-glass-rest.webp",
-                  "alt": "Peaceful snow white asleep on ornate clear glass bier, two adult miners keep vigil, one bird nearby optional; no burial or injury depiction, other five off scene.",
+                  "alt": "Two miners keep watch over sleeping Snow White beneath a curved clear glass dome in a peaceful forest meadow.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -278,7 +278,7 @@
                   "id": "generated-09-spell-breaks",
                   "blockId": "spell-breaks",
                   "path": "illustrations/generated/snow-white-09-spell-breaks.webp",
-                  "alt": "Open lid, sitting awake snow white, prince offers help at respectful distance, two helpers and bush, no kiss.",
+                  "alt": "Snow White wakes and sits up in the glass resting place with its rounded lid lifted; a prince offers his hand and two miners watch.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -293,7 +293,7 @@
                   "id": "generated-10-happy-ever-after",
                   "blockId": "happy-ever-after",
                   "path": "illustrations/generated/snow-white-10-happy-ever-after.webp",
-                  "alt": "Adult snow and prince hand-in-hand outdoors in celebratory palace garden, modest floral crown optional, friends background without implying full count.",
+                  "alt": "Snow White and the prince stroll hand in hand through a sunny palace garden.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -335,7 +335,7 @@
                   "id": "generated-02-huntsman",
                   "blockId": "huntsman",
                   "path": "illustrations/generated/snow-white-02-huntsman.webp",
-                  "alt": "Kindly huntsman in olive cloak directs snow towards safe wooded trail, no weapon or injury.",
+                  "alt": "The kindly huntsman points Snow White towards a safe path through the woods.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -350,7 +350,7 @@
                   "id": "generated-03-house-for-seven",
                   "blockId": "house-for-seven",
                   "path": "illustrations/generated/snow-white-03-house-for-seven.webp",
-                  "alt": "Cottage table with exactly seven place settings, snow white sees them; beds not necessary to count here; safe cover candidate but scene04 preferred.",
+                  "alt": "Snow White discovers seven wooden plates and seven cups in the little forest cottage.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -365,7 +365,7 @@
                   "id": "generated-04-seven-friends",
                   "blockId": "seven-friends",
                   "path": "illustrations/generated/snow-white-04-seven-friends.webp",
-                  "alt": "Seven distinct adult miners and snow white sharing welcoming meal, exactly eight people total, center-safe snow white face, no duplicates or film designs.",
+                  "alt": "Snow White shares supper with seven cheerful miners in their cosy cottage.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -380,7 +380,7 @@
                   "id": "generated-05-ribbon",
                   "blockId": "ribbon",
                   "path": "illustrations/generated/snow-white-05-ribbon.webp",
-                  "alt": "Snow white now awake, sitting safely while two miners examine loose colourful ribbon on table, no constriction or injury.",
+                  "alt": "Snow White sits safely at the table as two miners inspect the colourful ribbon.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -395,7 +395,7 @@
                   "id": "generated-06-comb",
                   "blockId": "comb",
                   "path": "illustrations/generated/snow-white-06-comb.webp",
-                  "alt": "Snow white awake, same hair and clothes, one miner holding removed decorated comb and another relieved.",
+                  "alt": "Two miners smile with relief as one holds the decorated comb and Snow White sits awake.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -425,7 +425,7 @@
                   "id": "generated-08-glass-rest",
                   "blockId": "glass-rest",
                   "path": "illustrations/generated/snow-white-08-glass-rest.webp",
-                  "alt": "Peaceful snow white asleep on ornate clear glass bier, two adult miners keep vigil, one bird nearby optional; no burial or injury depiction, other five off scene.",
+                  "alt": "Two miners keep watch over sleeping Snow White beneath a curved clear glass dome in a peaceful forest meadow.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -440,7 +440,7 @@
                   "id": "generated-09-spell-breaks",
                   "blockId": "spell-breaks",
                   "path": "illustrations/generated/snow-white-09-spell-breaks.webp",
-                  "alt": "Open lid, sitting awake snow white, prince offers help at respectful distance, two helpers and bush, no kiss.",
+                  "alt": "Snow White wakes and sits up in the glass resting place with its rounded lid lifted; a prince offers his hand and two miners watch.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -455,7 +455,7 @@
                   "id": "generated-10-happy-ever-after",
                   "blockId": "happy-ever-after",
                   "path": "illustrations/generated/snow-white-10-happy-ever-after.webp",
-                  "alt": "Adult snow and prince hand-in-hand outdoors in celebratory palace garden, modest floral crown optional, friends background without implying full count.",
+                  "alt": "Snow White and the prince stroll hand in hand through a sunny palace garden.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -628,8 +628,8 @@
           "label": "Modern",
           "rights": {
             "status": "original",
-            "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-            "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Original selected illustrations visually reviewed for story and character continuity. Exact source PNG and Drive metadata verified; WIF WebPs independently decoded and exact Git blob/size matched. Historic art separately attributed. Grouped reader qualification before publication."
           },
           "chapters": [
             {
@@ -639,7 +639,7 @@
                   "id": "generated-01-mirror",
                   "blockId": "p004",
                   "path": "illustrations/generated/snow-white-01-mirror.webp",
-                  "alt": "Vain queen stands before tall carved mirror in castle; mirror may reflect same woman, not physically duplicated; historic alternate p004.",
+                  "alt": "The queen in a garnet gown admires her reflection in a carved oval mirror.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,

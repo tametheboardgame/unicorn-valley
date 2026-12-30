@@ -1,0 +1,497 @@
+{
+  "titleId": "snow-white",
+  "status": "narrow_title_manifest_and_asset_anchors_passed",
+  "chapterCount": 22,
+  "chapters": [
+    {
+      "edition": "story-house",
+      "chapter": "mirror",
+      "path": "chapters/01.md",
+      "blockCount": 1,
+      "gitBlobSha": "5d384dc39c3ef362189c6f3b70e41e7de29e7603"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "huntsman",
+      "path": "chapters/02.md",
+      "blockCount": 1,
+      "gitBlobSha": "5b074cc8799742445ff46b02e18794b5ce4a161a"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "house-for-seven",
+      "path": "chapters/03.md",
+      "blockCount": 1,
+      "gitBlobSha": "a4c885340711727038200cfc64961c1db62d983e"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "seven-friends",
+      "path": "chapters/04.md",
+      "blockCount": 1,
+      "gitBlobSha": "4663655f8b6add5cc3b2822a7909a29a483711c2"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "ribbon",
+      "path": "chapters/05.md",
+      "blockCount": 1,
+      "gitBlobSha": "a6f96e20a5343c2730ec3aa30c5b07f9449a0249"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "comb",
+      "path": "chapters/06.md",
+      "blockCount": 1,
+      "gitBlobSha": "e966a9f009d5345c65d64e5e79aad5df6f7472b5"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "apple",
+      "path": "chapters/07.md",
+      "blockCount": 1,
+      "gitBlobSha": "54c0fe0416ab147b329a40d1e98cb62fc73d8d70"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "glass-rest",
+      "path": "chapters/08.md",
+      "blockCount": 1,
+      "gitBlobSha": "ac0e4d58354777415313f4b8f97d8919c632ee90"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "spell-breaks",
+      "path": "chapters/09.md",
+      "blockCount": 1,
+      "gitBlobSha": "8c96ee99836fe83cc0826feff8176974ea1348c4"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "happy-ever-after",
+      "path": "chapters/10.md",
+      "blockCount": 1,
+      "gitBlobSha": "e699c3049ffdf9681a25f2134a1b9a70842075a0"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-01",
+      "path": "editions/full-classic/pages/page-01.md",
+      "blockCount": 11,
+      "gitBlobSha": "bce3142aa6d0e8c67589d332baf2efad988f2dae"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-02",
+      "path": "editions/full-classic/pages/page-02.md",
+      "blockCount": 6,
+      "gitBlobSha": "ed5831f434376d50c75a8ace74a9c7a21cd5e3d0"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-03",
+      "path": "editions/full-classic/pages/page-03.md",
+      "blockCount": 1,
+      "gitBlobSha": "003776719d1aacea5b66e11a198d438d1a061bc2"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-04",
+      "path": "editions/full-classic/pages/page-04.md",
+      "blockCount": 20,
+      "gitBlobSha": "2829dc0c9c66b5c94381e62b533fde193e038b08"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-05",
+      "path": "editions/full-classic/pages/page-05.md",
+      "blockCount": 8,
+      "gitBlobSha": "68a9448cd362641f00fbce7a6553e40c95882f6c"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-06",
+      "path": "editions/full-classic/pages/page-06.md",
+      "blockCount": 9,
+      "gitBlobSha": "60401578f94b799be1d03e05f181d506670cb0f0"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-07",
+      "path": "editions/full-classic/pages/page-07.md",
+      "blockCount": 11,
+      "gitBlobSha": "83ca8d13f9b170baeb1e2e29739fa1b4134b31f7"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-08",
+      "path": "editions/full-classic/pages/page-08.md",
+      "blockCount": 9,
+      "gitBlobSha": "1255e02cf54465e16bb0d5c64eb02e5c43371ca7"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-09",
+      "path": "editions/full-classic/pages/page-09.md",
+      "blockCount": 6,
+      "gitBlobSha": "88d06cd853a977fd6aa67ffa570a4df3204a418d"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-10",
+      "path": "editions/full-classic/pages/page-10.md",
+      "blockCount": 8,
+      "gitBlobSha": "6f99afe3aeeaf61fea9b03fc607d4e3b76804d73"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-11",
+      "path": "editions/full-classic/pages/page-11.md",
+      "blockCount": 6,
+      "gitBlobSha": "c6e29b09fdb4139568001610743cd66e3c8555ea"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-12",
+      "path": "editions/full-classic/pages/page-12.md",
+      "blockCount": 7,
+      "gitBlobSha": "d400a3a544b2e67361b5229b339d21380b6ff651"
+    }
+  ],
+  "illustrationPlacementCount": 25,
+  "placements": [
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "mirror",
+      "block": "mirror",
+      "asset": "illustrations/generated/snow-white-01-mirror.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "huntsman",
+      "block": "huntsman",
+      "asset": "illustrations/generated/snow-white-02-huntsman.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "house-for-seven",
+      "block": "house-for-seven",
+      "asset": "illustrations/generated/snow-white-03-house-for-seven.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "seven-friends",
+      "block": "seven-friends",
+      "asset": "illustrations/generated/snow-white-04-seven-friends.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "ribbon",
+      "block": "ribbon",
+      "asset": "illustrations/generated/snow-white-05-ribbon.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "comb",
+      "block": "comb",
+      "asset": "illustrations/generated/snow-white-06-comb.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "apple",
+      "block": "apple",
+      "asset": "illustrations/generated/snow-white-07-apple.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "glass-rest",
+      "block": "glass-rest",
+      "asset": "illustrations/generated/snow-white-08-glass-rest.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "spell-breaks",
+      "block": "spell-breaks",
+      "asset": "illustrations/generated/snow-white-09-spell-breaks.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "happy-ever-after",
+      "block": "happy-ever-after",
+      "asset": "illustrations/generated/snow-white-10-happy-ever-after.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "mirror",
+      "block": "mirror",
+      "asset": "illustrations/historic/crane-mirror-tailpiece.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "huntsman",
+      "block": "huntsman",
+      "asset": "illustrations/generated/snow-white-02-huntsman.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "house-for-seven",
+      "block": "house-for-seven",
+      "asset": "illustrations/generated/snow-white-03-house-for-seven.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "seven-friends",
+      "block": "seven-friends",
+      "asset": "illustrations/generated/snow-white-04-seven-friends.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "ribbon",
+      "block": "ribbon",
+      "asset": "illustrations/generated/snow-white-05-ribbon.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "comb",
+      "block": "comb",
+      "asset": "illustrations/generated/snow-white-06-comb.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "apple",
+      "block": "apple",
+      "asset": "illustrations/historic/crane-apple-plate.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "glass-rest",
+      "block": "glass-rest",
+      "asset": "illustrations/generated/snow-white-08-glass-rest.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "spell-breaks",
+      "block": "spell-breaks",
+      "asset": "illustrations/generated/snow-white-09-spell-breaks.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "happy-ever-after",
+      "block": "happy-ever-after",
+      "asset": "illustrations/generated/snow-white-10-happy-ever-after.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-09",
+      "block": "p080",
+      "asset": "illustrations/historic/crane-apple-plate.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-11",
+      "block": "p094",
+      "asset": "illustrations/historic/crane-coffin-headpiece.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-01",
+      "block": "p001",
+      "asset": "illustrations/historic/crane-winter-initial.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-01",
+      "block": "p004",
+      "asset": "illustrations/historic/crane-mirror-tailpiece.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-01",
+      "block": "p004",
+      "asset": "illustrations/generated/snow-white-01-mirror.webp"
+    }
+  ],
+  "assets": {
+    "illustrations/generated/snow-white-01-mirror.webp": {
+      "sha256": "278d2ef0316f7c1f51b4480f4daf46a34ed0b272d80a276594d73e6b459a2388",
+      "gitBlobSha": "5f131520f41fd942163b4a0133fcaf40542cd397",
+      "sizeBytes": 479942,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/snow-white-02-huntsman.webp": {
+      "sha256": "dc2742f5c0ef0b622f809e7848c5c8f79fa7507642947e9e0cdb59eb975e96a0",
+      "gitBlobSha": "ee9e791013421c3faba40e92743a8d020f5b96ec",
+      "sizeBytes": 517064,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/snow-white-03-house-for-seven.webp": {
+      "sha256": "5adb4f367c611e10cf1c2fea8ab37f801c56c58d0f9dbdf02492a652cfe8ae2a",
+      "gitBlobSha": "ac40e80182681a2f7bfed4f2f97b13d3741f7703",
+      "sizeBytes": 579112,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/snow-white-04-seven-friends.webp": {
+      "sha256": "c35491e02972b9b5e787e717efd9267dd0b49b5726df9aafa7a89bcbdf06528f",
+      "gitBlobSha": "3247cd7e8fc39fa43f15325420251bed63cf49fe",
+      "sizeBytes": 566998,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/snow-white-05-ribbon.webp": {
+      "sha256": "90ad60d9dc311eef98f380c2575cbe853d2578da6b5685bf078eedc18258c67a",
+      "gitBlobSha": "ad7018b47b1ccd11e3a2ac5a033d9cdd74945ae9",
+      "sizeBytes": 617294,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/snow-white-06-comb.webp": {
+      "sha256": "e4962a3007b854bb1411b73713080e8b2846018cf4e50a1c6b036f353e9a8a20",
+      "gitBlobSha": "858af6f68e0a75242cb0bc2244492410ca9f9077",
+      "sizeBytes": 536394,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/snow-white-07-apple.webp": {
+      "sha256": "6ef82e1579eb268656a5202d9fba47033a90a9402ad192518b79f0ae9223fed4",
+      "gitBlobSha": "11110d44f462f7e3434a18d9743a7ecaafc6e8ac",
+      "sizeBytes": 602708,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/snow-white-08-glass-rest.webp": {
+      "sha256": "11dd699baf564deda210dd081bc1b864d7488c0912b4358ecaaf3b575e045843",
+      "gitBlobSha": "240f7666c70f5085ef1ea3cc93c49957cb5de3e8",
+      "sizeBytes": 514858,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/snow-white-09-spell-breaks.webp": {
+      "sha256": "593150f5d82b8245ed807e6e3c73baf2aafe873996b851eca8f921e83f58d15d",
+      "gitBlobSha": "8c897652e10dae429a5de28cbfbba5b38ac11849",
+      "sizeBytes": 578930,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/generated/snow-white-10-happy-ever-after.webp": {
+      "sha256": "f09f54db1ffea5f6e6a998f6a56fb2fa4722ab53680df5287eb878d4e1a28ab3",
+      "gitBlobSha": "d64373d80a3eb9d524f308466fb8b67e3d971e11",
+      "sizeBytes": 574928,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "illustrations/historic/crane-mirror-tailpiece.webp": {
+      "sha256": "28a193b5dbe52cd7215cf4d54d45544f98a030b3dc5e88ec5a7739712fae53dc",
+      "gitBlobSha": "04117a31cc766b6ecd9d08d3643980874c10f912",
+      "sizeBytes": 67606,
+      "dimensions": [
+        640,
+        345
+      ]
+    },
+    "illustrations/historic/crane-apple-plate.webp": {
+      "sha256": "427a18530c57f0e2ab816609c3f1662ef66bd597b8baccbaf3b0e066902d73c1",
+      "gitBlobSha": "39990256f14f67dd1a71e398cb9369214a1b2120",
+      "sizeBytes": 266478,
+      "dimensions": [
+        645,
+        1019
+      ]
+    },
+    "illustrations/historic/crane-coffin-headpiece.webp": {
+      "sha256": "d47639492d19e28a75a392c6622db1e5281004cdd46284b00a6ab69323739e4d",
+      "gitBlobSha": "8cf5a1333ec2132fa707a345eb68ed2ed29eb4be",
+      "sizeBytes": 60440,
+      "dimensions": [
+        640,
+        221
+      ]
+    },
+    "illustrations/historic/crane-winter-initial.webp": {
+      "sha256": "34a3137d9bba6879f874aa2a3a773bb99adab15a4b1a87fe3b2e781adb987490",
+      "gitBlobSha": "44bf631120f658162eeab11f4c13a7f1fa89ba8d",
+      "sizeBytes": 6626,
+      "dimensions": [
+        120,
+        120
+      ]
+    }
+  },
+  "covers": [
+    {
+      "coverSet": "classic",
+      "path": "illustrations/historic/crane-apple-plate.webp",
+      "sha256": "427a18530c57f0e2ab816609c3f1662ef66bd597b8baccbaf3b0e066902d73c1",
+      "gitBlobSha": "39990256f14f67dd1a71e398cb9369214a1b2120",
+      "sizeBytes": 266478,
+      "dimensions": [
+        645,
+        1019
+      ]
+    },
+    {
+      "coverSet": "modern",
+      "path": "illustrations/generated/snow-white-04-seven-friends.webp",
+      "sha256": "c35491e02972b9b5e787e717efd9267dd0b49b5726df9aafa7a89bcbdf06528f",
+      "gitBlobSha": "3247cd7e8fc39fa43f15325420251bed63cf49fe",
+      "sizeBytes": 566998,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "browserQualification": "Pending root grouped exact reader qualification; not claimed",
+  "existingCatalogue": "Untouched",
+  "exactBranchTreeHead": "70a1bb48487d2c40c3fe00f8dc36140b6c29fd6b",
+  "actualGitChapterMatches": 22,
+  "actualGitAssetMatches": 14,
+  "officialCatalogueGenerator": "Isolated temporary published two-title probe generated and --check passed (real manuscripts remain draft)."
+}

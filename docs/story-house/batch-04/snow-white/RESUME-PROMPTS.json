@@ -1,6 +1,6 @@
 {
   "titleId": "snow-white",
-  "status": "actual_sources_drive_verified_wif_pending",
+  "status": "all_actual_art_wif_materialised_exact",
   "imagegenResetEpoch": 1798660149,
   "imagegenResetUtc": "2026-12-30T19:49:09Z",
   "plannedModernImages": 10,
@@ -32,7 +32,7 @@
         "chapterId": "page-01",
         "blockId": "p004"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "fd3da202948f4b8b5228e1dd696bc7942665b87a6085814030154cbe242cc4a0",
       "driveFileId": "1JkxgrtYYqPmtsXfa4D1YM8wN0qWB_L-4"
@@ -47,7 +47,7 @@
       "sourceName": "sh2-b04-snow-white-02-huntsman-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-02-huntsman.webp",
       "classicPlacement": null,
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "06a3fec7046d04201d6343a0a77f19c02cad8aa2bea0e2aa9ea63897ddcbf287",
       "driveFileId": "1Xi_9j-wkpYBtZX9lY4TGy0SB5WOwDyjY"
@@ -62,7 +62,7 @@
       "sourceName": "sh2-b04-snow-white-03-house-for-seven-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-03-house-for-seven.webp",
       "classicPlacement": null,
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "9477fd6bfe54a98bac91242dc400c9e21cbcb5a91110ed4a1fe3fe1aab6a1c07",
       "driveFileId": "1lYwXE0_hTTgQ5M9wal-0p_GgzDpAuL1O"
@@ -77,7 +77,7 @@
       "sourceName": "sh2-b04-snow-white-04-seven-friends-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-04-seven-friends.webp",
       "classicPlacement": null,
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": true,
       "selectedSourceSHA256": "6d36f21936fdfa11d83694d48aa623b94d53116991e4e801305caf7b54a9fe80",
       "driveFileId": "1JnXPA8fkWzsK6Xi6hBwh0Ny2ZqT47uif"
@@ -92,7 +92,7 @@
       "sourceName": "sh2-b04-snow-white-05-ribbon-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-05-ribbon.webp",
       "classicPlacement": null,
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "b0d759e7af1deb31ef343da9c677924f73c32384bdeef75a1c6383f13a4fb62c",
       "driveFileId": "1TQ0AxGxLNtbBMaGcoA1TwtP5Bf5Ha5Uv"
@@ -107,7 +107,7 @@
       "sourceName": "sh2-b04-snow-white-06-comb-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-06-comb.webp",
       "classicPlacement": null,
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "b833d16007cab882bacc5a8310b3c392437d24f5f74f9b366f39d42fd3e00107",
       "driveFileId": "1Rb3b-5i_-zJyc2L-nsPGUuCieC6Jhg-J"
@@ -122,7 +122,7 @@
       "sourceName": "sh2-b04-snow-white-07-apple-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-07-apple.webp",
       "classicPlacement": null,
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "3c4d0824102cc5e63544f1f8dd4dba24ce954ae5e6e05a92a6cda5e5c87d427a",
       "driveFileId": "1CPXSbWOYIZM0eX89DucC3zwLnCiW9f7A"
@@ -137,7 +137,7 @@
       "sourceName": "sh2-b04-snow-white-08-glass-rest-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-08-glass-rest.webp",
       "classicPlacement": null,
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "bb76b9b310ab1a9f96e538a368ffb5911701e04c5fc1494f4cd23b45b54ad332",
       "driveFileId": "1h3RxK710e_8qlDrZuqRASSg1kZIv9D-_"
@@ -152,7 +152,7 @@
       "sourceName": "sh2-b04-snow-white-09-spell-breaks-v02.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-09-spell-breaks.webp",
       "classicPlacement": null,
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "362c8bcc012468dd6bb2d473d39bec91ed1d445b3dfc5db5145fd57382b355dc",
       "driveFileId": "1yt8Ug3FopNMzVUwDHhD8AAAK6e9luza3"
@@ -167,12 +167,12 @@
       "sourceName": "sh2-b04-snow-white-10-happy-ever-after-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-10-happy-ever-after.webp",
       "classicPlacement": null,
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "8fb9d94edfa2c20e2016d97f3fb622642975708bee307d12fa1bc578ac91aa89",
       "driveFileId": "1WUHa9Tx-21adjE43IpSz4rod-7mQU6fr"
     }
   ],
-  "notes": "All actual selected sources visually inspected; 07 window reversed rejected before upload, 09 curved dome corrected from root review; WIF and revised root review pending.",
+  "notes": "Selected generated images visually inspected and WIF exact. Historic artworks separately attributed and exact Git tree checked. Grouped actual reader qualification root-owned; no publication.",
   "actualModernImages": 10
 }

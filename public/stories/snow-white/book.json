@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 2,
+  "id": "snow-white",
+  "title": "Snow White",
+  "description": "A kind young woman finds seven friends in the forest and learns that goodness matters more than appearances.",
+  "catalogueBlurb": "A brave young woman finds seven friends and outwits a jealous queen.",
+  "cover": {
+    "path": "illustrations/generated/snow-white-04-seven-friends.webp",
+    "alt": "Snow White shares supper with seven cheerful miners in their cosy cottage."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-apple-plate.webp",
+        "alt": "The disguised queen offers an apple to Snow-white at the cottage window, framed by the mirror refrain."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/snow-white-04-seven-friends.webp",
+        "alt": "Snow White shares supper with seven cheerful miners in their cosy cottage."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+        "notes": "Original selected illustrations visually reviewed for story and character continuity. Exact source PNG and Drive metadata verified; WIF WebPs independently decoded and exact Git blob/size matched. Historic art separately attributed. Grouped reader qualification before publication."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "magic",
+    "courage",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Fantasy"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original age-seven Everhorn retelling based on Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+          "notes": "Original selected illustrations visually reviewed for story and character continuity. Exact source PNG and Drive metadata verified; WIF WebPs independently decoded and exact Git blob/size matched. Historic art separately attributed. Grouped reader qualification before publication."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+      },
+      "chapters": [
+        {
+          "id": "mirror",
+          "title": "The Looking-glass",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "huntsman",
+          "title": "The Huntsman's Choice",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "house-for-seven",
+          "title": "A House for Seven",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "seven-friends",
+          "title": "Seven New Friends",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "ribbon",
+          "title": "The Enchanted Ribbon",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "comb",
+          "title": "The Enchanted Comb",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "apple",
+          "title": "The Apple at the Window",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "glass-rest",
+          "title": "The Glass Resting Place",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "spell-breaks",
+          "title": "The Spell Breaks",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "happy-ever-after",
+          "title": "Happily Ever After",
+          "path": "chapters/10.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Original selected illustrations visually reviewed for story and character continuity. Exact source PNG and Drive metadata verified; WIF WebPs independently decoded and exact Git blob/size matched. Historic art separately attributed. Grouped reader qualification before publication."
+          },
+          "chapters": [
+            {
+              "chapterId": "mirror",
+              "illustrations": [
+                {
+                  "id": "generated-01-mirror",
+                  "blockId": "mirror",
+                  "path": "illustrations/generated/snow-white-01-mirror.webp",
+                  "alt": "The queen in a garnet gown admires her reflection in a carved oval mirror.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "huntsman",
+              "illustrations": [
+                {
+                  "id": "generated-02-huntsman",
+                  "blockId": "huntsman",
+                  "path": "illustrations/generated/snow-white-02-huntsman.webp",
+                  "alt": "The kindly huntsman points Snow White towards a safe path through the woods.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "house-for-seven",
+              "illustrations": [
+                {
+                  "id": "generated-03-house-for-seven",
+                  "blockId": "house-for-seven",
+                  "path": "illustrations/generated/snow-white-03-house-for-seven.webp",
+                  "alt": "Snow White discovers seven wooden plates and seven cups in the little forest cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "seven-friends",
+              "illustrations": [
+                {
+                  "id": "generated-04-seven-friends",
+                  "blockId": "seven-friends",
+                  "path": "illustrations/generated/snow-white-04-seven-friends.webp",
+                  "alt": "Snow White shares supper with seven cheerful miners in their cosy cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "ribbon",
+              "illustrations": [
+                {
+                  "id": "generated-05-ribbon",
+                  "blockId": "ribbon",
+                  "path": "illustrations/generated/snow-white-05-ribbon.webp",
+                  "alt": "Snow White sits safely at the table as two miners inspect the colourful ribbon.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "comb",
+              "illustrations": [
+                {
+                  "id": "generated-06-comb",
+                  "blockId": "comb",
+                  "path": "illustrations/generated/snow-white-06-comb.webp",
+                  "alt": "Two miners smile with relief as one holds the decorated comb and Snow White sits awake.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "apple",
+              "illustrations": [
+                {
+                  "id": "generated-07-apple",
+                  "blockId": "apple",
+                  "path": "illustrations/generated/snow-white-07-apple.webp",
+                  "alt": "From the garden, the disguised queen offers a red-and-white apple through the open cottage window to Snow White inside.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "glass-rest",
+              "illustrations": [
+                {
+                  "id": "generated-08-glass-rest",
+                  "blockId": "glass-rest",
+                  "path": "illustrations/generated/snow-white-08-glass-rest.webp",
+                  "alt": "Two miners keep watch over sleeping Snow White beneath a curved clear glass dome in a peaceful forest meadow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "spell-breaks",
+              "illustrations": [
+                {
+                  "id": "generated-09-spell-breaks",
+                  "blockId": "spell-breaks",
+                  "path": "illustrations/generated/snow-white-09-spell-breaks.webp",
+                  "alt": "Snow White wakes and sits up in the glass resting place with its rounded lid lifted; a prince offers his hand and two miners watch.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "happy-ever-after",
+              "illustrations": [
+                {
+                  "id": "generated-10-happy-ever-after",
+                  "blockId": "happy-ever-after",
+                  "path": "illustrations/generated/snow-white-10-happy-ever-after.webp",
+                  "alt": "Snow White and the prince stroll hand in hand through a sunny palace garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Modern images with separately attributed 1882 Walter Crane illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Historic + Modern alternate uses actual compatible source artwork; historical credit displayed per image."
+          },
+          "chapters": [
+            {
+              "chapterId": "mirror",
+              "illustrations": [
+                {
+                  "id": "crane-mirror-tailpiece",
+                  "path": "illustrations/historic/crane-mirror-tailpiece.webp",
+                  "alt": "The queen gazes into an ornately framed looking-glass.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 345,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "mirror"
+                }
+              ]
+            },
+            {
+              "chapterId": "huntsman",
+              "illustrations": [
+                {
+                  "id": "generated-02-huntsman",
+                  "blockId": "huntsman",
+                  "path": "illustrations/generated/snow-white-02-huntsman.webp",
+                  "alt": "The kindly huntsman points Snow White towards a safe path through the woods.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "house-for-seven",
+              "illustrations": [
+                {
+                  "id": "generated-03-house-for-seven",
+                  "blockId": "house-for-seven",
+                  "path": "illustrations/generated/snow-white-03-house-for-seven.webp",
+                  "alt": "Snow White discovers seven wooden plates and seven cups in the little forest cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "seven-friends",
+              "illustrations": [
+                {
+                  "id": "generated-04-seven-friends",
+                  "blockId": "seven-friends",
+                  "path": "illustrations/generated/snow-white-04-seven-friends.webp",
+                  "alt": "Snow White shares supper with seven cheerful miners in their cosy cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "ribbon",
+              "illustrations": [
+                {
+                  "id": "generated-05-ribbon",
+                  "blockId": "ribbon",
+                  "path": "illustrations/generated/snow-white-05-ribbon.webp",
+                  "alt": "Snow White sits safely at the table as two miners inspect the colourful ribbon.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "comb",
+              "illustrations": [
+                {
+                  "id": "generated-06-comb",
+                  "blockId": "comb",
+                  "path": "illustrations/generated/snow-white-06-comb.webp",
+                  "alt": "Two miners smile with relief as one holds the decorated comb and Snow White sits awake.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "apple",
+              "illustrations": [
+                {
+                  "id": "crane-apple-plate",
+                  "path": "illustrations/historic/crane-apple-plate.webp",
+                  "alt": "The disguised queen offers an apple to Snow-white at the cottage window, framed by the mirror refrain.",
+                  "placement": "full-width",
+                  "width": 645,
+                  "height": 1019,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "apple"
+                }
+              ]
+            },
+            {
+              "chapterId": "glass-rest",
+              "illustrations": [
+                {
+                  "id": "generated-08-glass-rest",
+                  "blockId": "glass-rest",
+                  "path": "illustrations/generated/snow-white-08-glass-rest.webp",
+                  "alt": "Two miners keep watch over sleeping Snow White beneath a curved clear glass dome in a peaceful forest meadow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "spell-breaks",
+              "illustrations": [
+                {
+                  "id": "generated-09-spell-breaks",
+                  "blockId": "spell-breaks",
+                  "path": "illustrations/generated/snow-white-09-spell-breaks.webp",
+                  "alt": "Snow White wakes and sits up in the glass resting place with its rounded lid lifted; a prince offers his hand and two miners watch.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "happy-ever-after",
+              "illustrations": [
+                {
+                  "id": "generated-10-happy-ever-after",
+                  "blockId": "happy-ever-after",
+                  "path": "illustrations/generated/snow-white-10-happy-ever-after.webp",
+                  "alt": "Snow White and the prince stroll hand in hand through a sunny palace garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Jacob and Wilhelm Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan, complete Snow-white text",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "All attributed source prose and verse retained, visually compared to original print; punctuation from named PG transcription. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Historical language and original events remain unchanged, including coercion, threatening events and historical punishments. The Modern edition is age-appropriate default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Snow White",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "Snow White (continued)",
+          "path": "editions/full-classic/pages/page-12.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "crane-apple-plate",
+                  "path": "illustrations/historic/crane-apple-plate.webp",
+                  "alt": "The disguised queen offers an apple to Snow-white at the cottage window, framed by the mirror refrain.",
+                  "placement": "full-width",
+                  "width": 645,
+                  "height": 1019,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p080"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "crane-coffin-headpiece",
+                  "path": "illustrations/historic/crane-coffin-headpiece.webp",
+                  "alt": "A prince bends over Snow-white resting in a glass coffin surrounded by attendants.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 221,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p094"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-winter-initial",
+                  "path": "illustrations/historic/crane-winter-initial.webp",
+                  "alt": "Decorative opening initial I depicting the first queen embroidering.",
+                  "placement": "full-width",
+                  "width": 120,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p001"
+                },
+                {
+                  "id": "crane-mirror-tailpiece",
+                  "path": "illustrations/historic/crane-mirror-tailpiece.webp",
+                  "alt": "The queen gazes into an ornately framed looking-glass.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 345,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p004"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Original selected illustrations visually reviewed for story and character continuity. Exact source PNG and Drive metadata verified; WIF WebPs independently decoded and exact Git blob/size matched. Historic art separately attributed. Grouped reader qualification before publication."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-mirror",
+                  "blockId": "p004",
+                  "path": "illustrations/generated/snow-white-01-mirror.webp",
+                  "alt": "The queen in a garnet gown admires her reflection in a carved oval mirror.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

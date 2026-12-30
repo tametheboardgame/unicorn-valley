@@ -1,6 +1,6 @@
 {
   "titleId": "hansel-and-gretel",
-  "status": "actual_sources_drive_verified_wif_pending",
+  "status": "all_actual_art_wif_materialised_exact",
   "imagegenResetEpoch": 1798660149,
   "imagegenResetUtc": "2026-12-30T19:49:09Z",
   "plannedModernImages": 9,
@@ -31,7 +31,7 @@
         "chapterId": "page-02",
         "blockId": "p009"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "ffaaa4b58b2db4cf156f750a2742604dba35da92a552c1ca69d40663dc6d3fed",
       "driveFileId": "1H638LHB2Jlz0QRTvwIXXUw9wq3h9qBjH"
@@ -49,7 +49,7 @@
         "chapterId": "page-04",
         "blockId": "p025"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "770bc7db1c9cc81b95bb0d257a9e1b28f8c9df85d24dff61a6665820eb0789e3",
       "driveFileId": "1u-XgAQMcF2cLNWxvjsdCLdE15hpyLhfn"
@@ -67,7 +67,7 @@
         "chapterId": "page-06",
         "blockId": "p044"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "b80aea94e6329ce64c5fe1324d2336c924b8ca9087aeac55983458df4f7d5c3f",
       "driveFileId": "1SSeEXcZnIV_bW1eg7tGR7WHNJMy4qt-i"
@@ -85,7 +85,7 @@
         "chapterId": "page-07",
         "blockId": "p047"
       },
-      "stage": "revised_daylight_source_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": true,
       "selectedSourceSHA256": "85227c1e139c190676bc891e841b960aae77b4b65fa0bcdb53e61bb2f3d2b052",
       "driveFileId": "1xknsgnHcycHGtwlM1uRnAZ45zSCi4Kii"
@@ -103,7 +103,7 @@
         "chapterId": "page-08",
         "blockId": "p053"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "bd7aeeb01a1aa41563f18cbcc52c4c27a5d8e51deb49ce6a19f1623539a3b29c",
       "driveFileId": "1FBm-NSIHt-ofOMR84ZTUJ61KwgFTQdOi"
@@ -121,7 +121,7 @@
         "chapterId": "page-09",
         "blockId": "p063"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "f97e8e182909f91dc1ee4489aedbdd9818a37bd92d224cc4fde31c9ff2e48718",
       "driveFileId": "1Pn2ZPSifkNx4l7slsGhhzhGwCwOPETzr"
@@ -139,7 +139,7 @@
         "chapterId": "page-11",
         "blockId": "p076"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "72829a66a0aa2eb17a11f0c55dc8c2a6252817951427c1c15691e5bbabef985a",
       "driveFileId": "1KF-CDcXibPWjXzEASvHm5aSNkOuIgmKh"
@@ -157,7 +157,7 @@
         "chapterId": "page-11",
         "blockId": "p084"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "782c5bf73935d317f47438edc342019e6faf021b7ddf94744e8236931132403e",
       "driveFileId": "1PaMwNdmicUiXf2czc-8fphTF_rOkqg9D"
@@ -175,12 +175,12 @@
         "chapterId": "page-12",
         "blockId": "p085"
       },
-      "stage": "actual_selected_source_drive_verified",
+      "stage": "selected_actual_wif_output_exact",
       "coverCandidate": false,
       "selectedSourceSHA256": "cae1b4539b936bca6de204af05ba089b06ddfdb9e13c6fe997f7830a308ca30b",
       "driveFileId": "16csE-DnQK1jRQBCAbVG0HpBNYRuyPPdy"
     }
   ],
-  "notes": "Three rejected scene variants repaired before staging; independent root visual check requested daylight correction to scene04, v02 replaces v01. All exact sources staged; WIF and revised root review pending.",
+  "notes": "Selected generated images visually inspected and WIF exact. Historic artworks separately attributed and exact Git tree checked. Grouped actual reader qualification root-owned; no publication.",
   "actualModernImages": 9
 }
