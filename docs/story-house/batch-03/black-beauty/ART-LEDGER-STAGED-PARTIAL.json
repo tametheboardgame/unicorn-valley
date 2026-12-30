@@ -2,7 +2,7 @@
   "title": "black-beauty",
   "state": "partial",
   "planned": 24,
-  "staged": 4,
+  "staged": 7,
   "selected": [
     {
       "id": "03-birtwick",
@@ -64,9 +64,53 @@
         40,
         2
       ]
+    },
+    {
+      "id": "21-winter",
+      "filename": "sh2-b03-black-beauty-21-winter-v01.png",
+      "driveId": "1kq6Vl8Cqswk_Regl-esOpCgFrX_SzSGA",
+      "sourceSha256": "7329ab7c541740668880126a2310821490a04b5073278feb8ba4d50353fdf70e",
+      "sourceBytes": 3254705,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: mature Beauty exact star/right hind sock, grey muzzle and subtle healed knees; Jerry moustache, warm scarf and navy ochre clothing; snowy London cab wait and winter lamps consistent.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [
+        45,
+        4
+      ]
+    },
+    {
+      "id": "23-farmer",
+      "filename": "sh2-b03-black-beauty-23-farmer-v01.png",
+      "driveId": "1qDeq4v3gUMA89MQeWhuhW6zEMsykdabd",
+      "sourceSha256": "0e69795922822c593fcf695501eede10ea3914770d7e57d93815c456a6446c25",
+      "sourceBytes": 3383164,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: older Beauty visibly grey around muzzle, healed knees, correct markings and relaxed expression; distinct silver-haired Farmer Thoroughgood and sandy-haired Willie in sunny recovery paddock.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [
+        48,
+        21
+      ]
+    },
+    {
+      "id": "24-last-home",
+      "filename": "sh2-b03-black-beauty-24-last-home-v01.png",
+      "driveId": "1-ZgW7AQDLm8foRIvMja1GxpNN0gmlV8E",
+      "sourceSha256": "3c86211bc77df165183ab8c9019f4cf9e081491acc1049f7abe218b147f4f00e",
+      "sourceBytes": 3440531,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: recognisable older Beauty stable markings/grey muzzle/healed knees; mature Joe in green vest/tan jacket with brown hair and dark whiskers, three women watching peacefully; concluding home setting. Centre-safe.",
+      "sourceDriveVerified": true
     }
   ],
-  "remaining": 20,
+  "remaining": 17,
   "rejectedV1": [
     {
       "id": "01-meadow",
@@ -117,5 +161,11 @@
       "reason": "Jakes visually copied John"
     }
   ],
-  "active": "Remaining modern scene direct transfer and revisions after reset; no publish, no WIF until complete"
+  "active": "Accepted final three scenes staged and verified; remaining direct exact source transfer in progress",
+  "rejectedV2": [
+    {
+      "id": "22-hard-times",
+      "reason": "cart incorrectly in front of horse; revision 3 queued"
+    }
+  ]
 }
