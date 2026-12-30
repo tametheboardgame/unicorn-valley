@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "source": {
     "provider": "google-drive",
-    "fileId": "1P8X_Ae2jXRkJY-je8QtwjREYYWThFwik"
+    "fileId": "1MmuVf7EcuEaZHp-Yg5jrS-iLm0W21RHM"
   },
-  "expectedSourceName": "sh2-b04-the-golden-goose-05-procession-v01.png",
+  "expectedSourceName": "sh2-b04-the-golden-goose-05-procession-v02.png",
   "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-05-procession.webp",
   "transform": {
     "maxWidth": 1600,
     "maxHeight": 1600,
     "quality": 88
   },
-  "revision": 1
+  "revision": 2
 }
