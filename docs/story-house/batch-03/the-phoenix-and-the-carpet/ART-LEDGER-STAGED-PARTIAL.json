@@ -1,6 +1,11 @@
 {
   "titleId": "the-phoenix-and-the-carpet",
-  "state": "5_of_24_staged_verified_4_WIF_exact_transform",
+  "state": "9_of_24_staged_verified_5_WIF_exact",
+  "rejectedCandidates": [
+    "09 first candidate included carpet and geographically inaccurate Big Ben; regenerate no carpet",
+    "10 first candidate introduced maids and carpet; regenerate office clerks and no carpet",
+    "12 first candidate omitted Henri; regenerate explicitly five children including local child Henri"
+  ],
   "assets": [
     {
       "scene": "01-egg-discovery",
@@ -151,7 +156,94 @@
       "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "driveMd5": "b7093708ebf487b5dc2bc6ffbf2ee3c2",
       "localSourcePath": "/tmp/ev-b03-phoenix/art/sh2-b03-phoenix-05-sunny-shore-v01.png",
-      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-05-sunny-shore.webp"
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-05-sunny-shore.webp",
+      "wif": {
+        "bytes": 505376,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "2c5ec0f45b14b69a24391871a07a5f07ee14fa8554cb3c589e53e0a70dc0c344",
+        "gitBlobSha": "d8e565053321e5b5d1d6d8322d3ab528ba871ecb",
+        "sourceTransformExact": true
+      },
+      "wifCommit": "fd709ac8f4e942e580b9ff38cca4b0de053c4bd2"
+    },
+    {
+      "scene": "06-flower-crown",
+      "sourceName": "sh2-b03-phoenix-06-flower-crown-v01.png",
+      "bytes": 3576539,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual cook matches shore scene face/bun/apron; gracious adult woman offers white flower crown across table as peers; varied islanders dignified and friendly, no hierarchy or offensive caricature. Anthea and Jane background with exact dresses/ribbons.",
+      "stagingVerified": true,
+      "sha256": "ff8845fe21ef2893a5f389844cb393d2d35d58b809b981771afa69b2d0ca8339",
+      "driveFileId": "1WPb3qQRjuxqxepcapcatMfByS7qInvV1",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "ce452fdf71169e3b03c22c8c2e1defa2",
+      "localSourcePath": "/tmp/ev-b03-phoenix/art/sh2-b03-phoenix-06-flower-crown-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-06-flower-crown.webp"
+    },
+    {
+      "scene": "07-rani-gifts",
+      "sourceName": "sh2-b03-phoenix-07-rani-gifts-v01.png",
+      "bytes": 3565288,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual artwork: four exact children, adult rani with dignified period clothing voluntarily gives brass vessels and textiles; genuine Indian courtyard forms, no caricature or domination. Carpet identical pattern and fringe.",
+      "stagingVerified": true,
+      "sha256": "607f7c97708a450e7a09ebb5f424d5f72c4f8b3725a3f89c108c5c7c2fdbf5bf",
+      "driveFileId": "1afEO2wl3olN8-3jtBey6D6tEDeinc6Tv",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "bc167fe26bf60e028d3bfe9a64393d0e",
+      "localSourcePath": "/tmp/ev-b03-phoenix/art/sh2-b03-phoenix-07-rani-gifts-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-07-rani-gifts.webp"
+    },
+    {
+      "scene": "08-bazaar-kindness",
+      "sourceName": "sh2-b03-phoenix-08-bazaar-kindness-v01.png",
+      "bytes": 3171343,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Four siblings consistent, holding recovered rolled navy/ochre/rose carpet as kindly Mrs Biddle passes it to them; charity hall tables and crafts. Natural interaction, no duplicate carpet.",
+      "stagingVerified": true,
+      "sha256": "b783b1f0bbe28d1947ccbf3d3531997b889b08d39a5f39336797cd7e9988252e",
+      "driveFileId": "1KlmjZ06uVgcuf7ybrdQklqi1izzInVeA",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "231ec3bd320c34b3039713ae3ea2879c",
+      "localSourcePath": "/tmp/ev-b03-phoenix/art/sh2-b03-phoenix-08-bazaar-kindness-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-08-bazaar-kindness.webp"
+    },
+    {
+      "scene": "11-secret-passage",
+      "sourceName": "sh2-b03-phoenix-11-secret-passage-v01.png",
+      "bytes": 3183601,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual four exact siblings discover small chest and old coins in stone passage. Golden crested phoenix and rolled navy floral carpet as previous. Cyril reaches but no coin taken, no unsafe flame or climbing.",
+      "stagingVerified": true,
+      "sha256": "56311f3870a9e580f64f465b62c7aa9646a720abc86662cfa772ac3eacba119b",
+      "driveFileId": "1phsU3agETVkvD7OprSeVJOUDIFJRj0qd",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "5a8d4f8d1d08b98304e2b39f0b11fe1d",
+      "localSourcePath": "/tmp/ev-b03-phoenix/art/sh2-b03-phoenix-11-secret-passage-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-11-secret-passage.webp"
     }
   ]
 }
