@@ -1,6 +1,6 @@
 {
   "id": "anne-of-green-gables",
-  "status": "hidden text draft; 28 original art scenes pending 2026-12-30T19:49:09Z quota and historical cover authorised repository transport; do not publish",
+  "status": "hidden text draft; 28 original art scenes pending quota reset 2026-12-30T19:49:09Z; historic cover qualified and exact blob created; do not publish",
   "modernSceneInventory": [
     {
       "id": "01-station",
@@ -262,6 +262,6 @@
   "classicTextBlocks": 1802,
   "classicNormalisedWords": 106850,
   "modernGenerationPending": 28,
-  "classicCoverPendingRepositoryTransport": true,
+  "classicCoverPendingRepositoryTransport": false,
   "historicInteriorPlatesExcluded": 8
 }

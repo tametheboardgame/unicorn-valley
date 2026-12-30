@@ -17,5 +17,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anne_of_Green_Gables_-_cover.png",
     "notes": "Original cover attribution established separately from M.A. and W.A.J. Claus; no disputed interior plates used. Authentic 1909 impression binding, not represented as exact September 1908 fourth impression."
   },
-  "transport": "Local exact asset only; root owns approved normal historical source Git transport. Do not use generated-only WIF or Git connector binary."
+  "transport": "Exact 496442-byte historical WebP accepted through ordinary verified historic-source Git blob route, not generated WIF.",
+  "webpGitBlobSha": "a73ec4c81f44c7b71ef96542d20f4a5acea194fd"
 }

@@ -37,6 +37,7 @@
   "modernSceneCount": 28,
   "modernGenerationPending": 28,
   "historicCoverQualifiedLocal": true,
-  "historicCoverTransportPending": true,
-  "historicInteriorArtExcluded": 8
+  "historicCoverTransportPending": false,
+  "historicInteriorArtExcluded": 8,
+  "historicCoverGitBlobSha": "a73ec4c81f44c7b71ef96542d20f4a5acea194fd"
 }

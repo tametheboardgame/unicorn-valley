@@ -1,0 +1,1268 @@
+{
+  "schemaVersion": 2,
+  "id": "anne-of-green-gables",
+  "title": "Anne of Green Gables",
+  "description": "Anne Shirley has an imagination as bright as her red hair. When she finds a home at Green Gables, she discovers friendship, adventures, lessons and the joy of belonging. Follow her from an unexpected arrival to a new future in this warm illustrated retelling, with L. M. Montgomery’s complete early novel available separately.",
+  "catalogueBlurb": "Anne finds a home, a kindred spirit and courage to follow her dreams.",
+  "cover": {
+    "path": "illustrations/historic/gibbs-1909-cover.webp",
+    "alt": "A worn green cloth book cover with a framed portrait of a young woman and the original gilt title and author."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/gibbs-1909-cover.webp",
+        "alt": "A worn green cloth book cover with a framed portrait of a young woman and the original gilt title and author."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "George Fort Gibbs (1870–1942), original 1908 cover design; scan of Boston L. C. Page first edition, eleventh impression, August 1909, Thomas Fisher Rare Book Library",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anne_of_Green_Gables_-_cover.png",
+        "notes": "Original cover attribution established separately from M.A. and W.A.J. Claus; no disputed interior plates used. Authentic 1909 impression binding, not represented as exact September 1908 fourth impression."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["friendship", "family", "school", "imagination", "classics", "kindness", "island"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Adventure", "Classics", "Family"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "L. M. Montgomery, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original child-aware Everhorn retelling of L. M. Montgomery’s 1908 novel",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/64365",
+          "notes": "Whole story arc from Anne’s arrival aged eleven to her later teaching choice and friendship with Gilbert. Age-aware framing of mishaps, dangerous dares and grief; no medical instructions."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original Everhorn Story House artwork planned; hidden draft pending actual generation and visual verification"
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern reading edition"
+        },
+        "originalPublicationYear": 1908,
+        "curatorNotes": "A warm coming-of-age story with mistakes, some sadness and bereavement."
+      },
+      "chapters": [
+        {
+          "id": "the-girl-at-the-station",
+          "title": "The girl at the station",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-real-home",
+          "title": "A real home",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "a-terrible-temper-and-a-true-friend",
+          "title": "A terrible temper and a true friend",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "school-and-the-missing-brooch",
+          "title": "School and the missing brooch",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-disastrous-tea-party",
+          "title": "The disastrous tea party",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "imaginations-and-cake",
+          "title": "Imaginations and cake",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "a-very-special-dress",
+          "title": "A very special dress",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "the-story-club-and-green-hair",
+          "title": "The story club and green hair",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "the-unfortunate-river-adventure",
+          "title": "The unfortunate river adventure",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "new-worlds-to-explore",
+          "title": "New worlds to explore",
+          "path": "chapters/10.md"
+        },
+        {
+          "id": "news-from-the-pass-list",
+          "title": "News from the pass list",
+          "path": "chapters/11.md"
+        },
+        {
+          "id": "queens-academy",
+          "title": "Queen's Academy",
+          "path": "chapters/12.md"
+        },
+        {
+          "id": "a-difficult-change",
+          "title": "A difficult change",
+          "path": "chapters/13.md"
+        },
+        {
+          "id": "the-bend-in-the-road",
+          "title": "The bend in the road",
+          "path": "chapters/14.md"
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "L. M. Montgomery",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "L. M. Montgomery, Anne of Green Gables (Boston: L. C. Page & Company, first edition, fourth impression, September 1908)",
+          "sourceUrl": "https://archive.org/details/cu31924013243963",
+          "notes": "All 38 chapters, author epigraph/dedication and terminal marker. PG64365 text structure cross-collated to the exact CC0 fourth-impression transcription and two physical scan-verified lexical variants restored (ch I Hopetown, ch XX resent); independent 1909 transcription confirms text completeness. No later edition or publisher advertising."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original Everhorn Story House artwork planned; hidden draft pending actual generation and visual verification"
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete-text reading arrangement of named first-edition fourth impression; separate original 1908 Gibbs cover design from the 1909 eleventh-impression cover scan"
+        },
+        "originalPublicationYear": 1908,
+        "curatorNotes": "Historical text contains period attitudes and language, including dated prejudices and child-rearing practices, references to illness, bereavement and dangerous mishaps. These are presented as historical literature, not modern advice; select the Modern edition for gentler age-aware reading."
+      },
+      "chapters": [
+        {
+          "id": "front-matter",
+          "title": "Epigraph and Dedication",
+          "path": "editions/full-classic/pages/front-matter.md"
+        },
+        {
+          "id": "chapter-01-page-01",
+          "title": "1. MRS. RACHEL LYNDE IS SURPRISED",
+          "path": "editions/full-classic/pages/chapter-01-page-01.md"
+        },
+        {
+          "id": "chapter-01-page-02",
+          "title": "1. MRS. RACHEL LYNDE IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-02.md"
+        },
+        {
+          "id": "chapter-01-page-03",
+          "title": "1. MRS. RACHEL LYNDE IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-03.md"
+        },
+        {
+          "id": "chapter-01-page-04",
+          "title": "1. MRS. RACHEL LYNDE IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-04.md"
+        },
+        {
+          "id": "chapter-01-page-05",
+          "title": "1. MRS. RACHEL LYNDE IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-05.md"
+        },
+        {
+          "id": "chapter-01-page-06",
+          "title": "1. MRS. RACHEL LYNDE IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-06.md"
+        },
+        {
+          "id": "chapter-02-page-01",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED",
+          "path": "editions/full-classic/pages/chapter-02-page-01.md"
+        },
+        {
+          "id": "chapter-02-page-02",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-02.md"
+        },
+        {
+          "id": "chapter-02-page-03",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-03.md"
+        },
+        {
+          "id": "chapter-02-page-04",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-04.md"
+        },
+        {
+          "id": "chapter-02-page-05",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-05.md"
+        },
+        {
+          "id": "chapter-02-page-06",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-06.md"
+        },
+        {
+          "id": "chapter-02-page-07",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-07.md"
+        },
+        {
+          "id": "chapter-02-page-08",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-08.md"
+        },
+        {
+          "id": "chapter-02-page-09",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-09.md"
+        },
+        {
+          "id": "chapter-02-page-10",
+          "title": "2. MATTHEW CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-10.md"
+        },
+        {
+          "id": "chapter-03-page-01",
+          "title": "3. MARILLA CUTHBERT IS SURPRISED",
+          "path": "editions/full-classic/pages/chapter-03-page-01.md"
+        },
+        {
+          "id": "chapter-03-page-02",
+          "title": "3. MARILLA CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-02.md"
+        },
+        {
+          "id": "chapter-03-page-03",
+          "title": "3. MARILLA CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-03.md"
+        },
+        {
+          "id": "chapter-03-page-04",
+          "title": "3. MARILLA CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-04.md"
+        },
+        {
+          "id": "chapter-03-page-05",
+          "title": "3. MARILLA CUTHBERT IS SURPRISED (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-05.md"
+        },
+        {
+          "id": "chapter-04-page-01",
+          "title": "4. MORNING AT GREEN GABLES",
+          "path": "editions/full-classic/pages/chapter-04-page-01.md"
+        },
+        {
+          "id": "chapter-04-page-02",
+          "title": "4. MORNING AT GREEN GABLES (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-02.md"
+        },
+        {
+          "id": "chapter-04-page-03",
+          "title": "4. MORNING AT GREEN GABLES (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-03.md"
+        },
+        {
+          "id": "chapter-04-page-04",
+          "title": "4. MORNING AT GREEN GABLES (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-04.md"
+        },
+        {
+          "id": "chapter-04-page-05",
+          "title": "4. MORNING AT GREEN GABLES (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-05.md"
+        },
+        {
+          "id": "chapter-05-page-01",
+          "title": "5. ANNE’S HISTORY",
+          "path": "editions/full-classic/pages/chapter-05-page-01.md"
+        },
+        {
+          "id": "chapter-05-page-02",
+          "title": "5. ANNE’S HISTORY (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-02.md"
+        },
+        {
+          "id": "chapter-05-page-03",
+          "title": "5. ANNE’S HISTORY (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-03.md"
+        },
+        {
+          "id": "chapter-05-page-04",
+          "title": "5. ANNE’S HISTORY (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-04.md"
+        },
+        {
+          "id": "chapter-05-page-05",
+          "title": "5. ANNE’S HISTORY (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-05.md"
+        },
+        {
+          "id": "chapter-06-page-01",
+          "title": "6. MARILLA MAKES UP HER MIND",
+          "path": "editions/full-classic/pages/chapter-06-page-01.md"
+        },
+        {
+          "id": "chapter-06-page-02",
+          "title": "6. MARILLA MAKES UP HER MIND (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-02.md"
+        },
+        {
+          "id": "chapter-06-page-03",
+          "title": "6. MARILLA MAKES UP HER MIND (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-03.md"
+        },
+        {
+          "id": "chapter-06-page-04",
+          "title": "6. MARILLA MAKES UP HER MIND (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-04.md"
+        },
+        {
+          "id": "chapter-07-page-01",
+          "title": "7. ANNE SAYS HER PRAYERS",
+          "path": "editions/full-classic/pages/chapter-07-page-01.md"
+        },
+        {
+          "id": "chapter-07-page-02",
+          "title": "7. ANNE SAYS HER PRAYERS (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-02.md"
+        },
+        {
+          "id": "chapter-07-page-03",
+          "title": "7. ANNE SAYS HER PRAYERS (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-03.md"
+        },
+        {
+          "id": "chapter-08-page-01",
+          "title": "8. ANNE’S BRINGING-UP IS BEGUN",
+          "path": "editions/full-classic/pages/chapter-08-page-01.md"
+        },
+        {
+          "id": "chapter-08-page-02",
+          "title": "8. ANNE’S BRINGING-UP IS BEGUN (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-02.md"
+        },
+        {
+          "id": "chapter-08-page-03",
+          "title": "8. ANNE’S BRINGING-UP IS BEGUN (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-03.md"
+        },
+        {
+          "id": "chapter-08-page-04",
+          "title": "8. ANNE’S BRINGING-UP IS BEGUN (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-04.md"
+        },
+        {
+          "id": "chapter-08-page-05",
+          "title": "8. ANNE’S BRINGING-UP IS BEGUN (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-05.md"
+        },
+        {
+          "id": "chapter-08-page-06",
+          "title": "8. ANNE’S BRINGING-UP IS BEGUN (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-06.md"
+        },
+        {
+          "id": "chapter-08-page-07",
+          "title": "8. ANNE’S BRINGING-UP IS BEGUN (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-07.md"
+        },
+        {
+          "id": "chapter-09-page-01",
+          "title": "9. MRS. RACHEL LYNDE IS PROPERLY HORRIFIED",
+          "path": "editions/full-classic/pages/chapter-09-page-01.md"
+        },
+        {
+          "id": "chapter-09-page-02",
+          "title": "9. MRS. RACHEL LYNDE IS PROPERLY HORRIFIED (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-02.md"
+        },
+        {
+          "id": "chapter-09-page-03",
+          "title": "9. MRS. RACHEL LYNDE IS PROPERLY HORRIFIED (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-03.md"
+        },
+        {
+          "id": "chapter-09-page-04",
+          "title": "9. MRS. RACHEL LYNDE IS PROPERLY HORRIFIED (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-04.md"
+        },
+        {
+          "id": "chapter-09-page-05",
+          "title": "9. MRS. RACHEL LYNDE IS PROPERLY HORRIFIED (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-05.md"
+        },
+        {
+          "id": "chapter-10-page-01",
+          "title": "10. ANNE’S APOLOGY",
+          "path": "editions/full-classic/pages/chapter-10-page-01.md"
+        },
+        {
+          "id": "chapter-10-page-02",
+          "title": "10. ANNE’S APOLOGY (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-02.md"
+        },
+        {
+          "id": "chapter-10-page-03",
+          "title": "10. ANNE’S APOLOGY (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-03.md"
+        },
+        {
+          "id": "chapter-10-page-04",
+          "title": "10. ANNE’S APOLOGY (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-04.md"
+        },
+        {
+          "id": "chapter-10-page-05",
+          "title": "10. ANNE’S APOLOGY (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-05.md"
+        },
+        {
+          "id": "chapter-11-page-01",
+          "title": "11. ANNE’S IMPRESSIONS OF SUNDAY-SCHOOL",
+          "path": "editions/full-classic/pages/chapter-11-page-01.md"
+        },
+        {
+          "id": "chapter-11-page-02",
+          "title": "11. ANNE’S IMPRESSIONS OF SUNDAY-SCHOOL (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-02.md"
+        },
+        {
+          "id": "chapter-11-page-03",
+          "title": "11. ANNE’S IMPRESSIONS OF SUNDAY-SCHOOL (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-03.md"
+        },
+        {
+          "id": "chapter-11-page-04",
+          "title": "11. ANNE’S IMPRESSIONS OF SUNDAY-SCHOOL (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-04.md"
+        },
+        {
+          "id": "chapter-12-page-01",
+          "title": "12. A SOLEMN VOW AND PROMISE",
+          "path": "editions/full-classic/pages/chapter-12-page-01.md"
+        },
+        {
+          "id": "chapter-12-page-02",
+          "title": "12. A SOLEMN VOW AND PROMISE (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-02.md"
+        },
+        {
+          "id": "chapter-12-page-03",
+          "title": "12. A SOLEMN VOW AND PROMISE (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-03.md"
+        },
+        {
+          "id": "chapter-12-page-04",
+          "title": "12. A SOLEMN VOW AND PROMISE (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-04.md"
+        },
+        {
+          "id": "chapter-12-page-05",
+          "title": "12. A SOLEMN VOW AND PROMISE (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-05.md"
+        },
+        {
+          "id": "chapter-13-page-01",
+          "title": "13. THE DELIGHTS OF ANTICIPATION",
+          "path": "editions/full-classic/pages/chapter-13-page-01.md"
+        },
+        {
+          "id": "chapter-13-page-02",
+          "title": "13. THE DELIGHTS OF ANTICIPATION (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-02.md"
+        },
+        {
+          "id": "chapter-13-page-03",
+          "title": "13. THE DELIGHTS OF ANTICIPATION (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-03.md"
+        },
+        {
+          "id": "chapter-13-page-04",
+          "title": "13. THE DELIGHTS OF ANTICIPATION (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-04.md"
+        },
+        {
+          "id": "chapter-14-page-01",
+          "title": "14. ANNE’S CONFESSION",
+          "path": "editions/full-classic/pages/chapter-14-page-01.md"
+        },
+        {
+          "id": "chapter-14-page-02",
+          "title": "14. ANNE’S CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-02.md"
+        },
+        {
+          "id": "chapter-14-page-03",
+          "title": "14. ANNE’S CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-03.md"
+        },
+        {
+          "id": "chapter-14-page-04",
+          "title": "14. ANNE’S CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-04.md"
+        },
+        {
+          "id": "chapter-14-page-05",
+          "title": "14. ANNE’S CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-05.md"
+        },
+        {
+          "id": "chapter-14-page-06",
+          "title": "14. ANNE’S CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-06.md"
+        },
+        {
+          "id": "chapter-15-page-01",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT",
+          "path": "editions/full-classic/pages/chapter-15-page-01.md"
+        },
+        {
+          "id": "chapter-15-page-02",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-02.md"
+        },
+        {
+          "id": "chapter-15-page-03",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-03.md"
+        },
+        {
+          "id": "chapter-15-page-04",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-04.md"
+        },
+        {
+          "id": "chapter-15-page-05",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-05.md"
+        },
+        {
+          "id": "chapter-15-page-06",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-06.md"
+        },
+        {
+          "id": "chapter-15-page-07",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-07.md"
+        },
+        {
+          "id": "chapter-15-page-08",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-08.md"
+        },
+        {
+          "id": "chapter-15-page-09",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-09.md"
+        },
+        {
+          "id": "chapter-15-page-10",
+          "title": "15. A TEMPEST IN THE SCHOOL TEAPOT (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-10.md"
+        },
+        {
+          "id": "chapter-16-page-01",
+          "title": "16. DIANA IS INVITED TO TEA WITH TRAGIC RESULTS",
+          "path": "editions/full-classic/pages/chapter-16-page-01.md"
+        },
+        {
+          "id": "chapter-16-page-02",
+          "title": "16. DIANA IS INVITED TO TEA WITH TRAGIC RESULTS (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-02.md"
+        },
+        {
+          "id": "chapter-16-page-03",
+          "title": "16. DIANA IS INVITED TO TEA WITH TRAGIC RESULTS (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-03.md"
+        },
+        {
+          "id": "chapter-16-page-04",
+          "title": "16. DIANA IS INVITED TO TEA WITH TRAGIC RESULTS (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-04.md"
+        },
+        {
+          "id": "chapter-16-page-05",
+          "title": "16. DIANA IS INVITED TO TEA WITH TRAGIC RESULTS (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-05.md"
+        },
+        {
+          "id": "chapter-16-page-06",
+          "title": "16. DIANA IS INVITED TO TEA WITH TRAGIC RESULTS (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-06.md"
+        },
+        {
+          "id": "chapter-16-page-07",
+          "title": "16. DIANA IS INVITED TO TEA WITH TRAGIC RESULTS (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-07.md"
+        },
+        {
+          "id": "chapter-16-page-08",
+          "title": "16. DIANA IS INVITED TO TEA WITH TRAGIC RESULTS (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-08.md"
+        },
+        {
+          "id": "chapter-17-page-01",
+          "title": "17. A NEW INTEREST IN LIFE",
+          "path": "editions/full-classic/pages/chapter-17-page-01.md"
+        },
+        {
+          "id": "chapter-17-page-02",
+          "title": "17. A NEW INTEREST IN LIFE (continued)",
+          "path": "editions/full-classic/pages/chapter-17-page-02.md"
+        },
+        {
+          "id": "chapter-17-page-03",
+          "title": "17. A NEW INTEREST IN LIFE (continued)",
+          "path": "editions/full-classic/pages/chapter-17-page-03.md"
+        },
+        {
+          "id": "chapter-17-page-04",
+          "title": "17. A NEW INTEREST IN LIFE (continued)",
+          "path": "editions/full-classic/pages/chapter-17-page-04.md"
+        },
+        {
+          "id": "chapter-18-page-01",
+          "title": "18. ANNE TO THE RESCUE",
+          "path": "editions/full-classic/pages/chapter-18-page-01.md"
+        },
+        {
+          "id": "chapter-18-page-02",
+          "title": "18. ANNE TO THE RESCUE (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-02.md"
+        },
+        {
+          "id": "chapter-18-page-03",
+          "title": "18. ANNE TO THE RESCUE (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-03.md"
+        },
+        {
+          "id": "chapter-18-page-04",
+          "title": "18. ANNE TO THE RESCUE (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-04.md"
+        },
+        {
+          "id": "chapter-18-page-05",
+          "title": "18. ANNE TO THE RESCUE (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-05.md"
+        },
+        {
+          "id": "chapter-18-page-06",
+          "title": "18. ANNE TO THE RESCUE (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-06.md"
+        },
+        {
+          "id": "chapter-18-page-07",
+          "title": "18. ANNE TO THE RESCUE (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-07.md"
+        },
+        {
+          "id": "chapter-19-page-01",
+          "title": "19. A CONCERT, A CATASTROPHE, AND A CONFESSION",
+          "path": "editions/full-classic/pages/chapter-19-page-01.md"
+        },
+        {
+          "id": "chapter-19-page-02",
+          "title": "19. A CONCERT, A CATASTROPHE, AND A CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-02.md"
+        },
+        {
+          "id": "chapter-19-page-03",
+          "title": "19. A CONCERT, A CATASTROPHE, AND A CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-03.md"
+        },
+        {
+          "id": "chapter-19-page-04",
+          "title": "19. A CONCERT, A CATASTROPHE, AND A CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-04.md"
+        },
+        {
+          "id": "chapter-19-page-05",
+          "title": "19. A CONCERT, A CATASTROPHE, AND A CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-05.md"
+        },
+        {
+          "id": "chapter-19-page-06",
+          "title": "19. A CONCERT, A CATASTROPHE, AND A CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-06.md"
+        },
+        {
+          "id": "chapter-19-page-07",
+          "title": "19. A CONCERT, A CATASTROPHE, AND A CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-07.md"
+        },
+        {
+          "id": "chapter-19-page-08",
+          "title": "19. A CONCERT, A CATASTROPHE, AND A CONFESSION (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-08.md"
+        },
+        {
+          "id": "chapter-20-page-01",
+          "title": "20. A GOOD IMAGINATION GONE WRONG",
+          "path": "editions/full-classic/pages/chapter-20-page-01.md"
+        },
+        {
+          "id": "chapter-20-page-02",
+          "title": "20. A GOOD IMAGINATION GONE WRONG (continued)",
+          "path": "editions/full-classic/pages/chapter-20-page-02.md"
+        },
+        {
+          "id": "chapter-20-page-03",
+          "title": "20. A GOOD IMAGINATION GONE WRONG (continued)",
+          "path": "editions/full-classic/pages/chapter-20-page-03.md"
+        },
+        {
+          "id": "chapter-20-page-04",
+          "title": "20. A GOOD IMAGINATION GONE WRONG (continued)",
+          "path": "editions/full-classic/pages/chapter-20-page-04.md"
+        },
+        {
+          "id": "chapter-20-page-05",
+          "title": "20. A GOOD IMAGINATION GONE WRONG (continued)",
+          "path": "editions/full-classic/pages/chapter-20-page-05.md"
+        },
+        {
+          "id": "chapter-21-page-01",
+          "title": "21. A NEW DEPARTURE IN FLAVOURINGS",
+          "path": "editions/full-classic/pages/chapter-21-page-01.md"
+        },
+        {
+          "id": "chapter-21-page-02",
+          "title": "21. A NEW DEPARTURE IN FLAVOURINGS (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-02.md"
+        },
+        {
+          "id": "chapter-21-page-03",
+          "title": "21. A NEW DEPARTURE IN FLAVOURINGS (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-03.md"
+        },
+        {
+          "id": "chapter-21-page-04",
+          "title": "21. A NEW DEPARTURE IN FLAVOURINGS (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-04.md"
+        },
+        {
+          "id": "chapter-21-page-05",
+          "title": "21. A NEW DEPARTURE IN FLAVOURINGS (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-05.md"
+        },
+        {
+          "id": "chapter-21-page-06",
+          "title": "21. A NEW DEPARTURE IN FLAVOURINGS (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-06.md"
+        },
+        {
+          "id": "chapter-21-page-07",
+          "title": "21. A NEW DEPARTURE IN FLAVOURINGS (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-07.md"
+        },
+        {
+          "id": "chapter-21-page-08",
+          "title": "21. A NEW DEPARTURE IN FLAVOURINGS (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-08.md"
+        },
+        {
+          "id": "chapter-21-page-09",
+          "title": "21. A NEW DEPARTURE IN FLAVOURINGS (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-09.md"
+        },
+        {
+          "id": "chapter-22-page-01",
+          "title": "22. ANNE IS INVITED OUT TO TEA",
+          "path": "editions/full-classic/pages/chapter-22-page-01.md"
+        },
+        {
+          "id": "chapter-22-page-02",
+          "title": "22. ANNE IS INVITED OUT TO TEA (continued)",
+          "path": "editions/full-classic/pages/chapter-22-page-02.md"
+        },
+        {
+          "id": "chapter-22-page-03",
+          "title": "22. ANNE IS INVITED OUT TO TEA (continued)",
+          "path": "editions/full-classic/pages/chapter-22-page-03.md"
+        },
+        {
+          "id": "chapter-23-page-01",
+          "title": "23. ANNE COMES TO GRIEF IN AN AFFAIR OF HONOUR",
+          "path": "editions/full-classic/pages/chapter-23-page-01.md"
+        },
+        {
+          "id": "chapter-23-page-02",
+          "title": "23. ANNE COMES TO GRIEF IN AN AFFAIR OF HONOUR (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-02.md"
+        },
+        {
+          "id": "chapter-23-page-03",
+          "title": "23. ANNE COMES TO GRIEF IN AN AFFAIR OF HONOUR (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-03.md"
+        },
+        {
+          "id": "chapter-23-page-04",
+          "title": "23. ANNE COMES TO GRIEF IN AN AFFAIR OF HONOUR (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-04.md"
+        },
+        {
+          "id": "chapter-23-page-05",
+          "title": "23. ANNE COMES TO GRIEF IN AN AFFAIR OF HONOUR (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-05.md"
+        },
+        {
+          "id": "chapter-23-page-06",
+          "title": "23. ANNE COMES TO GRIEF IN AN AFFAIR OF HONOUR (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-06.md"
+        },
+        {
+          "id": "chapter-24-page-01",
+          "title": "24. MISS STACY AND HER PUPILS GET UP A CONCERT",
+          "path": "editions/full-classic/pages/chapter-24-page-01.md"
+        },
+        {
+          "id": "chapter-24-page-02",
+          "title": "24. MISS STACY AND HER PUPILS GET UP A CONCERT (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-02.md"
+        },
+        {
+          "id": "chapter-24-page-03",
+          "title": "24. MISS STACY AND HER PUPILS GET UP A CONCERT (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-03.md"
+        },
+        {
+          "id": "chapter-24-page-04",
+          "title": "24. MISS STACY AND HER PUPILS GET UP A CONCERT (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-04.md"
+        },
+        {
+          "id": "chapter-25-page-01",
+          "title": "25. MATTHEW INSISTS ON PUFFED SLEEVES",
+          "path": "editions/full-classic/pages/chapter-25-page-01.md"
+        },
+        {
+          "id": "chapter-25-page-02",
+          "title": "25. MATTHEW INSISTS ON PUFFED SLEEVES (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-02.md"
+        },
+        {
+          "id": "chapter-25-page-03",
+          "title": "25. MATTHEW INSISTS ON PUFFED SLEEVES (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-03.md"
+        },
+        {
+          "id": "chapter-25-page-04",
+          "title": "25. MATTHEW INSISTS ON PUFFED SLEEVES (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-04.md"
+        },
+        {
+          "id": "chapter-25-page-05",
+          "title": "25. MATTHEW INSISTS ON PUFFED SLEEVES (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-05.md"
+        },
+        {
+          "id": "chapter-25-page-06",
+          "title": "25. MATTHEW INSISTS ON PUFFED SLEEVES (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-06.md"
+        },
+        {
+          "id": "chapter-25-page-07",
+          "title": "25. MATTHEW INSISTS ON PUFFED SLEEVES (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-07.md"
+        },
+        {
+          "id": "chapter-26-page-01",
+          "title": "26. THE STORY CLUB IS FORMED",
+          "path": "editions/full-classic/pages/chapter-26-page-01.md"
+        },
+        {
+          "id": "chapter-26-page-02",
+          "title": "26. THE STORY CLUB IS FORMED (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-02.md"
+        },
+        {
+          "id": "chapter-26-page-03",
+          "title": "26. THE STORY CLUB IS FORMED (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-03.md"
+        },
+        {
+          "id": "chapter-26-page-04",
+          "title": "26. THE STORY CLUB IS FORMED (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-04.md"
+        },
+        {
+          "id": "chapter-26-page-05",
+          "title": "26. THE STORY CLUB IS FORMED (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-05.md"
+        },
+        {
+          "id": "chapter-26-page-06",
+          "title": "26. THE STORY CLUB IS FORMED (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-06.md"
+        },
+        {
+          "id": "chapter-27-page-01",
+          "title": "27. VANITY AND VEXATION OF SPIRIT",
+          "path": "editions/full-classic/pages/chapter-27-page-01.md"
+        },
+        {
+          "id": "chapter-27-page-02",
+          "title": "27. VANITY AND VEXATION OF SPIRIT (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-02.md"
+        },
+        {
+          "id": "chapter-27-page-03",
+          "title": "27. VANITY AND VEXATION OF SPIRIT (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-03.md"
+        },
+        {
+          "id": "chapter-27-page-04",
+          "title": "27. VANITY AND VEXATION OF SPIRIT (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-04.md"
+        },
+        {
+          "id": "chapter-27-page-05",
+          "title": "27. VANITY AND VEXATION OF SPIRIT (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-05.md"
+        },
+        {
+          "id": "chapter-27-page-06",
+          "title": "27. VANITY AND VEXATION OF SPIRIT (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-06.md"
+        },
+        {
+          "id": "chapter-28-page-01",
+          "title": "28. AN UNFORTUNATE LILY MAID",
+          "path": "editions/full-classic/pages/chapter-28-page-01.md"
+        },
+        {
+          "id": "chapter-28-page-02",
+          "title": "28. AN UNFORTUNATE LILY MAID (continued)",
+          "path": "editions/full-classic/pages/chapter-28-page-02.md"
+        },
+        {
+          "id": "chapter-28-page-03",
+          "title": "28. AN UNFORTUNATE LILY MAID (continued)",
+          "path": "editions/full-classic/pages/chapter-28-page-03.md"
+        },
+        {
+          "id": "chapter-28-page-04",
+          "title": "28. AN UNFORTUNATE LILY MAID (continued)",
+          "path": "editions/full-classic/pages/chapter-28-page-04.md"
+        },
+        {
+          "id": "chapter-28-page-05",
+          "title": "28. AN UNFORTUNATE LILY MAID (continued)",
+          "path": "editions/full-classic/pages/chapter-28-page-05.md"
+        },
+        {
+          "id": "chapter-28-page-06",
+          "title": "28. AN UNFORTUNATE LILY MAID (continued)",
+          "path": "editions/full-classic/pages/chapter-28-page-06.md"
+        },
+        {
+          "id": "chapter-29-page-01",
+          "title": "29. AN EPOCH IN ANNE’S LIFE",
+          "path": "editions/full-classic/pages/chapter-29-page-01.md"
+        },
+        {
+          "id": "chapter-29-page-02",
+          "title": "29. AN EPOCH IN ANNE’S LIFE (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-02.md"
+        },
+        {
+          "id": "chapter-29-page-03",
+          "title": "29. AN EPOCH IN ANNE’S LIFE (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-03.md"
+        },
+        {
+          "id": "chapter-29-page-04",
+          "title": "29. AN EPOCH IN ANNE’S LIFE (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-04.md"
+        },
+        {
+          "id": "chapter-29-page-05",
+          "title": "29. AN EPOCH IN ANNE’S LIFE (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-05.md"
+        },
+        {
+          "id": "chapter-29-page-06",
+          "title": "29. AN EPOCH IN ANNE’S LIFE (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-06.md"
+        },
+        {
+          "id": "chapter-29-page-07",
+          "title": "29. AN EPOCH IN ANNE’S LIFE (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-07.md"
+        },
+        {
+          "id": "chapter-30-page-01",
+          "title": "30. THE QUEEN’S CLASS IS ORGANIZED",
+          "path": "editions/full-classic/pages/chapter-30-page-01.md"
+        },
+        {
+          "id": "chapter-30-page-02",
+          "title": "30. THE QUEEN’S CLASS IS ORGANIZED (continued)",
+          "path": "editions/full-classic/pages/chapter-30-page-02.md"
+        },
+        {
+          "id": "chapter-30-page-03",
+          "title": "30. THE QUEEN’S CLASS IS ORGANIZED (continued)",
+          "path": "editions/full-classic/pages/chapter-30-page-03.md"
+        },
+        {
+          "id": "chapter-30-page-04",
+          "title": "30. THE QUEEN’S CLASS IS ORGANIZED (continued)",
+          "path": "editions/full-classic/pages/chapter-30-page-04.md"
+        },
+        {
+          "id": "chapter-30-page-05",
+          "title": "30. THE QUEEN’S CLASS IS ORGANIZED (continued)",
+          "path": "editions/full-classic/pages/chapter-30-page-05.md"
+        },
+        {
+          "id": "chapter-30-page-06",
+          "title": "30. THE QUEEN’S CLASS IS ORGANIZED (continued)",
+          "path": "editions/full-classic/pages/chapter-30-page-06.md"
+        },
+        {
+          "id": "chapter-30-page-07",
+          "title": "30. THE QUEEN’S CLASS IS ORGANIZED (continued)",
+          "path": "editions/full-classic/pages/chapter-30-page-07.md"
+        },
+        {
+          "id": "chapter-30-page-08",
+          "title": "30. THE QUEEN’S CLASS IS ORGANIZED (continued)",
+          "path": "editions/full-classic/pages/chapter-30-page-08.md"
+        },
+        {
+          "id": "chapter-30-page-09",
+          "title": "30. THE QUEEN’S CLASS IS ORGANIZED (continued)",
+          "path": "editions/full-classic/pages/chapter-30-page-09.md"
+        },
+        {
+          "id": "chapter-31-page-01",
+          "title": "31. WHERE THE BROOK AND RIVER MEET",
+          "path": "editions/full-classic/pages/chapter-31-page-01.md"
+        },
+        {
+          "id": "chapter-31-page-02",
+          "title": "31. WHERE THE BROOK AND RIVER MEET (continued)",
+          "path": "editions/full-classic/pages/chapter-31-page-02.md"
+        },
+        {
+          "id": "chapter-31-page-03",
+          "title": "31. WHERE THE BROOK AND RIVER MEET (continued)",
+          "path": "editions/full-classic/pages/chapter-31-page-03.md"
+        },
+        {
+          "id": "chapter-31-page-04",
+          "title": "31. WHERE THE BROOK AND RIVER MEET (continued)",
+          "path": "editions/full-classic/pages/chapter-31-page-04.md"
+        },
+        {
+          "id": "chapter-31-page-05",
+          "title": "31. WHERE THE BROOK AND RIVER MEET (continued)",
+          "path": "editions/full-classic/pages/chapter-31-page-05.md"
+        },
+        {
+          "id": "chapter-32-page-01",
+          "title": "32. THE PASS LIST IS OUT",
+          "path": "editions/full-classic/pages/chapter-32-page-01.md"
+        },
+        {
+          "id": "chapter-32-page-02",
+          "title": "32. THE PASS LIST IS OUT (continued)",
+          "path": "editions/full-classic/pages/chapter-32-page-02.md"
+        },
+        {
+          "id": "chapter-32-page-03",
+          "title": "32. THE PASS LIST IS OUT (continued)",
+          "path": "editions/full-classic/pages/chapter-32-page-03.md"
+        },
+        {
+          "id": "chapter-32-page-04",
+          "title": "32. THE PASS LIST IS OUT (continued)",
+          "path": "editions/full-classic/pages/chapter-32-page-04.md"
+        },
+        {
+          "id": "chapter-32-page-05",
+          "title": "32. THE PASS LIST IS OUT (continued)",
+          "path": "editions/full-classic/pages/chapter-32-page-05.md"
+        },
+        {
+          "id": "chapter-32-page-06",
+          "title": "32. THE PASS LIST IS OUT (continued)",
+          "path": "editions/full-classic/pages/chapter-32-page-06.md"
+        },
+        {
+          "id": "chapter-33-page-01",
+          "title": "33. THE HOTEL CONCERT",
+          "path": "editions/full-classic/pages/chapter-33-page-01.md"
+        },
+        {
+          "id": "chapter-33-page-02",
+          "title": "33. THE HOTEL CONCERT (continued)",
+          "path": "editions/full-classic/pages/chapter-33-page-02.md"
+        },
+        {
+          "id": "chapter-33-page-03",
+          "title": "33. THE HOTEL CONCERT (continued)",
+          "path": "editions/full-classic/pages/chapter-33-page-03.md"
+        },
+        {
+          "id": "chapter-33-page-04",
+          "title": "33. THE HOTEL CONCERT (continued)",
+          "path": "editions/full-classic/pages/chapter-33-page-04.md"
+        },
+        {
+          "id": "chapter-33-page-05",
+          "title": "33. THE HOTEL CONCERT (continued)",
+          "path": "editions/full-classic/pages/chapter-33-page-05.md"
+        },
+        {
+          "id": "chapter-33-page-06",
+          "title": "33. THE HOTEL CONCERT (continued)",
+          "path": "editions/full-classic/pages/chapter-33-page-06.md"
+        },
+        {
+          "id": "chapter-33-page-07",
+          "title": "33. THE HOTEL CONCERT (continued)",
+          "path": "editions/full-classic/pages/chapter-33-page-07.md"
+        },
+        {
+          "id": "chapter-34-page-01",
+          "title": "34. A QUEEN’S GIRL",
+          "path": "editions/full-classic/pages/chapter-34-page-01.md"
+        },
+        {
+          "id": "chapter-34-page-02",
+          "title": "34. A QUEEN’S GIRL (continued)",
+          "path": "editions/full-classic/pages/chapter-34-page-02.md"
+        },
+        {
+          "id": "chapter-34-page-03",
+          "title": "34. A QUEEN’S GIRL (continued)",
+          "path": "editions/full-classic/pages/chapter-34-page-03.md"
+        },
+        {
+          "id": "chapter-34-page-04",
+          "title": "34. A QUEEN’S GIRL (continued)",
+          "path": "editions/full-classic/pages/chapter-34-page-04.md"
+        },
+        {
+          "id": "chapter-34-page-05",
+          "title": "34. A QUEEN’S GIRL (continued)",
+          "path": "editions/full-classic/pages/chapter-34-page-05.md"
+        },
+        {
+          "id": "chapter-35-page-01",
+          "title": "35. THE WINTER AT QUEEN’S",
+          "path": "editions/full-classic/pages/chapter-35-page-01.md"
+        },
+        {
+          "id": "chapter-35-page-02",
+          "title": "35. THE WINTER AT QUEEN’S (continued)",
+          "path": "editions/full-classic/pages/chapter-35-page-02.md"
+        },
+        {
+          "id": "chapter-35-page-03",
+          "title": "35. THE WINTER AT QUEEN’S (continued)",
+          "path": "editions/full-classic/pages/chapter-35-page-03.md"
+        },
+        {
+          "id": "chapter-36-page-01",
+          "title": "36. THE GLORY AND THE DREAM",
+          "path": "editions/full-classic/pages/chapter-36-page-01.md"
+        },
+        {
+          "id": "chapter-36-page-02",
+          "title": "36. THE GLORY AND THE DREAM (continued)",
+          "path": "editions/full-classic/pages/chapter-36-page-02.md"
+        },
+        {
+          "id": "chapter-36-page-03",
+          "title": "36. THE GLORY AND THE DREAM (continued)",
+          "path": "editions/full-classic/pages/chapter-36-page-03.md"
+        },
+        {
+          "id": "chapter-36-page-04",
+          "title": "36. THE GLORY AND THE DREAM (continued)",
+          "path": "editions/full-classic/pages/chapter-36-page-04.md"
+        },
+        {
+          "id": "chapter-37-page-01",
+          "title": "37. THE REAPER WHOSE NAME IS DEATH",
+          "path": "editions/full-classic/pages/chapter-37-page-01.md"
+        },
+        {
+          "id": "chapter-37-page-02",
+          "title": "37. THE REAPER WHOSE NAME IS DEATH (continued)",
+          "path": "editions/full-classic/pages/chapter-37-page-02.md"
+        },
+        {
+          "id": "chapter-37-page-03",
+          "title": "37. THE REAPER WHOSE NAME IS DEATH (continued)",
+          "path": "editions/full-classic/pages/chapter-37-page-03.md"
+        },
+        {
+          "id": "chapter-37-page-04",
+          "title": "37. THE REAPER WHOSE NAME IS DEATH (continued)",
+          "path": "editions/full-classic/pages/chapter-37-page-04.md"
+        },
+        {
+          "id": "chapter-37-page-05",
+          "title": "37. THE REAPER WHOSE NAME IS DEATH (continued)",
+          "path": "editions/full-classic/pages/chapter-37-page-05.md"
+        },
+        {
+          "id": "chapter-38-page-01",
+          "title": "38. THE BEND IN THE ROAD",
+          "path": "editions/full-classic/pages/chapter-38-page-01.md"
+        },
+        {
+          "id": "chapter-38-page-02",
+          "title": "38. THE BEND IN THE ROAD (continued)",
+          "path": "editions/full-classic/pages/chapter-38-page-02.md"
+        },
+        {
+          "id": "chapter-38-page-03",
+          "title": "38. THE BEND IN THE ROAD (continued)",
+          "path": "editions/full-classic/pages/chapter-38-page-03.md"
+        },
+        {
+          "id": "chapter-38-page-04",
+          "title": "38. THE BEND IN THE ROAD (continued)",
+          "path": "editions/full-classic/pages/chapter-38-page-04.md"
+        },
+        {
+          "id": "chapter-38-page-05",
+          "title": "38. THE BEND IN THE ROAD (continued)",
+          "path": "editions/full-classic/pages/chapter-38-page-05.md"
+        },
+        {
+          "id": "chapter-38-page-06",
+          "title": "38. THE BEND IN THE ROAD (continued)",
+          "path": "editions/full-classic/pages/chapter-38-page-06.md"
+        }
+      ]
+    }
+  ]
+}
