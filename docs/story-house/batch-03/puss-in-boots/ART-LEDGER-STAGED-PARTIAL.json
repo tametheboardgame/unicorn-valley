@@ -1,9 +1,49 @@
 {
   "titleId": "puss-in-boots",
-  "status": "modern_generation_blocked_by_account_quota",
+  "status": "partial_modern_art_staged",
   "expectedModernImages": 7,
-  "selectedAnchor": null,
-  "assets": [],
-  "resumeAfter": "2026-12-30T14:47:21Z",
-  "resumeCondition": "Actual quota reset; do not call imagegen before then. Source material and all prompts committed."
+  "selectedAnchor": "sh2-b03-puss-in-boots-01-boots-v01.png",
+  "assets": [
+    {
+      "scene": "01-boots",
+      "sourceName": "sh2-b03-puss-in-boots-01-boots-v01.png",
+      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-puss-in-boots-01-boots-v01.png",
+      "sourceGitBlobSha": "c81e4420c2c53bffefa36931e30e45f6ec65bdd7",
+      "sourceSizeBytes": 3525358,
+      "sha256": "91f7f7ed929b2b6e4d8225697de6d86802bc2adcc293f3e8fc3f002fe0cf648c",
+      "md5": "42ba5add6cc60ccbca3e637dfdaf901c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "locallyExpectedOutput": {
+        "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+        "gitSha": "200dd8490ff8b587e74b8e52323d68d0b1341484",
+        "sha256": "82811fd4ece999ddb367fed07cd041fdd35e4f550d731a32d695be380e136081",
+        "sizeBytes": 522068,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 2.86798
+      },
+      "review": "pass",
+      "reviewEvidence": "Actual image inspected: natural silver tabby with white muzzle/chest, emerald eyes, striped single tail and exactly two brown boots; kneeling Jack in patched teal vest and cream shirt, three visible silver coins, tailor handing canvas sack, mill and stream visible through opening. Warm painterly style, no text. Source and WIF-expected transform decoded; WIF actual pending.",
+      "stagingVerified": true,
+      "driveFileId": "1G4HlDmnj5akN8vK6VS8oQ8ouG6bD5Rej",
+      "driveMD5": "42ba5add6cc60ccbca3e637dfdaf901c",
+      "driveSHA256": "91f7f7ed929b2b6e4d8225697de6d86802bc2adcc293f3e8fc3f002fe0cf648c",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    }
+  ],
+  "remaining": [
+    "02-court",
+    "03-river",
+    "04-fields",
+    "05-lion",
+    "06-mouse",
+    "07-hearth"
+  ],
+  "notes": "Actual source-PNG review and Drive exact readback verified. No WIF or publication until all selected title images ready."
 }

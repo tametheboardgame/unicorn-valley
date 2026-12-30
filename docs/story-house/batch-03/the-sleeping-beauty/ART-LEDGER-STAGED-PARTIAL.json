@@ -1,9 +1,34 @@
 {
   "titleId": "the-sleeping-beauty",
-  "status": "modern_generation_blocked_by_account_quota",
+  "status": "modern_anchor_candidates_reviewed_repairs_required",
   "expectedModernImages": 7,
   "selectedAnchor": null,
   "assets": [],
-  "resumeAfter": "2026-12-30T14:47:21Z",
-  "resumeCondition": "Actual quota reset; do not call imagegen before then. Source material and all prompts committed."
+  "provisionalReferences": [
+    {
+      "scene": "01-fairies",
+      "sourceGitBlobSha": "283fd2b4eaacbae7b8415aee488dd7d9cc0c4de0",
+      "sha256": "acbd888b690adf4c28582b529f2648ccf2e781ff51be789e3088b04d1ef8aa48",
+      "sourceSizeBytes": 3934550,
+      "localSourcePath": "/tmp/b03-pyle/art/sleep01-raw.png",
+      "reason": "Exactly six fairy women, baby and royal couple; goblets are gold, not cut jewels. Repair cups only before staging."
+    },
+    {
+      "scene": "03-spindle",
+      "sourceGitBlobSha": "81940f9e60766a584ef3a91613014d067b38c6b4",
+      "sha256": "5f491bd01384b829170754e92d43db62de4bd7b6d491b9cb3c665ef34eb2cfef",
+      "sourceSizeBytes": 3635561,
+      "localSourcePath": "/tmp/b03-pyle/art/sleep03-raw.png",
+      "reason": "Princess and tower furnishings excellent, but distant castle visible from her own castle tower. Repair window view only."
+    },
+    {
+      "scene": "05-roses",
+      "sourceGitBlobSha": "36e47679694975f3e2a241c708eb5f8b9a5fd3c8",
+      "sha256": "cace101b91055d834c0ef1f0b3aa0aebc5fdcd9209674ea65595e5f86751bd16",
+      "sourceSizeBytes": 3943687,
+      "localSourcePath": "/tmp/b03-pyle/art/sleep05-raw.png",
+      "reason": "Prince, grey mare and castle design consistent; horse facing away from castle though plot requires approach. Repair perspective preserving character/castle."
+    }
+  ],
+  "notes": "Three reference images intentionally not uploaded to Drive; repairs pending. All other scenes use the references to lock character designs."
 }
