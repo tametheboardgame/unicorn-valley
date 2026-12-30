@@ -1,6 +1,6 @@
 {
   "title": "black-beauty",
-  "state": "all modern images staged and local exact transform verified; WIF materialisation pending",
+  "state": "all 24 selected originals, Drive metadata and WIF committed WebPs verified",
   "planned": 24,
   "staged": 24,
   "selected": [
@@ -33,11 +33,12 @@
       "revision": 1,
       "actualVisualReview": "PASS: young adult Beauty exact star/right hind sock/back patch, kind older bearded Farmer Grey in brown coat and cap, calm bridle training.",
       "sourceDriveVerified": true,
-      "classicAnchor": [3, 5],
+      "classicAnchor": [3, 4],
       "expectedWebpSha256": "72f3db3f936dff68e12c538bb0909fb93624d622e21aebda973fb73a41048647",
       "expectedWebpBytes": 494052,
       "expectedWidth": 1536,
-      "expectedHeight": 1024
+      "expectedHeight": 1024,
+      "classicPlacementReview": "PASS refined original paragraph anchor after final contact-sheet/source collation."
     },
     {
       "id": "03-birtwick",
@@ -118,11 +119,12 @@
       "revision": 2,
       "actualVisualReview": "PASS revision2: night in winter, safe stable lantern and hearth before smoke, adult James checks hay; Ginger narrow pale forehead detail matches original small streak, Beauty exact one white sock and star, angle partly obscures foot anatomy.",
       "sourceDriveVerified": true,
-      "classicAnchor": [15, 14],
+      "classicAnchor": [15, 2],
       "expectedWebpSha256": "7b2835cf9b281cd9d479c308a3e37541f15762bd9b5f4125bb0ece0189093e23",
       "expectedWebpBytes": 513604,
       "expectedWidth": 1536,
-      "expectedHeight": 1024
+      "expectedHeight": 1024,
+      "classicPlacementReview": "PASS refined original paragraph anchor after final contact-sheet/source collation."
     },
     {
       "id": "08-rescue",
@@ -152,12 +154,13 @@
       "revision": 1,
       "actualVisualReview": "PASS: Moonlit doctor's house and John with tired but unharmed Beauty, exact forehead star, one white right hind sock, correctly dark feet and same stable anchor anatomy.",
       "sourceDriveVerified": true,
-      "classicAnchor": [18, 9],
+      "classicAnchor": [18, 13],
       "actualAlt": "John Manly gently strokes Black Beauty outside the doctor’s warmly lit house at night.",
       "expectedWebpSha256": "cb74ef437369835d9dafad41b291fe8a6aefdfb13b47cbc8c703d9d8d7f21dba",
       "expectedWebpBytes": 462252,
       "expectedWidth": 1536,
-      "expectedHeight": 1024
+      "expectedHeight": 1024,
+      "classicPlacementReview": "PASS refined original paragraph anchor after final contact-sheet/source collation."
     },
     {
       "id": "10-joe",
@@ -220,11 +223,11 @@
       "revision": 2,
       "actualVisualReview": "PASS revision2: actual lonely country road and riding saddle, no impossible carriage, adults distinct; Beauty front knee marks and exact white star/right hind sock, no graphic harms.",
       "sourceDriveVerified": true,
-      "classicAnchor": [26, 1],
       "expectedWebpSha256": "6b446a92c9a5629855f7d8498a5ee9f17615a7625dc3e4be4c72585656409282",
       "expectedWebpBytes": 429544,
       "expectedWidth": 1536,
-      "expectedHeight": 1024
+      "expectedHeight": 1024,
+      "classicPlacementReview": "Modern child-safe roadside recovery scene omits Ginger, dog-cart and Reuben; do not reuse as literal Classic depiction."
     },
     {
       "id": "14-hired-horse",
@@ -254,11 +257,12 @@
       "revision": 2,
       "actualVisualReview": "PASS revision2: only one Jerry, distinct moustache/navy coat, inspecting Beauty while fair stalls behind; no duplicate, corrected identity/scene.",
       "sourceDriveVerified": true,
-      "classicAnchor": [32, 4],
+      "classicAnchor": [32, 5],
       "expectedWebpSha256": "9e86ffc39ced18cc39b6aa47730cd9873e4ee50c2c0cb102a1c3048ad850802d",
       "expectedWebpBytes": 531854,
       "expectedWidth": 1536,
-      "expectedHeight": 1024
+      "expectedHeight": 1024,
+      "classicPlacementReview": "PASS refined original paragraph anchor after final contact-sheet/source collation."
     },
     {
       "id": "16-london-cab",
@@ -305,11 +309,11 @@
       "revision": 2,
       "actualVisualReview": "PASS revision2: Dolly brings warm parcel to same Jerry, distinct grey-haired gentleman with spectacles and top hat, correct rain/cab scene and Beauty markings.",
       "sourceDriveVerified": true,
-      "classicAnchor": [38, 3],
       "expectedWebpSha256": "82702b636e7d8607ab07d60a4dd6543bc95900730fbf46d694daff09f4b98be4",
       "expectedWebpBytes": 569568,
       "expectedWidth": 1536,
-      "expectedHeight": 1024
+      "expectedHeight": 1024,
+      "classicPlacementReview": "Modern meal depiction uses basket rather than the source soup basin; omit from Classic art set."
     },
     {
       "id": "19-ginger-london",
@@ -470,5 +474,9 @@
       "id": "22-hard-times",
       "reason": "cart incorrectly in front of horse; revision 3 queued"
     }
-  ]
+  ],
+  "wifRunId": 52781802607,
+  "wifAssetHead": "835035e3872f84c2e05671a79cf37f0c375df4eb",
+  "all24DecodedWebpContactSheetVisualPass": true,
+  "classicModernPlacementCount": 17
 }

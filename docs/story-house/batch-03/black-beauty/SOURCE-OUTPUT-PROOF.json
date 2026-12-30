@@ -7,5 +7,12 @@
   "allClassicHistoricsMapped": 18,
   "allClassicHistoricsActuallyVisuallyReviewed": true,
   "historicModernSubsetCount": 8,
-  "modernGenerationPending": 24
+  "modernGenerationPending": 0,
+  "modernVisualSelected": 24,
+  "modernDriveMetadataVerified": 24,
+  "modernWifPending": 0,
+  "modernWifExactVerified": 24,
+  "modernIllustrationsReusedClassic": 17,
+  "modernContactSheetReviewed": true,
+  "canonicalCatalogueHiddenValidation": "pass"
 }

@@ -1,6 +1,6 @@
 {
   "title": "black-beauty",
-  "state": "partial",
+  "state": "Historical partial checkpoint (superseded by ART-LEDGER.json and WIF-OUTPUT-PROOF.json; all 24 now verified)",
   "planned": 24,
   "staged": 16,
   "selected": [
@@ -306,5 +306,6 @@
       "id": "22-hard-times",
       "reason": "cart incorrectly in front of horse; revision 3 queued"
     }
-  ]
+  ],
+  "superseded": true
 }
