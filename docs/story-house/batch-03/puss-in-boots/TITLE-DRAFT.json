@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "manuscript_ready_historic_art_verified_modern_art_pending_quota",
+  "status": "manuscript_and_all_illustrations_qualified",
   "titleId": "puss-in-boots",
   "title": "Puss in Boots",
   "author": "Katharine Pyle",
@@ -120,5 +120,6 @@
       "classicBlockId": "p073"
     }
   ],
-  "visualReviewNote": "Cover choice revised after actual 3:4 centre crop review: centrally composed Puss with both boots, tail and face"
+  "visualReviewNote": "Cover choice revised after actual 3:4 centre crop review: centrally composed Puss with both boots, tail and face",
+  "wifRun": 52780004259
 }

@@ -1,6 +1,6 @@
 {
   "titleId": "the-sleeping-beauty",
-  "status": "all_7_modern_sources_visually_reviewed_and_staged",
+  "status": "assets_ready",
   "expectedModernImages": 7,
   "selectedAnchor": "sh2-b03-the-sleeping-beauty-01-fairies-v02.png",
   "assets": [
@@ -29,7 +29,18 @@
       "driveMD5": "66663f7ab87354e16e93aaff482d7d89",
       "driveSHA256": "156dee25dc68f5c0c4e539a3528b2f815f61901a7b98402bb8c121c615c68ff7",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "sourceGitBlobStored": false
+      "sourceGitBlobStored": false,
+      "materialisedOutput": {
+        "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+        "expectedGitSha": "25a880fb609afc76226f9cb68693b8de4cd1ffcb",
+        "actualGitSha": "25a880fb609afc76226f9cb68693b8de4cd1ffcb",
+        "sizeBytes": 598538,
+        "actualSizeBytes": 598538,
+        "sha256": "90c2cb4bab02522cd8cbe328fb4fefa824c0d7f498294c0f8bce33a37bf08a10",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
+      }
     },
     {
       "scene": "02-curse",
@@ -56,7 +67,18 @@
       "driveMD5": "d4a1e0a0236ae049748bc7c43a38bb80",
       "driveSHA256": "0fc20e86439ffd202e84b137313950fcf627ee90622ee7f2a51a4efa431e38a4",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "sourceGitBlobStored": false
+      "sourceGitBlobStored": false,
+      "materialisedOutput": {
+        "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
+        "expectedGitSha": "33ef141a805b7fdb2e1fcc17ebd528157d6deaa8",
+        "actualGitSha": "33ef141a805b7fdb2e1fcc17ebd528157d6deaa8",
+        "sizeBytes": 595052,
+        "actualSizeBytes": 595052,
+        "sha256": "2ef993d24a37338c5f95b29ec1e4b15aa3c48f782f04358e94d949f1b1065724",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
+      }
     },
     {
       "scene": "03-spindle",
@@ -83,7 +105,18 @@
       "driveMD5": "9ca83860596d9a0264ebd0347aacbc15",
       "driveSHA256": "d3af2c338195652e40b77fe750228001409a1fa367631c3e9de72098eb441ee1",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "sourceGitBlobStored": false
+      "sourceGitBlobStored": false,
+      "materialisedOutput": {
+        "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+        "expectedGitSha": "04529c74c1de4953204c2bdfa32b5aa2e055eac2",
+        "actualGitSha": "04529c74c1de4953204c2bdfa32b5aa2e055eac2",
+        "sizeBytes": 479656,
+        "actualSizeBytes": 479656,
+        "sha256": "b232f50d6f3f37219806891a3543824d7b97f4998cd6191102512819fd4153a6",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
+      }
     },
     {
       "scene": "04-forest",
@@ -110,7 +143,18 @@
       "driveMD5": "69c0d252c4fc3d0cbc446ecd49b9940a",
       "driveSHA256": "783af801bc136599ed32ac46536c61dcbe9fa7d8805bd5db82eef45e3813dab2",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "sourceGitBlobStored": false
+      "sourceGitBlobStored": false,
+      "materialisedOutput": {
+        "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
+        "expectedGitSha": "4b2e9500c41ce4719136e126f274f5c27ebdd61b",
+        "actualGitSha": "4b2e9500c41ce4719136e126f274f5c27ebdd61b",
+        "sizeBytes": 538126,
+        "actualSizeBytes": 538126,
+        "sha256": "eac9623cdb915a1dca671870a4f420516062d01b4654d33f9bb668b2d84ff864",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
+      }
     },
     {
       "scene": "05-roses",
@@ -137,7 +181,18 @@
       "driveMD5": "8f1550597ca9267b8ed39589ea94e1de",
       "driveSHA256": "6c70571f5f8b53669e7c3e3bafdb828fa80181dddd4a970cf97a6f6f6d2520da",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "sourceGitBlobStored": false
+      "sourceGitBlobStored": false,
+      "materialisedOutput": {
+        "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
+        "expectedGitSha": "dd936d1da0ae32b900a8fc6c86d7f21da6687221",
+        "actualGitSha": "dd936d1da0ae32b900a8fc6c86d7f21da6687221",
+        "sizeBytes": 594586,
+        "actualSizeBytes": 594586,
+        "sha256": "3de3c11cb962b20fcd6c11fed3097c2cb4c00f258c2597e9df2b2ba0e34bf61c",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
+      }
     },
     {
       "scene": "06-waking",
@@ -164,7 +219,18 @@
       "driveMD5": "a52e184a6c06f606ed67efac49f20422",
       "driveSHA256": "e76d9d8796189801778c8c621a2f3f140a0703b5c2fcbff33c4216022152f767",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "sourceGitBlobStored": false
+      "sourceGitBlobStored": false,
+      "materialisedOutput": {
+        "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-06-waking.webp",
+        "expectedGitSha": "45c1d673841ac55ead3e2c4e7079bd86b1152259",
+        "actualGitSha": "45c1d673841ac55ead3e2c4e7079bd86b1152259",
+        "sizeBytes": 514242,
+        "actualSizeBytes": 514242,
+        "sha256": "246f0b2d812dc171536aba80a7ee03745e4c72386e02c4ae349f7750e50b09f6",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
+      }
     },
     {
       "scene": "07-garden",
@@ -191,10 +257,21 @@
       "driveMD5": "4c0911b212962143f40e3d4b392f1db4",
       "driveSHA256": "dac9d6cd34de833755281c42acfdbfc04cd918c7c198a4df7a3c127e53bfbae1",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "sourceGitBlobStored": false
+      "sourceGitBlobStored": false,
+      "materialisedOutput": {
+        "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+        "expectedGitSha": "94c9b137468e27b34c7de79f8ec5a07359afa839",
+        "actualGitSha": "94c9b137468e27b34c7de79f8ec5a07359afa839",
+        "sizeBytes": 639230,
+        "actualSizeBytes": 639230,
+        "sha256": "b2573e9035c801d9b8d789531088ca8d68aa3e7ea69ebec8efefaa89c0017744",
+        "dimensions": [1536, 1024],
+        "exactGitBlobMatch": true,
+        "actualWifOutputVerified": true
+      }
     }
   ],
   "provisionalReferences": [],
-  "notes": "All seven exact PNGs staged and metadata verified. Visual fixes complete: jewel cups, castle-view duplication, closed forest then blooming open route, rider direction; same characters/props. Garden scene centre-safe cover; WIF actual output pending.",
+  "notes": "All seven exact PNGs staged and metadata verified. Visual fixes complete: jewel cups, castle-view duplication, closed forest then blooming open route, rider direction; same characters/props. Garden scene centre-safe cover; WIF actual output pending. WIF run 52780004259 passed; all actual output file Git SHA and byte size exactly match independently transformed and decoded expected WebPs.",
   "coverScene": "07-garden"
 }

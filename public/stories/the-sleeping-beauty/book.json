@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 2,
+  "id": "the-sleeping-beauty",
+  "title": "The Sleeping Beauty",
+  "description": "An enchanted forest keeps a princess and her castle asleep for a hundred years, until a kind visitor arrives on the morning the spell ends.",
+  "catalogueBlurb": "A kind visitor finds a princess in a castle asleep for a hundred years.",
+  "cover": {
+    "path": "illustrations/generated/the-sleeping-beauty-07-garden.webp",
+    "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/pyle-waking.webp",
+        "alt": "Pyle's original drawing of the newly awake princess sitting on her couch with the prince standing beside her."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Original source illustration by Katharine Pyle (d.1938), exact 1918 source scan matched. US and UK public domain, individual source and checksums in historic-art ledger."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-sleeping-beauty-07-garden.webp",
+        "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Selected actual images reviewed for scene and visual continuity. Exact Drive source and materialised WebP output verified. Original modern art, separately credited historical illustrations."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Katharine Pyle’s 1918 Mother’s Nursery Tales",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Follows Pyle’s six invited fairy godmothers and a forgotten seventh, gemstone cups, spindle prophecy in the seventeenth year, tower and whole-castle sleep, enchanted forest, hundred years, kind prince asking the old man, rose-coloured flowering path and reunion. Modern curse is deep sleep rather than death; a gentle greeting replaces the nonconsensual kiss, and the adult couple freely choose marriage after friendship. No punitive beauty-as-worth or modern animated-film details. The complete 1918 text retains its original wording and events independently."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Selected actual images reviewed for scene and visual continuity. Exact Drive source and materialised WebP output verified. Original modern art, separately credited historical illustrations."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Follows Pyle’s six invited fairy godmothers and a forgotten seventh, gemstone cups, spindle prophecy in the seventeenth year, tower and whole-castle sleep, enchanted forest, hundred years, kind prince asking the old man, rose-coloured flowering path and reunion. Modern curse is deep sleep rather than death; a gentle greeting replaces the nonconsensual kiss, and the adult couple freely choose marriage after friendship. No punitive beauty-as-worth or modern animated-film details. The complete 1918 text retains its original wording and events independently."
+      },
+      "chapters": [
+        {
+          "id": "the-fairy-feast",
+          "title": "The Fairy Feast",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-forgotten-fairy",
+          "title": "The Forgotten Fairy",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-tower-door",
+          "title": "The Tower Door",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "a-hundred-years",
+          "title": "A Hundred Years",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-blossoming-path",
+          "title": "The Blossoming Path",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "the-gentle-awakening",
+          "title": "A Gentle Awakening",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "a-new-morning",
+          "title": "A New Morning",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Selected actual images reviewed for scene and visual continuity. Exact Drive source and materialised WebP output verified. Original modern art, separately credited historical illustrations."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-fairy-feast",
+              "illustrations": [
+                {
+                  "id": "generated-01-fairies",
+                  "blockId": "six-goblets",
+                  "path": "illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+                  "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-forgotten-fairy",
+              "illustrations": [
+                {
+                  "id": "generated-02-curse",
+                  "blockId": "the-sixth-fairy",
+                  "path": "illustrations/generated/the-sleeping-beauty-02-curse.webp",
+                  "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-tower-door",
+              "illustrations": [
+                {
+                  "id": "generated-03-spindle",
+                  "blockId": "the-spinning-wheel",
+                  "path": "illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+                  "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-hundred-years",
+              "illustrations": [
+                {
+                  "id": "generated-04-forest",
+                  "blockId": "the-enchanted-forest",
+                  "path": "illustrations/generated/the-sleeping-beauty-04-forest.webp",
+                  "alt": "A dark magical forest grows up around the quiet castle as the years pass.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-blossoming-path",
+              "illustrations": [
+                {
+                  "id": "generated-05-roses",
+                  "blockId": "the-rose-path",
+                  "path": "illustrations/generated/the-sleeping-beauty-05-roses.webp",
+                  "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-gentle-awakening",
+              "illustrations": [
+                {
+                  "id": "generated-06-waking",
+                  "blockId": "the-princess-wakes",
+                  "path": "illustrations/generated/the-sleeping-beauty-06-waking.webp",
+                  "alt": "The newly awakened princess sits up on the green couch while the prince offers a friendly greeting from beside it.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-new-morning",
+              "illustrations": [
+                {
+                  "id": "generated-07-garden",
+                  "blockId": "the-garden-friends",
+                  "path": "illustrations/generated/the-sleeping-beauty-07-garden.webp",
+                  "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Story House artwork with separately credited 1918 Katharine Pyle artwork",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Clearly labelled mixed Historic + Modern picture-book set: compatible historic illustration replaces one matching page; other pages retain Modern art. Historical work individually attributed."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-fairy-feast",
+              "illustrations": [
+                {
+                  "id": "generated-01-fairies",
+                  "blockId": "six-goblets",
+                  "path": "illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+                  "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-forgotten-fairy",
+              "illustrations": [
+                {
+                  "id": "generated-02-curse",
+                  "blockId": "the-sixth-fairy",
+                  "path": "illustrations/generated/the-sleeping-beauty-02-curse.webp",
+                  "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-tower-door",
+              "illustrations": [
+                {
+                  "id": "generated-03-spindle",
+                  "blockId": "the-spinning-wheel",
+                  "path": "illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+                  "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-hundred-years",
+              "illustrations": [
+                {
+                  "id": "generated-04-forest",
+                  "blockId": "the-enchanted-forest",
+                  "path": "illustrations/generated/the-sleeping-beauty-04-forest.webp",
+                  "alt": "A dark magical forest grows up around the quiet castle as the years pass.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-blossoming-path",
+              "illustrations": [
+                {
+                  "id": "generated-05-roses",
+                  "blockId": "the-rose-path",
+                  "path": "illustrations/generated/the-sleeping-beauty-05-roses.webp",
+                  "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-gentle-awakening",
+              "illustrations": [
+                {
+                  "id": "pyle-waking",
+                  "blockId": "the-princess-wakes",
+                  "path": "illustrations/historic/pyle-waking.webp",
+                  "alt": "Pyle's original drawing of the newly awake princess sitting on her couch with the prince standing beside her.",
+                  "placement": "full-width",
+                  "width": 372,
+                  "height": 331,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-new-morning",
+              "illustrations": [
+                {
+                  "id": "generated-07-garden",
+                  "blockId": "the-garden-friends",
+                  "path": "illustrations/generated/the-sleeping-beauty-07-garden.webp",
+                  "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Katharine Pyle",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales (1918), THE SLEEPING BEAUTY, complete named Gutenberg transcription",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Complete attributed Gutenberg narrative, paragraph order retained and collated against the 1918 physical scan. UK and US public domain; not a claim of exact first-print typography."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Original source illustration by Katharine Pyle (d.1938), exact 1918 source scan matched. US and UK public domain, individual source and checksums in historic-art ledger."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed Gutenberg text arrangement"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Original 1918 wording and events preserved. The Modern adaptation is child-friendly default; sensitive differences are explained in the title editorial record."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Sleeping Beauty",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Original source illustration by Katharine Pyle (d.1938), exact 1918 source scan matched. US and UK public domain, individual source and checksums in historic-art ledger."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "pyle-waking",
+                  "blockId": "p041",
+                  "path": "illustrations/historic/pyle-waking.webp",
+                  "alt": "Pyle's original drawing of the newly awake princess sitting on her couch with the prince standing beside her.",
+                  "placement": "full-width",
+                  "width": 372,
+                  "height": 331,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Selected actual images reviewed for scene and visual continuity. Exact Drive source and materialised WebP output verified. Original modern art, separately credited historical illustrations."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-fairies",
+                  "blockId": "p003",
+                  "path": "illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+                  "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-02-curse",
+                  "blockId": "p015",
+                  "path": "illustrations/generated/the-sleeping-beauty-02-curse.webp",
+                  "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-03-spindle",
+                  "blockId": "p023",
+                  "path": "illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+                  "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-04-forest",
+                  "blockId": "p030",
+                  "path": "illustrations/generated/the-sleeping-beauty-04-forest.webp",
+                  "alt": "A dark magical forest grows up around the quiet castle as the years pass.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-05-roses",
+                  "blockId": "p038",
+                  "path": "illustrations/generated/the-sleeping-beauty-05-roses.webp",
+                  "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-06-waking",
+                  "blockId": "p041",
+                  "path": "illustrations/generated/the-sleeping-beauty-06-waking.webp",
+                  "alt": "The newly awakened princess sits up on the green couch while the prince offers a friendly greeting from beside it.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

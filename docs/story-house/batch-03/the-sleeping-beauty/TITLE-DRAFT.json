@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "manuscript_ready_historic_art_verified_modern_art_pending_quota",
+  "status": "manuscript_and_all_illustrations_qualified",
   "titleId": "the-sleeping-beauty",
   "title": "The Sleeping Beauty",
   "author": "Katharine Pyle",
@@ -121,5 +121,6 @@
       "classicReuse": "excluded because modern adaptation depicts a different event"
     }
   ],
-  "visualReviewNote": "Cover choice revised after actual 3:4 centre crop review: both main adult faces and characters clearly central in rose-filled garden, unlike separate opposite-edge waking faces"
+  "visualReviewNote": "Cover choice revised after actual 3:4 centre crop review: both main adult faces and characters clearly central in rose-filled garden, unlike separate opposite-edge waking faces",
+  "wifRun": 52780004259
 }

@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 2,
+  "id": "puss-in-boots",
+  "title": "Puss in Boots",
+  "description": "An ingenious little cat and a miller's son set out to find a new home. Puss has a clever plan, but honesty may be the greatest treasure of all.",
+  "catalogueBlurb": "A clever booted cat helps his friend Jack find a new home.",
+  "cover": {
+    "path": "illustrations/generated/puss-in-boots-01-boots.webp",
+    "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/pyle-ogre-lion.webp",
+        "alt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Original source illustration by Katharine Pyle (d.1938), exact 1918 source scan matched. US and UK public domain, individual source and checksums in historic-art ledger."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/puss-in-boots-01-boots.webp",
+        "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Selected actual images reviewed for scene and visual continuity. Exact Drive source and materialised WebP output verified. Original modern art, separately credited historical illustrations."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Katharine Pyle’s 1918 Mother’s Nursery Tales",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Follows Pyle’s Jack, three silver coins, boots and bag, invented Marquis of Carrabas, royal gifts, riverside rescue, fields and livestock, lion and mouse trick, grand castle feast and warmest cushion. Modern gifts are orchard fruit rather than game; the river mishap is accidental, fully clothed and non-instructional. Puss does not threaten farmers, and the ogre mouse is freed on a promise rather than swallowed. Jack admits the invented title, farmers keep their land and marriage is a later mutual choice. These deliberate child-friendly changes are not imposed on the complete historic text."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Selected actual images reviewed for scene and visual continuity. Exact Drive source and materialised WebP output verified. Original modern art, separately credited historical illustrations."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Follows Pyle’s Jack, three silver coins, boots and bag, invented Marquis of Carrabas, royal gifts, riverside rescue, fields and livestock, lion and mouse trick, grand castle feast and warmest cushion. Modern gifts are orchard fruit rather than game; the river mishap is accidental, fully clothed and non-instructional. Puss does not threaten farmers, and the ogre mouse is freed on a promise rather than swallowed. Jack admits the invented title, farmers keep their land and marriage is a later mutual choice. These deliberate child-friendly changes are not imposed on the complete historic text."
+      },
+      "chapters": [
+        {
+          "id": "three-silver-pieces",
+          "title": "Three Silver Pieces",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-royal-gift",
+          "title": "A Gift for the King",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-riverside-rescue",
+          "title": "Help at the River",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-ogres-fields",
+          "title": "The Ogre's Fields",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-mighty-ogre",
+          "title": "The Mighty Ogre",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "a-very-small-mouse",
+          "title": "A Very Small Mouse",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "an-honest-beginning",
+          "title": "An Honest Beginning",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Selected actual images reviewed for scene and visual continuity. Exact Drive source and materialised WebP output verified. Original modern art, separately credited historical illustrations."
+          },
+          "chapters": [
+            {
+              "chapterId": "three-silver-pieces",
+              "illustrations": [
+                {
+                  "id": "generated-01-boots",
+                  "blockId": "new-boots",
+                  "path": "illustrations/generated/puss-in-boots-01-boots.webp",
+                  "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-royal-gift",
+              "illustrations": [
+                {
+                  "id": "generated-02-court",
+                  "blockId": "the-bow",
+                  "path": "illustrations/generated/puss-in-boots-02-court.webp",
+                  "alt": "The little booted cat bows before the King with a canvas bag of fruit.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-riverside-rescue",
+              "illustrations": [
+                {
+                  "id": "generated-03-river",
+                  "blockId": "safe-on-the-bank",
+                  "path": "illustrations/generated/puss-in-boots-03-river.webp",
+                  "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-ogres-fields",
+              "illustrations": [
+                {
+                  "id": "generated-04-fields",
+                  "blockId": "the-harvesters",
+                  "path": "illustrations/generated/puss-in-boots-04-fields.webp",
+                  "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-mighty-ogre",
+              "illustrations": [
+                {
+                  "id": "generated-05-lion",
+                  "blockId": "the-lion",
+                  "path": "illustrations/generated/puss-in-boots-05-lion.webp",
+                  "alt": "The ogre has become a towering lion in his russet clothes; Puss watches from the low window ledge.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-very-small-mouse",
+              "illustrations": [
+                {
+                  "id": "generated-06-mouse",
+                  "blockId": "the-mouse-promise",
+                  "path": "illustrations/generated/puss-in-boots-06-mouse.webp",
+                  "alt": "Puss lifts a little wicker basket and lets a tiny brown mouse go free.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "an-honest-beginning",
+              "illustrations": [
+                {
+                  "id": "generated-07-hearth",
+                  "blockId": "the-warm-cushion",
+                  "path": "illustrations/generated/puss-in-boots-07-hearth.webp",
+                  "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Story House artwork with separately credited 1918 Katharine Pyle artwork",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Clearly labelled mixed Historic + Modern picture-book set: compatible historic illustration replaces one matching page; other pages retain Modern art. Historical work individually attributed."
+          },
+          "chapters": [
+            {
+              "chapterId": "three-silver-pieces",
+              "illustrations": [
+                {
+                  "id": "generated-01-boots",
+                  "blockId": "new-boots",
+                  "path": "illustrations/generated/puss-in-boots-01-boots.webp",
+                  "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-royal-gift",
+              "illustrations": [
+                {
+                  "id": "generated-02-court",
+                  "blockId": "the-bow",
+                  "path": "illustrations/generated/puss-in-boots-02-court.webp",
+                  "alt": "The little booted cat bows before the King with a canvas bag of fruit.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-riverside-rescue",
+              "illustrations": [
+                {
+                  "id": "generated-03-river",
+                  "blockId": "safe-on-the-bank",
+                  "path": "illustrations/generated/puss-in-boots-03-river.webp",
+                  "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-ogres-fields",
+              "illustrations": [
+                {
+                  "id": "generated-04-fields",
+                  "blockId": "the-harvesters",
+                  "path": "illustrations/generated/puss-in-boots-04-fields.webp",
+                  "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-mighty-ogre",
+              "illustrations": [
+                {
+                  "id": "pyle-ogre-lion",
+                  "blockId": "the-lion",
+                  "path": "illustrations/historic/pyle-ogre-lion.webp",
+                  "alt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat.",
+                  "placement": "full-width",
+                  "width": 469,
+                  "height": 600,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-very-small-mouse",
+              "illustrations": [
+                {
+                  "id": "generated-06-mouse",
+                  "blockId": "the-mouse-promise",
+                  "path": "illustrations/generated/puss-in-boots-06-mouse.webp",
+                  "alt": "Puss lifts a little wicker basket and lets a tiny brown mouse go free.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "an-honest-beginning",
+              "illustrations": [
+                {
+                  "id": "generated-07-hearth",
+                  "blockId": "the-warm-cushion",
+                  "path": "illustrations/generated/puss-in-boots-07-hearth.webp",
+                  "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Katharine Pyle",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales (1918), PUSS IN BOOTS, complete named Gutenberg transcription",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Complete attributed Gutenberg narrative, paragraph order retained and collated against the 1918 physical scan. UK and US public domain; not a claim of exact first-print typography."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Original source illustration by Katharine Pyle (d.1938), exact 1918 source scan matched. US and UK public domain, individual source and checksums in historic-art ledger."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed Gutenberg text arrangement"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Original 1918 wording and events preserved. The Modern adaptation is child-friendly default; sensitive differences are explained in the title editorial record."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Puss in Boots",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Original source illustration by Katharine Pyle (d.1938), exact 1918 source scan matched. US and UK public domain, individual source and checksums in historic-art ledger."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "pyle-ogre-lion",
+                  "blockId": "p045",
+                  "path": "illustrations/historic/pyle-ogre-lion.webp",
+                  "alt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat.",
+                  "placement": "full-width",
+                  "width": 469,
+                  "height": 600,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Selected actual images reviewed for scene and visual continuity. Exact Drive source and materialised WebP output verified. Original modern art, separately credited historical illustrations."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-boots",
+                  "blockId": "p006",
+                  "path": "illustrations/generated/puss-in-boots-01-boots.webp",
+                  "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-03-river",
+                  "blockId": "p023",
+                  "path": "illustrations/generated/puss-in-boots-03-river.webp",
+                  "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-fields",
+                  "blockId": "p026",
+                  "path": "illustrations/generated/puss-in-boots-04-fields.webp",
+                  "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-05-lion",
+                  "blockId": "p046",
+                  "path": "illustrations/generated/puss-in-boots-05-lion.webp",
+                  "alt": "The ogre has become a towering lion in his russet clothes; Puss watches from the low window ledge.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-07-hearth",
+                  "blockId": "p073",
+                  "path": "illustrations/generated/puss-in-boots-07-hearth.webp",
+                  "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
