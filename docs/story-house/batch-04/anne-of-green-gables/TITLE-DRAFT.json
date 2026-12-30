@@ -1,6 +1,6 @@
 {
   "id": "anne-of-green-gables",
-  "status": "hidden text draft; 28 original art scenes pending quota reset 2026-12-30T19:49:09Z; historic cover qualified and exact blob created; do not publish",
+  "status": "28 selected actual original illustrations; exact Drive checked; hidden, WIF output audit and grouped release pending",
   "modernSceneInventory": [
     {
       "id": "01-station",
@@ -9,7 +9,10 @@
       "classicContext": "ch II",
       "plannedVisual": "At dusk, 11-year-old Anne with red braids, straw hat, carpetbag, shy bearded Matthew at little Bright River railway platform; centre focus on Anne, scenery secondary.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-01-station.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1kxegxmxt2DSlhAGrXuMu2kJrtn0jvWom",
+      "sourceSha256": "d0d54958a530f19a9f8fb79daca0a25fe6af0450550d70c16321ad727790bd8d",
+      "revision": 1
     },
     {
       "id": "02-green-gables",
@@ -18,7 +21,10 @@
       "classicContext": "ch III",
       "plannedVisual": "Farmhouse doorway, Marilla startled but not threatening, Matthew beside Anne holding carpetbag, green-trimmed white clapboard, evening.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-02-green-gables.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1klQJw3oPqMmtZIgUp_fIyNLU4sxa9pGV",
+      "sourceSha256": "212da05f8acc4acf5a4714ba85f8359232b7e81206c9590cf497934dd2736ea2",
+      "revision": 1
     },
     {
       "id": "03-marillas-choice",
@@ -27,7 +33,10 @@
       "classicContext": "ch V–VI",
       "plannedVisual": "Marilla considers listening to Anne on a country bench/buggy or in Mrs Spencer's parlour, another adult present, child safe and calm.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-03-marillas-choice.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1pSaCKCNv2r57bXfwDIysTATDAAvUUFk6",
+      "sourceSha256": "70ef8d6ca5733521c970f233242d1aa3257a6b3eca123470574335053c38ad27",
+      "revision": 1
     },
     {
       "id": "04-home-cherry",
@@ -36,7 +45,10 @@
       "classicContext": "ch IV–VIII",
       "plannedVisual": "Joyful Anne at open upstairs gable window with white cherry blossom, warm sunlight, home and orchard, cover candidate with face centre safe.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-04-home-cherry.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1LDLz706iiMNmOOCbBfCyogk-PYpaCZq1",
+      "sourceSha256": "9ecd88fdb1f7fffa6aac14bf93c87dfe741614834c79f97b8374403d4617585b",
+      "revision": 1
     },
     {
       "id": "05-rachel",
@@ -45,7 +57,10 @@
       "classicContext": "ch IX–X",
       "plannedVisual": "Anne sincerely apologising to Rachel in tidy sitting room, Marilla companion nearby, no depiction of shouting or humiliation.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-05-rachel.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1MrZguiKPwuISgibbBD64rkHrYUb1SF4y",
+      "sourceSha256": "1a39db831359f5b9ba5f407466462db69c90004938926b20262bf5f137e52fd1",
+      "revision": 1
     },
     {
       "id": "06-diana",
@@ -54,7 +69,10 @@
       "classicContext": "ch XII",
       "plannedVisual": "Two contrasting young girls at orchard friendship meeting, red and black braids, blossoms, green leaves, hands and anatomy sensible.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-06-diana.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1033huNsRs2pVkyXFeMjP_derJB5_oc8N",
+      "sourceSha256": "13568f473bc4e94f943ba442df095f7f9bec945d3de3b88aa01af57768f27973",
+      "revision": 1
     },
     {
       "id": "07-brooch",
@@ -63,7 +81,10 @@
       "classicContext": "ch XIII–XIV",
       "plannedVisual": "Marilla discovers small amethyst oval brooch caught in shawl, Anne beside her; picnic sunshine beyond window.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-07-brooch.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "10GtEUev-farMzOquH9ekjxXGN9FL8_F6",
+      "sourceSha256": "c2fa64c32c46589968bad9a19122d4a54cc9b37948c71b660a56a759634ab75c",
+      "revision": 1
     },
     {
       "id": "08-school",
@@ -72,7 +93,10 @@
       "classicContext": "ch XV",
       "plannedVisual": "Period one-room school, Anne holding intact slate, curly-haired Gilbert across bench, teacher and pupils behind; depict aftermath/awkward conversation, no violence.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-08-school.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1UT4F7-GUQjRiXDnLUt_2slxA-uj7esXF",
+      "sourceSha256": "97c8eee5d8fd946f619ae6c8e4494c8b2321c81b78a2fb0d4e88b1c73ad29615",
+      "revision": 2
     },
     {
       "id": "09-tea",
@@ -81,7 +105,10 @@
       "classicContext": "ch XVI",
       "plannedVisual": "Two friends at tea, cups and cake, simple cottage kitchen, bottle of dark red cordial mistaken identity, no drinking action/endorsement, safe framing.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-09-tea.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "11Ai6NrDjEpmL_HCMFiwUcRWE9nD5dZoF",
+      "sourceSha256": "93268259a7b7e59b623ef1014e7d028039e0d37caff368a62a288d3c29fea845",
+      "revision": 1
     },
     {
       "id": "10-minnie-may",
@@ -90,7 +117,10 @@
       "classicContext": "ch XVIII",
       "plannedVisual": "Winter evening, doctor attending ill younger child tucked in bed, Anne/Diana reassuring nearby and Matthew outside/at doorway; no medical procedure, no child administering medicines.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-10-minnie-may.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1jJgFtaBmI0cNShWL_I3Cptyq736pM_Ud",
+      "sourceSha256": "c019e45d10661153a021dda18fe5a9ea272138d052cabc6b7d9e6628111c710a",
+      "revision": 2
     },
     {
       "id": "11-aunt-josephine",
@@ -99,7 +129,10 @@
       "classicContext": "ch XIX",
       "plannedVisual": "Anne apologising to silver-haired Aunt Josephine in cosy parlour, Diana embarrassed nearby; no child jumping/bedding impact.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-11-aunt-josephine.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1ZIUHWlJuRsdsMYMIlIMDmRgoHokO7IK4",
+      "sourceSha256": "1e57760d1323f3f24b51f99560473faaa0565b5ec40a20034f3c74b1962f186b",
+      "revision": 1
     },
     {
       "id": "12-vanilla",
@@ -108,7 +141,10 @@
       "classicContext": "ch XXI",
       "plannedVisual": "Mrs Allan kindly speaking to downcast Anne, cake on table, Marilla nearby; no medical container instructions or text.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-12-vanilla.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1JN8q_TJTEs1LgwzDWlx1MgjZthKtJZvz",
+      "sourceSha256": "cac78d797b2f0db610cc427562f846570dd979f9832ff462f36e909919c862b3",
+      "revision": 1
     },
     {
       "id": "13-dare",
@@ -117,7 +153,10 @@
       "classicContext": "ch XXIII–XXIV",
       "plannedVisual": "Anne resting with wrapped ankle indoors and Diana visiting; no rooftop depiction or dangerous imitation.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-13-dare.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "12ymYCJsk-iMA885_F2zw2D7XCDOCS7VK",
+      "sourceSha256": "599181fae48f7ec99f1eea7aa923c3f1591714a5a3c78b44a04b31383335ded7",
+      "revision": 1
     },
     {
       "id": "14-puffed-sleeves",
@@ -126,7 +165,10 @@
       "classicContext": "ch XXV",
       "plannedVisual": "Christmas morning soft brown dress with voluminous puffed sleeves, delighted Anne holding it up or wearing it, Matthew's quiet smile, Marilla nearby, snowy window.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-14-puffed-sleeves.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1WLsZdbdda_2Q5RZAR51os-UfCHVlgSjD",
+      "sourceSha256": "8cbe44c554e902765b9baf067f4d34ca6dd5cb0e03bc2c00e45b5d9c9fcad12e",
+      "revision": 1
     },
     {
       "id": "15-story-club",
@@ -135,7 +177,10 @@
       "classicContext": "ch XXVI",
       "plannedVisual": "Anne with Diana and friends reading handwritten story papers in grassy/apple orchard clearing, no legible text, varied faces and compositions.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-15-story-club.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1KODCN0eGC_wB6kl5ES9rLknFNbYduIDm",
+      "sourceSha256": "db16bdb25d476aad2ef9ea590d746baf0c7ec6cb394bc3730fc51ec220a56d25",
+      "revision": 1
     },
     {
       "id": "16-green-hair",
@@ -144,7 +189,10 @@
       "classicContext": "ch XXVII",
       "plannedVisual": "Anne in cottage kitchen, remove scarf to reveal muted bronzy green hair with red strands, Marilla astonished but supportive, no product bottle or chemical details.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-16-green-hair.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1rzM8w2666_inVZTNZ0lsHuCDB2P13LcL",
+      "sourceSha256": "473f00607887f52eca4686887562bc0f1464c013715d83c77356eb9fd9a25c0e",
+      "revision": 1
     },
     {
       "id": "17-lily-maid",
@@ -153,7 +201,10 @@
       "classicContext": "ch XXVIII",
       "plannedVisual": "Post-rescue on safe riverbank: short auburn regrowth Anne damp but safe, Gilbert steady boat secured to shore, friends returning in distance; no danger or rescue instruction.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-17-lily-maid.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1vXRYhwsYFInZyhi69NYlDCOLV5NSsZdH",
+      "sourceSha256": "86ce4fb7f9daa2e5a23a5ef17c0da65e25b212b12bbde5e13acd8f63718fccc8",
+      "revision": 1
     },
     {
       "id": "18-gilbert",
@@ -162,7 +213,10 @@
       "classicContext": "ch XXVIII",
       "plannedVisual": "Same afternoon on leafy bank, Anne and Gilbert awkwardly talking after rescue, short auburn hair, same childhood faces and clothes.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-18-gilbert.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1Nt7gHj3bVqVfzvK-hmNPV1Dac91b-PRu",
+      "sourceSha256": "346a54dad4b3f3b37f0216e90db667376a66e762874911db9b5b6c5bf2dcd9ba",
+      "revision": 1
     },
     {
       "id": "19-aunt-josephine-town",
@@ -171,7 +225,10 @@
       "classicContext": "ch XXIX",
       "plannedVisual": "Older Anne and Diana with Aunt Josephine strolling Charlottetown exhibition, flags, period buildings and horse-drawn carriage, no identifiable modern attraction.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-19-aunt-josephine-town.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1ihUgbICiTsABTr8ZUub7iM2yWd6zmzFP",
+      "sourceSha256": "382f45c3c68ddf8fcd3009d7185e62f4554f1d2805e04516837a41803b088d6b",
+      "revision": 1
     },
     {
       "id": "20-queens-class",
@@ -180,7 +237,10 @@
       "classicContext": "ch XXX–XXXI",
       "plannedVisual": "Miss Stacy guiding older student group in schoolroom; Anne and Gilbert similarly determined, dignified posture, books and slates.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-20-queens-class.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1vzI06DJr7-nC_UCV8YbqwmDbXUsLMNYx",
+      "sourceSha256": "f839945f7bce4980c4b5d7005ddaf3e02c030359c544961b922815f8624ade72",
+      "revision": 2
     },
     {
       "id": "21-exams",
@@ -189,7 +249,10 @@
       "classicContext": "ch XXXII",
       "plannedVisual": "Diana excitedly arrives holding folded newspaper (unreadable text) at Green Gables with older Anne, orchard summer, Matthew/Marilla proud.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-21-exams.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1p05CwTjbQlHdpy6OYMt3onFC-nbLZnxT",
+      "sourceSha256": "078822c7f081d93e87e2cc8720d8f427dace6db839261b6437618843bac17dc0",
+      "revision": 1
     },
     {
       "id": "22-hotel-concert",
@@ -198,7 +261,10 @@
       "classicContext": "ch XXXIII",
       "plannedVisual": "Teen Anne reciting poem on modest period hotel platform; electric lamps, attentive audience, age-consistent attire, no printed text.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-22-hotel-concert.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1b4t5P4PrMxPZF0mGxpqaBcsG-hjqqFDl",
+      "sourceSha256": "4f78b1d42c6e0d7eeeb4d3055dce0b5c8361ab36a21f2ffa680751bf51cc1de0",
+      "revision": 1
     },
     {
       "id": "23-queens",
@@ -207,7 +273,10 @@
       "classicContext": "ch XXXIV–XXXV",
       "plannedVisual": "Anne studying alone in small boarding room with simple iron bedstead and books, warm lamplight, home letter beside window.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-23-queens.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1vY0U1Eh3NOJtWA0cTvtRQJT9EoemmnzI",
+      "sourceSha256": "7a91e5ee50cad9811540b092c719f5bf1086c1a2cdf64491aa2e6808dbcef68e",
+      "revision": 1
     },
     {
       "id": "24-scholarship",
@@ -216,7 +285,10 @@
       "classicContext": "ch XXXVI",
       "plannedVisual": "Young Anne returns home with diploma/letter (no text), older Matthew and Marilla quietly proud in farmyard, vivid summer orchard.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-24-scholarship.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "17nYds3gsXUGCEhjVac_87UBSMaIMiNrH",
+      "sourceSha256": "8986199cbc1018dccbbff200fc28f300b11446f2f6093954b3e17c01a11a91a2",
+      "revision": 1
     },
     {
       "id": "25-matthew",
@@ -225,7 +297,10 @@
       "classicContext": "ch XXXVII",
       "plannedVisual": "Marilla and Anne grieving together seated at farmhouse window, Matthew's empty chair, Diana offers comforting presence, no corpse, hopeful gentle light.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-25-matthew.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "17XFH6IqBc8Y62u_5kiO49zVoFV6R67_D",
+      "sourceSha256": "e6d47b3ea00ca91ac655158b2a769b20303685ff986a35d175e264b9b20adff2",
+      "revision": 1
     },
     {
       "id": "26-marilla",
@@ -234,7 +309,10 @@
       "classicContext": "ch XXXVIII",
       "plannedVisual": "Anne and Marilla planning life together at green-gables kitchen table, older Marilla with greying bun; Anne grown teen, folded papers/books, no legible text.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-26-marilla.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "16LWxePWxY6UzBwGTzZpQbvU6xRarlS-j",
+      "sourceSha256": "347a8c48aeadaf90567b7f808fee0789f38435c43d7a56d5589a47bdd01e5cfe",
+      "revision": 1
     },
     {
       "id": "27-gilberts-kindness",
@@ -243,7 +321,10 @@
       "classicContext": "ch XXXVIII",
       "plannedVisual": "Anne and Gilbert, young teacher-age teens, meet on path overlooking Lake/Shining Waters fields, walk home as friends. No romance framing beyond shy friendship.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-27-gilberts-kindness.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "1JXUjfXAfBG8qIzZsXRiHbwsy9zOx1NHF",
+      "sourceSha256": "1204588cb9116530ce20b9a01db994c256135e03be1c7f4164bf163ff836999b",
+      "revision": 1
     },
     {
       "id": "28-bend",
@@ -252,7 +333,10 @@
       "classicContext": "ch XXXVIII",
       "plannedVisual": "Anne at same upstairs gable window as scene04, auburn hair now neatly gathered, moon/starlight on cherry tree, Diana's warm light across fields, simple hopeful finale.",
       "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-28-bend.webp",
-      "state": "awaiting_actual_imagegen_after_quota_reset"
+      "state": "selected_and_exact_Drive_verified",
+      "sourceFileId": "19pJ0DZdGGZxFN5wUehhrz7kHJ53aWXFH",
+      "sourceSha256": "0e842a82b3cccc55c77a281494cedb904ef81e93331eea7a28807a47a43082b6",
+      "revision": 1
     }
   ],
   "classicReaderPages": 221,
@@ -261,7 +345,7 @@
   "modernTextWords": 3106,
   "classicTextBlocks": 1802,
   "classicNormalisedWords": 106850,
-  "modernGenerationPending": 28,
+  "modernGenerationPending": 0,
   "classicCoverPendingRepositoryTransport": false,
   "historicInteriorPlatesExcluded": 8
 }

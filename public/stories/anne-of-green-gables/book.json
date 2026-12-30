@@ -5,8 +5,8 @@
   "description": "Anne Shirley has an imagination as bright as her red hair. When she finds a home at Green Gables, she discovers friendship, adventures, lessons and the joy of belonging. Follow her from an unexpected arrival to a new future in this warm illustrated retelling, with L. M. Montgomery’s complete early novel available separately.",
   "catalogueBlurb": "Anne finds a home, a kindred spirit and courage to follow her dreams.",
   "cover": {
-    "path": "illustrations/historic/gibbs-1909-cover.webp",
-    "alt": "A worn green cloth book cover with a framed portrait of a young woman and the original gilt title and author."
+    "path": "illustrations/generated/anne-of-green-gables-04-home-cherry.webp",
+    "alt": "Anne smiles from her green-trimmed bedroom window surrounded by white cherry blossom."
   },
   "coverSets": [
     {
@@ -22,14 +22,42 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anne_of_Green_Gables_-_cover.png",
         "notes": "Original cover attribution established separately from M.A. and W.A.J. Claus; no disputed interior plates used. Authentic 1909 impression binding, not represented as exact September 1908 fourth impression."
       }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/anne-of-green-gables-04-home-cherry.webp",
+        "alt": "Anne smiles from her green-trimmed bedroom window surrounded by white cherry blossom."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New original artwork for Everhorn Story House",
+        "notes": "All 28 original illustrations visually checked for character continuity, age progression, intentional hair changes, narrative placement and age-appropriate composition. Exact selected Drive originals and expected canonical WebP transforms checked; final WIF output audit pending. No modern publisher or film artwork."
+      }
     }
   ],
   "series": null,
-  "tags": ["friendship", "family", "school", "imagination", "classics", "kindness", "island"],
+  "tags": [
+    "friendship",
+    "family",
+    "school",
+    "imagination",
+    "classics",
+    "kindness",
+    "island"
+  ],
   "discovery": {
     "format": "Chapter Book",
-    "genres": ["Adventure", "Classics", "Family"],
-    "audiences": ["Read Together", "Independent Reader"],
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Family"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
     "length": "Longer Read"
   },
   "publication": {
@@ -51,7 +79,8 @@
         },
         "illustrations": {
           "status": "original",
-          "source": "Original Everhorn Story House artwork planned; hidden draft pending actual generation and visual verification"
+          "source": "New original artwork for Everhorn Story House",
+          "notes": "All 28 original illustrations visually checked for character continuity, age progression, intentional hair changes, narrative placement and age-appropriate composition. Exact selected Drive originals and expected canonical WebP transforms checked; final WIF output audit pending. No modern publisher or film artwork."
         },
         "edition": {
           "status": "original",
@@ -131,7 +160,371 @@
           "title": "The bend in the road",
           "path": "chapters/14.md"
         }
-      ]
+      ],
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "All 28 original illustrations visually checked for character continuity, age progression, intentional hair changes, narrative placement and age-appropriate composition. Exact selected Drive originals and expected canonical WebP transforms checked; final WIF output audit pending. No modern publisher or film artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-girl-at-the-station",
+              "illustrations": [
+                {
+                  "id": "generated-01-station",
+                  "blockId": "01-station",
+                  "path": "illustrations/generated/anne-of-green-gables-01-station.webp",
+                  "alt": "Anne, carrying her worn carpetbag, meets the shy bearded Matthew at a little rural railway station.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-green-gables",
+                  "blockId": "02-green-gables",
+                  "path": "illustrations/generated/anne-of-green-gables-02-green-gables.webp",
+                  "alt": "Anne and Matthew stand at the farmhouse doorway while an astonished Marilla looks at them.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-real-home",
+              "illustrations": [
+                {
+                  "id": "generated-03-marillas-choice",
+                  "blockId": "03-marillas-choice",
+                  "path": "illustrations/generated/anne-of-green-gables-03-marillas-choice.webp",
+                  "alt": "Anne looks hopefully at Marilla as they sit with Mrs Spencer in a sunny parlour.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-home-cherry",
+                  "blockId": "04-home-cherry",
+                  "path": "illustrations/generated/anne-of-green-gables-04-home-cherry.webp",
+                  "alt": "Anne smiles from her green-trimmed bedroom window surrounded by white cherry blossom.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-terrible-temper-and-a-true-friend",
+              "illustrations": [
+                {
+                  "id": "generated-05-rachel",
+                  "blockId": "05-rachel",
+                  "path": "illustrations/generated/anne-of-green-gables-05-rachel.webp",
+                  "alt": "Anne offers Rachel Lynde an apology while Marilla supports her.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-diana",
+                  "blockId": "06-diana",
+                  "path": "illustrations/generated/anne-of-green-gables-06-diana.webp",
+                  "alt": "Anne and Diana hold hands beneath flowering orchard trees.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "school-and-the-missing-brooch",
+              "illustrations": [
+                {
+                  "id": "generated-07-brooch",
+                  "blockId": "07-brooch",
+                  "path": "illustrations/generated/anne-of-green-gables-07-brooch.webp",
+                  "alt": "Marilla shows Anne the tiny amethyst brooch that she has found caught in her shawl.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-school",
+                  "blockId": "08-school",
+                  "path": "illustrations/generated/anne-of-green-gables-08-school.webp",
+                  "alt": "Anne looks crossly at Gilbert across the schoolroom aisle, her slate intact; Diana and Mr Phillips are nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-disastrous-tea-party",
+              "illustrations": [
+                {
+                  "id": "generated-09-tea",
+                  "blockId": "09-tea",
+                  "path": "illustrations/generated/anne-of-green-gables-09-tea.webp",
+                  "alt": "Anne and Diana sit together at tea, with cups, cake and a closed bottle on the table.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-minnie-may",
+                  "blockId": "10-minnie-may",
+                  "path": "illustrations/generated/anne-of-green-gables-10-minnie-may.webp",
+                  "alt": "A doctor visits Minnie May as Anne and Diana keep her company and Matthew stands in the doorway.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "imaginations-and-cake",
+              "illustrations": [
+                {
+                  "id": "generated-11-aunt-josephine",
+                  "blockId": "11-aunt-josephine",
+                  "path": "illustrations/generated/anne-of-green-gables-11-aunt-josephine.webp",
+                  "alt": "Anne apologises to kindly Aunt Josephine, with Diana standing beside her.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-12-vanilla",
+                  "blockId": "12-vanilla",
+                  "path": "illustrations/generated/anne-of-green-gables-12-vanilla.webp",
+                  "alt": "Mrs Allan reassures a disappointed Anne beside her cake while Marilla listens.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-very-special-dress",
+              "illustrations": [
+                {
+                  "id": "generated-13-dare",
+                  "blockId": "13-dare",
+                  "path": "illustrations/generated/anne-of-green-gables-13-dare.webp",
+                  "alt": "Anne rests indoors with her ankle supported on a cushion while Diana visits.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-14-puffed-sleeves",
+                  "blockId": "14-puffed-sleeves",
+                  "path": "illustrations/generated/anne-of-green-gables-14-puffed-sleeves.webp",
+                  "alt": "Anne delights in her new brown dress with large puffed sleeves as Matthew and Marilla look on.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-story-club-and-green-hair",
+              "illustrations": [
+                {
+                  "id": "generated-15-story-club",
+                  "blockId": "15-story-club",
+                  "path": "illustrations/generated/anne-of-green-gables-15-story-club.webp",
+                  "alt": "Anne, Diana and their friends share stories in the orchard.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-16-green-hair",
+                  "blockId": "16-green-hair",
+                  "path": "illustrations/generated/anne-of-green-gables-16-green-hair.webp",
+                  "alt": "Anne shows Marilla her accidentally green hair inside Green Gables.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-unfortunate-river-adventure",
+              "illustrations": [
+                {
+                  "id": "generated-17-lily-maid",
+                  "blockId": "17-lily-maid",
+                  "path": "illustrations/generated/anne-of-green-gables-17-lily-maid.webp",
+                  "alt": "Anne rests safely beside the river after Gilbert helped her, the boat drawn up on the bank.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-18-gilbert",
+                  "blockId": "18-gilbert",
+                  "path": "illustrations/generated/anne-of-green-gables-18-gilbert.webp",
+                  "alt": "Gilbert talks to Anne on the leafy riverbank while Anne looks away with folded arms.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "new-worlds-to-explore",
+              "illustrations": [
+                {
+                  "id": "generated-19-aunt-josephine-town",
+                  "blockId": "19-aunt-josephine-town",
+                  "path": "illustrations/generated/anne-of-green-gables-19-aunt-josephine-town.webp",
+                  "alt": "Anne and Diana walk beside Aunt Josephine at the lively Charlottetown exhibition.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-20-queens-class",
+                  "blockId": "20-queens-class",
+                  "path": "illustrations/generated/anne-of-green-gables-20-queens-class.webp",
+                  "alt": "Miss Stacy guides a small group of older students while Anne and Gilbert concentrate on their books.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "news-from-the-pass-list",
+              "illustrations": [
+                {
+                  "id": "generated-21-exams",
+                  "blockId": "21-exams",
+                  "path": "illustrations/generated/anne-of-green-gables-21-exams.webp",
+                  "alt": "Diana brings the examination results to Anne at Green Gables while Matthew and Marilla look proudly on.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-22-hotel-concert",
+                  "blockId": "22-hotel-concert",
+                  "path": "illustrations/generated/anne-of-green-gables-22-hotel-concert.webp",
+                  "alt": "Anne recites a poem on the hotel concert platform before a seated audience.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "queens-academy",
+              "illustrations": [
+                {
+                  "id": "generated-23-queens",
+                  "blockId": "23-queens",
+                  "path": "illustrations/generated/anne-of-green-gables-23-queens.webp",
+                  "alt": "Anne studies by lamplight in her boarding room at Queen’s Academy, with a sealed letter beside her books.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-24-scholarship",
+                  "blockId": "24-scholarship",
+                  "path": "illustrations/generated/anne-of-green-gables-24-scholarship.webp",
+                  "alt": "Anne holds a letter announcing her scholarship as Matthew and Marilla proudly welcome her home.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-difficult-change",
+              "illustrations": [
+                {
+                  "id": "generated-25-matthew",
+                  "blockId": "25-matthew",
+                  "path": "illustrations/generated/anne-of-green-gables-25-matthew.webp",
+                  "alt": "Marilla and Diana comfort Anne beside Matthew’s empty chair at Green Gables.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-26-marilla",
+                  "blockId": "26-marilla",
+                  "path": "illustrations/generated/anne-of-green-gables-26-marilla.webp",
+                  "alt": "Anne and Marilla discuss their plans together at the kitchen table.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-bend-in-the-road",
+              "illustrations": [
+                {
+                  "id": "generated-27-gilberts-kindness",
+                  "blockId": "27-gilberts-kindness",
+                  "path": "illustrations/generated/anne-of-green-gables-27-gilberts-kindness.webp",
+                  "alt": "Anne and Gilbert walk together as friends along the country path overlooking the lake.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-28-bend",
+                  "blockId": "28-bend",
+                  "path": "illustrations/generated/anne-of-green-gables-28-bend.webp",
+                  "alt": "Anne sits beside her upstairs cherry-tree window, looking out at the moonlit fields.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "modern"
     },
     {
       "id": "full-classic",
@@ -147,14 +540,15 @@
         },
         "illustrations": {
           "status": "original",
-          "source": "Original Everhorn Story House artwork planned; hidden draft pending actual generation and visual verification"
+          "source": "New original artwork for Everhorn Story House",
+          "notes": "All 28 original illustrations visually checked for character continuity, age progression, intentional hair changes, narrative placement and age-appropriate composition. Exact selected Drive originals and expected canonical WebP transforms checked; final WIF output audit pending. No modern publisher or film artwork. Sparse exact source-compatible Modern placements only; no claimed historic interior set. Unqualified Claus plates excluded. Historic Gibbs cover separately attributed and selectable."
         },
         "edition": {
           "status": "original",
           "source": "Everhorn complete-text reading arrangement of named first-edition fourth impression; separate original 1908 Gibbs cover design from the 1909 eleventh-impression cover scan"
         },
         "originalPublicationYear": 1908,
-        "curatorNotes": "Historical text contains period attitudes and language, including dated prejudices and child-rearing practices, references to illness, bereavement and dangerous mishaps. These are presented as historical literature, not modern advice; select the Modern edition for gentler age-aware reading."
+        "curatorNotes": "Historical text contains period attitudes and language, including dated prejudices and child-rearing practices, references to illness, bereavement and dangerous mishaps. These are presented as historical literature, not modern advice; select the Modern edition for gentler age-aware reading. Original historical interior illustrations are not included because UK rights were not established for all jointly credited plates; the separately qualified historic cover remains available."
       },
       "chapters": [
         {
@@ -1262,7 +1656,186 @@
           "title": "38. THE BEND IN THE ROAD (continued)",
           "path": "editions/full-classic/pages/chapter-38-page-06.md"
         }
-      ]
+      ],
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "All 28 original illustrations visually checked for character continuity, age progression, intentional hair changes, narrative placement and age-appropriate composition. Exact selected Drive originals and expected canonical WebP transforms checked; final WIF output audit pending. No modern publisher or film artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "chapter-02-page-02",
+              "illustrations": [
+                {
+                  "id": "generated-01-station-classic",
+                  "blockId": "c02-p017",
+                  "path": "illustrations/generated/anne-of-green-gables-01-station.webp",
+                  "alt": "Anne, carrying her worn carpetbag, meets the shy bearded Matthew at a little rural railway station.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-01",
+              "illustrations": [
+                {
+                  "id": "generated-02-green-gables-classic",
+                  "blockId": "c03-p001",
+                  "path": "illustrations/generated/anne-of-green-gables-02-green-gables.webp",
+                  "alt": "Anne and Matthew stand at the farmhouse doorway while an astonished Marilla looks at them.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-12-page-03",
+              "illustrations": [
+                {
+                  "id": "generated-06-diana-classic",
+                  "blockId": "c12-p036",
+                  "path": "illustrations/generated/anne-of-green-gables-06-diana.webp",
+                  "alt": "Anne and Diana hold hands beneath flowering orchard trees.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-25-page-05",
+              "illustrations": [
+                {
+                  "id": "generated-14-puffed-sleeves-classic",
+                  "blockId": "c25-p036",
+                  "path": "illustrations/generated/anne-of-green-gables-14-puffed-sleeves.webp",
+                  "alt": "Anne delights in her new brown dress with large puffed sleeves as Matthew and Marilla look on.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-26-page-05",
+              "illustrations": [
+                {
+                  "id": "generated-15-story-club-classic",
+                  "blockId": "c26-p021",
+                  "path": "illustrations/generated/anne-of-green-gables-15-story-club.webp",
+                  "alt": "Anne, Diana and their friends share stories in the orchard.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-28-page-05",
+              "illustrations": [
+                {
+                  "id": "generated-18-gilbert-classic",
+                  "blockId": "c28-p033",
+                  "path": "illustrations/generated/anne-of-green-gables-18-gilbert.webp",
+                  "alt": "Gilbert talks to Anne on the leafy riverbank while Anne looks away with folded arms.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-29-page-04",
+              "illustrations": [
+                {
+                  "id": "generated-19-aunt-josephine-town-classic",
+                  "blockId": "c29-p025",
+                  "path": "illustrations/generated/anne-of-green-gables-19-aunt-josephine-town.webp",
+                  "alt": "Anne and Diana walk beside Aunt Josephine at the lively Charlottetown exhibition.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-30-page-05",
+              "illustrations": [
+                {
+                  "id": "generated-20-queens-class-classic",
+                  "blockId": "c30-p021",
+                  "path": "illustrations/generated/anne-of-green-gables-20-queens-class.webp",
+                  "alt": "Miss Stacy guides a small group of older students while Anne and Gilbert concentrate on their books.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-33-page-05",
+              "illustrations": [
+                {
+                  "id": "generated-22-hotel-concert-classic",
+                  "blockId": "c33-p035",
+                  "path": "illustrations/generated/anne-of-green-gables-22-hotel-concert.webp",
+                  "alt": "Anne recites a poem on the hotel concert platform before a seated audience.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-38-page-05",
+              "illustrations": [
+                {
+                  "id": "generated-27-gilberts-kindness-classic",
+                  "blockId": "c38-p051",
+                  "path": "illustrations/generated/anne-of-green-gables-27-gilberts-kindness.webp",
+                  "alt": "Anne and Gilbert walk together as friends along the country path overlooking the lake.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-38-page-06",
+              "illustrations": [
+                {
+                  "id": "generated-28-bend-classic",
+                  "blockId": "c38-p062",
+                  "path": "illustrations/generated/anne-of-green-gables-28-bend.webp",
+                  "alt": "Anne sits beside her upstairs cherry-tree window, looking out at the moonlit fields.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "modern"
     }
   ]
 }

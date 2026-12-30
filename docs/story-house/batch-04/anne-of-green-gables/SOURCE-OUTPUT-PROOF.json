@@ -35,9 +35,15 @@
   "outputNarrativeBlocksEqualExactSourceOrder": true,
   "modernChapters": 14,
   "modernSceneCount": 28,
-  "modernGenerationPending": 28,
+  "modernGenerationPending": 0,
   "historicCoverQualifiedLocal": true,
   "historicCoverTransportPending": false,
   "historicInteriorArtExcluded": 8,
-  "historicCoverGitBlobSha": "a73ec4c81f44c7b71ef96542d20f4a5acea194fd"
+  "historicCoverGitBlobSha": "a73ec4c81f44c7b71ef96542d20f4a5acea194fd",
+  "modernVisualSelected": 28,
+  "modernDriveMetadataVerified": 28,
+  "modernWifPending": 28,
+  "modernPlacementCount": 28,
+  "classicPlacementCount": 11,
+  "noClassicTextMutationAfterArt": true
 }
