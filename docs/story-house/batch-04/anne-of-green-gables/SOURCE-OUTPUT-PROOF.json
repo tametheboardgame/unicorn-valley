@@ -42,8 +42,11 @@
   "historicCoverGitBlobSha": "a73ec4c81f44c7b71ef96542d20f4a5acea194fd",
   "modernVisualSelected": 28,
   "modernDriveMetadataVerified": 28,
-  "modernWifPending": 28,
+  "modernWifPending": 0,
   "modernPlacementCount": 28,
   "classicPlacementCount": 11,
-  "noClassicTextMutationAfterArt": true
+  "noClassicTextMutationAfterArt": true,
+  "modernWifVerified": 28,
+  "modernWifVisualVerified": 28,
+  "exactWifCommit": "17b99cb419afe95fd56fe886056aac29d57cbeca"
 }
