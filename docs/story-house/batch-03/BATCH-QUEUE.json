@@ -40,7 +40,7 @@
       "estimatedModernPages": 4,
       "estimatedModernArt": 8,
       "editorialNote": "Domestic miniature scale and Hunca Munca/Tom Thumb identities; make restitution explicit.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     },
     {
       "order": 2,
@@ -57,7 +57,7 @@
       "estimatedModernPages": 4,
       "estimatedModernArt": 8,
       "editorialNote": "Three kittens and individual outfits, clothing losses in correct order, continuity with Jemima.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     },
     {
       "order": 3,
@@ -74,7 +74,7 @@
       "estimatedModernPages": 7,
       "estimatedModernArt": 7,
       "editorialNote": "Original Pyle folktale; no film franchise styling; trickery, non-graphic peril.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     },
     {
       "order": 4,
@@ -91,7 +91,7 @@
       "estimatedModernPages": 7,
       "estimatedModernArt": 7,
       "editorialNote": "Use the specific Pyle plot; treat agency and consent appropriately in modern retelling.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     },
     {
       "order": 5,
@@ -108,7 +108,7 @@
       "estimatedModernPages": 6,
       "estimatedModernArt": 7,
       "editorialNote": "Tower geometry, age progression and hair; escape/healing without graphic injury.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     },
     {
       "order": 6,
@@ -125,7 +125,7 @@
       "estimatedModernPages": 6,
       "estimatedModernArt": 7,
       "editorialNote": "Straw→gold and three-night guessing; modern ending non-graphic, historical text faithful.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     },
     {
       "order": 7,
@@ -142,7 +142,7 @@
       "estimatedModernPages": 5,
       "estimatedModernArt": 8,
       "editorialNote": "Real versus mechanical bird, sensitive historical setting without caricature.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     },
     {
       "order": 8,
@@ -159,7 +159,7 @@
       "estimatedModernPages": 8,
       "estimatedModernArt": 11,
       "editorialNote": "Andersen's bittersweet ending, not the modern film; non-graphic sacrifice, ocean/land identity.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     },
     {
       "order": 9,
@@ -176,7 +176,7 @@
       "estimatedModernPages": 14,
       "estimatedModernArt": 24,
       "editorialNote": "First-person horse welfare, exact stable coat/star markings across years, non-graphic suffering.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     },
     {
       "order": 10,
@@ -193,7 +193,7 @@
       "estimatedModernPages": 12,
       "estimatedModernArt": 24,
       "editorialNote": "Follow Five Children and It characters, preserve sibling continuity; sensitive historical cultural depictions in modern retelling.",
-      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
+      "stage": "all_manuscripts_and_actual_art_verified_local_reader_qualification"
     }
   ],
   "checkpoint": {
@@ -201,11 +201,11 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "Nine titles final hidden and individually integrated in disposable exact-main 46-title candidate. 103 source images and 95 final Git WebPs independently visually reviewed; 110 historical assets previously reviewed. Root actual both entrances all edition/art combos on 9 titles passed 1,160 page visits/670 decoded placements, no Adventure changes. Further semantic anchor review found/locally corrected Puss Classic lion p046→p045 and Black Beauty Classic doctor chapter18-page04 c18-p013→chapter18-page02 c18-p009; focused actual both entrance verification in progress. All art unchanged. Phoenix last seven staging and final two benign revisions ongoing. No grouped production or publication.",
-    "checkedAt": "2026-12-30T15:51:00Z",
+    "note": "All six groups final hidden. All 110 modern actual original PNGs, all 110 exact materialised Git WebPs and all 110 historic source art independently visually reviewed. Root source SHA/filename and WebP hashes match each final title ART-LEDGER with 0 unmatched. Exact 47-title local candidate, 85 editions and 1764 chapter/page references, all 37 previous catalogue objects unchanged. Nine titles both actual reader entrances 1160 page visits/670 decoded images, zero errors and isolated Adventure unchanged; two refined anchors retested both routes, all pass. Phoenix final both-entrance reader sweep underway; cover crop refinement (scene22 rather than scene03) planned after reader to retain stable fixture. No publication or production claim. No root source, World, runtime or save changes.",
+    "checkedAt": "2026-12-30T16:06:00Z",
     "status": "six_independent_title_groups_running",
     "imageGeneration": {
-      "state": "active_after_quota_reset",
+      "state": "complete_verified_all_110",
       "resetAt": "2026-12-30T14:47:21Z",
       "plannedModernImages": 110
     }
@@ -282,8 +282,8 @@
       "titleIds": [
         "the-phoenix-and-the-carpet"
       ],
-      "head": "6c9a16e64152ad3441e8e5636424f73b03540785",
-      "state": "last_source_transfers_WIF_finalisation_pending",
+      "head": "17a9d641ac46bc4f4feefbd410eee5bedf3190f5",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
       "modernScenes": 24,
       "historicImages": 21
     }

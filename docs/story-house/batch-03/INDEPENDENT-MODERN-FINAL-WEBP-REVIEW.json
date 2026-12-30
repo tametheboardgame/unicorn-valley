@@ -1,0 +1,1218 @@
+{
+  "reviewedAt": "2026-12-30T16:06:00Z",
+  "scope": "All 110 actual final materialised WebPs independently decoded and viewed; exact Git blob SHA/byte sizes and title ledgers matched",
+  "webpCount": 110,
+  "unmatched": [],
+  "webps": [
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+      "sha": "288fa7110fb20898d71f3d735fa35e6238d53048",
+      "size": 545556,
+      "sha256": "602b47f28a50852b108b885a1a4f09be7d98eee26665cd8bedbd626945c7e717",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-02-tea-clothes.webp",
+      "sha": "7eada746e25ca3ea29b5255c9f0bf7b94f1bbcf0",
+      "size": 534722,
+      "sha256": "b580a2cb5424d7a8ba3b56a452bed92efd34d59bf9d2486b823e1fac1a9a5f56",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-03-spills.webp",
+      "sha": "f728e944fa32f353a44d8651b031a88c453db3ad",
+      "size": 566004,
+      "sha256": "d6cf8d5bc51f1cd6feab3752d8a8e5de4603679d098b13cdd78eb9357c874f79",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-04-wall.webp",
+      "sha": "f4452e067c37e04e7267b9342c4ef1e68d6c78a9",
+      "size": 598492,
+      "sha256": "7b1a4694dc457ba3eb156fb2b3185aadc488eb0c65b5a412ba5c0bbc13d1dc15",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-05-ducks.webp",
+      "sha": "f057c3a65fbbfd3e9c76eee5960d4ea4b0fa0480",
+      "size": 575818,
+      "sha256": "dd06f82adf655b2f6be24840fb1d9ab81a6b4dc8d6507282878f9330ef4adf80",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-06-drake.webp",
+      "sha": "4a959dcc45ef8ca092db3c394d56b8b0d32d0aa9",
+      "size": 487204,
+      "sha256": "1b73e1954e624e5f516852d73e69c017315ffd21ec6d2b7152ae64765396125f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-07-upstairs.webp",
+      "sha": "4aa1a57dbe167d13698b04f20e7d6e393c8f23e6",
+      "size": 486000,
+      "sha256": "89abd71a9a465d69d440e124aaa8b9fe1c96ace038a87a57ca3f3f5366de5623",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-08-pond.webp",
+      "sha": "59b18560dd3781971a23bc2f55b708a5507ee179",
+      "size": 520604,
+      "sha256": "aac32a212da8383f6f44ea727e2b07dd2624046deb163baa6a23b5965b4c9baa",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-01-doorstep.webp",
+      "sha": "7e7bc8d9c4ecf55c1b76444aa8e157c22d798043",
+      "size": 471634,
+      "sha256": "517693be0ba5f5a08a3725069aa7cc9e657fa024dc11138c6cde710908079707",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-02-feast.webp",
+      "sha": "8304bebd464b002d98eabb01212fd7fe7ff47e43",
+      "size": 546040,
+      "sha256": "95e90405db4aed89d0774433db899a7769259fd7b2151a1f2981c0453de975c4",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-03-plaster.webp",
+      "sha": "ec2f0fc5b80eca5368df5a7439530a18c59e3421",
+      "size": 544530,
+      "sha256": "8bd7636076df8fe3b09617575f3cb9e39448ce1e0e87ef13d7db712d8b35e065",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-04-paper-fire.webp",
+      "sha": "1baa6061d83a36d1ff0c51738a48d48c34e7e285",
+      "size": 483594,
+      "sha256": "19bea36348d067368d2d3a0ca5e42e697c05a54775124f142ed749297c673013",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-05-bolster.webp",
+      "sha": "67c34be76f49de6c6d49649eb021f30d23cceb63",
+      "size": 466386,
+      "sha256": "a75bd79320d508c8243bddb20083b3d9df0a791f379dea663940728b681f052f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-06-dolls-return.webp",
+      "sha": "0085454727fc23585b80d9123aa3cf85873f5c6f",
+      "size": 491592,
+      "sha256": "d251c7ab656b9be9871db326957a67477a7aa8e5251a81bb43e2a3454d80c4f9",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-07-christmas-coin.webp",
+      "sha": "17cf00c6daac916db75a2d16a334c1198d964be1",
+      "size": 501712,
+      "sha256": "1c535dab064f91faa3ebe86fd92c0858206eb1b4a396b604f53d2c5a331f5574",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-08-sweeping.webp",
+      "sha": "553a57d0f093aeec9d30f90ba5dc92f1223ed804",
+      "size": 431006,
+      "sha256": "e2576a53aa6d92f911587a78ebc9153a47367bb97f383936366934db0264b92a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+      "sha": "0b013414c1ddd1456ab78c9114baed1a1ea5bc48",
+      "size": 574044,
+      "sha256": "731698733a1292571147ba7c5a9b94acee40e6321d2b55c593e571bcbc30b763",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+      "sha": "417ecbadb68bc91ba6321fd8b5b647176e9dda75",
+      "size": 642290,
+      "sha256": "4ee98a03d25755dbfbb76c6b5acc413c137fd7c699a371d464be5a13dea2a416",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+      "sha": "1ec4435ce9ae7557e75c0d19040cdbda6cc9b7f4",
+      "size": 483278,
+      "sha256": "b13b3c7617d56366bbb8bfd723a5879ef19a188c1fb768caff12ae4dc6d68d61",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+      "sha": "10cc6fe99ace393fa6e217d68e6e027abf498ce3",
+      "size": 589390,
+      "sha256": "1da47bb1bab4071b50b355a31170a3fb570f99d5839d141fbf6eb968d50174c8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+      "sha": "cefd545797442245c0d164f2f302db6218b84971",
+      "size": 491502,
+      "sha256": "9e7e28282ab16163faae032a41f91bda77d776fdcf1af16b6ea7438ad54bc589",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+      "sha": "d52f51547cf6bf638ef928ca4c9944adfc81f3e7",
+      "size": 538310,
+      "sha256": "d374cbc630162bfa984ecf8fa84a6aa3c65e8ab84f599c04604535b669403808",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+      "sha": "4a714ec1ca4bcf276fe1cae5fcc563e579194bbe",
+      "size": 561698,
+      "sha256": "b658696248a06f9329e0ec757703b34ad3fd5cd5c44c0528818ef83bb0981178",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+      "sha": "0fbb0e306dcf936701bed165f067cad90a534398",
+      "size": 516798,
+      "sha256": "38f2b701ed7ec721ecc764f519e17a4ae103afdb3ce9798788c264fba842266b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+      "sha": "9d1e57e3e37c05b93d3dad08f2ebdbd3db40c7a7",
+      "size": 540708,
+      "sha256": "5c481f1feb441295f9bc99b6838839fb92982c270c39e20d9040a03ee598140c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
+      "sha": "6aab3337ebdd0b0420d7a7df36138802d1b0f4c4",
+      "size": 548410,
+      "sha256": "ed6c56b2beb4615bae65ea7b43113d85e228eb251374daa077cfa10c5577437d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+      "sha": "c743183f83cc934d897a6aafb6a44f81f16c9ec7",
+      "size": 578716,
+      "sha256": "f319610b597b21ff82ec823693bcfd5c4aeb1f35718dffee5f25db9b938361d3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+      "sha": "2b551f86ca30728fc7b20a57d079381c82656378",
+      "size": 548992,
+      "sha256": "579e39771393bf1d9ebccb2d01f7ef8ea431454c33e481dab827a732554dfc43",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+      "sha": "2cda738ce07e6252fb0e12eaca5e78ffb5b95e07",
+      "size": 588438,
+      "sha256": "0743b07af73ca368d55851309d9467fba8e279f87d1ab5d5b476f5d2d64d7677",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-01-coral-palace.webp",
+      "sha": "1acddb3279db1413d4acc3567a5ea567448dfae4",
+      "size": 575302,
+      "sha256": "7768bc4fa821c2eb3f7cdd4715eaa68ebee6985f4b4bd084600e9e81c852ffe7",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-02-five-sisters.webp",
+      "sha": "52bb53d4b58ff8918539584f53889bdca4f19edf",
+      "size": 623800,
+      "sha256": "3cca8b45ef1d29011121018ca72c23e6cd2a118eaf51a8e461b886933582fc56",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-03-first-sky.webp",
+      "sha": "67267da69a038b5c5d0a47b2975ecadf1b9d0736",
+      "size": 464980,
+      "sha256": "1a505ff07fd32f8b8f49f51aaacf38a4078585e951c8a1fd4f11e533f443ef78",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-04-storm-rescue.webp",
+      "sha": "0d8daa85a8ca27754ae1ae5e105295703628c400",
+      "size": 465634,
+      "sha256": "b972f066d3a958d6a274b118327acfd0751d2e758bb425e254f9cb0c9313090d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-05-rescue-shore.webp",
+      "sha": "68b33f0486e1a1f158c08d70776c06c1b3782bbb",
+      "size": 533146,
+      "sha256": "a95b79f376b064a58cd14d57a6b5ec9a4ebf720d37afa7ee050999e83ec77fa2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-06-grandmother-story.webp",
+      "sha": "52bbbbf80e85b658361ceea391fb3a47d3c9ecaa",
+      "size": 563848,
+      "sha256": "865187aa607a3adf23a17145f7488a353d831433e26490a08396cb3166777cf6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-07-bargain.webp",
+      "sha": "e71354c9207bfa19f73d2f94838e6911ca81af4d",
+      "size": 503342,
+      "sha256": "93944b82ac84bc1a19fe2c77fd3041ed67d8990d4259ba188a88021114cb8b13",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-08-human-feet.webp",
+      "sha": "0b703261d238cdfe149f7d1f32d09129d01e40e0",
+      "size": 497180,
+      "sha256": "5c160811a7367106719c57c1e74d94601b2080ca64290ef45b1664bba0114b00",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-09-sisters-visit.webp",
+      "sha": "c01847336a816bb0e7dfea2eab3eae00d4688665",
+      "size": 463408,
+      "sha256": "b64c4ab570ce6dc7d52377d91ec245d749845edf8bb691ae04745d0c9a5e9b55",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-10-wedding-ship.webp",
+      "sha": "ec88979d8094217072d8f14d86862311c94337bd",
+      "size": 518278,
+      "sha256": "6a4a8c5d7e194a8f22f7caf05c431469a0cb937c608219a0061234dd6fc68cc5",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-11-dawn-air.webp",
+      "sha": "f113dae84794378351542326b0f8b1df55219629",
+      "size": 373136,
+      "sha256": "a631528506af971da5d6b0efa1569adc8ff9dcf47afa0982163101176facb7b7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-01-forest-song.webp",
+      "sha": "180376e3819c76a417e586e32f9ba93c861f2b8d",
+      "size": 504578,
+      "sha256": "8b17e9ccedc867ad0aa33f1bf71ba26707d29de8baa24c7f7803631f2c949628",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-02-emperor-reads.webp",
+      "sha": "181c6e26a95876d19e287ad03dbde0a1411121a2",
+      "size": 469912,
+      "sha256": "a947e9edc2950dfd8ff984f6a19144ab70a59454f8a22a31c631d044e6074ed4",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-03-branch-singer.webp",
+      "sha": "68311608194514a22437028ee376cb6bf97c6799",
+      "size": 556226,
+      "sha256": "5d19e2c2c9f76d73bf184d34a13b0061efea75a823841d6387752a0259507679",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-04-golden-perch.webp",
+      "sha": "71ce3f087c9618e14819935e8868fe3fca046fdb",
+      "size": 480358,
+      "sha256": "a10e25111c098435a1192dd873303bd18786453d5342ea988a999f304bc3bd72",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-05-mechanical-gift.webp",
+      "sha": "a9a16d4aa175269e98577953b470a7653c09edf3",
+      "size": 488992,
+      "sha256": "3b2da616e2e7f794b594f422f57715b1fd81f6061823dd195cad56a35f545941",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-06-open-window.webp",
+      "sha": "463b0404492b8cdc7f62183ef20d2f286ffdec9d",
+      "size": 469132,
+      "sha256": "46e3d3b1b1603bddb8413bd2bc825e486d4d6d7836213087da043d5d1722edc0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-07-night-of-illness.webp",
+      "sha": "1169badc4d0e94301f279b8d7168cbaff69f6d5c",
+      "size": 344190,
+      "sha256": "36afd3f8b936b59361a7376bb09e2999fee9b0cd43d32910a39b9bcd95c2a4d8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-nightingale/illustrations/generated/the-nightingale-08-free-friend.webp",
+      "sha": "1d759f50bffe4f9051a4a501f1d21392fff938d8",
+      "size": 533386,
+      "sha256": "0024b0b63c1c6516bd3cfed0e8f4705cd805509e627ad4a9e42761baae0b3a2b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+      "sha": "200dd8490ff8b587e74b8e52323d68d0b1341484",
+      "size": 522068,
+      "sha256": "82811fd4ece999ddb367fed07cd041fdd35e4f550d731a32d695be380e136081",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-02-court.webp",
+      "sha": "be29321d4dd5e7cec4b6c30dbb78cf269a6f6b70",
+      "size": 428366,
+      "sha256": "3b95285c1e842ff3fa2f5cbe017a550ca45dea165e355ed105a62269850c895f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-03-river.webp",
+      "sha": "00baa43e43b9a41655abc5495770b29654d7585f",
+      "size": 602796,
+      "sha256": "3e6132bf0a1d2069502e5747c627a700823c2821ae580d759e39e9b84da78666",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+      "sha": "4beb891d658349491f9367a4e9f850a03bb1b395",
+      "size": 607928,
+      "sha256": "396b2b70134af2e9f964e3739f4b09b8f657964a33656364bd32bfb39d009c47",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-05-lion.webp",
+      "sha": "2447c0254faebccde01794a8e71315663f9e85c7",
+      "size": 437512,
+      "sha256": "b43ecc1be2bc44080d2fb605c7a72c3eadb5228a14a695e05c73d17488775f84",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-06-mouse.webp",
+      "sha": "8fb8f409e6e0833faab33890512a2305b80a86c0",
+      "size": 464964,
+      "sha256": "823abb09c0541a42f8f7df0f210ef1536d25b26b934aa62c6ccb9844782e1a27",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-07-hearth.webp",
+      "sha": "573b5ced42b2b7ff60aa4f64e3c35d365c01587b",
+      "size": 463668,
+      "sha256": "55151c56d1b34ef267780138d126a3891918db6ed6de8fc4beee53a9542bebe1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
+      "sha": "25a880fb609afc76226f9cb68693b8de4cd1ffcb",
+      "size": 598538,
+      "sha256": "90c2cb4bab02522cd8cbe328fb4fefa824c0d7f498294c0f8bce33a37bf08a10",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
+      "sha": "33ef141a805b7fdb2e1fcc17ebd528157d6deaa8",
+      "size": 595052,
+      "sha256": "2ef993d24a37338c5f95b29ec1e4b15aa3c48f782f04358e94d949f1b1065724",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
+      "sha": "04529c74c1de4953204c2bdfa32b5aa2e055eac2",
+      "size": 479656,
+      "sha256": "b232f50d6f3f37219806891a3543824d7b97f4998cd6191102512819fd4153a6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
+      "sha": "4b2e9500c41ce4719136e126f274f5c27ebdd61b",
+      "size": 538126,
+      "sha256": "eac9623cdb915a1dca671870a4f420516062d01b4654d33f9bb668b2d84ff864",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
+      "sha": "dd936d1da0ae32b900a8fc6c86d7f21da6687221",
+      "size": 594586,
+      "sha256": "3de3c11cb962b20fcd6c11fed3097c2cb4c00f258c2597e9df2b2ba0e34bf61c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-06-waking.webp",
+      "sha": "45c1d673841ac55ead3e2c4e7079bd86b1152259",
+      "size": 514242,
+      "sha256": "246f0b2d812dc171536aba80a7ee03745e4c72386e02c4ae349f7750e50b09f6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+      "sha": "94c9b137468e27b34c7de79f8ec5a07359afa839",
+      "size": 639230,
+      "sha256": "b2573e9035c801d9b8d789531088ca8d68aa3e7ea69ebec8efefaa89c0017744",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-01-meadow.webp",
+      "sha": "e5744583702c5e51f5290ac50b855afbeff9c540",
+      "size": 475578,
+      "sha256": "ea58d5b03b889fd91421e317e2cf3a61cddcad1347e7b9afd1ea39e31678e712",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-02-growing-up.webp",
+      "sha": "5c6125a6593f279e5742ce5c7b911906cbefa1ae",
+      "size": 494052,
+      "sha256": "72f3db3f936dff68e12c538bb0909fb93624d622e21aebda973fb73a41048647",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-03-birtwick.webp",
+      "sha": "925aa06b451bbbb45375788da6feec2d7e2ec6a2",
+      "size": 473038,
+      "sha256": "94b87b3a6aca911d5f3d7672006de584782086c9f8e6b6b72dd6b07b37955dee",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-04-friends.webp",
+      "sha": "2fa91eb1cd7159154dac5d8eb490360424f1f1f4",
+      "size": 530720,
+      "sha256": "7110a11fa6d5eb104c005b0e8b579afa6df6f2a997b0d3d9e72bf8c94ff2b75c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-05-storm.webp",
+      "sha": "5f54a1faccb514328487bf75ade85a135ab24d91",
+      "size": 583292,
+      "sha256": "db2cc7550bde26cd619b8135e03179243cae34ebed04bb1f4e360e885ae08eb3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-06-safe-home.webp",
+      "sha": "151cbe1984f088cba1b0bf7e19cfc0f8aafccf72",
+      "size": 533706,
+      "sha256": "1181a15d215baf2c60813dba77a1037e0bf426c5e4c7c2f44ba713f71fbf0e0c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-07-inn.webp",
+      "sha": "ae78141eff77c6afa24a4aea31a48d2bb0a58ee0",
+      "size": 513604,
+      "sha256": "7b2835cf9b281cd9d479c308a3e37541f15762bd9b5f4125bb0ece0189093e23",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-08-rescue.webp",
+      "sha": "81174904979dcbfb4c8dd5cb3d96d51eaf9abdc6",
+      "size": 456628,
+      "sha256": "4d5d2c892d127b42bc3ab888c54498cdd3df147e91e9a0ed6146f6b4d572e306",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-09-doctor.webp",
+      "sha": "7f2329ce65ee9f722f3b03a1738b8302b842043f",
+      "size": 462252,
+      "sha256": "cb74ef437369835d9dafad41b291fe8a6aefdfb13b47cbc8c703d9d8d7f21dba",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-10-joe.webp",
+      "sha": "80f4e070864f5934f622c48ece5147e9f793807d",
+      "size": 441916,
+      "sha256": "9013bc44542ba3a313ce2504b0d3226bc7573c5c1bd55d7165f8a6ed5797843e",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-11-earlshall.webp",
+      "sha": "d81a68f4b7a480218d298ce5626db1fac8d6fbce",
+      "size": 547410,
+      "sha256": "631e01399fd461b9ad034cd7007aa95b804400d17b85e254814e933f67f88fac",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-12-ginger.webp",
+      "sha": "a6ceed7e76b432542afb24964951598f208efb3a",
+      "size": 520050,
+      "sha256": "bd9b49ddd79c83e6dedb057f686738df31a3a6d1a3a413aad663ee6dc8afbdc3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-13-fall.webp",
+      "sha": "91ea845f8051dab8d06831be8b0812048093b57a",
+      "size": 429544,
+      "sha256": "6b446a92c9a5629855f7d8498a5ee9f17615a7625dc3e4be4c72585656409282",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-14-hired-horse.webp",
+      "sha": "71c444afec41e8a1f4b8d6ee2fc393bc69e51d4c",
+      "size": 489866,
+      "sha256": "0d39378e78e26a33e61d30782ff3e5bf5f443d7a658485efb6d1a33b6856401b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-15-horse-fair.webp",
+      "sha": "80638c533e0ecd500fbe435decd910e34ba4640c",
+      "size": 531854,
+      "sha256": "9e86ffc39ced18cc39b6aa47730cd9873e4ee50c2c0cb102a1c3048ad850802d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-16-london-cab.webp",
+      "sha": "e9c77c0759fa81bc9941739806d0264cb3ccc510",
+      "size": 456446,
+      "sha256": "a1f4e4f46891bc03f66872f6877efef850e72a1d21dd3d6c2f6e176aabfb2904",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-17-polly.webp",
+      "sha": "dd9a7cbd3093480a460296575c0e5bddceb36185",
+      "size": 473338,
+      "sha256": "a427a9459d1eccb6f5fd0f6636f557acbcdecea9e9c6607c8ea6671bf13f65ab",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-18-dolly.webp",
+      "sha": "5e07318a5e29e6278b1869772a7dd9c858914354",
+      "size": 569568,
+      "sha256": "82702b636e7d8607ab07d60a4dd6543bc95900730fbf46d694daff09f4b98be4",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-19-ginger-london.webp",
+      "sha": "a9c69f1f166cb96cee7e4de31e6926e6cb9532b7",
+      "size": 440844,
+      "sha256": "debd8f5ba94fafd6cc77fe1e72ef30ab9ade6f68c5f7d16832c9202ab86344ee",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-20-kindness.webp",
+      "sha": "b358983db8d7c6733975694ac575c1f34b80d3cf",
+      "size": 515114,
+      "sha256": "d7f00b7c11f4481355456096c0536f0c7f165031c70ed27ea63ef900efcc99da",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-21-winter.webp",
+      "sha": "0785b404dbd9fa4ec3f2ce93dda9ea616cf8031a",
+      "size": 428346,
+      "sha256": "e5f59d29d864b2fd5a890b059293aba04ec692af61caeedd57dd84f5891b98d2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-22-hard-times.webp",
+      "sha": "643285c232c2cdc713b1b0a7435870a2d5b5ae67",
+      "size": 531066,
+      "sha256": "416566e10fe20ffc6daa95c87bef7cbeabccb30a7fafa515de7443e4fa52acc6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-23-farmer.webp",
+      "sha": "7739a3ddbd1f287d80bb8f53ad5df07baeca69a3",
+      "size": 488508,
+      "sha256": "2b02eee1a421682b9329be1c47f81d1406c8de4824409810167274c61a7f6eb1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/black-beauty/illustrations/generated/black-beauty-24-last-home.webp",
+      "sha": "1496fb4349101878304bc0675dfe5d630ca28c60",
+      "size": 487840,
+      "sha256": "137965af1c60a0c3194506451b43101976acb024637869489c812db64d872990",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-01-egg-discovery.webp",
+      "sha": "b358c78336f73515284c6fe9f28024c6031fca94",
+      "size": 408482,
+      "sha256": "743e32331e48896d49a05465563144f4c969127d36e88f7206fad3440c1207f7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-02-phoenix-hatches.webp",
+      "sha": "5e433500b79594988e4fb7df150bfa076ae65d8e",
+      "size": 449526,
+      "sha256": "cbac12383f126e1662adda14c1fe5c9b659d755c66aa2f4828bd0e5e7643a939",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-03-flight-to-france.webp",
+      "sha": "59c1c1e0ab6d6d0b2e308c17e2b99577fa95de7b",
+      "size": 465286,
+      "sha256": "26882957f445b2c9781e58f05dfb329033d0ca8abfd98fda990d238dfcb2503b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-04-tower-rescue.webp",
+      "sha": "3db1247ba4924e9609d2899013ee830d1601e60a",
+      "size": 499176,
+      "sha256": "f75f935c7b78de11dd6ba0b8c4bbabb976e87e0f91dba375db539ab201ffb21d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-05-sunny-shore.webp",
+      "sha": "d8e565053321e5b5d1d6d8322d3ab528ba871ecb",
+      "size": 505376,
+      "sha256": "2c5ec0f45b14b69a24391871a07a5f07ee14fa8554cb3c589e53e0a70dc0c344",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-06-flower-crown.webp",
+      "sha": "0689d1b9af5ee6b90185d0457538a7d67eaeeb79",
+      "size": 528028,
+      "sha256": "1c232427a064c697e488efed73c50c37fd8847ec5b2eb87725f562fb38fb0c44",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-07-rani-gifts.webp",
+      "sha": "73f0fd0205b612ca7266b8e76aff99de3c3df108",
+      "size": 546822,
+      "sha256": "1e7fa491946f614f47cfae49fdec33a02135df0fabd9a0de43d9ebc7b799a9a2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-08-bazaar-kindness.webp",
+      "sha": "a40e80ff66b42010e4918ef9c2bdfce33ada3769",
+      "size": 456924,
+      "sha256": "16fbed7989a6a1cefc8c399fd4421ff82b1107fd8c483fdc9e0aaa842c52758a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-09-fire-office.webp",
+      "sha": "815e8b7e0101814a938d18381d36beb559064a20",
+      "size": 453912,
+      "sha256": "79b6ef1bd205556b2f362e6d5470be6d952d9081bcfc7d33d2223e6f22040655",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-10-boardroom-song.webp",
+      "sha": "5a55fa8f091c5ef9bc1cc2836a7ce7e62485034f",
+      "size": 419942,
+      "sha256": "405f252bea87513f6d75a2847268585dc98d18c82c94697811c998e3604a34b1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-11-secret-passage.webp",
+      "sha": "ec7d7dedc8348bd9d2e6ae3c37741455a9c81788",
+      "size": 451262,
+      "sha256": "989df585dc8c7fdcb27d4ed82d382143d6e87b2a1b4e6428c683cc484a61e5bc",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-12-french-family.webp",
+      "sha": "ae093b580d886561212c10fd54fec23113c7caae",
+      "size": 443462,
+      "sha256": "f60301b87a9384f6c73460d607c9ce22d20b861d3d0d92bf0dc2d2fef28e6668",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-13-mysterious-delivery.webp",
+      "sha": "488ff75ee1a54fe72b77793b680c103b98ef2566",
+      "size": 513056,
+      "sha256": "e8fda3e213b577f992d917a84f153d1205615e028dcdf41b310993593f18f742",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-14-sea-of-cats.webp",
+      "sha": "7b28b35af2c0d21786c58b7fba0bc89a1352264b",
+      "size": 499296,
+      "sha256": "40284f8d9b114051f49faf3879069c0545854a2b475fa41dab8b1ad077cb05eb",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-15-unexpected-cow.webp",
+      "sha": "11c7bfdfa3eb591c5733bc96fa76cfafe8ae67a1",
+      "size": 453520,
+      "sha256": "74733b23fccdc7ddb6151e17d38258e3a6d54dc7a28a17fda0017f07d2bf36dc",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-16-burglar-milks-cow.webp",
+      "sha": "abbe898267e33430b03388b22f1681e6b3af222f",
+      "size": 457936,
+      "sha256": "87f341235da630acd9660dfbfd68fd14d9312b9115d6b5053640f225f74ed1d6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-17-darning-the-carpet.webp",
+      "sha": "38fe7de2d191476a6f567d550eb5f1ea95055c20",
+      "size": 494378,
+      "sha256": "e1aed281643b6ddbab640cad5d6e3430c6ec809e505b7d5fb0971fa014a2c059",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-18-flower-wedding.webp",
+      "sha": "44f5230c5f564be208acbbd483703748c7746771",
+      "size": 533008,
+      "sha256": "cef8aa8e62280db9c9c4dc9d8baeb27c1a5428ac29fcf3b097b2d96225845800",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-19-rooftop-separation.webp",
+      "sha": "751d925c697cc01547469ba8f5c1fe04a7a317bf",
+      "size": 476960,
+      "sha256": "0d1bd40401fbe33be2fa61fca419a442b7d43144c74457a2c28ced6d199aa5e1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-20-home-and-presents.webp",
+      "sha": "990db3a48fd6786485a653621e4dcb873d8beedc",
+      "size": 546180,
+      "sha256": "0cc7a151ec3b7883f97927de01e4dc3291e45b32512796ba9e2baea6cd2772db",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-21-tired-phoenix.webp",
+      "sha": "549300126d988c9fd48e8bf10892ed0ab63c7521",
+      "size": 390736,
+      "sha256": "634711893eb7ed342e50d7a485d744ad317f107334ad8b4b21cee7ef0857642b",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-22-theatre-rescue.webp",
+      "sha": "51b35e394ee3444bd9b3c3dd4cfb6791ea740bc5",
+      "size": 474712,
+      "sha256": "529c849fff6a4290ec02b2261e51a8ba19b60ef92e68310f482b79a5e4b6d289",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-23-baby-safe-again.webp",
+      "sha": "9e39628a4099bd396fa4e746709ff1e94590a887",
+      "size": 517516,
+      "sha256": "43648aa5fb3ea4868101483d71fd38b0690fa7ace7cdb42f856e42b66ff3efe8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    },
+    {
+      "path": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-24-farewell-and-gifts.webp",
+      "sha": "9768180defb5a3b12e45bb01e63e91068191ba30",
+      "size": 446548,
+      "sha256": "176334d2ef584657cd687dacaf14122f35a8ae2466ef76459257dcf6ed3d454d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "visualReview": "PASS actual exact decoded image and continuity"
+    }
+  ]
+}
