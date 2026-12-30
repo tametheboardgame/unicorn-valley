@@ -1,9 +1,45 @@
 {
   "titleId": "rumpelstiltskin",
-  "status": "blocked_imagegen_429_pending_reset",
-  "resetEpoch": 1798642041,
+  "status": "in_production_anchors_staged",
   "planned": 6,
-  "ready": 0,
-  "assets": [],
-  "next": "After reset generate, visually inspect, stage verified PNGs in existing Drive folder; materialise from generated-assets manifests. No alternate provider; no placeholder assets."
+  "ready": 1,
+  "assets": [
+    {
+      "title": "rumpelstiltskin",
+      "scene": "02-first-night",
+      "sourceName": "sh2-b03-rumpelstiltskin-02-first-night-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rumpelstiltskin-02-first-night-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rump-anchor-exact.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
+      "md5": "03f8b52e06eb381acac717cb6e09e3d4",
+      "sizeBytes": 3522556,
+      "gitBlobSha": "b08495e914834b42f1b8641291a807076506eb7f",
+      "expectedOutput": {
+        "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 3.2089665730794272,
+        "sha256": "5c481f1feb441295f9bc99b6838839fb92982c270c39e20d9040a03ee598140c",
+        "md5": "c87b50d0d36ab13db0a8a794c942e36a",
+        "sizeBytes": 540708,
+        "gitBlobSha": "9d1e57e3e37c05b93d3dad08f2ebdbd3db40c7a7"
+      },
+      "driveFileId": "16JTmjTWV_KrvJSGLtCZQTtA7xTJg5whB",
+      "driveSHA256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
+      "driveMD5": "03f8b52e06eb381acac717cb6e09e3d4",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "PASS: exact daughter black curly bun/skin/rust-red outfit and apron, distinct little copper-bearded man in soft cap/green tunic/blue scarf, wheel bobbin and shiny golden thread, necklace visible on table after bargain not on neck; night straw castle. Both faces edge crop unsuitable for default cover; select future centre-safe woodland name scene if qualified."
+    }
+  ],
+  "next": "Continue remaining original imagery, exact staging readback, complete source and local WIF output identities. No branch manifests until entire assigned group ready."
 }

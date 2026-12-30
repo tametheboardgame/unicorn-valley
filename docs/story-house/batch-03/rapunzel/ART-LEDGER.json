@@ -1,9 +1,45 @@
 {
   "titleId": "rapunzel",
-  "status": "blocked_imagegen_429_pending_reset",
-  "resetEpoch": 1798642041,
+  "status": "in_production_anchors_staged",
   "planned": 7,
-  "ready": 0,
-  "assets": [],
-  "next": "After reset generate, visually inspect, stage verified PNGs in existing Drive folder; materialise from generated-assets manifests. No alternate provider; no placeholder assets."
+  "ready": 1,
+  "assets": [
+    {
+      "title": "rapunzel",
+      "scene": "02-tower-songs",
+      "sourceName": "sh2-b03-rapunzel-02-tower-songs-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-02-tower-songs-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rap-anchor-exact.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
+      "md5": "9fb8cb40c89d1ee18f3d968861f04bc8",
+      "sizeBytes": 3913221,
+      "gitBlobSha": "da5fa832d4889196e849d59b10e3652b70d44a76",
+      "expectedOutput": {
+        "path": "public/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 3.2983139885796446,
+        "sha256": "4ee98a03d25755dbfbb76c6b5acc413c137fd7c699a371d464be5a13dea2a416",
+        "md5": "9885c604527fd2082366160edbb1ab91",
+        "sizeBytes": 642290,
+        "gitBlobSha": "417ecbadb68bc91ba6321fd8b5b647176e9dda75"
+      },
+      "driveFileId": "1XArNGQDQshqw6KlC5tEq736Luyq-kFGc",
+      "driveSHA256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
+      "driveMD5": "9fb8cb40c89d1ee18f3d968861f04bc8",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "PASS: exact adult Rapunzel face, golden honey-brown braid and moss green dress/ivory sleeves; solitary pale cylindrical tower, single high window, no door; forest stream/birds and centred 3:4 cover crop. No extraneous human, text or limbs."
+    }
+  ],
+  "next": "Continue remaining original imagery, exact staging readback, complete source and local WIF output identities. No branch manifests until entire assigned group ready."
 }
