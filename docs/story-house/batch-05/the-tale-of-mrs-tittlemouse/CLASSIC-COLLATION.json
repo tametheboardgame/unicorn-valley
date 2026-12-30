@@ -1,0 +1,103 @@
+{
+  "edition": "Beatrix Potter, The Tale of Mrs. Tittlemouse (London, Frederick Warne and Co., and New York, 1910), University of Michigan Library copy, HathiTrust record 001418591, Google digitization; exact first printing not asserted.",
+  "sourceScan": "https://commons.wikimedia.org/wiki/File:MrsTittlemouse.djvu",
+  "sourceSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+  "sourcePrintedPages": [
+    9, 10, 15, 16, 21, 22, 27, 28, 33, 34, 39, 40, 45, 46, 51, 52, 57, 58, 63, 64, 69, 70, 75, 76,
+    80, 85
+  ],
+  "sourceLeaves": [
+    24, 25, 30, 31, 36, 37, 42, 43, 48, 49, 54, 55, 60, 61, 66, 67, 72, 73, 78, 79, 84, 85, 90, 91,
+    95, 100
+  ],
+  "originalLeaves": 26,
+  "sourceFragmentsIncludingClosing": 72,
+  "narrativeNormalizedTokensExcludingClosing": 1155,
+  "classicReaderPages": 9,
+  "modernChapters": 5,
+  "modernWords": 619,
+  "historicalStoryPlates": 26,
+  "historicCover": 1,
+  "plannedGeneratedScenes": 10,
+  "exactNarrativeReconstruction": true,
+  "comparisonPG": {
+    "referenceTokens": 1155,
+    "sourceTokens": 1155,
+    "sequenceMatcherRatio": 1.0,
+    "differences": []
+  },
+  "comparisonWS": {
+    "referenceTokens": 1153,
+    "sourceTokens": 1155,
+    "sequenceMatcherRatio": 0.9948006932409013,
+    "differences": [
+      {
+        "op": "replace",
+        "reference": ["parlor"],
+        "original": ["parlour"],
+        "originalContext": ["was", "a", "kitchen", "a", "parlour", "a", "pantry", "and", "a"]
+      },
+      {
+        "op": "replace",
+        "reference": ["dustpan"],
+        "original": ["dust", "pan"],
+        "originalContext": [
+          "mrs",
+          "tittlemouse",
+          "clattering",
+          "her",
+          "dust",
+          "pan",
+          "and",
+          "one",
+          "day",
+          "a"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["parlor"],
+        "original": ["parlour"],
+        "originalContext": ["got", "back", "to", "the", "parlour", "she", "heard", "some", "one"]
+      },
+      {
+        "op": "replace",
+        "reference": ["parlor"],
+        "original": ["parlour"],
+        "originalContext": [
+          "wet",
+          "footmarks",
+          "off",
+          "the",
+          "parlour",
+          "floor",
+          "when",
+          "he",
+          "had"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": ["honeydew"],
+        "original": ["honey", "dew"],
+        "originalContext": [
+          "out",
+          "acorn",
+          "cupfuls",
+          "of",
+          "honey",
+          "dew",
+          "through",
+          "the",
+          "window",
+          "and"
+        ]
+      }
+    ]
+  },
+  "method": "All 26 original physical narrative leaves and dedication visually read, checked line-by-line against validated WS text and independent PG wording plus original OCR. Corrected divergences to actual original, preserving exact verbal text and meaningful punctuation. Reflow line wraps/small caps/spaces, no abridgment. Reader page IDs and source-word order reconstruction validated. No generated images, preview, upload or publication in preflight.",
+  "sourceEditorialNotes": [
+    "Original p15,40,52 parlour (not WS/PG parlor), original p16 dust-pan (not later dustpan).",
+    "Original p51 second really and p52 smell italic; p85 printed THE END retained. Original p85 honey-dew broken at line, later PG retains the hyphen; retained original hyphen based on independent reading. Reflow typesetting only."
+  ]
+}

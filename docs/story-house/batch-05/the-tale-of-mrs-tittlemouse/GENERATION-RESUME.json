@@ -1,0 +1,72 @@
+{
+  "status": "paused_imagegen_quota",
+  "noBookMetadataYet": true,
+  "sourceHistoricalCommit": "c0fb542d8aae5b03320dedf61834995527bf463e",
+  "resetUTC": "2026-12-31T00:49:36Z",
+  "reason": "Actual imagegen HTTP429 team plan, 300-minute window; no image output received. No retry or alternate provider before reset.",
+  "plannedImages": [
+    [
+      "hedge-house",
+      9,
+      1,
+      "Cover: petite warm honey-brown woodmouse Thomasina, cream bib apron, pale blue striped skirt, pink-and-white striped blouse with white ruff and red bow at nape, round ears and one long thin tail, standing in leafy hedge doorway, tiny house decor."
+    ],
+    [
+      "uninvited-guests",
+      16,
+      3,
+      "Mouse-sized sandy tunnel, same Mrs Tittlemouse with dustpan beside little black beetle's footprint tracks; ladybird on moss outside window, single visitor at a time foreground, no confrontation."
+    ],
+    [
+      "honey-trail",
+      33,
+      1,
+      "Warm narrow under-hedge passage with sandy floor and roots, same mouse meets fuzzy yellow-black Babbitty Bumble; gentle surprised expressions."
+    ],
+    [
+      "bees-nest",
+      39,
+      1,
+      "Mouse at acorn storeroom full of moss with several yellow-black bumblebees peeping out; no attack, visual scale consistent."
+    ],
+    [
+      "toad-in-chair",
+      40,
+      2,
+      "Large round mottled tan/olive toad Mr Jackson wearing plum-purple coat over dark sage waistcoat, sitting in tiny rocking chair with wet feet, petite Thomasina in same dress holding mop; clearly friendly but untidy."
+    ],
+    [
+      "dinner-mess",
+      51,
+      1,
+      "Same toad and mouse at little wooden dinner table, pale thistledown seeds floating harmlessly, same damp coat, jar-free table, mouse exasperated."
+    ],
+    [
+      "after-bees",
+      69,
+      2,
+      "Thomasina alone in messy storeroom/ passage after visitors gone, moss and honey drops on sandy floor, wistful expression, no bees or toad present."
+    ],
+    [
+      "little-door",
+      70,
+      3,
+      "Mouse carrying small bundle of twigs across doorway from hedge, carefully making opening mouse-sized, same house as cover."
+    ],
+    [
+      "spring-clean",
+      76,
+      2,
+      "Same woodmouse dusts polished tiny spoons beside cosy furniture, clean sandy floors, gentle sunlight through little window."
+    ],
+    [
+      "tea-with-friends",
+      85,
+      1,
+      "Warm sunny tea party; Thomasina and exactly five other mice inside tiny clean house, hands little acorn cup of honeydew through window to same big smiling mottled toad sitting outside in sun, narrow twig door visible."
+    ]
+  ],
+  "sourceArtCount": 27,
+  "generatedImagesProduced": 0,
+  "publication": "hidden, not catalogued; no runtime book until original images qualified"
+}

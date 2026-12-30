@@ -1,0 +1,103 @@
+{
+  "status": "local_only_no_publish",
+  "title": "The Tale of the Flopsy Bunnies",
+  "modernChapters": [
+    {
+      "id": "hungry-family",
+      "title": "The Hungry Little Bunnies",
+      "path": "chapters/01.md"
+    },
+    {
+      "id": "unexpected-danger",
+      "title": "Something in the Grass",
+      "path": "chapters/02.md"
+    },
+    {
+      "id": "clever-mouse",
+      "title": "Thomasina's Clever Plan",
+      "path": "chapters/03.md"
+    },
+    {
+      "id": "window-surprise",
+      "title": "The Gardener's Surprise",
+      "path": "chapters/04.md"
+    },
+    {
+      "id": "christmas-thanks",
+      "title": "A Warm Thank You",
+      "path": "chapters/05.md"
+    }
+  ],
+  "classicChapters": [
+    {
+      "id": "page-01",
+      "title": "The Tale of the Flopsy Bunnies",
+      "path": "editions/full-classic/pages/page-01.md",
+      "sourcePrintedPages": [9, 10, 15]
+    },
+    {
+      "id": "page-02",
+      "title": "The Tale of the Flopsy Bunnies",
+      "path": "editions/full-classic/pages/page-02.md",
+      "sourcePrintedPages": [16, 21, 22]
+    },
+    {
+      "id": "page-03",
+      "title": "The Tale of the Flopsy Bunnies",
+      "path": "editions/full-classic/pages/page-03.md",
+      "sourcePrintedPages": [27, 28, 33]
+    },
+    {
+      "id": "page-04",
+      "title": "The Tale of the Flopsy Bunnies",
+      "path": "editions/full-classic/pages/page-04.md",
+      "sourcePrintedPages": [34, 39, 40]
+    },
+    {
+      "id": "page-05",
+      "title": "The Tale of the Flopsy Bunnies",
+      "path": "editions/full-classic/pages/page-05.md",
+      "sourcePrintedPages": [45, 46, 51]
+    },
+    {
+      "id": "page-06",
+      "title": "The Tale of the Flopsy Bunnies",
+      "path": "editions/full-classic/pages/page-06.md",
+      "sourcePrintedPages": [52, 57, 58]
+    },
+    {
+      "id": "page-07",
+      "title": "The Tale of the Flopsy Bunnies",
+      "path": "editions/full-classic/pages/page-07.md",
+      "sourcePrintedPages": [63, 64, 69]
+    },
+    {
+      "id": "page-08",
+      "title": "The Tale of the Flopsy Bunnies",
+      "path": "editions/full-classic/pages/page-08.md",
+      "sourcePrintedPages": [70, 75, 76]
+    },
+    {
+      "id": "page-09",
+      "title": "The Tale of the Flopsy Bunnies",
+      "path": "editions/full-classic/pages/page-09.md",
+      "sourcePrintedPages": [80, 85]
+    }
+  ],
+  "coverPlan": {
+    "id": "generated-01-flopsy-family",
+    "filename": "the-tale-of-the-flopsy-bunnies-01-flopsy-family.webp",
+    "modernAnchor": {
+      "chapterId": "hungry-family",
+      "blockId": "flopsy-family"
+    },
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p10-b01",
+      "sourceTextPage": 10
+    },
+    "prompt": "Cheerful family in early Edwardian English rabbit nursery garden, Benjamin and Flopsy plus precisely six small rabbits; warm watercolour picturebook cover, clear ears/count, Peter farther in blue coat near vegetables. Benjamin has russet-red jacket, Flopsy cream top and soft blue apron, natural brown rabbit children with small individual ribbon colours.",
+    "status": "planned_only_no_generation"
+  },
+  "sourceAttribution": "Beatrix Potter, The Tale of the Flopsy Bunnies (London, Frederick Warne and Co., and New York, 1909), Spencer Research Library, University of Kansas, Children 2976A. Dated early issue with original Peter Rabbit & Mother Florists noticeboard intact; exact first printing not asserted."
+}

@@ -1,0 +1,245 @@
+[
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-cover.webp",
+    "sha": "bcbfef1b0c53d85e12a94cd9216078184658bcf2",
+    "bytes": 74954,
+    "actualGitBlobSha": "bcbfef1b0c53d85e12a94cd9216078184658bcf2",
+    "actualGitBytes": 74954,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-08.webp",
+    "sha": "e805c015f2c17cbfba816a66036dbaac17853186",
+    "bytes": 75542,
+    "actualGitBlobSha": "e805c015f2c17cbfba816a66036dbaac17853186",
+    "actualGitBytes": 75542,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-11.webp",
+    "sha": "2c60f257251cc0e867b2b8ce8c0cd0b80cee1c0f",
+    "bytes": 70272,
+    "actualGitBlobSha": "2c60f257251cc0e867b2b8ce8c0cd0b80cee1c0f",
+    "actualGitBytes": 70272,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-14.webp",
+    "sha": "d0fe63441de900770a4bebefd879c477a9fac144",
+    "bytes": 63334,
+    "actualGitBlobSha": "d0fe63441de900770a4bebefd879c477a9fac144",
+    "actualGitBytes": 63334,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-17.webp",
+    "sha": "76fa7d745ad7a4cbdbcc5109076874f828d444ee",
+    "bytes": 50952,
+    "actualGitBlobSha": "76fa7d745ad7a4cbdbcc5109076874f828d444ee",
+    "actualGitBytes": 50952,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-20.webp",
+    "sha": "f9b09e0130b6edb922385871f13a90847ebc265d",
+    "bytes": 77324,
+    "actualGitBlobSha": "f9b09e0130b6edb922385871f13a90847ebc265d",
+    "actualGitBytes": 77324,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-23.webp",
+    "sha": "13147dd82f8daf9f32aff587f090131b5efaef2b",
+    "bytes": 79874,
+    "actualGitBlobSha": "13147dd82f8daf9f32aff587f090131b5efaef2b",
+    "actualGitBytes": 79874,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-26.webp",
+    "sha": "e1daadcd31a156445f8e20e3726d9229ba3bcf1e",
+    "bytes": 58516,
+    "actualGitBlobSha": "e1daadcd31a156445f8e20e3726d9229ba3bcf1e",
+    "actualGitBytes": 58516,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-29.webp",
+    "sha": "da22a694e47f05a18d928ace7bfcad2770e33275",
+    "bytes": 59682,
+    "actualGitBlobSha": "da22a694e47f05a18d928ace7bfcad2770e33275",
+    "actualGitBytes": 59682,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-32.webp",
+    "sha": "83ae578a6538df75d75a1238bcf7f95f7763860a",
+    "bytes": 68472,
+    "actualGitBlobSha": "83ae578a6538df75d75a1238bcf7f95f7763860a",
+    "actualGitBytes": 68472,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-35.webp",
+    "sha": "a4db6e232ac36ddcdfb5a844e3b1e281765ed9bc",
+    "bytes": 64182,
+    "actualGitBlobSha": "a4db6e232ac36ddcdfb5a844e3b1e281765ed9bc",
+    "actualGitBytes": 64182,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-38.webp",
+    "sha": "a9232f56c53dfdc845b5d53bffa03d2f65d6e1e2",
+    "bytes": 67340,
+    "actualGitBlobSha": "a9232f56c53dfdc845b5d53bffa03d2f65d6e1e2",
+    "actualGitBytes": 67340,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-41.webp",
+    "sha": "3e33070ff36c4b504e5b804c9a31a8d1586cbaf9",
+    "bytes": 54188,
+    "actualGitBlobSha": "3e33070ff36c4b504e5b804c9a31a8d1586cbaf9",
+    "actualGitBytes": 54188,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-44.webp",
+    "sha": "7d7fac658281941d8183ef558789ba8e10b8e639",
+    "bytes": 35272,
+    "actualGitBlobSha": "7d7fac658281941d8183ef558789ba8e10b8e639",
+    "actualGitBytes": 35272,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-47.webp",
+    "sha": "c2138642e597649e7466b8c9125dd37af7a2cd3e",
+    "bytes": 67330,
+    "actualGitBlobSha": "c2138642e597649e7466b8c9125dd37af7a2cd3e",
+    "actualGitBytes": 67330,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-50.webp",
+    "sha": "3dc9e927c2e9ee849294f74b40edfb736d0af55d",
+    "bytes": 31122,
+    "actualGitBlobSha": "3dc9e927c2e9ee849294f74b40edfb736d0af55d",
+    "actualGitBytes": 31122,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-53.webp",
+    "sha": "40d6f6a032f8eb04ba614fa606677b0b0a0d8fac",
+    "bytes": 71590,
+    "actualGitBlobSha": "40d6f6a032f8eb04ba614fa606677b0b0a0d8fac",
+    "actualGitBytes": 71590,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-56.webp",
+    "sha": "a8aecb60f4195edff2394a00a3d24b33bd964de8",
+    "bytes": 49128,
+    "actualGitBlobSha": "a8aecb60f4195edff2394a00a3d24b33bd964de8",
+    "actualGitBytes": 49128,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-59.webp",
+    "sha": "d0664cf64cc0b147d78db9d91051adb4316ba9c3",
+    "bytes": 77080,
+    "actualGitBlobSha": "d0664cf64cc0b147d78db9d91051adb4316ba9c3",
+    "actualGitBytes": 77080,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-62.webp",
+    "sha": "93ed2f6c7b37ce80adc8ea269171ae6a06cbc1df",
+    "bytes": 49044,
+    "actualGitBlobSha": "93ed2f6c7b37ce80adc8ea269171ae6a06cbc1df",
+    "actualGitBytes": 49044,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-65.webp",
+    "sha": "91e20134566ce56c8ac51bfb198d0359a46d3b0d",
+    "bytes": 46504,
+    "actualGitBlobSha": "91e20134566ce56c8ac51bfb198d0359a46d3b0d",
+    "actualGitBytes": 46504,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-68.webp",
+    "sha": "b249530dcc688751722e3d0cb9d3efe680b08f95",
+    "bytes": 58652,
+    "actualGitBlobSha": "b249530dcc688751722e3d0cb9d3efe680b08f95",
+    "actualGitBytes": 58652,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-71.webp",
+    "sha": "e8fd92c699f1227e269d6ce10c61423dfc500563",
+    "bytes": 52944,
+    "actualGitBlobSha": "e8fd92c699f1227e269d6ce10c61423dfc500563",
+    "actualGitBytes": 52944,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-74.webp",
+    "sha": "eee5999bfa8b518878b5091b11fc363d81ddf7cb",
+    "bytes": 48756,
+    "actualGitBlobSha": "eee5999bfa8b518878b5091b11fc363d81ddf7cb",
+    "actualGitBytes": 48756,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-77.webp",
+    "sha": "84e84a179506324c0be74bd68792f3adfa334073",
+    "bytes": 60122,
+    "actualGitBlobSha": "84e84a179506324c0be74bd68792f3adfa334073",
+    "actualGitBytes": 60122,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-81.webp",
+    "sha": "2bbe36e97dfc814058c165791fed97e96840ce7c",
+    "bytes": 70208,
+    "actualGitBlobSha": "2bbe36e97dfc814058c165791fed97e96840ce7c",
+    "actualGitBytes": 70208,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-84.webp",
+    "sha": "b3f6817a9a1ddb05dc0114c7803c7a39623f3470",
+    "bytes": 64986,
+    "actualGitBlobSha": "b3f6817a9a1ddb05dc0114c7803c7a39623f3470",
+    "actualGitBytes": 64986,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  }
+]

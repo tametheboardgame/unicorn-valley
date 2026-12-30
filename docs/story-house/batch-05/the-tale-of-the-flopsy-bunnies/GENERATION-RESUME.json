@@ -1,0 +1,72 @@
+{
+  "status": "paused_imagegen_quota",
+  "noBookMetadataYet": true,
+  "sourceHistoricalCommit": "c0fb542d8aae5b03320dedf61834995527bf463e",
+  "resetUTC": "2026-12-31T00:49:36Z",
+  "reason": "Actual imagegen HTTP429 team plan, 300-minute window; no image output received. No retry or alternate provider before reset.",
+  "plannedImages": [
+    [
+      "flopsy-family",
+      10,
+      1,
+      "Cheerful family in early Edwardian English rabbit nursery garden, Benjamin and Flopsy plus precisely six small rabbits; warm watercolour picturebook cover, clear ears/count, Peter farther in blue coat near vegetables. Benjamin has russet-red jacket, Flopsy cream top and soft blue apron, natural brown rabbit children with small individual ribbon colours."
+    ],
+    [
+      "lettuce-picnic",
+      21,
+      1,
+      "Benjamin and precisely six small wild brown bunnies outside garden wall approaching overgrown flowering lettuces amongst old jam jars and paper bags, no modern plastics."
+    ],
+    [
+      "sleepy-bunnies",
+      27,
+      1,
+      "Six brown rabbit children peacefully asleep on grass in afternoon sun, three-quarter view all six distinct; Benjamin crouches beside them behind a folded loose paper shade, head fully uncovered, no danger yet."
+    ],
+    [
+      "mouse-meeting",
+      33,
+      1,
+      "Tiny warm brown woodmouse Thomasina, natural fur as in this original outdoor adventure, round ears, cream belly and one long thin tail, brushing the folded loose paper shade where Benjamin wakes, head fully uncovered, six sleeping children in background."
+    ],
+    [
+      "sack-of-bunnies",
+      40,
+      3,
+      "From rabbit-eye view elderly Mr McGregor with canvas sack beside grass cuttings and six small brown rabbits, no distress or graphic depiction; Benjamin sheltered behind folded loose paper, head fully uncovered and mouse in jar in foreground."
+    ],
+    [
+      "flopsy-arrives",
+      46,
+      2,
+      "Flopsy in soft blue apron with cream shoulder wrap meets worried russet-red-jacket Benjamin near tied rustic sack on garden wall; tiny Thomasina beside them, empathetic, no extra rabbits visible."
+    ],
+    [
+      "mouse-rescue",
+      51,
+      3,
+      "Tiny mouse gnaws corner of sack while parents gently receive escaping sixth bunny, clearly six small children safely out or emerging in total, no injury."
+    ],
+    [
+      "sack-swap",
+      52,
+      2,
+      "Brown-jacket Benjamin and blue-apron Flopsy pack three marrows, two turnips, old shoe brush into now-empty sack; all six children tucked safely beside hedge; preserve tied sack fabric."
+    ],
+    [
+      "marrow-surprise",
+      76,
+      1,
+      "Kitchen window comic reveal with spoiled marrows and old turnips, two frustrated gardeners in background, rabbit family safely outside, youngest startled not visibly injured; no weapons, no violent act."
+    ],
+    [
+      "mouse-christmas",
+      85,
+      2,
+      "Snowy Christmas gift scene, same petite warm brown Thomasina wearing soft rabbit-wool cloak and hood, muff and mittens, Flopsy and Benjamin plus six small rabbits visiting warmly; happy and cosy."
+    ]
+  ],
+  "sourceArtCount": 27,
+  "generatedImagesProduced": 0,
+  "publication": "hidden, not catalogued; no runtime book until original images qualified"
+}
