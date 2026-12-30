@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "id": "rumpelstiltskin",
+  "title": "Rumpelstiltskin",
+  "description": "A miller’s daughter must turn straw into gold. A mysterious visitor helps her, but a promise leads to a riddle she must solve.",
+  "catalogueBlurb": "A clever queen must discover the secret name of a magical little man.",
+  "cover": {
+    "path": "illustrations/historic/crane-name-tailpiece.webp",
+    "alt": "The little man dances amid scattered letters inside a circular decorative design."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-name-tailpiece.webp",
+        "alt": "The little man dances amid scattered letters inside a circular decorative design."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; Gutenberg 19068 reproduces 1886 art",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Actual original 1882 printed scan compared image-by-image against the matching 1886 public-domain artwork reproduced by Project Gutenberg; no later publisher design. UK/US public domain."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "courage", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "full-classic",
+  "editions": [
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Jacob and Wilhelm Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan, complete Rumpelstiltskin text",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "All source prose paragraphs and verse lines retained, verified against original 1882 printed edition. Named attributed Gutenberg 1886 transcription; not a typography claim. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; Gutenberg 19068 reproduces 1886 art",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Actual original 1882 printed scan compared image-by-image against the matching 1886 public-domain artwork reproduced by Project Gutenberg; no later publisher design. UK/US public domain."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Historical language and original events remain unchanged, including coercion, frightening events and/or violent original endings. The Modern retelling is the age-appropriate default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Rumpelstiltskin",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Rumpelstiltskin (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Rumpelstiltskin (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Rumpelstiltskin (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Rumpelstiltskin (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; Gutenberg 19068 reproduces 1886 art",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Actual original 1882 printed scan compared image-by-image against the matching 1886 public-domain artwork reproduced by Project Gutenberg; no later publisher design. UK/US public domain."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-miller-initial",
+                  "path": "illustrations/historic/crane-miller-initial.webp",
+                  "alt": "Decorated initial T showing the miller and crowned king in conversation.",
+                  "placement": "full-width",
+                  "width": 118,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p001"
+                },
+                {
+                  "id": "crane-spinning-headpiece",
+                  "path": "illustrations/historic/crane-spinning-headpiece.webp",
+                  "alt": "The miller’s daughter sits beside a spinning wheel as the little man approaches.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 218,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p009"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "crane-name-tailpiece",
+                  "path": "illustrations/historic/crane-name-tailpiece.webp",
+                  "alt": "The little man dances amid scattered letters inside a circular decorative design.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 344,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p034"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

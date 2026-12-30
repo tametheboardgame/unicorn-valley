@@ -1,0 +1,86 @@
+{
+  "titleId": "rumpelstiltskin",
+  "source": "Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan",
+  "cover": "crane-name-tailpiece",
+  "assets": [
+    {
+      "id": "crane-miller-initial",
+      "path": "illustrations/historic/crane-miller-initial.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-255t.jpg",
+      "sourceSha256": "8d733e5c2ee833459c6d7b4932fccfe4e7f057a61275dff5d9fe473b6a14cb88",
+      "sourceDimensions": [118, 120],
+      "sourcePrintPage": 228,
+      "sourceScanPhysicalLeaf": 264,
+      "sourceEdition": "https://archive.org/details/householdstories00grimrich",
+      "artist": "Walter Crane (1845–1915)",
+      "publicationYear": 1882,
+      "alt": "Decorated initial T showing the miller and crowned king in conversation.",
+      "dimensions": [118, 120],
+      "outputSha256": "a657152aec10b4d36812db5823c5216623efd06d7ae92e9276c26e70955eb9b0",
+      "outputGitBlobSha": "f14a232fa569d2bcb72f1c235f18e5c5f9751b1f",
+      "sizeBytes": 6354,
+      "classic": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernChapterId": null,
+      "caption": "Illustration by Walter Crane, originally published 1882.",
+      "review": "pass",
+      "reviewEvidence": "Actual JPEG and independently identified matching 1882 print scan leaf visually checked. Final decoded WebP also visually inspected for fidelity, no false subject substitution or clipping; exact source/output SHA-256, Git blob and dimensions recorded. Page placements verified against original text paragraphs."
+    },
+    {
+      "id": "crane-spinning-headpiece",
+      "path": "illustrations/historic/crane-spinning-headpiece.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-255.jpg",
+      "sourceSha256": "be2d34434b636bfd64299805ba0c73430662a347eba888b24608a547f6f8cb6a",
+      "sourceDimensions": [640, 218],
+      "sourcePrintPage": 228,
+      "sourceScanPhysicalLeaf": 264,
+      "sourceEdition": "https://archive.org/details/householdstories00grimrich",
+      "artist": "Walter Crane (1845–1915)",
+      "publicationYear": 1882,
+      "alt": "The miller’s daughter sits beside a spinning wheel as the little man approaches.",
+      "dimensions": [640, 218],
+      "outputSha256": "33a75c03707cf436a3ee746d24e4b3a2bdaeadda276c4944878adf8e5807280f",
+      "outputGitBlobSha": "529a000453629ce971129fe9ab26e749ae66861c",
+      "sizeBytes": 57136,
+      "classic": {
+        "chapterId": "page-01",
+        "blockId": "p009"
+      },
+      "modernChapterId": "the-first-night",
+      "caption": "Illustration by Walter Crane, originally published 1882.",
+      "review": "pass",
+      "reviewEvidence": "Actual JPEG and independently identified matching 1882 print scan leaf visually checked. Final decoded WebP also visually inspected for fidelity, no false subject substitution or clipping; exact source/output SHA-256, Git blob and dimensions recorded. Page placements verified against original text paragraphs."
+    },
+    {
+      "id": "crane-name-tailpiece",
+      "path": "illustrations/historic/crane-name-tailpiece.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-258.jpg",
+      "sourceSha256": "29ec007f3f6d1dec3c06ddd96e9f3f620fe846540975091235bffb90ad287034",
+      "sourceDimensions": [640, 344],
+      "sourcePrintPage": 231,
+      "sourceScanPhysicalLeaf": 267,
+      "sourceEdition": "https://archive.org/details/householdstories00grimrich",
+      "artist": "Walter Crane (1845–1915)",
+      "publicationYear": 1882,
+      "alt": "The little man dances amid scattered letters inside a circular decorative design.",
+      "dimensions": [640, 344],
+      "outputSha256": "5319d0dd6b43d5ce35f718097440dfb4c8450344efdb3257c3d64be2c511cbb9",
+      "outputGitBlobSha": "078c0835d12c1b95e88237de908ed6675e371e6d",
+      "sizeBytes": 59314,
+      "classic": {
+        "chapterId": "page-04",
+        "blockId": "p034"
+      },
+      "modernChapterId": "the-hidden-name",
+      "caption": "Illustration by Walter Crane, originally published 1882.",
+      "review": "pass",
+      "reviewEvidence": "Actual JPEG and independently identified matching 1882 print scan leaf visually checked. Final decoded WebP also visually inspected for fidelity, no false subject substitution or clipping; exact source/output SHA-256, Git blob and dimensions recorded. Page placements verified against original text paragraphs."
+    }
+  ],
+  "rightsStatus": "Named original text and illustrations are public domain in UK and US.",
+  "sourceComparison": "All relevant narrative headpiece, tailpiece, plate (Rapunzel) and decorated initials visually confirmed against 1882 scan. Decorative title typography excluded.",
+  "reviewStatus": "All 7 derived historical WebP assets across both Grimm titles visually reviewed in full, and cover centre crops checked. Exact source/review ledger in each title.",
+  "coverReview": "The centre crop of the spinning headpiece loses both characters; select the original decorative name tailpiece instead, which keeps the whole little man recognisable. This is a selected story illustration, not a separate historical cover."
+}

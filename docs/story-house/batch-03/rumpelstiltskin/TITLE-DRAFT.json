@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 2,
+  "id": "rumpelstiltskin",
+  "title": "Rumpelstiltskin",
+  "description": "A miller’s daughter must turn straw into gold. A mysterious visitor helps her, but a promise leads to a riddle she must solve.",
+  "catalogueBlurb": "A clever queen must discover the secret name of a magical little man.",
+  "cover": {
+    "path": "illustrations/generated/rumpelstiltskin-02-first-night.webp",
+    "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-name-tailpiece.webp",
+        "alt": "The little man dances amid scattered letters inside a circular decorative design."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; Gutenberg 19068 reproduces 1886 art",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Actual original 1882 printed scan compared image-by-image against the matching 1886 public-domain artwork reproduced by Project Gutenberg; no later publisher design. UK/US public domain."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/rumpelstiltskin-02-first-night.webp",
+        "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Pending actual image generation, selected visual inspection, Drive source verification and WIF materialisation. Draft-only."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "courage", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Everhorn Story House retelling based on Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Retain three straw-to-gold nights, necklace then ring then promised child, queen’s refusal and three-day guessing challenge, original name guesses and messenger’s discovery at the fire. Modern explicitly rejects trading children, coercion and greed, allows the adult woman free choice only after demonstrated reform; ends with non-graphic angry departure, not the violent death. Original Complete Classic keeps historical language, rhyme, threats and original ending with contextual note."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Pending actual image generation, selected visual inspection, Drive source verification and WIF materialisation. Draft-only."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Retain three straw-to-gold nights, necklace then ring then promised child, queen’s refusal and three-day guessing challenge, original name guesses and messenger’s discovery at the fire. Modern explicitly rejects trading children, coercion and greed, allows the adult woman free choice only after demonstrated reform; ends with non-graphic angry departure, not the violent death. Original Complete Classic keeps historical language, rhyme, threats and original ending with contextual note."
+      },
+      "chapters": [
+        {
+          "id": "a-boast",
+          "title": "A Boast at the Mill",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-first-night",
+          "title": "The First Night",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "three-impossible-nights",
+          "title": "Three Impossible Nights",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-promise",
+          "title": "The Old Promise",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-hidden-name",
+          "title": "The Hidden Name",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "the-last-guess",
+          "title": "The Last Guess",
+          "path": "chapters/06.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Pending actual image generation, selected visual inspection, Drive source verification and WIF materialisation. Draft-only."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-boast",
+              "illustrations": [
+                {
+                  "id": "generated-01-a-boast",
+                  "blockId": "a-foolish-boast",
+                  "path": "illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+                  "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-first-night",
+              "illustrations": [
+                {
+                  "id": "generated-02-first-night",
+                  "blockId": "a-necklace-for-gold",
+                  "path": "illustrations/generated/rumpelstiltskin-02-first-night.webp",
+                  "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-impossible-nights",
+              "illustrations": [
+                {
+                  "id": "generated-03-third-night",
+                  "blockId": "the-third-bargain",
+                  "path": "illustrations/generated/rumpelstiltskin-03-third-night.webp",
+                  "alt": "The miller's daughter has nothing left to offer as the little man returns to the largest straw-filled chamber.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-promise",
+              "illustrations": [
+                {
+                  "id": "generated-04-the-promise",
+                  "blockId": "the-three-days",
+                  "path": "illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+                  "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-hidden-name",
+              "illustrations": [
+                {
+                  "id": "generated-05-hidden-name",
+                  "blockId": "the-messengers-discovery",
+                  "path": "illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+                  "alt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-last-guess",
+              "illustrations": [
+                {
+                  "id": "generated-06-last-guess",
+                  "blockId": "a-name-at-last",
+                  "path": "illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+                  "alt": "The queen smiles as Rumpelstiltskin stomps away after she guesses his name; her baby is safe in her arms.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Modern images with separately attributed 1882 Walter Crane illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Historic + Modern is an explicitly mixed alternate: source images replace only page-compatible Modern images, all others still Modern. Historical source credited per image."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-boast",
+              "illustrations": [
+                {
+                  "id": "generated-01-a-boast",
+                  "blockId": "a-foolish-boast",
+                  "path": "illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+                  "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-first-night",
+              "illustrations": [
+                {
+                  "id": "crane-spinning-headpiece",
+                  "path": "illustrations/historic/crane-spinning-headpiece.webp",
+                  "alt": "The miller’s daughter sits beside a spinning wheel as the little man approaches.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 218,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "a-necklace-for-gold"
+                }
+              ]
+            },
+            {
+              "chapterId": "three-impossible-nights",
+              "illustrations": [
+                {
+                  "id": "generated-03-third-night",
+                  "blockId": "the-third-bargain",
+                  "path": "illustrations/generated/rumpelstiltskin-03-third-night.webp",
+                  "alt": "The miller's daughter has nothing left to offer as the little man returns to the largest straw-filled chamber.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-promise",
+              "illustrations": [
+                {
+                  "id": "generated-04-the-promise",
+                  "blockId": "the-three-days",
+                  "path": "illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+                  "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-hidden-name",
+              "illustrations": [
+                {
+                  "id": "crane-name-tailpiece",
+                  "path": "illustrations/historic/crane-name-tailpiece.webp",
+                  "alt": "The little man dances amid scattered letters inside a circular decorative design.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 344,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "the-messengers-discovery"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-last-guess",
+              "illustrations": [
+                {
+                  "id": "generated-06-last-guess",
+                  "blockId": "a-name-at-last",
+                  "path": "illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+                  "alt": "The queen smiles as Rumpelstiltskin stomps away after she guesses his name; her baby is safe in her arms.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Jacob and Wilhelm Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan, complete Rumpelstiltskin text",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "All source prose paragraphs and verse lines retained, verified against original 1882 printed edition. Named attributed Gutenberg 1886 transcription; not a typography claim. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; Gutenberg 19068 reproduces 1886 art",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Actual original 1882 printed scan compared image-by-image against the matching 1886 public-domain artwork reproduced by Project Gutenberg; no later publisher design. UK/US public domain."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Historical language and original events remain unchanged, including coercion, frightening events and/or violent original endings. The Modern retelling is the age-appropriate default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Rumpelstiltskin",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Rumpelstiltskin (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Rumpelstiltskin (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Rumpelstiltskin (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Rumpelstiltskin (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; Gutenberg 19068 reproduces 1886 art",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Actual original 1882 printed scan compared image-by-image against the matching 1886 public-domain artwork reproduced by Project Gutenberg; no later publisher design. UK/US public domain."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-miller-initial",
+                  "path": "illustrations/historic/crane-miller-initial.webp",
+                  "alt": "Decorated initial T showing the miller and crowned king in conversation.",
+                  "placement": "full-width",
+                  "width": 118,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p001"
+                },
+                {
+                  "id": "crane-spinning-headpiece",
+                  "path": "illustrations/historic/crane-spinning-headpiece.webp",
+                  "alt": "The miller’s daughter sits beside a spinning wheel as the little man approaches.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 218,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p009"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "crane-name-tailpiece",
+                  "path": "illustrations/historic/crane-name-tailpiece.webp",
+                  "alt": "The little man dances amid scattered letters inside a circular decorative design.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 344,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p034"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Pending actual image generation, selected visual inspection, Drive source verification and WIF materialisation. Draft-only."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-a-boast",
+                  "blockId": "p004",
+                  "path": "illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+                  "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-first-night",
+                  "blockId": "p011",
+                  "path": "illustrations/generated/rumpelstiltskin-02-first-night.webp",
+                  "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-04-the-promise",
+                  "blockId": "p026",
+                  "path": "illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+                  "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-05-hidden-name",
+                  "blockId": "p034",
+                  "path": "illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+                  "alt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

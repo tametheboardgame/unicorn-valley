@@ -1,0 +1,25 @@
+{
+  "titleId": "rapunzel",
+  "status": "unpublished_draft_source_historic_qualified_modern_art_pending",
+  "classicManifestValid": true,
+  "dualManifestPlanned": true,
+  "bookJsonDraftOnly": true,
+  "normalCatalogueCheck": "PASS: isolated copy of existing 37-book catalogue plus two draft-only Classic books; node scripts/generateStoryCatalogue.mjs --check exits 0. No existing catalogue change.",
+  "exactClassicNarrativeMatchesSourceDigest": true,
+  "editionChecks": [
+    {
+      "edition": "story-house",
+      "chapters": 7,
+      "blockCount": 7,
+      "allDeclaredPlacementsAnchored": true
+    },
+    {
+      "edition": "full-classic",
+      "chapters": 6,
+      "blockCount": 30,
+      "allDeclaredPlacementsAnchored": true
+    }
+  ],
+  "historicAssetsDecodedAndHashVerified": 4,
+  "openBlockers": "Imagegen HTTP 429 until 14:47:21 UTC; 0 selected modern images. Actual final reader route QA pending completed art sets; no publication."
+}

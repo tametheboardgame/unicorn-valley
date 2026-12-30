@@ -1,0 +1,9 @@
+{
+  "titleId": "rapunzel",
+  "status": "blocked_imagegen_429_pending_reset",
+  "resetEpoch": 1798642041,
+  "planned": 7,
+  "ready": 0,
+  "assets": [],
+  "next": "After reset generate, visually inspect, stage verified PNGs in existing Drive folder; materialise from generated-assets manifests. No alternate provider; no placeholder assets."
+}

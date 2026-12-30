@@ -1,0 +1,111 @@
+{
+  "titleId": "rapunzel",
+  "source": "Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan",
+  "cover": "crane-tower-plate",
+  "assets": [
+    {
+      "id": "crane-garden-initial",
+      "path": "illustrations/historic/crane-garden-initial.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-085b.jpg",
+      "sourceSha256": "ef79352327780aa6abf201f98a218d02ff05078b7ef14a75658134786bf5c23d",
+      "sourceDimensions": [120, 120],
+      "sourcePrintPage": 72,
+      "sourceScanPhysicalLeaf": 94,
+      "sourceEdition": "https://archive.org/details/householdstories00grimrich",
+      "artist": "Walter Crane (1845–1915)",
+      "publicationYear": 1882,
+      "alt": "Decorated initial T showing the rampion thief climbing the garden wall.",
+      "dimensions": [120, 120],
+      "outputSha256": "48cc1c777d35993a17ba2f42075e66299afd50929b09ee2f58ee24ece5a745b5",
+      "outputGitBlobSha": "2a3553eab54038c0dde012124c2901d80a5617f6",
+      "sizeBytes": 6330,
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "p004"
+      },
+      "modernChapterId": null,
+      "caption": "Illustration by Walter Crane, originally published 1882.",
+      "review": "pass",
+      "reviewEvidence": "Actual JPEG and independently identified matching 1882 print scan leaf visually checked. Final decoded WebP also visually inspected for fidelity, no false subject substitution or clipping; exact source/output SHA-256, Git blob and dimensions recorded. Page placements verified against original text paragraphs."
+    },
+    {
+      "id": "crane-tower-plate",
+      "path": "illustrations/historic/crane-tower-plate.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-086.jpg",
+      "sourceSha256": "0e12286945288e39a5af26a133fc7d223fb959a308193785bc1e78dfb1329eba",
+      "sourceDimensions": [628, 1011],
+      "sourcePrintPage": "facing 72",
+      "sourceScanPhysicalLeaf": 95,
+      "sourceEdition": "https://archive.org/details/householdstories00grimrich",
+      "artist": "Walter Crane (1845–1915)",
+      "publicationYear": 1882,
+      "alt": "The prince climbs Rapunzel’s hair to the high tower window.",
+      "dimensions": [628, 1011],
+      "outputSha256": "9fa44bd77ad6ab7ff974aea9130be32362af2a912b643fb2c18936493ffd34a2",
+      "outputGitBlobSha": "90a09759138d0d433ffa707e8c0a330333e68084",
+      "sizeBytes": 275170,
+      "classic": {
+        "chapterId": "page-04",
+        "blockId": "p017"
+      },
+      "modernChapterId": "a-new-friend",
+      "caption": "Illustration by Walter Crane, originally published 1882.",
+      "review": "pass",
+      "reviewEvidence": "Actual JPEG and independently identified matching 1882 print scan leaf visually checked. Final decoded WebP also visually inspected for fidelity, no false subject substitution or clipping; exact source/output SHA-256, Git blob and dimensions recorded. Page placements verified against original text paragraphs."
+    },
+    {
+      "id": "crane-twins-headpiece",
+      "path": "illustrations/historic/crane-twins-headpiece.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-085.jpg",
+      "sourceSha256": "f5ba9e2dbc01fd305a9d9627a9e47798dbed2fdf7988fc9408bb1e71b7d20993",
+      "sourceDimensions": [640, 223],
+      "sourcePrintPage": 72,
+      "sourceScanPhysicalLeaf": 94,
+      "sourceEdition": "https://archive.org/details/householdstories00grimrich",
+      "artist": "Walter Crane (1845–1915)",
+      "publicationYear": 1882,
+      "alt": "Rapunzel rests with her two children, framed by portraits of Gothel and the prince.",
+      "dimensions": [640, 223],
+      "outputSha256": "16e018fee370df0d5043e2004cd8dc1c7e8c381d50ba262934fa6f9c9c3d3b08",
+      "outputGitBlobSha": "9ee803e4aa83fb4a22e9ef1e0dd969b2240cf2be",
+      "sizeBytes": 60016,
+      "classic": {
+        "chapterId": "page-06",
+        "blockId": "p029"
+      },
+      "modernChapterId": "home-at-last",
+      "caption": "Illustration by Walter Crane, originally published 1882.",
+      "review": "pass",
+      "reviewEvidence": "Actual JPEG and independently identified matching 1882 print scan leaf visually checked. Final decoded WebP also visually inspected for fidelity, no false subject substitution or clipping; exact source/output SHA-256, Git blob and dimensions recorded. Page placements verified against original text paragraphs."
+    },
+    {
+      "id": "crane-rampion-tailpiece",
+      "path": "illustrations/historic/crane-rampion-tailpiece.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-090.jpg",
+      "sourceSha256": "9a7b8dfcea724853fea775281e09bc23f392eda3c20d38dbd6e35d1b956f32de",
+      "sourceDimensions": [640, 258],
+      "sourcePrintPage": 75,
+      "sourceScanPhysicalLeaf": 99,
+      "sourceEdition": "https://archive.org/details/householdstories00grimrich",
+      "artist": "Walter Crane (1845–1915)",
+      "publicationYear": 1882,
+      "alt": "A decorative design of leafy rampion plants with twisting roots.",
+      "dimensions": [640, 258],
+      "outputSha256": "2a125b49f9cce3a1888fd7dd3d4c26c0489ca2bca5cefb31dbc469de9ef6e9e6",
+      "outputGitBlobSha": "3f4a50ed9a8ae94854095dfca08b18806048bb6f",
+      "sizeBytes": 44290,
+      "classic": {
+        "chapterId": "page-06",
+        "blockId": "p030"
+      },
+      "modernChapterId": null,
+      "caption": "Illustration by Walter Crane, originally published 1882.",
+      "review": "pass",
+      "reviewEvidence": "Actual JPEG and independently identified matching 1882 print scan leaf visually checked. Final decoded WebP also visually inspected for fidelity, no false subject substitution or clipping; exact source/output SHA-256, Git blob and dimensions recorded. Page placements verified against original text paragraphs."
+    }
+  ],
+  "rightsStatus": "Named original text and illustrations are public domain in UK and US.",
+  "sourceComparison": "All relevant narrative headpiece, tailpiece, plate (Rapunzel) and decorated initials visually confirmed against 1882 scan. Decorative title typography excluded.",
+  "reviewStatus": "All 7 derived historical WebP assets across both Grimm titles visually reviewed in full, and cover centre crops checked. Exact source/review ledger in each title.",
+  "coverReview": "Full and 3:4 centre-cropped tower plate visually confirmed: both Rapunzel and prince remain legible."
+}
