@@ -1,0 +1,250 @@
+{
+  "id": "the-wild-swans",
+  "title": "The Wild Swans",
+  "status": "hidden_source_text_historic_art_ready_modern_generation_paused",
+  "modern": {
+    "chapters": [
+      {
+        "id": "eleven-brothers",
+        "title": "Eleven Brothers",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "the-eleven-feathers",
+        "title": "The Eleven Feathers",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "across-the-sea",
+        "title": "Across the Sea",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-silent-promise",
+        "title": "The Silent Promise",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-churchyard",
+        "title": "The Churchyard",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "the-last-sleeve",
+        "title": "The Last Sleeve",
+        "path": "chapters/06.md"
+      }
+    ],
+    "wordCount": 900
+  },
+  "classic": {
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Wild Swans",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "Continued (2)",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "Continued (3)",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "Continued (4)",
+        "path": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "Continued (5)",
+        "path": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "Continued (6)",
+        "path": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "Continued (7)",
+        "path": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "Continued (8)",
+        "path": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "Continued (9)",
+        "path": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "Continued (10)",
+        "path": "editions/full-classic/pages/page-10.md"
+      },
+      {
+        "id": "page-11",
+        "title": "Continued (11)",
+        "path": "editions/full-classic/pages/page-11.md"
+      },
+      {
+        "id": "page-12",
+        "title": "Continued (12)",
+        "path": "editions/full-classic/pages/page-12.md"
+      },
+      {
+        "id": "page-13",
+        "title": "Continued (13)",
+        "path": "editions/full-classic/pages/page-13.md"
+      },
+      {
+        "id": "page-14",
+        "title": "Continued (14)",
+        "path": "editions/full-classic/pages/page-14.md"
+      },
+      {
+        "id": "page-15",
+        "title": "Continued (15)",
+        "path": "editions/full-classic/pages/page-15.md"
+      },
+      {
+        "id": "page-16",
+        "title": "Continued (16)",
+        "path": "editions/full-classic/pages/page-16.md"
+      },
+      {
+        "id": "page-17",
+        "title": "Continued (17)",
+        "path": "editions/full-classic/pages/page-17.md"
+      },
+      {
+        "id": "page-18",
+        "title": "Continued (18)",
+        "path": "editions/full-classic/pages/page-18.md"
+      },
+      {
+        "id": "page-19",
+        "title": "Continued (19)",
+        "path": "editions/full-classic/pages/page-19.md"
+      },
+      {
+        "id": "page-20",
+        "title": "Continued (20)",
+        "path": "editions/full-classic/pages/page-20.md"
+      },
+      {
+        "id": "page-21",
+        "title": "Continued (21)",
+        "path": "editions/full-classic/pages/page-21.md"
+      },
+      {
+        "id": "page-22",
+        "title": "Continued (22)",
+        "path": "editions/full-classic/pages/page-22.md"
+      },
+      {
+        "id": "page-23",
+        "title": "Continued (23)",
+        "path": "editions/full-classic/pages/page-23.md"
+      }
+    ],
+    "wordCount": 6625,
+    "sourceParagraphMap": {
+      "original-p001": "page-01",
+      "original-p002": "page-01",
+      "original-p003": "page-01",
+      "original-p004": "page-01",
+      "original-p005": "page-01",
+      "original-p006": "page-02",
+      "original-p007": "page-02",
+      "original-p008": "page-02",
+      "original-p009": "page-02",
+      "original-p010": "page-03",
+      "original-p011": "page-03",
+      "original-p012": "page-03",
+      "original-p013": "page-04",
+      "original-p014": "page-04",
+      "original-p015": "page-04",
+      "original-p016": "page-05",
+      "original-p017": "page-05",
+      "original-p018": "page-06",
+      "original-p019": "page-06",
+      "original-p020": "page-06",
+      "original-p021": "page-06",
+      "original-p022": "page-07",
+      "original-p023": "page-07",
+      "original-p024": "page-07",
+      "original-p025": "page-07",
+      "original-p026": "page-08",
+      "original-p027": "page-08",
+      "original-p028": "page-08",
+      "original-p029": "page-09",
+      "original-p030": "page-10",
+      "original-p031": "page-10",
+      "original-p032": "page-10",
+      "original-p033": "page-10",
+      "original-p034": "page-11",
+      "original-p035": "page-11",
+      "original-p036": "page-11",
+      "original-p037": "page-12",
+      "original-p038": "page-12",
+      "original-p039": "page-13",
+      "original-p040": "page-13",
+      "original-p041": "page-13",
+      "original-p042": "page-14",
+      "original-p043": "page-14",
+      "original-p044": "page-15",
+      "original-p045": "page-15",
+      "original-p046": "page-15",
+      "original-p047": "page-15",
+      "original-p048": "page-15",
+      "original-p049": "page-16",
+      "original-p050": "page-16",
+      "original-p051": "page-16",
+      "original-p052": "page-16",
+      "original-p053": "page-17",
+      "original-p054": "page-17",
+      "original-p055": "page-17",
+      "original-p056": "page-17",
+      "original-p057": "page-17",
+      "original-p058": "page-18",
+      "original-p059": "page-18",
+      "original-p060": "page-19",
+      "original-p061": "page-19",
+      "original-p062": "page-20",
+      "original-p063": "page-20",
+      "original-p064": "page-21",
+      "original-p065": "page-21",
+      "original-p066": "page-21",
+      "original-p067": "page-21",
+      "original-p068": "page-22",
+      "original-p069": "page-22",
+      "original-p070": "page-22",
+      "original-p071": "page-22",
+      "original-p072": "page-22",
+      "original-p073": "page-23",
+      "original-p074": "page-23",
+      "original-p075": "page-23",
+      "original-p076": "page-23",
+      "original-p077": "page-23",
+      "original-p078": "page-23"
+    }
+  },
+  "art": {
+    "planned": 11,
+    "historic": 4,
+    "selectedNew": 0,
+    "coverSceneId": "03-youngest-swan",
+    "historicCoverLeaf": 305,
+    "remaining": 11
+  },
+  "editorialSafeguards": "Modern omits graphic corpse-eating, racialised beauty claims and nudity; queen disguises Elisa with dirt and walnut juice, explicit adult consensual marriage, magical nettle task not real advice, no graphic harm. Eleven brothers are rescued, youngest retains a wing; red and white roses and bells preserve ending. Full Classic retains historic language, religious imagery, frightening descriptions and threatened execution; recommend adult co-reading.",
+  "notes": "Modern original art pending imagegen account reset. No missing image references in hidden draft. Current cover/source illustration set is verified historical only. Root integrates later."
+}

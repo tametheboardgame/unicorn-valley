@@ -1,0 +1,150 @@
+{
+  "title": "The Tinderbox",
+  "edition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900",
+  "scanUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+  "scanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+  "physicalPageRange": "printed 97–110, text 99–100,103–104,107–109",
+  "pdfLeaves": "129–142",
+  "bodyLeaves": [131, 132, 135, 136, 139, 140, 141],
+  "transcriptUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Tinderbox",
+  "transcriptBytes": 99749,
+  "transcriptSha256": "2f5b4333173123209b49e8633b528ac37c3eafd58c7eb32e0b0a317f05d891ae",
+  "transclusionPageQuality": "8 validated, 3 proofread, zero unproofread",
+  "rawAlignment": {
+    "transcriptTokens": 2929,
+    "scanOcrTokens": 2945,
+    "ratio": 0.9765066394279878
+  },
+  "physicalComparison": "All printed leaves visually examined in contact sheets, including title pages, narrative plates and blank reverses. Full OCR token alignment checked for omissions, then suspect printed pages opened in detail. Text/plate caption fragments not narrative excluded; no missing narrative found. Retain actual original translation including potentially troubling period language and violent ending, not other edition. Reflow with exact paragraph IDs, no intentional abridgment. This is not diplomatic typesetting.",
+  "paragraphBlocks": 58,
+  "classicWordCount": 2890,
+  "footnote": "(1) A well-known tower in Copenhagen.",
+  "pageCount": 10,
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Tinderbox",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Continued (6)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "Continued (7)",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "Continued (8)",
+      "path": "editions/full-classic/pages/page-08.md"
+    },
+    {
+      "id": "page-09",
+      "title": "Continued (9)",
+      "path": "editions/full-classic/pages/page-09.md"
+    },
+    {
+      "id": "page-10",
+      "title": "Continued (10)",
+      "path": "editions/full-classic/pages/page-10.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "original-p001": "page-01",
+    "original-p002": "page-01",
+    "original-p003": "page-01",
+    "original-p004": "page-01",
+    "original-p005": "page-01",
+    "original-p006": "page-02",
+    "translator-note-01": "page-02",
+    "original-p007": "page-02",
+    "original-p008": "page-02",
+    "original-p009": "page-03",
+    "original-p010": "page-03",
+    "original-p011": "page-03",
+    "original-p012": "page-03",
+    "original-p013": "page-03",
+    "original-p014": "page-03",
+    "original-p015": "page-03",
+    "original-p016": "page-03",
+    "original-p017": "page-04",
+    "original-p018": "page-04",
+    "original-p019": "page-04",
+    "original-p020": "page-04",
+    "original-p021": "page-04",
+    "original-p022": "page-04",
+    "original-p023": "page-04",
+    "original-p024": "page-04",
+    "original-p025": "page-04",
+    "original-p026": "page-04",
+    "original-p027": "page-04",
+    "original-p028": "page-05",
+    "original-p029": "page-05",
+    "original-p030": "page-05",
+    "original-p031": "page-05",
+    "original-p032": "page-05",
+    "original-p033": "page-06",
+    "original-p034": "page-06",
+    "original-p035": "page-06",
+    "original-p036": "page-06",
+    "original-p037": "page-06",
+    "original-p038": "page-06",
+    "original-p039": "page-07",
+    "original-p040": "page-07",
+    "original-p041": "page-07",
+    "original-p042": "page-07",
+    "original-p043": "page-07",
+    "original-p044": "page-08",
+    "original-p045": "page-08",
+    "original-p046": "page-08",
+    "original-p047": "page-08",
+    "original-p048": "page-08",
+    "original-p049": "page-08",
+    "original-p050": "page-08",
+    "original-p051": "page-09",
+    "original-p052": "page-09",
+    "original-p053": "page-09",
+    "original-p054": "page-09",
+    "original-p055": "page-09",
+    "original-p056": "page-10",
+    "original-p057": "page-10",
+    "original-p058": "page-10"
+  },
+  "explicitCorrections": [
+    {
+      "paragraph": 35,
+      "fromText": "It he struck",
+      "toText": "If he struck",
+      "pdfLeaf": 136
+    },
+    {
+      "paragraph": 34,
+      "fromText": "this is a jolly tinder-box, if I can get what I want in this way. \"Bring",
+      "toText": "this is a jolly tinder-box, if I can get what I want in this way. Bring",
+      "pdfLeaf": 136
+    }
+  ]
+}

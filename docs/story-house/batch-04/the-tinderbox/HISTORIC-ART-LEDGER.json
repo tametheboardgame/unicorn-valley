@@ -1,0 +1,128 @@
+[
+  {
+    "titleId": "the-tinderbox",
+    "pdfLeaf": 130,
+    "printPage": 98,
+    "cropFractions": [0.08, 0.215, 0.96, 0.602],
+    "path": "the-tinderbox/illustrations/historic/tegner-leaf-130.webp",
+    "alt": "The witch pulls the soldier up from the hollow tree.",
+    "paragraph": 20,
+    "modernBlock": "witch-hauls",
+    "outputSha256": "c8a4c8c70ab235d36251c91eeb88d08d48363fdb9275a270e706d0287511c015",
+    "bytes": 59202,
+    "dimensions": [863, 583],
+    "status": "visual_pass",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "gitBlobSha": "bd9467e49cd5ad1e3a663e0cce0afe887e34afb1",
+    "visualEvidence": "Actual cropped WebP opened and checked at native dimensions; no embedded modern text, no objectionable visible content. Historical crop retains original caption when integral to drawing.",
+    "classicPlacement": {
+      "chapterId": "page-04",
+      "blockId": "original-p020"
+    },
+    "modernPlacement": {
+      "chapterId": "the-hollow-tree",
+      "blockId": "witch-hauls"
+    }
+  },
+  {
+    "titleId": "the-tinderbox",
+    "pdfLeaf": 131,
+    "printPage": 99,
+    "cropFractions": [0.085, 0.095, 0.865, 0.585],
+    "path": "the-tinderbox/illustrations/historic/tegner-leaf-131.webp",
+    "alt": "A soldier meets an elderly woman near a tree on the road.",
+    "paragraph": 1,
+    "modernBlock": "old-tree",
+    "outputSha256": "c2c1ecbf5c1fc995697b029f1b3a17cf513e9630ca7b4444d59425f2999fa2da",
+    "bytes": 100050,
+    "dimensions": [765, 738],
+    "status": "visual_pass",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "gitBlobSha": "ed06c5c2912dcd4fd88708ed737572d5011f44f6",
+    "visualEvidence": "Actual cropped WebP opened and checked at native dimensions; no embedded modern text, no objectionable visible content. Historical crop retains original caption when integral to drawing.",
+    "classicPlacement": {
+      "chapterId": "page-01",
+      "blockId": "original-p001"
+    },
+    "modernPlacement": {
+      "chapterId": "the-hollow-tree",
+      "blockId": "old-tree"
+    }
+  },
+  {
+    "titleId": "the-tinderbox",
+    "pdfLeaf": 133,
+    "printPage": 101,
+    "cropFractions": [0.085, 0.075, 0.84, 0.817],
+    "path": "the-tinderbox/illustrations/historic/tegner-leaf-133.webp",
+    "alt": "The soldier lifts a large round-eyed dog away from a treasure chest.",
+    "paragraph": 16,
+    "modernBlock": "three-chests",
+    "outputSha256": "09f75d9a82fd5ac48bdfeecf7e1d87ecb32583e44cb0614ac2c9f210ac273889",
+    "bytes": 205480,
+    "dimensions": [741, 1117],
+    "status": "visual_pass",
+    "classicOnly": false,
+    "coverCandidate": true,
+    "gitBlobSha": "6c987a80d9110bef252fc49ec9ad4ffd1a2e23be",
+    "visualEvidence": "Actual cropped WebP opened and checked at native dimensions; no embedded modern text, no objectionable visible content. Historical crop retains original caption when integral to drawing.",
+    "classicPlacement": {
+      "chapterId": "page-03",
+      "blockId": "original-p016"
+    },
+    "modernPlacement": {
+      "chapterId": "the-hollow-tree",
+      "blockId": "three-chests"
+    }
+  },
+  {
+    "titleId": "the-tinderbox",
+    "pdfLeaf": 137,
+    "printPage": 105,
+    "cropFractions": [0.08, 0.055, 0.86, 0.83],
+    "path": "the-tinderbox/illustrations/historic/tegner-leaf-137.webp",
+    "alt": "A procession marches through town while people gather in the street.",
+    "paragraph": 51,
+    "modernBlock": "prison-window",
+    "outputSha256": "c1297db260aafa4484cf03e0231a3d9c1093d163d50d9498ae95340d7d7080b6",
+    "bytes": 208812,
+    "dimensions": [765, 1167],
+    "status": "visual_pass",
+    "classicOnly": true,
+    "coverCandidate": false,
+    "gitBlobSha": "03af7c0ab6aeb70e74cc6609f1128ba8e485512b",
+    "visualEvidence": "Actual cropped WebP opened and checked at native dimensions; no embedded modern text, no objectionable visible content. Historical crop retains original caption when integral to drawing.",
+    "classicPlacement": {
+      "chapterId": "page-09",
+      "blockId": "original-p051"
+    }
+  },
+  {
+    "titleId": "the-tinderbox",
+    "pdfLeaf": 140,
+    "printPage": 108,
+    "cropFractions": [0.14, 0.22, 0.87, 0.675],
+    "path": "the-tinderbox/illustrations/historic/tegner-leaf-140.webp",
+    "alt": "Three dogs dance before the royal carriage.",
+    "paragraph": 58,
+    "modernBlock": "royal-carriage",
+    "outputSha256": "d2c425f6df1bfaaccb8a4fcd469efe501c99af875922593b6677fad3f9ebea92",
+    "bytes": 63478,
+    "dimensions": [716, 686],
+    "status": "visual_pass",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "gitBlobSha": "272008f2a0ca840e05576297b209f731fc175051",
+    "visualEvidence": "Actual cropped WebP opened and checked at native dimensions; no embedded modern text, no objectionable visible content. Historical crop retains original caption when integral to drawing.",
+    "classicPlacement": {
+      "chapterId": "page-10",
+      "blockId": "original-p058"
+    },
+    "modernPlacement": {
+      "chapterId": "a-fairer-kingdom",
+      "blockId": "royal-carriage"
+    }
+  }
+]

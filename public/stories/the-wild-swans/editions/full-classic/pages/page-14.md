@@ -1,0 +1,7 @@
+<!-- block:original-p042 -->
+
+She prayed so fervently to God for help that even in her sleep she went on praying. She thought she was flying high up in the air to Fata Morgana's palace; the fairy herself came to meet her; she was so beautiful and gorgeously attired, and yet she was very much like the old woman who had given her the berries in the forest, and told her about the swans with the golden crowns.
+
+<!-- block:original-p043 -->
+
+"Your brothers can be saved," she said; "but have you the courage and perseverance? Water, as you know, is softer than your delicate hands, but still it can change the shape of the hardest stones; but it does not feel the pain that your fingers will feel; it has no heart and does not suffer from the anxiety and anguish that you will have to endure. Do you see the nettle which I hold in my hand? Of this kind a great many grow round about the cave in which you sleep, but, mark you, only those which grow there and on the graves of the churchyards can be used; these you must gather, although they will blister your hands; tread the nettles with your feet and they will turn into flax, and this you must twist and then knit eleven shirts of mail with long sleeves. Throw these over the eleven swans, and the spell will be broken. But you must remember particularly that from the moment you begin your task till it is finished, even though it may take you years, you must not speak; the first word you speak will go like a deadly dagger to your brothers' hearts and kill them; on your silence depend their lives. Remember all this!"

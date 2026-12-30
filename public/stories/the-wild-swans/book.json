@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 2,
+  "id": "the-wild-swans",
+  "title": "The Wild Swans",
+  "description": "A determined princess sets out to undo a spell and free her eleven brothers, who are wild swans by day.",
+  "catalogueBlurb": "Elisa braves a difficult spell to free her eleven brothers.",
+  "cover": {
+    "path": "illustrations/historic/tegner-leaf-305.webp",
+    "alt": "Swans carrying Elisa fly over an ocean before a fantastical palace."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-305.webp",
+        "alt": "Swans carrying Elisa fly over an ocean before a fantastical palace."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Actual selected exact historical illustration crops from the verified 1900 NYPL scan, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Separate from new Modern illustration set, currently awaiting imagegen reset. Leaves 303 and 309 omitted due to inappropriate nudity/graphic imagery."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "illustrated", "courage"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Hans Christian Andersen’s 1838 tale, as translated by H. L. Brækstad in 1900",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Wild_Swans",
+          "notes": "Modern omits graphic corpse-eating, racialised beauty claims and nudity; queen disguises Elisa with dirt and walnut juice, explicit adult consensual marriage, magical nettle task not real advice, no graphic harm. Eleven brothers are rescued, youngest retains a wing; red and white roses and bells preserve ending. Full Classic retains historic language, religious imagery, frightening descriptions and threatened execution; recommend adult co-reading."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Actual selected exact historical illustration crops from the verified 1900 NYPL scan, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Separate from new Modern illustration set, currently awaiting imagegen reset. Leaves 303 and 309 omitted due to inappropriate nudity/graphic imagery."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1838,
+        "curatorNotes": "Modern omits graphic corpse-eating, racialised beauty claims and nudity; queen disguises Elisa with dirt and walnut juice, explicit adult consensual marriage, magical nettle task not real advice, no graphic harm. Eleven brothers are rescued, youngest retains a wing; red and white roses and bells preserve ending. Full Classic retains historic language, religious imagery, frightening descriptions and threatened execution; recommend adult co-reading."
+      },
+      "chapters": [
+        {
+          "id": "eleven-brothers",
+          "title": "Eleven Brothers",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-eleven-feathers",
+          "title": "The Eleven Feathers",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "across-the-sea",
+          "title": "Across the Sea",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-silent-promise",
+          "title": "The Silent Promise",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-churchyard",
+          "title": "The Churchyard",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "the-last-sleeve",
+          "title": "The Last Sleeve",
+          "path": "chapters/06.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual selected exact historical illustration crops from the verified 1900 NYPL scan, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Separate from new Modern illustration set, currently awaiting imagegen reset. Leaves 303 and 309 omitted due to inappropriate nudity/graphic imagery."
+          },
+          "chapters": [
+            {
+              "chapterId": "eleven-brothers",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-296",
+                  "path": "illustrations/historic/tegner-leaf-296.webp",
+                  "alt": "White wild swans fly together with outstretched wings.",
+                  "placement": "full-width",
+                  "width": 873,
+                  "height": 535,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "swans-fly"
+                },
+                {
+                  "id": "tegner-leaf-297",
+                  "path": "illustrations/historic/tegner-leaf-297.webp",
+                  "alt": "The king sits while the newly married queen stands at the window.",
+                  "placement": "full-width",
+                  "width": 770,
+                  "height": 768,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "queen-arrives"
+                }
+              ]
+            },
+            {
+              "chapterId": "across-the-sea",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-305",
+                  "path": "illustrations/historic/tegner-leaf-305.webp",
+                  "alt": "Swans carrying Elisa fly over an ocean before a fantastical palace.",
+                  "placement": "full-width",
+                  "width": 756,
+                  "height": 1062,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "mirage"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-last-sleeve",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-313",
+                  "path": "illustrations/historic/tegner-leaf-313.webp",
+                  "alt": "Wild swans fly down to surround Elisa on a cart.",
+                  "placement": "full-width",
+                  "width": 754,
+                  "height": 490,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "swans-return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900, printed 263–282, text 265–272,275–276,279–282",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Complete named historical English story, collated against physical 1900 scan and raw OCR. No intentional abridgment, no other edition. Reflow, typographic spacing, corrections of observed transcription defects only. UK/US rights verified."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Actual selected exact historical illustration crops from the verified 1900 NYPL scan, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Separate from new Modern illustration set, currently awaiting imagegen reset. Leaves 303 and 309 omitted due to inappropriate nudity/graphic imagery."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1838,
+        "curatorNotes": "Modern omits graphic corpse-eating, racialised beauty claims and nudity; queen disguises Elisa with dirt and walnut juice, explicit adult consensual marriage, magical nettle task not real advice, no graphic harm. Eleven brothers are rescued, youngest retains a wing; red and white roses and bells preserve ending. Full Classic retains historic language, religious imagery, frightening descriptions and threatened execution; recommend adult co-reading."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Wild Swans",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Continued (9)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Continued (10)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Continued (11)",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "Continued (12)",
+          "path": "editions/full-classic/pages/page-12.md"
+        },
+        {
+          "id": "page-13",
+          "title": "Continued (13)",
+          "path": "editions/full-classic/pages/page-13.md"
+        },
+        {
+          "id": "page-14",
+          "title": "Continued (14)",
+          "path": "editions/full-classic/pages/page-14.md"
+        },
+        {
+          "id": "page-15",
+          "title": "Continued (15)",
+          "path": "editions/full-classic/pages/page-15.md"
+        },
+        {
+          "id": "page-16",
+          "title": "Continued (16)",
+          "path": "editions/full-classic/pages/page-16.md"
+        },
+        {
+          "id": "page-17",
+          "title": "Continued (17)",
+          "path": "editions/full-classic/pages/page-17.md"
+        },
+        {
+          "id": "page-18",
+          "title": "Continued (18)",
+          "path": "editions/full-classic/pages/page-18.md"
+        },
+        {
+          "id": "page-19",
+          "title": "Continued (19)",
+          "path": "editions/full-classic/pages/page-19.md"
+        },
+        {
+          "id": "page-20",
+          "title": "Continued (20)",
+          "path": "editions/full-classic/pages/page-20.md"
+        },
+        {
+          "id": "page-21",
+          "title": "Continued (21)",
+          "path": "editions/full-classic/pages/page-21.md"
+        },
+        {
+          "id": "page-22",
+          "title": "Continued (22)",
+          "path": "editions/full-classic/pages/page-22.md"
+        },
+        {
+          "id": "page-23",
+          "title": "Continued (23)",
+          "path": "editions/full-classic/pages/page-23.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual selected exact historical illustration crops from the verified 1900 NYPL scan, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Separate from new Modern illustration set, currently awaiting imagegen reset. Leaves 303 and 309 omitted due to inappropriate nudity/graphic imagery."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-296",
+                  "path": "illustrations/historic/tegner-leaf-296.webp",
+                  "alt": "White wild swans fly together with outstretched wings.",
+                  "placement": "full-width",
+                  "width": 873,
+                  "height": 535,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p005"
+                },
+                {
+                  "id": "tegner-leaf-297",
+                  "path": "illustrations/historic/tegner-leaf-297.webp",
+                  "alt": "The king sits while the newly married queen stands at the window.",
+                  "placement": "full-width",
+                  "width": 770,
+                  "height": 768,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p003"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-13",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-305",
+                  "path": "illustrations/historic/tegner-leaf-305.webp",
+                  "alt": "Swans carrying Elisa fly over an ocean before a fantastical palace.",
+                  "placement": "full-width",
+                  "width": 756,
+                  "height": 1062,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p039"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-22",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-313",
+                  "path": "illustrations/historic/tegner-leaf-313.webp",
+                  "alt": "Wild swans fly down to surround Elisa on a cart.",
+                  "placement": "full-width",
+                  "width": 754,
+                  "height": 490,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p072"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
