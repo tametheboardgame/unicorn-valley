@@ -7,19 +7,13 @@
       "sourceName": "sh2-b03-mice-01-doorstep-v02.png",
       "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-01-doorstep-v02.png",
       "sourceBytes": 3381763,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "f1e95288c685eac73804bc4816e9a7efc16753a2da0793001fc5056c82d2ddd9",
       "gitSourceBlobSha": "b623da4e4308367a39a3ca9da55d3ac6f9b01ef4",
       "expectedWebpBytes": 471634,
       "expectedWebpSha256": "517693be0ba5f5a08a3725069aa7cc9e657fa024dc11138c6cde710908079707",
       "expectedWebpSha": "7e7bc8d9c4ecf55c1b76444aa8e157c22d798043",
-      "expectedWebpDimensions": [
-        1536,
-        1024
-      ],
+      "expectedWebpDimensions": [1536, 1024],
       "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-01-doorstep-v02.webp",
       "driveFileId": "1a2XM3BKBOFiAXr2h1hF_9_yk__G4cslF",
       "stagingVerified": true,
@@ -46,18 +40,12 @@
       "sourceName": "sh2-b03-mice-02-feast-v02.png",
       "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-02-feast-v02.png",
       "sourceBytes": 3591018,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "6e0f8f3337390f46d42cfd0e945c460ab561992387dd54edb31125d5e100c393",
       "expectedWebpBytes": 546040,
       "expectedWebpSha256": "95e90405db4aed89d0774433db899a7769259fd7b2151a1f2981c0453de975c4",
       "expectedWebpSha": "8304bebd464b002d98eabb01212fd7fe7ff47e43",
-      "expectedWebpDimensions": [
-        1536,
-        1024
-      ],
+      "expectedWebpDimensions": [1536, 1024],
       "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-02-feast-v02.webp",
       "driveFileId": "1O3b-UgcXPYyvyYjmmC4VKZO0pclt1HS4",
       "stagingVerified": true,
@@ -85,18 +73,12 @@
       "sourceName": "sh2-b03-mice-03-plaster-v02.png",
       "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-03-plaster-v02.png",
       "sourceBytes": 3696172,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "f2364c5e85213c0c37a102ba28d528adc55d6ca30d2a0ebfb1ddd5ae58f264e6",
       "expectedWebpBytes": 544530,
       "expectedWebpSha256": "8bd7636076df8fe3b09617575f3cb9e39448ce1e0e87ef13d7db712d8b35e065",
       "expectedWebpSha": "ec2f0fc5b80eca5368df5a7439530a18c59e3421",
-      "expectedWebpDimensions": [
-        1536,
-        1024
-      ],
+      "expectedWebpDimensions": [1536, 1024],
       "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-03-plaster-v02.webp",
       "driveFileId": "1UtomxbLk79T3XpKyax5IrQiUosvTvpIB",
       "stagingVerified": true,
@@ -124,18 +106,12 @@
       "sourceName": "sh2-b03-mice-04-paper-fire-v02.png",
       "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-04-paper-fire-v02.png",
       "sourceBytes": 3527985,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "c893b8b3b8e96a7404f0750bc51319ab9160c803a58f86fb5cc738d522395440",
       "expectedWebpBytes": 483594,
       "expectedWebpSha256": "19bea36348d067368d2d3a0ca5e42e697c05a54775124f142ed749297c673013",
       "expectedWebpSha": "1baa6061d83a36d1ff0c51738a48d48c34e7e285",
-      "expectedWebpDimensions": [
-        1536,
-        1024
-      ],
+      "expectedWebpDimensions": [1536, 1024],
       "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-04-paper-fire-v02.webp",
       "driveFileId": "1bf-GcsCuTIAkE7A3HXiMtJZgPA3ScoyR",
       "stagingVerified": true,
@@ -163,18 +139,12 @@
       "sourceName": "sh2-b03-mice-05-bolster-v01.png",
       "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-05-bolster-v01.png",
       "sourceBytes": 3351851,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "dc2fc7d4f2fa94703229c12671dbeb89e0efc6edf270bab70a9e5cf2c15861e2",
       "expectedWebpBytes": 466386,
       "expectedWebpSha256": "a75bd79320d508c8243bddb20083b3d9df0a791f379dea663940728b681f052f",
       "expectedWebpSha": "67c34be76f49de6c6d49649eb021f30d23cceb63",
-      "expectedWebpDimensions": [
-        1536,
-        1024
-      ],
+      "expectedWebpDimensions": [1536, 1024],
       "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-05-bolster-v01.webp",
       "driveFileId": "1NoTKCZCAWvQWvEap4cepIHpDLKWpX6wr",
       "stagingVerified": true,
@@ -202,19 +172,13 @@
       "sourceName": "sh2-b03-mice-06-dolls-return-v02.png",
       "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-06-dolls-return-v02.png",
       "sourceBytes": 3479855,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "e003648aa59e8344da669b6bcb00e49e695166dd7a9dbc48f88a42e7602d1c8c",
       "gitSourceBlobSha": "71b96612f42444dbf6baa7fd4459fed4d5455ed1",
       "expectedWebpBytes": 491592,
       "expectedWebpSha256": "d251c7ab656b9be9871db326957a67477a7aa8e5251a81bb43e2a3454d80c4f9",
       "expectedWebpSha": "0085454727fc23585b80d9123aa3cf85873f5c6f",
-      "expectedWebpDimensions": [
-        1536,
-        1024
-      ],
+      "expectedWebpDimensions": [1536, 1024],
       "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-06-dolls-return-v02.webp",
       "driveFileId": "1jKM0fbB0OlzQvs_jTKjY4Hds4rJg4G0A",
       "stagingVerified": true,
@@ -241,18 +205,12 @@
       "sourceName": "sh2-b03-mice-07-christmas-coin-v02.png",
       "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-07-christmas-coin-v02.png",
       "sourceBytes": 3538117,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "9971c31759580b0233956ebff40b6b7f53aeb1e584c6a91578eec933ec90fac2",
       "expectedWebpBytes": 501712,
       "expectedWebpSha256": "1c535dab064f91faa3ebe86fd92c0858206eb1b4a396b604f53d2c5a331f5574",
       "expectedWebpSha": "17cf00c6daac916db75a2d16a334c1198d964be1",
-      "expectedWebpDimensions": [
-        1536,
-        1024
-      ],
+      "expectedWebpDimensions": [1536, 1024],
       "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-07-christmas-coin-v02.webp",
       "driveFileId": "1EC77qEWQl8Yg6USeGbRS6ytYyR7lFfW5",
       "stagingVerified": true,
@@ -280,18 +238,12 @@
       "sourceName": "sh2-b03-mice-08-sweeping-v01.png",
       "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-08-sweeping-v01.png",
       "sourceBytes": 3184389,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "d55ea4b8f752c910aa6bb333322eecf0d31b62cc86cf554b40bdb7a315aa46d7",
       "expectedWebpBytes": 431006,
       "expectedWebpSha256": "e2576a53aa6d92f911587a78ebc9153a47367bb97f383936366934db0264b92a",
       "expectedWebpSha": "553a57d0f093aeec9d30f90ba5dc92f1223ed804",
-      "expectedWebpDimensions": [
-        1536,
-        1024
-      ],
+      "expectedWebpDimensions": [1536, 1024],
       "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-08-sweeping-v01.webp",
       "driveFileId": "19tBkLB0GKqiSIjhtCDsnrBWi9cOG9QDQ",
       "stagingVerified": true,

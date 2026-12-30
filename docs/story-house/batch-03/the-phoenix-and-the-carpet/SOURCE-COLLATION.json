@@ -12,10 +12,7 @@
     {
       "chapter": 1,
       "name": "The Egg",
-      "scanLeaves": [
-        2,
-        11
-      ],
+      "scanLeaves": [2, 11],
       "pgBlocks": 162,
       "pgWords": 5888,
       "ocrWords": 5853,
@@ -27,10 +24,7 @@
     {
       "chapter": 2,
       "name": "The Topless Tower",
-      "scanLeaves": [
-        12,
-        21
-      ],
+      "scanLeaves": [12, 21],
       "pgBlocks": 179,
       "pgWords": 5864,
       "ocrWords": 5826,
@@ -49,10 +43,7 @@
     {
       "chapter": 3,
       "name": "The Queen Cook",
-      "scanLeaves": [
-        22,
-        29
-      ],
+      "scanLeaves": [22, 29],
       "pgBlocks": 182,
       "pgWords": 6579,
       "ocrWords": 5105,
@@ -173,10 +164,7 @@
     {
       "chapter": 4,
       "name": "Two Bazaars",
-      "scanLeaves": [
-        30,
-        38
-      ],
+      "scanLeaves": [30, 38],
       "pgBlocks": 184,
       "pgWords": 5769,
       "ocrWords": 5226,
@@ -249,10 +237,7 @@
     {
       "chapter": 5,
       "name": "The Temple",
-      "scanLeaves": [
-        39,
-        46
-      ],
+      "scanLeaves": [39, 46],
       "pgBlocks": 204,
       "pgWords": 5574,
       "ocrWords": 4673,
@@ -319,10 +304,7 @@
     {
       "chapter": 6,
       "name": "Doing Good",
-      "scanLeaves": [
-        47,
-        54
-      ],
+      "scanLeaves": [47, 54],
       "pgBlocks": 142,
       "pgWords": 4842,
       "ocrWords": 4865,
@@ -334,10 +316,7 @@
     {
       "chapter": 7,
       "name": "Mews from Persia",
-      "scanLeaves": [
-        55,
-        62
-      ],
+      "scanLeaves": [55, 62],
       "pgBlocks": 135,
       "pgWords": 5075,
       "ocrWords": 4476,
@@ -368,10 +347,7 @@
     {
       "chapter": 8,
       "name": "The Cats, the Cow, and the Burglar",
-      "scanLeaves": [
-        63,
-        70
-      ],
+      "scanLeaves": [63, 70],
       "pgBlocks": 123,
       "pgWords": 5041,
       "ocrWords": 4403,
@@ -402,10 +378,7 @@
     {
       "chapter": 9,
       "name": "The Burglar’s Bride",
-      "scanLeaves": [
-        71,
-        78
-      ],
+      "scanLeaves": [71, 78],
       "pgBlocks": 137,
       "pgWords": 5216,
       "ocrWords": 4642,
@@ -448,10 +421,7 @@
     {
       "chapter": 10,
       "name": "The Hole in the Carpet",
-      "scanLeaves": [
-        79,
-        87
-      ],
+      "scanLeaves": [79, 87],
       "pgBlocks": 171,
       "pgWords": 4667,
       "ocrWords": 4758,
@@ -463,10 +433,7 @@
     {
       "chapter": 11,
       "name": "The Beginning of the End",
-      "scanLeaves": [
-        88,
-        95
-      ],
+      "scanLeaves": [88, 95],
       "pgBlocks": 135,
       "pgWords": 4562,
       "ocrWords": 4558,
@@ -478,10 +445,7 @@
     {
       "chapter": 12,
       "name": "The End of the End",
-      "scanLeaves": [
-        96,
-        104
-      ],
+      "scanLeaves": [96, 104],
       "pgBlocks": 177,
       "pgWords": 4941,
       "ocrWords": 5013,

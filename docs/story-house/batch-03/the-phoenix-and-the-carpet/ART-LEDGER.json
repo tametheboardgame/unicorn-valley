@@ -25,10 +25,7 @@
       "sourceName": "sh2-b03-phoenix-01-egg-discovery-v01.png",
       "gitBlobSha": "cbdc2b51b3971981c19f94773a1fcc25fa7ad243",
       "bytes": 3006395,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Four exact sibling clothing and relative ages; Cyril reaches toward glowing glass egg, new patterned navy carpet, nursery cream walls and fireplace, no fireworks or contact with fire.",
@@ -42,10 +39,7 @@
       "wif": {
         "scene": "01-egg-discovery",
         "bytes": 408482,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "743e32331e48896d49a05465563144f4c969127d36e88f7206fad3440c1207f7",
         "gitBlobSha": "b358c78336f73515284c6fe9f28024c6031fca94",
         "sourceTransformExact": true,
@@ -60,10 +54,7 @@
       "sourceName": "sh2-b03-phoenix-02-phoenix-hatches-v01.png",
       "gitBlobSha": "a59baa540fc966175e08367500bdb8c85bb62980",
       "bytes": 3055217,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual scene checked: same four children and room/carpet; no egg, glowing crested golden phoenix rises from hearth, all four hands away from heat; wings outspread larger than resting bird; no duplicated characters, natural pose.",
@@ -77,10 +68,7 @@
       "wif": {
         "scene": "02-phoenix-hatches",
         "bytes": 449526,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "cbac12383f126e1662adda14c1fe5c9b659d755c66aa2f4828bd0e5e7643a939",
         "gitBlobSha": "5e433500b79594988e4fb7df150bfa076ae65d8e",
         "sourceTransformExact": true,
@@ -95,10 +83,7 @@
       "sourceName": "sh2-b03-phoenix-03-flight-to-france-v01.png",
       "gitBlobSha": "3cadad96997035a99d2068eec5a4a29713bff1ee",
       "bytes": 3080584,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual flying carpet landscape: four correct siblings securely seated, original navy medallion carpet and golden bird with same crest; coast and French landscape; no Lamb. Natural poses and no duplicate people.",
@@ -112,10 +97,7 @@
       "wif": {
         "scene": "03-flight-to-france",
         "bytes": 465286,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "26882957f445b2c9781e58f05dfb329033d0ca8abfd98fda990d238dfcb2503b",
         "gitBlobSha": "59c1c1e0ab6d6d0b2e308c17e2b99577fa95de7b",
         "sourceTransformExact": true,
@@ -130,10 +112,7 @@
       "sourceName": "sh2-b03-phoenix-04-tower-rescue-v01.png",
       "gitBlobSha": "5f66ff2f83355a14a40e740fcd515c128c6d5243",
       "bytes": 3320240,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual roofless tower, all four siblings stable on carpet, Phoenix carrying basket of chestnuts, consistent clothing/carpet and bird. No climbing or falling.",
@@ -147,10 +126,7 @@
       "wif": {
         "scene": "04-tower-rescue",
         "bytes": 499176,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "f75f935c7b78de11dd6ba0b8c4bbabb976e87e0f91dba375db539ab201ffb21d",
         "gitBlobSha": "3db1247ba4924e9609d2899013ee830d1601e60a",
         "sourceTransformExact": true,
@@ -164,10 +140,7 @@
       "scene": "05-sunny-shore",
       "sourceName": "sh2-b03-phoenix-05-sunny-shore-v01.png",
       "bytes": 3358146,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Correct four siblings plus cream-clad blond Lamb held securely by Anthea, auburn-bunned cook in cream blouse and teal apron, consistent carpet medallion and sunny tropical shade. Exactly six humans; no harmful caricature.",
@@ -181,10 +154,7 @@
       "wif": {
         "scene": "05-sunny-shore",
         "bytes": 505376,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "2c5ec0f45b14b69a24391871a07a5f07ee14fa8554cb3c589e53e0a70dc0c344",
         "gitBlobSha": "d8e565053321e5b5d1d6d8322d3ab528ba871ecb",
         "sourceTransformExact": true,
@@ -198,10 +168,7 @@
       "scene": "06-flower-crown",
       "sourceName": "sh2-b03-phoenix-06-flower-crown-v01.png",
       "bytes": 3576539,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual cook matches shore scene face/bun/apron; gracious adult woman offers white flower crown across table as peers; varied islanders dignified and friendly, no hierarchy or offensive caricature. Anthea and Jane background with exact dresses/ribbons.",
@@ -215,10 +182,7 @@
       "wif": {
         "scene": "06-flower-crown",
         "bytes": 528028,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "1c232427a064c697e488efed73c50c37fd8847ec5b2eb87725f562fb38fb0c44",
         "gitBlobSha": "0689d1b9af5ee6b90185d0457538a7d67eaeeb79",
         "sourceTransformExact": true,
@@ -232,10 +196,7 @@
       "scene": "07-rani-gifts",
       "sourceName": "sh2-b03-phoenix-07-rani-gifts-v01.png",
       "bytes": 3565288,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual artwork: four exact children, adult rani with dignified period clothing voluntarily gives brass vessels and textiles; genuine Indian courtyard forms, no caricature or domination. Carpet identical pattern and fringe.",
@@ -249,10 +210,7 @@
       "wif": {
         "scene": "07-rani-gifts",
         "bytes": 546822,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "1e7fa491946f614f47cfae49fdec33a02135df0fabd9a0de43d9ebc7b799a9a2",
         "gitBlobSha": "73f0fd0205b612ca7266b8e76aff99de3c3df108",
         "sourceTransformExact": true,
@@ -266,10 +224,7 @@
       "scene": "08-bazaar-kindness",
       "sourceName": "sh2-b03-phoenix-08-bazaar-kindness-v01.png",
       "bytes": 3171343,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Four siblings consistent, holding recovered rolled navy/ochre/rose carpet as kindly Mrs Biddle passes it to them; charity hall tables and crafts. Natural interaction, no duplicate carpet.",
@@ -283,10 +238,7 @@
       "wif": {
         "scene": "08-bazaar-kindness",
         "bytes": 456924,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "16fbed7989a6a1cefc8c399fd4421ff82b1107fd8c483fdc9e0aaa842c52758a",
         "gitBlobSha": "a40e80ff66b42010e4918ef9c2bdfce33ada3769",
         "sourceTransformExact": true,
@@ -300,10 +252,7 @@
       "scene": "09-fire-office",
       "sourceName": "sh2-b03-phoenix-09-fire-office-v01.png",
       "bytes": 3162234,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Revised candidate: all four walk on ordinary period City commercial pavement, correct clothing, Robert holds same golden bird, brass phoenix emblem above office entrance. No carpet or Big Ben.",
@@ -317,10 +266,7 @@
       "wif": {
         "scene": "09-fire-office",
         "bytes": 453912,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "79b6ef1bd205556b2f362e6d5470be6d952d9081bcfc7d33d2223e6f22040655",
         "gitBlobSha": "815e8b7e0101814a938d18381d36beb559064a20",
         "sourceTransformExact": true,
@@ -334,10 +280,7 @@
       "scene": "10-boardroom-song",
       "sourceName": "sh2-b03-phoenix-10-boardroom-song-v01.png",
       "bytes": 2888627,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Revised: five adult office clerks in business attire singing at gilded/wood-panelled boardroom, phoenix perched atop mantel, four consistent children observing, no carpet or maids.",
@@ -351,10 +294,7 @@
       "wif": {
         "scene": "10-boardroom-song",
         "bytes": 419942,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "405f252bea87513f6d75a2847268585dc98d18c82c94697811c998e3604a34b1",
         "gitBlobSha": "5a55fa8f091c5ef9bc1cc2836a7ce7e62485034f",
         "sourceTransformExact": true,
@@ -368,10 +308,7 @@
       "scene": "11-secret-passage",
       "sourceName": "sh2-b03-phoenix-11-secret-passage-v01.png",
       "bytes": 3183601,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual four exact siblings discover small chest and old coins in stone passage. Golden crested phoenix and rolled navy floral carpet as previous. Cyril reaches but no coin taken, no unsafe flame or climbing.",
@@ -385,10 +322,7 @@
       "wif": {
         "scene": "11-secret-passage",
         "bytes": 451262,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "989df585dc8c7fdcb27d4ed82d382143d6e87b2a1b4e6428c683cc484a61e5bc",
         "gitBlobSha": "ec7d7dedc8348bd9d2e6ae3c37741455a9c81788",
         "sourceTransformExact": true,
@@ -402,10 +336,7 @@
       "scene": "12-french-family",
       "sourceName": "sh2-b03-phoenix-12-french-family-v01.png",
       "bytes": 3122944,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Revised: actual French cottage interior, four distinct siblings left and distinct Henri in blue-grey sailor jumper with mother right, golden bird on little Christmas tree. No candle flames or carpet, scene identities correct.",
@@ -419,10 +350,7 @@
       "wif": {
         "scene": "12-french-family",
         "bytes": 443462,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "f60301b87a9384f6c73460d607c9ce22d20b861d3d0d92bf0dc2d2fef28e6668",
         "gitBlobSha": "ae093b580d886561212c10fd54fec23113c7caae",
         "sourceTransformExact": true,
@@ -436,10 +364,7 @@
       "scene": "13-mysterious-delivery",
       "sourceName": "sh2-b03-phoenix-13-mysterious-delivery-v01.png",
       "bytes": 3258733,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Four exact siblings gathered at nursery table, Cyril writing a note with pencil, same intact medallion carpet and small golden bird on mantel; no readable text.",
@@ -453,10 +378,7 @@
       "wif": {
         "scene": "13-mysterious-delivery",
         "bytes": 513056,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "e8fda3e213b577f992d917a84f153d1205615e028dcdf41b310993593f18f742",
         "gitBlobSha": "488ff75ee1a54fe72b77793b680c103b98ef2566",
         "sourceTransformExact": true,
@@ -470,10 +392,7 @@
       "scene": "14-sea-of-cats",
       "sourceName": "sh2-b03-phoenix-14-sea-of-cats-v01.png",
       "bytes": 3299523,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Revised actual image: many Persian cats across nursery, all four siblings in doorway, carpet same navy medallion, no cow/man/egg; cats stay on hearth outside flame guarded by fireplace grate.",
@@ -487,10 +406,7 @@
       "wif": {
         "scene": "14-sea-of-cats",
         "bytes": 499296,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "40284f8d9b114051f49faf3879069c0545854a2b475fa41dab8b1ad077cb05eb",
         "gitBlobSha": "7b28b35af2c0d21786c58b7fba0bc89a1352264b",
         "sourceTransformExact": true,
@@ -504,10 +420,7 @@
       "scene": "15-unexpected-cow",
       "sourceName": "sh2-b03-phoenix-15-unexpected-cow-v01.png",
       "bytes": 3164477,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Second corrected candidate matches solid reddish-brown cow and upward horns of scene16, small phoenix atop same fireplace, many cats, four exact children at safe doorway. No egg or farmer; coherent story order.",
@@ -521,10 +434,7 @@
       "wif": {
         "scene": "15-unexpected-cow",
         "bytes": 453520,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "74733b23fccdc7ddb6151e17d38258e3a6d54dc7a28a17fda0017f07d2bf36dc",
         "gitBlobSha": "11c7bfdfa3eb591c5733bc96fa76cfafe8ae67a1",
         "sourceTransformExact": true,
@@ -538,10 +448,7 @@
       "scene": "16-burglar-milks-cow",
       "sourceName": "sh2-b03-phoenix-16-burglar-milks-cow-v01.png",
       "bytes": 3231720,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual artwork: one gentle former farm worker kneeling on stool and milking brown cow with two small upward horns; responsible adult neighbour watches. Four exact siblings stay clear, cats around, same golden bird, room and patterned carpet.",
@@ -555,10 +462,7 @@
       "wif": {
         "scene": "16-burglar-milks-cow",
         "bytes": 457936,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "87f341235da630acd9660dfbfd68fd14d9312b9115d6b5053640f225f74ed1d6",
         "gitBlobSha": "abbe898267e33430b03388b22f1681e6b3af222f",
         "sourceTransformExact": true,
@@ -572,10 +476,7 @@
       "scene": "17-darning-the-carpet",
       "sourceName": "sh2-b03-phoenix-17-darning-the-carpet-v01.png",
       "bytes": 3255450,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual girls Anthea and Jane identifiable by blue/pink dresses and ribbons, darning exact patterned carpet with visibly frayed holes and coloured patches, same nursery and phoenix. No other figures or creatures.",
@@ -589,10 +490,7 @@
       "wif": {
         "scene": "17-darning-the-carpet",
         "bytes": 494378,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "e1aed281643b6ddbab640cad5d6e3430c6ec809e505b7d5fb0971fa014a2c059",
         "gitBlobSha": "38fe7de2d191476a6f567d550eb5f1ea95055c20",
         "sourceTransformExact": true,
@@ -606,10 +504,7 @@
       "scene": "18-flower-wedding",
       "sourceName": "sh2-b03-phoenix-18-flower-wedding-v01.png",
       "bytes": 3538259,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual cook wearing same floral crown and identifiable auburn bun with groom in tidy grey coat, previous island friends and four siblings celebrating as peers, visibly translucent cleric. No caricature/hierarchy. Cleric appears older than historic description; modern-only mapping.",
@@ -623,10 +518,7 @@
       "wif": {
         "scene": "18-flower-wedding",
         "bytes": 533008,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "cef8aa8e62280db9c9c4dc9d8baeb27c1a5428ac29fcf3b097b2d96225845800",
         "gitBlobSha": "44f5230c5f564be208acbbd483703748c7746771",
         "sourceTransformExact": true,
@@ -640,10 +532,7 @@
       "scene": "19-rooftop-separation",
       "sourceName": "sh2-b03-phoenix-19-rooftop-separation-v01.png",
       "bytes": 3192646,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Corrected candidate: only ONE flying carpet with visible patch and ragged hole; Cyril/Anthea securely seated above, Robert/Jane on bare flat stone rooftop with safe parapet. No second rug, exactly four siblings, worried faces.",
@@ -657,10 +546,7 @@
       "wif": {
         "scene": "19-rooftop-separation",
         "bytes": 476960,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "0d1bd40401fbe33be2fa61fca419a442b7d43144c74457a2c28ced6d199aa5e1",
         "gitBlobSha": "751d925c697cc01547469ba8f5c1fe04a7a317bf",
         "sourceTransformExact": true,
@@ -674,10 +560,7 @@
       "scene": "20-home-and-presents",
       "sourceName": "sh2-b03-phoenix-20-home-and-presents-v01.png",
       "bytes": 3359385,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Corrected: Mother's lilac gown and auburn bun, four siblings arranging gifts at nursery table, carpet patched, phoenix correctly out of sight; no egg.",
@@ -691,10 +574,7 @@
       "wif": {
         "scene": "20-home-and-presents",
         "bytes": 546180,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "0cc7a151ec3b7883f97927de01e4dc3291e45b32512796ba9e2baea6cd2772db",
         "gitBlobSha": "990db3a48fd6786485a653621e4dcb873d8beedc",
         "sourceTransformExact": true,
@@ -708,10 +588,7 @@
       "scene": "21-tired-phoenix",
       "sourceName": "sh2-b03-phoenix-21-tired-phoenix-v01.png",
       "bytes": 2852015,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual Robert in green crouched by small tired golden phoenix close-up, drooped crest, comforting hand, empty fireplace and repaired carpet; no egg or other sibling.",
@@ -725,10 +602,7 @@
       "wif": {
         "scene": "21-tired-phoenix",
         "bytes": 390736,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "634711893eb7ed342e50d7a485d744ad317f107334ad8b4b21cee7ef0857642b",
         "gitBlobSha": "549300126d988c9fd48e8bf10892ed0ab63c7521",
         "sourceTransformExact": true,
@@ -742,10 +616,7 @@
       "scene": "22-theatre-rescue",
       "sourceName": "sh2-b03-phoenix-22-theatre-rescue-v01.png",
       "bytes": 3092582,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Revised: exactly four siblings on single worn patched carpet in gilded theatre box, golden phoenix hovering, distant gentle smoke and period usher guides patrons, no modern exit signs or flames near children.",
@@ -759,10 +630,7 @@
       "wif": {
         "scene": "22-theatre-rescue",
         "bytes": 474712,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "529c849fff6a4290ec02b2261e51a8ba19b60ef92e68310f482b79a5e4b6d289",
         "gitBlobSha": "51b35e394ee3444bd9b3c3dd4cfb6791ea740bc5",
         "sourceTransformExact": true,
@@ -776,10 +644,7 @@
       "scene": "23-baby-safe-again",
       "sourceName": "sh2-b03-phoenix-23-baby-safe-again-v01.png",
       "bytes": 3332564,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Exact four siblings plus blond toddler Lamb in cream sitting on severely tattered original carpet, Anthea arriving at doorway, Phoenix on mantel. Five children only, no egg, all happy.",
@@ -793,10 +658,7 @@
       "wif": {
         "scene": "23-baby-safe-again",
         "bytes": 517516,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "43648aa5fb3ea4868101483d71fd38b0690fa7ace7cdb42f856e42b66ff3efe8",
         "gitBlobSha": "9e39628a4099bd396fa4e746709ff1e94590a887",
         "sourceTransformExact": true,
@@ -810,10 +672,7 @@
       "scene": "24-farewell-and-gifts",
       "sourceName": "sh2-b03-phoenix-24-farewell-and-gifts-v01.png",
       "bytes": 3033576,
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "review": "pass",
       "reviewEvidence": "Actual central tender scene: small golden phoenix perches on Robert's shoulder, softly nuzzles cheek, four siblings lovingly close, no carpet, egg or fire. Warm magical sparks. All four faces distinct, strong center framing.",
@@ -827,10 +686,7 @@
       "wif": {
         "scene": "24-farewell-and-gifts",
         "bytes": 446548,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "sha256": "176334d2ef584657cd687dacaf14122f35a8ae2466ef76459257dcf6ed3d454d",
         "gitBlobSha": "9768180defb5a3b12e45bb01e63e91068191ba30",
         "sourceTransformExact": true,

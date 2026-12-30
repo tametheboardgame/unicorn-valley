@@ -3,19 +3,13 @@
     "sourceName": "sh2-b03-kitten-01-kittens-v01.png",
     "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-01-kittens-v01.png",
     "sourceBytes": 3715565,
-    "dimensions": [
-      1536,
-      1024
-    ],
+    "dimensions": [1536, 1024],
     "sha256": "f857026d54375ec491070219344a3ae31d6aae5d398a6761106b34a77332de63",
     "gitSourceBlobSha": "d65aad7f3be0235e4274aec2d3cb1fc0e9215033",
     "expectedWebpBytes": 545556,
     "expectedWebpSha256": "602b47f28a50852b108b885a1a4f09be7d98eee26665cd8bedbd626945c7e717",
     "expectedWebpSha": "288fa7110fb20898d71f3d735fa35e6238d53048",
-    "expectedWebpDimensions": [
-      1536,
-      1024
-    ],
+    "expectedWebpDimensions": [1536, 1024],
     "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-01-kittens-v01.webp",
     "driveFileId": "1hxrYr6snhn36OALaQQWwnXWH5IXT5t2i",
     "stagingVerified": true,
@@ -47,18 +41,12 @@
     "sourceName": "sh2-b03-kitten-02-tea-clothes-v01.png",
     "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-02-tea-clothes-v01.png",
     "sourceBytes": 3676845,
-    "dimensions": [
-      1536,
-      1024
-    ],
+    "dimensions": [1536, 1024],
     "sha256": "5ba55b3c35ca4d5f6b4cf8e8d0e182057f2f571afa661d82af054a5a53ca105e",
     "expectedWebpBytes": 534722,
     "expectedWebpSha256": "b580a2cb5424d7a8ba3b56a452bed92efd34d59bf9d2486b823e1fac1a9a5f56",
     "expectedWebpSha": "7eada746e25ca3ea29b5255c9f0bf7b94f1bbcf0",
-    "expectedWebpDimensions": [
-      1536,
-      1024
-    ],
+    "expectedWebpDimensions": [1536, 1024],
     "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-02-tea-clothes-v01.webp",
     "driveFileId": "1HVI3qPQ7XU37WljDxWWi1r7YukeBIA1G",
     "stagingVerified": true,
@@ -91,18 +79,12 @@
     "sourceName": "sh2-b03-kitten-03-spills-v01.png",
     "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-03-spills-v01.png",
     "sourceBytes": 3770649,
-    "dimensions": [
-      1536,
-      1024
-    ],
+    "dimensions": [1536, 1024],
     "sha256": "731c6c9501b4f4502581a29adae65da5d6eb850c78a0df65060357d55abe1874",
     "expectedWebpBytes": 566004,
     "expectedWebpSha256": "d6cf8d5bc51f1cd6feab3752d8a8e5de4603679d098b13cdd78eb9357c874f79",
     "expectedWebpSha": "f728e944fa32f353a44d8651b031a88c453db3ad",
-    "expectedWebpDimensions": [
-      1536,
-      1024
-    ],
+    "expectedWebpDimensions": [1536, 1024],
     "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-03-spills-v01.webp",
     "driveFileId": "1-2ymDxBNg4sVHtR3iKTXPtm-npNNdtL-",
     "stagingVerified": true,
@@ -135,19 +117,13 @@
     "sourceName": "sh2-b03-kitten-04-wall-v02.png",
     "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-04-wall-v02.png",
     "sourceBytes": 3880525,
-    "dimensions": [
-      1536,
-      1024
-    ],
+    "dimensions": [1536, 1024],
     "sha256": "01241726d32f5bf4f79c2db1224047a480a7782642c24a9e812d90a1ccfb3f2c",
     "gitSourceBlobSha": "4a805251eae8edf5cd7c7b3019acafa8470762b9",
     "expectedWebpBytes": 598492,
     "expectedWebpSha256": "7b1a4694dc457ba3eb156fb2b3185aadc488eb0c65b5a412ba5c0bbc13d1dc15",
     "expectedWebpSha": "f4452e067c37e04e7267b9342c4ef1e68d6c78a9",
-    "expectedWebpDimensions": [
-      1536,
-      1024
-    ],
+    "expectedWebpDimensions": [1536, 1024],
     "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-04-wall-v02.webp",
     "driveFileId": "1sslKnskag_KRBvGveZNEwwvO2kKGBAus",
     "stagingVerified": true,
@@ -179,18 +155,12 @@
     "sourceName": "sh2-b03-kitten-05-ducks-v02.png",
     "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-05-ducks-v02.png",
     "sourceBytes": 3786602,
-    "dimensions": [
-      1536,
-      1024
-    ],
+    "dimensions": [1536, 1024],
     "sha256": "f4bf894fb8af4a1cd5e2c3f36724cf579ee313b69d83ae43612ed3c49e321000",
     "expectedWebpBytes": 575818,
     "expectedWebpSha256": "dd06f82adf655b2f6be24840fb1d9ab81a6b4dc8d6507282878f9330ef4adf80",
     "expectedWebpSha": "f057c3a65fbbfd3e9c76eee5960d4ea4b0fa0480",
-    "expectedWebpDimensions": [
-      1536,
-      1024
-    ],
+    "expectedWebpDimensions": [1536, 1024],
     "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-05-ducks-v02.webp",
     "driveFileId": "1ybzxJMWScVDFhTjzMlcpEw-UQEG41cQZ",
     "stagingVerified": true,
@@ -223,18 +193,12 @@
     "sourceName": "sh2-b03-kitten-06-drake-v02.png",
     "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-06-drake-v02.png",
     "sourceBytes": 3548215,
-    "dimensions": [
-      1536,
-      1024
-    ],
+    "dimensions": [1536, 1024],
     "sha256": "f93cd62f494f2c0c012da44b523945f3be9f16390cf57f2283f5b60c86239ccd",
     "expectedWebpBytes": 487204,
     "expectedWebpSha256": "1b73e1954e624e5f516852d73e69c017315ffd21ec6d2b7152ae64765396125f",
     "expectedWebpSha": "4a959dcc45ef8ca092db3c394d56b8b0d32d0aa9",
-    "expectedWebpDimensions": [
-      1536,
-      1024
-    ],
+    "expectedWebpDimensions": [1536, 1024],
     "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-06-drake-v02.webp",
     "driveFileId": "1CgNr5dqTte3tdwKScz1iELIIp72dAf8L",
     "stagingVerified": true,
@@ -267,18 +231,12 @@
     "sourceName": "sh2-b03-kitten-07-upstairs-v01.png",
     "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-07-upstairs-v01.png",
     "sourceBytes": 3466379,
-    "dimensions": [
-      1536,
-      1024
-    ],
+    "dimensions": [1536, 1024],
     "sha256": "bb0a58d8808ab0889a10008afa07ad1cd5a5399be5663f1d551cd86b0d7e06cf",
     "expectedWebpBytes": 486000,
     "expectedWebpSha256": "89abd71a9a465d69d440e124aaa8b9fe1c96ace038a87a57ca3f3f5366de5623",
     "expectedWebpSha": "4aa1a57dbe167d13698b04f20e7d6e393c8f23e6",
-    "expectedWebpDimensions": [
-      1536,
-      1024
-    ],
+    "expectedWebpDimensions": [1536, 1024],
     "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-07-upstairs-v01.webp",
     "driveFileId": "1ogl6-NxIR3QSTSR3P42AV6YnXpaQcvDM",
     "stagingVerified": true,
@@ -311,19 +269,13 @@
     "sourceName": "sh2-b03-kitten-08-pond-v02.png",
     "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-08-pond-v02.png",
     "sourceBytes": 3568135,
-    "dimensions": [
-      1536,
-      1024
-    ],
+    "dimensions": [1536, 1024],
     "sha256": "4f4567385f93894f7ed95d9b93e85108619b40292d8ba6c37d5c9a1ec972d756",
     "gitSourceBlobSha": "0dd380a52d982c847c538e10c0487fc909373aec",
     "expectedWebpBytes": 520604,
     "expectedWebpSha256": "aac32a212da8383f6f44ea727e2b07dd2624046deb163baa6a23b5965b4c9baa",
     "expectedWebpSha": "59b18560dd3781971a23bc2f55b708a5507ee179",
-    "expectedWebpDimensions": [
-      1536,
-      1024
-    ],
+    "expectedWebpDimensions": [1536, 1024],
     "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-08-pond-v02.webp",
     "driveFileId": "1DuMRVqHKSLvnYK-1lhKlp7E9gI9v2Djd",
     "stagingVerified": true,

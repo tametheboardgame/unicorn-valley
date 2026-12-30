@@ -4,12 +4,7 @@
     "strand-title",
     "cover",
     "Original Strand illustrated title header: siblings riding the carpet with the phoenix flying above; original title lettering.",
-    [
-      65,
-      50,
-      570,
-      377
-    ],
+    [65, 50, 570, 377],
     []
   ],
   [
@@ -17,72 +12,31 @@
     "strand-egg",
     "c01-p039",
     "The four children scramble to catch the glowing egg on their newly unfolded carpet.",
-    [
-      65,
-      407,
-      540,
-      747
-    ],
-    [
-      [
-        416,
-        704,
-        540,
-        747
-      ]
-    ]
+    [65, 407, 540, 747],
+    [[416, 704, 540, 747]]
   ],
   [
     8,
     "strand-hatching",
     "c01-p091",
     "The children gather around the fireplace as the phoenix spreads its wings.",
-    [
-      245,
-      292,
-      595,
-      724
-    ],
-    [
-      [
-        395,
-        292,
-        595,
-        361
-      ]
-    ]
+    [245, 292, 595, 724],
+    [[395, 292, 595, 361]]
   ],
   [
     9,
     "strand-portrait",
     "c01-p103",
     "Robert and Anthea show the phoenix a portrait by the hearth.",
-    [
-      84,
-      192,
-      530,
-      472
-    ],
-    [
-      [
-        296,
-        461,
-        530,
-        472
-      ]
-    ]
+    [84, 192, 530, 472],
+    [[296, 461, 530, 472]]
   ],
   [
     16,
     "strand-tower",
     "c02-p065",
     "The magic carpet hovers above the open battlements of a square stone tower.",
-    [
-      72,
-      61,
-      426,
-      575
-    ],
+    [72, 61, 426, 575],
     []
   ],
   [
@@ -90,12 +44,7 @@
     "strand-chestnuts",
     "c02-p112",
     "The phoenix flutters down into the tower carrying food for the waiting children.",
-    [
-      55,
-      161,
-      445,
-      600
-    ],
+    [55, 161, 445, 600],
     []
   ],
   [
@@ -103,38 +52,15 @@
     "strand-shore",
     "c03-p073",
     "The cook and the children arrive on the carpet beside a sunny shore and lush trees.",
-    [
-      65,
-      160,
-      590,
-      597
-    ],
-    [
-      [
-        330,
-        160,
-        590,
-        219
-      ],
-      [
-        65,
-        410,
-        202,
-        597
-      ]
-    ]
+    [65, 160, 590, 597],
+    [[330, 160, 590, 219], [65, 410, 202, 597]]
   ],
   [
     41,
     "strand-office",
     "c05-p103",
     "Four children stand outside a grand fire insurance office with a phoenix emblem.",
-    [
-      175,
-      200,
-      450,
-      680
-    ],
+    [175, 200, 450, 680],
     []
   ],
   [
@@ -142,12 +68,7 @@
     "strand-song",
     "c05-p184",
     "A group of office staff gather around the mantelpiece and sing to the phoenix.",
-    [
-      145,
-      76,
-      550,
-      453
-    ],
+    [145, 76, 550, 453],
     []
   ],
   [
@@ -155,32 +76,15 @@
     "strand-tree",
     "c06-p101",
     "Henri and his mother admire the phoenix on their little Christmas tree.",
-    [
-      50,
-      53,
-      455,
-      366
-    ],
-    [
-      [
-        365,
-        240,
-        455,
-        366
-      ]
-    ]
+    [50, 53, 455, 366],
+    [[365, 240, 455, 366]]
   ],
   [
     59,
     "strand-written-wish",
     "c07-p070",
     "Cyril writes a request with Jane and Robert beside him and the phoenix on the carpet.",
-    [
-      40,
-      237,
-      378,
-      638
-    ],
+    [40, 237, 378, 638],
     []
   ],
   [
@@ -188,38 +92,15 @@
     "strand-cats",
     "c07-p093",
     "A child peers through an open door at the unexpected crowd of fluffy Persian cats.",
-    [
-      66,
-      182,
-      562,
-      579
-    ],
-    [
-      [
-        340,
-        182,
-        562,
-        290
-      ],
-      [
-        341,
-        277,
-        496,
-        304
-      ]
-    ]
+    [66, 182, 562, 579],
+    [[340, 182, 562, 290], [341, 277, 496, 304]]
   ],
   [
     65,
     "strand-cow",
     "c08-p042",
     "The children surround the surprised cow among the Persian cats in the nursery.",
-    [
-      174,
-      418,
-      594,
-      865
-    ],
+    [174, 418, 594, 865],
     []
   ],
   [
@@ -227,12 +108,7 @@
     "strand-torn-carpet",
     "c09-p027",
     "The four children hold their damaged carpet up to the light while the phoenix watches.",
-    [
-      64,
-      290,
-      498,
-      654
-    ],
+    [64, 290, 498, 654],
     []
   ],
   [
@@ -240,43 +116,13 @@
     "strand-darning",
     "c09-p065",
     "Anthea and Jane carefully darn the magic carpet while the phoenix perches nearby.",
+    [203, 222, 591, 584],
     [
-      203,
-      222,
-      591,
-      584
-    ],
-    [
-      [
-        203,
-        222,
-        276,
-        290
-      ],
-      [
-        203,
-        290,
-        244,
-        345
-      ],
-      [
-        203,
-        497,
-        253,
-        584
-      ],
-      [
-        203,
-        222,
-        291,
-        244
-      ],
-      [
-        203,
-        222,
-        322,
-        249
-      ]
+      [203, 222, 276, 290],
+      [203, 290, 244, 345],
+      [203, 497, 253, 584],
+      [203, 222, 291, 244],
+      [203, 222, 322, 249]
     ]
   ],
   [
@@ -284,12 +130,7 @@
     "strand-aunts",
     "c10-p125",
     "Robert and Jane face the two suspicious aunts as the clergyman enters the room.",
-    [
-      156,
-      331,
-      582,
-      755
-    ],
+    [156, 331, 582, 755],
     []
   ],
   [
@@ -297,12 +138,7 @@
     "strand-tired",
     "c11-p046",
     "Two children tend the tired phoenix beside the fireplace.",
-    [
-      329,
-      475,
-      564,
-      864
-    ],
+    [329, 475, 564, 864],
     []
   ],
   [
@@ -310,12 +146,7 @@
     "strand-theatre",
     "c11-p092",
     "The four children stand together near the theatre box door amid the smoke.",
-    [
-      247,
-      260,
-      559,
-      726
-    ],
+    [247, 260, 559, 726],
     []
   ],
   [
@@ -323,38 +154,15 @@
     "strand-lamb",
     "c12-p100",
     "The safely returned Lamb sits on the carpet surrounded by his siblings and the phoenix.",
-    [
-      175,
-      377,
-      600,
-      787
-    ],
-    [
-      [
-        175,
-        377,
-        260,
-        462
-      ],
-      [
-        175,
-        377,
-        600,
-        380
-      ]
-    ]
+    [175, 377, 600, 787],
+    [[175, 377, 260, 462], [175, 377, 600, 380]]
   ],
   [
     102,
     "strand-last-carpet",
     "c12-p135",
     "The siblings gently spread out what is left of their threadbare carpet as the phoenix watches.",
-    [
-      65,
-      88,
-      593,
-      471
-    ],
+    [65, 88, 593, 471],
     []
   ],
   [
@@ -362,12 +170,7 @@
     "strand-gift-box",
     "c12-p173",
     "Mother, Father and the children gather around the wonderful box of unexpected presents.",
-    [
-      95,
-      359,
-      554,
-      723
-    ],
+    [95, 359, 554, 723],
     []
   ]
 ]

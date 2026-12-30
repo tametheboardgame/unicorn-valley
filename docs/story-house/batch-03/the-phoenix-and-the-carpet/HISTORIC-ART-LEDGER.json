@@ -2,12 +2,7 @@
   {
     "id": "strand-title",
     "sourceLeaf": 2,
-    "pdfCrop": [
-      65,
-      50,
-      570,
-      377
-    ],
+    "pdfCrop": [65, 50, 570, 377],
     "incidentalProseMasks": [],
     "anchor": "cover",
     "alt": "Original Strand illustrated title header: siblings riding the carpet with the phoenix flying above; original title lettering.",
@@ -26,20 +21,8 @@
   {
     "id": "strand-egg",
     "sourceLeaf": 5,
-    "pdfCrop": [
-      65,
-      407,
-      540,
-      747
-    ],
-    "incidentalProseMasks": [
-      [
-        416,
-        704,
-        540,
-        747
-      ]
-    ],
+    "pdfCrop": [65, 407, 540, 747],
+    "incidentalProseMasks": [[416, 704, 540, 747]],
     "anchor": "c01-p039",
     "alt": "The four children scramble to catch the glowing egg on their newly unfolded carpet.",
     "path": "illustrations/historic/strand-egg.webp",
@@ -57,20 +40,8 @@
   {
     "id": "strand-hatching",
     "sourceLeaf": 8,
-    "pdfCrop": [
-      245,
-      292,
-      595,
-      724
-    ],
-    "incidentalProseMasks": [
-      [
-        395,
-        292,
-        595,
-        361
-      ]
-    ],
+    "pdfCrop": [245, 292, 595, 724],
+    "incidentalProseMasks": [[395, 292, 595, 361]],
     "anchor": "c01-p091",
     "alt": "The children gather around the fireplace as the phoenix spreads its wings.",
     "path": "illustrations/historic/strand-hatching.webp",
@@ -88,20 +59,8 @@
   {
     "id": "strand-portrait",
     "sourceLeaf": 9,
-    "pdfCrop": [
-      84,
-      192,
-      530,
-      472
-    ],
-    "incidentalProseMasks": [
-      [
-        296,
-        461,
-        530,
-        472
-      ]
-    ],
+    "pdfCrop": [84, 192, 530, 472],
+    "incidentalProseMasks": [[296, 461, 530, 472]],
     "anchor": "c01-p103",
     "alt": "Robert and Anthea show the phoenix a portrait by the hearth.",
     "path": "illustrations/historic/strand-portrait.webp",
@@ -119,12 +78,7 @@
   {
     "id": "strand-tower",
     "sourceLeaf": 16,
-    "pdfCrop": [
-      72,
-      61,
-      426,
-      575
-    ],
+    "pdfCrop": [72, 61, 426, 575],
     "incidentalProseMasks": [],
     "anchor": "c02-p065",
     "alt": "The magic carpet hovers above the open battlements of a square stone tower.",
@@ -143,12 +97,7 @@
   {
     "id": "strand-chestnuts",
     "sourceLeaf": 18,
-    "pdfCrop": [
-      55,
-      161,
-      445,
-      600
-    ],
+    "pdfCrop": [55, 161, 445, 600],
     "incidentalProseMasks": [],
     "anchor": "c02-p112",
     "alt": "The phoenix flutters down into the tower carrying food for the waiting children.",
@@ -167,26 +116,8 @@
   {
     "id": "strand-shore",
     "sourceLeaf": 24,
-    "pdfCrop": [
-      65,
-      160,
-      590,
-      597
-    ],
-    "incidentalProseMasks": [
-      [
-        330,
-        160,
-        590,
-        219
-      ],
-      [
-        65,
-        410,
-        202,
-        597
-      ]
-    ],
+    "pdfCrop": [65, 160, 590, 597],
+    "incidentalProseMasks": [[330, 160, 590, 219], [65, 410, 202, 597]],
     "anchor": "c03-p073",
     "alt": "The cook and the children arrive on the carpet beside a sunny shore and lush trees.",
     "path": "illustrations/historic/strand-shore.webp",
@@ -204,12 +135,7 @@
   {
     "id": "strand-office",
     "sourceLeaf": 41,
-    "pdfCrop": [
-      175,
-      200,
-      450,
-      680
-    ],
+    "pdfCrop": [175, 200, 450, 680],
     "incidentalProseMasks": [],
     "anchor": "c05-p103",
     "alt": "Four children stand outside a grand fire insurance office with a phoenix emblem.",
@@ -228,12 +154,7 @@
   {
     "id": "strand-song",
     "sourceLeaf": 46,
-    "pdfCrop": [
-      145,
-      76,
-      550,
-      453
-    ],
+    "pdfCrop": [145, 76, 550, 453],
     "incidentalProseMasks": [],
     "anchor": "c05-p184",
     "alt": "A group of office staff gather around the mantelpiece and sing to the phoenix.",
@@ -252,20 +173,8 @@
   {
     "id": "strand-tree",
     "sourceLeaf": 53,
-    "pdfCrop": [
-      50,
-      53,
-      455,
-      366
-    ],
-    "incidentalProseMasks": [
-      [
-        365,
-        240,
-        455,
-        366
-      ]
-    ],
+    "pdfCrop": [50, 53, 455, 366],
+    "incidentalProseMasks": [[365, 240, 455, 366]],
     "anchor": "c06-p101",
     "alt": "Henri and his mother admire the phoenix on their little Christmas tree.",
     "path": "illustrations/historic/strand-tree.webp",
@@ -283,12 +192,7 @@
   {
     "id": "strand-written-wish",
     "sourceLeaf": 59,
-    "pdfCrop": [
-      40,
-      237,
-      378,
-      638
-    ],
+    "pdfCrop": [40, 237, 378, 638],
     "incidentalProseMasks": [],
     "anchor": "c07-p070",
     "alt": "Cyril writes a request with Jane and Robert beside him and the phoenix on the carpet.",
@@ -307,26 +211,8 @@
   {
     "id": "strand-cats",
     "sourceLeaf": 61,
-    "pdfCrop": [
-      66,
-      182,
-      562,
-      579
-    ],
-    "incidentalProseMasks": [
-      [
-        340,
-        182,
-        562,
-        290
-      ],
-      [
-        341,
-        277,
-        496,
-        304
-      ]
-    ],
+    "pdfCrop": [66, 182, 562, 579],
+    "incidentalProseMasks": [[340, 182, 562, 290], [341, 277, 496, 304]],
     "anchor": "c07-p093",
     "alt": "A child peers through an open door at the unexpected crowd of fluffy Persian cats.",
     "path": "illustrations/historic/strand-cats.webp",
@@ -344,12 +230,7 @@
   {
     "id": "strand-cow",
     "sourceLeaf": 65,
-    "pdfCrop": [
-      174,
-      418,
-      594,
-      865
-    ],
+    "pdfCrop": [174, 418, 594, 865],
     "incidentalProseMasks": [],
     "anchor": "c08-p042",
     "alt": "The children surround the surprised cow among the Persian cats in the nursery.",
@@ -368,12 +249,7 @@
   {
     "id": "strand-torn-carpet",
     "sourceLeaf": 72,
-    "pdfCrop": [
-      64,
-      290,
-      498,
-      654
-    ],
+    "pdfCrop": [64, 290, 498, 654],
     "incidentalProseMasks": [],
     "anchor": "c09-p027",
     "alt": "The four children hold their damaged carpet up to the light while the phoenix watches.",
@@ -392,43 +268,13 @@
   {
     "id": "strand-darning",
     "sourceLeaf": 74,
-    "pdfCrop": [
-      203,
-      222,
-      591,
-      584
-    ],
+    "pdfCrop": [203, 222, 591, 584],
     "incidentalProseMasks": [
-      [
-        203,
-        222,
-        276,
-        290
-      ],
-      [
-        203,
-        290,
-        244,
-        345
-      ],
-      [
-        203,
-        497,
-        253,
-        584
-      ],
-      [
-        203,
-        222,
-        291,
-        244
-      ],
-      [
-        203,
-        222,
-        322,
-        249
-      ]
+      [203, 222, 276, 290],
+      [203, 290, 244, 345],
+      [203, 497, 253, 584],
+      [203, 222, 291, 244],
+      [203, 222, 322, 249]
     ],
     "anchor": "c09-p065",
     "alt": "Anthea and Jane carefully darn the magic carpet while the phoenix perches nearby.",
@@ -447,12 +293,7 @@
   {
     "id": "strand-aunts",
     "sourceLeaf": 85,
-    "pdfCrop": [
-      156,
-      331,
-      582,
-      755
-    ],
+    "pdfCrop": [156, 331, 582, 755],
     "incidentalProseMasks": [],
     "anchor": "c10-p125",
     "alt": "Robert and Jane face the two suspicious aunts as the clergyman enters the room.",
@@ -471,12 +312,7 @@
   {
     "id": "strand-tired",
     "sourceLeaf": 90,
-    "pdfCrop": [
-      329,
-      475,
-      564,
-      864
-    ],
+    "pdfCrop": [329, 475, 564, 864],
     "incidentalProseMasks": [],
     "anchor": "c11-p046",
     "alt": "Two children tend the tired phoenix beside the fireplace.",
@@ -495,12 +331,7 @@
   {
     "id": "strand-theatre",
     "sourceLeaf": 93,
-    "pdfCrop": [
-      247,
-      260,
-      559,
-      726
-    ],
+    "pdfCrop": [247, 260, 559, 726],
     "incidentalProseMasks": [],
     "anchor": "c11-p092",
     "alt": "The four children stand together near the theatre box door amid the smoke.",
@@ -519,26 +350,8 @@
   {
     "id": "strand-lamb",
     "sourceLeaf": 100,
-    "pdfCrop": [
-      175,
-      377,
-      600,
-      787
-    ],
-    "incidentalProseMasks": [
-      [
-        175,
-        377,
-        260,
-        462
-      ],
-      [
-        175,
-        377,
-        600,
-        380
-      ]
-    ],
+    "pdfCrop": [175, 377, 600, 787],
+    "incidentalProseMasks": [[175, 377, 260, 462], [175, 377, 600, 380]],
     "anchor": "c12-p100",
     "alt": "The safely returned Lamb sits on the carpet surrounded by his siblings and the phoenix.",
     "path": "illustrations/historic/strand-lamb.webp",
@@ -556,12 +369,7 @@
   {
     "id": "strand-last-carpet",
     "sourceLeaf": 102,
-    "pdfCrop": [
-      65,
-      88,
-      593,
-      471
-    ],
+    "pdfCrop": [65, 88, 593, 471],
     "incidentalProseMasks": [],
     "anchor": "c12-p135",
     "alt": "The siblings gently spread out what is left of their threadbare carpet as the phoenix watches.",
@@ -580,12 +388,7 @@
   {
     "id": "strand-gift-box",
     "sourceLeaf": 104,
-    "pdfCrop": [
-      95,
-      359,
-      554,
-      723
-    ],
+    "pdfCrop": [95, 359, 554, 723],
     "incidentalProseMasks": [],
     "anchor": "c12-p173",
     "alt": "Mother, Father and the children gather around the wonderful box of unexpected presents.",

@@ -3,10 +3,7 @@
     "sourceImage": "tom04.jpg",
     "sourceImageSha256": "a70de0f7f1ed7e4d91bbb2c6e185d76d2973d55955bcce0d5710a704a660179f",
     "sourceImageBytes": 46933,
-    "sourceDims": [
-      494,
-      596
-    ],
+    "sourceDims": [494, 596],
     "width": 494,
     "height": 596,
     "bytes": 42670,
@@ -25,10 +22,7 @@
     "sourceImage": "tom08.jpg",
     "sourceImageSha256": "33f98010be2b10e322dc7c9b24a7088cc6dd055eb886dd36e209c04e5bb4ad24",
     "sourceImageBytes": 40873,
-    "sourceDims": [
-      518,
-      584
-    ],
+    "sourceDims": [518, 584],
     "width": 518,
     "height": 584,
     "bytes": 35730,
@@ -58,10 +52,7 @@
     "sourceImage": "tom11.jpg",
     "sourceImageSha256": "581a32f63b4139478093a72d6cb6960a412bb8abfb7717e52b7b167bc375a138",
     "sourceImageBytes": 40147,
-    "sourceDims": [
-      458,
-      632
-    ],
+    "sourceDims": [458, 632],
     "width": 458,
     "height": 632,
     "bytes": 35058,
@@ -91,10 +82,7 @@
     "sourceImage": "tom12.jpg",
     "sourceImageSha256": "3657e4b2da8442675366660d2c36d6d17f310bb103b01659db91cec078d83f45",
     "sourceImageBytes": 34771,
-    "sourceDims": [
-      498,
-      608
-    ],
+    "sourceDims": [498, 608],
     "width": 498,
     "height": 608,
     "bytes": 28952,
@@ -124,10 +112,7 @@
     "sourceImage": "tom15.jpg",
     "sourceImageSha256": "fa8b0d611a72649d5970d4db82ae088f641c306b699a65a484110ff4ff06e26f",
     "sourceImageBytes": 34981,
-    "sourceDims": [
-      470,
-      530
-    ],
+    "sourceDims": [470, 530],
     "width": 470,
     "height": 530,
     "bytes": 30630,
@@ -157,10 +142,7 @@
     "sourceImage": "tom16.jpg",
     "sourceImageSha256": "dfa22daeb7fa9676d320565874f17826f766a97a525c8483b78727e938f4a5b9",
     "sourceImageBytes": 35856,
-    "sourceDims": [
-      524,
-      440
-    ],
+    "sourceDims": [524, 440],
     "width": 524,
     "height": 440,
     "bytes": 32234,
@@ -190,10 +172,7 @@
     "sourceImage": "tom19.jpg",
     "sourceImageSha256": "1af5478e2ff64492fa9addf43b72f92fd5da8631ee3fd3d817ed496dbac1324b",
     "sourceImageBytes": 31987,
-    "sourceDims": [
-      541,
-      434
-    ],
+    "sourceDims": [541, 434],
     "width": 541,
     "height": 434,
     "bytes": 27020,
@@ -223,10 +202,7 @@
     "sourceImage": "tom20.jpg",
     "sourceImageSha256": "876b38628fd03adb1db0f2f3062ce7656ed4303f764e39a3abb2db170aa7a5b6",
     "sourceImageBytes": 31084,
-    "sourceDims": [
-      517,
-      536
-    ],
+    "sourceDims": [517, 536],
     "width": 517,
     "height": 536,
     "bytes": 24978,
@@ -256,10 +232,7 @@
     "sourceImage": "tom23.jpg",
     "sourceImageSha256": "c86e72d54bb9e0646d51b879e5d8ee81ba55e99fc309cb11d1529325b0418701",
     "sourceImageBytes": 49824,
-    "sourceDims": [
-      511,
-      584
-    ],
+    "sourceDims": [511, 584],
     "width": 511,
     "height": 584,
     "bytes": 46624,
@@ -289,10 +262,7 @@
     "sourceImage": "tom24.jpg",
     "sourceImageSha256": "7c01feff40aeaff34f66503dfed151cc2e5737f31fdad1a68ed54f105e12dada",
     "sourceImageBytes": 51253,
-    "sourceDims": [
-      493,
-      596
-    ],
+    "sourceDims": [493, 596],
     "width": 493,
     "height": 596,
     "bytes": 46196,
@@ -322,10 +292,7 @@
     "sourceImage": "tom27.jpg",
     "sourceImageSha256": "22c9e9d20c362b96c43a865f7574c0fd816e9a8c3607025f7bdecd897b9dfda6",
     "sourceImageBytes": 43966,
-    "sourceDims": [
-      523,
-      446
-    ],
+    "sourceDims": [523, 446],
     "width": 523,
     "height": 446,
     "bytes": 41244,
@@ -355,10 +322,7 @@
     "sourceImage": "tom28.jpg",
     "sourceImageSha256": "84e057312daac80e1ebeb8e426cfb6db99b575e1bcfb16258cc7e9e4a58be7f5",
     "sourceImageBytes": 39721,
-    "sourceDims": [
-      457,
-      536
-    ],
+    "sourceDims": [457, 536],
     "width": 457,
     "height": 536,
     "bytes": 35588,
@@ -388,10 +352,7 @@
     "sourceImage": "tom31.jpg",
     "sourceImageSha256": "0fc5a4e57c638c7876f5a884d9439cf58aa70a62df30babc013aea1ebb2eedef",
     "sourceImageBytes": 52260,
-    "sourceDims": [
-      535,
-      512
-    ],
+    "sourceDims": [535, 512],
     "width": 535,
     "height": 512,
     "bytes": 50074,
@@ -421,10 +382,7 @@
     "sourceImage": "tom32.jpg",
     "sourceImageSha256": "a90b669f540c3f9833b7a098e05a7a807c111ef7471ff17b03f9edc29e40a8fd",
     "sourceImageBytes": 39520,
-    "sourceDims": [
-      491,
-      482
-    ],
+    "sourceDims": [491, 482],
     "width": 491,
     "height": 482,
     "bytes": 35658,
@@ -454,10 +412,7 @@
     "sourceImage": "tom35.jpg",
     "sourceImageSha256": "5b1d2e56d6492bf45e0aa825f0b8cecbfeff29db22c950dbd550f3bda4289092",
     "sourceImageBytes": 27585,
-    "sourceDims": [
-      505,
-      482
-    ],
+    "sourceDims": [505, 482],
     "width": 505,
     "height": 482,
     "bytes": 22580,
@@ -487,10 +442,7 @@
     "sourceImage": "tom36.jpg",
     "sourceImageSha256": "ea19e1686f215df9a8efbb7bb345adabc7b61568b522aca4908c91adf7a01fba",
     "sourceImageBytes": 34341,
-    "sourceDims": [
-      487,
-      590
-    ],
+    "sourceDims": [487, 590],
     "width": 487,
     "height": 590,
     "bytes": 28590,
@@ -520,10 +472,7 @@
     "sourceImage": "tom39.jpg",
     "sourceImageSha256": "500672d50632016ee54c881e35f63d8aa13cc3591d360f664151e9636e7acb74",
     "sourceImageBytes": 43143,
-    "sourceDims": [
-      487,
-      530
-    ],
+    "sourceDims": [487, 530],
     "width": 487,
     "height": 530,
     "bytes": 39316,
@@ -553,10 +502,7 @@
     "sourceImage": "tom40.jpg",
     "sourceImageSha256": "526ef2487cdc7bf437cbeb32f7ac502617657e2994386988acea2b198c984c61",
     "sourceImageBytes": 29044,
-    "sourceDims": [
-      427,
-      524
-    ],
+    "sourceDims": [427, 524],
     "width": 427,
     "height": 524,
     "bytes": 24762,
@@ -586,10 +532,7 @@
     "sourceImage": "tom43.jpg",
     "sourceImageSha256": "93482aaf2a6d6e24b1bedeb584831a0c21887ba8e76fb790aebf30f877d07724",
     "sourceImageBytes": 26909,
-    "sourceDims": [
-      439,
-      548
-    ],
+    "sourceDims": [439, 548],
     "width": 439,
     "height": 548,
     "bytes": 22102,
@@ -619,10 +562,7 @@
     "sourceImage": "tom44.jpg",
     "sourceImageSha256": "4b76baf9e8309290fbc5219e6709a72a2b51ed3b3fa43731cd929e8b39cc40e2",
     "sourceImageBytes": 36206,
-    "sourceDims": [
-      487,
-      566
-    ],
+    "sourceDims": [487, 566],
     "width": 487,
     "height": 566,
     "bytes": 30572,
@@ -652,10 +592,7 @@
     "sourceImage": "tom47.jpg",
     "sourceImageSha256": "10a6694fd1e79ae23324818d9524f2f30979b5cf6f26d43d11a50c4a0c905bbe",
     "sourceImageBytes": 51746,
-    "sourceDims": [
-      499,
-      584
-    ],
+    "sourceDims": [499, 584],
     "width": 499,
     "height": 584,
     "bytes": 47324,
@@ -685,10 +622,7 @@
     "sourceImage": "tom48.jpg",
     "sourceImageSha256": "04dd8d4ab9799d7c71df35ba1efe4479fb6d31efd407cbdc8372107d4a2a56e1",
     "sourceImageBytes": 45435,
-    "sourceDims": [
-      505,
-      590
-    ],
+    "sourceDims": [505, 590],
     "width": 505,
     "height": 590,
     "bytes": 40560,
@@ -718,10 +652,7 @@
     "sourceImage": "tom51.jpg",
     "sourceImageSha256": "25d2fc38be9c1053b6bdbd225bb27c83689abc679742d7556a207c9ccbf9037e",
     "sourceImageBytes": 35927,
-    "sourceDims": [
-      505,
-      416
-    ],
+    "sourceDims": [505, 416],
     "width": 505,
     "height": 416,
     "bytes": 32056,
@@ -751,10 +682,7 @@
     "sourceImage": "tom52.jpg",
     "sourceImageSha256": "3cfa22e9dab0ffb3c60261f60b30529e1cb0ea333ade2d9f08a1aa70c2ac8e09",
     "sourceImageBytes": 39746,
-    "sourceDims": [
-      481,
-      554
-    ],
+    "sourceDims": [481, 554],
     "width": 481,
     "height": 554,
     "bytes": 33846,
@@ -784,10 +712,7 @@
     "sourceImage": "tom55.jpg",
     "sourceImageSha256": "3dd45d6f9b73d5491c1bd2443e6674d8907eb303d95beb77060a179a82a8f7ed",
     "sourceImageBytes": 39468,
-    "sourceDims": [
-      475,
-      584
-    ],
+    "sourceDims": [475, 584],
     "width": 475,
     "height": 584,
     "bytes": 33372,
@@ -817,10 +742,7 @@
     "sourceImage": "tom57.jpg",
     "sourceImageSha256": "0ccd30f6aaa438ef17376340d0e6520e412235b0d5cab1fcfd3078a6e99c5a90",
     "sourceImageBytes": 36840,
-    "sourceDims": [
-      481,
-      572
-    ],
+    "sourceDims": [481, 572],
     "width": 481,
     "height": 572,
     "bytes": 30922,
@@ -850,10 +772,7 @@
     "sourceImage": "tom58.jpg",
     "sourceImageSha256": "6ef91b96d8f23287fd6f9da2b7c04dae5e3399803998ddf0bd99f39aa1124e9d",
     "sourceImageBytes": 40961,
-    "sourceDims": [
-      523,
-      470
-    ],
+    "sourceDims": [523, 470],
     "width": 523,
     "height": 470,
     "bytes": 35534,
