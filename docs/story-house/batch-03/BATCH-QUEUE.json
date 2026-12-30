@@ -201,8 +201,8 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "Pyle and Grimm exact partial heads verified; nine historic WebPs independently inspected against printed leaves and Git hashes, Modern texts read. Other four worker groups progressing. Imagegen still blocked until 14:47:21 GMT; no reader or final visual sign-off yet.",
-    "checkedAt": "2026-12-30T14:02:00Z",
+    "note": "Eight modern/Classic texts producer-complete, four exact worker heads committed. Root independently reviewed 63 exact historic images and six modern texts; final placement and generated art review pending. Two long-form groups progressing. Imagegen 429 until 14:47:21 GMT.",
+    "checkedAt": "2026-12-30T14:03:00Z",
     "status": "six_independent_title_groups_started",
     "imageGeneration": {
       "state": "rate_limited",
@@ -223,7 +223,11 @@
       "titleIds": [
         "the-tale-of-two-bad-mice",
         "the-tale-of-tom-kitten"
-      ]
+      ],
+      "head": "e49773f4c4bfbaed9064f0bae26cfae43fd28632",
+      "state": "draft_text_historic_verified_waiting_image_quota",
+      "modernScenes": 16,
+      "historicImages": 54
     },
     {
       "group": "pyle",
@@ -255,7 +259,11 @@
       "titleIds": [
         "the-nightingale",
         "the-little-mermaid"
-      ]
+      ],
+      "head": "5c3c9732be3bf28c6f48ac8682b1f9a9a2521121",
+      "state": "producer_draft_text_historic_verified_waiting_image_quota",
+      "modernScenes": 19,
+      "historicImages": 7
     },
     {
       "group": "black-beauty",
