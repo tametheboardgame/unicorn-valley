@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 2,
+  "id": "the-little-mermaid",
+  "title": "The Little Mermaid",
+  "description": "A curious young mermaid discovers the world above the sea, faces a difficult choice and finds a future of her own.",
+  "catalogueBlurb": "A brave mermaid explores the human world and finds her own future.",
+  "cover": {
+    "path": "illustrations/historic/tegner-leaf-413.webp",
+    "alt": "A sailing ship struggles amid stormy waves and lightning."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-413.webp",
+        "alt": "A sailing ship struggles amid stormy waves and lightning."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "mermaids",
+    "ocean",
+    "kindness",
+    "fairy-tale",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Hans Christian Andersen's 1837 tale, as translated by H. L. Brækstad in 1900",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Little_Mermaid",
+          "notes": "Original child-friendly wording preserves underwater life, rescue, the wish for a soul, witch bargain, the prince's choice, renunciation of harm and bittersweet transformation to daughters of the air. The scene does not teach self-injury: transformation occurs through magic as the spell ends, no harming herself, no graphic bodily bargain or idealisation of pain to earn love. Grandmother's soul story is framed as fairy-tale belief. The mermaid and prince first meet as teenagers and age before the marriage decision; agency belongs to all characters. Classic retains period language including ableist terms, enslavement, Christian references, pain, bodily alteration, death and the knife bargain, so read together if appropriate."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1837,
+        "curatorNotes": "Original child-friendly wording preserves underwater life, rescue, the wish for a soul, witch bargain, the prince's choice, renunciation of harm and bittersweet transformation to daughters of the air. The scene does not teach self-injury: transformation occurs through magic as the spell ends, no harming herself, no graphic bodily bargain or idealisation of pain to earn love. Grandmother's soul story is framed as fairy-tale belief. The mermaid and prince first meet as teenagers and age before the marriage decision; agency belongs to all characters. Classic retains period language including ableist terms, enslavement, Christian references, pain, bodily alteration, death and the knife bargain, so read together if appropriate."
+      },
+      "chapters": [
+        {
+          "id": "beneath-the-waves",
+          "title": "Beneath the Waves",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-birthday-ship",
+          "title": "The Birthday Ship",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-shore",
+          "title": "The Shore",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-wish-for-a-soul",
+          "title": "The Wish for a Soul",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-witchs-bargain",
+          "title": "The Witch's Bargain",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "life-on-land",
+          "title": "Life on Land",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "the-princes-choice",
+          "title": "The Prince's Choice",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "the-daughters-of-the-air",
+          "title": "The Daughters of the Air",
+          "path": "chapters/08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-birthday-ship",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-413",
+                  "path": "illustrations/historic/tegner-leaf-413.webp",
+                  "alt": "A sailing ship struggles amid stormy waves and lightning.",
+                  "placement": "full-width",
+                  "width": 780,
+                  "height": 1212,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "storm-rescue"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-wish-for-a-soul",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-419",
+                  "path": "illustrations/historic/tegner-leaf-419.webp",
+                  "alt": "A mermaid approaches the sea witch’s house through a strange underwater forest.",
+                  "placement": "full-width",
+                  "width": 804,
+                  "height": 1175,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "witchs-forest"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, Fairy Tales and Stories, H. L. Brækstad translation, New York: The Century Co., 1900, pp. 373–395 (text pp.375–380, 383–386, 389–395; plates p.381 and 387, blank reverses pp.382, 388)",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Complete named historical English story, collation against the actual 1900 scan and OCR; no intentional abridgment. Original historical prose and ending retained; reflow, typographic spacing and corrections of obvious transcription defects only. UK/US rights established."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1837,
+        "curatorNotes": "Complete verified source text. Classic retains period language including ableist terms, enslavement, Christian references, pain, bodily alteration, death and the knife bargain, so read together if appropriate."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Little Mermaid",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Continued (9)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Continued (10)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Continued (11)",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "Continued (12)",
+          "path": "editions/full-classic/pages/page-12.md"
+        },
+        {
+          "id": "page-13",
+          "title": "Continued (13)",
+          "path": "editions/full-classic/pages/page-13.md"
+        },
+        {
+          "id": "page-14",
+          "title": "Continued (14)",
+          "path": "editions/full-classic/pages/page-14.md"
+        },
+        {
+          "id": "page-15",
+          "title": "Continued (15)",
+          "path": "editions/full-classic/pages/page-15.md"
+        },
+        {
+          "id": "page-16",
+          "title": "Continued (16)",
+          "path": "editions/full-classic/pages/page-16.md"
+        },
+        {
+          "id": "page-17",
+          "title": "Continued (17)",
+          "path": "editions/full-classic/pages/page-17.md"
+        },
+        {
+          "id": "page-18",
+          "title": "Continued (18)",
+          "path": "editions/full-classic/pages/page-18.md"
+        },
+        {
+          "id": "page-19",
+          "title": "Continued (19)",
+          "path": "editions/full-classic/pages/page-19.md"
+        },
+        {
+          "id": "page-20",
+          "title": "Continued (20)",
+          "path": "editions/full-classic/pages/page-20.md"
+        },
+        {
+          "id": "page-21",
+          "title": "Continued (21)",
+          "path": "editions/full-classic/pages/page-21.md"
+        },
+        {
+          "id": "page-22",
+          "title": "Continued (22)",
+          "path": "editions/full-classic/pages/page-22.md"
+        },
+        {
+          "id": "page-23",
+          "title": "Continued (23)",
+          "path": "editions/full-classic/pages/page-23.md"
+        },
+        {
+          "id": "page-24",
+          "title": "Continued (24)",
+          "path": "editions/full-classic/pages/page-24.md"
+        },
+        {
+          "id": "page-25",
+          "title": "Continued (25)",
+          "path": "editions/full-classic/pages/page-25.md"
+        },
+        {
+          "id": "page-26",
+          "title": "Continued (26)",
+          "path": "editions/full-classic/pages/page-26.md"
+        },
+        {
+          "id": "page-27",
+          "title": "Continued (27)",
+          "path": "editions/full-classic/pages/page-27.md"
+        },
+        {
+          "id": "page-28",
+          "title": "Continued (28)",
+          "path": "editions/full-classic/pages/page-28.md"
+        },
+        {
+          "id": "page-29",
+          "title": "Continued (29)",
+          "path": "editions/full-classic/pages/page-29.md"
+        },
+        {
+          "id": "page-30",
+          "title": "Continued (30)",
+          "path": "editions/full-classic/pages/page-30.md"
+        },
+        {
+          "id": "page-31",
+          "title": "Continued (31)",
+          "path": "editions/full-classic/pages/page-31.md"
+        },
+        {
+          "id": "page-32",
+          "title": "Continued (32)",
+          "path": "editions/full-classic/pages/page-32.md"
+        },
+        {
+          "id": "page-33",
+          "title": "Continued (33)",
+          "path": "editions/full-classic/pages/page-33.md"
+        },
+        {
+          "id": "page-34",
+          "title": "Continued (34)",
+          "path": "editions/full-classic/pages/page-34.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-407",
+                  "path": "illustrations/historic/tegner-leaf-407.webp",
+                  "alt": "Mermaids swim near the timbers of a damaged vessel in choppy waves.",
+                  "placement": "full-width",
+                  "width": 766,
+                  "height": 299,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p021"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-413",
+                  "path": "illustrations/historic/tegner-leaf-413.webp",
+                  "alt": "A sailing ship struggles amid stormy waves and lightning.",
+                  "placement": "full-width",
+                  "width": 780,
+                  "height": 1212,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p033"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-20",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-419",
+                  "path": "illustrations/historic/tegner-leaf-419.webp",
+                  "alt": "A mermaid approaches the sea witch’s house through a strange underwater forest.",
+                  "placement": "full-width",
+                  "width": 804,
+                  "height": 1175,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p059"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "The Nightingale",
+  "sourceScan": {
+    "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+    "bytes": 32613438,
+    "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48"
+  },
+  "rights": {
+    "status": "public-domain",
+    "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+    "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+    "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Decorative p.3 headband is ornamental, not a scene. Historic sepia Death plate in Classic only; remaining three period narrative illustrations mapped in both historical sets. Actual crops and page mappings individually inspected."
+  },
+  "assets": [
+    {
+      "leaf": 34,
+      "classic": 37,
+      "modern": "golden-perch",
+      "alt": "The emperor sits beneath an ornate canopy while attendants bend towards him.",
+      "source": "Hans Tegner (1853–1932), Fairy Tales and Stories, Brækstad translation, Century 1900",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "pdfLeaf": 34,
+      "printedPage": 2,
+      "normalizedCrop": [
+        0.16,
+        0.15,
+        0.87,
+        0.78
+      ],
+      "destination": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-34.webp",
+      "bytes": 134836,
+      "sha256": "3418ffd3b13628d857086bdc625c7a9f160270d1887a362173629d66681e55f7",
+      "gitBlobSha": "f5b0e92eafaec6a1c13085ce1b03c1300650deeb",
+      "width": 697,
+      "height": 949,
+      "actualVisualReview": "Opened final WebP at native size; crop excludes body text, contains exact period illustration and caption where integrated. Scene identity and actual visible contents checked. SHA-256, dimensions, and Git blob SHA verified."
+    },
+    {
+      "leaf": 37,
+      "classic": 18,
+      "modern": "kitchen-girl",
+      "alt": "A company of court officials descends the steps through the palace gardens.",
+      "source": "Hans Tegner (1853–1932), Fairy Tales and Stories, Brækstad translation, Century 1900",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "pdfLeaf": 37,
+      "printedPage": 5,
+      "normalizedCrop": [
+        0.451,
+        0.112,
+        0.86,
+        0.812
+      ],
+      "destination": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-37.webp",
+      "bytes": 75020,
+      "sha256": "f9e683e0722df6f5b282858173e9536ce0d799f34c288a7df216c724a835a9ae",
+      "gitBlobSha": "a03dc5934ed549bfe18ccd28d77b88ae062f5811",
+      "width": 401,
+      "height": 1054,
+      "actualVisualReview": "Opened final WebP at native size; crop excludes body text, contains exact period illustration and caption where integrated. Scene identity and actual visible contents checked. SHA-256, dimensions, and Git blob SHA verified."
+    },
+    {
+      "leaf": 41,
+      "classic": 61,
+      "modern": null,
+      "alt": "Death sits beside the sick emperor in a darkened palace bedroom.",
+      "note": "Historical text explicitly personifies Death. Retain this period plate for Full Classic only; modern version renders Death as a gentle shadow.",
+      "source": "Hans Tegner (1853–1932), Fairy Tales and Stories, Brækstad translation, Century 1900",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "pdfLeaf": 41,
+      "printedPage": 9,
+      "normalizedCrop": [
+        0.075,
+        0.08,
+        0.85,
+        0.88
+      ],
+      "destination": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-41.webp",
+      "bytes": 100132,
+      "sha256": "11f312f26319d46952b07197ed04ad0b622823e3fea4bd8bdecee1b56ac463fe",
+      "gitBlobSha": "06c6b2b516a4292ae5a2d22eaeb8abb813296f1c",
+      "width": 761,
+      "height": 1204,
+      "actualVisualReview": "Opened final WebP at native size; crop excludes body text, contains exact period illustration and caption where integrated. Scene identity and actual visible contents checked. SHA-256, dimensions, and Git blob SHA verified."
+    },
+    {
+      "leaf": 44,
+      "classic": 78,
+      "modern": "free-friend",
+      "alt": "The emperor stands in his robes beside his bed while court attendants watch.",
+      "note": "Integrated image appears near the end; place at the emperor greeting his attendants.",
+      "source": "Hans Tegner (1853–1932), Fairy Tales and Stories, Brækstad translation, Century 1900",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "pdfLeaf": 44,
+      "printedPage": 12,
+      "normalizedCrop": [
+        0.12,
+        0.36,
+        0.88,
+        0.63
+      ],
+      "destination": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-44.webp",
+      "bytes": 57310,
+      "sha256": "169368f4bb5994536a50cc0e21b11f1a004a31d7d8b7cbc3e8de6d20d0c55c03",
+      "gitBlobSha": "72e34ee8b498c5b65f26c001971baf1ae2457416",
+      "width": 746,
+      "height": 407,
+      "actualVisualReview": "Opened final WebP at native size; crop excludes body text, contains exact period illustration and caption where integrated. Scene identity and actual visible contents checked. SHA-256, dimensions, and Git blob SHA verified."
+    }
+  ],
+  "excluded": "Decorative p.3 headband is ornamental, not a scene. Historic sepia Death plate in Classic only; remaining three period narrative illustrations mapped in both historical sets."
+}

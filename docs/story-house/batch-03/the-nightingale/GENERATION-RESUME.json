@@ -1,0 +1,150 @@
+{
+  "title": "The Nightingale",
+  "status": "paused_account_imagegen_limit",
+  "resetEpoch": 1798642041,
+  "resetUtc": "2026-12-30T14:47:21Z",
+  "selectedNewArt": 0,
+  "remaining": 8,
+  "approvedDriveStagingFolder": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+  "sourcePipeline": "actual imagegen → verified exact staged PNG → generated-assets manifest → WIF exact WebP",
+  "coverSceneId": "01-forest-song",
+  "scenes": [
+    {
+      "id": "01-forest-song",
+      "modern": {
+        "chapterId": "the-palace-and-the-forest",
+        "blockId": "forest-song"
+      },
+      "classic": {
+        "chapterId": "page-01",
+        "blockId": "original-p002",
+        "sourceParagraph": 2
+      },
+      "alt": "A small grey-brown nightingale sings in a forest as the kitchen girl listens.",
+      "continuityPrompt": "Anchor and modern cover: central girl and bird, food basket, willow near forest and blue sea; distant gardens with tiny silver bells; golden sunset, warm natural greens.",
+      "expectedSourceName": "sh2-b03-the-nightingale-01-forest-song-v01.png",
+      "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-01-forest-song.webp",
+      "status": "awaiting_imagegen_reset"
+    },
+    {
+      "id": "02-emperor-reads",
+      "modern": {
+        "chapterId": "the-palace-and-the-forest",
+        "blockId": "emperor-reads"
+      },
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "original-p005",
+        "sourceParagraph": 5
+      },
+      "alt": "The emperor reads a book in his porcelain palace and looks surprised.",
+      "continuityPrompt": "Emperor alone with court official approaching, open book without legible letters, pale celadon porcelain walls and golden carved furniture, solemn but approachable.",
+      "expectedSourceName": "sh2-b03-the-nightingale-02-emperor-reads-v01.png",
+      "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-02-emperor-reads.webp",
+      "status": "awaiting_imagegen_reset"
+    },
+    {
+      "id": "03-branch-singer",
+      "modern": {
+        "chapterId": "the-search",
+        "blockId": "branch-singer"
+      },
+      "classic": {
+        "chapterId": "page-04",
+        "blockId": "original-p025",
+        "sourceParagraph": 25
+      },
+      "alt": "The kitchen girl points the courtiers towards the tiny bird on a branch.",
+      "continuityPrompt": "Same kitchen girl/bird as scene 01, simple moss-green robe, several rather stiff officials in muted russet/teal robes; their surprise at ordinary bird, forest path and cow/frogs only far background if present.",
+      "expectedSourceName": "sh2-b03-the-nightingale-03-branch-singer-v01.png",
+      "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-03-branch-singer.webp",
+      "status": "awaiting_imagegen_reset"
+    },
+    {
+      "id": "04-golden-perch",
+      "modern": {
+        "chapterId": "a-song-worth-more-than-gold",
+        "blockId": "golden-perch"
+      },
+      "classic": {
+        "chapterId": "page-05",
+        "blockId": "original-p035",
+        "sourceParagraph": 35
+      },
+      "alt": "The nightingale sings from a golden perch while tears glisten in the emperor’s eyes.",
+      "continuityPrompt": "Same emperor as 02 in ochre robe with stand-up hat, bird on distinct golden perch, kitchen girl near doorway, warm lamps and pale celadon hall, one subtle tear.",
+      "expectedSourceName": "sh2-b03-the-nightingale-04-golden-perch-v01.png",
+      "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-04-golden-perch.webp",
+      "status": "awaiting_imagegen_reset"
+    },
+    {
+      "id": "05-mechanical-gift",
+      "modern": {
+        "chapterId": "the-jewel-bird",
+        "blockId": "mechanical-gift"
+      },
+      "classic": {
+        "chapterId": "page-06",
+        "blockId": "original-p044",
+        "sourceParagraph": 44
+      },
+      "alt": "A jewelled mechanical bird sings beside the living nightingale.",
+      "continuityPrompt": "Both birds separate and small, same natural nightingale clearly grey-brown, mechanical identical silhouette as engraved gold and ivory with ruby and sapphire jewels and winding key, emperor and chief musician watching; no extra birds.",
+      "expectedSourceName": "sh2-b03-the-nightingale-05-mechanical-gift-v01.png",
+      "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-05-mechanical-gift.webp",
+      "status": "awaiting_imagegen_reset"
+    },
+    {
+      "id": "06-open-window",
+      "modern": {
+        "chapterId": "the-jewel-bird",
+        "blockId": "open-window"
+      },
+      "classic": {
+        "chapterId": "page-07",
+        "blockId": "original-p046",
+        "sourceParagraph": 46
+      },
+      "alt": "The nightingale flies from an open palace window towards his forest.",
+      "continuityPrompt": "Same small natural bird in flight, wings anatomically plausible, distant forest in window; jewelled mechanical bird stationary on golden perch with applauding court behind, evening.",
+      "expectedSourceName": "sh2-b03-the-nightingale-06-open-window-v01.png",
+      "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-06-open-window.webp",
+      "status": "awaiting_imagegen_reset"
+    },
+    {
+      "id": "07-night-of-illness",
+      "modern": {
+        "chapterId": "the-song-at-the-window",
+        "blockId": "night-of-illness"
+      },
+      "classic": {
+        "chapterId": "page-11",
+        "blockId": "original-p067",
+        "sourceParagraph": 67
+      },
+      "alt": "The nightingale sings at the moonlit window beside the ill emperor’s bed.",
+      "continuityPrompt": "Same emperor older with a little more grey in beard, face peaceful but tired, jewelled bird silent nearby, soft purple-grey mist retreating at window, no skeleton, sword not raised or held against him, warm gold moonlight from living bird.",
+      "expectedSourceName": "sh2-b03-the-nightingale-07-night-of-illness-v01.png",
+      "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-07-night-of-illness.webp",
+      "status": "awaiting_imagegen_reset"
+    },
+    {
+      "id": "08-free-friend",
+      "modern": {
+        "chapterId": "the-song-at-the-window",
+        "blockId": "free-friend"
+      },
+      "classic": {
+        "chapterId": "page-12",
+        "blockId": "original-p078",
+        "sourceParagraph": 78
+      },
+      "alt": "Morning sunshine fills the palace as the emperor lets his friend fly free.",
+      "continuityPrompt": "Same older emperor standing at open window, light robes, gold crown nearby or worn, little bird flying out toward forest, surprised attendants respectfully behind, joyous but quiet.",
+      "expectedSourceName": "sh2-b03-the-nightingale-08-free-friend-v01.png",
+      "expectedDestination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-08-free-friend.webp",
+      "status": "awaiting_imagegen_reset"
+    }
+  ],
+  "notes": "Use accepted visual anchor references as subsequent imagegen inputs, validate exact source PNG SHA256/size/dimensions and Drive readback, final Git WebP SHA/size/decoded dimensions. Update draft book only after all new art exists on branch. Root integrates, qualifies and releases. Do not re-call generation before exact reset."
+}

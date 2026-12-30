@@ -1,0 +1,54 @@
+{
+  "titleId": "the-little-mermaid",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Hans Christian Andersen, translated by H. L. Brækstad",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on Hans Christian Andersen's 1837 tale, as translated by H. L. Brækstad in 1900",
+      "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Little_Mermaid",
+      "notes": "Original child-friendly wording preserves underwater life, rescue, the wish for a soul, witch bargain, the prince's choice, renunciation of harm and bittersweet transformation to daughters of the air. The scene does not teach self-injury: transformation occurs through magic as the spell ends, no harming herself, no graphic bodily bargain or idealisation of pain to earn love. Grandmother's soul story is framed as fairy-tale belief. The mermaid and prince first meet as teenagers and age before the marriage decision; agency belongs to all characters. Classic retains period language including ableist terms, enslavement, Christian references, pain, bodily alteration, death and the knife bargain, so read together if appropriate."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1837,
+    "curatorNotes": "Original child-friendly wording preserves underwater life, rescue, the wish for a soul, witch bargain, the prince's choice, renunciation of harm and bittersweet transformation to daughters of the air. The scene does not teach self-injury: transformation occurs through magic as the spell ends, no harming herself, no graphic bodily bargain or idealisation of pain to earn love. Grandmother's soul story is framed as fairy-tale belief. The mermaid and prince first meet as teenagers and age before the marriage decision; agency belongs to all characters. Classic retains period language including ableist terms, enslavement, Christian references, pain, bodily alteration, death and the knife bargain, so read together if appropriate."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Hans Christian Andersen, Fairy Tales and Stories, H. L. Brækstad translation, New York: The Century Co., 1900, pp. 373–395 (text pp.375–380, 383–386, 389–395; plates p.381 and 387, blank reverses pp.382, 388)",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "notes": "Complete named historical English story, collation against the actual 1900 scan and OCR; no intentional abridgment. Original historical prose and ending retained; reflow, typographic spacing and corrections of obvious transcription defects only. UK/US rights established."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete historical-text arrangement"
+    },
+    "originalPublicationYear": 1837,
+    "curatorNotes": "Complete verified source text. Classic retains period language including ableist terms, enslavement, Christian references, pain, bodily alteration, death and the knife bargain, so read together if appropriate."
+  },
+  "historicRights": {
+    "status": "public-domain",
+    "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+    "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+    "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+  },
+  "notes": "Modern generated artwork pending. Do not change publication from draft before all approved source and art checks."
+}

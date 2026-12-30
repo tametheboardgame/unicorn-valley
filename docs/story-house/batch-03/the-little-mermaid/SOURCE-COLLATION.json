@@ -1,0 +1,32 @@
+{
+  "title": "The Little Mermaid",
+  "edition": "H. L. Brækstad translation, New York: The Century Co., 1900",
+  "scanUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+  "scanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+  "physicalPageRange": "pp. 373–395 (text pp.375–380, 383–386, 389–395; plates p.381 and 387, blank reverses pp.382, 388)",
+  "pdfLeaves": "405–427",
+  "transcriptUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Little_Mermaid",
+  "transcriptBytes": 144296,
+  "transcriptSha256": "5221a7a0b9a118b6e0489e8f1647e5742a2e3d80f5d50d85273387a85155e2e5",
+  "physicalComparison": {
+    "scanBodyLeaves": 17,
+    "transcludedLeafQuality": "21 transcluded leaves (4 quality 4, 17 quality 3); blank versos of plates omitted",
+    "rawOcrTokens": 9304,
+    "transcriptTokensBeforeCorrections": 9309,
+    "alignmentRatioBeforeCorrections": 0.9908128727233654
+  },
+  "sourceParagraphsBeforeReflow": 102,
+  "paragraphBlocks": 102,
+  "classicWordCount": 9225,
+  "pageCount": 34,
+  "corrections": [
+    {
+      "i": 23,
+      "from": "\"Oh, if I were only fifteen! she said.",
+      "to": "\"Oh, if I were only fifteen!\" she said.",
+      "leaf": 411
+    }
+  ],
+  "reflowNotes": "Retained transcluded paragraphs across physical page transitions. Reflow for reading; no omitted prose.",
+  "visualReview": "Opened every printed story leaf, plate and blank reverse in PDF contact sheets; inspected suspect pages at 3×. All narrative sections and final sentence present. Compared token ordering against actual physical scan embedded OCR; OCR differences primarily glyph substitutions, source paragraphs present. Not a diplomatic typeset reproduction."
+}

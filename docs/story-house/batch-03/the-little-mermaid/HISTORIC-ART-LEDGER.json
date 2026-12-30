@@ -1,0 +1,92 @@
+{
+  "title": "The Little Mermaid",
+  "sourceScan": {
+    "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+    "bytes": 32613438,
+    "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48"
+  },
+  "rights": {
+    "status": "public-domain",
+    "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+    "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+    "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+  },
+  "assets": [
+    {
+      "leaf": 407,
+      "classic": 21,
+      "modern": null,
+      "alt": "Mermaids swim near the timbers of a damaged vessel in choppy waves.",
+      "note": "Historic opening headpiece depicts a specific narrative scene; align with Classic description of sisters and ships, omit from Modern where that detail is simplified.",
+      "source": "Hans Tegner (1853–1932), Fairy Tales and Stories, Brækstad translation, Century 1900",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "pdfLeaf": 407,
+      "printedPage": 375,
+      "normalizedCrop": [
+        0.07,
+        0.105,
+        0.85,
+        0.303
+      ],
+      "destination": "public/stories/the-little-mermaid/illustrations/historic/tegner-leaf-407.webp",
+      "bytes": 64256,
+      "sha256": "71c9873c5d0bfc9a9fc1af1db31a8e95b76f20d3b92c9f09be49052aa90b5454",
+      "gitBlobSha": "d393be534fc446e48b3d35a988c5e72e494659c1",
+      "width": 766,
+      "height": 299,
+      "actualVisualReview": "Opened final WebP at native size; crop excludes body text, contains exact period illustration and caption where integrated. Scene identity and actual visible contents checked. SHA-256, dimensions, and Git blob SHA verified."
+    },
+    {
+      "leaf": 413,
+      "classic": 33,
+      "modern": "storm-rescue",
+      "alt": "A sailing ship struggles amid stormy waves and lightning.",
+      "note": "Original 1900 monochrome plate and its integrated caption, not a separate title-cover reproduction.",
+      "source": "Hans Tegner (1853–1932), Fairy Tales and Stories, Brækstad translation, Century 1900",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "pdfLeaf": 413,
+      "printedPage": 381,
+      "normalizedCrop": [
+        0.075,
+        0.065,
+        0.87,
+        0.87
+      ],
+      "destination": "public/stories/the-little-mermaid/illustrations/historic/tegner-leaf-413.webp",
+      "bytes": 123936,
+      "sha256": "e839377b68e96128b0cdcdf6358967e649f2c898552e3ae8ebeb8529d640fd8c",
+      "gitBlobSha": "c93415e18aa5bbdb2eb905becb074a7fb6960b60",
+      "width": 780,
+      "height": 1212,
+      "actualVisualReview": "Opened final WebP at native size; crop excludes body text, contains exact period illustration and caption where integrated. Scene identity and actual visible contents checked. SHA-256, dimensions, and Git blob SHA verified."
+    },
+    {
+      "leaf": 419,
+      "classic": 59,
+      "modern": "witchs-forest",
+      "alt": "A mermaid approaches the sea witch’s house through a strange underwater forest.",
+      "note": "Original period sepia plate shows the strange forest and witch; child-readable historical art option, not default.",
+      "source": "Hans Tegner (1853–1932), Fairy Tales and Stories, Brækstad translation, Century 1900",
+      "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "pdfLeaf": 419,
+      "printedPage": 387,
+      "normalizedCrop": [
+        0.09,
+        0.085,
+        0.91,
+        0.865
+      ],
+      "destination": "public/stories/the-little-mermaid/illustrations/historic/tegner-leaf-419.webp",
+      "bytes": 95220,
+      "sha256": "a4da2e0a3dc2bc8f6ec46b507a6a0854217bddcd92574e60038bda0c7a16e2c2",
+      "gitBlobSha": "1f522a5aa949c42d9d34baf05640508d730a786d",
+      "width": 804,
+      "height": 1175,
+      "actualVisualReview": "Opened final WebP at native size; crop excludes body text, contains exact period illustration and caption where integrated. Scene identity and actual visible contents checked. SHA-256, dimensions, and Git blob SHA verified."
+    }
+  ],
+  "excluded": "Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art."
+}
