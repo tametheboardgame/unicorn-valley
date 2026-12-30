@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "story-house",
-  "status": "in_progress",
-  "workPackage": "R6.5-WP19SH2",
-  "workPackagePath": "docs/work-packages/R6.5-WP19SH2-STORY-HOUSE-LIBRARY-EXPANSION.md",
-  "branch": "agent/story-house-b03-preview",
-  "prNumber": 463,
-  "baseMainSha": "fc002a0e54df2ea7723201ea9ed8e747df703072",
+  "status": "complete",
+  "workPackage": null,
+  "workPackagePath": null,
+  "branch": null,
+  "prNumber": null,
+  "baseMainSha": null,
   "updatedOn": "2026-12-30",
-  "note": "SH2-B03 ten approved titles, 110 new and 110 historic pictures independently reviewed, actual full both-route reader sweep passed 1804 visits/820 images. Candidate 47 books / 85 editions / 1764 pages; previous 37 unchanged. Approved exact 100-title programme, autonomous gated production. Protected CI and production qualification pending; other streams untouched."
+  "note": "SH2-B03 fully released and verified: 47 books / 85 editions / 1764 pages, ten of the approved 100 additions. Exact product a31e7c7a, both sites, immutable production smoke and full main CI 52797163674 green. B04 source preflight complete and next under standing approval; World unaffected."
 }

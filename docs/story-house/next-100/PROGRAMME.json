@@ -165,7 +165,7 @@
           "estimatedModernPages": 4,
           "estimatedModernArt": 8,
           "editorialNote": "Domestic miniature scale and Hunca Munca/Tom Thumb identities; make restitution explicit.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         },
         {
           "order": 2,
@@ -182,7 +182,7 @@
           "estimatedModernPages": 4,
           "estimatedModernArt": 8,
           "editorialNote": "Three kittens and individual outfits, clothing losses in correct order, continuity with Jemima.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         },
         {
           "order": 3,
@@ -199,7 +199,7 @@
           "estimatedModernPages": 7,
           "estimatedModernArt": 7,
           "editorialNote": "Original Pyle folktale; no film franchise styling; trickery, non-graphic peril.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         },
         {
           "order": 4,
@@ -216,7 +216,7 @@
           "estimatedModernPages": 7,
           "estimatedModernArt": 7,
           "editorialNote": "Use the specific Pyle plot; treat agency and consent appropriately in modern retelling.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         },
         {
           "order": 5,
@@ -233,7 +233,7 @@
           "estimatedModernPages": 6,
           "estimatedModernArt": 7,
           "editorialNote": "Tower geometry, age progression and hair; escape/healing without graphic injury.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         },
         {
           "order": 6,
@@ -250,7 +250,7 @@
           "estimatedModernPages": 6,
           "estimatedModernArt": 7,
           "editorialNote": "Straw→gold and three-night guessing; modern ending non-graphic, historical text faithful.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         },
         {
           "order": 7,
@@ -267,7 +267,7 @@
           "estimatedModernPages": 5,
           "estimatedModernArt": 8,
           "editorialNote": "Real versus mechanical bird, sensitive historical setting without caricature.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         },
         {
           "order": 8,
@@ -284,7 +284,7 @@
           "estimatedModernPages": 8,
           "estimatedModernArt": 11,
           "editorialNote": "Andersen's bittersweet ending, not the modern film; non-graphic sacrifice, ocean/land identity.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         },
         {
           "order": 9,
@@ -301,7 +301,7 @@
           "estimatedModernPages": 14,
           "estimatedModernArt": 24,
           "editorialNote": "First-person horse welfare, exact stable coat/star markings across years, non-graphic suffering.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         },
         {
           "order": 10,
@@ -318,11 +318,31 @@
           "estimatedModernPages": 12,
           "estimatedModernArt": 24,
           "editorialNote": "Follow Five Children and It characters, preserve sibling continuity; sensitive historical cultural depictions in modern retelling.",
-          "stage": "candidate_qualified_pending_CI"
+          "stage": "published_verified_batch_release"
         }
       ],
       "targetAfterBatch": 47,
-      "status": "candidate_qualified_pending_CI"
+      "status": "released_verified",
+      "release": {
+        "pullRequest": 463,
+        "candidateCommit": "543794988be22880c7ea6c04c6056fd87b122c00",
+        "productCommit": "a31e7c7a79caa70ab0d2910395ce592f8a298ab5",
+        "tree": "654b9e2f68c686d3b6db81702332435f8769d4e5",
+        "candidateCI": 52790175602,
+        "assetVerification": 52789029535,
+        "immutableSmoke": 52790175580,
+        "productionSmoke": 52797163585,
+        "mainCI": 52797163674,
+        "verifiedAt": "2026-12-30T17:40:58Z",
+        "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
+        "titles": 47,
+        "editions": 85,
+        "pages": 1764,
+        "modernIllustrations": 110,
+        "historicIllustrations": 110,
+        "readerPageVisits": 1804,
+        "decodedPlacements": 820
+      }
     },
     {
       "id": "SH2-B04",
@@ -1927,9 +1947,17 @@
     }
   ],
   "progress": {
-    "lastCompletedBatch": "SH2-B02",
-    "nextBatch": "SH2-B03",
-    "completedNewTitles": 0,
-    "releaseApprovals": []
+    "lastCompletedBatch": "SH2-B03",
+    "nextBatch": "SH2-B04",
+    "completedNewTitles": 10,
+    "releaseApprovals": [
+      {
+        "batch": "SH2-B03",
+        "approval": "Standing exact 100-title approval, 2026-12-30 13:48:11 GMT",
+        "candidateCommit": "543794988be22880c7ea6c04c6056fd87b122c00",
+        "productCommit": "a31e7c7a79caa70ab0d2910395ce592f8a298ab5",
+        "verifiedAt": "2026-12-30T17:40:58Z"
+      }
+    ]
   }
 }
