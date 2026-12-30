@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1h-8632RUP04Qe8NKZZOJvrATQT81wX_X"
+  },
+  "expectedSourceName": "sh2-b02-tiggy-06-tea-v01.png",
+  "destination": "public/stories/the-tale-of-mrs-tiggy-winkle/illustrations/generated/the-tale-of-mrs-tiggy-winkle-06-tea.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1ayXmAcRARHwcT5PO5HfQTYNNpwcLbylT"
+  },
+  "expectedSourceName": "sh2-b02-the-frog-prince-04-cosy-basket-v01.png",
+  "destination": "public/stories/the-frog-prince/illustrations/generated/the-frog-prince-04-cosy-basket.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

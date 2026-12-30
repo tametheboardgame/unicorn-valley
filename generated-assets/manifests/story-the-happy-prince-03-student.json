@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1qXRoAhstokeMZkX9dOiP0j9cauRAeQQJ"
+  },
+  "expectedSourceName": "sh2-b02-happy-prince-03-student-v01.png",
+  "destination": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-03-student.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

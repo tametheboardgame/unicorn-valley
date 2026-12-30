@@ -1,0 +1,159 @@
+{
+  "title": "The Selfish Giant",
+  "editionId": "full-classic",
+  "readingMode": "paged-prose",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Selfish Giant",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "1": {
+      "chapterId": "page-01",
+      "blockId": "original-p001"
+    },
+    "2": {
+      "chapterId": "page-01",
+      "blockId": "original-p002"
+    },
+    "3": {
+      "chapterId": "page-01",
+      "blockId": "original-p003"
+    },
+    "4": {
+      "chapterId": "page-01",
+      "blockId": "original-p004"
+    },
+    "5": {
+      "chapterId": "page-01",
+      "blockId": "original-p005"
+    },
+    "6": {
+      "chapterId": "page-01",
+      "blockId": "original-p006"
+    },
+    "7": {
+      "chapterId": "page-01",
+      "blockId": "original-p007"
+    },
+    "8": {
+      "chapterId": "page-01",
+      "blockId": "original-p008"
+    },
+    "9": {
+      "chapterId": "page-02",
+      "blockId": "original-p009"
+    },
+    "10": {
+      "chapterId": "page-02",
+      "blockId": "original-p010"
+    },
+    "11": {
+      "chapterId": "page-02",
+      "blockId": "original-p011"
+    },
+    "12": {
+      "chapterId": "page-03",
+      "blockId": "original-p012"
+    },
+    "13": {
+      "chapterId": "page-03",
+      "blockId": "original-p013"
+    },
+    "14": {
+      "chapterId": "page-03",
+      "blockId": "original-p014"
+    },
+    "15": {
+      "chapterId": "page-03",
+      "blockId": "original-p015"
+    },
+    "16": {
+      "chapterId": "page-03",
+      "blockId": "original-p016"
+    },
+    "17": {
+      "chapterId": "page-04",
+      "blockId": "original-p017"
+    },
+    "18": {
+      "chapterId": "page-04",
+      "blockId": "original-p018"
+    },
+    "19": {
+      "chapterId": "page-04",
+      "blockId": "original-p019"
+    },
+    "20": {
+      "chapterId": "page-04",
+      "blockId": "original-p020"
+    },
+    "21": {
+      "chapterId": "page-04",
+      "blockId": "original-p021"
+    },
+    "22": {
+      "chapterId": "page-04",
+      "blockId": "original-p022"
+    },
+    "23": {
+      "chapterId": "page-04",
+      "blockId": "original-p023"
+    },
+    "24": {
+      "chapterId": "page-05",
+      "blockId": "original-p024"
+    },
+    "25": {
+      "chapterId": "page-05",
+      "blockId": "original-p025"
+    },
+    "26": {
+      "chapterId": "page-05",
+      "blockId": "original-p026"
+    },
+    "27": {
+      "chapterId": "page-05",
+      "blockId": "original-p027"
+    },
+    "28": {
+      "chapterId": "page-05",
+      "blockId": "original-p028"
+    },
+    "29": {
+      "chapterId": "page-05",
+      "blockId": "original-p029"
+    },
+    "30": {
+      "chapterId": "page-05",
+      "blockId": "original-p030"
+    },
+    "31": {
+      "chapterId": "page-05",
+      "blockId": "original-p031"
+    }
+  },
+  "sourceCollation": "SOURCE-COLLATION.json"
+}

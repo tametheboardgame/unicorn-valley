@@ -1,0 +1,78 @@
+{
+  "titleId": "cinderella",
+  "cover": "pyle-ball",
+  "source": "Mother’s Nursery Tales, E. P. Dutton & Co., New York, 1918",
+  "assets": [
+    {
+      "id": "pyle-headband",
+      "path": "illustrations/historic/pyle-headband.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_328.jpg",
+      "sourceSha256": "d54448a677bc249bb8041624e83aec2aded4e386690643869d8c98660c76cc46",
+      "outputSha256": "5d8ac4bdeae305290474265c46fbf04292df1088e2d0d06c321c09a82328e9ca",
+      "sourceDimensions": [333, 269],
+      "dimensions": [333, 269],
+      "artist": "Katharine Pyle (1863–1938)",
+      "publicationYear": 1918,
+      "alt": "The little fairy godmother in her pointed hat.",
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "p012"
+      },
+      "modernChapterId": "a-little-magic",
+      "sourcePrintedPage": 328,
+      "caption": "Illustration by Katharine Pyle, 1918.",
+      "localDraftPath": "historic/pyle-headband.webp",
+      "sourceScanPhysicalLeaf": 348,
+      "review": "pass",
+      "reviewEvidence": "Actual Gutenberg image and matching underlying 1918 scan leaf both visually compared. Exact scene/subject confirmed. Source rights and checksum recorded."
+    },
+    {
+      "id": "pyle-ball",
+      "path": "illustrations/historic/pyle-ball.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_335.jpg",
+      "sourceSha256": "8532eebbb499bf050b00a79d789c6108742ea799c295c2a89da4875eb515b58c",
+      "outputSha256": "0c2e6b2d355096fa1f332e98535fcafd7e07d1da0351b24ad9bb0840e37ba0d7",
+      "sourceDimensions": [362, 600],
+      "dimensions": [362, 600],
+      "artist": "Katharine Pyle (1863–1938)",
+      "publicationYear": 1918,
+      "alt": "Cinderella meets the prince at the ball.",
+      "classic": {
+        "chapterId": "page-04",
+        "blockId": "p027"
+      },
+      "modernChapterId": "the-first-ball",
+      "sourcePrintedPage": 335,
+      "caption": "Illustration by Katharine Pyle, 1918.",
+      "localDraftPath": "historic/pyle-ball.webp",
+      "sourceScanPhysicalLeaf": 355,
+      "review": "pass",
+      "reviewEvidence": "Actual Gutenberg image and matching underlying 1918 scan leaf both visually compared. Exact scene/subject confirmed. Source rights and checksum recorded."
+    },
+    {
+      "id": "pyle-tailpiece",
+      "path": "illustrations/historic/pyle-tailpiece.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_344.jpg",
+      "sourceSha256": "2c287f8597b7c41b02e885590016836e647425b8b30a8421b80f3dd683baae41",
+      "outputSha256": "75127a37169230b82f5607285a0b69eeb74dc261cb400e4028f040399a780f3c",
+      "sourceDimensions": [248, 205],
+      "dimensions": [248, 205],
+      "artist": "Katharine Pyle (1863–1938)",
+      "publicationYear": 1918,
+      "alt": "A lizard beside the pumpkin from the fairy magic.",
+      "classic": {
+        "chapterId": "page-06",
+        "blockId": "p046"
+      },
+      "modernChapterId": "the-second-ball",
+      "sourcePrintedPage": 344,
+      "caption": "Illustration by Katharine Pyle, 1918.",
+      "localDraftPath": "historic/pyle-tailpiece.webp",
+      "sourceScanPhysicalLeaf": 364,
+      "review": "pass",
+      "reviewEvidence": "Actual Gutenberg image and matching underlying 1918 scan leaf both visually compared. Exact scene/subject confirmed. Source rights and checksum recorded."
+    }
+  ],
+  "rightsStatus": "UK and US public domain; named artist died 1938",
+  "reviewStatus": "All source art plates/half-title/tailpiece checked visually against named 1918 scan. Scene anchors checked against actual text; no later edition or publisher artwork."
+}

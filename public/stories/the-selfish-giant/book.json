@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 2,
+  "id": "the-selfish-giant",
+  "title": "The Selfish Giant",
+  "description": "A lonely giant learns why a garden is most beautiful when it is shared.",
+  "catalogueBlurb": "A giant’s frozen garden blooms again when he opens his heart.",
+  "cover": {
+    "path": "illustrations/generated/the-selfish-giant-04-spring.webp",
+    "alt": "The Giant gently lifts a little boy into a blossoming peach tree as spring returns."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-hood-giant.webp",
+        "alt": "The Giant gently lifts a small boy into a flowering tree."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical artwork from Charles Robinson’s 1913 special edition reprinted 1920 and Walter Crane and Jacomb Hood’s credited 1910 seventh impression",
+        "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+        "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-selfish-giant-04-spring.webp",
+        "alt": "The Giant gently lifts a little boy into a blossoming peach tree as spring returns."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, exact source identities and Drive staging metadata verified, and all exact WIF-materialised WebP blob hashes and byte sizes matched independent local transforms. Modern illustrations are new original work, separate from historical credited artwork."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "kindness", "sharing", "gardens", "fairy-tale", "illustrated"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Oscar Wilde, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Oscar Wilde’s 1888 public-domain tale",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/30120",
+          "notes": "Age-aware original wording retains the complete story arc, religious ending and death treated quietly without gore. No later adaptation."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, exact source identities and Drive staging metadata verified, and all exact WIF-materialised WebP blob hashes and byte sizes matched independent local transforms. Modern illustrations are new original work, separate from historical credited artwork."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1888,
+        "curatorNotes": "Age-aware original wording retains the complete story arc, religious ending and death treated quietly without gore. No later adaptation."
+      },
+      "chapters": [
+        {
+          "id": "the-locked-garden",
+          "title": "The Locked Garden",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-winter-that-stayed",
+          "title": "A Winter That Stayed",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-tiniest-child",
+          "title": "The Tiniest Child",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "everybodys-garden",
+          "title": "Everybody's Garden",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "a-garden-of-white-blossoms",
+          "title": "A Garden of White Blossoms",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical artwork from Charles Robinson’s 1913 special edition reprinted 1920 and Walter Crane and Jacomb Hood’s credited 1910 seventh impression",
+            "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+            "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-locked-garden",
+              "illustrations": [
+                {
+                  "id": "crane-hood-orchard",
+                  "blockId": "orchard",
+                  "path": "illustrations/historic/crane-hood-orchard.webp",
+                  "alt": "Children sit among the branches in an old garden illustration.",
+                  "placement": "full-width",
+                  "width": 1003,
+                  "height": 371,
+                  "caption": "Illustration credited to Crane and Jacomb Hood, 1910 seventh impression."
+                },
+                {
+                  "id": "robinson-giant",
+                  "blockId": "the-giant-returns",
+                  "path": "illustrations/historic/robinson-giant.webp",
+                  "alt": "A stern-looking black-and-white portrait of the Giant in profile.",
+                  "placement": "full-width",
+                  "width": 107,
+                  "height": 159,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-winter-that-stayed",
+              "illustrations": [
+                {
+                  "id": "robinson-wind",
+                  "blockId": "the-empty-garden",
+                  "path": "illustrations/historic/robinson-wind.webp",
+                  "alt": "A fine line drawing personifies the North Wind blowing.",
+                  "placement": "full-width",
+                  "width": 71,
+                  "height": 253,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-tiniest-child",
+              "illustrations": [
+                {
+                  "id": "robinson-children-in-tree",
+                  "blockId": "spring-and-the-boy",
+                  "path": "illustrations/historic/robinson-children-in-tree.webp",
+                  "alt": "Children climb between blossoms as spring returns to the orchard.",
+                  "placement": "full-width",
+                  "width": 400,
+                  "height": 510,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                },
+                {
+                  "id": "crane-hood-giant",
+                  "blockId": "spring-and-the-boy",
+                  "path": "illustrations/historic/crane-hood-giant.webp",
+                  "alt": "The Giant gently lifts a small boy into a flowering tree.",
+                  "placement": "full-width",
+                  "width": 1028,
+                  "height": 1216,
+                  "caption": "Illustration credited to Crane and Jacomb Hood, 1910 seventh impression."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-garden-of-white-blossoms",
+              "illustrations": [
+                {
+                  "id": "robinson-white-blossoms",
+                  "blockId": "winter-return",
+                  "path": "illustrations/historic/robinson-white-blossoms.webp",
+                  "alt": "The little child stands in a misty garden under white blossom.",
+                  "placement": "full-width",
+                  "width": 399,
+                  "height": 525,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, exact source identities and Drive staging metadata verified, and all exact WIF-materialised WebP blob hashes and byte sizes matched independent local transforms. Modern illustrations are new original work, separate from historical credited artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-locked-garden",
+              "illustrations": [
+                {
+                  "id": "generated-01-orchard",
+                  "blockId": "orchard",
+                  "path": "illustrations/generated/the-selfish-giant-01-orchard.webp",
+                  "alt": "Children play underneath pink peach blossom in the Giant’s garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-return",
+                  "blockId": "the-giant-returns",
+                  "path": "illustrations/generated/the-selfish-giant-02-return.webp",
+                  "alt": "The grumpy Giant returns to his gate and sees the children still playing among the peach trees.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-winter-that-stayed",
+              "illustrations": [
+                {
+                  "id": "generated-03-winter",
+                  "blockId": "the-empty-garden",
+                  "path": "illustrations/generated/the-selfish-giant-03-winter.webp",
+                  "alt": "The lonely Giant looks through a castle window over the snow-covered orchard.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-tiniest-child",
+              "illustrations": [
+                {
+                  "id": "generated-04-spring",
+                  "blockId": "spring-and-the-boy",
+                  "path": "illustrations/generated/the-selfish-giant-04-spring.webp",
+                  "alt": "The Giant gently lifts a little boy into a blossoming peach tree as spring returns.",
+                  "placement": "full-width",
+                  "width": 1086,
+                  "height": 1448,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "everybodys-garden",
+              "illustrations": [
+                {
+                  "id": "generated-05-shared",
+                  "blockId": "the-gates-open",
+                  "path": "illustrations/generated/the-selfish-giant-05-shared.webp",
+                  "alt": "The children play happily while the kind Giant watches in his open garden.",
+                  "placement": "full-width",
+                  "width": 1086,
+                  "height": 1448,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-garden-of-white-blossoms",
+              "illustrations": [
+                {
+                  "id": "generated-06-white-blossoms",
+                  "blockId": "winter-return",
+                  "path": "illustrations/generated/the-selfish-giant-06-white-blossoms.webp",
+                  "alt": "The old Giant kneels beside the little boy under a magical white-blossomed tree.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Oscar Wilde",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Oscar Wilde, The Happy Prince and Other Tales, Robinson special edition 1913, reprinted 1920 (New York: Brentano’s), exact PG30120 transcription",
+          "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+          "notes": "Complete named reprint tale; line-wrap, page numerals and ornamental captions removed. Exact text retained, including dated language and religious ending. Compared against 1910 seventh-impression PG902. The first printing was 1888; no assertion this is first-print typesetting."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Historical artwork from Charles Robinson’s 1913 special edition reprinted 1920 and Walter Crane and Jacomb Hood’s credited 1910 seventh impression",
+          "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+          "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1888,
+        "curatorNotes": "Complete named reprint tale; line-wrap, page numerals and ornamental captions removed. Exact text retained, including dated language and religious ending. Compared against 1910 seventh-impression PG902. The first printing was 1888; no assertion this is first-print typesetting."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Selfish Giant",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical artwork from Charles Robinson’s 1913 special edition reprinted 1920 and Walter Crane and Jacomb Hood’s credited 1910 seventh impression",
+            "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+            "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-hood-orchard",
+                  "blockId": "original-p002",
+                  "path": "illustrations/historic/crane-hood-orchard.webp",
+                  "alt": "Children sit among the branches in an old garden illustration.",
+                  "placement": "full-width",
+                  "width": 1003,
+                  "height": 371,
+                  "caption": "Illustration credited to Crane and Jacomb Hood, 1910 seventh impression."
+                },
+                {
+                  "id": "robinson-giant",
+                  "blockId": "original-p004",
+                  "path": "illustrations/historic/robinson-giant.webp",
+                  "alt": "A stern-looking black-and-white portrait of the Giant in profile.",
+                  "placement": "full-width",
+                  "width": 107,
+                  "height": 159,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "robinson-wind",
+                  "blockId": "original-p009",
+                  "path": "illustrations/historic/robinson-wind.webp",
+                  "alt": "A fine line drawing personifies the North Wind blowing.",
+                  "placement": "full-width",
+                  "width": 71,
+                  "height": 253,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "robinson-children-in-tree",
+                  "blockId": "original-p014",
+                  "path": "illustrations/historic/robinson-children-in-tree.webp",
+                  "alt": "Children climb between blossoms as spring returns to the orchard.",
+                  "placement": "full-width",
+                  "width": 400,
+                  "height": 510,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "crane-hood-giant",
+                  "blockId": "original-p017",
+                  "path": "illustrations/historic/crane-hood-giant.webp",
+                  "alt": "The Giant gently lifts a small boy into a flowering tree.",
+                  "placement": "full-width",
+                  "width": 1028,
+                  "height": 1216,
+                  "caption": "Illustration credited to Crane and Jacomb Hood, 1910 seventh impression."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "robinson-white-blossoms",
+                  "blockId": "original-p025",
+                  "path": "illustrations/historic/robinson-white-blossoms.webp",
+                  "alt": "The little child stands in a misty garden under white blossom.",
+                  "placement": "full-width",
+                  "width": 399,
+                  "height": 525,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, exact source identities and Drive staging metadata verified, and all exact WIF-materialised WebP blob hashes and byte sizes matched independent local transforms. Modern illustrations are new original work, separate from historical credited artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-orchard",
+                  "blockId": "original-p002",
+                  "path": "illustrations/generated/the-selfish-giant-01-orchard.webp",
+                  "alt": "Children play underneath pink peach blossom in the Giant’s garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-return",
+                  "blockId": "original-p003",
+                  "path": "illustrations/generated/the-selfish-giant-02-return.webp",
+                  "alt": "The grumpy Giant returns to his gate and sees the children still playing among the peach trees.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-03-winter",
+                  "blockId": "original-p010",
+                  "path": "illustrations/generated/the-selfish-giant-03-winter.webp",
+                  "alt": "The lonely Giant looks through a castle window over the snow-covered orchard.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-04-spring",
+                  "blockId": "original-p017",
+                  "path": "illustrations/generated/the-selfish-giant-04-spring.webp",
+                  "alt": "The Giant gently lifts a little boy into a blossoming peach tree as spring returns.",
+                  "placement": "full-width",
+                  "width": 1086,
+                  "height": 1448,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-05-shared",
+                  "blockId": "original-p023",
+                  "path": "illustrations/generated/the-selfish-giant-05-shared.webp",
+                  "alt": "The children play happily while the kind Giant watches in his open garden.",
+                  "placement": "full-width",
+                  "width": 1086,
+                  "height": 1448,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-06-white-blossoms",
+                  "blockId": "original-p025",
+                  "path": "illustrations/generated/the-selfish-giant-06-white-blossoms.webp",
+                  "alt": "The old Giant kneels beside the little boy under a magical white-blossomed tree.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

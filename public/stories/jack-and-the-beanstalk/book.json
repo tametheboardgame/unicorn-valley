@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 2,
+  "id": "jack-and-the-beanstalk",
+  "title": "Jack and the Beanstalk",
+  "description": "Jack buys magic beans, climbs into a strange sky country and discovers a giant’s stolen treasure.",
+  "catalogueBlurb": "Five colours of magic beans lead Jack to a castle high above the clouds.",
+  "cover": {
+    "path": "illustrations/generated/jack-and-the-beanstalk-02-beanstalk.webp",
+    "alt": "Jack climbs a thick beanstalk high above the cottage and garden."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/pyle-half-title.webp",
+        "alt": "Jack on the great bean-stalk, illustrated by Katharine Pyle."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Original source artwork by Katharine Pyle (d.1938). Exact source plates/images matched to original 1918 scan. UK and US public domain. See historic art ledger for sources and checksums."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/jack-and-the-beanstalk-02-beanstalk.webp",
+        "alt": "Jack climbs a thick beanstalk high above the cottage and garden."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Actual artwork independently reviewed, exact source identities and WIF materialisation verified. New original artwork; historic images separately credited."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "adventure", "magic", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Katharine Pyle’s 1918 Mother’s Nursery Tales",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Retains Pyle’s Blackey cow, five bean colours, sky country and fairy testimony of the stolen family treasure, the copper pot, two moneybags, red hen with three gold eggs, and golden harp. Modern softens hitting, starvation and threats; substitutes a cupboard for the dangerous oven and lets the giant retreat safely to the sky rather than die. Jack apologises for his unnecessary third trip. Classic maintains the original harsher content. Jack also apologises to the harp for taking it without asking; the harp freely chooses to stay and make music."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Actual artwork independently reviewed, exact source identities and WIF materialisation verified. New original artwork; historic images separately credited."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Retains Pyle’s Blackey cow, five bean colours, sky country and fairy testimony of the stolen family treasure, the copper pot, two moneybags, red hen with three gold eggs, and golden harp. Modern softens hitting, starvation and threats; substitutes a cupboard for the dangerous oven and lets the giant retreat safely to the sky rather than die. Jack apologises for his unnecessary third trip. Classic maintains the original harsher content. Jack also apologises to the harp for taking it without asking; the harp freely chooses to stay and make music."
+      },
+      "chapters": [
+        {
+          "id": "the-magic-beans",
+          "title": "The Magic Beans",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "up-to-the-sky",
+          "title": "Up to the Sky",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-giants-castle",
+          "title": "The Giant’s Castle",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-little-red-hen",
+          "title": "The Little Red Hen",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-singing-harp",
+          "title": "The Singing Harp",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "down-the-beanstalk",
+          "title": "Down the Beanstalk",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "enough-to-share",
+          "title": "Enough to Share",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Actual artwork independently reviewed, exact source identities and WIF materialisation verified. New original artwork; historic images separately credited."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-magic-beans",
+              "illustrations": [
+                {
+                  "id": "generated-01-beans",
+                  "blockId": "the-trade",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-01-beans.webp",
+                  "alt": "Jack trades Blackey to an old man offering colourful magic beans.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "up-to-the-sky",
+              "illustrations": [
+                {
+                  "id": "generated-02-beanstalk",
+                  "blockId": "the-vine",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-02-beanstalk.webp",
+                  "alt": "Jack climbs a thick beanstalk high above the cottage and garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-giants-castle",
+              "illustrations": [
+                {
+                  "id": "generated-03-castle",
+                  "blockId": "the-copper-pot",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-03-castle.webp",
+                  "alt": "Jack peeps from a copper pot while the giant counts bags of coins.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-little-red-hen",
+              "illustrations": [
+                {
+                  "id": "generated-04-hen",
+                  "blockId": "the-golden-egg",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-04-hen.webp",
+                  "alt": "Jack sees a small red hen resting on a nest beside golden eggs.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-singing-harp",
+              "illustrations": [
+                {
+                  "id": "generated-05-harp",
+                  "blockId": "the-harp",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-05-harp.webp",
+                  "alt": "A golden harp glows on the giant’s dining table while the giant and his wife sleep.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "down-the-beanstalk",
+              "illustrations": [
+                {
+                  "id": "generated-06-escape",
+                  "blockId": "the-escape",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-06-escape.webp",
+                  "alt": "Jack reaches the cottage garden carrying a golden harp as the giant clings to the vine high overhead.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "enough-to-share",
+              "illustrations": [
+                {
+                  "id": "generated-07-home",
+                  "blockId": "the-home",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-07-home.webp",
+                  "alt": "Jack and his mother share a simple garden supper with their little red hen nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Modern Everhorn Story House artwork and separately attributed 1918 Katharine Pyle illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Historic + Modern is an explicitly mixed set: matching source art selected for relevant pages, remaining pages preserve Modern art; one illustration per picture-book page. Historical works credited individually."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-magic-beans",
+              "illustrations": [
+                {
+                  "id": "generated-01-beans",
+                  "blockId": "the-trade",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-01-beans.webp",
+                  "alt": "Jack trades Blackey to an old man offering colourful magic beans.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "up-to-the-sky",
+              "illustrations": [
+                {
+                  "id": "pyle-half-title",
+                  "path": "illustrations/historic/pyle-half-title.webp",
+                  "alt": "Jack on the great bean-stalk, illustrated by Katharine Pyle.",
+                  "placement": "full-width",
+                  "width": 373,
+                  "height": 600,
+                  "caption": "Illustration by Katharine Pyle, 1918.",
+                  "blockId": "the-vine"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-giants-castle",
+              "illustrations": [
+                {
+                  "id": "generated-03-castle",
+                  "blockId": "the-copper-pot",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-03-castle.webp",
+                  "alt": "Jack peeps from a copper pot while the giant counts bags of coins.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-little-red-hen",
+              "illustrations": [
+                {
+                  "id": "generated-04-hen",
+                  "blockId": "the-golden-egg",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-04-hen.webp",
+                  "alt": "Jack sees a small red hen resting on a nest beside golden eggs.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-singing-harp",
+              "illustrations": [
+                {
+                  "id": "generated-05-harp",
+                  "blockId": "the-harp",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-05-harp.webp",
+                  "alt": "A golden harp glows on the giant’s dining table while the giant and his wife sleep.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "down-the-beanstalk",
+              "illustrations": [
+                {
+                  "id": "generated-06-escape",
+                  "blockId": "the-escape",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-06-escape.webp",
+                  "alt": "Jack reaches the cottage garden carrying a golden harp as the giant clings to the vine high overhead.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "enough-to-share",
+              "illustrations": [
+                {
+                  "id": "generated-07-home",
+                  "blockId": "the-home",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-07-home.webp",
+                  "alt": "Jack and his mother share a simple garden supper with their little red hen nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Katharine Pyle",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales (1918), JACK AND THE BEAN-STALK, complete named Gutenberg transcription",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Named historical transcription; all narrative paragraphs and verse lines preserved, without Gutenberg front/back matter or illustration captions. UK and US public domain; not a claim of exact first-print typography."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Original source artwork by Katharine Pyle (d.1938). Exact source plates/images matched to original 1918 scan. UK and US public domain. See historic art ledger for sources and checksums."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed Gutenberg text arrangement"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Original historical language and events are retained. Modern retelling is the child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Jack and the Beanstalk",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Continued (9)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Continued (10)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Continued (11)",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "Continued (12)",
+          "path": "editions/full-classic/pages/page-12.md"
+        },
+        {
+          "id": "page-13",
+          "title": "Continued (13)",
+          "path": "editions/full-classic/pages/page-13.md"
+        },
+        {
+          "id": "page-14",
+          "title": "Continued (14)",
+          "path": "editions/full-classic/pages/page-14.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Original source artwork by Katharine Pyle (d.1938). Exact source plates/images matched to original 1918 scan. UK and US public domain. See historic art ledger for sources and checksums."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "pyle-half-title",
+                  "path": "illustrations/historic/pyle-half-title.webp",
+                  "alt": "Jack on the great bean-stalk, illustrated by Katharine Pyle.",
+                  "placement": "full-width",
+                  "width": 373,
+                  "height": 600,
+                  "caption": "Illustration by Katharine Pyle, 1918.",
+                  "blockId": "p024"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Actual artwork independently reviewed, exact source identities and WIF materialisation verified. New original artwork; historic images separately credited."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-01-beans",
+                  "blockId": "p011",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-01-beans.webp",
+                  "alt": "Jack trades Blackey to an old man offering colourful magic beans.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-02-beanstalk",
+                  "blockId": "p024",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-02-beanstalk.webp",
+                  "alt": "Jack climbs a thick beanstalk high above the cottage and garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-03-castle",
+                  "blockId": "p044",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-03-castle.webp",
+                  "alt": "Jack peeps from a copper pot while the giant counts bags of coins.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "generated-04-hen",
+                  "blockId": "p076",
+                  "path": "illustrations/generated/jack-and-the-beanstalk-04-hen.webp",
+                  "alt": "Jack sees a small red hen resting on a nest beside golden eggs.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

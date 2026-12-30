@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1Lo1L32o5GSKjdumxBHCl_0pjgr-un7Mu"
+  },
+  "expectedSourceName": "sh2-b02-cinderella-06-fitting-v01.png",
+  "destination": "public/stories/cinderella/illustrations/generated/cinderella-06-fitting.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

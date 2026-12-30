@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1zopQzmC1Ih11Fk8P37zQY5JnrcKGm5aS"
+  },
+  "expectedSourceName": "sh2-b02-railway-22-jim-home-v01.png",
+  "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-22-jim-home.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

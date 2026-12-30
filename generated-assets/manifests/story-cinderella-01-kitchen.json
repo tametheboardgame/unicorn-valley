@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1zGjS1y2VbafcMT2zxVrI7DAIUabHnLUr"
+  },
+  "expectedSourceName": "sh2-b02-cinderella-01-kitchen-v01.png",
+  "destination": "public/stories/cinderella/illustrations/generated/cinderella-01-kitchen.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

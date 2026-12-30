@@ -1,0 +1,67 @@
+{
+  "titleId": "the-selfish-giant",
+  "status": "local_transform_verified_WIF_pending",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88,
+    "method": 6,
+    "format": "WEBP"
+  },
+  "assets": [
+    {
+      "scene": "01-orchard",
+      "path": "public/stories/the-selfish-giant/illustrations/generated/the-selfish-giant-01-orchard.webp",
+      "sha256": "876a2ae6d18760371b69a5f4d56d1eadba8bdeead0f24c4ef7c5bfc0b5ec6468",
+      "gitBlobSha": "0c90934a4722ad829fccba11665bd32c8b97bab6",
+      "byteSize": 698558,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.488
+    },
+    {
+      "scene": "02-return",
+      "path": "public/stories/the-selfish-giant/illustrations/generated/the-selfish-giant-02-return.webp",
+      "sha256": "5b59481292be1a04455f81c5cea74347104264aa4fa9ab8cfa414a116a366110",
+      "gitBlobSha": "a4e2c20db26ae44652ed2613a18ac28907a54807",
+      "byteSize": 636758,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.503
+    },
+    {
+      "scene": "03-winter",
+      "path": "public/stories/the-selfish-giant/illustrations/generated/the-selfish-giant-03-winter.webp",
+      "sha256": "21d7fcf7cf5d60f617dc083b51a22b785f6b1c190b2ed99217e5cecbc2d0345d",
+      "gitBlobSha": "2d54ea94fcf10e391ef4f94d06edbd56d0b5109f",
+      "byteSize": 444078,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.447
+    },
+    {
+      "scene": "04-spring",
+      "path": "public/stories/the-selfish-giant/illustrations/generated/the-selfish-giant-04-spring.webp",
+      "sha256": "2b6a088f9ae5e95d1c7950b057caa3f3da2fab09e2a507816b6fe6963a3aae30",
+      "gitBlobSha": "f655dde680da83a135f26fe579d8da7837e18ed6",
+      "byteSize": 584118,
+      "dimensions": [1086, 1448],
+      "meanColourError": 0.535
+    },
+    {
+      "scene": "05-shared",
+      "path": "public/stories/the-selfish-giant/illustrations/generated/the-selfish-giant-05-shared.webp",
+      "sha256": "29466b6f76755ce48a91a1679fd7e3dfbd9959082e658aa39bf19d996c66d1c7",
+      "gitBlobSha": "ffcf6efe2971a664f8e62f13153e30e22d501510",
+      "byteSize": 635162,
+      "dimensions": [1086, 1448],
+      "meanColourError": 0.586
+    },
+    {
+      "scene": "06-white-blossoms",
+      "path": "public/stories/the-selfish-giant/illustrations/generated/the-selfish-giant-06-white-blossoms.webp",
+      "sha256": "299e8d6c37cec11f8f57c9318ab5d74b75bbc08ee7a7e3733cae188a680422cd",
+      "gitBlobSha": "275e7d7296af866f597db4b509e93f99fa85566c",
+      "byteSize": 560788,
+      "dimensions": [1536, 1024],
+      "meanColourError": 0.551
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "titleId": "the-selfish-giant",
+  "status": "superseded_by_ART-LEDGER.json",
+  "coverScene": "01-orchard",
+  "assets": [
+    {
+      "scene": "01-orchard",
+      "sourceName": "sh2-b02-selfish-giant-01-orchard-v01.png",
+      "localSourcePath": "art/sh2-b02-selfish-giant-01-orchard-v01.png",
+      "sha256": "b1add4c4b79a756b0ca199ddc467f934ab8298df6b2e7a84b480588d4de8d767",
+      "sourceSizeBytes": 4084515,
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Independent actual review: orchard, ivy gate and castle, children playing and smallest barefoot brown-curled child with cream tunic and rust trousers. No Giant before his return; warm storybook texture; centre cover crop works. Fruit and blossom comprise the opening orchard imagery.",
+      "driveFileId": "1y_XPj2WTKQeXLFf5WSjDpwCLha5NRBwa",
+      "stagingVerified": true,
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "gitSourceBlob": "6ad2535bfd5850c613990ec5c03b5f0501359580"
+    }
+  ],
+  "remainingScenes": ["02-return", "03-winter", "04-spring", "05-shared", "06-white-blossoms"],
+  "quotaResetAt": "2026-12-29T15:29:29Z",
+  "checkpoint": "29 December: actual imagegen 429 usage_limit_reached; staged exact selected assets only after independent visual review and Drive name/parent/size/SHA256 readback. Do not regenerate staged scenes. No WIF manifests until all missing images independently verified. No paid or alternate provider. Resume completed 29 December after quota reset. See complete scene ledger; do not regenerate or reupload."
+}

@@ -4,9 +4,9 @@
   "status": "in_progress",
   "workPackage": "R6.5-WP19SH2",
   "workPackagePath": "docs/work-packages/R6.5-WP19SH2-STORY-HOUSE-LIBRARY-EXPANSION.md",
-  "branch": "agent/story-house-b01-preview",
-  "prNumber": 456,
-  "baseMainSha": "3a9b0b4856967425700a1863b2f47a87b1d3cc7e",
-  "updatedOn": "2026-12-29",
-  "note": "David explicitly approved #456 revised ten-title preview at 12:46 GMT 29 Dec. Exact content head 0f87dcd passed full CI, WIF and both immutable previews; protected final ready-for-review release qualification and production smoke remain. No production publication claimed."
+  "branch": "agent/story-house-b02-preview",
+  "prNumber": 460,
+  "baseMainSha": "2b185156d9d48b571fe87b4e8c8bde2221c1b107",
+  "updatedOn": "2026-12-30",
+  "note": "David accepted SH2-B02 preview and authorised release after continuity review. All 188 actual WebPs reviewed, ten Full Classic placements corrected, unchanged image bytes and manuscript IDs. Current main ENG-WP5 incorporated without World overlap. Final exact-head CI and immutable smoke required before merge; no B03 authorised."
 }

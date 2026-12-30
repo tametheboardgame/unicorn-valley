@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1gjvzz-qKZvf1HAyOPy39W-6qD-cdZbLa"
+  },
+  "expectedSourceName": "sh2-b02-railway-04-coal-apology-v01.png",
+  "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-04-coal-apology.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

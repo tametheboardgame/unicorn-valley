@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "146T8LdlE-ZDwrOJ2IRU73T-eQ3uo3mcv"
+  },
+  "expectedSourceName": "sh2-b02-happy-prince-07-paradise-v01.png",
+  "destination": "public/stories/the-happy-prince/illustrations/generated/the-happy-prince-07-paradise.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

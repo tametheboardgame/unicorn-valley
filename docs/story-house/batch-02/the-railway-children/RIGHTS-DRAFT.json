@@ -1,0 +1,46 @@
+{
+  "titleId": "the-railway-children",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "E. Nesbit",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New modern Story House retelling of E. Nesbit’s original historical novel",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1874",
+      "notes": "Original retelling, family mystery and all main chapter arcs retained in 13 chapters. Railway, barge and tunnel emergencies explicitly adapted so adults/professional staff act, children raise alarm from safety. No later adaptation text or designs."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "New original artwork for Everhorn Story House",
+      "notes": "Imagegen-generated independent images; review and WIF pending. No film, TV or modern publisher designs."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House modern edition"
+    },
+    "originalPublicationYear": 1905,
+    "curatorNotes": "Modern child-first wording. Read-aloud / independent readers; historic rail behaviour differs from modern safety conventions."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "E. Nesbit, The Railway Children, 1905 Macmillan New York edition transcribed and validated on Wikisource",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Railway_Children",
+      "notes": "Complete validated transcription, all 14 historical chapters, 2,134 blocks, 59,450 whitespace-separated words; 143 paged-prose pages. Actual title and copyright leaves of the 334-leaf source scan read 1905, despite Commons metadata 1906. Complete source narrative preserved, including period diction. PG1874 compared but not selected because it omits some historical passages."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "C. E. Brock original 1906 Wells Gardner, Darton UK edition illustrations",
+      "sourceUrl": "https://webapp1.dlib.indiana.edu/vwwp/view?docId=VAB7139",
+      "notes": "Distinct illustrated UK edition; all 19 interior plates and frontispiece sourced from accessible mirror of attributed Indiana transcription; actual illustrated title page independently sourced and read. Caption-matched to validated American text, explicitly credited as artwork from a different historical edition."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn complete-text reading arrangement of 1905 Macmillan; restored 1906 UK illustrations independently mapped"
+    },
+    "originalPublicationYear": 1905,
+    "curatorNotes": "Historical text unchanged, including potentially unsafe rail/fire actions, era-specific prejudice and attitudes. Read alongside a trusted adult if helpful. Modern retelling clearly differs for railway safety."
+  }
+}

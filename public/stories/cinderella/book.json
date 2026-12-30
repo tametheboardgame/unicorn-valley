@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 2,
+  "id": "cinderella",
+  "title": "Cinderella",
+  "description": "Ella dreams of going to a royal ball. A little magic gives her a chance to dance, but the clock is ticking.",
+  "catalogueBlurb": "Ella has three chances to dance at the palace before midnight.",
+  "cover": {
+    "path": "illustrations/generated/cinderella-03-ball.webp",
+    "alt": "Ella and the prince dance in the golden candlelit ballroom."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/pyle-ball.webp",
+        "alt": "Cinderella meets the prince at the ball."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Original source artwork by Katharine Pyle (d.1938). Exact source plates/images matched to original 1918 scan. UK and US public domain. See historic art ledger for sources and checksums."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/cinderella-03-ball.webp",
+        "alt": "Ella and the prince dance in the golden candlelit ballroom."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Actual artwork independently reviewed, exact source identities and WIF materialisation verified. New original artwork; historic images separately credited."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Katharine Pyle’s 1918 Mother’s Nursery Tales",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Retains Pyle’s three balls, the white satin gown, six grey horses from mice, rat driver, two lizard footmen, the shoe lost at the third ball, and the matching slipper. Recasts the prince’s choice as friendship and a later marriage; Ella’s value is independent of beauty or obedience. No branded animated-film details."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Actual artwork independently reviewed, exact source identities and WIF materialisation verified. New original artwork; historic images separately credited."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Retains Pyle’s three balls, the white satin gown, six grey horses from mice, rat driver, two lizard footmen, the shoe lost at the third ball, and the matching slipper. Recasts the prince’s choice as friendship and a later marriage; Ella’s value is independent of beauty or obedience. No branded animated-film details."
+      },
+      "chapters": [
+        {
+          "id": "the-invitation",
+          "title": "The Invitation",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-little-magic",
+          "title": "A Little Magic",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-first-ball",
+          "title": "The First Ball",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-second-ball",
+          "title": "The Second Ball",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-glass-slipper",
+          "title": "The Glass Slipper",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "a-visitor",
+          "title": "A Visitor",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "a-new-beginning",
+          "title": "A New Beginning",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Actual artwork independently reviewed, exact source identities and WIF materialisation verified. New original artwork; historic images separately credited."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-invitation",
+              "illustrations": [
+                {
+                  "id": "generated-01-kitchen",
+                  "blockId": "the-kitchen",
+                  "path": "illustrations/generated/cinderella-01-kitchen.webp",
+                  "alt": "Ella listens as her stepsisters show off their fine dresses in the kitchen.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-little-magic",
+              "illustrations": [
+                {
+                  "id": "generated-02-magic",
+                  "blockId": "the-coach",
+                  "path": "illustrations/generated/cinderella-02-magic.webp",
+                  "alt": "The fairy godmother waves her wand beside Ella and a newly transformed golden coach.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-first-ball",
+              "illustrations": [
+                {
+                  "id": "generated-03-ball",
+                  "blockId": "the-dance",
+                  "path": "illustrations/generated/cinderella-03-ball.webp",
+                  "alt": "Ella and the prince dance in the golden candlelit ballroom.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-second-ball",
+              "illustrations": [
+                {
+                  "id": "generated-04-midnight-road",
+                  "blockId": "pumpkin-road",
+                  "path": "illustrations/generated/cinderella-04-midnight-road.webp",
+                  "alt": "On a moonlit lane, a pumpkin and tiny animals appear as the coach spell ends.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-glass-slipper",
+              "illustrations": [
+                {
+                  "id": "generated-05-slipper",
+                  "blockId": "the-palace-stairs",
+                  "path": "illustrations/generated/cinderella-05-slipper.webp",
+                  "alt": "Ella flees down the palace staircase with one glass slipper left on a step.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-visitor",
+              "illustrations": [
+                {
+                  "id": "generated-06-fitting",
+                  "blockId": "trying-the-shoe",
+                  "path": "illustrations/generated/cinderella-06-fitting.webp",
+                  "alt": "Ella sits trying on a glass slipper while the blue-uniformed royal messenger watches; her stepmother and two stepsisters stand behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-new-beginning",
+              "illustrations": [
+                {
+                  "id": "generated-07-happy-ending",
+                  "blockId": "the-garden",
+                  "path": "illustrations/generated/cinderella-07-happy-ending.webp",
+                  "alt": "Ella and the prince stand side by side in a sunny palace garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Modern Everhorn Story House artwork and separately attributed 1918 Katharine Pyle illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Historic + Modern is an explicitly mixed set: matching source art selected for relevant pages, remaining pages preserve Modern art; one illustration per picture-book page. Historical works credited individually."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-invitation",
+              "illustrations": [
+                {
+                  "id": "generated-01-kitchen",
+                  "blockId": "the-kitchen",
+                  "path": "illustrations/generated/cinderella-01-kitchen.webp",
+                  "alt": "Ella listens as her stepsisters show off their fine dresses in the kitchen.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-little-magic",
+              "illustrations": [
+                {
+                  "id": "pyle-headband",
+                  "path": "illustrations/historic/pyle-headband.webp",
+                  "alt": "The little fairy godmother in her pointed hat.",
+                  "placement": "full-width",
+                  "width": 333,
+                  "height": 269,
+                  "caption": "Illustration by Katharine Pyle, 1918.",
+                  "blockId": "the-coach"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-first-ball",
+              "illustrations": [
+                {
+                  "id": "pyle-ball",
+                  "path": "illustrations/historic/pyle-ball.webp",
+                  "alt": "Cinderella meets the prince at the ball.",
+                  "placement": "full-width",
+                  "width": 362,
+                  "height": 600,
+                  "caption": "Illustration by Katharine Pyle, 1918.",
+                  "blockId": "the-dance"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-second-ball",
+              "illustrations": [
+                {
+                  "id": "pyle-tailpiece",
+                  "path": "illustrations/historic/pyle-tailpiece.webp",
+                  "alt": "A lizard beside the pumpkin from the fairy magic.",
+                  "placement": "full-width",
+                  "width": 248,
+                  "height": 205,
+                  "caption": "Illustration by Katharine Pyle, 1918.",
+                  "blockId": "pumpkin-road"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-glass-slipper",
+              "illustrations": [
+                {
+                  "id": "generated-05-slipper",
+                  "blockId": "the-palace-stairs",
+                  "path": "illustrations/generated/cinderella-05-slipper.webp",
+                  "alt": "Ella flees down the palace staircase with one glass slipper left on a step.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-visitor",
+              "illustrations": [
+                {
+                  "id": "generated-06-fitting",
+                  "blockId": "trying-the-shoe",
+                  "path": "illustrations/generated/cinderella-06-fitting.webp",
+                  "alt": "Ella sits trying on a glass slipper while the blue-uniformed royal messenger watches; her stepmother and two stepsisters stand behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-new-beginning",
+              "illustrations": [
+                {
+                  "id": "generated-07-happy-ending",
+                  "blockId": "the-garden",
+                  "path": "illustrations/generated/cinderella-07-happy-ending.webp",
+                  "alt": "Ella and the prince stand side by side in a sunny palace garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Katharine Pyle",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales (1918), CINDERELLA, complete named Gutenberg transcription",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Named historical transcription; all narrative paragraphs and verse lines preserved, without Gutenberg front/back matter or illustration captions. UK and US public domain; not a claim of exact first-print typography."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Original source artwork by Katharine Pyle (d.1938). Exact source plates/images matched to original 1918 scan. UK and US public domain. See historic art ledger for sources and checksums."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed Gutenberg text arrangement"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Original historical language and events are retained. Modern retelling is the child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Cinderella",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Continued (9)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Continued (10)",
+          "path": "editions/full-classic/pages/page-10.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Original source artwork by Katharine Pyle (d.1938). Exact source plates/images matched to original 1918 scan. UK and US public domain. See historic art ledger for sources and checksums."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "pyle-headband",
+                  "path": "illustrations/historic/pyle-headband.webp",
+                  "alt": "The little fairy godmother in her pointed hat.",
+                  "placement": "full-width",
+                  "width": 333,
+                  "height": 269,
+                  "caption": "Illustration by Katharine Pyle, 1918.",
+                  "blockId": "p012"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "pyle-ball",
+                  "path": "illustrations/historic/pyle-ball.webp",
+                  "alt": "Cinderella meets the prince at the ball.",
+                  "placement": "full-width",
+                  "width": 362,
+                  "height": 600,
+                  "caption": "Illustration by Katharine Pyle, 1918.",
+                  "blockId": "p027"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "pyle-tailpiece",
+                  "path": "illustrations/historic/pyle-tailpiece.webp",
+                  "alt": "A lizard beside the pumpkin from the fairy magic.",
+                  "placement": "full-width",
+                  "width": 248,
+                  "height": 205,
+                  "caption": "Illustration by Katharine Pyle, 1918.",
+                  "blockId": "p046"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Actual artwork independently reviewed, exact source identities and WIF materialisation verified. New original artwork; historic images separately credited."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-kitchen",
+                  "blockId": "p005",
+                  "path": "illustrations/generated/cinderella-01-kitchen.webp",
+                  "alt": "Ella listens as her stepsisters show off their fine dresses in the kitchen.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-02-magic",
+                  "blockId": "p023",
+                  "path": "illustrations/generated/cinderella-02-magic.webp",
+                  "alt": "The fairy godmother waves her wand beside Ella and a newly transformed golden coach.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-03-ball",
+                  "blockId": "p027",
+                  "path": "illustrations/generated/cinderella-03-ball.webp",
+                  "alt": "Ella and the prince dance in the golden candlelit ballroom.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-04-midnight-road",
+                  "blockId": "p046",
+                  "path": "illustrations/generated/cinderella-04-midnight-road.webp",
+                  "alt": "On a moonlit lane, a pumpkin and tiny animals appear as the coach spell ends.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-05-slipper",
+                  "blockId": "p056",
+                  "path": "illustrations/generated/cinderella-05-slipper.webp",
+                  "alt": "Ella flees down the palace staircase with one glass slipper left on a step.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "generated-06-fitting",
+                  "blockId": "p066",
+                  "path": "illustrations/generated/cinderella-06-fitting.webp",
+                  "alt": "Ella sits trying on a glass slipper while the blue-uniformed royal messenger watches; her stepmother and two stepsisters stand behind.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-happy-ending",
+                  "blockId": "p069",
+                  "path": "illustrations/generated/cinderella-07-happy-ending.webp",
+                  "alt": "Ella and the prince stand side by side in a sunny palace garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

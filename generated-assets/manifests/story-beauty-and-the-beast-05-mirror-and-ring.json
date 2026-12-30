@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1lgw5zQxppx5hgiPaI-hAgqH2xaZfFis7"
+  },
+  "expectedSourceName": "sh2-b02-beauty-and-the-beast-05-mirror-and-ring-v01.png",
+  "destination": "public/stories/beauty-and-the-beast/illustrations/generated/beauty-and-the-beast-05-mirror-and-ring.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,864 @@
+{
+  "titleId": "the-railway-children",
+  "state": "wif_verified",
+  "coverScene": "26-family-reunion",
+  "sourceStaging": "Exact approved staged Drive metadata/readback preserved; independent visual review completed for entries marked pass. Other scenes still being generated, no WIF manifests yet.",
+  "quota": null,
+  "assets": [
+    {
+      "scene": "01-model-engine",
+      "sourceName": "sh2-b02-railway-01-model-engine-v01.png",
+      "gitBlobSha": "5f44be7be5cb8f1eed3b7f68b298e5f0cd52d500",
+      "bytes": 3506656,
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual full landscape inspected: Bobbie blue ribbon/blue dress, Peter green tweed, youngest Phyllis blonde braids and burgundy ribbons, affectionate parents, dismantled model engine on table; coherent period interior and anatomy. Root independently viewed actual PNG; father, Bobbie blue ribbon, Peter green tweed, youngest Phyllis blond braids and burgundy ribbons, mother behind, model steam engine and loose wheels/parts match opening scene.",
+      "stagingVerified": true,
+      "sha256": "a6d0a60ec53a7a3105512602a3be04eb78504a3e206aa710a2f17681a71efdbe",
+      "driveFileId": "1ycVlPWOkX6e0tIDAFqrNs9NF38NKsQ4N",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "21b08948122220a8c45c61fe83232974",
+      "sourceDimensions": [1536, 1024],
+      "localSourcePath": "art/sh2-b02-railway-01-model-engine-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-01-model-engine.webp",
+      "wifExpected": {
+        "bytes": 526240,
+        "sha256": "e5c1a15c00c193fb1de3276c15824b321f1f51afc60946d5fd512a6042175f05",
+        "gitBlobSha": "6f3cc2c00c987f47ae3d84f076bba36bb8cd45ac"
+      },
+      "wif": {
+        "bytes": 526240,
+        "sha256": "e5c1a15c00c193fb1de3276c15824b321f1f51afc60946d5fd512a6042175f05",
+        "gitBlobSha": "6f3cc2c00c987f47ae3d84f076bba36bb8cd45ac",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "02-three-chimneys",
+      "sourceName": "sh2-b02-railway-02-three-chimneys-v02.png",
+      "gitBlobSha": "ef5592aa4de63ae37c9636875308aec3c0c00ab8",
+      "sha256": "c23a73e0b959880324eb4a30fc14217797fb9323ec26401ec91563dcf1a5c6f7",
+      "bytes": 3326470,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Corrected actual review: completely closed cottage door and window shows only moonlit empty fields, no second cottage or father. Mother lights candle, exact three children and tiny mouse, luggage and plain stone walls. Root independently inspected and passed actual corrected/selected source.",
+      "stagingVerified": true,
+      "driveFileId": "1inayJqQCNGGFE9RYZUPsWS2Is0xSFE3p",
+      "driveMd5": "2f1765cc324686ce9cc8ff2470ffc55c",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-02-three-chimneys-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-02-three-chimneys.webp",
+      "wifExpected": {
+        "bytes": 484140,
+        "sha256": "506304d62959f1d825ef31e360a83ef9982683b33667e250c7b833f75be3cab6",
+        "gitBlobSha": "812b178db6dea3d515f0585443601824757edaa1"
+      },
+      "wif": {
+        "bytes": 484140,
+        "sha256": "506304d62959f1d825ef31e360a83ef9982683b33667e250c7b833f75be3cab6",
+        "gitBlobSha": "812b178db6dea3d515f0585443601824757edaa1",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "03-first-railway",
+      "sourceName": "sh2-b02-railway-03-first-railway-v01.png",
+      "gitBlobSha": "1579fb20fa493ee07b6ff29d0749052b216ee0c1",
+      "sha256": "42f3b47142cd5bc26dd3c98d8dfbca8e67895594006fa3f8c45243bc1a7bf1c1",
+      "bytes": 3831798,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: three established siblings, public meadow/home fence and another distant rail boundary, green steam train far below, no rail intrusion. Phyllis on safe meadow side, not on railway; joy and countryside match. Root independently inspected and passed actual corrected/selected source.",
+      "stagingVerified": true,
+      "driveFileId": "1TF-azvAQj9KOXrCOVoVQ8Qr0pLMwc2Vq",
+      "driveMd5": "93a73582af09b6a0c860ea42a2bb4f60",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-03-first-railway-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-03-first-railway.webp",
+      "wifExpected": {
+        "bytes": 644914,
+        "sha256": "782efe972b08a4e29de38d1053a2d3638de074d58b0efa6a572192739b1f856b",
+        "gitBlobSha": "d900001a62bb1f3de69bf443adddf09fa7b6ecd4"
+      },
+      "wif": {
+        "bytes": 644914,
+        "sha256": "782efe972b08a4e29de38d1053a2d3638de074d58b0efa6a572192739b1f856b",
+        "gitBlobSha": "d900001a62bb1f3de69bf443adddf09fa7b6ecd4",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "04-coal-apology",
+      "sourceName": "sh2-b02-railway-04-coal-apology-v01.png",
+      "gitBlobSha": "a38e9c86044bc5038d066e5f2455056bd98ae704",
+      "sha256": "3b17eb25108b7616cb6eecefc5c3ab36469db85d7850e5f29873ac812eefe706",
+      "bytes": 3404478,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: Peter green jacket remorseful, matching sisters, older distinct moustached uniformed station master, small coal sack. Wide public platform away from rail edge, no father. Root independently inspected and passed actual corrected/selected source.",
+      "stagingVerified": true,
+      "driveFileId": "1gjvzz-qKZvf1HAyOPy39W-6qD-cdZbLa",
+      "driveMd5": "56a776cf8b7518131d1b815a0070e8bb",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-04-coal-apology-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-04-coal-apology.webp",
+      "wifExpected": {
+        "bytes": 488434,
+        "sha256": "f01006f9483166a9cc422e0cef14783fddfbefa9cf6ea5110a00873acfcd6fe1",
+        "gitBlobSha": "a052d722cafac4cd7ff1c0dc9f17e6044bc1afc8"
+      },
+      "wif": {
+        "bytes": 488434,
+        "sha256": "f01006f9483166a9cc422e0cef14783fddfbefa9cf6ea5110a00873acfcd6fe1",
+        "gitBlobSha": "a052d722cafac4cd7ff1c0dc9f17e6044bc1afc8",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "05-old-gentleman",
+      "sourceName": "sh2-b02-railway-05-old-gentleman-v01.png",
+      "gitBlobSha": "f28f5e10fae1b95372bada9931d4267067fdc3af",
+      "sha256": "ab9b93e2b8b3e0a63d1af36e5ebbc646c809948554b637d8fb2b3fc24077eca1",
+      "bytes": 3702994,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: white-haired clean-shaven older gentleman in brown coat/hat waves from green carriage beyond meadow railway boundary. Three matching siblings wave; Mother accompanies this pre-illness moment and is not contradicted by prose. Father absent, safe fence separation. Root independently inspected and passed actual corrected/selected source.",
+      "stagingVerified": true,
+      "driveFileId": "1GfU_3NdOHLm4nMXxw0KqoSUcA_CdiMmq",
+      "driveMd5": "7ca36f04743b60c95834319e4103e145",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-05-old-gentleman-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-05-old-gentleman.webp",
+      "wifExpected": {
+        "bytes": 599660,
+        "sha256": "80274c595780c97ab12fd8adb1a03e1dac267e90839c8013caa13205ee7f7e43",
+        "gitBlobSha": "9771464f2bf0772b40f163057785e3ab221acb70"
+      },
+      "wif": {
+        "bytes": 599660,
+        "sha256": "80274c595780c97ab12fd8adb1a03e1dac267e90839c8013caa13205ee7f7e43",
+        "gitBlobSha": "9771464f2bf0772b40f163057785e3ab221acb70",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "06-basket-of-kindness",
+      "sourceName": "sh2-b02-railway-06-basket-of-kindness-v01.png",
+      "gitBlobSha": "461b825c8fcebb3430cb579284689ae411a4650b",
+      "sha256": "d6c18f6950315879d964388f6ad476cf26ecc4a5534e226414d5006d8ba87ac2",
+      "bytes": 3728720,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: three matching siblings delighted by nourishing hamper incl grapes, books and flowers, mother resting at modest cottage bedroom, all distinct correct faces/outfits, no father. Root independently inspected and passed actual source.",
+      "stagingVerified": true,
+      "driveFileId": "1a8TnS0HZ66_Ur9LZeiFH69cVC2xOfrN6",
+      "driveMd5": "ac1371226211b66b579902ac0225b663",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-06-basket-of-kindness-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-06-basket-of-kindness.webp",
+      "wifExpected": {
+        "bytes": 596734,
+        "sha256": "fb958bcf994d6208c53ff70790153d3bfe2767f322d640bfbe99c595ed6efae0",
+        "gitBlobSha": "bef5e41a9f814b29e8ae4a3e4ec63bb2346fded4"
+      },
+      "wif": {
+        "bytes": 596734,
+        "sha256": "fb958bcf994d6208c53ff70790153d3bfe2767f322d640bfbe99c595ed6efae0",
+        "gitBlobSha": "bef5e41a9f814b29e8ae4a3e4ec63bb2346fded4",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "07-bobbie-birthday",
+      "sourceName": "sh2-b02-railway-07-bobbie-birthday-v02.png",
+      "gitBlobSha": "d2bb75a6927d9cb7a0cb4887b8805fe759b7b25f",
+      "sha256": "337111eb3d8e7ec7fd7b1e740d4d3562e7998603eaaca1aa4e030ec88553fa81",
+      "bytes": 3518074,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected review: clearly modest rough stone cottage and clear-glass window, small cake, buttercup brooch and handmade needle-book, matching siblings and mother, Father absent. No affluent suburban decor. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1YFsMP57RECuJ66Z8y-Y8NAjmtdTEeGZX",
+      "driveMd5": "c235d43c740e085a11a68a8a3563e3b3",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-07-bobbie-birthday-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-07-bobbie-birthday.webp",
+      "wifExpected": {
+        "bytes": 517496,
+        "sha256": "3429e7106df85f570015e652de75d705237f5aaa4dc0e209ebacb660209556b8",
+        "gitBlobSha": "37953e5ed7f688d39be91b6dd614d9a284754a52"
+      },
+      "wif": {
+        "bytes": 517496,
+        "sha256": "3429e7106df85f570015e652de75d705237f5aaa4dc0e209ebacb660209556b8",
+        "gitBlobSha": "37953e5ed7f688d39be91b6dd614d9a284754a52",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "08-engine-repaired",
+      "sourceName": "sh2-b02-railway-08-engine-repaired-v02.png",
+      "gitBlobSha": "f494fca4fb9f32b24eba300dde3463f56bd67a57",
+      "sha256": "5baf2851212df184dc4e9d8f5077568732554aeb62509201b1ec17a488698495",
+      "bytes": 3436873,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected review: exact three siblings and distinct gray-haired clean-shaven driver in work clothes, restored opening black/brass red-wheeled scale model, safely on wide public platform, no Father or invented station sign. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1J-GIdcbePD2sgFYGMbqt4kzcVQEsjx_7",
+      "driveMd5": "0cfba862e60566c3e49171033c32272e",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-08-engine-repaired-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-08-engine-repaired.webp",
+      "wifExpected": {
+        "bytes": 498306,
+        "sha256": "ac6dac5e2f87d04a9d3a7ba672d7720a0b46f2db2f8aa75b8d6d85aa175ca6c4",
+        "gitBlobSha": "6d06e6f60bd301bb97d700cfdc13a8b88992401e"
+      },
+      "wif": {
+        "bytes": 498306,
+        "sha256": "ac6dac5e2f87d04a9d3a7ba672d7720a0b46f2db2f8aa75b8d6d85aa175ca6c4",
+        "gitBlobSha": "6d06e6f60bd301bb97d700cfdc13a8b88992401e",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "09-russian-stranger",
+      "sourceName": "sh2-b02-railway-09-russian-stranger-v01.png",
+      "gitBlobSha": "9a0f5af8d395c216c6d82a3a4a70a262b9296d64",
+      "sha256": "ca60aaf695060a0271fc5f8806a964470bccd1d6074c6c17a25c8a0016f64dc9",
+      "bytes": 3524171,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: mother speaking kindly to weathered dark-bearded Russian guest at station waiting room, matching three children and distinct older moustached uniformed station master, rain and carriage outside, no father. Guest facial identity coheres scene10. Root independently inspected and passed actual source.",
+      "stagingVerified": true,
+      "driveFileId": "1EcYC5qQnwKKRiLuSaAezHStoOlIspcAG",
+      "driveMd5": "cf029ea185c1d75df69821769c3f560c",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-09-russian-stranger-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-09-russian-stranger.webp",
+      "wifExpected": {
+        "bytes": 542922,
+        "sha256": "2c5b3df1726fa4aba802747dc58b67063613d2c18eea5724d504f50332b470ea",
+        "gitBlobSha": "fbecd1eae12a0f41810c0ebb14c798dc85f416f9"
+      },
+      "wif": {
+        "bytes": 542922,
+        "sha256": "2c5b3df1726fa4aba802747dc58b67063613d2c18eea5724d504f50332b470ea",
+        "gitBlobSha": "fbecd1eae12a0f41810c0ebb14c798dc85f416f9",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "10-warm-welcome",
+      "sourceName": "sh2-b02-railway-10-warm-welcome-v01.png",
+      "gitBlobSha": "f4717c5fb7b1a44cb372ac6762bc4356b512d831",
+      "sha256": "202e433e22486497e0b852c35a14e53bdd9b958c58b30241e9dfba9bef481002",
+      "bytes": 3295635,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: bearded Russian guest in borrowed brown waistcoat distinct from father, warmly seated by fireplace, mother and Bobbie correct faces/clothing, no father or other unexpected characters. Root independently inspected actual source and passed character and railway-safe scene placement.",
+      "stagingVerified": true,
+      "driveFileId": "1tgkITyuUtHeHV1Sdspz_1feuuTENz1I-",
+      "driveMd5": "606ebc126641512b3595bdf922c29795",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-10-warm-welcome-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-10-warm-welcome.webp",
+      "wifExpected": {
+        "bytes": 483404,
+        "sha256": "7c5e38c63d9c5641fd8320fcd104eb986e4fdc32d63ae0ad9bce7bdbbff7bf73",
+        "gitBlobSha": "f2b0507618527dc9be5fa390636a7721ea9202ab"
+      },
+      "wif": {
+        "bytes": 483404,
+        "sha256": "7c5e38c63d9c5641fd8320fcd104eb986e4fdc32d63ae0ad9bce7bdbbff7bf73",
+        "gitBlobSha": "f2b0507618527dc9be5fa390636a7721ea9202ab",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "11-landslide",
+      "sourceName": "sh2-b02-railway-11-landslide-v01.png",
+      "gitBlobSha": "70a7a909448d887f2da3fbba82312ddd561ccab1",
+      "sha256": "113f34931b886b6f38b9e414b59f9a910831ef0ba3eae48bf2c86fb8bfe6bedc",
+      "bytes": 3560531,
+      "sourceDimensions": [1672, 941],
+      "dimensions": [1600, 900],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: exactly three siblings in safe fenced public spot, adult uniformed railway worker on path, distant railway blocked by fallen tree/earth, no train or child intrusion; red cloth motif and all character identities exact. Output wider than nominal but composition complete; WIF resize 1600 max. Root independently inspected actual source and passed character and railway-safe scene placement.",
+      "stagingVerified": true,
+      "driveFileId": "1b1-qUbCrk0NVBTaSf-2wBnWVhZwzLLbX",
+      "driveMd5": "eeb20e360c74c8a86824187a28b542e4",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-11-landslide-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-11-landslide.webp",
+      "wifExpected": {
+        "bytes": 490356,
+        "sha256": "d7df2f4699aea0e4002125b64ecf81bc121cdff6f71a4ed442147bc1147bd8d0",
+        "gitBlobSha": "d044d483a6e8018ac4f7662b13da071bad9cb94a"
+      },
+      "wif": {
+        "bytes": 490356,
+        "sha256": "d7df2f4699aea0e4002125b64ecf81bc121cdff6f71a4ed442147bc1147bd8d0",
+        "gitBlobSha": "d044d483a6e8018ac4f7662b13da071bad9cb94a",
+        "dimensions": [1600, 900],
+        "verified": true
+      }
+    },
+    {
+      "scene": "12-train-stopped",
+      "sourceName": "sh2-b02-railway-12-train-stopped-v02.png",
+      "gitBlobSha": "718fd9e75c9fc4a9bf94fa954e1cd1fe144db2b8",
+      "sha256": "597397a3d8d54aba2b400bc1a63e707be863d4828363d60168a105f62426acd2",
+      "bytes": 3755578,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Corrected actual review: exactly three siblings, no Father or Mother. Bobbie red folded cloth, train halted before obstruction facing landslide, adult workers in distant valley, children separated by public fence. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1NwlBmYjeK0HEtepPFwsbGlnUNV-sa0KL",
+      "driveMd5": "4791a5000fc6833f8cd97d67b05cfd58",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-12-train-stopped-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-12-train-stopped.webp",
+      "wifExpected": {
+        "bytes": 623290,
+        "sha256": "50f044588ec32fafb33ee7de6697728c6523795dc11f1f455125aaa31bc8874e",
+        "gitBlobSha": "98930844921e14f42f07248b9aa1d970c3f365c1"
+      },
+      "wif": {
+        "bytes": 623290,
+        "sha256": "50f044588ec32fafb33ee7de6697728c6523795dc11f1f455125aaa31bc8874e",
+        "gitBlobSha": "98930844921e14f42f07248b9aa1d970c3f365c1",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "13-watches",
+      "sourceName": "sh2-b02-railway-13-watches-v02.png",
+      "gitBlobSha": "41dd82056f48025ea7e881fa7650b7d7efd168ff",
+      "sha256": "102a4b775b51f792544882790d5f518442fdbceed22f90bef84db997e34a4b98",
+      "bytes": 3458709,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Corrected actual review: each child holds one pocket watch in blue leather case, elderly white-haired clean-shaven gentleman, mother and older uniformed station master, no Father. Public station concourse. Central three siblings make possible portrait-safe crop. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1vyiSIpWCMsMyd0QqukTadrEnOzk1xHuM",
+      "driveMd5": "e0ccb5bfa22658ab401ca9e4fa23432a",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-13-watches-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-13-watches.webp",
+      "wifExpected": {
+        "bytes": 502922,
+        "sha256": "7231b6cc20fd509f326e1e7b4195c4f3791cb0960a81c70f72a40d13afb8dd17",
+        "gitBlobSha": "d6de40c50286783153a63d64b5c52e1a5902e6f7"
+      },
+      "wif": {
+        "bytes": 502922,
+        "sha256": "7231b6cc20fd509f326e1e7b4195c4f3791cb0960a81c70f72a40d13afb8dd17",
+        "gitBlobSha": "d6de40c50286783153a63d64b5c52e1a5902e6f7",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "14-find-family",
+      "sourceName": "sh2-b02-railway-14-find-family-v01.png",
+      "gitBlobSha": "f6300d70f8c9a322c7074c67a238e428c7772638",
+      "sha256": "331aa8dd8db8ed34fcac0b73b9d97197d6b9f9c72fd1c528100d27e0d12812c1",
+      "bytes": 3441256,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: matching Bobbie and same white-haired clean-shaven gentleman share private conversation with bread-and-butter and tea, safe station waiting room, no family or unrelated characters. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1Yu9ggm6rrcvsn4NLVbWwUp01_PVjaimI",
+      "driveMd5": "0df50b0428f414732d765b344c63c27f",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-14-find-family-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-14-find-family.webp",
+      "wifExpected": {
+        "bytes": 507522,
+        "sha256": "be2e4ecca50037668f6bf7be6217f883a6778057675774b72ab677bee4b51035",
+        "gitBlobSha": "b2c8fc165bbb0706ad2e5906c91f35e1a32daf66"
+      },
+      "wif": {
+        "bytes": 507522,
+        "sha256": "be2e4ecca50037668f6bf7be6217f883a6778057675774b72ab677bee4b51035",
+        "gitBlobSha": "b2c8fc165bbb0706ad2e5906c91f35e1a32daf66",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "15-canal",
+      "sourceName": "sh2-b02-railway-15-canal-v02.png",
+      "gitBlobSha": "c37b0b32a92b0443d020e002636071cdad019b57",
+      "sha256": "f7cb2c0eeb9bf087ccd3dfa5353620279ba80cdc81f4c1a5afa1629ceae939f6",
+      "bytes": 3943938,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected review: all three siblings and separate bearded barge man, red-haired green-plaid-shawl mother with baby visible on solid grassy towpath, boat floating behind, no one standing in water. Distinct adults and exact character continuity. Root independently PASS actual scene pair and continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1-LpR3QC3FoVj1x0imGPQrQVNx3QtGTRd",
+      "driveMd5": "cfaf59f3f896701eaf7a39e544331204",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-15-canal-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-15-canal.webp",
+      "wifExpected": {
+        "bytes": 666356,
+        "sha256": "f144a30bec8f9e1ee6045e1a3aaca2932ad8cb844ea4ebee2978342fd991784b",
+        "gitBlobSha": "793207b56c15a4472f5dc2e63df7310911d085b2"
+      },
+      "wif": {
+        "bytes": 666356,
+        "sha256": "f144a30bec8f9e1ee6045e1a3aaca2932ad8cb844ea4ebee2978342fd991784b",
+        "gitBlobSha": "793207b56c15a4472f5dc2e63df7310911d085b2",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "16-barge-rescue",
+      "sourceName": "sh2-b02-railway-16-barge-rescue-v02.png",
+      "gitBlobSha": "1841f82fb79618a0113843b329c8d536b080519a",
+      "sha256": "997976208748c2eb915846044677fa9df30a54c8ef3356643b5109a01acafa1c",
+      "bytes": 3690440,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected review: same barge family and child in cream wrap safely on dry bank, recognizable red/yellow/green boat behind, two adult helpers manage tiny residual wisp far away, siblings safely near mother and baby. No child or baby in boat during fire, no extra animals. Root independently PASS actual scene pair and continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1y2CkZ1GHz7fkUBPI26TrXJn71MQwjnP0",
+      "driveMd5": "0db2f6eff5b4b52f9d79015beabf6634",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-16-barge-rescue-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-16-barge-rescue.webp",
+      "wifExpected": {
+        "bytes": 589662,
+        "sha256": "82b2dd6ff9852d6d50a7eabe31f9cc971546fdd863770fe36d4be793435f589e",
+        "gitBlobSha": "cb11befc8c02afe427b715d206bb7f291862c0bb"
+      },
+      "wif": {
+        "bytes": 589662,
+        "sha256": "82b2dd6ff9852d6d50a7eabe31f9cc971546fdd863770fe36d4be793435f589e",
+        "gitBlobSha": "cb11befc8c02afe427b715d206bb7f291862c0bb",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "17-gifts",
+      "sourceName": "sh2-b02-railway-17-gifts-v01.png",
+      "gitBlobSha": "fa0917779497764fd4de0b0fea157caae7c65795",
+      "sha256": "7fbebe47c28480f46253941064462d835ea107addb3a7a8c42e4270bf1f77f87",
+      "bytes": 3580201,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: all three matching children with kind elderly grocer, paper parcels, tea, useful warm scarf and flowers; no parent or additional child. Scene coherent. Root independently inspected actual source, matching character and narrative.",
+      "stagingVerified": true,
+      "driveFileId": "1pe4gxneYne1tvP4UshS6CaWvVIv2-Mpq",
+      "driveMd5": "421d1fde8df127b6b6f72b38fc19a74f",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-17-gifts-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-17-gifts.webp",
+      "wifExpected": {
+        "bytes": 566508,
+        "sha256": "bf7d7b875f7c94c83bce755b8fbf02bd3f36fd7e0094009364f44ddad0bbc432",
+        "gitBlobSha": "5a0211e28d719a1d14db89cb32b34ca2e2727185"
+      },
+      "wif": {
+        "bytes": 566508,
+        "sha256": "bf7d7b875f7c94c83bce755b8fbf02bd3f36fd7e0094009364f44ddad0bbc432",
+        "gitBlobSha": "5a0211e28d719a1d14db89cb32b34ca2e2727185",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "18-perks-party",
+      "sourceName": "sh2-b02-railway-18-perks-party-v02.png",
+      "gitBlobSha": "60c8368e411c50570aad8f42529db2b765ad2e5d",
+      "sha256": "6cac65699ede243df5ca706fb32c2a0c35fd2d03f9f05144f3384a20d0fc77dc",
+      "bytes": 3713577,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 2,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected version: distinguish Perks as clean-shaven ginger freckled porter; wife and two young children plus exactly the three visiting siblings, no Father or Mother. Modest cake, flowers, paper parcels and plain crockery. Matching children's identities and warm reconciliation. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1mHOCIXDUa37-UvIxy5nkPk9ZCY7MFxP1",
+      "driveMd5": "36b25a886d5c39cd2843b6d593ff7748",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-18-perks-party-v02.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-18-perks-party.webp",
+      "wifExpected": {
+        "bytes": 574738,
+        "sha256": "297e3a18f2aed02b4e4f76e54c54bb4e9787cd7c6845eb221d949a4e0acabc28",
+        "gitBlobSha": "e95e4677a2c37bfef8dc4cabc6e3213c11631719"
+      },
+      "wif": {
+        "bytes": 574738,
+        "sha256": "297e3a18f2aed02b4e4f76e54c54bb4e9787cd7c6845eb221d949a4e0acabc28",
+        "gitBlobSha": "e95e4677a2c37bfef8dc4cabc6e3213c11631719",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "19-father-news",
+      "sourceName": "sh2-b02-railway-19-father-news-v01.png",
+      "gitBlobSha": "91c698b0324587c9fff22ac767aad800847749cb",
+      "sha256": "11f67bad7792866c196b04ec3c2f46c0ac2586ad75459c4155451281283189ee",
+      "bytes": 3454437,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: Bobbie visibly upset with newspaper on lap, mother comforting her in bare stone cottage writing room, ink/papers; no other people; emotion correct. Root independently inspected actual source, matching character and narrative.",
+      "stagingVerified": true,
+      "driveFileId": "151ISS_wX-FETY6dpgm13btXakVDtsyAD",
+      "driveMd5": "f6cb30b0b530f4884788c6e6bd64f2d6",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-19-father-news-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-19-father-news.webp",
+      "wifExpected": {
+        "bytes": 498542,
+        "sha256": "19d9766edfdede73d7de977f11a619ea53b3246f63fa40867dd4941465a6edbf",
+        "gitBlobSha": "a84f20a073ec72ef7312cfd101e9585538c3def5"
+      },
+      "wif": {
+        "bytes": 498542,
+        "sha256": "19d9766edfdede73d7de977f11a619ea53b3246f63fa40867dd4941465a6edbf",
+        "gitBlobSha": "a84f20a073ec72ef7312cfd101e9585538c3def5",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "20-letter",
+      "sourceName": "sh2-b02-railway-20-letter-v01.png",
+      "gitBlobSha": "6d7111d583e3f7108b351ca2375aed70243fb524",
+      "sha256": "7b2fa582e160d80644bcd4e820195aaab0e259b8fed062a679071e114db69b96",
+      "bytes": 3404342,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: Bobbie writes with pen on simple table, mother encouraging over shoulder, cottage clear glass window and no other characters/father; correct continuity. Root independently inspected actual source, matching character and narrative.",
+      "stagingVerified": true,
+      "driveFileId": "1TWmSVJF75qfZWockJEwPb7Qti3W7xo5Y",
+      "driveMd5": "2d3a85a4033f4aabf13f1aa0a86778bf",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-20-letter-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-20-letter.webp",
+      "wifExpected": {
+        "bytes": 503152,
+        "sha256": "9fb65bf502dcc0a3f51b366c3635f554df06974822391dec266fe600aa1c1cdd",
+        "gitBlobSha": "fdeef3a30696a2d7e7ed8948fc13cc0ab8d51eb7"
+      },
+      "wif": {
+        "bytes": 503152,
+        "sha256": "9fb65bf502dcc0a3f51b366c3635f554df06974822391dec266fe600aa1c1cdd",
+        "gitBlobSha": "fdeef3a30696a2d7e7ed8948fc13cc0ab8d51eb7",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "21-paper-chase",
+      "sourceName": "sh2-b02-railway-21-paper-chase-v03.png",
+      "gitBlobSha": "8731ea81b8d9a81175b27afa3678b255271f7a57",
+      "sha256": "9e8ffb7538d500c17c6204f895e0c4e8f7ea69115c45d2c133391787674ac6b7",
+      "bytes": 3811572,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 3,
+      "review": "pass",
+      "reviewEvidence": "Actual corrected v03: exactly three siblings, all on same side of uninterrupted solid public stone parapet, safe view from behind and profile; schoolboy paper chase on separate fenced footpath, no red-jerseyed boy, distant green railway below, no parents or intrusion; anatomically coherent. Root independently PASS final 21 v03: clean continuous parapet, correct trio and safe schoolboys.",
+      "stagingVerified": true,
+      "driveFileId": "1NLx2SNjgk05YmXIsbRQkratA5EL7m3Ce",
+      "driveMd5": "ea0a95ba6321cae0067ece812078b964",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-21-paper-chase-v03.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-21-paper-chase.webp",
+      "wifExpected": {
+        "bytes": 633358,
+        "sha256": "f2d6c9f33d4d81492d523d287d33a281d6e2f62246d38456c60074bb44219ca5",
+        "gitBlobSha": "a08587c548c46d001354a7ce79749c447cc8d25c"
+      },
+      "wif": {
+        "bytes": 633358,
+        "sha256": "f2d6c9f33d4d81492d523d287d33a281d6e2f62246d38456c60074bb44219ca5",
+        "gitBlobSha": "a08587c548c46d001354a7ce79749c447cc8d25c",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "22-jim-home",
+      "sourceName": "sh2-b02-railway-22-jim-home-v01.png",
+      "gitBlobSha": "940e3282263dc758383ca17cf99d601d9b922264",
+      "sha256": "95f8873a8a97e232644858a4a83a67bbabc06f1c70d081db12e82970049a3447",
+      "bytes": 3557116,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: older dark-haired Jim in red jersey with wrapped lower leg, blankets on sofa, older doctor with medical bag, Mother and exact three siblings offering help, no Father. Coherent humble cottage. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1zopQzmC1Ih11Fk8P37zQY5JnrcKGm5aS",
+      "driveMd5": "af00520da08a9c2b0d5ee37a69bbcbcc",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-22-jim-home-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-22-jim-home.webp",
+      "wifExpected": {
+        "bytes": 525872,
+        "sha256": "7f06bcaccc5a3c9e9f841808a185ddf95631c8f846c798b078a16854f48f3f4b",
+        "gitBlobSha": "00fd9e4fd895f8d3085760f2675e5300384f2dc1"
+      },
+      "wif": {
+        "bytes": 525872,
+        "sha256": "7f06bcaccc5a3c9e9f841808a185ddf95631c8f846c798b078a16854f48f3f4b",
+        "gitBlobSha": "00fd9e4fd895f8d3085760f2675e5300384f2dc1",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "23-jims-recovery",
+      "sourceName": "sh2-b02-railway-23-jims-recovery-v01.png",
+      "gitBlobSha": "ec48b3a9f207ffdcc2d93052db8fd0572fae4d3a",
+      "sha256": "8fbf41e81b9687eec3d35e36586eb8805b30615766c99eba779bf4a3abc4ba99",
+      "bytes": 3502387,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: older Jim in matching dark hair/red knitted jersey and one lower-leg bandage, same floral sofa, Bobbie reads book, Peter and Phyllis listen, no extra characters. Quiet cottage continuity. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1LEjeDDBDhfn9vcXX7MuCefZNMzM8t0ul",
+      "driveMd5": "7d2a0cbd9717611df70b286e78943bae",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-23-jims-recovery-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-23-jims-recovery.webp",
+      "wifExpected": {
+        "bytes": 522096,
+        "sha256": "294b9954874faabc9b554d5d26678c5b78c48066a14462beb3a63e91a394ee60",
+        "gitBlobSha": "8ceec494f8ecf0519ceb1f7ec0a7d3969b0b6248"
+      },
+      "wif": {
+        "bytes": 522096,
+        "sha256": "294b9954874faabc9b554d5d26678c5b78c48066a14462beb3a63e91a394ee60",
+        "gitBlobSha": "8ceec494f8ecf0519ceb1f7ec0a7d3969b0b6248",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "24-grandfather",
+      "sourceName": "sh2-b02-railway-24-grandfather-v01.png",
+      "gitBlobSha": "6e7ce6a342895bb7837589d7f36711042e132742",
+      "sha256": "3d1e2f58dcb669a554c3fe590bf0db8c88903efdd0d6c0da8e604072d5e1ca53",
+      "bytes": 3580265,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: same clean-shaven white-haired old gentleman, Mother, Jim with bandage and red jersey, exact three siblings. Six characters, cottage stone wall/plaid blanket/floral sofa coherent, Father absent. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1AUrNr55tuxy_BOCdEvOyzYAVBB5J5mEc",
+      "driveMd5": "23bd4c55c311bad1578d320762a10b34",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-24-grandfather-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-24-grandfather.webp",
+      "wifExpected": {
+        "bytes": 544646,
+        "sha256": "b942b08ab46cdcd2e8cb2bf58b82130a17d66c700f9a7b05440ca81a67f7f3b5",
+        "gitBlobSha": "71f235aa09fd3cbc1f5b1ed9f0bfb40915030fc9"
+      },
+      "wif": {
+        "bytes": 544646,
+        "sha256": "b942b08ab46cdcd2e8cb2bf58b82130a17d66c700f9a7b05440ca81a67f7f3b5",
+        "gitBlobSha": "71f235aa09fd3cbc1f5b1ed9f0bfb40915030fc9",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "25-father-arrives",
+      "sourceName": "sh2-b02-railway-25-father-arrives-v01.png",
+      "gitBlobSha": "8b0ff9428fb557395584a7a7442b679b08aaec9a",
+      "sha256": "ad76f0d3f771d9895438932b0e1047328a50afad83173f1f23a26bdb0d1231f4",
+      "bytes": 3226691,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: Father identity precisely matches anchor moustache and parted brown hair, period brown overcoat; Bobbie joyful tearful embrace on safe public platform, stationary green carriage behind, no premature additional family. Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1xWtjSsQu_Q8JlJloLI0nn1Rn1sg8axpa",
+      "driveMd5": "051e0f04cfcf32635e593430c98761e2",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-25-father-arrives-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-25-father-arrives.webp",
+      "wifExpected": {
+        "bytes": 421136,
+        "sha256": "f9a8376791b4501f5506d28576f3269df74e3f4f8cbb1380abf63a6faf75ce72",
+        "gitBlobSha": "e7f32d38ea28cf3127eb9c5bd0e53f0abdf6e049"
+      },
+      "wif": {
+        "bytes": 421136,
+        "sha256": "f9a8376791b4501f5506d28576f3269df74e3f4f8cbb1380abf63a6faf75ce72",
+        "gitBlobSha": "e7f32d38ea28cf3127eb9c5bd0e53f0abdf6e049",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    },
+    {
+      "scene": "26-family-reunion",
+      "sourceName": "sh2-b02-railway-26-family-reunion-v01.png",
+      "gitBlobSha": "d3819d6ea6b100da7c95072fdeea72c2d20e5874",
+      "sha256": "e14d50dc5b0459b79581b6a47aa6ce281ff5cc758bc45fb2ef159bd7be807792",
+      "bytes": 3686089,
+      "sourceDimensions": [1536, 1024],
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual reviewed: exact family of five reunited, Father matched opening anchor/25, cottage with three chimney stacks in background, all five faces within central portrait crop; joyful sunny garden. Potential cover candidate (or earlier 13 for no final reveal). Root independently inspected actual selected PNG and approved continuity.",
+      "stagingVerified": true,
+      "driveFileId": "1G0qBWWvmBVi112zaChvko03sW4wDdxh0",
+      "driveMd5": "608188e4726ae1dd9e9b8300c777cd27",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "localSourcePath": "art/sh2-b02-railway-26-family-reunion-v01.png",
+      "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-26-family-reunion.webp",
+      "wifExpected": {
+        "bytes": 586428,
+        "sha256": "5d33836740612a4436132408add3a31139b67a81b21de7ca8b5382ec63be733d",
+        "gitBlobSha": "08f56d9dfaa56949a5d02869a96e2d75669a743a"
+      },
+      "wif": {
+        "bytes": 586428,
+        "sha256": "5d33836740612a4436132408add3a31139b67a81b21de7ca8b5382ec63be733d",
+        "gitBlobSha": "08f56d9dfaa56949a5d02869a96e2d75669a743a",
+        "dimensions": [1536, 1024],
+        "verified": true
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "scene": "02-three-chimneys",
+      "sourceName": "sh2-b02-railway-02-three-chimneys-v01-rejected.png",
+      "gitBlobSha": "27e152196c54e3a33e84db77b69571c59e064092",
+      "bytes": 3361192,
+      "dimensions": [1536, 1024],
+      "revision": 1,
+      "review": "rejected",
+      "reason": "Actually generated and inspected: identities match opening anchor, but another visible cottage with three chimneys outside the doorway implies the family is inside a different home. Redo interior only, closed outer door and moonlit fields through window; no second cottage visible. Not staged, no WIF or final art use.",
+      "sha256": "8f639878c7672820e1b2f2df97dd9a26ffaf367ccfc15475561286ad34a97b51"
+    },
+    {
+      "scene": "07-bobbie-birthday",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "wrong house"
+    },
+    {
+      "scene": "08-engine-repaired",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "premature Father and invented station name"
+    },
+    {
+      "scene": "12-train-stopped",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "premature Father"
+    },
+    {
+      "scene": "13-watches",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "premature Father"
+    },
+    {
+      "scene": "15-canal",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "barge family standing in water"
+    },
+    {
+      "scene": "16-barge-rescue",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "baby reboarded smoky barge"
+    },
+    {
+      "scene": "18-perks-party",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "Perks resembled Father"
+    },
+    {
+      "scene": "21-paper-chase",
+      "revision": 1,
+      "review": "rejected",
+      "reason": "Mother appeared before arrival"
+    },
+    {
+      "scene": "21-paper-chase",
+      "revision": 2,
+      "review": "rejected",
+      "reason": "impossible parapet / overlapping legs"
+    }
+  ],
+  "remaining": 0,
+  "coverReview": "Root independently approved scene 26 as cover: full five-person family reunion, centred portrait crop.",
+  "wif": {
+    "runId": 52558571031,
+    "botHead": "a521be0551228e61d54555c642a6e75202a8b6b9",
+    "verifiedAssets": 26,
+    "allByteIdentical": true
+  }
+}
