@@ -31,9 +31,11 @@
       "review": "pass",
       "reviewEvidence": "Actual Gutenberg source JPEG and converted WebP visually compared with physical 1918 leaf108: woman, pig, linework and belongings identical. Source shows tether; clearly identified optional historic artwork, not Modern artwork depiction. No violence shown.",
       "path": "illustrations/historic/pyle-pig-at-stile.webp",
-      "transportStatus": "Verified exact historic WebP held locally for separate authorized normal Git historical-source integration; generated-only WIF not repurposed."
+      "transportStatus": "Historical-source WebP integrated via established normal Git blob route, verified exact source bytes; no generated-image transport bypass.",
+      "gitBlobSha": "0e5dfb9074f97dcbebcf07c3c4194099cd22a44c",
+      "outputBytes": 35300
     }
   ],
   "rightsStatus": "UK and US public domain; author and historic artist died 1938.",
-  "reviewStatus": "Physical plate and converted WebP actually inspected, exact anchor verified. Repository transport pending."
+  "reviewStatus": "Physical plate and converted WebP actually inspected, exact anchor verified. Repository transport uses historical-source normal Git path only; exact blob SHA verified against independent local bytes."
 }
