@@ -57,7 +57,7 @@
       },
       "editorialNote": "1906",
       "kind": "short-form/poetry",
-      "stage": "source_and_manuscript_reviewed_original_art_production"
+      "stage": "hidden_title_complete_pending_grouped_reader"
     },
     {
       "order": 3,
@@ -108,7 +108,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "source_and_manuscript_reviewed_original_art_production"
+      "stage": "hidden_title_complete_pending_grouped_reader"
     },
     {
       "order": 6,
@@ -196,20 +196,20 @@
     }
   ],
   "productionCheckpoint": {
-    "utc": "2026-12-30T20:22:00Z",
+    "utc": "2026-12-30T20:32:00Z",
     "manuscriptsReviewed": 10,
     "qualifiedHistoricAssets": 76,
     "plannedOriginals": 109,
     "groups": [
       {
         "branch": "agent/story-house-b04-potter",
-        "head": "1ac7246b91f075b542784528b6eb4db298f95fed",
+        "head": "4f2e006892c3f042f9025b39a7a6124d97a2c213",
         "titles": 2,
         "originals": 18,
         "historic": 54,
         "selectedOriginals": 6,
         "exactDriveReceipts": 4,
-        "status": "Jeremy 01–05 staged; Tailor remains; Jeremy 06–08 delegated"
+        "status": "Jeremy01–05 exact WIF complete; Tailor01–05 selected, 06–10 in progress"
       },
       {
         "branch": "agent/story-house-b04-grimm",
@@ -254,7 +254,8 @@
         "titles": 1,
         "originals": 28,
         "historic": 1,
-        "status": "Anne branch sole owner, scenes 01–08 and 17–28; Pyle supplies exact 09–16 Drive receipts only"
+        "status": "Anne 01–08 and17 accepted by root; Pyle09–16 in progress; Andersen 21–28 possible after mature anchors",
+        "rootSourceVisualPass": 9
       },
       {
         "branch": "agent/story-house-b04-norse",
@@ -274,11 +275,16 @@
         "base": "212e43ea72474f9c5c35e101a8e63c1ce97085a0",
         "titles": 1,
         "originals": 10,
-        "status": "independent production started; inherit only scoped Goose title paths, not other Grimm content",
-        "head": "23037a28bef5429406af56d141ff5d01a28cdb95",
+        "status": "hidden title complete pending grouped reader",
+        "head": "0ba9e99c801ed3904bebb6fafa9199f6921b0951",
         "selectedOriginals": 10,
-        "rootSourceVisualPass": 9,
-        "rootRevisionRequested": "05: first sister must touch actual goose wing; preserve exact eight adults"
+        "rootSourceVisualPass": 10,
+        "rootRevisionRequested": null,
+        "rootFinalWifVisualAndExactRemotePass": 10,
+        "wifRuns": [
+          52832355332,
+          52833175778
+        ]
       },
       {
         "branch": "agent/story-house-b04-jeremy-final",
@@ -286,7 +292,15 @@
         "title": "the-tale-of-mr-jeremy-fisher",
         "originalsRemaining": 3,
         "selectedOriginals": 3,
-        "status": "Andersen assigned scenes 06–08 only; final metadata once both exact WIF groups ready"
+        "status": "hidden complete across two scoped heads; root merge path-by-path",
+        "head": "c16b156f1d9f33b73f394780e20c858a2a7d1634",
+        "source01to05Head": "4f2e006892c3f042f9025b39a7a6124d97a2c213",
+        "wifRuns": [
+          52832918372,
+          52832860781
+        ],
+        "rootSourceVisualPass": 8,
+        "rootFinalWifVisualAndExactRemotePass": 8
       }
     ],
     "notes": [
@@ -296,7 +310,8 @@
       "Reader #466 merged at 97cd9627dcde31aeb2a3d33d2930658963e15c39; production qualification in progress, grouped book integration still gated.",
       "Norse actual source and final output checked independently, all six exact remote Git blob SHA/size. All eleven Wild Swans source images independently inspected; W11 alt correction requested.",
       "Four of ten hidden titles completed, 34 selected original final outputs root visual and exact remote verification (Norse 6 + Andersen 21 + Pyle 7). All 76 historic preflight verified. Goose and Hansel source review requested one targeted correction each; other scenes accepted.",
-      "Reader #466 main 97cd9627 deployed both hosts and actual live smoke passed; final full main CI 52830348486 pending. No grouped integration yet."
+      "Reader #466 main 97cd9627 deployed both hosts and actual live smoke passed; final full main CI 52830348486 pending. No grouped integration yet.",
+      "Six hidden titles complete. Goose revised procession passed actual root source and final remote output; Jeremy eight outputs from two scoped heads root exact verified. 52 root-verified modern outputs total. Anne 01–08/17 and Tailor01–05 actual source visual pass; final output pending. Do not integrate until reader full main qualifies."
     ]
   }
 }
