@@ -1,0 +1,31 @@
+{
+  "titleId": "the-tale-of-two-bad-mice",
+  "status": "anchor_staged_and_verified_remaining_art_in_progress",
+  "assets": [
+    {
+      "sourceName": "sh2-b03-mice-01-doorstep-v02.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-01-doorstep-v02.png",
+      "sourceBytes": 3381763,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "f1e95288c685eac73804bc4816e9a7efc16753a2da0793001fc5056c82d2ddd9",
+      "gitSourceBlobSha": "b623da4e4308367a39a3ca9da55d3ac6f9b01ef4",
+      "expectedWebpBytes": 471634,
+      "expectedWebpSha256": "517693be0ba5f5a08a3725069aa7cc9e657fa024dc11138c6cde710908079707",
+      "expectedWebpSha": "7e7bc8d9c4ecf55c1b76444aa8e157c22d798043",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-01-doorstep-v02.webp",
+      "driveFileId": "1a2XM3BKBOFiAXr2h1hF_9_yk__G4cslF",
+      "stagingVerified": true,
+      "revision": 2,
+      "scene": "01-doorstep",
+      "review": "pass",
+      "reviewEvidence": "Corrected v02 from actual v01, removes empty pram while preserving grey-brown Tom and honey Hunca, original dollhouse colours, anatomy and nursery patterned rug. Two mice, no dolls/pram, cover-safe."
+    }
+  ]
+}

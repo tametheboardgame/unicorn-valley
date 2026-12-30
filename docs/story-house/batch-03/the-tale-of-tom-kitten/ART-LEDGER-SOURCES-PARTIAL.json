@@ -1,0 +1,31 @@
+{
+  "titleId": "the-tale-of-tom-kitten",
+  "status": "anchor_staged_and_verified_remaining_art_in_progress",
+  "assets": [
+    {
+      "sourceName": "sh2-b03-kitten-01-kittens-v01.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-01-kittens-v01.png",
+      "sourceBytes": 3715565,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "f857026d54375ec491070219344a3ae31d6aae5d398a6761106b34a77332de63",
+      "gitSourceBlobSha": "d65aad7f3be0235e4274aec2d3cb1fc0e9215033",
+      "expectedWebpBytes": 545556,
+      "expectedWebpSha256": "602b47f28a50852b108b885a1a4f09be7d98eee26665cd8bedbd626945c7e717",
+      "expectedWebpSha": "288fa7110fb20898d71f3d735fa35e6238d53048",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-01-kittens-v01.webp",
+      "driveFileId": "1hxrYr6snhn36OALaQQWwnXWH5IXT5t2i",
+      "stagingVerified": true,
+      "revision": 1,
+      "scene": "01-kittens",
+      "review": "pass",
+      "reviewEvidence": "Exactly three distinct kitten identities, grey Moppet, tawny Mittens and plump brown Tom, natural paws and tails, no clothes, slate cottage blue doorway with hollyhocks. Centre-safe anchor."
+    }
+  ]
+}
