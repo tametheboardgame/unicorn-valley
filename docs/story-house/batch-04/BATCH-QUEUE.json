@@ -40,7 +40,7 @@
       },
       "editorialNote": "1903",
       "kind": "short-form/poetry",
-      "stage": "source_and_manuscript_reviewed_original_art_production"
+      "stage": "hidden_title_complete_pending_grouped_reader"
     },
     {
       "order": 2,
@@ -196,20 +196,27 @@
     }
   ],
   "productionCheckpoint": {
-    "utc": "2026-12-30T20:32:00Z",
+    "utc": "2026-12-30T20:54:00Z",
     "manuscriptsReviewed": 10,
     "qualifiedHistoricAssets": 76,
     "plannedOriginals": 109,
     "groups": [
       {
         "branch": "agent/story-house-b04-potter",
-        "head": "4f2e006892c3f042f9025b39a7a6124d97a2c213",
+        "head": "da0adf6a6ded8b9af3575198660b8899b2975138",
         "titles": 2,
         "originals": 18,
         "historic": 54,
         "selectedOriginals": 6,
         "exactDriveReceipts": 4,
-        "status": "Jeremy01–05 exact WIF complete; Tailor01–05 selected, 06–10 in progress"
+        "status": "Tailor hidden complete, Jeremy01–05 scoped assets complete",
+        "tailorOriginals": 10,
+        "rootTailorSourceVisualPass": 10,
+        "rootTailorFinalWifVisualAndExactRemotePass": 10,
+        "tailorWifRuns": [
+          52832918372,
+          52836197748
+        ]
       },
       {
         "branch": "agent/story-house-b04-grimm",
@@ -217,7 +224,7 @@
         "titles": 2,
         "originals": 19,
         "historic": 10,
-        "status": "Hansel WIF began; Snow in production",
+        "status": "Hansel04v02 root approved; Snow09 lid continuity revision requested; Snow10 pending independent source view",
         "selectedOriginals": 9,
         "rootSourceVisualPass": 8,
         "rootRevisionRequested": "Hansel 04 discovery occurs morning/noon, remove night moon; other eight unchanged"
@@ -250,12 +257,15 @@
       },
       {
         "branch": "agent/story-house-b04-anne",
-        "head": "d9513a35cdd5166d3e27af7391047e1c1d07b380",
+        "head": "895cfbf2d7539c6a60b35f4e1c8d17177558e987",
         "titles": 1,
         "originals": 28,
         "historic": 1,
-        "status": "Anne 01–08 and17 accepted by root; Pyle09–16 in progress; Andersen 21–28 possible after mature anchors",
-        "rootSourceVisualPass": 9
+        "status": "single combined WIF in progress, all sources independently verified",
+        "rootSourceVisualPass": 28,
+        "selectedOriginals": 28,
+        "exactDriveReceipts": 28,
+        "wifRun": 52837351689
       },
       {
         "branch": "agent/story-house-b04-norse",
@@ -311,7 +321,8 @@
       "Norse actual source and final output checked independently, all six exact remote Git blob SHA/size. All eleven Wild Swans source images independently inspected; W11 alt correction requested.",
       "Four of ten hidden titles completed, 34 selected original final outputs root visual and exact remote verification (Norse 6 + Andersen 21 + Pyle 7). All 76 historic preflight verified. Goose and Hansel source review requested one targeted correction each; other scenes accepted.",
       "Reader #466 main 97cd9627 deployed both hosts and actual live smoke passed; final full main CI 52830348486 pending. No grouped integration yet.",
-      "Six hidden titles complete. Goose revised procession passed actual root source and final remote output; Jeremy eight outputs from two scoped heads root exact verified. 52 root-verified modern outputs total. Anne 01–08/17 and Tailor01–05 actual source visual pass; final output pending. Do not integrate until reader full main qualifies."
+      "Six hidden titles complete. Goose revised procession passed actual root source and final remote output; Jeremy eight outputs from two scoped heads root exact verified. 52 root-verified modern outputs total. Anne 01–08/17 and Tailor01–05 actual source visual pass; final output pending. Do not integrate until reader full main qualifies.",
+      "Seven hidden titles complete; 62 original exact WIF output root checks. Tailor all 10 and final modern manuscript independently verified. Anne 28 selected exact and source visual reviewed, combined WIF run active. Snow 09 glass cover continuity correction requested; 10 final transfer. Reader main final CI had aggregate bookmark test budget timeout (all actual actions/assertions eventually passed trace), targeted retry shard5 in progress; no B04 remote grouped integration before main green."
     ]
   }
 }
