@@ -1,6 +1,6 @@
 {
   "titleId": "hansel-and-gretel",
-  "status": "pending_imagegen_quota_reset",
+  "status": "actual_sources_drive_verified_wif_pending",
   "imagegenResetEpoch": 1798660149,
   "imagegenResetUtc": "2026-12-30T19:49:09Z",
   "plannedModernImages": 9,
@@ -31,8 +31,10 @@
         "chapterId": "page-02",
         "blockId": "p009"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "ffaaa4b58b2db4cf156f750a2742604dba35da92a552c1ca69d40663dc6d3fed",
+      "driveFileId": "1H638LHB2Jlz0QRTvwIXXUw9wq3h9qBjH"
     },
     {
       "scene": "02-silver-trail",
@@ -47,8 +49,10 @@
         "chapterId": "page-04",
         "blockId": "p025"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "770bc7db1c9cc81b95bb0d257a9e1b28f8c9df85d24dff61a6665820eb0789e3",
+      "driveFileId": "1u-XgAQMcF2cLNWxvjsdCLdE15hpyLhfn"
     },
     {
       "scene": "03-missing-crumbs",
@@ -63,8 +67,10 @@
         "chapterId": "page-06",
         "blockId": "p044"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "b80aea94e6329ce64c5fe1324d2336c924b8ca9087aeac55983458df4f7d5c3f",
+      "driveFileId": "1SSeEXcZnIV_bW1eg7tGR7WHNJMy4qt-i"
     },
     {
       "scene": "04-edible-house",
@@ -79,8 +85,10 @@
         "chapterId": "page-07",
         "blockId": "p047"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": true
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": true,
+      "selectedSourceSHA256": "8b99503e49d885dbbd96cd17994b883592a497c473d6290b7abc18ef4891b8a2",
+      "driveFileId": "1ePzf6mtLm8IKCOX59ypsVx-wbLUZ45mh"
     },
     {
       "scene": "05-strangers-welcome",
@@ -95,8 +103,10 @@
         "chapterId": "page-08",
         "blockId": "p053"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "bd7aeeb01a1aa41563f18cbcc52c4c27a5d8e51deb49ce6a19f1623539a3b29c",
+      "driveFileId": "1FBm-NSIHt-ofOMR84ZTUJ61KwgFTQdOi"
     },
     {
       "scene": "06-clever-trick",
@@ -111,8 +121,10 @@
         "chapterId": "page-09",
         "blockId": "p063"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "f97e8e182909f91dc1ee4489aedbdd9818a37bd92d224cc4fde31c9ff2e48718",
+      "driveFileId": "1Pn2ZPSifkNx4l7slsGhhzhGwCwOPETzr"
     },
     {
       "scene": "07-brave-escape",
@@ -127,8 +139,10 @@
         "chapterId": "page-11",
         "blockId": "p076"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "72829a66a0aa2eb17a11f0c55dc8c2a6252817951427c1c15691e5bbabef985a",
+      "driveFileId": "1KF-CDcXibPWjXzEASvHm5aSNkOuIgmKh"
     },
     {
       "scene": "08-river",
@@ -143,8 +157,10 @@
         "chapterId": "page-11",
         "blockId": "p084"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "782c5bf73935d317f47438edc342019e6faf021b7ddf94744e8236931132403e",
+      "driveFileId": "1PaMwNdmicUiXf2czc-8fphTF_rOkqg9D"
     },
     {
       "scene": "09-home-again",
@@ -159,9 +175,12 @@
         "chapterId": "page-12",
         "blockId": "p085"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "cae1b4539b936bca6de204af05ba089b06ddfdb9e13c6fe997f7830a308ca30b",
+      "driveFileId": "16csE-DnQK1jRQBCAbVG0HpBNYRuyPPdy"
     }
   ],
-  "notes": "All original scenes generated only after quota reset, visually inspect and independently verify actual originals; planned dimensions provisional. No dummy image. Full Classic Modern mapping only compatible scenes. Snow-white explicitly a child in historic text, so adult Modern scenes are not mapped to Classic."
+  "notes": "All actual selected sources visually inspected, 3 rejected variants not staged; independent root review and exact WIF output verification pending.",
+  "actualModernImages": 9
 }
