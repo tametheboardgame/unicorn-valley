@@ -1,0 +1,25 @@
+{
+	"assets": [
+		{
+			"filename": "batten-princess-and-well.webp",
+			"classicBlock": 8,
+			"sourcePrintedPage": 224,
+			"physicalLeaf": 259,
+			"caption": "Original illustration by John D. Batten, 1890.",
+			"alt": "Batten’s original ink drawing of the princess beside the stone well as an enchanted crowned head rises from the water.",
+			"modernChapterId": "three-golden-guardians",
+			"modernBlock": "three-guardians",
+			"modernReuse": false,
+			"reason": "Historic Classic only per final programme editorial gate; original depiction differs from the safe Modern adaptation.",
+			"path": "illustrations/historic/batten-princess-and-well.webp",
+			"dimensions": [779, 569],
+			"bytes": 94878,
+			"sha256": "e703485390d7af6b2626c6e30a8925798742dc341600e4016cdef33bba79e5dd",
+			"gitBlobSha": "48351d2bf6b88243d1f1fc5022f84d2b69c4322d",
+			"classicPlacement": {
+				"chapterId": "page-02",
+				"blockId": "p008"
+			}
+		}
+	]
+}

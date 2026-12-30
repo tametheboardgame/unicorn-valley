@@ -1,0 +1,63 @@
+{
+	"id": "the-three-sillies",
+	"title": "The Three Sillies",
+	"author": "Joseph Jacobs",
+	"modernByline": "Traditional tale, retold by Quill",
+	"description": "Three worried people and a very puzzled traveller discover that the simplest answer is sometimes the best one.",
+	"catalogueBlurb": "A traveller searches for three people sillier than his own friends.",
+	"editorialNote": "Preserves Jacobs's farmer, wife and daughter, suitor, cellar mallet and spilled drink, journey to find three sillier people, cow and grass roof, trousers, moon reflection, homecoming and playful final narrator. All characters considering marriage are adults. Modern uses apple juice, imagined far-future bump rather than death, and cow stays safely on the ground instead of being killed with the woman. Traveller helps rather than humiliates; moon misunderstanding is resolved and engagement is mutual. Historic narrative independently complete: includes imagined death and actual death of animal and woman. Historical cow-on-ladder illustration is Historic Classic only, not reused in Modern (coercion and unsafe animal placement contradict adapted scene). No illustration depicts injury, nudity or a hazardous act.",
+	"continuityBible": "Original warm richly textured watercolor/gouache with ink line details, rural old England, expressive faces, gentle humour and deep natural perspective. Adult farmer daughter: warm medium-brown skin, expressive dark eyes, thick dark-brown curly hair in low side braid, ivory blouse under cornflower-blue wool dress, rust waist sash, brown boots. Adult suitor/traveller: fair skin, dark ginger short curls, freckles, dark moss-green travelling coat, tan waistcoat, deep brown trousers, brown boots and plain leather satchel. Farmer father: grey beard, knitted dark red waistcoat over cream shirt; farmer mother: rounded face, grey curls under white cap, muted plum apron over grey dress. Three visibly distinct adults. Rustic farmhouse cellar same low dark wood beam with one mallet tucked above, stone wall, apple juice cask/tap, empty wooden jug and spilled juice; no hazardous overhead action depicted. Cow woman: elderly, silver hair in white headscarf, green plaid apron over mustard dress. Cow: natural white/brown cow, one tail, four feet; always on safe ground. Thatched cottage has small green tuft of roof grass, unused ladder leaning nearby, other green grass at ground. Inn traveller: adult stocky kindly man with round cheeks and bald crown, fully clothed cream long-sleeve shirt and separate brown trousers resting over drawer (not undressed). Moon scene twilight, one bright full circular moon visibly reflected in oval pond; crowd on dry bank, no unsafe tools or child near water. Cover scene05 centre-safe moon, traveller and crowd. Preserve identities and outfits across scenes; scene06 farmer/parents as scene01/02. Landscape 1536x1024, no logos, typography, franchise art, gore, or nudity.",
+	"historical": {
+		"filename": "batten-cow-and-ladder.webp",
+		"classicBlock": 5,
+		"sourcePrintedPage": 12,
+		"physicalLeaf": 35,
+		"caption": "Original illustration by John D. Batten, 1890.",
+		"alt": "Batten’s original black-and-white drawing of the woman attempting to persuade her cow to climb a ladder beside a grassy roof.",
+		"modernReuse": false,
+		"reason": "Historic Classic only per final programme editorial gate; original depiction differs from the safe Modern adaptation.",
+		"path": "illustrations/historic/batten-cow-and-ladder.webp",
+		"dimensions": [822, 708],
+		"bytes": 111750,
+		"sha256": "e626c93ab829ab85cb5264d0b190a025c647bef50278cb02d5b268cd0a15337e",
+		"gitBlobSha": "9fe389cf43d6e4a313f2c989026212ad44cf265b",
+		"classicPlacement": {
+			"chapterId": "page-04",
+			"blockId": "p005"
+		}
+	},
+	"modernChapters": [
+		{
+			"id": "a-worry-in-the-cellar",
+			"title": "A Worry in the Cellar",
+			"path": "chapters/01.md"
+		},
+		{
+			"id": "three-worried-people",
+			"title": "Three Worried People",
+			"path": "chapters/02.md"
+		},
+		{
+			"id": "cow-and-roof",
+			"title": "The Cow and the Roof",
+			"path": "chapters/03.md"
+		},
+		{
+			"id": "troublesome-trousers",
+			"title": "Troublesome Trousers",
+			"path": "chapters/04.md"
+		},
+		{
+			"id": "the-moon-in-the-pond",
+			"title": "The Moon in the Pond",
+			"path": "chapters/05.md"
+		},
+		{
+			"id": "home-again",
+			"title": "Home Again",
+			"path": "chapters/06.md"
+		}
+	],
+	"publication": "draft",
+	"status": "awaiting generation and verified WIF outputs"
+}

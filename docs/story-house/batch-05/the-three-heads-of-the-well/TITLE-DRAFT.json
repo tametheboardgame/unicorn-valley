@@ -1,0 +1,80 @@
+{
+	"id": "the-three-heads-of-the-well",
+	"title": "The Three Heads of the Well",
+	"author": "Joseph Jacobs",
+	"modernByline": "Traditional tale, retold by Quill",
+	"description": "Two sisters meet three enchanted golden guardians and discover that kindness can change a whole kingdom.",
+	"catalogueBlurb": "Three magical heads at a well reward kindness and teach a lesson in care.",
+	"editorialNote": "Preserves Jacobs's setting Colchester before Arthur, bereaved king and two daughters, journey with bread and cheese, generosity to cave-dwelling old man, wand/threefold hedge opening, three golden heads and exact historic request rhyme, comb and primrose bank, three gifts, reunion/court, contrasting stepsister with rich sweetmeats and same route, cobbler and eventual independent livelihood, hundred-pound practical gift. Both daughters are adults in Modern, appearance/disability and poverty are not moral measures; magical heads are nonhuman enchanted gold sculptures, not bodily harm. Kind daughter receives joy, voice and good fortune, adult marriage mutual and much later; stepsister refuses food and returns without magic, her voice temporarily lost through enchanted consequence; kindness restores it, not medicine or a marriage bargain. Queen learns to relent rather than dying by suicide. The fully independent historic edition retains its explicit original discriminatory descriptions, illness, coercion, and death, with an age-content note. Classic art reuse excluded for modified gift/ill-treatment and marriage scenes. Historic J.D. Batten well illustration retained solely in Full Classic, not in Modern where the guardians have nonhuman sculpted designs. Modern art in Full Classic is conservatively limited to compatible environment-only scene03 because source princess is approximately fifteen and Modern is adult; source Historic artwork stays separately credited.",
+	"continuityBible": "Original rich painterly Story House watercolor and gouache on textured paper, woodlands full of tactile detail, warm expressive adults, fairy-tale old England before King Arthur without movie/TV motifs. King of Colchester: mature adult, deep brown skin, grey close-cropped hair and beard, warm brown eyes, deep navy cloak with subtle gold embroidered trim, modest gold circlet. Kind adult daughter: deep warm brown skin, expressive dark eyes, long thick black braids tied into a low bun with one gold ribbon, honey-yellow linen dress, faded teal green cloak, brown flat boots; plain canvas food bag and pale ceramic water bottle, slender plain willow wand after cave. Stepmother: dignified fair adult, chestnut hair neatly wrapped beneath modest gold circlet, wine-red velvet dress, no illness or caricature. Adult stepsister: fair skin, chestnut-brown ringlets in loose half-up style, burnt orange velvet cloak over cream dress, russet boots, deep red leather food bag and small golden bottle, same face and clothes through sequence; no visual change to face as punishment. Old man: elderly adult medium skin, grey beard, dark beige robe and moss hat, kindly expression, cane, sitting on broad stone before a dark cave. Enchanted golden heads: nonhuman round sculpted ornamental gold faces with eyes and friendly smiles (never severed realistic heads); each with distinct crown silhouette: sunburst crown, leaves, and star-shaped tiara. Three exactly in all group scenes, graceful golden glow from water or on primrose bank, no gore, no wires. Circular grey stone well at forest clearing, low broad wall; exact primrose-yellow flowers on the broad bank and thorn hedge of dense bramble near cave. Kind adult stays seated or standing securely on dry grass beside well, no leaning over water or handling danger. Young adult ruler: olive skin, short curly black hair, dark indigo coat with subtle gold trim and cream shirt, gentle face, no modern design. Cobbler adult: dark brown skin, dark curly hair, warm green vest, cream linen shirt, brown apron, friendly face, simple timber-and-stone shop; no deformity, no injury. Repeat identities, clothing and settings, normal human anatomy; no logos/text/franchise. 1536x1024 landscape. Cover scene04: adult kind daughter and three ornamental gold faces on bank, centre-safe crop.",
+	"historical": {
+		"filename": "batten-princess-and-well.webp",
+		"classicBlock": 8,
+		"sourcePrintedPage": 224,
+		"physicalLeaf": 259,
+		"caption": "Original illustration by John D. Batten, 1890.",
+		"alt": "Batten’s original ink drawing of the princess beside the stone well as an enchanted crowned head rises from the water.",
+		"modernChapterId": "three-golden-guardians",
+		"modernBlock": "three-guardians",
+		"modernReuse": false,
+		"reason": "Historic Classic only per final programme editorial gate; original depiction differs from the safe Modern adaptation.",
+		"path": "illustrations/historic/batten-princess-and-well.webp",
+		"dimensions": [779, 569],
+		"bytes": 94878,
+		"sha256": "e703485390d7af6b2626c6e30a8925798742dc341600e4016cdef33bba79e5dd",
+		"gitBlobSha": "48351d2bf6b88243d1f1fc5022f84d2b69c4322d",
+		"classicPlacement": {
+			"chapterId": "page-02",
+			"blockId": "p008"
+		}
+	},
+	"modernChapters": [
+		{
+			"id": "the-colchester-princess",
+			"title": "The Colchester Princess",
+			"path": "chapters/01.md"
+		},
+		{
+			"id": "a-shared-meal",
+			"title": "A Shared Meal",
+			"path": "chapters/02.md"
+		},
+		{
+			"id": "the-thorn-hedge",
+			"title": "The Thorn Hedge",
+			"path": "chapters/03.md"
+		},
+		{
+			"id": "three-golden-guardians",
+			"title": "Three Golden Guardians",
+			"path": "chapters/04.md"
+		},
+		{
+			"id": "three-kind-gifts",
+			"title": "Three Kind Gifts",
+			"path": "chapters/05.md"
+		},
+		{
+			"id": "a-new-friend",
+			"title": "A New Friend",
+			"path": "chapters/06.md"
+		},
+		{
+			"id": "a-different-journey",
+			"title": "A Different Journey",
+			"path": "chapters/07.md"
+		},
+		{
+			"id": "the-cobbler",
+			"title": "The Cobbler’s Kindness",
+			"path": "chapters/08.md"
+		},
+		{
+			"id": "two-happy-homes",
+			"title": "Two Happy Homes",
+			"path": "chapters/09.md"
+		}
+	],
+	"publication": "draft",
+	"status": "awaiting generation and verified WIF outputs"
+}
