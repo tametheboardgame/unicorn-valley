@@ -29,7 +29,8 @@
       "modernScene": "07-apple",
       "coverCandidate": true,
       "sourceReview": "Actual original JPEG compared visually with corresponding physical print leaf; decoded WebP geometry checked. Derived visual/reader qualification pending.",
-      "derivedVisualReview": "passed title contact sheet; full-image geometry/decoded file; exact reader qualification pending."
+      "derivedVisualReview": "passed title contact sheet; full-image geometry/decoded file; exact reader qualification pending.",
+      "gitBlobVerified": true
     },
     {
       "id": "crane-coffin-headpiece",
@@ -57,7 +58,8 @@
       "modernScene": null,
       "coverCandidate": false,
       "sourceReview": "Actual original JPEG compared visually with corresponding physical print leaf; decoded WebP geometry checked. Derived visual/reader qualification pending.",
-      "derivedVisualReview": "passed title contact sheet; full-image geometry/decoded file; exact reader qualification pending."
+      "derivedVisualReview": "passed title contact sheet; full-image geometry/decoded file; exact reader qualification pending.",
+      "gitBlobVerified": true
     },
     {
       "id": "crane-winter-initial",
@@ -85,7 +87,8 @@
       "modernScene": null,
       "coverCandidate": false,
       "sourceReview": "Actual original JPEG compared visually with corresponding physical print leaf; decoded WebP geometry checked. Derived visual/reader qualification pending.",
-      "derivedVisualReview": "passed title contact sheet; full-image geometry/decoded file; exact reader qualification pending."
+      "derivedVisualReview": "passed title contact sheet; full-image geometry/decoded file; exact reader qualification pending.",
+      "gitBlobVerified": true
     },
     {
       "id": "crane-mirror-tailpiece",
@@ -113,8 +116,9 @@
       "modernScene": "01-mirror",
       "coverCandidate": false,
       "sourceReview": "Actual original JPEG compared visually with corresponding physical print leaf; decoded WebP geometry checked. Derived visual/reader qualification pending.",
-      "derivedVisualReview": "passed title contact sheet; full-image geometry/decoded file; exact reader qualification pending."
+      "derivedVisualReview": "passed title contact sheet; full-image geometry/decoded file; exact reader qualification pending.",
+      "gitBlobVerified": true
     }
   ],
-  "rightsStatus": "Named original public domain UK/US. Actual WebPs and source reviewed; source staging and reader qualification still pending."
+  "rightsStatus": "Named original public domain UK/US. Actual source and WebP visual review passed; exact public-domain artwork Git blob SHA matched locally computed bytes, final branch tree/reader proof pending. Not generated art."
 }
