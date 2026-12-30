@@ -1,0 +1,7 @@
+<!-- block:original-p031 -->
+
+Large suns whizzed round and round, and gorgeous fiery fishes flew about in the blue air, while everything was reflected in the calm, smooth sea. The ship was so brilliantly lighted up that even the smallest ropes could be seen distinctly, and the people on board still more so. How handsome the young prince was! He pressed the hands of the men and laughed and smiled, while the music rang out in the beautiful night.
+
+<!-- block:original-p032 -->
+
+It was late, but the little mermaid could not turn her eyes away from the ship and the handsome prince. The brightly colored lanterns were being extinguished, the rockets did not rise any more into the air, nor were any more cannons fired; but below in the sea a rumbling and buzzing sound was heard. The little mermaid sat rocking up and down on the waves so that she could look into the cabin. But the ship was beginning to make greater headway; one sail after another was unfurled, and the billows now rose higher and higher; large clouds were gathering, and far away flashes of lightning were seen. Oh, what terrible weather was coming on! The sailors had now to take in the sails; the big ship rushed at full speed through the wild seas; the waves rose like big black rocks, as if they would throw over the masts; but the ship dived just like a swan between them, only to be lifted up again on the top of the towering billows.

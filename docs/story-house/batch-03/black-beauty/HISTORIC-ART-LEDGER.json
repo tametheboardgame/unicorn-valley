@@ -1,0 +1,435 @@
+[
+  {
+    "leaf": 1,
+    "path": "historic/aldin-leaf-001.webp",
+    "width": 937,
+    "height": 1351,
+    "bytes": 276100,
+    "sha256": "f3adcbc7f3842c7020e5656bbcbff6a0dd48bbc82c124e379b6ed8752ee892e5",
+    "orientation": "unchanged",
+    "crop": "full scanned original publisher cover",
+    "description": "Original navy binding with gold title, horse and foal at pond, and author and illustrator credits.",
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n0/mode/1up",
+    "visualReview": "Original 1916 period publisher cover decoded and visually reviewed; actual gold author and artist credits."
+  },
+  {
+    "leaf": 8,
+    "path": "historic/aldin-leaf-008.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 95952,
+    "sha256": "9fd70b85eae092db3b70db6cfd09ef029743cfeb7ae23aa8430bcbc0bb28567b",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "Frontispiece",
+    "chapterNumber": 15,
+    "paragraphNumber": 2,
+    "description": "A bustling market square with horses, carriages, sheep, dogs and the inn where Beauty stopped at sundown.",
+    "captionLeaf": 10,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n7/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-15-page-01",
+      "blockId": "c15-p002"
+    },
+    "modernPlacement": {
+      "chapterId": "a-night-of-smoke",
+      "blockId": "07-inn"
+    }
+  },
+  {
+    "leaf": 33,
+    "path": "historic/aldin-leaf-033.webp",
+    "width": 631,
+    "height": 965,
+    "bytes": 108458,
+    "sha256": "caafe78cedb628ab1859818c25b00d43ab1e9578350aa5aaae0c0a741c924208",
+    "orientation": "unchanged",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "13",
+    "chapterNumber": 1,
+    "paragraphNumber": 1,
+    "description": "Black foal and chestnut mother beside a clear pond under a leafy tree.",
+    "captionLeaf": 31,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n32/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-01-page-01",
+      "blockId": "c01-p001"
+    },
+    "modernPlacement": {
+      "chapterId": "a-meadow-full-of-sunshine",
+      "blockId": "01-meadow"
+    }
+  },
+  {
+    "leaf": 41,
+    "path": "historic/aldin-leaf-041.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 85910,
+    "sha256": "25f50334a3769eea3e956313f05ac03e541450cb1828fd6bf44167b9c3abcaae",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "19",
+    "chapterNumber": 2,
+    "paragraphNumber": 7,
+    "description": "Scarlet-coated riders on horseback and hounds pursuing a hare across a field.",
+    "captionLeaf": 39,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n40/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-02-page-01",
+      "blockId": "c02-p007"
+    },
+    "modernPlacement": {
+      "chapterId": "a-meadow-full-of-sunshine",
+      "blockId": "02-growing-up"
+    }
+  },
+  {
+    "leaf": 53,
+    "path": "historic/aldin-leaf-053.webp",
+    "width": 631,
+    "height": 965,
+    "bytes": 57586,
+    "sha256": "8572e524ac01e4fde3e48bb9cc0a232dd7fa5361ce53f68a1edc3fb631f1e1ec",
+    "orientation": "unchanged",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "26",
+    "chapterNumber": 3,
+    "paragraphNumber": 9,
+    "description": "A young dark horse raises his head beside a railway as a train goes past.",
+    "captionLeaf": 51,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n52/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-03-page-03",
+      "blockId": "c03-p009"
+    },
+    "modernPlacement": {
+      "chapterId": "a-meadow-full-of-sunshine",
+      "blockId": "02-growing-up"
+    }
+  },
+  {
+    "leaf": 75,
+    "path": "historic/aldin-leaf-075.webp",
+    "width": 631,
+    "height": 965,
+    "bytes": 81064,
+    "sha256": "ddaaef320a7904c6ff9d118362a01149be0164719a856734a93f7d8180ea5e34",
+    "orientation": "unchanged",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "44",
+    "chapterNumber": 7,
+    "paragraphNumber": 5,
+    "description": "Chestnut Ginger rears while Samson pulls the reins hard.",
+    "captionLeaf": 73,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n74/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-07-page-02",
+      "blockId": "c07-p005"
+    },
+    "modernPlacement": null
+  },
+  {
+    "leaf": 109,
+    "path": "historic/aldin-leaf-109.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 96398,
+    "sha256": "1422b94956510324904d14200a1c5019c72a1981a3394444c4e7d840cd5ea8f4",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "74",
+    "chapterNumber": 12,
+    "paragraphNumber": 4,
+    "description": "A dark stormy wood where Beauty and the dog-cart stop at a fallen tree.",
+    "captionLeaf": 107,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n108/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-12-page-01",
+      "blockId": "c12-p004"
+    },
+    "modernPlacement": null
+  },
+  {
+    "leaf": 117,
+    "path": "historic/aldin-leaf-117.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 84548,
+    "sha256": "28db60e5e0fb6d8cc09c9cfc5be5be480c0c0753bbdad8ae333e4248e0f9a044",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "78",
+    "chapterNumber": 13,
+    "paragraphNumber": 1,
+    "description": "A boy angrily pulls at the reins of a chestnut pony beside a gate while a dog stands nearby.",
+    "captionLeaf": 115,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n116/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-13-page-01",
+      "blockId": "c13-p001"
+    },
+    "modernPlacement": null
+  },
+  {
+    "leaf": 139,
+    "path": "historic/aldin-leaf-139.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 69788,
+    "sha256": "6774f221c67a72439a772b8e030690e43f79292970a7b775d61351ee0d70e701",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "96",
+    "chapterNumber": 16,
+    "paragraphNumber": 12,
+    "description": "James brings Ginger safely out through the smoke of the inn fire.",
+    "captionLeaf": 137,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n138/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-16-page-02",
+      "blockId": "c16-p012"
+    },
+    "modernPlacement": {
+      "chapterId": "a-night-of-smoke",
+      "blockId": "08-rescue"
+    }
+  },
+  {
+    "leaf": 161,
+    "path": "historic/aldin-leaf-161.webp",
+    "width": 631,
+    "height": 965,
+    "bytes": 95184,
+    "sha256": "4dcb67d7fe963ef6b4975d1e50322da57d6a30f9e85e81276de6758a08c1e5ac",
+    "orientation": "unchanged",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "115",
+    "chapterNumber": 20,
+    "paragraphNumber": 2,
+    "description": "Two horses strain to pull a heavily loaded brick cart from ruts in a muddy road.",
+    "captionLeaf": 159,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n160/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-20-page-01",
+      "blockId": "c20-p002"
+    },
+    "modernPlacement": null
+  },
+  {
+    "leaf": 181,
+    "path": "historic/aldin-leaf-181.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 126158,
+    "sha256": "ceafcd655ecc834f3b1925183a884e4edd5cb8a8b6e2c019de99596545740245",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "131",
+    "chapterNumber": 23,
+    "paragraphNumber": 3,
+    "description": "York and the grooms attend the fallen chestnut mare Ginger and the standing dark horse beside the carriage.",
+    "captionLeaf": 179,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n180/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-23-page-01",
+      "blockId": "c23-p003"
+    },
+    "modernPlacement": null
+  },
+  {
+    "leaf": 195,
+    "path": "historic/aldin-leaf-195.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 84672,
+    "sha256": "149264ee2f5ac9f77e18e44e678c16b98d563bb2af029114fcc34442e81dba61",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "140",
+    "chapterNumber": 24,
+    "paragraphNumber": 15,
+    "description": "A rider on Beauty leaps the dyke and earth bank after the runaway horse Lizzie.",
+    "captionLeaf": 193,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n194/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-24-page-03",
+      "blockId": "c24-p015"
+    },
+    "modernPlacement": null
+  },
+  {
+    "leaf": 201,
+    "path": "historic/aldin-leaf-201.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 68758,
+    "sha256": "06efb38706c6db441efb4e19b9a75fe182de5bef2192e29072e3dfcb6c6e2414",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "142",
+    "chapterNumber": 24,
+    "paragraphNumber": 27,
+    "description": "Lord George jumps chestnut Ginger over a ditch during a hunt.",
+    "captionLeaf": 199,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n200/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-24-page-04",
+      "blockId": "c24-p027"
+    },
+    "modernPlacement": null
+  },
+  {
+    "leaf": 217,
+    "path": "historic/aldin-leaf-217.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 70926,
+    "sha256": "e57d6d312b41a7e0b461748aed03645675696d409a820d1e028a7b970f0f1236",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "155",
+    "chapterNumber": 27,
+    "paragraphNumber": 2,
+    "description": "Two racehorses jump during the steeplechase; Ginger strains to keep up.",
+    "captionLeaf": 215,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n216/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-27-page-01",
+      "blockId": "c27-p002"
+    },
+    "modernPlacement": null
+  },
+  {
+    "leaf": 229,
+    "path": "historic/aldin-leaf-229.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 91944,
+    "sha256": "911afac77f623f819f0bdedb34c37850594ae026326096e4f9b2f2a721dcdc91",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "162",
+    "chapterNumber": 28,
+    "paragraphNumber": 13,
+    "description": "A man lifts a hoof to remove a stone while a carriage and a rider on a white horse wait.",
+    "captionLeaf": 227,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n228/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-28-page-03",
+      "blockId": "c28-p013"
+    },
+    "modernPlacement": {
+      "chapterId": "a-hard-road",
+      "blockId": "14-hired-horse"
+    }
+  },
+  {
+    "leaf": 253,
+    "path": "historic/aldin-leaf-253.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 107728,
+    "sha256": "02bf6fedaa3623201bff9e022d0f4ecd16720aa7eb1ac9e31ea5a66e7d46c4fd",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "183",
+    "chapterNumber": 32,
+    "paragraphNumber": 3,
+    "description": "At a busy horse fair, men examine horses near tents and flags.",
+    "captionLeaf": 251,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n252/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-32-page-01",
+      "blockId": "c32-p003"
+    },
+    "modernPlacement": {
+      "chapterId": "jerry-barker",
+      "blockId": "15-horse-fair"
+    }
+  },
+  {
+    "leaf": 273,
+    "path": "historic/aldin-leaf-273.webp",
+    "width": 631,
+    "height": 965,
+    "bytes": 83552,
+    "sha256": "5bcd397dd58076f340a2f3aae36bfd9bd15aa02c5d772a5df1db0f143199d620",
+    "orientation": "unchanged",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "199",
+    "chapterNumber": 34,
+    "paragraphNumber": 14,
+    "description": "Captain, a white army horse with an empty saddle, gallops across the battlefield after losing his rider.",
+    "captionLeaf": 271,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n272/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-34-page-03",
+      "blockId": "c34-p014"
+    },
+    "modernPlacement": null
+  },
+  {
+    "leaf": 359,
+    "path": "historic/aldin-leaf-359.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 79812,
+    "sha256": "7520d8331ada9d3cb2d7653580329e02540168ce160090eafd25c8cf5e2114b1",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "281",
+    "chapterNumber": 48,
+    "paragraphNumber": 1,
+    "description": "Men look over old and tired horses near a red-roofed building at a sale.",
+    "captionLeaf": 357,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n358/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-48-page-01",
+      "blockId": "c48-p001"
+    },
+    "modernPlacement": {
+      "chapterId": "jerrys-new-year",
+      "blockId": "22-hard-times"
+    }
+  },
+  {
+    "leaf": 373,
+    "path": "historic/aldin-leaf-373.webp",
+    "width": 917,
+    "height": 663,
+    "bytes": 78870,
+    "sha256": "b6d0951ccca6680271338b2d642d7805aa04efdc1324e5934afd2f19d04da402",
+    "orientation": "90 degrees clockwise",
+    "crop": "11.5% left,9.5% top,11% right,9% bottom; retain border and signature",
+    "printedCaptionPage": "290",
+    "chapterNumber": 49,
+    "paragraphNumber": 12,
+    "description": "A black horse pulls a small carriage with a lady seated inside along a quiet country road.",
+    "captionLeaf": 371,
+    "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe/page/n372/mode/1up",
+    "visualReview": "Actual original oriented plate and exported WebP visually inspected; subject and chronology verified against printed caption and matching 1877 passage.",
+    "classicPlacement": {
+      "chapterId": "chapter-49-page-02",
+      "blockId": "c49-p012"
+    },
+    "modernPlacement": null
+  }
+]

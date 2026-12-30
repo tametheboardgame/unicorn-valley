@@ -1,0 +1,14 @@
+<!-- block:c10-p005 -->
+"Dreadful! ah! it was dreadful; but it was not only the pain, though that was terrible and lasted a long time; it was not only the indignity of having my best ornament taken from me, though that was bad; but it was this, how could I ever brush the flies off my sides and my hind legs any more? You who have tails just whisk the flies off without thinking about it, and you can't tell what a torment it is to have them settle upon you and sting and sting, and have nothing in the world to lash them off with. I tell you it is a life-long wrong, and a life-long loss; but thank Heaven! they don't do it now."
+
+<!-- block:c10-p006 -->
+"What did they do it for then?" said Ginger.
+
+<!-- block:c10-p007 -->
+"For fashion!" said the old horse with a stamp of his foot; "for fashion! if you know what that means; there was not a well-bred young horse in my time that had not his tail docked in that shameful way, just as if the good God that made us, did not know what we wanted and what looked best."
+
+<!-- block:c10-p008 -->
+"I suppose it is fashion that makes them strap our heads up with those horrid bits that I was tortured with in London," said Ginger.
+
+<!-- block:c10-p009 -->
+"Of course it is," said he; "to my mind, fashion is one of the wickedest things in the world. Now look, for instance, at the way they serve dogs, cutting off their tails to make them look plucky, and shearing up their pretty little ears to a point to make them look sharp, forsooth. I had a dear friend once, a brown terrier; 'Skye,' they called her, she was so fond of me, that she never would sleep out of my stall; she made her bed under the manger, and there she had a litter of five as pretty little puppies as need be; none were drowned, for they were a valuable kind, and how pleased she was with them! and when they got their eyes open and crawled about, it was a real pretty sight; but one day the man came and took them all away; I thought he might be afraid I should tread upon them. But it was not so; in the evening poor Skye brought them back again, one by one in her mouth; not the happy little things that they were, but bleeding and crying pitifully; they had all had a piece of their tails cut off, and the soft flap of their pretty little ears was cut quite off. How their mother licked them, and how troubled she was, poor thing! I never forgot it. They healed in time, and they forgot the pain, but the nice soft flap that of course was intended to protect the delicate part of their ears from dust and injury, was gone for ever. Why don't they cut their own children's ears into points to make them look sharp? why don't they cut the end off their noses to make them look plucky? one would be just as sensible as the other. What right have they to torment and disfigure God's creatures?"

@@ -1,0 +1,33 @@
+{
+  "titleId": "the-sleeping-beauty",
+  "cover": "pyle-waking",
+  "source": "Mother’s Nursery Tales, E. P. Dutton & Company, New York, 1918",
+  "assets": [
+    {
+      "id": "pyle-waking",
+      "path": "illustrations/historic/pyle-waking.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_010.jpg",
+      "sourceSha256": "6dc8666dd2cb256f403d1002261251bd60c5af9f2db730f4ea165dfdb2c113e5",
+      "outputSha256": "d949a42c9e2f907a8f6a615ca0d9bcb2da0faba7d5d7e7dce04dfafa8c496b3f",
+      "sourceDimensions": [372, 331],
+      "dimensions": [372, 331],
+      "artist": "Katharine Pyle (1863–1938)",
+      "publicationYear": 1918,
+      "alt": "Pyle's original drawing of the newly awake princess sitting on her couch with the prince standing beside her.",
+      "classic": {
+        "chapterId": "page-08",
+        "blockId": "p041"
+      },
+      "modernChapterId": "the-gentle-awakening",
+      "modernBlockId": "the-princess-wakes",
+      "sourcePrintedPage": 10,
+      "sourceScanPhysicalLeaf": 24,
+      "caption": "Illustration by Katharine Pyle, 1918.",
+      "localDraftPath": "historic/pyle-waking.webp",
+      "review": "pass",
+      "reviewEvidence": "Exact embedded drawing printed on page 10 depicts an awake princess and prince; placed after the actual waking paragraph on Classic p041 rather than early in the tower approach. Reused as the Classic cover and correctly labelled Historic + Modern scene on Modern page 6. Actual source JPEG-derived WebP was visually compared alongside exact 1918 physical scan and matched composition/subject; no source-art edits except WebP conversion."
+    }
+  ],
+  "rightsStatus": "UK and US public domain; named author/artist died 1938",
+  "reviewStatus": "Actual original scan and Gutenberg WebP visually compared, exact historical scene anchor verified."
+}

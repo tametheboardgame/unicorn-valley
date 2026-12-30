@@ -8,10 +8,7 @@
       "filename": "sh2-b03-black-beauty-03-birtwick-v01.png",
       "bytes": 3363201,
       "sha256": "77cfd79df759cafdc26cbb8371490b88a8cf3588a769e38488a094b0d01a5550",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Birtwick: black horse with white star, right hind stocking and back patch, anatomically coherent, John and Gordon distinct, warm stables. Good anchor.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -19,10 +16,7 @@
       "filename": "sh2-b03-kitten-01-kittens-v01.png",
       "bytes": 3715565,
       "sha256": "f857026d54375ec491070219344a3ae31d6aae5d398a6761106b34a77332de63",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Exactly three distinct kittens, blue cottage door, green foliage and two distant ducks; paws and tails plausible, playful opening scene.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -30,10 +24,7 @@
       "filename": "sh2-b03-the-nightingale-01-forest-song-v01.png",
       "bytes": 3542706,
       "sha256": "2044db1c11600cc840985f645a084d38f7ec88ddd95160b1f2dfd38d62cfe6f9",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Girl olive robe, dark buns, basket; small brown nightingale on branch at sunset, palace at distance. Good anchors.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -41,10 +32,7 @@
       "filename": "sh2-b03-the-nightingale-02-emperor-reads-v01.png",
       "bytes": 3363893,
       "sha256": "e52a53f631927d05f7bcaaa2d2dbde9e02cd07396440aa501a008d115d494dba",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Emperor amber dragon robes, black gold headwear, thin beard, assistant ruby robes in richly painted palace; book legible as object without fake prose.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -52,10 +40,7 @@
       "filename": "sh2-b03-the-little-mermaid-01-coral-palace-v01.png",
       "bytes": 3749333,
       "sha256": "1206db25ef98d456ef09d7d54f29c0a9386fcd6a934bf5c921c392995599e04a",
-      "dimensions": [
-        1024,
-        1536
-      ],
+      "dimensions": [1024, 1536],
       "observed": "Young mermaid teal scale tail, long brown curls, red flower, green blouse, garden and statue. Portrait center-safe.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -63,10 +48,7 @@
       "filename": "sh2-b03-mice-01-doorstep-v02.png",
       "bytes": 3381763,
       "sha256": "f1e95288c685eac73804bc4816e9a7efc16753a2da0793001fc5056c82d2ddd9",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Two distinct brown and golden-grey mice approach red brick dollhouse, cream bay windows, open front door, floral rug, no empty pram.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -74,10 +56,7 @@
       "filename": "sh2-b03-kitten-04-wall-v02.png",
       "bytes": 3880525,
       "sha256": "01241726d32f5bf4f79c2db1224047a480a7782642c24a9e812d90a1ccfb3f2c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Three kittens in correct slate/white clothing, Tom blue suit buttons and straw hat falling beside stone cottage and pond, identity consistent.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -85,10 +64,7 @@
       "filename": "sh2-b03-puss-in-boots-01-boots-v01.png",
       "bytes": 3525358,
       "sha256": "91f7f7ed929b2b6e4d8225697de6d86802bc2adcc293f3e8fc3f002fe0cf648c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Puss grey tabby upright, brown boots, sack handed by tailor, three coins, Jack and mill in background.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -96,10 +72,7 @@
       "filename": "sh2-b03-the-little-mermaid-07-bargain-v02.png",
       "bytes": 3492945,
       "sha256": "db9f673cb5744366fef2c14bee6359042f9d0ccde10d47068ba87e5a98cf6223",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Bargain: same red flower, green blouse, teal tail, remote kelp cave, serpent-tailed elder and glowing potion; no palace.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -107,10 +80,7 @@
       "filename": "sh2-b03-phoenix-01-egg-discovery-v01.png",
       "bytes": 3006395,
       "sha256": "2f3b0bba6dc18483116b8e9df91f9737934f5f623f956dcc47aa1f1c3bd8312d",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings in brown/blue/green/pink, carpet dark blue floral border, golden glowing egg, fireplace and Edwardian room.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -118,10 +88,7 @@
       "filename": "sh2-b03-phoenix-02-phoenix-hatches-v01.png",
       "bytes": 3055217,
       "sha256": "22ed27699fc350295e4aff38b339ae0728113ca8a83cadb2b2ee59a6b741a10f",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same four siblings, clothes, room, carpet, bird hatching in fireplace with golden swirl; no redundant egg.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -129,10 +96,7 @@
       "filename": "sh2-b03-rapunzel-01-garden-bargain-v01.png",
       "bytes": 3711758,
       "sha256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Garden bargain: greens, father, witch and distant stone tower.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -140,10 +104,7 @@
       "filename": "sh2-b03-rapunzel-02-tower-songs-v01.png",
       "bytes": 3913221,
       "sha256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Rapunzel green dress/gold braid blue tie; high doorless round tower and birds.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -151,10 +112,7 @@
       "filename": "sh2-b03-rapunzel-03-a-new-friend-v01.png",
       "bytes": 3326003,
       "sha256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Corrected rope-free tower wall, prince navy/gold cloak reaches Rapunzel, no sword; same braid and tower.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -162,10 +120,7 @@
       "filename": "sh2-b03-rapunzel-04-silken-ladder-v01.png",
       "bytes": 3706649,
       "sha256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Corrected braid visible continuously from head down dress and to floor; knotting silk ladder, same room and clothes.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -173,10 +128,7 @@
       "filename": "sh2-b03-rapunzel-05-far-from-home-v01.png",
       "bytes": 3457293,
       "sha256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Short hair after cut, same green dress and blue sash, bundle, dry hills.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -184,10 +136,7 @@
       "filename": "sh2-b03-rapunzel-06-long-search-v01.png",
       "bytes": 3516137,
       "sha256": "e6679dffe3effa3a9788e83f6c288bc7d9d69b24d4f6e187cd2223aec9392639",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Prince worn gold cloak, cane, closed eyes and listening towards cottage in same dry landscape.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -195,10 +144,7 @@
       "filename": "sh2-b03-rapunzel-07-home-at-last-v01.png",
       "bytes": 3621491,
       "sha256": "124196ad31b5425d9704a91d7ecfcd86fe682d070fd36fe0dd3c35f1d1c15f7c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Short-haired Rapunzel, same prince now sighted, exactly two children at cottage with garden.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -206,10 +152,7 @@
       "filename": "sh2-b03-rumpelstiltskin-01-a-boast-v01.png",
       "bytes": 3474753,
       "sha256": "e7b5040fbed4834470eccde0ee592fe980e950aa722a4d4f36f4ff54517d7ab3",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Miller daughter red dress/white apron gold necklace, king purple, straw and empty spindle.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -217,10 +160,7 @@
       "filename": "sh2-b03-rumpelstiltskin-02-first-night-v01.png",
       "bytes": 3522556,
       "sha256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "First night necklace on chest, gold strands, matching man and daughter and spinning wheel.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -228,10 +168,7 @@
       "filename": "sh2-b03-rumpelstiltskin-03-third-night-v01.png",
       "bytes": 3559826,
       "sha256": "e7f72b0e9dd19c5cd02ce954646b95a7e8880a914d396892aab4c929b1919731",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Third night no jewellery, straw, same little man, apprehensive miller daughter.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -239,10 +176,7 @@
       "filename": "sh2-b03-rumpelstiltskin-04-the-promise-v01.png",
       "bytes": 3663837,
       "sha256": "52f16c4da049f24358e160252730e164db4ad98cc5861698505306f4a9fe91db",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Queen same facial identity dark hair, new teal gold robes, one baby, little man confronts her, same nursery next scene.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -250,10 +184,7 @@
       "filename": "sh2-b03-rumpelstiltskin-05-hidden-name-v01.png",
       "bytes": 3538382,
       "sha256": "38c80976ca389cdc12f3bf0f8ca796d5a7771b9cb42eb32c92654f9542cb4862",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Messenger woman and horse observe little man dancing at cottage fire at dusk; coherent and centre-safe cover.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -261,10 +192,7 @@
       "filename": "sh2-b03-rumpelstiltskin-06-last-guess-v01.png",
       "bytes": 3654847,
       "sha256": "8520ad5aae77b91e37d0c40bc44e640484def12283c40b062360533db7c4ee79",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Queen and baby same on chair in same nursery, little man exits whole and angry, gentle resolution.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -272,10 +200,7 @@
       "filename": "sh2-b03-kitten-02-tea-clothes-v01.png",
       "bytes": 3676845,
       "sha256": "5ba55b3c35ca4d5f6b4cf8e8d0e182057f2f571afa661d82af054a5a53ca105e",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Mrs Twitchit in pink dressing Tom in blue and two sisters white pinafores; straw hat on stool, correct three kittens.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -283,10 +208,7 @@
       "filename": "sh2-b03-kitten-03-spills-v01.png",
       "bytes": 3770649,
       "sha256": "731c6c9501b4f4502581a29adae65da5d6eb850c78a0df65060357d55abe1874",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Three kittens outside same blue doorway, Tom hat still on, sisters show green stains.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -294,10 +216,7 @@
       "filename": "sh2-b03-kitten-05-ducks-v02.png",
       "bytes": 3786602,
       "sha256": "f4bf894fb8af4a1cd5e2c3f36724cf579ee313b69d83ae43612ed3c49e321000",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Three white Puddle-Ducks beneath wall, bonnet and collar only starting to use clothes; correct progression.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -305,10 +224,7 @@
       "filename": "sh2-b03-kitten-06-drake-v02.png",
       "bytes": 3548215,
       "sha256": "f93cd62f494f2c0c012da44b523945f3be9f16390cf57f2283f5b60c86239ccd",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Three white ducks marching: drake blue suit, female ducks white pinafores and hat, no extra ducks.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -316,10 +232,7 @@
       "filename": "sh2-b03-kitten-08-pond-v02.png",
       "bytes": 3568135,
       "sha256": "4f4567385f93894f7ed95d9b93e85108619b40292d8ba6c37d5c9a1ec972d756",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Three white ducks in pond, same two pinafores, blue suit and straw hat floating; accurate finale.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -327,10 +240,7 @@
       "filename": "sh2-b03-mice-06-dolls-return-v02.png",
       "bytes": 3479855,
       "sha256": "e003648aa59e8344da669b6bcb00e49e695166dd7a9dbc48f88a42e7602d1c8c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Two porcelain dolls (blue blonde and pink dark-haired), toppled furniture and broken plaster feast; no animate mice in frame.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -338,10 +248,7 @@
       "filename": "sh2-b03-the-little-mermaid-02-five-sisters-v01.png",
       "bytes": 3885282,
       "sha256": "d1c79f6d126e55b901a92b2a18c4b743e6f47febf6ba97e17dc511bbfe3f637c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Exactly five older mermaid sisters plus main girl in teal with red flower; differentiated tails and same coral palace.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -349,10 +256,7 @@
       "filename": "sh2-b03-the-little-mermaid-03-first-sky-v02.png",
       "bytes": 3219337,
       "sha256": "b33984c03f286556395fa749718afa1c5cdcab7a1dbb6a881f9206104709ed40",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Mermaid peeks from sea observing distant ship prince under fireworks, no direct contact or surface palace; white flowers appropriate ceremonial wreath.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -360,10 +264,7 @@
       "filename": "sh2-b03-the-little-mermaid-05-rescue-shore-v01.png",
       "bytes": 3539278,
       "sha256": "6d745ff2f6d88452fd4bbf0c5cdfaa854903e969fac969c754aa0223d249544f",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Mermaid hidden behind rocks while dark-haired young woman calls help near unconscious prince on shore; dawn and distant mountain buildings.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -371,10 +272,7 @@
       "filename": "sh2-b03-the-little-mermaid-06-grandmother-story-v01.png",
       "bytes": 3652908,
       "sha256": "02111329a2055070376c1222ae5ca9807a9ade6e97d891cc96a0a2adb839a824",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same teal-tail red-flower girl and silver-haired grandmother purple tail, pearl jewellery in familiar palace garden.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -382,10 +280,7 @@
       "filename": "sh2-b03-the-nightingale-03-branch-singer-v02.png",
       "bytes": 3618228,
       "sha256": "5695387f962ae9c7187d08696ecdccca4dc26d3993e88b67fd9c791237953fc7",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same girl green robe, basket and three court visitors, small brown real bird now pointed out among willows.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -393,10 +288,7 @@
       "filename": "sh2-b03-the-nightingale-04-golden-perch-v02.png",
       "bytes": 3353470,
       "sha256": "bb18d23e23333b7ec4c0bce02255965c0f58f1d8b69fb212c66efd98be27c39a",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same emperor/throne/robe, actual brown bird on golden perch, girl once at far right, no premature mechanical bird.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -404,10 +296,7 @@
       "filename": "sh2-b03-phoenix-03-flight-to-france-v01.png",
       "bytes": 3080584,
       "sha256": "dc6d0facc249474de0ddfc47ff55ba95bdd30d034223d25c7a5e160ff3567196",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same four siblings and patterned carpet flying above cliffs and French countryside, golden phoenix at front.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -415,10 +304,7 @@
       "filename": "sh2-b03-phoenix-04-tower-rescue-v01.png",
       "bytes": 3320240,
       "sha256": "608f775f83bcda92257e3e08d21592e7cb4ab470bbf04c081121ca62a16d50af",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same children and rug in stone tower, phoenix flying with food basket, warm happy faces, correct rescue.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -426,10 +312,7 @@
       "filename": "sh2-b03-black-beauty-09-doctor-v01.png",
       "bytes": 3299685,
       "sha256": "db4c244022e19d941d2b0899753962b25a47db170785ed4f761d54b75a422bd7",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Black horse star, single right hind sock, white patch, John recognisable, doctor at door with lamp moonlit urgency.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -437,10 +320,7 @@
       "filename": "sh2-b03-black-beauty-17-polly-v01.png",
       "bytes": 3311215,
       "sha256": "40b74673dfe6f316ec071e5401fdb44c4a1eeec295f9b91b59646d83e920847a",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Black horse retained star, right hind white sock and back patch; Jerry moustache/cap and Polly at city doorway, carriage; distinct from John.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -448,10 +328,7 @@
       "filename": "sh2-b03-kitten-07-upstairs-v01.png",
       "bytes": 3466379,
       "sha256": "bb0a58d8808ab0889a10008afa07ad1cd5a5399be5663f1d551cd86b0d7e06cf",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Exactly three undressed kittens on four-poster bed, same grey and gold coats, pink curtains, no remaining clothes.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -459,10 +336,7 @@
       "filename": "sh2-b03-mice-05-bolster-v01.png",
       "bytes": 3351851,
       "sha256": "dc2fc7d4f2fa94703229c12671dbeb89e0efc6edf270bab70a9e5cf2c15861e2",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Two recognisable mice carry blue-striped bolster outside same red-brick dollhouse and floral carpet, feathers strewn.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -470,10 +344,7 @@
       "filename": "sh2-b03-puss-in-boots-04-fields-v01.png",
       "bytes": 3749467,
       "sha256": "d7e553623abfcd3dc9e6e9426be86a8ee6e2c7cbc13afa7a0a18ab8aebef582a",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same grey Puss with brown boots and sack, workers holding wheat, distant castle and cattle; no franchise styling.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -481,10 +352,7 @@
       "filename": "sh2-b03-the-nightingale-05-mechanical-gift-v01.png",
       "bytes": 3413708,
       "sha256": "e80e5bd6bacb4f272f663a243580a37af399bfa8bfb3d9f8e8a40f028e9ffe32",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Brown real bird and distinct gold jeweled wind-up bird, court characters retained, matching palace and one girl.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -492,10 +360,7 @@
       "filename": "sh2-b03-the-nightingale-06-open-window-v01.png",
       "bytes": 3306192,
       "sha256": "5e1bd10297a4a398a2821611ca5c8bdcd9a71b935be464b2629d3cb2b931832e",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Brown bird flying outside palace window as court applauds mechanical jeweled bird on golden perch; age-appropriate mood.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -503,10 +368,7 @@
       "filename": "sh2-b03-the-nightingale-08-free-friend-v01.png",
       "bytes": 3487509,
       "sha256": "7ebd7f7226c7b53fcce1cc55d2a7194aa29166c9104643ad36ad67abd4000148",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Restored emperor joyfully welcomes flying real bird, same mechanical toy rested on table, girl/court and gold robe.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -514,10 +376,7 @@
       "filename": "sh2-b03-phoenix-05-sunny-shore-v01.png",
       "bytes": 3358146,
       "sha256": "caa9e6f75730fe7494a4bbe8e99a8788c5f431153cf6ff176885de6f66e22aa6",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings, familiar carpet patterns and clothes, infant held by elder sister and smiling adult beside tropical shore.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -525,10 +384,7 @@
       "filename": "sh2-b03-black-beauty-19-ginger-london-v01.png",
       "bytes": 3280096,
       "sha256": "d84b81e43d6e05934b00efc80817c2a9d0ec56aeb78aa92ff74faaccdaa8159a",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Black Beauty has star/back patch/right hind white sock; Ginger chestnut with no white blaze, narrower build, London cab stand.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -536,10 +392,7 @@
       "filename": "sh2-b03-mice-02-feast-v02.png",
       "bytes": 3591018,
       "sha256": "6e0f8f3337390f46d42cfd0e945c460ab561992387dd54edb31125d5e100c393",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Pair of mice at miniature feast; distinct two coats, correct tiny red ham and toy banquet with intact food.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -547,10 +400,7 @@
       "filename": "sh2-b03-mice-03-plaster-v02.png",
       "bytes": 3696172,
       "sha256": "f2364c5e85213c0c37a102ba28d528adc55d6ca30d2a0ebfb1ddd5ae58f264e6",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same two mice, broken plaster ham revealing pale interior, small shovel, dining chairs/wallpaper; no real injury.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -558,10 +408,7 @@
       "filename": "sh2-b03-mice-08-sweeping-v01.png",
       "bytes": 3184389,
       "sha256": "d55ea4b8f752c910aa6bb333322eecf0d31b62cc86cf554b40bdb7a315aa46d7",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Hunca Munca tawny in pink dress/apron sweeping same dollhouse threshold, tiny mouse hole and floral rug.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -569,10 +416,7 @@
       "filename": "sh2-b03-the-sleeping-beauty-01-fairies-v02.png",
       "bytes": 3703176,
       "sha256": "156dee25dc68f5c0c4e539a3528b2f815f61901a7b98402bb8c121c615c68ff7",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Exactly six invited fairy godmothers with differentiated dresses, six jewel goblets, royal parents and one baby; no seventh yet.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -580,10 +424,7 @@
       "filename": "sh2-b03-the-sleeping-beauty-03-spindle-v02.png",
       "bytes": 3415603,
       "sha256": "d3af2c338195652e40b77fe750228001409a1fa367631c3e9de72098eb441ee1",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Princess pale blue/cream wearing long auburn braid approaching old woman and spindle, tower room view of countryside.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -591,10 +432,7 @@
       "filename": "sh2-b03-the-little-mermaid-04-storm-rescue-v01.png",
       "bytes": 3369420,
       "sha256": "18988fe942cbd22dc09f35054d58b8eebfd497a293b7ad2a81de6aa7c5cbacc6",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same teal-tailed young mermaid in storm supports unconscious prince, wreck in distance; non-graphic danger.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -602,10 +440,7 @@
       "filename": "sh2-b03-the-little-mermaid-08-human-feet-v01.png",
       "bytes": 3369277,
       "sha256": "18b33fff4619a4f3d2c495cbc08cd10d7cca2ccb742544143ad49c5ffb389825",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "New human legs/cloth and cloak, same brown hair and red flower, prince navy/gold helps at marble stairs; shoes plausible after clothing.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -613,10 +448,7 @@
       "filename": "sh2-b03-the-little-mermaid-09-sisters-visit-v01.png",
       "bytes": 3252265,
       "sha256": "dd5e56bc79e78d8d691f85592949c86aa330f02b2c8f4c1800eb47e6025a9605",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Main girl in teal dress with bare human feet at water edge, all five distinct sisters matched to initial colors and ornaments.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -624,10 +456,7 @@
       "filename": "sh2-b03-the-little-mermaid-10-wedding-ship-v01.png",
       "bytes": 3431615,
       "sha256": "0a041897ac31f6f8239a692e2966b2c8784c2b3700a6b67b7dcfa5524bfaf2ce",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same mermaid teal dress, prince navy/gold with dark-haired bride in lilac, on decorated wedding ship at night, no duplicate bride.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -635,10 +464,7 @@
       "filename": "sh2-b03-the-little-mermaid-11-dawn-air-v01.png",
       "bytes": 3038661,
       "sha256": "140ee36247a343f8bcdc7c9d0e42a27b5fe45b9d85600b5e095a79dc1df8db65",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Air-daughter peaceful transformation, main girl teal translucent dress with same long brown hair, three friendly air spirits and distant ship at dawn.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -646,10 +472,7 @@
       "filename": "sh2-b03-the-nightingale-07-night-of-illness-v02.png",
       "bytes": 3029342,
       "sha256": "f7cbc1e855a20975b28e594a1215c27092b545a80023db01bd0f44100c1f94cc",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Sick emperor with grey temples, same face/moustache, brown nightingale on window branch at night, gold toy inert on bedside table, gentle atmosphere.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -657,10 +480,7 @@
       "filename": "sh2-b03-black-beauty-21-winter-v01.png",
       "bytes": 3254705,
       "sha256": "7329ab7c541740668880126a2310821490a04b5073278feb8ba4d50353fdf70e",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same black horse and Jerry cap/coat/mustache, carriage and snow at Christmas London, right hind sock.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -668,10 +488,7 @@
       "filename": "sh2-b03-black-beauty-23-farmer-v01.png",
       "bytes": 3383164,
       "sha256": "0e69795922822c593fcf695501eede10ea3914770d7e57d93815c456a6446c25",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Farmer and boy in meadow greet rescued horse, exact star/back patch/right hind sock, knee scars visible.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -679,10 +496,7 @@
       "filename": "sh2-b03-black-beauty-24-last-home-v01.png",
       "bytes": 3440531,
       "sha256": "3c86211bc77df165183ab8c9019f4cf9e081491acc1049f7abe218b147f4f00e",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Three ladies behind fence, adult Joe greeting horse on green pasture, coat star/back patch/sock and knee scars retained.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -690,10 +504,7 @@
       "filename": "sh2-b03-mice-04-paper-fire-v02.png",
       "bytes": 3527985,
       "sha256": "c893b8b3b8e96a7404f0750bc51319ab9160c803a58f86fb5cc738d522395440",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Toy stove visibly red crumpled paper, not real flames; same mice, fake fish and spilled glass beads.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -701,10 +512,7 @@
       "filename": "sh2-b03-mice-07-christmas-coin-v02.png",
       "bytes": 3538117,
       "sha256": "9971c31759580b0233956ebff40b6b7f53aeb1e584c6a91578eec933ec90fac2",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same two porcelain dolls asleep pink/blue, two mice returning silver coin to stocking at bedside, lamplight.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -712,10 +520,7 @@
       "filename": "sh2-b03-puss-in-boots-02-court-v02.png",
       "bytes": 3191134,
       "sha256": "e563543d06b496f42d5f1a064317f8594528361d1972a220474da16b523522c5",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same gray tabby boots, alone bows before King with apples in sack; court no Jack or tailor.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -723,10 +528,7 @@
       "filename": "sh2-b03-puss-in-boots-03-river-v01.png",
       "bytes": 3723905,
       "sha256": "36e8843eeb7ee8dc8d0a9fd10c991d3128a457292b50c19978bee1ac3909bef3",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Jack now borrowed blue gold coat at riverbank with King and Princess, carriage and Puss racing ahead; no active danger.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -734,10 +536,7 @@
       "filename": "sh2-b03-puss-in-boots-05-lion-v03.png",
       "bytes": 3133899,
       "sha256": "46332e6d8c47f818220cf988ccfdb4f86387f69d627818032a33847653177e80",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Puss same coat, brown boots, castle room with giant lion in vest, non-graphic confrontation.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -745,10 +544,7 @@
       "filename": "sh2-b03-puss-in-boots-06-mouse-v02.png",
       "bytes": 3218796,
       "sha256": "35110017f7e05f9b5c608322ed2f03f93d77d11f0e56b267209a421f58baea73",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Puss holds basket near open gate, single brown mouse with one tail intact leaves safely; sack and castle architecture.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -756,10 +552,7 @@
       "filename": "sh2-b03-the-sleeping-beauty-02-curse-v02.png",
       "bytes": 3649539,
       "sha256": "0fc20e86439ffd202e84b137313950fcf627ee90622ee7f2a51a4efa431e38a4",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Six gemstone goblets same colors; queen, king, baby and sixth kind silver-haired fairy, seventh dark robed fairy distinct in background.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -767,10 +560,7 @@
       "filename": "sh2-b03-the-sleeping-beauty-04-forest-v02.png",
       "bytes": 3566608,
       "sha256": "783af801bc136599ed32ac46536c61dcbe9fa7d8805bd5db82eef45e3813dab2",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Dark impenetrable thorn forest with distant tower, no open path before spell.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -778,10 +568,7 @@
       "filename": "sh2-b03-the-sleeping-beauty-05-roses-v02.png",
       "bytes": 3754117,
       "sha256": "6c70571f5f8b53669e7c3e3bafdb828fa80181dddd4a970cf97a6f6f6d2520da",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Prince rides white horse toward castle through open rose path, correct coat and direction.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -789,10 +576,7 @@
       "filename": "sh2-b03-the-sleeping-beauty-06-waking-v01.png",
       "bytes": 3506605,
       "sha256": "e76d9d8796189801778c8c621a2f3f140a0703b5c2fcbff33c4216022152f767",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same auburn braided heroine seated green sofa in same spindle room awake, prince politely extends hand, no kiss.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -800,10 +584,7 @@
       "filename": "sh2-b03-the-sleeping-beauty-07-garden-v01.png",
       "bytes": 3824378,
       "sha256": "dac9d6cd34de833755281c42acfdbfc04cd918c7c198a4df7a3c127e53bfbae1",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same pair clothes, rose walkway and castle, friendly conversation and center-safe composition.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -811,10 +592,7 @@
       "filename": "sh2-b03-phoenix-06-flower-crown-v01.png",
       "bytes": 3576539,
       "sha256": "ff8845fe21ef2893a5f389844cb393d2d35d58b809b981771afa69b2d0ca8339",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Cook receives flower crown willingly from warm island hosts, two sisters visible nearby, dignified community.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -822,10 +600,7 @@
       "filename": "sh2-b03-phoenix-07-rani-gifts-v01.png",
       "bytes": 3565288,
       "sha256": "607f7c97708a450e7a09ebb5f424d5f72c4f8b3725a3f89c108c5c7c2fdbf5bf",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Rani offers brassware and textiles to same four children on exact blue/red carpet, respectful market context.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -833,10 +608,7 @@
       "filename": "sh2-b03-phoenix-08-bazaar-kindness-v01.png",
       "bytes": 3171343,
       "sha256": "b783b1f0bbe28d1947ccbf3d3531997b889b08d39a5f39336797cd7e9988252e",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four children carry rolled carpet at bazaar with Mrs Biddle handing it back, familiar medallion and fringe.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -844,10 +616,7 @@
       "filename": "sh2-b03-black-beauty-01-meadow-v02.png",
       "bytes": 3427497,
       "sha256": "45b52ea38695644044937f3c1d8d3d2298e73c682366e46e5fa95bb25de34957",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Black foal with single visible right hind stocking, star and faint back patch; mare brown, meadow.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -855,10 +624,7 @@
       "filename": "sh2-b03-black-beauty-02-growing-up-v01.png",
       "bytes": 3408452,
       "sha256": "336d4f2362532a124af27a674ae899ff40724abda225dea46e2babe2742f05fc",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Grown black horse with correct star, back patch, sock; handler introduces bridle beside cottage.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -866,10 +632,7 @@
       "filename": "sh2-b03-black-beauty-05-storm-v01.png",
       "bytes": 3747268,
       "sha256": "a573b308f7bd2e96422d81146a10fa8f742422f6d1a0449545c46118333ab1dc",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Storm: Beauty harnessed correctly, John on ground and Squire in carriage, broken bridge ahead, right hind sock.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -877,10 +640,7 @@
       "filename": "sh2-b03-black-beauty-06-safe-home-v01.png",
       "bytes": 3470931,
       "sha256": "b7b177361772e956dd36826413b582d0bd641a92474b169268a0410122592d5f",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Safe stable: John dries horse with towel, Squire beside, storm clearing, no added characters.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -888,10 +648,7 @@
       "filename": "sh2-b03-black-beauty-10-joe-v01.png",
       "bytes": 3243762,
       "sha256": "8da02eb7378df3a6d14e818374638b2b5b86fc6b58ed291852d9505b1413e32a",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Young Joe and Squire Gordon, same black horse drinks from bucket, markings consistent.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -899,10 +656,7 @@
       "filename": "sh2-b03-black-beauty-11-earlshall-v01.png",
       "bytes": 3596229,
       "sha256": "735e5fd855e704c21315ce481034046022851628b5a7540c00d60f0dcab08e8b",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Earlshall carriage with black Beauty and chestnut Ginger, reins and formal livery, correct noble house.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -910,10 +664,7 @@
       "filename": "sh2-b03-black-beauty-15-horse-fair-v02.png",
       "bytes": 3471100,
       "sha256": "8c7c5a1e3625e6feb5777dce4c6e8752b6030c838b7f84e9c96cc9d05ac82989",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Jerry examines knee at fair, both horse front knees visibly scarred, same correct coat and cap.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -921,10 +672,7 @@
       "filename": "sh2-b03-black-beauty-16-london-cab-v02.png",
       "bytes": 3270322,
       "sha256": "a953bbe1372e350a3db9bca16c6baad46041b80e1468903cd61d2dfe1d4721f8",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "London black cab correctly behind horse; Jerry driving, star and sock retained.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -932,10 +680,7 @@
       "filename": "sh2-b03-black-beauty-18-dolly-v02.png",
       "bytes": 3618759,
       "sha256": "88099462f6db1e7545e078a75606a1cf2ff5e6b71799abba2000c36d877e387c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Dolly hands parcel to Jerry under rainy cab shelter, older man and horse visible; same coat/people.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -943,10 +688,7 @@
       "filename": "sh2-b03-black-beauty-20-kindness-v02.png",
       "bytes": 3422797,
       "sha256": "fa98c6b7bbe86799f471b01bc203f506066ea8f2852dc322220141b1b141835d",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Jerry gently holds bucket for horse, markings and London stable setting maintained, no duplicate person.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -954,10 +696,7 @@
       "filename": "sh2-b03-black-beauty-22-hard-times-v03.png",
       "bytes": 3567049,
       "sha256": "52b26d1d1156e5ecafdf89664a7ec9be2feeb0ab59594574a10235f4566a1bed",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Corrected hard times: loaded cart distinctly behind black horse, Jakes and burgundy-clad woman, knees scarred, same star/sock.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -965,10 +704,7 @@
       "filename": "sh2-b03-puss-in-boots-07-hearth-v02.png",
       "bytes": 3314782,
       "sha256": "981d9740f46b845b28f5eee618c7f6b0961cbf465bff895e7409653d9bba69ef",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Puss same grey-tabby face, resting on cushion beside safe hearth with matched pair of brown boots; gentle exact closing motif.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -976,10 +712,7 @@
       "filename": "sh2-b03-phoenix-09-fire-office-v01.png",
       "bytes": 3162234,
       "sha256": "5432f79c1396cd92aba510b0edd662a1c99c3acff1cb4fe6a84723bef4cd5fb8",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings same colours, phoenix perched on boy arm outside fire-insurance office, no carpet, correct period street.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -987,10 +720,7 @@
       "filename": "sh2-b03-phoenix-10-boardroom-song-v01.png",
       "bytes": 2888627,
       "sha256": "38c95bb8bfb9237526970257104312217b26ad9f6fbe1916adb9279d41f8593b",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings watch adult clerks singing with songbooks, phoenix on mantel, no rug/carpet in office.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -998,10 +728,7 @@
       "filename": "sh2-b03-phoenix-11-secret-passage-v01.png",
       "bytes": 3183601,
       "sha256": "56311f3870a9e580f64f465b62c7aa9646a720abc86662cfa772ac3eacba119b",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings, same golden phoenix and rolled carpet inspecting coin hoard in vaulted passage, accurate identities.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1009,10 +736,7 @@
       "filename": "sh2-b03-phoenix-12-french-family-v01.png",
       "bytes": 3122944,
       "sha256": "7455c02fa92d1909ba1a4d0c6a4d5a1b50277372c44aa94c891e90981c4735b1",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings plus Henri and his mother at decorated Christmas tree, same outfits, phoenix atop tree.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1020,10 +744,7 @@
       "filename": "sh2-b03-phoenix-13-mysterious-delivery-v01.png",
       "bytes": 3258733,
       "sha256": "bafb321bc9514681b2eb68ede83e3c651d0afc0ab4a5e72d954453830814dc92",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four children in familiar Edwardian room writing wish together, same carpet and fireplace, phoenix perched above.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1031,10 +752,7 @@
       "filename": "sh2-b03-black-beauty-04-friends-v02.png",
       "bytes": 3563488,
       "sha256": "049dcaa12b407956e5d97d5b974419fbf586a74ec4ee9c3f27077e12d5fcc938",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Three horses together in orchard: black Beauty right hind sock and back patch, pure chestnut Ginger, dappled grey pony.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1042,10 +760,7 @@
       "filename": "sh2-b03-black-beauty-07-inn-v02.png",
       "bytes": 3456592,
       "sha256": "06e5b846df81a1d5d3175e08f659ad8a8025fb149b4b6bb5d825bf1461ef9553",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Black Beauty and Ginger in stable at night, single stocking and no Ginger blaze, stable attendant feeding hay, cozy atmosphere.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1053,10 +768,7 @@
       "filename": "sh2-b03-black-beauty-08-rescue-v02.png",
       "bytes": 3284226,
       "sha256": "65830573bb02926d65e6b0947754b9ac739febc2ed7d92ea787d463ed9a0be66",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Night rescue: rescued Beauty foreground and Ginger being led from smoky stable, Squire and younger worker; no graphic fire peril.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1064,10 +776,7 @@
       "filename": "sh2-b03-black-beauty-12-ginger-v02.png",
       "bytes": 3482657,
       "sha256": "91af7909c7dbccbd30ca91a46c134c617253c2ebe66bb9163c1b5ae733f1c31d",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Ginger chestnut, bearing rein, distressed but unharmed visible, two new handlers distinct, Beauty watching from side; noble house.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1075,10 +784,7 @@
       "filename": "sh2-b03-black-beauty-13-fall-v02.png",
       "bytes": 3225372,
       "sha256": "b9c42a65ae6a435cc5b906482ad3659c0d02396727fc85e81e4e056bbfc28aef",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "After the fall, Beauty standing with new grey knee marks, correct star and single sock, helpers illuminate lane; no graphic injury.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1086,10 +792,7 @@
       "filename": "sh2-b03-black-beauty-14-hired-horse-v02.png",
       "bytes": 3410129,
       "sha256": "2b80f97b233ad82dc9a2b3675c40c8e331c128dc6298b223676ab54d6ccb06c7",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Hired horse scene with handler and seated farrier checking raised hoof, scars visible; carriage correctly behind horse, same markings.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1097,10 +800,7 @@
       "filename": "sh2-b03-phoenix-14-sea-of-cats-v01.png",
       "bytes": 3299523,
       "sha256": "ff4f15b8b4d08ba27b4cf43bc5abcb06115a3bbd1de4ff7ecff4a626ef0052cc",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Crowded nursery with a sea of fluffy Persian cats (illustrates the 199, not claiming every animal visible), same four siblings at doorway and rug/room.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1108,10 +808,7 @@
       "filename": "sh2-b03-phoenix-16-burglar-milks-cow-v01.png",
       "bytes": 3231720,
       "sha256": "11e0b6e04f38928b00d6e90827116e338cbfdf9e3359db6b08db17dd5c661add",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Brown cow milked by kind helper under adult supervision; four siblings, phoenix, numerous cats and same medallion rug, safe whimsical scene.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1119,10 +816,7 @@
       "filename": "sh2-b03-phoenix-17-darning-the-carpet-v01.png",
       "bytes": 3255450,
       "sha256": "e410c9f67178ea4f9453efd5ebb52bee6be7a10edbaaad7a94c573c426160218",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Anthea and Jane same blue/pink clothes repairing torn rug with thread and needles, phoenix on mantel.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1130,10 +824,7 @@
       "filename": "sh2-b03-phoenix-18-flower-wedding-v01.png",
       "bytes": 3538259,
       "sha256": "a010db3e7a958b101301ff2c099e2010124d836bd38aad7b79d8aad069b1af11",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Island wedding: cook in white with same face/flower crown, former burglar groom, dignified island community and four children, no duplicate sibling.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1141,10 +832,7 @@
       "filename": "sh2-b03-phoenix-15-unexpected-cow-v01.png",
       "bytes": 3164477,
       "sha256": "a4478c73b8fdde2a72c84ef9142bae96658a974f1fe3ffd006f2b1a6c82135dd",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Solid brown cow stands mostly balanced in same nursery amid many cats, four children peering in from doorway and phoenix on mantel; coat matches milk scene.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1152,10 +840,7 @@
       "filename": "sh2-b03-phoenix-19-rooftop-separation-v01.png",
       "bytes": 3192646,
       "sha256": "2848160b825347e9aa63be526fcd07397512eca86c98fdfb7e2853bfee4ce901",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Two elder siblings on one worn flying carpet with phoenix, two younger on bare rooftop, no duplicate rug or people, correct clothes and view of London.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1163,10 +848,7 @@
       "filename": "sh2-b03-phoenix-21-tired-phoenix-v01.png",
       "bytes": 2852015,
       "sha256": "16bfaee91e432d2ebed989ad2548e86d95f0c86bb7df778811d817b1d62ca814",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Robert in green kneels beside tired golden phoenix resting at hearth, progressively worn rug in foreground and no extra children.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1174,10 +856,7 @@
       "filename": "sh2-b03-phoenix-23-baby-safe-again-v01.png",
       "bytes": 3332564,
       "sha256": "e0d070ec56536c2b34293287d800c429e7719db768c5fccd051bb8338df9876c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Exactly four siblings and baby Lamb in the nursery, identical outfits and worn rug, phoenix on mantel and Anthea entering.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1185,10 +864,7 @@
       "filename": "sh2-b03-phoenix-24-farewell-and-gifts-v01.png",
       "bytes": 3033576,
       "sha256": "3c8384181eb99b351cb843b179c3af14485c0c9f3f26332bc2f243660e693e1e",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings gather tenderly around golden Phoenix as final farewell, no carpet after wishes spent, familiar hearth and warm glimmer.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1196,10 +872,7 @@
       "filename": "sh2-b03-phoenix-20-home-and-presents-v01.png",
       "bytes": 3359385,
       "sha256": "8e7caa5bbc922498f0965a1c38b34a1ce2656affad4a4c26bd8b3ef38a3936b5",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings preparing gifts at usual nursery table, worn repaired rug visible, Mother enters in purple, phoenix hidden as required.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     },
@@ -1207,10 +880,7 @@
       "filename": "sh2-b03-phoenix-22-theatre-rescue-v01.png",
       "bytes": 3092582,
       "sha256": "3f9853afd02fa086c558ed08a8ac46f79817a86477abf7184425d43e1566183c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings on worn single rug in period theatre box, golden phoenix glowing, usher guiding audience out, no modern signage or graphic danger.",
       "result": "PASS source visual continuity, exact local hash and match to title Drive staging ledger"
     }

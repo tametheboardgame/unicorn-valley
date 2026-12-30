@@ -165,7 +165,7 @@
           "estimatedModernPages": 4,
           "estimatedModernArt": 8,
           "editorialNote": "Domestic miniature scale and Hunca Munca/Tom Thumb identities; make restitution explicit.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         },
         {
           "order": 2,
@@ -182,7 +182,7 @@
           "estimatedModernPages": 4,
           "estimatedModernArt": 8,
           "editorialNote": "Three kittens and individual outfits, clothing losses in correct order, continuity with Jemima.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         },
         {
           "order": 3,
@@ -199,7 +199,7 @@
           "estimatedModernPages": 7,
           "estimatedModernArt": 7,
           "editorialNote": "Original Pyle folktale; no film franchise styling; trickery, non-graphic peril.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         },
         {
           "order": 4,
@@ -216,7 +216,7 @@
           "estimatedModernPages": 7,
           "estimatedModernArt": 7,
           "editorialNote": "Use the specific Pyle plot; treat agency and consent appropriately in modern retelling.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         },
         {
           "order": 5,
@@ -233,7 +233,7 @@
           "estimatedModernPages": 6,
           "estimatedModernArt": 7,
           "editorialNote": "Tower geometry, age progression and hair; escape/healing without graphic injury.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         },
         {
           "order": 6,
@@ -250,7 +250,7 @@
           "estimatedModernPages": 6,
           "estimatedModernArt": 7,
           "editorialNote": "Straw→gold and three-night guessing; modern ending non-graphic, historical text faithful.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         },
         {
           "order": 7,
@@ -267,7 +267,7 @@
           "estimatedModernPages": 5,
           "estimatedModernArt": 8,
           "editorialNote": "Real versus mechanical bird, sensitive historical setting without caricature.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         },
         {
           "order": 8,
@@ -284,7 +284,7 @@
           "estimatedModernPages": 8,
           "estimatedModernArt": 11,
           "editorialNote": "Andersen's bittersweet ending, not the modern film; non-graphic sacrifice, ocean/land identity.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         },
         {
           "order": 9,
@@ -301,7 +301,7 @@
           "estimatedModernPages": 14,
           "estimatedModernArt": 24,
           "editorialNote": "First-person horse welfare, exact stable coat/star markings across years, non-graphic suffering.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         },
         {
           "order": 10,
@@ -318,11 +318,11 @@
           "estimatedModernPages": 12,
           "estimatedModernArt": 24,
           "editorialNote": "Follow Five Children and It characters, preserve sibling continuity; sensitive historical cultural depictions in modern retelling.",
-          "stage": "source_qualification_pending"
+          "stage": "candidate_qualified_pending_CI"
         }
       ],
       "targetAfterBatch": 47,
-      "status": "in_production"
+      "status": "candidate_qualified_pending_CI"
     },
     {
       "id": "SH2-B04",

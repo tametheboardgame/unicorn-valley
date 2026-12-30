@@ -1,0 +1,94 @@
+{
+  "wifRun": 52777007812,
+  "manifestHead": "6450a876eab61421b612a67045ea8d0a40750690",
+  "actualWifHead": "c1243c9ad095bcdf08341c304c95b0191480f414",
+  "actualWifTree": "ee34b76dc1e2f9a9f4bd67827add925cb34a0f73",
+  "titleId": "rapunzel",
+  "results": [
+    {
+      "title": "rapunzel",
+      "scene": "01-garden-bargain",
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
+      "expectedGitBlob": "0b013414c1ddd1456ab78c9114baed1a1ea5bc48",
+      "actualGitBlob": "0b013414c1ddd1456ab78c9114baed1a1ea5bc48",
+      "expectedSize": 574044,
+      "actualSize": 574044,
+      "dimensions": [1536, 1024],
+      "sha256": "731698733a1292571147ba7c5a9b94acee40e6321d2b55c593e571bcbc30b763",
+      "exact": true
+    },
+    {
+      "title": "rapunzel",
+      "scene": "02-tower-songs",
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+      "expectedGitBlob": "417ecbadb68bc91ba6321fd8b5b647176e9dda75",
+      "actualGitBlob": "417ecbadb68bc91ba6321fd8b5b647176e9dda75",
+      "expectedSize": 642290,
+      "actualSize": 642290,
+      "dimensions": [1536, 1024],
+      "sha256": "4ee98a03d25755dbfbb76c6b5acc413c137fd7c699a371d464be5a13dea2a416",
+      "exact": true
+    },
+    {
+      "title": "rapunzel",
+      "scene": "03-a-new-friend",
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
+      "expectedGitBlob": "1ec4435ce9ae7557e75c0d19040cdbda6cc9b7f4",
+      "actualGitBlob": "1ec4435ce9ae7557e75c0d19040cdbda6cc9b7f4",
+      "expectedSize": 483278,
+      "actualSize": 483278,
+      "dimensions": [1536, 1024],
+      "sha256": "b13b3c7617d56366bbb8bfd723a5879ef19a188c1fb768caff12ae4dc6d68d61",
+      "exact": true
+    },
+    {
+      "title": "rapunzel",
+      "scene": "04-silken-ladder",
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+      "expectedGitBlob": "10cc6fe99ace393fa6e217d68e6e027abf498ce3",
+      "actualGitBlob": "10cc6fe99ace393fa6e217d68e6e027abf498ce3",
+      "expectedSize": 589390,
+      "actualSize": 589390,
+      "dimensions": [1536, 1024],
+      "sha256": "1da47bb1bab4071b50b355a31170a3fb570f99d5839d141fbf6eb968d50174c8",
+      "exact": true
+    },
+    {
+      "title": "rapunzel",
+      "scene": "05-far-from-home",
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
+      "expectedGitBlob": "cefd545797442245c0d164f2f302db6218b84971",
+      "actualGitBlob": "cefd545797442245c0d164f2f302db6218b84971",
+      "expectedSize": 491502,
+      "actualSize": 491502,
+      "dimensions": [1536, 1024],
+      "sha256": "9e7e28282ab16163faae032a41f91bda77d776fdcf1af16b6ea7438ad54bc589",
+      "exact": true
+    },
+    {
+      "title": "rapunzel",
+      "scene": "06-long-search",
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+      "expectedGitBlob": "d52f51547cf6bf638ef928ca4c9944adfc81f3e7",
+      "actualGitBlob": "d52f51547cf6bf638ef928ca4c9944adfc81f3e7",
+      "expectedSize": 538310,
+      "actualSize": 538310,
+      "dimensions": [1536, 1024],
+      "sha256": "d374cbc630162bfa984ecf8fa84a6aa3c65e8ab84f599c04604535b669403808",
+      "exact": true
+    },
+    {
+      "title": "rapunzel",
+      "scene": "07-home-at-last",
+      "path": "public/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+      "expectedGitBlob": "4a714ec1ca4bcf276fe1cae5fcc563e579194bbe",
+      "actualGitBlob": "4a714ec1ca4bcf276fe1cae5fcc563e579194bbe",
+      "expectedSize": 561698,
+      "actualSize": 561698,
+      "dimensions": [1536, 1024],
+      "sha256": "b658696248a06f9329e0ec757703b34ad3fd5cd5c44c0528818ef83bb0981178",
+      "exact": true
+    }
+  ],
+  "status": "success_exact_actual_git_webp_matches_independent_local_decode"
+}

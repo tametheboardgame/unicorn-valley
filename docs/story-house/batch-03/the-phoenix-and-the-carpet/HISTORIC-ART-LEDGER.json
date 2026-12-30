@@ -1,0 +1,604 @@
+[
+  {
+    "id": "strand-title",
+    "sourceLeaf": 2,
+    "pdfCrop": [
+      65,
+      50,
+      570,
+      377
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "cover",
+    "alt": "Original Strand illustrated title header: siblings riding the carpet with the phoenix flying above; original title lettering.",
+    "path": "illustrations/historic/strand-title.webp",
+    "width": 1010,
+    "height": 654,
+    "sha256": "2d869b7f7147a46c72c946ca270e0a69c298e2fcf703947f1869d9b2cde57074",
+    "bytes": 52418,
+    "classicChapterId": null,
+    "classicTextEvidence": null,
+    "modernAfterBlockId": null,
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-egg",
+    "sourceLeaf": 5,
+    "pdfCrop": [
+      65,
+      407,
+      540,
+      747
+    ],
+    "incidentalProseMasks": [
+      [
+        416,
+        704,
+        540,
+        747
+      ]
+    ],
+    "anchor": "c01-p039",
+    "alt": "The four children scramble to catch the glowing egg on their newly unfolded carpet.",
+    "path": "illustrations/historic/strand-egg.webp",
+    "width": 950,
+    "height": 680,
+    "sha256": "71eceb3c09b2ba5465b1d242ff1a0ff9ef984919203ee02a36867570b44d643e",
+    "bytes": 89594,
+    "classicChapterId": "chapter-01-page-04",
+    "classicTextEvidence": "As the last fold was unrolled something hard and loud-sounding bumped out of it and trundled along the nursery floor. All the children scrambled for it, and Cyril got it. He took it to the gas. It was shaped like an egg, very yellow and shiny, half-transparent, and it had an odd sort of light in it that changed as you held it in different ways. It was as though it was an egg with a yolk of pale fire that just showed through the stone.",
+    "modernAfterBlockId": "01-egg-discovery",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-hatching",
+    "sourceLeaf": 8,
+    "pdfCrop": [
+      245,
+      292,
+      595,
+      724
+    ],
+    "incidentalProseMasks": [
+      [
+        395,
+        292,
+        595,
+        361
+      ]
+    ],
+    "anchor": "c01-p091",
+    "alt": "The children gather around the fireplace as the phoenix spreads its wings.",
+    "path": "illustrations/historic/strand-hatching.webp",
+    "width": 700,
+    "height": 864,
+    "sha256": "8a1852ec595ac1857c1e79a53503b0f645a4039a436be4c9d671dfea7605518c",
+    "bytes": 98046,
+    "classicChapterId": "chapter-01-page-09",
+    "classicTextEvidence": "The bird rose in its nest of fire, stretched its wings, and flew out into the room. It flew round and round, and round again, and where it passed the air was warm. Then it perched on the fender. The children looked at each other. Then Cyril put out a hand towards the bird. It put its head on one side and looked up at him, as you may have seen a parrot do when it is just going to speak, so that the children were hardly astonished at all when it said, ‘Be careful; I am not nearly cool yet.’",
+    "modernAfterBlockId": "02-phoenix-hatches",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-portrait",
+    "sourceLeaf": 9,
+    "pdfCrop": [
+      84,
+      192,
+      530,
+      472
+    ],
+    "incidentalProseMasks": [
+      [
+        296,
+        461,
+        530,
+        472
+      ]
+    ],
+    "anchor": "c01-p103",
+    "alt": "Robert and Anthea show the phoenix a portrait by the hearth.",
+    "path": "illustrations/historic/strand-portrait.webp",
+    "width": 892,
+    "height": 560,
+    "sha256": "593e84f319fb428d7deea28eb0889b07714efe8d705c9671535efe20862c1a1f",
+    "bytes": 65534,
+    "classicChapterId": "chapter-01-page-09",
+    "classicTextEvidence": "‘My fame has lived then for two thousand years,’ it said. ‘Allow me to look at my portrait.’ It looked at the page which Robert, kneeling down, spread out in the fender, and said—",
+    "modernAfterBlockId": "02-phoenix-hatches-follow-up",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-tower",
+    "sourceLeaf": 16,
+    "pdfCrop": [
+      72,
+      61,
+      426,
+      575
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c02-p065",
+    "alt": "The magic carpet hovers above the open battlements of a square stone tower.",
+    "path": "illustrations/historic/strand-tower.webp",
+    "width": 708,
+    "height": 1028,
+    "sha256": "98a2b4e5352f41b4cc3991d5bb1ba2bc6ba65ad12c8b3c88062b42ef62474a73",
+    "bytes": 63250,
+    "classicChapterId": "chapter-02-page-06",
+    "classicTextEvidence": "The carpet made a disconcerting bound, and next moment it was hovering above the square top of the tower. Then slowly and carefully it began to sink under them. It was like a lift going down with you at the Army and Navy Stores.",
+    "modernAfterBlockId": "03-flight-to-france",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-chestnuts",
+    "sourceLeaf": 18,
+    "pdfCrop": [
+      55,
+      161,
+      445,
+      600
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c02-p112",
+    "alt": "The phoenix flutters down into the tower carrying food for the waiting children.",
+    "path": "illustrations/historic/strand-chestnuts.webp",
+    "width": 780,
+    "height": 878,
+    "sha256": "195bd0a0adbee00fdfdc32141ac55637146614cc54fb88264161fc0537ed4c73",
+    "bytes": 74710,
+    "classicChapterId": "chapter-02-page-09",
+    "classicTextEvidence": "At last it came. It looked very big as it fluttered down between the walls, and as it neared them the children saw that its bigness was caused by a basket of boiled chestnuts which it carried in one claw. In the other it held a piece of bread. And in its beak was a very large pear. The pear was juicy, and as good as a very small drink. When the meal was over every one felt better, and the question of how to get home was discussed without any disagreeableness. But no one could think of any way out of the difficulty, or even out of the tower; for the Phoenix, though its beak and claws had fortunately been strong enough to carry food for them, was plainly not equal to flying through the air with four well-nourished children.",
+    "modernAfterBlockId": "04-tower-rescue",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-shore",
+    "sourceLeaf": 24,
+    "pdfCrop": [
+      65,
+      160,
+      590,
+      597
+    ],
+    "incidentalProseMasks": [
+      [
+        330,
+        160,
+        590,
+        219
+      ],
+      [
+        65,
+        410,
+        202,
+        597
+      ]
+    ],
+    "anchor": "c03-p073",
+    "alt": "The cook and the children arrive on the carpet beside a sunny shore and lush trees.",
+    "path": "illustrations/historic/strand-shore.webp",
+    "width": 1050,
+    "height": 874,
+    "sha256": "ffb2b34d2b1a0e85cc1cb52ac404615e7a6b038287b073b89b6aa04b7a483182",
+    "bytes": 74302,
+    "classicChapterId": "chapter-03-page-07",
+    "classicTextEvidence": "It certainly was; for the trusty carpet had laid itself out on a southern shore that was sunny and no mistake, as Robert remarked. The greenest of green slopes led up to glorious groves where palm-trees and all the tropical flowers and fruits that you read of in Westward Ho! and Fair Play were growing in rich profusion. Between the green, green slope and the blue, blue sea lay a stretch of sand that looked like a carpet of jewelled cloth of gold, for it was not greyish as our northern sand is, but yellow and changing—opal-coloured like sunshine and rainbows. And at the very moment when the wild, whirling, blinding, deafening, tumbling upside-downness of the carpet-moving stopped, the children had the happiness of seeing three large live turtles waddle down to the edge of the sea and disappear in the water. And it was hotter than you can possibly imagine, unless you think of ovens on a baking-day.",
+    "modernAfterBlockId": "05-sunny-shore",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-office",
+    "sourceLeaf": 41,
+    "pdfCrop": [
+      175,
+      200,
+      450,
+      680
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c05-p103",
+    "alt": "Four children stand outside a grand fire insurance office with a phoenix emblem.",
+    "path": "illustrations/historic/strand-office.webp",
+    "width": 550,
+    "height": 960,
+    "sha256": "9b7c8b9de02f9f2184555d02e5bfafcde71c2998027858b8e75628377c1db882",
+    "bytes": 59824,
+    "classicChapterId": "chapter-05-page-06",
+    "classicTextEvidence": "Presently the children came to a great house in Lombard Street, and there, on each side of the door, was the image of the Phoenix carved in stone, and set forth on shining brass were the words—",
+    "modernAfterBlockId": "09-fire-office",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-song",
+    "sourceLeaf": 46,
+    "pdfCrop": [
+      145,
+      76,
+      550,
+      453
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c05-p184",
+    "alt": "A group of office staff gather around the mantelpiece and sing to the phoenix.",
+    "path": "illustrations/historic/strand-song.webp",
+    "width": 810,
+    "height": 754,
+    "sha256": "380932ee5504867eb81b8d72f5d2c62bdca242184f317b4ff17f1356c4a67782",
+    "bytes": 68812,
+    "classicChapterId": "chapter-05-page-11",
+    "classicTextEvidence": "Absently the manager began to sing, and one by one the rest joined—",
+    "modernAfterBlockId": "10-boardroom-song",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-tree",
+    "sourceLeaf": 53,
+    "pdfCrop": [
+      50,
+      53,
+      455,
+      366
+    ],
+    "incidentalProseMasks": [
+      [
+        365,
+        240,
+        455,
+        366
+      ]
+    ],
+    "anchor": "c06-p101",
+    "alt": "Henri and his mother admire the phoenix on their little Christmas tree.",
+    "path": "illustrations/historic/strand-tree.webp",
+    "width": 810,
+    "height": 626,
+    "sha256": "90228e7b7ca20e31e52a90775d81297bf1c018e2b9f9bbf34a586aa0594d9678",
+    "bytes": 36090,
+    "classicChapterId": "chapter-06-page-08",
+    "classicTextEvidence": "Then there was a struggle in the breast of Robert, and out fluttered the Phoenix—spread his gold wings, flew to the top of the Christmas-tree, and perched there.",
+    "modernAfterBlockId": "12-french-family",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-written-wish",
+    "sourceLeaf": 59,
+    "pdfCrop": [
+      40,
+      237,
+      378,
+      638
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c07-p070",
+    "alt": "Cyril writes a request with Jane and Robert beside him and the phoenix on the carpet.",
+    "path": "illustrations/historic/strand-written-wish.webp",
+    "width": 676,
+    "height": 802,
+    "sha256": "ae2d60375614dca9f50f29832c809a281aaed0486d4c598ed50ad457acdf885c",
+    "bytes": 62696,
+    "classicChapterId": "chapter-07-page-08",
+    "classicTextEvidence": "So a leaf was torn from Anthea’s arithmetic book, and on it Cyril wrote in large round-hand the following:",
+    "modernAfterBlockId": "13-mysterious-delivery",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-cats",
+    "sourceLeaf": 61,
+    "pdfCrop": [
+      66,
+      182,
+      562,
+      579
+    ],
+    "incidentalProseMasks": [
+      [
+        340,
+        182,
+        562,
+        290
+      ],
+      [
+        341,
+        277,
+        496,
+        304
+      ]
+    ],
+    "anchor": "c07-p093",
+    "alt": "A child peers through an open door at the unexpected crowd of fluffy Persian cats.",
+    "path": "illustrations/historic/strand-cats.webp",
+    "width": 992,
+    "height": 794,
+    "sha256": "d9873302d8257fdfc2c80e933293cabb6c483f1fa93d548d5f1f5a1c5967b2b8",
+    "bytes": 71632,
+    "classicChapterId": "chapter-07-page-10",
+    "classicTextEvidence": "The gas had been left full on after tea, and everything in the room could be plainly seen by the ten eyes at the door. At least, not everything, for though the carpet was there it was invisible, because it was completely covered by the hundred and ninety-nine beautiful objects which it had brought from its birthplace.",
+    "modernAfterBlockId": "14-sea-of-cats",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-cow",
+    "sourceLeaf": 65,
+    "pdfCrop": [
+      174,
+      418,
+      594,
+      865
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c08-p042",
+    "alt": "The children surround the surprised cow among the Persian cats in the nursery.",
+    "path": "illustrations/historic/strand-cow.webp",
+    "width": 840,
+    "height": 894,
+    "sha256": "0caec2c2ba2c2e6a4f4ecc859f136583dece53d5ee978feefec7a7a0925fa40e",
+    "bytes": 77544,
+    "classicChapterId": "chapter-08-page-03",
+    "classicTextEvidence": "Anthea had always been afraid of cows; but now she tried to be brave.",
+    "modernAfterBlockId": null,
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-torn-carpet",
+    "sourceLeaf": 72,
+    "pdfCrop": [
+      64,
+      290,
+      498,
+      654
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c09-p027",
+    "alt": "The four children hold their damaged carpet up to the light while the phoenix watches.",
+    "path": "illustrations/historic/strand-torn-carpet.webp",
+    "width": 868,
+    "height": 728,
+    "sha256": "c6ed18be6608d053ac1e95773d8e94663a9e558d32c38ac3b1cbc7094715bb03",
+    "bytes": 88874,
+    "classicChapterId": "chapter-09-page-03",
+    "classicTextEvidence": "‘Its life with you has not been a luxurious one,’ said the Phoenix.",
+    "modernAfterBlockId": "17-darning-the-carpet",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-darning",
+    "sourceLeaf": 74,
+    "pdfCrop": [
+      203,
+      222,
+      591,
+      584
+    ],
+    "incidentalProseMasks": [
+      [
+        203,
+        222,
+        276,
+        290
+      ],
+      [
+        203,
+        290,
+        244,
+        345
+      ],
+      [
+        203,
+        497,
+        253,
+        584
+      ],
+      [
+        203,
+        222,
+        291,
+        244
+      ],
+      [
+        203,
+        222,
+        322,
+        249
+      ]
+    ],
+    "anchor": "c09-p065",
+    "alt": "Anthea and Jane carefully darn the magic carpet while the phoenix perches nearby.",
+    "path": "illustrations/historic/strand-darning.webp",
+    "width": 776,
+    "height": 724,
+    "sha256": "a84c1c9c467edeea494ab345f30827511e3625bd5aa51fd1c9043551905b0b83",
+    "bytes": 84312,
+    "classicChapterId": "chapter-09-page-06",
+    "classicTextEvidence": "Meantime Jane and Anthea darned away as hard as they could, to make the carpet as strong as possible. For all felt how terrible it would be if the precious burglar, while being carried to the sunny southern shore, were to tumble through a hole in the carpet, and be lost for ever in the sunny southern sea.",
+    "modernAfterBlockId": "17-darning-the-carpet",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Actual decoded crop re-inspected; removed surviving typeset word fragment at top left via an additional mask limited to adjacent prose, with subject, linework and H.R. Millar signature unaltered."
+  },
+  {
+    "id": "strand-aunts",
+    "sourceLeaf": 85,
+    "pdfCrop": [
+      156,
+      331,
+      582,
+      755
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c10-p125",
+    "alt": "Robert and Jane face the two suspicious aunts as the clergyman enters the room.",
+    "path": "illustrations/historic/strand-aunts.webp",
+    "width": 852,
+    "height": 848,
+    "sha256": "2e7ef093ad8d0f3ba44c53fb9fe01a8fdf75b02db7db963dd08874efb46df49e",
+    "bytes": 64428,
+    "classicChapterId": "chapter-10-page-08",
+    "classicTextEvidence": "In another minute he had let himself in with his latch-key and had mounted the stairs. As he came into the room Jane and Robert each uttered a shriek of joy so loud and so sudden that the ladies leaped with surprise, and nearly let them go.",
+    "modernAfterBlockId": "20-home-and-presents-setup",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-tired",
+    "sourceLeaf": 90,
+    "pdfCrop": [
+      329,
+      475,
+      564,
+      864
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c11-p046",
+    "alt": "Two children tend the tired phoenix beside the fireplace.",
+    "path": "illustrations/historic/strand-tired.webp",
+    "width": 470,
+    "height": 778,
+    "sha256": "957a70619022afc9b75fbece22911adfdb402408b9902413ce03807b32373be8",
+    "bytes": 52602,
+    "classicChapterId": "chapter-11-page-04",
+    "classicTextEvidence": "The Phoenix perched on the fender, and its conversation, as usual, was entertaining and instructive—like school prizes are said to be. But it seemed a little absent-minded, and even a little sad.",
+    "modernAfterBlockId": "21-tired-phoenix",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-theatre",
+    "sourceLeaf": 93,
+    "pdfCrop": [
+      247,
+      260,
+      559,
+      726
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c11-p092",
+    "alt": "The four children stand together near the theatre box door amid the smoke.",
+    "path": "illustrations/historic/strand-theatre.webp",
+    "width": 624,
+    "height": 932,
+    "sha256": "7e1f4c5b6088ea5ff46cf92752c1839f7a4781772182c6ae1bab2007c0860f2f",
+    "bytes": 56760,
+    "classicChapterId": "chapter-11-page-08",
+    "classicTextEvidence": "‘Not much,’ said Cyril, and he opened the door of the box.",
+    "modernAfterBlockId": "22-theatre-rescue",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-lamb",
+    "sourceLeaf": 100,
+    "pdfCrop": [
+      175,
+      377,
+      600,
+      787
+    ],
+    "incidentalProseMasks": [
+      [
+        175,
+        377,
+        260,
+        462
+      ],
+      [
+        175,
+        377,
+        600,
+        380
+      ]
+    ],
+    "anchor": "c12-p100",
+    "alt": "The safely returned Lamb sits on the carpet surrounded by his siblings and the phoenix.",
+    "path": "illustrations/historic/strand-lamb.webp",
+    "width": 850,
+    "height": 820,
+    "sha256": "8817511405e153f0c6bafd84c6d9fc17e5c4600e1d16f6a719c4892dd17c86e8",
+    "bytes": 60536,
+    "classicChapterId": "chapter-12-page-06",
+    "classicTextEvidence": "For there, on the floor, lay the carpet, and on the carpet, surrounded by his brothers and by Jane, sat the Lamb. He had covered his face and clothes with vaseline and violet powder, but he was easily recognizable in spite of this disguise.",
+    "modernAfterBlockId": "23-baby-safe-again",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-last-carpet",
+    "sourceLeaf": 102,
+    "pdfCrop": [
+      65,
+      88,
+      593,
+      471
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c12-p135",
+    "alt": "The siblings gently spread out what is left of their threadbare carpet as the phoenix watches.",
+    "path": "illustrations/historic/strand-last-carpet.webp",
+    "width": 1056,
+    "height": 766,
+    "sha256": "7039d4a9970fe2278a789b0c8c39b6062db686551357ff3307f14f8e9db4535c",
+    "bytes": 85716,
+    "classicChapterId": "chapter-12-page-08",
+    "classicTextEvidence": "The children spread out what was left of the carpet. And, after all, though this was just what they would have wished to have happened, all hearts were sad. Then they put half a scuttle of coal on the fire and went out, closing the door on the Phoenix—left, at last, alone with the carpet.",
+    "modernAfterBlockId": "23-baby-safe-again",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  },
+  {
+    "id": "strand-gift-box",
+    "sourceLeaf": 104,
+    "pdfCrop": [
+      95,
+      359,
+      554,
+      723
+    ],
+    "incidentalProseMasks": [],
+    "anchor": "c12-p173",
+    "alt": "Mother, Father and the children gather around the wonderful box of unexpected presents.",
+    "path": "illustrations/historic/strand-gift-box.webp",
+    "width": 918,
+    "height": 728,
+    "sha256": "78ddc48c7312d9b5df8f5c731e2302390b39a7e11a7e1722be14656f5707f80f",
+    "bytes": 80808,
+    "classicChapterId": "chapter-12-page-11",
+    "classicTextEvidence": "It was instantly opened. It was a big wooden box, and it had to be opened with a hammer and the kitchen poker; the long nails came squeaking out, and boards scrunched as they were wrenched off. Inside the box was soft paper, with beautiful Chinese patterns on it—blue and green and red and violet. And under the paper—well, almost everything lovely that you can think of. Everything of reasonable size, I mean; for, of course, there were no motors or flying machines or thoroughbred chargers. But there really was almost everything else. Everything that the children had always wanted—toys and games and books, and chocolate and candied cherries and paint-boxes and photographic cameras, and all the presents they had always wanted to give to father and mother and the Lamb, only they had never had the money for them. At the very bottom of the box was a tiny golden feather. No one saw it but Robert, and he picked it up and hid it in the breast of his jacket, which had been so often the nesting-place of the golden bird. When he went to bed the feather was gone. It was the last he ever saw of the Phoenix.",
+    "modernAfterBlockId": "24-farewell-and-gifts-follow-up",
+    "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
+    "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+  }
+]

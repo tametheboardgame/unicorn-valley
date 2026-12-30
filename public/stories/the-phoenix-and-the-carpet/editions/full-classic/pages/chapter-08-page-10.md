@@ -1,0 +1,11 @@
+<!-- block:c08-p102 -->
+‘Well, miss,’ said the burglar, ‘you know best ‘ow you come by them cats, and why you don’t like the police, so I’ll give myself away free, and trust to your noble ‘earts. (You’d best bale out a bit, the pan’s getting fullish.) I was a-selling oranges off of my barrow—for I ain’t a burglar by trade, though you ‘ave used the name so free—an’ there was a lady bought three ‘a’porth off me. An’ while she was a-pickin’ of them out—very careful indeed, and I’m always glad when them sort gets a few over-ripe ones—there was two other ladies talkin’ over the fence. An’ one on ‘em said to the other on ‘em just like this—
+
+<!-- block:c08-p103 -->
+“‘I’ve told both gells to come, and they can doss in with M’ria and Jane, ‘cause their boss and his missis is miles away and the kids too. So they can just lock up the ‘ouse and leave the gas a-burning, so’s no one won’t know, and get back bright an’ early by ‘leven o’clock. And we’ll make a night of it, Mrs Prosser, so we will. I’m just a-going to run out to pop the letter in the post.” And then the lady what had chosen the three ha’porth so careful, she said: “Lor, Mrs Wigson, I wonder at you, and your hands all over suds. This good gentleman’ll slip it into the post for yer, I’ll be bound, seeing I’m a customer of his.” So they give me the letter, and of course I read the direction what was written on it afore I shoved it into the post. And then when I’d sold my barrowful, I was a-goin’ ‘ome with the chink in my pocket, and I’m blowed if some bloomin’ thievin’ beggar didn’t nick the lot whilst I was just a-wettin’ of my whistle, for callin’ of oranges is dry work. Nicked the bloomin’ lot ‘e did—and me with not a farden to take ‘ome to my brother and his missus.’
+
+<!-- block:c08-p104 -->
+‘How awful!’ said Anthea, with much sympathy.
+
+<!-- block:c08-p105 -->
+‘Horful indeed, miss, I believe yer,’ the burglar rejoined, with deep feeling. ‘You don’t know her temper when she’s roused. An’ I’m sure I ‘ope you never may, neither. And I’d ‘ad all my oranges off of ‘em. So it came back to me what was wrote on the ongverlope, and I says to myself, “Why not, seein’ as I’ve been done myself, and if they keeps two slaveys there must be some pickings?” An’ so ‘ere I am. But them cats, they’ve brought me back to the ways of honestness. Never no more.’

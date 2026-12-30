@@ -1,0 +1,160 @@
+{
+  "title": "The Tale of Tom Kitten",
+  "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+  "style": "Original luminous warm watercolour and ink, rich handpainted texture, closely observed natural animal anatomy, Edwardian domestic setting; 1536×1024 landscape, no text/watermark, characters central 70% for cover crop. Use actual approved generated identity anchors in later images; inspect each final image and mapping.",
+  "identity": "Tom: plump brown striped tabby, powder-blue trousers/jacket, straw hat after washing, clothing losses in plot order. Moppet: silver-grey tabby white muzzle and bib; Mittens: tawny tabby creamy chest. Both girls white pinafores, later reversed and lost; natural fur beforehand and ending. Mrs Tabitha: white/grey patched adult, violet-rose gown, cream apron. Puddle-Ducks: white, orange bills/webbed feet. Jemima borrows straw hat, Rebeccah white tucker, Drake blue suit. No own bonnet/shawl in this episode. Same doorstep, flowers, mossy stone wall, lane, pond.",
+  "scenes": [
+    {
+      "id": "generated-01-kittens",
+      "filename": "the-tale-of-tom-kitten-01-kittens.webp",
+      "expectedDriveName": "sh2-b03-kitten-01-kittens-v01.png",
+      "modernAnchor": {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "three-little-kittens"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p09-b02"
+      },
+      "alt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers.",
+      "prompt": "Cover-readable centre-safe wide illustration, three natural-furred kittens tumbly at slate cottage doorstep, spring pink hollyhocks and ferns. Tom plump brown-striped tabby front centre, Moppet silver-grey tabby white muzzle and white bib, Mittens tawny tabby and creamy chest. Exactly three kittens, each with one tail, no clothing.",
+      "status": "source_and_wif_verified",
+      "revision": 1,
+      "reviewEvidence": "Exactly three distinct kitten identities, grey Moppet, tawny Mittens and plump brown Tom, natural paws and tails, no clothes, slate cottage blue doorway with hollyhocks. Centre-safe anchor.",
+      "actualGitWebpBlobSha": "288fa7110fb20898d71f3d735fa35e6238d53048"
+    },
+    {
+      "id": "generated-02-tea-clothes",
+      "filename": "the-tale-of-tom-kitten-02-tea-clothes.webp",
+      "expectedDriveName": "sh2-b03-kitten-02-tea-clothes-v01.png",
+      "modernAnchor": {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "smart-new-clothes"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p21-b01"
+      },
+      "alt": "Mrs Tabitha Twitchit has dressed the three kittens for tea and adjusts Tom’s tight blue suit.",
+      "prompt": "Warm cottage bedroom, mother adult white-grey patched cat violet-rose dress and cream apron, gently sewing/fastening Tom's blue jacket and trousers (hued powder blue, cream collar, straw hat nearby). Two sisters beside him in white pinafores and tuckers. Exactly four cats total; one tail each, buttons few.",
+      "status": "source_and_wif_verified",
+      "revision": 1,
+      "reviewEvidence": "Correct four feline identities, two white pinafores, Tom in powder-blue suit with straw hat set aside, mother white-grey in rose dress adjusts button. Interior cottage.",
+      "actualGitWebpBlobSha": "7eada746e25ca3ea29b5255c9f0bf7b94f1bbcf0"
+    },
+    {
+      "id": "generated-03-spills",
+      "filename": "the-tale-of-tom-kitten-03-spills.webp",
+      "expectedDriveName": "sh2-b03-kitten-03-spills-v01.png",
+      "modernAnchor": {
+        "chapterId": "up-the-garden-wall",
+        "blockId": "green-smears"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p25-b02"
+      },
+      "alt": "Moppet and Mittens look at green smears on their white pinafores after tumbling, while Tom stands nearby in his blue suit and straw hat.",
+      "prompt": "Flower garden path, Mittens and Moppet trip gently and smudge white pinafores with green stains, no injuries. Tom nearby wearing same blue outfit and hat intact (buttons strain). Sisters both visibly in frocks, exactly three kittens.",
+      "status": "source_and_wif_verified",
+      "revision": 1,
+      "reviewEvidence": "Three kittens on correct slate cottage doorstep, two girls inspecting green smears after tumbling, Tom still clothed with blue suit and one straw hat. Same identities all visible.",
+      "actualGitWebpBlobSha": "f728e944fa32f353a44d8651b031a88c453db3ad"
+    },
+    {
+      "id": "generated-04-wall",
+      "filename": "the-tale-of-tom-kitten-04-wall.webp",
+      "expectedDriveName": "sh2-b03-kitten-04-wall-v02.png",
+      "modernAnchor": {
+        "chapterId": "up-the-garden-wall",
+        "blockId": "buttons-everywhere"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p30-b02"
+      },
+      "alt": "Tom climbs to the garden wall as his sisters try to fix his loosening blue clothes.",
+      "prompt": "Mossy cottage stone garden wall with ferns and pink flowers, three kittens atop. Tom in same blue jacket/trousers but loose several buttons bouncing and straw hat slipping toward lane, sisters white pinafores turned backwards, Moppet white tucker absent. No duplicates; emphasize small buttons harmless, comic.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 correct slate cottage and wall, exactly three cats; sisters white reversed dresses, Tom jacket loosening and straw hat dropping, natural feline paws.",
+      "actualGitWebpBlobSha": "f4452e067c37e04e7267b9342c4ef1e68d6c78a9"
+    },
+    {
+      "id": "generated-05-ducks",
+      "filename": "the-tale-of-tom-kitten-05-ducks.webp",
+      "expectedDriveName": "sh2-b03-kitten-05-ducks-v02.png",
+      "modernAnchor": {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "three-puddle-ducks"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p37-b01"
+      },
+      "alt": "Three white Puddle-Ducks look up towards the unseen kittens on the garden wall; Jemima wears the straw hat and Rebeccah the white tucker.",
+      "prompt": "Three white Puddle-Ducks with orange bills and webbed feet in lane below the same stone garden wall. One adult drake bare, one named Jemima wearing fallen straw hat, Rebeccah wears white tucker. Kittens on wall (Tom loosening clothes, two white pinafores), no extra ducks or kittens. Use Jemima's known white-duck anatomy; not her own later blue bonnet/shawl, just borrowed straw hat. All three ducks single beak, two feet.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 three white Puddle-Ducks looking up at unseen kittens, correct stone wall, one hat/tucker and no premature blue clothing. No duplicated kittens or dollhouse.",
+      "actualGitWebpBlobSha": "f057c3a65fbbfd3e9c76eee5960d4ea4b0fa0480"
+    },
+    {
+      "id": "generated-06-drake",
+      "filename": "the-tale-of-tom-kitten-06-drake.webp",
+      "expectedDriveName": "sh2-b03-kitten-06-drake-v02.png",
+      "modernAnchor": {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "a-very-smart-drake"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p45-b01"
+      },
+      "alt": "Mr Drake Puddle-Duck waddles off in Tom’s ill-fitting blue jacket and trousers, with the two other ducks.",
+      "prompt": "Exactly three ducks marching along cottage lane, proud drake wearing too-tight powder-blue jacket and trousers open at front missing buttons, Jemima straw hat and Rebeccah white tucker/pinafore, no kittens; one bill and two web feet each, clean child-friendly humour.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 exactly three all-white ducks, same straw hat and tucker, both pinafores and one blue jacket/trouser set on larger drake with open front; marching along stone-walled lane; no dollhouse.",
+      "actualGitWebpBlobSha": "4a959dcc45ef8ca092db3c394d56b8b0d32d0aa9"
+    },
+    {
+      "id": "generated-07-upstairs",
+      "filename": "the-tale-of-tom-kitten-07-upstairs.webp",
+      "expectedDriveName": "sh2-b03-kitten-07-upstairs-v01.png",
+      "modernAnchor": {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "mischief-upstairs"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p53-b02"
+      },
+      "alt": "The three kittens romp around a red-curtained bed upstairs while Mother’s tea party is downstairs.",
+      "prompt": "Only three unclothed naturally furred kittens playing in warm cottage attic bedroom around red canopy bed: Brown Tom peeps from high side, grey-white Moppet tumbles on blanket, tawny Mittens paws curtain. Scattered linens, not the borrowed blue suit (ducks have it). No ducks or adult present. No dangerous jumps or injury.",
+      "status": "source_and_wif_verified",
+      "revision": 1,
+      "reviewEvidence": "Exactly three natural-furred kittens in red-curtained bed scene, no extra outfit or animal. Correct upstairs noisy antic.",
+      "actualGitWebpBlobSha": "4aa1a57dbe167d13698b04f20e7d6e393c8f23e6"
+    },
+    {
+      "id": "generated-08-pond",
+      "filename": "the-tale-of-tom-kitten-08-pond.webp",
+      "expectedDriveName": "sh2-b03-kitten-08-pond-v02.png",
+      "modernAnchor": {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "clothes-in-the-pond"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p56-b02"
+      },
+      "alt": "The three white Puddle-Ducks search a pond as the borrowed hat and clothes float away.",
+      "prompt": "Exactly three white ducks partly afloat in a calm lily pond, orange bills, two web feet each if visible; one straw hat and blue suit floating separately, pale white fabric clearly on water, ducks unclothed now. Lily pads and pink flowers, gentle comic bemusement.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 exactly three unclothed white ducks in pond, one straw hat and one blue suit/two pinafores separated on water; removes wrongly lingering dressed kittens and duplicate garments.",
+      "actualGitWebpBlobSha": "59b18560dd3781971a23bc2f55b708a5507ee179"
+    }
+  ]
+}

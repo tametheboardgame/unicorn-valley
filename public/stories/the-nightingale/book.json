@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 2,
+  "id": "the-nightingale",
+  "title": "The Nightingale",
+  "description": "A little woodland bird teaches a lonely emperor that friendship and kindness are worth more than jewels.",
+  "catalogueBlurb": "A little songbird teaches an emperor the value of love and freedom.",
+  "cover": {
+    "path": "illustrations/generated/the-nightingale-01-forest-song.webp",
+    "alt": "A small grey-brown nightingale sings in a forest as the kitchen girl listens."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-34.webp",
+        "alt": "The emperor sits beneath an ornate canopy while attendants bend towards him."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Decorative p.3 headband is ornamental, not a scene. Historic sepia Death plate in Classic only; remaining three period narrative illustrations mapped in both historical sets. Actual crops and page mappings individually inspected."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-nightingale-01-forest-song.webp",
+        "alt": "A small grey-brown nightingale sings in a forest as the kitchen girl listens."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging identities and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "friendship", "kindness", "birds", "fairy-tale", "illustrated"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Hans Christian Andersen's 1843 tale, as translated by H. L. Brækstad in 1900",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Nightingale",
+          "notes": "Respectful fairy-tale Chinese setting, no origins caricature, natural song and care rather than splendour. Original court threats simplified; Death is a non-graphic shadow in the Modern telling, not a medical claim. The little bird stays free and returns as a friend. Classic retains dated racial terms, court threats and religious imagery; read together if appropriate."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging identities and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1843,
+        "curatorNotes": "Respectful fairy-tale Chinese setting, no origins caricature, natural song and care rather than splendour. Original court threats simplified; Death is a non-graphic shadow in the Modern telling, not a medical claim. The little bird stays free and returns as a friend. Classic retains dated racial terms, court threats and religious imagery; read together if appropriate."
+      },
+      "chapters": [
+        {
+          "id": "the-palace-and-the-forest",
+          "title": "The Palace and the Forest",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-search",
+          "title": "The Search for a Singer",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "a-song-worth-more-than-gold",
+          "title": "A Song Worth More Than Gold",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-jewel-bird",
+          "title": "The Jewel Bird",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-song-at-the-window",
+          "title": "The Song at the Window",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Decorative p.3 headband is ornamental, not a scene. Historic sepia Death plate in Classic only; remaining three period narrative illustrations mapped in both historical sets. Actual crops and page mappings individually inspected."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-search",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-37",
+                  "path": "illustrations/historic/tegner-leaf-37.webp",
+                  "alt": "A company of court officials descends the steps through the palace gardens.",
+                  "placement": "full-width",
+                  "width": 401,
+                  "height": 1054,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "kitchen-girl"
+                }
+              ]
+            },
+            {
+              "chapterId": "a-song-worth-more-than-gold",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-34",
+                  "path": "illustrations/historic/tegner-leaf-34.webp",
+                  "alt": "The emperor sits beneath an ornate canopy while attendants bend towards him.",
+                  "placement": "full-width",
+                  "width": 697,
+                  "height": 949,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "golden-perch"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-song-at-the-window",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-44",
+                  "path": "illustrations/historic/tegner-leaf-44.webp",
+                  "alt": "The emperor stands in his robes beside his bed while court attendants watch.",
+                  "placement": "full-width",
+                  "width": 746,
+                  "height": 407,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "free-friend"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging identities and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-palace-and-the-forest",
+              "illustrations": [
+                {
+                  "id": "generated-01-forest-song",
+                  "blockId": "forest-song",
+                  "path": "illustrations/generated/the-nightingale-01-forest-song.webp",
+                  "alt": "A small grey-brown nightingale sings in a forest as the kitchen girl listens.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-emperor-reads",
+                  "blockId": "emperor-reads",
+                  "path": "illustrations/generated/the-nightingale-02-emperor-reads.webp",
+                  "alt": "The emperor reads a book in his porcelain palace and looks surprised.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-search",
+              "illustrations": [
+                {
+                  "id": "generated-03-branch-singer",
+                  "blockId": "branch-singer",
+                  "path": "illustrations/generated/the-nightingale-03-branch-singer.webp",
+                  "alt": "The kitchen girl points the courtiers towards the tiny bird on a branch.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-song-worth-more-than-gold",
+              "illustrations": [
+                {
+                  "id": "generated-04-golden-perch",
+                  "blockId": "golden-perch",
+                  "path": "illustrations/generated/the-nightingale-04-golden-perch.webp",
+                  "alt": "The nightingale sings from a golden perch while tears glisten in the emperor’s eyes.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-jewel-bird",
+              "illustrations": [
+                {
+                  "id": "generated-05-mechanical-gift",
+                  "blockId": "mechanical-gift",
+                  "path": "illustrations/generated/the-nightingale-05-mechanical-gift.webp",
+                  "alt": "A jewelled mechanical bird sings beside the living nightingale.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-open-window",
+                  "blockId": "open-window",
+                  "path": "illustrations/generated/the-nightingale-06-open-window.webp",
+                  "alt": "The nightingale flies from an open palace window towards his forest.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-song-at-the-window",
+              "illustrations": [
+                {
+                  "id": "generated-07-night-of-illness",
+                  "blockId": "night-of-illness",
+                  "path": "illustrations/generated/the-nightingale-07-night-of-illness.webp",
+                  "alt": "The nightingale sings at the moonlit window beside the ill emperor’s bed.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-free-friend",
+                  "blockId": "free-friend",
+                  "path": "illustrations/generated/the-nightingale-08-free-friend.webp",
+                  "alt": "Morning sunshine fills the palace as the emperor lets his friend fly free.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, Fairy Tales and Stories, H. L. Brækstad translation, New York: The Century Co., 1900, pp. 1–13 (text pp. 3–8, 11–13; plate p.9, blank reverse p.10)",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Complete named historical English story, collation against the actual 1900 scan and OCR; no intentional abridgment. Original historical prose and ending retained; reflow, typographic spacing and corrections of obvious transcription defects only. UK/US rights established."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Decorative p.3 headband is ornamental, not a scene. Historic sepia Death plate in Classic only; remaining three period narrative illustrations mapped in both historical sets. Actual crops and page mappings individually inspected."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1843,
+        "curatorNotes": "Complete verified source text. Classic retains dated racial terms, court threats and religious imagery; read together if appropriate."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Nightingale",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Continued (9)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Continued (10)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Continued (11)",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "Continued (12)",
+          "path": "editions/full-classic/pages/page-12.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Decorative p.3 headband is ornamental, not a scene. Historic sepia Death plate in Classic only; remaining three period narrative illustrations mapped in both historical sets. Actual crops and page mappings individually inspected."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-37",
+                  "path": "illustrations/historic/tegner-leaf-37.webp",
+                  "alt": "A company of court officials descends the steps through the palace gardens.",
+                  "placement": "full-width",
+                  "width": 401,
+                  "height": 1054,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p018"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-34",
+                  "path": "illustrations/historic/tegner-leaf-34.webp",
+                  "alt": "The emperor sits beneath an ornate canopy while attendants bend towards him.",
+                  "placement": "full-width",
+                  "width": 697,
+                  "height": 949,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p037"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-41",
+                  "path": "illustrations/historic/tegner-leaf-41.webp",
+                  "alt": "Death sits beside the sick emperor in a darkened palace bedroom.",
+                  "placement": "full-width",
+                  "width": 761,
+                  "height": 1204,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p061"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-12",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-44",
+                  "path": "illustrations/historic/tegner-leaf-44.webp",
+                  "alt": "The emperor stands in his robes beside his bed while court attendants watch.",
+                  "placement": "full-width",
+                  "width": 746,
+                  "height": 407,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p078"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging identities and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-emperor-reads",
+                  "blockId": "original-p005",
+                  "path": "illustrations/generated/the-nightingale-02-emperor-reads.webp",
+                  "alt": "The emperor reads a book in his porcelain palace and looks surprised.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-01-forest-song",
+                  "blockId": "original-p016",
+                  "path": "illustrations/generated/the-nightingale-01-forest-song.webp",
+                  "alt": "A small grey-brown nightingale sings in a forest as the kitchen girl listens.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-03-branch-singer",
+                  "blockId": "original-p025",
+                  "path": "illustrations/generated/the-nightingale-03-branch-singer.webp",
+                  "alt": "The kitchen girl points the courtiers towards the tiny bird on a branch.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-04-golden-perch",
+                  "blockId": "original-p035",
+                  "path": "illustrations/generated/the-nightingale-04-golden-perch.webp",
+                  "alt": "The nightingale sings from a golden perch while tears glisten in the emperor’s eyes.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-05-mechanical-gift",
+                  "blockId": "original-p044",
+                  "path": "illustrations/generated/the-nightingale-05-mechanical-gift.webp",
+                  "alt": "A jewelled mechanical bird sings beside the living nightingale.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-06-open-window",
+                  "blockId": "original-p046",
+                  "path": "illustrations/generated/the-nightingale-06-open-window.webp",
+                  "alt": "The nightingale flies from an open palace window towards his forest.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "generated-07-night-of-illness",
+                  "blockId": "original-p067",
+                  "path": "illustrations/generated/the-nightingale-07-night-of-illness.webp",
+                  "alt": "The nightingale sings at the moonlit window beside the ill emperor’s bed.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-12",
+              "illustrations": [
+                {
+                  "id": "generated-08-free-friend",
+                  "blockId": "original-p078",
+                  "path": "illustrations/generated/the-nightingale-08-free-friend.webp",
+                  "alt": "Morning sunshine fills the palace as the emperor lets his friend fly free.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "titleId": "the-tale-of-tom-kitten",
+  "coverScene": "01-kittens",
+  "status": "superseded_by_final_ART_LEDGER_exact_wif_verified",
+  "assets": [
+    {
+      "sourceName": "sh2-b03-kitten-01-kittens-v01.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-01-kittens-v01.png",
+      "sourceBytes": 3715565,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "f857026d54375ec491070219344a3ae31d6aae5d398a6761106b34a77332de63",
+      "gitSourceBlobSha": "d65aad7f3be0235e4274aec2d3cb1fc0e9215033",
+      "expectedWebpBytes": 545556,
+      "expectedWebpSha256": "602b47f28a50852b108b885a1a4f09be7d98eee26665cd8bedbd626945c7e717",
+      "expectedWebpSha": "288fa7110fb20898d71f3d735fa35e6238d53048",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-01-kittens-v01.webp",
+      "driveFileId": "1hxrYr6snhn36OALaQQWwnXWH5IXT5t2i",
+      "stagingVerified": true,
+      "revision": 1,
+      "scene": "01-kittens",
+      "review": "pass",
+      "reviewEvidence": "Exactly three distinct kitten identities, grey Moppet, tawny Mittens and plump brown Tom, natural paws and tails, no clothes, slate cottage blue doorway with hollyhocks. Centre-safe anchor.",
+      "imageGenOriginalSha256": "f857026d54375ec491070219344a3ae31d6aae5d398a6761106b34a77332de63",
+      "sourceIdentityVerified": true,
+      "sourceTransfer": "exact pre-stop Git object recovery and local decode",
+      "modernAnchor": {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "three-little-kittens"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p09-b02"
+      },
+      "alt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers.",
+      "destination": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+      "manifestPath": "generated-assets/manifests/story-the-tale-of-tom-kitten-01-kittens.json"
+    },
+    {
+      "sourceName": "sh2-b03-kitten-02-tea-clothes-v01.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-02-tea-clothes-v01.png",
+      "sourceBytes": 3676845,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "5ba55b3c35ca4d5f6b4cf8e8d0e182057f2f571afa661d82af054a5a53ca105e",
+      "expectedWebpBytes": 534722,
+      "expectedWebpSha256": "b580a2cb5424d7a8ba3b56a452bed92efd34d59bf9d2486b823e1fac1a9a5f56",
+      "expectedWebpSha": "7eada746e25ca3ea29b5255c9f0bf7b94f1bbcf0",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-02-tea-clothes-v01.webp",
+      "driveFileId": "1HVI3qPQ7XU37WljDxWWi1r7YukeBIA1G",
+      "stagingVerified": true,
+      "revision": 1,
+      "scene": "02-tea-clothes",
+      "review": "pass",
+      "reviewEvidence": "Correct four feline identities, two white pinafores, Tom in powder-blue suit with straw hat set aside, mother white-grey in rose dress adjusts button. Interior cottage.",
+      "imageGenOriginalSha256": "5ba55b3c35ca4d5f6b4cf8e8d0e182057f2f571afa661d82af054a5a53ca105e",
+      "sourceIdentityVerified": true,
+      "sourceTransfer": "exact local ImageGen byte segments",
+      "sourceGitObjectHash": "4d172ddd64b8fec4877da063ec472bc9990e5b19",
+      "modernAnchor": {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "smart-new-clothes"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p21-b01"
+      },
+      "alt": "Mrs Tabitha Twitchit has dressed the three kittens for tea and adjusts Tom’s tight blue suit.",
+      "destination": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-02-tea-clothes.webp",
+      "manifestPath": "generated-assets/manifests/story-the-tale-of-tom-kitten-02-tea-clothes.json"
+    },
+    {
+      "sourceName": "sh2-b03-kitten-03-spills-v01.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-03-spills-v01.png",
+      "sourceBytes": 3770649,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "731c6c9501b4f4502581a29adae65da5d6eb850c78a0df65060357d55abe1874",
+      "expectedWebpBytes": 566004,
+      "expectedWebpSha256": "d6cf8d5bc51f1cd6feab3752d8a8e5de4603679d098b13cdd78eb9357c874f79",
+      "expectedWebpSha": "f728e944fa32f353a44d8651b031a88c453db3ad",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-03-spills-v01.webp",
+      "driveFileId": "1-2ymDxBNg4sVHtR3iKTXPtm-npNNdtL-",
+      "stagingVerified": true,
+      "revision": 1,
+      "scene": "03-spills",
+      "review": "pass",
+      "reviewEvidence": "Three kittens on correct slate cottage doorstep, two girls inspecting green smears after tumbling, Tom still clothed with blue suit and one straw hat. Same identities all visible.",
+      "imageGenOriginalSha256": "731c6c9501b4f4502581a29adae65da5d6eb850c78a0df65060357d55abe1874",
+      "sourceIdentityVerified": true,
+      "sourceTransfer": "exact local ImageGen byte segments",
+      "sourceGitObjectHash": "cc0966a605e51d1c218c5117b8cf351347e37311",
+      "modernAnchor": {
+        "chapterId": "up-the-garden-wall",
+        "blockId": "green-smears"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p25-b02"
+      },
+      "alt": "Moppet and Mittens look at green smears on their white pinafores after tumbling, while Tom stands nearby in his blue suit and straw hat.",
+      "destination": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-03-spills.webp",
+      "manifestPath": "generated-assets/manifests/story-the-tale-of-tom-kitten-03-spills.json"
+    },
+    {
+      "sourceName": "sh2-b03-kitten-04-wall-v02.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-04-wall-v02.png",
+      "sourceBytes": 3880525,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "01241726d32f5bf4f79c2db1224047a480a7782642c24a9e812d90a1ccfb3f2c",
+      "gitSourceBlobSha": "4a805251eae8edf5cd7c7b3019acafa8470762b9",
+      "expectedWebpBytes": 598492,
+      "expectedWebpSha256": "7b1a4694dc457ba3eb156fb2b3185aadc488eb0c65b5a412ba5c0bbc13d1dc15",
+      "expectedWebpSha": "f4452e067c37e04e7267b9342c4ef1e68d6c78a9",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-04-wall-v02.webp",
+      "driveFileId": "1sslKnskag_KRBvGveZNEwwvO2kKGBAus",
+      "stagingVerified": true,
+      "revision": 2,
+      "scene": "04-wall",
+      "review": "pass",
+      "reviewEvidence": "v02 correct slate cottage and wall, exactly three cats; sisters white reversed dresses, Tom jacket loosening and straw hat dropping, natural feline paws.",
+      "imageGenOriginalSha256": "01241726d32f5bf4f79c2db1224047a480a7782642c24a9e812d90a1ccfb3f2c",
+      "sourceIdentityVerified": true,
+      "sourceTransfer": "exact pre-stop Git object recovery and local decode",
+      "modernAnchor": {
+        "chapterId": "up-the-garden-wall",
+        "blockId": "buttons-everywhere"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p30-b02"
+      },
+      "alt": "Tom climbs to the garden wall as his sisters try to fix his loosening blue clothes.",
+      "destination": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-04-wall.webp",
+      "manifestPath": "generated-assets/manifests/story-the-tale-of-tom-kitten-04-wall.json"
+    },
+    {
+      "sourceName": "sh2-b03-kitten-05-ducks-v02.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-05-ducks-v02.png",
+      "sourceBytes": 3786602,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "f4bf894fb8af4a1cd5e2c3f36724cf579ee313b69d83ae43612ed3c49e321000",
+      "expectedWebpBytes": 575818,
+      "expectedWebpSha256": "dd06f82adf655b2f6be24840fb1d9ab81a6b4dc8d6507282878f9330ef4adf80",
+      "expectedWebpSha": "f057c3a65fbbfd3e9c76eee5960d4ea4b0fa0480",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-05-ducks-v02.webp",
+      "driveFileId": "1ybzxJMWScVDFhTjzMlcpEw-UQEG41cQZ",
+      "stagingVerified": true,
+      "revision": 2,
+      "scene": "05-ducks",
+      "review": "pass",
+      "reviewEvidence": "v02 three white Puddle-Ducks looking up at unseen kittens, correct stone wall, one hat/tucker and no premature blue clothing. No duplicated kittens or dollhouse.",
+      "imageGenOriginalSha256": "f4bf894fb8af4a1cd5e2c3f36724cf579ee313b69d83ae43612ed3c49e321000",
+      "sourceIdentityVerified": true,
+      "sourceTransfer": "exact local ImageGen byte segments",
+      "sourceGitObjectHash": "768bdc7e3098afa2dbd2a7bd05bf08eb00be8164",
+      "modernAnchor": {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "three-puddle-ducks"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p37-b01"
+      },
+      "alt": "Three white Puddle-Ducks look up towards the unseen kittens on the garden wall; Jemima wears the straw hat and Rebeccah the white tucker.",
+      "destination": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-05-ducks.webp",
+      "manifestPath": "generated-assets/manifests/story-the-tale-of-tom-kitten-05-ducks.json"
+    },
+    {
+      "sourceName": "sh2-b03-kitten-06-drake-v02.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-06-drake-v02.png",
+      "sourceBytes": 3548215,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "f93cd62f494f2c0c012da44b523945f3be9f16390cf57f2283f5b60c86239ccd",
+      "expectedWebpBytes": 487204,
+      "expectedWebpSha256": "1b73e1954e624e5f516852d73e69c017315ffd21ec6d2b7152ae64765396125f",
+      "expectedWebpSha": "4a959dcc45ef8ca092db3c394d56b8b0d32d0aa9",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-06-drake-v02.webp",
+      "driveFileId": "1CgNr5dqTte3tdwKScz1iELIIp72dAf8L",
+      "stagingVerified": true,
+      "revision": 2,
+      "scene": "06-drake",
+      "review": "pass",
+      "reviewEvidence": "v02 exactly three all-white ducks, same straw hat and tucker, both pinafores and one blue jacket/trouser set on larger drake with open front; marching along stone-walled lane; no dollhouse.",
+      "imageGenOriginalSha256": "f93cd62f494f2c0c012da44b523945f3be9f16390cf57f2283f5b60c86239ccd",
+      "sourceIdentityVerified": true,
+      "sourceTransfer": "exact local ImageGen byte segments",
+      "sourceGitObjectHash": "d07030cffaf9a349f39c5785dd4249bb60aae834",
+      "modernAnchor": {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "a-very-smart-drake"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p45-b01"
+      },
+      "alt": "Mr Drake Puddle-Duck waddles off in Tom’s ill-fitting blue jacket and trousers, with the two other ducks.",
+      "destination": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-06-drake.webp",
+      "manifestPath": "generated-assets/manifests/story-the-tale-of-tom-kitten-06-drake.json"
+    },
+    {
+      "sourceName": "sh2-b03-kitten-07-upstairs-v01.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-07-upstairs-v01.png",
+      "sourceBytes": 3466379,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "bb0a58d8808ab0889a10008afa07ad1cd5a5399be5663f1d551cd86b0d7e06cf",
+      "expectedWebpBytes": 486000,
+      "expectedWebpSha256": "89abd71a9a465d69d440e124aaa8b9fe1c96ace038a87a57ca3f3f5366de5623",
+      "expectedWebpSha": "4aa1a57dbe167d13698b04f20e7d6e393c8f23e6",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-07-upstairs-v01.webp",
+      "driveFileId": "1ogl6-NxIR3QSTSR3P42AV6YnXpaQcvDM",
+      "stagingVerified": true,
+      "revision": 1,
+      "scene": "07-upstairs",
+      "review": "pass",
+      "reviewEvidence": "Exactly three natural-furred kittens in red-curtained bed scene, no extra outfit or animal. Correct upstairs noisy antic.",
+      "imageGenOriginalSha256": "bb0a58d8808ab0889a10008afa07ad1cd5a5399be5663f1d551cd86b0d7e06cf",
+      "sourceIdentityVerified": true,
+      "sourceTransfer": "exact local ImageGen byte segments",
+      "sourceGitObjectHash": "d4067e262eb7a1136a6f45fa0748743e8e8b7ccd",
+      "modernAnchor": {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "mischief-upstairs"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p53-b02"
+      },
+      "alt": "The three kittens romp around a red-curtained bed upstairs while Mother’s tea party is downstairs.",
+      "destination": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-07-upstairs.webp",
+      "manifestPath": "generated-assets/manifests/story-the-tale-of-tom-kitten-07-upstairs.json"
+    },
+    {
+      "sourceName": "sh2-b03-kitten-08-pond-v02.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-08-pond-v02.png",
+      "sourceBytes": 3568135,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "4f4567385f93894f7ed95d9b93e85108619b40292d8ba6c37d5c9a1ec972d756",
+      "gitSourceBlobSha": "0dd380a52d982c847c538e10c0487fc909373aec",
+      "expectedWebpBytes": 520604,
+      "expectedWebpSha256": "aac32a212da8383f6f44ea727e2b07dd2624046deb163baa6a23b5965b4c9baa",
+      "expectedWebpSha": "59b18560dd3781971a23bc2f55b708a5507ee179",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-08-pond-v02.webp",
+      "driveFileId": "1DuMRVqHKSLvnYK-1lhKlp7E9gI9v2Djd",
+      "stagingVerified": true,
+      "revision": 2,
+      "scene": "08-pond",
+      "review": "pass",
+      "reviewEvidence": "v02 exactly three unclothed white ducks in pond, one straw hat and one blue suit/two pinafores separated on water; removes wrongly lingering dressed kittens and duplicate garments.",
+      "imageGenOriginalSha256": "4f4567385f93894f7ed95d9b93e85108619b40292d8ba6c37d5c9a1ec972d756",
+      "sourceIdentityVerified": true,
+      "sourceTransfer": "exact pre-stop Git object recovery and local decode",
+      "modernAnchor": {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "clothes-in-the-pond"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p56-b02"
+      },
+      "alt": "The three white Puddle-Ducks search a pond as the borrowed hat and clothes float away.",
+      "destination": "public/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-08-pond.webp",
+      "manifestPath": "generated-assets/manifests/story-the-tale-of-tom-kitten-08-pond.json"
+    }
+  ],
+  "finalLedger": "ART-LEDGER.json"
+}

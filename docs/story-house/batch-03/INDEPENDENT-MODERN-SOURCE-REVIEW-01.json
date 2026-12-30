@@ -6,10 +6,7 @@
       "filename": "sh2-b03-black-beauty-03-birtwick-v01.png",
       "bytes": 3363201,
       "sha256": "77cfd79df759cafdc26cbb8371490b88a8cf3588a769e38488a094b0d01a5550",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Birtwick: black horse with white star, right hind stocking and back patch, anatomically coherent, John and Gordon distinct, warm stables. Good anchor.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -17,10 +14,7 @@
       "filename": "sh2-b03-kitten-01-kittens-v01.png",
       "bytes": 3715565,
       "sha256": "f857026d54375ec491070219344a3ae31d6aae5d398a6761106b34a77332de63",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Exactly three distinct kittens, blue cottage door, green foliage and two distant ducks; paws and tails plausible, playful opening scene.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -28,10 +22,7 @@
       "filename": "sh2-b03-rumpelstiltskin-02-first-night-v01.png",
       "bytes": 3522556,
       "sha256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "First night: miller girl red dress and white apron, necklace on chest not neck; spinning wheel, straw/gold, copper-bearded small man, moonlit stone room.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -39,10 +30,7 @@
       "filename": "sh2-b03-the-nightingale-01-forest-song-v01.png",
       "bytes": 3542706,
       "sha256": "2044db1c11600cc840985f645a084d38f7ec88ddd95160b1f2dfd38d62cfe6f9",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Girl olive robe, dark buns, basket; small brown nightingale on branch at sunset, palace at distance. Good anchors.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -50,10 +38,7 @@
       "filename": "sh2-b03-the-nightingale-02-emperor-reads-v01.png",
       "bytes": 3363893,
       "sha256": "e52a53f631927d05f7bcaaa2d2dbde9e02cd07396440aa501a008d115d494dba",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Emperor amber dragon robes, black gold headwear, thin beard, assistant ruby robes in richly painted palace; book legible as object without fake prose.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -61,10 +46,7 @@
       "filename": "sh2-b03-the-little-mermaid-01-coral-palace-v01.png",
       "bytes": 3749333,
       "sha256": "1206db25ef98d456ef09d7d54f29c0a9386fcd6a934bf5c921c392995599e04a",
-      "dimensions": [
-        1024,
-        1536
-      ],
+      "dimensions": [1024, 1536],
       "observed": "Young mermaid teal scale tail, long brown curls, red flower, green blouse, garden and statue. Portrait center-safe.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -72,10 +54,7 @@
       "filename": "sh2-b03-rapunzel-02-tower-songs-v01.png",
       "bytes": 3913221,
       "sha256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Rapunzel green dress and extremely long golden braid with blue tie, stone round tower, no visible door, woods, birds; central shelf crop.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -83,10 +62,7 @@
       "filename": "sh2-b03-mice-01-doorstep-v02.png",
       "bytes": 3381763,
       "sha256": "f1e95288c685eac73804bc4816e9a7efc16753a2da0793001fc5056c82d2ddd9",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Two distinct brown and golden-grey mice approach red brick dollhouse, cream bay windows, open front door, floral rug, no empty pram.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -94,10 +70,7 @@
       "filename": "sh2-b03-rapunzel-01-garden-bargain-v01.png",
       "bytes": 3711758,
       "sha256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Garden bargain: man holding greens, elder purple cloak and staff, stone wall, distant tower; visually coherent.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -105,10 +78,7 @@
       "filename": "sh2-b03-rapunzel-03-a-new-friend-v01.png",
       "bytes": 3326003,
       "sha256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Prince blue tunic ochre cloak, reaching Rapunzel at same arched tower with gold braid and blue ribbon; consistent.",
       "result": "superseded; do not use in final candidate"
     },
@@ -116,10 +86,7 @@
       "filename": "sh2-b03-rapunzel-04-silken-ladder-v01.png",
       "bytes": 3706649,
       "sha256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Rapunzel in green with very long braid inside tower, working rope ladder, thread and books; repeated green dress/blue ribbon.",
       "result": "superseded; do not use in final candidate"
     },
@@ -127,10 +94,7 @@
       "filename": "sh2-b03-rapunzel-05-far-from-home-v01.png",
       "bytes": 3457293,
       "sha256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "After haircut: short golden curls, same green dress and blue sash, carrying bundle across dry hills.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -138,10 +102,7 @@
       "filename": "sh2-b03-kitten-04-wall-v02.png",
       "bytes": 3880525,
       "sha256": "01241726d32f5bf4f79c2db1224047a480a7782642c24a9e812d90a1ccfb3f2c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Three kittens in correct slate/white clothing, Tom blue suit buttons and straw hat falling beside stone cottage and pond, identity consistent.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -149,10 +110,7 @@
       "filename": "sh2-b03-puss-in-boots-01-boots-v01.png",
       "bytes": 3525358,
       "sha256": "91f7f7ed929b2b6e4d8225697de6d86802bc2adcc293f3e8fc3f002fe0cf648c",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Puss grey tabby upright, brown boots, sack handed by tailor, three coins, Jack and mill in background.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -160,10 +118,7 @@
       "filename": "sh2-b03-the-little-mermaid-07-bargain-v02.png",
       "bytes": 3492945,
       "sha256": "db9f673cb5744366fef2c14bee6359042f9d0ccde10d47068ba87e5a98cf6223",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Bargain: same red flower, green blouse, teal tail, remote kelp cave, serpent-tailed elder and glowing potion; no palace.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -171,10 +126,7 @@
       "filename": "sh2-b03-phoenix-01-egg-discovery-v01.png",
       "bytes": 3006395,
       "sha256": "2f3b0bba6dc18483116b8e9df91f9737934f5f623f956dcc47aa1f1c3bd8312d",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Four siblings in brown/blue/green/pink, carpet dark blue floral border, golden glowing egg, fireplace and Edwardian room.",
       "result": "source visual pass; final WebP and placement pending"
     },
@@ -182,10 +134,7 @@
       "filename": "sh2-b03-phoenix-02-phoenix-hatches-v01.png",
       "bytes": 3055217,
       "sha256": "22ed27699fc350295e4aff38b339ae0728113ca8a83cadb2b2ee59a6b741a10f",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "observed": "Same four siblings, clothes, room, carpet, bird hatching in fireplace with golden swirl; no redundant egg.",
       "result": "source visual pass; final WebP and placement pending"
     }

@@ -1,0 +1,885 @@
+{
+  "titleId": "puss-in-boots",
+  "status": "passed",
+  "exactDraftContentCommit": "416f3721ab22fa2937fc892a3aa428120db2888d",
+  "wifRun": 52780004259,
+  "sourceBrowserBuild": "Independent local Story House reader build f234f60614a13c0ab5dd8ddc158228b6a8e5b480 with exact title files, local-only publication flag enabled for test; branch draft stays hidden. Current-base full integrated qualification still required.",
+  "actualLocalPublicTitleFilesExactGitBlobAndByteSize": 24,
+  "deviceViewport": [800, 1280],
+  "disposableAdventureUnchanged": true,
+  "appErrors": [],
+  "titleRoute": {
+    "pages": 30,
+    "imagePlacements": 20,
+    "visits": [
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "three-silver-pieces",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-royal-gift",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-riverside-rescue",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-ogres-fields",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-mighty-ogre",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "a-very-small-mouse",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "an-honest-beginning",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "three-silver-pieces",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-royal-gift",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-riverside-rescue",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-ogres-fields",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-mighty-ogre",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "a-very-small-mouse",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "an-honest-beginning",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-01",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-02",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-03",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-04",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-05",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-06",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-07",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-08",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-01",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-02",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-03",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-04",
+        "count": 2
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-05",
+        "count": 1
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-06",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-07",
+        "count": 0
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-08",
+        "count": 1
+      }
+    ],
+    "placements": [
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "three-silver-pieces",
+        "asset": "generated-01-boots",
+        "block": "new-boots",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-royal-gift",
+        "asset": "generated-02-court",
+        "block": "the-bow",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-02-court.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The little booted cat bows before the King with a canvas bag of fruit."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-riverside-rescue",
+        "asset": "generated-03-river",
+        "block": "safe-on-the-bank",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-03-river.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-ogres-fields",
+        "asset": "generated-04-fields",
+        "block": "the-harvesters",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "the-mighty-ogre",
+        "asset": "generated-05-lion",
+        "block": "the-lion",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-05-lion.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The ogre has become a towering lion in his russet clothes; Puss watches from the low window ledge."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "a-very-small-mouse",
+        "asset": "generated-06-mouse",
+        "block": "the-mouse-promise",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-06-mouse.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss lifts a little wicker basket and lets a tiny brown mouse go free."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "page": "an-honest-beginning",
+        "asset": "generated-07-hearth",
+        "block": "the-warm-cushion",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-07-hearth.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "three-silver-pieces",
+        "asset": "generated-01-boots",
+        "block": "new-boots",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-royal-gift",
+        "asset": "generated-02-court",
+        "block": "the-bow",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-02-court.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The little booted cat bows before the King with a canvas bag of fruit."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-riverside-rescue",
+        "asset": "generated-03-river",
+        "block": "safe-on-the-bank",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-03-river.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-ogres-fields",
+        "asset": "generated-04-fields",
+        "block": "the-harvesters",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "the-mighty-ogre",
+        "asset": "pyle-ogre-lion",
+        "block": "the-lion",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/historic/pyle-ogre-lion.webp",
+        "width": 469,
+        "height": 600,
+        "alt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "a-very-small-mouse",
+        "asset": "generated-06-mouse",
+        "block": "the-mouse-promise",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-06-mouse.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss lifts a little wicker basket and lets a tiny brown mouse go free."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "page": "an-honest-beginning",
+        "asset": "generated-07-hearth",
+        "block": "the-warm-cushion",
+        "layout": "picture-first",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-07-hearth.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "page": "page-05",
+        "asset": "pyle-ogre-lion",
+        "block": "p045",
+        "layout": "after-semantic-block",
+        "src": "/stories/puss-in-boots/illustrations/historic/pyle-ogre-lion.webp",
+        "width": 469,
+        "height": 600,
+        "alt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-01",
+        "asset": "generated-01-boots",
+        "block": "p006",
+        "layout": "after-semantic-block",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-04",
+        "asset": "generated-03-river",
+        "block": "p023",
+        "layout": "after-semantic-block",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-03-river.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-04",
+        "asset": "generated-04-fields",
+        "block": "p026",
+        "layout": "after-semantic-block",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-05",
+        "asset": "generated-05-lion",
+        "block": "p046",
+        "layout": "after-semantic-block",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-05-lion.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "The ogre has become a towering lion in his russet clothes; Puss watches from the low window ledge."
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "page": "page-08",
+        "asset": "generated-07-hearth",
+        "block": "p073",
+        "layout": "after-semantic-block",
+        "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-07-hearth.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him."
+      }
+    ]
+  },
+  "physicalRoute": {
+    "pages": 30,
+    "imagePlacements": 20,
+    "visits": [
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "three-silver-pieces",
+        "images": [
+          {
+            "id": "generated-01-boots",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+            "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "the-royal-gift",
+        "images": [
+          {
+            "id": "generated-02-court",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-02-court.webp",
+            "alt": "The little booted cat bows before the King with a canvas bag of fruit.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "the-riverside-rescue",
+        "images": [
+          {
+            "id": "generated-03-river",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-03-river.webp",
+            "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "the-ogres-fields",
+        "images": [
+          {
+            "id": "generated-04-fields",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+            "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "the-mighty-ogre",
+        "images": [
+          {
+            "id": "generated-05-lion",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-05-lion.webp",
+            "alt": "The ogre has become a towering lion in his russet clothes; Puss watches from the low window ledge.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "a-very-small-mouse",
+        "images": [
+          {
+            "id": "generated-06-mouse",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-06-mouse.webp",
+            "alt": "Puss lifts a little wicker basket and lets a tiny brown mouse go free.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "modern",
+        "chapter": "an-honest-beginning",
+        "images": [
+          {
+            "id": "generated-07-hearth",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-07-hearth.webp",
+            "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "an-honest-beginning",
+        "images": [
+          {
+            "id": "generated-07-hearth",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-07-hearth.webp",
+            "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "a-very-small-mouse",
+        "images": [
+          {
+            "id": "generated-06-mouse",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-06-mouse.webp",
+            "alt": "Puss lifts a little wicker basket and lets a tiny brown mouse go free.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "the-mighty-ogre",
+        "images": [
+          {
+            "id": "pyle-ogre-lion",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/historic/pyle-ogre-lion.webp",
+            "alt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat.",
+            "width": 469,
+            "height": 600
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "the-ogres-fields",
+        "images": [
+          {
+            "id": "generated-04-fields",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+            "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "the-riverside-rescue",
+        "images": [
+          {
+            "id": "generated-03-river",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-03-river.webp",
+            "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "the-royal-gift",
+        "images": [
+          {
+            "id": "generated-02-court",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-02-court.webp",
+            "alt": "The little booted cat bows before the King with a canvas bag of fruit.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "story-house",
+        "set": "historic-companion",
+        "chapter": "three-silver-pieces",
+        "images": [
+          {
+            "id": "generated-01-boots",
+            "block": null,
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+            "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-01",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-02",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-03",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-04",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-05",
+        "images": [
+          {
+            "id": "pyle-ogre-lion",
+            "block": "p045",
+            "path": "/stories/puss-in-boots/illustrations/historic/pyle-ogre-lion.webp",
+            "alt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat.",
+            "width": 469,
+            "height": 600
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-06",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-07",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "classic",
+        "chapter": "page-08",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-08",
+        "images": [
+          {
+            "id": "generated-07-hearth",
+            "block": "p073",
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-07-hearth.webp",
+            "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-07",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-06",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-05",
+        "images": [
+          {
+            "id": "generated-05-lion",
+            "block": "p046",
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-05-lion.webp",
+            "alt": "The ogre has become a towering lion in his russet clothes; Puss watches from the low window ledge.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-04",
+        "images": [
+          {
+            "id": "generated-03-river",
+            "block": "p023",
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-03-river.webp",
+            "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage.",
+            "width": 1536,
+            "height": 1024
+          },
+          {
+            "id": "generated-04-fields",
+            "block": "p026",
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+            "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-03",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-02",
+        "images": []
+      },
+      {
+        "id": "puss-in-boots",
+        "edition": "full-classic",
+        "set": "modern",
+        "chapter": "page-01",
+        "images": [
+          {
+            "id": "generated-01-boots",
+            "block": "p006",
+            "path": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+            "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work.",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      }
+    ]
+  },
+  "visualSequenceReview": "All seven final WIF-identical WebPs reviewed in full actual images and ordered contact sheet; historic source and selected centre-crop cover independently reviewed. Modern picture-book layout image-first, Classic prose exact semantic after-block anchors. No synthetic continuation headings presented."
+}

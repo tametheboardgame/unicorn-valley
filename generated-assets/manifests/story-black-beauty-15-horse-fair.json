@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1yC_Ps70MqboxiAFjwYsVPuAjjbJY2Khy"
+  },
+  "expectedSourceName": "sh2-b03-black-beauty-15-horse-fair-v02.png",
+  "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-15-horse-fair.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

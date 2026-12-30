@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1yqn0Nhiqh4GD0-gvhoSB0LNaNu0CbAAP"
+  },
+  "expectedSourceName": "sh2-b03-black-beauty-20-kindness-v02.png",
+  "destination": "public/stories/black-beauty/illustrations/generated/black-beauty-20-kindness.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

@@ -1,0 +1,494 @@
+{
+  "transcription": "Project Gutenberg #836, source text only",
+  "pgHTMLSHA256": "7eea3f5181e3a1ad40951ff083d3062c41d623d5e519bb4d3b6dae861ecab473",
+  "earlyPrint": "The Strand Magazine, George Newnes, 1903–04, all twelve serialized installments. Distinct magazine version not claimed identical to 1904 bound-book typesetting. Actual article credits and 1903/1904 article copyright notices visible, source crop signatures H. R. Millar 1903/04.",
+  "earlyPrintPDFSHA256": "fa8e6baf814ffb7ec4ecfbc772b4c8c1765d824871ee9f8b7cb49c3feb538d47",
+  "editionPolicy": "Use complete named PG836 book text; preserve dedication and all twelve chapters with no omission, narrative token equality; independently corroborate narrative from contemporaneous Strand serialization, not claim exact first book facsimile. Magazine OCR is approximate and includes interleaved column/caption text; text variation expected.",
+  "textPages": 149,
+  "storyBlocks": 1931,
+  "lexicalNarrativeTokens": 64018,
+  "pgToMarkdownNarrativeTokenEquality": true,
+  "chapters": [
+    {
+      "chapter": 1,
+      "name": "The Egg",
+      "scanLeaves": [
+        2,
+        11
+      ],
+      "pgBlocks": 162,
+      "pgWords": 5888,
+      "ocrWords": 5853,
+      "pg5gramCoverage": 0.7804,
+      "ocrOrderedSimilarity": 0.9359,
+      "longParagraphs": 61,
+      "noExactFiveWordMatches": []
+    },
+    {
+      "chapter": 2,
+      "name": "The Topless Tower",
+      "scanLeaves": [
+        12,
+        21
+      ],
+      "pgBlocks": 179,
+      "pgWords": 5864,
+      "ocrWords": 5826,
+      "pg5gramCoverage": 0.7724,
+      "ocrOrderedSimilarity": 0.9218,
+      "longParagraphs": 80,
+      "noExactFiveWordMatches": [
+        {
+          "id": "c02-p001",
+          "tokens": 71,
+          "matchingFiveWords": 0,
+          "firstWords": "the children had seen the phoenix egg hatched in the"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "name": "The Queen Cook",
+      "scanLeaves": [
+        22,
+        29
+      ],
+      "pgBlocks": 182,
+      "pgWords": 6579,
+      "ocrWords": 5105,
+      "pg5gramCoverage": 0.6348,
+      "ocrOrderedSimilarity": 0.8297,
+      "longParagraphs": 88,
+      "noExactFiveWordMatches": [
+        {
+          "id": "c03-p001",
+          "tokens": 37,
+          "matchingFiveWords": 0,
+          "firstWords": "it was on a saturday that the children made their"
+        },
+        {
+          "id": "c03-p002",
+          "tokens": 65,
+          "matchingFiveWords": 0,
+          "firstWords": "sunday at 18 camden terrace camden town was always a"
+        },
+        {
+          "id": "c03-p003",
+          "tokens": 44,
+          "matchingFiveWords": 0,
+          "firstWords": "on this particular sunday there were fowls for dinner a"
+        },
+        {
+          "id": "c03-p004",
+          "tokens": 55,
+          "matchingFiveWords": 0,
+          "firstWords": "after dinner father was very sleepy indeed because he had"
+        },
+        {
+          "id": "c03-p006",
+          "tokens": 125,
+          "matchingFiveWords": 0,
+          "firstWords": "mother settled herself on the drawing room sofa and said"
+        },
+        {
+          "id": "c03-p009",
+          "tokens": 107,
+          "matchingFiveWords": 0,
+          "firstWords": "mother went out into the passage which is called the"
+        },
+        {
+          "id": "c03-p018",
+          "tokens": 98,
+          "matchingFiveWords": 0,
+          "firstWords": "but as it happened they hadn t the phoenix was"
+        },
+        {
+          "id": "c03-p019",
+          "tokens": 41,
+          "matchingFiveWords": 0,
+          "firstWords": "the sunday ended in gloom which even junket for supper"
+        },
+        {
+          "id": "c03-p020",
+          "tokens": 40,
+          "matchingFiveWords": 0,
+          "firstWords": "every one tried to bear up under the weight of"
+        },
+        {
+          "id": "c03-p021",
+          "tokens": 56,
+          "matchingFiveWords": 0,
+          "firstWords": "it s a bird of its word said anthea i"
+        },
+        {
+          "id": "c03-p040",
+          "tokens": 30,
+          "matchingFiveWords": 0,
+          "firstWords": "it s no use waiting for it she said reappearing"
+        },
+        {
+          "id": "c03-p042",
+          "tokens": 63,
+          "matchingFiveWords": 0,
+          "firstWords": "every one fell on its knees and looked up and"
+        },
+        {
+          "id": "c03-p043",
+          "tokens": 41,
+          "matchingFiveWords": 0,
+          "firstWords": "i ve been here all the time said the phoenix"
+        },
+        {
+          "id": "c03-p051",
+          "tokens": 37,
+          "matchingFiveWords": 0,
+          "firstWords": "this amiable youth it said to the others has miraculously"
+        },
+        {
+          "id": "c03-p091",
+          "tokens": 46,
+          "matchingFiveWords": 0,
+          "firstWords": "well anyway said anthea the safest thing is to leave"
+        },
+        {
+          "id": "c03-p096",
+          "tokens": 31,
+          "matchingFiveWords": 0,
+          "firstWords": "now tell me honestly said the phoenix are there any"
+        },
+        {
+          "id": "c03-p098",
+          "tokens": 46,
+          "matchingFiveWords": 0,
+          "firstWords": "i was never a vain bird said the phoenix but"
+        },
+        {
+          "id": "c03-p099",
+          "tokens": 40,
+          "matchingFiveWords": 0,
+          "firstWords": "and there was so now the children went on through"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "name": "Two Bazaars",
+      "scanLeaves": [
+        30,
+        38
+      ],
+      "pgBlocks": 184,
+      "pgWords": 5769,
+      "ocrWords": 5226,
+      "pg5gramCoverage": 0.6768,
+      "ocrOrderedSimilarity": 0.8642,
+      "longParagraphs": 73,
+      "noExactFiveWordMatches": [
+        {
+          "id": "c04-p031",
+          "tokens": 116,
+          "matchingFiveWords": 0,
+          "firstWords": "so that when wednesday afternoon brought an unexpected holiday and"
+        },
+        {
+          "id": "c04-p033",
+          "tokens": 43,
+          "matchingFiveWords": 0,
+          "firstWords": "but every one was agreed that if they appeared suddenly"
+        },
+        {
+          "id": "c04-p036",
+          "tokens": 96,
+          "matchingFiveWords": 0,
+          "firstWords": "and the next moment they found themselves recovering from the"
+        },
+        {
+          "id": "c04-p041",
+          "tokens": 33,
+          "matchingFiveWords": 0,
+          "firstWords": "but to the girls it was not larks at all"
+        },
+        {
+          "id": "c04-p042",
+          "tokens": 49,
+          "matchingFiveWords": 0,
+          "firstWords": "i don t like it said jane mother never looked"
+        },
+        {
+          "id": "c04-p045",
+          "tokens": 41,
+          "matchingFiveWords": 0,
+          "firstWords": "anthea caught him and kissed him so did jane they"
+        },
+        {
+          "id": "c04-p048",
+          "tokens": 39,
+          "matchingFiveWords": 0,
+          "firstWords": "then anthea glanced at mother and mother s face was"
+        },
+        {
+          "id": "c04-p050",
+          "tokens": 44,
+          "matchingFiveWords": 0,
+          "firstWords": "she was so quick that the invisible children had to"
+        },
+        {
+          "id": "c04-p052",
+          "tokens": 55,
+          "matchingFiveWords": 0,
+          "firstWords": "but they couldn t bear to go home till they"
+        },
+        {
+          "id": "c04-p054",
+          "tokens": 32,
+          "matchingFiveWords": 0,
+          "firstWords": "i don t care about being invisible myself said cyril"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "name": "The Temple",
+      "scanLeaves": [
+        39,
+        46
+      ],
+      "pgBlocks": 204,
+      "pgWords": 5574,
+      "ocrWords": 4673,
+      "pg5gramCoverage": 0.6713,
+      "ocrOrderedSimilarity": 0.8617,
+      "longParagraphs": 58,
+      "noExactFiveWordMatches": [
+        {
+          "id": "c05-p003",
+          "tokens": 45,
+          "matchingFiveWords": 0,
+          "firstWords": "no i m not only the carpet never says anything"
+        },
+        {
+          "id": "c05-p008",
+          "tokens": 35,
+          "matchingFiveWords": 0,
+          "firstWords": "anthea looked under tables and chairs and in boxes and"
+        },
+        {
+          "id": "c05-p009",
+          "tokens": 33,
+          "matchingFiveWords": 0,
+          "firstWords": "then suddenly robert remembered how the whole of the greek"
+        },
+        {
+          "id": "c05-p019",
+          "tokens": 37,
+          "matchingFiveWords": 0,
+          "firstWords": "i was concealed said the phoenix on the summit of"
+        },
+        {
+          "id": "c05-p021",
+          "tokens": 35,
+          "matchingFiveWords": 0,
+          "firstWords": "and then of course the usual discussion broke out as"
+        },
+        {
+          "id": "c05-p033",
+          "tokens": 61,
+          "matchingFiveWords": 0,
+          "firstWords": "well then said the phoenix and as to the rain"
+        },
+        {
+          "id": "c05-p038",
+          "tokens": 37,
+          "matchingFiveWords": 0,
+          "firstWords": "that s quite wrong and if you say it in"
+        },
+        {
+          "id": "c05-p040",
+          "tokens": 33,
+          "matchingFiveWords": 0,
+          "firstWords": "you should always speak politely to people when you want"
+        },
+        {
+          "id": "c05-p045",
+          "tokens": 56,
+          "matchingFiveWords": 0,
+          "firstWords": "there are plenty of nasty words just that length said"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "name": "Doing Good",
+      "scanLeaves": [
+        47,
+        54
+      ],
+      "pgBlocks": 142,
+      "pgWords": 4842,
+      "ocrWords": 4865,
+      "pg5gramCoverage": 0.8007,
+      "ocrOrderedSimilarity": 0.9457,
+      "longParagraphs": 58,
+      "noExactFiveWordMatches": []
+    },
+    {
+      "chapter": 7,
+      "name": "Mews from Persia",
+      "scanLeaves": [
+        55,
+        62
+      ],
+      "pgBlocks": 135,
+      "pgWords": 5075,
+      "ocrWords": 4476,
+      "pg5gramCoverage": 0.6863,
+      "ocrOrderedSimilarity": 0.8678,
+      "longParagraphs": 52,
+      "noExactFiveWordMatches": [
+        {
+          "id": "c07-p034",
+          "tokens": 315,
+          "matchingFiveWords": 0,
+          "firstWords": "i wonder whether you know how to light a fire"
+        },
+        {
+          "id": "c07-p035",
+          "tokens": 50,
+          "matchingFiveWords": 0,
+          "firstWords": "of course you need not bark your knuckles or cut"
+        },
+        {
+          "id": "c07-p085",
+          "tokens": 31,
+          "matchingFiveWords": 0,
+          "firstWords": "it s a zoological garden of some sort i bet"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "name": "The Cats, the Cow, and the Burglar",
+      "scanLeaves": [
+        63,
+        70
+      ],
+      "pgBlocks": 123,
+      "pgWords": 5041,
+      "ocrWords": 4403,
+      "pg5gramCoverage": 0.7121,
+      "ocrOrderedSimilarity": 0.8765,
+      "longParagraphs": 55,
+      "noExactFiveWordMatches": [
+        {
+          "id": "c08-p102",
+          "tokens": 131,
+          "matchingFiveWords": 0,
+          "firstWords": "well miss said the burglar you know best ow you"
+        },
+        {
+          "id": "c08-p103",
+          "tokens": 234,
+          "matchingFiveWords": 0,
+          "firstWords": "i ve told both gells to come and they can"
+        },
+        {
+          "id": "c08-p105",
+          "tokens": 100,
+          "matchingFiveWords": 0,
+          "firstWords": "horful indeed miss i believe yer the burglar rejoined with"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "name": "The Burglar’s Bride",
+      "scanLeaves": [
+        71,
+        78
+      ],
+      "pgBlocks": 137,
+      "pgWords": 5216,
+      "ocrWords": 4642,
+      "pg5gramCoverage": 0.7034,
+      "ocrOrderedSimilarity": 0.8659,
+      "longParagraphs": 59,
+      "noExactFiveWordMatches": [
+        {
+          "id": "c09-p002",
+          "tokens": 146,
+          "matchingFiveWords": 0,
+          "firstWords": "robert had arranged a thoughtful little surprise for the absent"
+        },
+        {
+          "id": "c09-p003",
+          "tokens": 40,
+          "matchingFiveWords": 0,
+          "firstWords": "the cupboard under the stairs was very tight and paraffiny"
+        },
+        {
+          "id": "c09-p004",
+          "tokens": 59,
+          "matchingFiveWords": 0,
+          "firstWords": "now said cyril firmly when the cook s hysterics had"
+        },
+        {
+          "id": "c09-p005",
+          "tokens": 115,
+          "matchingFiveWords": 0,
+          "firstWords": "i daresay said the housemaid indignant still in her outdoor"
+        },
+        {
+          "id": "c09-p012",
+          "tokens": 60,
+          "matchingFiveWords": 0,
+          "firstWords": "forbear said cyril they ve had enough whether we tell"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "name": "The Hole in the Carpet",
+      "scanLeaves": [
+        79,
+        87
+      ],
+      "pgBlocks": 171,
+      "pgWords": 4667,
+      "ocrWords": 4758,
+      "pg5gramCoverage": 0.8544,
+      "ocrOrderedSimilarity": 0.9454,
+      "longParagraphs": 69,
+      "noExactFiveWordMatches": []
+    },
+    {
+      "chapter": 11,
+      "name": "The Beginning of the End",
+      "scanLeaves": [
+        88,
+        95
+      ],
+      "pgBlocks": 135,
+      "pgWords": 4562,
+      "ocrWords": 4558,
+      "pg5gramCoverage": 0.8214,
+      "ocrOrderedSimilarity": 0.9465,
+      "longParagraphs": 54,
+      "noExactFiveWordMatches": []
+    },
+    {
+      "chapter": 12,
+      "name": "The End of the End",
+      "scanLeaves": [
+        96,
+        104
+      ],
+      "pgBlocks": 177,
+      "pgWords": 4941,
+      "ocrWords": 5013,
+      "pg5gramCoverage": 0.8489,
+      "ocrOrderedSimilarity": 0.9074,
+      "longParagraphs": 66,
+      "noExactFiveWordMatches": []
+    }
+  ]
+}

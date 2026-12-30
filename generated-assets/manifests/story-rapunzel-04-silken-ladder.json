@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "14y9XHnxtqymq-kLuHaXu6uqRAa8lPC_r"
+  },
+  "expectedSourceName": "sh2-b03-rapunzel-04-silken-ladder-v01.png",
+  "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

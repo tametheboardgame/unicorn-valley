@@ -1,0 +1,160 @@
+{
+  "title": "The Tale of Two Bad Mice",
+  "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+  "style": "Original luminous warm watercolour and ink, rich handpainted texture, closely observed natural animal anatomy, Edwardian domestic setting; 1536×1024 landscape, no text/watermark, characters central 70% for cover crop. Use actual approved generated identity anchors in later images; inspect each final image and mapping.",
+  "identity": "Tom Thumb: small grey-brown male house mouse white belly, pink ears, single long thin tail, no clothing initially. Hunca Munca: slightly smaller warm honey-brown female, cream chin, pink ears, single long thin tail, no clothing initially; salvaged doll dress for cleanup. Lucinda shorter blonde blue dress/ribbons; Jane taller pale pink dress. Same red-brick dollhouse white bay windows, little door, chimney and faded patterned rug; miniature scale.",
+  "scenes": [
+    {
+      "id": "generated-01-doorstep",
+      "filename": "the-tale-of-two-bad-mice-01-doorstep.webp",
+      "expectedDriveName": "sh2-b03-mice-01-doorstep-v02.png",
+      "modernAnchor": {
+        "chapterId": "a-tiny-house",
+        "blockId": "the-red-dollhouse"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p22-b01"
+      },
+      "alt": "The two little house mice, Tom Thumb and Hunca Munca, creep across the hearthrug towards the dollhouse’s white front door.",
+      "prompt": "Wide centre-safe cover, show two tiny natural-furred mice crossing patterned hearthrug towards the spectacular red brick dolls' house, white sash windows and muslin curtains, mouse-sized white door ajar. No dolls visible; the toy pram left nursery.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "Corrected v02 from actual v01, removes empty pram while preserving grey-brown Tom and honey Hunca, original dollhouse colours, anatomy and nursery patterned rug. Two mice, no dolls/pram, cover-safe.",
+      "actualGitWebpBlobSha": "7e7bc8d9c4ecf55c1b76444aa8e157c22d798043"
+    },
+    {
+      "id": "generated-02-feast",
+      "filename": "the-tale-of-two-bad-mice-02-feast.webp",
+      "expectedDriveName": "sh2-b03-mice-02-feast-v02.png",
+      "modernAnchor": {
+        "chapterId": "a-tiny-house",
+        "blockId": "the-lovely-dinner"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p27-b02"
+      },
+      "alt": "The two mice sit at a little dining table with the splendid toy ham, fruit, lobsters, fish and pudding.",
+      "prompt": "Interior miniature dining room, chairs and small scale white tablecloth. Two mice sit with fork and little shiny red and yellow ham, two red lobsters, a fish on plate, pudding fruit. Both happy and looking at feast, everything intact.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 both matching mice, correctly empty dollhouse dining room, intact painted toy ham, two lobsters, fish, pudding, pears oranges, yellow chairs and tiny cutlery; no dolls or exterior.",
+      "actualGitWebpBlobSha": "8304bebd464b002d98eabb01212fd7fe7ff47e43"
+    },
+    {
+      "id": "generated-03-plaster",
+      "filename": "the-tale-of-two-bad-mice-03-plaster.webp",
+      "expectedDriveName": "sh2-b03-mice-03-plaster-v02.png",
+      "modernAnchor": {
+        "chapterId": "a-very-curious-dinner",
+        "blockId": "the-plaster-ham"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p39-b03"
+      },
+      "alt": "Tom Thumb holds a tiny fireplace shovel beside the cracked plaster ham while Hunca Munca looks on.",
+      "prompt": "Same dining room, shattered brightly painted ham exposing chalk-white plaster on floor; Tom holds harmless toy shovel lowered, Hunca concerned, gentle disappointment not violence; white tablecloth, two yellow chairs, bent toy knife.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 two matching unclothed mice, same wallpaper and yellow chairs, exact broken toy ham with exposed chalk plaster and harmless toy shovel. No exterior or vase.",
+      "actualGitWebpBlobSha": "ec2f0fc5b80eca5368df5a7439530a18c59e3421"
+    },
+    {
+      "id": "generated-04-paper-fire",
+      "filename": "the-tale-of-two-bad-mice-04-paper-fire.webp",
+      "expectedDriveName": "sh2-b03-mice-04-paper-fire-v02.png",
+      "modernAnchor": {
+        "chapterId": "a-very-curious-dinner",
+        "blockId": "the-paper-fire"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p46-b01"
+      },
+      "alt": "Tom and Hunca Munca look at the toy fish, crinkled red paper in the miniature stove, and spilled coloured beads.",
+      "prompt": "Two mice in miniature kitchen with painted crinkled red-paper fire and tiny fish glued to plate (exactly toy fireplace, visibly fake flame, no real fire). Nearby jars with colourful beads; mischievous curiosity. No food being cooked.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 both mice natural fur, exactly one glued toy fish, red crinkled paper toy stove fire, beads spilling from jar, no dress early or external house.",
+      "actualGitWebpBlobSha": "1baa6061d83a36d1ff0c51738a48d48c34e7e285"
+    },
+    {
+      "id": "generated-05-bolster",
+      "filename": "the-tale-of-two-bad-mice-05-bolster.webp",
+      "expectedDriveName": "sh2-b03-mice-05-bolster-v01.png",
+      "modernAnchor": {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-feather-bolster"
+      },
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p52-b01"
+      },
+      "alt": "Tom Thumb and Hunca Munca tug a big striped feather bolster across the hearthrug.",
+      "prompt": "Both mice drag a long blue-grey striped pillow bolster over the same nursery patterned rug, oversized relative to mice; few down feathers escaping, red dolls' house behind, hole under skirting in distance. No clothes on mice.",
+      "status": "source_and_wif_verified",
+      "revision": 1,
+      "reviewEvidence": "Both matching natural-furred mice drag striped pillow on same rug; red house and mouse-hole match, single tails.",
+      "actualGitWebpBlobSha": "67c34be76f49de6c6d49649eb021f30d23cceb63"
+    },
+    {
+      "id": "generated-06-dolls-return",
+      "filename": "the-tale-of-two-bad-mice-06-dolls-return.webp",
+      "expectedDriveName": "sh2-b03-mice-06-dolls-return-v02.png",
+      "modernAnchor": {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-dolls-come-home"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p64-b02"
+      },
+      "alt": "The two dolls return to find their room in a terrible jumble.",
+      "prompt": "Miniature scene dolls porcelain faces, Lucinda seated in blue Victorian dress with pale cream ribbons, Jane slim tall in pale pink patterned dress, broken plaster food and tipped stove, feathers and toy furniture; no mice in room (hidden). Stiff doll poses, mild surprise, not horror.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 exactly two correctly dressed porcelain dolls inside same miniature cottage, blue Lucinda seated upon tipped toy stove and Jane in pink; scattered painted plaster, no visible mice or cleaning; correct plot ordering.",
+      "actualGitWebpBlobSha": "0085454727fc23585b80d9123aa3cf85873f5c6f"
+    },
+    {
+      "id": "generated-07-christmas-coin",
+      "filename": "the-tale-of-two-bad-mice-07-christmas-coin.webp",
+      "expectedDriveName": "sh2-b03-mice-07-christmas-coin-v02.png",
+      "modernAnchor": {
+        "chapterId": "making-things-right",
+        "blockId": "the-christmas-coin"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p80-b02"
+      },
+      "alt": "The two mice place a crooked sixpence into a doll’s stocking by a tiny bed.",
+      "prompt": "Soft winter evening light, nursery dollhouse bedroom, dolls asleep under a cover, two mice one has a small crooked silver coin and other holds open a tiny knitted stocking, wholesome secret compensation; no Santa or humans.",
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 correct intimate dollhouse bedroom interior, matching two dolls resting under floral quilt, two mice put one silver coin in tiny stocking; no exterior mini house, coherent scale.",
+      "actualGitWebpBlobSha": "17cf00c6daac916db75a2d16a334c1198d964be1"
+    },
+    {
+      "id": "generated-08-sweeping",
+      "filename": "the-tale-of-two-bad-mice-08-sweeping.webp",
+      "expectedDriveName": "sh2-b03-mice-08-sweeping-v01.png",
+      "modernAnchor": {
+        "chapterId": "making-things-right",
+        "blockId": "a-little-broom"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p85-b01"
+      },
+      "alt": "Hunca Munca in a little pale floral dress sweeps the dollhouse doorstep with a tiny broom and dustpan.",
+      "prompt": "Morning sun through windows; Hunca Munca wears salvaged pale pink floral doll dress and cream apron, gently holds single tiny broom and dustpan at threshold of dollhouse's miniature room, clean and tidy. Only one mouse. Quiet pleased face.",
+      "status": "source_and_wif_verified",
+      "revision": 1,
+      "reviewEvidence": "One honey Hunca with floral salvaged dress, one broom and dustpan; correct clean-up stage and matching red dollhouse.",
+      "actualGitWebpBlobSha": "553a57d0f093aeec9d30f90ba5dc92f1223ed804"
+    }
+  ]
+}

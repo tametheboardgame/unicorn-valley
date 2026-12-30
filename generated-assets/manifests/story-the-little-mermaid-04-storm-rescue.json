@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1lE__d-9x-DCQ4rgGGrZ9-cvaeWRVDRVq"
+  },
+  "expectedSourceName": "sh2-b03-the-little-mermaid-04-storm-rescue-v01.png",
+  "destination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-04-storm-rescue.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

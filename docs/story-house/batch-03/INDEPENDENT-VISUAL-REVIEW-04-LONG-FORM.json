@@ -13,10 +13,7 @@
       "sha256": "f3adcbc7f3842c7020e5656bbcbff6a0dd48bbc82c124e379b6ed8752ee892e5",
       "gitBlob": "9fff1ae378a8b54a23d06e207ae326fbd74e25c8",
       "bytes": 276100,
-      "dimensions": [
-        937,
-        1351
-      ],
+      "dimensions": [937, 1351],
       "scanLeaf": 1,
       "classicPlacement": null,
       "modernPlacement": null,
@@ -29,10 +26,7 @@
       "sha256": "9fd70b85eae092db3b70db6cfd09ef029743cfeb7ae23aa8430bcbc0bb28567b",
       "gitBlob": "78926253389ac93ebc9e27ad0e4337fc1ce4bc2c",
       "bytes": 95952,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 8,
       "classicPlacement": {
         "chapterId": "chapter-15-page-01",
@@ -51,10 +45,7 @@
       "sha256": "caafe78cedb628ab1859818c25b00d43ab1e9578350aa5aaae0c0a741c924208",
       "gitBlob": "dbaa006aaaaae64a73eebaac2bad4c31e0beb06c",
       "bytes": 108458,
-      "dimensions": [
-        631,
-        965
-      ],
+      "dimensions": [631, 965],
       "scanLeaf": 33,
       "classicPlacement": {
         "chapterId": "chapter-01-page-01",
@@ -73,10 +64,7 @@
       "sha256": "25f50334a3769eea3e956313f05ac03e541450cb1828fd6bf44167b9c3abcaae",
       "gitBlob": "840bdd5b23120db4cdf323bf42ae10f516158e02",
       "bytes": 85910,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 41,
       "classicPlacement": {
         "chapterId": "chapter-02-page-01",
@@ -95,10 +83,7 @@
       "sha256": "8572e524ac01e4fde3e48bb9cc0a232dd7fa5361ce53f68a1edc3fb631f1e1ec",
       "gitBlob": "71e0c83179456b0fd426c43ef7092e4d3597d675",
       "bytes": 57586,
-      "dimensions": [
-        631,
-        965
-      ],
+      "dimensions": [631, 965],
       "scanLeaf": 53,
       "classicPlacement": {
         "chapterId": "chapter-03-page-03",
@@ -117,10 +102,7 @@
       "sha256": "ddaaef320a7904c6ff9d118362a01149be0164719a856734a93f7d8180ea5e34",
       "gitBlob": "1e132a5db36ff4ccf5014a835c6ee7838f67fd4f",
       "bytes": 81064,
-      "dimensions": [
-        631,
-        965
-      ],
+      "dimensions": [631, 965],
       "scanLeaf": 75,
       "classicPlacement": {
         "chapterId": "chapter-07-page-02",
@@ -136,10 +118,7 @@
       "sha256": "1422b94956510324904d14200a1c5019c72a1981a3394444c4e7d840cd5ea8f4",
       "gitBlob": "316f5c3c29b8f362de54ed16af982c8787c8111a",
       "bytes": 96398,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 109,
       "classicPlacement": {
         "chapterId": "chapter-12-page-01",
@@ -155,10 +134,7 @@
       "sha256": "28db60e5e0fb6d8cc09c9cfc5be5be480c0c0753bbdad8ae333e4248e0f9a044",
       "gitBlob": "212dc582d96ccf770e6bd9056ee5861e5586553c",
       "bytes": 84548,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 117,
       "classicPlacement": {
         "chapterId": "chapter-13-page-01",
@@ -174,10 +150,7 @@
       "sha256": "6774f221c67a72439a772b8e030690e43f79292970a7b775d61351ee0d70e701",
       "gitBlob": "0f6ae0d0d90e153b1d5543367cefeeabd206d7ed",
       "bytes": 69788,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 139,
       "classicPlacement": {
         "chapterId": "chapter-16-page-02",
@@ -196,10 +169,7 @@
       "sha256": "4dcb67d7fe963ef6b4975d1e50322da57d6a30f9e85e81276de6758a08c1e5ac",
       "gitBlob": "a866e22adf06ce6d87b69df9877e97ca12dd6190",
       "bytes": 95184,
-      "dimensions": [
-        631,
-        965
-      ],
+      "dimensions": [631, 965],
       "scanLeaf": 161,
       "classicPlacement": {
         "chapterId": "chapter-20-page-01",
@@ -215,10 +185,7 @@
       "sha256": "ceafcd655ecc834f3b1925183a884e4edd5cb8a8b6e2c019de99596545740245",
       "gitBlob": "753b7798de1c9762d532c08bf09fde6c127a2333",
       "bytes": 126158,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 181,
       "classicPlacement": {
         "chapterId": "chapter-23-page-01",
@@ -234,10 +201,7 @@
       "sha256": "149264ee2f5ac9f77e18e44e678c16b98d563bb2af029114fcc34442e81dba61",
       "gitBlob": "497db24524d152d54b503b2b1bb38c9739d1cecc",
       "bytes": 84672,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 195,
       "classicPlacement": {
         "chapterId": "chapter-24-page-03",
@@ -253,10 +217,7 @@
       "sha256": "06efb38706c6db441efb4e19b9a75fe182de5bef2192e29072e3dfcb6c6e2414",
       "gitBlob": "0c19659769e1f911cd5f70da78824138ba2af762",
       "bytes": 68758,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 201,
       "classicPlacement": {
         "chapterId": "chapter-24-page-04",
@@ -272,10 +233,7 @@
       "sha256": "e57d6d312b41a7e0b461748aed03645675696d409a820d1e028a7b970f0f1236",
       "gitBlob": "afc0ed82c707204d1ffa6a65c990d5592f3fea74",
       "bytes": 70926,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 217,
       "classicPlacement": {
         "chapterId": "chapter-27-page-01",
@@ -291,10 +249,7 @@
       "sha256": "911afac77f623f819f0bdedb34c37850594ae026326096e4f9b2f2a721dcdc91",
       "gitBlob": "b6f7d0dd7d31eae2ea8a0075d40d46efc5603dda",
       "bytes": 91944,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 229,
       "classicPlacement": {
         "chapterId": "chapter-28-page-03",
@@ -313,10 +268,7 @@
       "sha256": "02bf6fedaa3623201bff9e022d0f4ecd16720aa7eb1ac9e31ea5a66e7d46c4fd",
       "gitBlob": "00a53dee913eddb4e22c95eae0793eaee02842b4",
       "bytes": 107728,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 253,
       "classicPlacement": {
         "chapterId": "chapter-32-page-01",
@@ -335,10 +287,7 @@
       "sha256": "5bcd397dd58076f340a2f3aae36bfd9bd15aa02c5d772a5df1db0f143199d620",
       "gitBlob": "684963e495efe92af5047b9976238a2064007396",
       "bytes": 83552,
-      "dimensions": [
-        631,
-        965
-      ],
+      "dimensions": [631, 965],
       "scanLeaf": 273,
       "classicPlacement": {
         "chapterId": "chapter-34-page-03",
@@ -354,10 +303,7 @@
       "sha256": "7520d8331ada9d3cb2d7653580329e02540168ce160090eafd25c8cf5e2114b1",
       "gitBlob": "3ad0c201a40bced6b33815c821bc3211972cd73b",
       "bytes": 79812,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 359,
       "classicPlacement": {
         "chapterId": "chapter-48-page-01",
@@ -376,10 +322,7 @@
       "sha256": "b6d0951ccca6680271338b2d642d7805aa04efdc1324e5934afd2f19d04da402",
       "gitBlob": "55046e6cb1a8185e9791a875635e720ba434aebc",
       "bytes": 78870,
-      "dimensions": [
-        917,
-        663
-      ],
+      "dimensions": [917, 663],
       "scanLeaf": 373,
       "classicPlacement": {
         "chapterId": "chapter-49-page-02",
@@ -395,10 +338,7 @@
       "sha256": "2d869b7f7147a46c72c946ca270e0a69c298e2fcf703947f1869d9b2cde57074",
       "gitBlob": "c0655ea8289cf615ea6915b70039e5d8c846500c",
       "bytes": 52418,
-      "dimensions": [
-        1010,
-        654
-      ],
+      "dimensions": [1010, 654],
       "sourceLeaf": 2,
       "classicChapterId": null,
       "modernAfterBlockId": null,
@@ -411,10 +351,7 @@
       "sha256": "71eceb3c09b2ba5465b1d242ff1a0ff9ef984919203ee02a36867570b44d643e",
       "gitBlob": "8237384280340a5726e0d905fdf45e6da8d87cdd",
       "bytes": 89594,
-      "dimensions": [
-        950,
-        680
-      ],
+      "dimensions": [950, 680],
       "sourceLeaf": 5,
       "classicChapterId": "chapter-01-page-04",
       "modernAfterBlockId": "01-egg-discovery",
@@ -427,10 +364,7 @@
       "sha256": "8a1852ec595ac1857c1e79a53503b0f645a4039a436be4c9d671dfea7605518c",
       "gitBlob": "9ca03e72d1aea587b87c8a12a13d9b8e26c21796",
       "bytes": 98046,
-      "dimensions": [
-        700,
-        864
-      ],
+      "dimensions": [700, 864],
       "sourceLeaf": 8,
       "classicChapterId": "chapter-01-page-09",
       "modernAfterBlockId": "02-phoenix-hatches",
@@ -443,10 +377,7 @@
       "sha256": "593e84f319fb428d7deea28eb0889b07714efe8d705c9671535efe20862c1a1f",
       "gitBlob": "8c299da03e3e19e623fdb3d0ddb0302ae0f88ef0",
       "bytes": 65534,
-      "dimensions": [
-        892,
-        560
-      ],
+      "dimensions": [892, 560],
       "sourceLeaf": 9,
       "classicChapterId": "chapter-01-page-09",
       "modernAfterBlockId": "02-phoenix-hatches-follow-up",
@@ -459,10 +390,7 @@
       "sha256": "98a2b4e5352f41b4cc3991d5bb1ba2bc6ba65ad12c8b3c88062b42ef62474a73",
       "gitBlob": "1b52b2d807fd5dfc95c36692580a46bb72b2f6ea",
       "bytes": 63250,
-      "dimensions": [
-        708,
-        1028
-      ],
+      "dimensions": [708, 1028],
       "sourceLeaf": 16,
       "classicChapterId": "chapter-02-page-06",
       "modernAfterBlockId": "03-flight-to-france",
@@ -475,10 +403,7 @@
       "sha256": "195bd0a0adbee00fdfdc32141ac55637146614cc54fb88264161fc0537ed4c73",
       "gitBlob": "9c91f08c5b4e84ddcd7edabf9e75720d4291d8d0",
       "bytes": 74710,
-      "dimensions": [
-        780,
-        878
-      ],
+      "dimensions": [780, 878],
       "sourceLeaf": 18,
       "classicChapterId": "chapter-02-page-09",
       "modernAfterBlockId": "04-tower-rescue",
@@ -491,10 +416,7 @@
       "sha256": "ffb2b34d2b1a0e85cc1cb52ac404615e7a6b038287b073b89b6aa04b7a483182",
       "gitBlob": "a346ad63cd532f16729acb62bdbf98887e17f321",
       "bytes": 74302,
-      "dimensions": [
-        1050,
-        874
-      ],
+      "dimensions": [1050, 874],
       "sourceLeaf": 24,
       "classicChapterId": "chapter-03-page-07",
       "modernAfterBlockId": "05-sunny-shore",
@@ -507,10 +429,7 @@
       "sha256": "9b7c8b9de02f9f2184555d02e5bfafcde71c2998027858b8e75628377c1db882",
       "gitBlob": "629724fdb1fc148b56cc61dc6b9133487a33c9da",
       "bytes": 59824,
-      "dimensions": [
-        550,
-        960
-      ],
+      "dimensions": [550, 960],
       "sourceLeaf": 41,
       "classicChapterId": "chapter-05-page-06",
       "modernAfterBlockId": "09-fire-office",
@@ -523,10 +442,7 @@
       "sha256": "380932ee5504867eb81b8d72f5d2c62bdca242184f317b4ff17f1356c4a67782",
       "gitBlob": "493c18bcc24e46eda05536fd515b94bd957ea12d",
       "bytes": 68812,
-      "dimensions": [
-        810,
-        754
-      ],
+      "dimensions": [810, 754],
       "sourceLeaf": 46,
       "classicChapterId": "chapter-05-page-11",
       "modernAfterBlockId": "10-boardroom-song",
@@ -539,10 +455,7 @@
       "sha256": "90228e7b7ca20e31e52a90775d81297bf1c018e2b9f9bbf34a586aa0594d9678",
       "gitBlob": "45c04beb2cd932cf13c4ef9bf1cac3b192bc8bbb",
       "bytes": 36090,
-      "dimensions": [
-        810,
-        626
-      ],
+      "dimensions": [810, 626],
       "sourceLeaf": 53,
       "classicChapterId": "chapter-06-page-08",
       "modernAfterBlockId": "12-french-family",
@@ -555,10 +468,7 @@
       "sha256": "ae2d60375614dca9f50f29832c809a281aaed0486d4c598ed50ad457acdf885c",
       "gitBlob": "ed211584a0fc21f945b5b82b960f0d23f75f093e",
       "bytes": 62696,
-      "dimensions": [
-        676,
-        802
-      ],
+      "dimensions": [676, 802],
       "sourceLeaf": 59,
       "classicChapterId": "chapter-07-page-08",
       "modernAfterBlockId": "13-mysterious-delivery",
@@ -571,10 +481,7 @@
       "sha256": "d9873302d8257fdfc2c80e933293cabb6c483f1fa93d548d5f1f5a1c5967b2b8",
       "gitBlob": "dc113619881475efe1352e6209798efa44e51c43",
       "bytes": 71632,
-      "dimensions": [
-        992,
-        794
-      ],
+      "dimensions": [992, 794],
       "sourceLeaf": 61,
       "classicChapterId": "chapter-07-page-10",
       "modernAfterBlockId": "14-sea-of-cats",
@@ -587,10 +494,7 @@
       "sha256": "0caec2c2ba2c2e6a4f4ecc859f136583dece53d5ee978feefec7a7a0925fa40e",
       "gitBlob": "87af15bcdf1889d936241f6a296af0b9181942be",
       "bytes": 77544,
-      "dimensions": [
-        840,
-        894
-      ],
+      "dimensions": [840, 894],
       "sourceLeaf": 65,
       "classicChapterId": "chapter-08-page-03",
       "modernAfterBlockId": null,
@@ -603,10 +507,7 @@
       "sha256": "c6ed18be6608d053ac1e95773d8e94663a9e558d32c38ac3b1cbc7094715bb03",
       "gitBlob": "c46d1ea534001800a8550540862b59fe204e87c8",
       "bytes": 88874,
-      "dimensions": [
-        868,
-        728
-      ],
+      "dimensions": [868, 728],
       "sourceLeaf": 72,
       "classicChapterId": "chapter-09-page-03",
       "modernAfterBlockId": "17-darning-the-carpet",
@@ -619,10 +520,7 @@
       "sha256": "a84c1c9c467edeea494ab345f30827511e3625bd5aa51fd1c9043551905b0b83",
       "gitBlob": "4e1816bff47fc6b348a4fd01fa0d47bf37913711",
       "bytes": 84312,
-      "dimensions": [
-        776,
-        724
-      ],
+      "dimensions": [776, 724],
       "sourceLeaf": 74,
       "classicChapterId": "chapter-09-page-06",
       "modernAfterBlockId": "17-darning-the-carpet",
@@ -635,10 +533,7 @@
       "sha256": "2e7ef093ad8d0f3ba44c53fb9fe01a8fdf75b02db7db963dd08874efb46df49e",
       "gitBlob": "7cbd5cf23d293aea0f4c76ecb4b103fa2c1ccd3e",
       "bytes": 64428,
-      "dimensions": [
-        852,
-        848
-      ],
+      "dimensions": [852, 848],
       "sourceLeaf": 85,
       "classicChapterId": "chapter-10-page-08",
       "modernAfterBlockId": "20-home-and-presents-setup",
@@ -651,10 +546,7 @@
       "sha256": "957a70619022afc9b75fbece22911adfdb402408b9902413ce03807b32373be8",
       "gitBlob": "a3e242168accde1afa288e779835d7d31147d88b",
       "bytes": 52602,
-      "dimensions": [
-        470,
-        778
-      ],
+      "dimensions": [470, 778],
       "sourceLeaf": 90,
       "classicChapterId": "chapter-11-page-04",
       "modernAfterBlockId": "21-tired-phoenix",
@@ -667,10 +559,7 @@
       "sha256": "7e1f4c5b6088ea5ff46cf92752c1839f7a4781772182c6ae1bab2007c0860f2f",
       "gitBlob": "d489ec1b163d5d468881091af3e100cedb81798c",
       "bytes": 56760,
-      "dimensions": [
-        624,
-        932
-      ],
+      "dimensions": [624, 932],
       "sourceLeaf": 93,
       "classicChapterId": "chapter-11-page-08",
       "modernAfterBlockId": "22-theatre-rescue",
@@ -683,10 +572,7 @@
       "sha256": "8817511405e153f0c6bafd84c6d9fc17e5c4600e1d16f6a719c4892dd17c86e8",
       "gitBlob": "991daa8c53afc6dbf9c3397d78d5849eeceefa60",
       "bytes": 60536,
-      "dimensions": [
-        850,
-        820
-      ],
+      "dimensions": [850, 820],
       "sourceLeaf": 100,
       "classicChapterId": "chapter-12-page-06",
       "modernAfterBlockId": "23-baby-safe-again",
@@ -699,10 +585,7 @@
       "sha256": "7039d4a9970fe2278a789b0c8c39b6062db686551357ff3307f14f8e9db4535c",
       "gitBlob": "da828630d2a468bb3ab68278cc948ad8203a0f3c",
       "bytes": 85716,
-      "dimensions": [
-        1056,
-        766
-      ],
+      "dimensions": [1056, 766],
       "sourceLeaf": 102,
       "classicChapterId": "chapter-12-page-08",
       "modernAfterBlockId": "23-baby-safe-again",
@@ -715,10 +598,7 @@
       "sha256": "78ddc48c7312d9b5df8f5c731e2302390b39a7e11a7e1722be14656f5707f80f",
       "gitBlob": "2bd1e482a6a4160bdeb3bda065fce92d5813d795",
       "bytes": 80808,
-      "dimensions": [
-        918,
-        728
-      ],
+      "dimensions": [918, 728],
       "sourceLeaf": 104,
       "classicChapterId": "chapter-12-page-11",
       "modernAfterBlockId": "24-farewell-and-gifts-follow-up",

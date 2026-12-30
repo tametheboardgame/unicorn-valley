@@ -4,9 +4,9 @@
   "status": "in_progress",
   "workPackage": "R6.5-WP19SH2",
   "workPackagePath": "docs/work-packages/R6.5-WP19SH2-STORY-HOUSE-LIBRARY-EXPANSION.md",
-  "branch": "agent/story-house-b02-preview",
-  "prNumber": 460,
-  "baseMainSha": "2b185156d9d48b571fe87b4e8c8bde2221c1b107",
+  "branch": "agent/story-house-b03-preview",
+  "prNumber": null,
+  "baseMainSha": "fc002a0e54df2ea7723201ea9ed8e747df703072",
   "updatedOn": "2026-12-30",
-  "note": "David accepted SH2-B02 preview and authorised release after continuity review. All 188 actual WebPs reviewed, ten Full Classic placements corrected, unchanged image bytes and manuscript IDs. Current main ENG-WP5 incorporated without World overlap. Final exact-head CI and immutable smoke required before merge; no B03 authorised."
+  "note": "SH2-B03 ten approved titles, 110 new and 110 historic pictures independently reviewed, actual full both-route reader sweep passed 1804 visits/820 images. Candidate 47 books / 85 editions / 1764 pages; previous 37 unchanged. Approved exact 100-title programme, autonomous gated production. Protected CI and production qualification pending; other streams untouched."
 }

@@ -1,0 +1,5 @@
+<!-- block:c33-p011 -->
+In a short time I and my master understood each other, as well as horse and man can do. In the stable too, he did all that he could for our comfort. The stalls were the old-fashioned style, too much on the slope; but he had two moveable bars fixed across the back of our stalls, so that at night, and when we were resting, he just took off our halters, and put up the bars, and thus we could turn about and stand whichever way we pleased; and as the stall divisions were lower at the back, Captain and I were able to touch each other's noses in a friendly way, as we horses always do with those we like.
+
+<!-- block:c33-p012 -->
+Jerry kept us very clean, and gave us as much change of food as he could, and always plenty of it. But the best thing we had was, our Sundays for rest; we worked so hard in the week, that I do not think we could have kept up to it, but for that day; besides we had then a little time to enjoy each other's company, and chat a bit. It was on these days that I learned my companion's history.
