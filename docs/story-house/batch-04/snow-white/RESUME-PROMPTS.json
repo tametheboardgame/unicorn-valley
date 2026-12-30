@@ -1,6 +1,6 @@
 {
   "titleId": "snow-white",
-  "status": "pending_imagegen_quota_reset",
+  "status": "actual_sources_drive_verified_wif_pending",
   "imagegenResetEpoch": 1798660149,
   "imagegenResetUtc": "2026-12-30T19:49:09Z",
   "plannedModernImages": 10,
@@ -32,8 +32,10 @@
         "chapterId": "page-01",
         "blockId": "p004"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "fd3da202948f4b8b5228e1dd696bc7942665b87a6085814030154cbe242cc4a0",
+      "driveFileId": "1JkxgrtYYqPmtsXfa4D1YM8wN0qWB_L-4"
     },
     {
       "scene": "02-huntsman",
@@ -45,8 +47,10 @@
       "sourceName": "sh2-b04-snow-white-02-huntsman-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-02-huntsman.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "06a3fec7046d04201d6343a0a77f19c02cad8aa2bea0e2aa9ea63897ddcbf287",
+      "driveFileId": "1Xi_9j-wkpYBtZX9lY4TGy0SB5WOwDyjY"
     },
     {
       "scene": "03-house-for-seven",
@@ -58,8 +62,10 @@
       "sourceName": "sh2-b04-snow-white-03-house-for-seven-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-03-house-for-seven.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "9477fd6bfe54a98bac91242dc400c9e21cbcb5a91110ed4a1fe3fe1aab6a1c07",
+      "driveFileId": "1lYwXE0_hTTgQ5M9wal-0p_GgzDpAuL1O"
     },
     {
       "scene": "04-seven-friends",
@@ -71,8 +77,10 @@
       "sourceName": "sh2-b04-snow-white-04-seven-friends-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-04-seven-friends.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": true
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": true,
+      "selectedSourceSHA256": "6d36f21936fdfa11d83694d48aa623b94d53116991e4e801305caf7b54a9fe80",
+      "driveFileId": "1JnXPA8fkWzsK6Xi6hBwh0Ny2ZqT47uif"
     },
     {
       "scene": "05-ribbon",
@@ -84,8 +92,10 @@
       "sourceName": "sh2-b04-snow-white-05-ribbon-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-05-ribbon.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "b0d759e7af1deb31ef343da9c677924f73c32384bdeef75a1c6383f13a4fb62c",
+      "driveFileId": "1TQ0AxGxLNtbBMaGcoA1TwtP5Bf5Ha5Uv"
     },
     {
       "scene": "06-comb",
@@ -97,8 +107,10 @@
       "sourceName": "sh2-b04-snow-white-06-comb-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-06-comb.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "b833d16007cab882bacc5a8310b3c392437d24f5f74f9b366f39d42fd3e00107",
+      "driveFileId": "1Rb3b-5i_-zJyc2L-nsPGUuCieC6Jhg-J"
     },
     {
       "scene": "07-apple",
@@ -110,8 +122,10 @@
       "sourceName": "sh2-b04-snow-white-07-apple-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-07-apple.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "3c4d0824102cc5e63544f1f8dd4dba24ce954ae5e6e05a92a6cda5e5c87d427a",
+      "driveFileId": "1CPXSbWOYIZM0eX89DucC3zwLnCiW9f7A"
     },
     {
       "scene": "08-glass-rest",
@@ -123,8 +137,10 @@
       "sourceName": "sh2-b04-snow-white-08-glass-rest-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-08-glass-rest.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "bb76b9b310ab1a9f96e538a368ffb5911701e04c5fc1494f4cd23b45b54ad332",
+      "driveFileId": "1h3RxK710e_8qlDrZuqRASSg1kZIv9D-_"
     },
     {
       "scene": "09-spell-breaks",
@@ -133,11 +149,13 @@
       "title": "The Spell Breaks",
       "alt": "Open lid, sitting awake snow white, prince offers help at respectful distance, two helpers and bush, no kiss.",
       "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: Snow White is a young adult throughout main danger and romance, ebony shoulder-length wavy hair, warm fair complexion, naturally rose lips, plum-blue linen gown, white collar, slate bodice, red sash, forest green travelling cloak. No movie silhouette. Queen brunette, garnet velvet, emerald/silver clasp, tall carved oval mirror; distinct disguises 1 lace seller, 2 comb peddler, 3 apple peasant. Seven individual small adult miners: elder grey beard navy vest; copper beard copper vest; black beard rust cap; round glasses grey apron; brown moustache moss tunic; bald short blond beard ochre; younger dark curly beard indigo scarf. Vary natural skin tones. Exactly seven if entire group, no duplicated faces. Stone-timber cottage. Apple red-and-white, not an ordinary whole red apple. No kiss, no child romance, no hierarchy of skin tone, no graphic harm; late chosen adult relationship. Scene: open lid, sitting awake Snow White, prince offers help at respectful distance, two helpers and bush, no kiss. p094–97.",
-      "sourceName": "sh2-b04-snow-white-09-spell-breaks-v01.png",
+      "sourceName": "sh2-b04-snow-white-09-spell-breaks-v02.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-09-spell-breaks.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "362c8bcc012468dd6bb2d473d39bec91ed1d445b3dfc5db5145fd57382b355dc",
+      "driveFileId": "1yt8Ug3FopNMzVUwDHhD8AAAK6e9luza3"
     },
     {
       "scene": "10-happy-ever-after",
@@ -149,9 +167,12 @@
       "sourceName": "sh2-b04-snow-white-10-happy-ever-after-v01.png",
       "destination": "public/stories/snow-white/illustrations/generated/snow-white-10-happy-ever-after.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "8fb9d94edfa2c20e2016d97f3fb622642975708bee307d12fa1bc578ac91aa89",
+      "driveFileId": "1WUHa9Tx-21adjE43IpSz4rod-7mQU6fr"
     }
   ],
-  "notes": "All original scenes generated only after quota reset, visually inspect and independently verify actual originals; planned dimensions provisional. No dummy image. Full Classic Modern mapping only compatible scenes. Snow-white explicitly a child in historic text, so adult Modern scenes are not mapped to Classic."
+  "notes": "All actual selected sources visually inspected; 07 window reversed rejected before upload, 09 curved dome corrected from root review; WIF and revised root review pending.",
+  "actualModernImages": 10
 }
