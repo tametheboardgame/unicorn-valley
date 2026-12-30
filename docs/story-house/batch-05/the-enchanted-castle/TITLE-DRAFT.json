@@ -1,0 +1,379 @@
+{
+	"id": "the-enchanted-castle",
+	"state": "hidden; Modern 26 original assets not generated; verified account hard 429 reset 2026-12-31T00:49:37Z; no generation until parent resumes",
+	"base": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
+	"modernChapters": 12,
+	"modernNarrativeScenes": 25,
+	"plannedOriginalAssets": 26,
+	"modernGenerationPending": 26,
+	"classicOriginalChapters": 12,
+	"classicPages": 136,
+	"classicBlocks": 2308,
+	"historicArtAssets": 48,
+	"historicClassicPlacements": 47,
+	"modernSceneInventory": [
+		{
+			"id": "01-a-holiday-that-went-wrong",
+			"sceneNumber": 1,
+			"chapterId": "a-secret-through-the-trees",
+			"heading": "A holiday that went wrong",
+			"text": "Gerald, Jimmy and their sister Kathleen had been looking forward to the summer holidays. Then their cousin caught measles, and the children could not go home after all.\n\nInstead, they stayed at Kathleen's school with the French teacher, Mademoiselle. She was kind, but she was sad to be spending the holidays away from her family. Gerald, the oldest, had an idea.\n\n“Could we go for a walk? We promise to look after one another.”\n\nMademoiselle agreed. The children packed a picnic and went exploring. Gerald liked to tell stories about himself as if he were the hero of an adventure. Jimmy liked finding out what was really true. Kathleen believed a little magic could make an ordinary afternoon much more interesting.\n\nThe paths grew unfamiliar. They discovered an opening among the rocks, hidden by greenery, and beyond it a proper stone passage.\n\n“An entrance to an enchanted castle!” cried Kathleen.\n\nThe children imagined a castle beyond the passage. What they saw on the other side was almost as wonderful as anything they could have invented: tall trees, marble stairways, shining fountains, a lake and an enormous old house.",
+			"plan": {
+				"anchor": "1, A holiday that went wrong",
+				"moment": "Gerald, Jimmy, Kathleen standing with Mademoiselle by open school door, picnic basket and green trees",
+				"continuityQA": "Establish all sibling faces, ages, sizes, clothing, Mademoiselle bun; no Mabel yet."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-01-a-holiday-that-went-wrong.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "02-the-sleeping-princess",
+			"sceneNumber": 2,
+			"chapterId": "a-secret-through-the-trees",
+			"heading": "The sleeping princess",
+			"text": "The gardens held a maze of high yew hedges. Here and there, a thread of bright red wool wound around corners. They followed it until they reached a sun-dial and a marble seat.\n\nA girl was asleep there. She wore a rose-pink dress that was far too long for her, glittering rings and a little veil.\n\n“A princess!” whispered Kathleen.\n\nJimmy tried to wake her as politely as he could. “Good morning, Princess,” called Jimmy, gently tapping her sleeve. “Aren’t we supposed to have a magic spell for this?” Her dark eyes opened.\n\n“Have I slept a hundred years?” she asked.\n\nShe said she was a princess in an enchanted castle, and invited them inside. Could she really have been asleep for a century? Jimmy was not quite convinced. But Kathleen thought that, just this once, it would be fun to believe.",
+			"plan": {
+				"anchor": "1, The sleeping princess",
+				"moment": "Three siblings follow scarlet wool across clipped green maze to Mabel in pink, seated asleep beside stone sun-dial; Jimmy politely calls to wake her, or gently taps her sleeve",
+				"continuityQA": "Exactly 4 children; same siblings; Mabel dark eyes/hair/skin, pink dress, no literal crown or giant ring; no kiss."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-02-the-sleeping-princess.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "03-the-secret-treasure-room",
+			"sceneNumber": 3,
+			"chapterId": "a-ring-that-would-not-come-off",
+			"heading": "The secret treasure room",
+			"text": "The princess brought them to the castle and found them something to eat. Then she led them through a room with oak-covered walls and stars painted on its ceiling. A secret panel swung open. Behind it, jewels glittered on blue velvet: gold crowns, necklaces, bracelets and every kind of ring.\n\nThe children tried on some of the splendours and carefully returned them to their places. Kathleen noticed that some of the rings were plain and dark instead of sparkling.\n\n“Those are magic,” the princess said grandly.\n\nShe chose a little dull ring and slipped it on her finger. Then she declared that it would make her invisible. The children shut their eyes and counted. When they looked again, she was gone.\n\nAt first, it seemed like a very clever hiding game. Then the girl tried to reappear. The children could hear her voice, but they could not see her at all.\n\nEven when she stood before a mirror, it showed nothing of her.",
+			"plan": {
+				"anchor": "2, The secret treasure room",
+				"moment": "Four children at open oak panel, rich velvet-lined jewel shelves, Mabel holding plain dull circlet just before invisibility",
+				"continuityQA": "Same castle and Mabel dress; distinguish ornament from precious jewels."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-03-the-secret-treasure-room.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "04-a-princess-is-really-mabel",
+			"sceneNumber": 4,
+			"chapterId": "a-ring-that-would-not-come-off",
+			"heading": "A princess is really Mabel",
+			"text": "“I wasn't a real princess!” she cried. “I'm Mabel. My aunt is the housekeeper here. I was only pretending.”\n\nMabel knew every secret hiding place in the castle, so she had been able to trick them. She had never meant to disappear for real.\n\nShe pulled at the ring, but it would not come off. Kathleen listened for her voice and found her hand. Though she could not see Mabel, she could still give her a hug.\n\nThey tried the usual ways of undoing fairy-tale magic. Nothing worked. A peculiar thing was happening, too: Mabel's aunt did not seem to notice her absence, as though the enchantment had made her forget to worry.\n\n“There must be a way to put it right,” said Gerald.\n\nThey decided not to abandon their new friend. Mabel came back to the school with them, still quite invisible. Her little shadow, however, sometimes gave her away.",
+			"plan": {
+				"anchor": "2, A princess is really Mabel",
+				"moment": "Kathleen reaching lovingly toward empty space in mirrored anteroom while siblings watch, Mabel's shadow or slight ripple only",
+				"continuityQA": "Mabel genuinely invisible; no second girl or transparent realistic ghost; natural reflections."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-04-a-princess-is-really-mabel.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "05-breakfast-with-no-fourth-guest",
+			"sceneNumber": 5,
+			"chapterId": "the-invisible-helper",
+			"heading": "Breakfast with no fourth guest",
+			"text": "It was a strange business sharing a room with somebody one could not see. A pillow sank by itself. A door moved without a hand upon it. At breakfast, food seemed to vanish into empty air.\n\nMabel tried to be cheerful, but she wanted the ring off. The children visited her aunt, who appeared quite unconcerned. They needed something to keep their minds busy while they waited.\n\nA fair was visiting the town. Mabel suggested that, since they had no great fortune, they could put on a conjuring show. Gerald would be the magician, and the invisible Mabel could help.\n\nThe roundabout spun, painted horses galloped and bright stalls filled the field. Gerald found a place to perform. Soon little objects appeared to fly and disappear. The crowd clapped and paid a few pennies.",
+			"plan": {
+				"anchor": "3, Breakfast with no fourth guest",
+				"moment": "School breakfast table, three siblings seated and small floating toast at fourth place",
+				"continuityQA": "Mabel absent; cheerful, no duplicate bodies or excessive hovering objects, consistent breakfast location."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-05-breakfast-with-no-fourth-guest.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "06-a-vanishing-magician",
+			"sceneNumber": 6,
+			"chapterId": "the-invisible-helper",
+			"heading": "A vanishing magician",
+			"text": "At last Gerald had a trick he could not finish. He had promised to disappear, but an invisible shawl wrapped around him was not enough.\n\nMabel suddenly discovered that the ring had loosened. She slipped it off and gave it to Gerald. The audience gasped as the magician vanished. Mabel was visible again.\n\nWhat a wonderful ending to a show! Except now Gerald could not get the ring off.\n\nJimmy and Kathleen were relieved to have Mabel safely back, but Gerald was anxious to return the ring to its secret shelf.\n\nMabel went home to her aunt, who suddenly remembered how worried she should have been. After a great telling-off, she gave Mabel an enormous hug.\n\nGerald, meanwhile, decided that being invisible might help him solve a mystery. He would soon discover that magic was much less simple than a stage trick.",
+			"plan": {
+				"anchor": "3, A vanishing magician",
+				"moment": "Fair in sunshine; Mabel visible again standing with Kathleen and Jimmy beside surprised audience and suddenly empty magician's shawl",
+				"continuityQA": "Gerald absent/invisible; Mabel ordinary plum dress; Edwardian fair, not modern amusement park."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-06-a-vanishing-magician.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "07-marble-footsteps",
+			"sceneNumber": 7,
+			"chapterId": "a-moonlit-mystery",
+			"heading": "Marble footsteps",
+			"text": "There had been a robbery at the castle. Gerald was curious and went back to the gardens while he was invisible.\n\nAt twilight, the marble statues stirred. A great stone creature moved through the grass. White figures slipped down from their pedestals as easily as birds leaving a branch.\n\nGerald was astonished. He discovered that the ring let him see a secret part of the garden which ordinary visitors could not see.\n\nInside the house, he saw strangers taking silver from great chests. This was not magic; it was a real crime. He knew he needed the help of grown-ups.\n\nHe got away and sent a warning to the people in the house. He later told the policeman, Johnson, what he had seen and where the silver could be recovered.",
+			"plan": {
+				"anchor": "4, Marble footsteps",
+				"moment": "Secret estate garden twilight with pale statues stepping off pedestals, great stone animal, empty foreground indicating unseen Gerald",
+				"continuityQA": "No literal Gerald body, no gore; repeated estate motifs."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-07-marble-footsteps.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "08-a-useful-secret",
+			"sceneNumber": 8,
+			"chapterId": "a-moonlit-mystery",
+			"heading": "A useful secret",
+			"text": "When Gerald woke the next morning, the ring came free. He and the others helped Johnson find the silver. The policeman recovered the stolen things and received the reward.\n\nGerald was pleased, though he wished nobody had needed to steal in the first place.\n\nThen the children discovered that the ring had disappeared from the school. Someone else must have picked it up.\n\nIt was Eliza, who helped look after the house. She had found the little ring and put it on without knowing what it did.\n\nHer young man was amazed to find himself talking to somebody he could not see. Eliza was frightened too.\n\nKathleen tried to explain gently. “You are still you. We just can't see you.”\n\nThe children promised to stay with her until the enchantment ended.",
+			"plan": {
+				"anchor": "4, A useful secret",
+				"moment": "Four visible children explain discovery to friendly uniformed Johnson on country lane by cottage",
+				"continuityQA": "Gerald restored, Mabel ordinary; adult helper friendly, no reenactment of crime or weapons."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-08-a-useful-secret.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "09-seven-hours",
+			"sceneNumber": 9,
+			"chapterId": "the-audience-with-no-insides",
+			"heading": "Seven hours",
+			"text": "Eliza spent a peaceful afternoon with the children at the castle. When the sun set, she too could see the marble statues moving. A winged figure skimmed across the lake; a stone boy came towards her with his deer.\n\nThen Eliza became rather alarmed by the unfamiliar magic. She rushed straight home, and at half-past nine the ring slipped off. She was herself again.\n\nGerald made a calculation. Mabel had been invisible for twenty-one hours, he had been invisible for fourteen and Eliza for seven. The enchantment had changed by seven hours each time.\n\n“Perhaps it won't make anybody invisible next time,” he said.\n\nMabel was determined to learn more about it, but the children had another plan for the evening. They would put on a play for Mademoiselle.\n\nThe girls helped the teacher loosen her long blue-black hair. She looked lovely when she smiled. She told the children she had once hoped to marry somebody, but her life had taken a different direction.",
+			"plan": {
+				"anchor": "5, Seven hours",
+				"moment": "Kathleen and Mabel delight at Mademoiselle's flowing blue-black hair; Gerald and Jimmy in room setting up stage",
+				"continuityQA": "Adult teacher same face, modest clothes; no ring on her; all children ordinary."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-09-seven-hours.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "10-a-play-that-became-too-real",
+			"sceneNumber": 10,
+			"chapterId": "the-audience-with-no-insides",
+			"heading": "A play that became too real",
+			"text": "The children's play was Beauty and the Beast. They made a stage, costumes and an audience out of spare clothes, blankets, hats and wooden sticks. They drew funny faces on paper and stuffed the clothes with cushions.\n\nMademoiselle laughed when she saw the chairs filled with the remarkable pretend people.\n\nMabel, playing Beauty, held the ring and wished the audience were real.\n\nAt once, one of the figures moved. Then another. The hats jerked upright and paper faces turned towards the stage.\n\n“Could you recommend a good hotel?” asked a figure in a top hat.\n\nThe children named their creations the Ugly-Wuglies. The creatures were not truly wicked, but their empty clothes and awkward movements frightened everyone.\n\nGerald realised they were not acting any more. The ring had obeyed a wish that nobody should have made. The children had to get them somewhere safe.",
+			"plan": {
+				"anchor": "5, A play that became too real",
+				"moment": "Children near improvised curtain, remarkable coat-and-hat figures sit and start moving in audience",
+				"continuityQA": "Seven-ish humorous paper/clothes figures, no actual human body under coat; Mabel in simple Beauty costume."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-10-a-play-that-became-too-real.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "11-a-strange-procession",
+			"sceneNumber": 11,
+			"chapterId": "a-good-hotel",
+			"heading": "A strange procession",
+			"text": "The best-dressed Ugly-Wugly was very particular about finding a good hotel for himself and his companions. Gerald remembered a dark passage behind the statue of Flora in the castle garden. Mabel came with him to help, although the whole business was frightening.\n\nIn the moonlight, the little procession of hats, coats and strange paper faces crossed the town and approached the castle.\n\nThe estate bailiff met them. He promised to help Gerald and Mabel, even though their story sounded impossible. The children persuaded the Ugly-Wuglies to go into the passage, then closed it behind them.\n\nThey hoped the enchantment would fade and leave only the original clothes.\n\nNext morning they found that most of the creatures had indeed fallen harmlessly apart. But the bailiff had been hurt in the confusion. The children found him and stayed with him until he felt better; Mabel hurried back to the castle for help. And one of the creatures had not changed back.",
+			"plan": {
+				"anchor": "6, A strange procession",
+				"moment": "Gerald and Mabel walking in moonlight with odd figures toward estate, top-hatted Wugly at front, stone Flora temple in distance, kind estate bailiff in olive coat standing to greet them",
+				"continuityQA": "Gerald/Mabel visible ordinary, no violent spectacle or invented adults. Creature clothing remains exactly scene10; establish Lord Yalding’s consistent face as bailiff."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-11-a-strange-procession.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "12-a-man-made-from-a-wish",
+			"sceneNumber": 12,
+			"chapterId": "a-good-hotel",
+			"heading": "A man made from a wish",
+			"text": "The one who had wanted a really good hotel had found a wonderful place inside the enchanted passage.\n\nThe mysterious hall had made a fancy hotel real for him, and its magic had turned him into a perfectly ordinary-looking, very rich gentleman. He called himself Mr U. W. Ugli.\n\nJimmy listened to his talk of money and grand houses. It sounded rather exciting, and Jimmy wished he too were rich.\n\nBefore his friends could stop him, the little boy had become a prosperous older man in spectacles, with no memory of his brother and sister. He thought their tears and questions were most peculiar.\n\nThe adult Jimmy raised his hat and walked away beside Mr Ugli. They had business to attend to in London.\n\nGerald could hardly bear to see his little brother go. But he would not leave him like that. He found his way to London and searched for the two men.",
+			"plan": {
+				"anchor": "6, A man made from a wish",
+				"moment": "Elderly stout transformed Jimmy in spectacles and empty-handed round face beside now-real tall Mr Ugli, three remaining children stunned",
+				"continuityQA": "Distinct two men; no child Jimmy visible; real Ugli retains same top hat coat."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-12-a-man-made-from-a-wish.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "13-a-wish-in-a-crowded-restaurant",
+			"sceneNumber": 13,
+			"chapterId": "a-brother-restored",
+			"heading": "A wish in a crowded restaurant",
+			"text": "Gerald found Mr Ugli's office and discovered that the wealthy gentleman and grown-up Jimmy were doing business against one another.\n\nA helpful office boy told Gerald where the men went to have lunch. Gerald explained that he must find his brother. He followed, looking carefully for the ring. Finally it slipped from Mr Ugli's hand.\n\nGerald caught it and wished that he and Jimmy were back inside the passage behind Flora.\n\nIn a moment the restaurant vanished. Gerald found himself holding the hand of his own little brother again. Jimmy was frightened, but he was no longer a rich stranger.\n\nThey were safe from the strange adventure, but they were in pitch darkness behind the closed stone door.\n\n“I'm here,” said Gerald, holding Jimmy's hand.",
+			"plan": {
+				"anchor": "7, A wish in a crowded restaurant",
+				"moment": "Gerald holding small dark circlet in bustling Edwardian cafe near adult Jimmy and Mr Ugli; moment just before transport",
+				"continuityQA": "Correct adult Jimmy, no ordinary Jimmy yet, ring scale, Gerald's familiar outfit."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-13-a-wish-in-a-crowded-restaurant.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "14-together-again",
+			"sceneNumber": 14,
+			"chapterId": "a-brother-restored",
+			"heading": "Together again",
+			"text": "The girls, meanwhile, had been looking for them. Kathleen had wished she knew where the boys were, and she and Mabel had returned to Flora's temple.\n\nThey heard Gerald and Jimmy calling. Before long, the four friends were together again in the daylight.\n\nThey talked about giving the ring back for good. Mabel placed it on its proper shelf with the other dull ornaments.\n\nBut as they discussed what it might be, Mabel suddenly understood something.\n\n“It isn't only an invisibility ring,” she said. “It does the thing we say it can do!”\n\nJimmy agreed that it must be a wishing ring.\n\nMabel decided to prove her discovery. She said it was a ring which would make her twelve feet tall.\n\n“Oh, Mabel!” cried the others.\n\nIt was already too late.",
+			"plan": {
+				"anchor": "7, Together again",
+				"moment": "Flora temple entrance open, four normal children reunited in daylight; girls reaching towards boys",
+				"continuityQA": "Jimmy restored, no adult double; ring Gerald, repeat Flora pedestal."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-14-together-again.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "15-twelve-feet-of-trouble",
+			"sceneNumber": 15,
+			"chapterId": "bigger-than-a-doorway",
+			"heading": "Twelve feet of trouble",
+			"text": "Mabel towered above them, taller than a doorway. Her clothes had grown with her and everything she did now looked enormous.\n\nShe was not pleased. She could not pass unnoticed through the castle or return to the school at her usual height.\n\nThe children brought her a picnic in the garden and thought hard about what they could do. She could reach the branches of trees that normally hung far above her head.\n\nThey found a giant hollow stone dinosaur in the park. Its strange shape offered a hiding place for an unusual afternoon. They decided Mabel should wait until her spell wore off.\n\nKathleen had seen the ring doing so much that she wondered whether it could turn a person into one of the marble statues.\n\nShe tried the wish.",
+			"plan": {
+				"anchor": "8, Twelve feet of trouble",
+				"moment": "12-foot Mabel sitting by park trees with three tiny normal-sized friends and picnic basket",
+				"continuityQA": "Mabel same face and outfit scaled naturally, no child duplicate; all others ordinary."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-15-twelve-feet-of-trouble.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "16-a-marble-girl",
+			"sceneNumber": 16,
+			"chapterId": "bigger-than-a-doorway",
+			"heading": "A marble girl",
+			"text": "Kathleen stood absolutely still. Her hair, clothes and skin had become pale white marble. The others could not make her speak or move.\n\nThey were frightened. Mabel stayed beside the stone girl, although she was still enormous. Gerald and Jimmy went to find a way to help.\n\nAs the evening grew darker, strange things began happening in the park. The dinosaur's great stone feet stirred. The statues came down from their pedestals again, while the moon rose above the lake.\n\nKathleen opened her marble eyes. She could move! The magic of night had brought her statue to life.\n\nThe great stone dinosaur walked into the water. To the children's relief, Kathleen was safe.\n\nMabel slowly shrank to her proper size, but Kathleen was still made of marble. They knew that, when morning came, Kathleen would become a motionless statue once more unless they could undo the wish.",
+			"plan": {
+				"anchor": "8, A marble girl",
+				"moment": "Moonlit garden, pale marble Kathleen reanimated beside giant Mabel shrinking back, distant large stone dinosaur",
+				"continuityQA": "Kathleen white marble clothing/hair, Mabel normal size as spell ends; no two Mabels; respectful coverage."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-16-a-marble-girl.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "17-a-more-careful-wish",
+			"sceneNumber": 17,
+			"chapterId": "the-moonlit-feast",
+			"heading": "A more careful wish",
+			"text": "A beautiful marble figure introduced himself as Phoebus Apollo, called the Sun-god in the old stories. He told the girls there was a much better way to use the ring.\n\n“A wish must be exact,” he explained. “Say what you want and how long it should last.”\n\nKathleen could see what had gone wrong: the children had never said when their wishes should end.\n\nPhoebus helped Mabel choose a careful wish to become living marble only until dawn. Now both girls could join the extraordinary company of moonlit statues.\n\nThe moonlit enchantment carried them safely across the silver lake to a little island with the gods of the old stories: Hermes with his winged sandals, kindly Demeter, Psyche and great Zeus.\n\nThe island was full of laughter, flowers and a shining feast.",
+			"plan": {
+				"anchor": "9, A more careful wish",
+				"moment": "Phoebus in draped marble costume greeting Mabel and Kathleen now both living marble, silver lake and flowered island",
+				"continuityQA": "Both girls retain distinct identical silhouettes/faces; all child/modest clothes; only two girls in scene, not boys until next scene."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-17-a-more-careful-wish.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "18-four-friends-at-the-feast",
+			"sceneNumber": 18,
+			"chapterId": "the-moonlit-feast",
+			"heading": "Four friends at the feast",
+			"text": "The girls wanted Gerald and Jimmy to share the wonder. They asked the ring to bring them as living marble until morning, and at once the four friends were together.\n\nPhoebus warned them to be precise, and washed the ring in the reflection of the moon so it was ready to grant another wish.\n\nAfter the feast came music. It was so beautiful that the children seemed to forget all the things they had ever been afraid of.\n\nBut the eastern sky began to lighten.\n\n“Dawn!” cried Phoebus.\n\nThe marble company hurried back to their places. Hermes told the children to meet them at moonrise in fourteen days, at the Temple of Strange Stones. There they would learn the ring's secret.\n\nThe children's bodies were becoming ordinary again. They were left alone on the little island, and the ring had gone missing.",
+			"plan": {
+				"anchor": "9, Four friends at the feast",
+				"moment": "All four marble children seated at joyful moonlit feast with Phoebus and draped mythic adults",
+				"continuityQA": "All four distinctly identifiable, same costumes pale veined marble; no exposed anatomy or realistic dangerous swimming."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-18-four-friends-at-the-feast.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "19-a-room-beneath-the-island",
+			"sceneNumber": 19,
+			"chapterId": "the-hall-of-granted-wishes",
+			"heading": "A room beneath the island",
+			"text": "Mabel remembered a secret set of stone steps under the island. The four children stayed together and followed the hidden passage.\n\nThey found themselves in a hall more beautiful than anything they had ever seen. Its windows did not look out upon the ordinary world.\n\nOne showed a wonderful home; others showed moments of happiness and dreams come true. The good hotel that Mr Ugli had wanted was there, too.\n\nAt the end of the hall stood a lovely marble statue of Psyche, lit by a soft light. The missing ring was on her hand.\n\nGerald took it gently. Kathleen made a careful wish that they should all be safely in their own beds. In a moment they were home.\n\nAt last, a sensible wish had brought them safely home.",
+			"plan": {
+				"anchor": "10, A room beneath the island",
+				"moment": "Four ordinary children in illuminated Hall of Granted Wishes admiring butterfly-winged statue Psyche, tiny ring on hand",
+				"continuityQA": "All four now normal colour, hall architectural consistency; no false depiction of ring already on Gerald before taking it."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-19-a-room-beneath-the-island.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "20-a-friend-for-the-bailiff",
+			"sceneNumber": 20,
+			"chapterId": "the-hall-of-granted-wishes",
+			"heading": "A friend for the bailiff",
+			"text": "On a day when visitors were allowed to look round the castle, the children met the bailiff again.\n\nHe had recovered from his injuries. They explained a little of the ring's powers. Jimmy offered to let him make a wish, and he wished he could see a friend he dearly missed.\n\nAt that very moment Gerald arrived with Mademoiselle.\n\nThe teacher and the bailiff stared at one another in astonishment. They had loved each other long ago, but circumstances had kept them apart. Was it the ring, or simply a very happy surprise?\n\nThe bailiff was actually Lord Yalding, the owner of the castle. He had been away for years, and his fortune had dwindled. Mademoiselle had been the very person he had wished for.\n\nNow they were together again. The children had never seen Mademoiselle look so happy.",
+			"plan": {
+				"anchor": "10, A friend for the bailiff",
+				"moment": "In sunny woodland, Lord Yalding and Mademoiselle unexpectedly meet and smile; four children nearby",
+				"continuityQA": "Teacher same adult face and hair, Lord same kind estate officer from Ch6; romance gentle, no extra adults."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-20-a-friend-for-the-bailiff.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "21-the-ghost-that-was-too-good",
+			"sceneNumber": 21,
+			"chapterId": "a-castle-that-needed-saving",
+			"heading": "The ghost that was too good",
+			"text": "Lord Yalding needed money to look after his old home. A wealthy American visitor, Mr Conway, was thinking of renting the castle. He was fascinated by stories of ghosts.\n\nThe children thought they could help. If he wanted a ghost so much, they would ask the ring to show him one. Mabel wished for an old knight named Sir Rupert to appear.\n\nThe ring granted her wish. But the visitor found the ghost much too frightening! Next morning he left, and the children realised they had made Lord Yalding's problems worse.\n\n“I'm really sorry,” said Jimmy.\n\nThey knew there was a better way to help. What about the treasure behind the wooden wall?",
+			"plan": {
+				"anchor": "11, The ghost that was too good",
+				"moment": "Mr Conway, startle and disappointment as faint knight apparition appears in state bedroom; boys at safe distance",
+				"continuityQA": "Ghost soft translucent clothed, no head injury/gore/firearms; Edwardian bed, no changes to character count."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-21-the-ghost-that-was-too-good.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "22-the-jewels-return",
+			"sceneNumber": 22,
+			"chapterId": "a-castle-that-needed-saving",
+			"heading": "The jewels return",
+			"text": "At first, Lord Yalding did not believe them. He and Mademoiselle followed the children into the oak-panelled room. The secret opening seemed to have vanished.\n\nThen Gerald brought the ring near. Mabel touched the panel, and the shelves of glittering jewels appeared.\n\nIt was wonderful to see Lord Yalding's surprise. Perhaps the treasure could save his home after all.\n\nHe asked for the ring, as it belonged to the castle. Gerald was glad to give it back, once he had wished it free of his hand.\n\nBut that evening the ring showed Lord Yalding all the wonder of the living statues. He had always thought such things were children's stories. He was so bewildered by what he saw that he worried he could no longer trust his own senses.\n\nMademoiselle was sad again. She believed he might go away rather than marry her.\n\nGerald was certain that this was the ring's doing. He reminded her of the meeting with the statues at the strange stones.\n\n“Come with us,” he said. “Then you'll see.”",
+			"plan": {
+				"anchor": "11, The jewels return",
+				"moment": "Children stand with two adults before star-ceiling secret room opened again, blue velvet jewels glitter",
+				"continuityQA": "Exactly four children and two adult leads; no changed architecture; ring dark."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-22-the-jewels-return.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "23-the-moon-through-the-stone",
+			"sceneNumber": 23,
+			"chapterId": "the-last-wish",
+			"heading": "The moon through the stone",
+			"text": "The four children walked with Mademoiselle and Lord Yalding to the hill that held a circle of great old stones. One had a round hole through it.\n\nThe moon rose, and a beam shone through that opening onto a flat stone in the centre.\n\nFrom all around came the wonderful stone creatures they had met: marble gods, great ancient animals and figures from old stories. They gathered in peace.\n\nNo one needed to ask any questions. For a little while, the children understood that magic was not about becoming rich, tall or invisible. Its greatest gift was the wonder and kindness that brought people together.\n\nThey could never quite explain what they had seen. But when the light faded, none of them felt afraid.\n\nLord Yalding and Mademoiselle were holding hands. The children took them to the Hall of Granted Wishes.",
+			"plan": {
+				"anchor": "12, The moon through the stone",
+				"moment": "Six humans at stone circle, moonbeam through round hole onto flat stone; distant peaceful stone creatures approach",
+				"continuityQA": "All four child faces/ages, two adults; calm wide establishing scene, no scary figures."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-23-the-moon-through-the-stone.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "24-the-rings-new-magic",
+			"sceneNumber": 24,
+			"chapterId": "the-last-wish",
+			"heading": "The ring's new magic",
+			"text": "There Mademoiselle understood the ring's story. Long ago, it had been given to one of Lord Yalding's ancestors by a lady of her family. The garden had been made from both his love and its magic. But grown-ups had to pay a price for its wishes, and only the final wish was free.\n\nShe asked the ring to undo all its enchantments and become a charm that would keep her and Lord Yalding together.\n\nThe hall lost its strange light. The secret places became ordinary stone. In the morning, a plain golden ring rested in Mademoiselle's hand. Many treasures had vanished, but enough real jewels remained to save the castle.\n\nLater, the newspaper reported that Mr U. W. Ugli had disappeared, leaving only a curious heap of clothes and sticks in his office. Jimmy laughed at the news.",
+			"plan": {
+				"anchor": "12, The ring's new magic",
+				"moment": "Mademoiselle makes final wish in Hall of Granted Wishes with Lord Yalding and four friends, glowing arches gently fade",
+				"continuityQA": "Ring still dark at moment of wish, or transitional light only; original hall architecture; no duplicate Psyche."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-24-the-rings-new-magic.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "25-a-real-happily-ever-after",
+			"sceneNumber": 25,
+			"chapterId": "the-last-wish",
+			"heading": "A real happily-ever-after",
+			"text": "Lord Yalding and Mademoiselle married, using the plain gold ring. Their old house and beautiful garden were safe.\n\nGerald, Jimmy, Kathleen and Mabel spent many more holidays there. They explored the paths and ate picnics beside the lake. The statues stayed still, the fountains splashed and the moon shone exactly as it had always done.\n\nSometimes the children wondered how much they had dreamed. But they remembered the day they followed a red thread, the friends they had helped and the wonderful hall beneath the island.\n\nWhether or not there was any magic left, they had found something better than a wish: a place where they belonged, and friends who would always be glad to see them.\n\nThe End.",
+			"plan": {
+				"anchor": "12, A real happily-ever-after",
+				"moment": "Golden summer garden picnic all four ordinary children, married adults walking nearby",
+				"continuityQA": "Plain gold ring only now; faces ages/wardrobe coherent; still statues, ordinary lake, calm closure."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-25-a-real-happily-ever-after.webp",
+			"state": "not generated; hard quota pause"
+		},
+		{
+			"id": "cover",
+			"sceneNumber": 26,
+			"chapterId": null,
+			"heading": "Shelf cover",
+			"plan": {
+				"anchor": "New Modern shelf cover",
+				"moment": "Four friends on terrace looking towards enchanting stone house, maze and lake, Mabel holding little dark ring; warm-light magic accents",
+				"continuityQA": "Cover has exactly four children, correct distinct faces/ages/colours; no misleading princess crown, no text baked in; legible at small size."
+			},
+			"destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-cover.webp",
+			"state": "not generated; hard quota pause"
+		}
+	]
+}
