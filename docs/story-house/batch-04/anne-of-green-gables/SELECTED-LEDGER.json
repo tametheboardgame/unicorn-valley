@@ -2,7 +2,7 @@
   "title": "anne-of-green-gables",
   "state": "partial",
   "planned": 28,
-  "staged": 5,
+  "staged": 8,
   "selected": [
     {
       "id": "01-station",
@@ -68,6 +68,45 @@
       "sourceDriveVerified": true,
       "actualVisualReview": "PASS: same Anne in new brown dress/pinafore, consistent mature Marilla and new distinct broader grey-bunned Rachel in patterned shawl, affectionate apology, respectful expressions, no text.",
       "alt": "Anne offers Rachel Lynde an apology while Marilla supports her."
+    },
+    {
+      "id": "06-diana",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-06-diana.png",
+      "driveId": "1033huNsRs2pVkyXFeMjP_derJB5_oc8N",
+      "sourceSha256": "13568f473bc4e94f943ba442df095f7f9bec945d3de3b88aa01af57768f27973",
+      "sourceBytes": 3570662,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: same copper-braided Anne in brown pinafore; distinct round-faced rosy Diana, black thick braids, plum dress, orchard blossom; hand contact physically plausible and no other people, exact friendship anchor.",
+      "alt": "Anne and Diana hold hands beneath flowering orchard trees."
+    },
+    {
+      "id": "07-brooch",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-07-brooch.png",
+      "driveId": "10GtEUev-farMzOquH9ekjxXGN9FL8_F6",
+      "sourceSha256": "c2fa64c32c46589968bad9a19122d4a54cc9b37948c71b660a56a759634ab75c",
+      "sourceBytes": 3435362,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: same young Anne, Marilla recognisable grey bun and angular face, kitchen green trim and stove; tiny violet oval brooch visibly caught on shawl, no text.",
+      "alt": "Marilla shows Anne the tiny amethyst brooch that she has found caught in her shawl."
+    },
+    {
+      "id": "08-school",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-08-school-v02.png",
+      "driveId": "1UT4F7-GUQjRiXDnLUt_2slxA-uj7esXF",
+      "sourceSha256": "97c8eee5d8fd946f619ae6c8e4494c8b2321c81b78a2fb0d4e88b1c73ad29615",
+      "sourceBytes": 2818944,
+      "width": 1536,
+      "height": 1024,
+      "revision": 2,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS revision 2: corrected original female teacher to male Mr Phillips, exact unchanged Anne/Diana and schoolboy Gilbert with curly dark hair, intact slate; no unsafe action, words or extra limbs. First revision discarded and not uploaded.",
+      "alt": "Anne looks crossly at Gilbert across the schoolroom aisle, her slate intact; Diana and Mr Phillips are nearby."
     }
   ]
 }
