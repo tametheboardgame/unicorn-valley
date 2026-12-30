@@ -37,6 +37,38 @@
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
     },
     {
+      "scene": "02-court",
+      "sourceName": "sh2-b03-puss-in-boots-02-court-v02.png",
+      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-puss-in-boots-02-court-v02.png",
+      "sourceGitBlobSha": "668a9633d0e68e8c54eb8de73aa013b741785dd5",
+      "sourceSizeBytes": 3191134,
+      "sha256": "e563543d06b496f42d5f1a064317f8594528361d1972a220474da16b523522c5",
+      "md5": "27b31bf384f357e19416881ea3f342f2",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 2,
+      "locallyExpectedOutput": {
+        "path": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-02-court.webp",
+        "gitSha": "be29321d4dd5e7cec4b6c30dbb78cf269a6f6b70",
+        "sha256": "3b95285c1e842ff3fa2f5cbe017a550ca45dea165e355ed105a62269850c895f",
+        "sizeBytes": 428366,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "meanColourDifference": 2.87678
+      },
+      "review": "pass",
+      "reviewEvidence": "Actual v2 pass: corrected Jack mistakenly present at first court visit; grey tabby alone bows in two brown boots with exact bag of red apples before distinct silver-haired king in burgundy-gold mantle, distant courtiers. No Jack/young man in foreground, no tailor, no extra cats. Accurate modern fruit gift, excluded from Classic rabbit gift mapping.",
+      "stagingVerified": true,
+      "driveFileId": "11zhOEDB2oJeQ2J49_qleha6_DyIkkaaX",
+      "driveMD5": "27b31bf384f357e19416881ea3f342f2",
+      "driveSHA256": "e563543d06b496f42d5f1a064317f8594528361d1972a220474da16b523522c5",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+    },
+    {
       "scene": "04-fields",
       "sourceName": "sh2-b03-puss-in-boots-04-fields-v01.png",
       "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-puss-in-boots-04-fields-v01.png",
@@ -70,7 +102,6 @@
     }
   ],
   "remaining": [
-    "02-court",
     "03-river",
     "05-lion",
     "06-mouse",
