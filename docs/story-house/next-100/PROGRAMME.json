@@ -1,0 +1,1931 @@
+{
+  "schemaVersion": 1,
+  "programmeId": "SH2-NEXT100",
+  "date": "2026-12-30",
+  "status": "awaiting_full_slate_approval",
+  "baseline": {
+    "releasedHead": "af70fa10ba9e93cb4c784ce849e6e5034acec43a",
+    "publicationCount": 37,
+    "editions": 65,
+    "pages": 1313,
+    "priorBatchPR": 460
+  },
+  "additionalBooks": 100,
+  "targetPublicationCount": 137,
+  "batchSize": 10,
+  "approval": {
+    "required": true,
+    "scope": "One explicit approval of these exact 100 titles and autonomous gated merge/deploy of SH2-B03 through SH2-B12 only. No title substitutions, additional books or non-Story-House changes under this approval. On approval record exact commit and delivery message; until then no production, generated asset work or release."
+  },
+  "sources": {
+    "P": {
+      "edition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "url": "https://www.gutenberg.org/ebooks/572",
+      "rights": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "art": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html"
+    },
+    "J": {
+      "edition": "Beatrix Potter, The Tale of Johnny Town-Mouse, 1918",
+      "url": "https://www.gutenberg.org/ebooks/15284",
+      "rights": "Potter d.1943; original 1918 edition, not a substitute for Aesop",
+      "art": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html"
+    },
+    "AP": {
+      "edition": "Beatrix Potter, Appley Dapply's Nursery Rhymes, 1917",
+      "url": "https://en.wikisource.org/wiki/Appley_Dapply%27s_Nursery_Rhymes",
+      "rights": "Original 1917 publication; verify exact early scan independently, exclude later copyright notices and new publisher matter",
+      "art": "https://en.wikisource.org/wiki/File:Appley-dapply.djvu"
+    },
+    "CP": {
+      "edition": "Beatrix Potter, Cecily Parsley's Nursery Rhymes, 1922",
+      "url": "https://www.gutenberg.org/ebooks/23350",
+      "rights": "Original 1922 edition; author/artist Potter d.1943"
+    },
+    "G": {
+      "edition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "url": "https://www.gutenberg.org/ebooks/19068",
+      "rights": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "art": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm"
+    },
+    "PY": {
+      "edition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "url": "https://www.gutenberg.org/ebooks/49001",
+      "rights": "Pyle d.1938, author and illustrator",
+      "art": "https://archive.org/details/mothersnurseryta00pyle_1"
+    },
+    "A": {
+      "edition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "rights": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "art": "https://archive.org/details/fairytalesstorie00ande"
+    },
+    "E": {
+      "edition": "Joseph Jacobs, English Fairy Tales, 1890",
+      "url": "https://www.gutenberg.org/ebooks/7439",
+      "rights": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations"
+    },
+    "N": {
+      "edition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+      "url": "https://www.gutenberg.org/ebooks/8933",
+      "rights": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+      "art": "https://www.gutenberg.org/ebooks/64189"
+    },
+    "Z": {
+      "edition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+      "url": "https://www.gutenberg.org/ebooks/4018",
+      "rights": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art"
+    },
+    "F": {
+      "edition": "Aesop, Joseph Jacobs, The Fables of Aesop, 1894",
+      "url": "https://www.gutenberg.org/ebooks/28",
+      "rights": "Jacobs d.1916; verify actual early edition and any separate historic art source"
+    },
+    "W": {
+      "edition": "Oscar Wilde, The Happy Prince and Other Tales, 1888; Charles Robinson illustrated 1913 edition candidate",
+      "url": "https://www.gutenberg.org/ebooks/30120",
+      "rights": "Wilde d.1900, Robinson d.1937; exact early edition check"
+    },
+    "H": {
+      "edition": "Nathaniel Hawthorne, A Wonder-Book for Girls and Boys (1851/1852); Walter Crane illustrated edition",
+      "url": "https://www.gutenberg.org/ebooks/32242",
+      "rights": "Hawthorne d.1864; Walter Crane d.1915; preserve source frame where relevant"
+    },
+    "L": {
+      "edition": "Andrew Lang, The Arabian Nights Entertainments (1898)",
+      "url": "https://www.gutenberg.org/ebooks/128",
+      "rights": "Lang d.1912; historical art only from verified edition and named contributors; no modern adaptations"
+    },
+    "AN": {
+      "edition": "L. M. Montgomery, Anne of Green Gables, 1908",
+      "url": "https://www.gutenberg.org/ebooks/64365",
+      "rights": "Montgomery d.1942; verify early impression and Claus artists' eligibility independently"
+    },
+    "EN": {
+      "edition": "E. Nesbit, The Enchanted Castle, 1907",
+      "url": "https://www.gutenberg.org/ebooks/34219",
+      "rights": "Nesbit d.1924; original illustrator attribution and eligibility required"
+    },
+    "JB": {
+      "edition": "Rudyard Kipling, The Jungle Book, 1894",
+      "url": "https://www.gutenberg.org/ebooks/35997",
+      "rights": "Kipling d.1936; collate entire original collection, including poems; check each illustrator separately"
+    },
+    "AL": {
+      "edition": "Frances Hodgson Burnett, A Little Princess, 1905",
+      "url": "https://www.gutenberg.org/ebooks/37332",
+      "rights": "Burnett d.1924; do not assume Ethel Franklin Betts art cleared for UK; alternate qualified early art or modern-only illustration choice"
+    },
+    "AM": {
+      "edition": "E. Nesbit, The Story of the Amulet, 1906",
+      "url": "https://www.gutenberg.org/ebooks/837",
+      "rights": "Nesbit d.1924; Millar d.1942 if confirmed in selected edition; keep siblings consistent with earlier books"
+    },
+    "DR": {
+      "edition": "E. Nesbit, The Book of Dragons, 1900",
+      "url": "https://www.gutenberg.org/ebooks/23661",
+      "rights": "Nesbit d.1924; complete eight-story collection; verify illustrator"
+    },
+    "TL": {
+      "edition": "Lewis Carroll, Through the Looking-Glass, 1871/1872",
+      "url": "https://www.gutenberg.org/ebooks/12",
+      "rights": "Carroll d.1898; Tenniel d.1914; early printed edition and all poems/diagrams; match Alice from existing book"
+    },
+    "TS": {
+      "edition": "E. Nesbit, The Story of the Treasure Seekers, 1899",
+      "url": "https://www.gutenberg.org/ebooks/770",
+      "rights": "Nesbit d.1924; independently qualify named historical illustrators"
+    },
+    "LW": {
+      "edition": "Louisa May Alcott, Little Women, 1868–1869 (both parts)",
+      "url": "https://www.gutenberg.org/ebooks/514",
+      "rights": "Alcott d.1888; complete two-part text, not just Part I; verify illustration credit and edition",
+      "art": "https://www.gutenberg.org/ebooks/37106"
+    }
+  },
+  "batches": [
+    {
+      "id": "SH2-B03",
+      "titles": [
+        {
+          "order": 1,
+          "id": "the-tale-of-two-bad-mice",
+          "title": "The Tale of Two Bad Mice",
+          "sourceEdition": "Beatrix Potter, 1904",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/45264",
+          "historicalArtCandidate": "https://archive.org/details/taleoftwobadmice001904pott",
+          "rightsCandidate": "Potter (d. 1943), author/illustrator; 1904 Warne edition",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 4,
+          "estimatedModernArt": 8,
+          "editorialNote": "Domestic miniature scale and Hunca Munca/Tom Thumb identities; make restitution explicit.",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "the-tale-of-tom-kitten",
+          "title": "The Tale of Tom Kitten",
+          "sourceEdition": "Beatrix Potter, 1907",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/14837",
+          "historicalArtCandidate": "https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016juv28973/2016juv28973.pdf",
+          "rightsCandidate": "Potter (d. 1943), author/illustrator; 1907 Warne copyright-deposit copy",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 4,
+          "estimatedModernArt": 8,
+          "editorialNote": "Three kittens and individual outfits, clothing losses in correct order, continuity with Jemima.",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "puss-in-boots",
+          "title": "Puss in Boots",
+          "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+          "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+          "rightsCandidate": "Pyle (d. 1938), author/artist",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 7,
+          "estimatedModernArt": 7,
+          "editorialNote": "Original Pyle folktale; no film franchise styling; trickery, non-graphic peril.",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "the-sleeping-beauty",
+          "title": "The Sleeping Beauty",
+          "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+          "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+          "rightsCandidate": "Pyle (d. 1938), author/artist",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 7,
+          "estimatedModernArt": 7,
+          "editorialNote": "Use the specific Pyle plot; treat agency and consent appropriately in modern retelling.",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "rapunzel",
+          "title": "Rapunzel",
+          "sourceEdition": "Lucy Crane translation, Household Stories by the Brothers Grimm, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane (d. 1882), Walter Crane (d. 1915); verify selected scan",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 6,
+          "estimatedModernArt": 7,
+          "editorialNote": "Tower geometry, age progression and hair; escape/healing without graphic injury.",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "rumpelstiltskin",
+          "title": "Rumpelstiltskin",
+          "sourceEdition": "Lucy Crane translation, Household Stories by the Brothers Grimm, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane (d. 1882), Walter Crane (d. 1915); verify selected scan",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 6,
+          "estimatedModernArt": 7,
+          "editorialNote": "Straw→gold and three-night guessing; modern ending non-graphic, historical text faithful.",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "the-nightingale",
+          "title": "The Nightingale",
+          "sourceEdition": "H. L. Brækstad translation, Hans Christian Andersen, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad (d. 1915), Hans Tegner (d. 1932); named 1900 edition",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 5,
+          "estimatedModernArt": 8,
+          "editorialNote": "Real versus mechanical bird, sensitive historical setting without caricature.",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "the-little-mermaid",
+          "title": "The Little Mermaid",
+          "sourceEdition": "H. L. Brækstad translation, Hans Christian Andersen, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad (d. 1915), Hans Tegner (d. 1932); named 1900 edition",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 8,
+          "estimatedModernArt": 11,
+          "editorialNote": "Andersen's bittersweet ending, not the modern film; non-graphic sacrifice, ocean/land identity.",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "black-beauty",
+          "title": "Black Beauty",
+          "sourceEdition": "Anna Sewell, 1877; PG271 based on 1911 American edition (collate against original scan)",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/271",
+          "historicalArtCandidate": "https://archive.org/details/blackbeautyautob00sewe",
+          "rightsCandidate": "Sewell (d.1878); 1916 Cecil Aldin (d.1935) Webster Family Library scan candidate: use original colour-capable page images or PDF, verify plate leaves and publication, not B/W derivative or unrelated 1911 edition.",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 14,
+          "estimatedModernArt": 24,
+          "editorialNote": "First-person horse welfare, exact stable coat/star markings across years, non-graphic suffering.",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "the-phoenix-and-the-carpet",
+          "title": "The Phoenix and the Carpet",
+          "sourceEdition": "E. Nesbit, 1904; collate PG836 against early print edition",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/836",
+          "historicalArtCandidate": "https://books.google.com/books/about/The_Phoenix_and_the_Carpet.html?id=4gtH0gEACAAJ",
+          "rightsCandidate": "Nesbit (d. 1924); H. R. Millar (d. 1942; https://emuseum.delart.org/people/1347/harold-robert-millar) 1904 illustration candidate; locate usable public-domain scan before ingestion",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "estimatedModernPages": 12,
+          "estimatedModernArt": 24,
+          "editorialNote": "Follow Five Children and It characters, preserve sibling continuity; sensitive historical cultural depictions in modern retelling.",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 47,
+      "status": "awaiting_programme_approval"
+    },
+    {
+      "id": "SH2-B04",
+      "titles": [
+        {
+          "order": 1,
+          "id": "the-tailor-of-gloucester",
+          "title": "The Tailor of Gloucester",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1903",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "the-tale-of-mr-jeremy-fisher",
+          "title": "The Tale of Mr. Jeremy Fisher",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1906",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "hansel-and-gretel",
+          "title": "Hansel and Gretel",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Hansel and Grethel",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "snow-white",
+          "title": "Snow White",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Snow-white (not Snow-White and Rose-Red)",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "the-golden-goose",
+          "title": "The Golden Goose",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "the-wild-swans",
+          "title": "The Wild Swans",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "the-tinderbox",
+          "title": "The Tinderbox",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Tinder-box",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "the-three-billy-goats-gruff",
+          "title": "The Three Billy Goats Gruff",
+          "sourceKey": "N",
+          "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+          "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+          "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Three Billy-goats Gruff",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "the-old-woman-and-her-pig",
+          "title": "The Old Woman and Her Pig",
+          "sourceKey": "PY",
+          "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+          "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+          "rightsCandidate": "Pyle d.1938, author and illustrator",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Little Old Woman and Her Pig",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "anne-of-green-gables",
+          "title": "Anne of Green Gables",
+          "sourceKey": "AN",
+          "sourceEdition": "L. M. Montgomery, Anne of Green Gables, 1908",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/64365",
+          "rightsCandidate": "Montgomery d.1942; verify early impression and Claus artists' eligibility independently",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 57,
+      "status": "awaiting_programme_approval"
+    },
+    {
+      "id": "SH2-B05",
+      "titles": [
+        {
+          "order": 1,
+          "id": "the-tale-of-the-flopsy-bunnies",
+          "title": "The Tale of the Flopsy Bunnies",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1909",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "the-tale-of-mrs-tittlemouse",
+          "title": "The Tale of Mrs. Tittlemouse",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1910",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "the-bremen-town-musicians",
+          "title": "The Bremen Town Musicians",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Bremen Town Musicians",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "the-goose-girl",
+          "title": "The Goose Girl",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "urashima-taro-the-fisher-lad",
+          "title": "Urashima Taro, the Fisher Lad",
+          "sourceKey": "Z",
+          "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+          "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Story of Urashima Taro, the Fisher Lad",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "the-steadfast-tin-soldier",
+          "title": "The Steadfast Tin Soldier",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Gallant Tin Soldier",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "the-flying-trunk",
+          "title": "The Flying Trunk",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "the-three-sillies",
+          "title": "The Three Sillies",
+          "sourceKey": "E",
+          "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+          "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "the-three-heads-of-the-well",
+          "title": "The Three Heads of the Well",
+          "sourceKey": "E",
+          "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+          "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "the-enchanted-castle",
+          "title": "The Enchanted Castle",
+          "sourceKey": "EN",
+          "sourceEdition": "E. Nesbit, The Enchanted Castle, 1907",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/34219",
+          "rightsCandidate": "Nesbit d.1924; original illustrator attribution and eligibility required",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 67,
+      "status": "awaiting_programme_approval"
+    },
+    {
+      "id": "SH2-B06",
+      "titles": [
+        {
+          "order": 1,
+          "id": "the-story-of-miss-moppet",
+          "title": "The Story of Miss Moppet",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1906",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "the-tale-of-the-pie-and-the-patty-pan",
+          "title": "The Tale of the Pie and the Patty-Pan",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1905",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "the-golden-bird",
+          "title": "The Golden Bird",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "mother-holle",
+          "title": "Mother Holle",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Mother Hulda",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "the-queen-bee",
+          "title": "The Queen Bee",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "the-swineherd",
+          "title": "The Swineherd",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "the-shepherdess-and-the-chimney-sweep",
+          "title": "The Shepherdess and the Chimney Sweep",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Shepherdess and the Chimney-Sweep",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "the-fish-and-the-ring",
+          "title": "The Fish and the Ring",
+          "sourceKey": "E",
+          "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+          "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "why-the-sea-is-salt",
+          "title": "Why the Sea Is Salt",
+          "sourceKey": "N",
+          "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+          "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+          "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "the-jungle-book",
+          "title": "The Jungle Book",
+          "sourceKey": "JB",
+          "sourceEdition": "Rudyard Kipling, The Jungle Book, 1894",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/35997",
+          "rightsCandidate": "Kipling d.1936; collate entire original collection, including poems; check each illustrator separately",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 77,
+      "status": "awaiting_programme_approval"
+    },
+    {
+      "id": "SH2-B07",
+      "titles": [
+        {
+          "order": 1,
+          "id": "ginger-and-pickles",
+          "title": "Ginger and Pickles",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1909",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "the-tale-of-johnny-town-mouse",
+          "title": "The Tale of Johnny Town-Mouse",
+          "sourceKey": "J",
+          "sourceEdition": "Beatrix Potter, The Tale of Johnny Town-Mouse, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/15284",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; original 1918 edition, not a substitute for Aesop",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Distinct Potter story; acknowledge relation to Aesop fable already live",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "the-white-snake",
+          "title": "The White Snake",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "the-twelve-brothers",
+          "title": "The Twelve Brothers",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "the-magic-porridge-pot",
+          "title": "The Magic Porridge Pot",
+          "sourceKey": "PY",
+          "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+          "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+          "rightsCandidate": "Pyle d.1938, author and illustrator",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Sweet Porridge",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "the-little-match-girl",
+          "title": "The Little Match Girl",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Sensitive grief, no graphic depictions",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "little-idas-flowers",
+          "title": "Little Ida’s Flowers",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "tom-thumb",
+          "title": "Tom Thumb",
+          "sourceKey": "E",
+          "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+          "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Distinct from Potter mouse character",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "the-princess-on-the-glass-hill",
+          "title": "The Princess on the Glass Hill",
+          "sourceKey": "N",
+          "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+          "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+          "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "a-little-princess",
+          "title": "A Little Princess",
+          "sourceKey": "AL",
+          "sourceEdition": "Frances Hodgson Burnett, A Little Princess, 1905",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/37332",
+          "rightsCandidate": "Burnett d.1924; do not assume Ethel Franklin Betts art cleared for UK; alternate qualified early art or modern-only illustration choice",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 87,
+      "status": "awaiting_programme_approval"
+    },
+    {
+      "id": "SH2-B08",
+      "titles": [
+        {
+          "order": 1,
+          "id": "the-tale-of-pigling-bland",
+          "title": "The Tale of Pigling Bland",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1913",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "the-tale-of-timmy-tiptoes",
+          "title": "The Tale of Timmy Tiptoes",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1911",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "the-fisherman-and-his-wife",
+          "title": "The Fisherman and His Wife",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "the-brave-little-tailor",
+          "title": "The Brave Little Tailor",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Gallant Tailor",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "the-three-spinners",
+          "title": "The Three Spinners",
+          "sourceKey": "PY",
+          "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+          "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+          "rightsCandidate": "Pyle d.1938, author and illustrator",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "elder-tree-mother",
+          "title": "Elder-Tree Mother",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "the-storks",
+          "title": "The Storks",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "henny-penny",
+          "title": "Henny-Penny",
+          "sourceKey": "E",
+          "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+          "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "dick-whittington-and-his-cat",
+          "title": "Dick Whittington and His Cat",
+          "sourceKey": "E",
+          "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+          "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Whittington and His Cat",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "the-story-of-the-amulet",
+          "title": "The Story of the Amulet",
+          "sourceKey": "AM",
+          "sourceEdition": "E. Nesbit, The Story of the Amulet, 1906",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/837",
+          "rightsCandidate": "Nesbit d.1924; Millar d.1942 if confirmed in selected edition; keep siblings consistent with earlier books",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 97,
+      "status": "awaiting_programme_approval"
+    },
+    {
+      "id": "SH2-B09",
+      "titles": [
+        {
+          "order": 1,
+          "id": "the-tale-of-mr-tod",
+          "title": "The Tale of Mr. Tod",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1912",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "the-tale-of-samuel-whiskers",
+          "title": "The Tale of Samuel Whiskers",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1908; The Roly-Poly Pudding, same book only once",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "the-wolf-and-the-seven-little-kids",
+          "title": "The Wolf and the Seven Little Kids",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "little-brother-and-little-sister",
+          "title": "Little Brother and Little Sister",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Brother and Sister",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "the-three-little-men-in-the-wood",
+          "title": "The Three Little Men in the Wood",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "the-travelling-companion",
+          "title": "The Travelling Companion",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "the-snowman",
+          "title": "The Snowman",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Snow Man",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "east-of-the-sun-and-west-of-the-moon",
+          "title": "East of the Sun and West of the Moon",
+          "sourceKey": "N",
+          "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+          "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+          "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "East o' the Sun and West o' the Moon",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "the-giant-who-had-no-heart-in-his-body",
+          "title": "The Giant Who Had No Heart in His Body",
+          "sourceKey": "N",
+          "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+          "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+          "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "the-book-of-dragons",
+          "title": "The Book of Dragons",
+          "sourceKey": "DR",
+          "sourceEdition": "E. Nesbit, The Book of Dragons, 1900",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/23661",
+          "rightsCandidate": "Nesbit d.1924; complete eight-story collection; verify illustrator",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 107,
+      "status": "awaiting_programme_approval"
+    },
+    {
+      "id": "SH2-B10",
+      "titles": [
+        {
+          "order": 1,
+          "id": "the-story-of-a-fierce-bad-rabbit",
+          "title": "The Story of a Fierce Bad Rabbit",
+          "sourceKey": "P",
+          "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+          "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+          "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "1906",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "appley-dapplys-nursery-rhymes",
+          "title": "Appley Dapply’s Nursery Rhymes",
+          "sourceKey": "AP",
+          "sourceEdition": "Beatrix Potter, Appley Dapply's Nursery Rhymes, 1917",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Appley_Dapply%27s_Nursery_Rhymes",
+          "historicalArtCandidate": "https://en.wikisource.org/wiki/File:Appley-dapply.djvu",
+          "rightsCandidate": "Original 1917 publication; verify exact early scan independently, exclude later copyright notices and new publisher matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "momotaro-the-peach-boy",
+          "title": "Momotaro, the Peach Boy",
+          "sourceKey": "Z",
+          "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+          "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Momotaro, or the Story of the Son of a Peach",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "the-table-the-ass-and-the-stick",
+          "title": "The Table, the Ass and the Stick",
+          "sourceKey": "G",
+          "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+          "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "the-tongue-cut-sparrow",
+          "title": "The Tongue-Cut Sparrow",
+          "sourceKey": "Z",
+          "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+          "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "the-happy-family",
+          "title": "The Happy Family",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "the-fir-tree",
+          "title": "The Fir Tree",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Pine-Tree",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "the-red-ettin",
+          "title": "The Red Ettin",
+          "sourceKey": "E",
+          "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+          "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "childe-rowland",
+          "title": "Childe Rowland",
+          "sourceKey": "E",
+          "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+          "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "through-the-looking-glass",
+          "title": "Through the Looking-Glass",
+          "sourceKey": "TL",
+          "sourceEdition": "Lewis Carroll, Through the Looking-Glass, 1871/1872",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/12",
+          "rightsCandidate": "Carroll d.1898; Tenniel d.1914; early printed edition and all poems/diagrams; match Alice from existing book",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 117,
+      "status": "awaiting_programme_approval"
+    },
+    {
+      "id": "SH2-B11",
+      "titles": [
+        {
+          "order": 1,
+          "id": "cecily-parsleys-nursery-rhymes",
+          "title": "Cecily Parsley’s Nursery Rhymes",
+          "sourceKey": "CP",
+          "sourceEdition": "Beatrix Potter, Cecily Parsley's Nursery Rhymes, 1922",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/23350",
+          "rightsCandidate": "Original 1922 edition; author/artist Potter d.1943",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "the-fox-and-the-crow",
+          "title": "The Fox and the Crow",
+          "sourceKey": "F",
+          "sourceEdition": "Aesop, Joseph Jacobs, The Fables of Aesop, 1894",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/28",
+          "rightsCandidate": "Jacobs d.1916; verify actual early edition and any separate historic art source",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "the-ant-and-the-grasshopper",
+          "title": "The Ant and the Grasshopper",
+          "sourceKey": "F",
+          "sourceEdition": "Aesop, Joseph Jacobs, The Fables of Aesop, 1894",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/28",
+          "rightsCandidate": "Jacobs d.1916; verify actual early edition and any separate historic art source",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "the-three-wishes",
+          "title": "The Three Wishes",
+          "sourceKey": "PY",
+          "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+          "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+          "rightsCandidate": "Pyle d.1938, author and illustrator",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "the-six-companions",
+          "title": "The Six Companions",
+          "sourceKey": "PY",
+          "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+          "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+          "rightsCandidate": "Pyle d.1938, author and illustrator",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "the-tale-of-the-bamboo-cutter",
+          "title": "The Tale of the Bamboo Cutter",
+          "sourceKey": "Z",
+          "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+          "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Bamboo-Cutter and the Moon-Child",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "the-jumpers",
+          "title": "The Jumpers",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "the-remarkable-rocket",
+          "title": "The Remarkable Rocket",
+          "sourceKey": "W",
+          "sourceEdition": "Oscar Wilde, The Happy Prince and Other Tales, 1888; Charles Robinson illustrated 1913 edition candidate",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/30120",
+          "rightsCandidate": "Wilde d.1900, Robinson d.1937; exact early edition check",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "the-cat-on-the-dovrefell",
+          "title": "The Cat on the Dovrefell",
+          "sourceKey": "N",
+          "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+          "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+          "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "the-story-of-the-treasure-seekers",
+          "title": "The Story of the Treasure Seekers",
+          "sourceKey": "TS",
+          "sourceEdition": "E. Nesbit, The Story of the Treasure Seekers, 1899",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/770",
+          "rightsCandidate": "Nesbit d.1924; independently qualify named historical illustrators",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 127,
+      "status": "awaiting_programme_approval"
+    },
+    {
+      "id": "SH2-B12",
+      "titles": [
+        {
+          "order": 1,
+          "id": "the-fox-and-the-grapes",
+          "title": "The Fox and the Grapes",
+          "sourceKey": "F",
+          "sourceEdition": "Aesop, Joseph Jacobs, The Fables of Aesop, 1894",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/28",
+          "rightsCandidate": "Jacobs d.1916; verify actual early edition and any separate historic art source",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 2,
+          "id": "the-boy-who-cried-wolf",
+          "title": "The Boy Who Cried Wolf",
+          "sourceKey": "F",
+          "sourceEdition": "Aesop, Joseph Jacobs, The Fables of Aesop, 1894",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/28",
+          "rightsCandidate": "Jacobs d.1916; verify actual early edition and any separate historic art source",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Shepherd's Boy",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 3,
+          "id": "the-white-cat",
+          "title": "The White Cat",
+          "sourceKey": "PY",
+          "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+          "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+          "rightsCandidate": "Pyle d.1938, author and illustrator",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 4,
+          "id": "aladdin-or-the-magic-lamp",
+          "title": "Aladdin, or the Magic Lamp",
+          "sourceKey": "PY",
+          "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+          "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+          "rightsCandidate": "Pyle d.1938, author and illustrator",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Original Pyle tale; no modern film design",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 5,
+          "id": "the-seven-voyages-of-sindbad-the-sailor",
+          "title": "The Seven Voyages of Sindbad the Sailor",
+          "sourceKey": "L",
+          "sourceEdition": "Andrew Lang, The Arabian Nights Entertainments (1898)",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/128",
+          "rightsCandidate": "Lang d.1912; historical art only from verified edition and named contributors; no modern adaptations",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Whole seven-voyage sequence, one publication",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 6,
+          "id": "the-golden-touch",
+          "title": "The Golden Touch",
+          "sourceKey": "H",
+          "sourceEdition": "Nathaniel Hawthorne, A Wonder-Book for Girls and Boys (1851/1852); Walter Crane illustrated edition",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/32242",
+          "rightsCandidate": "Hawthorne d.1864; Walter Crane d.1915; preserve source frame where relevant",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 7,
+          "id": "the-miraculous-pitcher",
+          "title": "The Miraculous Pitcher",
+          "sourceKey": "H",
+          "sourceEdition": "Nathaniel Hawthorne, A Wonder-Book for Girls and Boys (1851/1852); Walter Crane illustrated edition",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/32242",
+          "rightsCandidate": "Hawthorne d.1864; Walter Crane d.1915; preserve source frame where relevant",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 8,
+          "id": "silly-hans",
+          "title": "Silly Hans",
+          "sourceKey": "A",
+          "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+          "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+          "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+          "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 9,
+          "id": "the-jellyfish-and-the-monkey",
+          "title": "The Jellyfish and the Monkey",
+          "sourceKey": "Z",
+          "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+          "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "The Jelly Fish and the Monkey",
+          "kind": "short-form/poetry",
+          "stage": "queued_pending_programme_approval"
+        },
+        {
+          "order": 10,
+          "id": "little-women",
+          "title": "Little Women",
+          "sourceKey": "LW",
+          "sourceEdition": "Louisa May Alcott, Little Women, 1868–1869 (both parts)",
+          "sourceCandidate": "https://www.gutenberg.org/ebooks/514",
+          "historicalArtCandidate": "https://www.gutenberg.org/ebooks/37106",
+          "rightsCandidate": "Alcott d.1888; complete two-part text, not just Part I; verify illustration credit and edition",
+          "editionPolicy": {
+            "modern": true,
+            "classic": true
+          },
+          "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+          "kind": "long-form/collection",
+          "stage": "queued_pending_programme_approval"
+        }
+      ],
+      "targetAfterBatch": 137,
+      "status": "awaiting_programme_approval"
+    }
+  ],
+  "releaseGates": [
+    {
+      "gate": "1. Source and rights gate",
+      "detail": "For every one of the ten, obtain the freely accessible exact historical printed edition and record title, year, author, translator, editor, illustrator, publication evidence, source URLs and UK/US eligibility. Cross-check the complete transcription and all substantive headings/verses against the scan or independent edition. A Gutenberg or Wikisource listing is only a source candidate, not blanket rights clearance. No modern copyrighted translations, films, new book jackets or protected art. If a source or contributor cannot be cleared, seek another verifiably eligible historical edition of the same title; if genuinely blocked, stop the batch and escalate rather than omit or substitute silently."
+    },
+    {
+      "gate": "2. Editorial production",
+      "detail": "Build an original, age-aware and faithful Modern edition, with coherent reading length and chapter breaks (no arbitrary continuation headings), and the independently selectable, complete named Full Classic where qualified. Preserve the full anthology/novel when it is the selected book, not a single excerpt. Use age/context notes where appropriate; avoid graphic imagery, insensitive stereotypes or dangerous imitable behaviour in Modern. Preserve original wording in Classic with appropriate context. Check cross-book recurring characters and related folktales."
+    },
+    {
+      "gate": "3. Art brief and continuity",
+      "detail": "For every title create a character/location/style bible, scene sequence, cover plan and explicit image-to-page anchors. Generate original art using the established approved image workflow and each book's references. Check available qualified historical covers and plates, and import relevant ones into separately credited appropriate art choices, never pretend a later illustration was original. Respect source context and editorial boundaries. Reuse genuine historic illustrations across appropriate editions where helpful; do not reuse an unrelated image just because a subject looks similar."
+    },
+    {
+      "gate": "4. Actual visual audit (mandatory)",
+      "detail": "Open and visually inspect every actual newly generated and historical illustration (including cover/thumbnail) rather than only file names, captions or metadata, then review the page sequence of both editions and available art options. Check same identities, clothing, markings, numbers of characters, scale, limbs, props, locale, day/night, geography, story chronology, text-image agreement, correct crops and focal points, stable labels, alt text, image dimensions and no artifacts/blank/wrong images. Correct/regenerate/re-anchor failures; re-inspect final exact committed versions. Keep a per-image and per-placement evidence ledger and continuity sign-off. Do not claim visual review if actual images were inaccessible."
+    },
+    {
+      "gate": "5. Materialisation and catalogue",
+      "detail": "Use the established Drive staging/WIF materialisation/WebP/preview workflow; verify source and materialised image checksums and dimensions, record generation provenance and all asset credits. No purchases or new image provider. Stable IDs, no duplicate titles or overwrite of previous editions/art, correct sorting, no unnecessary reader runtime changes. Validate manifest schema, image references, headings, text completeness and prior catalogue preservation."
+    },
+    {
+      "gate": "6. Actual reader and integration",
+      "detail": "Create a single coherent candidate for these ten against the current main; respect other world/graphics work and all performance/save safeguards. Validate both Title screen and physical Story House entrances, books, covers, Modern/Classic/historic art controls, all page and image placements, narrow/tablet and desktop layouts, page transitions, text size, bookmarks, save/reload/Continue, isolated test saves and no Adventure/economy regression. Test all newly added books and existing representative books. Record immutable preview and candidate SHA. Keep preview private to authorised project users."
+    },
+    {
+      "gate": "7. Release gate",
+      "detail": "Only after programme approval, all exact ten complete and visual/editorial/source/reader checks pass: review diff, clean code/docs and run protected CI on exact candidate, including applicable build, static/unit, compatibility/cross-browser, all six playthrough shards and merge gate. Check current base and unrelated changes; do not weaken or skip tests. Investigate failures, fix and retry failed jobs only where justified; any changed head must be fully qualified. No force merging, no bypass of protection, no uncontrolled scope expansion. Merge and deploy only the approved batch, after exact-head green evidence."
+    },
+    {
+      "gate": "8. Production qualification and handoff",
+      "detail": "Verify actual production commit/deployment for everhorn.pages.dev and existing legacy production address, applicable production smoke, real Story House book/reader checks and post-merge main CI. Confirm count increases by exactly 10 and prior books/saves remain intact. Update status/roadmap and per-batch evidence ledger with approved commit, source/visual audit, test/preview and release links; reconcile current main before following batch. Send David one substantive completed-batch update, then continue automatically if qualified."
+    },
+    {
+      "gate": "9. Stop/recover policy",
+      "detail": "Never publish a partial batch, unresolved continuity, missing rights, broken checks or an unverified artifact. Isolate all ten in their own branch/PR. Prepare next titles in parallel when capacity allows, but only one sequential release integration at a time. Pause at material new scope, title substitutions, unclear rights, repeated unexplained failures, user stop, missing access, or exhausted generation/storage allowance until recovered. No paid upgrade. Checkpoint partial work and resume after available capacity resets, when practical. Schedule durable continuation only after approval. No recurring low-value updates. Stop once B12 is deployed and qualified (137 titles total if baseline stays 37); if unrelated catalogue changes occur, track 100 added distinct titles rather than blindly overwrite."
+    }
+  ],
+  "progress": {
+    "lastCompletedBatch": "SH2-B02",
+    "nextBatch": "SH2-B03",
+    "completedNewTitles": 0,
+    "releaseApprovals": []
+  }
+}
