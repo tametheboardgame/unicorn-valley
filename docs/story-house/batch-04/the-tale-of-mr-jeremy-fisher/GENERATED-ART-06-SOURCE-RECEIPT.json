@@ -1,0 +1,23 @@
+{
+  "title": "the-tale-of-mr-jeremy-fisher",
+  "scene": "trout-escape",
+  "revision": 1,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3502273,
+  "sourceSha256": "f6fce365ef6e90738d102412994c8c10dce3b245ba428139aebe3781421b9a87",
+  "driveId": "15F1yAf9-MoscFTMktycKRwgbtlgxb2K2",
+  "sourceName": "sh2-b04-the-tale-of-mr-jeremy-fisher-06-trout-escape-v01.png",
+  "destination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/generated/the-tale-of-mr-jeremy-fisher-06-trout-escape.webp",
+  "visualReview": "Accepted: same golden olive frog, cream throat, amber eyes and green waistcoat; bare webbed hind feet, torn russet coat, no boots/rod/basket; one huge speckled trout splashing behind and bank ahead, no harm.",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "webpBytes": 524382,
+  "webpSha256": "170d197dedfcd01f6ac9873573b2be940dc7ce147682171034c9236239512088",
+  "webpSize": [
+    1536,
+    1024
+  ],
+  "gitBlobSha": "8f9ceb75b8de02c031dceba61b00afbb9090fb8d"
+}
