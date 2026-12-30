@@ -22,12 +22,7 @@
       "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
       "pdfLeaf": 34,
       "printedPage": 2,
-      "normalizedCrop": [
-        0.16,
-        0.15,
-        0.87,
-        0.78
-      ],
+      "normalizedCrop": [0.16, 0.15, 0.87, 0.78],
       "destination": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-34.webp",
       "bytes": 134836,
       "sha256": "3418ffd3b13628d857086bdc625c7a9f160270d1887a362173629d66681e55f7",
@@ -46,12 +41,7 @@
       "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
       "pdfLeaf": 37,
       "printedPage": 5,
-      "normalizedCrop": [
-        0.451,
-        0.112,
-        0.86,
-        0.812
-      ],
+      "normalizedCrop": [0.451, 0.112, 0.86, 0.812],
       "destination": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-37.webp",
       "bytes": 75020,
       "sha256": "f9e683e0722df6f5b282858173e9536ce0d799f34c288a7df216c724a835a9ae",
@@ -71,12 +61,7 @@
       "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
       "pdfLeaf": 41,
       "printedPage": 9,
-      "normalizedCrop": [
-        0.075,
-        0.08,
-        0.85,
-        0.88
-      ],
+      "normalizedCrop": [0.075, 0.08, 0.85, 0.88],
       "destination": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-41.webp",
       "bytes": 100132,
       "sha256": "11f312f26319d46952b07197ed04ad0b622823e3fea4bd8bdecee1b56ac463fe",
@@ -96,12 +81,7 @@
       "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
       "pdfLeaf": 44,
       "printedPage": 12,
-      "normalizedCrop": [
-        0.12,
-        0.36,
-        0.88,
-        0.63
-      ],
+      "normalizedCrop": [0.12, 0.36, 0.88, 0.63],
       "destination": "public/stories/the-nightingale/illustrations/historic/tegner-leaf-44.webp",
       "bytes": 57310,
       "sha256": "169368f4bb5994536a50cc0e21b11f1a004a31d7d8b7cbc3e8de6d20d0c55c03",

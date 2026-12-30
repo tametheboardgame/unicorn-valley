@@ -25,24 +25,11 @@
     }
   ],
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "friendship",
-    "kindness",
-    "birds",
-    "fairy-tale",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "friendship", "kindness", "birds", "fairy-tale", "illustrated"],
   "discovery": {
     "format": "Chapter Book",
-    "genres": [
-      "Fantasy",
-      "Classics"
-    ],
-    "audiences": [
-      "Read Together",
-      "Independent Reader"
-    ],
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
     "length": "Quick Read"
   },
   "publication": {

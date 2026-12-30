@@ -23,12 +23,7 @@
       "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
       "pdfLeaf": 407,
       "printedPage": 375,
-      "normalizedCrop": [
-        0.07,
-        0.105,
-        0.85,
-        0.303
-      ],
+      "normalizedCrop": [0.07, 0.105, 0.85, 0.303],
       "destination": "public/stories/the-little-mermaid/illustrations/historic/tegner-leaf-407.webp",
       "bytes": 64256,
       "sha256": "71c9873c5d0bfc9a9fc1af1db31a8e95b76f20d3b92c9f09be49052aa90b5454",
@@ -48,12 +43,7 @@
       "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
       "pdfLeaf": 413,
       "printedPage": 381,
-      "normalizedCrop": [
-        0.075,
-        0.065,
-        0.87,
-        0.87
-      ],
+      "normalizedCrop": [0.075, 0.065, 0.87, 0.87],
       "destination": "public/stories/the-little-mermaid/illustrations/historic/tegner-leaf-413.webp",
       "bytes": 123936,
       "sha256": "e839377b68e96128b0cdcdf6358967e649f2c898552e3ae8ebeb8529d640fd8c",
@@ -73,12 +63,7 @@
       "sourceScanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
       "pdfLeaf": 419,
       "printedPage": 387,
-      "normalizedCrop": [
-        0.09,
-        0.085,
-        0.91,
-        0.865
-      ],
+      "normalizedCrop": [0.09, 0.085, 0.91, 0.865],
       "destination": "public/stories/the-little-mermaid/illustrations/historic/tegner-leaf-419.webp",
       "bytes": 95220,
       "sha256": "a4da2e0a3dc2bc8f6ec46b507a6a0854217bddcd92574e60038bda0c7a16e2c2",
