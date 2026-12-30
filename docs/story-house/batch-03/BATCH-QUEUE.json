@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B03",
+  "status": "proposed_titles_ready_for_approval",
+  "reviewBatchSize": 10,
+  "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
+  "baseline": {
+    "releasedHead": "af70fa10ba9e93cb4c784ce849e6e5034acec43a",
+    "publicationCount": 37,
+    "editions": 65,
+    "pages": 1313,
+    "priorBatchPR": 460
+  },
+  "request": {
+    "date": "2026-12-30",
+    "scope": "David asked to line up the next ten books. The proposed queue is preparation only; await title agreement/start request before production and grouped preview approval before release."
+  },
+  "assetPipeline": "Existing approved Drive staging / WIF materialisation / WebP / preview; no paid or alternate service.",
+  "qualityGates": [
+    "Audit actual publication and contributor rights UK/US; source pointers are candidates, not finished collation or asset clearance.",
+    "Complete standalone original child-friendly modern retelling and verified unabridged named Classic edition, independently selectable.",
+    "Use qualified historic illustrations/cover where available; retain source, credit and exact scene anchors; no later editions or film-derived designs.",
+    "Generate coherent new original art; visually inspect each image and verify exact Drive readback and Git WebP; avoid artificial continuation headings.",
+    "Check all edition, page and image mappings and actual title/adventure reader, save/resume and reflow; no catalogue, source or runtime changes outside the ten title folders and canonical catalogue.",
+    "Grouped preview for David/Eleanor, separate continuity check and user-approved production release after protected CI."
+  ],
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tale-of-two-bad-mice",
+      "title": "The Tale of Two Bad Mice",
+      "sourceEdition": "Beatrix Potter, 1904",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/45264",
+      "historicalArtCandidate": "https://archive.org/details/taleoftwobadmice001904pott",
+      "rightsCandidate": "Potter (d. 1943), author/illustrator; 1904 Warne edition",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 8,
+      "editorialNote": "Domestic miniature scale and Hunca Munca/Tom Thumb identities; make restitution explicit.",
+      "stage": "proposed_source_candidates_not_ingested"
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-tom-kitten",
+      "title": "The Tale of Tom Kitten",
+      "sourceEdition": "Beatrix Potter, 1907",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/14837",
+      "historicalArtCandidate": "https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016juv28973/2016juv28973.pdf",
+      "rightsCandidate": "Potter (d. 1943), author/illustrator; 1907 Warne copyright-deposit copy",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 8,
+      "editorialNote": "Three kittens and individual outfits, clothing losses in correct order, continuity with Jemima.",
+      "stage": "proposed_source_candidates_not_ingested"
+    },
+    {
+      "order": 3,
+      "id": "puss-in-boots",
+      "title": "Puss in Boots",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle (d. 1938), author/artist",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 7,
+      "estimatedModernArt": 7,
+      "editorialNote": "Original Pyle folktale; no film franchise styling; trickery, non-graphic peril.",
+      "stage": "proposed_source_candidates_not_ingested"
+    },
+    {
+      "order": 4,
+      "id": "the-sleeping-beauty",
+      "title": "The Sleeping Beauty",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle (d. 1938), author/artist",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 7,
+      "estimatedModernArt": 7,
+      "editorialNote": "Use the specific Pyle plot; treat agency and consent appropriately in modern retelling.",
+      "stage": "proposed_source_candidates_not_ingested"
+    },
+    {
+      "order": 5,
+      "id": "rapunzel",
+      "title": "Rapunzel",
+      "sourceEdition": "Lucy Crane translation, Household Stories by the Brothers Grimm, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane (d. 1882), Walter Crane (d. 1915); verify selected scan",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 7,
+      "editorialNote": "Tower geometry, age progression and hair; escape/healing without graphic injury.",
+      "stage": "proposed_source_candidates_not_ingested"
+    },
+    {
+      "order": 6,
+      "id": "rumpelstiltskin",
+      "title": "Rumpelstiltskin",
+      "sourceEdition": "Lucy Crane translation, Household Stories by the Brothers Grimm, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane (d. 1882), Walter Crane (d. 1915); verify selected scan",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 7,
+      "editorialNote": "Straw→gold and three-night guessing; modern ending non-graphic, historical text faithful.",
+      "stage": "proposed_source_candidates_not_ingested"
+    },
+    {
+      "order": 7,
+      "id": "the-nightingale",
+      "title": "The Nightingale",
+      "sourceEdition": "H. L. Brækstad translation, Hans Christian Andersen, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad (d. 1915), Hans Tegner (d. 1932); named 1900 edition",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 5,
+      "estimatedModernArt": 8,
+      "editorialNote": "Real versus mechanical bird, sensitive historical setting without caricature.",
+      "stage": "proposed_source_candidates_not_ingested"
+    },
+    {
+      "order": 8,
+      "id": "the-little-mermaid",
+      "title": "The Little Mermaid",
+      "sourceEdition": "H. L. Brækstad translation, Hans Christian Andersen, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad (d. 1915), Hans Tegner (d. 1932); named 1900 edition",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 8,
+      "estimatedModernArt": 11,
+      "editorialNote": "Andersen's bittersweet ending, not the modern film; non-graphic sacrifice, ocean/land identity.",
+      "stage": "proposed_source_candidates_not_ingested"
+    },
+    {
+      "order": 9,
+      "id": "black-beauty",
+      "title": "Black Beauty",
+      "sourceEdition": "Anna Sewell, 1877; PG271 based on 1911 American edition (collate against original scan)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/271",
+      "historicalArtCandidate": "https://www.ndl.iitkgp.ac.in/ch_document/hathitrust/hathitrust/100774194",
+      "rightsCandidate": "Sewell (d. 1878); 1916 Cecil Aldin (d. 1935) art candidate; free full scan retrieval and exact provenance still required",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 14,
+      "estimatedModernArt": 24,
+      "editorialNote": "First-person horse welfare, exact stable coat/star markings across years, non-graphic suffering.",
+      "stage": "proposed_source_candidates_not_ingested"
+    },
+    {
+      "order": 10,
+      "id": "the-phoenix-and-the-carpet",
+      "title": "The Phoenix and the Carpet",
+      "sourceEdition": "E. Nesbit, 1904; collate PG836 against early print edition",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/836",
+      "historicalArtCandidate": "https://books.google.com/books/about/The_Phoenix_and_the_Carpet.html?id=4gtH0gEACAAJ",
+      "rightsCandidate": "Nesbit (d. 1924); H. R. Millar (d. 1942; https://emuseum.delart.org/people/1347/harold-robert-millar) 1904 illustration candidate; locate usable public-domain scan before ingestion",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 12,
+      "estimatedModernArt": 24,
+      "editorialNote": "Follow Five Children and It characters, preserve sibling continuity; sensitive historical cultural depictions in modern retelling.",
+      "stage": "proposed_source_candidates_not_ingested"
+    }
+  ],
+  "checkpoint": {
+    "date": "2026-12-30",
+    "publicationCount": 37,
+    "targetPublicationCount": 47,
+    "selectedTitleDuplicates": 0,
+    "note": "All ten named works have candidate public-domain source texts. Historic illustration extraction and individual rights/edition collation are pending, especially the two long books. Do not substitute modern copyrighted editions or purchase assets. No runtime/catalogue or published book changed."
+  }
+}
