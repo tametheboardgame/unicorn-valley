@@ -1,6 +1,6 @@
 {
   "titleId": "the-tale-of-tom-kitten",
-  "status": "anchor_staged_and_verified_remaining_art_in_progress",
+  "status": "all_selected_visually_reviewed_staging_in_progress",
   "assets": [
     {
       "sourceName": "sh2-b03-kitten-01-kittens-v01.png",
@@ -26,6 +26,56 @@
       "scene": "01-kittens",
       "review": "pass",
       "reviewEvidence": "Exactly three distinct kitten identities, grey Moppet, tawny Mittens and plump brown Tom, natural paws and tails, no clothes, slate cottage blue doorway with hollyhocks. Centre-safe anchor."
+    },
+    {
+      "sourceName": "sh2-b03-kitten-04-wall-v02.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-04-wall-v02.png",
+      "sourceBytes": 3880525,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "01241726d32f5bf4f79c2db1224047a480a7782642c24a9e812d90a1ccfb3f2c",
+      "gitSourceBlobSha": "4a805251eae8edf5cd7c7b3019acafa8470762b9",
+      "expectedWebpBytes": 598492,
+      "expectedWebpSha256": "7b1a4694dc457ba3eb156fb2b3185aadc488eb0c65b5a412ba5c0bbc13d1dc15",
+      "expectedWebpSha": "f4452e067c37e04e7267b9342c4ef1e68d6c78a9",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-04-wall-v02.webp",
+      "driveFileId": "1sslKnskag_KRBvGveZNEwwvO2kKGBAus",
+      "stagingVerified": true,
+      "revision": 2,
+      "scene": "04-wall",
+      "review": "pass",
+      "reviewEvidence": "v02 correct slate cottage and wall, exactly three cats; sisters white reversed dresses, Tom jacket loosening and straw hat dropping, natural feline paws."
+    },
+    {
+      "sourceName": "sh2-b03-kitten-08-pond-v02.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-kitten-08-pond-v02.png",
+      "sourceBytes": 3568135,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "4f4567385f93894f7ed95d9b93e85108619b40292d8ba6c37d5c9a1ec972d756",
+      "gitSourceBlobSha": "0dd380a52d982c847c538e10c0487fc909373aec",
+      "expectedWebpBytes": 520604,
+      "expectedWebpSha256": "aac32a212da8383f6f44ea727e2b07dd2624046deb163baa6a23b5965b4c9baa",
+      "expectedWebpSha": "59b18560dd3781971a23bc2f55b708a5507ee179",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-kitten-08-pond-v02.webp",
+      "driveFileId": "1DuMRVqHKSLvnYK-1lhKlp7E9gI9v2Djd",
+      "stagingVerified": true,
+      "revision": 2,
+      "scene": "08-pond",
+      "review": "pass",
+      "reviewEvidence": "v02 exactly three unclothed white ducks in pond, one straw hat and one blue suit/two pinafores separated on water; removes wrongly lingering dressed kittens and duplicate garments."
     }
   ]
 }

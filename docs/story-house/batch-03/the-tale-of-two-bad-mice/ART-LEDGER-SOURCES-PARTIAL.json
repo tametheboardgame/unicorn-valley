@@ -1,6 +1,6 @@
 {
   "titleId": "the-tale-of-two-bad-mice",
-  "status": "anchor_staged_and_verified_remaining_art_in_progress",
+  "status": "all_selected_visually_reviewed_staging_in_progress",
   "assets": [
     {
       "sourceName": "sh2-b03-mice-01-doorstep-v02.png",
@@ -26,6 +26,31 @@
       "scene": "01-doorstep",
       "review": "pass",
       "reviewEvidence": "Corrected v02 from actual v01, removes empty pram while preserving grey-brown Tom and honey Hunca, original dollhouse colours, anatomy and nursery patterned rug. Two mice, no dolls/pram, cover-safe."
+    },
+    {
+      "sourceName": "sh2-b03-mice-06-dolls-return-v02.png",
+      "localSourcePath": "/tmp/b03-potter/generated-png/sh2-b03-mice-06-dolls-return-v02.png",
+      "sourceBytes": 3479855,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "e003648aa59e8344da669b6bcb00e49e695166dd7a9dbc48f88a42e7602d1c8c",
+      "gitSourceBlobSha": "71b96612f42444dbf6baa7fd4459fed4d5455ed1",
+      "expectedWebpBytes": 491592,
+      "expectedWebpSha256": "d251c7ab656b9be9871db326957a67477a7aa8e5251a81bb43e2a3454d80c4f9",
+      "expectedWebpSha": "0085454727fc23585b80d9123aa3cf85873f5c6f",
+      "expectedWebpDimensions": [
+        1536,
+        1024
+      ],
+      "localWebpPath": "/tmp/b03-potter/generated-webp/sh2-b03-mice-06-dolls-return-v02.webp",
+      "driveFileId": "1jKM0fbB0OlzQvs_jTKjY4Hds4rJg4G0A",
+      "stagingVerified": true,
+      "revision": 2,
+      "scene": "06-dolls-return",
+      "review": "pass",
+      "reviewEvidence": "v02 exactly two correctly dressed porcelain dolls inside same miniature cottage, blue Lucinda seated upon tipped toy stove and Jane in pink; scattered painted plaster, no visible mice or cleaning; correct plot ordering."
     }
   ]
 }
