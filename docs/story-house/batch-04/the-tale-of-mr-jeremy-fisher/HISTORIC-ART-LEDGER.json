@@ -18,7 +18,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-frontispiece.webp",
     "actualGitBlobSha": "be58b9f5a3450059166d717e625d631251a66ee3",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 19800,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -48,7 +50,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-08.webp",
     "actualGitBlobSha": "a085b7b6bc5feaa5430076a2dfb68906ba5b551b",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 26536,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -78,7 +82,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-11.webp",
     "actualGitBlobSha": "f3f7ca3acfe2dcfe9f018b359d5a1351f11db7dc",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 20280,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -108,7 +114,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-14.webp",
     "actualGitBlobSha": "911aa34a56c542251e22d616e87390d101c42e2e",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 25042,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -138,7 +146,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-17.webp",
     "actualGitBlobSha": "8975d94eda50922804ea31793781b4fedbbc899b",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 20178,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -168,7 +178,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-20.webp",
     "actualGitBlobSha": "0382d2a9f962cb92f768dc26d272e547dc8af265",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 32054,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -198,7 +210,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-23.webp",
     "actualGitBlobSha": "8fb89785d194f7800505bf0e989e836e4f4d1dff",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 24010,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -228,7 +242,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-26.webp",
     "actualGitBlobSha": "1dceab675c29bc032d955a1b96f661d3824e58d4",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 18498,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -258,7 +274,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-29.webp",
     "actualGitBlobSha": "09924c2889adebaad860de1a54cd4df4304dcf32",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 19406,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -288,7 +306,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-32.webp",
     "actualGitBlobSha": "efc10d00fbde9e567ce5b598be3c6845d4099aef",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 14046,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -318,7 +338,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-35.webp",
     "actualGitBlobSha": "d936bc34a60ccb72292ae6cc61bea817bb8b479a",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 17320,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -348,7 +370,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-38.webp",
     "actualGitBlobSha": "090bc816693f4625f471a8a05e53e3341492db9a",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 22672,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -378,7 +402,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-41.webp",
     "actualGitBlobSha": "27570f4f7633e971d74f31c4aad65740bedb1a51",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 24316,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -408,7 +434,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-44.webp",
     "actualGitBlobSha": "c9023e5d8969e977d6445c6676983d3acd0566b8",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 23762,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -438,7 +466,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-47.webp",
     "actualGitBlobSha": "f3324ed5cb3f2ff8001b41ab6b23a83092eea148",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 24356,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -468,7 +498,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-50.webp",
     "actualGitBlobSha": "d112e76889c0b025898c5e7bc07952292b9ec493",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 21934,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -498,7 +530,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-53.webp",
     "actualGitBlobSha": "04523f69c2f08d94e944b28f839c7ed1f3e63171",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 16642,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -528,7 +562,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-56.webp",
     "actualGitBlobSha": "e586b98dd097dc93058db7aadad7c8163e61d549",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 22664,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -558,7 +594,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-59.webp",
     "actualGitBlobSha": "d1caf50f88e96f567173ed1808ca888501206f77",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 20134,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -588,7 +626,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-62.webp",
     "actualGitBlobSha": "78cd416bf85d8dbc523bc3c3d2135768b55f59b0",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 18594,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -618,7 +658,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-65.webp",
     "actualGitBlobSha": "62ff3498d2d6ef08f3944a994e1c3c10def00316",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 21538,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -648,7 +690,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-68.webp",
     "actualGitBlobSha": "f0925a0a264f12131b31848545f8fc854a87dfea",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 26034,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -678,7 +722,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-71.webp",
     "actualGitBlobSha": "7da123f6ececde7a8d9ffd273bf43afa2305352f",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 22844,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -708,7 +754,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-74.webp",
     "actualGitBlobSha": "43462fdbe01f10c9da814a8e88680dd229eb734c",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 27352,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -738,7 +786,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-77.webp",
     "actualGitBlobSha": "4be8f566afe447b01f3ed668af039dadbd4f618c",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 26420,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -768,7 +818,9 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-81.webp",
     "actualGitBlobSha": "0460997ddae20ee1d21f9e1b38177d0ee707170f",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 26592,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -798,6 +850,8 @@
     "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-84.webp",
     "actualGitBlobSha": "4f8a362bfe11dbc255bca3e8a84dad42d7133212",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 26674,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   }
 ]

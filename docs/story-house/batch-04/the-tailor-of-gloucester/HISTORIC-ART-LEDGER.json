@@ -18,7 +18,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-frontispiece.webp",
     "actualGitBlobSha": "f3eb099c4b36abaadcb2b7f92cc18a8baaa5fe36",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 61490,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -48,7 +50,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-08.webp",
     "actualGitBlobSha": "b18f16ee3b76bb23321c088da81a02f4de022234",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 85148,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -78,7 +82,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-11.webp",
     "actualGitBlobSha": "80c30a20b7748d55d8c00ffb3903cf2e45970343",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 68434,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -108,7 +114,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-14.webp",
     "actualGitBlobSha": "0901654c9c4bb71e0d967b5859cc9e1abf24191a",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 102368,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -138,7 +146,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-17.webp",
     "actualGitBlobSha": "225246b96fc8d00f1fe50238290f3da0136df2c5",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 85650,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -168,7 +178,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-20.webp",
     "actualGitBlobSha": "bc542a45fdd79b6efa8b90b8afd8c9106bdc2199",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 65430,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -198,7 +210,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-23.webp",
     "actualGitBlobSha": "79b555785415d81dae5e303ae0c0d023801c4342",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 97012,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -228,7 +242,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-26.webp",
     "actualGitBlobSha": "ca9b2f6911861ed14250fbaf1355c5d880750b5e",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 83220,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -258,7 +274,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-29.webp",
     "actualGitBlobSha": "319d267456fe1bcf1dd9c5929853e07557d17a91",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 82726,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -288,7 +306,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-32.webp",
     "actualGitBlobSha": "95bed266debaf103dbeb0522f08b7725b61b1bba",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 41142,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -318,7 +338,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-35.webp",
     "actualGitBlobSha": "b441f911254c43af850b695457c36929231a3205",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 43866,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -348,7 +370,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-38.webp",
     "actualGitBlobSha": "4ac2034d3a663a931ab9e9a080f7985fa6514762",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 69520,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -378,7 +402,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-41.webp",
     "actualGitBlobSha": "cbc5e232e6b875a50276beab092c39c1f79c8e9d",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 55390,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -408,7 +434,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-44.webp",
     "actualGitBlobSha": "58e715f5b985d4638c836671bab5cb7fdccd7726",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 80672,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -438,7 +466,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-47.webp",
     "actualGitBlobSha": "dd489d9f36f47909f3c1c4b11d61362930f9af9a",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 90584,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -468,7 +498,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-50.webp",
     "actualGitBlobSha": "3cd295c465c2b92ae4bfe3f68711ed121802eaa6",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 42606,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -498,7 +530,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-53.webp",
     "actualGitBlobSha": "f8ba39d63273aaba36d03388427c6681c9acaea0",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 72538,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -528,7 +562,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-56.webp",
     "actualGitBlobSha": "defa7ac78d368a138e887b978f29761083fd2bb1",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 65458,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -558,7 +594,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-59.webp",
     "actualGitBlobSha": "c02ac4c634d875b88d4f59f8f5e558b48b172387",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 57506,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -588,7 +626,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-62.webp",
     "actualGitBlobSha": "b64ae49e4260ba018c21fe2e02c23d3c4e520b7d",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 84350,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -618,7 +658,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-65.webp",
     "actualGitBlobSha": "48f0997fac677b0b9090d144d15d68d35840fa48",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 71518,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -648,7 +690,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-68.webp",
     "actualGitBlobSha": "3f9c754a5dd433ce09e25b840267b937bb77179a",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 80536,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -678,7 +722,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-71.webp",
     "actualGitBlobSha": "777d101723e99614dec271eba0597023ed6bce80",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 75434,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -708,7 +754,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-74.webp",
     "actualGitBlobSha": "a2b9f2b3f00006f3ff07a741b4c490571e7bcf07",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 80196,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -738,7 +786,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-77.webp",
     "actualGitBlobSha": "9f275c4cb376be481a25d28ec3d02cd59f4da994",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 88726,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -768,7 +818,9 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-81.webp",
     "actualGitBlobSha": "8ebf7eef53289029ba25b86a5ce3bc7c6be6e9f8",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 109504,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   },
   {
     "role": "story-plate",
@@ -798,6 +850,8 @@
     "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-84.webp",
     "actualGitBlobSha": "57d99df7930ad4a389c4c2d5e08266ae91ba80f6",
-    "status": "exact_historical_blob_verified_pending_tree_check"
+    "status": "exact_historical_blob_and_tree_verified",
+    "actualGitBytes": 94686,
+    "verifiedAtCommit": "a89fdde29705cd45f00fcd751f373eb6a7f45d99"
   }
 ]
