@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B04",
+  "status": "original_art_production",
+  "reviewBatchSize": 10,
+  "releasePolicy": "approved_programme_autonomous_visual_editorial_source_reader_and_protected_CI_gates",
+  "baseline": {
+    "releasedHead": "9789770961f94974be35ddb0edbd51c13457a8a3",
+    "publicationCount": 47,
+    "editions": 85,
+    "pages": 1764,
+    "priorBatchPR": 463
+  },
+  "request": {
+    "date": "2026-12-30",
+    "scope": "David explicitly approved the exact 100-title slate and automatic publication of each qualified ten-title batch on 30 Dec. No separate routine batch review approval required. All programme gates mandatory."
+  },
+  "assetPipeline": "Existing approved Drive staging / WIF materialisation / WebP / preview; no paid or alternate service.",
+  "qualityGates": [
+    "Audit actual publication and contributor rights UK/US; source pointers are candidates, not finished collation or asset clearance.",
+    "Complete standalone original child-friendly modern retelling and verified unabridged named Classic edition, independently selectable.",
+    "Use qualified historic illustrations/cover where available; retain source, credit and exact scene anchors; no later editions or film-derived designs.",
+    "Generate coherent new original art; visually inspect each image and verify exact Drive readback and Git WebP; avoid artificial continuation headings.",
+    "Check all edition, page and image mappings and actual title/adventure reader, save/resume and reflow; no catalogue, source or runtime changes outside the ten title folders and canonical catalogue.",
+    "Documented grouped Dot visual/editorial/source/reader review and protected CI; publish only after all ten qualified on exact candidate. User's programme approval covers release; stop on material blockers or changed slate."
+  ],
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tailor-of-gloucester",
+      "title": "The Tailor of Gloucester",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1903",
+      "kind": "short-form/poetry",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-mr-jeremy-fisher",
+      "title": "The Tale of Mr. Jeremy Fisher",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1906",
+      "kind": "short-form/poetry",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    },
+    {
+      "order": 3,
+      "id": "hansel-and-gretel",
+      "title": "Hansel and Gretel",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Hansel and Grethel",
+      "kind": "short-form/poetry",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    },
+    {
+      "order": 4,
+      "id": "snow-white",
+      "title": "Snow White",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Snow-white (not Snow-White and Rose-Red)",
+      "kind": "short-form/poetry",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    },
+    {
+      "order": 5,
+      "id": "the-golden-goose",
+      "title": "The Golden Goose",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    },
+    {
+      "order": 6,
+      "id": "the-wild-swans",
+      "title": "The Wild Swans",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    },
+    {
+      "order": 7,
+      "id": "the-tinderbox",
+      "title": "The Tinderbox",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Tinder-box",
+      "kind": "short-form/poetry",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    },
+    {
+      "order": 8,
+      "id": "the-three-billy-goats-gruff",
+      "title": "The Three Billy Goats Gruff",
+      "sourceKey": "N",
+      "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+      "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Three Billy-goats Gruff",
+      "kind": "short-form/poetry",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    },
+    {
+      "order": 9,
+      "id": "the-old-woman-and-her-pig",
+      "title": "The Old Woman and Her Pig",
+      "sourceKey": "PY",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle d.1938, author and illustrator",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Little Old Woman and Her Pig",
+      "kind": "short-form/poetry",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    },
+    {
+      "order": 10,
+      "id": "anne-of-green-gables",
+      "title": "Anne of Green Gables",
+      "sourceKey": "AN",
+      "sourceEdition": "L. M. Montgomery, Anne of Green Gables, 1908",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/64365",
+      "rightsCandidate": "Montgomery d.1942; verify early impression and Claus artists' eligibility independently",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "long-form/collection",
+      "stage": "source_and_manuscript_reviewed_original_art_production"
+    }
+  ],
+  "productionCheckpoint": {
+    "utc": "2026-12-30T20:00:00Z",
+    "manuscriptsReviewed": 10,
+    "qualifiedHistoricAssets": 76,
+    "plannedOriginals": 109,
+    "groups": [
+      {
+        "branch": "agent/story-house-b04-potter",
+        "head": "d6a3ccf15ff1eb1adf582e5b1d626e3154ab1179",
+        "titles": 2,
+        "originals": 18,
+        "historic": 54
+      },
+      {
+        "branch": "agent/story-house-b04-grimm",
+        "head": "212e43ea72474f9c5c35e101a8e63c1ce97085a0",
+        "titles": 3,
+        "originals": 29,
+        "historic": 10
+      },
+      {
+        "branch": "agent/story-house-b04-andersen",
+        "head": "3b9e7a007c65f9fa7d07a447ca3dd73268c1f82e",
+        "titles": 2,
+        "originals": 21,
+        "historic": 9
+      },
+      {
+        "branch": "agent/story-house-b04-pyle",
+        "head": "eead9d1333f0d22a19492ff342cf95410215a36c",
+        "titles": 1,
+        "originals": 7,
+        "historic": 1
+      },
+      {
+        "branch": "agent/story-house-b04-anne",
+        "head": "2bb9d56275c646e73049bcea572b3e01dbdb4025",
+        "titles": 1,
+        "originals": 28,
+        "historic": 1
+      },
+      {
+        "branch": "agent/story-house-b04-norse",
+        "head": "4384b1f075387c1a47cc88f8d50a8451a31ee75f",
+        "titles": 1,
+        "originals": 6,
+        "historic": 1,
+        "selectedOriginals": 6,
+        "rootSourceVisualPass": 6,
+        "finalWifPending": true
+      }
+    ],
+    "notes": [
+      "Exact prior historical asset branches reviewed; local source and preflight receipts retained. All ten modern manuscripts root-reviewed.",
+      "All six groups resumed after 19:49:09 quota reset. Norse six selected sources independently visually checked; WIF pending.",
+      "Do not integrate before approved reader #466 has completed release qualification. Reconcile latest main; do not publish until all title assets, reader journeys, and protected checks pass."
+    ]
+  }
+}
