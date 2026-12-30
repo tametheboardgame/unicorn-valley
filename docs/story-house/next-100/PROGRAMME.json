@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "programmeId": "SH2-NEXT100",
   "date": "2026-12-30",
-  "status": "awaiting_full_slate_approval",
+  "status": "approved_in_production",
   "baseline": {
     "releasedHead": "af70fa10ba9e93cb4c784ce849e6e5034acec43a",
     "publicationCount": 37,
@@ -14,7 +14,11 @@
   "targetPublicationCount": 137,
   "batchSize": 10,
   "approval": {
-    "required": true,
+    "required": false,
+    "approvedBy": "David",
+    "approvedAt": "2026-12-30T13:48:11Z",
+    "approvedSlateCommit": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
+    "decision": "Approve all 100 and autonomous batch releases",
     "scope": "One explicit approval of these exact 100 titles and autonomous gated merge/deploy of SH2-B03 through SH2-B12 only. No title substitutions, additional books or non-Story-House changes under this approval. On approval record exact commit and delivery message; until then no production, generated asset work or release."
   },
   "sources": {
@@ -161,7 +165,7 @@
           "estimatedModernPages": 4,
           "estimatedModernArt": 8,
           "editorialNote": "Domestic miniature scale and Hunca Munca/Tom Thumb identities; make restitution explicit.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         },
         {
           "order": 2,
@@ -178,7 +182,7 @@
           "estimatedModernPages": 4,
           "estimatedModernArt": 8,
           "editorialNote": "Three kittens and individual outfits, clothing losses in correct order, continuity with Jemima.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         },
         {
           "order": 3,
@@ -195,7 +199,7 @@
           "estimatedModernPages": 7,
           "estimatedModernArt": 7,
           "editorialNote": "Original Pyle folktale; no film franchise styling; trickery, non-graphic peril.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         },
         {
           "order": 4,
@@ -212,7 +216,7 @@
           "estimatedModernPages": 7,
           "estimatedModernArt": 7,
           "editorialNote": "Use the specific Pyle plot; treat agency and consent appropriately in modern retelling.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         },
         {
           "order": 5,
@@ -229,7 +233,7 @@
           "estimatedModernPages": 6,
           "estimatedModernArt": 7,
           "editorialNote": "Tower geometry, age progression and hair; escape/healing without graphic injury.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         },
         {
           "order": 6,
@@ -246,7 +250,7 @@
           "estimatedModernPages": 6,
           "estimatedModernArt": 7,
           "editorialNote": "Straw→gold and three-night guessing; modern ending non-graphic, historical text faithful.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         },
         {
           "order": 7,
@@ -263,7 +267,7 @@
           "estimatedModernPages": 5,
           "estimatedModernArt": 8,
           "editorialNote": "Real versus mechanical bird, sensitive historical setting without caricature.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         },
         {
           "order": 8,
@@ -280,7 +284,7 @@
           "estimatedModernPages": 8,
           "estimatedModernArt": 11,
           "editorialNote": "Andersen's bittersweet ending, not the modern film; non-graphic sacrifice, ocean/land identity.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         },
         {
           "order": 9,
@@ -297,7 +301,7 @@
           "estimatedModernPages": 14,
           "estimatedModernArt": 24,
           "editorialNote": "First-person horse welfare, exact stable coat/star markings across years, non-graphic suffering.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         },
         {
           "order": 10,
@@ -314,11 +318,11 @@
           "estimatedModernPages": 12,
           "estimatedModernArt": 24,
           "editorialNote": "Follow Five Children and It characters, preserve sibling continuity; sensitive historical cultural depictions in modern retelling.",
-          "stage": "queued_pending_programme_approval"
+          "stage": "source_qualification_pending"
         }
       ],
       "targetAfterBatch": 47,
-      "status": "awaiting_programme_approval"
+      "status": "in_production"
     },
     {
       "id": "SH2-B04",
@@ -338,7 +342,7 @@
           },
           "editorialNote": "1903",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 2,
@@ -355,7 +359,7 @@
           },
           "editorialNote": "1906",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 3,
@@ -372,7 +376,7 @@
           },
           "editorialNote": "Hansel and Grethel",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 4,
@@ -389,7 +393,7 @@
           },
           "editorialNote": "Snow-white (not Snow-White and Rose-Red)",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 5,
@@ -406,7 +410,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 6,
@@ -423,7 +427,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 7,
@@ -440,7 +444,7 @@
           },
           "editorialNote": "The Tinder-box",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 8,
@@ -457,7 +461,7 @@
           },
           "editorialNote": "The Three Billy-goats Gruff",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 9,
@@ -474,7 +478,7 @@
           },
           "editorialNote": "The Little Old Woman and Her Pig",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 10,
@@ -490,11 +494,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         }
       ],
       "targetAfterBatch": 57,
-      "status": "awaiting_programme_approval"
+      "status": "approved_queued"
     },
     {
       "id": "SH2-B05",
@@ -514,7 +518,7 @@
           },
           "editorialNote": "1909",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 2,
@@ -531,7 +535,7 @@
           },
           "editorialNote": "1910",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 3,
@@ -548,7 +552,7 @@
           },
           "editorialNote": "The Bremen Town Musicians",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 4,
@@ -565,7 +569,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 5,
@@ -581,7 +585,7 @@
           },
           "editorialNote": "The Story of Urashima Taro, the Fisher Lad",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 6,
@@ -598,7 +602,7 @@
           },
           "editorialNote": "The Gallant Tin Soldier",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 7,
@@ -615,7 +619,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 8,
@@ -631,7 +635,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 9,
@@ -647,7 +651,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 10,
@@ -663,11 +667,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         }
       ],
       "targetAfterBatch": 67,
-      "status": "awaiting_programme_approval"
+      "status": "approved_queued"
     },
     {
       "id": "SH2-B06",
@@ -687,7 +691,7 @@
           },
           "editorialNote": "1906",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 2,
@@ -704,7 +708,7 @@
           },
           "editorialNote": "1905",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 3,
@@ -721,7 +725,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 4,
@@ -738,7 +742,7 @@
           },
           "editorialNote": "Mother Hulda",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 5,
@@ -755,7 +759,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 6,
@@ -772,7 +776,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 7,
@@ -789,7 +793,7 @@
           },
           "editorialNote": "The Shepherdess and the Chimney-Sweep",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 8,
@@ -805,7 +809,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 9,
@@ -822,7 +826,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 10,
@@ -838,11 +842,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         }
       ],
       "targetAfterBatch": 77,
-      "status": "awaiting_programme_approval"
+      "status": "approved_queued"
     },
     {
       "id": "SH2-B07",
@@ -862,7 +866,7 @@
           },
           "editorialNote": "1909",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 2,
@@ -879,7 +883,7 @@
           },
           "editorialNote": "Distinct Potter story; acknowledge relation to Aesop fable already live",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 3,
@@ -896,7 +900,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 4,
@@ -913,7 +917,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 5,
@@ -930,7 +934,7 @@
           },
           "editorialNote": "Sweet Porridge",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 6,
@@ -947,7 +951,7 @@
           },
           "editorialNote": "Sensitive grief, no graphic depictions",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 7,
@@ -964,7 +968,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 8,
@@ -980,7 +984,7 @@
           },
           "editorialNote": "Distinct from Potter mouse character",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 9,
@@ -997,7 +1001,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 10,
@@ -1013,11 +1017,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         }
       ],
       "targetAfterBatch": 87,
-      "status": "awaiting_programme_approval"
+      "status": "approved_queued"
     },
     {
       "id": "SH2-B08",
@@ -1037,7 +1041,7 @@
           },
           "editorialNote": "1913",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 2,
@@ -1054,7 +1058,7 @@
           },
           "editorialNote": "1911",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 3,
@@ -1071,7 +1075,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 4,
@@ -1088,7 +1092,7 @@
           },
           "editorialNote": "The Gallant Tailor",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 5,
@@ -1105,7 +1109,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 6,
@@ -1122,7 +1126,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 7,
@@ -1139,7 +1143,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 8,
@@ -1155,7 +1159,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 9,
@@ -1171,7 +1175,7 @@
           },
           "editorialNote": "Whittington and His Cat",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 10,
@@ -1187,11 +1191,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         }
       ],
       "targetAfterBatch": 97,
-      "status": "awaiting_programme_approval"
+      "status": "approved_queued"
     },
     {
       "id": "SH2-B09",
@@ -1211,7 +1215,7 @@
           },
           "editorialNote": "1912",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 2,
@@ -1228,7 +1232,7 @@
           },
           "editorialNote": "1908; The Roly-Poly Pudding, same book only once",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 3,
@@ -1245,7 +1249,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 4,
@@ -1262,7 +1266,7 @@
           },
           "editorialNote": "The Brother and Sister",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 5,
@@ -1279,7 +1283,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 6,
@@ -1296,7 +1300,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 7,
@@ -1313,7 +1317,7 @@
           },
           "editorialNote": "The Snow Man",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 8,
@@ -1330,7 +1334,7 @@
           },
           "editorialNote": "East o' the Sun and West o' the Moon",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 9,
@@ -1347,7 +1351,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 10,
@@ -1363,11 +1367,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         }
       ],
       "targetAfterBatch": 107,
-      "status": "awaiting_programme_approval"
+      "status": "approved_queued"
     },
     {
       "id": "SH2-B10",
@@ -1387,7 +1391,7 @@
           },
           "editorialNote": "1906",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 2,
@@ -1404,7 +1408,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 3,
@@ -1420,7 +1424,7 @@
           },
           "editorialNote": "Momotaro, or the Story of the Son of a Peach",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 4,
@@ -1437,7 +1441,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 5,
@@ -1453,7 +1457,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 6,
@@ -1470,7 +1474,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 7,
@@ -1487,7 +1491,7 @@
           },
           "editorialNote": "The Pine-Tree",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 8,
@@ -1503,7 +1507,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 9,
@@ -1519,7 +1523,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 10,
@@ -1535,11 +1539,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         }
       ],
       "targetAfterBatch": 117,
-      "status": "awaiting_programme_approval"
+      "status": "approved_queued"
     },
     {
       "id": "SH2-B11",
@@ -1558,7 +1562,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 2,
@@ -1574,7 +1578,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 3,
@@ -1590,7 +1594,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 4,
@@ -1607,7 +1611,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 5,
@@ -1624,7 +1628,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 6,
@@ -1640,7 +1644,7 @@
           },
           "editorialNote": "The Bamboo-Cutter and the Moon-Child",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 7,
@@ -1657,7 +1661,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 8,
@@ -1673,7 +1677,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 9,
@@ -1690,7 +1694,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 10,
@@ -1706,11 +1710,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         }
       ],
       "targetAfterBatch": 127,
-      "status": "awaiting_programme_approval"
+      "status": "approved_queued"
     },
     {
       "id": "SH2-B12",
@@ -1729,7 +1733,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 2,
@@ -1745,7 +1749,7 @@
           },
           "editorialNote": "The Shepherd's Boy",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 3,
@@ -1762,7 +1766,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 4,
@@ -1779,7 +1783,7 @@
           },
           "editorialNote": "Original Pyle tale; no modern film design",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 5,
@@ -1795,7 +1799,7 @@
           },
           "editorialNote": "Whole seven-voyage sequence, one publication",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 6,
@@ -1811,7 +1815,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 7,
@@ -1827,7 +1831,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 8,
@@ -1844,7 +1848,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 9,
@@ -1860,7 +1864,7 @@
           },
           "editorialNote": "The Jelly Fish and the Monkey",
           "kind": "short-form/poetry",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         },
         {
           "order": 10,
@@ -1877,11 +1881,11 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "queued_pending_programme_approval"
+          "stage": "approved_queued"
         }
       ],
       "targetAfterBatch": 137,
-      "status": "awaiting_programme_approval"
+      "status": "approved_queued"
     }
   ],
   "releaseGates": [

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B03",
-  "status": "proposed_titles_ready_for_approval",
+  "status": "approved_in_production",
   "reviewBatchSize": 10,
-  "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
+  "releasePolicy": "approved_programme_autonomous_visual_editorial_source_reader_and_protected_CI_gates",
   "baseline": {
     "releasedHead": "af70fa10ba9e93cb4c784ce849e6e5034acec43a",
     "publicationCount": 37,
@@ -13,7 +13,7 @@
   },
   "request": {
     "date": "2026-12-30",
-    "scope": "David asked to line up the next ten books. The proposed queue is preparation only; await title agreement/start request before production and grouped preview approval before release."
+    "scope": "David explicitly approved the exact 100-title slate and automatic publication of each qualified ten-title batch on 30 Dec. No separate routine batch review approval required. All programme gates mandatory."
   },
   "assetPipeline": "Existing approved Drive staging / WIF materialisation / WebP / preview; no paid or alternate service.",
   "qualityGates": [
@@ -22,7 +22,7 @@
     "Use qualified historic illustrations/cover where available; retain source, credit and exact scene anchors; no later editions or film-derived designs.",
     "Generate coherent new original art; visually inspect each image and verify exact Drive readback and Git WebP; avoid artificial continuation headings.",
     "Check all edition, page and image mappings and actual title/adventure reader, save/resume and reflow; no catalogue, source or runtime changes outside the ten title folders and canonical catalogue.",
-    "Grouped preview for David/Eleanor, separate continuity check and user-approved production release after protected CI."
+    "Documented grouped Dot visual/editorial/source/reader review and protected CI; publish only after all ten qualified on exact candidate. User's programme approval covers release; stop on material blockers or changed slate."
   ],
   "titles": [
     {
@@ -40,7 +40,7 @@
       "estimatedModernPages": 4,
       "estimatedModernArt": 8,
       "editorialNote": "Domestic miniature scale and Hunca Munca/Tom Thumb identities; make restitution explicit.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     },
     {
       "order": 2,
@@ -57,7 +57,7 @@
       "estimatedModernPages": 4,
       "estimatedModernArt": 8,
       "editorialNote": "Three kittens and individual outfits, clothing losses in correct order, continuity with Jemima.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     },
     {
       "order": 3,
@@ -74,7 +74,7 @@
       "estimatedModernPages": 7,
       "estimatedModernArt": 7,
       "editorialNote": "Original Pyle folktale; no film franchise styling; trickery, non-graphic peril.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     },
     {
       "order": 4,
@@ -91,7 +91,7 @@
       "estimatedModernPages": 7,
       "estimatedModernArt": 7,
       "editorialNote": "Use the specific Pyle plot; treat agency and consent appropriately in modern retelling.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     },
     {
       "order": 5,
@@ -108,7 +108,7 @@
       "estimatedModernPages": 6,
       "estimatedModernArt": 7,
       "editorialNote": "Tower geometry, age progression and hair; escape/healing without graphic injury.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     },
     {
       "order": 6,
@@ -125,7 +125,7 @@
       "estimatedModernPages": 6,
       "estimatedModernArt": 7,
       "editorialNote": "Straw→gold and three-night guessing; modern ending non-graphic, historical text faithful.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     },
     {
       "order": 7,
@@ -142,7 +142,7 @@
       "estimatedModernPages": 5,
       "estimatedModernArt": 8,
       "editorialNote": "Real versus mechanical bird, sensitive historical setting without caricature.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     },
     {
       "order": 8,
@@ -159,7 +159,7 @@
       "estimatedModernPages": 8,
       "estimatedModernArt": 11,
       "editorialNote": "Andersen's bittersweet ending, not the modern film; non-graphic sacrifice, ocean/land identity.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     },
     {
       "order": 9,
@@ -167,8 +167,8 @@
       "title": "Black Beauty",
       "sourceEdition": "Anna Sewell, 1877; PG271 based on 1911 American edition (collate against original scan)",
       "sourceCandidate": "https://www.gutenberg.org/ebooks/271",
-      "historicalArtCandidate": "https://www.ndl.iitkgp.ac.in/ch_document/hathitrust/hathitrust/100774194",
-      "rightsCandidate": "Sewell (d. 1878); 1916 Cecil Aldin (d. 1935) art candidate; free full scan retrieval and exact provenance still required",
+      "historicalArtCandidate": "https://archive.org/details/blackbeautyautob00sewe",
+      "rightsCandidate": "Sewell (d.1878); 1916 Cecil Aldin (d.1935) Webster Family Library scan candidate: use original colour-capable page images or PDF, verify plate leaves and publication, not B/W derivative or unrelated 1911 edition.",
       "editionPolicy": {
         "modern": true,
         "classic": true
@@ -176,7 +176,7 @@
       "estimatedModernPages": 14,
       "estimatedModernArt": 24,
       "editorialNote": "First-person horse welfare, exact stable coat/star markings across years, non-graphic suffering.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     },
     {
       "order": 10,
@@ -193,7 +193,7 @@
       "estimatedModernPages": 12,
       "estimatedModernArt": 24,
       "editorialNote": "Follow Five Children and It characters, preserve sibling continuity; sensitive historical cultural depictions in modern retelling.",
-      "stage": "proposed_source_candidates_not_ingested"
+      "stage": "source_qualification_pending"
     }
   ],
   "checkpoint": {
@@ -201,6 +201,12 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "All ten named works have candidate public-domain source texts. Historic illustration extraction and individual rights/edition collation are pending, especially the two long books. Do not substitute modern copyrighted editions or purchase assets. No runtime/catalogue or published book changed."
+    "note": "All ten source candidates approved for production, not clearance. Collation and visual review pending. No runtime/catalogue or published book changed."
+  },
+  "programme": {
+    "id": "SH2-NEXT100",
+    "approvedSlateCommit": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
+    "approvalDate": "2026-12-30T13:48:11Z",
+    "policyPath": "docs/story-house/next-100/PROGRAMME.json"
   }
 }

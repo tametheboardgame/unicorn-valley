@@ -1,6 +1,6 @@
 # Story House — next 100 books (SH2-B03–B12)
 
-**Status:** proposed slate, not yet approved to produce or publish. Date: 30 December 2026.
+**Status:** approved for autonomous gated production and release by David at 13:48 GMT, 30 December 2026. Approved exact slate commit: `bf7b4a6d5561cde286f5b11064137dd4aa6baef6`.
 
 37 books are currently live. This includes the already-shortlisted B03 ten (not ten plus 100); ten batches of ten will add 100 distinct publications and yield 137 books, assuming no other additions. The mix is short stories, picture books, poems, fables, folk stories from several traditions, and longer classics. A named source candidate accompanies each title in [PROGRAMME.json](PROGRAMME.json). Source candidates are not final rights/edition/illustration clearance; final clearance is compulsory in each batch.
 
@@ -138,7 +138,7 @@
 
 ## One approval, ten gated releases
 
-David can approve the full slate and the following autonomous workflow once. Before approval, this plan is preparation only and does not override B03's existing release hold. After approval, persist the exact approved slate commit, approval receipt and scope, and update the B03 queue release policy to reference this programme. Each batch then requires Dot's documented self-review and protected CI rather than another routine user approval. No changes to the title slate, unrelated game systems or spending are authorised by this programme. No fixed completion date: source/illustration quality and image-generation limits govern pace.
+David approved the full exact slate and autonomous workflow. B03's queue now references this programme. Each batch requires Dot's documented self-review and protected CI rather than another routine user approval. No changes to the title slate, unrelated game systems or spending are authorised by this programme. No fixed completion date: source/illustration quality and image-generation limits govern pace.
 
 ### 1. Source and rights gate
 
