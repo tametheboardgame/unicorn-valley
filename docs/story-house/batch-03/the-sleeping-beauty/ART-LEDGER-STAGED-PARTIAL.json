@@ -1,0 +1,9 @@
+{
+  "titleId": "the-sleeping-beauty",
+  "status": "modern_generation_blocked_by_account_quota",
+  "expectedModernImages": 7,
+  "selectedAnchor": null,
+  "assets": [],
+  "resumeAfter": "2026-12-30T14:47:21Z",
+  "resumeCondition": "Actual quota reset; do not call imagegen before then. Source material and all prompts committed."
+}

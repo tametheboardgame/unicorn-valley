@@ -1,0 +1,39 @@
+{
+  "titleId": "puss-in-boots",
+  "cover": "pyle-ogre-lion",
+  "source": "Mother’s Nursery Tales, E. P. Dutton & Company, New York, 1918",
+  "assets": [
+    {
+      "id": "pyle-ogre-lion",
+      "path": "illustrations/historic/pyle-ogre-lion.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_363.jpg",
+      "sourceSha256": "db7dfd35d1bce913c098d75d5d909cc7c7c5eb9943cf15fb906cb3adc20d31d7",
+      "outputSha256": "36521050d72dc2c9c31660f523c35876c0979073a4abf2e0e1a44080f4b45d9f",
+      "sourceDimensions": [
+        469,
+        600
+      ],
+      "dimensions": [
+        469,
+        600
+      ],
+      "artist": "Katharine Pyle (1863–1938)",
+      "publicationYear": 1918,
+      "alt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat.",
+      "classic": {
+        "chapterId": "page-05",
+        "blockId": "p045"
+      },
+      "modernChapterId": "the-mighty-ogre",
+      "modernBlockId": "the-lion",
+      "sourcePrintedPage": 363,
+      "sourceScanPhysicalLeaf": 383,
+      "caption": "Illustration by Katharine Pyle, 1918.",
+      "localDraftPath": "historic/pyle-ogre-lion.webp",
+      "review": "pass",
+      "reviewEvidence": "Exact 1918 plate depicts a clothed lion confronting the tiny booted cat, not the earlier ogre or subsequent mouse. Reused as the Classic cover and as page 5 of the explicitly mixed Historic + Modern choice. Actual source JPEG-derived WebP was visually compared alongside exact 1918 physical scan and matched composition/subject; no source-art edits except WebP conversion."
+    }
+  ],
+  "rightsStatus": "UK and US public domain; named author/artist died 1938",
+  "reviewStatus": "Actual original scan and Gutenberg WebP visually compared, exact historical scene anchor verified."
+}

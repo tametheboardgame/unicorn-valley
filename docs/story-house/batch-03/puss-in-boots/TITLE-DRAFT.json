@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready_historic_art_verified_modern_art_pending_quota",
+  "titleId": "puss-in-boots",
+  "title": "Puss in Boots",
+  "author": "Katharine Pyle",
+  "modernByline": "Traditional tale, retold by Quill",
+  "description": "An ingenious little cat and a miller's son set out to find a new home. Puss has a clever plan, but honesty may be the greatest treasure of all.",
+  "catalogueBlurb": "A clever booted cat helps his friend Jack find a new home.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Fantasy"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "magic",
+    "kindness",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "paged-picture-book",
+    "chapters": [
+      {
+        "id": "three-silver-pieces",
+        "title": "Three Silver Pieces",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "the-royal-gift",
+        "title": "A Gift for the King",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-riverside-rescue",
+        "title": "Help at the River",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-ogres-fields",
+        "title": "The Ogre's Fields",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-mighty-ogre",
+        "title": "The Mighty Ogre",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "a-very-small-mouse",
+        "title": "A Very Small Mouse",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "an-honest-beginning",
+        "title": "An Honest Beginning",
+        "path": "chapters/07.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-boots",
+      "chapterId": "three-silver-pieces",
+      "blockId": "new-boots",
+      "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work.",
+      "preferredCover": false,
+      "classicChapterId": "page-01",
+      "classicBlockId": "p006"
+    },
+    {
+      "scene": "02-court",
+      "chapterId": "the-royal-gift",
+      "blockId": "the-bow",
+      "alt": "The little booted cat bows before the King with a canvas bag of fruit.",
+      "preferredCover": true,
+      "classicReuse": "excluded because modern adaptation depicts a different event"
+    },
+    {
+      "scene": "03-river",
+      "chapterId": "the-riverside-rescue",
+      "blockId": "safe-on-the-bank",
+      "alt": "Jack, now dressed in the King's blue coat, thanks the King and Princess beside the royal carriage.",
+      "preferredCover": false,
+      "classicChapterId": "page-04",
+      "classicBlockId": "p023"
+    },
+    {
+      "scene": "04-fields",
+      "chapterId": "the-ogres-fields",
+      "blockId": "the-harvesters",
+      "alt": "Puss speaks to the harvesters on a golden field, with cattle grazing farther away.",
+      "preferredCover": false,
+      "classicChapterId": "page-04",
+      "classicBlockId": "p026"
+    },
+    {
+      "scene": "05-lion",
+      "chapterId": "the-mighty-ogre",
+      "blockId": "the-lion",
+      "alt": "The ogre has become a towering lion in his russet clothes; Puss watches from the low window ledge.",
+      "preferredCover": false,
+      "classicChapterId": "page-05",
+      "classicBlockId": "p046"
+    },
+    {
+      "scene": "06-mouse",
+      "chapterId": "a-very-small-mouse",
+      "blockId": "the-mouse-promise",
+      "alt": "Puss lifts a little wicker basket and lets a tiny brown mouse go free.",
+      "preferredCover": false,
+      "classicReuse": "excluded because modern adaptation depicts a different event"
+    },
+    {
+      "scene": "07-hearth",
+      "chapterId": "an-honest-beginning",
+      "blockId": "the-warm-cushion",
+      "alt": "Puss curls on a soft cushion by a glowing hearth while Jack and the Princess talk together nearby.",
+      "preferredCover": false,
+      "classicChapterId": "page-08",
+      "classicBlockId": "p073"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready_historic_art_verified_modern_art_pending_quota",
+  "titleId": "the-sleeping-beauty",
+  "title": "The Sleeping Beauty",
+  "author": "Katharine Pyle",
+  "modernByline": "Traditional tale, retold by Quill",
+  "description": "An enchanted forest keeps a princess and her castle asleep for a hundred years, until a kind visitor arrives on the morning the spell ends.",
+  "catalogueBlurb": "A kind visitor finds a princess in a castle asleep for a hundred years.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Fantasy"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "magic",
+    "kindness",
+    "illustrated"
+  ],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "paged-picture-book",
+    "chapters": [
+      {
+        "id": "the-fairy-feast",
+        "title": "The Fairy Feast",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "the-forgotten-fairy",
+        "title": "The Forgotten Fairy",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-tower-door",
+        "title": "The Tower Door",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "a-hundred-years",
+        "title": "A Hundred Years",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-blossoming-path",
+        "title": "The Blossoming Path",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "the-gentle-awakening",
+        "title": "A Gentle Awakening",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "a-new-morning",
+        "title": "A New Morning",
+        "path": "chapters/07.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-fairies",
+      "chapterId": "the-fairy-feast",
+      "blockId": "six-goblets",
+      "alt": "The King and Queen welcome six fairy godmothers and their baby princess at the palace feast.",
+      "preferredCover": false,
+      "classicChapterId": "page-01",
+      "classicBlockId": "p003"
+    },
+    {
+      "scene": "02-curse",
+      "chapterId": "the-forgotten-fairy",
+      "blockId": "the-sixth-fairy",
+      "alt": "The silver-teal fairy reassures the worried royal parents while the forgotten fairy stands apart with her dark staff.",
+      "preferredCover": false,
+      "classicChapterId": "page-03",
+      "classicBlockId": "p015"
+    },
+    {
+      "scene": "03-spindle",
+      "chapterId": "the-tower-door",
+      "blockId": "the-spinning-wheel",
+      "alt": "The seventeen-year-old princess in a pale blue dress discovers a spinning wheel in the tower room.",
+      "preferredCover": false,
+      "classicChapterId": "page-04",
+      "classicBlockId": "p023"
+    },
+    {
+      "scene": "04-forest",
+      "chapterId": "a-hundred-years",
+      "blockId": "the-enchanted-forest",
+      "alt": "A dark magical forest grows up around the quiet castle as the years pass.",
+      "preferredCover": false,
+      "classicChapterId": "page-05",
+      "classicBlockId": "p030"
+    },
+    {
+      "scene": "05-roses",
+      "chapterId": "the-blossoming-path",
+      "blockId": "the-rose-path",
+      "alt": "The young prince on his dapple-grey mare follows a newly opened path through pink flowering branches.",
+      "preferredCover": false,
+      "classicChapterId": "page-07",
+      "classicBlockId": "p038"
+    },
+    {
+      "scene": "06-waking",
+      "chapterId": "the-gentle-awakening",
+      "blockId": "the-princess-wakes",
+      "alt": "The newly awakened princess sits up on the green couch while the prince offers a friendly greeting from beside it.",
+      "preferredCover": true,
+      "classicChapterId": "page-08",
+      "classicBlockId": "p041"
+    },
+    {
+      "scene": "07-garden",
+      "chapterId": "a-new-morning",
+      "blockId": "the-garden-friends",
+      "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle.",
+      "preferredCover": false,
+      "classicReuse": "excluded because modern adaptation depicts a different event"
+    }
+  ]
+}
