@@ -1,5 +1,5 @@
 {
-  "status": "local_only_no_publish",
+  "status": "hidden_candidate_exact_text_and_art_verified_pending_batch_reader_release",
   "title": "The Tailor of Gloucester",
   "modernChapters": [
     {
@@ -139,7 +139,16 @@
       "sourceTextPage": 9
     },
     "prompt": "The old tailor cutting cherry-red silk and cream satin in snowy Westgate Street, spectacles, threadbare clothes, few tiny scraps; no finished coat yet.",
-    "status": "planned_only_no_generation"
+    "status": "exact_generated_WIF_verified",
+    "plannedAlt": "The elderly tailor cuts cherry-red silk beside the snowy shop window, with cream satin and yellow lining fabric nearby.",
+    "sourceReceipt": "GENERATED-ART-01-SOURCE-RECEIPT.json",
+    "revision": 1,
+    "driveId": "1senlfccPhiSEvzrJJaIDeJD9cGCBszdg",
+    "sourceSha256": "a70f858b8a71a08c1efc7a8b15c59a617f280fb9956a3307b385fa1752fc8cb6",
+    "webpSha256": "1cd28eede21d42c5ba718ffca38ef22176375b301abefb09b755fd8c95d2116f",
+    "actualGitBlobSha": "1cdcd92474c515e87910c327913cea186d3111d7",
+    "width": 1536,
+    "height": 1024
   },
   "sourceAttribution": "Frederick Warne & Co., New York, 36 East 22d Street, 1903, LoC copyright-deposit copy A (received Oct 20 1903)"
 }

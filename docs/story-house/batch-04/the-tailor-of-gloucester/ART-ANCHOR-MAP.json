@@ -13,7 +13,7 @@
     "bytes": 61490,
     "webpSha256": "0d059f2990a89815b647c91e6679dbc791c82b642e6ea8cd70bd95986875253e",
     "gitBlobSha": "f3eb099c4b36abaadcb2b7f92cc18a8baaa5fe36",
-    "review": "candidate: PG art matches the corresponding original physical LoC print plate order, exact reader placement and alt pending production",
+    "review": "Original frontispiece visually matched to exact named LoC physical print; historical Git blob and byte count verified; distinct selectable Classic cover.",
     "alt": "An elaborately dressed lady and gentleman greet each other, in the original frontispiece."
   },
   "historicalStoryPlates": [
@@ -708,8 +708,16 @@
         "sourceTextPage": 9
       },
       "prompt": "The old tailor cutting cherry-red silk and cream satin in snowy Westgate Street, spectacles, threadbare clothes, few tiny scraps; no finished coat yet.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "The elderly tailor sits cross-legged in his shop window, sewing beautiful silk while tiny mice peek from the wall."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "The elderly tailor cuts cherry-red silk beside the snowy shop window, with cream satin and yellow lining fabric nearby.",
+      "sourceReceipt": "GENERATED-ART-01-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1senlfccPhiSEvzrJJaIDeJD9cGCBszdg",
+      "sourceSha256": "a70f858b8a71a08c1efc7a8b15c59a617f280fb9956a3307b385fa1752fc8cb6",
+      "webpSha256": "1cd28eede21d42c5ba718ffca38ef22176375b301abefb09b755fd8c95d2116f",
+      "actualGitBlobSha": "1cdcd92474c515e87910c327913cea186d3111d7",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "generated-02-cut-pattern",
@@ -724,8 +732,16 @@
         "sourceTextPage": 16
       },
       "prompt": "Close view of carefully labelled silk pieces, yellow taffeta and tailor searching for missing cherry-coloured twisted silk. No text required.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "The tailor carefully cuts pieces of cherry-red silk and floral cream satin, searching for the missing thread."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "The tailor searches his sewing basket beside separate pieces of red silk, cream satin and yellow taffeta.",
+      "sourceReceipt": "GENERATED-ART-02-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1jImP9pz-s4l02BI9cxkxayvtT9EmQEvx",
+      "sourceSha256": "7a3c944c0a1e38ba1be6477b7fabe8b7c984148857a31271cb736bee6553154a",
+      "webpSha256": "8bb9fd656778f8f240f93f90dbeaa942babeec7553f7b47ee44175ce385627d0",
+      "actualGitBlobSha": "4ed10d6f4fe3006e7bf57b369a4545c727f69817",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "generated-03-last-fourpence",
@@ -740,8 +756,16 @@
         "sourceTextPage": 22
       },
       "prompt": "At home elderly tailor gives brown tabby Simpkin one fourpenny coin, small china milk jug. Mice still hidden beneath cups; dusk and snow outside.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "The tailor hands Simpkin his last fourpenny coin and the china milk jug."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "The tailor offers Simpkin his last fourpenny coin and the little china milk jug.",
+      "sourceReceipt": "GENERATED-ART-03-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "18LsmAUBXHxxcTnx6NQC9xClBCfAzKRtK",
+      "sourceSha256": "a92ccc3d4f118c5c2de27fe9e2e64d8327214b55d3b7e4f1083b72c8035cbba8",
+      "webpSha256": "44f4bed07ee42d5b0a3d74801eb9b5f9afc3501b36df903f19c93c14130b9699",
+      "actualGitBlobSha": "3bacae90c48d684bcc7ca3e8f4a65916d9bed311",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "generated-04-free-mice",
@@ -756,8 +780,16 @@
         "sourceTextPage": 28
       },
       "prompt": "Old tailor lifts up one china teacup, tiny mouse wearing homemade dressing-gown/waistcoat steps free, other cups on dresser; gentle joy.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "A tiny lady mouse steps out from under the tea-cup lifted by the kindly tailor."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "A little mouse in a grey-blue dressing gown emerges from the floral teacup lifted by the kindly tailor.",
+      "sourceReceipt": "GENERATED-ART-04-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1Ap6xUanTJQ0xT3RZ7iE6NDKAqFAM5oA7",
+      "sourceSha256": "077ab86b12c43f1d863706dbb75361721df8cb3a6f275051b563dc0b1962491e",
+      "webpSha256": "ca3622b5c64ffc5cdd7be780ae53fbc0b78b5b5cf6fe7a1ab0dcafde008aa250",
+      "actualGitBlobSha": "654bd7c6d2b59f6f0958da81ae9d1b51d44a70f8",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "generated-05-hidden-twist",
@@ -772,8 +804,16 @@
         "sourceTextPage": 45
       },
       "prompt": "Simpkin returns with provisions, then hides one small cherry-coloured silk parcel inside teapot, angry but no harm to mice; tailor sad.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "Simpkin secretly hides the red silk twist inside the kitchen teapot."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Simpkin hides the small red-tied silk parcel in the teapot while the tailor sits nearby.",
+      "sourceReceipt": "GENERATED-ART-05-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1zY5OEVKnjKR2b71osj3-HIa0DMExuUa3",
+      "sourceSha256": "9fd8dc46edacb5aa8c29f42d49e28c11f762380461a96c857246ccb739471a7b",
+      "webpSha256": "ff1107502ab5d39178ef054827cc7c7f66cac24c7c3897e36acfd3e35423c26e",
+      "actualGitBlobSha": "e5d6c249bd54ad327355bcf78ad6002f47ca96e0",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "generated-06-sick-tailor",
@@ -788,8 +828,16 @@
         "sourceTextPage": 46
       },
       "prompt": "Old tailor sick under patched quilt, warm bedroom, Simpkin nearby. Dark snow and Christmas lights outside.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "The tailor sleeps feverishly under his patchwork quilt as snow falls outside."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Simpkin watches over the old tailor asleep under a patchwork quilt as snow falls outside.",
+      "sourceReceipt": "GENERATED-ART-06-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1Ebyb2B_pQG0V1cY_UG6i_FBhrV6xICAn",
+      "sourceSha256": "a62cff21d45841dcf9d5bc1ad85e02834c30ec15c5bba7036090bbeb76c6d211",
+      "webpSha256": "7069df3f78b9f6de3f665cc2f7f6c1a8c8c9004bbf6986c0de7423ae1d730558",
+      "actualGitBlobSha": "d0c841424a8809bf427a932a69517bc30d3f56fe",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "generated-07-singers-in-snow",
@@ -804,8 +852,16 @@
         "sourceTextPage": 52
       },
       "prompt": "One striped cat Simpkin pads down moonlit snowy Gloucester cobblestone streets, cat dancers silhouetted in a garret window and birds on roof; all animals small and coherent. He sees the warm glow from the locked shop ahead. One cat Simpkin, not a collage or multiple positions.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "Simpkin walks through the moonlit snowy streets towards the glowing shop."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Simpkin pads through snowy Gloucester towards the locked illuminated shop, with birds and distant dancing cats above.",
+      "sourceReceipt": "GENERATED-ART-07-SOURCE-RECEIPT.json",
+      "revision": 2,
+      "driveId": "1rQ2kBJ69ZOqVez6KYMZnxoB0Burcr0Dq",
+      "sourceSha256": "79c660ee22688f3820bccd737d4d6cfab99de86b88ae0ec86982fe3893a07fe7",
+      "webpSha256": "6a00397494f00ac048f3d160e0a4ddeed4dc7dafdeaaa68bc5127ee5e61a580d",
+      "actualGitBlobSha": "1a2f16c56985dad917bbeb0735906ceb2b72f570",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "generated-08-sewing-mice",
@@ -820,8 +876,16 @@
         "sourceTextPage": 63
       },
       "prompt": "Tiny brown mice seated in workshop under candlelight sewing rich red cherry silk coat with roses/pansies and cream embroidered satin waistcoat, visible size-correct thimbles; Simpkin only outside.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "Little mice sew the richly embroidered coat and waistcoat by candlelight."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Six little mice work on the red embroidered coat and cream satin waistcoat by candlelight, with barely any red thread left.",
+      "sourceReceipt": "GENERATED-ART-08-SOURCE-RECEIPT.json",
+      "revision": 2,
+      "driveId": "16DbuPtSe8WUVOukAWed2zvlOUn16sBps",
+      "sourceSha256": "e710908d03e0be37dc52e91932eacda6bdfd583c4f661625573ad4afe4d82ba9",
+      "webpSha256": "becd93e8fdf88f67037c3feeda020fd9e78c7e20134949a3fcf79576da74876e",
+      "actualGitBlobSha": "369602556571be368cafe59237c2e43bc4c7960a",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "generated-09-repentant-simpkin",
@@ -836,8 +900,16 @@
         "sourceTextPage": 70
       },
       "prompt": "At dawn Simpkin gently presents red silk twist skein on patchwork bed, tailor recovered, grateful.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "A sorry Simpkin returns the cherry-red silk twist to the recovering tailor."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Simpkin returns the cherry-red silk twist to the recovering tailor in his snowy cottage at dawn.",
+      "sourceReceipt": "GENERATED-ART-09-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "19XsKXKlZmcKUi5wO6R_3KuHyUmjXACR9",
+      "sourceSha256": "252c7fe6dc421f0f73a4d96c431bb587cc7e7ffe1c68ebf5e6bbddc7f2a22989",
+      "webpSha256": "1a369c57a41d873a7854ca83f8be0407f22734974575548e17e982034ef91853",
+      "actualGitBlobSha": "939fb7b7debc4eba112d6d1d600a03a6f5fa246d",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "generated-10-finished-coat",
@@ -852,8 +924,16 @@
         "sourceTextPage": 76
       },
       "prompt": "Clean workshop, elderly tailor in threadbare frock coat and striped Simpkin see one finished cherry-red corded silk coat with embroidered pansies and roses and fine yellow taffeta lining, plus cream satin waistcoat with poppies and blue cornflowers, cherry-red buttonholes and only one unfinished. Tiny unreadable note beside missing buttonhole. No mice remain, no second coat. V&A factual reference waistcoat 652A-1898, Potter added cherry-coloured buttonholes, no museum photograph.",
-      "status": "planned_only_no_generation",
-      "plannedAlt": "The delighted tailor finds the completed embroidered coat and waistcoat with one buttonhole remaining."
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "The delighted tailor sees the matching embroidered coat and waistcoat with one unstitched pale buttonhole, holding the returned twist.",
+      "sourceReceipt": "GENERATED-ART-10-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1_db5ELOeD-2OSfn2mD1_d6lt7UD01-R2",
+      "sourceSha256": "8674845e508ea63ebf6bb4fa63234546512707eb22bb1d7b687f35dfc266f867",
+      "webpSha256": "b28c459ddf0a065f9bd23338d50d2aff419a4d8c8bbc66f7631ff53f914bd212",
+      "actualGitBlobSha": "e7b6d3147dfa7b48f013fc807396d4dba844ebb2",
+      "width": 1536,
+      "height": 1024
     }
   ],
   "referenceNote": "Tailor cream satin floral waistcoat (V&A factual reference 652A-1898; https://www.vam.ac.uk/articles/beatrix-potters-inspirations); Potter added cherry-coloured buttonholes. No museum photo used."

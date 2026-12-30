@@ -63,7 +63,7 @@
   "narrativeNormalizedTokensExcludingClosing": 2799,
   "classicReaderPages": 10,
   "modernChapters": 5,
-  "modernWords": 827,
+  "modernWords": 831,
   "historicalStoryPlates": 26,
   "historicCover": 1,
   "plannedGeneratedScenes": 10,
@@ -717,8 +717,9 @@
       }
     ]
   },
-  "method": "All 26 original LoC narrative leaves read line-by-line visually at enlarged scan size and manually transcribed, compared to original OCR and independent later PG/validated WS, then blocked by original anchor. Reflow line wrapping and dropcap typography only; printed variants retained. Exact reader body token order audited. Dedication scanned and separately transcribed, title-page epigraph preserved for Tailor. No final reader verification or publication claimed.",
+  "method": "All 26 original LoC narrative leaves read line-by-line visually at enlarged scan size and manually transcribed, compared to original OCR and independent later PG/validated WS, then blocked by original anchor. Reflow line wrapping and dropcap typography only; printed variants retained. Exact reader body token order audited. Dedication scanned and separately transcribed, title-page epigraph preserved for Tailor. All title-local narrative anchors validated; hidden runtime book assembled with exact artwork. Host/browser qualification and publication remain separately gated.",
   "sourceEditorialNotes": [
     "Original first deposit printed variants preserved: snippetted, curtesy, mixed cherry-colored/cherry-coloured, suddenly, printed typo thsoe at p85 (original, not OCR). Source small caps represented as capitals, spacing around punctuation normalized."
-  ]
+  ],
+  "confirmedGeneratedScenes": 10
 }

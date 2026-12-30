@@ -1,0 +1,1109 @@
+{
+  "schemaVersion": 2,
+  "id": "the-tailor-of-gloucester",
+  "title": "The Tailor of Gloucester",
+  "description": "A kind elderly tailor frees a family of mice, then discovers a Christmas miracle of tiny stitches, richly embroidered silk and a repentant cat.",
+  "catalogueBlurb": "A poor tailor, a mischievous cat and little mice sewing a very special Christmas coat.",
+  "cover": {
+    "path": "illustrations/generated/the-tailor-of-gloucester-01-cover-tailor.webp",
+    "alt": "The elderly tailor cuts cherry-red silk beside the snowy shop window, with cream satin and yellow lining fabric nearby."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/full-classic/potter-frontispiece.webp",
+        "alt": "An elaborately dressed lady and gentleman greet each other, in the original frontispiece."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Original 1903 illustrations by Beatrix Potter in The Tailor of Gloucester",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/14868",
+        "notes": "The mechanically reproduced original paintings were visually matched plate-by-plate to the named LoC 1903 copyright-deposit copy A (https://www.loc.gov/item/03026374/). 26 original story plates plus original frontispiece, no later publisher cover, design, or typesetting. Potter died 1943; original paintings public domain UK/US."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-tailor-of-gloucester-01-cover-tailor.webp",
+        "alt": "The elderly tailor cuts cherry-red silk beside the snowy shop window, with cream satin and yellow lining fabric nearby."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Ten original scene-specific illustrations; exact selected Drive PNG and independently materialised WebP verified. Corrections to scene 07 and 08 preserve garment/thread narrative continuity. Candidate QA separate from batch release."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "Christmas",
+    "mice",
+    "kindness",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Classics",
+      "Adventure"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "hidden"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "readingMode": "flowing",
+      "chapters": [
+        {
+          "id": "a-coat-for-christmas",
+          "title": "A Coat for Christmas",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "mice-under-the-cups",
+          "title": "The Mice Under the Cups",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "christmas-eve",
+          "title": "Christmas Eve",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "secret-sewing-party",
+          "title": "The Secret Sewing Party",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "a-christmas-surprise",
+          "title": "A Christmas Surprise",
+          "path": "chapters/05.md"
+        }
+      ],
+      "author": "Beatrix Potter, retold by Quill",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Independent child-friendly Everhorn retelling of Potter’s 1903 public-domain work",
+          "sourceUrl": "https://www.loc.gov/item/03026374/",
+          "notes": "New age-seven-friendly UK English wording and gentle retelling; complete named historic text is separately available."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Ten original scene-specific illustrations; exact selected Drive PNG and independently materialised WebP verified. Corrections to scene 07 and 08 preserve garment/thread narrative continuity. Candidate QA separate from batch release."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1903,
+        "curatorNotes": "Independent child-friendly modern retelling with separately selectable original historical and modern illustrations."
+      },
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Ten original scene-specific illustrations; exact selected Drive PNG and independently materialised WebP verified. Corrections to scene 07 and 08 preserve garment/thread narrative continuity. Candidate QA separate from batch release."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-coat-for-christmas",
+              "illustrations": [
+                {
+                  "id": "generated-01-cover-tailor",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-01-cover-tailor.webp",
+                  "alt": "The elderly tailor cuts cherry-red silk beside the snowy shop window, with cream satin and yellow lining fabric nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "cover-tailor"
+                },
+                {
+                  "id": "generated-02-cut-pattern",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-02-cut-pattern.webp",
+                  "alt": "The tailor searches his sewing basket beside separate pieces of red silk, cream satin and yellow taffeta.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "cut-pattern"
+                }
+              ]
+            },
+            {
+              "chapterId": "mice-under-the-cups",
+              "illustrations": [
+                {
+                  "id": "generated-03-last-fourpence",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-03-last-fourpence.webp",
+                  "alt": "The tailor offers Simpkin his last fourpenny coin and the little china milk jug.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "last-fourpence"
+                },
+                {
+                  "id": "generated-04-free-mice",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-04-free-mice.webp",
+                  "alt": "A little mouse in a grey-blue dressing gown emerges from the floral teacup lifted by the kindly tailor.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "free-mice"
+                }
+              ]
+            },
+            {
+              "chapterId": "christmas-eve",
+              "illustrations": [
+                {
+                  "id": "generated-05-hidden-twist",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-05-hidden-twist.webp",
+                  "alt": "Simpkin hides the small red-tied silk parcel in the teapot while the tailor sits nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "hidden-twist"
+                },
+                {
+                  "id": "generated-06-sick-tailor",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-06-sick-tailor.webp",
+                  "alt": "Simpkin watches over the old tailor asleep under a patchwork quilt as snow falls outside.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "sick-tailor"
+                }
+              ]
+            },
+            {
+              "chapterId": "secret-sewing-party",
+              "illustrations": [
+                {
+                  "id": "generated-07-singers-in-snow",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-07-singers-in-snow.webp",
+                  "alt": "Simpkin pads through snowy Gloucester towards the locked illuminated shop, with birds and distant dancing cats above.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "singers-in-snow"
+                },
+                {
+                  "id": "generated-08-sewing-mice",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-08-sewing-mice.webp",
+                  "alt": "Six little mice work on the red embroidered coat and cream satin waistcoat by candlelight, with barely any red thread left.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "sewing-mice"
+                }
+              ]
+            },
+            {
+              "chapterId": "a-christmas-surprise",
+              "illustrations": [
+                {
+                  "id": "generated-09-repentant-simpkin",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-09-repentant-simpkin.webp",
+                  "alt": "Simpkin returns the cherry-red silk twist to the recovering tailor in his snowy cottage at dawn.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "repentant-simpkin"
+                },
+                {
+                  "id": "generated-10-finished-coat",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-10-finished-coat.webp",
+                  "alt": "The delighted tailor sees the matching embroidered coat and waistcoat with one unstitched pale buttonhole, holding the returned twist.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "finished-coat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1903 illustrations by Beatrix Potter in The Tailor of Gloucester",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/14868",
+            "notes": "The mechanically reproduced original paintings were visually matched plate-by-plate to the named LoC 1903 copyright-deposit copy A (https://www.loc.gov/item/03026374/). 26 original story plates plus original frontispiece, no later publisher cover, design, or typesetting. Potter died 1943; original paintings public domain UK/US."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-coat-for-christmas",
+              "illustrations": [
+                {
+                  "id": "potter-original-08",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "The old tailor sits cross-legged beside his shop window, sewing fine silk.",
+                  "width": 815,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "cover-tailor"
+                },
+                {
+                  "id": "potter-original-11",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Little mice measure and fit pieces of coloured cloth for their own clothes.",
+                  "width": 975,
+                  "height": 825,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "cover-tailor"
+                },
+                {
+                  "id": "potter-original-14",
+                  "path": "illustrations/full-classic/potter-14.webp",
+                  "alt": "A tiny lady mouse dressed in a bonnet and patterned gown sits among the rich cloth.",
+                  "width": 800,
+                  "height": 960,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "cut-pattern"
+                },
+                {
+                  "id": "potter-original-17",
+                  "path": "illustrations/full-classic/potter-17.webp",
+                  "alt": "The tailor leaves his workshop and its neatly arranged silk pieces.",
+                  "width": 800,
+                  "height": 980,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "cut-pattern"
+                },
+                {
+                  "id": "potter-original-20",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "The tailor shuffles through the snow-covered streets of Gloucester.",
+                  "width": 950,
+                  "height": 990,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "cut-pattern"
+                }
+              ]
+            },
+            {
+              "chapterId": "mice-under-the-cups",
+              "illustrations": [
+                {
+                  "id": "potter-original-23",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Simpkin, a striped cat, sits beside the dresser and its collection of crockery.",
+                  "width": 825,
+                  "height": 990,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "last-fourpence"
+                },
+                {
+                  "id": "potter-original-26",
+                  "path": "illustrations/full-classic/potter-26.webp",
+                  "alt": "The tired tailor sits beside the hearth after sending Simpkin to the shops.",
+                  "width": 825,
+                  "height": 990,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "last-fourpence"
+                },
+                {
+                  "id": "potter-original-29",
+                  "path": "illustrations/full-classic/potter-29.webp",
+                  "alt": "The tailor bends towards the dresser to investigate the little tapping noises.",
+                  "width": 825,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "free-mice"
+                },
+                {
+                  "id": "potter-original-32",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "A tiny lady mouse steps out from underneath an upturned tea-cup.",
+                  "width": 800,
+                  "height": 950,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "free-mice"
+                },
+                {
+                  "id": "potter-original-35",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "A gentleman mouse in a small waistcoat bows beside a tea-cup.",
+                  "width": 810,
+                  "height": 960,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "free-mice"
+                },
+                {
+                  "id": "potter-original-38",
+                  "path": "illustrations/full-classic/potter-38.webp",
+                  "alt": "Other little mice gather amongst the bowls and cups, listening to the tailor.",
+                  "width": 815,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "free-mice"
+                }
+              ]
+            },
+            {
+              "chapterId": "christmas-eve",
+              "illustrations": [
+                {
+                  "id": "potter-original-41",
+                  "path": "illustrations/full-classic/potter-41.webp",
+                  "alt": "Simpkin arrives at the kitchen door carrying the bread, sausages and little milk jug.",
+                  "width": 806,
+                  "height": 952,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "hidden-twist"
+                },
+                {
+                  "id": "potter-original-44",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "Simpkin hides the silk twist in the teapot on the dresser.",
+                  "width": 800,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "hidden-twist"
+                },
+                {
+                  "id": "potter-original-47",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Little mice gather around the cherry-red silk and the sewing materials.",
+                  "width": 815,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "sick-tailor"
+                },
+                {
+                  "id": "potter-original-50",
+                  "path": "illustrations/full-classic/potter-50.webp",
+                  "alt": "The unwell tailor lies under his bedcovers in the four-post bed.",
+                  "width": 825,
+                  "height": 950,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "sick-tailor"
+                }
+              ]
+            },
+            {
+              "chapterId": "secret-sewing-party",
+              "illustrations": [
+                {
+                  "id": "potter-original-53",
+                  "path": "illustrations/full-classic/potter-53.webp",
+                  "alt": "Simpkin creeps through the doorway into the snow on Christmas Eve.",
+                  "width": 800,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "singers-in-snow"
+                },
+                {
+                  "id": "potter-original-56",
+                  "path": "illustrations/full-classic/potter-56.webp",
+                  "alt": "A quiet snowy Gloucester street beneath the old timber-framed houses.",
+                  "width": 815,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "singers-in-snow"
+                },
+                {
+                  "id": "potter-original-59",
+                  "path": "illustrations/full-classic/potter-59.webp",
+                  "alt": "The snowy houses of Gloucester under the Christmas Eve moon.",
+                  "width": 825,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "singers-in-snow"
+                },
+                {
+                  "id": "potter-original-62",
+                  "path": "illustrations/full-classic/potter-62.webp",
+                  "alt": "Mice sew and sing amid candles, embroidery and a bright piece of silk.",
+                  "width": 975,
+                  "height": 825,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "sewing-mice"
+                },
+                {
+                  "id": "potter-original-65",
+                  "path": "illustrations/full-classic/potter-65.webp",
+                  "alt": "Simpkin watches from outside while mice make music and stitch inside the shop.",
+                  "width": 975,
+                  "height": 825,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "sewing-mice"
+                },
+                {
+                  "id": "potter-original-68",
+                  "path": "illustrations/full-classic/potter-68.webp",
+                  "alt": "The little mice lift their thimbles and call out at Simpkin.",
+                  "width": 975,
+                  "height": 825,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "sewing-mice"
+                }
+              ]
+            },
+            {
+              "chapterId": "a-christmas-surprise",
+              "illustrations": [
+                {
+                  "id": "potter-original-71",
+                  "path": "illustrations/full-classic/potter-71.webp",
+                  "alt": "Simpkin sits beside the tailor's bed as he returns the missing twist.",
+                  "width": 815,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "repentant-simpkin"
+                },
+                {
+                  "id": "potter-original-74",
+                  "path": "illustrations/full-classic/potter-74.webp",
+                  "alt": "The snow-covered city of Gloucester gleams in the Christmas morning light.",
+                  "width": 791,
+                  "height": 976,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "repentant-simpkin"
+                },
+                {
+                  "id": "potter-original-77",
+                  "path": "illustrations/full-classic/potter-77.webp",
+                  "alt": "The tailor and Simpkin discover the splendid cherry-coloured coat and waistcoat on the shop table.",
+                  "width": 825,
+                  "height": 980,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "finished-coat"
+                },
+                {
+                  "id": "potter-original-81",
+                  "path": "illustrations/full-classic/potter-81.webp",
+                  "alt": "The elaborate floral embroidery and the tiny note 'No more twist' at the unfinished buttonhole.",
+                  "width": 800,
+                  "height": 962,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "finished-coat"
+                },
+                {
+                  "id": "potter-original-84",
+                  "path": "illustrations/full-classic/potter-84.webp",
+                  "alt": "Little mice among the fine embroidered silk and lace of the tailor's beautiful work.",
+                  "width": 788,
+                  "height": 952,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "finished-coat"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "readingMode": "paged-prose",
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Tailor of Gloucester",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Tailor of Gloucester (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Tailor of Gloucester (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Tailor of Gloucester (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Tailor of Gloucester (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Tailor of Gloucester (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Tailor of Gloucester (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Tailor of Gloucester (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "The Tailor of Gloucester (continued)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "The Tailor of Gloucester (continued)",
+          "path": "editions/full-classic/pages/page-10.md"
+        }
+      ],
+      "author": "Beatrix Potter",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Complete 1903 Frederick Warne & Co., New York copyright-deposit edition, LoC copy A, received October 20, 1903",
+          "sourceUrl": "https://www.loc.gov/item/03026374/",
+          "notes": "All 26 original narrative leaves and original dedication and epigraph transcribed and visually collated. Exact 1903 variants preserved; later PG/WS printings used solely as comparison. Original text public domain UK/US (Potter died 1943)."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Original 1903 illustrations by Beatrix Potter in The Tailor of Gloucester",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/14868",
+          "notes": "The mechanically reproduced original paintings were visually matched plate-by-plate to the named LoC 1903 copyright-deposit copy A (https://www.loc.gov/item/03026374/). 26 original story plates plus original frontispiece, no later publisher cover, design, or typesetting. Potter died 1943; original paintings public domain UK/US."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete-text arrangement of named 1903 scan"
+        },
+        "originalPublicationYear": 1903,
+        "curatorNotes": "Complete 26 original narrative leaves, dedication and title epigraph, 10 reader pages; all 26 story plates, original frontispiece separately selectable."
+      },
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1903 illustrations by Beatrix Potter in The Tailor of Gloucester",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/14868",
+            "notes": "The mechanically reproduced original paintings were visually matched plate-by-plate to the named LoC 1903 copyright-deposit copy A (https://www.loc.gov/item/03026374/). 26 original story plates plus original frontispiece, no later publisher cover, design, or typesetting. Potter died 1943; original paintings public domain UK/US."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "potter-original-08",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "The old tailor sits cross-legged beside his shop window, sewing fine silk.",
+                  "width": 815,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p09-b02"
+                },
+                {
+                  "id": "potter-original-11",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Little mice measure and fit pieces of coloured cloth for their own clothes.",
+                  "width": 975,
+                  "height": 825,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p10-b02"
+                },
+                {
+                  "id": "potter-original-14",
+                  "path": "illustrations/full-classic/potter-14.webp",
+                  "alt": "A tiny lady mouse dressed in a bonnet and patterned gown sits among the rich cloth.",
+                  "width": 800,
+                  "height": 960,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p15-b03"
+                },
+                {
+                  "id": "potter-original-17",
+                  "path": "illustrations/full-classic/potter-17.webp",
+                  "alt": "The tailor leaves his workshop and its neatly arranged silk pieces.",
+                  "width": 800,
+                  "height": 980,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p16-b02"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "potter-original-20",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "The tailor shuffles through the snow-covered streets of Gloucester.",
+                  "width": 950,
+                  "height": 990,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p21-b02"
+                },
+                {
+                  "id": "potter-original-23",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Simpkin, a striped cat, sits beside the dresser and its collection of crockery.",
+                  "width": 825,
+                  "height": 990,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p22-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "potter-original-26",
+                  "path": "illustrations/full-classic/potter-26.webp",
+                  "alt": "The tired tailor sits beside the hearth after sending Simpkin to the shops.",
+                  "width": 825,
+                  "height": 990,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p27-b02"
+                },
+                {
+                  "id": "potter-original-29",
+                  "path": "illustrations/full-classic/potter-29.webp",
+                  "alt": "The tailor bends towards the dresser to investigate the little tapping noises.",
+                  "width": 825,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p28-b04"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "potter-original-32",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "A tiny lady mouse steps out from underneath an upturned tea-cup.",
+                  "width": 800,
+                  "height": 950,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p33-b01"
+                },
+                {
+                  "id": "potter-original-35",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "A gentleman mouse in a small waistcoat bows beside a tea-cup.",
+                  "width": 810,
+                  "height": 960,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p34-b02"
+                },
+                {
+                  "id": "potter-original-38",
+                  "path": "illustrations/full-classic/potter-38.webp",
+                  "alt": "Other little mice gather amongst the bowls and cups, listening to the tailor.",
+                  "width": 815,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p39-b02"
+                },
+                {
+                  "id": "potter-original-41",
+                  "path": "illustrations/full-classic/potter-41.webp",
+                  "alt": "Simpkin arrives at the kitchen door carrying the bread, sausages and little milk jug.",
+                  "width": 806,
+                  "height": 952,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p40-b02"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "potter-original-44",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "Simpkin hides the silk twist in the teapot on the dresser.",
+                  "width": 800,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p45-b01"
+                },
+                {
+                  "id": "potter-original-47",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Little mice gather around the cherry-red silk and the sewing materials.",
+                  "width": 815,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p46-b03"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "potter-original-50",
+                  "path": "illustrations/full-classic/potter-50.webp",
+                  "alt": "The unwell tailor lies under his bedcovers in the four-post bed.",
+                  "width": 825,
+                  "height": 950,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p51-b02"
+                },
+                {
+                  "id": "potter-original-53",
+                  "path": "illustrations/full-classic/potter-53.webp",
+                  "alt": "Simpkin creeps through the doorway into the snow on Christmas Eve.",
+                  "width": 800,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p52-b02"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "potter-original-56",
+                  "path": "illustrations/full-classic/potter-56.webp",
+                  "alt": "A quiet snowy Gloucester street beneath the old timber-framed houses.",
+                  "width": 815,
+                  "height": 975,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p57-b03"
+                },
+                {
+                  "id": "potter-original-59",
+                  "path": "illustrations/full-classic/potter-59.webp",
+                  "alt": "The snowy houses of Gloucester under the Christmas Eve moon.",
+                  "width": 825,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p58-b06"
+                },
+                {
+                  "id": "potter-original-62",
+                  "path": "illustrations/full-classic/potter-62.webp",
+                  "alt": "Mice sew and sing amid candles, embroidery and a bright piece of silk.",
+                  "width": 975,
+                  "height": 825,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p63-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "potter-original-65",
+                  "path": "illustrations/full-classic/potter-65.webp",
+                  "alt": "Simpkin watches from outside while mice make music and stitch inside the shop.",
+                  "width": 975,
+                  "height": 825,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p64-b03"
+                },
+                {
+                  "id": "potter-original-68",
+                  "path": "illustrations/full-classic/potter-68.webp",
+                  "alt": "The little mice lift their thimbles and call out at Simpkin.",
+                  "width": 975,
+                  "height": 825,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p69-b04"
+                },
+                {
+                  "id": "potter-original-71",
+                  "path": "illustrations/full-classic/potter-71.webp",
+                  "alt": "Simpkin sits beside the tailor's bed as he returns the missing twist.",
+                  "width": 815,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p70-b05"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "potter-original-74",
+                  "path": "illustrations/full-classic/potter-74.webp",
+                  "alt": "The snow-covered city of Gloucester gleams in the Christmas morning light.",
+                  "width": 791,
+                  "height": 976,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p75-b02"
+                },
+                {
+                  "id": "potter-original-77",
+                  "path": "illustrations/full-classic/potter-77.webp",
+                  "alt": "The tailor and Simpkin discover the splendid cherry-coloured coat and waistcoat on the shop table.",
+                  "width": 825,
+                  "height": 980,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p76-b05"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "potter-original-81",
+                  "path": "illustrations/full-classic/potter-81.webp",
+                  "alt": "The elaborate floral embroidery and the tiny note 'No more twist' at the unfinished buttonhole.",
+                  "width": 800,
+                  "height": 962,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p80-b03"
+                },
+                {
+                  "id": "potter-original-84",
+                  "path": "illustrations/full-classic/potter-84.webp",
+                  "alt": "Little mice among the fine embroidered silk and lace of the tailor's beautiful work.",
+                  "width": 788,
+                  "height": 952,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1903.",
+                  "blockId": "p85-b03"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Ten original scene-specific illustrations; exact selected Drive PNG and independently materialised WebP verified. Corrections to scene 07 and 08 preserve garment/thread narrative continuity. Candidate QA separate from batch release."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-cover-tailor",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-01-cover-tailor.webp",
+                  "alt": "The elderly tailor cuts cherry-red silk beside the snowy shop window, with cream satin and yellow lining fabric nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p09-b02"
+                },
+                {
+                  "id": "generated-02-cut-pattern",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-02-cut-pattern.webp",
+                  "alt": "The tailor searches his sewing basket beside separate pieces of red silk, cream satin and yellow taffeta.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p16-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-03-last-fourpence",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-03-last-fourpence.webp",
+                  "alt": "The tailor offers Simpkin his last fourpenny coin and the little china milk jug.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p22-b03"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-04-free-mice",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-04-free-mice.webp",
+                  "alt": "A little mouse in a grey-blue dressing gown emerges from the floral teacup lifted by the kindly tailor.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p28-b06"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-05-hidden-twist",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-05-hidden-twist.webp",
+                  "alt": "Simpkin hides the small red-tied silk parcel in the teapot while the tailor sits nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p45-b01"
+                },
+                {
+                  "id": "generated-06-sick-tailor",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-06-sick-tailor.webp",
+                  "alt": "Simpkin watches over the old tailor asleep under a patchwork quilt as snow falls outside.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p46-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-07-singers-in-snow",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-07-singers-in-snow.webp",
+                  "alt": "Simpkin pads through snowy Gloucester towards the locked illuminated shop, with birds and distant dancing cats above.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p52-b02"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-08-sewing-mice",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-08-sewing-mice.webp",
+                  "alt": "Six little mice work on the red embroidered coat and cream satin waistcoat by candlelight, with barely any red thread left.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p63-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-09-repentant-simpkin",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-09-repentant-simpkin.webp",
+                  "alt": "Simpkin returns the cherry-red silk twist to the recovering tailor in his snowy cottage at dawn.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p70-b05"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-10-finished-coat",
+                  "path": "illustrations/generated/the-tailor-of-gloucester-10-finished-coat.webp",
+                  "alt": "The delighted tailor sees the matching embroidered coat and waistcoat with one unstitched pale buttonhole, holding the returned twist.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p76-b05"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
