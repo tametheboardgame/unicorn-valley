@@ -201,8 +201,8 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "All ten manuscripts & 110 historical artworks prepared and independently reviewed; no content published. Six workers actively generating and repairing images after quota reset. At least 9 selected PNGs exact Drive-verified in durable checkpoints; 17 actual source PNGs independently viewed by root, including two Rapunzel variants subsequently superseded by worker corrections (must re-review replacements). Final WebP and placement review pending. Actual reader harness tested on released B02 titles: 26 title entrance page visits/63 placements; 60 physical entrance page visits/87 placements; no Adventure changes. This validates harness only, not B03. Current main fc002a0e; preserve separate World stream.",
-    "checkedAt": "2026-12-30T14:58:00Z",
+    "note": "48 source PNGs independently visually reviewed, including all final 13 Grimm and all 8 Tom Kitten; all 13 Grimm WIF output WebPs and first 4 Phoenix WIF WebPs actual decoded images independently reviewed and Git blob SHA/bytes matched. Six workers active, at least 44 exact staged sources based on worker reports; no complete grouped publication. B02 docs #462 main fc002a0e fully qualified at 15:01 (six shards, both production hosts, smoke). Local disposable checkout now exact main fc002a0e. Continue remaining final art verification, actual reader/placements and CI; no generated image binary connector use.",
+    "checkedAt": "2026-12-30T15:10:00Z",
     "status": "six_independent_title_groups_running",
     "imageGeneration": {
       "state": "active_after_quota_reset",
@@ -224,8 +224,8 @@
         "the-tale-of-two-bad-mice",
         "the-tale-of-tom-kitten"
       ],
-      "head": "8c37311a598d8b067cc99a26fa8b7596f097fa2c",
-      "state": "modern_art_generation_and_visual_review_in_progress",
+      "head": "e5b164b9a0202bd34a8057b2ea2a6b7ebf84daa8",
+      "state": "modern_art_production_and_qualification_in_progress",
       "modernScenes": 16,
       "historicImages": 54
     },
@@ -237,7 +237,7 @@
         "the-sleeping-beauty"
       ],
       "head": "ccb0aeb56936c3bbedfdd32417f366a19214723e",
-      "state": "modern_art_generation_and_visual_review_in_progress",
+      "state": "modern_art_production_and_qualification_in_progress",
       "modernScenes": 14,
       "historicImages": 2
     },
@@ -248,8 +248,8 @@
         "rapunzel",
         "rumpelstiltskin"
       ],
-      "head": "b13ae408acec865be611d156b47ee13a768c2566",
-      "state": "modern_art_generation_and_visual_review_in_progress",
+      "head": "c1243c9ad095bcdf08341c304c95b0191480f414",
+      "state": "all_13_exact_WebP_materialised_and_reader_qualification_finalising",
       "modernScenes": 13,
       "historicImages": 7
     },
@@ -260,8 +260,8 @@
         "the-nightingale",
         "the-little-mermaid"
       ],
-      "head": "4752f5f9f5016cabab90cc077aa5337d781be60f",
-      "state": "modern_art_generation_and_visual_review_in_progress",
+      "head": "25eaa407e5b87fcfac03e8dc044d7d548f676cca",
+      "state": "modern_art_production_and_qualification_in_progress",
       "modernScenes": 19,
       "historicImages": 7
     },
@@ -271,8 +271,8 @@
       "titleIds": [
         "black-beauty"
       ],
-      "head": "dd6ce238421f2ec6297025d222964bc34e3d6d95",
-      "state": "modern_art_generation_and_visual_review_in_progress",
+      "head": "2ae83fe919bae46fe3da56ad5c284f41a3b818cf",
+      "state": "modern_art_production_and_qualification_in_progress",
       "modernScenes": 24,
       "historicImages": 19
     },
@@ -282,8 +282,8 @@
       "titleIds": [
         "the-phoenix-and-the-carpet"
       ],
-      "head": "f28a2d067d89dd44c874f1dfab034a3587a616c5",
-      "state": "modern_art_generation_and_visual_review_in_progress",
+      "head": "fd709ac8f4e942e580b9ff38cca4b0de053c4bd2",
+      "state": "modern_art_production_and_qualification_in_progress",
       "modernScenes": 24,
       "historicImages": 21
     }
