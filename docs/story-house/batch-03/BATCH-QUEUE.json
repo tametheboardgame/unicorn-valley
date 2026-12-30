@@ -201,12 +201,67 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "All ten source candidates approved for production, not clearance. Collation and visual review pending. No runtime/catalogue or published book changed."
+    "note": "Source collation, manuscripts, historic art and durable scene ledgers proceeding. Stop imagegen calls until verified reset; no spending or alternative provider. Integration and independent visual review pending.",
+    "checkedAt": "2026-12-30T13:51:00Z",
+    "status": "six_independent_title_groups_started",
+    "imageGeneration": {
+      "state": "rate_limited",
+      "resetAt": "2026-12-30T14:47:21Z",
+      "resetEpoch": 1798642041
+    }
   },
   "programme": {
     "id": "SH2-NEXT100",
     "approvedSlateCommit": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
     "approvalDate": "2026-12-30T13:48:11Z",
     "policyPath": "docs/story-house/next-100/PROGRAMME.json"
-  }
+  },
+  "workers": [
+    {
+      "group": "potter",
+      "branch": "agent/story-house-b03-potter",
+      "titleIds": [
+        "the-tale-of-two-bad-mice",
+        "the-tale-of-tom-kitten"
+      ]
+    },
+    {
+      "group": "pyle",
+      "branch": "agent/story-house-b03-pyle",
+      "titleIds": [
+        "puss-in-boots",
+        "the-sleeping-beauty"
+      ]
+    },
+    {
+      "group": "grimm",
+      "branch": "agent/story-house-b03-grimm",
+      "titleIds": [
+        "rapunzel",
+        "rumpelstiltskin"
+      ]
+    },
+    {
+      "group": "andersen",
+      "branch": "agent/story-house-b03-andersen",
+      "titleIds": [
+        "the-nightingale",
+        "the-little-mermaid"
+      ]
+    },
+    {
+      "group": "black-beauty",
+      "branch": "agent/story-house-b03-black-beauty",
+      "titleIds": [
+        "black-beauty"
+      ]
+    },
+    {
+      "group": "phoenix",
+      "branch": "agent/story-house-b03-phoenix",
+      "titleIds": [
+        "the-phoenix-and-the-carpet"
+      ]
+    }
+  ]
 }
