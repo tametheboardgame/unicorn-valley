@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1zj9K7cTEDeZ5TNalxgfw4772ZL-xdM0r"
+  },
+  "expectedSourceName": "sh2-b04-the-golden-goose-01-grey-man-v01.png",
+  "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-01-grey-man.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
