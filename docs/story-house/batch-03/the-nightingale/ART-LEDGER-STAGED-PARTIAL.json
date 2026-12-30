@@ -1,0 +1,47 @@
+{
+  "titleId": "the-nightingale",
+  "status": "partial_actual_generated_anchors_verified_on_Drive",
+  "selected": 2,
+  "assets": [
+    {
+      "k": "n01",
+      "id": "the-nightingale",
+      "scene": "01-forest-song",
+      "path": "/tmp/ev-b03-andersen/sh2-b03-the-nightingale-01-forest-song-v01.png",
+      "sourceSizeBytes": 3542706,
+      "sha256": "2044db1c11600cc840985f645a084d38f7ec88ddd95160b1f2dfd38d62cfe6f9",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "gitSourceBlob": "875d5f2a67e3969b831664dab8f1598fec0a6204",
+      "sourceName": "sh2-b03-the-nightingale-01-forest-song-v01.png",
+      "driveFileId": "1C1RXkMOS4m8cE_wqaxTf6DVKsWuj-bfU",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "review": "pass",
+      "reviewEvidence": "PASS: central kitchen girl dark twin low buns, moss-green modest robe, brown shoes and wrapped basket; one naturally sized grey-brown bird with pale breast among willow. Cover crop x384–1152 retains both faces; garden and porcelain roof consistent, warm lighting and no lettering.",
+      "revision": 1
+    },
+    {
+      "k": "n02",
+      "id": "the-nightingale",
+      "scene": "02-emperor-reads",
+      "path": "/tmp/ev-b03-andersen/sh2-b03-the-nightingale-02-emperor-reads-v01.png",
+      "sourceSizeBytes": 3363893,
+      "sha256": "e52a53f631927d05f7bcaaa2d2dbde9e02cd07396440aa501a008d115d494dba",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "gitSourceBlob": "d3982e20a852bde289afd58677d705f980115f20",
+      "sourceName": "sh2-b03-the-nightingale-02-emperor-reads-v01.png",
+      "driveFileId": "1-nSrkn8fmUfJUk3t3FoLO9b_9fQbESbF",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "review": "pass",
+      "reviewEvidence": "PASS: two distinct respectful dignified faces; gold emperor robe and ornate dark hat, short beard; russet court official, fine porcelain/celadon palace and book. Character reference locked.",
+      "revision": 1
+    }
+  ]
+}

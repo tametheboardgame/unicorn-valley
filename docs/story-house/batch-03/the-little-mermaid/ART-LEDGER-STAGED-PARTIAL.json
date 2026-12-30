@@ -1,0 +1,27 @@
+{
+  "titleId": "the-little-mermaid",
+  "status": "partial_actual_generated_anchors_verified_on_Drive",
+  "selected": 1,
+  "assets": [
+    {
+      "k": "m01",
+      "id": "the-little-mermaid",
+      "scene": "01-coral-palace",
+      "path": "/tmp/ev-b03-andersen/sh2-b03-the-little-mermaid-01-coral-palace-v01.png",
+      "sourceSizeBytes": 3749333,
+      "sha256": "1206db25ef98d456ef09d7d54f29c0a9386fcd6a934bf5c921c392995599e04a",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "gitSourceBlob": "040ff944360e7bb7d769f40019360dad61a869d8",
+      "sourceName": "sh2-b03-the-little-mermaid-01-coral-palace-v01.png",
+      "driveFileId": "1ygvzemjwJkcfY_7OKnRyJYPY9RdJxb1E",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "review": "pass",
+      "reviewEvidence": "PASS: original mermaid dark wavy brown hair, blue eyes, red flower clip, opaque teal woven long-sleeve top, turquoise tail with cream fin; coral palace amber windows, red flowers, white marble statue. 1024x1536 portrait output centre-safe for cover; native portrait reader artwork accepted for composition, not falsely described as landscape.",
+      "revision": 1
+    }
+  ]
+}
