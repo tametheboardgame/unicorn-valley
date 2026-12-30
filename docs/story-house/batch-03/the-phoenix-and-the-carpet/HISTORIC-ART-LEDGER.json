@@ -422,6 +422,12 @@
         222,
         291,
         244
+      ],
+      [
+        203,
+        222,
+        322,
+        249
       ]
     ],
     "anchor": "c09-p065",
@@ -429,14 +435,14 @@
     "path": "illustrations/historic/strand-darning.webp",
     "width": 776,
     "height": 724,
-    "sha256": "d26a1e652ad62753b019e3e00160aafc0d8157f80c9efdec0fb59afb32985428",
-    "bytes": 84952,
+    "sha256": "a84c1c9c467edeea494ab345f30827511e3625bd5aa51fd1c9043551905b0b83",
+    "bytes": 84312,
     "classicChapterId": "chapter-09-page-06",
     "classicTextEvidence": "Meantime Jane and Anthea darned away as hard as they could, to make the carpet as strong as possible. For all felt how terrible it would be if the precious burglar, while being carried to the sunny southern shore, were to tumble through a hole in the carpet, and be lost for ever in the sunny southern sea.",
     "modernAfterBlockId": "17-darning-the-carpet",
     "rights": "Public-domain H. R. Millar (1869–1942), original 1903–04 Strand Magazine serialization, not bound-book edition art",
     "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
-    "visualReview": "Reviewed decoded source crop; retained original linework, signature/caption where visible. Uneven tone, fading and grain belong to the scan."
+    "visualReview": "Actual decoded crop re-inspected; removed surviving typeset word fragment at top left via an additional mask limited to adjacent prose, with subject, linework and H.R. Millar signature unaltered."
   },
   {
     "id": "strand-aunts",
